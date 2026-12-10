@@ -25,21 +25,7 @@
 use std::sync::Arc;
 use std::time::Instant;
 
-use t6zone::{fastfile, loaders_gen::stand_ins::ASSET_TYPES, pe::Image, view, zone};
-
-fn crc32(data: &[u8]) -> u32 {
-    static TABLE: std::sync::OnceLock<[u32; 256]> = std::sync::OnceLock::new();
-    let t = TABLE.get_or_init(|| {
-        std::array::from_fn(|n| {
-            let mut c = n as u32;
-            for _ in 0..8 {
-                c = if c & 1 != 0 { 0xEDB8_8320 ^ (c >> 1) } else { c >> 1 };
-            }
-            c
-        })
-    });
-    !data.iter().fold(!0u32, |c, &b| t[((c ^ b as u32) & 0xFF) as usize] ^ (c >> 8))
-}
+use t6zone::{crc32, fastfile, loaders_gen::stand_ins::ASSET_TYPES, pe::Image, view, zone};
 
 fn load(exe: &str, zone_path: &str) -> (zone::ZoneLoad, usize, f64, f64) {
     let raw = std::fs::read(exe).unwrap_or_else(|e| fail(&format!("{exe}: {e}")));
@@ -230,8 +216,8 @@ fn images_main(args: &[String]) {
     };
     let (mut z, _, _, _) = load(exe, zone_path);
     let mut v = view::View::new(&z.state, &mut z.mem);
-    for (name, kind, key) in t6zone::image::list(&mut v) {
-        println!("{}\t{}\t{}", name, kind.name(), key.map(|k| format!("{k:016X}")).unwrap_or_default());
+    for (name, kind, id) in t6zone::image::list(&mut v) {
+        println!("{}\t{}\t{}", name, kind.name(), id);
     }
 }
 

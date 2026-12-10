@@ -146,6 +146,16 @@ class View:
                         self._images.setdefault(n, []).append(h)
         return self._images
 
+    def load_def(self, image):
+        """The GfxImageLoadDef the image at `image` was loaded with, as the texture creator saw it (load.py keeps a
+        copy: the creator clears GfxImage.texture and the temp block is reused), or None: {level_count, flags,
+        format, resource_size, data}. resource_size 0 means the pixels are not in the zone."""
+        b = self.z.load_defs.get(self.field('GfxImage', 'texture', image)[1])
+        if b is None:
+            return None
+        level_count, flags, fmt, size = struct.unpack_from('<BB2xiI', b, 0)
+        return {'level_count': level_count, 'flags': flags, 'format': fmt, 'resource_size': size, 'data': b[12:]}
+
     def field(self, struct, name, a):
         """(type, address) of a named field of the struct at a."""
         f = next(f for f in self.L.struct(struct).fields if f.name == name)

@@ -134,8 +134,8 @@ Types with no Store loader can't occur in a Store zone.
 6. **Collision and surfaces:** clip map meaning, surface types, penetration.
 7. **Scripts:** GSC bytecode (`scriptparsetree`).
 8. **Images: done** ([images](assets/images.md)): every source, image packs (base.ipak) and the IWI files in them,
-   all 4,363 parts four zones use decoded and checked. Left: the in-zone pixel path (no Store zone measured has
-   one) and confirming the pack chunk layout from the Store's own reading code (it is confirmed by the data).
+   all 4,363 parts four zones use decoded and checked, and the in-zone pixels (built-in images, and a map's
+   lightmaps and reflection probes) kept from the load defs the texture creator would otherwise lose. Left: confirming the pack chunk layout from the Store's own reading code (it is confirmed by the data).
 
 ## Done since, by kind
 

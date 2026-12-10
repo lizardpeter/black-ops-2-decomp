@@ -39,7 +39,7 @@ def state(z):
     return {
         'read': z.pos, 'used': z.used(), 'assets': z.assets, 'linked': z.linked,
         'script strings': z.script_strings, 'field sizes': z.field_sizes, 'allocations': z.allocations,
-        'missing': z.missing,
+        'missing': z.missing, 'load defs': z.load_defs,
     }
 
 

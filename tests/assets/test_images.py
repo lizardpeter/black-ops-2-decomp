@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Images from the CI zones against base.ipak (docs/assets/images.md):
 
-- every image the zones link has a known source (image.kind), and every streamed one's part is in the pack's index;
+- every image the zones link has a known source (image.kind), every streamed one's part is in the pack's index and
+  every in-zone one's load def holds exactly its mips (image.in_zone);
 - a fixed sample of parts (a 1/16 of them by key, the smallest and the largest), decoded (ipak.decode_part, which
   checks each chunk's output offset and the part's end) and laid out (iwi.parse, which checks the layout fills the
   IWI exactly), has the size its GfxImage gives and is a cube map exactly when the image is (mapType 5);
@@ -54,30 +55,40 @@ def main():
         with open(path, 'rb') as f:
             _, data = fastfile.read_zone(f)
         v = View(load.ZoneLoad(data, backing).run())
-        kinds, missing = collections.Counter(), []
+        kinds, missing, bad_in_zone = collections.Counter(), [], []
         for name, hs in v.images_by_name().items():
             d = v.asset('image', hs[0], 2)
-            k = image.kind(d)
+            ld = v.load_def(hs[0])
+            k = image.kind(d, ld)
             kinds[k] += 1
+            if k == 'in-zone':
+                try:
+                    image.in_zone(d, ld)
+                except image.ImageError as e:
+                    bad_in_zone.append(str(e))
             if k == 'streamed':
                 pk = ipak.IPak.key(d['hash'], d['streamedParts'][0]['hash'])
                 if d['streamedPartCount'] != 1 or pk not in pak.index:
                     missing.append(name)
                 parts[pk] = (name, d['width'], d['height'], d['depth'], d['mapType'])
-        bad = bool(missing) or kinds['none'] > 0 or kinds['in-zone'] > 0   # in-zone: not read yet
+        bad = bool(missing) or bool(bad_in_zone) or kinds['none'] > 0
         if rust:
             out = subprocess.run([rust, 'images', exe, str(path)], capture_output=True, text=True)
             want = []
             for name in sorted(v.images_by_name()):
-                d = v.asset('image', v.images_by_name()[name][0], 2)
-                k = image.kind(d)
-                key = (f'{ipak.IPak.key(d["hash"], d["streamedParts"][0]["hash"]):016X}' if k == 'streamed' else '')
+                h = v.images_by_name()[name][0]
+                d, ld = v.asset('image', h, 2), v.load_def(h)
+                k = image.kind(d, ld)
+                key = (f'{ipak.IPak.key(d["hash"], d["streamedParts"][0]["hash"]):016X}' if k == 'streamed'
+                       else f'{ld["format"]:02X} {ld["resource_size"]} {zlib.crc32(ld["data"]):08X}' if k == 'in-zone'
+                       else '')
                 want.append(f'{name}\t{k}\t{key}')
             if out.returncode or out.stdout.splitlines() != want:
                 print(f'FAIL {path.name}: t6zone images differs from image.py {out.stderr.strip()[-200:]}')
                 bad = True
         print(f'{"FAIL" if bad else "ok  "} {path.name}: {dict(kinds)}'
-              + (f'; parts not in the pack: {missing[:5]}' if missing else ''))
+              + (f'; parts not in the pack: {missing[:5]}' if missing else '')
+              + (f'; in-zone images that do not fit: {bad_in_zone[:5]}' if bad_in_zone else ''))
         failed += bad
     # the sample: a fixed 1/16 of the parts by key (Fibonacci hashing), the 16 smallest and the largest
     by_size = sorted(parts, key=lambda k: pak.index[k][1] & 0xFFFFFFF)

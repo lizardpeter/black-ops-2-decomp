@@ -39,3 +39,18 @@ pub mod loaders_gen;
 
 #[path = "../../../../../analysis/t6mp_msstore/assets/layouts_gen.rs"]
 pub mod layouts_gen;
+
+/// CRC-32 (IEEE), as Python's zlib.crc32.
+pub fn crc32(data: &[u8]) -> u32 {
+    static TABLE: std::sync::OnceLock<[u32; 256]> = std::sync::OnceLock::new();
+    let t = TABLE.get_or_init(|| {
+        std::array::from_fn(|n| {
+            let mut c = n as u32;
+            for _ in 0..8 {
+                c = if c & 1 != 0 { 0xEDB8_8320 ^ (c >> 1) } else { c >> 1 };
+            }
+            c
+        })
+    });
+    !data.iter().fold(!0u32, |c, &b| t[((c ^ b as u32) & 0xFF) as usize] ^ (c >> 8))
+}

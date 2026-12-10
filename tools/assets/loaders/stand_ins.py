@@ -15,6 +15,13 @@ READ_STRING = 0x1402185F0
 PUSH_STREAM = 0x140218420      # DB_PushStreamPos(block)
 POP_STREAM = 0x1402184B0       # DB_PopStreamPos()
 LOAD_STREAM = 0x140218530      # Load_Stream(atStreamStart, ptr, size)
+# The texture creator the image loaders call (1401FAFC0, twice): the image's texture field is at *TEXTURE_FIELD and
+# its GfxImageLoadDef at **LOAD_DEF. It clears the field before creating the texture (Load_Texture, server 00A60F10:
+# the field becomes the D3D texture), and the load def sits in the temp block the next asset reuses, so load.py
+# keeps a copy of each load def as the call starts (ZoneLoad.load_defs).
+CREATE_TEXTURE = 0x14073BCA0
+TEXTURE_FIELD = 0x140E63A58
+LOAD_DEF = 0x140E63AA8
 LOAD_SCRIPT_STRINGS = 0x1401F8FB0   # Load_ScriptStringList (shape of the server's: its count at +0, list at +8)
 LOAD_XSTRING_VAR = 0x1401F8F30      # loads the string pointer at varXString (140E63690)
 LOAD_XASSET_HEADER = 0x14020FC10    # Load_XAssetHeader (records/names.tsv)

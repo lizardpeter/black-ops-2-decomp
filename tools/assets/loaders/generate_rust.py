@@ -682,7 +682,7 @@ def stand_in_tables():
                'VAR_XSTRING', 'VAR_XASSET', 'VAR_XASSET_HEADER', 'BLOCKS_VAR', 'BLOCK_POS', 'STREAM_POS',
                'STREAM_POS_INDEX', 'STREAM_STACK_DEPTH', 'STREAM_STACK', 'DELAY_COUNT', 'DELAY_ARRAY', 'ABORT',
                'BLOCK_COUNT', 'BLOCKS', 'POOL', 'STACK_TOP', 'FIND_HEADER', 'SL_GET_STRING', 'STRINGTABLE_COMPARE',
-               'STRINGTABLE_SORTING']
+               'STRINGTABLE_SORTING', 'CREATE_TEXTURE', 'TEXTURE_FIELD', 'LOAD_DEF']
     consts = '\n'.join(f'    pub const {n}: u64 = {u(getattr(S, n))};' for n in scalars)
     returns = ', '.join(f'({u(a)}, {v})' for a, (_, v) in sorted(S.RETURNS.items()))
     no_ops = ', '.join(f'"{n}"' for n in S.NO_OPS)

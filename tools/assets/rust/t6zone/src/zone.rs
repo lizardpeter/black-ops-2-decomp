@@ -8,7 +8,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use crate::fastfile::{XFILE_SIZE, parse_xfile};
-use crate::loaders_gen::{f_140218530 as load_stream_translated, stand_ins as S};
+use crate::loaders_gen::{f_140218530 as load_stream_translated, f_14073BCA0 as create_texture_translated, stand_ins as S};
 use crate::pe::Image;
 use crate::rt::{Error, Hooks, Mem, Res, Rt};
 
@@ -52,6 +52,9 @@ pub struct State {
     pub field_sizes: HashMap<u64, u64>,
     /// address -> (size, block) of every Load_Stream that allocated
     pub allocations: HashMap<u64, (u64, u32)>,
+    /// texture field address -> the GfxImageLoadDef bytes (header and data) it held when the texture creator ran
+    /// (load.py load_defs); moved with the header when it is linked
+    pub load_defs: HashMap<u64, Vec<u8>>,
 }
 
 pub struct Loader {
@@ -95,6 +98,24 @@ impl Loader {
             }
         }
         load_stream_translated(r, args)
+    }
+
+    /// The texture creator clears GfxImage.texture and the load def's temp block is reused: keep a copy first.
+    fn create_texture(&self, r: &Rt, args: &[i128]) -> Res {
+        {
+            let mut m = r.mem.borrow_mut();
+            let field = m.q(S::TEXTURE_FIELD);
+            let slot = m.q(S::LOAD_DEF);
+            let load_def = m.q(slot);
+            if field != 0 && load_def != 0 {
+                // GfxImageLoadDef: levelCount u8, flags u8, format i32 at 4, resourceSize i32 at 8, data at 12
+                let size = m.d(load_def + 8) as usize;
+                let b = m.read(load_def, 12 + size);
+                drop(m);
+                self.state.borrow_mut().load_defs.insert(field, b);
+            }
+        }
+        create_texture_translated(r, args)
     }
 
     fn read_string(&self, r: &Rt, pp: u64) -> Res {
@@ -184,6 +205,11 @@ impl Loader {
             let v = st.field_sizes.remove(&f).unwrap();
             st.field_sizes.insert(copy + f - header, v);
         }
+        let moved: Vec<u64> = st.load_defs.keys().copied().filter(|&f| header <= f && f < header + size).collect();
+        for f in moved {
+            let v = st.load_defs.remove(&f).unwrap();
+            st.load_defs.insert(copy + f - header, v);
+        }
         let e = Self::pool_alloc(&mut st, 0x18);
         let mut entry = [0u8; 12];
         entry[..4].copy_from_slice(&t.to_le_bytes());
@@ -251,6 +277,7 @@ impl Hooks for Loader {
             S::READ => self.read(r, i(args[0]), (args[1] & 0xFFFF_FFFF) as u32),
             S::READ_STRING => self.read_string(r, i(args[0])),
             S::LOAD_STREAM => self.load_stream(r, args),
+            S::CREATE_TEXTURE => self.create_texture(r, args),
             S::SL_GET_STRING => self.sl(r, args),
             S::FIND_HEADER => self.find(r, args),
             S::LINK_ASSET => self.link(r, i(args[0])),

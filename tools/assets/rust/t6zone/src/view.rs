@@ -268,6 +268,11 @@ impl<'z> View<'z> {
         seen.into_iter().collect()
     }
 
+    /// The GfxImageLoadDef the image at `image` was loaded with (view.py load_def; GfxImage.texture is at +0).
+    pub fn load_def(&self, image: u64) -> Option<crate::image::LoadDef> {
+        self.z.load_defs.get(&image).map(|b| crate::image::LoadDef::parse(b))
+    }
+
     /// Whether the load linked a header at p (view.py `p in headers`).
     pub fn is_header(&self, p: u64) -> bool {
         self.headers.contains_key(&p)

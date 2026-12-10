@@ -85,6 +85,9 @@ class ZoneLoad:
         # pointer field address -> bytes the loaders loaded for it (zero for an empty array); how many elements a
         # pointer has (tools/assets/view.py). Fields inside a header are moved to its pool copy when it is linked.
         self.field_sizes = {}
+        # texture field address -> the GfxImageLoadDef bytes (header and data) it held when the texture creator ran
+        # (stand_ins.CREATE_TEXTURE); moved with the header when it is linked
+        self.load_defs = {}
         self.data = data
         self.pos = fastfile.XFILE_SIZE          # the XFile header is read by DB_LoadXFile before the blocks exist
         xfile = fastfile.parse_xfile(data)
@@ -101,6 +104,7 @@ class ZoneLoad:
         # tell how many elements a pointer points at (tools/assets/view.py). block 7 never allocates.
         self.allocations = {}         # address -> (size, block)
         hooks[S.LOAD_STREAM] = self._load_stream
+        hooks[S.CREATE_TEXTURE] = self._create_texture
         for a, (_, v) in S.RETURNS.items():
             hooks[a] = lambda M, args, v=v: v
         for n in S.NO_OPS:
@@ -146,6 +150,15 @@ class ZoneLoad:
             if field is not None:
                 self.field_sizes[field] = size
         return self._direct(S.LOAD_STREAM, args)
+
+    def _create_texture(self, M, args):
+        field = self._r(S.TEXTURE_FIELD, '<Q')[0]
+        load_def = self._r(self._r(S.LOAD_DEF, '<Q')[0], '<Q')[0]
+        if field and load_def:
+            # GfxImageLoadDef: levelCount u8, flags u8, format i32 at 4, resourceSize i32 at 8, data at 12
+            size = self._r(load_def + 8, '<I')[0]
+            self.load_defs[field] = bytes(self.mem.read(load_def, 12 + size))
+        return self._direct(S.CREATE_TEXTURE, args)
 
     def _read_string(self, M, args):
         dst = self._r(args[0], '<Q')[0]
@@ -196,6 +209,8 @@ class ZoneLoad:
         # addresses must not keep them
         for f in [f for f in self.field_sizes if header <= f < header + size]:
             self.field_sizes[copy + f - header] = self.field_sizes.pop(f)
+        for f in [f for f in self.load_defs if header <= f < header + size]:
+            self.load_defs[copy + f - header] = self.load_defs.pop(f)
         e = self.pool_alloc(0x18)
         self._w(e, '<I4xQ', t, copy)
         self.linked.append((t, copy))

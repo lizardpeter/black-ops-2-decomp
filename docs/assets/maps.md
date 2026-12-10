@@ -93,9 +93,10 @@ R_DrawStaticModelSurf 1407756A0). The axes are orthonormal (checked). `cull_dist
 
 - `lightmaps`: `GfxWorldDraw.lightmaps`, the primary and secondary images per lightmap index (`GfxSurface.lightmapIndex`).
   The Store maps give only a secondary (`*lightmap0_secondary`); the world shaders read three rows of it (two colours
-  over their alpha and a direction, [materials](materials.md)). Where its pixels are is [images](images.md)' open
-  question about `*` images.
-- `reflection_probes`: origin and cube image per index (`GfxSurface.reflectionProbeIndex`).
+  over their alpha and a direction, [materials](materials.md)). Its pixels are in the map's zone: an in-zone image,
+  RGBA8, 512×3072, one mip ([images](images.md)).
+- `reflection_probes`: origin and cube image per index (`GfxSurface.reflectionProbeIndex`). The cubes are in-zone BC3
+  images, 128×128 with every mip (probe 0 is a 4×4 placeholder).
 - `brush_models`: `GfxWorld.models`, the surface range and bounds of each brush model (0 is the world; the others are
   entities' brush models, moved by `R_SetBModelPlacement`).
 - `sun`: `GfxWorld.sunLight`'s direction and colour, and the sun settings' name.
@@ -133,5 +134,4 @@ and pools under the lamps.
 
 - The sky grid volumes (`skyGridVolumes`, none on the maps checked), the light region and hero lights, the sun and
   fog settings in full.
-- Where the `*` images' pixels (lightmaps, reflection probes) come from.
 - The cell/portal visibility data (`cells`, `dpvsPlanes`), which a renderer with its own culling doesn't need.

@@ -14033,7 +14033,7 @@ pub fn f_1401FAFC0(r: &Rt, a: &[i128]) -> Res {
                 r.st(0x143dea2c0_i128, 8, _t14);
                 let _ = f_1402184B0(r, &[])?;
                 let _ = f_1401FB0E0(r, &[])?;
-                let _ = f_14073BCA0(r, &[])?;
+                let _ = r.hook(0x14073bca0_i128, &[])?;
                 if (((if (((v_puVar3) & 0xffffffffffffffff_i128)) != (((((0_i128) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128)) { 1_i128 } else { 0_i128 })) != 0) {
                     let _t16 = (({ let _t15 = ((r.ld(0x140e63aa8_i128, 8, false)) & 0xffffffffffffffff_i128); r.ld(_t15, 8, false) }) & 0xffffffffffffffff_i128);
                     r.st(v_puVar3, 8, _t16);
@@ -14042,234 +14042,10 @@ pub fn f_1401FAFC0(r: &Rt, a: &[i128]) -> Res {
                 }
             } else {
                 let _ = f_1401FB0E0(r, &[])?;
-                let _ = f_14073BCA0(r, &[])?;
+                let _ = r.hook(0x14073bca0_i128, &[])?;
             }
         }
         let _ = f_1402184B0(r, &[])?;
-        break 'body 0_i128;
-        break 'body 0_i128;
-    };
-    r.set_sp(fb);
-    Ok(ret)
-}
-
-pub fn f_14073BCA0(r: &Rt, a: &[i128]) -> Res {
-    r.place(0x14073bca0_i128, &[b"\x43\x6f\x75\x6c\x64\x6e\x27\x74\x20\x6c\x6f\x61\x64\x20\x69\x6d\x61\x67\x65\x20\x27\x25\x73\x27\x0a\x00"]);
-    let fb = r.sp();
-    r.set_sp(fb - 0x4a0_i128);
-    let ret: i128 = 'body: {
-        let mut v_uVar1: i128 = 0;
-        let mut v_uVar2: i128 = 0;
-        let mut v_uVar3: i128 = 0;
-        let mut v_uVar4: i128 = 0;
-        let mut v_pbVar5: i128 = 0;
-        let mut v_uVar6: i128 = 0;
-        let mut v_puVar7: i128 = 0;
-        let mut v_lVar8: i128 = 0;
-        let mut v_cVar9: i128 = 0;
-        let mut v_iVar10: i128 = 0;
-        let mut v_iVar11: i128 = 0;
-        let mut v_uVar12: i128 = 0;
-        let mut v_uVar13: i128 = 0;
-        let mut v_cVar14: i128 = 0;
-        let mut v_bVar15: i128 = 0;
-        let mut v_uVar16: i128 = 0;
-        let mut v_pbVar17: i128 = 0;
-        let mut v_uVar18: i128 = 0;
-        let mut v_iVar19: i128 = 0;
-        let mut v_puVar20: i128 = 0;
-        let mut v_iVar21: i128 = 0;
-        let mut v_in_stack_fffffffffffffb78: i128 = 0;
-        let _t1 = s(r.ld(0x1427e7070_i128, 8, true), 64);
-        v_lVar8 = _t1;
-        let _t2 = ((r.ld(0x140e63a58_i128, 8, false)) & 0xffffffffffffffff_i128);
-        v_puVar7 = _t2;
-        let _t4 = (((({ let _t3 = r.ld(0x140e63aa8_i128, 8, false); r.ld(_t3, 8, false) }) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128);
-        v_pbVar5 = _t4;
-        let _t5 = r.ld(0x140e63a58_i128, 8, false);
-        let _t6 = ((0_i128) & 0xffffffffffffffff_i128);
-        r.st(_t5, 8, _t6);
-        if (((if (s(v_lVar8, 64)) != (s(0_i128, 64)) { 1_i128 } else { 0_i128 })) != 0) {
-            if (((if (s({ let _t7 = ((s(wadd(v_lVar8, 0x18_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t7, 4, true) }, 32)) == (s(1_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
-                let _t9 = s({ let _t8 = ((s(wadd(v_lVar8, 0x20_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t8, 1, true) }, 8);
-                v_cVar9 = _t9;
-            } else {
-                let _t11 = s(r.call(r.fail("name atoi in 14073BCA0")?, &[{ let _t10 = ((s(wadd(v_lVar8, 0x20_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t10, 8, false) }])?, 32);
-                v_iVar10 = _t11;
-                let _t12 = s((if (s(v_iVar10, 32)) != (s(0_i128, 32)) { 1_i128 } else { 0_i128 }), 8);
-                v_cVar9 = _t12;
-            }
-            if (((if (s(v_cVar9, 32)) != (s(0_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
-                let _t14 = (({ let _t13 = (((wadd(v_pbVar5, wmul(4_i128, 1_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128); r.ld(_t13, 4, false) }) & 0xffffffff_i128);
-                v_uVar4 = _t14;
-                if (((if (s({ let _t15 = (((wadd(v_pbVar5, wmul(8_i128, 1_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128); r.ld(_t15, 4, true) }, 32)) == (s(0_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
-                    if (((if (s(r.ld(0x14265f2b8_i128, 8, true), 64)) == (s(0_i128, 64)) { 1_i128 } else { 0_i128 })) != 0) {
-                        let _t16 = ((s(wadd(s(v_puVar7, 64), 0xb_i128), 64)) & 0xffffffffffffffff_i128);
-                        let _t17 = ((1_i128) & 0xff_i128);
-                        r.st(_t16, 1, _t17);
-                    } else {
-                        if (((if (s({ let _t18 = ((s(wadd(r.ld(0x14265f2b8_i128, 8, true), 0x18_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t18, 4, true) }, 32)) == (s(1_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
-                            let _t20 = s({ let _t19 = ((s(wadd(r.ld(0x14265f2b8_i128, 8, true), 0x20_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t19, 1, true) }, 8);
-                            v_cVar9 = _t20;
-                        } else {
-                            let _t22 = s(r.call(r.fail("name atoi in 14073BCA0")?, &[{ let _t21 = ((s(wadd(r.ld(0x14265f2b8_i128, 8, true), 0x20_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t21, 8, false) }])?, 32);
-                            v_iVar10 = _t22;
-                            let _t23 = s((if (s(v_iVar10, 32)) != (s(0_i128, 32)) { 1_i128 } else { 0_i128 }), 8);
-                            v_cVar9 = _t23;
-                        }
-                        let _t24 = ((s(wadd(s(v_puVar7, 64), 0xb_i128), 64)) & 0xffffffffffffffff_i128);
-                        let _t25 = (((if (s(v_cVar9, 32)) == (s(0_i128, 32)) { 1_i128 } else { 0_i128 })) & 0xff_i128);
-                        r.st(_t24, 1, _t25);
-                        if (((if (s(v_cVar9, 32)) != (s(0_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
-                            let _t27 = s({ let _t26 = (((wadd(v_puVar7, wmul(2_i128, 8_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128); r.ld(_t26, 4, true) }, 32);
-                            v_iVar10 = _t27;
-                            let _t28 = (wadd(v_puVar7, wmul(2_i128, 8_i128)) & 0xffffffffffffffff_i128);
-                            let _t29 = ((0_i128) & 0xffffffffffffffff_i128);
-                            r.st(_t28, 8, _t29);
-                            loop {
-                                if (((if (s(r.ld(0x14444ea28_i128, 4, true), 32)) == (s(0_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
-                                    let _ = r.hook_name("LOCK", &[])?;
-                                    let _ = r.hook_name("UNLOCK", &[])?;
-                                    if (((if (s(r.ld(0x14444ea2c_i128, 4, true), 32)) == (s(0_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
-                                        let _t30 = s(s(wadd(r.ld(0x14444ea2c_i128, 4, true), 1_i128), 32), 32);
-                                        r.st(0x14444ea2c_i128, 4, _t30);
-                                        let _t31 = s(r.untranslated(0x14076f1d0_i128)?, 8);
-                                        v_cVar9 = _t31;
-                                        let _ = r.hook_name("LOCK", &[])?;
-                                        let _t32 = s(s(wadd(r.ld(0x14444ea2c_i128, 4, true), s(wneg(1_i128), 32)), 32), 32);
-                                        r.st(0x14444ea2c_i128, 4, _t32);
-                                        let _ = r.hook_name("UNLOCK", &[])?;
-                                        if (((if (s(v_cVar9, 32)) == (s(0_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
-                                            let _ = r.untranslated(0x14039aeb0_i128)?;
-                                        }
-                                        let _ = r.hook_name("LOCK", &[])?;
-                                        let _ = r.hook_name("UNLOCK", &[])?;
-                                        let _t34 = s(s(wadd(r.ld(0x143c26388_i128, 4, true), v_iVar10), 32), 32);
-                                        r.st(0x143c26388_i128, 4, _t34);
-                                        break 'body 0_i128;
-                                    }
-                                    let _ = r.hook_name("LOCK", &[])?;
-                                    let _ = r.hook_name("UNLOCK", &[])?;
-                                }
-                                let _ = r.hook_name("Sleep", &[0_i128])?;
-                                if !((1_i128) != 0) { break; }
-                            }
-                        }
-                    }
-                } else {
-                    let _t36 = s({ let _t35 = (((wadd(v_puVar7, wmul(1_i128, 8_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128); r.ld(_t35, 1, true) }, 8);
-                    v_cVar9 = _t36;
-                    let _t37 = (((wadd(v_pbVar5, wmul(0xc_i128, 1_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128);
-                    v_pbVar17 = _t37;
-                    let _t38 = s(1_i128, 32);
-                    v_iVar21 = _t38;
-                    let _t39 = s(6_i128, 32);
-                    v_iVar10 = _t39;
-                    if (((if (s(v_cVar9, 32)) != (s(5_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
-                        let _t40 = s(1_i128, 32);
-                        v_iVar10 = _t40;
-                    }
-                    let _t41 = ((s(wadd(s(v_puVar7, 64), 0xb_i128), 64)) & 0xffffffffffffffff_i128);
-                    let _t42 = ((0_i128) & 0xff_i128);
-                    r.st(_t41, 1, _t42);
-                    let _t43 = s(v_cVar9, 8);
-                    v_cVar14 = _t43;
-                    if (((if (s(s(({ let _t44 = (wadd(v_pbVar5, wmul(1_i128, 1_i128)) & 0xffffffffffffffff_i128); r.ld(_t44, 1, false) }) & (2_i128), 32), 32)) == (s(0_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
-                        let _t45 = ((1_i128) & 0xffffffff_i128);
-                        v_uVar18 = _t45;
-                        loop {
-                            if !(((if (((if (((if (((v_uVar18) & 0xffffffff_i128)) < ((({ let _t46 = (((wadd(v_puVar7, wmul(3_i128, 8_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128); r.ld(_t46, 2, false) }) & 0xffffffff_i128)) { 1_i128 } else { 0_i128 })) != 0) || (((if (((v_uVar18) & 0xffffffff_i128)) < ((({ let _t47 = ((s(wadd(s(v_puVar7, 64), 0x1a_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t47, 2, false) }) & 0xffffffff_i128)) { 1_i128 } else { 0_i128 })) != 0) { 1_i128 } else { 0_i128 })) != 0) || (((if (((v_uVar18) & 0xffffffff_i128)) < ((({ let _t48 = ((s(wadd(s(v_puVar7, 64), 0x1c_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t48, 2, false) }) & 0xffffffff_i128)) { 1_i128 } else { 0_i128 })) != 0) { 1_i128 } else { 0_i128 })) != 0) { break; }
-                            let _t49 = s(s(wadd(v_iVar21, 1_i128), 32), 32);
-                            v_iVar21 = _t49;
-                            let _t50 = ((((wmul(((v_uVar18) & 0xffffffff_i128), ((2_i128) & 0xffffffff_i128))) & 0xffffffff_i128)) & 0xffffffff_i128);
-                            v_uVar18 = _t50;
-                        }
-                        let _t52 = s({ let _t51 = (((wadd(v_puVar7, wmul(1_i128, 8_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128); r.ld(_t51, 1, true) }, 8);
-                        v_cVar14 = _t52;
-                    }
-                    let _t53 = s(0_i128, 32);
-                    r.st((fb - (-0x18_i128)), 4, _t53);
-                    let _t54 = ((v_pbVar17) & 0xffffffffffffffff_i128);
-                    r.st((fb - 0x460_i128), 8, _t54);
-                    loop {
-                        let _t55 = s(0_i128, 32);
-                        v_iVar11 = _t55;
-                        if (((if (s(v_cVar14, 32)) == (s(5_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
-                            let _t56 = s(r.ld((fb - (-0x18_i128)), 4, true), 32);
-                            v_iVar11 = _t56;
-                        }
-                        let _t57 = s(0_i128, 32);
-                        v_iVar19 = _t57;
-                        if (((if (s(0_i128, 32)) < (s(v_iVar21, 32)) { 1_i128 } else { 0_i128 })) != 0) {
-                            let _t59 = (({ let _t58 = ((s(wadd(s(v_puVar7, 64), 0x1c_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t58, 2, false) }) & 0xffff_i128);
-                            v_uVar1 = _t59;
-                            let _t61 = (({ let _t60 = ((s(wadd(s(v_puVar7, 64), 0x1a_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t60, 2, false) }) & 0xffff_i128);
-                            v_uVar2 = _t61;
-                            let _t63 = (({ let _t62 = (((wadd(v_puVar7, wmul(3_i128, 8_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128); r.ld(_t62, 2, false) }) & 0xffff_i128);
-                            v_uVar3 = _t63;
-                            let _t64 = (((wadd((fb - 0x440_i128), wmul(s(wmul(s(s(s(wmul(s(v_iVar11, 32), s(v_iVar21, 32)), 32), 64), 64), s(4_i128, 64)), 64), 4_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128);
-                            v_puVar20 = _t64;
-                            loop {
-                                let _t65 = (((wadd(v_puVar20, wmul(s(wneg(2_i128), 32), 4_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128);
-                                let _t66 = ((v_pbVar17) & 0xffffffffffffffff_i128);
-                                r.st(_t65, 8, _t66);
-                                let _t67 = ((((v_iVar19) & 0xff_i128)) & 0xff_i128);
-                                v_bVar15 = _t67;
-                                let _t68 = ((s((s(v_uVar3, 32) >> (((s((v_bVar15) & (0x1f_i128), 32)) & 31) as u32)), 32)) & 0xffff_i128);
-                                v_uVar6 = _t68;
-                                if (((if (s(v_uVar6, 32)) < (s(2_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
-                                    let _t69 = ((1_i128) & 0xffff_i128);
-                                    v_uVar6 = _t69;
-                                }
-                                let _t70 = ((s((s(v_uVar2, 32) >> (((s((v_bVar15) & (0x1f_i128), 32)) & 31) as u32)), 32)) & 0xffff_i128);
-                                v_uVar16 = _t70;
-                                let _t71 = ((((s((s(v_uVar1, 32) >> (((s((v_bVar15) & (0x1f_i128), 32)) & 31) as u32)), 32)) & 0xffffffff_i128)) & 0xffffffff_i128);
-                                v_uVar18 = _t71;
-                                let _t72 = ((r.untranslated(0x140776ff0_i128)?) & 0xffffffff_i128);
-                                v_uVar12 = _t72;
-                                let _t73 = ((v_uVar12) & 0xffffffff_i128);
-                                r.st(v_puVar20, 4, _t73);
-                                if (((if (((v_uVar18) & 0xffffffff_i128)) < (((2_i128) & 0xffffffff_i128)) { 1_i128 } else { 0_i128 })) != 0) {
-                                    let _t74 = ((1_i128) & 0xffffffff_i128);
-                                    v_uVar18 = _t74;
-                                }
-                                if (((if (s(v_uVar16, 32)) < (s(2_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
-                                    let _t75 = ((1_i128) & 0xffff_i128);
-                                    v_uVar16 = _t75;
-                                }
-                                let _t76 = ((r.untranslated(0x140776ff0_i128)?) & 0xffffffffffffffff_i128);
-                                v_uVar13 = _t76;
-                                let _t77 = (((wadd(v_puVar20, wmul(4_i128, 4_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128);
-                                v_puVar20 = _t77;
-                                let _t78 = s(s(wadd(v_iVar19, 1_i128), 32), 32);
-                                v_iVar19 = _t78;
-                                let _t79 = (((wadd(r.ld((fb - 0x460_i128), 8, false), wmul((((v_uVar13) & (0xffffffff_i128)) & 0xffffffffffffffff_i128), 1_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128);
-                                v_pbVar17 = _t79;
-                                let _t80 = s(v_cVar9, 8);
-                                v_cVar14 = _t80;
-                                let _t81 = ((v_pbVar17) & 0xffffffffffffffff_i128);
-                                r.st((fb - 0x460_i128), 8, _t81);
-                                if !(((if (s(v_iVar19, 32)) < (s(v_iVar21, 32)) { 1_i128 } else { 0_i128 })) != 0) { break; }
-                            }
-                        }
-                        let _t82 = s(s(wadd(r.ld((fb - (-0x18_i128)), 4, true), 1_i128), 32), 32);
-                        r.st((fb - (-0x18_i128)), 4, _t82);
-                        if !(((if (s(r.ld((fb - (-0x18_i128)), 4, true), 32)) < (s(v_iVar10, 32)) { 1_i128 } else { 0_i128 })) != 0) { break; }
-                    }
-                    let _t83 = (((((((((((v_in_stack_fffffffffffffb78) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128) >> (((0x20_i128) & 63) as u32))) & 0xffffffffffffffff_i128)) & 0xffffffff_i128)) & 0xffffffff_i128);
-                    v_uVar18 = _t83;
-                    if (((if (s(v_cVar14, 32)) == (s(3_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
-                        let _ = r.untranslated(0x14073b7d0_i128)?;
-                    } else {
-                        if (((if (s(v_cVar14, 32)) == (s(4_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
-                            let _ = r.untranslated(0x14073b990_i128)?;
-                        } else {
-                            let _ = r.untranslated(0x14073baa0_i128)?;
-                        }
-                    }
-                }
-            }
-        }
         break 'body 0_i128;
         break 'body 0_i128;
     };
@@ -18109,6 +17885,230 @@ pub fn f_1401F8E60(r: &Rt, a: &[i128]) -> Res {
     Ok(ret)
 }
 
+pub fn f_14073BCA0(r: &Rt, a: &[i128]) -> Res {
+    r.place(0x14073bca0_i128, &[b"\x43\x6f\x75\x6c\x64\x6e\x27\x74\x20\x6c\x6f\x61\x64\x20\x69\x6d\x61\x67\x65\x20\x27\x25\x73\x27\x0a\x00"]);
+    let fb = r.sp();
+    r.set_sp(fb - 0x4a0_i128);
+    let ret: i128 = 'body: {
+        let mut v_uVar1: i128 = 0;
+        let mut v_uVar2: i128 = 0;
+        let mut v_uVar3: i128 = 0;
+        let mut v_uVar4: i128 = 0;
+        let mut v_pbVar5: i128 = 0;
+        let mut v_uVar6: i128 = 0;
+        let mut v_puVar7: i128 = 0;
+        let mut v_lVar8: i128 = 0;
+        let mut v_cVar9: i128 = 0;
+        let mut v_iVar10: i128 = 0;
+        let mut v_iVar11: i128 = 0;
+        let mut v_uVar12: i128 = 0;
+        let mut v_uVar13: i128 = 0;
+        let mut v_cVar14: i128 = 0;
+        let mut v_bVar15: i128 = 0;
+        let mut v_uVar16: i128 = 0;
+        let mut v_pbVar17: i128 = 0;
+        let mut v_uVar18: i128 = 0;
+        let mut v_iVar19: i128 = 0;
+        let mut v_puVar20: i128 = 0;
+        let mut v_iVar21: i128 = 0;
+        let mut v_in_stack_fffffffffffffb78: i128 = 0;
+        let _t1 = s(r.ld(0x1427e7070_i128, 8, true), 64);
+        v_lVar8 = _t1;
+        let _t2 = ((r.ld(0x140e63a58_i128, 8, false)) & 0xffffffffffffffff_i128);
+        v_puVar7 = _t2;
+        let _t4 = (((({ let _t3 = r.ld(0x140e63aa8_i128, 8, false); r.ld(_t3, 8, false) }) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128);
+        v_pbVar5 = _t4;
+        let _t5 = r.ld(0x140e63a58_i128, 8, false);
+        let _t6 = ((0_i128) & 0xffffffffffffffff_i128);
+        r.st(_t5, 8, _t6);
+        if (((if (s(v_lVar8, 64)) != (s(0_i128, 64)) { 1_i128 } else { 0_i128 })) != 0) {
+            if (((if (s({ let _t7 = ((s(wadd(v_lVar8, 0x18_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t7, 4, true) }, 32)) == (s(1_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
+                let _t9 = s({ let _t8 = ((s(wadd(v_lVar8, 0x20_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t8, 1, true) }, 8);
+                v_cVar9 = _t9;
+            } else {
+                let _t11 = s(r.call(r.fail("name atoi in 14073BCA0")?, &[{ let _t10 = ((s(wadd(v_lVar8, 0x20_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t10, 8, false) }])?, 32);
+                v_iVar10 = _t11;
+                let _t12 = s((if (s(v_iVar10, 32)) != (s(0_i128, 32)) { 1_i128 } else { 0_i128 }), 8);
+                v_cVar9 = _t12;
+            }
+            if (((if (s(v_cVar9, 32)) != (s(0_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
+                let _t14 = (({ let _t13 = (((wadd(v_pbVar5, wmul(4_i128, 1_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128); r.ld(_t13, 4, false) }) & 0xffffffff_i128);
+                v_uVar4 = _t14;
+                if (((if (s({ let _t15 = (((wadd(v_pbVar5, wmul(8_i128, 1_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128); r.ld(_t15, 4, true) }, 32)) == (s(0_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
+                    if (((if (s(r.ld(0x14265f2b8_i128, 8, true), 64)) == (s(0_i128, 64)) { 1_i128 } else { 0_i128 })) != 0) {
+                        let _t16 = ((s(wadd(s(v_puVar7, 64), 0xb_i128), 64)) & 0xffffffffffffffff_i128);
+                        let _t17 = ((1_i128) & 0xff_i128);
+                        r.st(_t16, 1, _t17);
+                    } else {
+                        if (((if (s({ let _t18 = ((s(wadd(r.ld(0x14265f2b8_i128, 8, true), 0x18_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t18, 4, true) }, 32)) == (s(1_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
+                            let _t20 = s({ let _t19 = ((s(wadd(r.ld(0x14265f2b8_i128, 8, true), 0x20_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t19, 1, true) }, 8);
+                            v_cVar9 = _t20;
+                        } else {
+                            let _t22 = s(r.call(r.fail("name atoi in 14073BCA0")?, &[{ let _t21 = ((s(wadd(r.ld(0x14265f2b8_i128, 8, true), 0x20_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t21, 8, false) }])?, 32);
+                            v_iVar10 = _t22;
+                            let _t23 = s((if (s(v_iVar10, 32)) != (s(0_i128, 32)) { 1_i128 } else { 0_i128 }), 8);
+                            v_cVar9 = _t23;
+                        }
+                        let _t24 = ((s(wadd(s(v_puVar7, 64), 0xb_i128), 64)) & 0xffffffffffffffff_i128);
+                        let _t25 = (((if (s(v_cVar9, 32)) == (s(0_i128, 32)) { 1_i128 } else { 0_i128 })) & 0xff_i128);
+                        r.st(_t24, 1, _t25);
+                        if (((if (s(v_cVar9, 32)) != (s(0_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
+                            let _t27 = s({ let _t26 = (((wadd(v_puVar7, wmul(2_i128, 8_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128); r.ld(_t26, 4, true) }, 32);
+                            v_iVar10 = _t27;
+                            let _t28 = (wadd(v_puVar7, wmul(2_i128, 8_i128)) & 0xffffffffffffffff_i128);
+                            let _t29 = ((0_i128) & 0xffffffffffffffff_i128);
+                            r.st(_t28, 8, _t29);
+                            loop {
+                                if (((if (s(r.ld(0x14444ea28_i128, 4, true), 32)) == (s(0_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
+                                    let _ = r.hook_name("LOCK", &[])?;
+                                    let _ = r.hook_name("UNLOCK", &[])?;
+                                    if (((if (s(r.ld(0x14444ea2c_i128, 4, true), 32)) == (s(0_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
+                                        let _t30 = s(s(wadd(r.ld(0x14444ea2c_i128, 4, true), 1_i128), 32), 32);
+                                        r.st(0x14444ea2c_i128, 4, _t30);
+                                        let _t31 = s(r.untranslated(0x14076f1d0_i128)?, 8);
+                                        v_cVar9 = _t31;
+                                        let _ = r.hook_name("LOCK", &[])?;
+                                        let _t32 = s(s(wadd(r.ld(0x14444ea2c_i128, 4, true), s(wneg(1_i128), 32)), 32), 32);
+                                        r.st(0x14444ea2c_i128, 4, _t32);
+                                        let _ = r.hook_name("UNLOCK", &[])?;
+                                        if (((if (s(v_cVar9, 32)) == (s(0_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
+                                            let _ = r.untranslated(0x14039aeb0_i128)?;
+                                        }
+                                        let _ = r.hook_name("LOCK", &[])?;
+                                        let _ = r.hook_name("UNLOCK", &[])?;
+                                        let _t34 = s(s(wadd(r.ld(0x143c26388_i128, 4, true), v_iVar10), 32), 32);
+                                        r.st(0x143c26388_i128, 4, _t34);
+                                        break 'body 0_i128;
+                                    }
+                                    let _ = r.hook_name("LOCK", &[])?;
+                                    let _ = r.hook_name("UNLOCK", &[])?;
+                                }
+                                let _ = r.hook_name("Sleep", &[0_i128])?;
+                                if !((1_i128) != 0) { break; }
+                            }
+                        }
+                    }
+                } else {
+                    let _t36 = s({ let _t35 = (((wadd(v_puVar7, wmul(1_i128, 8_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128); r.ld(_t35, 1, true) }, 8);
+                    v_cVar9 = _t36;
+                    let _t37 = (((wadd(v_pbVar5, wmul(0xc_i128, 1_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128);
+                    v_pbVar17 = _t37;
+                    let _t38 = s(1_i128, 32);
+                    v_iVar21 = _t38;
+                    let _t39 = s(6_i128, 32);
+                    v_iVar10 = _t39;
+                    if (((if (s(v_cVar9, 32)) != (s(5_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
+                        let _t40 = s(1_i128, 32);
+                        v_iVar10 = _t40;
+                    }
+                    let _t41 = ((s(wadd(s(v_puVar7, 64), 0xb_i128), 64)) & 0xffffffffffffffff_i128);
+                    let _t42 = ((0_i128) & 0xff_i128);
+                    r.st(_t41, 1, _t42);
+                    let _t43 = s(v_cVar9, 8);
+                    v_cVar14 = _t43;
+                    if (((if (s(s(({ let _t44 = (wadd(v_pbVar5, wmul(1_i128, 1_i128)) & 0xffffffffffffffff_i128); r.ld(_t44, 1, false) }) & (2_i128), 32), 32)) == (s(0_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
+                        let _t45 = ((1_i128) & 0xffffffff_i128);
+                        v_uVar18 = _t45;
+                        loop {
+                            if !(((if (((if (((if (((v_uVar18) & 0xffffffff_i128)) < ((({ let _t46 = (((wadd(v_puVar7, wmul(3_i128, 8_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128); r.ld(_t46, 2, false) }) & 0xffffffff_i128)) { 1_i128 } else { 0_i128 })) != 0) || (((if (((v_uVar18) & 0xffffffff_i128)) < ((({ let _t47 = ((s(wadd(s(v_puVar7, 64), 0x1a_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t47, 2, false) }) & 0xffffffff_i128)) { 1_i128 } else { 0_i128 })) != 0) { 1_i128 } else { 0_i128 })) != 0) || (((if (((v_uVar18) & 0xffffffff_i128)) < ((({ let _t48 = ((s(wadd(s(v_puVar7, 64), 0x1c_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t48, 2, false) }) & 0xffffffff_i128)) { 1_i128 } else { 0_i128 })) != 0) { 1_i128 } else { 0_i128 })) != 0) { break; }
+                            let _t49 = s(s(wadd(v_iVar21, 1_i128), 32), 32);
+                            v_iVar21 = _t49;
+                            let _t50 = ((((wmul(((v_uVar18) & 0xffffffff_i128), ((2_i128) & 0xffffffff_i128))) & 0xffffffff_i128)) & 0xffffffff_i128);
+                            v_uVar18 = _t50;
+                        }
+                        let _t52 = s({ let _t51 = (((wadd(v_puVar7, wmul(1_i128, 8_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128); r.ld(_t51, 1, true) }, 8);
+                        v_cVar14 = _t52;
+                    }
+                    let _t53 = s(0_i128, 32);
+                    r.st((fb - (-0x18_i128)), 4, _t53);
+                    let _t54 = ((v_pbVar17) & 0xffffffffffffffff_i128);
+                    r.st((fb - 0x460_i128), 8, _t54);
+                    loop {
+                        let _t55 = s(0_i128, 32);
+                        v_iVar11 = _t55;
+                        if (((if (s(v_cVar14, 32)) == (s(5_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
+                            let _t56 = s(r.ld((fb - (-0x18_i128)), 4, true), 32);
+                            v_iVar11 = _t56;
+                        }
+                        let _t57 = s(0_i128, 32);
+                        v_iVar19 = _t57;
+                        if (((if (s(0_i128, 32)) < (s(v_iVar21, 32)) { 1_i128 } else { 0_i128 })) != 0) {
+                            let _t59 = (({ let _t58 = ((s(wadd(s(v_puVar7, 64), 0x1c_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t58, 2, false) }) & 0xffff_i128);
+                            v_uVar1 = _t59;
+                            let _t61 = (({ let _t60 = ((s(wadd(s(v_puVar7, 64), 0x1a_i128), 64)) & 0xffffffffffffffff_i128); r.ld(_t60, 2, false) }) & 0xffff_i128);
+                            v_uVar2 = _t61;
+                            let _t63 = (({ let _t62 = (((wadd(v_puVar7, wmul(3_i128, 8_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128); r.ld(_t62, 2, false) }) & 0xffff_i128);
+                            v_uVar3 = _t63;
+                            let _t64 = (((wadd((fb - 0x440_i128), wmul(s(wmul(s(s(s(wmul(s(v_iVar11, 32), s(v_iVar21, 32)), 32), 64), 64), s(4_i128, 64)), 64), 4_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128);
+                            v_puVar20 = _t64;
+                            loop {
+                                let _t65 = (((wadd(v_puVar20, wmul(s(wneg(2_i128), 32), 4_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128);
+                                let _t66 = ((v_pbVar17) & 0xffffffffffffffff_i128);
+                                r.st(_t65, 8, _t66);
+                                let _t67 = ((((v_iVar19) & 0xff_i128)) & 0xff_i128);
+                                v_bVar15 = _t67;
+                                let _t68 = ((s((s(v_uVar3, 32) >> (((s((v_bVar15) & (0x1f_i128), 32)) & 31) as u32)), 32)) & 0xffff_i128);
+                                v_uVar6 = _t68;
+                                if (((if (s(v_uVar6, 32)) < (s(2_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
+                                    let _t69 = ((1_i128) & 0xffff_i128);
+                                    v_uVar6 = _t69;
+                                }
+                                let _t70 = ((s((s(v_uVar2, 32) >> (((s((v_bVar15) & (0x1f_i128), 32)) & 31) as u32)), 32)) & 0xffff_i128);
+                                v_uVar16 = _t70;
+                                let _t71 = ((((s((s(v_uVar1, 32) >> (((s((v_bVar15) & (0x1f_i128), 32)) & 31) as u32)), 32)) & 0xffffffff_i128)) & 0xffffffff_i128);
+                                v_uVar18 = _t71;
+                                let _t72 = ((r.untranslated(0x140776ff0_i128)?) & 0xffffffff_i128);
+                                v_uVar12 = _t72;
+                                let _t73 = ((v_uVar12) & 0xffffffff_i128);
+                                r.st(v_puVar20, 4, _t73);
+                                if (((if (((v_uVar18) & 0xffffffff_i128)) < (((2_i128) & 0xffffffff_i128)) { 1_i128 } else { 0_i128 })) != 0) {
+                                    let _t74 = ((1_i128) & 0xffffffff_i128);
+                                    v_uVar18 = _t74;
+                                }
+                                if (((if (s(v_uVar16, 32)) < (s(2_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
+                                    let _t75 = ((1_i128) & 0xffff_i128);
+                                    v_uVar16 = _t75;
+                                }
+                                let _t76 = ((r.untranslated(0x140776ff0_i128)?) & 0xffffffffffffffff_i128);
+                                v_uVar13 = _t76;
+                                let _t77 = (((wadd(v_puVar20, wmul(4_i128, 4_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128);
+                                v_puVar20 = _t77;
+                                let _t78 = s(s(wadd(v_iVar19, 1_i128), 32), 32);
+                                v_iVar19 = _t78;
+                                let _t79 = (((wadd(r.ld((fb - 0x460_i128), 8, false), wmul((((v_uVar13) & (0xffffffff_i128)) & 0xffffffffffffffff_i128), 1_i128)) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128);
+                                v_pbVar17 = _t79;
+                                let _t80 = s(v_cVar9, 8);
+                                v_cVar14 = _t80;
+                                let _t81 = ((v_pbVar17) & 0xffffffffffffffff_i128);
+                                r.st((fb - 0x460_i128), 8, _t81);
+                                if !(((if (s(v_iVar19, 32)) < (s(v_iVar21, 32)) { 1_i128 } else { 0_i128 })) != 0) { break; }
+                            }
+                        }
+                        let _t82 = s(s(wadd(r.ld((fb - (-0x18_i128)), 4, true), 1_i128), 32), 32);
+                        r.st((fb - (-0x18_i128)), 4, _t82);
+                        if !(((if (s(r.ld((fb - (-0x18_i128)), 4, true), 32)) < (s(v_iVar10, 32)) { 1_i128 } else { 0_i128 })) != 0) { break; }
+                    }
+                    let _t83 = (((((((((((v_in_stack_fffffffffffffb78) & 0xffffffffffffffff_i128)) & 0xffffffffffffffff_i128) >> (((0x20_i128) & 63) as u32))) & 0xffffffffffffffff_i128)) & 0xffffffff_i128)) & 0xffffffff_i128);
+                    v_uVar18 = _t83;
+                    if (((if (s(v_cVar14, 32)) == (s(3_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
+                        let _ = r.untranslated(0x14073b7d0_i128)?;
+                    } else {
+                        if (((if (s(v_cVar14, 32)) == (s(4_i128, 32)) { 1_i128 } else { 0_i128 })) != 0) {
+                            let _ = r.untranslated(0x14073b990_i128)?;
+                        } else {
+                            let _ = r.untranslated(0x14073baa0_i128)?;
+                        }
+                    }
+                }
+            }
+        }
+        break 'body 0_i128;
+        break 'body 0_i128;
+    };
+    r.set_sp(fb);
+    Ok(ret)
+}
+
 pub fn f_140218530(r: &Rt, a: &[i128]) -> Res {
     let fb = r.sp();
     r.set_sp(fb - 0x40_i128);
@@ -18533,6 +18533,9 @@ pub mod stand_ins {
     pub const SL_GET_STRING: u64 = 0x14050abe0;
     pub const STRINGTABLE_COMPARE: u64 = 0x140466e20;
     pub const STRINGTABLE_SORTING: u64 = 0x14412feb8;
+    pub const CREATE_TEXTURE: u64 = 0x14073bca0;
+    pub const TEXTURE_FIELD: u64 = 0x140e63a58;
+    pub const LOAD_DEF: u64 = 0x140e63aa8;
     /// varScriptStringList (load.py sets it before Load_ScriptStringList)
     pub const VAR_SCRIPT_STRING_LIST: u64 = 0x140e63698;
     /// (address, value returned) of the calls stand_ins.RETURNS stubs

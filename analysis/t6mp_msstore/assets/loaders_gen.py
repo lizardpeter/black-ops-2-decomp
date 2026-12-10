@@ -13025,7 +13025,7 @@ def F_1401FAFC0(*_):
                 _st(0x143dea2c0, 8, _t30)
                 F_1402184B0()
                 F_1401FB0E0()
-                F_14073BCA0()
+                H[0x14073bca0](R, [])
                 if (((1 if (((v_puVar3) & 0xffffffffffffffff)) != (((((0) & 0xffffffffffffffff)) & 0xffffffffffffffff)) else 0)) != 0):
                     _t32 = ((((_t31 := ((_ld(0x140e63aa8, 8, False)) & 0xffffffffffffffff)), _ld(_t31, 8, False))[1]) & 0xffffffffffffffff)
                     _st(v_puVar3, 8, _t32)
@@ -13033,213 +13033,8 @@ def F_1401FAFC0(*_):
                     return 0
             else:
                 F_1401FB0E0()
-                F_14073BCA0()
+                H[0x14073bca0](R, [])
         F_1402184B0()
-        return 0
-        return 0
-    finally:
-        R.sp = fb
-
-
-def F_14073BCA0(*_):
-    if 0x14073bca0 not in R.placed:
-        R.place(0x14073bca0, (b"Couldn't load image '%s'\n\x00",))
-    fb = R.sp
-    R.sp = fb - 1184
-    try:
-        v_uVar1 = 0
-        v_uVar2 = 0
-        v_uVar3 = 0
-        v_uVar4 = 0
-        v_pbVar5 = 0
-        v_uVar6 = 0
-        v_puVar7 = 0
-        v_lVar8 = 0
-        v_cVar9 = 0
-        v_iVar10 = 0
-        v_iVar11 = 0
-        v_uVar12 = 0
-        v_uVar13 = 0
-        v_cVar14 = 0
-        v_bVar15 = 0
-        v_uVar16 = 0
-        v_pbVar17 = 0
-        v_uVar18 = 0
-        v_iVar19 = 0
-        v_puVar20 = 0
-        v_iVar21 = 0
-        v_in_stack_fffffffffffffb78 = 0
-        _t89 = _s(_ld(0x1427e7070, 8, True), 64)
-        v_lVar8 = _t89
-        _t90 = ((_ld(0x140e63a58, 8, False)) & 0xffffffffffffffff)
-        v_puVar7 = _t90
-        _t92 = ((((((_t91 := _ld(0x140e63aa8, 8, False)), _ld(_t91, 8, False))[1]) & 0xffffffffffffffff)) & 0xffffffffffffffff)
-        v_pbVar5 = _t92
-        _t93 = _ld(0x140e63a58, 8, False)
-        _t94 = ((0) & 0xffffffffffffffff)
-        _st(_t93, 8, _t94)
-        if (((1 if (_s(v_lVar8, 64)) != (_s(0, 64)) else 0)) != 0):
-            if (((1 if (_s(((_t95 := ((_s((v_lVar8) + (0x18), 64)) & 0xffffffffffffffff)), _ld(_t95, 4, True))[1], 32)) == (_s(1, 32)) else 0)) != 0):
-                _t97 = _s(((_t96 := ((_s((v_lVar8) + (0x20), 64)) & 0xffffffffffffffff)), _ld(_t96, 1, True))[1], 8)
-                v_cVar9 = _t97
-            else:
-                _t99 = _s(R.call(_fail('name atoi in 14073BCA0'), [((_t98 := ((_s((v_lVar8) + (0x20), 64)) & 0xffffffffffffffff)), _ld(_t98, 8, False))[1]]), 32)
-                v_iVar10 = _t99
-                _t100 = _s((1 if (_s(v_iVar10, 32)) != (_s(0, 32)) else 0), 8)
-                v_cVar9 = _t100
-            if (((1 if (_s(v_cVar9, 32)) != (_s(0, 32)) else 0)) != 0):
-                _t102 = ((((_t101 := ((((v_pbVar5 + (4) * 1) & 0xffffffffffffffff)) & 0xffffffffffffffff)), _ld(_t101, 4, False))[1]) & 0xffffffff)
-                v_uVar4 = _t102
-                if (((1 if (_s(((_t103 := ((((v_pbVar5 + (8) * 1) & 0xffffffffffffffff)) & 0xffffffffffffffff)), _ld(_t103, 4, True))[1], 32)) == (_s(0, 32)) else 0)) != 0):
-                    if (((1 if (_s(_ld(0x14265f2b8, 8, True), 64)) == (_s(0, 64)) else 0)) != 0):
-                        _t104 = ((_s((_s(v_puVar7, 64)) + (0xb), 64)) & 0xffffffffffffffff)
-                        _t105 = ((1) & 0xff)
-                        _st(_t104, 1, _t105)
-                    else:
-                        if (((1 if (_s(((_t106 := ((_s((_ld(0x14265f2b8, 8, True)) + (0x18), 64)) & 0xffffffffffffffff)), _ld(_t106, 4, True))[1], 32)) == (_s(1, 32)) else 0)) != 0):
-                            _t108 = _s(((_t107 := ((_s((_ld(0x14265f2b8, 8, True)) + (0x20), 64)) & 0xffffffffffffffff)), _ld(_t107, 1, True))[1], 8)
-                            v_cVar9 = _t108
-                        else:
-                            _t110 = _s(R.call(_fail('name atoi in 14073BCA0'), [((_t109 := ((_s((_ld(0x14265f2b8, 8, True)) + (0x20), 64)) & 0xffffffffffffffff)), _ld(_t109, 8, False))[1]]), 32)
-                            v_iVar10 = _t110
-                            _t111 = _s((1 if (_s(v_iVar10, 32)) != (_s(0, 32)) else 0), 8)
-                            v_cVar9 = _t111
-                        _t112 = ((_s((_s(v_puVar7, 64)) + (0xb), 64)) & 0xffffffffffffffff)
-                        _t113 = (((1 if (_s(v_cVar9, 32)) == (_s(0, 32)) else 0)) & 0xff)
-                        _st(_t112, 1, _t113)
-                        if (((1 if (_s(v_cVar9, 32)) != (_s(0, 32)) else 0)) != 0):
-                            _t115 = _s(((_t114 := ((((v_puVar7 + (2) * 8) & 0xffffffffffffffff)) & 0xffffffffffffffff)), _ld(_t114, 4, True))[1], 32)
-                            v_iVar10 = _t115
-                            _t116 = ((v_puVar7 + (2) * 8) & 0xffffffffffffffff)
-                            _t117 = ((0) & 0xffffffffffffffff)
-                            _st(_t116, 8, _t117)
-                            while True:
-                                if (((1 if (_s(_ld(0x14444ea28, 4, True), 32)) == (_s(0, 32)) else 0)) != 0):
-                                    H['LOCK'](R, [])
-                                    H['UNLOCK'](R, [])
-                                    if (((1 if (_s(_ld(0x14444ea2c, 4, True), 32)) == (_s(0, 32)) else 0)) != 0):
-                                        _t118 = _s(_s((_ld(0x14444ea2c, 4, True)) + (1), 32), 32)
-                                        _st(0x14444ea2c, 4, _t118)
-                                        _t119 = _s(R.untranslated(0x14076f1d0), 8)
-                                        v_cVar9 = _t119
-                                        H['LOCK'](R, [])
-                                        _t120 = _s(_s((_ld(0x14444ea2c, 4, True)) + (_s(-(1), 32)), 32), 32)
-                                        _st(0x14444ea2c, 4, _t120)
-                                        H['UNLOCK'](R, [])
-                                        if (((1 if (_s(v_cVar9, 32)) == (_s(0, 32)) else 0)) != 0):
-                                            R.untranslated(0x14039aeb0)
-                                        H['LOCK'](R, [])
-                                        H['UNLOCK'](R, [])
-                                        _t122 = _s(_s((_ld(0x143c26388, 4, True)) + (v_iVar10), 32), 32)
-                                        _st(0x143c26388, 4, _t122)
-                                        return 0
-                                    H['LOCK'](R, [])
-                                    H['UNLOCK'](R, [])
-                                H['Sleep'](R, [0])
-                                if not ((1) != 0):
-                                    break
-                else:
-                    _t124 = _s(((_t123 := ((((v_puVar7 + (1) * 8) & 0xffffffffffffffff)) & 0xffffffffffffffff)), _ld(_t123, 1, True))[1], 8)
-                    v_cVar9 = _t124
-                    _t125 = ((((v_pbVar5 + (0xc) * 1) & 0xffffffffffffffff)) & 0xffffffffffffffff)
-                    v_pbVar17 = _t125
-                    _t126 = _s(1, 32)
-                    v_iVar21 = _t126
-                    _t127 = _s(6, 32)
-                    v_iVar10 = _t127
-                    if (((1 if (_s(v_cVar9, 32)) != (_s(5, 32)) else 0)) != 0):
-                        _t128 = _s(1, 32)
-                        v_iVar10 = _t128
-                    _t129 = ((_s((_s(v_puVar7, 64)) + (0xb), 64)) & 0xffffffffffffffff)
-                    _t130 = ((0) & 0xff)
-                    _st(_t129, 1, _t130)
-                    _t131 = _s(v_cVar9, 8)
-                    v_cVar14 = _t131
-                    if (((1 if (_s(_s((((_t132 := ((v_pbVar5 + (1) * 1) & 0xffffffffffffffff)), _ld(_t132, 1, False))[1]) & (2), 32), 32)) == (_s(0, 32)) else 0)) != 0):
-                        _t133 = ((1) & 0xffffffff)
-                        v_uVar18 = _t133
-                        while True:
-                            if not (((1 if ((((1 if ((((1 if (((v_uVar18) & 0xffffffff)) < (((((_t134 := ((((v_puVar7 + (3) * 8) & 0xffffffffffffffff)) & 0xffffffffffffffff)), _ld(_t134, 2, False))[1]) & 0xffffffff)) else 0)) != 0) or (((1 if (((v_uVar18) & 0xffffffff)) < (((((_t135 := ((_s((_s(v_puVar7, 64)) + (0x1a), 64)) & 0xffffffffffffffff)), _ld(_t135, 2, False))[1]) & 0xffffffff)) else 0)) != 0)) else 0)) != 0) or (((1 if (((v_uVar18) & 0xffffffff)) < (((((_t136 := ((_s((_s(v_puVar7, 64)) + (0x1c), 64)) & 0xffffffffffffffff)), _ld(_t136, 2, False))[1]) & 0xffffffff)) else 0)) != 0)) else 0)) != 0):
-                                break
-                            _t137 = _s(_s((v_iVar21) + (1), 32), 32)
-                            v_iVar21 = _t137
-                            _t138 = ((((((v_uVar18) & 0xffffffff) * ((2) & 0xffffffff)) & 0xffffffff)) & 0xffffffff)
-                            v_uVar18 = _t138
-                        _t140 = _s(((_t139 := ((((v_puVar7 + (1) * 8) & 0xffffffffffffffff)) & 0xffffffffffffffff)), _ld(_t139, 1, True))[1], 8)
-                        v_cVar14 = _t140
-                    _t141 = _s(0, 32)
-                    _st((fb - -24), 4, _t141)
-                    _t142 = ((v_pbVar17) & 0xffffffffffffffff)
-                    _st((fb - 1120), 8, _t142)
-                    while True:
-                        _t143 = _s(0, 32)
-                        v_iVar11 = _t143
-                        if (((1 if (_s(v_cVar14, 32)) == (_s(5, 32)) else 0)) != 0):
-                            _t144 = _s(_ld((fb - -24), 4, True), 32)
-                            v_iVar11 = _t144
-                        _t145 = _s(0, 32)
-                        v_iVar19 = _t145
-                        if (((1 if (_s(0, 32)) < (_s(v_iVar21, 32)) else 0)) != 0):
-                            _t147 = ((((_t146 := ((_s((_s(v_puVar7, 64)) + (0x1c), 64)) & 0xffffffffffffffff)), _ld(_t146, 2, False))[1]) & 0xffff)
-                            v_uVar1 = _t147
-                            _t149 = ((((_t148 := ((_s((_s(v_puVar7, 64)) + (0x1a), 64)) & 0xffffffffffffffff)), _ld(_t148, 2, False))[1]) & 0xffff)
-                            v_uVar2 = _t149
-                            _t151 = ((((_t150 := ((((v_puVar7 + (3) * 8) & 0xffffffffffffffff)) & 0xffffffffffffffff)), _ld(_t150, 2, False))[1]) & 0xffff)
-                            v_uVar3 = _t151
-                            _t152 = (((((fb - 1088) + (_s(_s(_s(_s(_s(v_iVar11, 32) * _s(v_iVar21, 32), 32), 64), 64) * _s(4, 64), 64)) * 4) & 0xffffffffffffffff)) & 0xffffffffffffffff)
-                            v_puVar20 = _t152
-                            while True:
-                                _t153 = ((((v_puVar20 + (_s(-(2), 32)) * 4) & 0xffffffffffffffff)) & 0xffffffffffffffff)
-                                _t154 = ((v_pbVar17) & 0xffffffffffffffff)
-                                _st(_t153, 8, _t154)
-                                _t155 = ((((v_iVar19) & 0xff)) & 0xff)
-                                v_bVar15 = _t155
-                                _t156 = ((_s(_s(v_uVar3, 32) >> ((_s((v_bVar15) & (0x1f), 32)) & 31), 32)) & 0xffff)
-                                v_uVar6 = _t156
-                                if (((1 if (_s(v_uVar6, 32)) < (_s(2, 32)) else 0)) != 0):
-                                    _t157 = ((1) & 0xffff)
-                                    v_uVar6 = _t157
-                                _t158 = ((_s(_s(v_uVar2, 32) >> ((_s((v_bVar15) & (0x1f), 32)) & 31), 32)) & 0xffff)
-                                v_uVar16 = _t158
-                                _t159 = ((((_s(_s(v_uVar1, 32) >> ((_s((v_bVar15) & (0x1f), 32)) & 31), 32)) & 0xffffffff)) & 0xffffffff)
-                                v_uVar18 = _t159
-                                _t160 = ((R.untranslated(0x140776ff0)) & 0xffffffff)
-                                v_uVar12 = _t160
-                                _t161 = ((v_uVar12) & 0xffffffff)
-                                _st(v_puVar20, 4, _t161)
-                                if (((1 if (((v_uVar18) & 0xffffffff)) < (((2) & 0xffffffff)) else 0)) != 0):
-                                    _t162 = ((1) & 0xffffffff)
-                                    v_uVar18 = _t162
-                                if (((1 if (_s(v_uVar16, 32)) < (_s(2, 32)) else 0)) != 0):
-                                    _t163 = ((1) & 0xffff)
-                                    v_uVar16 = _t163
-                                _t164 = ((R.untranslated(0x140776ff0)) & 0xffffffffffffffff)
-                                v_uVar13 = _t164
-                                _t165 = ((((v_puVar20 + (4) * 4) & 0xffffffffffffffff)) & 0xffffffffffffffff)
-                                v_puVar20 = _t165
-                                _t166 = _s(_s((v_iVar19) + (1), 32), 32)
-                                v_iVar19 = _t166
-                                _t167 = ((((_ld((fb - 1120), 8, False) + ((((v_uVar13) & (0xffffffff)) & 0xffffffffffffffff)) * 1) & 0xffffffffffffffff)) & 0xffffffffffffffff)
-                                v_pbVar17 = _t167
-                                _t168 = _s(v_cVar9, 8)
-                                v_cVar14 = _t168
-                                _t169 = ((v_pbVar17) & 0xffffffffffffffff)
-                                _st((fb - 1120), 8, _t169)
-                                if not (((1 if (_s(v_iVar19, 32)) < (_s(v_iVar21, 32)) else 0)) != 0):
-                                    break
-                        _t170 = _s(_s((_ld((fb - -24), 4, True)) + (1), 32), 32)
-                        _st((fb - -24), 4, _t170)
-                        if not (((1 if (_s(_ld((fb - -24), 4, True), 32)) < (_s(v_iVar10, 32)) else 0)) != 0):
-                            break
-                    _t171 = ((((((((((v_in_stack_fffffffffffffb78) & 0xffffffffffffffff)) & 0xffffffffffffffff) >> ((0x20) & 63)) & 0xffffffffffffffff)) & 0xffffffff)) & 0xffffffff)
-                    v_uVar18 = _t171
-                    if (((1 if (_s(v_cVar14, 32)) == (_s(3, 32)) else 0)) != 0):
-                        R.untranslated(0x14073b7d0)
-                    else:
-                        if (((1 if (_s(v_cVar14, 32)) == (_s(4, 32)) else 0)) != 0):
-                            R.untranslated(0x14073b990)
-                        else:
-                            R.untranslated(0x14073baa0)
         return 0
         return 0
     finally:
@@ -16880,6 +16675,211 @@ def F_1401F8E60(*_):
             _t37 = _ld(0x140e64040, 8, False)
             _t38 = _s(((((((((v_uVar5) & (0x1fffffff)) & 0xffffffff)) & 0xffffffffffffffff)) + (((_t36 := (((((_ld(0x140fa38c8, 8, True)) + (((((((((((v_uVar5) & 0xffffffff) >> ((0x1d) & 31)) & 0xffffffff)) & 0xffffffffffffffff)) & 0xffffffffffffffff) * ((0x10) & 0xffffffffffffffff)) & 0xffffffffffffffff))) & 0xffffffffffffffff)) & 0xffffffffffffffff)), _ld(_t36, 8, True))[1])) & 0xffffffffffffffff), 64)
             _st(_t37, 8, _t38)
+        return 0
+        return 0
+    finally:
+        R.sp = fb
+
+
+def F_14073BCA0(*_):
+    if 0x14073bca0 not in R.placed:
+        R.place(0x14073bca0, (b"Couldn't load image '%s'\n\x00",))
+    fb = R.sp
+    R.sp = fb - 1184
+    try:
+        v_uVar1 = 0
+        v_uVar2 = 0
+        v_uVar3 = 0
+        v_uVar4 = 0
+        v_pbVar5 = 0
+        v_uVar6 = 0
+        v_puVar7 = 0
+        v_lVar8 = 0
+        v_cVar9 = 0
+        v_iVar10 = 0
+        v_iVar11 = 0
+        v_uVar12 = 0
+        v_uVar13 = 0
+        v_cVar14 = 0
+        v_bVar15 = 0
+        v_uVar16 = 0
+        v_pbVar17 = 0
+        v_uVar18 = 0
+        v_iVar19 = 0
+        v_puVar20 = 0
+        v_iVar21 = 0
+        v_in_stack_fffffffffffffb78 = 0
+        _t89 = _s(_ld(0x1427e7070, 8, True), 64)
+        v_lVar8 = _t89
+        _t90 = ((_ld(0x140e63a58, 8, False)) & 0xffffffffffffffff)
+        v_puVar7 = _t90
+        _t92 = ((((((_t91 := _ld(0x140e63aa8, 8, False)), _ld(_t91, 8, False))[1]) & 0xffffffffffffffff)) & 0xffffffffffffffff)
+        v_pbVar5 = _t92
+        _t93 = _ld(0x140e63a58, 8, False)
+        _t94 = ((0) & 0xffffffffffffffff)
+        _st(_t93, 8, _t94)
+        if (((1 if (_s(v_lVar8, 64)) != (_s(0, 64)) else 0)) != 0):
+            if (((1 if (_s(((_t95 := ((_s((v_lVar8) + (0x18), 64)) & 0xffffffffffffffff)), _ld(_t95, 4, True))[1], 32)) == (_s(1, 32)) else 0)) != 0):
+                _t97 = _s(((_t96 := ((_s((v_lVar8) + (0x20), 64)) & 0xffffffffffffffff)), _ld(_t96, 1, True))[1], 8)
+                v_cVar9 = _t97
+            else:
+                _t99 = _s(R.call(_fail('name atoi in 14073BCA0'), [((_t98 := ((_s((v_lVar8) + (0x20), 64)) & 0xffffffffffffffff)), _ld(_t98, 8, False))[1]]), 32)
+                v_iVar10 = _t99
+                _t100 = _s((1 if (_s(v_iVar10, 32)) != (_s(0, 32)) else 0), 8)
+                v_cVar9 = _t100
+            if (((1 if (_s(v_cVar9, 32)) != (_s(0, 32)) else 0)) != 0):
+                _t102 = ((((_t101 := ((((v_pbVar5 + (4) * 1) & 0xffffffffffffffff)) & 0xffffffffffffffff)), _ld(_t101, 4, False))[1]) & 0xffffffff)
+                v_uVar4 = _t102
+                if (((1 if (_s(((_t103 := ((((v_pbVar5 + (8) * 1) & 0xffffffffffffffff)) & 0xffffffffffffffff)), _ld(_t103, 4, True))[1], 32)) == (_s(0, 32)) else 0)) != 0):
+                    if (((1 if (_s(_ld(0x14265f2b8, 8, True), 64)) == (_s(0, 64)) else 0)) != 0):
+                        _t104 = ((_s((_s(v_puVar7, 64)) + (0xb), 64)) & 0xffffffffffffffff)
+                        _t105 = ((1) & 0xff)
+                        _st(_t104, 1, _t105)
+                    else:
+                        if (((1 if (_s(((_t106 := ((_s((_ld(0x14265f2b8, 8, True)) + (0x18), 64)) & 0xffffffffffffffff)), _ld(_t106, 4, True))[1], 32)) == (_s(1, 32)) else 0)) != 0):
+                            _t108 = _s(((_t107 := ((_s((_ld(0x14265f2b8, 8, True)) + (0x20), 64)) & 0xffffffffffffffff)), _ld(_t107, 1, True))[1], 8)
+                            v_cVar9 = _t108
+                        else:
+                            _t110 = _s(R.call(_fail('name atoi in 14073BCA0'), [((_t109 := ((_s((_ld(0x14265f2b8, 8, True)) + (0x20), 64)) & 0xffffffffffffffff)), _ld(_t109, 8, False))[1]]), 32)
+                            v_iVar10 = _t110
+                            _t111 = _s((1 if (_s(v_iVar10, 32)) != (_s(0, 32)) else 0), 8)
+                            v_cVar9 = _t111
+                        _t112 = ((_s((_s(v_puVar7, 64)) + (0xb), 64)) & 0xffffffffffffffff)
+                        _t113 = (((1 if (_s(v_cVar9, 32)) == (_s(0, 32)) else 0)) & 0xff)
+                        _st(_t112, 1, _t113)
+                        if (((1 if (_s(v_cVar9, 32)) != (_s(0, 32)) else 0)) != 0):
+                            _t115 = _s(((_t114 := ((((v_puVar7 + (2) * 8) & 0xffffffffffffffff)) & 0xffffffffffffffff)), _ld(_t114, 4, True))[1], 32)
+                            v_iVar10 = _t115
+                            _t116 = ((v_puVar7 + (2) * 8) & 0xffffffffffffffff)
+                            _t117 = ((0) & 0xffffffffffffffff)
+                            _st(_t116, 8, _t117)
+                            while True:
+                                if (((1 if (_s(_ld(0x14444ea28, 4, True), 32)) == (_s(0, 32)) else 0)) != 0):
+                                    H['LOCK'](R, [])
+                                    H['UNLOCK'](R, [])
+                                    if (((1 if (_s(_ld(0x14444ea2c, 4, True), 32)) == (_s(0, 32)) else 0)) != 0):
+                                        _t118 = _s(_s((_ld(0x14444ea2c, 4, True)) + (1), 32), 32)
+                                        _st(0x14444ea2c, 4, _t118)
+                                        _t119 = _s(R.untranslated(0x14076f1d0), 8)
+                                        v_cVar9 = _t119
+                                        H['LOCK'](R, [])
+                                        _t120 = _s(_s((_ld(0x14444ea2c, 4, True)) + (_s(-(1), 32)), 32), 32)
+                                        _st(0x14444ea2c, 4, _t120)
+                                        H['UNLOCK'](R, [])
+                                        if (((1 if (_s(v_cVar9, 32)) == (_s(0, 32)) else 0)) != 0):
+                                            R.untranslated(0x14039aeb0)
+                                        H['LOCK'](R, [])
+                                        H['UNLOCK'](R, [])
+                                        _t122 = _s(_s((_ld(0x143c26388, 4, True)) + (v_iVar10), 32), 32)
+                                        _st(0x143c26388, 4, _t122)
+                                        return 0
+                                    H['LOCK'](R, [])
+                                    H['UNLOCK'](R, [])
+                                H['Sleep'](R, [0])
+                                if not ((1) != 0):
+                                    break
+                else:
+                    _t124 = _s(((_t123 := ((((v_puVar7 + (1) * 8) & 0xffffffffffffffff)) & 0xffffffffffffffff)), _ld(_t123, 1, True))[1], 8)
+                    v_cVar9 = _t124
+                    _t125 = ((((v_pbVar5 + (0xc) * 1) & 0xffffffffffffffff)) & 0xffffffffffffffff)
+                    v_pbVar17 = _t125
+                    _t126 = _s(1, 32)
+                    v_iVar21 = _t126
+                    _t127 = _s(6, 32)
+                    v_iVar10 = _t127
+                    if (((1 if (_s(v_cVar9, 32)) != (_s(5, 32)) else 0)) != 0):
+                        _t128 = _s(1, 32)
+                        v_iVar10 = _t128
+                    _t129 = ((_s((_s(v_puVar7, 64)) + (0xb), 64)) & 0xffffffffffffffff)
+                    _t130 = ((0) & 0xff)
+                    _st(_t129, 1, _t130)
+                    _t131 = _s(v_cVar9, 8)
+                    v_cVar14 = _t131
+                    if (((1 if (_s(_s((((_t132 := ((v_pbVar5 + (1) * 1) & 0xffffffffffffffff)), _ld(_t132, 1, False))[1]) & (2), 32), 32)) == (_s(0, 32)) else 0)) != 0):
+                        _t133 = ((1) & 0xffffffff)
+                        v_uVar18 = _t133
+                        while True:
+                            if not (((1 if ((((1 if ((((1 if (((v_uVar18) & 0xffffffff)) < (((((_t134 := ((((v_puVar7 + (3) * 8) & 0xffffffffffffffff)) & 0xffffffffffffffff)), _ld(_t134, 2, False))[1]) & 0xffffffff)) else 0)) != 0) or (((1 if (((v_uVar18) & 0xffffffff)) < (((((_t135 := ((_s((_s(v_puVar7, 64)) + (0x1a), 64)) & 0xffffffffffffffff)), _ld(_t135, 2, False))[1]) & 0xffffffff)) else 0)) != 0)) else 0)) != 0) or (((1 if (((v_uVar18) & 0xffffffff)) < (((((_t136 := ((_s((_s(v_puVar7, 64)) + (0x1c), 64)) & 0xffffffffffffffff)), _ld(_t136, 2, False))[1]) & 0xffffffff)) else 0)) != 0)) else 0)) != 0):
+                                break
+                            _t137 = _s(_s((v_iVar21) + (1), 32), 32)
+                            v_iVar21 = _t137
+                            _t138 = ((((((v_uVar18) & 0xffffffff) * ((2) & 0xffffffff)) & 0xffffffff)) & 0xffffffff)
+                            v_uVar18 = _t138
+                        _t140 = _s(((_t139 := ((((v_puVar7 + (1) * 8) & 0xffffffffffffffff)) & 0xffffffffffffffff)), _ld(_t139, 1, True))[1], 8)
+                        v_cVar14 = _t140
+                    _t141 = _s(0, 32)
+                    _st((fb - -24), 4, _t141)
+                    _t142 = ((v_pbVar17) & 0xffffffffffffffff)
+                    _st((fb - 1120), 8, _t142)
+                    while True:
+                        _t143 = _s(0, 32)
+                        v_iVar11 = _t143
+                        if (((1 if (_s(v_cVar14, 32)) == (_s(5, 32)) else 0)) != 0):
+                            _t144 = _s(_ld((fb - -24), 4, True), 32)
+                            v_iVar11 = _t144
+                        _t145 = _s(0, 32)
+                        v_iVar19 = _t145
+                        if (((1 if (_s(0, 32)) < (_s(v_iVar21, 32)) else 0)) != 0):
+                            _t147 = ((((_t146 := ((_s((_s(v_puVar7, 64)) + (0x1c), 64)) & 0xffffffffffffffff)), _ld(_t146, 2, False))[1]) & 0xffff)
+                            v_uVar1 = _t147
+                            _t149 = ((((_t148 := ((_s((_s(v_puVar7, 64)) + (0x1a), 64)) & 0xffffffffffffffff)), _ld(_t148, 2, False))[1]) & 0xffff)
+                            v_uVar2 = _t149
+                            _t151 = ((((_t150 := ((((v_puVar7 + (3) * 8) & 0xffffffffffffffff)) & 0xffffffffffffffff)), _ld(_t150, 2, False))[1]) & 0xffff)
+                            v_uVar3 = _t151
+                            _t152 = (((((fb - 1088) + (_s(_s(_s(_s(_s(v_iVar11, 32) * _s(v_iVar21, 32), 32), 64), 64) * _s(4, 64), 64)) * 4) & 0xffffffffffffffff)) & 0xffffffffffffffff)
+                            v_puVar20 = _t152
+                            while True:
+                                _t153 = ((((v_puVar20 + (_s(-(2), 32)) * 4) & 0xffffffffffffffff)) & 0xffffffffffffffff)
+                                _t154 = ((v_pbVar17) & 0xffffffffffffffff)
+                                _st(_t153, 8, _t154)
+                                _t155 = ((((v_iVar19) & 0xff)) & 0xff)
+                                v_bVar15 = _t155
+                                _t156 = ((_s(_s(v_uVar3, 32) >> ((_s((v_bVar15) & (0x1f), 32)) & 31), 32)) & 0xffff)
+                                v_uVar6 = _t156
+                                if (((1 if (_s(v_uVar6, 32)) < (_s(2, 32)) else 0)) != 0):
+                                    _t157 = ((1) & 0xffff)
+                                    v_uVar6 = _t157
+                                _t158 = ((_s(_s(v_uVar2, 32) >> ((_s((v_bVar15) & (0x1f), 32)) & 31), 32)) & 0xffff)
+                                v_uVar16 = _t158
+                                _t159 = ((((_s(_s(v_uVar1, 32) >> ((_s((v_bVar15) & (0x1f), 32)) & 31), 32)) & 0xffffffff)) & 0xffffffff)
+                                v_uVar18 = _t159
+                                _t160 = ((R.untranslated(0x140776ff0)) & 0xffffffff)
+                                v_uVar12 = _t160
+                                _t161 = ((v_uVar12) & 0xffffffff)
+                                _st(v_puVar20, 4, _t161)
+                                if (((1 if (((v_uVar18) & 0xffffffff)) < (((2) & 0xffffffff)) else 0)) != 0):
+                                    _t162 = ((1) & 0xffffffff)
+                                    v_uVar18 = _t162
+                                if (((1 if (_s(v_uVar16, 32)) < (_s(2, 32)) else 0)) != 0):
+                                    _t163 = ((1) & 0xffff)
+                                    v_uVar16 = _t163
+                                _t164 = ((R.untranslated(0x140776ff0)) & 0xffffffffffffffff)
+                                v_uVar13 = _t164
+                                _t165 = ((((v_puVar20 + (4) * 4) & 0xffffffffffffffff)) & 0xffffffffffffffff)
+                                v_puVar20 = _t165
+                                _t166 = _s(_s((v_iVar19) + (1), 32), 32)
+                                v_iVar19 = _t166
+                                _t167 = ((((_ld((fb - 1120), 8, False) + ((((v_uVar13) & (0xffffffff)) & 0xffffffffffffffff)) * 1) & 0xffffffffffffffff)) & 0xffffffffffffffff)
+                                v_pbVar17 = _t167
+                                _t168 = _s(v_cVar9, 8)
+                                v_cVar14 = _t168
+                                _t169 = ((v_pbVar17) & 0xffffffffffffffff)
+                                _st((fb - 1120), 8, _t169)
+                                if not (((1 if (_s(v_iVar19, 32)) < (_s(v_iVar21, 32)) else 0)) != 0):
+                                    break
+                        _t170 = _s(_s((_ld((fb - -24), 4, True)) + (1), 32), 32)
+                        _st((fb - -24), 4, _t170)
+                        if not (((1 if (_s(_ld((fb - -24), 4, True), 32)) < (_s(v_iVar10, 32)) else 0)) != 0):
+                            break
+                    _t171 = ((((((((((v_in_stack_fffffffffffffb78) & 0xffffffffffffffff)) & 0xffffffffffffffff) >> ((0x20) & 63)) & 0xffffffffffffffff)) & 0xffffffff)) & 0xffffffff)
+                    v_uVar18 = _t171
+                    if (((1 if (_s(v_cVar14, 32)) == (_s(3, 32)) else 0)) != 0):
+                        R.untranslated(0x14073b7d0)
+                    else:
+                        if (((1 if (_s(v_cVar14, 32)) == (_s(4, 32)) else 0)) != 0):
+                            R.untranslated(0x14073b990)
+                        else:
+                            R.untranslated(0x14073baa0)
         return 0
         return 0
     finally:

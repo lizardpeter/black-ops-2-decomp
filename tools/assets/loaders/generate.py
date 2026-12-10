@@ -28,9 +28,10 @@ ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / 'analysis' / 't6mp_msstore' / 'assets' / 'loaders_gen.py'
 # Calls the stand-ins hook (load.py), and the functions load.py calls directly: the roots of the translation
 HOOKED = {S.READ, S.READ_STRING, S.LINK_ASSET, S.FIND_HEADER, S.SL_GET_STRING, S.STRINGTABLE_COMPARE, S.LOAD_STREAM,
-          *S.RETURNS}
+          S.CREATE_TEXTURE, *S.RETURNS}
 NAME_HOOKS = {*S.NO_OPS, S.THREAD_ID, 'qsort'}
-ROOTS = [S.PUSH_STREAM, S.POP_STREAM, S.LOAD_STREAM, S.LOAD_SCRIPT_STRINGS, S.LOAD_XSTRING_VAR, S.LOAD_XASSET_HEADER]
+ROOTS = [S.PUSH_STREAM, S.POP_STREAM, S.LOAD_STREAM, S.CREATE_TEXTURE, S.LOAD_SCRIPT_STRINGS, S.LOAD_XSTRING_VAR,
+         S.LOAD_XASSET_HEADER]
 M64 = 0xFFFFFFFFFFFFFFFF
 
 
