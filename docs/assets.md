@@ -59,11 +59,11 @@ Types with no Store loader can't occur in a Store zone.
 | 9 | `sound` | `SndBank` | 0x1294 / 0x12e0 | 1401FA700 | 137 in 131 zones | yes | |
 | 10 | `sound_patch` | `SndPatch` | 0xc / 0x18 | 1401FA920 | 2 in 2 zones | yes | |
 | 11 | `col_map_sp` | `clipMap_t` | 0x14c / 0x248 | 140200BD0 | 20 in 20 zones | yes | |
-| 12 | `col_map_mp` | `clipMap_t` | 0x14c / 0x248 | 140200BD0 | 27 in 27 zones | yes | |
+| 12 | `col_map_mp` | `clipMap_t` | 0x14c / 0x248 | 140200BD0 | 27 in 27 zones | yes | brushes, triangles, submodels, static models ([collision](assets/collision.md)) |
 | 13 | `com_map` | `ComWorld` | 0x10 / 0x18 | 140200F70 | 47 in 47 zones | yes | |
 | 14 | `game_map_sp` | `GameWorldSp` | 0x2c / 0x50 | 1401FDEC0 | 20 in 20 zones | yes | |
 | 15 | `game_map_mp` | `GameWorldMp` | 0x2c / 0x50 | 1401FE080 | 27 in 27 zones | yes | |
-| 16 | `map_ents` | `MapEnts` | 0x24 / 0x48 | 1401FFBA0 | none | yes | |
+| 16 | `map_ents` | `MapEnts` | 0x24 / 0x48 | 1401FFBA0 | none | yes | entity string ([collision](assets/collision.md)) |
 | 17 | `gfx_map` | `GfxWorld` | 0x404 / 0x5f0 | 14020E940 | 47 in 47 zones | yes | surfaces, vertices, static models ([maps](assets/maps.md)) |
 | 18 | `lightdef` | `GfxLightDef` | 0x10 / 0x20 | 1401FC240 | 157 in 55 zones | yes | |
 | 19 | `ui_map` | — | — | none (not loadable) | none | — | |
@@ -139,11 +139,19 @@ Types with no Store loader can't occur in a Store zone.
 
 ## Done since, by kind
 
+- **Maps, collision and entities** ([collision](assets/collision.md)): clip materials, every brush (bounds, axial and
+  other sides, the compiler's corner vertices), the brush trees for the world and each submodel, the triangle
+  collision with its materials and walkable edges, the colliding static models' placements and the entity string;
+  `tools/assets/collision.py` and `t6zone collision`, identical in CI. Found on the way: the compiler drops brush
+  sides covered by other brushes (planes and vertices differ for a quarter of the brushes; the union is the same),
+  and a colliding static model stores the inverse of its placement (axes transposed, over the scale). Left: trigger volumes, dynamic entities, static model collision
+  LODs.
+
 - **Maps, render geometry** ([maps](assets/maps.md)): GfxWorld surfaces with their triangles and every vertex decoded
   as the world vertex shaders read it (both streams, all 12 layer formats), static model placements, lightmaps,
   reflection probes, brush models and the sun; `tools/assets/world.py` and `t6zone world`, identical in CI, with every
   vertex checked (unit normals, perpendicular tangents, inside its surface's bounds). Found on the way: the layered
-  shaders apply the layer normal transform with the wrong components (bugs.tsv B0075). Left: collision, entities,
+  shaders apply the layer normal transform with the wrong components (bugs.tsv B0076). Left: collision, entities,
   lights, the light grid, the `*` images' pixels.
 
 - **Materials** ([materials](assets/materials.md)): textures by name (the 98 names behind the hashes, recovered from

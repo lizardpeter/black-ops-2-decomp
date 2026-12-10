@@ -14,6 +14,9 @@
 //! t6zone world <exe> <map zone.ff>: each GfxWorld as tools/assets/world.py reads it: one JSON line with everything
 //! but the surfaces, then one line per surface with its vertices (tests/assets/test_world.py compares the two).
 //!
+//! t6zone collision <exe> <map zone.ff>: each clipMap_t as tools/assets/collision.py reads it, one JSON line each
+//! (tests/assets/test_collision.py compares the two).
+//!
 //! t6zone images <exe> <zone.ff>: name, source and pack key of every image the zone links (test_images.py compares).
 //!
 //! t6zone part <raw part file>...: decode image pack parts (the stored chunks, as ipak.py raw_part gives them) and
@@ -61,6 +64,9 @@ fn main() {
     }
     if args.get(1).map(String::as_str) == Some("model") {
         return model_main(&args[2..]);
+    }
+    if args.get(1).map(String::as_str) == Some("collision") {
+        return collision_main(&args[2..]);
     }
     if args.get(1).map(String::as_str) == Some("world") {
         return world_main(&args[2..]);
@@ -177,6 +183,22 @@ fn material_main(args: &[String]) {
         let r = m.read();
         out.clear();
         r.to_json(&mut out);
+        println!("{out}");
+    }
+}
+
+fn collision_main(args: &[String]) {
+    let (Some(exe), Some(zone_path)) = (args.first(), args.get(1)) else {
+        fail("usage: t6zone collision <exe> <map zone.ff>");
+    };
+    let (mut z, _, _, _) = load(exe, zone_path);
+    let mut v = view::View::new(&z.state, &mut z.mem);
+    let mut maps: Vec<u64> = v.assets(Some("col_map_mp"), None).into_iter().map(|a| a.2).collect();
+    maps.extend(v.assets(Some("col_map_sp"), None).into_iter().map(|a| a.2));
+    let mut out = String::new();
+    for h in maps {
+        out.clear();
+        t6zone::collision::Collision::new(&mut v, h).read().to_json(&mut out);
         println!("{out}");
     }
 }
