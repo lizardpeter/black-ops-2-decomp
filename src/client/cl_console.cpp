@@ -109,6 +109,9 @@ bool Con_IsChannelVisible(print_msg_dest_t dest, int channel, int errorflags);  
 char CL_ConsolePrint_AddLine(LocalClientNum_t localClientNum, int channel, const char *txt, int duration,
                              int pixelWidth, char color, int flags);
 void Con_UpdateNotifyLine(LocalClientNum_t localClientNum, int channel, bool lineFeed, int flags);  // flags in ESI
+void Con_UpdateNotifyMessage(LocalClientNum_t localClientNum, int channel, int duration, int flags);
+const char *R_TextLineWrapPosition(const char *text, int bufferSize, int maxWidth, Font_s *font,
+                                   float scale);  // gfx_d3d/r_font.cpp
 void Con_DrawInput(LocalClientNum_t localClientNum);
 void Con_DrawOuputWindow();
 void Con_CheckResize();
@@ -227,6 +230,162 @@ bool Con_NeedToFreeMessageWindowLine(MessageWindow *msgwnd, int charCount)
 		return false;
 	}
 	return nextTextBufPos > firstTextBufPos;
+}
+
+// The console line being built (con.textTempLine) is finished: into the console and the notify windows, the
+// output scrolling on with it when it was at the bottom. Inlined at each of CL_ConsolePrint_AddLine's line breaks.
+static void Con_FinishTempLine(LocalClientNum_t localClientNum, int channel, int flags)
+{
+	Con_UpdateNotifyLine(localClientNum, channel, true, flags);
+	con.lineOffset = 0;
+	if (con.displayLineOffset == con.consoleWindow.activeLineCount - 1)
+		++con.displayLineOffset;
+}
+
+// Where text wrapping at the console's width (or pixelWidth) breaks within the room left in the line; null when the
+// whole of it fits. Inlined (its assert names lineWrapPos, at cl_console.cpp:1212).
+static const char *Con_GetWrapPosition(const char *text, int bufferSize, int pixelWidth, Font_s *font, float xScale)
+{
+	const char *lineWrapPos = R_TextLineWrapPosition(text, bufferSize, pixelWidth, font, xScale);
+	asserttext_at(1212, lineWrapPos, "lineWrapPos");
+	return *lineWrapPos ? lineWrapPos : 0;
+}
+
+#define CON_COLOR_ASSERT(line, c) \
+	assertftext_at(line, (c) >= '0' && (c) <= '9', \
+	               "((unsigned char)'0')) <= (color) && (color) <= (((unsigned char)'9')", \
+	               "color not in [COLOR_FIRST, COLOR_LAST]\n\t%i not in [%i, %i]", (c), '0', '9')
+#define CON_LINE_OFFSET_ASSERT(line, limit, sizeText, fmtText) \
+	assertftext_at(line, con.lineOffset < (unsigned)(limit), \
+	               "unsigned)(con.lineOffset) < (unsigned)(" sizeText, \
+	               "con.lineOffset doesn't index " fmtText "\n\t%i not in [0, %i)", con.lineOffset, (limit))
+
+// 004F4F20  client/cl_console.cpp:1219
+// Adds text to the console's line being built, breaking lines at newlines and where they wrap at the console's
+// width (each finished into the console and the notify windows); color codes and ^H/^I icons are copied whole, a
+// wrapped line starts with the color in effect and without leading spaces. Channels 2 to 5 measure in the HUD's
+// small font. Not reentrant (a print from within returns at once). The color in effect at the end.
+char CL_ConsolePrint_AddLine(LocalClientNum_t localClientNum, int channel, const char *txt, int duration,
+                             int pixelWidth, char color, int flags)
+{
+	T6_STATIC int callDepth T6_AT("CL_ConsolePrint_AddLine", "callDepth");
+	assert_at(1232, txt);
+	CON_COLOR_ASSERT(1233, color);
+	if (callDepth)
+		return color;
+	callDepth = 1;
+	Con_UpdateNotifyMessage(localClientNum, channel, duration, flags);
+	if (channel != con.prevChannel && con.lineOffset)
+		Con_FinishTempLine(localClientNum, con.prevChannel, flags);
+	Font_s *font;
+	float xScale;
+	if (channel == 2 || channel == 3 || channel == 5 || channel == 4)
+	{
+		font = UI_GetFontHandle(&scrPlaceFullUnsafe, channel == 3 ? 4 : 0, 0.25f);
+		xScale = R_NormalizedTextScale(font, 0.25f);
+	}
+	else
+	{
+		font = cls.consoleFont;
+		xScale = 1.0f;
+	}
+	if (!pixelWidth)
+		pixelWidth = con.visiblePixelWidth;
+	const char *wrapPosition =
+		Con_GetWrapPosition(txt, sizeof(con.textTempLine) - con.lineOffset, pixelWidth, font, xScale);
+	if (txt == wrapPosition && con.lineOffset)
+	{
+		Con_FinishTempLine(localClientNum, channel, flags);
+		wrapPosition = Con_GetWrapPosition(txt, sizeof(con.textTempLine), pixelWidth, font, xScale);
+	}
+	bool atStartOfBrokenLine = false;
+	for (const char *text = txt; *text;)
+	{
+		const char c = *text++;
+		bool breakLine = false;
+		if (c == '\n')
+		{
+			if (!wrapPosition || (font && wrapPosition == text))
+				breakLine = true;
+			else if (font && *text)
+				assertftext_at(1295, false, "!font || wrapPosition == text || !text[0]", "%s",
+				               va("font is %s, wrapPosition is %s, text is %s, txt is %s", "valid", wrapPosition,
+				                  text, txt));
+		}
+		else if (c == '^' && text && *text != '^' && ((*text >= '0' && *text <= '9') || *text == 'F'))
+		{
+			CON_LINE_OFFSET_ASSERT(1302, sizeof(con.textTempLine) - 1, "sizeof( con.textTempLine ) - 1",
+			                       "sizeof( con.textTempLine ) - 1");
+			color = *text;
+			con.textTempLine[con.lineOffset++] = '^';
+			con.textTempLine[con.lineOffset++] = color;
+			CON_LINE_OFFSET_ASSERT(1306, sizeof(con.textTempLine) + 1, "sizeof( con.textTempLine ) + 1",
+			                       "sizeof( con.textTempLine ) + 1");
+			++text;
+			atStartOfBrokenLine = false;
+		}
+		else if (c == '^' && (*text == 'H' || *text == 'I'))
+		{
+			// an icon: ^, its code, two bytes, the name's length and the name, copied whole
+			con.textTempLine[con.lineOffset++] = '^';
+			const int nameLen = text[3];
+			memcpy(&con.textTempLine[con.lineOffset], text, nameLen + 4);
+			con.lineOffset += nameLen + 4;
+			text += nameLen + 4;
+			CON_LINE_OFFSET_ASSERT(1329, sizeof(con.textTempLine) + 1, "sizeof( con.textTempLine ) + 1",
+			                       "sizeof( con.textTempLine ) + 1");
+			atStartOfBrokenLine = false;
+		}
+		else if (!(c == ' ' && atStartOfBrokenLine))
+		{
+			CON_LINE_OFFSET_ASSERT(1342, sizeof(con.textTempLine), "sizeof( con.textTempLine )",
+			                       "sizeof( con.textTempLine )");
+			con.textTempLine[con.lineOffset++] = c;
+			CON_LINE_OFFSET_ASSERT(1345, sizeof(con.textTempLine) + 1, "sizeof( con.textTempLine ) + 1",
+			                       "sizeof( con.textTempLine ) + 1");
+			atStartOfBrokenLine = false;
+		}
+		if (!breakLine && text != wrapPosition)
+			continue;
+		Con_FinishTempLine(localClientNum, channel, flags);
+		if (c != '\n')
+		{
+			// a wrapped line: it goes on in the same color, without the spaces at the break
+			atStartOfBrokenLine = true;
+			if (color != '7')
+			{
+				if (color < '0' || color > '9')
+				{
+					CON_COLOR_ASSERT(1359, color);
+					CON_LINE_OFFSET_ASSERT(1360, sizeof(con.textTempLine) - 1, "sizeof( con.textTempLine ) - 1",
+					                       "sizeof( con.textTempLine ) - 1");
+				}
+				con.textTempLine[con.lineOffset] = '^';
+				con.textTempLine[con.lineOffset + 1] = color;
+				con.lineOffset += 2;
+				CON_LINE_OFFSET_ASSERT(1364, sizeof(con.textTempLine) + 1, "sizeof( con.textTempLine ) + 1",
+				                       "sizeof( con.textTempLine ) + 1");
+			}
+		}
+		const char *next = text;
+		if (atStartOfBrokenLine)
+		{
+			while (*next == ' ')
+				++next;
+		}
+		wrapPosition =
+			Con_GetWrapPosition(next, sizeof(con.textTempLine) - con.lineOffset, pixelWidth, font, xScale);
+	}
+	if (con.lineOffset)
+	{
+		if (channel == 2 || channel == 3 || channel == 5 || channel == 4)
+			Con_FinishTempLine(localClientNum, channel, flags);
+		else
+			Con_UpdateNotifyLine(localClientNum, channel, false, flags);
+	}
+	--callDepth;
+	con.prevChannel = channel;
+	return color;
 }
 
 // 004F95E0  client/cl_console.cpp:1387

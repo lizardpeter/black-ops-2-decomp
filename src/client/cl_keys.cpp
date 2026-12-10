@@ -21,7 +21,6 @@
 char *Sys_GetClipboardData();               // win32/win_shared.cpp
 void Sys_FreeClipboardData(char *data);     // win32/win_shared.cpp
 int SEH_PrintStrlen(const char *string);    // stringed/stringed_hooks.cpp
-float R_NormalizedTextScale(Font_s *font, float scale);  // gfx_d3d/r_font.cpp
 void SCR_UpdateScreen();                     // client_mp/cl_scrn_mp.cpp
 bool DevGui_IsActive();                      // devgui/devgui.cpp
 void UI_KeyEvent(LocalClientNum_t localClientNum, int key, int down);  // ui/ui_main.cpp

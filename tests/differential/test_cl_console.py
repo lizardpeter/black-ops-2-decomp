@@ -814,3 +814,93 @@ CASES += [
      "inputs": print_inputs(100, 1387, lambda r: [0, r.choice([0, 1, 8, 9]), STRINGS, r.choice([0, 3000]),
                                                   r.choice([0, 400]), r.choice([0, 1, 0x20])])},
 ]
+
+
+# --- CL_ConsolePrint_AddLine: text split into the console's lines. The wrap position comes from a fake measuring each
+# character (5 + its code % 4 pixels) within the room left; each finished line is logged with the line being built
+# (con.textTempLine up to lineOffset), so the lines produced are compared. Newlines, color codes, ^^, ^H/^I icons,
+# long words, spaces at a wrap, every channel kind, a line already started, nested calls.
+TEMP_LINE, LINE_OFFSET_FIELD, PREV_CHANNEL_FIELD = CON + 0x10038, CON + 0x10238, CON + 0x10240
+CALL_DEPTH, LINE_LOG = 0x0122DA80, OBJECTS + 0x22000
+
+
+def wrap_position(mu):
+    text, size, width = arg(mu, 0), struct.unpack("<i", struct.pack("<I", arg(mu, 1)))[0], arg(mu, 2)
+    n, used = 0, 0
+    while True:
+        c = mu.mem_read(text + n, 1)[0]
+        if not c or n >= size - 1:
+            return text + n
+        w = 5 + c % 4
+        if used + w > width and n:
+            return text + n
+        used += w
+        n += 1
+
+
+def notify_line(mu):
+    m = machine()
+    k = struct.unpack("<I", bytes(mu.mem_read(LINE_LOG, 4)))[0]
+    offset = struct.unpack("<I", bytes(mu.mem_read(LINE_OFFSET_FIELD, 4)))[0]
+    line = bytes(mu.mem_read(TEMP_LINE, min(offset, 520)))
+    from unicorn import x86_const as x86
+    entry = struct.pack("<iiiI", arg(mu, 0), arg(mu, 1), arg(mu, 2) & 0xFF, mu.reg_read(x86.UC_X86_REG_ESI)) + line
+    m.program_write(LINE_LOG + 4 + k * 0x240, entry.ljust(0x240, b"\0"))
+    m.program_write(LINE_LOG, struct.pack("<I", k + 1))
+
+
+ADDLINE_FAKES = dict(PRINT_FAKES, **{
+    "R_TextLineWrapPosition": wrap_position, "Con_UpdateNotifyLine": notify_line,
+    "Con_UpdateNotifyMessage": lambda mu: None, "UI_GetFontHandle": lambda mu: 0x00C0E000,
+    "R_NormalizedTextScale": lambda mu: 0.5,
+    "Sys_GetValue": lambda mu: SCRATCH + 0x80000 + 0x10000 * arg(mu, 0)})  # va, in an assert's message
+del ADDLINE_FAKES["CL_ConsolePrint_AddLine"]  # CL_ConsolePrint's cases fake it; here it is under test
+ADDLINE_SEEN = dict(PRINT_SEEN, **{"R_TextLineWrapPosition": "xiixf", "Con_UpdateNotifyMessage": "iiii",
+                                   "UI_GetFontHandle": "iif"})
+
+
+def icon(code, name):
+    return "^" + code + "\x10\x10" + chr(len(name)) + name
+
+
+ADD_TEXTS = ["hello\n", "hello", "a\nb\nc\n", "^1red ^7white\n", "^^caret", "^Fflash\n", "^9", "^",
+             "word " * 30 + "\n", "averyveryverylongwordwithoutanyspacesatall" * 3, "x  " * 40, "\n", "\n\n",
+             "end^", "say " + icon("H", "ui_icon") + " done\n", icon("I", "x") + "\n", "^2" + "z" * 120 + "\n",
+             "trailing   \n   leading", ""]
+
+
+def addline_inputs(n, seed):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        text = r.choice(ADD_TEXTS)
+        # 511: no room left in the line, so the text breaks before its first character
+        p = {"text": text, "lineOffset": r.choice([0, 0, 3, 40, 500, 511]), "prev": r.choice([0, 2, 7]),
+             "atBottom": r.choice([0, 1]),
+             "depth": r.choice([0, 0, 0, 1]), "visibleWidth": r.choice([300, 600, 60]),
+             "font": r.choice([0x00C0F000, 0x00C0F000, 0])}
+        args = [0, r.choice([0, 1, 2, 3, 4, 5, 6, 9]), STRINGS, r.choice([0, 3000]), r.choice([0, 0, 80, 200]),
+                ord(r.choice("7712")), r.choice([0, 1, 0x40])]
+
+        def setup(w, p=p):
+            base = print_state(random.Random(1))
+            base(w)
+            w.write(STRINGS, p["text"].encode("latin-1") + b"\0")
+            w.write(LINE_LOG, b"\0" * 4)
+            w.write(TEMP_LINE, b"pre" * 200)
+            w.write(LINE_OFFSET_FIELD, struct.pack("<I", p["lineOffset"]))
+            w.write(PREV_CHANNEL_FIELD, struct.pack("<i", p["prev"]))
+            w.write(CALL_DEPTH, struct.pack("<i", p["depth"]))
+            w.write(CON + 0x10250, struct.pack("<i", p["visibleWidth"]))
+            w.write(CLS + 0x89B0, struct.pack("<I", p["font"]))
+            # three output lines, shown from the bottom (displayLineOffset one short of them) or scrolled back
+            w.write(CONSOLE_WINDOW + 0x2C, struct.pack("<i", 3))
+            w.write(CON + DISPLAY_OFFSET, struct.pack("<i", 2 if p["atBottom"] else 0))
+        out.append({"args": args, "setup": setup})
+    return out
+
+
+CASES += [
+    {"name": "CL_ConsolePrint_AddLine", "ret": "int", "builds": SERVER, "fakes": ADDLINE_FAKES,
+     "observe": ADDLINE_SEEN, "inputs": addline_inputs(600, 1219)},
+]
