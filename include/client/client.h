@@ -370,6 +370,7 @@ void Con_Bottom();
 // cl_keys.cpp
 void CompleteCommand(LocalClientNum_t localClientNum);
 void Console_Key(LocalClientNum_t localClientNum, int key);
+bool Key_IsCatcherActive(LocalClientNum_t localClientNum, int mask);
 void CL_ConsoleCharEvent(LocalClientNum_t localClientNum, int key);
 void CL_CharEvent(LocalClientNum_t localClientNum, int key);
 
