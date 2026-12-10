@@ -5291,3 +5291,84 @@ def init_scene_setup(w):
 CASES.extend([
     {"name": "R_InitScene", "ret": "void", "builds": STORE, "inputs": [{"args": [], "setup": init_scene_setup}]},
 ])
+
+
+# ---- gfx_d3d/rb_postfx.cpp: RB_CreateVisionLut (14075BE80) ------------------------------------------------------------
+LUT_SIGS = {("ID3D11DeviceContext", 50 * 8): "pp"}
+LUT_DUMPS = {("ID3D11DeviceContext", 50 * 8): {1: 16}}   # ClearRenderTargetView's colour
+LUT_VIEW = B11_BASE + 0x9000        # the GfxViewInfo (0xC70)
+SOURCE_STATE = 0x142C46840          # gfxCmdBufSourceState
+
+
+def _lut_material(w, height):
+    """A Material whose first texture is an image of that height."""
+    image = bytearray(0x40)
+    image[0x18:0x1C] = struct.pack("<HH", 64, height)
+    table = bytearray(0x18)
+    table[0x10:0x18] = struct.pack("<Q", w.alloc(bytes(image)))
+    material = bytearray(0x80)
+    material[0x68:0x70] = struct.pack("<Q", w.alloc(bytes(table)))
+    return w.alloc(bytes(material))
+
+
+def vision_lut_setup(world_lut=True, height=32 * 8, lut=0, lut_type=6, lut_dvar=True, luts=(2, 5), script=-1,
+                     weights=(0.25, 0.75, 0.0, 0.0), softclip=0.5, softclip_type=2, softclip_dvar=True, gpus=1,
+                     cleared=0, const120=(0.0, 0.0, 0.0, 1.0), const85=(0.0, 0.0, 1.0, 1.0)):
+    def setup(w):
+        model = ComModel(LUT_SIGS, dumps=LUT_DUMPS)
+        model.install(w.m)
+        world = bytearray(0x5C0)
+        if world_lut:
+            world[0x5A8:0x5B0] = struct.pack("<Q", _lut_material(w, height))
+        w.write(0x1428383F8, struct.pack("<Q", w.alloc(bytes(world))))                  # store_world
+        w.write(0x142838628, struct.pack("<Q", _lut_material(w, 32 * 4)))               # store_createLut2dvMaterial
+        text = w.alloc(str(lut).encode() + b"\0")
+        write_dvar(w, 0x1427E6FB0, VID_DVARS, lut_dvar, lut_type, text if lut_type == 8 else lut)        # vc_LUT
+        text = w.alloc(str(softclip).encode() + b"\0")
+        write_dvar(w, 0x1427E6FE8, VID_DVARS + 0x80, softclip_dvar, softclip_type,
+                   text if softclip_type == 8 else softclip)                             # exp_softclip
+        post = bytearray(0x120)
+        post[0x108:0x10C] = struct.pack("<HH", luts[0] & 0xFFFF, luts[1] & 0xFFFF)
+        post[0x110:0x120] = struct.pack("<4f", *weights)
+        view = bytearray(0xC70)
+        view[0x780:0x788] = struct.pack("<Q", w.alloc(bytes(post)))
+        view[0xC5E:0xC60] = struct.pack("<h", script)
+        w.write(LUT_VIEW, bytes(view))
+        for index, value in ((120, const120), (121, (9.0, 9.0, 9.0, 9.0)), (122, (9.0, 9.0, 9.0, 9.0)), (85, const85)):
+            w.write(SOURCE_STATE + 0x800 + 16 * index, struct.pack("<4f", *value))
+            w.write(SOURCE_STATE + 0x18C0 + 2 * index, struct.pack("<H", 0x100 + index))
+        w.write(SOURCE_STATE + 0x1B50, struct.pack("<B3xii", 7, 11, 22))                 # viewportBehavior, target size
+        state = bytearray(0x100)
+        state[0xD0:0xD8] = struct.pack("<Q", model.new("ID3D11DeviceContext"))           # state->prim.device
+        w.write(0x14091DEF0, struct.pack("<QQ", SOURCE_STATE, w.alloc(bytes(state))))    # gfxCmdBufContext
+        w.write(0x142C3FD30, struct.pack("<QQQHHI", 0x1111, 0x2222, 0x3333, 512, 16, cleared))  # store_renderTargets[45]
+        w.u32(0x14282E52C, gpus)                                                         # dx.gpuCount
+    return setup
+
+
+CASES.extend([
+    {"name": "RB_CreateVisionLut", "ret": "void", "builds": STORE, "imports": CRT_CONVERT_IMPORTS,
+     "fakes": {"RB_SetVisionSetColorCorrection": lambda mu: None, "R_SetRenderTarget": lambda mu: None,
+               "RB_FullScreenColoredFilter": lambda mu: None, "Dvar_SetIntFromSource": lambda mu: None},
+     "observe": {"RB_SetVisionSetColorCorrection": "q", "R_SetRenderTarget": "xb",
+                 "RB_FullScreenColoredFilter": "qi", "Dvar_SetIntFromSource": "qii"},
+     "inputs": [{"args": [LUT_VIEW], "setup": vision_lut_setup(**kw)} for kw in (
+         {}, {"world_lut": False}, {"luts": (0, 0)}, {"luts": (7, 7)}, {"luts": (8, 3)}, {"luts": (3, 9)},
+         {"luts": (0xFFFF, 0xFFFF)}, {"script": 4}, {"script": 0}, {"script": 100}, {"height": 0}, {"height": 31},
+         {"height": 32}, {"height": 0xFFFF, "luts": (2000, 2046)},
+         {"lut": 3}, {"lut": 8}, {"lut": 9}, {"lut": 200}, {"lut": -3}, {"lut": -3, "const120": (1.0, 0.0, 0.0, 1.0)},
+         {"lut": -3, "const120": (0.0, 2.0, 0.0, 1.0)}, {"lut": -3, "const120": (0.0, 0.0, 3.0, 1.0)},
+         {"lut": -3, "const120": (0.0, 0.0, 0.0, 0.0)}, {"lut": -3, "const120": (float("nan"), 0.0, 0.0, 1.0)},
+         {"lut": -200}, {"lut": -0x80000000}, {"lut": 1, "lut_type": 1}, {"lut": 2.5, "lut_type": 2},
+         {"lut": 4, "lut_type": 8}, {"lut": 0, "lut_type": 8}, {"lut": 5, "lut_type": 7}, {"lut_dvar": False},
+         {"gpus": 2}, {"gpus": 2, "cleared": 1}, {"gpus": 4, "cleared": 0x100},
+         {"const85": (1.0, 0.0, 1.0, 1.0)}, {"const85": (0.0, 1.0, 1.0, 1.0)}, {"const85": (0.0, 0.0, 0.0, 1.0)},
+         {"const85": (0.0, 0.0, 1.0, 0.0)}, {"const85": (0.0, float("nan"), 1.0, 1.0)},
+         {"softclip": 0.0}, {"softclip": 1.0}, {"softclip": 0.0001}, {"softclip": -2.0}, {"softclip": float("nan")},
+         {"softclip": 3, "softclip_type": 6}, {"softclip": 0.25, "softclip_type": 8}, {"softclip_dvar": False},
+         # the constants already hold the soft-clip values for 0.5: nothing is rewritten
+         {"const120": (-2.885390043258667, 1.4426950216293335, 0.5, 0.5)},
+         {"const120": (-2.885390043258667, 1.0, 0.5, 0.5)}, {"const120": (-2.885390043258667, 1.4426950216293335, 0.25, 0.5)},
+         {"const120": (-2.885390043258667, 1.4426950216293335, 0.5, 0.75)},
+     )]},
+])

@@ -18,8 +18,8 @@ The result is generated into `analysis/t6mp_msstore/d3d/` (`calls.tsv`, `functio
 
 Measured on `t6mp_msstore`:
 
-- **611 call sites in 146 functions.** 118 of the functions are reconstructed in `src/` and verified against the
-  original; 28 are not yet (listed in `functions.tsv` with status `located`).
+- **611 call sites in 146 functions.** 119 of the functions are reconstructed in `src/` and verified against the
+  original; 27 are not yet (listed in `functions.tsv` with status `located`).
 - 117 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
   listed with `slot<n>` for review, not guessed. Nearly all are in reconstructed functions, whose source names the call.
 - Outside the renderer's own object files (`140710000`-`140780000`) the callers are: four functions at `1404B0E60`-
@@ -181,6 +181,8 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      exclusive-fullscreen switch replaces. Its callee R_UpdateWindowStyle `1407206E0` sets the window's frame and
      place per r_fullscreen.
    - RB_DrawOcclusionQuerySprite `140740270` (rb_query.cpp, named from the Xbox 360 client's MAP).
+   - RB_CreateVisionLut `14075BE80` (rb_postfx.cpp): the frame's colour lookup table rendered into target 45, and
+     the soft-clip constants.
    - R_InitScene `14070C5A0`: the 50 draw surface stages and their lists (the server PDB's GfxScene, now named in
      the Store header).
 
@@ -191,8 +193,8 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      `light_dynamic` through `140725760`. R_ClearFogs: four 0x1E4-byte fogs at store_clientFogs. R_InitWind: the
      block at `144449100`. It needs the material slots named first (the server PDB's globals give the order). It
      makes no Direct3D call itself.
-   - `14075BE80` is the Xbox 360 client's RB_CreateVisionLut (rb_postfx.obj: the `create_lut2dv` material and
-     vc_LUT), so its neighbours up to `140760FA0` are that file's passes.
+   - The passes next to RB_CreateVisionLut, up to `140760FA0`: the same file's (rb_postfx.obj in the Xbox 360
+     client's MAP).
    - `140718370` is the scene's draw orchestrator (4126 bytes, seven ExecuteCommandList calls).
 
    Then R_InitRenderTargets, R_DrawSurfsDepthOnly, R_UnloadWorldResources, and the callers outside the renderer's

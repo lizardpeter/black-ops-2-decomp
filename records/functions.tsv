@@ -914,3 +914,4 @@ t6mp_msstore	1407405B0	matches	src/gfx_d3d/rb_query_store.cpp	RB_InitOcclusionQu
 t6mp_msstore	140724F40	matches	src/gfx_d3d/rb_corona_store.cpp	RB_ResetCoronas; tests/differential/test_r_state.py
 t6mp_msstore	1407206E0	matches	src/gfx_d3d/r_init.cpp	R_UpdateWindowStyle; tests/differential/test_r_state.py
 t6mp_msstore	14070C5A0	matches	src/gfx_d3d/r_scene_store.cpp	R_InitScene; tests/differential/test_r_state.py
+t6mp_msstore	14075BE80	matches	src/gfx_d3d/rb_postfx_store.cpp	RB_CreateVisionLut; tests/differential/test_r_state.py

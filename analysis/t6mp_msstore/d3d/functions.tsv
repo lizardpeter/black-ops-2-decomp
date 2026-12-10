@@ -88,7 +88,7 @@ function	name	source	status	sites	unclassified	methods
 140753840	R_ShutdownExtraCamRenderTargets	gfx_d3d/r_rendertarget.cpp	matches	12	0	IUnknown::Releasex12
 140755B70	R_UploadModelLighting	gfx_d3d/r_model_lighting.cpp	matches	5	1	DeviceContext::CopyResource DeviceContext::Map DeviceContext::Unmap IUnknown::Release
 14075A9D0	R_SetQuadMeshData	gfx_d3d/r_meshdata.cpp	matches	2	0	DeviceContext::Map DeviceContext::Unmap
-14075BE80			located	1	0	DeviceContext::ClearRenderTargetView
+14075BE80	RB_CreateVisionLut	gfx_d3d/rb_postfx.cpp	matches	1	0	DeviceContext::ClearRenderTargetView
 14075C240			located	3	1	DeviceContext::ClearDepthStencilView IUnknown::Release
 14075D000			located	4	0	DeviceContext::ClearRenderTargetViewx4
 14075D840			located	44	4	DeviceContext::CopyResource DeviceContext::IAGetInputLayout DeviceContext::IASetInputLayout DeviceContext::OMGetBlendState DeviceContext::OMGetDepthStencilState DeviceContext::OMGetRenderTargets DeviceContext::OMSetBlendState DeviceContext::OMSetDepthStencilState DeviceContext::OMSetRenderTargets DeviceContext::PSGetSamplers DeviceContext::PSGetShader DeviceContext::PSGetShaderResources DeviceContext::PSSetConstantBuffers DeviceContext::PSSetSamplers DeviceContext::PSSetShader DeviceContext::PSSetShaderResources DeviceContext::RSGetState DeviceContext::RSGetViewports DeviceContext::RSSetState DeviceContext::RSSetViewports DeviceContext::ResolveSubresource DeviceContext::VSGetConstantBuffers DeviceContext::VSGetShader DeviceContext::VSSetConstantBuffers DeviceContext::VSSetShader IUnknown::Releasex15

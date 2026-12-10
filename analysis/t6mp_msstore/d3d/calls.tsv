@@ -430,7 +430,7 @@ function	name	site	slot	interface	method	receiver	confidence
 140755B70	R_UploadModelLighting	140755DBD	2	IUnknown	Release	unknown	medium
 14075A9D0	R_SetQuadMeshData	14075AA4F	14	ID3D11DeviceContext	Map	dx.context	high
 14075A9D0	R_SetQuadMeshData	14075AB9C	15	ID3D11DeviceContext	Unmap	dx.context	high
-14075BE80		14075C0FC	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075BE80	RB_CreateVisionLut	14075C0FC	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
 14075C240		14075C54A	53	ID3D11DeviceContext	ClearDepthStencilView	global:142C414F0	medium
 14075C240		14075CC10	7		slot7	[global:142C3F7B0+0x0]	low
 14075C240		14075CC48	2	IUnknown	Release	unknown	medium

@@ -710,6 +710,11 @@ SunFlareDynamic sunFlareArray[4]{};
 CRITICAL_SECTION s_criticalSectionOcclusionQuery{};
 OcclusionQuery s_occlusionQueries[40]{};
 bool s_occlusionQueriesInited = false;
+// rb_postfx.cpp (RB_CreateVisionLut is in the file, not replayed here)
+const dvar_t *store_vc_LUT = nullptr;
+const dvar_t *store_exp_softclip = nullptr;
+Material *store_createLut2dvMaterial = nullptr;
+void RB_SetVisionSetColorCorrection(const GfxViewInfo *) {}
 // rb_query.cpp's sprite helper (not reconstructed; RB_DrawOcclusionQuerySprite is in the file, not replayed here)
 void store_14073FD70(const float *, bool, int, int, unsigned int, float) {}
 GfxConfiguration gfxCfg{};

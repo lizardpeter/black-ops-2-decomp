@@ -1363,10 +1363,18 @@ struct GfxCmdPCCopyImageGenMIP {
 };
 static_assert(offsetof(GfxCmdPCCopyImageGenMIP,callback)==0x8 && offsetof(GfxCmdPCCopyImageGenMIP,image)==0x10 && offsetof(GfxCmdPCCopyImageGenMIP,job)==0x18 && sizeof(GfxCmdPCCopyImageGenMIP)==0x20,"Store GfxCmdPCCopyImageGenMIP");
 
+// The server PDB's GfxPostFxInfo as far as film's LUT fields (the same offsets on x64); the rest not laid out yet
 struct GfxPostFxInfo {
-    unsigned char bytes[0xe98];
+    unsigned char dof[0x24];        // GfxDepthOfField
+    unsigned char filmStart[0xe4];  // GfxFilm up to lutA
+    short lutA;
+    short lutB;
+    short lutC;
+    short lutD;
+    float lutBlendWeights[4];
+    unsigned char rest[0xe98-0x120];
 };
-static_assert(sizeof(GfxPostFxInfo)==0xe98,"Store GfxPostFxInfo");
+static_assert(sizeof(GfxPostFxInfo)==0xe98&&offsetof(GfxPostFxInfo,lutA)==0x108&&offsetof(GfxPostFxInfo,lutBlendWeights)==0x110,"Store GfxPostFxInfo");
 
 struct GfxCmdArray;
 // The server's GfxBackEndData (r_rendercmds.cpp) in the Store's x64 layout. The order and the member types are the
