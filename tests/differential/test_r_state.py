@@ -7014,10 +7014,10 @@ def _play_clip_callback(mu):
     _play_log(b"CLIP", mu.reg_read(X.UC_X86_REG_RDX))
 
 
-def play_model(w, desc=None, map_hr=0, pitch=16, dumps=None):
+def play_model(w, desc=None, map_hr=0, pitch=16, dumps=None, sigs=None):
     """The image's view, its texture (GetDesc reports desc: (cpu flags, width, height), or the image's own size with
     CPU write access), the device's creates and the context's Map / Unmap."""
-    model = ComModel(PLAY_SIGS, dumps=dumps or PLAY_DUMPS)
+    model = ComModel({**PLAY_SIGS, **(sigs or {})}, dumps=dumps or PLAY_DUMPS)
     model.install(w.m)
 
     def get_desc(call):
@@ -7312,5 +7312,115 @@ CASES.extend([
          {"desc": (0, 12, 4)}, {"desc": (0x30000, 12, 4)}, {"desc": (0, 12, 4), "width": 30, "height": 20},
          {"desc": (0, 12, 4), "width": 0, "height": 5}, {"desc": (0x10000, 3, 3), "width": 64, "height": 64},
          {"url": b"x" * 0x500}, {"url": b""}, {"contended": True}, {"write_held": True}, {"next_id": -1}, {"next_id": 0x7FFFFFFF},
+     )]},
+])
+
+
+# ---- WebM/WebM_camera_pc.cpp: WebM_camera_Enable (140490A30) ---------------------------------------------------------
+# The DirectShow interfaces share slot numbers (ICaptureGraphBuilder2::RenderStream and IMediaControl::Run are both
+# slot 7), so each is given a kind of its own from the model's spare ones: the graph (IGraphBuilder) is "IDXGIFactory",
+# the capture builder "IDXGIAdapter", the media control "IDXGIOutput", the sample grabber "ID3D11Query"; filters are
+# "IUnknown" objects that are only passed around.
+CAM = PLAY_BASE + 0x5000             # the VideoCapture (0x58 bytes)
+CAM_DEVICES = CAM + 0x100            # the device array's count, then the entries (0x18 bytes each)
+CAM_HANDLER = CAM + 0x200            # the callback handler (0x18 bytes)
+CAM_FORMAT = CAM + 0x300             # the connected type's VIDEOINFOHEADER
+CAM_NAMES = CAM + 0x400              # the devices' names
+CAM_SIGS = {("IDXGIFactory", 3 * 8): "pp", ("IDXGIFactory", 4 * 8): "p", ("IDXGIAdapter", 7 * 8): "ppppp",
+            ("IDXGIAdapter", 8 * 8): "pppppii", ("IDXGIOutput", 7 * 8): "", ("IDXGIOutput", 15 * 8): "",
+            ("ID3D11Query", 5 * 8): "p"}
+CAM_DUMPS = {**PLAY_DUMPS, ("IDXGIFactory", 3 * 8): {1: 0x20}, ("IDXGIAdapter", 7 * 8): {0: 0x10, 1: 0x10},
+             ("IDXGIAdapter", 8 * 8): {0: 0x10, 1: 0x10, 3: 8, 4: 8}}
+FORMAT_VIDEOINFO = bytes.fromhex("809f5805 56c3 ce11 bf0100aa0055595a".replace(" ", ""))
+
+
+def _cam_logger(tag):
+    """Logs the pointer and the size, except for the frame buffer's delete: the original passes whatever rdx held
+    as its size (bugs.tsv B0101)."""
+    def log(mu):
+        rcx, rdx = mu.reg_read(X.UC_X86_REG_RCX), mu.reg_read(X.UC_X86_REG_RDX)
+        _play_log(tag, rcx if rcx in (URL_PIXELS, 0) else rcx ^ (rdx << 40))
+    return log
+
+
+CAM_FAKES = {"Material_RegisterHandle": _url_material, "??_U@YAPEAX_K@Z": _url_new,
+             "??3@YAXPEAX_K@Z": _cam_logger(b"DELE"), "??_V@YAXPEAX_K@Z": _cam_logger(b"DEL["),
+             "VideoCaptureDevice_Free": _cam_logger(b"DEVF")}
+
+
+def cam_setup(camera=True, devices=1, current=None, running=0, filter0=True, handler=True, name=b"camera_image",
+              image=True, width=12, height=4, run=(0,), stop=0, render=0, control=0, media=0, format_type=None,
+              video=(640, 480), desc=None, pixels=True, cam_size=(320, 240)):
+    """current: the index of the device already wired (None: none). run: Run's results in call order."""
+    def setup(w):
+        _play_reset(w)
+        model = play_model(w, desc=desc, sigs=CAM_SIGS, dumps=CAM_DUMPS)
+        play_image(w, model, width=width, height=height)
+        w.write(URL_MATERIAL, bytes(0x100))
+        w.write(URL_MATERIAL + 0x68, struct.pack("<Q", URL_MATERIAL + 0x80))
+        w.write(URL_MATERIAL + 0x80 + 0x10, struct.pack("<Q", PLAY_IMAGE if image else 0))
+        w.write(0x1428382C8, struct.pack("<Q", URL_MATERIAL))
+        w.write(URL_STRINGS + 0x800, name + b"\0")
+        runs = list(run)
+
+        def run_result(call):
+            return runs.pop(0) if len(runs) > 1 else runs[0]
+        model.results[("IDXGIOutput", 7 * 8)] = run_result
+        model.results[("IDXGIOutput", 15 * 8)] = lambda call: stop
+        model.results[("IDXGIAdapter", 7 * 8)] = lambda call: render
+        model.results[("IDXGIAdapter", 8 * 8)] = lambda call: control
+
+        def media_type(call):
+            mt = bytearray(0x58)
+            mt[0x2C:0x3C] = format_type if format_type is not None else FORMAT_VIDEOINFO
+            struct.pack_into("<Q", mt, 0x50, CAM_FORMAT)
+            call.write(call.arg(0), bytes(mt))
+            return media
+        model.results[("ID3D11Query", 5 * 8)] = media_type
+        cam = bytearray(0x58)
+        if camera:
+            struct.pack_into("<QQQQQQ", cam, 0, model.new("IDXGIFactory"), model.new("IDXGIAdapter"),
+                             model.new("IDXGIOutput"), model.new("IUnknown"), model.new("IUnknown"),
+                             model.new("ID3D11Query"))
+            cam[0x30] = running
+            entries = CAM_DEVICES + 8 if devices is not None else 0
+            struct.pack_into("<QQiIQ", cam, 0x38, entries,
+                             CAM_DEVICES + 8 + 0x18 * current if current is not None else 0,
+                             devices or 0, 0, CAM_HANDLER if handler else 0)
+            w.write(CAM_DEVICES, struct.pack("<Q", max(devices or 0, 0)))
+            for i in range(max(devices or 0, 0)):
+                w.write(CAM_NAMES + 0x40 * i, ("cam%d" % i).encode("utf-16-le") + b"\0\0")
+                filt = model.new("IUnknown") if (filter0 or i) else 0
+                w.write(CAM_DEVICES + 8 + 0x18 * i, struct.pack("<QQQ", CAM_NAMES + 0x40 * i + 0x20,
+                                                                CAM_NAMES + 0x40 * i, filt))
+            w.write(CAM_HANDLER, struct.pack("<QQQ", 0x1111, 0x2222, 0x3333))
+        w.write(CAM, bytes(cam))
+        w.write(0x1441FC9E8, struct.pack("<QQQ", CAM if camera else 0, URL_PIXELS if pixels else 0, 0x5A5A))
+        w.write(0x1441FC9DC, struct.pack("<i", cam_size[0]))
+        w.write(0x1441FCA00, struct.pack("<i", cam_size[1]))
+        vih = bytearray(0x58)
+        struct.pack_into("<ii", vih, 0x34, video[0], video[1])
+        w.write(CAM_FORMAT, bytes(vih))
+    return setup
+
+
+CASES.extend([
+    {"name": "WebM_camera_Enable", "ret": "bool", "builds": STORE, "imports": PLAY_IMPORTS, "fakes": CAM_FAKES,
+     "inputs": [{"args": [URL_STRINGS + 0x800], "setup": cam_setup(**kw)} for kw in (
+         {}, {"camera": False}, {"devices": 0}, {"devices": -1}, {"name": b""}, {"name": b"missing"},
+         {"image": False}, {"width": 1}, {"current": 0}, {"current": 0, "running": 1}, {"running": 1},
+         {"running": 1, "stop": -1}, {"running": 1, "run": (-1, 0)}, {"running": 1, "run": (0, -1)},
+         {"render": 1}, {"render": -1}, {"control": -1}, {"control": 1}, {"render": 1, "running": 1},
+         {"devices": 2, "current": 1}, {"devices": 2, "current": 1, "running": 1}, {"filter0": False},
+         {"filter0": False, "current": None, "running": 1},
+         {"run": (-1,)}, {"run": (-1,), "handler": False}, {"run": (-1,), "devices": 3}, {"run": (-1,), "devices": 2,
+                                                                                        "current": 1},
+         {"run": (-1,), "devices": None, "current": None}, {"run": (-1,), "pixels": False},
+         {"run": (-1,), "current": 0},
+         {"media": 1}, {"media": -1}, {"format_type": bytes(16)},
+         {"format_type": FORMAT_VIDEOINFO[:8] + bytes(8)}, {"format_type": bytes(8) + FORMAT_VIDEOINFO[8:]},
+         {"video": (0x12345, -2)}, {"video": (1, 1)}, {"desc": (0x10000, 640, 480)}, {"desc": (0x10000, 640, 481)},
+         {"desc": (0x10000, 641, 480)}, {"desc": (0, 640, 480)}, {"desc": (0x10000, 12, 4), "format_type": bytes(16)},
+         {"cam_size": (-3, 7), "format_type": bytes(16)},
      )]},
 ])

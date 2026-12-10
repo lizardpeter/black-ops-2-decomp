@@ -10,6 +10,7 @@
 #ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
 #include "t6_static.h"
+#include "webm/video_capture_store.h"
 #include <string.h>
 
 // A decoded frame in a playback's queues (Dec_data on the console; the names here are made up)
@@ -109,13 +110,7 @@ extern void *vp8HeapDec;                        // 1421E1F28: the decoder's dlma
 T6_GLOBAL T6_THREAD void *webm_threadHeap;      // TLS +0x40 (name made up): the WebM heap this thread allocates from
 extern FastCriticalSection webm_playbacksLock;  // 1441FC3C0 (names made up): the open playbacks' list and its lock
 extern webmPlayback *webm_playbacks;            // 1441FC3D0
-struct WebM_CameraPC {
-    unsigned char unknown0[0x48];
-    int frameCount;                             // frames captured so far
-};
-extern WebM_CameraPC *webm_cameraPC;            // 1441FC9E8 (names made up): the PC camera (WebM/WebM_camera_pc.cpp)
-extern unsigned char *webm_cameraPixels;        // 1441FC9F0: its last frame, 24-bit BGR, bottom row first
-extern GfxImage *webm_cameraImage;              // 1441FC9F8: where it is shown
+extern GfxImage *webm_cameraImage;              // 1441FC9F8 (name made up): where the PC camera's frame is shown
 
 // WebM_heapSetDec (WebM/WebM_heap.cpp), inlined: the decoder's heap for this thread's allocations
 static inline void WebM_heapSetDec()
@@ -326,13 +321,13 @@ paused:
 }
 
 // 140487390: the render thread's per-frame update (RB_SwapBuffers). WebM_camera_Frame (WebM/WebM_camera_pc.cpp)
-// first, inlined: once the PC camera has a frame it is copied into the camera's image as BGRA, flipped upright,
+// first, inlined: when the PC camera has a device and a frame buffer, the frame is copied into its image as BGRA, upright,
 // with rows of width * 4 bytes rather than the mapped row pitch (bugs.tsv B0092). Then every open playback not
 // advanced by hand shows its due frames.
 void WebM_FrameAllAutoFrames()
 {
     GfxImage *image=webm_cameraImage;
-    if(webm_cameraPixels!=nullptr && image!=nullptr && webm_cameraPC!=nullptr && webm_cameraPC->frameCount>0){
+    if(webm_cameraPixels!=nullptr && image!=nullptr && webm_cameraPC!=nullptr && webm_cameraPC->deviceCount>0){
         EnterCriticalSection(&s_criticalSectionDxDevice);
         void *resource;
         T6_COM_CALL(image->texture.basemap,7,void(WINAPI *)(void *,void **),&resource);  // GetResource

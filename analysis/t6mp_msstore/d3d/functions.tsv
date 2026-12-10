@@ -9,7 +9,7 @@ function	name	source	status	sites	unclassified	methods
 140486D00	WebM_Frame	WebM/vp8dec_webm.cpp	matches	4	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Release
 140487390	WebM_FrameAllAutoFrames	WebM/vp8dec_webm.cpp	matches	4	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Release
 1404879E0	WebM_Clear	WebM/vp8dec_webm.cpp	matches	5	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Releasex2
-140490A30			located	16	11	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex3
+140490A30	WebM_camera_Enable	WebM/WebM_camera_pc.cpp	matches	16	11	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex3
 14049F960			located	2	0	SwapChain::GetFullscreenState SwapChain::SetFullscreenState
 1404B0E60	WebM_Capture_CreateTargets	WebM/WebM_capture_pc.cpp	matches	4	0	Device::CreateRenderTargetView Device::CreateTexture2Dx3
 1404B0F70	WebM_Capture_Init	WebM/WebM_capture_pc.cpp	matches	7	0	Device::CreateBlendState Device::CreateBuffer Device::CreateDepthStencilState Device::CreateInputLayout Device::CreatePixelShader Device::CreateRasterizerState Device::CreateVertexShader

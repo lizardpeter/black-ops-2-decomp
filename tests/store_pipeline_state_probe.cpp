@@ -751,6 +751,16 @@ void PIXSetMarker(unsigned int, const char *, ...) {}
 // RB_StandardDrawCommands (in rb_draw3d_store.cpp, not replayed here)
 void RB_DrawCoronas(int) {}
 const dvar_t *store_developer = nullptr;
+// WebM/WebM_camera_pc.cpp (webm_camera_pc_store.cpp, not replayed here)
+struct VideoCaptureDevice;
+extern "C" const unsigned long long PIN_CATEGORY_CAPTURE[2]{};
+extern "C" const unsigned long long MEDIATYPE_Video[2]{};
+extern "C" const unsigned long long FORMAT_VideoInfo[2]{};
+extern const void *const store_videoCaptureCallbackHandlerVftable[1]{};
+int webm_cameraWidth;
+int webm_cameraHeight;
+void VideoCaptureDevice_Free(VideoCaptureDevice *) {}
+
 // WebM/url_load.cpp (url_load_store.cpp, not replayed here)
 struct UrlLoadGlob;
 UrlLoadGlob *url_loadGlob;
@@ -758,12 +768,12 @@ Material *Material_RegisterHandle(const char *,int,bool,int) { return nullptr; }
 
 // WebM/vp8dec_webm.cpp (vp8dec_webm_store.cpp, not replayed here)
 struct webmPlayback;
-struct WebM_CameraPC;
+struct VideoCapture;
 void *vp8HeapDec;
 thread_local void *webm_threadHeap;
 FastCriticalSection webm_playbacksLock;
 webmPlayback *webm_playbacks;
-WebM_CameraPC *webm_cameraPC;
+VideoCapture *webm_cameraPC;
 unsigned char *webm_cameraPixels;
 GfxImage *webm_cameraImage;
 

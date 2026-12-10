@@ -76,22 +76,22 @@ function	name	site	slot	interface	method	receiver	confidence
 1404879E0	WebM_Clear	140487B6A	2	IUnknown	Release	unknown	medium
 1404879E0	WebM_Clear	140487CB7	15	ID3D11DeviceContext	Unmap	dx.context	high
 1404879E0	WebM_Clear	140487CC5	2	IUnknown	Release	unknown	medium
-140490A30		140490AF8	15		slot15	[global:1441FC9E8+0x10]	low
-140490A30		140490B16	4		slot4	[global:1441FC9E8+0x0]	low
-140490A30		140490B23	4		slot4	[global:1441FC9E8+0x0]	low
-140490A30		140490B37	3		slot3	[global:1441FC9E8+0x0]	low
-140490A30		140490B4C	3		slot3	[global:1441FC9E8+0x0]	low
-140490A30		140490BC8	8		slot8	[global:1441FC9E8+0x8]	low
-140490A30		140490BDB	7		slot7	[global:1441FC9E8+0x10]	low
-140490A30		140490BF4	7		slot7	[global:1441FC9E8+0x10]	low
-140490A30		140490C15	5		slot5	[global:1441FC9E8+0x28]	low
-140490A30		140490C64	7		slot7	[[[result+0x68]+0x10]+0x0]	low
-140490A30		140490C73	10		slot10	unknown	low
-140490A30		140490C7D	2	IUnknown	Release	unknown	medium
-140490A30		140490CAC	2	IUnknown	Release	[[[result+0x68]+0x10]+0x0]	medium
-140490A30		140490D16	5	ID3D11Device	CreateTexture2D	dx.device	high
-140490A30		140490D55	7	ID3D11Device	CreateShaderResourceView	dx.device	high
-140490A30		140490D68	2	IUnknown	Release	unknown	medium
+140490A30	WebM_camera_Enable	140490AF8	15		slot15	[global:1441FC9E8+0x10]	low
+140490A30	WebM_camera_Enable	140490B16	4		slot4	[global:1441FC9E8+0x0]	low
+140490A30	WebM_camera_Enable	140490B23	4		slot4	[global:1441FC9E8+0x0]	low
+140490A30	WebM_camera_Enable	140490B37	3		slot3	[global:1441FC9E8+0x0]	low
+140490A30	WebM_camera_Enable	140490B4C	3		slot3	[global:1441FC9E8+0x0]	low
+140490A30	WebM_camera_Enable	140490BC8	8		slot8	[global:1441FC9E8+0x8]	low
+140490A30	WebM_camera_Enable	140490BDB	7		slot7	[global:1441FC9E8+0x10]	low
+140490A30	WebM_camera_Enable	140490BF4	7		slot7	[global:1441FC9E8+0x10]	low
+140490A30	WebM_camera_Enable	140490C15	5		slot5	[global:1441FC9E8+0x28]	low
+140490A30	WebM_camera_Enable	140490C64	7		slot7	[[[result+0x68]+0x10]+0x0]	low
+140490A30	WebM_camera_Enable	140490C73	10		slot10	unknown	low
+140490A30	WebM_camera_Enable	140490C7D	2	IUnknown	Release	unknown	medium
+140490A30	WebM_camera_Enable	140490CAC	2	IUnknown	Release	[[[result+0x68]+0x10]+0x0]	medium
+140490A30	WebM_camera_Enable	140490D16	5	ID3D11Device	CreateTexture2D	dx.device	high
+140490A30	WebM_camera_Enable	140490D55	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+140490A30	WebM_camera_Enable	140490D68	2	IUnknown	Release	unknown	medium
 14049F960		14049FD40	10	IDXGISwapChain	SetFullscreenState	dx.swapChain	high
 14049F960		14049FEBB	11	IDXGISwapChain	GetFullscreenState	dx.swapChain	high
 1404B0E60	WebM_Capture_CreateTargets	1404B0ED4	5	ID3D11Device	CreateTexture2D	dx.device	high
