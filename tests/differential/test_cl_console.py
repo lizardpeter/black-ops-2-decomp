@@ -1548,3 +1548,55 @@ CASES += [
                                                    float_bits(r.choice([1.0, 2.0, 0.0, 5.0, 0.3])),
                                                    r.choice([0, 1])])},
 ]
+
+
+# --- A revive line (icon, text and newline into the obituary window, at the dvar's width or the console's), and the
+# pulse text's sounds over the typing and decay times (a letter time of 0 fires the assert and divides by zero in
+# both, so it isn't given).
+DEATH_WIDTH = 0x012188CC
+REVIVE_FAKES = dict(MESSAGE_FAKES, **{"Dvar_GetInt": lambda mu: L["width"], "CL_ConsolePrint": lambda mu: None})
+REVIVE_SEEN = dict(MESSAGE_SEEN, **{"Dvar_GetInt": "i", "CL_ConsolePrint": "iisiii"})
+
+
+def revive_inputs(n, seed):
+    out = []
+    r = random.Random(seed)
+    for case in message_inputs(n, seed, lambda r: []):
+        q = {"width": r.choice([0, 300]), "visible": r.choice([0, 512]), "dvar": r.choice([DEATH_WIDTH, DEATH_WIDTH, 0])}
+        text = r.choice([STRINGS, STRINGS + 18])
+
+        def setup(w, base=case["setup"], q=q):
+            base(w)
+            L.update(width=q["width"], name=L["name"][:40])
+            w.write(MATERIAL_NAME, L["name"].encode() + b"\0")
+            w.write(DEATH_WIDTH, struct.pack("<I", q["dvar"]))
+            w.write(CON + 0x10250, struct.pack("<i", q["visible"]))
+        out.append({"args": [0, text, MATERIAL, float_bits(r.choice([1.0, 0.5, 2.0])),
+                             float_bits(r.choice([1.0, 0.75])), r.choice([0, 1])], "setup": setup})
+    return out
+
+
+PULSE_FAKES = {"SND_Play": lambda mu: None, "Assert_MyHandler": lambda mu: 1}
+PULSE_SEEN = {"SND_Play": "sifixxb", "Assert_MyHandler": "siiss"}
+
+
+def pulse_inputs(n, seed):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        keeper = r.choice([0, 1000, 1030, 1100, 1500, 3000, 900])
+
+        def setup(w, keeper=keeper):
+            w.write(OBJECTS + 0x6B000, struct.pack("<i", keeper))
+        out.append({"args": [0, r.choice([900, 1000, 1029, 1030, 1061, 1450, 1700, 2600, 5000]),
+                             r.choice([0, 1, 10, 40]), 1000, r.choice([30, 1, 50]), r.choice([0, 400, 1500]),
+                             OBJECTS + 0x6B000], "setup": setup})
+    return out
+
+
+CASES += [
+    {"name": "CL_ReviveMessagePrint", "ret": "void", "builds": SERVER, "fakes": REVIVE_FAKES, "observe": REVIVE_SEEN,
+     "inputs": revive_inputs(150, 1521)},
+    {"name": "CL_PlayTextFXPulseSounds", "ret": "void", "builds": SERVER, "fakes": PULSE_FAKES, "observe": PULSE_SEEN,
+     "inputs": pulse_inputs(400, 3396)},
+]

@@ -80,6 +80,7 @@ void CL_DrawText(const ScreenPlacement *scrPlace, const char *text, int maxChars
                  int horzAlign, int vertAlign, float xScale, float yScale, const vec4_t &color,
                  int style);  // client/cl_scrn.cpp
 bool CL_SplitscreenEnabled();
+extern const dvar_t *cl_deathMessageWidth;
 bool IsValidMaterialHandle(Material *const material);  // gfx_d3d/r_material.cpp
 void CL_GetScreenDimensions(int *width, int *height, float *aspect, LocalClientNum_t localClientNum);  // client/splitscreen.cpp
 extern const dvar_t *cg_paused;
@@ -994,6 +995,29 @@ int CL_AddMessageIcon(char *const msg, unsigned int msgLen, unsigned int msgMaxL
 	assert_at(1508, namelen < 256);
 	msgLen = CL_AddMessageChar(msg, msgLen, msgMaxLen, (char)namelen);
 	return CL_AddMessageString(msg, msgLen, msgMaxLen, name);
+}
+
+// 004F96D0  client/cl_console.cpp:1521
+// A revive line in the obituary window: the icon, then the text, at cl_deathMessageWidth (or the console's width
+// when that is 0).
+void CL_ReviveMessagePrint(LocalClientNum_t localClientNum, const char *reviveString, Material *iconShader,
+                           float iconWidth, float iconHeight, bool horzFlipIcon)
+{
+	char reviveMsg[1024];
+	unsigned int reviveMsgLen =
+		CL_AddMessageIcon(reviveMsg, 0, sizeof(reviveMsg), iconShader, iconWidth, iconHeight, horzFlipIcon);
+	reviveMsgLen = CL_AddMessageString(reviveMsg, reviveMsgLen, sizeof(reviveMsg), reviveString);
+	reviveMsgLen = CL_AddMessageChar(reviveMsg, reviveMsgLen, sizeof(reviveMsg), '\n');
+	assertftext_at(1530, reviveMsgLen < sizeof(reviveMsg),
+	               "reviveMsgLen) < ((sizeof( reviveMsg ) / (sizeof( reviveMsg[0] ) * (sizeof( reviveMsg ) != 4 || "
+	               "sizeof( reviveMsg[0] ) <= 4)))",
+	               "reviveMsgLen < ARRAY_COUNT( reviveMsg )\n\t%i, %i", reviveMsgLen, 1024);
+	reviveMsg[reviveMsgLen] = 0;
+	assert_at(1534, cl_deathMessageWidth);
+	int pixelWidth = Dvar_GetInt(cl_deathMessageWidth);
+	if (!pixelWidth)
+		pixelWidth = con.visiblePixelWidth;
+	CL_ConsolePrint(localClientNum, 6, reviveMsg, 0, pixelWidth, 0);
 }
 
 // 004F5900  client/cl_console.cpp:1778
@@ -2246,4 +2270,38 @@ void Con_Close(LocalClientNum_t localClientNum)
 bool Con_IsActive(LocalClientNum_t localClientNum)
 {
 	return Key_IsCatcherActive(localClientNum, KEYCATCH_CONSOLE);
+}
+
+// 004F8CD0  client/cl_console.cpp:3396
+// The pulse text's sounds: a click per letter step while it types out, then one delete sound once the decay starts
+// (each once, by soundTimeKeeper).
+void CL_PlayTextFXPulseSounds(LocalClientNum_t localClientNum, int currentTime, int strLength, int fxBirthTime,
+                              int fxLetterTime, int fxDecayStartTime, int *soundTimeKeeper)
+{
+	const int timeSinceStart = currentTime - fxBirthTime;
+	const int lastSoundTime = *soundTimeKeeper - fxBirthTime;
+	const int typingTime = strLength * fxLetterTime;
+	int decayStartTime = fxDecayStartTime;
+	if (decayStartTime < typingTime)
+		decayStartTime = typingTime;
+	if (timeSinceStart < 0)
+		return;
+	SndEntHandle ent;
+	if (timeSinceStart > decayStartTime)
+	{
+		if (lastSoundTime >= decayStartTime)
+			return;
+		ent.handle = ((localClientNum & 3) << 17) | 0x80FFF;
+		SND_Play("uin_pulse_text_delete", 0, 1.0f, ent, 0, 0, false);
+		*soundTimeKeeper = currentTime;
+		return;
+	}
+	if (timeSinceStart >= typingTime)
+		return;
+	assert_at(3429, fxLetterTime);
+	if (lastSoundTime >= timeSinceStart / fxLetterTime * fxLetterTime)
+		return;
+	ent.handle = ((localClientNum & 3) << 17) | 0x80FFF;
+	SND_Play("uin_pulse_text_type", 0, 1.0f, ent, 0, 0, false);
+	*soundTimeKeeper = currentTime;
 }
