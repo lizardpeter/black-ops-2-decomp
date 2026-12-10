@@ -408,6 +408,8 @@ CoDMPServer_PC	006B2880	matches	src/qcommon/cmd.cpp	Cmd_TokenizeStringNoEval; te
 CoDMPServer_PC	006B2910	matches	src/qcommon/cmd.cpp	Cmd_EndTokenizedString; tests/differential/test_cmd.py
 CoDMPServer_PC	006B2C10	matches	src/qcommon/cmd.cpp	Cmd_ForEach; tests/differential/test_cmd.py
 CoDMPServer_PC	006B2C40	matches	src/qcommon/cmd.cpp	Cmd_ForEach (local client); tests/differential/test_cmd.py
+CoDMPServer_PC	006B5B60	matches	src/qcommon/com_buildinfo.cpp	Com_GetBuildNumber; tests/differential/test_com_buildinfo.py
+CoDMPServer_PC	006B5BB0	matches	src/qcommon/com_buildinfo.cpp	Com_GetBuildName; tests/differential/test_com_buildinfo.py
 t6mp_msstore	1404098F0	matches	src/ui/ui_motd.cpp	MOTD_ParseVersion; tests/replay/verify_ui_motd.py
 t6mp_msstore	140409920	matches	src/ui/ui_motd.cpp	MOTD_ParseMOTDVersion; tests/replay/verify_ui_motd.py
 t6mp_msstore	140409960	matches	src/ui/ui_motd.cpp	MOTD_ParseSingleView; tests/replay/verify_ui_motd.py

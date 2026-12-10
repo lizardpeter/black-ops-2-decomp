@@ -279,6 +279,8 @@ def main():
             flags += ["-DT6_VULKAN", f"-isystem{vulkan_headers(BUILD)}"]
         if build == "t6zm_msstore":
             flags.append("-DT6_STORE_ZM")
+        if build == "t6sp_msstore":
+            flags.append("-DT6_STORE_SP")
         if enhanced and arch == "x64":
             # one section per function: the src/ copies an exe-first thunk replaces are dropped from the DLL
             # (tools/runtime_link.py), not left as unnamed code
