@@ -1296,3 +1296,62 @@ CASES += [
     {"name": "Con_IsGameMessageWindowActive", "ret": "bool", "builds": SERVER, "fakes": NOTIFY_FAKES,
      "observe": NOTIFY_SEEN, "inputs": notify_inputs(100, 3137, lambda r: [0, r.choice([0, 1, 2, 3, 4])])},
 ]
+
+
+# --- The chat prompt: only while the message catcher is on; "Say"/"Say Team" by the chat's team flag, at the chat
+# field's height, and the field drawn after the prompt.
+PLAYER_KEYS = 0x0122E328
+SAY_LOG = OBJECTS + 0x78000
+
+
+def log_say(mu, tag, ints, text_arg=None, color_arg=None):
+    m = machine()
+    n = struct.unpack("<I", bytes(mu.mem_read(SAY_LOG, 4)))[0]
+    entry = struct.pack("<I", tag) + b"".join(struct.pack("<I", arg(mu, i)) for i in ints)
+    if text_arg is not None:
+        entry += bytes(mu.mem_read(arg(mu, text_arg), 32)).split(b"\0")[0].ljust(32, b"\0")
+    if color_arg is not None:
+        entry += bytes(mu.mem_read(arg(mu, color_arg), 16))
+    m.program_write(SAY_LOG + 4 + n * 128, entry.ljust(128, b"\0"))
+    m.program_write(SAY_LOG, struct.pack("<I", n + 1))
+
+
+SAY_FAKES = {
+    "Sys_GetValue": lambda mu: SCRATCH + 0x80000 + 0x10000 * arg(mu, 0),
+    "SEH_SafeTranslateString": lambda mu: STRINGS + (0x40 if bytes(mu.mem_read(arg(mu, 0), 11)) == b"EXE_SAYTEAM"
+                                                     else 0),
+    "UI_GetFontHandle": lambda mu: LINE_FONT + (arg(mu, 1) << 4),
+    "R_NormalizedTextScale": lambda mu: f32(mu, 1) * 0.75,
+    "R_TextHeight": lambda mu: L["height"],
+    "R_TextWidth": lambda mu: L["width"],
+    "CL_DrawText": lambda mu: log_say(mu, 1, [0, 2, 3, 4, 5, 6, 7, 8, 9, 11], 1, 10),
+    "Field_Draw": lambda mu: log_say(mu, 2, [0, 1, 2, 3, 4, 5, 6])}
+SAY_SEEN = {"Sys_GetValue": "i", "SEH_SafeTranslateString": "s", "UI_GetFontHandle": "iif",
+            "R_NormalizedTextScale": "if", "R_TextHeight": "i", "R_TextWidth": "isii"}
+
+
+def say_inputs(n, seed):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        q = {"catcher": r.choice([0, 0x20, 0x21, 1, 0x28]), "team": r.choice([0, 1, 7]),
+             "charHeight": r.choice([16.0, 12.0, 48.0, 0.0, 10.5]), "height": r.choice([0, 16, 21]),
+             "width": r.choice([0, 37, 120])}
+
+        def setup(w, q=q):
+            L.clear()
+            L.update(q)
+            w.write(CLIENT_UI + 4, struct.pack("<i", q["catcher"]))
+            w.write(PLAYER_KEYS + 0x10, struct.pack("<f", q["charHeight"]))
+            w.write(PLAYER_KEYS + 0x118, struct.pack("<i", q["team"]))
+            w.write(STRINGS, b"Say\0")
+            w.write(STRINGS + 0x40, b"Say Team\0")
+            w.write(SAY_LOG, b"\0" * 4)
+        out.append({"args": [0, r.choice([0, 8, 100]), r.choice([0, 30, 400])], "setup": setup})
+    return out
+
+
+CASES += [
+    {"name": "Con_DrawSay", "ret": "void", "builds": SERVER, "fakes": SAY_FAKES, "observe": SAY_SEEN,
+     "inputs": say_inputs(200, 3150)},
+]

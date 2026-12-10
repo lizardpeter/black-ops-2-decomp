@@ -76,6 +76,9 @@ void R_AddCmdDrawConsoleTextPulseFXInternal(const char *textPool, int poolSize, 
                                             const vec4_t &color, int style, const vec4_t &glowColor,
                                             int fxBirthTime, int fxLetterTime, int fxDecayStartTime,
                                             int fxDecayDuration, Material *fxMaterial, Material *fxMaterialGlow);
+void CL_DrawText(const ScreenPlacement *scrPlace, const char *text, int maxChars, Font_s *font, float x, float y,
+                 int horzAlign, int vertAlign, float xScale, float yScale, const vec4_t &color,
+                 int style);  // client/cl_scrn.cpp
 bool CL_SplitscreenEnabled();  // client/splitscreen.cpp
 extern const dvar_t *cg_paused;
 extern const dvar_t *con_MiniConSplitscreenScale;
@@ -1786,6 +1789,24 @@ bool Con_IsGameMessageWindowActive(LocalClientNum_t localClientNum, int windowIn
 	               "unsigned)(windowIndex) < (unsigned)((CON_DEST_GAME_LAST - CON_DEST_GAME_FIRST + 1)",
 	               "windowIndex doesn't index GAMEMSG_WINDOW_COUNT\n\t%i not in [0, %i)", windowIndex, 4);
 	return con.messageBuffer[localClientNum].gamemsgWindows[windowIndex].activeLineCount > 0;
+}
+
+// 004F8590  client/cl_console.cpp:3150
+// The chat line while typing a message: "Say: " or "Say Team: ", then the chat field after it, at its own height.
+void Con_DrawSay(LocalClientNum_t localClientNum, int x, int y)
+{
+	if (!Key_IsCatcherActive(localClientNum, KEYCATCH_MESSAGE))
+		return;
+	const char *string = va("%s: ", SEH_SafeTranslateString(playerKeys[localClientNum].chat_team ? "EXE_SAYTEAM"
+	                                                                                              : "EXE_SAY"));
+	const float scale = playerKeys[localClientNum].chatField.charHeight * 0.020833334f;
+	Font_s *font = UI_GetFontHandle(&scrPlaceFullUnsafe, 0, scale);
+	const float normalizedScale = R_NormalizedTextScale(font, scale);
+	CL_DrawText(&scrPlaceFullUnsafe, string, 0x7FFFFFFF, font, (float)x,
+	            (float)(y + (int)((float)R_TextHeight(font) * normalizedScale)), 1, 1, normalizedScale,
+	            normalizedScale, colorWhite, 3);
+	Field_Draw(localClientNum, &playerKeys[localClientNum].chatField,
+	           x + (int)((float)R_TextWidth(localClientNum, string, 0, font) * normalizedScale), y, 1, 1, true);
 }
 
 // 004F86E0  client/cl_console.cpp:3186

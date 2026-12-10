@@ -4,3 +4,4 @@
 unsigned int SEH_ReadCharFromString(const char **text);
 unsigned int SEH_DecodeLetter(unsigned char firstChar, unsigned char secondChar, unsigned char thirdChar,
                               int *usedCount);
+const char *SEH_SafeTranslateString(const char *pszReference);
