@@ -2,12 +2,15 @@
 //
 // Key bindings, catchers and the input field (the console's input line, chat). The Store build keeps the bindings and
 // chat but was linked without the console, so of the field's functions only what chat uses is in it.
+#define T6_ASSERT_DIR "c:\\t6\\code\\src\\client\\"
+#define T6_ASSERT_FILE T6_ASSERT_DIR "cl_keys.cpp"
 #define T6_SOURCE "client/cl_keys.cpp"
 
 #include "client/client.h"
 #include "gfx_d3d/r_font.h"
 #include "ui/ui.h"
 #include "universal/q_shared.h"
+#include "universal/dvar.h"
 #include "qcommon/qcommon.h"
 #include "qcommon/threads.h"
 #include "t6_static.h"
@@ -27,6 +30,33 @@ extern "C" __declspec(dllimport) int __stdcall D3DPERF_EndEvent();
 
 // The completion for the line being typed is offered again after a key that isn't Tab.
 T6_STATIC bool s_shouldCompleteCmd T6_AT("", "s_shouldCompleteCmd");
+
+// Completion: what is being completed, and what FindMatches found for it among the commands and dvars.
+T6_STATIC const char *s_completionString T6_AT("", "s_completionString");
+T6_STATIC char s_shortestMatch[1024] T6_AT("", "s_shortestMatch");  // the matches' common start
+T6_STATIC int s_matchCount T6_AT("", "s_matchCount");
+T6_STATIC int s_prefixMatchCount T6_AT("", "s_prefixMatchCount");  // matches that start with the string
+T6_STATIC bool s_hasExactMatch T6_AT("", "s_hasExactMatch");       // s_shortestMatch is a whole name
+
+// cl_console.cpp
+extern bool con_ignoreMatchPrefixOnly;  // count every match as a prefix match regardless of con_matchPrefixOnly
+extern int con_inputMaxMatchesShown;
+extern const dvar_t *con_matchPrefixOnly;
+const char *Con_TokenizeInput();
+bool Con_IsAutoCompleteMatch(const char *query, const char *matchToText, int matchTextLen);
+bool Con_IsDvarCommand(const char *cmd);
+bool Con_AnySpaceAfterCommand();
+bool Con_HasTooManyMatchesToShow();
+void Con_AutoCompleteFromList(const char **const strings, unsigned int stringCount, const char *prefix,
+                              char *const completed, unsigned int sizeofCompleted);  // const: the original's mangling
+
+// cmd.cpp
+int Cmd_Argc();
+void Cmd_EndTokenizedString();
+void Cmd_ForEach(void (*callback)(const char *));
+const char **Cmd_GetAutoCompleteFileList(const char *cmdName, int *fileCount, int allocTrackType);
+
+void Sys_FreeFileList(char **list);  // universal/com_files.cpp (FS_FreeFileList)
 
 enum keyNum_t
 {
@@ -265,6 +295,278 @@ bool Field_CharEvent(LocalClientNum_t localClientNum, const ScreenPlacement *scr
 	}
 	Field_AdjustScroll(localClientNum, scrPlace, edit);
 	return changed;
+}
+
+// 004FD4F0  client/cl_keys.cpp:827
+// Cmd_ForEach's and Dvar_ForEachName's callback: counts a name matching what is being completed, and narrows the
+// matches' common start. A match counts as a prefix match when it starts with the string, or always while
+// con_matchPrefixOnly is set and not ignored; while there are prefix matches only they narrow the common start.
+void FindMatches(const char *s)
+{
+	const int len = (int)strlen(s_completionString);
+	if (!Con_IsAutoCompleteMatch(s, s_completionString, len))
+		return;
+	bool isPrefixMatch;
+	if ((!con_ignoreMatchPrefixOnly && Dvar_GetBool(con_matchPrefixOnly)) || !I_strnicmp(s, s_completionString, len))
+	{
+		++s_prefixMatchCount;
+		isPrefixMatch = true;
+	}
+	else
+	{
+		isPrefixMatch = false;
+	}
+	++s_matchCount;
+	if (s_matchCount == 1 || (isPrefixMatch && s_prefixMatchCount == 1))
+	{
+		I_strncpyz(s_shortestMatch, s, sizeof(s_shortestMatch));
+		s_hasExactMatch = true;
+	}
+	else if (!s_prefixMatchCount)
+	{
+		I_strncpyz(s_shortestMatch, s_completionString, sizeof(s_shortestMatch));
+		s_hasExactMatch = false;
+	}
+	else if (isPrefixMatch)
+	{
+		int i;
+		for (i = 0; s[i]; i++)
+		{
+			if (tolower(s_shortestMatch[i]) != tolower(s[i]))
+				break;
+		}
+		if (s[i] && (!s_hasExactMatch || s_shortestMatch[i]))
+		{
+			s_shortestMatch[i] = 0;
+			s_hasExactMatch = false;
+		}
+		else
+		{
+			s_shortestMatch[i] = 0;
+			s_hasExactMatch = true;
+		}
+	}
+}
+
+// 004FD660  client/cl_keys.cpp:876
+// Cmd_ForEach's and Dvar_ForEachName's callback: prints a name containing the common start, only names starting
+// with it unless con_matchPrefixOnly is set and ignored.
+void PrintMatches(const char *s)
+{
+	if (!con_ignoreMatchPrefixOnly || !Dvar_GetBool(con_matchPrefixOnly))
+	{
+		if (I_strnicmp(s, s_shortestMatch, (int)strlen(s_shortestMatch)))
+			return;
+	}
+	if (I_stristr(s, s_shortestMatch))
+		Com_Printf(0, "    %s\n", s);
+}
+
+// 004FD6E0  client/cl_keys.cpp:888
+// Appends the tokenized line's arguments to the console's line, each after a space, quoted if it has a space.
+void keyConcatArgs()
+{
+	for (int i = 1; i < Cmd_Argc(); i++)
+	{
+		I_strncat(g_consoleField.buffer, sizeof(g_consoleField.buffer), " ");
+		const char *arg;
+		for (arg = Cmd_Argv(i); *arg; arg++)
+		{
+			if (*arg == ' ')
+			{
+				I_strncat(g_consoleField.buffer, sizeof(g_consoleField.buffer), "\"");
+				break;
+			}
+		}
+		I_strncat(g_consoleField.buffer, sizeof(g_consoleField.buffer), Cmd_Argv(i));
+		if (*arg == ' ')
+			I_strncat(g_consoleField.buffer, sizeof(g_consoleField.buffer), "\"");
+	}
+}
+
+// 004FD790  client/cl_keys.cpp:931 (replaceCount in EDI: link-time code generation)
+// Replaces the last replaceCount characters of the console's line (trailing spaces aside) with the replacement.
+void ReplaceConsoleInputArgument(int replaceCount, const char *replacement)
+{
+	assert_at(935, replacement);
+	if (!*replacement)
+		return;
+	int cmdLineLen = (int)strlen(g_consoleField.buffer);
+	while (cmdLineLen && isspace(g_consoleField.buffer[cmdLineLen - 1]))
+		--cmdLineLen;
+	assertf_at(942, replaceCount < cmdLineLen, "%s",
+	           va("%s: %i, %i", g_consoleField.buffer, replaceCount, cmdLineLen));
+	I_strncpyz(&g_consoleField.buffer[cmdLineLen - replaceCount], replacement,
+	           (int)sizeof(g_consoleField.buffer) - (cmdLineLen - replaceCount));
+}
+
+// 004FD850  client/cl_keys.cpp:950
+// Completes a command's file argument from the files its auto-complete directory lists, without the extension.
+void CompleteCmdArgument()
+{
+	const char *cmdName = Con_TokenizeInput();
+	const char *prefix = Cmd_Argv(1);
+	if (!*prefix)
+	{
+		Cmd_EndTokenizedString();
+		return;
+	}
+	int fileCount;
+	const char **files = Cmd_GetAutoCompleteFileList(cmdName, &fileCount, 12);
+	Cmd_EndTokenizedString();
+	if (!fileCount)
+		return;
+	char arg[256];
+	Con_AutoCompleteFromList(files, fileCount, prefix, arg, sizeof(arg));
+	Sys_FreeFileList((char **)files);
+	Com_StripExtension(arg, arg);
+	ReplaceConsoleInputArgument((int)strlen(prefix), arg);
+}
+
+// 004FD920  client/cl_keys.cpp:980
+// Completes an enum dvar's value from its domain.
+void CompleteDvarArgument()
+{
+	const dvar_t *dvar = Dvar_FindVar(Con_TokenizeInput());
+	assert_at(988, dvar);
+	if (Dvar_GetType(dvar) != DVAR_TYPE_ENUM)
+	{
+		Cmd_EndTokenizedString();
+		return;
+	}
+	const char *prefix = Cmd_Argv(1);
+	if (*prefix)
+	{
+		char dvarValue[256];
+		const unsigned int stringCount = Dvar_GetDomainEnumStringCount(dvar);
+		const char **strings = Dvar_GetDomainEnumStrings(dvar);
+		Con_AutoCompleteFromList(strings, stringCount, prefix, dvarValue, sizeof(dvarValue));
+		ReplaceConsoleInputArgument((int)strlen(prefix), dvarValue);
+	}
+	Cmd_EndTokenizedString();
+}
+
+// 004FDA00  client/cl_keys.cpp:1006 (matchLenAfterCmds in ESI: link-time code generation)
+// Finds the matches among the commands (when searched) and then the dvars; the common start's length after each.
+void UpdateMatches(bool searchCmds, int *matchLenAfterCmds, int *matchLenAfterDvars)
+{
+	s_matchCount = 0;
+	s_prefixMatchCount = 0;
+	s_shortestMatch[0] = 0;
+	if (searchCmds)
+	{
+		Cmd_ForEach(FindMatches);
+		*matchLenAfterCmds = (int)strlen(s_shortestMatch);
+	}
+	else
+	{
+		*matchLenAfterCmds = 0;
+	}
+	Dvar_ForEachName(FindMatches);
+	*matchLenAfterDvars = (int)strlen(s_shortestMatch);
+}
+
+// 004FDA80  client/cl_keys.cpp:1025
+// Tab on the console's line: completes the command or dvar name (or, after a dvar's name, an enum dvar's value) to
+// the matches' common start, as a command (a backslash first). With one match, or an exact one followed by a space,
+// it goes on to a space or to the argument; with several it lists them unless there are too many. With
+// con_matchPrefixOnly set, matches that only contain the string count too while there are few enough to show.
+void CompleteCommand(LocalClientNum_t localClientNum)
+{
+	const char *originalCommand = Con_TokenizeInput();
+	s_completionString = originalCommand;
+	s_shortestMatch[0] = 0;
+	s_matchCount = 0;
+	s_prefixMatchCount = 0;
+	if (!*s_completionString)
+	{
+		Cmd_EndTokenizedString();
+		return;
+	}
+	bool isDvarCommand;
+	if (Cmd_Argc() > 1 && Con_IsDvarCommand(s_completionString))
+	{
+		isDvarCommand = true;
+		s_completionString = Cmd_Argv(1);
+	}
+	else
+	{
+		isDvarCommand = false;
+	}
+	int matchLenAfterCmds = 0;
+	int matchLenAfterDvars = 0;
+	if (Dvar_GetBool(con_matchPrefixOnly))
+	{
+		con_ignoreMatchPrefixOnly = true;
+		UpdateMatches(!isDvarCommand, &matchLenAfterCmds, &matchLenAfterDvars);
+		if (s_matchCount > con_inputMaxMatchesShown)
+		{
+			con_ignoreMatchPrefixOnly = false;
+			UpdateMatches(!isDvarCommand, &matchLenAfterCmds, &matchLenAfterDvars);
+			if (!s_matchCount)
+			{
+				con_ignoreMatchPrefixOnly = true;
+				UpdateMatches(!isDvarCommand, &matchLenAfterCmds, &matchLenAfterDvars);
+			}
+		}
+	}
+	else
+	{
+		con_ignoreMatchPrefixOnly = false;
+		UpdateMatches(!isDvarCommand, &matchLenAfterCmds, &matchLenAfterDvars);
+	}
+	if (!s_matchCount)
+	{
+		Cmd_EndTokenizedString();
+		return;
+	}
+	const field_t savedField = g_consoleField;
+	bool useExactMatch;
+	if (isDvarCommand || s_matchCount == 1 || (s_hasExactMatch && Con_AnySpaceAfterCommand()))
+	{
+		useExactMatch = true;
+		if (isDvarCommand)
+			Com_sprintf(g_consoleField.buffer, sizeof(g_consoleField.buffer), "\\%s %s", originalCommand,
+			            s_shortestMatch);
+		else
+			Com_sprintf(g_consoleField.buffer, sizeof(g_consoleField.buffer), "\\%s", s_shortestMatch);
+	}
+	else
+	{
+		useExactMatch = false;
+		Com_sprintf(g_consoleField.buffer, sizeof(g_consoleField.buffer), "\\%s", s_shortestMatch);
+	}
+	g_consoleField.cursor = (int)strlen(g_consoleField.buffer);
+	// the rest of the line as typed: after the completed string where it is found, else the arguments re-joined
+	const char *rest = strstr(savedField.buffer, s_completionString);
+	if (rest)
+		I_strncat(g_consoleField.buffer, sizeof(g_consoleField.buffer), rest + strlen(s_completionString));
+	else
+		keyConcatArgs();
+	if (useExactMatch)
+	{
+		if (!isDvarCommand)
+		{
+			if (Cmd_Argc() == 1)
+				I_strncat(g_consoleField.buffer, sizeof(g_consoleField.buffer), " ");
+			else if (Cmd_Argc() == 2)
+			{
+				if (matchLenAfterCmds == matchLenAfterDvars)
+					CompleteCmdArgument();
+				else
+					CompleteDvarArgument();
+			}
+		}
+		g_consoleField.cursor = (int)strlen(g_consoleField.buffer);
+	}
+	else if (Con_HasTooManyMatchesToShow())
+	{
+		Com_Printf(0, "]%s\n", g_consoleField.buffer);
+		Cmd_ForEach(PrintMatches);
+		Dvar_ForEachName(PrintMatches);
+	}
+	Cmd_EndTokenizedString();
+	Field_AdjustScroll(localClientNum, &scrPlaceFull, &g_consoleField);
 }
 
 // 004FE000  client/cl_keys.cpp:1161 (the key in EAX: link-time code generation)

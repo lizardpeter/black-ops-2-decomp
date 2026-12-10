@@ -224,3 +224,189 @@ CASES = [
     {"name": "CL_CharEvent", "ret": "void", "builds": SERVER, "fakes": CONSOLE_FAKES, "observe": CONSOLE_SEEN,
      "imports": CONSOLE_IMPORTS, "inputs": console_inputs(300, TYPED, 3592)},
 ]
+
+
+# --- completion: FindMatches, PrintMatches, keyConcatArgs, ReplaceConsoleInputArgument, CompleteCmdArgument,
+# CompleteDvarArgument, UpdateMatches and CompleteCommand. The original Cmd_ForEach and Dvar_ForEachName walk a
+# command list and a sorted dvar array laid out here (Dvar_Sort faked); the line is tokenized by fakes of
+# Con_TokenizeInput/Cmd_Argc/Cmd_Argv; con_matchPrefixOnly's value, the dvar's type and enum domain, a command's file
+# list and what Con_AutoCompleteFromList completes to come from the case.
+CMD_FUNCTIONS, SORTED_DVARS, DVAR_COUNT = 0x01D4F494, 0x07987690, 0x079EF020
+IGNORE_PREFIX_ONLY, MAX_SHOWN, PREFIX_ONLY_DVAR = 0x012186A4, 0x00D97034, 0x079874A8
+S_COMPLETION, S_SHORTEST, S_MATCHES, S_PREFIX_MATCHES, S_EXACT = 0x0122DDF4, 0x0122DE00, 0x0122E320, 0x0122DDF8, 0x0122DDFD
+STRINGS, CMD_NODES, DVARS, FILES, OUT = OBJECTS + 0x4000, OBJECTS + 0x6000, OBJECTS + 0x7000, OBJECTS + 0x8000, OBJECTS + 0x9000
+COMMANDS = ["map", "map_restart", "map_rotate", "fast_restart", "quit", "kick", "MapTest", "say", "vstr"]
+DVAR_NAMES = ["mapname", "g_gametype", "cg_fov", "cg_fovScale", "con_matchPrefixOnly", "sv_hostname", "name", "fov",
+              "map_spawn"]
+C = {}
+
+
+def strings_writer(w, texts):
+    """Lays out C strings from STRINGS; returns their addresses."""
+    addrs, at = [], STRINGS
+    for t in texts:
+        w.write(at, t.encode() + b"\0")
+        addrs.append(at)
+        at += len(t.encode()) + 1
+    return addrs
+
+
+def cstr_arg(mu, i):
+    out = bytearray()
+    a = arg(mu, i)
+    while True:
+        b = mu.mem_read(a + len(out), 1)[0]
+        if not b:
+            return out.decode()
+        out.append(b)
+
+
+def complete_list(mu):
+    completed, size = arg(mu, 3), arg(mu, 4)
+    text = C["completed"].encode()[:size - 1] + b"\0"
+    mu.mem_write(completed, text)
+
+
+def file_list(mu):
+    mu.mem_write(arg(mu, 1), struct.pack("<i", C["files"]))
+    return FILES
+
+
+COMPLETE_FAKES = dict(CONSOLE_FAKES, **{
+    "Dvar_GetBool": lambda mu: C["prefixOnly"], "Dvar_Sort": lambda mu: None,
+    "Con_TokenizeInput": lambda mu: C["argv"][0] if C["argv"] else C["empty"],
+    "Cmd_Argc": lambda mu: len(C["argv"]),
+    "Cmd_Argv": lambda mu: C["argv"][arg(mu, 0)] if 0 <= arg(mu, 0) < len(C["argv"]) else C["empty"],
+    "Cmd_EndTokenizedString": lambda mu: None, "Con_IsDvarCommand": lambda mu: C["isDvarCmd"],
+    "Con_AnySpaceAfterCommand": lambda mu: C["space"], "Con_HasTooManyMatchesToShow": lambda mu: C["tooMany"],
+    "Con_AutoCompleteFromList": complete_list, "Dvar_FindVar": lambda mu: DVARS + 0x800,
+    "Dvar_GetType": lambda mu: C["type"], "Dvar_GetDomainEnumStringCount": lambda mu: 3,
+    "Dvar_GetDomainEnumStrings": lambda mu: FILES + 0x100, "Cmd_GetAutoCompleteFileList": file_list,
+    "Sys_FreeFileList": lambda mu: None,
+    "Assert_MyHandler": lambda mu: 1})  # an assert that is ignored: the code carries on, as in the original
+del COMPLETE_FAKES["CompleteCommand"]  # Console_Key's cases fake it; here it is under test
+COMPLETE_SEEN = dict(CONSOLE_SEEN, **{
+    "Cmd_EndTokenizedString": "", "Con_AnySpaceAfterCommand": "", "Con_HasTooManyMatchesToShow": "",
+    "Con_AutoCompleteFromList": "iisxi", "Cmd_GetAutoCompleteFileList": "sxi", "Sys_FreeFileList": "i",
+    "Dvar_FindVar": "s", "Con_IsDvarCommand": "s", "Cmd_ForEach": "q", "Dvar_ForEachName": "q",
+    "Assert_MyHandler": "siiss"})
+
+
+def complete_state(r):
+    line = r.choice(["", "ma", "map", "map ", "map mp_r", "MAP", "fov", "cg_f", "cg_fov 9", "g_gametype d",
+                     "\\map_r", "/qu", "say hello there", "zzz", "map \"a b\" c", "fast", "vs", "x" * 200,
+                     "set cg_f", "seta na", "reset map", "set g_gametype d", "map_restart " + "y" * 120])
+    return {"line": line, "prefixOnly": r.choice([0, 1]), "isDvarCmd": r.choice([0, 0, 1]),
+            "space": r.choice([0, 1]), "tooMany": r.choice([0, 1]), "type": r.choice([7, 7, 0, 5]),
+            "files": r.choice([0, 1, 3]), "completed": r.choice(["", "mp_raid.ff", "dm", "mp_raid"]),
+            "maxShown": r.choice([0, 2, 24]), "cmds": r.sample(COMMANDS, r.randint(0, len(COMMANDS))),
+            "dvars": sorted(r.sample(DVAR_NAMES, r.randint(0, len(DVAR_NAMES))), key=str.lower),
+            "ignore": r.choice([0, 1]), "shortest": r.choice(["", "map", "map_r", "cg_fov", "MAP"]),
+            "exact": r.choice([0, 1]), "matches": r.choice([0, 1, 2, 5]), "prefixMatches": r.choice([0, 1, 3]),
+            "completion": r.choice(["map", "ma", "fov", "M", "cg_fov"]), "render": 0,
+            # the console line's width and font (narrow: the completed line scrolls), and whether the tokens are
+            # the line's own words (otherwise the completed string isn't found in it and the arguments are re-joined)
+            "width": r.choice([300, 300, 40, 8]), "fixed": r.choice([1, 1, 0]), "ownTokens": r.choice([1, 1, 0])}
+
+
+def complete_setup(p, extra=None):
+    def run(w):
+        console_setup(dict(console_state(random.Random(0)), line=p["line"], cursor=len(p["line"]), clip=None,
+                           ctrl=0, shift=0, alt=0, render=0))(w)
+        C.clear()
+        C.update(p)
+        tokens = p["line"].lstrip("\\/").split()
+        if not p["ownTokens"]:
+            tokens = [t.upper() for t in tokens]
+        texts = tokens + [""] + p["cmds"] + p["dvars"] + [p["completion"]] + (extra or [])
+        addrs = strings_writer(w, texts)
+        C["argv"], C["empty"] = addrs[:len(tokens)], addrs[len(tokens)]
+        names = addrs[len(tokens) + 1:]
+        cmd_addrs, dvar_addrs = names[:len(p["cmds"])], names[len(p["cmds"]):len(p["cmds"]) + len(p["dvars"])]
+        C["completionAddr"] = names[len(p["cmds"]) + len(p["dvars"])]
+        C["extra"] = names[len(p["cmds"]) + len(p["dvars"]) + 1:]
+        head = 0
+        for i, a in reversed(list(enumerate(cmd_addrs))):
+            node = CMD_NODES + 0x20 * i
+            w.write(node, struct.pack("<II", head, a))
+            head = node
+        w.write(CMD_FUNCTIONS, struct.pack("<I", head))
+        for i, a in enumerate(dvar_addrs):
+            w.write(DVARS + 0x20 * i, struct.pack("<I", a))
+            w.write(SORTED_DVARS + 4 * i, struct.pack("<I", DVARS + 0x20 * i))
+        w.write(DVAR_COUNT, struct.pack("<i", len(dvar_addrs)))
+        w.write(IGNORE_PREFIX_ONLY, bytes([p["ignore"]]))
+        w.write(MAX_SHOWN, struct.pack("<i", p["maxShown"]))
+        w.write(PREFIX_ONLY_DVAR, struct.pack("<I", DVARS + 0x900))
+        w.write(S_COMPLETION, struct.pack("<I", C["completionAddr"]))
+        w.write(S_SHORTEST, p["shortest"].encode().ljust(1024, b"\0"))
+        w.write(S_MATCHES, struct.pack("<i", p["matches"]))
+        w.write(S_PREFIX_MATCHES, struct.pack("<i", p["prefixMatches"]))
+        w.write(S_EXACT, bytes([p["exact"]]))
+        w.write(OUT, b"\0" * 8)
+        w.write(CONSOLE_FIELD + 0xC, struct.pack("<i", p["width"]))
+        w.write(CONSOLE_FIELD + 0x14, struct.pack("<i", p["fixed"]))
+    return run
+
+
+def complete_inputs(n, seed, args=lambda p: [], extra=lambda p: None):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        p = complete_state(r)
+        out.append({"args": args(p), "setup": complete_setup(p, extra(p))})
+    return out
+
+
+NAME_SLOT = OBJECTS + 0xA000  # FindMatches' and PrintMatches' name, written by the setup
+
+
+def named_inputs(n, seed):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        p = complete_state(r)
+        name = r.choice(COMMANDS + DVAR_NAMES + ["", "m", "MAP_RESTART", "cg_fovscale", "xmap"])
+        base = complete_setup(p)
+
+        def setup(w, base=base, name=name):
+            base(w)
+            w.write(NAME_SLOT, name.encode() + b"\0")
+        out.append({"args": [NAME_SLOT], "setup": setup})
+    return out
+
+
+def replace_inputs(n, seed):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        p = complete_state(r)
+        p["line"] = r.choice(["map mp_r", "map mp_r   ", "cg_fov 9", "g_gametype d ", "ab", "x" * 254 + " q"])
+        text = r.choice(["", "mp_raid", "dm", "z" * 300])
+        base = complete_setup(p)
+
+        def setup(w, base=base, text=text):
+            base(w)
+            w.write(NAME_SLOT, text.encode() + b"\0")
+        out.append({"args": [r.choice([0, 1, 2, 4]), NAME_SLOT], "setup": setup})
+    return out
+
+
+CASES += [
+    {"name": "FindMatches", "ret": "void", "builds": SERVER, "fakes": COMPLETE_FAKES, "observe": COMPLETE_SEEN,
+     "inputs": named_inputs(400, 827)},
+    {"name": "PrintMatches", "ret": "void", "builds": SERVER, "fakes": COMPLETE_FAKES, "observe": COMPLETE_SEEN,
+     "inputs": named_inputs(200, 876)},
+    {"name": "keyConcatArgs", "ret": "void", "builds": SERVER, "fakes": COMPLETE_FAKES, "observe": COMPLETE_SEEN,
+     "inputs": complete_inputs(150, 888)},
+    {"name": "ReplaceConsoleInputArgument", "ret": "void", "builds": SERVER, "fakes": COMPLETE_FAKES,
+     "observe": COMPLETE_SEEN, "inputs": replace_inputs(200, 931)},
+    {"name": "CompleteCmdArgument", "ret": "void", "builds": SERVER, "fakes": COMPLETE_FAKES,
+     "observe": COMPLETE_SEEN, "inputs": complete_inputs(150, 950)},
+    {"name": "CompleteDvarArgument", "ret": "void", "builds": SERVER, "fakes": COMPLETE_FAKES,
+     "observe": COMPLETE_SEEN, "inputs": complete_inputs(150, 980)},
+    {"name": "UpdateMatches", "ret": "void", "builds": SERVER, "fakes": COMPLETE_FAKES, "observe": COMPLETE_SEEN,
+     "inputs": complete_inputs(200, 1006, args=lambda p: [p["isDvarCmd"], OUT, OUT + 4])},
+    {"name": "CompleteCommand", "ret": "void", "builds": SERVER, "fakes": COMPLETE_FAKES, "observe": COMPLETE_SEEN,
+     "inputs": complete_inputs(500, 1025, args=lambda p: [0])},
+]

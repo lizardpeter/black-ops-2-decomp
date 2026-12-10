@@ -928,3 +928,11 @@ CoDMPServer_PC	004FE050	matches	src/client/cl_keys.cpp	Console_IsScrollDownKey; 
 CoDMPServer_PC	004FF740	matches	src/client/cl_keys.cpp	Console_Key; tests/differential/test_cl_keys.py
 CoDMPServer_PC	005014F0	matches	src/client/cl_keys.cpp	CL_ConsoleCharEvent; tests/differential/test_cl_keys.py
 CoDMPServer_PC	00501520	matches	src/client/cl_keys.cpp	CL_CharEvent; tests/differential/test_cl_keys.py
+CoDMPServer_PC	004FD4F0	matches	src/client/cl_keys.cpp	FindMatches; tests/differential/test_cl_keys.py
+CoDMPServer_PC	004FD660	matches	src/client/cl_keys.cpp	PrintMatches; tests/differential/test_cl_keys.py
+CoDMPServer_PC	004FD6E0	matches	src/client/cl_keys.cpp	keyConcatArgs; tests/differential/test_cl_keys.py
+CoDMPServer_PC	004FD790	matches	src/client/cl_keys.cpp	ReplaceConsoleInputArgument; tests/differential/test_cl_keys.py
+CoDMPServer_PC	004FD850	matches	src/client/cl_keys.cpp	CompleteCmdArgument; tests/differential/test_cl_keys.py
+CoDMPServer_PC	004FD920	matches	src/client/cl_keys.cpp	CompleteDvarArgument; tests/differential/test_cl_keys.py
+CoDMPServer_PC	004FDA00	matches	src/client/cl_keys.cpp	UpdateMatches; tests/differential/test_cl_keys.py
+CoDMPServer_PC	004FDA80	matches	src/client/cl_keys.cpp	CompleteCommand; tests/differential/test_cl_keys.py

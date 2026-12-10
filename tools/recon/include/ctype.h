@@ -1,6 +1,7 @@
 // VC100 (VS2010) <ctype.h>, as far as the reconstruction needs it.
 //
-// Build environment, not game source. tolower and isalnum are real functions in the original (_tolower, _isalnum),
+// Build environment, not game source. tolower, isalnum and isspace are real functions in the original (_tolower, _isalnum,
+// _isspace),
 // called with a char sign-extended to int, as here.
 #pragma once
 
@@ -10,6 +11,7 @@ extern "C" {
 
 int tolower(int c);
 int isalnum(int c);
+int isspace(int c);
 
 #ifdef __cplusplus
 }
