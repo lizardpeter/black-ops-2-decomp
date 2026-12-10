@@ -923,3 +923,8 @@ CoDMPServer_PC	004FD280	matches	src/client/cl_keys.cpp	Field_AdjustScroll; tests
 CoDMPServer_PC	004FD490	matches	src/client/cl_keys.cpp	Field_Paste; tests/differential/test_cl_keys.py
 CoDMPServer_PC	004FF050	matches	src/client/cl_keys.cpp	Field_KeyDownEvent; tests/differential/test_cl_keys.py
 CoDMPServer_PC	004FF400	matches	src/client/cl_keys.cpp	Field_CharEvent; tests/differential/test_cl_keys.py
+CoDMPServer_PC	004FE000	matches	src/client/cl_keys.cpp	Console_IsScrollUpKey; tests/differential/test_cl_keys.py
+CoDMPServer_PC	004FE050	matches	src/client/cl_keys.cpp	Console_IsScrollDownKey; tests/differential/test_cl_keys.py
+CoDMPServer_PC	004FF740	matches	src/client/cl_keys.cpp	Console_Key; tests/differential/test_cl_keys.py
+CoDMPServer_PC	005014F0	matches	src/client/cl_keys.cpp	CL_ConsoleCharEvent; tests/differential/test_cl_keys.py
+CoDMPServer_PC	00501520	matches	src/client/cl_keys.cpp	CL_CharEvent; tests/differential/test_cl_keys.py

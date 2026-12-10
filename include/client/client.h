@@ -56,6 +56,14 @@ enum clientMigState_t
 	CMSTATE_COUNT = 4,
 };
 
+// keyCatchers: who gets the keys (CL_CharEvent 00501520 tests them in this order).
+enum
+{
+	KEYCATCH_CONSOLE = 0x1,
+	KEYCATCH_UI = 0x8,
+	KEYCATCH_MESSAGE = 0x20,  // the chat line
+};
+
 struct clientUIActive_t
 {
 	int flags;
@@ -339,3 +347,30 @@ void Field_Clear(field_t *edit);
 void Field_AdjustScroll(LocalClientNum_t localClientNum, const ScreenPlacement *scrPlace, field_t *edit);
 bool Field_Paste(LocalClientNum_t localClientNum, const ScreenPlacement *scrPlace, field_t *edit);
 bool Field_CharEvent(LocalClientNum_t localClientNum, const ScreenPlacement *scrPlace, field_t *edit, int ch);
+
+// The console's input line and its history (cl_console.cpp; the Store build has none of these).
+#define COMMAND_HISTORY 32
+extern field_t g_consoleField;
+extern field_t historyEditLines[COMMAND_HISTORY];
+extern int historyLine;      // the history line being shown
+extern int nextHistoryLine;  // the line the next command goes into (lines count up; their slot is this % 32)
+extern int g_console_field_width;
+extern float g_console_char_height;
+
+// cl_console.cpp
+bool Con_CycleAutoComplete(int step);
+bool Con_CancelAutoComplete();
+void Con_AllowAutoCompleteCycling(bool isAllowed);
+bool Con_CommitToAutoComplete();
+void Con_PageUp();
+void Con_PageDown();
+void Con_Top();
+void Con_Bottom();
+
+// cl_keys.cpp
+void CompleteCommand(LocalClientNum_t localClientNum);
+void Console_Key(LocalClientNum_t localClientNum, int key);
+void CL_ConsoleCharEvent(LocalClientNum_t localClientNum, int key);
+void CL_CharEvent(LocalClientNum_t localClientNum, int key);
+
+bool CL_AllLocalClientsDisconnected();  // cl_main.cpp

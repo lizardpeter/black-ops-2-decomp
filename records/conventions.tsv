@@ -54,3 +54,6 @@ CoDMPServer_PC	0078A2C0	LargeLocal::LargeLocal	ecx,stack	__thiscall: this in ECX
 CoDMPServer_PC	0078A060	LargeLocal::~LargeLocal	ecx	__thiscall: this in ECX
 CoDMPServer_PC	0078A340	LargeLocal::GetBuf	ecx	__thiscall: this in ECX
 CoDMPServer_PC	004FF050	Field_KeyDownEvent	stack,stack,esi,stack	edit live-in ESI ([ESI+0x18] is the buffer at 004FF06C, and ESI is pushed as Field_Paste's third argument); localClientNum at [EBP+8], scrPlace at [EBP+0xC], key at [EBP+0x10]
+CoDMPServer_PC	004FE000	Console_IsScrollUpKey	eax,stack,stack	key live-in EAX (compared with 0xCE at 004FE003, pushed to tolower); isShiftDown at [EBP+8], isCtrlDown at [EBP+0xC]; Console_Key sets EAX from the key before the call (004FF830)
+CoDMPServer_PC	004FE050	Console_IsScrollDownKey	eax,stack,stack	key live-in EAX (compared with 0xCD); isShiftDown at [EBP+8], isCtrlDown at [EBP+0xC]; Console_Key sets EAX from the key (004FF8A7)
+CoDMPServer_PC	005014F0	CL_ConsoleCharEvent	ecx,eax	no frame: ECX pushed as Field_CharEvent's localClientNum, EAX as its character; CL_CharEvent sets EAX = key, ECX = localClientNum (005015E4)

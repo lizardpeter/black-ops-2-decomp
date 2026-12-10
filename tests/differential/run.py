@@ -19,7 +19,8 @@ takes the standard one.
 A case whose `fakes` name a function the build doesn't identify yet is reported as blocked, not run. A case passes
 when, for every input, both runs return the same value (floats compared bit for bit), leave the same
 bytes in every buffer passed by pointer, write the same bytes to the images' globals, and make the same observed
-calls. An input on which the original itself faults is skipped; a case with no usable input is untestable.
+calls. An input on which the original itself faults is skipped (and counted in the report, with the first fault); a case with
+no usable input is untestable.
 
 --enhanced tests build/<build>/enhanced/recon.dll instead: every function must still match the original except the
 ones enhanced/ overrides, which tests/enhanced/ checks against their patches (records/patches.tsv).
@@ -261,13 +262,16 @@ def main():
         verdict, used = "pass", 0
         seen = set()
         cover = (seen, va, va + sizes[va]) if va in sizes else None
+        skipped, first_fault = 0, None
         for index, inp in enumerate(case["inputs"]):
             if isinstance(inp, dict) and inp.get("builds") and build not in inp["builds"]:
                 continue  # an input one build can't be compared on (the input's comment says why)
             args, setup = (inp["args"], inp.get("setup")) if isinstance(inp, dict) else (inp, None)
             want = m.call(va, args, case["ret"], setup, fakes, observe, convention=conventions.get(va), cover=cover)
             if isinstance(want[0], str) and want[0].startswith("fault"):
-                continue  # the original itself crashes on this input: not a usable case
+                skipped += 1  # the original itself crashes on this input: not a usable case
+                first_fault = first_fault or want[0]
+                continue
             got = m.call(target, args, case["ret"], setup, fakes, observe,
                          convention=recon_convention(r["symbol"], len(args)))
             if isinstance(got[0], str) and "UC_ERR_INSN_INVALID" in got[0] and trap_at(got[0]):
@@ -302,7 +306,11 @@ def main():
         results.append([build, r["va"], r["symbol"], used, verdict.split("\n")[0]])
         tag = "ok  " if verdict == "pass" else ("UNTESTABLE" if verdict.startswith("untestable") else
                                                 "blocked   " if verdict.startswith("blocked") else "FAIL")
-        print(f"{tag} {r['va']} {name}  ({used} cases)" + ("" if verdict == "pass" else f"\n     {verdict}"))
+        # skipped inputs are reported, so a missing fake (one that makes the original fault on part of the inputs)
+        # shows instead of quietly shrinking the case
+        print(f"{tag} {r['va']} {name}  ({used} cases"
+              + (f"; {skipped} skipped, the original faults: first {first_fault}" if skipped and used else "") + ")"
+              + ("" if verdict == "pass" else f"\n     {verdict}"))
 
     if coverage:
         (out / "coverage.tsv").write_text("va\tname\tinputs\treached\tbranch_targets\tmissed\n" +
