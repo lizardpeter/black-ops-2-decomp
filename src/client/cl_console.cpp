@@ -154,11 +154,26 @@ extern const dvar_t *con_typewriterPrintSpeed;
 extern const dvar_t *con_typewriterDecayStartTime;
 extern const dvar_t *con_typewriterDecayDuration;
 extern const dvar_t *con_typewriterColorBase;
+extern char con_gameMsgWindowNMsgTime_Names[4][26];
+extern char con_gameMsgWindowNMsgTime_Descs[4][69];
+extern char con_gameMsgWindowNLineCount_Names[4][28];
+extern char con_gameMsgWindowNLineCount_Descs[4][73];
+extern char con_gameMsgWindowNScrollTime_Names[4][29];
+extern char con_gameMsgWindowNScrollTime_Descs[4][84];
+extern char con_gameMsgWindowNFadeInTime_Names[4][29];
+extern char con_gameMsgWindowNFadeInTime_Descs[4][54];
+extern char con_gameMsgWindowNFadeOutTime_Names[4][30];
+extern char con_gameMsgWindowNFadeOutTime_Descs[4][55];
+extern char con_gameMsgWindowNSplitscreenScale_Names[4][35];
+extern char con_gameMsgWindowNSplitscreenScale_Descs[4][48];
+T6_STATIC const float defaultGameMessageTimes[4] T6_AT("", "defaultGameMessageTimes");
+T6_STATIC const int defaultGameMessageWindowLineCounts[4] T6_AT("", "defaultGameMessageWindowLineCounts");
 extern const dvar_t *con_typewriterColorGlowCheckpoint;
 extern const dvar_t *con_typewriterColorGlowCompleted;
 extern const dvar_t *con_typewriterColorGlowFailed;
 extern const dvar_t *con_typewriterColorGlowUpdated;
 void Con_OneTimeInit();
+void Con_InitMessageBuffer();
 bool Con_IsChannelVisible(print_msg_dest_t dest, int channel, int errorflags);  // qcommon/con_channels.cpp
 char CL_ConsolePrint_AddLine(LocalClientNum_t localClientNum, int channel, const char *txt, int duration,
                              int pixelWidth, char color, int flags);
@@ -443,6 +458,68 @@ void Con_InitClientAssets()
 {
 	Con_CheckResize();
 }
+
+// One game message window's dvar: its name and description written into the window's buffers from their formats,
+// checked to fill them exactly (asserts at the macro's line), then registered.
+#define CON_REGISTER_GAMEMSG_DVAR(line, var, nameFormat, descFormat, registration)                              \
+	do                                                                                                       \
+	{                                                                                                        \
+		char *dvarName = var##_Names[gameWindowIndex];                                                       \
+		sprintf(dvarName, nameFormat, gameWindowIndex);                                                      \
+		asserttext_at(line, strlen(dvarName) == sizeof(var##_Names[gameWindowIndex]) - 1,                    \
+		              "strlen( dvarName ) == sizeof( " #var "_Names[gameWindowIndex] ) - 1");                 \
+		char *dvarDesc = var##_Descs[gameWindowIndex];                                                       \
+		sprintf(dvarDesc, descFormat, gameWindowIndex);                                                      \
+		asserttext_at(line, strlen(dvarDesc) == sizeof(var##_Descs[gameWindowIndex]) - 1,                    \
+		              "strlen( dvarDesc ) == sizeof( " #var "_Descs[gameWindowIndex] ) - 1");                 \
+		var[gameWindowIndex] = registration;                                                                 \
+	} while (0)
+
+// 004F8E80  client/cl_console.cpp:639
+// The console's first use: each game message window's dvars (message time, line count, scroll, fade in and out,
+// split screen scale), the typewriter base colour, the console's own window, the HUD windows, white text and the
+// console's size.
+void Con_OneTimeInit()
+{
+	for (int gameWindowIndex = 0; gameWindowIndex < 4; ++gameWindowIndex)
+	{
+		CON_REGISTER_GAMEMSG_DVAR(660, con_gameMsgWindowNMsgTime, "con_gameMsgWindow%dMsgTime",
+		                          "On screen time for game messages in seconds in game message window %d",
+		                          _Dvar_RegisterFloat(dvarName, defaultGameMessageTimes[gameWindowIndex], 0.0f,
+		                                              3.4028235e38f, 1, dvarDesc));
+		CON_REGISTER_GAMEMSG_DVAR(663, con_gameMsgWindowNLineCount, "con_gameMsgWindow%dLineCount",
+		                          "Maximum number of lines of text visible at once in game message window %d",
+		                          _Dvar_RegisterInt(dvarName, defaultGameMessageWindowLineCounts[gameWindowIndex], 1,
+		                                            9, 1, dvarDesc));
+		CON_REGISTER_GAMEMSG_DVAR(
+			667, con_gameMsgWindowNScrollTime, "con_gameMsgWindow%dScrollTime",
+			"Time to scroll messages when the oldest message is removed in game message window %d",
+			_Dvar_RegisterFloat(dvarName, 0.25f, 0.0f, 3.4028235e38f, 1, dvarDesc));
+		CON_REGISTER_GAMEMSG_DVAR(670, con_gameMsgWindowNFadeInTime, "con_gameMsgWindow%dFadeInTime",
+		                          "Time to fade in new messages in game message window %d",
+		                          _Dvar_RegisterFloat(dvarName, gameWindowIndex == 2 ? 0.75f : 0.25f, 0.0f,
+		                                              3.4028235e38f, 1, dvarDesc));
+		CON_REGISTER_GAMEMSG_DVAR(673, con_gameMsgWindowNFadeOutTime, "con_gameMsgWindow%dFadeOutTime",
+		                          "Time to fade out old messages in game message window %d",
+		                          _Dvar_RegisterFloat(dvarName, gameWindowIndex == 1 ? 0.01f : 0.5f, 0.01f,
+		                                              3.4028235e38f, 1, dvarDesc));
+		CON_REGISTER_GAMEMSG_DVAR(676, con_gameMsgWindowNSplitscreenScale, "con_gameMsgWindow%dSplitscreenScale",
+		                          "Scaling of game message window %d in splitscreen",
+		                          _Dvar_RegisterFloat(dvarName, 1.5f, 0.0f, 3.4028235e38f, 1, dvarDesc));
+	}
+	con_typewriterColorBase = _Dvar_RegisterVec3("con_typewriterColorBase", 1.0f, 1.0f, 1.0f, 0.0f, 1.0f, 0x1000,
+	                                             "Base color of typewritten objective text.");
+	Con_InitMessageWindow(&con.consoleWindow, con.consoleMessages, con.consoleLines, con.consoleText, 1024, 0,
+	                      sizeof(con.consoleText), 0, 1, 1);
+	Con_InitMessageBuffer();
+	con.color.v[0] = colorWhite.v[0];
+	con.color.v[1] = colorWhite.v[1];
+	con.color.v[2] = colorWhite.v[2];
+	con.color.v[3] = colorWhite.v[3];
+	Con_CheckResize();
+	con.initialized = 1;
+}
+#undef CON_REGISTER_GAMEMSG_DVAR
 
 // 004F94B0  client/cl_console.cpp:694
 // The console's client side: the obituary width dvar, the input line and its history at the console's size, no

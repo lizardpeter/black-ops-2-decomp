@@ -1668,3 +1668,19 @@ CASES += [
     {"name": "Con_Init", "ret": "void", "builds": SERVER, "fakes": INIT_FAKES, "observe": INIT_SEEN,
      "inputs": con_init_inputs(6, 694)},
 ]
+
+
+# --- The console's first use: every game window's dvars (names and descriptions written into their buffers, each
+# registration returning its name's address so the stored dvars show which went where), the typewriter colour, the
+# console window and the rest.
+ONE_TIME_FAKES = {"_Dvar_RegisterFloat": lambda mu: arg(mu, 0), "_Dvar_RegisterInt": lambda mu: arg(mu, 0),
+                  "_Dvar_RegisterVec3": lambda mu: 0x0C0C0C0C, "Con_InitMessageBuffer": lambda mu: None,
+                  "Con_CheckResize": lambda mu: None, "Assert_MyHandler": lambda mu: 1}
+ONE_TIME_SEEN = {"_Dvar_RegisterFloat": "sfffis", "_Dvar_RegisterInt": "siiiis",
+                 "_Dvar_RegisterVec3": "sfffffis", "Con_InitMessageBuffer": "", "Con_CheckResize": "",
+                 "Assert_MyHandler": "siiss"}
+
+CASES += [
+    {"name": "Con_OneTimeInit", "ret": "void", "builds": SERVER, "fakes": ONE_TIME_FAKES, "observe": ONE_TIME_SEEN,
+     "inputs": [{"args": [], "setup": lambda w: w.write(CON, b"\xAB" * 0x40)}]},
+]
