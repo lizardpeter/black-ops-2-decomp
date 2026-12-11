@@ -1079,3 +1079,4 @@ t6mp_msstore	1404828B0	matches	src/webm/url_load_store.cpp	Url_Load_Jpeg; tests/
 t6mp_msstore	140490A30	matches	src/webm/webm_camera_pc_store.cpp	WebM_camera_Enable; tests/differential/test_r_state.py
 CoDMPServer_PC	00517FC0	matches	src/client_mp/party.cpp	Party_ShouldDisplayChangelistWarning; tests/differential/test_party.py
 t6mp_msstore	1401CBFE0	matches	src/client_mp/party.cpp	Party_ShouldDisplayChangelistWarning (Com_GetChangelist and Dvar_GetInt inlined; every dvar type the inlined read handles); tests/differential/test_party.py
+CoDMPServer_PC	00430A40	matches	src/cgame/cg_draw_debug.cpp	CG_DrawChangelistMismatch; tests/differential/test_cg_draw_debug.py

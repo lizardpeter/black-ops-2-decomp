@@ -140,14 +140,18 @@ struct Material;
 
 // The cgame's media (cgMedia_t, 0x16D4 bytes on the MP server; the PDB's other variant is 0x16D0): only the fields
 // reconstructed code reads. The Store's layout isn't located yet.
+struct Font_s;
 struct cgMedia_t
 {
-	unsigned char unknown0[0x16A4];
+	unsigned char unknown0[0x4A0];
+	Font_s *smallDevFont;  // CG_DrawChangelistMismatch's (registered there on first use)
+	unsigned char unknown4A4[0x16A4 - 0x4A4];
 	Material *textDecodeCharacters;      // the typewriter pulse's scrambled letters
 	Material *textDecodeCharactersGlow;  // and their glow
 	unsigned char unknown16AC[0x16D4 - 0x16AC];
 };
 #ifndef T6_STORE
 static_assert(sizeof(cgMedia_t) == 0x16D4, "cgMedia_t");
+static_assert(__builtin_offsetof(cgMedia_t, smallDevFont) == 0x4A0, "cgMedia_t");
 #endif
 extern cgMedia_t cgMedia;  // cg_main.cpp
