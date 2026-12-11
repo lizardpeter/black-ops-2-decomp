@@ -209,8 +209,10 @@ const char *Dvar_DomainToString_Internal(dvarType_t type, DvarLimits domain, cha
 			          domain.integer64.max);
 		break;
 	default:
+#ifndef T6_NO_ASSERTS  // an assert of type 1 with a formatted message (no macro spells it)
 		if (!Assert_MyHandler(T6_ASSERT_FILE, 956, 1, "", va("unhandled dvar type '%i'", type)))
 			__debugbreak();
+#endif
 		*outBuffer = 0;
 		break;
 	}
