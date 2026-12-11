@@ -306,8 +306,8 @@ CASES.append({"name": "?Dvar_GetVariantString@@YAPBDPBUdvar_t@@@Z", "ret": "cstr
 
 # --- Dvar_DomainToString_Internal: each type's sentence, the float and integer limits (open ends at FLT_MAX,
 # INT_MAX, INT64_MAX), enum lists that fit, overflow and are empty, small buffers, and an unknown type (asserts).
-# _snprintf is modelled as MSVC's (no terminator and -1 when the text doesn't fit); the vector types' helper is
-# faked and observed.
+# _snprintf is modelled as MSVC's (no terminator and -1 when the text doesn't fit); the vector types' helper runs
+# (it is matched below).
 import re as _re
 
 _FLT_MAX = 0x7F7FFFFF
@@ -388,7 +388,14 @@ for _size in (256, 30, 12, 1):
                                    "setup": _enum_setup(_strings)})
 
 CASES.append({"name": "Dvar_DomainToString_Internal", "ret": "cstr", "builds": SERVER,
-              "fakes": {"_snprintf": _snprintf_model, "Dvar_VectorDomainToString": lambda mu: None,
-                        "Assert_MyHandler": lambda mu: 1, "va": lambda mu: OUT + 0x800},
-              "observe": {"Dvar_VectorDomainToString": "iiii", "Assert_MyHandler": "siiss", "va": "si"},
+              "fakes": {"_snprintf": _snprintf_model, "Assert_MyHandler": lambda mu: 1, "va": lambda mu: OUT + 0x800},
+              "observe": {"Assert_MyHandler": "siiss", "va": "si"},
               "inputs": _DOMAIN_INPUTS})
+
+# --- Dvar_VectorDomainToString: each pairing of open and closed ends, for 2, 3 and 4 components and small buffers
+CASES.append({"name": "Dvar_VectorDomainToString", "ret": "void", "builds": SERVER,
+              "fakes": {"_snprintf": _snprintf_model},
+              "inputs": [{"args": [n] + _limits("f", lo, hi) + [OUT, size]}
+                         for n in (2, 3, 4) for size in (256, 20)
+                         for lo, hi in ((_FLT_MAX | 0x80000000, _FLT_MAX), (_FLT_MAX | 0x80000000, _f(1.5)),
+                                        (_f(-1.0), _FLT_MAX), (_f(0.0), _f(1.0)))]})

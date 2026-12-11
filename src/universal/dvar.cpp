@@ -95,8 +95,26 @@ const char *Dvar_DisplayableLatchedValue(const dvar_t *dvar)
 	return Dvar_ValueToString(dvar, dvar->latched);
 }
 
-void Dvar_VectorDomainToString(int components, DvarLimits domain, char *outBuffer, int outBufferLen);
 extern "C" int _snprintf(char *buffer, size_t count, const char *format, ...);
+
+// 00773270  universal/dvar.cpp:826 (components in ESI, the domain, outBuffer in EDX, outBufferLen in ECX)
+void Dvar_VectorDomainToString(int components, DvarLimits domain, char *outBuffer, int outBufferLen)
+{
+	if (domain.vector.min == -FLT_MAX)
+	{
+		if (domain.vector.max == FLT_MAX)
+			_snprintf(outBuffer, outBufferLen, "Domain is any %iD vector", components);
+		else
+			_snprintf(outBuffer, outBufferLen, "Domain is any %iD vector with components %g or smaller", components,
+			          (double)domain.vector.max);
+	}
+	else if (domain.vector.max == FLT_MAX)
+		_snprintf(outBuffer, outBufferLen, "Domain is any %iD vector with components %g or bigger", components,
+		          (double)domain.vector.min);
+	else
+		_snprintf(outBuffer, outBufferLen, "Domain is any %iD vector with components from %g to %g", components,
+		          (double)domain.vector.min, (double)domain.vector.max);
+}
 
 // 00773320  universal/dvar.cpp:845 (type, then the domain, outBuffer in EDI, outBufferLen in EAX, outLineCount)
 // The domain in words ("Domain is ..."), always terminated; an enum's choices one per line, counted into

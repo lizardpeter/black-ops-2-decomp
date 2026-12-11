@@ -1085,3 +1085,4 @@ t6mp_msstore	1401BC660	matches	src/client_mp/cl_scrn_mp.cpp	CL_DrawScreen (CG_Dr
 CoDMPServer_PC	00A28780	matches	src/gfx_d3d/r_font.cpp	R_TextHeight; tests/differential/test_r_font.py
 CoDMPServer_PC	007741F0	matches	src/universal/dvar.cpp	Dvar_GetVariantString (the dvar pointer overload); tests/differential/test_dvar.py
 CoDMPServer_PC	00773320	matches	src/universal/dvar.cpp	Dvar_DomainToString_Internal (assert paths aside); tests/differential/test_dvar.py
+CoDMPServer_PC	00773270	matches	src/universal/dvar.cpp	Dvar_VectorDomainToString; tests/differential/test_dvar.py
