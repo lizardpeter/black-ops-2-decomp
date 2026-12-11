@@ -1082,3 +1082,4 @@ t6mp_msstore	1401CBFE0	matches	src/client_mp/party.cpp	Party_ShouldDisplayChange
 CoDMPServer_PC	00430A40	matches	src/cgame/cg_draw_debug.cpp	CG_DrawChangelistMismatch; tests/differential/test_cg_draw_debug.py
 CoDMPServer_PC	00510050	matches	src/client_mp/cl_scrn_mp.cpp	CL_DrawScreen; tests/differential/test_cl_draw_screen.py
 t6mp_msstore	1401BC660	matches	src/client_mp/cl_scrn_mp.cpp	CL_DrawScreen (CG_DrawChangelistMismatch, Con_DrawConsole and the unfinished-line part of Con_DrawSolidConsole inlined); tests/differential/test_cl_draw_screen.py
+CoDMPServer_PC	00A28780	matches	src/gfx_d3d/r_font.cpp	R_TextHeight; tests/differential/test_r_font.py

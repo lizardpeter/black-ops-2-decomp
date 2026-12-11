@@ -65,3 +65,18 @@ CASES += [
     {"name": "SEH_PrintStrlen", "ret": "int", "builds": SERVER,
      "inputs": [[t + b"\0\0\0"] for t in PRINT_TEXTS] + [[0]]},
 ]
+
+
+# --- R_TextHeight: the font's pixel height (a scratch font of each height; a null font asserts)
+from harness import OBJECTS as _OBJECTS
+
+
+def _height_setup(height):
+    def run(w):
+        w.write(_OBJECTS + 0x4000, struct.pack("<Ii", 0, height))
+    return run
+
+
+CASES.append({"name": "R_TextHeight", "ret": "int", "builds": SERVER,
+              "inputs": [{"args": [_OBJECTS + 0x4000], "setup": _height_setup(h)}
+                         for h in (0, 1, 12, 16, 24, 32, 48, -1, 0x7FFFFFFF)]})

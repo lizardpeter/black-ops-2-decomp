@@ -143,3 +143,10 @@ int R_TextWidth(LocalClientNum_t localClientNum, const char *text, int maxChars,
 	}
 	return maxWidth;
 }
+
+// 00A28780  gfx_d3d/r_font.cpp:307
+int R_TextHeight(Font_s *font)
+{
+	assert_at(308, font);
+	return font->pixelHeight;
+}
