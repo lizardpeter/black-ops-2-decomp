@@ -160,3 +160,22 @@ IMPORTS = {"d3d9.dll!D3DPERF_BeginEvent": (begin_event, 2), "kernel32.dll!MultiB
 
 CASES = [{"name": "CL_DrawScreen", "ret": "void", "builds": ["CoDMPServer_PC", "t6mp_msstore"], "fakes": FAKES,
           "observe": SEEN, "imports": IMPORTS, "inputs": inputs(408)}]
+
+
+# --- SCR_DrawSmallStringExt (server 0050FD50): the console font from cls, its height faked, the draw observed
+CONSOLE_FONT = 0x01237598 + 0x89B0  # cls.consoleFont
+
+
+def small_setup(font, height):
+    def run(w):
+        w.u32(CONSOLE_FONT, font)
+        S["height"] = height
+    return run
+
+
+CASES.append({"name": "SCR_DrawSmallStringExt", "ret": "void", "builds": ["CoDMPServer_PC"],
+              "fakes": {"R_TextHeight": lambda mu: S["height"], "R_AddCmdDrawTextInternal": lambda mu: None},
+              "observe": {"R_TextHeight": "q", "R_AddCmdDrawTextInternal": "siqfffffqi"},
+              "inputs": [{"args": [x, y, b"Build 1.0.0 x", OBJECTS + 0x3000], "setup": small_setup(font, h)}
+                         for x, y in ((0, 0), (4, 12), (-8, 700), (1919, -3), (2**31 - 1, 5))
+                         for font, h in ((0x00C00000, 16), (0x00C00040, 0), (0, 24), (0x00C00000, -7))]})

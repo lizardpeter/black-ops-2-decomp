@@ -108,3 +108,19 @@ CASES += [
      "inputs": [{"args": [], "setup": clock(now, base, init)} for now in (0, 100, 0xFFFFFFF0, 0x7FFFFFFF)
                 for base in (0, 50, -10, 0x7FFFFFFF) for init in (0, 1)]},
 ]
+
+
+# --- Sys_FreeFileList (server 007921D0): a list's hunk user, kept just before it, is destroyed; no list, nothing
+from harness import OBJECTS as _OBJ
+
+
+def _list_setup(user):
+    def run(w):
+        w.write(_OBJ + 0x6000, struct.pack("<II", user, 0))
+    return run
+
+
+CASES.append({"name": "Sys_FreeFileList", "ret": "void", "builds": ["CoDMPServer_PC"],
+              "fakes": {"Hunk_UserDestroy": lambda mu: None}, "observe": {"Hunk_UserDestroy": "q"},
+              "inputs": [{"args": [0]}] + [{"args": [_OBJ + 0x6004], "setup": _list_setup(u)}
+                                            for u in (0x00C00000, 0, 0x31000123)]})

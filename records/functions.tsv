@@ -1086,3 +1086,6 @@ CoDMPServer_PC	00A28780	matches	src/gfx_d3d/r_font.cpp	R_TextHeight; tests/diffe
 CoDMPServer_PC	007741F0	matches	src/universal/dvar.cpp	Dvar_GetVariantString (the dvar pointer overload); tests/differential/test_dvar.py
 CoDMPServer_PC	00773320	matches	src/universal/dvar.cpp	Dvar_DomainToString_Internal (assert paths aside); tests/differential/test_dvar.py
 CoDMPServer_PC	00773270	matches	src/universal/dvar.cpp	Dvar_VectorDomainToString; tests/differential/test_dvar.py
+CoDMPServer_PC	0050FD50	matches	src/client_mp/cl_scrn_mp.cpp	SCR_DrawSmallStringExt; tests/differential/test_cl_draw_screen.py
+CoDMPServer_PC	007921D0	matches	src/universal/win_common.cpp	Sys_FreeFileList; tests/differential/test_win_common.py
+CoDMPServer_PC	006B2C70	matches	src/qcommon/cmd.cpp	Cmd_GetAutoCompleteFileList; tests/differential/test_cmd.py

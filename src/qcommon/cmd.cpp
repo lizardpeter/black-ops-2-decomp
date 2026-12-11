@@ -139,3 +139,20 @@ void Cmd_ForEach(LocalClientNum_t localClientNum, void (*callback)(LocalClientNu
 	for (cmd_function_s *cmd = cmd_functions; cmd; cmd = cmd->next)
 		callback(localClientNum, cmd->name);
 }
+
+extern "C" const char **FS_ListFiles(const char *path, const char *extension, int behavior, int *numfiles,
+                                     int allocTrackType);  // qcommon/files.cpp (C linkage); FS_LIST_PURE_ONLY = 0
+
+// 006B2C70  qcommon/cmd.cpp:1434
+// The files a command completes its argument from (its autocomplete directory and extension); none for a command
+// without them.
+const char **Cmd_GetAutoCompleteFileList(const char *cmdName, int *fileCount, int allocTrackType)
+{
+	assert_at(1437, cmdName);
+	assert_at(1438, fileCount);
+	*fileCount = 0;
+	cmd_function_s *cmd = Cmd_FindCommand(cmdName);
+	if (!cmd || !cmd->autoCompleteDir || !cmd->autoCompleteExt)
+		return nullptr;
+	return FS_ListFiles(cmd->autoCompleteDir, cmd->autoCompleteExt, 0, fileCount, allocTrackType);
+}

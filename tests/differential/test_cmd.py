@@ -107,3 +107,38 @@ CASES += [
      "fakes": EACH_FAKES, "observe": {"Cmd_FindCommand": "is"},
      "inputs": [{"args": [0, CALLBACK], "setup": chain(l)} for l in LISTS]},
 ]
+
+
+# --- Cmd_GetAutoCompleteFileList (server 006B2C70): the command found (faked) with or without an autocomplete
+# directory and extension; FS_ListFiles faked (it sets the count) and observed.
+CMD = OBJECTS + 0x9000
+COUNT = OBJECTS + 0x9100
+
+
+def cmd_record(found, directory, extension):
+    def run(w):
+        S_CMD["found"] = CMD if found else 0
+        d = w.cstr(directory) if directory else 0
+        e = w.cstr(extension) if extension else 0
+        w.write(CMD, struct.pack("<IIIII", 0, 0, d, e, 0))
+        w.u32(COUNT, 0x55)
+    return run
+
+
+def list_files(mu):
+    sp = mu.reg_read(UC_ESP)
+    count = struct.unpack("<I", bytes(mu.mem_read(sp + 16, 4)))[0]
+    mu.mem_write(count, struct.pack("<i", 3))
+    return OBJECTS + 0x9200
+
+
+S_CMD = {}
+from unicorn.x86_const import UC_X86_REG_ESP as UC_ESP
+CASES.append({"name": "Cmd_GetAutoCompleteFileList", "ret": "uint", "builds": SERVER,
+              "fakes": {"Cmd_FindCommand": lambda mu: S_CMD["found"], "FS_ListFiles": list_files,
+                        "Assert_MyHandler": lambda mu: 1},
+              "observe": {"Cmd_FindCommand": "s", "FS_ListFiles": "ssiqi", "Assert_MyHandler": "siiss"},
+              "inputs": [{"args": [b"map", COUNT, track], "setup": cmd_record(found, d, e)}
+                         for found, d, e in ((0, None, None), (1, None, None), (1, "maps/mp", None),
+                                             (1, None, "ff"), (1, "maps/mp", "ff"), (1, "", ""))
+                         for track in (12, 0)]})

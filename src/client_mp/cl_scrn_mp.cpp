@@ -16,6 +16,19 @@
 
 #include <windows.h>
 
+int R_TextHeight(Font_s *font);
+void R_AddCmdDrawTextInternal(const char *text, int maxChars, Font_s *font, float x, float y, float xScale,
+                              float yScale, float rotation, const vec4_t &color, int style);
+
+// 0050FD50  client_mp/cl_scrn_mp.cpp:158
+// string in the console font with its top at (x, y) (the text is drawn from its baseline, a line lower).
+void SCR_DrawSmallStringExt(int x, int y, const char *string, const vec4_t &setColor)
+{
+	const int lineHeight = R_TextHeight(cls.consoleFont);
+	R_AddCmdDrawTextInternal(string, 0x7FFFFFFF, cls.consoleFont, (float)x, (float)lineHeight + (float)y, 1.0f, 1.0f,
+	                         0.0f, setColor, 0);
+}
+
 void CG_DrawChangelistMismatch(LocalClientNum_t localClientNum);  // cgame/cg_draw_debug.cpp
 void Con_DrawConsole(LocalClientNum_t localClientNum);            // client/cl_console.cpp
 void R_AddCmdProjectionSet2DInternal();
