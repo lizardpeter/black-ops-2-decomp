@@ -1089,3 +1089,4 @@ CoDMPServer_PC	00773270	matches	src/universal/dvar.cpp	Dvar_VectorDomainToString
 CoDMPServer_PC	0050FD50	matches	src/client_mp/cl_scrn_mp.cpp	SCR_DrawSmallStringExt; tests/differential/test_cl_draw_screen.py
 CoDMPServer_PC	007921D0	matches	src/universal/win_common.cpp	Sys_FreeFileList; tests/differential/test_win_common.py
 CoDMPServer_PC	006B2C70	matches	src/qcommon/cmd.cpp	Cmd_GetAutoCompleteFileList; tests/differential/test_cmd.py
+CoDMPServer_PC	0075EB20	matches	src/universal/com_files.cpp	FS_ListFiles; tests/differential/test_com_files.py
