@@ -1094,3 +1094,4 @@ CoDMPServer_PC	0078AC50	matches	src/universal/mem_userhunk.cpp	Hunk_UserDestroy;
 CoDMPServer_PC	004FEDE0	matches	src/client/cl_keys.cpp	Field_DrawTextOverride (assert paths aside); tests/differential/test_cl_keys.py
 CoDMPServer_PC	004FEFA0	matches	src/client/cl_keys.cpp	Field_Draw (assert path aside); tests/differential/test_cl_keys.py
 CoDMPServer_PC	00A284C0	matches	src/gfx_d3d/r_font.cpp	R_NormalizedTextScale (assert paths aside); tests/differential/test_r_font.py
+CoDMPServer_PC	00506940	matches	src/client/cl_main.cpp	CL_DrawTextWithCursor; tests/differential/test_cl_main.py
