@@ -284,6 +284,12 @@ Progress:
   projection are R_AddCmdSetViewportValuesInternal (14071D340) and R_AddCmdProjectionSet2DInternal (14071DFB0). So
   CL_DrawScreen is reconstructed for the Store first (faithful, tested), then replaced. Con_CheckResize can't be the
   hook: Con_Init and CL_InitRenderer call it too.
+- Drawing's first pass (an enhanced CL_DrawScreen with the whole Con_DrawSolidConsole) builds; runtime_link then
+  reports what the drawing reaches that the Store doesn't identify: the renderer's text, console text and stretch-pic
+  commands and R_TextHeight; Field_Draw and Field_DrawTextOverride; the con_* dvars and color statics; Dvar_Sort,
+  Dvar_GetVariantString, Dvar_DomainToString_Internal, Sys_FreeFileList, Cmd_GetAutoCompleteFileList,
+  CL_LookupColor, vec4_origin; con_matchPrefixOnly, con_ignoreMatchPrefixOnly, con_inputMaxMatchesShown; sprintf
+  and ceil.
 - Then: the con_* dvars registered; adapters from the server's draw calls to the Store's
   (R_AddCmdDrawTextInternal is 14071C880 with the width argument the server fills with 1.0 and no cursor;
   Field_Draw 1401A43A0 takes four arguments); and the remaining helpers (about 40, listed by tools/runtime_link.py
