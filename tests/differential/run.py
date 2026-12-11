@@ -265,6 +265,9 @@ def main():
             results.append([build, r["va"], r["symbol"], 0, f"blocked: needs {', '.join(missing)} identified"])
             print(f"blocked    {r['va']} {name}  (fakes {', '.join(missing)}: not identified in {build} yet)")
             continue
+        # a case's import models are its own: the machine's standing models come back after it, so a later case
+        # doesn't run an earlier case's model (test_cl_scrn_mp's logging atoi, say)
+        standing_imports = dict(m._import_fns)
         for name_, (fn, nargs) in (case.get("imports") or {}).items():
             m.on_import(name_, (lambda f: lambda mu: f(m, mu))(fn), nargs)
         verdict, used = "pass", 0
@@ -310,6 +313,7 @@ def main():
             missed = sorted(targets - seen)
             cover_rows.append([r["va"], name, used, len(targets) - len(missed), len(targets),
                                " ".join(f"{a:X}" for a in missed)])
+        m._import_fns = standing_imports
         failed += verdict != "pass" and not verdict.startswith("blocked")
         results.append([build, r["va"], r["symbol"], used, verdict.split("\n")[0]])
         tag = "ok  " if verdict == "pass" else ("UNTESTABLE" if verdict.startswith("untestable") else
