@@ -24,3 +24,25 @@ CASES = [
      "inputs": [{"args": [lc], "setup": flags(*f)} for lc in (0, 1, 2, -1) for f in FLAGS]},
     {"name": "CL_SplitscreenEnabled", "ret": "bool", "builds": SERVER, "inputs": [[]]},
 ]
+
+
+# --- CL_AllLocalClientsDisconnected (server 00982FA0): the primary client and whether a full-screen menu is up are
+# faked; the local client's active flag and connection state are set.
+ACTIVE_FLAGS = 0x01237050   # clientUIActives[0].flags
+CONNECTION_STATE = 0x01237058
+S = {}
+
+
+def setup(full, active, state):
+    def run(w):
+        S["full"] = full
+        w.u32(ACTIVE_FLAGS, active)
+        w.u32(CONNECTION_STATE, state)
+    return run
+
+
+CASES.append({"name": "CL_AllLocalClientsDisconnected", "ret": "bool", "builds": SERVER,
+          "fakes": {"Com_LocalClients_GetPrimaryDefault": lambda mu: 0, "UI_IsFullscreen": lambda mu: S["full"]},
+          "observe": {"UI_IsFullscreen": "i"},
+          "inputs": [{"args": [], "setup": setup(full, active, state)}
+                     for full in (0, 1) for active in (0, 1, 3, 2) for state in (0, 3, 4, 9, 10)]})

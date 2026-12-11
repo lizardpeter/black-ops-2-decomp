@@ -91,3 +91,19 @@ EVENT_SEEN = {"PIXBeginNamedEvent": "is", "Com_ClientPacketEvent": "", "CL_KeyEv
 CASES.append({"name": "Com_EventLoop", "ret": "void", "builds": SERVER, "fakes": EVENT_FAKES,
               "observe": EVENT_SEEN, "imports": {"d3d9.dll!D3DPERF_EndEvent": (render_end, 0)},
               "inputs": event_inputs(200, 3029)})
+
+
+# --- Field_Clear (server 006C03C0): a field full of text, its cursor, scroll and width, cleared
+from harness import OBJECTS as _OBJ
+_FIELD_CLEAR = _OBJ + 0x6000
+
+
+def field_full(cursor, scroll, width):
+    def run(w):
+        w.write(_FIELD_CLEAR, struct.pack("<iiiifi", cursor, scroll, width, 300, 16.0, 1) + b"x" * 256 + b"tail")
+    return run
+
+
+CASES.append({"name": "Field_Clear", "ret": "void", "builds": SERVER,
+              "inputs": [{"args": [_FIELD_CLEAR], "setup": field_full(c, s, wd)}
+                         for c, s, wd in ((5, 2, 40), (0, 0, 0), (255, 200, 256))]})

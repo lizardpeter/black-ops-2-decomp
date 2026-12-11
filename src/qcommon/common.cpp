@@ -504,3 +504,17 @@ void Com_Frame_Try_Block_Function()
 		Com_FrameClient(clientMsec);
 }
 #endif
+
+#include "client/client.h"
+
+#include <string.h>
+
+// 006C03C0  qcommon/common.cpp:7782
+// An empty field at the start, 256 characters wide.
+void Field_Clear(field_t *edit)
+{
+	memset(edit->buffer, 0, sizeof(edit->buffer));
+	edit->cursor = 0;
+	edit->scroll = 0;
+	edit->drawWidth = 256;
+}

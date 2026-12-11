@@ -22,6 +22,24 @@ bool CL_SplitscreenEnabled()
 	return false;
 }
 
+LocalClientNum_t Com_LocalClients_GetPrimaryDefault();  // qcommon/com_clients.cpp
+int UI_IsFullscreen(LocalClientNum_t localClientNum);    // ui/ui_main.cpp
+
+// 00982FA0  client/splitscreen.cpp:149
+// Whether no local client is connected (at least connecting) and active; a full-screen menu counts as none.
+bool CL_AllLocalClientsDisconnected()
+{
+	if (UI_IsFullscreen(Com_LocalClients_GetPrimaryDefault()))
+		return true;
+	for (int localClientNum = 0; localClientNum < MAX_LOCAL_CLIENTS; ++localClientNum)
+	{
+		if (CL_LocalClient_IsActive((LocalClientNum_t)localClientNum) &&
+		    clientUIActives[localClientNum].connectionState >= CA_CONNECTING)
+			return false;
+	}
+	return true;
+}
+
 // 009831B0  client/splitscreen.cpp:308 (inlined in the Store build)
 // Whether no local client before this one is active.
 bool CL_IsFirstActiveLocalClient(LocalClientNum_t localClientNum)
