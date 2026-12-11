@@ -281,7 +281,7 @@ def main():
             want = m.call(va, args, case["ret"], setup, fakes, observe, convention=conventions.get(va), cover=cover)
             if isinstance(want[0], str) and want[0].startswith("fault"):
                 skipped += 1  # the original itself crashes on this input: not a usable case
-                first_fault = first_fault or want[0]
+                first_fault = first_fault or f"{want[0]} (input {index})"
                 continue
             got = m.call(target, args, case["ret"], setup, fakes, observe,
                          convention=recon_convention(r["symbol"], len(args)))
@@ -307,7 +307,7 @@ def main():
                               f"{got_calls[first_diff(want[3], got_calls):][:4]!r}" if want[3] != got_calls else ""))
                 break
         if verdict == "pass" and not used:
-            verdict = f"untestable: the original faults on all {len(case['inputs'])} inputs"
+            verdict = f"untestable: the original faults on all {len(case['inputs'])} inputs (first: {first_fault})"
         if cover is not None and verdict == "pass":
             targets = branch_targets(m, va, sizes[va])
             missed = sorted(targets - seen)

@@ -2376,7 +2376,8 @@ void Con_DrawOuputWindow()
 	Con_DrawOutputText(x, y, width - 12.0f, height);
 }
 
-// 004FA210  client/cl_console.cpp:3306 (localClientNum in EDI: link-time code generation)
+// 004FA210  client/cl_console.cpp:3306 (localClientNum in EDI: link-time code generation; inlined in the Store's
+// CL_DrawScreen, 1401BC660, which keeps only the unfinished line's part)
 // The open console: a line still being printed is finished first (so the output scrolls on with it if it was at
 // the bottom); the output window when shown, then the input line. The output hides once the console has closed.
 void Con_DrawSolidConsole(LocalClientNum_t localClientNum)
@@ -2390,6 +2391,7 @@ void Con_DrawSolidConsole(LocalClientNum_t localClientNum)
 			++con.displayLineOffset;
 	}
 	Sys_LeaveCriticalSection(CRITSECT_CONSOLE);
+#ifndef T6_STORE  // the Store build draws no console: its output window and input line are gone
 	if (!Key_IsCatcherActive(localClientNum, KEYCATCH_CONSOLE))
 	{
 		con.outputVisible = false;
@@ -2399,9 +2401,10 @@ void Con_DrawSolidConsole(LocalClientNum_t localClientNum)
 	if (con.outputVisible)
 		Con_DrawOuputWindow();
 	Con_DrawInput(localClientNum);
+#endif
 }
 
-// 004FA290  client/cl_console.cpp:3336
+// 004FA290  client/cl_console.cpp:3336 (inlined in the Store's CL_DrawScreen, 1401BC660)
 void Con_DrawConsole(LocalClientNum_t localClientNum)
 {
 	Con_CheckResize();

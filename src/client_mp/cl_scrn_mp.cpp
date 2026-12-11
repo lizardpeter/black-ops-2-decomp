@@ -16,6 +16,64 @@
 
 #include <windows.h>
 
+void CG_DrawChangelistMismatch(LocalClientNum_t localClientNum);  // cgame/cg_draw_debug.cpp
+void Con_DrawConsole(LocalClientNum_t localClientNum);            // client/cl_console.cpp
+void R_AddCmdProjectionSet2DInternal();
+#ifdef T6_STORE
+void R_AddCmdSetViewportValuesInternal(int x, int y, int width, int height);
+// In Demo_DrawProfile's place, with the local client: the frame rate in the extra big font when its dvar is set
+void store_1400D05C0(LocalClientNum_t localClientNum);
+#else
+void CL_SetFullScreenViewport();
+void CG_DrawFullScreenDebugOverlays(LocalClientNum_t localClientNum);
+void CG_DrawUpperRightDebugInfo(LocalClientNum_t localClientNum);
+void CG_DrawHostDebugInfo(LocalClientNum_t localClientNum);
+void CG_DrawVersion(LocalClientNum_t localClientNum);
+void Demo_DrawProfile();
+void DevGui_Draw(LocalClientNum_t localClientNum);
+void PIXBeginNamedEvent(int color, const char *name, ...);  // gfx_d3d/r_utils.cpp
+extern "C" __declspec(dllimport) int __stdcall D3DPERF_EndEvent();
+extern const dvar_t *cg_drawVersion;
+#endif
+extern const dvar_t *cg_draw2D;
+
+// 00510050  client_mp/cl_scrn_mp.cpp:408 (Store MP 1401BC660)
+// What's drawn over everything at full screen: the debug text in the corners, the version, then the console (and on
+// the server the dev GUI). The Store keeps the changelist warning and a frame rate; its console draws nothing.
+void CL_DrawScreen(LocalClientNum_t localClientNum)
+{
+#ifdef T6_STORE
+	R_AddCmdSetViewportValuesInternal(0, 0, cls.vidConfig.displayWidth, cls.vidConfig.displayHeight);  // CL_SetFullScreenViewport
+	R_AddCmdProjectionSet2DInternal();
+	CG_DrawChangelistMismatch(localClientNum);
+	store_1400D05C0(localClientNum);
+	if (Dvar_GetBool(cg_draw2D))
+	{
+		// cg_drawVersion's test and CG_DrawVersion are compiled out
+	}
+	Con_DrawConsole(localClientNum);
+#else
+	PIXBeginNamedEvent(-1, "CL_DrawScreen");
+	CL_SetFullScreenViewport();
+	R_AddCmdProjectionSet2DInternal();
+	if (CL_GetLocalClientConnectionState(localClientNum) == CA_ACTIVE)
+	{
+		CG_DrawFullScreenDebugOverlays(localClientNum);
+		CG_DrawUpperRightDebugInfo(localClientNum);
+	}
+	if (CL_GetLocalClientConnectionState(localClientNum) != CA_ACTIVE)
+		CG_DrawHostDebugInfo(localClientNum);
+	CG_DrawChangelistMismatch(localClientNum);
+	Demo_DrawProfile();
+	if (Dvar_GetBool(cg_draw2D) && Dvar_GetBool(cg_drawVersion))
+		CG_DrawVersion(localClientNum);
+	Con_DrawConsole(localClientNum);
+	DevGui_Draw(localClientNum);
+	if (Sys_IsRenderThread())
+		D3DPERF_EndEvent();
+#endif
+}
+
 #ifdef T6_STORE
 // sysEvent_t (win32/win_local.h): the x64 layout, evPtr aligned to 8
 struct sysEvent_t
