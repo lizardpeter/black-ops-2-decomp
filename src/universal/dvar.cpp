@@ -9,6 +9,8 @@
 #include "universal/dvar.h"
 
 #include <ctype.h>
+#include <float.h>
+#include <limits.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -91,6 +93,111 @@ const char *Dvar_DisplayableLatchedValue(const dvar_t *dvar)
 {
 	assert_at(657, dvar);
 	return Dvar_ValueToString(dvar, dvar->latched);
+}
+
+void Dvar_VectorDomainToString(int components, DvarLimits domain, char *outBuffer, int outBufferLen);
+extern "C" int _snprintf(char *buffer, size_t count, const char *format, ...);
+
+// 00773320  universal/dvar.cpp:845 (type, then the domain, outBuffer in EDI, outBufferLen in EAX, outLineCount)
+// The domain in words ("Domain is ..."), always terminated; an enum's choices one per line, counted into
+// outLineCount when given.
+const char *Dvar_DomainToString_Internal(dvarType_t type, DvarLimits domain, char *outBuffer, int outBufferLen,
+                                         int *outLineCount)
+{
+	assert_at(851, outBufferLen > 0);
+	char *const outBufferEnd = &outBuffer[outBufferLen];
+	if (outLineCount)
+		*outLineCount = 0;
+	switch (type)
+	{
+	case DVAR_TYPE_BOOL:
+		_snprintf(outBuffer, outBufferLen, "Domain is 0 or 1");
+		break;
+	case DVAR_TYPE_FLOAT:
+		if (domain.value.min == -FLT_MAX)
+		{
+			if (domain.value.max == FLT_MAX)
+				_snprintf(outBuffer, outBufferLen, "Domain is any number");
+			else
+				_snprintf(outBuffer, outBufferLen, "Domain is any number %g or smaller", (double)domain.value.max);
+		}
+		else if (domain.value.max == FLT_MAX)
+			_snprintf(outBuffer, outBufferLen, "Domain is any number %g or bigger", (double)domain.value.min);
+		else
+			_snprintf(outBuffer, outBufferLen, "Domain is any number from %g to %g", (double)domain.value.min,
+			          (double)domain.value.max);
+		break;
+	case DVAR_TYPE_FLOAT_2:
+		Dvar_VectorDomainToString(2, domain, outBuffer, outBufferLen);
+		break;
+	case DVAR_TYPE_FLOAT_3:
+	case DVAR_TYPE_LINEAR_COLOR_RGB:
+	case DVAR_TYPE_COLOR_XYZ:
+		Dvar_VectorDomainToString(3, domain, outBuffer, outBufferLen);
+		break;
+	case DVAR_TYPE_FLOAT_4:
+		Dvar_VectorDomainToString(4, domain, outBuffer, outBufferLen);
+		break;
+	case DVAR_TYPE_INT:
+		if (domain.integer.min == INT_MIN)
+		{
+			if (domain.integer.max == INT_MAX)
+				_snprintf(outBuffer, outBufferLen, "Domain is any integer");
+			else
+				_snprintf(outBuffer, outBufferLen, "Domain is any integer %i or smaller", domain.integer.max);
+		}
+		else if (domain.integer.max == INT_MAX)
+			_snprintf(outBuffer, outBufferLen, "Domain is any integer %i or bigger", domain.integer.min);
+		else
+			_snprintf(outBuffer, outBufferLen, "Domain is any integer from %i to %i", domain.integer.min,
+			          domain.integer.max);
+		break;
+	case DVAR_TYPE_ENUM:
+	{
+		int charsWritten = _snprintf(outBuffer, outBufferEnd - outBuffer, "Domain is one of the following:");
+		if (charsWritten < 0)
+			break;
+		char *outBufferWalk = &outBuffer[charsWritten];
+		for (int stringIndex = 0; stringIndex < domain.enumeration.stringCount; ++stringIndex)
+		{
+			charsWritten = _snprintf(outBufferWalk, outBufferEnd - outBufferWalk, "\n  %2i: %s", stringIndex,
+			                         domain.enumeration.strings[stringIndex]);
+			if (charsWritten < 0)
+				break;
+			if (outLineCount)
+				++*outLineCount;
+			outBufferWalk += charsWritten;
+		}
+		break;
+	}
+	case DVAR_TYPE_STRING:
+		_snprintf(outBuffer, outBufferLen, "Domain is any text");
+		break;
+	case DVAR_TYPE_COLOR:
+		_snprintf(outBuffer, outBufferLen, "Domain is any 4-component color, in RGBA format");
+		break;
+	case DVAR_TYPE_INT64:
+		if (domain.integer64.min == LLONG_MIN)
+		{
+			if (domain.integer64.max == LLONG_MAX)
+				_snprintf(outBuffer, outBufferLen, "Domain is any integer");
+			else
+				_snprintf(outBuffer, outBufferLen, "Domain is any integer %lli or smaller", domain.integer64.max);
+		}
+		else if (domain.integer64.max == LLONG_MAX)
+			_snprintf(outBuffer, outBufferLen, "Domain is any integer %lli or bigger", domain.integer64.min);
+		else
+			_snprintf(outBuffer, outBufferLen, "Domain is any integer from %lli to %lli", domain.integer64.min,
+			          domain.integer64.max);
+		break;
+	default:
+		if (!Assert_MyHandler(T6_ASSERT_FILE, 956, 1, "", va("unhandled dvar type '%i'", type)))
+			__debugbreak();
+		*outBuffer = 0;
+		break;
+	}
+	outBufferEnd[-1] = 0;
+	return outBuffer;
 }
 
 // 00773740  universal/dvar.cpp:980

@@ -279,7 +279,9 @@ CASES += [
     for name in ("Dvar_DisplayableValue", "Dvar_DisplayableResetValue", "Dvar_DisplayableLatchedValue")
 ] + [
     {"name": "Dvar_DomainToString_GetLines", "ret": "cstr", "builds": SERVER, "fakes": VALUE_FAKES,
-     "observe": {"Assert_MyHandler": "siiss", "Dvar_DomainToString_Internal": "iiiiii"},
+     # the type and domain (the original passes the buffer in EDI and EAX, where the reconstruction, calling its own
+     # Dvar_DomainToString_Internal, passes them on the stack)
+     "observe": {"Assert_MyHandler": "siiss", "Dvar_DomainToString_Internal": "iiiii"},
      "inputs": [{"args": [INT, 0, 20, 0, 0, OUT, 256, OUT + 0x200], "setup": write_values(INT)},
                 {"args": [FLOAT, 0, 0x41200000, 0, 0, OUT, 256, OUT + 0x200], "setup": write_values(FLOAT)},
                 {"args": [BOOL, 0, 0, 0, 0, OUT, 256, OUT + 0x200], "setup": write_values(BOOL)}]},
@@ -300,3 +302,93 @@ CASES += [
 CASES.append({"name": "?Dvar_GetVariantString@@YAPBDPBUdvar_t@@@Z", "ret": "cstr", "builds": SERVER,
               "fakes": VALUE_FAKES, "observe": {"Dvar_ValueToString": "iiii"},
               "inputs": [{"args": [DVAR], "setup": write_values(t)} for t in (INT, BOOL, FLOAT)] + [{"args": [0]}]})
+
+
+# --- Dvar_DomainToString_Internal: each type's sentence, the float and integer limits (open ends at FLT_MAX,
+# INT_MAX, INT64_MAX), enum lists that fit, overflow and are empty, small buffers, and an unknown type (asserts).
+# _snprintf is modelled as MSVC's (no terminator and -1 when the text doesn't fit); the vector types' helper is
+# faked and observed.
+import re as _re
+
+_FLT_MAX = 0x7F7FFFFF
+_ENUM_STRINGS = OBJECTS + 0x5000
+
+
+def _snprintf_model(mu):
+    sp = mu.reg_read(x86.UC_X86_REG_ESP)
+    buf, count, fmt = struct.unpack("<IiI", bytes(mu.mem_read(sp + 4, 12)))
+    text = bytes(mu.mem_read(fmt, 128)).split(b"\0")[0].decode("latin-1")
+    at = sp + 16
+    out = []
+    pos = 0
+    for m in _re.finditer(r"%(\d*)(lli|i|g|s)", text):
+        out.append(text[pos:m.start()])
+        width, conv = m.group(1), m.group(2)
+        if conv == "g":
+            v = struct.unpack("<d", bytes(mu.mem_read(at, 8)))[0]; at += 8
+            out.append("%g" % v)
+        elif conv == "lli":
+            v = struct.unpack("<q", bytes(mu.mem_read(at, 8)))[0]; at += 8
+            out.append("%d" % v)
+        elif conv == "i":
+            v = struct.unpack("<i", bytes(mu.mem_read(at, 4)))[0]; at += 4
+            out.append(("%" + width + "d") % v)
+        else:
+            p = struct.unpack("<I", bytes(mu.mem_read(at, 4)))[0]; at += 4
+            out.append(bytes(mu.mem_read(p, 64)).split(b"\0")[0].decode("latin-1"))
+        pos = m.end()
+    out.append(text[pos:])
+    result = "".join(out).encode("latin-1")
+    if len(result) >= count:
+        mu.mem_write(buf, result[:max(count, 0)])
+        return 0xFFFFFFFF
+    mu.mem_write(buf, result + b"\0")
+    return len(result)
+
+
+def _enum_setup(strings):
+    def run(w):
+        ptrs = [w.cstr(s) for s in strings]
+        w.write(_ENUM_STRINGS, struct.pack("<%dI" % len(ptrs), *ptrs) if ptrs else b"")
+    return run
+
+
+def _limits(kind, a=0, b=0):
+    if kind == "f":
+        return [a, b, 0, 0]
+    if kind == "q":
+        return [a & 0xFFFFFFFF, (a >> 32) & 0xFFFFFFFF, b & 0xFFFFFFFF, (b >> 32) & 0xFFFFFFFF]
+    return [a & 0xFFFFFFFF, b & 0xFFFFFFFF, 0, 0]
+
+
+def _f(x):
+    return struct.unpack("<I", struct.pack("<f", x))[0]
+
+
+_I64MIN, _I64MAX = -(1 << 63), (1 << 63) - 1
+_DOMAIN_INPUTS = []
+for _size in (256, 30, 12, 1):
+    for _type, _dom in [
+        (1, _limits("i")), (8, _limits("i")), (9, _limits("i")),
+        (2, _limits("f", _FLT_MAX | 0x80000000, _FLT_MAX)), (2, _limits("f", _FLT_MAX | 0x80000000, _f(10.5))),
+        (2, _limits("f", _f(-2.0), _FLT_MAX)), (2, _limits("f", _f(0.25), _f(1000.0))),
+        (3, _limits("f", _f(0), _f(1))), (4, _limits("f", _f(0), _f(1))), (5, _limits("f", _f(0), _f(1))),
+        (11, _limits("f", _f(0), _f(1))), (12, _limits("f", _f(0), _f(1))),
+        (6, _limits("i", -2**31, 2**31 - 1)), (6, _limits("i", -2**31, 64)), (6, _limits("i", 1, 2**31 - 1)),
+        (6, _limits("i", -5, 5)),
+        (10, _limits("q", _I64MIN, _I64MAX)), (10, _limits("q", _I64MIN, 7)), (10, _limits("q", -9, _I64MAX)),
+        (10, _limits("q", 3, 1 << 40)), (10, _limits("q", 0, 0)),
+        (0, _limits("i")), (13, _limits("i")),
+    ]:
+        for _lines in (0, OUT + 0x400):
+            _DOMAIN_INPUTS.append({"args": [_type] + _dom + [OUT, _size, _lines]})
+    for _strings in ([], ["off", "on"], ["low", "medium", "high", "extra", "ultra"]):
+        for _lines in (0, OUT + 0x400):
+            _DOMAIN_INPUTS.append({"args": [7, len(_strings), _ENUM_STRINGS, 0, 0, OUT, _size, _lines],
+                                   "setup": _enum_setup(_strings)})
+
+CASES.append({"name": "Dvar_DomainToString_Internal", "ret": "cstr", "builds": SERVER,
+              "fakes": {"_snprintf": _snprintf_model, "Dvar_VectorDomainToString": lambda mu: None,
+                        "Assert_MyHandler": lambda mu: 1, "va": lambda mu: OUT + 0x800},
+              "observe": {"Dvar_VectorDomainToString": "iiii", "Assert_MyHandler": "siiss", "va": "si"},
+              "inputs": _DOMAIN_INPUTS})
