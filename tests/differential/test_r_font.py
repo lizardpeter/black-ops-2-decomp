@@ -80,3 +80,8 @@ def _height_setup(height):
 CASES.append({"name": "R_TextHeight", "ret": "int", "builds": SERVER,
               "inputs": [{"args": [_OBJECTS + 0x4000], "setup": _height_setup(h)}
                          for h in (0, 1, 12, 16, 24, 32, 48, -1, 0x7FFFFFFF)]})
+
+# --- R_NormalizedTextScale: scales over fonts of a few heights (the x87 quotient as the caller sees it)
+CASES.append({"name": "R_NormalizedTextScale", "ret": "float", "builds": SERVER,
+              "inputs": [{"args": [_OBJECTS + 0x4000, ("f", sc)], "setup": _height_setup(h)}
+                         for h in (12, 16, 24, 48, 7) for sc in (0.25, 0.333, 0.5, 1.0, 1.7, 0.0)]})

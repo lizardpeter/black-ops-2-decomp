@@ -12,6 +12,7 @@
 #include "database/db_registry.h"
 #include "stringed/stringed_hooks.h"
 #include "t6_assert.h"
+#include "t6_compiler.h"
 #include "universal/dvar.h"
 
 #ifndef T6_STORE
@@ -62,6 +63,15 @@ Font_s *R_RegisterFont(const char *name, int imageTrack)
 		return R_RegisterFont_FastFile(name, imageTrack);
 	return R_RegisterFont_LoadObj(name, imageTrack);
 #endif
+}
+
+// 00A284C0  gfx_d3d/r_font.cpp:201
+// The scale that draws font at scale's height: scale is in 48ths of the virtual screen's line height.
+X87_MATH float R_NormalizedTextScale(Font_s *font, float scale)  // the quotient returned unrounded in ST0
+{
+	assert_at(202, font);
+	assert_at(203, font->pixelHeight > 0);
+	return scale * 48.0f / font->pixelHeight;
 }
 
 // 00A28530  gfx_d3d/r_font.cpp:213 (inlined in the Store build's R_TextWidth)
