@@ -86,6 +86,64 @@ enum keyNum_t
 	K_MWHEELUP = 0xCE,
 };
 
+void CL_DrawTextWithCursor(const ScreenPlacement *scrPlace, const char *text, int maxChars, Font_s *font, float x,
+                           float y, int horzAlign, int vertAlign, float xScale, float yScale, const vec4_t &color,
+                           int style, int cursorPos, char cursor);  // client_mp/cl_cgame_mp.cpp
+
+// 004FEDE0  client/cl_keys.cpp:460
+// str (drawLen characters) where the field is, in white, its cursor at cursorPos: in the field's UI font at its
+// height (scaled for split screen when aligned to the full screen), or in the console font when fixed size. The
+// cursor is '|', or '_' in overstrike mode.
+void Field_DrawTextOverride(LocalClientNum_t localClientNum, const field_t *edit, int x, int y, int horzAlign,
+                            int vertAlign, const char *str, int drawLen, int cursorPos, bool fullUnsafe)
+{
+	assert_at(471, drawLen > 0);
+	const ScreenPlacement *scrPlace = fullUnsafe ? &scrPlaceFullUnsafe : ScrPlace_GetView(localClientNum);
+	Font_s *font;
+	float xScale;
+	float yScale;
+	int style;
+	char cursor;
+	if (edit->fixedSize)
+	{
+		font = cls.consoleFont;
+		xScale = 1.0f;
+		yScale = 1.0f;
+		cursor = playerKeys[localClientNum].overstrikeMode ? '_' : '|';
+		style = 0;
+	}
+	else
+	{
+		const float scale = edit->charHeight * (1.0f / 48.0f);
+		font = UI_GetFontHandle(scrPlace, 0, scale);
+		xScale = yScale = R_NormalizedTextScale(font, scale);
+		if (vertAlign == 5)
+		{
+			xScale = ScrPlace_HiResGetScaleX() * (xScale * cg_hudSplitscreenScale) * scrPlace->scaleVirtualToReal[0];
+			yScale = ScrPlace_HiResGetScaleX() * (cg_hudSplitscreenScale * yScale) * scrPlace->scaleVirtualToReal[1];
+		}
+		cursor = playerKeys[localClientNum].overstrikeMode ? '_' : '|';
+		style = 3;
+	}
+	const int fontHeight = R_TextHeight(font);
+	CL_DrawTextWithCursor(scrPlace, str, drawLen, font, (float)x, (float)fontHeight * yScale + (float)y, horzAlign,
+	                      vertAlign, xScale, yScale, colorWhite, style, cursorPos, cursor);
+}
+
+// 004FEFA0  client/cl_keys.cpp:530
+// The field's visible text (from its scroll, at most its draw width) with the cursor.
+void Field_Draw(LocalClientNum_t localClientNum, field_t *edit, int x, int y, int horzAlign, int vertAlign,
+                bool fullUnsafe)
+{
+	char str[1024];
+	if (!edit->drawWidth)
+		edit->drawWidth = 256;
+	assertf_at(537, (edit->scroll >= 0), "(edit->scroll) = %i", edit->scroll);
+	I_strncpyz(str, &edit->buffer[edit->scroll], 256 - edit->scroll);
+	Field_DrawTextOverride(localClientNum, edit, x, y, horzAlign, vertAlign, str, edit->drawWidth,
+	                       edit->cursor - edit->scroll, fullUnsafe);
+}
+
 // 004FD280  client/cl_keys.cpp:550
 // Scrolls the field so the cursor shows within its width, and sets how many characters from the scroll point are
 // drawn. A field whose text fits isn't scrolled. Its font: the console's at a fixed size, or the UI's for its height

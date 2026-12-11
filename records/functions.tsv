@@ -1091,3 +1091,5 @@ CoDMPServer_PC	007921D0	matches	src/universal/win_common.cpp	Sys_FreeFileList; t
 CoDMPServer_PC	006B2C70	matches	src/qcommon/cmd.cpp	Cmd_GetAutoCompleteFileList; tests/differential/test_cmd.py
 CoDMPServer_PC	0075EB20	matches	src/universal/com_files.cpp	FS_ListFiles; tests/differential/test_com_files.py
 CoDMPServer_PC	0078AC50	matches	src/universal/mem_userhunk.cpp	Hunk_UserDestroy; tests/differential/test_mem_userhunk.py
+CoDMPServer_PC	004FEDE0	matches	src/client/cl_keys.cpp	Field_DrawTextOverride (assert paths aside); tests/differential/test_cl_keys.py
+CoDMPServer_PC	004FEFA0	matches	src/client/cl_keys.cpp	Field_Draw (assert path aside); tests/differential/test_cl_keys.py

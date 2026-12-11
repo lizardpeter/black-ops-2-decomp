@@ -410,3 +410,49 @@ CASES += [
     {"name": "CompleteCommand", "ret": "void", "builds": SERVER, "fakes": COMPLETE_FAKES, "observe": COMPLETE_SEEN,
      "inputs": complete_inputs(500, 1025, args=lambda p: [0])},
 ]
+
+
+# --- Field_DrawTextOverride (server 004FEDE0) and Field_Draw (004FEFA0): a scratch field of each kind (fixed size
+# with the console font, or a UI font at its height), both alignments, overstrike on and off, full-unsafe or the
+# view; the font and scale lookups faked, the draw with the cursor observed. Field_Draw with its override faked.
+import struct as _struct
+from harness import OBJECTS as _OBJECTS
+
+_FIELD = _OBJECTS + 0x5000
+_TEXT = _OBJECTS + 0x5400
+_OVERSTRIKE = 0x0122E444        # playerKeys[0].overstrikeMode
+_SPLITSCREEN_SCALE = 0x0132FF54  # cg_hudSplitscreenScale
+_CONSOLE_FONT = 0x0123FF48      # cls.consoleFont
+_VIEW = _OBJECTS + 0x5800       # ScrPlace_GetView's placement
+
+
+def _field_setup(fixed, height, overstrike, split, cursor=3, scroll=0, draw_width=0, text=b"map mp_raid"):
+    def run(w):
+        w.write(_FIELD, _struct.pack("<iiiifi", cursor, scroll, draw_width, 0, height, fixed) + text + b"\\0")
+        w.write(_TEXT, b"say hello\\0")
+        w.u32(_OVERSTRIKE, overstrike)
+        w.write(_SPLITSCREEN_SCALE, _struct.pack("<f", split))
+        w.u32(_CONSOLE_FONT, 0x00C00000)
+        w.write(_VIEW, _struct.pack("<8f", 1.5, 1.25, 1, 1, 0.75, 0.8, 0, 0))
+    return run
+
+
+_DRAW_FAKES = {"ScrPlace_GetView": lambda mu: _VIEW, "UI_GetFontHandle": lambda mu: 0x00C00100,
+               "R_NormalizedTextScale": lambda mu: 0.625, "ScrPlace_HiResGetScaleX": lambda mu: 1.125,
+               "R_TextHeight": lambda mu: 18, "CL_DrawTextWithCursor": lambda mu: None,
+               "Assert_MyHandler": lambda mu: 1}
+_DRAW_SEEN = {"ScrPlace_GetView": "i", "UI_GetFontHandle": "qif", "R_NormalizedTextScale": "qf",
+              "R_TextHeight": "q", "CL_DrawTextWithCursor": "qsiqffiiffqiib"}
+CASES += [
+    {"name": "Field_DrawTextOverride", "ret": "void", "builds": SERVER, "fakes": _DRAW_FAKES, "observe": _DRAW_SEEN,
+     "inputs": [{"args": [0, _FIELD, x, y, 5, va, _TEXT, 9, cursor, unsafe],
+                 "setup": _field_setup(fixed, h, over, split)}
+                for fixed in (0, 1) for h in (16.0, 24.5) for over in (0, 1) for split in (1.0, 0.75)
+                for x, y in ((8, 470),) for va in (5, 1) for cursor in (0, 4) for unsafe in (0, 1)]},
+    {"name": "Field_Draw", "ret": "void", "builds": SERVER,
+     "fakes": {"Field_DrawTextOverride": lambda mu: None, "Assert_MyHandler": lambda mu: 1},
+     "observe": {"Field_DrawTextOverride": "iqiiiisiib"},
+     "inputs": [{"args": [0, _FIELD, 8, 470, 5, 5, unsafe],
+                 "setup": _field_setup(1, 16.0, 0, 1.0, cursor, scroll, width)}
+                for cursor, scroll in ((3, 0), (11, 4), (0, 0)) for width in (0, 40) for unsafe in (0, 1)]},
+]
