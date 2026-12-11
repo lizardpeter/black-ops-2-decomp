@@ -144,6 +144,7 @@ void Dvar_SetLatchedValue(dvar_t *dvar, DvarValue value);
 #endif
 extern int g_dvarCount;
 const char *Dvar_ValueToString(const dvar_t *dvar, DvarValue value);
+const char *Dvar_GetVariantString(const dvar_t *dvar);
 const char *Dvar_DomainToString_Internal(dvarType_t type, DvarLimits domain, char *outBuffer, int outBufferLen,
                                          int *outLineCount);
 void Dvar_Sort();

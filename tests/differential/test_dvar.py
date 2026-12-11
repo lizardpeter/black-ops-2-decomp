@@ -296,3 +296,7 @@ CASES += [
      "fakes": EACH_FAKES, "observe": {"Dvar_Sort": "", "Dvar_StringToBool": "is"},
      "inputs": [{"args": [0, CALLBACK], "setup": write_sorted(n)} for n in SORTS]},
 ]
+
+CASES.append({"name": "?Dvar_GetVariantString@@YAPBDPBUdvar_t@@@Z", "ret": "cstr", "builds": SERVER,
+              "fakes": VALUE_FAKES, "observe": {"Dvar_ValueToString": "iiii"},
+              "inputs": [{"args": [DVAR], "setup": write_values(t)} for t in (INT, BOOL, FLOAT)] + [{"args": [0]}]})

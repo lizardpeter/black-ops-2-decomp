@@ -208,6 +208,15 @@ void Dvar_GetVec4(const dvar_t *dvar, vec4_t &result)
 	result.v[3] = dvar->current.vector[3];
 }
 
+// 007741F0  universal/dvar.cpp:1859
+// The dvar's current value as text; "" for no dvar.
+const char *Dvar_GetVariantString(const dvar_t *dvar)
+{
+	if (!dvar)
+		return "";
+	return Dvar_ValueToString(dvar, dvar->current);
+}
+
 // 00774A50  universal/dvar.cpp:2128
 const char **Dvar_GetDomainEnumStrings(const dvar_t *dvar)
 {
