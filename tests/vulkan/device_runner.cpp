@@ -6,7 +6,9 @@
 //   device_runner [--validate]     prints one line per check; exit status 0 only if every check passed
 #include "enhanced/gfx_vk/vk_device.h"
 #include "enhanced/gfx_vk/vk_memory.h"
+#include "enhanced/gfx_vk/vk_resources.h"
 
+#include <algorithm>
 #include <cstdio>
 #include <cstring>
 #include <map>
@@ -337,6 +339,197 @@ static void RunMemory(Device *device)
 	Check(leftMade && allocator->device == nullptr, "  the allocator destroyed with an allocation outstanding");
 }
 
+// -- images and buffers (vk_resources.cpp)
+
+// Uploads every subresource of `image` from random data laid out with padded pitches, reads each back and compares it
+// byte for byte (copies are exact, block-compressed formats included).
+static bool RoundTrip(Resources *resources, Image *image, std::mt19937 &random)
+{
+	bool same = true;
+	std::vector<std::vector<unsigned char>> expected;
+	for (uint32_t layer = 0; layer < image->layers; ++layer)
+	{
+		for (uint32_t mip = 0; mip < image->desc.mips; ++mip)
+		{
+			uint32_t rowBytes, rows, slices;
+			SubresourceSize(image, mip, &rowBytes, &rows, &slices);
+			const uint32_t rowPitch = rowBytes + (random() % 3) * 16;
+			const uint32_t slicePitch = rowPitch * rows + (random() % 2) * 64;
+			std::vector<unsigned char> source(static_cast<size_t>(slicePitch) * slices, 0xEE);
+			std::vector<unsigned char> packed;
+			for (uint32_t z = 0; z < slices; ++z)
+				for (uint32_t y = 0; y < rows; ++y)
+					for (uint32_t x = 0; x < rowBytes; ++x)
+					{
+						const unsigned char byte = static_cast<unsigned char>(random());
+						source[static_cast<size_t>(z) * slicePitch + static_cast<size_t>(y) * rowPitch + x] = byte;
+						packed.push_back(byte);
+					}
+			if (!UploadImage(resources, image, mip, layer, source.data(), rowPitch, slicePitch))
+				return false;
+			expected.push_back(packed);
+		}
+	}
+	// read back only once every upload is in (the batch may have been split along the way)
+	size_t index = 0;
+	for (uint32_t layer = 0; layer < image->layers; ++layer)
+	{
+		for (uint32_t mip = 0; mip < image->desc.mips; ++mip, ++index)
+		{
+			std::vector<unsigned char> got(expected[index].size(), 0);
+			if (!ReadImage(resources, image, mip, layer, got.data()))
+				return false;
+			same &= got == expected[index];
+		}
+	}
+	return same && image->layout == VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+}
+
+static uint32_t FullMipCount(uint32_t width, uint32_t height, uint32_t depth)
+{
+	uint32_t largest = std::max(width, std::max(height, depth)), mips = 1;
+	while (largest > 1)
+	{
+		largest >>= 1;
+		++mips;
+	}
+	return mips;
+}
+
+static void RunResources(Device *device)
+{
+	std::printf("-- images and buffers\n");
+	// the formats the engine uses: the zones' textures (Image_GetCardMemoryAmountForMipLevel's cases), and
+	// R_InitRenderTargets' targets with their depth families
+	const uint32_t engineFormats[] = {10, 28, 65, 71, 74, 77, 83, 11, 27, 35, 85, 19, 20, 21, 39, 40, 44, 45, 46};
+	bool described = true;
+	for (uint32_t format : engineFormats)
+	{
+		FormatInfo info;
+		described &= DescribeDxgiFormat(format, &info) && info.format != VK_FORMAT_UNDEFINED;
+	}
+	Check(described, "every format the engine uses has a Vulkan form");
+	FormatInfo info;
+	Check(!DescribeDxgiFormat(0, &info) && !DescribeDxgiFormat(5, &info) && !DescribeDxgiFormat(200, &info), "unknown formats refused");
+	Check(DescribeDxgiFormat(39, &info) && info.depth && DescribeDxgiFormat(41, &info) && !info.depth, "R32_TYPELESS is depth, R32_FLOAT colour");
+
+	Allocator *allocator = new Allocator;
+	InitAllocator(allocator, device, 0);
+	Resources *resources = new Resources;
+	Check(InitResources(resources, device, allocator, 0), "upload context made");
+	const uint32_t allocationsAtStart = allocator->stats.allocations;
+	std::mt19937 random(6);
+
+	// 2D textures in the sampled formats, odd sizes, every mip
+	const uint32_t sampled[] = {28, 10, 65, 71, 74, 77, 83, 80, 98, 85, 87, 24, 26, 61, 49, 35};
+	bool allRoundTrip = true;
+	for (uint32_t format : sampled)
+	{
+		ImageDesc desc = {};
+		desc.type = IMAGE_2D;
+		desc.width = 37 + format % 5;
+		desc.height = 21 + format % 7;
+		desc.depth = 1;
+		desc.mips = FullMipCount(desc.width, desc.height, 1);
+		desc.dxgiFormat = format;
+		desc.samples = 1;
+		desc.usage = IMAGE_SAMPLED;
+		Image image;
+		const bool ok = CreateImage(resources, &desc, &image) && RoundTrip(resources, &image, random);
+		if (!ok)
+			std::printf("     format %u failed\n", format);
+		allRoundTrip &= ok;
+		DestroyImage(resources, &image);
+	}
+	Check(allRoundTrip, "2D textures in 16 formats, every mip uploaded with padded rows and read back exactly");
+
+	ImageDesc cubeDesc = {IMAGE_CUBE, 16, 16, 1, 5, 28, 1, IMAGE_SAMPLED};
+	Image cube;
+	Check(CreateImage(resources, &cubeDesc, &cube) && cube.layers == 6 && RoundTrip(resources, &cube, random), "a cube: six faces, five mips");
+	DestroyImage(resources, &cube);
+	ImageDesc volumeDesc = {IMAGE_3D, 8, 8, 4, 4, 28, 1, IMAGE_SAMPLED};
+	Image volume;
+	Check(CreateImage(resources, &volumeDesc, &volume) && RoundTrip(resources, &volume, random), "a volume: slices with a padded slice pitch");
+	DestroyImage(resources, &volume);
+	ImageDesc alphaDesc = {IMAGE_2D, 4, 4, 1, 1, 65, 1, IMAGE_SAMPLED};
+	Image alpha;
+	Check(CreateImage(resources, &alphaDesc, &alpha) && alpha.format == VK_FORMAT_R8_UNORM && alpha.view != VK_NULL_HANDLE, "A8_UNORM kept as R8 behind a swizzled view");
+	DestroyImage(resources, &alpha);
+
+	// a small staging buffer: one image's rows go up in many batches, and a row bigger than the buffer is refused
+	Resources *small = new Resources;
+	Check(InitResources(small, device, allocator, 4096), "a 4 KB upload context");
+	ImageDesc bigDesc = {IMAGE_2D, 256, 64, 1, 3, 28, 1, IMAGE_SAMPLED};
+	Image big;
+	Check(CreateImage(small, &bigDesc, &big) && RoundTrip(small, &big, random), "a 64 KB mip through 4 KB of staging, a row of blocks at a time");
+	DestroyImage(small, &big);
+	ImageDesc wideDesc = {IMAGE_2D, 2048, 2, 1, 1, 28, 1, IMAGE_SAMPLED};
+	Image wide;
+	std::vector<unsigned char> wideData(2048 * 4 * 2, 1);
+	Check(CreateImage(small, &wideDesc, &wide) && !UploadImage(small, &wide, 0, 0, wideData.data(), 2048 * 4, 0), "a row bigger than the staging buffer refused");
+	DestroyImage(small, &wide);
+
+	// buffers: a static one through 4 KB of staging in pieces, copied out and compared; a dynamic one written directly
+	{
+		std::vector<unsigned char> data(300000);
+		for (unsigned char &byte : data)
+			byte = static_cast<unsigned char>(random());
+		BufferDesc staticDesc = {data.size(), VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, BUFFER_STATIC};
+		BufferDesc readDesc = {data.size(), 0, BUFFER_READBACK};
+		Buffer vertices = {}, readback = {};
+		bool ok = CreateBuffer(small, &staticDesc, &vertices) && CreateBuffer(small, &readDesc, &readback)
+			&& UploadBuffer(small, &vertices, 0, data.data(), data.size()) && UploadBuffer(small, &vertices, 1000, data.data(), 999)
+			&& CopyBuffer(small, &vertices, 0, &readback, 0, data.size()) && FlushUploads(small);
+		std::vector<unsigned char> expected = data;
+		std::memcpy(expected.data() + 1000, data.data(), 999);
+		ok = ok && std::memcmp(readback.memory.mapped, expected.data(), data.size()) == 0;
+		Check(ok, "a static vertex buffer filled through staging in pieces, copied back exactly");
+		Check(!UploadBuffer(small, &vertices, data.size() - 10, data.data(), 11), "a write past a buffer's end refused");
+		DestroyBuffer(small, &vertices);
+		DestroyBuffer(small, &readback);
+		BufferDesc dynamicDesc = {65536, VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT, BUFFER_DYNAMIC};
+		Buffer constants = {};
+		ok = CreateBuffer(small, &dynamicDesc, &constants) && constants.memory.mapped != nullptr
+			&& UploadBuffer(small, &constants, 64, data.data(), 256) && std::memcmp(static_cast<unsigned char *>(constants.memory.mapped) + 64, data.data(), 256) == 0;
+		Check(ok, "a dynamic constant buffer mapped and written directly");
+		DestroyBuffer(small, &constants);
+	}
+
+	// render targets as R_InitRenderTargets makes them: colour (typeless and typed), the three depth families, and
+	// a multisampled colour target
+	struct Target { uint32_t format; uint32_t usage; uint32_t samples; const char *what; };
+	const Target targets[] = {
+		{27, IMAGE_COLOR_TARGET | IMAGE_SAMPLED, 1, "R8G8B8A8_TYPELESS colour target"},
+		{10, IMAGE_COLOR_TARGET | IMAGE_SAMPLED, 1, "R16G16B16A16_FLOAT colour target"},
+		{19, IMAGE_DEPTH_TARGET | IMAGE_SAMPLED, 1, "R32G8X24_TYPELESS depth (D32S8)"},
+		{39, IMAGE_DEPTH_TARGET | IMAGE_SAMPLED, 1, "R32_TYPELESS depth (D32)"},
+		{44, IMAGE_DEPTH_TARGET | IMAGE_SAMPLED, 1, "R24G8_TYPELESS depth (D24S8, or D32S8 where missing)"},
+		{28, IMAGE_COLOR_TARGET, 4, "4x multisampled colour target"},
+	};
+	for (const Target &target : targets)
+	{
+		ImageDesc desc = {IMAGE_2D, 320, 180, 1, 1, target.format, target.samples, target.usage};
+		Image image;
+		const bool made = CreateImage(resources, &desc, &image);
+		const bool views = made && image.targetView != VK_NULL_HANDLE && ((target.usage & IMAGE_SAMPLED) == 0 || image.view != VK_NULL_HANDLE);
+		char line[160];
+		std::snprintf(line, sizeof(line), "%s made with its views", target.what);
+		Check(views, line);
+		DestroyImage(resources, &image);
+	}
+	ImageDesc unusable = {IMAGE_2D, 64, 64, 1, 1, 71, 1, IMAGE_COLOR_TARGET};
+	Image refused;
+	Check(!CreateImage(resources, &unusable, &refused) && refused.handle == VK_NULL_HANDLE, "a BC1 colour target refused");
+
+	DestroyResources(small);
+	delete small;
+	Check(allocator->stats.allocations == allocationsAtStart, "every image and buffer gave its memory back");
+	DestroyResources(resources);
+	delete resources;
+	DestroyAllocator(allocator);
+	delete allocator;
+}
+
 int main(int argc, char **argv)
 {
 	const bool validate = argc > 1 && std::strcmp(argv[1], "--validate") == 0;
@@ -401,6 +594,7 @@ int main(int argc, char **argv)
 	RunSwapchain(&device, 800, 600, false, 4);
 
 	RunMemory(&device);
+	RunResources(&device);
 
 	if (messengerHandle != VK_NULL_HANDLE)
 	{

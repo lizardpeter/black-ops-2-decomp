@@ -258,10 +258,26 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      and read back pixel for pixel, then everything destroyed; and the same again under the Khronos validation
      layers, which must report nothing (after proving they are awake on a deliberate mistake). The allocator gets
      6000 random allocations and frees of real buffers (each filled with its own pattern and checked when freed,
-     no two overlapping, nothing left with the device at the end), then four threads at once. 32 checks, then 35.
+     no two overlapping, nothing left with the device at the end), then four threads at once.
+   - `vk_resources.cpp`: images and buffers. The engine's DXGI formats are turned into Vulkan formats in one table:
+     every format the zones' textures use (R16G16B16A16_FLOAT, R8G8B8A8, A8 as R8 behind a (0, 0, 0, R) view, BC1,
+     BC2, BC3, BC5) and every one R_InitRenderTargets uses, the three depth families (19/20/21, 39/40, 44/45/46)
+     as depth formats whichever member names them, D24S8 replaced by D32S8 on devices without it (AMD's). Images are
+     2D, cube or 3D, with every mip, multisampled targets, a sampled view (depth only for depth-stencil) and an
+     attachment view. Buffers come in four kinds: static (device-local, written in queue order through staging, as
+     UpdateSubresource is), dynamic (host-visible, device-local too where Resizable BAR allows), staging and
+     readback. Uploads take a whole subresource with the caller's row and slice pitches, as UpdateSubresource does,
+     into a staging buffer, recorded into one batch submitted by FlushUploads; a subresource bigger than what is left
+     goes up in pieces down to one row of blocks, and the images written are left ready to sample. BC texture
+     compression is now a requirement of the device, anisotropic filtering enabled where there is one.
+   - The test adds: 16 texture formats at odd sizes with every mip uploaded from padded rows and read back byte for
+     byte, a cube's six faces, a volume's slices, a 64 KB mip through 4 KB of staging, a static buffer in pieces, a
+     dynamic one written directly, the render targets R_InitRenderTargets makes (colour, the three depth families,
+     4x multisampled), refusals (unknown formats, a BC1 target, a row bigger than the staging buffer), and every
+     byte of memory given back. 54 checks, then 57 under the validation layers.
 
-   Not done yet: the images and buffers themselves, behind the engine's fields, the per-thread command contexts with their
-   constant rings, the pipeline cache. The Windows host and the exclusive fullscreen calls compile for Windows but
+   Not done yet: the images and buffers behind the engine's own fields (GfxImage, the vertex and index buffers), the
+   per-thread command contexts with their constant rings, the samplers, the pipeline cache. The Windows host and the exclusive fullscreen calls compile for Windows but
    have not run: no test machine here has a display, so they are first exercised with the first frame (step 4).
 
    The Khronos headers are the build machine's (`libvulkan-dev`, or a Vulkan SDK named by `VULKAN_SDK`), reached

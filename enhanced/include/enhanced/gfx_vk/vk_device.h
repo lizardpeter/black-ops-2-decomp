@@ -22,6 +22,7 @@ namespace gfxvk {
 	X(GetPhysicalDeviceFeatures2) \
 	X(GetPhysicalDeviceQueueFamilyProperties) \
 	X(GetPhysicalDeviceMemoryProperties) \
+	X(GetPhysicalDeviceFormatProperties) \
 	X(EnumerateDeviceExtensionProperties) \
 	X(CreateDevice) \
 	X(GetDeviceProcAddr) \
@@ -67,7 +68,13 @@ namespace gfxvk {
 	X(AllocateMemory) \
 	X(FreeMemory) \
 	X(MapMemory) \
-	X(UnmapMemory)
+	X(UnmapMemory) \
+	X(CreateImage) \
+	X(DestroyImage) \
+	X(GetImageMemoryRequirements) \
+	X(BindImageMemory) \
+	X(CmdCopyBufferToImage) \
+	X(CmdCopyBuffer)
 
 // vkGetPhysicalDeviceSurfacePresentModes2EXT and the two calls that take and give back the display: declared in the
 // Windows-only header, written out here so this header stays the same everywhere.
@@ -149,6 +156,7 @@ struct Device
 	VkPhysicalDeviceProperties properties;
 	VkPhysicalDeviceMemoryProperties memory;
 	bool fullScreenExclusive;  // VK_EXT_full_screen_exclusive is enabled (docs/vulkan-renderer.md, "Decided")
+	bool samplerAnisotropy;    // enabled where the device has it (r_texFilterAnisoMax needs it)
 	Swapchain swapchain;
 	FrameSlot frames[FRAME_SLOTS];
 	uint32_t frameNumber;      // frames begun
@@ -177,7 +185,8 @@ enum FrameStatus : uint32_t
 
 // The instance, the host's surface, the best physical device that can present to it, and the logical device.
 // False, with a message, when the machine can't run the renderer: Vulkan 1.3 with dynamic rendering and
-// synchronization2, VK_KHR_swapchain and VK_KHR_push_descriptor are required.
+// synchronization2, BC texture compression (the zones' textures), VK_KHR_swapchain and VK_KHR_push_descriptor are
+// required.
 bool CreateDevice(Device *device, const Host *host);
 // Waits for the GPU, then destroys everything CreateDevice and CreateSwapchain made. Safe on a half-made device.
 void DestroyDevice(Device *device);

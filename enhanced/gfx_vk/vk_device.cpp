@@ -119,7 +119,7 @@ uint32_t RatePhysicalDevice(const Device *device, VkPhysicalDevice physical, uin
 	features.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
 	features.pNext = &features13;
 	device->vki.GetPhysicalDeviceFeatures2(physical, &features);
-	if (!features13.dynamicRendering || !features13.synchronization2)
+	if (!features13.dynamicRendering || !features13.synchronization2 || !features.features.textureCompressionBC)
 		return 0;
 	*queueFamily = FindQueueFamily(device, physical);
 	if (*queueFamily == UINT32_MAX)
@@ -343,9 +343,19 @@ bool CreateDevice(Device *device, const Host *host)
 	features13.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES;
 	features13.dynamicRendering = VK_TRUE;
 	features13.synchronization2 = VK_TRUE;
+	VkPhysicalDeviceFeatures2 query = {};
+	query.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
+	device->vki.GetPhysicalDeviceFeatures2(device->physical, &query);
+	const VkPhysicalDeviceFeatures available = query.features;
+	VkPhysicalDeviceFeatures2 enabled = {};
+	enabled.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
+	enabled.pNext = &features13;
+	enabled.features.textureCompressionBC = VK_TRUE;
+	enabled.features.samplerAnisotropy = available.samplerAnisotropy;
+	device->samplerAnisotropy = available.samplerAnisotropy == VK_TRUE;
 	VkDeviceCreateInfo deviceInfo = {};
 	deviceInfo.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO;
-	deviceInfo.pNext = &features13;
+	deviceInfo.pNext = &enabled;
 	deviceInfo.queueCreateInfoCount = 1;
 	deviceInfo.pQueueCreateInfos = &queueInfo;
 	deviceInfo.enabledExtensionCount = extensionCount;
