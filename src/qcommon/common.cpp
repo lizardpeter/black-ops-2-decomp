@@ -233,7 +233,7 @@ extern int store_142121190;        // the time Phys_RunToTime is given on a dedi
 void sub_1405B83D0(int arg);
 void sub_1405B5DB0(ControllerIndex_t controllerIndex, int msec);
 void sub_140473AB0();
-void sub_1404797C0();
+void VCS_Frame();
 void sub_1401AE430(LocalClientNum_t localClientNum, int msec);
 int sub_140430860();
 void sub_1404071C0(LocalClientNum_t localClientNum, int value);
@@ -426,7 +426,7 @@ void Com_FrameClient(int msec)
 	Com_EventLoop();
 	Cbuf_Execute(LOCAL_CLIENT_0, Com_LocalClient_GetControllerIndex(LOCAL_CLIENT_0));
 	sub_140473AB0();
-	sub_1404797C0();
+	VCS_Frame();
 	sub_1401AE430(LOCAL_CLIENT_0, msec);
 	store_142161684 &= ~2u;
 	LocalClientNum_t primary = Com_LocalClients_GetPrimary();

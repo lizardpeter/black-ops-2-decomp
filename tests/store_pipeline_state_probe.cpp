@@ -751,6 +751,28 @@ void PIXSetMarker(unsigned int, const char *, ...) {}
 // RB_StandardDrawCommands (in rb_draw3d_store.cpp, not replayed here)
 void RB_DrawCoronas(int) {}
 const dvar_t *store_developer = nullptr;
+// vcs/vcs_hooks.cpp (vcs_hooks_store.cpp, not replayed here)
+#include "vcs/vcs_store.h"
+#include "client/client.h"
+ROMInfo s_game;
+LocalClientNum_t s_localClientNum;
+GfxImage *s_framebuffer;
+Machine *s_machine;
+unsigned char *s_pixels;
+int s_width;
+int s_height;
+unsigned int s_machineTime;
+Machine machine;
+bool (*g_sd_vcsCallback)(float *,unsigned int,unsigned int,bool *);
+volatile unsigned int g_sd_buffersSubmitted;
+volatile int g_sd_threadExit;
+bool VCS_AudioCallback(float *,unsigned int,unsigned int,bool *) { return false; }
+unsigned char ReadByte(Machine *,unsigned short) { return 0; }
+bool VCS_RunFrame(Machine *) { return false; }
+float CL_GamepadAxisValue(LocalClientNum_t,int) { return 0.0f; }
+PlayerKeyState playerKeys[2];
+int I_stricmp(const char *,const char *) { return 0; }
+
 // WebM/WebM_camera_pc.cpp (webm_camera_pc_store.cpp, not replayed here)
 struct VideoCaptureDevice;
 extern "C" const unsigned long long PIN_CATEGORY_CAPTURE[2]{};

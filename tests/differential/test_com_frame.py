@@ -114,7 +114,7 @@ FAKES = {"sub_1403A2FF0": lambda mu: None, "Com_EventLoop": event_loop, "Com_IsD
          "Demo_Frame": lambda mu: None, "sub_1403CE3A0": lambda mu: None,
          "sub_1403D8DA0": lambda mu: arg(mu, 1) + F["p"]["svExtra"], "sub_1403A3D80": lambda mu: None,
          "Phys_RunToTime": lambda mu: None, "sub_1405B83D0": lambda mu: None, "sub_1405B5DB0": lambda mu: None,
-         "IN_Frame": lambda mu: None, "sub_140473AB0": lambda mu: None, "sub_1404797C0": lambda mu: None,
+         "IN_Frame": lambda mu: None, "sub_140473AB0": lambda mu: None, "VCS_Frame": lambda mu: None,
          "sub_1401AE430": lambda mu: None, "sub_140430860": lambda mu: F["p"]["value"],
          "sub_1404071C0": lambda mu: None, "sub_1400C7720": lambda mu: None, "SCR_UpdateScreen": lambda mu: None,
          "sub_140498A50": lambda mu: None, "sub_1403B6FA0": lambda mu: None, "LongSwap": queued_call}
@@ -123,7 +123,7 @@ SEEN = {"sub_1403A2FF0": "i", "Com_EventLoop": "", "Com_IsDedicatedServer": "", 
         "sub_14082AEF0": "qq", "sub_14034E990": "", "dwGetTwitchService": "i", "bdLobbyService_getMessaging": "q",
         "sub_1405B7C10": "iq", "sub_1407893BC": "qii", "Com_TimeScaleMsec": "i", "Demo_Frame": "ii",
         "sub_1403CE3A0": "", "sub_1403D8DA0": "xi", "sub_1403A3D80": "", "Phys_RunToTime": "i", "sub_1405B83D0": "i",
-        "sub_1405B5DB0": "ii", "IN_Frame": "", "sub_140473AB0": "", "sub_1404797C0": "", "sub_1401AE430": "ii",
+        "sub_1405B5DB0": "ii", "IN_Frame": "", "sub_140473AB0": "", "VCS_Frame": "", "sub_1401AE430": "ii",
         "sub_140430860": "", "sub_1404071C0": "ii", "sub_1400C7720": "i", "SCR_UpdateScreen": "",
         "sub_140498A50": "i", "sub_1403B6FA0": "iis"}
 

@@ -7424,3 +7424,188 @@ CASES.extend([
          {"cam_size": (-3, 7), "format_type": bytes(16)},
      )]},
 ])
+
+
+# ---- vcs/vcs_hooks.cpp: VCS_Start (140479140) ------------------------------------------------------------------------
+VCS_ROM = PLAY_BASE + 0x6000         # the rawfile, its name, then the ROM bytes (up to 0x2900)
+VCS_MATERIALS = PLAY_BASE + 0x9000   # vcs_1, then mc/vcs_3d and its texture table
+VCS_IMAGE3D = PLAY_BASE + 0x9800     # the 3D target's image
+_vcs = {}
+
+
+def _vcs_find(mu):
+    rdx = mu.reg_read(X.UC_X86_REG_RDX)
+    name = bytes(mu.mem_read(rdx, 32)).split(b"\0")[0] if rdx else b"null"
+    _play_log(b"FIND", (mu.reg_read(X.UC_X86_REG_RCX) & 0xFF) | (mu.reg_read(X.UC_X86_REG_R8) & 0xFF) << 8
+              | (mu.reg_read(X.UC_X86_REG_R9) & 0xFFFF) << 16 | int.from_bytes(name[-4:].ljust(4, b"\0"), "little") << 32)
+    return VCS_ROM if _vcs["found"] else 0
+
+
+def _vcs_material(mu):
+    name = bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_RCX), 16)).split(b"\0")[0]
+    _play_log(b"MTRL", (mu.reg_read(X.UC_X86_REG_RDX) & 0xFFFFFFFF) | (mu.reg_read(X.UC_X86_REG_R8) & 0xFF) << 32
+              | int.from_bytes(name[-2:], "little") << 40)
+    return VCS_MATERIALS if name == b"vcs_1" else VCS_MATERIALS + 0x100
+
+
+def _vcs_time(m, mu):
+    t = _vcs["times"]
+    _vcs["time_index"] += 1
+    if _vcs["time_index"] in _vcs.get("uninit_after", ()):    # clears Sys_Milliseconds's initialized flag
+        m.program_write(0x14449E974, bytes(4))
+    mu.reg_write(X.UC_X86_REG_RAX, t[min(_vcs["time_index"] - 1, len(t) - 1)])
+
+
+def _vcs_sleep(m, mu):
+    _play_log(b"SLEP", mu.reg_read(X.UC_X86_REG_RCX))
+    _vcs["sleeps"] += 1
+    if _vcs["sleeps"] in _vcs["submit_on"]:
+        old = struct.unpack("<I", bytes(mu.mem_read(0x140A7B60C, 4)))[0]
+        m.program_write(0x140A7B60C, struct.pack("<I", old + 1))
+    if _vcs["sleeps"] == _vcs["exit_on"]:
+        m.program_write(0x140A7B608, struct.pack("<i", 1))
+    mu.reg_write(X.UC_X86_REG_RAX, 0)
+
+
+VCS_IMPORTS = {**PLAY_IMPORTS, "kernel32.dll!Sleep": (_vcs_sleep, 1), "winmm.dll!timeGetTime": (_vcs_time, 0)}
+VCS_FAKES = {"DB_FindXAssetHeader": _vcs_find, "Material_RegisterHandle": _vcs_material,
+             "??_U@YAPEAX_K@Z": _url_new, "??3@YAXPEAX_K@Z": _cam_logger(b"DELE")}
+
+
+def vcs_start_setup(found=True, size=0x1000, rom_name=b"vcs/pitfall.bin", semantics=(13,), image3d=True, width=160,
+                    height=210, desc=None, pixels=False, old_size=(160, 210), initialized=1, time_base=1000,
+                    times=(5000,), submitted=7, submit_on=(1, 2), exit_on=0, thread_exit=0, reset=(0x00, 0xF0)):
+    def setup(w):
+        _play_reset(w)
+        _vcs.update(found=found, times=list(times), time_index=0, sleeps=0, submit_on=set(submit_on), exit_on=exit_on,
+                    uninit_after=set())
+        model = play_model(w, desc=desc)
+        play_image(w, model, width=width, height=height)
+        for i in range(4):                         # one image per texture table entry, 0x80 apart
+            w.write(VCS_IMAGE3D + 0x80 * i, struct.pack("<Q", model.new("ID3D11View")) + bytes(0x60))
+            w.write(VCS_IMAGE3D + 0x80 * i + 0x18, struct.pack("<HH", width + 1 + i, height + 1))
+        rom = bytes((i * 37 + 11) & 0xFF for i in range(max(size, 0) if size < 0x3000 else 0x2900))
+        rom = bytearray(rom.ljust(0x2900, b"\0"))
+        if size >= 4:                              # the reset vector at the end of the ROM's last 4K (or 2K) bank
+            for bank in (0x800, 0x1000):
+                if size >= bank:
+                    rom[bank - 4], rom[bank - 3] = reset
+            rom[min(size, 0x2900) - 4], rom[min(size, 0x2900) - 3] = reset
+        w.write(VCS_ROM, struct.pack("<QQQ", VCS_ROM + 0x20, size & 0xFFFFFFFF, VCS_ROM + 0x40))
+        w.write(VCS_ROM + 0x20, rom_name + b"\0")
+        w.write(VCS_ROM + 0x40, bytes(rom))
+        w.write(VCS_MATERIALS, bytes(0x200))
+        w.write(VCS_MATERIALS + 0x68, struct.pack("<Q", VCS_MATERIALS + 0x80))
+        w.write(VCS_MATERIALS + 0x80 + 0x10, struct.pack("<Q", PLAY_IMAGE))
+        w.u8(VCS_MATERIALS + 0x100 + 0x54, len(semantics))
+        w.write(VCS_MATERIALS + 0x100 + 0x68, struct.pack("<Q", VCS_MATERIALS + 0x180))
+        for i, semantic in enumerate(semantics):
+            entry = VCS_MATERIALS + 0x180 + 0x18 * i
+            w.u8(entry + 7, semantic)
+            w.write(entry + 0x10, struct.pack("<Q", VCS_IMAGE3D + 0x80 * i if image3d else 0))
+        w.write(0x1444DB230, bytes([0x5A]) * 0x13B8)
+        w.write(0x1421E1B58, bytes([0xA5]) * 0x20)
+        w.write(0x1441FBF88, struct.pack("<QQ", 0x77, 0x88))
+        w.write(0x1441FBFA0, struct.pack("<Q", URL_PIXELS if pixels else 0))
+        w.write(0x1441FB40C, struct.pack("<i", old_size[0]))
+        w.write(0x1441FBF98, struct.pack("<iI", old_size[1], 0x12345))
+        w.write(0x1441D92FC, struct.pack("<i", 3))
+        w.write(0x140D240F8, struct.pack("<Q", 0x99))
+        w.write(0x140A7B608, struct.pack("<iI", thread_exit, submitted))
+        w.write(0x14449E974, struct.pack("<i", initialized))
+        w.write(0x1421E448C, struct.pack("<i", time_base))
+    return setup
+
+
+CASES.extend([
+    {"name": "VCS_Start", "ret": "void", "builds": STORE, "imports": VCS_IMPORTS, "fakes": VCS_FAKES,
+     "inputs": [{"args": [kw.pop("client", 1), VCS_ROM + 0x20 if kw.pop("rom", True) else 0, kw.pop("target3D", 0)],
+                 "setup": vcs_start_setup(**kw)} for kw in (
+         {}, {"found": False}, {"size": 0x800}, {"size": 0x2000}, {"size": 0x28FF}, {"size": 0x2900},
+         {"size": 0x1001}, {"size": 0x7FF}, {"size": 0x1800}, {"rom_name": b"vcs/kaboom.bin"},
+         {"rom_name": b"VCS/KaBoom.BIN"}, {"rom_name": b"vcs/kaboom.bi"}, {"rom_name": b"vcs/kaboom.binx"},
+         {"client": 0}, {"client": -1},
+         {"target3D": 1}, {"target3D": 1, "semantics": (2, 13)}, {"target3D": 1, "semantics": (13, 13)},
+         {"target3D": 7, "semantics": (5, 6, 13, 13)},
+         {"desc": (0x10000, 160, 210)}, {"desc": (0x30000, 160, 210)}, {"pixels": True},
+         {"pixels": True, "old_size": (161, 210)}, {"pixels": True, "old_size": (160, 211)},
+         {"pixels": True, "width": 300, "height": 100, "old_size": (160, 210)}, {"width": 0, "height": 7},
+         {"initialized": 0, "times": (300, 900)}, {"time_base": 9000, "times": (1000,)}, {"times": (0x7FFFFFFF,)},
+         {"submit_on": ()}, {"submit_on": (5, 9)}, {"submit_on": (1,), "exit_on": 3}, {"thread_exit": 1},
+         {"submitted": 0xFFFFFFFF}, {"submitted": 0xFFFFFFFE, "submit_on": (1, 2, 3)},
+         {"reset": (0x34, 0x12)}, {"reset": (0xFF, 0xFF), "size": 0x800}, {"rom": False},
+     )]},
+])
+
+
+# ---- vcs/vcs_hooks.cpp: VCS_Frame (1404797C0) ------------------------------------------------------------------------
+def _vcs_axis(mu):
+    _play_log(b"AXIS", mu.reg_read(X.UC_X86_REG_RCX) & 0xFFFFFFFF | (mu.reg_read(X.UC_X86_REG_RDX) & 0xFF) << 32)
+    axes = _vcs["axes"]
+    _vcs["axis_index"] += 1
+    value = axes[min(_vcs["axis_index"] - 1, len(axes) - 1)]
+    mu.reg_write(X.UC_X86_REG_XMM0, struct.unpack("<I", struct.pack("<f", value))[0])
+    return 0
+
+
+def _vcs_run(mu):
+    _play_log(b"RUNF", 0)
+    _vcs["runs"] += 1
+
+
+VCS_FRAME_FAKES = {"CL_GamepadAxisValue": _vcs_axis, "VCS_RunFrame": _vcs_run}
+
+
+def vcs_frame_setup(machine=True, client=0, keys=(), paddles=False, axes=(0.0,), times=(1000,), machine_time=2000,
+                    width=160, height=4, pitch=640, map_hr=0, swcha=0x5A, swchb=0xFF, regs=(0x11, 0x99),
+                    initialized=1, uninit_after=()):
+    """keys: (key, down) pairs for the local client. times: timeGetTime's results in call order (Sys_Milliseconds is
+    timeGetTime - 1000 here)."""
+    def setup(w):
+        _play_reset(w)
+        _vcs.update(times=list(times), time_index=0, axes=list(axes), axis_index=0, runs=0,
+                    uninit_after=set(uninit_after))
+        model = play_model(w, map_hr=map_hr, pitch=pitch)
+        play_image(w, model, width=width, height=height)
+        w.write(PLAY_IMAGE + 0x28, struct.pack("<Q", 0x6666))
+        w.write(URL_PIXELS, bytes((i * 3 + 1) & 0xFF for i in range(0x800)))
+        w.write(0x140E5D240, bytes(0x1128 * 2))
+        for key, down in keys:
+            w.write(0x140E5D240 + 0x1128 * client + 0x124 + 0x10 * key, struct.pack("<i", down))
+        w.write(0x1441D92FC, struct.pack("<i", client))
+        m = bytearray([0x3C]) * 0x13B8
+        m[0x12] = swcha
+        m[0x13] = swchb
+        m[0x1328], m[0x1329] = regs
+        w.write(0x1444DB230, bytes(m))
+        w.write(0x1441FBF88, struct.pack("<QQ", PLAY_IMAGE, 0x1444DB230 if machine else 0))
+        w.write(0x1441FBFA0, struct.pack("<Q", URL_PIXELS))
+        w.write(0x1441FBF9C, struct.pack("<I", machine_time & 0xFFFFFFFF))
+        w.u8(0x1421E1B74, 1 if paddles else 0)
+        w.write(0x14449E974, struct.pack("<i", initialized))
+        w.write(0x1421E448C, struct.pack("<i", 1000))
+    return setup
+
+
+CASES.extend([
+    {"name": "VCS_Frame", "ret": "void", "builds": STORE, "imports": VCS_IMPORTS, "fakes": VCS_FRAME_FAKES,
+     "inputs": [{"args": [], "setup": vcs_frame_setup(**kw)} for kw in (
+         {}, {"machine": False}, {"client": 1, "keys": ((0x14, 1),)},
+         {"keys": ((0x14, 1),)}, {"keys": ((0x1d, 1),)}, {"keys": ((0x9c, 5),)}, {"keys": ((0x17, 1), (0x1c, 1))},
+         {"keys": ((0x9a, 1), (0x9b, 1), (0x9c, 1), (0x9d, 1))}, {"keys": ((0x15, -1), (0x1e, 0), (0x9d, 2))},
+         {"keys": ((1, 1),)}, {"keys": ((1, 2),)}, {"keys": ((0x20, 1),)}, {"keys": ((0x20, 3), (1, -1))},
+         {"keys": ((0x0e, 1),)}, {"keys": ((0x0d, 1),)}, {"keys": ((0x0f, 1),)}, {"keys": ((0x7f, 1),)},
+         {"keys": ((0x0e, 1), (0x0f, 7)), "swchb": 0x03},
+         {"paddles": True}, {"paddles": True, "keys": ((1, 1), (0x16, 1))}, {"paddles": True, "keys": ((0x20, 1),)},
+         {"axes": (0.5, -0.5)}, {"axes": (1.0, -1.0)}, {"axes": (2.0, -3.0)}, {"axes": (-0.0, 0.0)},
+         {"axes": (float("nan"), float("inf"))}, {"axes": (-0.6, 0.999)}, {"axes": (-1e-30, 1e-30)},
+         {"times": (1000,), "machine_time": 0}, {"times": (2000, 2000, 2010)},
+         {"times": (2000, 2000, 2010, 2000, 2000, 2016, 2000)}, {"times": (2000, 2000, 2017)},
+         {"times": (1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700)},
+         {"times": (2000,), "machine_time": 0xFFFFFFFF}, {"times": (1000 + 0x55555556,), "machine_time": 5},
+         {"width": 3, "height": 5, "pitch": 64}, {"width": 0}, {"map_hr": -1},
+         {"swcha": 0x00, "regs": (0x00, 0xFF)}, {"swcha": 0xFF, "regs": (0x80, 0x7F), "keys": ((1, 1),)},
+         {"initialized": 0, "times": (1500, 2000, 2000, 2010)},
+         {"times": (2000, 2000, 2010, 2000, 2000, 2010, 2000), "uninit_after": (1, 3)},
+     )]},
+])

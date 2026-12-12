@@ -27,17 +27,17 @@ function	name	site	slot	interface	method	receiver	confidence
 140405380		1404055A5	2	IUnknown	Release	unknown	medium
 140405380		140405DB4	15	ID3D11DeviceContext	Unmap	dx.context	high
 140405380		140405DBF	2	IUnknown	Release	unknown	medium
-140479140		140479310	7		slot7	[[[result+0x68]+0x10]+0x0]	low
-140479140		14047931E	10		slot10	unknown	low
-140479140		140479328	2	IUnknown	Release	unknown	medium
-140479140		140479345	2	IUnknown	Release	[global:1441FBF88+0x0]	medium
-140479140		1404793C5	5	ID3D11Device	CreateTexture2D	dx.device	high
-140479140		140479409	7	ID3D11Device	CreateShaderResourceView	dx.device	high
-140479140		14047941B	2	IUnknown	Release	unknown	medium
-1404797C0	sub_1404797C0	140479B64	7		slot7	[global:1441FBF88+0x0]	low
-1404797C0	sub_1404797C0	140479B8E	14	ID3D11DeviceContext	Map	dx.context	high
-1404797C0	sub_1404797C0	140479BCC	15	ID3D11DeviceContext	Unmap	dx.context	high
-1404797C0	sub_1404797C0	140479BD7	2	IUnknown	Release	unknown	medium
+140479140	VCS_Start	140479310	7		slot7	[[[result+0x68]+0x10]+0x0]	low
+140479140	VCS_Start	14047931E	10		slot10	unknown	low
+140479140	VCS_Start	140479328	2	IUnknown	Release	unknown	medium
+140479140	VCS_Start	140479345	2	IUnknown	Release	[global:1441FBF88+0x0]	medium
+140479140	VCS_Start	1404793C5	5	ID3D11Device	CreateTexture2D	dx.device	high
+140479140	VCS_Start	140479409	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+140479140	VCS_Start	14047941B	2	IUnknown	Release	unknown	medium
+1404797C0	VCS_Frame	140479B64	7		slot7	[global:1441FBF88+0x0]	low
+1404797C0	VCS_Frame	140479B8E	14	ID3D11DeviceContext	Map	dx.context	high
+1404797C0	VCS_Frame	140479BCC	15	ID3D11DeviceContext	Unmap	dx.context	high
+1404797C0	VCS_Frame	140479BD7	2	IUnknown	Release	unknown	medium
 1404828B0	Url_Load_Jpeg	140482A92	7		slot7	[unknown+0x0]	low
 1404828B0	Url_Load_Jpeg	140482AA0	10		slot10	unknown	low
 1404828B0	Url_Load_Jpeg	140482AAA	2	IUnknown	Release	unknown	medium
