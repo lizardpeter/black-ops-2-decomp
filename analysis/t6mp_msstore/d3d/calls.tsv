@@ -92,8 +92,8 @@ function	name	site	slot	interface	method	receiver	confidence
 140490A30	WebM_camera_Enable	140490D16	5	ID3D11Device	CreateTexture2D	dx.device	high
 140490A30	WebM_camera_Enable	140490D55	7	ID3D11Device	CreateShaderResourceView	dx.device	high
 140490A30	WebM_camera_Enable	140490D68	2	IUnknown	Release	unknown	medium
-14049F960		14049FD40	10	IDXGISwapChain	SetFullscreenState	dx.swapChain	high
-14049F960		14049FEBB	11	IDXGISwapChain	GetFullscreenState	dx.swapChain	high
+14049F960	MainWndProc	14049FD40	10	IDXGISwapChain	SetFullscreenState	dx.swapChain	high
+14049F960	MainWndProc	14049FEBB	11	IDXGISwapChain	GetFullscreenState	dx.swapChain	high
 1404B0E60	WebM_Capture_CreateTargets	1404B0ED4	5	ID3D11Device	CreateTexture2D	dx.device	high
 1404B0E60	WebM_Capture_CreateTargets	1404B0F01	5	ID3D11Device	CreateTexture2D	dx.device	high
 1404B0E60	WebM_Capture_CreateTargets	1404B0F1D	5	ID3D11Device	CreateTexture2D	dx.device	high

@@ -469,3 +469,74 @@ WINBASEAPI HANDLE WINAPI CreateWaitableTimerExW(void *lpTimerAttributes, const w
                                                DWORD dwDesiredAccess);
 WINBASEAPI BOOL WINAPI SetWaitableTimer(HANDLE hTimer, const LARGE_INTEGER *lpDueTime, LONG lPeriod,
                                         void *pfnCompletionRoutine, void *lpArgToCompletionRoutine, BOOL fResume);
+
+// The window procedure (win32/win_wndproc_store.cpp)
+typedef struct HICON__ *HCURSOR;
+typedef struct tagMINMAXINFO
+{
+	POINT ptReserved;
+	POINT ptMaxSize;
+	POINT ptMaxPosition;
+	POINT ptMinTrackSize;
+	POINT ptMaxTrackSize;
+} MINMAXINFO;
+#define MAKEINTRESOURCEA(i) ((const char *)((unsigned long long)((unsigned short)(i))))
+#define IDC_ARROW MAKEINTRESOURCEA(32512)
+#define GWL_STYLE (-16)
+#define HTCLIENT 1
+#define WA_INACTIVE 0
+#define SIZE_MINIMIZED 1
+#define SC_SCREENSAVE 0xF140
+#define VK_RETURN 0x0D
+#define ENDSESSION_CLOSEAPP 0x00000001
+#define BROADCAST_QUERY_DENY 0x424D5144
+#define ES_DISPLAY_REQUIRED ((DWORD)0x00000002)
+#define ES_CONTINUOUS ((DWORD)0x80000000)
+#define NORMAL_PRIORITY_CLASS 0x00000020
+#define IDLE_PRIORITY_CLASS 0x00000040
+#define MONITOR_DEFAULTTONEAREST 0x00000002
+#define NOTIFY_FOR_THIS_SESSION 0
+#define WTS_SESSION_LOCK 0x7
+#define WTS_SESSION_UNLOCK 0x8
+#define MK_RBUTTON 0x0002
+#define MK_MBUTTON 0x0010
+#define MK_XBUTTON1 0x0020
+#define MK_XBUTTON2 0x0040
+#define WM_CREATE 0x0001
+#define WM_DESTROY 0x0002
+#define WM_MOVE 0x0003
+#define WM_SIZE 0x0005
+#define WM_ACTIVATE 0x0006
+#define WM_SETFOCUS 0x0007
+#define WM_KILLFOCUS 0x0008
+#define WM_CLOSE 0x0010
+#define WM_QUERYENDSESSION 0x0011
+#define WM_ENDSESSION 0x0016
+#define WM_SETCURSOR 0x0020
+#define WM_GETMINMAXINFO 0x0024
+#define WM_DISPLAYCHANGE 0x007E
+#define WM_CHAR 0x0102
+#define WM_SYSCOMMAND 0x0112
+#define WM_MOUSEMOVE 0x0200
+#define WM_LBUTTONUP 0x0202
+#define WM_RBUTTONDOWN 0x0204
+#define WM_RBUTTONUP 0x0205
+#define WM_MBUTTONDOWN 0x0207
+#define WM_MBUTTONUP 0x0208
+#define WM_MOUSEWHEEL 0x020A
+#define WM_XBUTTONDOWN 0x020B
+#define WM_XBUTTONUP 0x020C
+#define WM_POWERBROADCAST 0x0218
+#define WM_WTSSESSION_CHANGE 0x02B1
+WINUSERAPI BOOL WINAPI AdjustWindowRect(LPRECT lpRect, DWORD dwStyle, BOOL bMenu);
+WINUSERAPI LONG WINAPI GetWindowLongA(HWND hWnd, int nIndex);
+WINUSERAPI BOOL WINAPI GetClientRect(HWND hWnd, LPRECT lpRect);
+WINUSERAPI BOOL WINAPI MoveWindow(HWND hWnd, int X, int Y, int nWidth, int nHeight, BOOL bRepaint);
+WINUSERAPI HCURSOR WINAPI SetCursor(HCURSOR hCursor);
+WINUSERAPI HCURSOR WINAPI LoadCursorA(HINSTANCE hInstance, const char *lpCursorName);
+WINUSERAPI UINT WINAPI RegisterWindowMessageA(const char *lpString);
+WINUSERAPI HMONITOR WINAPI MonitorFromWindow(HWND hwnd, DWORD dwFlags);
+WINBASEAPI BOOL WINAPI SetPriorityClass(HANDLE hProcess, DWORD dwPriorityClass);
+WINBASEAPI DWORD WINAPI SetThreadExecutionState(DWORD esFlags);
+extern "C" __declspec(dllimport) BOOL WINAPI WTSRegisterSessionNotification(HWND hWnd, DWORD dwFlags);
+extern "C" __declspec(dllimport) BOOL WINAPI WTSUnRegisterSessionNotification(HWND hWnd);

@@ -1102,3 +1102,4 @@ t6mp_msstore	140479140	matches	src/vcs/vcs_hooks_store.cpp	VCS_Start; tests/diff
 t6mp_msstore	1404797C0	matches	src/vcs/vcs_hooks_store.cpp	VCS_Frame; tests/differential/test_r_state.py
 t6mp_msstore	140482C20	matches	src/webm/url_load_store.cpp	Url_Load_Work; tests/differential/test_r_state.py
 t6mp_msstore	140405380	matches	src/ui_mp/ui_main_mp_store.cpp	UI_GeneratePlaylistPopulationTextureInternal; tests/differential/test_r_state.py
+t6mp_msstore	14049F960	matches	src/win32/win_wndproc_store.cpp	MainWndProc; tests/differential/test_win_wndproc.py

@@ -18,8 +18,8 @@ The result is generated into `analysis/t6mp_msstore/d3d/` (`calls.tsv`, `functio
 
 Measured on `t6mp_msstore`:
 
-- **627 call sites in 147 functions.** 143 of the functions are reconstructed in `src/` and verified against the
-  original; 4 are not yet (listed in `functions.tsv` with status `located`), one of them NVIDIA's `TxaaResolveDX`.
+- **627 call sites in 147 functions.** 144 of the functions are reconstructed in `src/` and verified against the
+  original; 3 are not yet (listed in `functions.tsv` with status `located`), one of them NVIDIA's `TxaaResolveDX`.
 - 126 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
   listed with `slot<n>` for review, not guessed. Nearly all are in reconstructed functions, whose source names the call.
 - Outside the renderer's own object files (`140710000`-`140780000`) the callers are: the livestream's frame grab at
