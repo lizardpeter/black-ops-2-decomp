@@ -3,7 +3,7 @@
 #define T6_SOURCE "gfx_d3d/rb_shade.cpp"
 #if defined(T6_STORE) && defined(T6_VULKAN)
 #include "gfx_d3d/r_store_local.h"
-#define T6_GFX_ENGINE_VIEWPORT
+#define T6_GFX_ENGINE_HELPERS
 #include "enhanced/gfx_vk/engine_objects.h"
 
 // 14073D540 (MP; ZM 14073B070, SP 1405DFEB0), Vulkan: stream 0, with streams 1 and 2 cleared; only what changed is

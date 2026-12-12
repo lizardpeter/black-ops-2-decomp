@@ -1999,6 +1999,57 @@ static void RunDraws(Device *device, const char *shaderDir)
 	}
 	Check(later, "constants bound in an earlier frame are uploaded again into the frame drawing with them");
 
+	// a worker: its own commands, drawing the first target (cleared on the render thread) into the second; the render
+	// thread executes them, bringing each mip into the layout the worker's commands start from
+	CommandContext *workerContext = new CommandContext;
+	PassState *worker = new PassState;
+	bool workerOk = later && CreateContext(workerContext, device, resources, CONTEXT_DEFERRED, 0);
+	if (workerOk)
+	{
+		InitPassState(worker, workerContext);
+		workerOk = BeginFrame(device, &frame) == FRAME_OK;
+		commands = workerOk ? BeginContext(context, device->frameNumber % FRAME_SLOTS, nullptr) : VK_NULL_HANDLE;
+		workerOk = workerOk && commands != VK_NULL_HANDLE && BeginContext(workerContext, device->frameNumber % FRAME_SLOTS, nullptr) != VK_NULL_HANDLE;
+	}
+	if (workerOk)
+	{
+		const float red[4] = {1, 0, 0, 1};
+		SetTargets(state, &firstView, 1, nullptr);
+		ClearColor(state, firstView, red);
+		EndPass(state);
+		SetShaders(worker, &vs, &ps);
+		SetVertexLayout(worker, &vertexLayout);
+		SetStateBits(worker, WRITE, NODEPTH);
+		SetVertexStream(worker, 1, vertexBuffer, 0, 16);
+		SetIndexBuffer(worker, indexBuffer, 0);
+		SetSampler(worker, 0, GetSampler(samplers, 0, 0x00));
+		SetConstants(worker, 0, offset, sizeof(offset));
+		SetConstants(worker, 1, tint, sizeof(tint));
+		SetTargets(worker, &secondView, 1, nullptr);
+		SetViewport(worker, 0, 0, 32, 32, 0, 1);
+		SetShaderResource(worker, 0, first);
+		DrawIndexed(worker, pipelines, 6, 3, 2);
+		const bool local = worker->localCount == 2 && first->mipLayouts[0] == VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+		Check(worker->draws == 1 && local && FinishCommandList(worker) && worker->finished && worker->draws == 0,
+			"a worker records with layouts of its own, the images' untouched; finishing resets its bound state");
+		ExecuteCommandList(state, worker);
+		Check(!worker->finished && worker->localCount == 0 && first->mipLayouts[0] == VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL
+			&& second->mipLayouts[0] == VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, "executed: each mip left where the worker's commands leave it");
+		workerOk = EndContext(context) && EndFrame(device, &commands, 1) == FRAME_OK;
+	}
+	device->vk.DeviceWaitIdle(device->handle);
+	if (workerOk)
+	{
+		second->layout = second->mipLayouts[0];
+		workerOk = ReadImage(resources, second, 0, 0, pixels.data());
+		for (size_t i = 0; workerOk && i < pixels.size(); i += 4)
+			workerOk = pixels[i] == 255 && pixels[i + 1] == 0 && pixels[i + 2] == 0;
+	}
+	Check(workerOk, "the worker's draw of the render thread's clear, in the frame");
+	DestroyContext(workerContext);
+	delete workerContext;
+	delete worker;
+
 	// the engine's state objects: the same bits give the same object, and binding three puts the words together again
 	StateStore *states = new StateStore;
 	InitStateStore(states);

@@ -72,11 +72,9 @@ VkImageLayout SampledLayout(const Image *owner)
 	return owner->info.depth ? VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL : VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
 }
 
-// Moves one mip of a target image to `to` (every layer, every aspect), unless it is there already.
-void Move(Barriers *barriers, Image *owner, uint32_t mip, VkImageLayout to)
+void AddBarrier(Barriers *barriers, Image *owner, uint32_t mip, VkImageLayout from, VkImageLayout to)
 {
-	VkImageLayout &from = owner->mipLayouts[mip];
-	if (from == to || barriers->count == MAX_BARRIERS)
+	if (barriers->count == MAX_BARRIERS)
 		return;
 	VkImageMemoryBarrier2 &barrier = barriers->items[barriers->count++];
 	memset(&barrier, 0, sizeof(barrier));
@@ -92,6 +90,55 @@ void Move(Barriers *barriers, Image *owner, uint32_t mip, VkImageLayout to)
 	barrier.subresourceRange.baseMipLevel = mip;
 	barrier.subresourceRange.levelCount = 1;
 	barrier.subresourceRange.layerCount = owner->layers;
+}
+
+LocalLayout *FindLocal(PassState *state, Image *owner, uint32_t mip)
+{
+	for (uint32_t i = 0; i < state->localCount; ++i)
+		if (state->local[i].owner == owner && state->local[i].mip == mip)
+			return &state->local[i];
+	return nullptr;
+}
+
+// The layout a mip is in as this context's commands stand: a worker's own view of it, or the image's.
+VkImageLayout CurrentLayout(PassState *state, Image *owner, uint32_t mip)
+{
+	if (state->deferred)
+	{
+		const LocalLayout *local = FindLocal(state, owner, mip);
+		return local != nullptr ? local->current : VK_IMAGE_LAYOUT_MAX_ENUM;  // not used yet: whatever it is wanted in
+	}
+	return owner->mipLayouts[mip];
+}
+
+// Moves one mip of a target image to `to` (every layer, every aspect), unless it is there already. A worker's first
+// use of a mip records no barrier: the render thread brings it there before executing the worker's commands.
+void Move(PassState *state, Barriers *barriers, Image *owner, uint32_t mip, VkImageLayout to)
+{
+	if (state->deferred)
+	{
+		LocalLayout *local = FindLocal(state, owner, mip);
+		if (local == nullptr)
+		{
+			if (state->localCount < PASS_LOCAL_LAYOUTS)
+			{
+				state->local[state->localCount++] = {owner, mip, to, to};
+				return;
+			}
+			++state->localOverflow;  // falls back to the image's own layout below
+		}
+		else
+		{
+			if (local->current != to)
+				AddBarrier(barriers, owner, mip, local->current, to);
+			local->current = to;
+			return;
+		}
+	}
+	VkImageLayout &from = owner->mipLayouts[mip];
+	if (from == to)
+		return;
+	AddBarrier(barriers, owner, mip, from, to);
 	from = to;
 }
 
@@ -115,10 +162,10 @@ bool SameSubresource(const TargetView *a, const TargetView *b)
 	return a != nullptr && b != nullptr && a->image != nullptr && a->image == b->image && a->mip == b->mip;
 }
 
-void ToAttachment(Barriers *barriers, TargetView *view)
+void ToAttachment(PassState *state, Barriers *barriers, TargetView *view)
 {
 	if (view != nullptr && view->image != nullptr)
-		Move(barriers, view->image, view->mip, AttachmentLayout(view->image));
+		Move(state, barriers, view->image, view->mip, AttachmentLayout(view->image));
 }
 
 // A pass over `colors` and `depth`, each with its own clear (or the load its layout allows); records the barriers its
@@ -130,14 +177,15 @@ void BeginRendering(PassState *state, TargetView *const *colors, uint32_t colorC
 	Barriers barriers;
 	barriers.count = 0;
 	// what each attachment held before: an undefined mip has nothing to load
+	// (a worker can't know: what it hasn't used yet is loaded)
 	bool colorDefined[CONTEXT_MAX_COLOR_TARGETS] = {};
 	for (uint32_t i = 0; i < colorCount; ++i)
 	{
-		colorDefined[i] = colors[i] != nullptr && (colors[i]->image == nullptr || colors[i]->image->mipLayouts[colors[i]->mip] != VK_IMAGE_LAYOUT_UNDEFINED);
-		ToAttachment(&barriers, colors[i]);
+		colorDefined[i] = colors[i] != nullptr && (colors[i]->image == nullptr || CurrentLayout(state, colors[i]->image, colors[i]->mip) != VK_IMAGE_LAYOUT_UNDEFINED);
+		ToAttachment(state, &barriers, colors[i]);
 	}
-	const bool depthDefined = depth != nullptr && depth->image->mipLayouts[depth->mip] != VK_IMAGE_LAYOUT_UNDEFINED;
-	ToAttachment(&barriers, depth);
+	const bool depthDefined = depth != nullptr && CurrentLayout(state, depth->image, depth->mip) != VK_IMAGE_LAYOUT_UNDEFINED;
+	ToAttachment(state, &barriers, depth);
 	Record(state, &barriers);
 
 	VkRenderingAttachmentInfo colorInfo[CONTEXT_MAX_COLOR_TARGETS] = {};
@@ -199,6 +247,7 @@ void InitPassState(PassState *state, CommandContext *context)
 {
 	memset(state, 0, sizeof(*state));
 	state->context = context;
+	state->deferred = context != nullptr && context->kind == CONTEXT_DEFERRED;
 	// R_InitCmdBufState's scissor: everything
 	state->scissor.extent.width = 8192;
 	state->scissor.extent.height = 8192;
@@ -384,7 +433,7 @@ VkCommandBuffer PrepareDraw(PassState *state, PassFormats *formats)
 			continue;
 		}
 		for (uint32_t mip = first; mip < last && mip < IMAGE_MAX_MIPS; ++mip)
-			Move(&barriers, owner, mip, SampledLayout(owner));
+			Move(state, &barriers, owner, mip, SampledLayout(owner));
 	}
 	if (barriers.count != 0)
 	{
@@ -464,6 +513,57 @@ void CopyStagingToImage(PassState *state, StagingTexture *source, Image *destina
 	StageAccess(resting, &barrier.dstStageMask, &barrier.dstAccessMask);
 	device->vk.CmdPipelineBarrier2(commands, &dependency);
 	owner->layout = resting;
+}
+
+bool FinishCommandList(PassState *worker)
+{
+	if (!Recording(worker) || !worker->deferred)
+		return false;
+	EndPass(worker);
+	if (!EndContext(worker->context))
+		return false;
+	worker->finished = true;
+	// the bound state back to its defaults (the layouts stay for ExecuteCommandList)
+	CommandContext *context = worker->context;
+	const uint32_t localCount = worker->localCount, overflow = worker->localOverflow, passes = worker->passes;
+	LocalLayout local[PASS_LOCAL_LAYOUTS];
+	memcpy(local, worker->local, sizeof(LocalLayout) * localCount);
+	InitPassState(worker, context);
+	memcpy(worker->local, local, sizeof(LocalLayout) * localCount);
+	worker->localCount = localCount;
+	worker->localOverflow = overflow;
+	worker->passes = passes;
+	worker->finished = true;
+	return true;
+}
+
+void ExecuteCommandList(PassState *immediate, PassState *worker)
+{
+	if (!Recording(immediate) || worker == nullptr || !worker->finished)
+		return;
+	EndPass(immediate);
+	Barriers barriers;
+	barriers.count = 0;
+	for (uint32_t i = 0; i < worker->localCount; ++i)
+	{
+		const LocalLayout &local = worker->local[i];
+		VkImageLayout &now = local.owner->mipLayouts[local.mip];
+		if (now != local.first)
+		{
+			if (barriers.count == MAX_BARRIERS)
+				Record(immediate, &barriers);
+			AddBarrier(&barriers, local.owner, local.mip, now, local.first);
+		}
+		now = local.current;  // where the worker's commands leave it
+	}
+	Record(immediate, &barriers);
+	const VkCommandBuffer secondary = worker->context->commands[worker->context->slot];
+	immediate->context->device->vk.CmdExecuteCommands(immediate->context->commands[immediate->context->slot], 1, &secondary);
+	// the immediate's own pipeline binding is gone after a secondary runs
+	immediate->boundCommands = VK_NULL_HANDLE;
+	worker->finished = false;
+	worker->localCount = 0;
+	worker->localOverflow = 0;
 }
 
 }  // namespace gfxvk

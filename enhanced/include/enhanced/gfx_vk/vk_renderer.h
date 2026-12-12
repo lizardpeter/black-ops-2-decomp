@@ -38,7 +38,8 @@ struct Renderer
 	QueryStore queries;   // occlusion queries and the event queries used as fences
 	CommandContext immediate;                           // the render thread's (dx.context, gfxCmdBufState.prim.device)
 	PassState immediatePass;                            // what the render thread has bound, and its pass
-	CommandContext deferred[RENDERER_DEFERRED_CONTEXTS];  // the workers' (dx.cmdBuf[type].context[i])
+	CommandContext deferred[RENDERER_DEFERRED_CONTEXTS];
+	PassState deferredPasses[RENDERER_DEFERRED_CONTEXTS];  // each worker context's bound state and layouts  // the workers' (dx.cmdBuf[type].context[i])
 	uint32_t deferredCount;
 	SwapchainDesc swapchainDesc;  // what the swapchain was last made from (remade from it when it goes out of date)
 	bool swapchainStale;          // out of date, or v-sync changed: remade before the next frame
@@ -71,8 +72,9 @@ void DestroyRenderer(Renderer *renderer);
 // after a present). Before it is begun, what was released in frames that have since finished is destroyed. Null when no
 // frame can be begun (the device lost, the window minimized to nothing).
 CommandContext *RendererFrameContext(Renderer *renderer);
-// The bound state of an engine context pointer (dx.context, prim.device): the render thread's, with its frame begun.
-// Null for a worker's context (not drawn with yet) or when there is no frame.
+// The bound state of an engine context pointer (dx.context, prim.device, a GfxCmdBuf's device): the render thread's,
+// with its frame begun, or a worker's, its commands begun for this frame the first time it is used after being
+// executed. Null when there is no frame. A worker's is used only on the worker's thread until FinishCommandList.
 PassState *RendererPass(Renderer *renderer, void *engineContext);
 // IDXGISwapChain::Present: ends the frame (begun if nothing was recorded) and presents it. `vsync` picks FIFO or
 // immediate presentation; a change remakes the swapchain before the next frame, as does a swapchain out of date.

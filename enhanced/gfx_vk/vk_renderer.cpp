@@ -54,6 +54,7 @@ bool CreateRenderer(Renderer *renderer, const RendererDesc *desc)
 	{
 		if (!CreateContext(&renderer->deferred[i], &renderer->device, &renderer->resources, CONTEXT_DEFERRED, desc->deferredRingSize))
 			return Fail(renderer, "Vulkan: a worker's command context could not be created");
+		InitPassState(&renderer->deferredPasses[i], &renderer->deferred[i]);
 		renderer->deferredCount = i + 1;
 	}
 	return true;
@@ -159,9 +160,23 @@ CommandContext *RendererFrameContext(Renderer *renderer)
 
 PassState *RendererPass(Renderer *renderer, void *engineContext)
 {
-	if (engineContext != &renderer->immediate)
+	if (engineContext == &renderer->immediate)
+		return RendererFrameContext(renderer) != nullptr ? &renderer->immediatePass : nullptr;
+	CommandContext *const context = static_cast<CommandContext *>(engineContext);
+	if (context < renderer->deferred || context >= renderer->deferred + renderer->deferredCount)
 		return nullptr;
-	return RendererFrameContext(renderer) != nullptr ? &renderer->immediatePass : nullptr;
+	PassState *const pass = &renderer->deferredPasses[context - renderer->deferred];
+	if (!context->recording)
+	{
+		// recorded within the frame the render thread has begun; a list finished but not executed is not begun over
+		if (pass->finished || !renderer->device.recording)
+			return nullptr;
+		if (BeginContext(context, renderer->device.frameNumber % FRAME_SLOTS, nullptr) == VK_NULL_HANDLE)
+			return nullptr;
+		pass->open = false;
+		pass->boundCommands = VK_NULL_HANDLE;
+	}
+	return pass;
 }
 
 FrameStatus RendererPresent(Renderer *renderer, bool vsync)

@@ -21,7 +21,20 @@
 
 namespace gfxvk {
 
-enum : uint32_t { PASS_SHADER_RESOURCES = 16 };
+enum : uint32_t { PASS_SHADER_RESOURCES = 16, PASS_LOCAL_LAYOUTS = 512 };
+
+// A worker's (deferred context's) view of a target mip's layout. A worker records before the render thread executes
+// what it recorded, and in no fixed order with other workers, so it can't move images from where they are now: it
+// records from where its own commands first want each mip, and the render thread brings the mip there from wherever
+// it then is just before executing the worker's commands (ExecuteCommandList), then takes the worker's last layout
+// as the mip's own.
+struct LocalLayout
+{
+	Image *owner;
+	uint32_t mip;
+	VkImageLayout first;    // the layout the worker's commands start it in
+	VkImageLayout current;  // where they leave it
+};
 
 // D3D11_CLEAR_FLAG
 enum : uint32_t { CLEAR_DEPTH = 1, CLEAR_STENCIL = 2 };
@@ -70,6 +83,12 @@ struct PassState
 	uint32_t draws;
 	uint32_t skippedDraws;          // draws with no pipeline (one that can't be made), no constants or no frame
 	uint32_t passes;                // passes begun (for tests and statistics)
+	// a worker's (vk_context.h CONTEXT_DEFERRED): its layouts, kept until its commands are executed
+	bool deferred;
+	bool finished;                  // FinishCommandList called, ExecuteCommandList not yet
+	uint32_t localCount;
+	uint32_t localOverflow;         // mips past PASS_LOCAL_LAYOUTS (their layouts are then moved as the immediate's)
+	LocalLayout local[PASS_LOCAL_LAYOUTS];
 	uint32_t conflicts;             // textures that were also bound as targets: not bound (Direct3D unbinds them)
 };
 
@@ -125,6 +144,13 @@ void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount
 // CopyResource from a staging texture into an image of the same size and format (Bink's frames): recorded outside any
 // pass (the open one ends), the image moved to a transfer layout and back to its resting shader-read one.
 void CopyStagingToImage(PassState *state, StagingTexture *source, Image *destination);
+
+// ID3D11DeviceContext::FinishCommandList on a worker's state: the pass ended and its commands closed. The worker's
+// bound state goes back to its defaults, as FinishCommandList(FALSE) leaves a deferred context.
+bool FinishCommandList(PassState *worker);
+// ExecuteCommandList on the render thread's state: the worker's mips brought into the layouts its commands start
+// from, its commands executed (outside any pass: a worker's passes are its own), and the mips left where they finish.
+void ExecuteCommandList(PassState *immediate, PassState *worker);
 
 // The view's image as an attachment (the swapchain image for the back buffer).
 VkImageView AttachmentView(const PassState *state, const TargetView *view);

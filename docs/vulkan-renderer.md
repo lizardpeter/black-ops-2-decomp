@@ -486,8 +486,24 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      mode and gamma ramp back, then the renderer is destroyed and its memory freed. Two objects the faithful shutdown
      releases (store_142C3EA18, store_142C3EA30) are made by code not identified yet; nothing makes them in this build,
      so they are dropped, with a message if one is ever set. 76 of the 147 now have Vulkan versions.
-5. **World:** static and dynamic geometry, the lit, depth and shadow passes on the worker contexts, post-processing,
-   resolves, queries, Bink.
+5. **World** (in progress): static and dynamic geometry, the lit, depth and shadow passes on the worker contexts,
+   post-processing, resolves, queries.
+   - Workers (`vk_pass.cpp` FinishCommandList and ExecuteCommandList; the worker commands in `r_workercmds.cpp` and
+     `r_draw_lit.cpp`, the views in `rb_draw3d.cpp`). Each of the 4 x 33 worker contexts has its own pass state, begun
+     for the frame the first time the worker uses it. A worker records into a secondary command buffer with passes of
+     its own; since it records before, and in no fixed order with, what the render thread does to the same images, it
+     keeps its own view of each target mip's layout: the layout its commands first want and where they leave it. The
+     render thread executes a worker's list outside any pass, first bringing each mip from wherever it then is to the
+     layout the list starts from, and then takes the list's last layout as the mip's. Finishing a list returns the
+     worker's bound state to its defaults, as FinishCommandList(FALSE) does; executing one leaves the render thread's
+     bound state as it was, as ExecuteCommandList(RestoreContextState TRUE) does. The worker commands lose their
+     constant buffer and topology binds (constants are bound per draw, topology is pipeline state). Ported:
+     r_draw_lit_static_modelCallback, r_draw_depthCallback, R_DrawLitCmd, R_DrawLitBspCmd, RB_SonarRenderToTexture,
+     RB_DrawLitCommandBuffer, RB_DrawMiscCommandBuffer and RB_StandardDrawCommands (the frame's fence an event query).
+     The test (3 more checks) records a worker's draw of a target the render thread cleared in the same frame, checks
+     the images' own layouts are untouched while it records and set from its list once executed, and reads the result
+     back; without the execute-time layout changes the validation layers report the wrong layouts. 83 of the 147 now
+     have Vulkan versions.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch
    on the GPU, Reflex, HDR.
 
