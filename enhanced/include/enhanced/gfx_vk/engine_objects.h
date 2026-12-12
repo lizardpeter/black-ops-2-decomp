@@ -33,4 +33,24 @@ inline uint32_t ReleaseFrame()
 }
 
 }  // namespace gfxvk
+
+#ifdef T6_GFX_ENGINE_VIEWPORT
+// r_store_local.h's Store_FlushViewportToHardware for the Vulkan renderer: the source's viewport into the state and,
+// when it changed, the context's (for files that include r_store_local.h; define T6_GFX_ENGINE_VIEWPORT before this
+// header).
+inline void Vk_FlushViewportToHardware(GfxCmdBufSourceState *source, GfxCmdBufState *state)
+{
+	GfxViewport viewport;
+	R_GetViewport(source, &viewport);
+	if (viewport.x != state->viewport.x || viewport.y != state->viewport.y || viewport.width != state->viewport.width
+		|| viewport.height != state->viewport.height)
+	{
+		state->viewport = viewport;
+		if (gfxvk::PassState *pass = gfxvk::RendererPass(gfxvk::g_renderer, state->prim.device))
+			gfxvk::SetViewport(pass, static_cast<float>(viewport.x), static_cast<float>(viewport.y), static_cast<float>(viewport.width),
+				static_cast<float>(viewport.height), state->depthRangeFar, state->depthRangeNear);
+	}
+	R_UpdateViewport(source, &viewport);
+}
+#endif
 #endif

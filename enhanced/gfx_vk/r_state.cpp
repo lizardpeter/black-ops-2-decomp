@@ -207,4 +207,40 @@ void R_ForceDefaultSamplers()
 		}
 	}
 }
+// 140766BC0 (MP; ZM 140764700, SP 14060C920), Vulkan.
+void R_TextureOverride(const GfxBackEndData *__restrict data, const StoreCmdBufContext *context, unsigned int modelIndex, int textureOverride)
+{
+	if (textureOverride < 0)
+		return;
+	GfxCmdBufState *state = context->state;
+	const unsigned short modelMask = static_cast<unsigned short>(1u << (modelIndex & 0x1fu));
+	const Material *material = state->material;
+	const GfxTextureOverride *overrides = data->textureOverrides;
+	gfxvk::PassState *pass = PassOf(state->prim.device);
+	while (textureOverride >= 0)
+	{
+		const GfxTextureOverride &ovr = overrides[textureOverride];
+		if ((ovr.mat == nullptr || ovr.mat == material) && (ovr.dobjModelMask & modelMask) != 0)
+		{
+			if (ovr.type == 0)
+			{
+				for (unsigned i = 0; i < 16; ++i)
+				{
+					if (state->samplerTexture[i] == ovr.image.img1)
+					{
+						GfxImage *replacement = const_cast<GfxImage *>(ovr.image.img2);
+						state->samplerTexture[i] = replacement;
+						if (pass != nullptr)
+							gfxvk::SetShaderResource(pass, i, ViewAt(replacement));
+					}
+				}
+			}
+			else if (ovr.type == 2)
+			{
+				R_UpdateCodeConstantFromVec4(context->source, ovr.shaderConst.constIdx, ovr.shaderConst.value);
+			}
+		}
+		textureOverride = ovr.prev;
+	}
+}
 #endif

@@ -444,10 +444,13 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      The test (9 more checks) draws through the bound state with the engine's stream numbering, base vertex and first
      index, reads a target back through a texture register into another, checks an unbound register's zeros under a
      scissor, a skipped draw with no stream, the constants' upload into later frames (made to fail without it) and the
-     state objects. Not yet: the functions that bind textures from material arguments (R_SetPassShaderStableArguments,
-     R_SetupPassPerObjectArgs, R_TextureOverride and the inlined R_SetSampler they share), R_InitCmdBufState and
-     R_ShutdownCmdBufState, the scissor and viewport setters in the tess and draw-list functions, and the workers'
-     contexts.
+     state objects. Then the functions that bind a material's textures (R_SetPassShaderStableArguments and
+     R_SetupPassPerObjectArgs, with the inlined R_SetSampler they share, in `r_shade.cpp`; R_TextureOverride in
+     `r_state.cpp`), R_InitCmdBufState and R_ShutdownCmdBufState (`r_state_utils.cpp`) and RB_EndTessSurface, the 2D
+     path's draw with its viewport and scissor (`rb_shade.cpp`). The draw-list functions that set viewports inline
+     (Store_FlushViewportToHardware) and the workers' contexts are the world's (step 5). Of the 147 functions that
+     call Direct3D, 58 now have their Vulkan versions; analysis/t6mp_msstore/d3d/functions.tsv against the Vulkan
+     build's symbol table gives the rest.
 5. **World:** static and dynamic geometry, the lit, depth and shadow passes on the worker contexts, post-processing,
    resolves, queries, Bink.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch

@@ -104,6 +104,10 @@ void SetStateBits(PassState *state, uint32_t stateBits0, uint32_t stateBits1);
 // (vk_state.h): the state bits, stencil write mask and depth bias put together from the three last bound. A null object
 // is Direct3D's default state for its part (nothing written to the bits: blending off, depth test LESS... as bits 0).
 void BindState(PassState *state, const StateObject *object, uint32_t stencilRef);
+// The three bound with null (R_InitCmdBufState): state bits 0, stencil reference 0, write mask 0xFF, no depth bias.
+// Not Direct3D's default depth state (depth written, LESS), which the engine never draws with: it binds a material's
+// states before every draw.
+void ResetStates(PassState *state);
 void SetStencil(PassState *state, uint32_t reference, uint32_t writeMask);
 void SetDepthBias(PassState *state, float constant, float slope);
 void SetScissor(PassState *state, int32_t left, int32_t top, int32_t right, int32_t bottom);

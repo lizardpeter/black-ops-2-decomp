@@ -8,7 +8,7 @@
 #include "enhanced/gfx_vk/engine_objects.h"
 #include <string.h>
 
-void R_SetPassShaderStableArguments(const StoreCmdBufContext *context, unsigned int argCount, const MaterialShaderArgument *arg);
+void R_SetVertexShaderConstantFromCode(const StoreCmdBufContext *context, const MaterialShaderArgument *routingData);
 
 namespace {
 
@@ -24,7 +24,149 @@ void *Map(ID3D11Buffer *buffer, int used)
 	return gfxvk::MapEngineBuffer(&renderer->buffers, reinterpret_cast<gfxvk::EngineBuffer *>(buffer), used == 0, renderer->device.frameNumber);
 }
 
+// The inlined R_SetSampler (r_store_local.h's BindSampler): a texture register and a sampler register, each bound only
+// when it changes; the image's texture field holds the renderer's Image.
+void BindTexture(GfxCmdBufState *state, unsigned textureIndex, unsigned samplerIndex, unsigned char samplerState, GfxImage *image)
+{
+	if (state->samplerTexture[textureIndex] != image)
+	{
+		state->samplerTexture[textureIndex] = image;
+		if (gfxvk::PassState *pass = PassOf(state))
+			gfxvk::SetShaderResource(pass, textureIndex, image != nullptr ? gfxvk::TextureOf(image) : nullptr);
+	}
+	if (state->refSamplerState[samplerIndex] != samplerState)
+	{
+		state->refSamplerState[samplerIndex] = samplerState;
+		const unsigned fullState = samplerState;
+		if (state->samplerState[samplerIndex] != fullState)
+		{
+			R_HW_ForceSamplerState(state->prim.device, samplerIndex, fullState);
+			state->samplerState[samplerIndex] = fullState;
+		}
+	}
+}
+
 }  // namespace
+
+// 140773CF0 (MP; ZM 140771830, SP 1406154B0), Vulkan: the faithful function with its texture binds the renderer's.
+void R_SetupPassPerObjectArgs(const StoreCmdBufContext *context)
+{
+	GfxCmdBufState *state = context->state;
+	const MaterialPass *pass = state->pass;
+	unsigned argCount = pass->perObjArgCount;
+	if (argCount == 0)
+		return;
+	const MaterialShaderArgument *arg = pass->args + pass->perPrimArgCount;
+	while (arg->type == MTL_ARG_CODE_VERTEX_CONST)
+	{
+		R_SetVertexShaderConstantFromCode(context, arg);
+		++arg;
+		if (--argCount == 0)
+			return;
+	}
+	if (arg->type != MTL_ARG_CODE_PIXEL_SAMPLER)
+		return;
+	GfxCmdBufSourceState *source = context->source;
+	do
+	{
+		const unsigned codeSampler = arg->u.codeSampler;
+		GfxImage *image = source->input.codeImages[codeSampler];
+		const unsigned char sampState = source->input.codeImageSamplerStates[codeSampler];
+		if (image == nullptr)
+			TextureFromCodeError(state, codeSampler);
+		BindTexture(context->state, arg->location.textureIndex, arg->location.samplerIndex, sampState, image);
+		++arg;
+		if (--argCount == 0)
+			return;
+	} while (arg->type == MTL_ARG_CODE_PIXEL_SAMPLER);
+}
+
+// 140774090 (MP; ZM 140771BD0, SP 140615850), Vulkan: the faithful function with its texture binds the renderer's;
+// the unbounded table scans are kept (bugs.tsv B0032).
+void R_SetPassShaderStableArguments(const StoreCmdBufContext *context, unsigned int argCount, const MaterialShaderArgument *arg)
+{
+	const Material *material = context->state->material;
+	const MaterialConstantDef *constDef = material->constantTable;
+	if (constDef != nullptr && arg->type == MTL_ARG_MATERIAL_VERTEX_CONST)
+	{
+		do
+		{
+			while (constDef->nameHash != arg->u.nameHash)
+				++constDef;
+			GfxCmdBufState *state = context->state;
+			const unsigned offset = arg->location.offset;
+			const unsigned buffer = arg->buffer;
+			state->vertexConstState[buffer][offset >> 2] = ~0ull;
+			memcpy(state->prim.constants[buffer] + offset, constDef->literal, arg->size);
+			state->prim.constantsDirty[buffer] = true;
+			++arg;
+			if (--argCount == 0)
+				return;
+		} while (arg->type == MTL_ARG_MATERIAL_VERTEX_CONST);
+	}
+	if (arg->type == MTL_ARG_LITERAL_VERTEX_CONST)
+	{
+		do
+		{
+			GfxCmdBufState *state = context->state;
+			const unsigned offset = arg->location.offset;
+			const unsigned buffer = arg->buffer;
+			state->vertexConstState[buffer][offset >> 2] = ~0ull;
+			memcpy(state->prim.constants[buffer] + offset, arg->u.literalConst, arg->size);
+			state->prim.constantsDirty[buffer] = true;
+			++arg;
+			if (--argCount == 0)
+				return;
+		} while (arg->type == MTL_ARG_LITERAL_VERTEX_CONST);
+	}
+	const MaterialTextureDef *texDef = material->textureTable;
+	if (arg->type == MTL_ARG_MATERIAL_PIXEL_SAMPLER)
+	{
+		do
+		{
+			const Material *curMat = context->state->material;
+			while (texDef->nameHash != arg->u.nameHash)
+				++texDef;
+			GfxImage *image = texDef->image;
+			const unsigned char sampState = texDef->samplerState;
+			if (texDef->isMatureContent != 0 && context->source->input.data->hideMatureContent != 0)
+			{
+				if ((curMat->surfaceTypeBits & 0xe0000000u) > 0x20000000u)
+					image = store_grayImage;
+			}
+			BindTexture(context->state, arg->location.textureIndex, arg->location.samplerIndex, sampState, image);
+			++arg;
+			if (--argCount == 0)
+				return;
+		} while (arg->type == MTL_ARG_MATERIAL_PIXEL_SAMPLER);
+	}
+	if (arg->type == MTL_ARG_CODE_VERTEX_CONST)
+	{
+		do
+		{
+			R_SetVertexShaderConstantFromCode(context, arg);
+			++arg;
+			if (--argCount == 0)
+				return;
+		} while (arg->type == MTL_ARG_CODE_VERTEX_CONST);
+	}
+	if (arg->type == MTL_ARG_CODE_PIXEL_SAMPLER)
+	{
+		do
+		{
+			const unsigned codeSampler = arg->u.codeSampler;
+			GfxCmdBufSourceState *source = context->source;
+			GfxImage *image = source->input.codeImages[codeSampler];
+			const unsigned char sampState = source->input.codeImageSamplerStates[codeSampler];
+			if (image == nullptr)
+				TextureFromCodeError(context->state, codeSampler);
+			BindTexture(context->state, arg->location.textureIndex, arg->location.samplerIndex, sampState, image);
+			++arg;
+			if (--argCount == 0)
+				return;
+		} while (arg->type == MTL_ARG_CODE_PIXEL_SAMPLER);
+	}
+}
 
 // 1407743E0 (MP; ZM 140771F20, SP 140615BA0), Vulkan.
 int R_SetIndexDataIndexCount(GfxCmdBufState *state, const unsigned short *indices, int indexCount)

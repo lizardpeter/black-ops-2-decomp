@@ -60,6 +60,15 @@ void BindState(PassState *state, const StateObject *object, uint32_t stencilRef)
 	state->depthBiasSlope = raster != nullptr ? raster->slopeScaledDepthBias : 0.0f;
 }
 
+void ResetStates(PassState *state)
+{
+	state->blendState = state->depthStencilState = state->rasterState = nullptr;
+	state->stateBits0 = state->stateBits1 = 0;
+	state->stencilRef = 0;
+	state->stencilWriteMask = 0xFF;
+	state->depthBiasConstant = state->depthBiasSlope = 0.0f;
+}
+
 void SetStencil(PassState *state, uint32_t reference, uint32_t writeMask)
 {
 	state->stencilRef = reference;
