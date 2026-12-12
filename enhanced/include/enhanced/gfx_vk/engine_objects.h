@@ -85,5 +85,161 @@ inline void Vk_EndEventQuery(ID3D11Query *query)
 	if (context != nullptr)
 		gfxvk::EndQuery(&renderer->queries, reinterpret_cast<gfxvk::Query *>(query), context->commands[context->slot], renderer->device.frameNumber);
 }
+// The Direct3D calls the draw and tess functions make, each as the renderer's (the porting of those functions replaces
+// a call to an ID3D11DeviceContext method by the function of the same name here, its arguments unchanged).
+inline gfxvk::PassState *Vk_Pass(ID3D11DeviceContext *device)
+{
+	return gfxvk::RendererPass(gfxvk::g_renderer, device);
+}
+
+// IASetIndexBuffer: always 16-bit indices (DXGI_FORMAT_R16_UINT) in the engine
+inline void Vk_IASetIndexBuffer(ID3D11DeviceContext *device, ID3D11Buffer *buffer, unsigned, unsigned offset)
+{
+	if (gfxvk::PassState *pass = Vk_Pass(device))
+		gfxvk::SetIndexBuffer(pass, reinterpret_cast<gfxvk::EngineBuffer *>(buffer), offset);
+}
+
+// PSSetShaderResources: `views` points at the views (a GfxImage's or GfxTexture's first field holds its view)
+inline void Vk_PSSetShaderResources(ID3D11DeviceContext *device, unsigned slot, unsigned count, const void *views)
+{
+	gfxvk::PassState *pass = Vk_Pass(device);
+	if (pass == nullptr)
+		return;
+	for (unsigned i = 0; i < count; ++i)
+	{
+		gfxvk::Image *image = nullptr;
+		if (views != nullptr)
+			memcpy(&image, static_cast<const unsigned char *>(views) + i * sizeof(void *), sizeof(image));
+		gfxvk::SetShaderResource(pass, slot + i, image);
+	}
+}
+
+inline void Vk_IASetVertexBuffers(ID3D11DeviceContext *device, unsigned first, unsigned count, ID3D11Buffer *const *buffers,
+	const unsigned *strides, const unsigned *offsets)
+{
+	gfxvk::PassState *pass = Vk_Pass(device);
+	if (pass == nullptr)
+		return;
+	for (unsigned i = 0; i < count; ++i)
+		gfxvk::SetVertexStream(pass, first + i, reinterpret_cast<gfxvk::EngineBuffer *>(buffers[i]), offsets[i], strides[i]);
+}
+
+inline void Vk_RSSetViewports(ID3D11DeviceContext *device, unsigned count, const D3D11ViewportLocal *viewports)
+{
+	if (count == 0)
+		return;
+	if (gfxvk::PassState *pass = Vk_Pass(device))
+		gfxvk::SetViewport(pass, viewports->TopLeftX, viewports->TopLeftY, viewports->Width, viewports->Height, viewports->MinDepth, viewports->MaxDepth);
+}
+
+inline void Vk_RSSetScissorRects(ID3D11DeviceContext *device, unsigned count, const D3D11_RECT *rects)
+{
+	if (count == 0)
+		return;
+	if (gfxvk::PassState *pass = Vk_Pass(device))
+		gfxvk::SetScissor(pass, rects->left, rects->top, rects->right, rects->bottom);
+}
+
+// PSSetShader: the engine's pixel shader object (MaterialPixelShader::ps) is the renderer's Shader
+inline void Vk_PSSetShader(ID3D11DeviceContext *device, void *shader, void *, unsigned)
+{
+	if (gfxvk::PassState *pass = Vk_Pass(device))
+		pass->pixelShader = static_cast<const gfxvk::Shader *>(shader);
+}
+
+inline void Vk_ClearRenderTargetView(ID3D11DeviceContext *device, void *view, const float *color)
+{
+	if (gfxvk::PassState *pass = Vk_Pass(device))
+		gfxvk::ClearColor(pass, gfxvk::TargetOf(view), color);
+}
+
+inline void Vk_ClearDepthStencilView(ID3D11DeviceContext *device, void *view, unsigned flags, float depth, unsigned char stencil)
+{
+	if (gfxvk::PassState *pass = Vk_Pass(device))
+		gfxvk::ClearDepthStencil(pass, gfxvk::TargetOf(view), flags, depth, stencil);
+}
+
+// Begin / End / GetData on a query of the renderer's (vk_query.h)
+inline void Vk_Begin(ID3D11DeviceContext *device, ID3D11Query *query)
+{
+	if (gfxvk::PassState *pass = Vk_Pass(device))
+	{
+		gfxvk::CommandContext *context = pass->context;
+		gfxvk::BeginQuery(&gfxvk::g_renderer->queries, reinterpret_cast<gfxvk::Query *>(query), context->commands[context->slot]);
+	}
+}
+
+inline void Vk_End(ID3D11DeviceContext *device, ID3D11Query *query)
+{
+	if (gfxvk::PassState *pass = Vk_Pass(device))
+	{
+		gfxvk::CommandContext *context = pass->context;
+		gfxvk::EndQuery(&gfxvk::g_renderer->queries, reinterpret_cast<gfxvk::Query *>(query), context->commands[context->slot],
+			gfxvk::g_renderer->device.frameNumber);
+	}
+}
+
+// S_OK (0) with the data, or S_FALSE (1) while it isn't ready; the flags (D3D11_ASYNC_GETDATA_DONOTFLUSH) change nothing
+inline long Vk_GetData(ID3D11DeviceContext *, ID3D11Query *query, void *data, unsigned size, unsigned)
+{
+	uint64_t value = 0;
+	if (gfxvk::GetQueryData(&gfxvk::g_renderer->queries, reinterpret_cast<gfxvk::Query *>(query), &value) != gfxvk::QUERY_DATA_READY)
+		return 1;
+	if (data != nullptr)
+		memcpy(data, &value, size < sizeof(value) ? size : sizeof(value));
+	return 0;
+}
+
+// r_store_local.h's MapBuffer: WRITE_DISCARD (4) the buffer's next copy, WRITE_NO_OVERWRITE (5) its current one
+inline HRESULT Vk_MapBuffer(ID3D11Buffer *buffer, unsigned mapType, D3D11_MAPPED_SUBRESOURCE *mapped)
+{
+	gfxvk::Renderer *renderer = gfxvk::g_renderer;
+	void *data = gfxvk::MapEngineBuffer(&renderer->buffers, reinterpret_cast<gfxvk::EngineBuffer *>(buffer), mapType != 5u, renderer->device.frameNumber);
+	mapped->pData = data;
+	mapped->RowPitch = 0;
+	mapped->DepthPitch = 0;
+	return data != nullptr ? 0 : static_cast<HRESULT>(0x887A0005);  // DXGI_ERROR_DEVICE_REMOVED's stand-in for a copy in use
+}
+
+// ID3D11DeviceContext::Map of an engine buffer (the draw functions map only buffers)
+inline HRESULT Vk_Map(ID3D11DeviceContext *, void *buffer, unsigned, unsigned mapType, unsigned, D3D11_MAPPED_SUBRESOURCE *mapped)
+{
+	return Vk_MapBuffer(static_cast<ID3D11Buffer *>(buffer), mapType, mapped);
+}
+
+// Unmap: the buffers stay mapped
+inline void Vk_Unmap(ID3D11DeviceContext *, void *, unsigned)
+{
+}
+
+// r_store_local.h's BindSampler (the inlined R_SetSampler)
+inline void Vk_BindSampler(GfxCmdBufState *state, unsigned textureIndex, unsigned samplerIndex, unsigned char samplerState, GfxImage *image)
+{
+	if (state->samplerTexture[textureIndex] != image)
+	{
+		state->samplerTexture[textureIndex] = image;
+		if (gfxvk::PassState *pass = Vk_Pass(state->prim.device))
+			gfxvk::SetShaderResource(pass, textureIndex, image != nullptr ? gfxvk::TextureOf(image) : nullptr);
+	}
+	if (state->refSamplerState[samplerIndex] != samplerState)
+	{
+		state->refSamplerState[samplerIndex] = samplerState;
+		const unsigned fullState = samplerState;
+		if (state->samplerState[samplerIndex] != fullState)
+		{
+			R_HW_ForceSamplerState(state->prim.device, samplerIndex, fullState);
+			state->samplerState[samplerIndex] = fullState;
+		}
+	}
+}
+
+// r_store_local.h's FlushStreams: the dirty interval of streams bound again
+inline void Vk_FlushStreams(GfxCmdBufPrimState *state, int first, int last)
+{
+	if (first < 0)
+		return;
+	Vk_IASetVertexBuffers(state->device, static_cast<unsigned>(first), static_cast<unsigned>(last - first + 1), &state->streams.vbs[first],
+		&state->streams.strides[first], &state->streams.offsets[first]);
+}
 #endif
 #endif

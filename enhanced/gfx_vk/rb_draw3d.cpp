@@ -357,4 +357,150 @@ void RB_StandardDrawCommands(GfxViewInfo *viewInfo)
     if(isRenderingFullScreen==0&&!isExtraCamera)
         viewInfo->sceneViewport=savedViewport;
 }
+
+// 140719390  gfx_d3d/rb_draw3d.cpp:895 (CoDMPServer_PC 00A25550)
+// Vulkan.
+void R_SetAndClearSceneTarget(const GfxViewInfo *viewInfo)
+{
+    float clearColor[4];
+    if(viewInfo->isExtraCamera){
+        EnterCriticalSection(&s_criticalSectionDxDevice);
+        R_InitCmdBufState(&gfxCmdBufState,backEndData);
+        unsigned char rtId=viewInfo->sceneComposition.mainSceneMSAA;
+        gfxCmdBufSourceState.viewportBehavior=s_viewportBehaviorForRenderTarget[rtId];
+        gfxCmdBufSourceState.renderTargetWidth=store_renderTargets[rtId].width;
+        gfxCmdBufSourceState.renderTargetHeight=store_renderTargets[rtId].height;
+        StoreCmdBufContext ctx=gfxCmdBufContext;
+        R_SetRenderTarget(&ctx,rtId);
+        clearColor[0]=0.0f;
+        clearColor[1]=0.0f;
+        clearColor[2]=0.0f;
+        clearColor[3]=1.0f;
+    }else{
+        EnterCriticalSection(&s_criticalSectionDxDevice);
+        R_InitCmdBufState(&gfxCmdBufState,backEndData);
+        unsigned char rtId=viewInfo->sceneComposition.mainSceneMSAA;
+        gfxCmdBufSourceState.viewportBehavior=s_viewportBehaviorForRenderTarget[rtId];
+        gfxCmdBufSourceState.renderTargetWidth=store_renderTargets[rtId].width;
+        gfxCmdBufSourceState.renderTargetHeight=store_renderTargets[rtId].height;
+        StoreCmdBufContext ctx=gfxCmdBufContext;
+        R_SetRenderTarget(&ctx,rtId);
+        const dvar_t *colorDvar=((Sys_Milliseconds()&0x200)!=0)?r_clearColor2:r_clearColor;
+        Store_GetUnpackedColor(colorDvar,clearColor);
+    }
+    unsigned char curRt=gfxCmdBufState.renderTargetId;
+    ID3D11DeviceContext *dev=gfxCmdBufState.prim.device;
+    if(store_renderTargets[curRt].colorView!=nullptr){
+        Vk_ClearRenderTargetView(dev,store_renderTargets[curRt].colorView,clearColor);
+        curRt=gfxCmdBufState.renderTargetId;
+    }
+    Vk_ClearDepthStencilView(dev,store_renderTargets[curRt].depthView,3u,0.0f,0);
+    R_ShutdownCmdBufState(&gfxCmdBufState);
+    LeaveCriticalSection(&s_criticalSectionDxDevice);
+}
+
+// 1407195E0  gfx_d3d/rb_draw3d.cpp:455 (CoDMPServer_PC 00A25200)
+// Vulkan.
+void RB_CompositeSceneGroup()
+{
+    GfxBackEndData *data=backEndData;
+    unsigned int count=data->viewInfoCount;
+    if(count==0){
+        return;
+    }
+    if(count==1){
+        GfxViewInfo *v0=data->viewInfo;
+        // the frame buffer's size (target 2, 142C3F7E8): composite only when the view doesn't cover it
+        unsigned short rt2W=store_renderTargets[2].width;
+        unsigned short rt2H=store_renderTargets[2].height;
+        if(v0->displayViewport.x!=0||v0->displayViewport.width!=rt2W||v0->displayViewport.y!=0||v0->displayViewport.height!=rt2H){
+            gfxCmdBufSourceState.renderTargetWidth=rt2W;
+            gfxCmdBufSourceState.renderTargetHeight=rt2H;
+            gfxCmdBufSourceState.viewportBehavior=1;
+            StoreCmdBufContext ctx=gfxCmdBufContext;
+            R_SetRenderTarget(&ctx,2);
+            gfxCmdBufSourceState.sceneViewport.x=0;
+            gfxCmdBufSourceState.sceneViewport.y=0;
+            gfxCmdBufSourceState.sceneViewport.width=gfxCmdBufSourceState.renderTargetWidth;
+            gfxCmdBufSourceState.sceneViewport.height=gfxCmdBufSourceState.renderTargetHeight;
+            gfxCmdBufSourceState.viewMode=VIEW_MODE_NONE;
+            gfxCmdBufSourceState.viewportIsDirty=true;
+            R_Set2D(&gfxCmdBufSourceState);
+            ctx=gfxCmdBufContext;
+            R_Resolve(&ctx,store_renderTargets[7].image);  // 142C3F870
+            gfxCmdBufSourceState.input.codeImages[8]=store_renderTargets[7].image;  // Store slot 8 (142C47DB0)
+            float clearColor[4];
+            Store_GetUnpackedColor(r_viewportBackingColor,clearColor);
+            ID3D11DeviceContext *dev=gfxCmdBufState.prim.device;
+            unsigned char curRt=gfxCmdBufState.renderTargetId;
+            if(store_renderTargets[curRt].colorView!=nullptr){
+                Vk_ClearRenderTargetView(dev,store_renderTargets[curRt].colorView,clearColor);
+            }
+            RB_DrawStretchPic(
+                store_feedbackReplaceMaterial,
+                static_cast<float>(v0->displayViewport.x),
+                static_cast<float>(v0->displayViewport.y),
+                static_cast<float>(v0->displayViewport.width),
+                static_cast<float>(v0->displayViewport.height),
+                0.0f,0.0f,1.0f,1.0f,0xFFFFFFFFu);
+            RB_EndTessSurface();
+            count=data->viewInfoCount;
+        }
+    }
+    for(unsigned int i=0;i<count;++i){
+        GfxViewInfo *viewInfo=&data->viewInfo[i];
+        if(!viewInfo->isExtraCamera){
+            viewInfo->input->data=backEndData;
+            R_InitCmdBufSourceState(&gfxCmdBufSourceState,&gfxCmdBufInput,0);
+            gfxCmdBufSourceState.input.data=backEndData;
+            R_InitCmdBufState(&gfxCmdBufState,backEndData);
+            gfxCmdBufSourceState.renderTargetWidth=store_renderTargets[3].width;
+            gfxCmdBufSourceState.renderTargetHeight=store_renderTargets[3].height;
+            gfxCmdBufSourceState.viewportBehavior=0;
+            StoreCmdBufContext ctx=gfxCmdBufContext;
+            R_SetRenderTarget(&ctx,3);
+            if(viewInfo->sonarRenderTargetInUse){  // the server's RB_SetSonarCodeImages, inlined
+                gfxCmdBufSourceState.input.codeImages[41]=Image_GetProg(35);
+                gfxCmdBufSourceState.input.codeImages[42]=Image_GetProg(37);
+            }
+            R_BeginView(&gfxCmdBufSourceState,&viewInfo->sceneDef,&viewInfo->viewParms);
+            ++gfxCmdBufSourceState.constVersions[155];
+            ++gfxCmdBufSourceState.constVersions[156];
+            gfxCmdBufSourceState.sceneViewport=viewInfo->displayViewport;
+            gfxCmdBufSourceState.viewMode=VIEW_MODE_NONE;
+            gfxCmdBufSourceState.viewportIsDirty=true;
+            for(int k=0;k<4;++k){
+                gfxCmdBufSourceState.input.consts[155][k]=0.0f;
+                gfxCmdBufSourceState.input.consts[156][k]=0.0f;
+            }
+            if(viewInfo->cmds!=nullptr){
+                if(store_renderTargets[17].image!=nullptr){
+                    gfxCmdBufSourceState.input.codeImages[33]=store_renderTargets[17].image;
+                }
+                RB_UI3D_SetShaderConstants(&gfxCmdBufSourceState,&viewInfo->rbUI3D);
+                RB_QRCode_SetShaderConstants(&gfxCmdBufSourceState,&viewInfo->rbQRCode);
+                if(store_renderTargets[19].image!=nullptr){
+                    gfxCmdBufSourceState.input.codeImages[34]=store_renderTargets[19].image;
+                }
+                RB_ExecuteRenderCommandsLoop(viewInfo->cmds,nullptr);
+            }
+            R_ShutdownCmdBufState(&gfxCmdBufState);
+        }
+    }
+    R_InitCmdBufState(&gfxCmdBufState,backEndData);
+    GfxViewInfo *v0=backEndData->viewInfo;
+    R_InitCmdBufSourceState(&gfxCmdBufSourceState,v0->input,0);
+    R_InitCmdBufState(&gfxCmdBufState,backEndData);
+    gfxCmdBufSourceState.renderTargetWidth=store_renderTargets[2].width;
+    gfxCmdBufSourceState.renderTargetHeight=store_renderTargets[2].height;
+    gfxCmdBufSourceState.viewportBehavior=1;
+    StoreCmdBufContext ctx=gfxCmdBufContext;
+    R_SetRenderTarget(&ctx,2);
+    R_BeginView(&gfxCmdBufSourceState,&v0->sceneDef,&v0->viewParms);
+    gfxCmdBufSourceState.sceneViewport=v0->displayViewport;
+    gfxCmdBufSourceState.viewMode=VIEW_MODE_NONE;
+    gfxCmdBufSourceState.viewportIsDirty=true;
+    R_Set2D(&gfxCmdBufSourceState);
+    R_ShutdownCmdBufState(&gfxCmdBufState);
+}
 #endif

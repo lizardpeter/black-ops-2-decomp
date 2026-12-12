@@ -504,6 +504,23 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      the images' own layouts are untouched while it records and set from its list once executed, and reads the result
      back; without the execute-time layout changes the validation layers report the wrong layouts. 83 of the 147 now
      have Vulkan versions.
+   - Drawing and passes (`rb_tess.cpp`, `r_draw_xmodel.cpp`, `r_draw_bsp.cpp`, `r_draw_staticmodel.cpp`, the
+     surface lists in `rb_backend_store.cpp`, the scene targets in `rb_draw3d.cpp`, `rb_postfx.cpp`, `rb_spotshadow.cpp`,
+     `r_draw_sunshadow.cpp`, `rb_imagefilter.cpp`, the queries in `rb_corona.cpp`, `rb_sky.cpp` and `rb_query.cpp`).
+     These functions differ from the faithful ones only in the calls they make on the Direct3D context and in
+     r_store_local.h's helpers that wrap such calls: each call is the renderer's function of the same name in
+     `engine_objects.h` (`Vk_IASetIndexBuffer`, `Vk_PSSetShaderResources`, `Vk_RSSetViewports`, `Vk_RSSetScissorRects`,
+     `Vk_ClearRenderTargetView`, `Vk_ClearDepthStencilView`, `Vk_Begin` / `Vk_End` / `Vk_GetData` for queries,
+     `Vk_Map` / `Vk_Unmap`, `Vk_FlushViewportToHardware` and so on), with its arguments unchanged, so the code above
+     each call is the faithful code. A file whose other functions need no change declares them rather than repeating
+     them. Ported: RB_EndTessSurface's callers in tess (12), the xmodel, BSP and static model draws (6), R_DrawSurfs,
+     R_DrawSurfsBsp, R_DrawSurfsStaticModel, R_DrawSurfsDepthOnly, R_ResolveFloatZ, R_SetAndClearSceneTarget,
+     RB_CompositeSceneGroup, RB_HW_ReadOcclusionQuery, RB_SampleSunFlareQueries, RB_DrawOcclusionQuerySprite,
+     RB_CreateVisionLut, RB_SSAO, RB_BloomLDR, RB_DepthOfFieldFX, RB_DepthOfFieldHQ, the spot and sun shadow map
+     callbacks and RB_FilterImage. 119 of the 147 now have Vulkan versions. Left: the copies and resolves (R_Resolve,
+     RB_PCCopyImageGenMIPCmd, R_UploadModelLighting, RB_AdditionalPostFX, RB_ResolveTXAA), R_HW_CreateBlendState and
+     R_HW_CreateDepthStencilState (unused once state objects are the renderer's), screenshots and the WebM, VCS, URL
+     image and playlist texture code.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch
    on the GPU, Reflex, HDR.
 

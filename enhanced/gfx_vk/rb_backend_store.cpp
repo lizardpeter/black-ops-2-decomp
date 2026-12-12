@@ -4,6 +4,7 @@
 #define T6_SOURCE "gfx_d3d/rb_backend.cpp"
 #if defined(T6_STORE) && defined(T6_VULKAN)
 #include "gfx_d3d/r_store_local.h"
+#define T6_GFX_ENGINE_HELPERS
 #include "enhanced/gfx_vk/engine_objects.h"
 #include "enhanced/gfx_vk/vk_win32.h"
 
@@ -158,5 +159,528 @@ void RB_SetGammaRamp()
 // quality at start-up and its state objects (vk_state.h) live as long as it, since materials keep pointers to them.
 void Store_ReleaseStateObjects()
 {
+}
+
+void PIXSetMarker(unsigned int color,const char *format,...);  // 1400AE060: empty in the retail build
+
+static void Store_SetGameTimeConst(GfxCmdBufSourceState *source,float gameTime)
+{
+    // floorf, inlined: the value itself when it does not fit an int (or is NaN)
+    float whole=gameTime;
+    const int truncated=static_cast<int>(gameTime);
+    if(static_cast<unsigned int>(truncated)!=0x80000000u&&static_cast<float>(truncated)!=gameTime){
+        unsigned int bits;
+        __builtin_memcpy(&bits,&gameTime,sizeof(bits));
+        whole=static_cast<float>(truncated-static_cast<int>(bits>>31));
+    }
+    const float frac=gameTime-whole;
+    const float angle=frac*6.2831855f;
+    float sinA,cosA;
+    __asm__ volatile(
+        "movss %2, %%xmm0\n\t"
+        "callq *%3\n\t"
+        "movss %%xmm0, %0\n\t"
+        "shufps $1, %%xmm0, %%xmm0\n\t"
+        "movss %%xmm0, %1"
+        : "=m"(sinA), "=m"(cosA)
+        : "m"(angle), "r"(&__libm_sse2_sincosf_)
+        : "rax", "rcx", "rdx", "r8", "r9", "r10", "r11", "xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "memory"
+    );
+    source->input.consts[25][0]=sinA;
+    source->input.consts[25][1]=cosA;
+    source->input.consts[25][2]=frac;
+    source->input.consts[25][3]=gameTime;
+    ++source->constVersions[25];
+}
+
+static void Store_UpdateEntityMaterialTime(const StoreCmdBufContext *context,float materialTime)
+{
+    GfxCmdBufSourceState *source=context->source;
+    if(materialTime<source->materialTime||materialTime>source->materialTime){
+        source->materialTime=materialTime;
+        Store_SetGameTimeConst(source,source->sceneDef.floatTime-materialTime);
+        Store_SetPassVertexShaderStableArgs(context);
+    }
+}
+
+static void Store_SetPassPixelShaderStableArgs(const StoreCmdBufContext *context)
+{
+    const MaterialPass *pass=context->state->pass;
+    if(pass->stableArgCount!=0){
+        StoreCmdBufContext localCtx=*context;
+        R_SetPassPixelShaderStableArguments(&localCtx,pass->stableArgCount,pass->args+pass->perPrimArgCount+pass->perObjArgCount);
+    }
+}
+
+static void Store_SetWorldIndexBuffer(GfxCmdBufState *state)
+{
+    ID3D11Buffer *worldIb=g_worldDraw->indexBuffer;
+    if(state->prim.indexBuffer!=worldIb){
+        state->prim.indexBuffer=worldIb;
+        Vk_IASetIndexBuffer(state->prim.device,worldIb,57u,0u);  // IASetIndexBuffer
+    }
+}
+
+// 14072C760  gfx_d3d/rb_backend.cpp:1574 (CoDMPServer_PC 00A516D0)
+// Vulkan.
+// Original Store MP 14072C760, ZM 14072A310, SP 1405CD820 (server R_ResolveFloatZ 00A516D0).
+void R_ResolveFloatZ(const StoreCmdBufContext *context){
+    GfxCmdBufSourceState *source=context->source;
+    const StoreCmdBufContext localCtx=*context;
+    source->viewportBehavior=1;
+    source->renderTargetWidth=store_renderTargets[8].width;
+    source->renderTargetHeight=store_renderTargets[8].height;
+    R_SetRenderTarget(&localCtx,8);
+    source->sceneViewport.x=0;
+    source->sceneViewport.y=0;
+    source->sceneViewport.width=source->renderTargetWidth;
+    source->sceneViewport.height=source->renderTargetHeight;
+    source->viewMode=VIEW_MODE_NONE;
+    source->viewportIsDirty=true;
+    R_Set2D(source);
+    source->input.codeImages[18]=Image_GetProg(11);
+    source->input.codeImageSamplerStates[18]=0x61;
+    const unsigned int msType=DX(multiSampleType);
+    if(msType==1){
+        RB_DrawFullSceneTri(store_resolveFloatZ1);
+    }else if(msType==2){
+        RB_DrawFullSceneTri(store_resolveFloatZ2);
+    }else if(msType==4){
+        RB_DrawFullSceneTri(store_resolveFloatZ4);
+    }else if(msType==8){
+        RB_DrawFullSceneTri(store_resolveFloatZ8);
+    }else if(msType==16){
+        RB_DrawFullSceneTri(store_resolveFloatZ16);
+    }
+    RB_EndTessSurface();
+    if(store_shaderImageSlotCount>0){
+        GfxCmdBufState *state=context->state;
+        for(unsigned int i=0;i<store_shaderImageSlotCount;++i){
+            void *nullView=nullptr;
+            state->samplerTexture[i]=nullptr;
+            Vk_PSSetShaderResources(state->prim.device,i,1,&nullView);
+        }
+    }
+    source->input.codeImages[18]=store_renderTargets[8].image;
+}
+
+// 14072E9F0  gfx_d3d/rb_backend.cpp:2633 (CoDMPServer_PC 00A538F0)
+// Vulkan.
+// Original Store MP 14072E9F0, ZM 14072C5A0, SP 1405CFB60 (server R_DrawSurfs 00A538F0).
+void R_DrawSurfs(const StoreCmdBufContext *context,GfxDrawSurfListInfo *info){
+    GfxCmdBufSourceState *source=context->source;
+    Store_Set3DView(source);
+    if(source->viewportIsDirty)
+        Vk_FlushViewportToHardware(source,context->state);
+    Store_CopyCustomCodeConstants(context);
+    source->input.consts[0x6a][0]=0.0f;
+    source->input.consts[0x6a][1]=0.0f;
+    source->input.consts[0x6a][2]=0.0f;
+    source->input.consts[0x6a][3]=0.0f;
+    ++source->constVersions[0x6a];
+    source->input.consts[0xa4][0]=0.0f;
+    source->input.consts[0xa4][1]=0.0f;
+    source->input.consts[0xa4][2]=0.0f;
+    source->input.consts[0xa4][3]=0.0f;
+    ++source->constVersions[0xa4];
+    float dissolve[4]={0.0f,0.0f,0.0f,0.0f};
+    if(r_swrk_override_characterDissolveColor!=nullptr){
+        const float *vec=&r_swrk_override_characterDissolveColor->current.value;
+        dissolve[0]=vec[0];
+        dissolve[1]=vec[1];
+        dissolve[2]=vec[2];
+        dissolve[3]=vec[3];
+    }
+    source->input.consts[0xa4][0]=dissolve[0];
+    source->input.consts[0xa4][1]=dissolve[1];
+    source->input.consts[0xa4][2]=dissolve[2];
+    source->input.consts[0xa4][3]=dissolve[3];
+    ++source->constVersions[0xa4];
+    RB_UI3D_SetShaderConstants(source,info->viewInfo!=nullptr?&info->viewInfo->rbUI3D:nullptr);
+    RB_QRCode_SetShaderConstants(source,info->viewInfo!=nullptr?&info->viewInfo->rbQRCode:nullptr);
+    GfxDrawSurfListArgs listArgs;
+    listArgs.context=*context;
+    listArgs.firstDrawSurfIndex=0;
+    listArgs.pad=0;
+    listArgs.info=info;
+    const unsigned int drawSurfCount=info->drawSurfCount;
+    while(listArgs.firstDrawSurfIndex!=drawSurfCount)
+        listArgs.firstDrawSurfIndex+=R_RenderDrawSurfListMaterial(&listArgs);
+    context->source->objectPlacement=nullptr;
+    Store_ResetDepthHackNearClip(context->source);
+    R_ChangeDepthRange(context->state,context->source->cameraView!=0?GFX_DEPTH_RANGE_SCENE:GFX_DEPTH_RANGE_FULL);
+}
+
+// 14072ED10  gfx_d3d/rb_backend.cpp:2765 (CoDMPServer_PC 00A53B60)
+// Vulkan.
+// Original Store MP 14072ED10, ZM 14072C8C0, SP 1405CFD60 (server R_DrawSurfsBsp 00A53B60).
+void R_DrawSurfsBsp(const StoreCmdBufContext *context,GfxDrawSurfListInfo *info){
+    GfxCmdBufSourceState *source=context->source;
+    Store_Set3DView(source);
+    if(source->viewportIsDirty)
+        Vk_FlushViewportToHardware(source,context->state);
+    Store_CopyCustomCodeConstants(context);
+    R_UpdateMaterialTime(source,0.0f,0.0f);
+    R_SetObjectPlacement(source,&gfxDrawConsts.identityPlacement);
+    Store_ResetDepthHackNearClip(source);
+    GfxCmdBufState *state=context->state;
+    R_ChangeDepthRange(state,source->cameraView!=0?GFX_DEPTH_RANGE_SCENE:GFX_DEPTH_RANGE_FULL);
+    if(state->samplerState[0xd]!=0x62u){
+        state->samplerState[0xd]=0x62u;
+        R_HW_ForceSamplerState(state->prim.device,0xdu,0x62u);
+    }
+    if(state->samplerState[0xf]!=0x72u){
+        state->samplerState[0xf]=0x72u;
+        R_HW_ForceSamplerState(state->prim.device,0xfu,0x72u);
+    }
+    ID3D11Buffer *worldIb=g_worldDraw->indexBuffer;
+    if(state->prim.indexBuffer!=worldIb){
+        state->prim.indexBuffer=worldIb;
+        ID3D11DeviceContext *dev=state->prim.device;
+        Vk_IASetIndexBuffer(dev,worldIb,57u,0u);
+    }
+    unsigned int idx=0;
+    const unsigned int drawSurfCount=info->drawSurfCount;
+    while(idx!=drawSurfCount){
+        StoreCmdBufContext localCtx=*context;
+        idx+=R_RenderDrawSurfBspListMaterial(&localCtx,info,idx);
+    }
+    context->source->objectPlacement=nullptr;
+    Store_ResetDepthHackNearClip(context->source);
+    R_ChangeDepthRange(context->state,context->source->cameraView!=0?GFX_DEPTH_RANGE_SCENE:GFX_DEPTH_RANGE_FULL);
+}
+
+// 14072F070  gfx_d3d/rb_backend.cpp:2858 (CoDMPServer_PC 00A53DB0)
+// Vulkan.
+// Original Store MP 14072F070, ZM 14072CC20, SP 1405CFF80 (server R_DrawSurfsStaticModel 00A53DB0 with R_RenderDrawSurfStaticModelListMaterial 00A53070 inlined).
+void R_DrawSurfsStaticModel(const StoreCmdBufContext *context,GfxDrawSurfListInfo *info){
+    GfxCmdBufSourceState *source=context->source;
+    Store_Set3DView(source);
+    if(source->viewportIsDirty)
+        Vk_FlushViewportToHardware(source,context->state);
+    Store_CopyCustomCodeConstants(context);
+    R_UpdateMaterialTime(source,0.0f,0.0f);
+    Store_ResetDepthHackNearClip(source);
+    GfxCmdBufState *state=context->state;
+    R_ChangeDepthRange(state,source->cameraView!=0?GFX_DEPTH_RANGE_SCENE:GFX_DEPTH_RANGE_FULL);
+    source->objectPlacement=&s_manualObjectPlacement;
+    if(state->samplerState[0xf]!=0x72u){
+        state->samplerState[0xf]=0x72u;
+        R_HW_ForceSamplerState(state->prim.device,0xfu,0x72u);
+    }
+    unsigned int idx=0;
+    const unsigned int drawSurfCount=info->drawSurfCount;
+    while(idx!=drawSurfCount){
+        const unsigned int subListCount=info->drawSurfCount-idx;
+        const unsigned long long drawSurf=info->drawSurfs[idx];
+        StoreCmdBufContext localCtx=*context;
+        const unsigned char techType=R_GetTechType(&localCtx,info,info->baseTechType,drawSurf);
+        R_SetShadowableLight(context->source,static_cast<unsigned int>((drawSurf>>44)&0xffu));
+        const Material *mat=store_sortedMaterials[(drawSurf>>32)&0xfffu];
+        const MaterialTechnique *tech=mat->techniqueSet->techniques[techType];
+        state->material=mat;
+        state->technique=tech;
+        unsigned int step=0;
+        if(tech==nullptr){
+            const unsigned long long key=drawSurf&0xffffffffc0000000ULL;
+            while(step<subListCount){
+                if((info->drawSurfs[idx+step]&0xffffffffc0000000ULL)!=key)
+                    break;
+                ++step;
+            }
+        } else {
+            state->techType=techType;
+            localCtx=*context;
+            R_SetupPass(&localCtx,0);
+            const MaterialPass *pass=state->pass;
+            if(pass->stableArgCount!=0){
+                localCtx=*context;
+                R_SetPassPixelShaderStableArguments(&localCtx,pass->stableArgCount,pass->args+pass->perPrimArgCount+pass->perObjArgCount);
+            }
+            const auto *primDrawSurfPos=reinterpret_cast<const StoreStaticModelDrawSurfList *>(context->source->input.data->primDrawSurfsBuf+(drawSurf&0xffffu)*2u);
+            const unsigned int surfType=static_cast<unsigned int>((drawSurf>>52)&0xfu);
+            if(surfType==4u){
+                localCtx=*context;
+                R_DrawStaticModelsSkinnedDrawSurf(primDrawSurfPos,&localCtx,info);
+            } else {
+                localCtx=*context;
+                R_SetupPassPerObjectArgs(&localCtx);
+                localCtx=*context;
+                R_DrawStaticModelsLit(primDrawSurfPos,&localCtx,info);
+            }
+            step=1;
+        }
+        idx+=step;
+    }
+    context->source->objectPlacement=nullptr;
+    Store_ResetDepthHackNearClip(context->source);
+    R_ChangeDepthRange(context->state,context->source->cameraView!=0?GFX_DEPTH_RANGE_SCENE:GFX_DEPTH_RANGE_FULL);
+}
+
+// 140737520  gfx_d3d/rb_backend.cpp (CoDMPServer_PC R_DrawSurfsDepthOnly 00A5B740)
+// Vulkan.
+// The depth prepass and shadow map draw: every surface with the depth prepass material (opaque) or its own (alpha
+// tested), the first pass of the info's technique type, by surface type. The Store inlines R_SetCustomCodeConstants,
+// R_ChangeDepthHackNearClip, R_SetGameTime, R_SetPixelShader and R_DrawXModelSurfCheckBreak, keeps the drawSurf
+// compare mask in one 64-bit value, and draws a surface type above 10 never: the loop does not advance (bugs.tsv
+// B0085).
+void R_DrawSurfsDepthOnly(const StoreCmdBufContext *context,const GfxDrawSurfListInfo *info)
+{
+    GfxCmdBufSourceState *source=context->source;
+    Store_Set3DView(source);
+    if(source->viewportIsDirty)
+        Vk_FlushViewportToHardware(source,context->state);
+    Store_CopyCustomCodeConstants(context);
+    RB_UI3D_SetShaderConstants(source,info->viewInfo!=nullptr?&info->viewInfo->rbUI3D:nullptr);
+    const GfxDepthRangeType depthRange=source->cameraView!=0?GFX_DEPTH_RANGE_SCENE:GFX_DEPTH_RANGE_FULL;
+    Store_ResetDepthHackNearClip(source);
+    GfxCmdBufState *const state=context->state;
+    R_ChangeDepthRange(state,depthRange);
+    Store_SetGameTimeConst(source,source->sceneDef.floatTime);
+    const unsigned long long *const drawSurfs=info->drawSurfs;
+    unsigned int index=0;
+    while(index!=info->drawSurfCount){
+        unsigned long long drawSurf=drawSurfs[index];
+        const unsigned int sortType=static_cast<unsigned int>(drawSurf>>56)&3u;
+        if(sortType==2){
+            ++index;
+            continue;
+        }
+        unsigned long long mask=0x03f0000000000000ULL;
+        const Material *material;
+        const char *mode;
+        if(sortType!=0){
+            mask=0x03f00fff00000000ULL;
+            material=rgp.sortedMaterials[(drawSurf>>32)&0xfffu];
+            mode="ALPHA";
+        }else{
+            material=rgp.depthPrepassMaterial;
+            mode="STD";
+        }
+        const unsigned char techType=info->baseTechType;
+        const MaterialTechnique *technique=material->techniqueSet->techniques[techType];
+        if(technique==nullptr){
+            ++index;
+            continue;
+        }
+        R_SetState(state,&material->stateBitsTable[material->stateBitsEntry[techType]]);
+        const MaterialPass *pass=&technique->passArray[0];
+        const MaterialPixelShader *pixelShader=pass->pixelShader;
+        if(state->pixelShader!=pixelShader){  // PSSetShader (slot 9)
+            Vk_PSSetShader(state->prim.device,
+                        pixelShader?pixelShader->ps:nullptr,nullptr,0u);
+            state->pixelShader=pixelShader;
+        }
+        state->material=material;
+        state->technique=technique;
+        state->pass=pass;
+        R_SetPassShaderStableArguments(context,pass->stableArgCount,pass->args+pass->perObjArgCount+pass->perPrimArgCount);
+        source=context->source;
+        const GfxBackEndData *const data=source->input.data;
+        StoreCmdBufContext localCtx;
+        switch(static_cast<unsigned int>(drawSurf>>52)&0xfu){
+        case 0:
+        case 1:{
+            PIXSetMarker(0xffffffffu,"SF_TRIANGLES - %s",mode);
+            R_SetObjectPlacement(source,&gfxDrawConsts.identityPlacement);
+            Store_SetWorldIndexBuffer(context->state);
+            localCtx=*context;
+            R_SetupPassPerObjectArgs(&localCtx);
+            const unsigned long long key=drawSurf&mask;
+            GfxCmdBufState *const drawState=context->state;
+            for(;;){
+                Store_SetPassPrimVertexShaderArgs(context);
+                GfxTrianglesDrawStream stream;
+                stream.primDrawSurfPos=&data->primDrawSurfsBuf[static_cast<unsigned int>(drawSurf&0xffffULL)*2u];
+                localCtx=*context;
+                stream.whiteTexture=reinterpret_cast<GfxTexture *>(localCtx.source);
+                stream.sourceState=reinterpret_cast<GfxCmdBufSourceState *>(localCtx.state);
+                stream.surfaces=store_world->dpvs.surfaces;
+                R_DrawBspDrawSurfs(&stream,drawState);
+                ++index;
+                drawSurf=drawSurfs[index];
+                if(index==info->drawSurfCount||(drawSurf&mask)!=key)
+                    break;
+            }
+            break;
+        }
+        case 2:
+        case 3:{
+            PIXSetMarker(0xffffffffu,"SF_STATICMODEL_RIGID - %s",mode);
+            Store_SetPassVertexShaderStableArgs(context);
+            source=context->source;
+            source->objectPlacement=&s_manualObjectPlacement;
+            localCtx=*context;
+            R_SetupPassPerObjectArgs(&localCtx);
+            const unsigned long long key=drawSurf&mask;
+            for(;;){
+                localCtx=*context;
+                R_DrawStaticModels(reinterpret_cast<const StoreStaticModelDrawSurfList *>(
+                    &data->primDrawSurfsBuf[static_cast<unsigned int>(drawSurf&0xffffULL)*2u]),&localCtx,info);
+                ++index;
+                drawSurf=drawSurfs[index];
+                if(index==info->drawSurfCount||(drawSurf&mask)!=key)
+                    break;
+            }
+            break;
+        }
+        case 4:
+            PIXSetMarker(0xffffffffu,"SF_STATICMODEL_RIGID - %s",mode);
+            Store_SetPassPixelShaderStableArgs(context);
+            source->objectPlacement=&s_manualObjectPlacement;
+            localCtx=*context;
+            R_DrawStaticModelDrawSurfNonOptimized(reinterpret_cast<const StoreStaticModelDrawSurfList *>(
+                &data->primDrawSurfsBuf[static_cast<unsigned int>(drawSurf&0xffffULL)*2u]),&localCtx);
+            ++index;
+            break;
+        case 5:{
+            PIXSetMarker(0xffffffffu,"SF_BMODEL - %s",mode);
+            Store_SetPassPixelShaderStableArgs(context);
+            GfxCmdBufState *const drawState=context->state;
+            Store_SetWorldIndexBuffer(drawState);
+            localCtx=*context;
+            R_SetupPassPerObjectArgs(&localCtx);
+            const unsigned long long key=drawSurf&mask;
+            for(;;){
+                const BModelSurface *bSurf=reinterpret_cast<const BModelSurface *>(
+                    &data->surfsBuffer[static_cast<unsigned int>(drawSurf&0xffffULL)*4u]);
+                const StoreBspSurfNode *surface=bSurf->surf;
+                localCtx=*context;
+                // (the Store passes whatever rdx holds as the surface: R_SetBModelPlacement does not read it)
+                R_SetBModelPlacement(&localCtx,surface,bSurf->placement);
+                int worldDecl=4;
+                if((drawState->technique->flags&8)!=0)
+                    worldDecl=drawState->material->techniqueSet->worldVertFormat+4;
+                drawState->prim.vertDeclType=worldDecl;
+                R_UpdateVertexDecl(drawState);
+                R_SetStreamsForBspSurface(&drawState->prim,&surface->tris);
+                Store_SetPassPrimVertexShaderArgs(context);
+                GfxDrawPrimArgs args;
+                args.vertexCount=surface->tris.vertexCount;
+                args.triCount=surface->tris.triCount;
+                args.baseIndex=surface->tris.baseIndex;
+                R_DrawIndexedPrimitive(context->state,&drawState->prim,&args);
+                ++index;
+                drawSurf=drawSurfs[index];
+                if(index==info->drawSurfCount||(drawSurf&mask)!=key)
+                    break;
+            }
+            break;
+        }
+        case 6:
+        case 7:{
+            PIXSetMarker(0xffffffffu,"SF_XMODEL_RIGID - %s",mode);
+            source->objectPlacement=&s_manualObjectPlacement;
+            if(info->cameraView!=0){
+                const GfxModelSkinnedSurface *modelSurf=reinterpret_cast<const GfxModelSkinnedSurface *>(
+                    &data->surfsBuffer[static_cast<unsigned int>(drawSurf&0xffffULL)*4u]);
+                const unsigned short entIndex=modelSurf->info.gfxEntIndex;
+                Store_UpdateEntityMaterialTime(context,entIndex!=0?data->gfxEnts[entIndex].materialTime:0.0f);
+            }
+            Store_SetPassPixelShaderStableArgs(context);
+            localCtx=*context;
+            R_SetupPassPerObjectArgs(&localCtx);
+            localCtx=*context;
+            const unsigned int remaining=info->drawSurfCount-index;
+            if(info->cameraView!=0)
+                index+=R_DrawXModelSurfCameraInternal(&drawSurfs[index],remaining,&localCtx,info);
+            else
+                index+=R_DrawXModelSurfInternal(&drawSurfs[index],remaining,&localCtx,info);
+            break;
+        }
+        case 8:{
+            const unsigned long long key=drawSurf&mask;
+            context->state->prim.vertDeclType=1;
+            R_UpdateVertexDecl(context->state);
+            for(;;){
+                const GfxModelRigidSurface *modelSurf=reinterpret_cast<const GfxModelRigidSurface *>(
+                    &data->surfsBuffer[static_cast<unsigned int>(drawSurf&0xffffULL)*4u]);
+                if(info->cameraView!=0){
+                    const unsigned short entIndex=modelSurf->surf.info.gfxEntIndex;
+                    Store_UpdateEntityMaterialTime(context,entIndex!=0?data->gfxEnts[entIndex].materialTime:0.0f);
+                    if((drawSurf&0x0300000000000000ULL)!=0)
+                        mask|=0x1ff0000u;
+                }
+                Store_SetPassPixelShaderStableArgs(context);
+                const int pieceCount=modelSurf->surf.skinnedCachedOffset>-16?1:-16-modelSurf->surf.skinnedCachedOffset;
+                for(int piece=0;piece<pieceCount;++piece){
+                    R_SetObjectPlacement(source,&modelSurf->pieces[piece].placement);
+                    localCtx=*context;
+                    R_SetupPassPerObjectArgs(&localCtx);
+                    Store_SetPassPrimVertexShaderArgs(context);
+                    source=context->source;
+                    const StoreXSurface *xsurf=reinterpret_cast<const StoreXSurface *>(modelSurf->surf.xsurf);
+                    localCtx=*context;
+                    R_DrawXModelSkinnedUncached(&localCtx,xsurf,xsurf->verts,modelSurf->pieces[piece].baseIndex,
+                        modelSurf->pieces[piece].triCount,modelSurf->pieces[piece].vertCount);
+                }
+                ++index;
+                drawSurf=drawSurfs[index];
+                if(index==info->drawSurfCount||(drawSurf&mask)!=key)
+                    break;
+            }
+            break;
+        }
+        case 9:
+        case 10:{
+            PIXSetMarker(0xffffffffu,"SF_XMODEL_SKINNED - %s",mode);
+            R_SetObjectPlacement(source,&source->skinnedPlacement);
+            const GfxBackEndData *skinData=source->input.data;
+            const GfxModelSkinnedSurface *modelSurf=reinterpret_cast<const GfxModelSkinnedSurface *>(
+                &skinData->surfsBuffer[static_cast<unsigned int>(drawSurf&0xffffULL)*4u]);
+            const unsigned short firstEntIndex=modelSurf->info.gfxEntIndex;
+            float materialTime=0.0f;
+            unsigned long long drawMask=mask;
+            if(info->cameraView!=0){
+                if(firstEntIndex!=0)
+                    materialTime=skinData->gfxEnts[firstEntIndex].materialTime;
+                Store_UpdateEntityMaterialTime(context,materialTime);
+                if(sortType!=0)
+                    drawMask|=0x1ff0000u;
+            }
+            Store_SetPassPixelShaderStableArgs(context);
+            unsigned int materialTimeBits;
+            __builtin_memcpy(&materialTimeBits,&materialTime,sizeof(materialTimeBits));
+            const unsigned long long key=drawMask&drawSurf;
+            for(;;){
+                Store_SetPassPrimVertexShaderArgs(context);
+                localCtx=*context;
+                R_SetupPassPerObjectArgs(&localCtx);
+                localCtx=*context;
+                R_DrawXModelSkinnedModelSurf(&localCtx,modelSurf);
+                ++index;
+                if(index==info->drawSurfCount)
+                    break;
+                const unsigned long long next=drawSurfs[index];
+                if((drawMask&next)!=key)
+                    break;
+                if(info->cameraView!=0){
+                    // R_DrawXModelSurfCheckBreak, inlined: the surface just drawn's entity, not the next one's
+                    const unsigned short entIndex=modelSurf->info.gfxEntIndex;
+                    if(entIndex!=firstEntIndex){
+                        unsigned int changed;
+                        if(entIndex!=0){
+                            const GfxEntity *ent=&data->gfxEnts[entIndex];
+                            unsigned int entTimeBits;
+                            __builtin_memcpy(&entTimeBits,&ent->materialTime,sizeof(entTimeBits));
+                            unsigned int burnBits;
+                            __builtin_memcpy(&burnBits,&ent->destructibleBurnAmount,sizeof(burnBits));
+                            changed=(ent->renderFxFlags&0x40000000u)|(materialTimeBits^entTimeBits)|burnBits;
+                        }else{
+                            changed=materialTimeBits;
+                        }
+                        if(changed!=0)
+                            break;
+                    }
+                }
+                modelSurf=reinterpret_cast<const GfxModelSkinnedSurface *>(
+                    &context->source->input.data->surfsBuffer[static_cast<unsigned int>(next&0xffffULL)*4u]);
+            }
+            break;
+        }
+        default:  // the index is not advanced: bugs.tsv B0085
+            break;
+        }
+    }
 }
 #endif
