@@ -1840,6 +1840,196 @@ static void RunPasses(Device *device)
 	delete allocator;
 }
 
+// -- drawing from the bound state (vk_draw.cpp): what R_DrawIndexedPrimitive and the functions before it do
+static void RunDraws(Device *device, const char *shaderDir)
+{
+	std::printf("-- draws from the bound state\n");
+	SamplerTable *samplers = new SamplerTable;
+	CreateSamplers(samplers, device);
+	PipelineLayout *layout = new PipelineLayout;
+	CreatePipelineLayout(layout, device, samplers);
+	PipelineCache cache;
+	CreatePipelineCache(&cache, device, nullptr, 0);
+	PipelineTable *pipelines = new PipelineTable;
+	InitPipelineTable(pipelines, &cache, layout);
+	Allocator *allocator = new Allocator;
+	InitAllocator(allocator, device, 0);
+	Resources *resources = new Resources;
+	InitResources(resources, device, allocator, 0);
+	TextureStore *textures = new TextureStore;
+	InitTextureStore(textures, resources, 1);
+	TargetStore *targets = new TargetStore;
+	InitTargetStore(targets, textures);
+	BufferStore *buffers = new BufferStore;
+	InitBufferStore(buffers, resources);
+	CommandContext *context = new CommandContext;
+	bool ok = CreateContext(context, device, resources, CONTEXT_IMMEDIATE, 0);
+	PassState *state = new PassState;
+	InitPassState(state, context);
+
+	Shader vs = {}, ps = {};
+	const std::vector<uint32_t> vsWords = ReadSpirv(std::string(shaderDir) + "/pipeline_test.vert.spv");
+	const std::vector<uint32_t> psWords = ReadSpirv(std::string(shaderDir) + "/pipeline_test.frag.spv");
+	ok = ok && !vsWords.empty() && !psWords.empty() && CreateShaderModule(device, vsWords.data(), static_cast<uint32_t>(vsWords.size()), &vs.module)
+		&& CreateShaderModule(device, psWords.data(), static_cast<uint32_t>(psWords.size()), &ps.module);
+	VertexLayout vertexLayout = {};
+	vertexLayout.bindingCount = 1;
+	vertexLayout.bindings[0] = {1, 16, VK_VERTEX_INPUT_RATE_VERTEX};  // the engine's stream 1, to check streams map by number
+	vertexLayout.attributeCount = 2;
+	vertexLayout.attributes[0] = {0, 1, VK_FORMAT_R32G32_SFLOAT, 0};
+	vertexLayout.attributes[1] = {1, 1, VK_FORMAT_R32G32_SFLOAT, 8};
+	// four corners and two clockwise triangles (Direct3D's front faces), drawn from index 3 with base vertex 2
+	const float corners[6][4] = {{9, 9, 9, 9}, {9, 9, 9, 9}, {-1, 1, 0, 0}, {1, 1, 1, 0}, {-1, -1, 0, 1}, {1, -1, 1, 1}};
+	const uint16_t indices[9] = {7, 7, 7, 0, 1, 2, 1, 3, 2};
+	EngineBuffer *vertexBuffer = CreateEngineBuffer(buffers, sizeof(corners), ENGINE_VERTEX_BUFFER, false, corners);
+	EngineBuffer *indexBuffer = CreateEngineBuffer(buffers, sizeof(indices), ENGINE_INDEX_BUFFER, false, indices);
+	const unsigned char texels[16] = {255, 0, 0, 255, 0, 255, 0, 255, 0, 0, 255, 255, 255, 255, 255, 255};
+	const SubresourceData texelData = {texels, 8, 0};
+	const EngineTextureDesc textureDesc = {ENGINE_MAP_2D, 2, 2, 1, 1, 0, 28};
+	Image *texture = CreateEngineTexture(textures, &textureDesc, &texelData);
+	const EngineTextureDesc targetDesc = {ENGINE_MAP_2D, 32, 32, 1, 1, ENGINE_IMAGE_TARGET, 28};
+	Image *first = CreateEngineTexture(textures, &targetDesc, nullptr);
+	Image *second = CreateEngineTexture(textures, &targetDesc, nullptr);
+	TargetView *firstView = CreateTargetView(targets, first, 28, 0);
+	TargetView *secondView = CreateTargetView(targets, second, 28, 0);
+	ok = ok && vertexBuffer && indexBuffer && texture && firstView && secondView && FlushEngineTextures(textures) && FlushUploads(resources);
+	Check(ok, "shaders, engine buffers, a texture and two targets made");
+
+	const uint32_t WRITE = 0x18000000u, NODEPTH = 2u;
+	const float offset[4] = {0, 0, 0.5f, 0}, tint[4] = {1, 1, 1, 1}, halfTint[4] = {0.5f, 1, 1, 1};
+	VkCommandBuffer frame = VK_NULL_HANDLE;
+	ok = ok && BeginFrame(device, &frame) == FRAME_OK;
+	VkCommandBuffer commands = ok ? BeginContext(context, device->frameNumber % FRAME_SLOTS, nullptr) : VK_NULL_HANDLE;
+	ok = ok && commands != VK_NULL_HANDLE;
+	if (ok)
+	{
+		const float black[4] = {0, 0, 0, 1};
+		SetShaders(state, &vs, &ps);
+		SetVertexLayout(state, &vertexLayout);
+		SetStateBits(state, WRITE, NODEPTH);
+		SetVertexStream(state, 1, vertexBuffer, 0, 16);
+		SetIndexBuffer(state, indexBuffer, 0);
+		SetSampler(state, 0, GetSampler(samplers, 0, 0x00));  // point, wrapping
+		SetConstants(state, 0, offset, sizeof(offset));
+		SetConstants(state, 1, tint, sizeof(tint));
+		// into the first target: the texture
+		SetTargets(state, &firstView, 1, nullptr);
+		SetViewport(state, 0, 0, 32, 32, 0, 1);
+		ClearColor(state, firstView, black);
+		SetShaderResource(state, 0, texture);
+		DrawIndexed(state, pipelines, 6, 3, 2);
+		// into the second: the first target read back through the texture register, with red halved
+		SetTargets(state, &secondView, 1, nullptr);
+		SetShaderResource(state, 0, first);
+		SetConstants(state, 1, halfTint, sizeof(halfTint));
+		DrawIndexed(state, pipelines, 6, 3, 2);
+		Check(state->draws == 2 && state->skippedDraws == 0 && pipelines->count == 1, "two draws, one pipeline made and found again");
+		// a draw with an unbound texture register reads zeros, as Direct3D's unbound view does
+		SetShaderResource(state, 0, nullptr);
+		SetScissor(state, 0, 0, 16, 32);  // only the left half
+		DrawIndexed(state, pipelines, 6, 3, 2);
+		SetVertexStream(state, 1, nullptr, 0, 0);
+		DrawIndexed(state, pipelines, 6, 3, 2);
+		Check(state->draws == 3 && state->skippedDraws == 1, "a draw from a stream with no buffer is skipped, not recorded");
+		EndPass(state);
+		ok = EndContext(context) && EndFrame(device, &commands, 1) == FRAME_OK;
+	}
+	device->vk.DeviceWaitIdle(device->handle);
+	std::vector<unsigned char> pixels(32 * 32 * 4);
+	const float red[4] = {1, 0, 0, 1}, green[4] = {0, 1, 0, 1}, blue[4] = {0, 0, 1, 1}, white[4] = {1, 1, 1, 1};
+	const float halfRed[4] = {0.5f, 0, 0, 1}, halfWhite[4] = {0.5f, 1, 1, 1}, zero[4] = {0, 0, 0, 0};
+	bool drawn = false, chained = false;
+	if (ok)
+	{
+		first->layout = first->mipLayouts[0];
+		second->layout = second->mipLayouts[0];
+		drawn = ReadImage(resources, first, 0, 0, pixels.data()) && QuadrantIs(pixels, 32, 0, red) && QuadrantIs(pixels, 32, 1, green)
+			&& QuadrantIs(pixels, 32, 2, blue) && QuadrantIs(pixels, 32, 3, white);
+		chained = ReadImage(resources, second, 0, 0, pixels.data()) && QuadrantIs(pixels, 32, 0, zero) && QuadrantIs(pixels, 32, 2, zero)
+			&& QuadrantIs(pixels, 32, 1, green) && QuadrantIs(pixels, 32, 3, halfWhite);
+		(void)halfRed;
+	}
+	Check(drawn, "a textured quad from the bound streams, indices, constants, texture and sampler, in Direct3D's orientation");
+	// two more frames with the constants left as they were: the second reuses the first frame's ring, where something
+	// else is allocated first, so the draw is right only if the constants were uploaded again
+	bool later = ok;
+	for (int f = 0; later && f < 2; ++f)
+	{
+		later = BeginFrame(device, &frame) == FRAME_OK;
+		commands = later ? BeginContext(context, device->frameNumber % FRAME_SLOTS, nullptr) : VK_NULL_HANDLE;
+		later = later && commands != VK_NULL_HANDLE;
+		if (!later)
+			break;
+		const float garbage[4] = {5, 5, 5, 5}, black[4] = {0, 0, 0, 1};
+		SetConstants(state, 2, garbage, sizeof(garbage));
+		SetTargets(state, &firstView, 1, nullptr);
+		ClearColor(state, firstView, black);
+		SetShaderResource(state, 0, texture);
+		SetScissor(state, 0, 0, 32, 32);
+		SetVertexStream(state, 1, vertexBuffer, 0, 16);
+		DrawIndexed(state, pipelines, 6, 3, 2);
+		EndPass(state);
+		later = EndContext(context) && EndFrame(device, &commands, 1) == FRAME_OK;
+	}
+	device->vk.DeviceWaitIdle(device->handle);
+	if (later)
+	{
+		first->layout = first->mipLayouts[0];
+		later = ReadImage(resources, first, 0, 0, pixels.data()) && QuadrantIs(pixels, 32, 0, halfRed) && QuadrantIs(pixels, 32, 1, green)
+			&& QuadrantIs(pixels, 32, 3, halfWhite);
+	}
+	Check(later, "constants bound in an earlier frame are uploaded again into the frame drawing with them");
+
+	// the engine's state objects: the same bits give the same object, and binding three puts the words together again
+	StateStore *states = new StateStore;
+	InitStateStore(states);
+	const uint32_t bits0 = 0x18000000u | 0x00000412u | (2u << 14) | 0x80000000u, bits1 = 0x00000045u | (2u << 4) | (3u << 8);
+	const StateObject *blend = BlendState(states, bits0), *raster = RasterState(states, bits0, bits1, 512, 2);
+	const StateObject *depth = DepthStencilState(states, bits1, 0x0F);
+	Check(blend == BlendState(states, bits0 ^ (1u << 14)) && raster == RasterState(states, bits0 ^ 0x412u, bits1, 512, 2)
+		&& depth != DepthStencilState(states, bits1, 0xFF) && raster != RasterState(states, bits0, bits1, 256, 1),
+		"state objects: one per description of their own part of the bits");
+	PassState composed;
+	InitPassState(&composed, nullptr);
+	BindState(&composed, blend, 0);
+	BindState(&composed, depth, 7);
+	BindState(&composed, raster, 0);
+	Check(composed.stateBits0 == bits0 && composed.stateBits1 == bits1 && composed.stencilRef == 7 && composed.stencilWriteMask == 0x0F
+		&& composed.depthBiasConstant == 512 && composed.depthBiasSlope == 2, "bound together, the three give back the words, the stencil mask and the bias");
+	delete states;
+	Check(chained, "a target drawn, then read as a texture into another; the unbound register's zeros where the scissor let them through");
+
+	ReleaseTargetView(targets, firstView, 0);
+	ReleaseTargetView(targets, secondView, 0);
+	ReleaseEngineTexture(textures, first, 0);
+	ReleaseEngineTexture(textures, second, 0);
+	ReleaseEngineTexture(textures, texture, 0);
+	ReleaseEngineBuffer(buffers, vertexBuffer, 0);
+	ReleaseEngineBuffer(buffers, indexBuffer, 0);
+	device->vk.DestroyShaderModule(device->handle, vs.module, nullptr);
+	device->vk.DestroyShaderModule(device->handle, ps.module, nullptr);
+	delete state;
+	DestroyContext(context);
+	delete context;
+	DestroyBufferStore(buffers);
+	delete buffers;
+	DestroyTargetStore(targets);
+	delete targets;
+	DestroyTextureStore(textures);
+	delete textures;
+	DestroyResources(resources);
+	delete resources;
+	DestroyAllocator(allocator);
+	delete allocator;
+	DestroyPipelineTable(pipelines);
+	delete pipelines;
+	DestroyPipelineCache(&cache);
+	DestroyPipelineLayout(layout);
+	delete layout;
+	DestroySamplers(samplers);
+	delete samplers;
+}
+
 // -- the engine's vertex and index buffers (vk_buffer.cpp)
 
 static void RunBuffers(Device *device)
@@ -2073,6 +2263,7 @@ int main(int argc, char **argv)
 	RunShaders(&device);
 	RunBuffers(&device);
 	RunPipelines(&device, std::getenv("GFXVK_TEST_SHADERS") != nullptr ? std::getenv("GFXVK_TEST_SHADERS") : ".");
+	RunDraws(&device, std::getenv("GFXVK_TEST_SHADERS") != nullptr ? std::getenv("GFXVK_TEST_SHADERS") : ".");
 
 	if (messengerHandle != VK_NULL_HANDLE)
 	{

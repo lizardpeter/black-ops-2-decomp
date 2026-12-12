@@ -1,7 +1,7 @@
 // enhanced/gfx_vk/r_material.cpp: gfx_d3d/r_material.cpp's resource functions for the Vulkan renderer. A
 // MaterialVertexShader / MaterialPixelShader holds the renderer's Shader where the Direct3D build keeps its shader
 // object, a MaterialVertexDeclaration's routing.decl[] the vertex layouts where it keeps input layouts, and GfxStateBits'
-// three state objects are not made: the state bits select the pipeline (vk_pipeline.h). The faithful versions are in
+// three state objects are the renderer's (vk_state.h), which carry the state bits that select the pipeline. The faithful versions are in
 // src/gfx_d3d/r_material_store.cpp; each keeps its bookkeeping here.
 #define T6_SOURCE "gfx_d3d/r_material.cpp"
 #if defined(T6_STORE) && defined(T6_VULKAN)
@@ -26,9 +26,32 @@ gfxvk::Shader *ShaderOf(T *engineShader)
 void Load_CreateStateBits()
 {
 	GfxStateBits *stateBits = varGfxStateBits;
-	stateBits->rasterizerState = nullptr;
-	stateBits->blendState = nullptr;
-	stateBits->depthStencilState = nullptr;
+	if (!Dvar_GetBool(store_imageCreateDvar))
+	{
+		stateBits->rasterizerState = nullptr;
+		stateBits->blendState = nullptr;
+		stateBits->depthStencilState = nullptr;
+		return;
+	}
+	gfxvk::StateStore *states = &gfxvk::g_renderer->states;
+	const unsigned bits0 = stateBits->loadBits[0], bits1 = stateBits->loadBits[1];
+	// the rasterizer's depth bias as the faithful function computes it: the shadow maps' (offset 3) from the dvars when
+	// the material loads, negated for reversed depth
+	const unsigned polygonOffset = (bits1 >> 4) & 3u;
+	float bias, slope;
+	if (polygonOffset == 3u)
+	{
+		bias = static_cast<float>(static_cast<int>(0u - static_cast<unsigned>(Dvar_GetInt(sm_polygonOffsetBias))));
+		slope = -Dvar_GetFloat(sm_polygonOffsetScale);
+	}
+	else
+	{
+		bias = static_cast<float>(static_cast<int>(polygonOffset << 8));
+		slope = static_cast<float>(polygonOffset);
+	}
+	stateBits->rasterizerState = reinterpret_cast<ID3D11RasterizerState *>(const_cast<gfxvk::StateObject *>(gfxvk::RasterState(states, bits0, bits1, bias, slope)));
+	stateBits->blendState = reinterpret_cast<ID3D11BlendState *>(const_cast<gfxvk::StateObject *>(gfxvk::BlendState(states, bits0)));
+	stateBits->depthStencilState = reinterpret_cast<ID3D11DepthStencilState *>(const_cast<gfxvk::StateObject *>(gfxvk::DepthStencilState(states, bits1, 0xff)));
 }
 
 void Load_CreateMaterialPixelShader(GfxPixelShaderLoadDef *loadDef, MaterialPixelShader *mtlShader)

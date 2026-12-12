@@ -227,7 +227,7 @@ enum FrameStatus : uint32_t
 
 // The instance, the host's surface, the best physical device that can present to it, and the logical device.
 // False, with a message, when the machine can't run the renderer: Vulkan 1.3 with dynamic rendering and
-// synchronization2, host query reset, BC texture compression (the zones' textures), VK_KHR_swapchain and VK_KHR_push_descriptor are
+// synchronization2, host query reset, null descriptors (VK_EXT_robustness2), BC texture compression (the zones' textures), VK_KHR_swapchain and VK_KHR_push_descriptor are
 // required.
 bool CreateDevice(Device *device, const Host *host);
 // Waits for the GPU, then destroys everything CreateDevice and CreateSwapchain made. Safe on a half-made device.

@@ -123,5 +123,33 @@ bool GetPipelineCacheData(const PipelineCache *cache, void *data, size_t *size);
 bool CreateShaderModule(Device *device, const uint32_t *words, uint32_t wordCount, VkShaderModule *module);
 bool CreatePipeline(PipelineCache *cache, const PipelineLayout *layout, const PipelineDesc *desc, VkPipeline *pipeline);
 
+// The pipelines made so far, by everything that selects one (PipelineDesc). Drawing looks them up here; the ones a
+// material can use go in when its zone loads (docs/vulkan-renderer.md), and any other is made the first time it is
+// drawn with. Shared by every thread that draws.
+enum : uint32_t { PIPELINE_TABLE_SIZE = 32768 };  // a power of two; the multiplayer zones have about 11000 passes
+
+struct PipelineEntry
+{
+	PipelineDesc desc;         // the key (vertexLayout compared by address: layouts are pooled)
+	VkPipeline pipeline;       // null: free
+	bool failed;               // could not be made: not tried again
+};
+
+struct PipelineTable
+{
+	PipelineCache *cache;
+	PipelineLayout *layout;    // its sampler sets are made as draws ask for them
+	volatile int lock;
+	PipelineEntry entries[PIPELINE_TABLE_SIZE];
+	uint32_t count;
+	uint32_t failures;         // descriptions that could not be made into pipelines
+};
+
+void InitPipelineTable(PipelineTable *table, PipelineCache *cache, PipelineLayout *layout);
+// Destroys every pipeline made (the GPU must be done with them).
+void DestroyPipelineTable(PipelineTable *table);
+// The pipeline for `desc`, made now if it is new; null when it can't be made or the table is full.
+VkPipeline GetPipeline(PipelineTable *table, const PipelineDesc *desc);
+
 }  // namespace gfxvk
 #endif  // T6_VULKAN

@@ -426,6 +426,28 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      every layout change. Not yet: workers' contexts binding targets (their passes are the draw path's), the copy of
      the back buffer for a high-resolution screenshot (the screenshot's thread is released without one) and the WebM
      capture.
+   - Drawing (`vk_draw.cpp`, `vk_state.cpp`, the pipeline table in `vk_pipeline.cpp`; R_SetState and
+     R_HW_ForceSamplerState in `enhanced/gfx_vk/rb_backend.cpp`, R_DrawIndexedPrimitive, R_ChangeDepthRange,
+     R_ClearAllStreamSources, R_HW_SetDepthStencilState, R_ForceDefaultSamplers and R_SetReflectionProbe in `r_state.cpp`,
+     R_SetupPass, R_UpdateVertexDecl, R_SetIndexDataIndexCount and R_SetVertexData in `r_shade.cpp`, R_SetStreamSource
+     in `rb_shade.cpp`, Load_CreateStateBits in `r_material.cpp`). A draw opens the pass if it isn't, finds its
+     pipeline in a table shared by every drawing thread (keyed by shaders, vertex declaration, the two state words and
+     the pass's formats; made the first time it is needed until materials make theirs at load), sets the dynamic state
+     (viewport flipped, scissor, depth bias, stencil reference and write mask), pushes the constant buffers and the 16
+     textures in one push (an unbound register reads zeros: null descriptors, so VK_EXT_robustness2 is now required),
+     binds the sampler set, the vertex streams at each buffer's current copy and the 16-bit index buffer, and draws.
+     The engine's blend, depth-stencil and rasterizer state objects are now the renderer's, one per distinct part of the
+     state bits (as Direct3D shares identical descriptions), so the engine's pointer comparisons work as before
+     (including B0037's stale cache) and binding them puts the two words back together; the rasterizer keeps the depth
+     bias it was made with (the shadow maps' from the dvars at load, negated). Constant buffers keep Direct3D's
+     persistence: the engine's own copy is uploaded again in a frame that draws with contents set in an earlier one.
+     The test (9 more checks) draws through the bound state with the engine's stream numbering, base vertex and first
+     index, reads a target back through a texture register into another, checks an unbound register's zeros under a
+     scissor, a skipped draw with no stream, the constants' upload into later frames (made to fail without it) and the
+     state objects. Not yet: the functions that bind textures from material arguments (R_SetPassShaderStableArguments,
+     R_SetupPassPerObjectArgs, R_TextureOverride and the inlined R_SetSampler they share), R_InitCmdBufState and
+     R_ShutdownCmdBufState, the scissor and viewport setters in the tess and draw-list functions, and the workers'
+     contexts.
 5. **World:** static and dynamic geometry, the lit, depth and shadow passes on the worker contexts, post-processing,
    resolves, queries, Bink.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch

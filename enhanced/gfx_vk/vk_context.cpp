@@ -86,6 +86,7 @@ VkCommandBuffer BeginContext(CommandContext *context, uint32_t slot, const PassF
 	ConstantRing *ring = &context->rings[slot];
 	ring->current = 0;
 	ring->used = 0;
+	++context->epoch;
 	VkCommandBufferBeginInfo begin = {};
 	begin.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
 	begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;

@@ -198,6 +198,10 @@ void InitPassState(PassState *state, CommandContext *context)
 {
 	memset(state, 0, sizeof(*state));
 	state->context = context;
+	// R_InitCmdBufState's scissor: everything
+	state->scissor.extent.width = 8192;
+	state->scissor.extent.height = 8192;
+	state->stencilWriteMask = 0xFF;
 }
 
 VkImageView AttachmentView(const PassState *state, const TargetView *view)

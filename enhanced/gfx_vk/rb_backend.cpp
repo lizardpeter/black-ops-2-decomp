@@ -184,4 +184,38 @@ void RB_SwapBuffers()
 	// (NVIDIA stereo: the Vulkan build has no stereo handle)
 	DX(nvStereoActivated) = false;
 }
+// 14072AF10 (MP; ZM 140728AC0, SP 1405CBFE0), Vulkan: the sampler for the state at the current
+// r_texFilterQuality (vk_sampler.h: made once at start-up, so a quality change takes effect, which in the Direct3D build
+// it does only for states not used yet).
+void R_HW_ForceSamplerState(ID3D11DeviceContext *device, unsigned int samplerIndex, unsigned int samplerState)
+{
+	gfxvk::Renderer *renderer = gfxvk::g_renderer;
+	if (gfxvk::PassState *pass = gfxvk::RendererPass(renderer, device))
+		gfxvk::SetSampler(pass, samplerIndex, gfxvk::GetSampler(&renderer->samplers, static_cast<uint32_t>(Dvar_GetInt(r_texFilterQuality)), samplerState));
+}
+
+// 14072B330 (MP; ZM 140728EE0, SP 1405CC400), Vulkan: each of the pass's three state objects (vk_state.h) bound when it
+// isn't the cached one, the depth-stencil state with stencil reference 0.
+void R_SetState(GfxCmdBufState *state, const GfxStateBits *stateBits)
+{
+	gfxvk::PassState *pass = gfxvk::RendererPass(gfxvk::g_renderer, state->prim.device);
+	if (state->blendState != stateBits->blendState)
+	{
+		if (pass != nullptr)
+			gfxvk::BindState(pass, reinterpret_cast<const gfxvk::StateObject *>(stateBits->blendState), 0);
+		state->blendState = stateBits->blendState;
+	}
+	if (state->depthStencilState != stateBits->depthStencilState)
+	{
+		if (pass != nullptr)
+			gfxvk::BindState(pass, reinterpret_cast<const gfxvk::StateObject *>(stateBits->depthStencilState), 0);
+		state->depthStencilState = stateBits->depthStencilState;
+	}
+	if (state->rasterizerState != stateBits->rasterizerState)
+	{
+		if (pass != nullptr)
+			gfxvk::BindState(pass, reinterpret_cast<const gfxvk::StateObject *>(stateBits->rasterizerState), 0);
+		state->rasterizerState = stateBits->rasterizerState;
+	}
+}
 #endif

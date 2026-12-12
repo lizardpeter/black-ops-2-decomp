@@ -18,6 +18,21 @@ gfxvk::PassState *PassOf(ID3D11DeviceContext *device)
 	return gfxvk::RendererPass(gfxvk::g_renderer, device);
 }
 
+// PSSetShaderResources(slot, 1, views): `views` points at the view, as a GfxImage or GfxTexture does at its first field
+gfxvk::Image *ViewAt(const void *views)
+{
+	if (views == nullptr)
+		return nullptr;
+	gfxvk::Image *image;
+	memcpy(&image, views, sizeof(image));
+	return image;
+}
+
+const gfxvk::StateObject *StateOf(const void *object)
+{
+	return static_cast<const gfxvk::StateObject *>(object);
+}
+
 }  // namespace
 
 // 140766F00 (MP; ZM 140764A40, SP 14060CD20), Vulkan.
@@ -76,5 +91,120 @@ void Store_ClearScreen(GfxCmdBufState *state, unsigned char mask, const float *c
 		gfxvk::ClearColor(pass, gfxvk::TargetOf(target.colorView), color);
 	if (mask & 3)
 		gfxvk::ClearDepthStencil(pass, gfxvk::TargetOf(target.depthView), mask & 3, depth, stencil);
+}
+// 140766320 (MP; ZM 140763E60, SP 14060C080), Vulkan: the reflection probe's cube in texture 15 with its sampler,
+// and its lighting into constant buffer 3.
+void R_SetReflectionProbe(const StoreCmdBufContext *context, unsigned int reflectionProbeIndex)
+{
+	GfxCmdBufState *state = context->state;
+	if ((state->pass->customSamplerFlags & 1u) == 0)
+		return;
+	GfxTexture *probeTex = &g_worldDraw->reflectionProbeTextures[reflectionProbeIndex];
+	if (reinterpret_cast<GfxTexture *>(state->samplerTexture[15]) != probeTex)
+	{
+		state->samplerTexture[15] = reinterpret_cast<GfxImage *>(probeTex);
+		if (gfxvk::PassState *pass = PassOf(state->prim.device))
+			gfxvk::SetShaderResource(pass, 15, ViewAt(probeTex));
+		if (state->samplerState[15] != 0x72u)
+		{
+			state->samplerState[15] = 0x72u;
+			R_HW_ForceSamplerState(state->prim.device, 15u, 0x72u);
+		}
+		const GfxReflectionProbe &probe = g_worldDraw->reflectionProbes[reflectionProbeIndex];
+		memcpy(state->prim.constants[3] + 0x80, &probe.lightingSH, sizeof(GfxLightingSH));
+		state->prim.constantsDirty[3] = true;
+	}
+}
+
+// 14072B110 (MP; ZM 140728CC0, SP 1405CC1E0), Vulkan.
+void R_ChangeDepthRange(GfxCmdBufState *state, GfxDepthRangeType depthRangeType)
+{
+	if (state->depthRangeType == depthRangeType)
+		return;
+	state->depthRangeType = depthRangeType;
+	if (depthRangeType == GFX_DEPTH_RANGE_SCENE)
+	{
+		state->depthRangeNear = 0.984375f;
+		state->depthRangeFar = 0.0f;
+	}
+	else
+	{
+		state->depthRangeNear = 1.0f;
+		state->depthRangeFar = 0.984375f;
+	}
+	if (gfxvk::PassState *pass = PassOf(state->prim.device))
+		gfxvk::SetViewport(pass, static_cast<float>(state->viewport.x), static_cast<float>(state->viewport.y),
+			static_cast<float>(state->viewport.width), static_cast<float>(state->viewport.height), state->depthRangeFar, state->depthRangeNear);
+}
+
+// 140766400 (MP; ZM 140763F40, SP 14060C160), Vulkan: every stream unbound.
+void R_ClearAllStreamSources(GfxCmdBufPrimState *state)
+{
+	gfxvk::PassState *pass = PassOf(state->device);
+	for (int i = 0; i < 3; ++i)
+	{
+		if (state->streams.vbs[i] != nullptr || state->streams.offsets[i] != 0 || state->streams.strides[i] != 0)
+		{
+			state->streams.vbs[i] = nullptr;
+			state->streams.offsets[i] = 0;
+			state->streams.strides[i] = 0;
+			if (pass != nullptr)
+				gfxvk::SetVertexStream(pass, static_cast<uint32_t>(i), nullptr, 0, 0);
+		}
+	}
+}
+
+// 1407664D0 (MP; ZM 140764010, SP 14060C230), Vulkan: the dirty constant buffers into the context's ring, then the
+// draw.
+void R_DrawIndexedPrimitive(const GfxCmdBufState *__restrict, GfxCmdBufPrimState *primState, const GfxDrawPrimArgs *args)
+{
+	gfxvk::PassState *pass = PassOf(primState->device);
+	for (unsigned i = 0; i < 4; ++i)
+	{
+		if (!primState->constantsDirty[i])
+			continue;
+		if (pass != nullptr)
+			gfxvk::SetConstants(pass, i, primState->constants[i], s_constantBufferSize[i]);
+		primState->constantsDirty[i] = false;
+	}
+	if (pass != nullptr)
+		gfxvk::DrawIndexed(pass, &gfxvk::g_renderer->pipelines, static_cast<uint32_t>(args->triCount * 3), static_cast<uint32_t>(args->baseIndex), 0);
+}
+
+// 140766860 (MP; ZM 1407643A0, SP 14060C5C0), Vulkan: the state object for the bits and mask, bound unless the
+// state's cached one is the same; as in the faithful function, the cache is compared and not updated (bugs.tsv B0037).
+void R_HW_SetDepthStencilState(GfxCmdBufState *state, unsigned int stateBits1, unsigned char stencilRef, unsigned char stencilMask)
+{
+	const gfxvk::StateObject *object = gfxvk::DepthStencilState(&gfxvk::g_renderer->states, stateBits1, stencilMask);
+	if (StateOf(state->depthStencilState) != object)
+	{
+		if (gfxvk::PassState *pass = PassOf(state->prim.device))
+			gfxvk::BindState(pass, object, stencilRef);
+	}
+}
+
+// 1407619E0, Vulkan: the white image and the default sampler in every register.
+void R_ForceDefaultSamplers()
+{
+	gfxvk::PassState *pass = PassOf(gfxCmdBufState.prim.device);
+	for (unsigned int i = 0; i < 16; ++i)
+	{
+		GfxImage *white = store_whiteImage;
+		if (gfxCmdBufState.samplerTexture[i] != white)
+		{
+			gfxCmdBufState.samplerTexture[i] = white;
+			if (pass != nullptr)
+				gfxvk::SetShaderResource(pass, i, ViewAt(white));
+		}
+		if (gfxCmdBufState.refSamplerState[i] != 1)
+		{
+			gfxCmdBufState.refSamplerState[i] = 1;
+			if (gfxCmdBufState.samplerState[i] != 1u)
+			{
+				R_HW_ForceSamplerState(gfxCmdBufState.prim.device, i, 1u);
+				gfxCmdBufState.samplerState[i] = 1u;
+			}
+		}
+	}
 }
 #endif

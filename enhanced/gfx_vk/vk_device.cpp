@@ -111,10 +111,14 @@ uint32_t RatePhysicalDevice(const Device *device, VkPhysicalDevice physical, uin
 	if (properties.apiVersion < VK_API_VERSION_1_3)
 		return 0;
 	const uint32_t extensionCount = ReadDeviceExtensions(device, physical);
-	if (!HasExtension(extensionCount, VK_KHR_SWAPCHAIN_EXTENSION_NAME) || !HasExtension(extensionCount, VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME))
+	if (!HasExtension(extensionCount, VK_KHR_SWAPCHAIN_EXTENSION_NAME) || !HasExtension(extensionCount, VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME)
+		|| !HasExtension(extensionCount, VK_EXT_ROBUSTNESS_2_EXTENSION_NAME))
 		return 0;
 	VkPhysicalDeviceVulkan13Features features13 = {};
 	features13.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES;
+	VkPhysicalDeviceRobustness2FeaturesEXT robustness2 = {};
+	robustness2.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_EXT;
+	features13.pNext = &robustness2;
 	VkPhysicalDeviceVulkan12Features features12 = {};
 	features12.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES;
 	features12.pNext = &features13;
@@ -122,7 +126,8 @@ uint32_t RatePhysicalDevice(const Device *device, VkPhysicalDevice physical, uin
 	features.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
 	features.pNext = &features12;
 	device->vki.GetPhysicalDeviceFeatures2(physical, &features);
-	if (!features13.dynamicRendering || !features13.synchronization2 || !features12.hostQueryReset || !features.features.textureCompressionBC)
+	if (!features13.dynamicRendering || !features13.synchronization2 || !features12.hostQueryReset || !robustness2.nullDescriptor
+		|| !features.features.textureCompressionBC)
 		return 0;
 	*queueFamily = FindQueueFamily(device, physical);
 	if (*queueFamily == UINT32_MAX)
@@ -337,7 +342,8 @@ bool CreateDevice(Device *device, const Host *host)
 	if (best == 0)
 	{
 		Message(device, "Vulkan: no graphics device here supports Vulkan 1.3 with dynamic rendering, synchronization2, "
-						"host query reset, VK_KHR_swapchain and VK_KHR_push_descriptor and can present to the window");
+						"host query reset, null descriptors (VK_EXT_robustness2), VK_KHR_swapchain and VK_KHR_push_descriptor and can "
+						"present to the window");
 		DestroyDevice(device);
 		return false;
 	}
@@ -350,6 +356,7 @@ bool CreateDevice(Device *device, const Host *host)
 	uint32_t extensionCount = 0;
 	extensions[extensionCount++] = VK_KHR_SWAPCHAIN_EXTENSION_NAME;
 	extensions[extensionCount++] = VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME;
+	extensions[extensionCount++] = VK_EXT_ROBUSTNESS_2_EXTENSION_NAME;
 	if (device->fullScreenExclusive)
 		extensions[extensionCount++] = "VK_EXT_full_screen_exclusive";
 	const float priority = 1.0f;
@@ -366,6 +373,11 @@ bool CreateDevice(Device *device, const Host *host)
 	features12.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES;
 	features12.pNext = &features13;
 	features12.hostQueryReset = VK_TRUE;  // a query's slot is reset by the CPU before it is begun again (vk_query.cpp)
+	// an unbound texture register reads zeros, as an unbound shader resource view does in Direct3D 11
+	VkPhysicalDeviceRobustness2FeaturesEXT robustness2 = {};
+	robustness2.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_EXT;
+	robustness2.nullDescriptor = VK_TRUE;
+	features13.pNext = &robustness2;
 	VkPhysicalDeviceFeatures2 query = {};
 	query.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
 	device->vki.GetPhysicalDeviceFeatures2(device->physical, &query);

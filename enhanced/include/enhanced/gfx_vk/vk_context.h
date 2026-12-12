@@ -55,6 +55,7 @@ struct CommandContext
 	VkCommandBuffer commands[FRAME_SLOTS];
 	ConstantRing rings[FRAME_SLOTS];
 	uint32_t slot;               // the slot being recorded
+	uint32_t epoch;              // recordings begun: what was allocated from the ring in an earlier one may be gone
 	bool recording;
 };
 

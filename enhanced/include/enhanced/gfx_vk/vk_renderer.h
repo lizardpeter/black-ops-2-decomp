@@ -14,6 +14,7 @@
 #include "enhanced/gfx_vk/vk_buffer.h"
 #include "enhanced/gfx_vk/vk_query.h"
 #include "enhanced/gfx_vk/vk_pass.h"
+#include "enhanced/gfx_vk/vk_state.h"
 
 namespace gfxvk {
 
@@ -28,6 +29,8 @@ struct Renderer
 	SamplerTable samplers;
 	PipelineLayout layout;
 	PipelineCache cache;
+	PipelineTable pipelines;  // every pipeline made, shared by the threads that draw
+	StateStore states;        // the engine's blend, depth-stencil and rasterizer state objects
 	TextureStore textures;
 	TargetStore targets;  // the views drawn into (StoreRenderTarget's colorView and depthView)
 	ShaderStore shaders;  // its compiler arena is allocated with the renderer

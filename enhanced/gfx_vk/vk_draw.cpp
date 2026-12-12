@@ -1,0 +1,251 @@
+// enhanced/gfx_vk/vk_draw.cpp: drawing with what a context has bound (vk_pass.h).
+#ifdef T6_VULKAN
+#include "enhanced/gfx_vk/vk_pass.h"
+
+#include <string.h>
+
+namespace gfxvk {
+namespace {
+
+Image *Owner(Image *image)
+{
+	return image->owner != nullptr ? image->owner : image;
+}
+
+// The layout a bound texture is read in: a target's mips are moved to shader-read by PrepareDraw; any other image
+// rests where its uploads left it.
+VkImageLayout ReadLayout(Image *texture)
+{
+	Image *owner = Owner(texture);
+	if (owner->desc.usage & (IMAGE_COLOR_TARGET | IMAGE_DEPTH_TARGET))
+		return owner->info.depth ? VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL : VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+	return owner->layout;
+}
+
+}  // namespace
+
+void SetShaders(PassState *state, const Shader *vertexShader, const Shader *pixelShader)
+{
+	state->vertexShader = vertexShader;
+	state->pixelShader = pixelShader;
+}
+
+void SetVertexLayout(PassState *state, const VertexLayout *layout)
+{
+	state->vertexLayout = layout;
+}
+
+void SetStateBits(PassState *state, uint32_t stateBits0, uint32_t stateBits1)
+{
+	state->stateBits0 = stateBits0;
+	state->stateBits1 = stateBits1;
+}
+
+void BindState(PassState *state, const StateObject *object, uint32_t stencilRef)
+{
+	if (object == nullptr)
+		return;
+	switch (object->kind)
+	{
+	case STATE_BLEND: state->blendState = object; break;
+	case STATE_DEPTH_STENCIL: state->depthStencilState = object; state->stencilRef = stencilRef; break;
+	case STATE_RASTER: state->rasterState = object; break;
+	default: return;
+	}
+	const StateObject *blend = state->blendState, *depth = state->depthStencilState, *raster = state->rasterState;
+	state->stateBits0 = (blend != nullptr ? blend->bits0 : 0u) | (raster != nullptr ? raster->bits0 : 0u);
+	state->stateBits1 = (depth != nullptr ? depth->bits1 : 0u) | (raster != nullptr ? raster->bits1 : 0u);
+	state->stencilWriteMask = depth != nullptr ? depth->stencilWriteMask : 0xFFu;
+	state->depthBiasConstant = raster != nullptr ? raster->depthBias : 0.0f;
+	state->depthBiasSlope = raster != nullptr ? raster->slopeScaledDepthBias : 0.0f;
+}
+
+void SetStencil(PassState *state, uint32_t reference, uint32_t writeMask)
+{
+	state->stencilRef = reference;
+	state->stencilWriteMask = writeMask;
+}
+
+void SetDepthBias(PassState *state, float constant, float slope)
+{
+	state->depthBiasConstant = constant;
+	state->depthBiasSlope = slope;
+}
+
+void SetScissor(PassState *state, int32_t left, int32_t top, int32_t right, int32_t bottom)
+{
+	// D3D11_RECT; Vulkan's offset can't be negative, and an empty rectangle draws nothing either way
+	if (left < 0)
+		left = 0;
+	if (top < 0)
+		top = 0;
+	state->scissor.offset.x = left;
+	state->scissor.offset.y = top;
+	state->scissor.extent.width = right > left ? static_cast<uint32_t>(right - left) : 0;
+	state->scissor.extent.height = bottom > top ? static_cast<uint32_t>(bottom - top) : 0;
+}
+
+void SetSampler(PassState *state, uint32_t slot, VkSampler sampler)
+{
+	if (slot < PIPELINE_SAMPLERS)
+		state->samplers[slot] = sampler;
+}
+
+void SetVertexStream(PassState *state, uint32_t stream, EngineBuffer *buffer, uint32_t offset, uint32_t stride)
+{
+	if (stream >= PIPELINE_MAX_VERTEX_BINDINGS)
+		return;
+	state->streams[stream].buffer = buffer;
+	state->streams[stream].offset = offset;
+	state->streams[stream].stride = stride;
+}
+
+void SetIndexBuffer(PassState *state, EngineBuffer *buffer, uint32_t offset)
+{
+	state->indexBuffer = buffer;
+	state->indexOffset = offset;
+}
+
+namespace {
+
+bool Upload(PassState *state, uint32_t slot)
+{
+	Constants constants;
+	if (!AllocateConstants(state->context, state->constants[slot].size, &constants))
+	{
+		state->constants[slot].buffer = VK_NULL_HANDLE;
+		return false;
+	}
+	memcpy(constants.data, state->constants[slot].data, state->constants[slot].size);
+	state->constants[slot].buffer = constants.buffer;
+	state->constants[slot].offset = constants.offset;
+	state->constants[slot].epoch = state->context->epoch;
+	return true;
+}
+
+}  // namespace
+
+bool SetConstants(PassState *state, uint32_t slot, const void *data, uint32_t size)
+{
+	if (slot >= PIPELINE_CONSTANT_BUFFERS || state->context == nullptr)
+		return false;
+	state->constants[slot].data = data;
+	state->constants[slot].size = size;
+	return Upload(state, slot);
+}
+
+void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex, int32_t baseVertex)
+{
+	if (state->vertexShader == nullptr || state->vertexLayout == nullptr || state->indexBuffer == nullptr)
+	{
+		++state->skippedDraws;
+		return;
+	}
+	PassFormats formats;
+	const VkCommandBuffer commands = PrepareDraw(state, &formats);
+	if (commands == VK_NULL_HANDLE)
+	{
+		++state->skippedDraws;
+		return;
+	}
+	PipelineDesc desc;
+	memset(&desc, 0, sizeof(desc));  // the table compares descriptions byte for byte
+	desc.vertex = state->vertexShader->module;
+	desc.pixel = state->pixelShader != nullptr ? state->pixelShader->module : VK_NULL_HANDLE;
+	desc.vertexLayout = state->vertexLayout;
+	desc.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
+	desc.stateBits0 = state->stateBits0;
+	desc.stateBits1 = state->stateBits1;
+	desc.pass = formats;
+	const VkPipeline pipeline = GetPipeline(pipelines, &desc);
+	if (pipeline == VK_NULL_HANDLE)
+	{
+		++state->skippedDraws;
+		return;
+	}
+	const Device *device = state->context->device;
+	const PipelineLayout *layout = pipelines->layout;
+	if (commands != state->boundCommands)
+	{
+		state->boundCommands = commands;
+		state->boundPipeline = VK_NULL_HANDLE;
+	}
+	if (pipeline != state->boundPipeline)
+	{
+		device->vk.CmdBindPipeline(commands, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
+		state->boundPipeline = pipeline;
+	}
+
+	// dynamic state: Direct3D's viewport (y down) flipped into Vulkan's, as everywhere in the renderer
+	const VkViewport &d3d = state->viewport;
+	const VkViewport viewport = {d3d.x, d3d.y + d3d.height, d3d.width, -d3d.height, d3d.minDepth, d3d.maxDepth};
+	device->vk.CmdSetViewport(commands, 0, 1, &viewport);
+	device->vk.CmdSetScissor(commands, 0, 1, &state->scissor);
+	device->vk.CmdSetDepthBias(commands, state->depthBiasConstant, 0.0f, state->depthBiasSlope);
+	device->vk.CmdSetStencilReference(commands, VK_STENCIL_FACE_FRONT_AND_BACK, state->stencilRef);
+	device->vk.CmdSetStencilWriteMask(commands, VK_STENCIL_FACE_FRONT_AND_BACK, state->stencilWriteMask);
+
+	// set 0 in one push: the constant buffers and the textures (an unbound one reads zeros: null descriptors)
+	VkDescriptorBufferInfo buffers[PIPELINE_CONSTANT_BUFFERS];
+	VkDescriptorImageInfo images[PIPELINE_TEXTURES];
+	VkWriteDescriptorSet writes[2] = {};
+	for (uint32_t i = 0; i < PIPELINE_CONSTANT_BUFFERS; ++i)
+	{
+		// contents set in an earlier recording are uploaded again into this one's ring
+		if (state->constants[i].data != nullptr && state->constants[i].epoch != state->context->epoch && !Upload(state, i))
+		{
+			++state->skippedDraws;
+			return;
+		}
+		buffers[i].buffer = state->constants[i].buffer;
+		buffers[i].offset = state->constants[i].buffer != VK_NULL_HANDLE ? state->constants[i].offset : 0;
+		buffers[i].range = state->constants[i].buffer != VK_NULL_HANDLE ? state->constants[i].size : VK_WHOLE_SIZE;
+	}
+	for (uint32_t i = 0; i < PIPELINE_TEXTURES; ++i)
+	{
+		Image *const texture = state->textures[i];
+		images[i].sampler = VK_NULL_HANDLE;
+		images[i].imageView = texture != nullptr ? texture->view : VK_NULL_HANDLE;
+		images[i].imageLayout = texture != nullptr ? ReadLayout(texture) : VK_IMAGE_LAYOUT_UNDEFINED;
+	}
+	writes[0].sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
+	writes[0].dstBinding = 0;
+	writes[0].descriptorCount = PIPELINE_CONSTANT_BUFFERS;
+	writes[0].descriptorType = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
+	writes[0].pBufferInfo = buffers;
+	writes[1].sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
+	writes[1].dstBinding = PIPELINE_TEXTURE_BINDING;
+	writes[1].descriptorCount = PIPELINE_TEXTURES;
+	writes[1].descriptorType = VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE;
+	writes[1].pImageInfo = images;
+	device->vk.CmdPushDescriptorSetKHR(commands, VK_PIPELINE_BIND_POINT_GRAPHICS, layout->handle, 0, 2, writes);
+	const VkDescriptorSet samplers = SamplerSet(pipelines->layout, state->samplers);
+	if (samplers == VK_NULL_HANDLE)
+	{
+		++state->skippedDraws;
+		return;
+	}
+	BindSamplerSet(layout, commands, samplers);
+
+	// the vertex streams the declaration reads, each at its buffer's current copy
+	for (uint32_t i = 0; i < state->vertexLayout->bindingCount; ++i)
+	{
+		const uint32_t binding = state->vertexLayout->bindings[i].binding;
+		EngineBuffer *const buffer = binding < PIPELINE_MAX_VERTEX_BINDINGS ? state->streams[binding].buffer : nullptr;
+		if (buffer == nullptr)
+		{
+			++state->skippedDraws;
+			return;
+		}
+		const VkDeviceSize offset = EngineBufferOffset(buffer) + state->streams[binding].offset;
+		const VkDeviceSize stride = state->streams[binding].stride;
+		device->vk.CmdBindVertexBuffers2(commands, binding, 1, &buffer->buffer.handle, &offset, nullptr, &stride);
+	}
+	device->vk.CmdBindIndexBuffer(commands, state->indexBuffer->buffer.handle, EngineBufferOffset(state->indexBuffer) + state->indexOffset,
+		VK_INDEX_TYPE_UINT16);
+	device->vk.CmdDrawIndexed(commands, indexCount, 1, firstIndex, baseVertex, 0);
+	++state->draws;
+}
+
+}  // namespace gfxvk
+#endif  // T6_VULKAN

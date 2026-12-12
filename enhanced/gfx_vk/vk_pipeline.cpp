@@ -448,5 +448,88 @@ bool CreatePipeline(PipelineCache *cache, const PipelineLayout *layout, const Pi
 	return device->vk.CreateGraphicsPipelines(device->handle, cache != nullptr ? cache->handle : VK_NULL_HANDLE, 1, &info, nullptr, pipeline) == VK_SUCCESS;
 }
 
+namespace {
+
+struct TableLock
+{
+	volatile int *flag;
+	explicit TableLock(volatile int *f) : flag(f)
+	{
+		while (__atomic_exchange_n(flag, 1, __ATOMIC_ACQUIRE) != 0)
+		{
+			while (__atomic_load_n(flag, __ATOMIC_RELAXED) != 0)
+			{
+			}
+		}
+	}
+	~TableLock() { __atomic_store_n(flag, 0, __ATOMIC_RELEASE); }
+};
+
+// The description's bytes that select the pipeline (PipelineDesc is all plain values with no padding but at the end
+// of PassFormats, which is zeroed by whoever fills it).
+uint64_t HashDesc(const PipelineDesc *desc)
+{
+	const unsigned char *bytes = reinterpret_cast<const unsigned char *>(desc);
+	uint64_t hash = 0xCBF29CE484222325ull;  // FNV-1a
+	for (size_t i = 0; i < sizeof(*desc); ++i)
+		hash = (hash ^ bytes[i]) * 0x100000001B3ull;
+	return hash;
+}
+
+bool SameDesc(const PipelineDesc *a, const PipelineDesc *b)
+{
+	return memcmp(a, b, sizeof(*a)) == 0;
+}
+
+}  // namespace
+
+void InitPipelineTable(PipelineTable *table, PipelineCache *cache, PipelineLayout *layout)
+{
+	memset(table, 0, sizeof(*table));
+	table->cache = cache;
+	table->layout = layout;
+}
+
+void DestroyPipelineTable(PipelineTable *table)
+{
+	if (table->layout == nullptr)
+		return;
+	const Device *device = table->layout->device;
+	for (PipelineEntry &entry : table->entries)
+		if (entry.pipeline != VK_NULL_HANDLE)
+			device->vk.DestroyPipeline(device->handle, entry.pipeline, nullptr);
+	memset(table, 0, sizeof(*table));
+}
+
+VkPipeline GetPipeline(PipelineTable *table, const PipelineDesc *desc)
+{
+	TableLock lock(&table->lock);
+	uint32_t index = static_cast<uint32_t>(HashDesc(desc)) & (PIPELINE_TABLE_SIZE - 1);
+	for (uint32_t probe = 0; probe < PIPELINE_TABLE_SIZE; ++probe, index = (index + 1) & (PIPELINE_TABLE_SIZE - 1))
+	{
+		PipelineEntry &entry = table->entries[index];
+		const bool used = entry.pipeline != VK_NULL_HANDLE || entry.failed;
+		if (used)
+		{
+			if (SameDesc(&entry.desc, desc))
+				return entry.pipeline;
+			continue;
+		}
+		// new: made under the lock (another thread asking for the same one waits for it rather than making it twice)
+		if (table->count >= PIPELINE_TABLE_SIZE - PIPELINE_TABLE_SIZE / 8)
+			return VK_NULL_HANDLE;  // keep the table sparse enough to probe
+		entry.desc = *desc;
+		if (!CreatePipeline(table->cache, table->layout, desc, &entry.pipeline))
+		{
+			entry.pipeline = VK_NULL_HANDLE;
+			entry.failed = true;
+			++table->failures;
+		}
+		++table->count;
+		return entry.pipeline;
+	}
+	return VK_NULL_HANDLE;
+}
+
 }  // namespace gfxvk
 #endif  // T6_VULKAN

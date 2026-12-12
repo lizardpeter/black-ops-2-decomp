@@ -38,6 +38,8 @@ bool CreateRenderer(Renderer *renderer, const RendererDesc *desc)
 		return Fail(renderer, "Vulkan: the pipeline layout could not be created");
 	if (!CreatePipelineCache(&renderer->cache, &renderer->device, desc->pipelineCacheData, desc->pipelineCacheSize))
 		return Fail(renderer, "Vulkan: the pipeline cache could not be created");
+	InitPipelineTable(&renderer->pipelines, &renderer->cache, &renderer->layout);
+	InitStateStore(&renderer->states);
 	InitTextureStore(&renderer->textures, &renderer->resources, desc->msaaSamples);
 	InitTargetStore(&renderer->targets, &renderer->textures);
 	InitShaderStore(&renderer->shaders, &renderer->device, desc->shaderArena, desc->shaderArenaSize);
@@ -72,6 +74,7 @@ void DestroyRenderer(Renderer *renderer)
 	DestroyShaderStore(&renderer->shaders);
 	DestroyTargetStore(&renderer->targets);
 	DestroyTextureStore(&renderer->textures);
+	DestroyPipelineTable(&renderer->pipelines);
 	DestroyPipelineCache(&renderer->cache);
 	DestroyPipelineLayout(&renderer->layout);
 	DestroySamplers(&renderer->samplers);

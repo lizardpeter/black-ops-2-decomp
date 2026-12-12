@@ -14,6 +14,10 @@
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_context.h"
 #include "enhanced/gfx_vk/vk_target.h"
+#include "enhanced/gfx_vk/vk_pipeline.h"
+#include "enhanced/gfx_vk/vk_shader.h"
+#include "enhanced/gfx_vk/vk_buffer.h"
+#include "enhanced/gfx_vk/vk_state.h"
 
 namespace gfxvk {
 
@@ -36,6 +40,35 @@ struct PassState
 	VkClearDepthStencilValue depthValue;
 	VkViewport viewport;            // as Direct3D gives it (y down); flipped when it is set on the command buffer
 	Image *textures[PASS_SHADER_RESOURCES];  // the pixel shader's resources
+	// what the next draw draws with (vk_draw.cpp)
+	const Shader *vertexShader;
+	const Shader *pixelShader;      // null: no pixel shader (depth only)
+	const VertexLayout *vertexLayout;
+	uint32_t stateBits0, stateBits1;
+	uint32_t stencilRef, stencilWriteMask;
+	const StateObject *blendState, *depthStencilState, *rasterState;  // the engine's, last bound (BindState)
+	float depthBiasConstant, depthBiasSlope;  // the rasterizer state's (used when the state bits ask for an offset)
+	VkRect2D scissor;
+	VkSampler samplers[PIPELINE_SAMPLERS];
+	struct
+	{
+		EngineBuffer *buffer;       // the copy drawn from is the buffer's current one when the draw is recorded
+		uint32_t offset, stride;
+	} streams[PIPELINE_MAX_VERTEX_BINDINGS];
+	EngineBuffer *indexBuffer;
+	uint32_t indexOffset;
+	struct
+	{
+		const void *data;           // the engine's copy (it stays where it is): uploaded again in a later recording
+		uint32_t size;
+		uint32_t epoch;             // the context recording the upload was made in
+		VkBuffer buffer;
+		VkDeviceSize offset;
+	} constants[PIPELINE_CONSTANT_BUFFERS];
+	VkCommandBuffer boundCommands;  // the command buffer boundPipeline was bound in
+	VkPipeline boundPipeline;
+	uint32_t draws;
+	uint32_t skippedDraws;          // draws with no pipeline (one that can't be made), no constants or no frame
 	uint32_t passes;                // passes begun (for tests and statistics)
 	uint32_t conflicts;             // textures that were also bound as targets: not bound (Direct3D unbinds them)
 };
@@ -60,6 +93,30 @@ VkCommandBuffer PrepareDraw(PassState *state, PassFormats *formats);
 // Ends the open pass (and records the clears it was waiting for): before a copy, a query outside a pass, the end of
 // the frame.
 void EndPass(PassState *state);
+
+// What draws draw with, as the engine sets it: shaders (R_SetupPass, R_UpdateVertexDecl), the vertex declaration, the
+// state bits and stencil (R_SetState, R_HW_SetDepthStencilState), the scissor rectangle, samplers by register, vertex
+// streams (IASetVertexBuffers: an engine buffer, an offset into it and the stride) and the 16-bit index buffer.
+void SetShaders(PassState *state, const Shader *vertexShader, const Shader *pixelShader);
+void SetVertexLayout(PassState *state, const VertexLayout *layout);
+void SetStateBits(PassState *state, uint32_t stateBits0, uint32_t stateBits1);
+// OMSetBlendState / OMSetDepthStencilState (with its stencil reference) / RSSetState with the engine's state objects
+// (vk_state.h): the state bits, stencil write mask and depth bias put together from the three last bound. A null object
+// is Direct3D's default state for its part (nothing written to the bits: blending off, depth test LESS... as bits 0).
+void BindState(PassState *state, const StateObject *object, uint32_t stencilRef);
+void SetStencil(PassState *state, uint32_t reference, uint32_t writeMask);
+void SetDepthBias(PassState *state, float constant, float slope);
+void SetScissor(PassState *state, int32_t left, int32_t top, int32_t right, int32_t bottom);
+void SetSampler(PassState *state, uint32_t slot, VkSampler sampler);
+void SetVertexStream(PassState *state, uint32_t stream, EngineBuffer *buffer, uint32_t offset, uint32_t stride);
+void SetIndexBuffer(PassState *state, EngineBuffer *buffer, uint32_t offset);
+// A constant buffer's contents for the next draws (R_DrawIndexedPrimitive's re-upload of a dirty one): copied into the
+// context's ring now. `data` is the engine's own copy, which stays put: a draw in a later recording (the next frame)
+// uploads it again, since the ring memory of an earlier one is reused, while Direct3D's buffer keeps its contents.
+// False when the ring can't be grown (the draw is then skipped).
+bool SetConstants(PassState *state, uint32_t slot, const void *data, uint32_t size);
+// DrawIndexed: the pass opened, the pipeline found (made if new), the bindings recorded and the draw.
+void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex, int32_t baseVertex);
 
 // The view's image as an attachment (the swapchain image for the back buffer).
 VkImageView AttachmentView(const PassState *state, const TargetView *view);
