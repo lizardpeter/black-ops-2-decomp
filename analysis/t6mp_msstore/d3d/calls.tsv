@@ -15,18 +15,18 @@ function	name	site	slot	interface	method	receiver	confidence
 1400022B0	TxaaResolveDX	14000356D	17		slot17	unknown	low
 1400022B0	TxaaResolveDX	140003580	24		slot24	unknown	low
 1400022B0	TxaaResolveDX	140003595	13		slot13	unknown	low
-140405380		140405479	7		slot7	[arg0+0x0]	low
-140405380		14040548A	10		slot10	unknown	low
-140405380		140405497	2	IUnknown	Release	unknown	medium
-140405380		1404054B5	2	IUnknown	Release	[arg0+0x0]	medium
-140405380		140405506	5	ID3D11Device	CreateTexture2D	dx.device	high
-140405380		140405539	7	ID3D11Device	CreateShaderResourceView	dx.device	high
-140405380		140405543	2	IUnknown	Release	unknown	medium
-140405380		140405563	7		slot7	[arg0+0x0]	low
-140405380		14040558C	14	ID3D11DeviceContext	Map	dx.context	high
-140405380		1404055A5	2	IUnknown	Release	unknown	medium
-140405380		140405DB4	15	ID3D11DeviceContext	Unmap	dx.context	high
-140405380		140405DBF	2	IUnknown	Release	unknown	medium
+140405380	UI_GeneratePlaylistPopulationTextureInternal	140405479	7		slot7	[arg0+0x0]	low
+140405380	UI_GeneratePlaylistPopulationTextureInternal	14040548A	10		slot10	unknown	low
+140405380	UI_GeneratePlaylistPopulationTextureInternal	140405497	2	IUnknown	Release	unknown	medium
+140405380	UI_GeneratePlaylistPopulationTextureInternal	1404054B5	2	IUnknown	Release	[arg0+0x0]	medium
+140405380	UI_GeneratePlaylistPopulationTextureInternal	140405506	5	ID3D11Device	CreateTexture2D	dx.device	high
+140405380	UI_GeneratePlaylistPopulationTextureInternal	140405539	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+140405380	UI_GeneratePlaylistPopulationTextureInternal	140405543	2	IUnknown	Release	unknown	medium
+140405380	UI_GeneratePlaylistPopulationTextureInternal	140405563	7		slot7	[arg0+0x0]	low
+140405380	UI_GeneratePlaylistPopulationTextureInternal	14040558C	14	ID3D11DeviceContext	Map	dx.context	high
+140405380	UI_GeneratePlaylistPopulationTextureInternal	1404055A5	2	IUnknown	Release	unknown	medium
+140405380	UI_GeneratePlaylistPopulationTextureInternal	140405DB4	15	ID3D11DeviceContext	Unmap	dx.context	high
+140405380	UI_GeneratePlaylistPopulationTextureInternal	140405DBF	2	IUnknown	Release	unknown	medium
 140479140	VCS_Start	140479310	7		slot7	[[[result+0x68]+0x10]+0x0]	low
 140479140	VCS_Start	14047931E	10		slot10	unknown	low
 140479140	VCS_Start	140479328	2	IUnknown	Release	unknown	medium

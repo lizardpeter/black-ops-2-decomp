@@ -4,6 +4,7 @@ sampler state is a com.py object, so every Release is compared, and the table's 
 import random
 import os
 import struct
+import zlib
 
 from com import ComModel
 import symbols  # noqa: E402
@@ -30,7 +31,7 @@ CASES = [
 
 
 # ---- Store native Vulkan boundary functions (r_buffer_store.cpp, r_pipeline_state_store.cpp) ------------------------
-from harness import OBJECTS, X  # noqa: E402
+from harness import OBJECTS, TLS_BLOCK, X  # noqa: E402
 
 STORE = ["t6mp_msstore"]
 DX_VA = 0x1427F1D80
@@ -7747,5 +7748,106 @@ CASES.extend([
          {"bandwidth": True, "pending": 0, "reads": (10, 10), "ticks": (0, -1, 0, -1), "ticks_per_ms": 1.0e16},
          {"bandwidth": True, "pending": 1, "opens": ((True, 0, 1), (True, 3000, 1)), "reads": (5, 5, 3000),
           "ticks": (0, 501, 0, 1001)},
+     )]},
+])
+
+
+# ---- ui_mp/ui_main_mp.cpp: UI_GeneratePlaylistPopulationTextureInternal (140405380) ----------------------------------
+# The 4 MB picture is mapped onto the unused .data stretch at 0x143200000 (compared); zlib's inflate runs for real on
+# data compressed here, its allocations served from a compared region by the faked zcalloc.
+POP_PIXELS = 0x143200000
+POP_DATA = OBJECTS + 0x150000        # the compressed population file (0x10000 bytes readable)
+POP_HEAP = OBJECTS + 0x160000        # zcalloc's allocations
+_pop = {}
+
+
+def _pop_zcalloc(mu):
+    items, size = mu.reg_read(X.UC_X86_REG_RDX) & 0xFFFFFFFF, mu.reg_read(X.UC_X86_REG_R8) & 0xFFFFFFFF
+    _play_log(b"ZALC", mu.reg_read(X.UC_X86_REG_RCX) | items << 32 | size << 40)
+    if _pop["alloc_fail"]:
+        return 0
+    at = _pop["heap"]
+    _pop["heap"] = at + ((items * size + 15) & ~15)
+    return at
+
+
+def _pop_zcfree(mu):
+    _play_log(b"ZFRE", mu.reg_read(X.UC_X86_REG_RDX))
+
+
+def _pop_thread_id(m, mu):
+    _play_log(b"THRD", 0)
+    mu.reg_write(X.UC_X86_REG_RAX, _pop["thread_id"])
+
+
+def _pop_qsort(m, mu):
+    """The CRT's qsort for CompareGeoPoint's order (x, then y): a stable sort, the same in both runs."""
+    base, num, width = (mu.reg_read(X.UC_X86_REG_RCX), mu.reg_read(X.UC_X86_REG_RDX),
+                        mu.reg_read(X.UC_X86_REG_R8))
+    _play_log(b"SORT", num | width << 32)
+    if width != 6 or num > 0x10000:
+        return
+    raw = bytes(mu.mem_read(base, num * 6))
+    items = sorted((raw[i:i + 6] for i in range(0, len(raw), 6)), key=lambda e: struct.unpack("<HH", e[:4]))
+    m.program_write(base, b"".join(items))
+
+
+POP_IMPORTS = {**PLAY_IMPORTS, "kernel32.dll!GetCurrentThreadId": (_pop_thread_id, 0),
+               "api-ms-win-crt-utility-l1-1-0.dll!qsort": (_pop_qsort, 4)}
+POP_FAKES = {"zcalloc": _pop_zcalloc, "zcfree": _pop_zcfree}
+
+
+def pop_payload(points, count=None, tail=b""):
+    """points: (latitude, longitude, players) in hundredths of a degree; count: the header's count."""
+    raw = struct.pack("<I", len(points) if count is None else count)
+    raw += b"".join(struct.pack("<hhB", lat, lon, n) for lat, lon, n in points) + tail
+    return zlib.compress(raw)
+
+
+def pop_setup(data, main_thread=True, cached_id=True, desc=None, map_hr=0, create_hr=0, width=1024, height=1024,
+              alloc_fail=False, positions=(0x100, 0x7F000), thread_id=0x2222):
+    def setup(w):
+        _play_reset(w)
+        _pop.update(heap=POP_HEAP, alloc_fail=alloc_fail, thread_id=thread_id)
+        model = play_model(w, desc=desc, map_hr=map_hr)
+        model.results[("ID3D11DeviceContext", 14 * 8)] = lambda call: (
+            call.write(call.arg(4), struct.pack("<QII", POP_PIXELS, width * 4, 0)), map_hr)[1]
+        model.results[("ID3D11Device", 5 * 8)] = lambda call: (call.out_object(2, "ID3D11Resource"), create_hr)[1]
+        play_image(w, model, width=width, height=height)
+        w.write(PLAY_IMAGE + 0x28, struct.pack("<Q", POP_PIXELS))   # the old pixel pointer, used if Map fails
+        w.write(POP_PIXELS, bytes([0x5A]) * 0x40)
+        w.write(POP_DATA, data.ljust(0x400, b"\0"))
+        w.write(POP_HEAP, bytes(0x100))
+        w.write(0x14406FBF0, struct.pack("<I", thread_id if main_thread else 0x3333))
+        w.write(0x1441B24F8, struct.pack("<i", positions[0]))
+        w.write(0x140A63A58, struct.pack("<i", positions[1]))
+        w.write(TLS_BLOCK + 0x3C, struct.pack("<I", thread_id if cached_id else 0))   # g_currentThreadId's cache
+    return setup
+
+
+_POP_POINTS = [(4000, -7400, 3), (4000, -7400, 5), (5150, -12, 9), (-3380, 15100, 1), (3560, 13970, 20),
+               (4000, -7400, 1), (0, 0, 0), (-9000, -18000, 7), (9000, 18000, 2), (5150, -12, 4), (1, 2, 255)]
+CASES.extend([
+    {"name": "UI_GeneratePlaylistPopulationTextureInternal", "ret": "void", "builds": STORE, "imports": POP_IMPORTS,
+     "fakes": POP_FAKES,
+     "inputs": [{"args": [PLAY_IMAGE, POP_DATA], "setup": pop_setup(data, **kw)} for data, kw in (
+         (pop_payload(_POP_POINTS), {}), (pop_payload([]), {}), (pop_payload(_POP_POINTS[:1]), {}),
+         (pop_payload(_POP_POINTS[:2]), {}), (pop_payload(_POP_POINTS[:3]), {}),
+         (pop_payload([(100, 100, 4)] * 6), {}), (pop_payload([(100, 100, 4), (200, 200, 4)] * 3), {}),
+         (pop_payload(_POP_POINTS, count=len(_POP_POINTS) + 5), {}),
+         (pop_payload(_POP_POINTS, count=4), {}), (pop_payload(_POP_POINTS[:4], count=0xFFFFFFFF), {}),
+         (pop_payload([(32767, -32768, 1), (-32768, 32767, 200), (12345, -2345, 9)]), {}),
+         (b"\x78\x9c\xff\xff garbage", {}), (zlib.compress(b"\x05\0\0\0")[:-6] + b"\0" * 8, {}),
+         (pop_payload(_POP_POINTS)[:25] + b"\x13\x37" * 8, {}), (b"", {}),
+         (pop_payload(_POP_POINTS), {"main_thread": False}), (pop_payload(_POP_POINTS), {"cached_id": False}),
+         (pop_payload(_POP_POINTS), {"main_thread": False, "cached_id": False}),
+         (pop_payload(_POP_POINTS), {"desc": (0x10000, 1024, 1024)}), (pop_payload(_POP_POINTS), {"create_hr": -1}),
+         (pop_payload(_POP_POINTS), {"map_hr": -1}), (pop_payload(_POP_POINTS), {"desc": (0, 1024, 1024)}),
+         (pop_payload(_POP_POINTS), {"desc": (0, 1024, 1024), "create_hr": -1}),
+         (zlib.compress(struct.pack("<I", 3)), {}),                  # the stream ends with the count
+         (pop_payload(_POP_POINTS), {"cached_id": False, "thread_id": 0}),
+         (pop_payload(_POP_POINTS), {"cached_id": False, "thread_id": 0, "main_thread": False}),
+         (pop_payload(_POP_POINTS), {"width": 600, "height": 1024}),
+         (pop_payload([(i * 37 % 9000, i * 91 % 18000 - 9000, i % 7) for i in range(60)]), {}),
      )]},
 ])

@@ -18,8 +18,8 @@ The result is generated into `analysis/t6mp_msstore/d3d/` (`calls.tsv`, `functio
 
 Measured on `t6mp_msstore`:
 
-- **627 call sites in 147 functions.** 142 of the functions are reconstructed in `src/` and verified against the
-  original; 5 are not yet (listed in `functions.tsv` with status `located`), one of them NVIDIA's `TxaaResolveDX`.
+- **627 call sites in 147 functions.** 143 of the functions are reconstructed in `src/` and verified against the
+  original; 4 are not yet (listed in `functions.tsv` with status `located`), one of them NVIDIA's `TxaaResolveDX`.
 - 126 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
   listed with `slot<n>` for review, not guessed. Nearly all are in reconstructed functions, whose source names the call.
 - Outside the renderer's own object files (`140710000`-`140780000`) the callers are: the livestream's frame grab at
@@ -34,7 +34,8 @@ Measured on `t6mp_msstore`:
   the Atari 2600 emulator's VCS_Start `140479140` and VCS_Frame `1404797C0` (`src/vcs/vcs_hooks_store.cpp`,
   reconstructed: its RGBA framebuffer image and the per-frame copy of the emulator picture into it);
   Url_Load_Work `140482C20` (the same file: the download worker, which decodes each JPEG to Y, U and V planes and
-  copies them into the request's A8 texture); dynamic-texture creation and upload at `140405380`;
+  copies them into the request's A8 texture); UI_GeneratePlaylistPopulationTextureInternal `140405380`
+  (`src/ui_mp/ui_main_mp_store.cpp`, reconstructed: the playlist population map drawn into an RGBA texture);
   `14049F960` (fullscreen state), `1405CD260`, `1405DF940`. Those are not identified yet.
 - NVIDIA's TXAA library (`TxaaOpenDX`, `1400022B0`...) makes its own D3D calls. It is a Direct3D-only binary library:
   the Vulkan renderer has no TXAA (FXAA and MSAA are the engine's own and stay).

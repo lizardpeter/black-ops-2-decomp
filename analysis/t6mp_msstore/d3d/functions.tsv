@@ -1,6 +1,6 @@
 function	name	source	status	sites	unclassified	methods
 1400022B0	TxaaResolveDX	gfx_d3d/rb_postfx.cpp	located	16	9	DeviceContext::Map DeviceContext::OMSetRenderTargets DeviceContext::PSSetSamplers DeviceContext::PSSetShader DeviceContext::PSSetShaderResources DeviceContext::RSSetViewports DeviceContext::VSSetShader
-140405380			located	12	3	Device::CreateShaderResourceView Device::CreateTexture2D DeviceContext::Map DeviceContext::Unmap IUnknown::Releasex5
+140405380	UI_GeneratePlaylistPopulationTextureInternal	ui_mp/ui_main_mp.cpp	matches	12	3	Device::CreateShaderResourceView Device::CreateTexture2D DeviceContext::Map DeviceContext::Unmap IUnknown::Releasex5
 140479140	VCS_Start	vcs/vcs_hooks.cpp	matches	7	2	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex3
 1404797C0	VCS_Frame	vcs/vcs_hooks.cpp	matches	4	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Release
 1404828B0	Url_Load_Jpeg	WebM/url_load.cpp	matches	7	2	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex3

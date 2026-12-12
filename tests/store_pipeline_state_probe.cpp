@@ -788,6 +788,18 @@ extern "C" long long _time64(long long *) { return 0; }
 struct WebM_Url { bool Open(const char *,bool); };
 bool WebM_Url::Open(const char *,bool) { return false; }
 
+// ui_mp/ui_main_mp.cpp (ui_main_mp_store.cpp, not replayed here)
+struct z_stream_s;
+extern "C" int inflate(z_stream_s *,int) { return -2; }
+extern "C" int inflateReset(z_stream_s *) { return 0; }
+unsigned char *zcalloc(unsigned char *,unsigned int,unsigned int) { return nullptr; }
+void zcfree(unsigned char *,unsigned char *) {}
+int CompareGeoPoint(const void *,const void *) { return 0; }
+#include "universal/mem_largelocal.h"
+LargeLocal::LargeLocal(int) {}
+LargeLocal::~LargeLocal() {}
+void *LargeLocal::GetBuf() { return nullptr; }
+
 // WebM/WebM_camera_pc.cpp (webm_camera_pc_store.cpp, not replayed here)
 struct VideoCaptureDevice;
 extern "C" const unsigned long long PIN_CATEGORY_CAPTURE[2]{};
