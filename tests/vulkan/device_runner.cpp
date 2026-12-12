@@ -1859,6 +1859,124 @@ static void RunPasses(Device *device)
 	delete allocator;
 }
 
+// Copies, resolves and mips outside passes (vk_pass.h: CopyImage, CopyFirstMip, ResolveImage, GenerateMips,
+// CopyStagingToImage into a volume, CopyBackBuffer), each read back.
+static void RunCopies(Device *device)
+{
+	std::printf("-- copies, resolves and mips\n");
+	Allocator *allocator = new Allocator;
+	InitAllocator(allocator, device, 0);
+	Resources *resources = new Resources;
+	InitResources(resources, device, allocator, 0);
+	TextureStore *textures = new TextureStore;
+	InitTextureStore(textures, resources, 4);
+	TargetStore *targets = new TargetStore;
+	InitTargetStore(targets, textures);
+	CommandContext *context = new CommandContext;
+	bool ok = CreateContext(context, device, resources, CONTEXT_IMMEDIATE, 0);
+	PassState *state = new PassState;
+	InitPassState(state, context);
+
+	// an 8 x 8 target with its 4 mips, a multisampled one, and sampled images to copy into
+	const EngineTextureDesc mipsDesc = {ENGINE_MAP_2D, 8, 8, 1, 0, ENGINE_IMAGE_TARGET, 28};
+	Image *target = CreateEngineTexture(textures, &mipsDesc, nullptr);
+	const EngineTextureDesc msDesc = {ENGINE_MAP_2D, 8, 8, 1, 1, ENGINE_IMAGE_TARGET | ENGINE_IMAGE_MULTISAMPLE, 28};
+	Image *multisampled = CreateEngineTexture(textures, &msDesc, nullptr);
+	const ImageDesc sampledMips = {IMAGE_2D, 8, 8, 1, 4, 28, 1, IMAGE_SAMPLED};
+	Image *copy = CreateStoreImage(textures, &sampledMips);
+	const ImageDesc sampledOne = {IMAGE_2D, 8, 8, 1, 1, 28, 1, IMAGE_SAMPLED};
+	Image *resolved = CreateStoreImage(textures, &sampledOne);
+	Image *backCopy = nullptr;
+	const ImageDesc small = {IMAGE_2D, 4, 4, 1, 1, 28, 1, IMAGE_SAMPLED};
+	Image *corner = CreateStoreImage(textures, &small);
+	const ImageDesc volumeDesc = {IMAGE_3D, 4, 4, 2, 1, 28, 1, IMAGE_SAMPLED};
+	Image *volume = CreateStoreImage(textures, &volumeDesc);
+	StagingTexture *staging = CreateStagingTexture(textures, 4, 4, 2, 28);
+	TargetView *targetView = target != nullptr ? CreateTargetView(targets, target, 28, 0) : nullptr;
+	TargetView *msView = multisampled != nullptr ? CreateTargetView(targets, multisampled, 28, 0) : nullptr;
+	TargetView *back = CreateBackBufferView(targets, device->swapchain.extent.width, device->swapchain.extent.height, device->swapchain.format);
+	const bool readBack = (device->swapchain.usage & VK_IMAGE_USAGE_TRANSFER_SRC_BIT) != 0;
+	if (readBack)
+	{
+		const ImageDesc backDesc = {IMAGE_2D, device->swapchain.extent.width, device->swapchain.extent.height, 1, 1, 28, 1, IMAGE_SAMPLED};
+		backCopy = CreateStoreImage(textures, &backDesc);
+	}
+	ok = ok && target && multisampled && multisampled->desc.samples == 4 && copy && resolved && corner && volume && staging &&
+		targetView && msView && back && (!readBack || backCopy);
+	Check(ok, "images made (one with 4 samples)");
+
+	VkCommandBuffer frame = VK_NULL_HANDLE;
+	ok = ok && BeginFrame(device, &frame) == FRAME_OK;
+	VkCommandBuffer commands = ok ? BeginContext(context, device->frameNumber % FRAME_SLOTS, nullptr) : VK_NULL_HANDLE;
+	ok = ok && commands != VK_NULL_HANDLE;
+	if (ok)
+	{
+		const float green[4] = {0, 1, 0, 1}, blue[4] = {0, 0, 1, 1}, red[4] = {1, 0, 0, 1};
+		ClearColor(state, targetView, green);
+		ClearColor(state, msView, blue);
+		SetTargets(state, &back, 1, nullptr);
+		ClearColor(state, back, red);
+		PrepareDraw(state, nullptr);  // the back buffer's pass open, as in a frame
+		GenerateMips(state, target);
+		Check(!state->open && target->mipLayouts[0] == VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL &&
+			target->mipLayouts[3] == VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, "mips made outside the pass; a target's mips stay in transfer layouts");
+		CopyImage(state, copy, target);
+		Check(copy->layout == VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL && target->mipLayouts[1] == VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+			"CopyResource of every mip; the sampled image back to shader-read");
+		ResolveImage(state, resolved, multisampled);
+		CopyFirstMip(state, corner, target);
+		for (uint32_t i = 0; i < 4 * 4 * 2 * 4; ++i)
+			static_cast<unsigned char *>(staging->buffer.memory.mapped)[i] = static_cast<unsigned char>(i);
+		CopyStagingToImage(state, staging, volume);
+		if (readBack)
+			CopyBackBuffer(state, backCopy);
+		// the bound back buffer is drawn to again afterwards: its pass reopens
+		PrepareDraw(state, nullptr);
+		Check(state->open, "the back buffer's pass reopens after the copies");
+		EndPass(state);
+		ok = EndContext(context) && EndFrame(device, &commands, 1) == FRAME_OK;
+	}
+	device->vk.DeviceWaitIdle(device->handle);
+	Check(ok, "the frame with the copies submitted");
+	std::vector<unsigned char> pixels(8 * 8 * 4);
+	Check(ok && ReadImage(resources, copy, 3, 0, pixels.data()) && pixels[0] == 0 && pixels[1] == 255 && pixels[2] == 0 && pixels[3] == 255,
+		"the target's green filtered down to its last mip and copied with the rest");
+	Check(ok && ReadImage(resources, resolved, 0, 0, pixels.data()) && AllPixels(pixels, 0, 0, 255, 255), "the multisampled blue resolved");
+	pixels.assign(4 * 4 * 4, 0);
+	Check(ok && ReadImage(resources, corner, 0, 0, pixels.data()) && AllPixels(pixels, 0, 255, 0, 255), "the first mip's corner copied into a smaller image");
+	pixels.assign(4 * 4 * 2 * 4, 0);
+	bool volumeOk = ok && ReadImage(resources, volume, 0, 0, pixels.data());
+	for (uint32_t i = 0; volumeOk && i < pixels.size(); ++i)
+		volumeOk = pixels[i] == static_cast<unsigned char>(i);
+	Check(volumeOk, "a staging volume's two slices in the volume");
+	if (readBack)
+	{
+		pixels.assign(size_t(device->swapchain.extent.width) * device->swapchain.extent.height * 4, 0);
+		Check(ok && ReadImage(resources, backCopy, 0, 0, pixels.data()) && AllPixels(pixels, 255, 0, 0, 255),
+			"the back buffer's red copied, in the image's channel order");
+	}
+
+	ReleaseTargetView(targets, targetView, 0);
+	ReleaseTargetView(targets, msView, 0);
+	ReleaseTargetView(targets, back, 0);
+	ReleaseStagingTexture(textures, staging);
+	for (Image *image : {target, multisampled, copy, resolved, corner, volume, backCopy})
+		if (image != nullptr)
+			ReleaseEngineTexture(textures, image, 0);
+	delete state;
+	DestroyContext(context);
+	delete context;
+	DestroyTargetStore(targets);
+	delete targets;
+	DestroyTextureStore(textures);
+	delete textures;
+	DestroyResources(resources);
+	delete resources;
+	DestroyAllocator(allocator);
+	delete allocator;
+}
+
+
 // -- drawing from the bound state (vk_draw.cpp): what R_DrawIndexedPrimitive and the functions before it do
 static void RunDraws(Device *device, const char *shaderDir)
 {
@@ -2330,6 +2448,7 @@ int main(int argc, char **argv)
 	RunTargets(&device);
 	RunQueries(&device);
 	RunPasses(&device);
+	RunCopies(&device);
 	RunShaders(&device);
 	RunBuffers(&device);
 	RunPipelines(&device, std::getenv("GFXVK_TEST_SHADERS") != nullptr ? std::getenv("GFXVK_TEST_SHADERS") : ".");

@@ -517,10 +517,23 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      R_DrawSurfsBsp, R_DrawSurfsStaticModel, R_DrawSurfsDepthOnly, R_ResolveFloatZ, R_SetAndClearSceneTarget,
      RB_CompositeSceneGroup, RB_HW_ReadOcclusionQuery, RB_SampleSunFlareQueries, RB_DrawOcclusionQuerySprite,
      RB_CreateVisionLut, RB_SSAO, RB_BloomLDR, RB_DepthOfFieldFX, RB_DepthOfFieldHQ, the spot and sun shadow map
-     callbacks and RB_FilterImage. 119 of the 147 now have Vulkan versions. Left: the copies and resolves (R_Resolve,
-     RB_PCCopyImageGenMIPCmd, R_UploadModelLighting, RB_AdditionalPostFX, RB_ResolveTXAA), R_HW_CreateBlendState and
-     R_HW_CreateDepthStencilState (unused once state objects are the renderer's), screenshots and the WebM, VCS, URL
-     image and playlist texture code.
+     callbacks and RB_FilterImage. 119 of the 147 now have Vulkan versions.
+   - Copies, resolves and mips (CopyImage, CopyFirstMip, ResolveImage, GenerateMips, CopyBackBuffer and
+     CopyStagingToImage in `vk_pass.cpp`): each is recorded outside any pass. A target's mips are moved through the
+     passes' own layout tracking and left in the transfer layouts for the next pass to move; any other image goes back
+     to its resting layout. GetResource is the view's owner, so the copies are of whole images as in Direct3D.
+     GenerateMips is a chain of linear blits. The back buffer is read by a blit from the frame's swapchain image (which
+     also puts BGRA into an RGBA image) and handed back as an attachment; a surface that can't be read from is not
+     copied. R_Resolve (resolve when the target is multisampled, copy otherwise, the back buffer from the swapchain),
+     RB_PCCopyImageGenMIPCmd (the image made again as a 256 x 256 target with every mip under the faithful test),
+     R_UploadModelLighting (the staging volume mapped for its life, copied with both slices; the volumes take turns,
+     which is safe as long as it runs once a frame) and RB_AdditionalPostFX. RB_AdditionalPostFX's NVIDIA SLI bracket
+     around saving the screen is not kept: it is taken only when the Direct3D device was made through NvAPI, which this
+     build never does. 123 of the 147 now have Vulkan versions. The test (10 more checks) reads back each copy; without
+     the swapchain image's return to an attachment the validation layers report it, and without the source mip's move
+     the mip chain is wrong. Left: TXAA (RB_ResolveTXAA, TxaaResolveDX), R_HW_CreateBlendState and
+     R_HW_CreateDepthStencilState (unused once state objects are the renderer's), RB_RenderThread, the DirectDraw memory
+     queries, screenshots and the WebM, VCS, URL image and playlist texture code.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch
    on the GPU, Reflex, HDR.
 

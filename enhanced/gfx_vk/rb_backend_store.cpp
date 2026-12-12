@@ -683,4 +683,52 @@ void R_DrawSurfsDepthOnly(const StoreCmdBufContext *context,const GfxDrawSurfLis
         }
     }
 }
+// 14072C680
+// Vulkan: the bound target's image resolved into the image's when it is multisampled, or copied when it is not (the
+// whole images, as GetResource gives them); the back buffer is copied from the frame's swapchain image.
+void R_Resolve(const StoreCmdBufContext *context,GfxImage *image) {
+    gfxvk::PassState *pass=Vk_Pass(context->state->prim.device);
+    gfxvk::TargetView *source=gfxvk::TargetOf(store_renderTargets[context->state->renderTargetId].colorView);
+    gfxvk::Image *destination=gfxvk::TextureOf(image);
+    if(pass==nullptr||source==nullptr||destination==nullptr)
+        return;
+    if(source->kind==gfxvk::TARGET_BACK_BUFFER)
+        gfxvk::CopyBackBuffer(pass,destination);
+    else if(source->samples>1)
+        gfxvk::ResolveImage(pass,destination,source->image);
+    else
+        gfxvk::CopyImage(pass,destination,source->image);
+}
+
+// 140731C40
+// Vulkan: the image made again as a 256 x 256 RGBA target with every mip when it is not a 256 x 256 target already
+// (the faithful test: not 256 x 256, or not D3D11_USAGE_DEFAULT, which only the targets are; it then makes an
+// R8G8B8A8_UNORM shader resource and render target with GENERATE_MIPS), render target 25's first mip copied into its
+// first, its mips made, then the command's callback.
+void RB_PCCopyImageGenMIPCmd(GfxRenderCommandExecState *execState)
+{
+    const auto *cmd=static_cast<const GfxCmdPCCopyImageGenMIP *>(execState->cmd);
+    GfxImage *image=cmd->image;
+    gfxvk::Renderer *renderer=gfxvk::g_renderer;
+    gfxvk::Image *texture=gfxvk::TextureOf(image);
+    const gfxvk::Image *owner=texture!=nullptr&&texture->owner!=nullptr?texture->owner:texture;
+    if(owner==nullptr||owner->desc.width!=256||owner->desc.height!=256||!(owner->desc.usage&gfxvk::IMAGE_COLOR_TARGET)){
+        if(texture!=nullptr)
+            gfxvk::ReleaseEngineTexture(&renderer->textures,texture,gfxvk::ReleaseFrame());
+        const gfxvk::EngineTextureDesc desc={gfxvk::ENGINE_MAP_2D,256,256,1,0,gfxvk::ENGINE_IMAGE_TARGET,28};
+        texture=gfxvk::CreateEngineTexture(&renderer->textures,&desc,nullptr);
+        gfxvk::SetTexture(image,texture);
+    }
+    if(gfxvk::PassState *pass=Vk_Pass(DX(context))){
+        const gfxvk::TargetView *source=gfxvk::TargetOf(store_renderTargets[25].colorView);
+        if(texture!=nullptr&&source!=nullptr&&source->image!=nullptr){
+            gfxvk::CopyFirstMip(pass,texture,source->image);
+            gfxvk::GenerateMips(pass,texture);
+        }
+    }
+    cmd->callback(cmd->job);
+    const auto *cur=static_cast<const unsigned char *>(execState->cmd);
+    execState->cmd=cur+reinterpret_cast<const GfxCmdHeader *>(cur)->byteCount;
+}
+
 #endif

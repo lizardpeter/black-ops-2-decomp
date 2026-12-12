@@ -472,47 +472,297 @@ VkCommandBuffer PrepareDraw(PassState *state, PassFormats *formats)
 	return state->context->commands[state->context->slot];
 }
 
-void CopyStagingToImage(PassState *state, StagingTexture *source, Image *destination)
+namespace {
+
+// Where a copy's mips are: a target's are tracked per mip by the passes (Move); any other image is in one resting
+// layout (vk_resources.cpp's, shader-read when sampled) and is tracked here per mip until the copy puts it back.
+struct CopyLayouts
 {
-	if (source == nullptr || destination == nullptr || !Recording(state))
+	Image *owner;
+	bool target;
+	VkImageLayout mips[IMAGE_MAX_MIPS];
+};
+
+VkImageLayout ImageResting(const Image *owner)
+{
+	return (owner->desc.usage & IMAGE_SAMPLED) ? VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL : VK_IMAGE_LAYOUT_GENERAL;
+}
+
+void BeginCopyLayouts(CopyLayouts *layouts, Image *owner)
+{
+	layouts->owner = owner;
+	layouts->target = IsTarget(owner);
+	for (uint32_t mip = 0; mip < IMAGE_MAX_MIPS; ++mip)
+		layouts->mips[mip] = owner->layout;
+}
+
+// One mip to `to`.
+void CopyMove(PassState *state, Barriers *barriers, CopyLayouts *layouts, uint32_t mip, VkImageLayout to)
+{
+	if (layouts->target)
+	{
+		Move(state, barriers, layouts->owner, mip, to);
 		return;
-	Image *const owner = Owner(destination);
-	if (owner->desc.width != source->width || owner->desc.height != source->height || owner->info.depth)
+	}
+	if (layouts->mips[mip] != to)
+		AddBarrier(barriers, layouts->owner, mip, layouts->mips[mip], to);
+	layouts->mips[mip] = to;
+}
+
+void EndCopyLayouts(Barriers *barriers, CopyLayouts *layouts)
+{
+	if (layouts->target)
 		return;
+	const VkImageLayout resting = ImageResting(layouts->owner);
+	for (uint32_t mip = 0; mip < layouts->owner->desc.mips && mip < IMAGE_MAX_MIPS; ++mip)
+		if (layouts->mips[mip] != resting)
+			AddBarrier(barriers, layouts->owner, mip, layouts->mips[mip], resting);
+	layouts->owner->layout = resting;
+}
+
+// The open pass ended and the commands to record into, or null when nothing is being recorded.
+VkCommandBuffer CopyCommands(PassState *state)
+{
+	if (!Recording(state))
+		return VK_NULL_HANDLE;
 	EndPass(state);
 	CommandContext *context = state->context;
-	const VkCommandBuffer commands = context->commands[context->slot];
-	const VkImageLayout resting = (owner->desc.usage & IMAGE_SAMPLED) ? VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL : VK_IMAGE_LAYOUT_GENERAL;
-	VkImageMemoryBarrier2 barrier = {};
+	return context->commands[context->slot];
+}
+
+uint32_t MipSize(uint32_t size, uint32_t mip)
+{
+	const uint32_t s = size >> mip;
+	return s != 0 ? s : 1;
+}
+
+VkImageSubresourceLayers Layers(const Image *owner, uint32_t mip)
+{
+	VkImageSubresourceLayers layers = {};
+	layers.aspectMask = owner->aspect;
+	layers.mipLevel = mip;
+	layers.layerCount = owner->layers;
+	return layers;
+}
+
+}  // namespace
+
+void CopyStagingToImage(PassState *state, StagingTexture *source, Image *destination)
+{
+	if (source == nullptr || destination == nullptr)
+		return;
+	Image *const owner = Owner(destination);
+	const uint32_t depth = owner->desc.type == IMAGE_3D ? owner->desc.depth : 1;
+	if (owner->desc.width != source->width || owner->desc.height != source->height || depth != source->depth ||
+	    owner->info.depth)
+		return;
+	const VkCommandBuffer commands = CopyCommands(state);
+	if (commands == VK_NULL_HANDLE)
+		return;
+	const Device *device = state->context->device;
+	Barriers barriers = {};
+	CopyLayouts layouts;
+	BeginCopyLayouts(&layouts, owner);
+	CopyMove(state, &barriers, &layouts, 0, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
+	Record(state, &barriers);
+	VkBufferImageCopy region = {};
+	// the staging texture's pitches, in texels (its rows and slices are those of the format's blocks)
+	const uint32_t block = owner->info.blockSize != 0 ? owner->info.blockSize : 1;
+	region.bufferRowLength = source->rowPitch / owner->info.bytesPerBlock * block;
+	region.bufferImageHeight = source->depthPitch / source->rowPitch * block;
+	region.imageSubresource = Layers(owner, 0);
+	region.imageExtent = {source->width, source->height, source->depth};
+	device->vk.CmdCopyBufferToImage(commands, source->buffer.handle, owner->handle, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+	EndCopyLayouts(&barriers, &layouts);
+	Record(state, &barriers);
+}
+
+void CopyImage(PassState *state, Image *destination, Image *source)
+{
+	if (source == nullptr || destination == nullptr)
+		return;
+	Image *const to = Owner(destination), *const from = Owner(source);
+	if (to == from || to->desc.width != from->desc.width || to->desc.height != from->desc.height ||
+	    to->desc.depth != from->desc.depth || to->desc.mips != from->desc.mips || to->desc.samples != from->desc.samples ||
+	    to->layers != from->layers || to->aspect != from->aspect)
+		return;
+	const VkCommandBuffer commands = CopyCommands(state);
+	if (commands == VK_NULL_HANDLE)
+		return;
+	Barriers barriers = {};
+	CopyLayouts toLayouts, fromLayouts;
+	BeginCopyLayouts(&toLayouts, to);
+	BeginCopyLayouts(&fromLayouts, from);
+	const uint32_t mips = to->desc.mips < IMAGE_MAX_MIPS ? to->desc.mips : IMAGE_MAX_MIPS;
+	VkImageCopy regions[IMAGE_MAX_MIPS];
+	for (uint32_t mip = 0; mip < mips; ++mip)
+	{
+		CopyMove(state, &barriers, &fromLayouts, mip, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
+		CopyMove(state, &barriers, &toLayouts, mip, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
+		VkImageCopy &region = regions[mip];
+		memset(&region, 0, sizeof(region));
+		region.srcSubresource = Layers(from, mip);
+		region.dstSubresource = Layers(to, mip);
+		region.extent = {MipSize(to->desc.width, mip), MipSize(to->desc.height, mip),
+		                 to->desc.type == IMAGE_3D ? MipSize(to->desc.depth, mip) : 1};
+		if (barriers.count + 2 > MAX_BARRIERS)
+			Record(state, &barriers);
+	}
+	Record(state, &barriers);
+	state->context->device->vk.CmdCopyImage(commands, from->handle, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, to->handle,
+	                                        VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, mips, regions);
+	EndCopyLayouts(&barriers, &toLayouts);
+	EndCopyLayouts(&barriers, &fromLayouts);
+	Record(state, &barriers);
+}
+
+void CopyFirstMip(PassState *state, Image *destination, Image *source)
+{
+	if (source == nullptr || destination == nullptr)
+		return;
+	Image *const to = Owner(destination), *const from = Owner(source);
+	const uint32_t toMip = 0, fromMip = 0;  // the resources' subresource 0, whatever mips the views see
+	if (to == from || to->desc.samples != from->desc.samples || to->aspect != from->aspect || to->layers != from->layers)
+		return;
+	const VkCommandBuffer commands = CopyCommands(state);
+	if (commands == VK_NULL_HANDLE)
+		return;
+	Barriers barriers = {};
+	CopyLayouts toLayouts, fromLayouts;
+	BeginCopyLayouts(&toLayouts, to);
+	BeginCopyLayouts(&fromLayouts, from);
+	CopyMove(state, &barriers, &fromLayouts, fromMip, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
+	CopyMove(state, &barriers, &toLayouts, toMip, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
+	Record(state, &barriers);
+	VkImageCopy region = {};
+	region.srcSubresource = Layers(from, fromMip);
+	region.dstSubresource = Layers(to, toMip);
+	const uint32_t width = MipSize(from->desc.width, fromMip), height = MipSize(from->desc.height, fromMip);
+	const uint32_t toWidth = MipSize(to->desc.width, toMip), toHeight = MipSize(to->desc.height, toMip);
+	region.extent = {width < toWidth ? width : toWidth, height < toHeight ? height : toHeight, 1};
+	state->context->device->vk.CmdCopyImage(commands, from->handle, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, to->handle,
+	                                        VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+	EndCopyLayouts(&barriers, &toLayouts);
+	EndCopyLayouts(&barriers, &fromLayouts);
+	Record(state, &barriers);
+}
+
+void ResolveImage(PassState *state, Image *destination, Image *source)
+{
+	if (source == nullptr || destination == nullptr)
+		return;
+	Image *const to = Owner(destination), *const from = Owner(source);
+	if (from->desc.samples <= 1 || to->desc.samples != 1 || to->desc.width != from->desc.width ||
+	    to->desc.height != from->desc.height || from->info.depth || to->info.depth)
+		return;
+	const VkCommandBuffer commands = CopyCommands(state);
+	if (commands == VK_NULL_HANDLE)
+		return;
+	Barriers barriers = {};
+	CopyLayouts toLayouts, fromLayouts;
+	BeginCopyLayouts(&toLayouts, to);
+	BeginCopyLayouts(&fromLayouts, from);
+	CopyMove(state, &barriers, &fromLayouts, 0, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
+	CopyMove(state, &barriers, &toLayouts, 0, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
+	Record(state, &barriers);
+	VkImageResolve region = {};
+	region.srcSubresource = Layers(from, 0);
+	region.srcSubresource.layerCount = 1;
+	region.dstSubresource = Layers(to, 0);
+	region.dstSubresource.layerCount = 1;
+	region.extent = {to->desc.width, to->desc.height, 1};
+	state->context->device->vk.CmdResolveImage(commands, from->handle, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, to->handle,
+	                                           VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+	EndCopyLayouts(&barriers, &toLayouts);
+	EndCopyLayouts(&barriers, &fromLayouts);
+	Record(state, &barriers);
+}
+
+void CopyBackBuffer(PassState *state, Image *destination)
+{
+	if (destination == nullptr || state->deferred)
+		return;
+	Image *const to = Owner(destination);
+	const Device *device = state->context->device;
+	const Swapchain &swapchain = device->swapchain;
+	if (!(swapchain.usage & VK_IMAGE_USAGE_TRANSFER_SRC_BIT) || swapchain.handle == VK_NULL_HANDLE ||
+	    to->desc.width != swapchain.extent.width || to->desc.height != swapchain.extent.height ||
+	    to->desc.samples != 1 || to->info.depth)
+		return;
+	const VkCommandBuffer commands = CopyCommands(state);
+	if (commands == VK_NULL_HANDLE)
+		return;
+	const VkImage back = swapchain.images[device->imageIndex];
+	Barriers barriers = {};
+	CopyLayouts layouts;
+	BeginCopyLayouts(&layouts, to);
+	CopyMove(state, &barriers, &layouts, 0, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
+	VkImageMemoryBarrier2 &barrier = barriers.items[barriers.count++];
+	memset(&barrier, 0, sizeof(barrier));
 	barrier.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2;
-	StageAccess(owner->layout, &barrier.srcStageMask, &barrier.srcAccessMask);
-	StageAccess(VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &barrier.dstStageMask, &barrier.dstAccessMask);
-	barrier.oldLayout = owner->layout;
-	barrier.newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+	StageAccess(VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, &barrier.srcStageMask, &barrier.srcAccessMask);
+	StageAccess(VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, &barrier.dstStageMask, &barrier.dstAccessMask);
+	barrier.oldLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+	barrier.newLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
 	barrier.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
 	barrier.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
-	barrier.image = owner->handle;
+	barrier.image = back;
 	barrier.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
 	barrier.subresourceRange.levelCount = 1;
 	barrier.subresourceRange.layerCount = 1;
-	VkDependencyInfo dependency = {};
-	dependency.sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO;
-	dependency.imageMemoryBarrierCount = 1;
-	dependency.pImageMemoryBarriers = &barrier;
-	const Device *device = context->device;
-	device->vk.CmdPipelineBarrier2(commands, &dependency);
-	VkBufferImageCopy region = {};
-	region.bufferRowLength = 0;  // tightly packed, as the staging texture's pitch is
-	region.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-	region.imageSubresource.layerCount = 1;
-	region.imageExtent = {source->width, source->height, 1};
-	device->vk.CmdCopyBufferToImage(commands, source->buffer.handle, owner->handle, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
-	barrier.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
-	barrier.newLayout = resting;
-	StageAccess(VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &barrier.srcStageMask, &barrier.srcAccessMask);
-	StageAccess(resting, &barrier.dstStageMask, &barrier.dstAccessMask);
-	device->vk.CmdPipelineBarrier2(commands, &dependency);
-	owner->layout = resting;
+	const VkImageMemoryBarrier2 toAttachment = [&] {
+		VkImageMemoryBarrier2 b = barrier;
+		b.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+		b.newLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+		StageAccess(VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, &b.srcStageMask, &b.srcAccessMask);
+		StageAccess(VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, &b.dstStageMask, &b.dstAccessMask);
+		return b;
+	}();
+	Record(state, &barriers);
+	VkImageBlit blit = {};
+	blit.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+	blit.srcSubresource.layerCount = 1;
+	blit.srcOffsets[1] = {int32_t(swapchain.extent.width), int32_t(swapchain.extent.height), 1};
+	blit.dstSubresource = Layers(to, 0);
+	blit.dstOffsets[1] = blit.srcOffsets[1];
+	device->vk.CmdBlitImage(commands, back, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, to->handle,
+	                        VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &blit, VK_FILTER_NEAREST);
+	barriers.items[barriers.count++] = toAttachment;
+	EndCopyLayouts(&barriers, &layouts);
+	Record(state, &barriers);
+}
+
+void GenerateMips(PassState *state, Image *view)
+{
+	if (view == nullptr)
+		return;
+	Image *const owner = Owner(view);
+	const uint32_t first = view->baseMip;
+	const uint32_t last = view->owner != nullptr ? first + view->desc.mips : owner->desc.mips;
+	if (owner->desc.samples != 1 || owner->info.depth || owner->desc.type == IMAGE_3D || last <= first + 1)
+		return;
+	const VkCommandBuffer commands = CopyCommands(state);
+	if (commands == VK_NULL_HANDLE)
+		return;
+	const Device *device = state->context->device;
+	Barriers barriers = {};
+	CopyLayouts layouts;
+	BeginCopyLayouts(&layouts, owner);
+	for (uint32_t mip = first + 1; mip < last && mip < IMAGE_MAX_MIPS; ++mip)
+	{
+		CopyMove(state, &barriers, &layouts, mip - 1, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
+		CopyMove(state, &barriers, &layouts, mip, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
+		Record(state, &barriers);
+		VkImageBlit blit = {};
+		blit.srcSubresource = Layers(owner, mip - 1);
+		blit.srcOffsets[1] = {int32_t(MipSize(owner->desc.width, mip - 1)), int32_t(MipSize(owner->desc.height, mip - 1)), 1};
+		blit.dstSubresource = Layers(owner, mip);
+		blit.dstOffsets[1] = {int32_t(MipSize(owner->desc.width, mip)), int32_t(MipSize(owner->desc.height, mip)), 1};
+		device->vk.CmdBlitImage(commands, owner->handle, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, owner->handle,
+		                        VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &blit, VK_FILTER_LINEAR);
+	}
+	EndCopyLayouts(&barriers, &layouts);
+	Record(state, &barriers);
 }
 
 bool FinishCommandList(PassState *worker)

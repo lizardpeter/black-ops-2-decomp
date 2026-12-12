@@ -74,6 +74,9 @@ namespace gfxvk {
 	X(GetImageMemoryRequirements) \
 	X(BindImageMemory) \
 	X(CmdCopyBufferToImage) \
+	X(CmdCopyImage) \
+	X(CmdResolveImage) \
+	X(CmdBlitImage) \
 	X(CmdCopyBuffer) \
 	X(CreateSampler) \
 	X(DestroySampler) \

@@ -141,9 +141,27 @@ bool SetConstants(PassState *state, uint32_t slot, const void *data, uint32_t si
 // DrawIndexed: the pass opened, the pipeline found (made if new), the bindings recorded and the draw.
 void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex, int32_t baseVertex);
 
-// CopyResource from a staging texture into an image of the same size and format (Bink's frames): recorded outside any
-// pass (the open one ends), the image moved to a transfer layout and back to its resting shader-read one.
+// The copies below are recorded outside any pass (the open one ends). A target's mips are left in the transfer layouts
+// (the next pass moves them where it wants them); any other image goes back to its resting layout.
+//
+// CopyResource from a staging texture into an image of the same size and format (Bink's frames, the model lighting
+// volume).
 void CopyStagingToImage(PassState *state, StagingTexture *source, Image *destination);
+// CopyResource between two images of the same size, format family, mips and samples: every mip and layer.
+void CopyImage(PassState *state, Image *destination, Image *source);
+// CopySubresourceRegion(destination, 0, 0, 0, 0, source, 0, nullptr): the first mip of the source's image (a view's
+// owner, as GetResource gives it) into the first mip of the destination's at its corner, as much of it as fits (Direct3D leaves a copy that does not fit undefined).
+void CopyFirstMip(PassState *state, Image *destination, Image *source);
+// ResolveSubresource(destination, 0, source, 0, format): a multisampled image's first mip and layer averaged into a
+// single-sampled image of the same size.
+void ResolveImage(PassState *state, Image *destination, Image *source);
+// CopyResource or ResolveSubresource from the frame's swapchain image (the back buffer) into an image of its size: a
+// blit, which also swaps the channels where the swapchain's format is BGRA and the image's RGBA. Nothing when the
+// surface can't be read from. The swapchain image stays an attachment, as it is for the whole frame.
+void CopyBackBuffer(PassState *state, Image *destination);
+// GenerateMips on a view: each of the view's mips after its first filtered down from the one before (a linear blit,
+// the 2x2 box Direct3D drivers use for even sizes).
+void GenerateMips(PassState *state, Image *view);
 
 // ID3D11DeviceContext::FinishCommandList on a worker's state: the pass ended and its commands closed. The worker's
 // bound state goes back to its defaults, as FinishCommandList(FALSE) leaves a deferred context.
