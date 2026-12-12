@@ -13,7 +13,7 @@
 // when the front face asks for it, a one-sided stencil gives the back face the front's operations, and a blend whose
 // tables give an invalid D3D11 value fails as CreateBlendState does, leaving the default state. Viewport, scissor,
 // depth bias (the shadow maps' comes from sm_polygonOffsetBias/Scale), stencil reference and stencil write mask are
-// dynamic, as the engine sets them per draw.
+// dynamic, as the engine sets them per draw, and so are the vertex buffers' strides.
 //
 // Freestanding: no C++ library.
 #pragma once
@@ -87,7 +87,8 @@ bool DescribeState(uint32_t stateBits0, uint32_t stateBits1, StateDescription *s
 
 enum : uint32_t { PIPELINE_MAX_VERTEX_BINDINGS = 4, PIPELINE_MAX_VERTEX_ATTRIBUTES = 16 };
 
-// A vertex declaration: streams and their elements (the engine's MaterialVertexDeclaration, once mapped).
+// A vertex declaration: streams and their elements (the engine's MaterialVertexDeclaration, vk_shader.h). Strides
+// are dynamic state, bound with the buffers (vkCmdBindVertexBuffers2); a binding's stride here is not used.
 struct VertexLayout
 {
 	uint32_t bindingCount;

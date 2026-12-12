@@ -98,6 +98,7 @@ namespace gfxvk {
 	X(CmdBindDescriptorSets) \
 	X(CmdPushDescriptorSetKHR) \
 	X(CmdBindVertexBuffers) \
+	X(CmdBindVertexBuffers2) \
 	X(CmdBindIndexBuffer) \
 	X(CmdDraw) \
 	X(CmdDrawIndexed) \

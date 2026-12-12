@@ -11,6 +11,7 @@
 #include "enhanced/gfx_vk/vk_context.h"
 #include "enhanced/gfx_vk/vk_pipeline.h"
 #include "enhanced/gfx_vk/vk_texture.h"
+#include "enhanced/gfx_vk/vk_shader.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -921,8 +922,8 @@ static bool Draw(DrawTest *test, const float clear[4], const Quad *quads, uint32
 			PushConstantBuffer(test->layout, commands, 1, tint.buffer, tint.offset, 16);
 			PushTexture(test->layout, commands, 0, test->texture.view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
 			BindSamplerSet(test->layout, commands, samplerSet);
-			const VkDeviceSize zero = 0;
-			device->vk.CmdBindVertexBuffers(commands, 0, 1, &test->quad.handle, &zero);
+			const VkDeviceSize zero = 0, stride = 16;
+			device->vk.CmdBindVertexBuffers2(commands, 0, 1, &test->quad.handle, &zero, nullptr, &stride);
 			device->vk.CmdDraw(commands, 6, 1, 0, 0);
 		}
 		device->vk.CmdEndRendering(commands);
@@ -1250,6 +1251,269 @@ static void RunTextures(Device *device)
 	delete allocator;
 }
 
+// -- the engine's shaders and vertex declarations (vk_shader.cpp)
+
+// A DXBC container holding shader model 4 code and, optionally, an input signature: the test writes its own tiny
+// shaders, since the game's are not part of the repository.
+struct TestSignature { const char *name; uint32_t index; uint32_t reg; uint8_t mask; };
+
+static void Put32(std::vector<uint8_t> &out, uint32_t v)
+{
+	for (int i = 0; i < 4; ++i)
+		out.push_back(static_cast<uint8_t>(v >> (8 * i)));
+}
+
+static std::vector<uint8_t> BuildDxbc(const std::vector<uint32_t> &code, const std::vector<TestSignature> &inputs)
+{
+	std::vector<std::vector<uint8_t>> chunks;
+	std::vector<uint32_t> tags;
+	if (!inputs.empty())
+	{
+		std::vector<uint8_t> isgn;
+		Put32(isgn, static_cast<uint32_t>(inputs.size()));
+		Put32(isgn, 8);
+		std::vector<uint8_t> names;
+		const uint32_t namesAt = 8 + 24 * static_cast<uint32_t>(inputs.size());
+		for (const TestSignature &input : inputs)
+		{
+			Put32(isgn, namesAt + static_cast<uint32_t>(names.size()));
+			Put32(isgn, input.index);
+			Put32(isgn, 0);  // not a system value
+			Put32(isgn, 3);  // float
+			Put32(isgn, input.reg);
+			isgn.push_back(input.mask);
+			isgn.push_back(input.mask);
+			isgn.push_back(0);
+			isgn.push_back(0);
+			for (const char *c = input.name; *c; ++c)
+				names.push_back(static_cast<uint8_t>(*c));
+			names.push_back(0);
+		}
+		isgn.insert(isgn.end(), names.begin(), names.end());
+		while (isgn.size() % 4)
+			isgn.push_back(0);
+		chunks.push_back(isgn);
+		tags.push_back(0x4E475349u);  // ISGN
+	}
+	std::vector<uint8_t> shdr;
+	for (uint32_t token : code)
+		Put32(shdr, token);
+	chunks.push_back(shdr);
+	tags.push_back(0x52444853u);  // SHDR
+	std::vector<uint8_t> out;
+	Put32(out, 0x43425844u);  // DXBC
+	for (int i = 0; i < 4; ++i)
+		Put32(out, 0);  // checksum (not checked)
+	Put32(out, 1);
+	const size_t sizeAt = out.size();
+	Put32(out, 0);
+	Put32(out, static_cast<uint32_t>(chunks.size()));
+	uint32_t offset = 32 + 4 * static_cast<uint32_t>(chunks.size());
+	for (const std::vector<uint8_t> &chunk : chunks)
+	{
+		Put32(out, offset);
+		offset += 8 + static_cast<uint32_t>(chunk.size());
+	}
+	for (size_t i = 0; i < chunks.size(); ++i)
+	{
+		Put32(out, tags[i]);
+		Put32(out, static_cast<uint32_t>(chunks[i].size()));
+		out.insert(out.end(), chunks[i].begin(), chunks[i].end());
+	}
+	const uint32_t total = static_cast<uint32_t>(out.size());
+	std::memcpy(out.data() + sizeAt, &total, 4);
+	return out;
+}
+
+// Shader model 4 tokens: an operand's register file, component count, mask or swizzle and 1D immediate index.
+static uint32_t Operand(uint32_t type, uint32_t mask) { return 2u | (mask << 4) | (type << 12) | (1u << 20); }
+static uint32_t Swizzled(uint32_t type, uint32_t swizzle) { return 2u | (1u << 2) | (swizzle << 4) | (type << 12) | (1u << 20); }
+static uint32_t Opcode(uint32_t op, uint32_t length, uint32_t extra = 0) { return op | extra | (length << 24); }
+enum : uint32_t { REG_INPUT = 1, REG_OUTPUT = 2, OP_MOV = 0x36, OP_RET = 0x3E, OP_DCL_INPUT = 0x5F, OP_DCL_INPUT_PS = 0x62,
+	OP_DCL_OUTPUT = 0x65, OP_DCL_OUTPUT_SIV = 0x67, XYZW = 0xE4, XYXX = 0x04 };
+
+static std::vector<uint32_t> Program(uint32_t versionToken, std::vector<uint32_t> body)
+{
+	body.insert(body.begin(), {versionToken, 0});
+	body[1] = static_cast<uint32_t>(body.size());
+	return body;
+}
+
+// vs_4_0: o0 (position) = v0, o1.xy = v1.xy
+static std::vector<uint32_t> TestVertexProgram()
+{
+	return Program(0x00010040u, {
+		Opcode(OP_DCL_INPUT, 3), Operand(REG_INPUT, 0xF), 0,
+		Opcode(OP_DCL_INPUT, 3), Operand(REG_INPUT, 0x3), 1,
+		Opcode(OP_DCL_OUTPUT_SIV, 4), Operand(REG_OUTPUT, 0xF), 0, 1,
+		Opcode(OP_DCL_OUTPUT, 3), Operand(REG_OUTPUT, 0x3), 1,
+		Opcode(OP_MOV, 5), Operand(REG_OUTPUT, 0xF), 0, Swizzled(REG_INPUT, XYZW), 0,
+		Opcode(OP_MOV, 5), Operand(REG_OUTPUT, 0x3), 1, Swizzled(REG_INPUT, XYXX), 1,
+		Opcode(OP_RET, 1)});
+}
+
+// ps_4_0: o0 = (v1.x, v1.y, 0, 1)
+static std::vector<uint32_t> TestPixelProgram()
+{
+	return Program(0x00000040u, {
+		Opcode(OP_DCL_INPUT_PS, 3, 2u << 11), Operand(REG_INPUT, 0x3), 1,
+		Opcode(OP_DCL_OUTPUT, 3), Operand(REG_OUTPUT, 0xF), 0,
+		Opcode(OP_MOV, 5), Operand(REG_OUTPUT, 0x3), 0, Swizzled(REG_INPUT, XYXX), 1,
+		Opcode(OP_MOV, 8), Operand(REG_OUTPUT, 0xC), 0, 2u | (4u << 12), 0, 0, 0, 0x3F800000u,
+		Opcode(OP_RET, 1)});
+}
+
+static void RunShaders(Device *device)
+{
+	std::printf("-- the engine's shaders and vertex declarations\n");
+	const std::vector<uint8_t> vsBytes = BuildDxbc(TestVertexProgram(), {{"POSITION", 0, 0, 0xF}, {"TEXCOORD", 0, 1, 0x3}});
+	const std::vector<uint8_t> psBytes = BuildDxbc(TestPixelProgram(), {});
+	SignatureElement signature[8];
+	uint32_t count = 0;
+	Check(ReadInputSignature(vsBytes.data(), vsBytes.size(), signature, 8, &count) && count == 2 && std::strcmp(signature[1].name, "TEXCOORD") == 0
+		&& signature[1].reg == 1 && signature[0].reg == 0, "an input signature read: POSITION in v0, TEXCOORD0 in v1");
+
+	std::vector<uint8_t> arena(16u << 20);
+	ShaderStore *store = new ShaderStore;
+	InitShaderStore(store, device, arena.data(), arena.size());
+	Shader *vs = CreateEngineShader(store, vsBytes.data(), vsBytes.size(), SHADER_STAGE_VERTEX);
+	Shader *ps = CreateEngineShader(store, psBytes.data(), psBytes.size(), SHADER_STAGE_PIXEL);
+	Check(vs != nullptr && ps != nullptr && vs->inputCount == 2 && vs->module != VK_NULL_HANDLE, "a vertex and a pixel shader compiled from DXBC into modules");
+	Check(CreateEngineShader(store, psBytes.data(), psBytes.size(), SHADER_STAGE_VERTEX) == nullptr && store->failures == 1,
+		"a pixel shader loaded as a vertex shader refused");
+	const uint8_t junk[40] = {'D', 'X', 'B', 'C'};
+	Check(CreateEngineShader(store, junk, sizeof(junk), SHADER_STAGE_VERTEX) == nullptr && store->failures == 2, "malformed bytecode refused, not guessed at");
+
+	// the engine's elements: out of the shader's order, over two buffers, with one the shader doesn't read
+	const VertexElement elements[3] = {{"NORMAL", 0, 6, 0, 24}, {"texcoord", 0, 16, 1, 0}, {"POSITION", 0, 2, 0, 0}};
+	VertexLayout layout;
+	const bool built = vs != nullptr && BuildVertexLayout(elements, 3, vs, &layout);
+	bool routed = built && layout.attributeCount == 2 && layout.bindingCount == 2;
+	for (uint32_t a = 0; routed && a < layout.attributeCount; ++a)
+	{
+		const VkVertexInputAttributeDescription &attribute = layout.attributes[a];
+		routed = attribute.location == 0 ? attribute.binding == 0 && attribute.format == VK_FORMAT_R32G32B32A32_SFLOAT && attribute.offset == 0
+			: attribute.location == 1 && attribute.binding == 1 && attribute.format == VK_FORMAT_R32G32_SFLOAT && attribute.offset == 0;
+	}
+	Check(routed, "a declaration matched by semantic (without case): each element at its register's location, the unread one left out");
+	const VertexElement missing[2] = {{"NORMAL", 0, 6, 0, 24}, {"POSITION", 0, 2, 0, 0}};
+	const VertexElement wrongIndex[2] = {{"TEXCOORD", 1, 16, 1, 0}, {"POSITION", 0, 2, 0, 0}};
+	Check(vs != nullptr && !BuildVertexLayout(missing, 2, vs, &layout) && !BuildVertexLayout(wrongIndex, 2, vs, &layout),
+		"a shader input no element supplies fails the declaration, as CreateInputLayout does");
+
+	// drawn: the quad's texture coordinates come out of the pixel shader as colour
+	if (vs != nullptr && ps != nullptr && built)
+	{
+		Allocator *allocator = new Allocator;
+		InitAllocator(allocator, device, 0);
+		Resources *resources = new Resources;
+		InitResources(resources, device, allocator, 0);
+		SamplerTable *samplers = new SamplerTable;
+		CreateSamplers(samplers, device);
+		PipelineLayout *pipelineLayout = new PipelineLayout;
+		CreatePipelineLayout(pipelineLayout, device, samplers);
+		CommandContext *context = new CommandContext;
+		CreateContext(context, device, resources, CONTEXT_IMMEDIATE, 0);
+		VertexLayout *pooled = CreateEngineVertexLayout(store, elements, 3, vs);
+		// slot 0: position at 0 and a normal at 24 (36 bytes a vertex); slot 1: the texture coordinates (8)
+		const float corners[6][2] = {{-1, 1}, {1, 1}, {-1, -1}, {1, 1}, {1, -1}, {-1, -1}};
+		std::vector<float> slot0(6 * 9, 7.0f), slot1(6 * 2);
+		for (int v = 0; v < 6; ++v)
+		{
+			slot0[v * 9 + 0] = corners[v][0];
+			slot0[v * 9 + 1] = corners[v][1];
+			slot0[v * 9 + 2] = 0.5f;
+			slot0[v * 9 + 3] = 1.0f;
+			slot1[v * 2 + 0] = (corners[v][0] + 1) / 2;
+			slot1[v * 2 + 1] = (1 - corners[v][1]) / 2;
+		}
+		Buffer buffers[2] = {};
+		BufferDesc d0 = {slot0.size() * 4, VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, BUFFER_STATIC};
+		BufferDesc d1 = {slot1.size() * 4, VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, BUFFER_STATIC};
+		ImageDesc targetDesc = {IMAGE_2D, 16, 16, 1, 1, 28, 1, IMAGE_COLOR_TARGET};
+		Image target;
+		bool ok = pooled != nullptr && CreateBuffer(resources, &d0, &buffers[0]) && CreateBuffer(resources, &d1, &buffers[1])
+			&& UploadBuffer(resources, &buffers[0], 0, slot0.data(), d0.size) && UploadBuffer(resources, &buffers[1], 0, slot1.data(), d1.size)
+			&& CreateImage(resources, &targetDesc, &target) && FlushUploads(resources);
+		PipelineDesc desc = {};
+		desc.vertex = vs->module;
+		desc.pixel = ps->module;
+		desc.vertexLayout = pooled;
+		desc.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
+		desc.stateBits0 = WRITE_RGBA;
+		desc.stateBits1 = NO_DEPTH;
+		desc.pass.colorCount = 1;
+		desc.pass.colors[0] = target.format;
+		desc.pass.samples = VK_SAMPLE_COUNT_1_BIT;
+		VkPipeline pipeline = VK_NULL_HANDLE;
+		ok = ok && CreatePipeline(nullptr, pipelineLayout, &desc, &pipeline);
+		VkCommandBuffer commands = ok ? BeginContext(context, 0, nullptr) : VK_NULL_HANDLE;
+		if (commands != VK_NULL_HANDLE)
+		{
+			TransitionImage(device, commands, target.handle, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
+			VkRenderingAttachmentInfo color = {};
+			color.sType = VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO;
+			color.imageView = target.targetView;
+			color.imageLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+			color.loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
+			color.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
+			VkRenderingInfo rendering = {};
+			rendering.sType = VK_STRUCTURE_TYPE_RENDERING_INFO;
+			rendering.renderArea.extent = {16, 16};
+			rendering.layerCount = 1;
+			rendering.colorAttachmentCount = 1;
+			rendering.pColorAttachments = &color;
+			device->vk.CmdBeginRendering(commands, &rendering);
+			device->vk.CmdBindPipeline(commands, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
+			VkViewport viewport = {0, 16, 16, -16, 0, 1};
+			VkRect2D scissor = {{0, 0}, {16, 16}};
+			device->vk.CmdSetViewport(commands, 0, 1, &viewport);
+			device->vk.CmdSetScissor(commands, 0, 1, &scissor);
+			device->vk.CmdSetDepthBias(commands, 0, 0, 0);
+			device->vk.CmdSetStencilReference(commands, VK_STENCIL_FACE_FRONT_AND_BACK, 0);
+			device->vk.CmdSetStencilWriteMask(commands, VK_STENCIL_FACE_FRONT_AND_BACK, 0xFF);
+			const VkBuffer handles[2] = {buffers[0].handle, buffers[1].handle};
+			const VkDeviceSize offsets[2] = {0, 0}, strides[2] = {36, 8};
+			device->vk.CmdBindVertexBuffers2(commands, 0, 2, handles, offsets, nullptr, strides);
+			device->vk.CmdDraw(commands, 6, 1, 0, 0);
+			device->vk.CmdEndRendering(commands);
+			TransitionImage(device, commands, target.handle, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_GENERAL);
+			ok = EndContext(context) && SubmitAndWait(device, commands);
+		}
+		target.layout = VK_IMAGE_LAYOUT_GENERAL;
+		std::vector<unsigned char> pixels(16 * 16 * 4);
+		ok = ok && ReadImage(resources, &target, 0, 0, pixels.data());
+		for (uint32_t y = 0; ok && y < 16; ++y)
+			for (uint32_t x = 0; x < 16; ++x)
+			{
+				const unsigned char *p = &pixels[(y * 16 + x) * 4];
+				ok &= Near(p[0], (x + 0.5f) / 16) && Near(p[1], (y + 0.5f) / 16) && p[2] == 0 && p[3] == 255;
+			}
+		Check(ok, "drawn with that declaration from two buffers and their strides: every pixel's colour is its texture coordinate");
+		if (pipeline != VK_NULL_HANDLE)
+			device->vk.DestroyPipeline(device->handle, pipeline, nullptr);
+		ReleaseEngineVertexLayout(store, pooled);
+		DestroyImage(resources, &target);
+		DestroyBuffer(resources, &buffers[0]);
+		DestroyBuffer(resources, &buffers[1]);
+		DestroyContext(context);
+		delete context;
+		DestroyPipelineLayout(pipelineLayout);
+		delete pipelineLayout;
+		DestroySamplers(samplers);
+		delete samplers;
+		DestroyResources(resources);
+		delete resources;
+		DestroyAllocator(allocator);
+		delete allocator;
+	}
+	ReleaseEngineShader(store, vs);
+	ReleaseEngineShader(store, ps);
+	Check(store->freeShaderCount == SHADER_POOL_SIZE && store->freeLayoutCount == LAYOUT_POOL_SIZE, "every shader and layout given back");
+	DestroyShaderStore(store);
+	delete store;
+}
+
 int main(int argc, char **argv)
 {
 	const bool validate = argc > 1 && std::strcmp(argv[1], "--validate") == 0;
@@ -1318,6 +1582,7 @@ int main(int argc, char **argv)
 	RunSamplers(&device);
 	RunContexts(&device);
 	RunTextures(&device);
+	RunShaders(&device);
 	RunPipelines(&device, std::getenv("GFXVK_TEST_SHADERS") != nullptr ? std::getenv("GFXVK_TEST_SHADERS") : ".");
 
 	if (messengerHandle != VK_NULL_HANDLE)

@@ -334,6 +334,20 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      a volume's slices: bugs.tsv B0118, B0119). A released image is destroyed once the frame it was released in has
      finished. The build's symbol table shows these replacing the faithful functions at their addresses. The test
      adds 15 checks on lavapipe.
+   - Shaders and vertex declarations (`vk_shader.cpp`, and `enhanced/gfx_vk/r_material.cpp`):
+     Load_CreateMaterialVertexShader and Load_CreateMaterialPixelShader compile the zone's bytecode to SPIR-V where
+     the Direct3D build calls CreateVertexShader / CreatePixelShader, into a module held where the shader object was
+     (a shader that won't compile is reported with what stopped it, and left null). Material_BuildVertexDecl keeps the
+     faithful element table and matches it against the vertex shader's input signature (its ISGN chunk) by semantic
+     and index, without case, as CreateInputLayout does: an element's attribute goes to its register's location,
+     elements the shader doesn't read are left out, and a shader input no element supplies fails the declaration.
+     Vertex strides became dynamic pipeline state, since an input layout has none. Material_ReleaseTechniqueSetResources
+     gives shaders and layouts back, Load_CreateStateBits makes no state objects (the bits select the pipeline), and
+     Material_WarmAllShaders keeps only its bookkeeping (the Vulkan renderer compiles at load, so there is nothing to
+     warm). The test assembles its own small vs_4_0 / ps_4_0 programs with an input signature (the game's shaders
+     are not in the repository), compiles them through the store, builds a declaration from out-of-order elements over
+     two buffers with one the shader doesn't read, and draws with it: every pixel's colour is its own texture
+     coordinate. 9 more checks.
 5. **World:** static and dynamic geometry, the lit, depth and shadow passes on the worker contexts, post-processing,
    resolves, queries, Bink.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch

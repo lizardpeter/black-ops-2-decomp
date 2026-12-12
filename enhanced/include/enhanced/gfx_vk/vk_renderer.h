@@ -9,6 +9,7 @@
 #include "enhanced/gfx_vk/vk_sampler.h"
 #include "enhanced/gfx_vk/vk_pipeline.h"
 #include "enhanced/gfx_vk/vk_texture.h"
+#include "enhanced/gfx_vk/vk_shader.h"
 
 namespace gfxvk {
 
@@ -21,6 +22,7 @@ struct Renderer
 	PipelineLayout layout;
 	PipelineCache cache;
 	TextureStore textures;
+	ShaderStore shaders;  // its compiler arena is allocated with the renderer
 };
 
 // Null until the device exists.

@@ -417,8 +417,10 @@ bool CreatePipeline(PipelineCache *cache, const PipelineLayout *layout, const Pi
 	blend.sType = VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO;
 	blend.attachmentCount = desc->pass.colorCount;
 	blend.pAttachments = blends;
+	// the vertex buffers' strides too: a D3D11 input layout has none, they come with IASetVertexBuffers
+	// (vkCmdBindVertexBuffers2)
 	const VkDynamicState dynamic[] = {VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR, VK_DYNAMIC_STATE_DEPTH_BIAS,
-		VK_DYNAMIC_STATE_STENCIL_REFERENCE, VK_DYNAMIC_STATE_STENCIL_WRITE_MASK};
+		VK_DYNAMIC_STATE_STENCIL_REFERENCE, VK_DYNAMIC_STATE_STENCIL_WRITE_MASK, VK_DYNAMIC_STATE_VERTEX_INPUT_BINDING_STRIDE};
 	VkPipelineDynamicStateCreateInfo dynamicState = {};
 	dynamicState.sType = VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO;
 	dynamicState.dynamicStateCount = sizeof(dynamic) / sizeof(dynamic[0]);
