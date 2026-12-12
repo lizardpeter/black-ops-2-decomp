@@ -68,6 +68,23 @@ struct StagingTexture
 
 enum : uint32_t { STAGING_TEXTURE_POOL_SIZE = 64 };  // the model lighting's 2 and Bink's planes (4 per frame it buffers)
 
+// A texture the CPU writes (D3D11_USAGE_DYNAMIC, D3D11_CPU_ACCESS_WRITE): the image the GPU samples, and staging
+// copies the CPU writes into. Map(WRITE_DISCARD) hands out a copy no frame still on the GPU reads; Unmap leaves it to
+// be copied into the image by the render thread before the next thing it records (vk_pass.h RecordDynamicUploads),
+// so draws recorded after the Unmap see it, as in Direct3D.
+enum : uint32_t { DYNAMIC_TEXTURE_POOL_SIZE = 32, DYNAMIC_TEXTURE_COPIES = 6 };
+
+struct DynamicTexture
+{
+	bool live;
+	Image *image;
+	StagingTexture *copies[DYNAMIC_TEXTURE_COPIES];
+	uint32_t copiedFrame[DYNAMIC_TEXTURE_COPIES];  // the frame each copy was last copied into the image in
+	bool copied[DYNAMIC_TEXTURE_COPIES];
+	int32_t mapped;   // the copy handed out by Map, or -1
+	int32_t pending;  // the copy waiting to be copied into the image, or -1
+};
+
 struct TextureStore
 {
 	Resources *resources;
@@ -80,6 +97,8 @@ struct TextureStore
 	uint32_t releasedCount;
 	uint32_t overReleases;  // releases of an image with no reference left (an engine bug; nothing is freed twice)
 	StagingTexture staging[STAGING_TEXTURE_POOL_SIZE];
+	DynamicTexture dynamic[DYNAMIC_TEXTURE_POOL_SIZE];
+	volatile int dynamicPending;  // how many dynamic textures have a copy waiting
 };
 
 void InitTextureStore(TextureStore *store, Resources *resources, uint32_t msaaSamples);
@@ -123,6 +142,25 @@ StagingTexture *CreateStagingTexture(TextureStore *store, uint32_t width, uint32
 // A staging texture the GPU copies into for the CPU to read (D3D11_USAGE_STAGING with D3D11_CPU_ACCESS_READ), mapped
 // for its whole life like the others; what a copy put there is readable once its frame has finished.
 StagingTexture *CreateReadbackTexture(TextureStore *store, uint32_t width, uint32_t height, uint32_t dxgiFormat);
+// A 2D texture of one mip the CPU writes, filled from `initial` (rows `initialPitch` bytes apart) or left undefined.
+// Released as any engine texture (ReleaseEngineTexture). Null when it can't be made.
+Image *CreateDynamicTexture(TextureStore *store, uint32_t width, uint32_t height, uint32_t dxgiFormat, const void *initial, uint32_t initialPitch);
+// GetDesc's test the engine makes before writing an image: a CPU-writable texture of this size and format.
+bool IsDynamicTexture(const Image *image, uint32_t width, uint32_t height, uint32_t dxgiFormat);
+// Map(WRITE_DISCARD): where the CPU writes the texture's next contents and the row pitch; false if it isn't dynamic,
+// is mapped already or has no copy free. Safe from any thread.
+bool MapDynamicTexture(TextureStore *store, Image *image, void **data, uint32_t *rowPitch);
+// Unmap: the contents written since Map become the texture's, from the next thing the render thread records.
+void UnmapDynamicTexture(TextureStore *store, Image *image);
+// The copies waiting (at most `capacity`), taken off the store as copied in the frame being recorded: for the render
+// thread to record (vk_pass.h RecordDynamicUploads).
+struct DynamicUpload
+{
+	Image *image;
+	StagingTexture *source;
+};
+uint32_t TakeDynamicUploads(TextureStore *store, DynamicUpload *uploads, uint32_t capacity);
+
 // Given back once frame `frame` has finished (CollectReleasedTextures), as the GPU may still be copying from or into it
 // until then. Safe from any thread.
 void ReleaseStagingTexture(TextureStore *store, StagingTexture *texture, uint32_t frame);

@@ -577,6 +577,16 @@ void CopyStagingToImage(PassState *state, StagingTexture *source, Image *destina
 	Record(state, &barriers);
 }
 
+void RecordDynamicUploads(PassState *state, TextureStore *textures)
+{
+	if (state->deferred || !Recording(state))
+		return;
+	DynamicUpload uploads[DYNAMIC_TEXTURE_POOL_SIZE];
+	const uint32_t count = TakeDynamicUploads(textures, uploads, DYNAMIC_TEXTURE_POOL_SIZE);
+	for (uint32_t i = 0; i < count; ++i)
+		CopyStagingToImage(state, uploads[i].source, uploads[i].image);
+}
+
 void CopyImageToStaging(PassState *state, StagingTexture *destination, Image *source)
 {
 	if (source == nullptr || destination == nullptr || !destination->readback)

@@ -54,9 +54,25 @@ Image *TakeImage(TextureStore *store)
 	return &store->images[store->freeImages[--store->freeCount]];
 }
 
+void DestroyStagingLocked(TextureStore *store, StagingTexture *texture);
+
 void GiveBack(TextureStore *store, Image *image)
 {
 	Image *const owner = image->owner;
+	if (image->dynamic != 0 && image->dynamic <= DYNAMIC_TEXTURE_POOL_SIZE)
+	{
+		// its frames are over: so are its copies'
+		DynamicTexture &dynamic = store->dynamic[image->dynamic - 1];
+		if (dynamic.live && dynamic.image == image)
+		{
+			if (dynamic.pending >= 0)
+				__atomic_sub_fetch(&store->dynamicPending, 1, __ATOMIC_ACQ_REL);
+			for (StagingTexture *copy : dynamic.copies)
+				DestroyStagingLocked(store, copy);
+			memset(&dynamic, 0, sizeof(dynamic));
+		}
+		image->dynamic = 0;
+	}
 	DestroyImage(store->resources, image);
 	store->freeImages[store->freeCount++] = static_cast<uint32_t>(image - store->images);
 	// a view held its owner: the owner goes with its last reference (its frames are over, as this view's are)
@@ -276,6 +292,16 @@ void ReleaseEngineTexture(TextureStore *store, Image *image, uint32_t frame)
 	}
 	if (--image->refs != 0)
 		return;
+	if (image->dynamic != 0 && image->dynamic <= DYNAMIC_TEXTURE_POOL_SIZE)
+	{
+		// nothing is copied into it after its last release: the frames it waits for are the ones that use it
+		DynamicTexture &dynamic = store->dynamic[image->dynamic - 1];
+		if (dynamic.live && dynamic.image == image && dynamic.pending >= 0)
+		{
+			dynamic.pending = -1;
+			__atomic_sub_fetch(&store->dynamicPending, 1, __ATOMIC_ACQ_REL);
+		}
+	}
 	if (store->releasedCount == TEXTURE_RELEASE_QUEUE)
 	{
 		// the queue is full: wait for the GPU and empty it (a level unloading thousands of images at once)
@@ -312,12 +338,12 @@ void CollectReleasedTextures(TextureStore *store, uint32_t finishedFrame)
 
 namespace {
 
-StagingTexture *MakeStagingTexture(TextureStore *store, uint32_t width, uint32_t height, uint32_t depth, uint32_t dxgiFormat, bool readback)
+// The store's lock held.
+StagingTexture *MakeStagingTextureLocked(TextureStore *store, uint32_t width, uint32_t height, uint32_t depth, uint32_t dxgiFormat, bool readback)
 {
 	FormatInfo info;
 	if (!DescribeDxgiFormat(dxgiFormat, &info) || info.blockSize != 1 || width == 0 || height == 0 || depth == 0)
 		return nullptr;
-	Lock lock(&store->lock);
 	StagingTexture *texture = nullptr;
 	for (StagingTexture &candidate : store->staging)
 		if (!candidate.live)
@@ -344,7 +370,162 @@ StagingTexture *MakeStagingTexture(TextureStore *store, uint32_t width, uint32_t
 	return texture;
 }
 
+StagingTexture *MakeStagingTexture(TextureStore *store, uint32_t width, uint32_t height, uint32_t depth, uint32_t dxgiFormat, bool readback)
+{
+	Lock lock(&store->lock);
+	return MakeStagingTextureLocked(store, width, height, depth, dxgiFormat, readback);
+}
+
+void DestroyStagingLocked(TextureStore *store, StagingTexture *texture)
+{
+	if (texture == nullptr || !texture->live)
+		return;
+	DestroyBuffer(store->resources, &texture->buffer);
+	memset(texture, 0, sizeof(*texture));
+}
+
+DynamicTexture *DynamicOf(TextureStore *store, const Image *image)
+{
+	if (image == nullptr || image->dynamic == 0 || image->dynamic > DYNAMIC_TEXTURE_POOL_SIZE)
+		return nullptr;
+	DynamicTexture *dynamic = &store->dynamic[image->dynamic - 1];
+	return dynamic->live && dynamic->image == image ? dynamic : nullptr;
+}
+
+// A copy no frame still on the GPU may be copying from: never copied, or copied in a frame whose slot has been waited
+// for since (frame F's slot is waited for before frame F + FRAME_SLOTS begins, which is before frame F + FRAME_SLOTS + 1
+// is being recorded). Read from any thread: the frame count only grows.
+bool CopyFree(const TextureStore *store, const DynamicTexture *dynamic, uint32_t i)
+{
+	if (!dynamic->copied[i])
+		return true;
+	const uint32_t frames = __atomic_load_n(&store->resources->device->frameNumber, __ATOMIC_ACQUIRE);
+	return static_cast<int32_t>(frames - dynamic->copiedFrame[i]) > static_cast<int32_t>(FRAME_SLOTS);
+}
+
 }  // namespace
+
+Image *CreateDynamicTexture(TextureStore *store, uint32_t width, uint32_t height, uint32_t dxgiFormat, const void *initial, uint32_t initialPitch)
+{
+	ImageDesc desc = {};
+	desc.type = IMAGE_2D;
+	desc.width = width;
+	desc.height = height;
+	desc.depth = 1;
+	desc.mips = 1;
+	desc.dxgiFormat = dxgiFormat;
+	desc.samples = 1;
+	desc.usage = IMAGE_SAMPLED;
+	Image *image = CreateStoreImage(store, &desc);
+	if (image == nullptr)
+		return nullptr;
+	{
+		Lock lock(&store->lock);
+		for (uint32_t i = 0; i < DYNAMIC_TEXTURE_POOL_SIZE; ++i)
+		{
+			DynamicTexture &dynamic = store->dynamic[i];
+			if (dynamic.live)
+				continue;
+			memset(&dynamic, 0, sizeof(dynamic));
+			dynamic.live = true;
+			dynamic.image = image;
+			dynamic.mapped = dynamic.pending = -1;
+			image->dynamic = i + 1;
+			break;
+		}
+	}
+	if (image->dynamic == 0)
+	{
+		ReleaseEngineTexture(store, image, 0);
+		return nullptr;
+	}
+	if (initial != nullptr)
+	{
+		void *data;
+		uint32_t pitch;
+		if (MapDynamicTexture(store, image, &data, &pitch))
+		{
+			const uint32_t rowBytes = pitch < initialPitch ? pitch : initialPitch;
+			for (uint32_t row = 0; row < height; ++row)
+				memcpy(static_cast<unsigned char *>(data) + size_t(row) * pitch, static_cast<const unsigned char *>(initial) + size_t(row) * initialPitch, rowBytes);
+			UnmapDynamicTexture(store, image);
+		}
+	}
+	return image;
+}
+
+bool IsDynamicTexture(const Image *image, uint32_t width, uint32_t height, uint32_t dxgiFormat)
+{
+	return image != nullptr && image->dynamic != 0 && image->desc.width == width && image->desc.height == height &&
+		image->desc.dxgiFormat == dxgiFormat;
+}
+
+bool MapDynamicTexture(TextureStore *store, Image *image, void **data, uint32_t *rowPitch)
+{
+	Lock lock(&store->lock);
+	DynamicTexture *dynamic = DynamicOf(store, image);
+	if (dynamic == nullptr || dynamic->mapped >= 0)
+		return false;
+	int32_t chosen = -1;
+	if (dynamic->pending >= 0)
+	{
+		// written again before the render thread copied it: the new contents replace the waiting ones
+		chosen = dynamic->pending;
+		dynamic->pending = -1;
+		__atomic_sub_fetch(&store->dynamicPending, 1, __ATOMIC_ACQ_REL);
+	}
+	for (uint32_t i = 0; chosen < 0 && i < DYNAMIC_TEXTURE_COPIES; ++i)
+		if (dynamic->copies[i] != nullptr && CopyFree(store, dynamic, i))
+			chosen = static_cast<int32_t>(i);
+	for (uint32_t i = 0; chosen < 0 && i < DYNAMIC_TEXTURE_COPIES; ++i)
+		if (dynamic->copies[i] == nullptr)
+		{
+			dynamic->copies[i] = MakeStagingTextureLocked(store, image->desc.width, image->desc.height, 1, image->desc.dxgiFormat, false);
+			if (dynamic->copies[i] == nullptr)
+				return false;
+			dynamic->copied[i] = false;
+			chosen = static_cast<int32_t>(i);
+		}
+	if (chosen < 0)
+		return false;  // every copy is still on its way through the GPU
+	dynamic->mapped = chosen;
+	*data = dynamic->copies[chosen]->buffer.memory.mapped;
+	*rowPitch = dynamic->copies[chosen]->rowPitch;
+	return true;
+}
+
+void UnmapDynamicTexture(TextureStore *store, Image *image)
+{
+	Lock lock(&store->lock);
+	DynamicTexture *dynamic = DynamicOf(store, image);
+	if (dynamic == nullptr || dynamic->mapped < 0)
+		return;
+	dynamic->pending = dynamic->mapped;
+	dynamic->mapped = -1;
+	__atomic_add_fetch(&store->dynamicPending, 1, __ATOMIC_ACQ_REL);
+}
+
+uint32_t TakeDynamicUploads(TextureStore *store, DynamicUpload *uploads, uint32_t capacity)
+{
+	if (__atomic_load_n(&store->dynamicPending, __ATOMIC_ACQUIRE) == 0)
+		return 0;
+	Lock lock(&store->lock);
+	const uint32_t frame = store->resources->device->frameNumber;
+	uint32_t count = 0;
+	for (DynamicTexture &dynamic : store->dynamic)
+	{
+		if (!dynamic.live || dynamic.pending < 0 || count == capacity)
+			continue;
+		uploads[count].image = dynamic.image;
+		uploads[count].source = dynamic.copies[dynamic.pending];
+		++count;
+		dynamic.copied[dynamic.pending] = true;
+		dynamic.copiedFrame[dynamic.pending] = frame;
+		dynamic.pending = -1;
+		__atomic_sub_fetch(&store->dynamicPending, 1, __ATOMIC_ACQ_REL);
+	}
+	return count;
+}
 
 StagingTexture *CreateStagingTexture(TextureStore *store, uint32_t width, uint32_t height, uint32_t depth, uint32_t dxgiFormat)
 {

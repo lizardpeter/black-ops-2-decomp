@@ -1747,6 +1747,83 @@ static bool AllPixels(const std::vector<unsigned char> &pixels, unsigned char r,
 	return true;
 }
 
+// CPU-writable textures (vk_texture.h CreateDynamicTexture, MapDynamicTexture; vk_pass.h RecordDynamicUploads).
+static void RunDynamicTextures(Device *device)
+{
+	std::printf("-- textures the CPU writes\n");
+	Allocator *allocator = new Allocator;
+	InitAllocator(allocator, device, 0);
+	Resources *resources = new Resources;
+	InitResources(resources, device, allocator, 0);
+	TextureStore *textures = new TextureStore;
+	InitTextureStore(textures, resources, 1);
+	CommandContext *context = new CommandContext;
+	bool ok = CreateContext(context, device, resources, CONTEXT_IMMEDIATE, 0);
+	PassState *state = new PassState;
+	InitPassState(state, context);
+
+	std::vector<unsigned char> initial(4 * 4, 7);
+	Image *video = CreateDynamicTexture(textures, 4, 4, 65, initial.data(), 4);  // A8_UNORM, as WebM's
+	Check(ok && video != nullptr && IsDynamicTexture(video, 4, 4, 65) && !IsDynamicTexture(video, 4, 2, 65) &&
+		textures->dynamicPending == 1, "a dynamic texture made with its first contents waiting to be copied");
+	void *data = nullptr;
+	uint32_t pitch = 0;
+	// written again before the render thread got to it: the new contents replace the waiting ones
+	ok = ok && video != nullptr && MapDynamicTexture(textures, video, &data, &pitch) && pitch == 4 && textures->dynamicPending == 0;
+	Check(ok && !MapDynamicTexture(textures, video, &data, &pitch), "a mapped texture can't be mapped twice");
+	if (ok)
+	{
+		memset(data, 0x42, 16);
+		UnmapDynamicTexture(textures, video);
+	}
+	std::vector<unsigned char> pixels(16);
+	for (int frameIndex = 0; ok && frameIndex < 4; ++frameIndex)
+	{
+		VkCommandBuffer frame = VK_NULL_HANDLE;
+		ok = BeginFrame(device, &frame) == FRAME_OK;
+		VkCommandBuffer commands = ok ? BeginContext(context, device->frameNumber % FRAME_SLOTS, nullptr) : VK_NULL_HANDLE;
+		ok = ok && commands != VK_NULL_HANDLE;
+		if (!ok)
+			break;
+		RecordDynamicUploads(state, textures);
+		// the next frame's contents, written while this one is recorded
+		ok = MapDynamicTexture(textures, video, &data, &pitch);
+		if (ok)
+		{
+			memset(data, 0x50 + frameIndex, 16);
+			UnmapDynamicTexture(textures, video);
+		}
+		EndPass(state);
+		ok = ok && EndContext(context) && EndFrame(device, &commands, 1) == FRAME_OK;
+		if (frameIndex == 0)
+		{
+			device->vk.DeviceWaitIdle(device->handle);
+			Check(ok && ReadImage(resources, video, 0, 0, pixels.data()) && pixels[0] == 0x42 && pixels[15] == 0x42,
+				"the contents unmapped before a frame are in the image the frame samples");
+		}
+	}
+	device->vk.DeviceWaitIdle(device->handle);
+	const DynamicTexture &dynamic = textures->dynamic[video != nullptr ? video->dynamic - 1 : 0];
+	uint32_t copies = 0;
+	for (StagingTexture *copy : dynamic.copies)
+		copies += copy != nullptr;
+	Check(ok && ReadImage(resources, video, 0, 0, pixels.data()) && pixels[0] == 0x52 && copies <= FRAME_SLOTS + 2,
+		"each frame copies the contents written before it; copies on the GPU are not written over, and are used again");
+	ReleaseEngineTexture(textures, video, device->frameNumber);
+	CollectReleasedTextures(textures, device->frameNumber);
+	Check(textures->dynamicPending == 0 && !dynamic.live, "a released dynamic texture takes its waiting contents and copies with it");
+
+	delete state;
+	DestroyContext(context);
+	delete context;
+	DestroyTextureStore(textures);
+	delete textures;
+	DestroyResources(resources);
+	delete resources;
+	DestroyAllocator(allocator);
+	delete allocator;
+}
+
 static void RunPasses(Device *device)
 {
 	std::printf("-- bound targets and passes\n");
@@ -2171,6 +2248,42 @@ static void RunDraws(Device *device, const char *shaderDir)
 	}
 	Check(later, "constants bound in an earlier frame are uploaded again into the frame drawing with them");
 
+	// a non-indexed triangle strip (the WebM capture's quad), drawn with bindings read out first and set back after
+	bool strip = later && BeginFrame(device, &frame) == FRAME_OK;
+	commands = strip ? BeginContext(context, device->frameNumber % FRAME_SLOTS, nullptr) : VK_NULL_HANDLE;
+	strip = strip && commands != VK_NULL_HANDLE;
+	bool restored = false;
+	if (strip)
+	{
+		const float black[4] = {0, 0, 0, 1};
+		SetConstants(state, 1, tint, sizeof(tint));
+		PassBindings saved;
+		SaveBindings(state, &saved);
+		SetTargets(state, &secondView, 1, nullptr);
+		ClearColor(state, secondView, black);
+		SetShaderResource(state, 0, texture);
+		SetScissor(state, 0, 0, 32, 32);
+		const uint32_t before = state->draws;
+		Draw(state, pipelines, VK_PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP, 4, 2);
+		strip = state->draws == before + 1 && pipelines->count == 2;
+		SetShaders(state, nullptr, nullptr);
+		SetVertexStream(state, 1, nullptr, 0, 0);
+		RestoreBindings(state, &saved);
+		restored = state->colorCount == saved.colorCount && state->colors[0] == saved.colors[0] && state->vertexShader == &vs &&
+			state->streams[1].buffer == vertexBuffer && state->textures[0] == saved.textures[0];
+		EndPass(state);
+		strip = EndContext(context) && EndFrame(device, &commands, 1) == FRAME_OK && strip;
+	}
+	device->vk.DeviceWaitIdle(device->handle);
+	if (strip)
+	{
+		second->layout = second->mipLayouts[0];
+		strip = ReadImage(resources, second, 0, 0, pixels.data()) && QuadrantIs(pixels, 32, 0, red) && QuadrantIs(pixels, 32, 1, green)
+			&& QuadrantIs(pixels, 32, 2, blue) && QuadrantIs(pixels, 32, 3, white);
+	}
+	Check(strip, "a non-indexed triangle strip: its own pipeline, the same quad");
+	Check(restored, "bindings read out and set back: targets, shaders, streams and textures as they were");
+
 	// a worker: its own commands, drawing the first target (cleared on the render thread) into the second; the render
 	// thread executes them, bringing each mip into the layout the worker's commands start from
 	CommandContext *workerContext = new CommandContext;
@@ -2503,6 +2616,7 @@ int main(int argc, char **argv)
 	RunQueries(&device);
 	RunPasses(&device);
 	RunCopies(&device);
+	RunDynamicTextures(&device);
 	RunShaders(&device);
 	RunBuffers(&device);
 	RunPipelines(&device, std::getenv("GFXVK_TEST_SHADERS") != nullptr ? std::getenv("GFXVK_TEST_SHADERS") : ".");

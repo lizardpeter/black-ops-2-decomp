@@ -39,6 +39,46 @@ inline uint32_t ReleaseFrame()
 // came within two seconds. The caller gives it back (ReleaseStagingTexture).
 gfxvk::StagingTexture *R_VkReadBackBuffer();
 
+// The engine's CPU-written textures (WebM, URL images, the camera, VCS, the playlist texture): GetDesc's
+// D3D11_CPU_ACCESS_WRITE test, the texture made again as a CPU-writable one (the old one released, as the faithful
+// code releases its view), and Map(WRITE_DISCARD) / Unmap. vk_texture.h has the textures themselves.
+inline bool Vk_IsCpuWritable(const GfxImage *image)
+{
+	const gfxvk::Image *texture = gfxvk::TextureOf(image);
+	return texture != nullptr && texture->dynamic != 0;
+}
+
+inline bool Vk_IsCpuWritable(const GfxImage *image, unsigned width, unsigned height)
+{
+	const gfxvk::Image *texture = gfxvk::TextureOf(image);
+	return texture != nullptr && gfxvk::IsDynamicTexture(texture, width, height, texture->desc.dxgiFormat);
+}
+
+inline void Vk_MakeCpuWritable(GfxImage *image, unsigned width, unsigned height, unsigned dxgiFormat, const void *initial = nullptr, unsigned initialPitch = 0)
+{
+	gfxvk::TextureStore *textures = &gfxvk::g_renderer->textures;
+	if (gfxvk::Image *old = gfxvk::TextureOf(image))
+		gfxvk::ReleaseEngineTexture(textures, old, gfxvk::ReleaseFrame());
+	gfxvk::SetTexture(image, gfxvk::CreateDynamicTexture(textures, width, height, dxgiFormat, initial, initialPitch));
+}
+
+// Map(WRITE_DISCARD) of the image's texture: false (nothing to write) when it can't be mapped
+inline bool Vk_MapImage(GfxImage *image, unsigned char **data, int *rowPitch)
+{
+	void *mapped = nullptr;
+	uint32_t pitch = 0;
+	if (!gfxvk::MapDynamicTexture(&gfxvk::g_renderer->textures, gfxvk::TextureOf(image), &mapped, &pitch))
+		return false;
+	*data = static_cast<unsigned char *>(mapped);
+	*rowPitch = static_cast<int>(pitch);
+	return true;
+}
+
+inline void Vk_UnmapImage(GfxImage *image)
+{
+	gfxvk::UnmapDynamicTexture(&gfxvk::g_renderer->textures, gfxvk::TextureOf(image));
+}
+
 #ifdef T6_GFX_ENGINE_HELPERS
 // r_store_local.h's inline helpers that call Direct3D, for the Vulkan renderer (for files that include r_store_local.h;
 // define T6_GFX_ENGINE_HELPERS before this header).

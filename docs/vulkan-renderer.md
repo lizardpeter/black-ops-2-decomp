@@ -559,7 +559,29 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
        renderer's own frame, resize and swapchain functions and makes no Direct3D call in the Vulkan build.
      - R_GetDirectDrawAvailableVidMem and R_GetDirectDrawTotalVidMem query DirectDraw, not Direct3D 11, and work
        without a Direct3D device.
-   - Left: the WebM video playback and capture, VCS, the URL image loads and the playlist population texture.
+   - Textures the CPU writes (CreateDynamicTexture, MapDynamicTexture in `vk_texture.cpp`; RecordDynamicUploads in
+     `vk_pass.cpp`): the image the GPU samples and up to six staging copies. Map(WRITE_DISCARD) hands out a copy no
+     frame still on the GPU may read (one copied in a frame whose slot has been waited for since), Unmap leaves it
+     waiting, and the render thread copies what waits into the images before the next thing it records, so draws
+     recorded after an Unmap see the new contents as in Direct3D. Writing again before the copy is made replaces what
+     waits. Map is safe from any thread (the URL loader's, the main thread's), as the immediate context is under
+     s_criticalSectionDxDevice in the Direct3D build. A Map that finds no copy free fails; where the faithful code
+     doesn't check its Map (B0089, B0104, B0105), the Vulkan version then skips the write instead of writing through
+     a null pointer. Ported: WebM_UpdateImageTexture, WebM_Frame, WebM_FrameAllAutoFrames (the camera picture),
+     WebM_Clear, WebM_camera_Enable, Url_Load_Jpeg, Url_Load_Work, VCS_Start, VCS_Frame and
+     UI_GeneratePlaylistPopulationTextureInternal (its inlined texture editor). 138 of the 147.
+   - The WebM livestream capture (`webm_capture_pc.cpp`): the exe's capture shaders compiled like the zones', the quad
+     as a static vertex buffer, its layout matched against the vertex shader, and its D3D11 state descriptions as the
+     renderer's state objects for the same states. The draw is a non-indexed triangle strip (Draw in `vk_draw.cpp`), on
+     the render thread's pass state, read out first and set back after (SaveBindings / RestoreBindings, where the
+     faithful code makes the OM/RS/IA/VS/PS Get and Set calls; it puts the shaders back as they were bound). The
+     Direct3D build tells the capture thread to read the copy it has just asked for and lets that thread's Map wait
+     for it; a Vulkan frame can only be waited for once it is submitted, so the thread is told about the previous
+     copy once its frame has finished, and three copies take turns where the Direct3D build has two, which keeps the
+     next frame's copy off the one the thread may still be reading. 142 of the 147: everything but the four
+     functions not ported with reasons above and RB_RenderThread.
+   - The test (9 more checks) writes a dynamic texture before and during frames and reads each frame's contents back,
+     and draws the quad as a non-indexed strip with bindings set back after.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch
    on the GPU, Reflex, HDR.
 

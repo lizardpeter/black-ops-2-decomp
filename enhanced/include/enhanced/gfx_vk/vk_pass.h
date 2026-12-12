@@ -140,6 +140,33 @@ void SetIndexBuffer(PassState *state, EngineBuffer *buffer, uint32_t offset);
 bool SetConstants(PassState *state, uint32_t slot, const void *data, uint32_t size);
 // DrawIndexed: the pass opened, the pipeline found (made if new), the bindings recorded and the draw.
 void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex, int32_t baseVertex);
+// Draw (non-indexed) with the topology IASetPrimitiveTopology set: the same binding as DrawIndexed, no index buffer.
+void Draw(PassState *state, PipelineTable *pipelines, VkPrimitiveTopology topology, uint32_t vertexCount, uint32_t firstVertex);
+
+// What a draw is made with, as a caller that draws with its own state reads it out of the immediate context first and
+// sets it back afterwards (the OM/RS/IA/VS/PS Get and Set calls): targets, viewport, scissor, textures, samplers,
+// shaders, layout, states and vertex streams.
+struct PassBindings
+{
+	uint32_t colorCount;
+	TargetView *colors[CONTEXT_MAX_COLOR_TARGETS];
+	TargetView *depth;
+	VkViewport viewport;
+	VkRect2D scissor;
+	Image *textures[PASS_SHADER_RESOURCES];
+	VkSampler samplers[PIPELINE_SAMPLERS];
+	const Shader *vertexShader, *pixelShader;
+	const VertexLayout *vertexLayout;
+	uint32_t stateBits0, stateBits1, stencilRef, stencilWriteMask;
+	const StateObject *blendState, *depthStencilState, *rasterState;
+	float depthBiasConstant, depthBiasSlope;
+	EngineBuffer *streamBuffers[PIPELINE_MAX_VERTEX_BINDINGS];
+	uint32_t streamOffsets[PIPELINE_MAX_VERTEX_BINDINGS], streamStrides[PIPELINE_MAX_VERTEX_BINDINGS];
+	EngineBuffer *indexBuffer;
+	uint32_t indexOffset;
+};
+void SaveBindings(const PassState *state, PassBindings *bindings);
+void RestoreBindings(PassState *state, const PassBindings *bindings);
 
 // The copies below are recorded outside any pass (the open one ends). A target's mips are left in the transfer layouts
 // (the next pass moves them where it wants them); any other image goes back to its resting layout.
@@ -147,6 +174,9 @@ void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount
 // CopyResource from a staging texture into an image of the same size and format (Bink's frames, the model lighting
 // volume).
 void CopyStagingToImage(PassState *state, StagingTexture *source, Image *destination);
+// The dynamic textures' contents unmapped since the last call copied into their images (vk_texture.h); cheap when
+// there are none. The renderer calls it before handing out the render thread's pass state.
+void RecordDynamicUploads(PassState *state, TextureStore *textures);
 // CopyResource from an image into a readback staging texture of its size and format: its first mip and layer.
 void CopyImageToStaging(PassState *state, StagingTexture *destination, Image *source);
 // CopyResource between two images of the same size, format family, mips and samples: every mip and layer.

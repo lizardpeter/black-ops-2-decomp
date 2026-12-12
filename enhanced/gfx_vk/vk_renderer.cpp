@@ -161,7 +161,12 @@ CommandContext *RendererFrameContext(Renderer *renderer)
 PassState *RendererPass(Renderer *renderer, void *engineContext)
 {
 	if (engineContext == &renderer->immediate)
-		return RendererFrameContext(renderer) != nullptr ? &renderer->immediatePass : nullptr;
+	{
+		if (RendererFrameContext(renderer) == nullptr)
+			return nullptr;
+		RecordDynamicUploads(&renderer->immediatePass, &renderer->textures);
+		return &renderer->immediatePass;
+	}
 	CommandContext *const context = static_cast<CommandContext *>(engineContext);
 	if (context < renderer->deferred || context >= renderer->deferred + renderer->deferredCount)
 		return nullptr;

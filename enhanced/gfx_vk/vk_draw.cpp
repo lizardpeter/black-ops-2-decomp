@@ -143,26 +143,25 @@ bool SetConstants(PassState *state, uint32_t slot, const void *data, uint32_t si
 	return Upload(state, slot);
 }
 
-void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex, int32_t baseVertex)
+namespace {
+
+// The pass opened and everything a draw reads bound: the pipeline, dynamic state, descriptors and vertex streams.
+// The command buffer, or null (the draw is counted as skipped).
+VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitiveTopology topology)
 {
-	if (state->vertexShader == nullptr || state->vertexLayout == nullptr || state->indexBuffer == nullptr)
-	{
-		++state->skippedDraws;
-		return;
-	}
 	PassFormats formats;
 	const VkCommandBuffer commands = PrepareDraw(state, &formats);
 	if (commands == VK_NULL_HANDLE)
 	{
 		++state->skippedDraws;
-		return;
+		return VK_NULL_HANDLE;
 	}
 	PipelineDesc desc;
 	memset(&desc, 0, sizeof(desc));  // the table compares descriptions byte for byte
 	desc.vertex = state->vertexShader->module;
 	desc.pixel = state->pixelShader != nullptr ? state->pixelShader->module : VK_NULL_HANDLE;
 	desc.vertexLayout = state->vertexLayout;
-	desc.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
+	desc.topology = topology;
 	desc.stateBits0 = state->stateBits0;
 	desc.stateBits1 = state->stateBits1;
 	desc.pass = formats;
@@ -170,7 +169,7 @@ void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount
 	if (pipeline == VK_NULL_HANDLE)
 	{
 		++state->skippedDraws;
-		return;
+		return VK_NULL_HANDLE;
 	}
 	const Device *device = state->context->device;
 	const PipelineLayout *layout = pipelines->layout;
@@ -204,7 +203,7 @@ void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount
 		if (state->constants[i].data != nullptr && state->constants[i].epoch != state->context->epoch && !Upload(state, i))
 		{
 			++state->skippedDraws;
-			return;
+			return VK_NULL_HANDLE;
 		}
 		buffers[i].buffer = state->constants[i].buffer;
 		buffers[i].offset = state->constants[i].buffer != VK_NULL_HANDLE ? state->constants[i].offset : 0;
@@ -232,7 +231,7 @@ void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount
 	if (samplers == VK_NULL_HANDLE)
 	{
 		++state->skippedDraws;
-		return;
+		return VK_NULL_HANDLE;
 	}
 	BindSamplerSet(layout, commands, samplers);
 
@@ -244,16 +243,108 @@ void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount
 		if (buffer == nullptr)
 		{
 			++state->skippedDraws;
-			return;
+			return VK_NULL_HANDLE;
 		}
 		const VkDeviceSize offset = EngineBufferOffset(buffer) + state->streams[binding].offset;
 		const VkDeviceSize stride = state->streams[binding].stride;
 		device->vk.CmdBindVertexBuffers2(commands, binding, 1, &buffer->buffer.handle, &offset, nullptr, &stride);
 	}
+	return commands;
+}
+
+}  // namespace
+
+void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex, int32_t baseVertex)
+{
+	if (state->vertexShader == nullptr || state->vertexLayout == nullptr || state->indexBuffer == nullptr)
+	{
+		++state->skippedDraws;
+		return;
+	}
+	const VkCommandBuffer commands = BindDraw(state, pipelines, VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST);
+	if (commands == VK_NULL_HANDLE)
+		return;
+	const Device *device = state->context->device;
 	device->vk.CmdBindIndexBuffer(commands, state->indexBuffer->buffer.handle, EngineBufferOffset(state->indexBuffer) + state->indexOffset,
 		VK_INDEX_TYPE_UINT16);
 	device->vk.CmdDrawIndexed(commands, indexCount, 1, firstIndex, baseVertex, 0);
 	++state->draws;
+}
+
+void Draw(PassState *state, PipelineTable *pipelines, VkPrimitiveTopology topology, uint32_t vertexCount, uint32_t firstVertex)
+{
+	if (state->vertexShader == nullptr || state->vertexLayout == nullptr)
+	{
+		++state->skippedDraws;
+		return;
+	}
+	const VkCommandBuffer commands = BindDraw(state, pipelines, topology);
+	if (commands == VK_NULL_HANDLE)
+		return;
+	state->context->device->vk.CmdDraw(commands, vertexCount, 1, firstVertex, 0);
+	++state->draws;
+}
+
+void SaveBindings(const PassState *state, PassBindings *bindings)
+{
+	memset(bindings, 0, sizeof(*bindings));
+	bindings->colorCount = state->colorCount;
+	memcpy(bindings->colors, state->colors, sizeof(bindings->colors));
+	bindings->depth = state->depth;
+	bindings->viewport = state->viewport;
+	bindings->scissor = state->scissor;
+	memcpy(bindings->textures, state->textures, sizeof(bindings->textures));
+	memcpy(bindings->samplers, state->samplers, sizeof(bindings->samplers));
+	bindings->vertexShader = state->vertexShader;
+	bindings->pixelShader = state->pixelShader;
+	bindings->vertexLayout = state->vertexLayout;
+	bindings->stateBits0 = state->stateBits0;
+	bindings->stateBits1 = state->stateBits1;
+	bindings->stencilRef = state->stencilRef;
+	bindings->stencilWriteMask = state->stencilWriteMask;
+	bindings->blendState = state->blendState;
+	bindings->depthStencilState = state->depthStencilState;
+	bindings->rasterState = state->rasterState;
+	bindings->depthBiasConstant = state->depthBiasConstant;
+	bindings->depthBiasSlope = state->depthBiasSlope;
+	for (uint32_t i = 0; i < PIPELINE_MAX_VERTEX_BINDINGS; ++i)
+	{
+		bindings->streamBuffers[i] = state->streams[i].buffer;
+		bindings->streamOffsets[i] = state->streams[i].offset;
+		bindings->streamStrides[i] = state->streams[i].stride;
+	}
+	bindings->indexBuffer = state->indexBuffer;
+	bindings->indexOffset = state->indexOffset;
+}
+
+void RestoreBindings(PassState *state, const PassBindings *bindings)
+{
+	SetTargets(state, bindings->colors, bindings->colorCount, bindings->depth);
+	state->viewport = bindings->viewport;
+	state->scissor = bindings->scissor;
+	for (uint32_t i = 0; i < PASS_SHADER_RESOURCES; ++i)
+		SetShaderResource(state, i, bindings->textures[i]);
+	memcpy(state->samplers, bindings->samplers, sizeof(state->samplers));
+	state->vertexShader = bindings->vertexShader;
+	state->pixelShader = bindings->pixelShader;
+	state->vertexLayout = bindings->vertexLayout;
+	state->stateBits0 = bindings->stateBits0;
+	state->stateBits1 = bindings->stateBits1;
+	state->stencilRef = bindings->stencilRef;
+	state->stencilWriteMask = bindings->stencilWriteMask;
+	state->blendState = bindings->blendState;
+	state->depthStencilState = bindings->depthStencilState;
+	state->rasterState = bindings->rasterState;
+	state->depthBiasConstant = bindings->depthBiasConstant;
+	state->depthBiasSlope = bindings->depthBiasSlope;
+	for (uint32_t i = 0; i < PIPELINE_MAX_VERTEX_BINDINGS; ++i)
+	{
+		state->streams[i].buffer = bindings->streamBuffers[i];
+		state->streams[i].offset = bindings->streamOffsets[i];
+		state->streams[i].stride = bindings->streamStrides[i];
+	}
+	state->indexBuffer = bindings->indexBuffer;
+	state->indexOffset = bindings->indexOffset;
 }
 
 }  // namespace gfxvk
