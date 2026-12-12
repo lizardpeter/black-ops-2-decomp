@@ -155,7 +155,7 @@ struct Host
 	void (*message)(const char *text);              // told why something failed; may be null
 };
 
-enum : uint32_t { MAX_SWAPCHAIN_IMAGES = 8, FRAME_SLOTS = 2 };
+enum : uint32_t { MAX_SWAPCHAIN_IMAGES = 8, FRAME_SLOTS = 2, FRAME_MAX_COMMAND_BUFFERS = 8 };
 
 struct Swapchain
 {
@@ -175,7 +175,8 @@ struct Swapchain
 struct FrameSlot
 {
 	VkCommandPool pool;
-	VkCommandBuffer commands;
+	VkCommandBuffer commands;  // the image's acquisition, then whatever the caller records into it
+	VkCommandBuffer present;   // the image's change to presentation, after everything else the frame submits
 	VkFence finished;       // signalled when the slot's last submission has run
 	VkSemaphore acquired;   // signalled when the image acquired for the slot can be drawn to
 	bool submitted;
@@ -239,8 +240,9 @@ void DestroySwapchain(Device *device);
 // Begins the next frame: waits until its slot's previous frame has left the GPU, takes the next swapchain image and
 // starts the slot's command buffer with the image ready to be a colour attachment.
 FrameStatus BeginFrame(Device *device, VkCommandBuffer *commands);
-// Ends it: the image is handed to presentation, the commands submitted, the frame presented.
-FrameStatus EndFrame(Device *device);
+// Ends it: the frame's command buffer, then `commands` (the renderer's own primaries, at most
+// FRAME_MAX_COMMAND_BUFFERS) are submitted, the image is handed to presentation and the frame presented.
+FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands = nullptr, uint32_t commandCount = 0);
 
 // Exclusive fullscreen, application controlled (docs/vulkan-renderer.md, "Decided"): the swapchain is made with the
 // request in SwapchainDesc::next, then the display is taken here where the Direct3D build calls SetFullscreenState,

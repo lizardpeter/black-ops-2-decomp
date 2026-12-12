@@ -237,6 +237,7 @@ Image *CreateEngineTextureView(TextureStore *store, Image *source, uint32_t dxgi
 	image->info = info;
 	image->desc.dxgiFormat = dxgiFormat;
 	image->desc.mips = mips;
+	image->baseMip = baseMip;
 	const VkImageViewType type = owner->desc.type == IMAGE_CUBE ? VK_IMAGE_VIEW_TYPE_CUBE
 		: owner->desc.type == IMAGE_3D ? VK_IMAGE_VIEW_TYPE_3D : VK_IMAGE_VIEW_TYPE_2D;
 	const ImageViewDesc view = {type, format, owner->info.depth ? static_cast<VkImageAspectFlags>(VK_IMAGE_ASPECT_DEPTH_BIT)

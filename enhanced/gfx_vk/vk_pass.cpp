@@ -1,0 +1,422 @@
+// enhanced/gfx_vk/vk_pass.cpp: bound state and render passes (vk_pass.h).
+#ifdef T6_VULKAN
+#include "enhanced/gfx_vk/vk_pass.h"
+
+#include <string.h>
+
+namespace gfxvk {
+namespace {
+
+enum : uint32_t { MAX_BARRIERS = 64 };
+
+struct Barriers
+{
+	VkImageMemoryBarrier2 items[MAX_BARRIERS];
+	uint32_t count;
+};
+
+void StageAccess(VkImageLayout layout, VkPipelineStageFlags2 *stage, VkAccessFlags2 *access)
+{
+	switch (layout)
+	{
+	case VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL:
+		*stage = VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT;
+		*access = VK_ACCESS_2_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT;
+		break;
+	case VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL:
+		*stage = VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT;
+		*access = VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+		break;
+	case VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL:
+	case VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL:
+		*stage = VK_PIPELINE_STAGE_2_VERTEX_SHADER_BIT | VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT;
+		*access = VK_ACCESS_2_SHADER_SAMPLED_READ_BIT;
+		break;
+	case VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL:
+		*stage = VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT;
+		*access = VK_ACCESS_2_TRANSFER_READ_BIT;
+		break;
+	case VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL:
+		*stage = VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT;
+		*access = VK_ACCESS_2_TRANSFER_WRITE_BIT;
+		break;
+	case VK_IMAGE_LAYOUT_UNDEFINED:
+		*stage = VK_PIPELINE_STAGE_2_NONE;
+		*access = 0;
+		break;
+	default:
+		*stage = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT;
+		*access = VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT;
+		break;
+	}
+}
+
+Image *Owner(Image *image)
+{
+	return image->owner != nullptr ? image->owner : image;
+}
+
+bool IsTarget(const Image *owner)
+{
+	return (owner->desc.usage & (IMAGE_COLOR_TARGET | IMAGE_DEPTH_TARGET)) != 0;
+}
+
+VkImageLayout AttachmentLayout(const Image *owner)
+{
+	return owner->info.depth ? VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL : VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+}
+
+VkImageLayout SampledLayout(const Image *owner)
+{
+	return owner->info.depth ? VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL : VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+}
+
+// Moves one mip of a target image to `to` (every layer, every aspect), unless it is there already.
+void Move(Barriers *barriers, Image *owner, uint32_t mip, VkImageLayout to)
+{
+	VkImageLayout &from = owner->mipLayouts[mip];
+	if (from == to || barriers->count == MAX_BARRIERS)
+		return;
+	VkImageMemoryBarrier2 &barrier = barriers->items[barriers->count++];
+	memset(&barrier, 0, sizeof(barrier));
+	barrier.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2;
+	StageAccess(from, &barrier.srcStageMask, &barrier.srcAccessMask);
+	StageAccess(to, &barrier.dstStageMask, &barrier.dstAccessMask);
+	barrier.oldLayout = from;
+	barrier.newLayout = to;
+	barrier.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+	barrier.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+	barrier.image = owner->handle;
+	barrier.subresourceRange.aspectMask = owner->aspect;
+	barrier.subresourceRange.baseMipLevel = mip;
+	barrier.subresourceRange.levelCount = 1;
+	barrier.subresourceRange.layerCount = owner->layers;
+	from = to;
+}
+
+void Record(PassState *state, Barriers *barriers)
+{
+	if (barriers->count == 0)
+		return;
+	CommandContext *context = state->context;
+	VkDependencyInfo dependency = {};
+	dependency.sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO;
+	dependency.imageMemoryBarrierCount = barriers->count;
+	dependency.pImageMemoryBarriers = barriers->items;
+	context->device->vk.CmdPipelineBarrier2(context->commands[context->slot], &dependency);
+	barriers->count = 0;
+}
+
+bool SameSubresource(const TargetView *a, const TargetView *b)
+{
+	if (a == b)
+		return true;
+	return a != nullptr && b != nullptr && a->image != nullptr && a->image == b->image && a->mip == b->mip;
+}
+
+void ToAttachment(Barriers *barriers, TargetView *view)
+{
+	if (view != nullptr && view->image != nullptr)
+		Move(barriers, view->image, view->mip, AttachmentLayout(view->image));
+}
+
+// A pass over `colors` and `depth`, each with its own clear (or the load its layout allows); records the barriers its
+// attachments need first.
+void BeginRendering(PassState *state, TargetView *const *colors, uint32_t colorCount, TargetView *depth,
+	const bool *clearColor, const VkClearColorValue *colorValue, uint32_t clearDepthFlags, VkClearDepthStencilValue depthValue)
+{
+	CommandContext *context = state->context;
+	Barriers barriers;
+	barriers.count = 0;
+	// what each attachment held before: an undefined mip has nothing to load
+	bool colorDefined[CONTEXT_MAX_COLOR_TARGETS] = {};
+	for (uint32_t i = 0; i < colorCount; ++i)
+	{
+		colorDefined[i] = colors[i] != nullptr && (colors[i]->image == nullptr || colors[i]->image->mipLayouts[colors[i]->mip] != VK_IMAGE_LAYOUT_UNDEFINED);
+		ToAttachment(&barriers, colors[i]);
+	}
+	const bool depthDefined = depth != nullptr && depth->image->mipLayouts[depth->mip] != VK_IMAGE_LAYOUT_UNDEFINED;
+	ToAttachment(&barriers, depth);
+	Record(state, &barriers);
+
+	VkRenderingAttachmentInfo colorInfo[CONTEXT_MAX_COLOR_TARGETS] = {};
+	VkRenderingAttachmentInfo depthInfo = {}, stencilInfo = {};
+	uint32_t width = UINT32_MAX, height = UINT32_MAX;
+	for (uint32_t i = 0; i < colorCount; ++i)
+	{
+		VkRenderingAttachmentInfo &info = colorInfo[i];
+		info.sType = VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO;
+		if (colors[i] == nullptr)
+			continue;  // an unbound slot: imageView stays null
+		info.imageView = AttachmentView(state, colors[i]);
+		info.imageLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+		info.loadOp = clearColor[i] ? VK_ATTACHMENT_LOAD_OP_CLEAR : colorDefined[i] ? VK_ATTACHMENT_LOAD_OP_LOAD : VK_ATTACHMENT_LOAD_OP_DONT_CARE;
+		info.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
+		info.clearValue.color = colorValue[i];
+		width = colors[i]->width < width ? colors[i]->width : width;
+		height = colors[i]->height < height ? colors[i]->height : height;
+	}
+	VkRenderingInfo rendering = {};
+	rendering.sType = VK_STRUCTURE_TYPE_RENDERING_INFO;
+	rendering.layerCount = 1;
+	rendering.colorAttachmentCount = colorCount;
+	rendering.pColorAttachments = colorInfo;
+	if (depth != nullptr)
+	{
+		depthInfo.sType = VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO;
+		depthInfo.imageView = depth->view;
+		depthInfo.imageLayout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
+		depthInfo.loadOp = (clearDepthFlags & CLEAR_DEPTH) ? VK_ATTACHMENT_LOAD_OP_CLEAR : depthDefined ? VK_ATTACHMENT_LOAD_OP_LOAD : VK_ATTACHMENT_LOAD_OP_DONT_CARE;
+		depthInfo.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
+		depthInfo.clearValue.depthStencil = depthValue;
+		rendering.pDepthAttachment = &depthInfo;
+		if (depth->aspect & VK_IMAGE_ASPECT_STENCIL_BIT)
+		{
+			stencilInfo = depthInfo;
+			stencilInfo.loadOp = (clearDepthFlags & CLEAR_STENCIL) ? VK_ATTACHMENT_LOAD_OP_CLEAR : depthDefined ? VK_ATTACHMENT_LOAD_OP_LOAD : VK_ATTACHMENT_LOAD_OP_DONT_CARE;
+			rendering.pStencilAttachment = &stencilInfo;
+		}
+		width = depth->width < width ? depth->width : width;
+		height = depth->height < height ? depth->height : height;
+	}
+	if (width == UINT32_MAX)
+		width = height = 1;  // nothing bound: an empty pass
+	rendering.renderArea.extent.width = width;
+	rendering.renderArea.extent.height = height;
+	context->device->vk.CmdBeginRendering(context->commands[context->slot], &rendering);
+	++state->passes;
+}
+
+bool Recording(const PassState *state)
+{
+	return state->context != nullptr && state->context->recording;
+}
+
+}  // namespace
+
+void InitPassState(PassState *state, CommandContext *context)
+{
+	memset(state, 0, sizeof(*state));
+	state->context = context;
+}
+
+VkImageView AttachmentView(const PassState *state, const TargetView *view)
+{
+	if (view->kind == TARGET_BACK_BUFFER)
+	{
+		const Device *device = state->context->device;
+		return device->swapchain.views[device->imageIndex];
+	}
+	return view->view;
+}
+
+void EndPass(PassState *state)
+{
+	if (!Recording(state))
+	{
+		state->open = false;
+		return;
+	}
+	bool pending = state->clearDepthFlags != 0;
+	for (uint32_t i = 0; i < state->colorCount; ++i)
+		pending = pending || state->clearColor[i];
+	if (!state->open && pending)
+	{
+		// the clears the pass was waiting for: a pass of its own
+		BeginRendering(state, state->colors, state->colorCount, state->depth, state->clearColor, state->colorValue,
+			state->clearDepthFlags, state->depthValue);
+		state->open = true;
+	}
+	memset(state->clearColor, 0, sizeof(state->clearColor));
+	state->clearDepthFlags = 0;
+	if (state->open)
+	{
+		state->context->device->vk.CmdEndRendering(state->context->commands[state->context->slot]);
+		state->open = false;
+	}
+}
+
+void SetTargets(PassState *state, TargetView *const *colors, uint32_t colorCount, TargetView *depth)
+{
+	if (colorCount > CONTEXT_MAX_COLOR_TARGETS)
+		colorCount = CONTEXT_MAX_COLOR_TARGETS;
+	// trailing null colour slots bind nothing
+	while (colorCount > 0 && colors[colorCount - 1] == nullptr)
+		--colorCount;
+	bool same = colorCount == state->colorCount && depth == state->depth;
+	for (uint32_t i = 0; same && i < colorCount; ++i)
+		same = colors[i] == state->colors[i];
+	if (same)
+		return;
+	EndPass(state);
+	memset(state->colors, 0, sizeof(state->colors));
+	for (uint32_t i = 0; i < colorCount; ++i)
+		state->colors[i] = colors[i];
+	state->colorCount = colorCount;
+	state->depth = depth;
+}
+
+void SetViewport(PassState *state, float x, float y, float width, float height, float minDepth, float maxDepth)
+{
+	state->viewport.x = x;
+	state->viewport.y = y;
+	state->viewport.width = width;
+	state->viewport.height = height;
+	state->viewport.minDepth = minDepth;
+	state->viewport.maxDepth = maxDepth;
+}
+
+void SetShaderResource(PassState *state, uint32_t slot, Image *image)
+{
+	if (slot < PASS_SHADER_RESOURCES)
+		state->textures[slot] = image;
+}
+
+void ClearColor(PassState *state, TargetView *view, const float color[4])
+{
+	if (view == nullptr || view->kind == TARGET_DEPTH || !Recording(state))
+		return;
+	VkClearColorValue value;
+	for (int c = 0; c < 4; ++c)
+		value.float32[c] = color[c];
+	for (uint32_t i = 0; i < state->colorCount; ++i)
+	{
+		if (!SameSubresource(state->colors[i], view))
+			continue;
+		if (state->open)
+		{
+			VkClearAttachment attachment = {};
+			attachment.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+			attachment.colorAttachment = i;
+			attachment.clearValue.color = value;
+			VkClearRect rect = {};
+			rect.rect.extent.width = view->width;
+			rect.rect.extent.height = view->height;
+			rect.layerCount = 1;
+			state->context->device->vk.CmdClearAttachments(state->context->commands[state->context->slot], 1, &attachment, 1, &rect);
+		}
+		else
+		{
+			state->clearColor[i] = true;
+			state->colorValue[i] = value;
+		}
+		return;
+	}
+	// not bound: a pass of its own, and the bound targets' pass is reopened when next needed
+	EndPass(state);
+	const bool clear = true;
+	VkClearDepthStencilValue unused = {};
+	BeginRendering(state, &view, 1, nullptr, &clear, &value, 0, unused);
+	state->context->device->vk.CmdEndRendering(state->context->commands[state->context->slot]);
+}
+
+void ClearDepthStencil(PassState *state, TargetView *view, uint32_t flags, float depth, uint8_t stencil)
+{
+	flags &= CLEAR_DEPTH | CLEAR_STENCIL;
+	if (view == nullptr || view->kind != TARGET_DEPTH || flags == 0 || !Recording(state))
+		return;
+	if (!(view->aspect & VK_IMAGE_ASPECT_STENCIL_BIT))
+		flags &= ~static_cast<uint32_t>(CLEAR_STENCIL);
+	if (flags == 0)
+		return;
+	VkClearDepthStencilValue value = {depth, stencil};
+	if (SameSubresource(state->depth, view))
+	{
+		if (state->open)
+		{
+			VkClearAttachment attachment = {};
+			attachment.aspectMask = ((flags & CLEAR_DEPTH) ? VK_IMAGE_ASPECT_DEPTH_BIT : 0u) | ((flags & CLEAR_STENCIL) ? VK_IMAGE_ASPECT_STENCIL_BIT : 0u);
+			attachment.clearValue.depthStencil = value;
+			VkClearRect rect = {};
+			rect.rect.extent.width = view->width;
+			rect.rect.extent.height = view->height;
+			rect.layerCount = 1;
+			state->context->device->vk.CmdClearAttachments(state->context->commands[state->context->slot], 1, &attachment, 1, &rect);
+		}
+		else
+		{
+			// a second clear before the pass opens adds to the first (each aspect keeps its latest value)
+			if (flags & CLEAR_DEPTH)
+				state->depthValue.depth = depth;
+			if (flags & CLEAR_STENCIL)
+				state->depthValue.stencil = stencil;
+			state->clearDepthFlags |= flags;
+		}
+		return;
+	}
+	EndPass(state);
+	const bool noColor = false;
+	VkClearColorValue unused = {};
+	BeginRendering(state, nullptr, 0, view, &noColor, &unused, flags, value);
+	state->context->device->vk.CmdEndRendering(state->context->commands[state->context->slot]);
+}
+
+VkCommandBuffer PrepareDraw(PassState *state, PassFormats *formats)
+{
+	if (!Recording(state))
+		return VK_NULL_HANDLE;
+	// the bound textures readable: a mip that is a target of the open pass can't be (Direct3D unbinds it)
+	Barriers barriers;
+	barriers.count = 0;
+	for (uint32_t slot = 0; slot < PASS_SHADER_RESOURCES; ++slot)
+	{
+		Image *const texture = state->textures[slot];
+		if (texture == nullptr)
+			continue;
+		Image *const owner = Owner(texture);
+		if (!IsTarget(owner))
+			continue;  // a texture: in its resting layout since its upload
+		const uint32_t first = texture->baseMip, last = texture->baseMip + texture->desc.mips;
+		bool conflict = false;
+		for (uint32_t i = 0; i < state->colorCount && !conflict; ++i)
+			conflict = state->colors[i] != nullptr && state->colors[i]->image == owner && state->colors[i]->mip >= first && state->colors[i]->mip < last;
+		if (state->depth != nullptr && state->depth->image == owner && state->depth->mip >= first && state->depth->mip < last)
+			conflict = true;
+		if (conflict)
+		{
+			++state->conflicts;
+			state->textures[slot] = nullptr;
+			continue;
+		}
+		for (uint32_t mip = first; mip < last && mip < IMAGE_MAX_MIPS; ++mip)
+			Move(&barriers, owner, mip, SampledLayout(owner));
+	}
+	if (barriers.count != 0)
+	{
+		// layouts change outside a pass: the open one ends and reopens over what it drew
+		if (state->open)
+			EndPass(state);
+		Record(state, &barriers);
+	}
+	if (!state->open)
+	{
+		BeginRendering(state, state->colors, state->colorCount, state->depth, state->clearColor, state->colorValue,
+			state->clearDepthFlags, state->depthValue);
+		memset(state->clearColor, 0, sizeof(state->clearColor));
+		state->clearDepthFlags = 0;
+		state->open = true;
+	}
+	if (formats != nullptr)
+	{
+		memset(formats, 0, sizeof(*formats));
+		formats->colorCount = state->colorCount;
+		formats->samples = VK_SAMPLE_COUNT_1_BIT;
+		for (uint32_t i = 0; i < state->colorCount; ++i)
+		{
+			if (state->colors[i] == nullptr)
+				continue;
+			formats->colors[i] = state->colors[i]->format;
+			formats->samples = static_cast<VkSampleCountFlagBits>(state->colors[i]->samples);
+		}
+		if (state->depth != nullptr)
+		{
+			formats->depth = state->depth->format;
+			formats->stencil = (state->depth->aspect & VK_IMAGE_ASPECT_STENCIL_BIT) ? state->depth->format : VK_FORMAT_UNDEFINED;
+			formats->samples = static_cast<VkSampleCountFlagBits>(state->depth->samples);
+		}
+	}
+	return state->context->commands[state->context->slot];
+}
+
+}  // namespace gfxvk
+#endif  // T6_VULKAN

@@ -16,6 +16,7 @@
 #include "enhanced/gfx_vk/vk_renderer.h"
 #include "enhanced/gfx_vk/vk_target.h"
 #include "enhanced/gfx_vk/vk_query.h"
+#include "enhanced/gfx_vk/vk_pass.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -1732,6 +1733,113 @@ static void RunQueries(Device *device)
 	delete store;
 }
 
+// -- bound state and render passes (vk_pass.cpp), in real frames
+static bool AllPixels(const std::vector<unsigned char> &pixels, unsigned char r, unsigned char g, unsigned char b, unsigned char a)
+{
+	for (size_t i = 0; i < pixels.size(); i += 4)
+		if (pixels[i] != r || pixels[i + 1] != g || pixels[i + 2] != b || pixels[i + 3] != a)
+			return false;
+	return true;
+}
+
+static void RunPasses(Device *device)
+{
+	std::printf("-- bound targets and passes\n");
+	Allocator *allocator = new Allocator;
+	InitAllocator(allocator, device, 0);
+	Resources *resources = new Resources;
+	InitResources(resources, device, allocator, 0);
+	TextureStore *textures = new TextureStore;
+	InitTextureStore(textures, resources, 1);
+	TargetStore *targets = new TargetStore;
+	InitTargetStore(targets, textures);
+	CommandContext *context = new CommandContext;
+	bool ok = CreateContext(context, device, resources, CONTEXT_IMMEDIATE, 0);
+	PassState *state = new PassState;
+	InitPassState(state, context);
+
+	const EngineTextureDesc colorDesc = {ENGINE_MAP_2D, 8, 8, 1, 1, ENGINE_IMAGE_TARGET, 28};
+	Image *a = CreateEngineTexture(textures, &colorDesc, nullptr);
+	Image *b = CreateEngineTexture(textures, &colorDesc, nullptr);
+	const ImageDesc depthDesc = {IMAGE_2D, 8, 8, 1, 1, 0x2C, 1, IMAGE_DEPTH_TARGET};
+	Image *depth = CreateStoreImage(textures, &depthDesc);
+	TargetView *aView = CreateTargetView(targets, a, 28, 0);
+	TargetView *bView = CreateTargetView(targets, b, 28, 0);
+	TargetView *depthView = CreateTargetView(targets, depth, 0x2D, 0);
+	TargetView *back = CreateBackBufferView(targets, device->swapchain.extent.width, device->swapchain.extent.height, device->swapchain.format);
+	ok = ok && a && b && depth && aView && bView && depthView && back;
+	Check(ok, "targets made");
+
+	VkCommandBuffer frame = VK_NULL_HANDLE;
+	ok = ok && BeginFrame(device, &frame) == FRAME_OK;
+	VkCommandBuffer commands = ok ? BeginContext(context, device->frameNumber % FRAME_SLOTS, nullptr) : VK_NULL_HANDLE;
+	ok = ok && commands != VK_NULL_HANDLE;
+	if (ok)
+	{
+		const float red[4] = {1, 0, 0, 1}, green[4] = {0, 1, 0, 1}, blue[4] = {0, 0, 1, 1};
+		// a target and a depth buffer, cleared before anything is drawn: the clears become the pass's load operations
+		SetTargets(state, &aView, 1, depthView);
+		ClearColor(state, aView, red);
+		ClearDepthStencil(state, depthView, CLEAR_DEPTH | CLEAR_STENCIL, 0.0f, 0);
+		Check(state->passes == 0 && state->clearColor[0] && state->clearDepthFlags == 3, "clears of bound views wait for the pass");
+		PassFormats formats;
+		Check(PrepareDraw(state, &formats) == commands && state->open && state->passes == 1 && formats.colorCount == 1
+			&& formats.colors[0] == VK_FORMAT_R8G8B8A8_UNORM && formats.depth != VK_FORMAT_UNDEFINED && formats.stencil == formats.depth,
+			"a draw opens one pass, with the attachments' formats");
+		// the target bound as a texture while it is drawn into: Direct3D unbinds it, and so does the pass
+		SetShaderResource(state, 0, a);
+		PrepareDraw(state, nullptr);
+		Check(state->conflicts == 1 && state->textures[0] == nullptr && state->passes == 1, "a texture that is a bound target is unbound");
+		// the back buffer as target, the first target as texture: it moves to shader-read outside the pass
+		SetTargets(state, &back, 1, nullptr);
+		Check(!state->open, "changing targets ends the pass");
+		SetShaderResource(state, 0, a);
+		PrepareDraw(state, nullptr);
+		Check(state->open && state->passes == 2 && a->mipLayouts[0] == VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, "a target read as a texture: shader-read, then the pass");
+		ClearColor(state, back, green);  // inside the open pass
+		// a view that isn't bound is cleared in a pass of its own; the bound targets' pass opens again for the next draw
+		ClearColor(state, bView, blue);
+		Check(!state->open && state->passes == 3 && b->mipLayouts[0] == VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, "an unbound view's clear is a pass of its own");
+		PrepareDraw(state, nullptr);
+		Check(state->open && state->passes == 4, "the next draw reopens the bound targets' pass");
+		// a texture that was drawn into earlier in the pass: the pass ends, the layout changes, the pass reopens
+		SetShaderResource(state, 1, b);
+		PrepareDraw(state, nullptr);
+		Check(state->open && state->passes == 5 && b->mipLayouts[0] == VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, "a layout change ends and reopens the pass");
+		EndPass(state);
+		ok = EndContext(context) && EndFrame(device, &commands, 1) == FRAME_OK;
+	}
+	device->vk.DeviceWaitIdle(device->handle);
+	std::vector<unsigned char> pixels(8 * 8 * 4);
+	if (ok)
+	{
+		a->layout = a->mipLayouts[0];
+		b->layout = b->mipLayouts[0];
+		ok = ReadImage(resources, a, 0, 0, pixels.data()) && AllPixels(pixels, 255, 0, 0, 255);
+		ok = ok && ReadImage(resources, b, 0, 0, pixels.data()) && AllPixels(pixels, 0, 0, 255, 255);
+	}
+	Check(ok, "the frame submitted with the context's commands: each target holds its clear");
+
+	ReleaseTargetView(targets, aView, 0);
+	ReleaseTargetView(targets, bView, 0);
+	ReleaseTargetView(targets, depthView, 0);
+	ReleaseTargetView(targets, back, 0);
+	ReleaseEngineTexture(textures, a, 0);
+	ReleaseEngineTexture(textures, b, 0);
+	ReleaseEngineTexture(textures, depth, 0);
+	delete state;
+	DestroyContext(context);
+	delete context;
+	DestroyTargetStore(targets);
+	delete targets;
+	DestroyTextureStore(textures);
+	delete textures;
+	DestroyResources(resources);
+	delete resources;
+	DestroyAllocator(allocator);
+	delete allocator;
+}
+
 // -- the engine's vertex and index buffers (vk_buffer.cpp)
 
 static void RunBuffers(Device *device)
@@ -1841,6 +1949,34 @@ static void RunRenderer(const Host *host, const VkDebugUtilsMessengerCreateInfoE
 			contexts = contexts && renderer->deferred[i].kind == CONTEXT_DEFERRED && renderer->deferred[i].commands[0] != VK_NULL_HANDLE
 				&& renderer->deferred[i].ringSize == desc.deferredRingSize;
 		Check(contexts && renderer->deferredCount == RENDERER_DEFERRED_CONTEXTS, "  the render thread's context and 4x33 worker contexts");
+		// frames as the engine makes them: begun by the first thing drawn, ended by the present
+		{
+			PassState *pass = RendererPass(renderer.get(), &renderer->immediate);
+			TargetView *back = CreateBackBufferView(&renderer->targets, 1280, 720, renderer->device.swapchain.format);
+			const float grey[4] = {0.5f, 0.5f, 0.5f, 1};
+			if (pass != nullptr)
+			{
+				SetTargets(pass, &back, 1, nullptr);
+				ClearColor(pass, back, grey);
+			}
+			const uint32_t before = renderer->device.frameNumber;
+			const bool presented = pass != nullptr && RendererPresent(renderer.get(), false) == FRAME_OK
+				&& renderer->device.frameNumber == before + 1 && RendererPass(renderer.get(), &renderer->deferred[0]) == nullptr;
+			Check(presented, "  a frame begun by its first clear, ended by the present");
+			// released in a frame, gone once that frame has finished (collected as a later frame begins)
+			const EngineTextureDesc desc = {ENGINE_MAP_2D, 4, 4, 1, 1, 0, 28};
+			Image *texture = CreateEngineTexture(&renderer->textures, &desc, nullptr);
+			const uint32_t live = LiveTextureCount(&renderer->textures);
+			RendererFrameContext(renderer.get());
+			ReleaseEngineTexture(&renderer->textures, texture, renderer->device.frameNumber);
+			bool ok = RendererPresent(renderer.get(), true) == FRAME_OK && renderer->swapchainStale;  // v-sync on: remade next frame
+			for (int i = 0; ok && i < 2; ++i)
+				ok = RendererPresent(renderer.get(), true) == FRAME_OK;
+			Check(ok && LiveTextureCount(&renderer->textures) == live - 1 && renderer->device.swapchain.presentMode == VK_PRESENT_MODE_FIFO_KHR
+				&& !renderer->swapchainStale && renderer->frameFailures == 0,
+				"  a texture released in a frame goes once it has finished; v-sync remakes the swapchain FIFO");
+			ReleaseTargetView(&renderer->targets, back, renderer->device.frameNumber);
+		}
 		// a worker records and submits through the immediate context, as a frame does
 		const VkCommandBuffer worker = BeginContext(&renderer->deferred[RENDERER_DEFERRED_CONTEXTS - 1], 0, nullptr);
 		Check(worker != VK_NULL_HANDLE && EndContext(&renderer->deferred[RENDERER_DEFERRED_CONTEXTS - 1]), "  the last worker context records");
@@ -1933,6 +2069,7 @@ int main(int argc, char **argv)
 	RunTextures(&device);
 	RunTargets(&device);
 	RunQueries(&device);
+	RunPasses(&device);
 	RunShaders(&device);
 	RunBuffers(&device);
 	RunPipelines(&device, std::getenv("GFXVK_TEST_SHADERS") != nullptr ? std::getenv("GFXVK_TEST_SHADERS") : ".");

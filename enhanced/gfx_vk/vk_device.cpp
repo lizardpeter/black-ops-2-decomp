@@ -178,8 +178,12 @@ bool CreateFrameSlots(Device *device)
 		allocateInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO;
 		allocateInfo.commandPool = slot->pool;
 		allocateInfo.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
-		allocateInfo.commandBufferCount = 1;
-		if (device->vk.AllocateCommandBuffers(device->handle, &allocateInfo, &slot->commands) != VK_SUCCESS)
+		allocateInfo.commandBufferCount = 2;
+		VkCommandBuffer buffers[2];
+		const bool allocated = device->vk.AllocateCommandBuffers(device->handle, &allocateInfo, buffers) == VK_SUCCESS;
+		slot->commands = allocated ? buffers[0] : VK_NULL_HANDLE;
+		slot->present = allocated ? buffers[1] : VK_NULL_HANDLE;
+		if (!allocated)
 			return false;
 		VkFenceCreateInfo fenceInfo = {};
 		fenceInfo.sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO;
@@ -690,24 +694,38 @@ FrameStatus BeginFrame(Device *device, VkCommandBuffer *commands)
 	return FRAME_OK;
 }
 
-FrameStatus EndFrame(Device *device)
+FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands, uint32_t commandCount)
 {
 	if (!device->recording)
 		return FRAME_FAILED;
 	device->recording = false;
 	FrameSlot *const slot = &device->frames[device->frameNumber % FRAME_SLOTS];
 	const uint32_t image = device->imageIndex;
-	TransitionImage(device, slot->commands, device->swapchain.images[image], VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR);
 	if (device->vk.EndCommandBuffer(slot->commands) != VK_SUCCESS)
 		return FRAME_FAILED;
+	// the image goes to presentation after everything the frame recorded
+	VkCommandBufferBeginInfo beginInfo = {};
+	beginInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
+	beginInfo.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+	if (device->vk.BeginCommandBuffer(slot->present, &beginInfo) != VK_SUCCESS)
+		return FRAME_FAILED;
+	TransitionImage(device, slot->present, device->swapchain.images[image], VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR);
+	if (device->vk.EndCommandBuffer(slot->present) != VK_SUCCESS)
+		return FRAME_FAILED;
+	VkCommandBuffer submitted[FRAME_MAX_COMMAND_BUFFERS + 2];
+	uint32_t count = 0;
+	submitted[count++] = slot->commands;
+	for (uint32_t i = 0; i < commandCount && i < FRAME_MAX_COMMAND_BUFFERS; ++i)
+		submitted[count++] = commands[i];
+	submitted[count++] = slot->present;
 	const VkPipelineStageFlags waitStage = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
 	VkSubmitInfo submit = {};
 	submit.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
 	submit.waitSemaphoreCount = 1;
 	submit.pWaitSemaphores = &slot->acquired;
 	submit.pWaitDstStageMask = &waitStage;
-	submit.commandBufferCount = 1;
-	submit.pCommandBuffers = &slot->commands;
+	submit.commandBufferCount = count;
+	submit.pCommandBuffers = submitted;
 	submit.signalSemaphoreCount = 1;
 	submit.pSignalSemaphores = &device->swapchain.rendered[image];
 	if (device->vk.QueueSubmit(device->queue, 1, &submit, slot->finished) != VK_SUCCESS)

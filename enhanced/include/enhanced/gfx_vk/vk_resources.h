@@ -79,6 +79,8 @@ enum ImageUsage : uint32_t
 	IMAGE_STORAGE = 8,
 };
 
+enum : uint32_t { IMAGE_MAX_MIPS = 16 };  // 32768 x 32768 and down; the engine's sizes are 16 bits
+
 struct ImageDesc
 {
 	ImageType type;
@@ -106,6 +108,10 @@ struct Image
 	// is this one's own, and only the view is destroyed with it. Null for an image that owns its memory.
 	Image *owner;
 	uint32_t refs;                  // the engine's references (vk_texture.h); 0 outside a TextureStore
+	uint32_t baseMip;               // a view's first mip of its owner's (0 for an image that owns its memory)
+	// A target's layout per mip, kept by the passes that draw into and read it (vk_pass.h); every layer of a mip is in
+	// the same layout. Images that are not targets stay in `layout` between upload batches instead.
+	VkImageLayout mipLayouts[IMAGE_MAX_MIPS];
 };
 
 // A view of part of an image, as a Direct3D view description picks it: a format of the image's family, mips and the

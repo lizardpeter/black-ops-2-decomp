@@ -407,6 +407,25 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      faithful ones never do, which every device reset leaked (bugs.tsv B0123). The test (8 more checks) runs real
      frames: queries not ready while their frame is recorded and ready after, a dropped begin, deferred release; the
      occlusion count is checked only for an empty frame (0) until the draw path can draw into one.
+   - Frames, targets and clears (`vk_pass.cpp`, the frame in `vk_renderer.cpp`; R_SetRenderTarget and Store_ClearScreen
+     in `enhanced/gfx_vk/r_state.cpp`, RB_SwapBuffers and RB_UploadDynamicBuffers in `rb_backend.cpp`). A frame begins
+     with the first thing the render thread records after a present (the swapchain image is acquired then, and what
+     was released in frames that have since finished is destroyed) and ends with RB_SwapBuffers; its commands are
+     submitted between the image's acquisition and its hand-over to presentation. A context's PassState keeps what the
+     engine binds (targets, the pixel shader's textures, the viewport) across frames, as Direct3D does, and opens a
+     dynamic-rendering pass only when something is drawn or cleared: a clear of a bound target before its pass opens
+     becomes the pass's clear load operation, a clear of a view that isn't bound is a pass of its own, and a target's
+     mips move between attachment and shader-read layouts outside any pass (an open pass ends and reopens over what it
+     drew). A texture that is also a bound target is unbound, as Direct3D unbinds it. A v-sync change (r_vsync, or
+     r_loadingScreen, which asks for v-sync) or a swapchain gone out of date remakes the swapchain before the next
+     frame; the window's resize (RB_RenderThread's RB_ResizeBuffers) remakes it at the new size. RB_RenderThread is the
+     enhanced build's own loop (P0008, P0009), shared: the three renderer-specific pieces it calls (the frame's
+     uploads, the resize, whether there is a swapchain) are defined per renderer. The test (14 more checks) clears
+     targets through all of these paths in real frames and reads them back, presents through the renderer, remakes the
+     swapchain for v-sync and checks a released texture goes once its frame has finished; the validation layers check
+     every layout change. Not yet: workers' contexts binding targets (their passes are the draw path's), the copy of
+     the back buffer for a high-resolution screenshot (the screenshot's thread is released without one) and the WebM
+     capture.
 5. **World:** static and dynamic geometry, the lit, depth and shadow passes on the worker contexts, post-processing,
    resolves, queries, Bink.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch

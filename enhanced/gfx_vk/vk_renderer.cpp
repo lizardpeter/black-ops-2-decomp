@@ -26,6 +26,7 @@ bool CreateRenderer(Renderer *renderer, const RendererDesc *desc)
 	if (!CreateDevice(&renderer->device, desc->host))
 		return false;  // CreateDevice has said why and cleaned up
 	renderer->created = true;
+	renderer->swapchainDesc = desc->swapchain;
 	if (!CreateSwapchain(&renderer->device, &desc->swapchain))
 		return Fail(renderer, "Vulkan: the swapchain could not be created");
 	InitAllocator(&renderer->allocator, &renderer->device, 0);
@@ -45,6 +46,7 @@ bool CreateRenderer(Renderer *renderer, const RendererDesc *desc)
 		return Fail(renderer, "Vulkan: the query pool could not be created");
 	if (!CreateContext(&renderer->immediate, &renderer->device, &renderer->resources, CONTEXT_IMMEDIATE, 0))
 		return Fail(renderer, "Vulkan: the render thread's command context could not be created");
+	InitPassState(&renderer->immediatePass, &renderer->immediate);
 	const uint32_t deferred = desc->deferredContexts < RENDERER_DEFERRED_CONTEXTS ? desc->deferredContexts : RENDERER_DEFERRED_CONTEXTS;
 	for (uint32_t i = 0; i < deferred; ++i)
 	{
@@ -79,6 +81,94 @@ void DestroyRenderer(Renderer *renderer)
 	DestroyDevice(device);
 	renderer->deferredCount = 0;
 	renderer->created = false;
+}
+
+namespace {
+
+bool RemakeSwapchain(Renderer *renderer)
+{
+	Device *device = &renderer->device;
+	// the images of the frames on their way are still in use
+	device->vk.DeviceWaitIdle(device->handle);
+	renderer->swapchainStale = false;
+	return CreateSwapchain(device, &renderer->swapchainDesc);
+}
+
+}  // namespace
+
+CommandContext *RendererFrameContext(Renderer *renderer)
+{
+	Device *device = &renderer->device;
+	if (device->recording)
+		return renderer->immediate.recording ? &renderer->immediate : nullptr;
+	if (renderer->swapchainStale && !RemakeSwapchain(renderer))
+	{
+		++renderer->frameFailures;
+		return nullptr;
+	}
+	VkCommandBuffer frame;
+	FrameStatus status = BeginFrame(device, &frame);
+	if (status == FRAME_OUT_OF_DATE)
+	{
+		// the window changed under the swapchain: once more with one made for it
+		if (!RemakeSwapchain(renderer))
+		{
+			++renderer->frameFailures;
+			return nullptr;
+		}
+		status = BeginFrame(device, &frame);
+	}
+	if (status != FRAME_OK)
+	{
+		++renderer->frameFailures;
+		return nullptr;
+	}
+	// BeginFrame waited for this slot's previous frame: everything released up to that frame can go
+	if (device->frameNumber >= FRAME_SLOTS)
+	{
+		const uint32_t finished = device->frameNumber - FRAME_SLOTS;
+		CollectReleasedTargets(&renderer->targets, finished);
+		CollectReleasedTextures(&renderer->textures, finished);
+		CollectReleasedBuffers(&renderer->buffers, finished);
+		CollectReleasedQueries(&renderer->queries, finished);
+	}
+	if (BeginContext(&renderer->immediate, device->frameNumber % FRAME_SLOTS, nullptr) == VK_NULL_HANDLE)
+	{
+		++renderer->frameFailures;
+		return nullptr;
+	}
+	renderer->immediatePass.open = false;  // a pass never outlives its frame; what is bound does
+	return &renderer->immediate;
+}
+
+PassState *RendererPass(Renderer *renderer, void *engineContext)
+{
+	if (engineContext != &renderer->immediate)
+		return nullptr;
+	return RendererFrameContext(renderer) != nullptr ? &renderer->immediatePass : nullptr;
+}
+
+FrameStatus RendererPresent(Renderer *renderer, bool vsync)
+{
+	if (RendererFrameContext(renderer) == nullptr)
+		return FRAME_FAILED;
+	EndPass(&renderer->immediatePass);
+	FrameStatus status = FRAME_FAILED;
+	if (EndContext(&renderer->immediate))
+	{
+		const VkCommandBuffer commands = renderer->immediate.commands[renderer->immediate.slot];
+		status = EndFrame(&renderer->device, &commands, 1);
+	}
+	if (status == FRAME_FAILED)
+		++renderer->frameFailures;
+	if (status == FRAME_OUT_OF_DATE)
+		renderer->swapchainStale = true;
+	if (vsync != renderer->swapchainDesc.vsync)
+	{
+		renderer->swapchainDesc.vsync = vsync;
+		renderer->swapchainStale = true;
+	}
+	return status;
 }
 
 }  // namespace gfxvk

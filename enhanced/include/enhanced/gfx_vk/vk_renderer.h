@@ -13,6 +13,7 @@
 #include "enhanced/gfx_vk/vk_shader.h"
 #include "enhanced/gfx_vk/vk_buffer.h"
 #include "enhanced/gfx_vk/vk_query.h"
+#include "enhanced/gfx_vk/vk_pass.h"
 
 namespace gfxvk {
 
@@ -33,8 +34,12 @@ struct Renderer
 	BufferStore buffers;
 	QueryStore queries;   // occlusion queries and the event queries used as fences
 	CommandContext immediate;                           // the render thread's (dx.context, gfxCmdBufState.prim.device)
+	PassState immediatePass;                            // what the render thread has bound, and its pass
 	CommandContext deferred[RENDERER_DEFERRED_CONTEXTS];  // the workers' (dx.cmdBuf[type].context[i])
 	uint32_t deferredCount;
+	SwapchainDesc swapchainDesc;  // what the swapchain was last made from (remade from it when it goes out of date)
+	bool swapchainStale;          // out of date, or v-sync changed: remade before the next frame
+	uint32_t frameFailures;       // frames that could not be begun or presented
 	bool created;
 };
 
@@ -59,6 +64,17 @@ bool CreateRenderer(Renderer *renderer, const RendererDesc *desc);
 void DestroyRenderer(Renderer *renderer);
 
 // Null until the device exists.
+// The render thread's context, recording: the frame is begun here when it isn't yet (the first thing the engine does
+// after a present). Before it is begun, what was released in frames that have since finished is destroyed. Null when no
+// frame can be begun (the device lost, the window minimized to nothing).
+CommandContext *RendererFrameContext(Renderer *renderer);
+// The bound state of an engine context pointer (dx.context, prim.device): the render thread's, with its frame begun.
+// Null for a worker's context (not drawn with yet) or when there is no frame.
+PassState *RendererPass(Renderer *renderer, void *engineContext);
+// IDXGISwapChain::Present: ends the frame (begun if nothing was recorded) and presents it. `vsync` picks FIFO or
+// immediate presentation; a change remakes the swapchain before the next frame, as does a swapchain out of date.
+FrameStatus RendererPresent(Renderer *renderer, bool vsync);
+
 extern Renderer *g_renderer;
 
 }  // namespace gfxvk

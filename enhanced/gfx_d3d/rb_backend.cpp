@@ -53,6 +53,7 @@ extern ID3D11Resource *store_143063C70;
 extern ID3D11Resource *store_143063C78;
 extern HANDLE store_143063C80;
 
+#ifndef T6_VULKAN  // the Vulkan renderer presents through its own device (enhanced/gfx_vk/rb_backend.cpp)
 // Presents the frame (P0005): tearing allowed when the swap chain allows it (a flip-model one), without v-sync, in a
 // window; the render targets bound before a flip-model present are bound again after it.
 HRESULT R_Present(IDXGISwapChain *swapChain, UINT syncInterval)
@@ -166,6 +167,8 @@ void RB_SwapBuffers()
 	DX(nvStereoActivated) = false;
 }
 
+#endif  // !T6_VULKAN
+
 // ---- the render thread ---------------------------------------------------------------------------------------------
 extern HANDLE store_144070008;
 extern HANDLE store_144070048;
@@ -185,12 +188,23 @@ void R_SetWndParms(GfxWindowParms *wndParms);
 void R_StoreWindowSettings(const GfxWindowParms *wndParms);
 void R_SetupSwapChainDesc(DXGI_SWAP_CHAIN_DESC *swapChainDesc, const GfxWindowParms *wndParms);
 bool Sys_RendererWaitForWork(HANDLE request1, HANDLE request2);  // enhanced/qcommon/threads.cpp
+void RB_RenderThreadDrawFrame();
+void RB_ResizeBuffers();
+bool R_HasSwapChain();
 
 // The frame's signal, taken by Sys_RendererWaitForWork: the next pass draws the frame without polling for it
 // (a static, so a longjmp back to the loop's recovery point keeps it)
 static bool s_frameSignalled;
 
-static void RB_RenderThreadDrawFrame()
+// The frame's uploads before it is drawn, and the swap chain's resize: the renderer's own (the Vulkan renderer's are in
+// enhanced/gfx_vk/rb_backend.cpp); the loop below is shared.
+#ifndef T6_VULKAN
+bool R_HasSwapChain()
+{
+	return DX(swapChain) != 0;
+}
+
+void RB_RenderThreadDrawFrame()
 {
 	Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
 	char *data = (char *)s_renderThreadBackEndData;
@@ -218,7 +232,7 @@ static void RB_RenderThreadDrawFrame()
 
 // src: RB_ResizeBuffers (inlined in RB_RenderThread). Enhanced: ResizeBuffers with the flags the swap chain was
 // created with, read back from it (B0025, P0007).
-static void RB_ResizeBuffers()
+void RB_ResizeBuffers()
 {
 	R_ShutdownRenderTargets();
 	if (DX(backBuffer))
@@ -256,6 +270,8 @@ static void RB_ResizeBuffers()
 		DX(resolutionCallback)(sizeChanged);
 	DX(doResizeBuffers) = false;
 }
+
+#endif  // !T6_VULKAN
 
 // src: Store 140736CD0 RB_RenderThread. Enhanced: its resize (RB_ResizeBuffers above), and with nothing to do it
 // blocks in Sys_RendererWaitForWork (P0008) where the original yielded with Sleep(0) and polled again.
@@ -309,7 +325,7 @@ void RB_RenderThread(unsigned int threadContext)
 				s_frameSignalled = Sys_RendererWaitForWork(store_144070008, store_144070048);  // P0008
 				FrameTiming_Add(FRAME_TIMING_RENDER_IDLE, start);
 			}
-			else if (DX(windows)[0].hwnd && DX(swapChain))
+			else if (DX(windows)[0].hwnd && R_HasSwapChain())
 			{
 				RB_ResizeBuffers();
 			}
