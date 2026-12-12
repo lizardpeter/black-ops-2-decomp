@@ -24,6 +24,8 @@ bool R_CreateForInitOrReset();
 void R_StoreWindowSettings(const GfxWindowParms *wndParms);
 void R_SetRenderTarget(const StoreCmdBufContext *context, unsigned char target);
 void RB_SetGammaRamp();
+bool Sys_IsRenderThread();
+void R_VkApplyFullscreenRequest();
 extern GfxWindowParms store_wndParms;
 extern float store_gammaBrightness;
 extern bool s_gammaNeedUpdate;
@@ -80,6 +82,8 @@ HMONITOR MonitorFor(int monitorIndex, HWND window, int *index)
 gfxvk::Win32FullScreenRequest s_fullScreenRequest;
 
 }  // namespace
+
+static void EnterExclusive();
 
 // 14071FEA0 (Store only; name made up), Vulkan: the renderer for `hwnd`, its swapchain at the description's size.
 // Exclusive fullscreen is requested on r_monitor's monitor when wndParms asks for it, taken by R_SetFullscreenOutput,
@@ -147,7 +151,7 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 	}
 	if (wndParms->fullscreen)
 	{
-		R_SetFullscreenOutput();
+		EnterExclusive();  // R_SetFullscreenOutput, made here: the device is being made on the thread that will own it
 		if (!gfxvk::g_renderer->device.exclusiveHeld)
 		{
 			Report("Vulkan: exclusive fullscreen could not be had on this display (VK_EXT_full_screen_exclusive)");
@@ -157,19 +161,73 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 	return 0;
 }
 
-// 140720E00 (name made up), Vulkan: takes the display for the swapchain made with the fullscreen request, and records
-// the monitor in r_currentMonitor. The gamma ramp the Direct3D build sets on the output afterwards (RB_SetGammaRamp)
-// becomes a present-time curve in the Vulkan renderer and is not set here.
-void R_SetFullscreenOutput()
+// Exclusive fullscreen, entered and left on the render thread only (the swapchain is the render thread's: Vulkan has no
+// thread-safe SetFullscreenState). From another thread (the window procedure) the change is asked for here and made
+// before the render thread's next frame (R_VkApplyFullscreenRequest, from RB_RenderThreadDrawFrame).
+static volatile int s_fullscreenRequest;  // 0 nothing asked, 1 enter, 2 leave
+
+static void EnterExclusive()
 {
 	gfxvk::Renderer *renderer = gfxvk::g_renderer;
-	if (renderer == nullptr)
-		return;
 	int monitorIndex = 0;
-	MonitorFor(Dvar_GetInt(r_monitor), static_cast<HWND>(renderer->device.host.window), &monitorIndex);
+	const HMONITOR monitor = MonitorFor(Dvar_GetInt(r_monitor), static_cast<HWND>(renderer->device.host.window), &monitorIndex);
+	// the display in the buffers' mode, and a swapchain made with the request for that monitor (one made for a window
+	// disallows exclusive fullscreen), then the display taken
+	gfxvk::Win32_SetDisplayMode(monitor, renderer->swapchainDesc.width, renderer->swapchainDesc.height);
+	renderer->swapchainDesc.next = gfxvk::Win32_FullScreenRequest(&s_fullScreenRequest, monitor, true);
+	if (!renderer->device.exclusiveRequested || renderer->device.swapchain.extent.width != renderer->swapchainDesc.width
+		|| renderer->device.swapchain.extent.height != renderer->swapchainDesc.height)
+		gfxvk::RendererRemakeSwapchain(renderer);
 	gfxvk::AcquireFullScreenExclusive(&renderer->device);
 	Dvar_SetIntFromSource(r_currentMonitor, monitorIndex, DVAR_SOURCE_INTERNAL);
 	RB_SetGammaRamp();
+}
+
+// What SetFullscreenState(FALSE) does: the display given back with its own mode and gamma ramp, and the next swapchain
+// made for a window.
+static void LeaveExclusive()
+{
+	gfxvk::Renderer *renderer = gfxvk::g_renderer;
+	gfxvk::ReleaseFullScreenExclusive(&renderer->device);
+	gfxvk::Win32_RestoreGammaRamp(static_cast<HWND>(renderer->device.host.window));
+	gfxvk::Win32_RestoreDisplayMode();
+	int monitorIndex = 0;
+	const HMONITOR monitor = MonitorFor(Dvar_GetInt(r_monitor), static_cast<HWND>(renderer->device.host.window), &monitorIndex);
+	renderer->swapchainDesc.next = gfxvk::Win32_FullScreenRequest(&s_fullScreenRequest, monitor, false);
+	renderer->swapchainStale = true;
+}
+
+// Asked for from any thread; made now when called on the render thread.
+void R_VkRequestFullscreen(bool enter)
+{
+	__atomic_store_n(&s_fullscreenRequest, enter ? 1 : 2, __ATOMIC_RELEASE);
+	if (Sys_IsRenderThread())
+		R_VkApplyFullscreenRequest();
+}
+
+void R_VkApplyFullscreenRequest()
+{
+	const int request = __atomic_exchange_n(&s_fullscreenRequest, 0, __ATOMIC_ACQ_REL);
+	gfxvk::Renderer *renderer = gfxvk::g_renderer;
+	if (request == 0 || renderer == nullptr || renderer->device.recording)
+	{
+		if (request != 0)
+			__atomic_store_n(&s_fullscreenRequest, request, __ATOMIC_RELEASE);  // after this frame
+		return;
+	}
+	if (request == 1)
+		EnterExclusive();
+	else
+		LeaveExclusive();
+}
+
+// 140720E00 (name made up), Vulkan: exclusive fullscreen on r_monitor's monitor (EnterExclusive above, on the render
+// thread), r_currentMonitor set and the gamma ramp applied, as the faithful function does.
+void R_SetFullscreenOutput()
+{
+	if (gfxvk::g_renderer == nullptr)
+		return;
+	R_VkRequestFullscreen(true);
 }
 
 // 14071F190, Vulkan: r_monitor's monitor (EnumDisplayMonitors' order, as R_SetFullscreenOutput takes it); 0 or a number
@@ -491,4 +549,143 @@ void R_ReleaseDxResources()
 	}
 }
 
+// R_CheckAndApplyVidRestart, Vulkan.
+void R_SetWndParms(GfxWindowParms *wndParms);
+void R_UpdateWindowStyle(const GfxWindowParms *wndParms);
+extern const dvar_t *store_r_previousFullscreen;
+extern const dvar_t *r_aaSamples;
+
+static int R_FullscreenMode()
+{
+	return r_fullscreen != nullptr ? Dvar_GetInt(r_fullscreen) : 0;
+}
+
+// The faithful R_LeaveFullscreen: out of exclusive fullscreen (LeaveExclusive above, on this, the render thread) and
+// the window's frame put back, the window's own size messages ignored meanwhile.
+static void LeaveFullscreen()
+{
+	GfxWindowParms wndParms;
+	DX(ignoreResize) = true;
+	R_SetWndParms(&wndParms);
+	wndParms.hwnd = DX(windows)[0].hwnd;
+	LeaveExclusive();
+	R_UpdateWindowStyle(&wndParms);
+	DX(ignoreResize) = false;
+}
+
+// IDXGISwapChain::ResizeTarget: in exclusive fullscreen the display's mode, in a window the window's client area; the
+// swapchain follows at the next frame.
+static void ResizeTarget(const DXGI_MODE_DESC *mode)
+{
+	gfxvk::Renderer *renderer = gfxvk::g_renderer;
+	renderer->swapchainDesc.width = mode->Width;
+	renderer->swapchainDesc.height = mode->Height;
+	renderer->swapchainStale = true;
+	const HWND window = static_cast<HWND>(renderer->device.host.window);
+	if (renderer->device.exclusiveHeld)
+	{
+		int monitorIndex = 0;
+		gfxvk::Win32_SetDisplayMode(MonitorFor(Dvar_GetInt(r_monitor), window, &monitorIndex), mode->Width, mode->Height);
+		return;
+	}
+	RECT rect = {0, 0, static_cast<LONG>(mode->Width), static_cast<LONG>(mode->Height)};
+	AdjustWindowRect(&rect, static_cast<DWORD>(GetWindowLongA(window, GWL_STYLE)), FALSE);
+	SetWindowPos(window, nullptr, 0, 0, rect.right - rect.left, rect.bottom - rect.top, SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
+}
+
+// 140721060 (name made up), Vulkan: the faithful function with its swap chain calls the renderer's (ResizeTarget,
+// LeaveFullscreen above; R_SetFullscreenOutput's Vulkan version). Its quirks are kept (bugs.tsv B0061, B0062).
+void R_CheckAndApplyVidRestart()
+{
+    if(!DX(vidRestart)){
+        return;
+    }
+    bool fullscreenChanged=false,modeChanged=false,aaChanged=false,monitorChanged;
+    if(!Dvar_ValuesEqual(static_cast<dvarType_t>(r_fullscreen->type),r_fullscreen->current,r_fullscreen->latched)){
+        if(R_FullscreenMode()!=0){
+            Dvar_SetIntFromSource(store_r_previousFullscreen,R_FullscreenMode(),DVAR_SOURCE_INTERNAL);
+        }
+        Dvar_SetVariant(const_cast<dvar_t *>(r_fullscreen),r_fullscreen->latched,DVAR_SOURCE_INTERNAL);
+        fullscreenChanged=true;
+        if(R_FullscreenMode()==2){
+            // borderless: out of exclusive fullscreen first, and the mode becomes the monitor's own
+            modeChanged=true;
+            LeaveFullscreen();
+            R_SetDefaultModeDvar();
+        }
+    }
+    if(!Dvar_ValuesEqual(static_cast<dvarType_t>(r_aaSamples->type),r_aaSamples->current,r_aaSamples->latched)){
+        Dvar_SetVariant(const_cast<dvar_t *>(r_aaSamples),r_aaSamples->latched,DVAR_SOURCE_INTERNAL);
+        aaChanged=true;
+    }
+    if(!Dvar_ValuesEqual(static_cast<dvarType_t>(r_mode->type),r_mode->current,r_mode->latched)){
+        Dvar_SetVariant(const_cast<dvar_t *>(r_mode),r_mode->latched,DVAR_SOURCE_INTERNAL);
+        modeChanged=true;
+    }
+    GfxWindowParms wndParms;
+    DXGI_SWAP_CHAIN_DESC swapChainDesc;
+    if(!Dvar_ValuesEqual(static_cast<dvarType_t>(r_monitor->type),r_monitor->current,r_monitor->latched)){
+        Dvar_SetVariant(const_cast<dvar_t *>(r_monitor),r_monitor->latched,DVAR_SOURCE_INTERNAL);
+        monitorChanged=true;
+        R_SetWndParms(&wndParms);
+        wndParms.hwnd=DX(windows)[0].hwnd;
+        R_SetupSwapChainDesc(&swapChainDesc,&wndParms);
+        if(R_FullscreenMode()==1){
+            // exclusive fullscreen moves to the other monitor: out, a second's wait (bugs.tsv B0061), the window
+            // moved there, and in again on r_monitor's output. Nothing else that changed is applied this time
+            // except the antialiasing flag (bugs.tsv B0062).
+            LeaveFullscreen();
+            Sleep(1000);
+            if(aaChanged){
+                DX(needResizeBuffers)=true;
+            }
+            R_UpdateWindowStyle(&wndParms);
+            ResizeTarget(&swapChainDesc.BufferDesc);
+            R_SetFullscreenOutput();
+            ResizeTarget(&swapChainDesc.BufferDesc);
+            if(DX(resolutionCallback)!=nullptr){
+                DX(resolutionCallback)(false);
+            }
+            DX(vidRestart)=false;
+            return;
+        }
+    }else{
+        R_SetWndParms(&wndParms);
+        wndParms.hwnd=DX(windows)[0].hwnd;
+        R_SetupSwapChainDesc(&swapChainDesc,&wndParms);
+        monitorChanged=false;
+    }
+    if(aaChanged){
+        DX(needResizeBuffers)=true;
+    }
+    if(modeChanged){
+        ResizeTarget(&swapChainDesc.BufferDesc);
+    }
+    if(fullscreenChanged){
+        if(R_FullscreenMode()==1){
+            R_SetFullscreenOutput();
+        }else{
+            LeaveFullscreen();
+            DX(needResizeBuffers)=true;
+        }
+        R_UpdateWindowStyle(&wndParms);
+        if(!modeChanged){
+            R_StoreWindowSettings(&wndParms);
+            DX(needResizeBuffers)=true;
+            if(DX(resolutionCallback)!=nullptr){
+                DX(resolutionCallback)(true);
+            }
+        }
+        // again with no refresh rate, as DXGI asks after a fullscreen switch
+        swapChainDesc.BufferDesc.RefreshRate.Numerator=0;
+        swapChainDesc.BufferDesc.RefreshRate.Denominator=0;
+        ResizeTarget(&swapChainDesc.BufferDesc);
+    }else if(monitorChanged){
+        R_UpdateWindowStyle(&wndParms);
+    }
+    if(DX(resolutionCallback)!=nullptr){
+        DX(resolutionCallback)(false);
+    }
+    DX(vidRestart)=false;
+}
 #endif

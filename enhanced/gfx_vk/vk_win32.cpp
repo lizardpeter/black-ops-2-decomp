@@ -3,6 +3,8 @@
 #if defined(T6_VULKAN) && defined(_WIN32)
 #include "enhanced/gfx_vk/vk_win32.h"
 
+#include <string.h>
+
 namespace gfxvk {
 namespace {
 
@@ -93,6 +95,43 @@ void Win32_RestoreGammaRamp(HWND window)
 	SetDeviceGammaRamp(dc, s_savedRamp);
 	ReleaseDC(window, dc);
 	s_rampSaved = false;
+}
+
+namespace {
+
+char s_modeDevice[32];  // the display whose mode was changed, empty when none
+bool s_modeChanged;
+
+}  // namespace
+
+bool Win32_SetDisplayMode(HMONITOR monitor, uint32_t width, uint32_t height)
+{
+	MONITORINFOEXA info = {};
+	info.info.cbSize = sizeof(info);
+	if (!GetMonitorInfoA(monitor, reinterpret_cast<MONITORINFO *>(&info)))
+		return false;
+	DEVMODEA mode = {};
+	mode.dmSize = sizeof(mode);
+	if (!EnumDisplaySettingsA(info.szDevice, ENUM_CURRENT_SETTINGS, &mode))
+		return false;
+	if (mode.dmPelsWidth == width && mode.dmPelsHeight == height)
+		return true;  // already there
+	mode.dmPelsWidth = width;
+	mode.dmPelsHeight = height;
+	mode.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+	if (ChangeDisplaySettingsExA(info.szDevice, &mode, nullptr, CDS_FULLSCREEN, nullptr) != DISP_CHANGE_SUCCESSFUL)
+		return false;
+	memcpy(s_modeDevice, info.szDevice, sizeof(s_modeDevice));
+	s_modeChanged = true;
+	return true;
+}
+
+void Win32_RestoreDisplayMode()
+{
+	if (!s_modeChanged)
+		return;
+	ChangeDisplaySettingsExA(s_modeDevice, nullptr, nullptr, 0, nullptr);
+	s_modeChanged = false;
 }
 
 }  // namespace gfxvk

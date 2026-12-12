@@ -9,3 +9,5 @@ GetMessageTime
 EnumDisplayMonitors
 GetDC
 ReleaseDC
+EnumDisplaySettingsA
+ChangeDisplaySettingsExA

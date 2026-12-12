@@ -556,3 +556,29 @@ WINUSERAPI HDC WINAPI GetDC(HWND hwnd);
 WINUSERAPI int WINAPI ReleaseDC(HWND hwnd, HDC hdc);
 extern "C" __declspec(dllimport) BOOL WINAPI SetDeviceGammaRamp(HDC hdc, void *ramp);
 extern "C" __declspec(dllimport) BOOL WINAPI GetDeviceGammaRamp(HDC hdc, void *ramp);
+
+// The Vulkan renderer's display mode in exclusive fullscreen (enhanced/gfx_vk/vk_win32.cpp)
+typedef struct tagMONITORINFOEXA { MONITORINFO info; char szDevice[32]; } MONITORINFOEXA;
+typedef struct _devicemodeA
+{
+    unsigned char dmDeviceName[32];
+    WORD dmSpecVersion, dmDriverVersion, dmSize, dmDriverExtra;
+    DWORD dmFields;
+    unsigned char dmUnion1[16];   // the printer fields, or dmPosition / dmDisplayOrientation / dmDisplayFixedOutput
+    short dmColor, dmDuplex, dmYResolution, dmTTOption, dmCollate;
+    unsigned char dmFormName[32];
+    WORD dmLogPixels;
+    DWORD dmBitsPerPel, dmPelsWidth, dmPelsHeight, dmDisplayFlags, dmDisplayFrequency;
+    DWORD dmICMMethod, dmICMIntent, dmMediaType, dmDitherType, dmReserved1, dmReserved2, dmPanningWidth, dmPanningHeight;
+} DEVMODEA;
+static_assert(sizeof(DEVMODEA) == 156, "DEVMODEA");
+#define ENUM_CURRENT_SETTINGS ((DWORD)-1)
+#define DM_PELSWIDTH 0x00080000L
+#define DM_PELSHEIGHT 0x00100000L
+#define CDS_FULLSCREEN 0x00000004
+#define DISP_CHANGE_SUCCESSFUL 0
+WINUSERAPI BOOL WINAPI EnumDisplaySettingsA(const char *device, DWORD mode, DEVMODEA *devMode);
+WINUSERAPI LONG WINAPI ChangeDisplaySettingsExA(const char *device, DEVMODEA *devMode, HWND hwnd, DWORD flags, void *param);
+#define SWP_NOMOVE 0x0002
+#define SWP_NOZORDER 0x0004
+#define SWP_NOACTIVATE 0x0010

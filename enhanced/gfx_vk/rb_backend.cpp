@@ -78,8 +78,11 @@ void RB_UploadDynamicBuffers(GfxMeshData *mesh)
 // The render thread's uploads before its frame (the skinned vertex cache and the three dynamic meshes), then the
 // frame; as enhanced/gfx_d3d/rb_backend.cpp's, through the Vulkan maps.
 void RB_RenderThreadFrame();
+void R_VkApplyFullscreenRequest();
 void RB_RenderThreadDrawFrame()
 {
+	// a fullscreen change asked for on another thread (the window procedure), made between frames
+	R_VkApplyFullscreenRequest();
 	Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
 	GfxBackEndData *data = static_cast<GfxBackEndData *>(s_renderThreadBackEndData);
 	GfxVertexBufferState *skinnedCacheVb = data->skinnedCacheVb;

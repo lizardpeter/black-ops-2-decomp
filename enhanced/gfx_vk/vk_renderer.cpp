@@ -94,10 +94,23 @@ bool RemakeSwapchain(Renderer *renderer)
 	// the images of the frames on their way are still in use
 	device->vk.DeviceWaitIdle(device->handle);
 	renderer->swapchainStale = false;
-	return CreateSwapchain(device, &renderer->swapchainDesc);
+	// a new swapchain starts without the display: taken again when the old one had it
+	const bool held = device->exclusiveHeld;
+	if (!CreateSwapchain(device, &renderer->swapchainDesc))
+		return false;
+	if (held)
+		AcquireFullScreenExclusive(device);
+	return true;
 }
 
 }  // namespace
+
+bool RendererRemakeSwapchain(Renderer *renderer)
+{
+	if (renderer->device.recording)
+		return false;  // never under a frame being recorded
+	return RemakeSwapchain(renderer);
+}
 
 CommandContext *RendererFrameContext(Renderer *renderer)
 {

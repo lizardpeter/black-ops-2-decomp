@@ -472,6 +472,16 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      Windows). Like Direct3D's immediate context, the render thread's is used from the cinematic code under
      s_criticalSectionDxDevice. 71 of the 147 now have Vulkan versions. The test adds a staging copy read back
      (2 more checks).
+   - Exclusive fullscreen and the window (`r_init.cpp`, `win_wndproc.cpp`, display modes in `vk_win32.cpp`):
+     R_SetFullscreenOutput, R_CheckAndApplyVidRestart and MainWndProc. Entering exclusive fullscreen sets the
+     monitor's display mode to the buffers' size (ChangeDisplaySettingsEx, what DXGI's SetFullscreenState does),
+     makes the swapchain with the request for that monitor (one made for a window disallows it) and takes the display;
+     leaving gives the display back with its own mode and gamma ramp and makes the next swapchain for a window. A
+     swapchain made again while the display was held takes it again. Vulkan's swapchain is not thread-safe the way
+     SetFullscreenState is, so these changes are made only on the render thread: from the window procedure (WM_SIZE
+     taking the display back, WM_ACTIVATE letting it go) they are asked for and made before the render thread's next
+     frame. ResizeTarget becomes the display's mode in exclusive fullscreen and the window's client size otherwise.
+     MainWndProc's WM_ACTIVATE no longer reaches a null swap chain (B0110). 74 of the 147 now have Vulkan versions.
 5. **World:** static and dynamic geometry, the lit, depth and shadow passes on the worker contexts, post-processing,
    resolves, queries, Bink.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch

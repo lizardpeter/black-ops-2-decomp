@@ -28,5 +28,11 @@ const void *Win32_FullScreenRequest(Win32FullScreenRequest *request, HMONITOR mo
 bool Win32_SetGammaRamp(HWND window, const WORD ramp[3 * 256]);
 void Win32_RestoreGammaRamp(HWND window);
 
+// The monitor's display mode for exclusive fullscreen (what DXGI's SetFullscreenState does with the swap chain's
+// buffers' size): `width` x `height` at the monitor's current depth and refresh rate. Win32_RestoreDisplayMode gives
+// the monitor its registry mode back (nothing to do when none was set). False when the monitor has no such mode.
+bool Win32_SetDisplayMode(HMONITOR monitor, uint32_t width, uint32_t height);
+void Win32_RestoreDisplayMode();
+
 }  // namespace gfxvk
 #endif
