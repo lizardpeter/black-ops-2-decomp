@@ -274,10 +274,24 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      byte, a cube's six faces, a volume's slices, a 64 KB mip through 4 KB of staging, a static buffer in pieces, a
      dynamic one written directly, the render targets R_InitRenderTargets makes (colour, the three depth families,
      4x multisampled), refusals (unknown formats, a BC1 target, a row bigger than the staging buffer), and every
-     byte of memory given back. 54 checks, then 57 under the validation layers.
+     byte of memory given back.
+   - `vk_sampler.cpp`: the engine's 8-bit sampler states (filter in bits 0-2, mip filter in bit 4, wrap or clamp
+     per axis in bits 5-7) through R_HW_ForceSamplerState's own D3D11 filter table, for each r_texFilterQuality,
+     made once at start-up so drawing threads only read: point, bilinear, trilinear, anisotropic (1 << quality,
+     limited to the device) and the shadow maps' comparison (GREATER, the depth being reversed). The 768
+     state-quality pairs share 56 samplers. Unlike the Direct3D build, a change of r_texFilterQuality takes effect.
+     The test checks the table against the faithful source's (`r_store_local.h`) as well as the decoding.
+   - `vk_context.cpp`: command contexts. The immediate one records primary command buffers, a deferred one (a
+     worker thread's) secondary ones, inside a pass (inheriting its attachments' formats) or outside one; each has a
+     command pool and a persistently mapped constant ring per frame slot, aligned to the device's uniform offset
+     alignment, moving on to a buffer twice as large when it fills and keeping it for the slot's later frames.
+   - The test adds: the sampler decoding and sharing; four threads recording at once with their constants copied
+     where each asked; four secondaries clearing narrowing columns inside one pass, which comes out right only in
+     the engine's order; a ring growing and being reused; every ring buffer given back. 71 checks, then 74 under
+     the validation layers, which report nothing.
 
    Not done yet: the images and buffers behind the engine's own fields (GfxImage, the vertex and index buffers), the
-   per-thread command contexts with their constant rings, the samplers, the pipeline cache. The Windows host and the exclusive fullscreen calls compile for Windows but
+   pipeline layout with its push descriptors, the pipelines and their cache. The Windows host and the exclusive fullscreen calls compile for Windows but
    have not run: no test machine here has a display, so they are first exercised with the first frame (step 4).
 
    The Khronos headers are the build machine's (`libvulkan-dev`, or a Vulkan SDK named by `VULKAN_SDK`), reached

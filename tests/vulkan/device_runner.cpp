@@ -7,6 +7,8 @@
 #include "enhanced/gfx_vk/vk_device.h"
 #include "enhanced/gfx_vk/vk_memory.h"
 #include "enhanced/gfx_vk/vk_resources.h"
+#include "enhanced/gfx_vk/vk_sampler.h"
+#include "enhanced/gfx_vk/vk_context.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -530,6 +532,245 @@ static void RunResources(Device *device)
 	delete allocator;
 }
 
+// -- samplers (vk_sampler.cpp)
+
+static void RunSamplers(Device *device)
+{
+	std::printf("-- samplers\n");
+	SamplerTable *table = new SamplerTable;
+	const bool made = CreateSamplers(table, device);
+	Check(made, "every sampler state at every quality made");
+	if (!made)
+	{
+		delete table;
+		return;
+	}
+	bool all = true;
+	for (uint32_t q = 0; q < SAMPLER_QUALITIES; ++q)
+		for (uint32_t s = 0; s < SAMPLER_STATES; ++s)
+			all &= GetSampler(table, q, s) != VK_NULL_HANDLE;
+	char line[160];
+	std::snprintf(line, sizeof(line), "768 states share %u samplers", table->uniqueCount);
+	Check(all && table->uniqueCount > 4 && table->uniqueCount < SAMPLER_MAX_UNIQUE, line);
+	VkSamplerCreateInfo info;
+	DescribeSampler(device, 0, 0x00, &info);
+	Check(info.magFilter == VK_FILTER_NEAREST && info.minFilter == VK_FILTER_NEAREST && info.mipmapMode == VK_SAMPLER_MIPMAP_MODE_NEAREST
+		&& info.addressModeU == VK_SAMPLER_ADDRESS_MODE_REPEAT && !info.compareEnable, "state 0: point everywhere, wrapping");
+	DescribeSampler(device, 0, 0x10, &info);
+	Check(info.magFilter == VK_FILTER_NEAREST && info.mipmapMode == VK_SAMPLER_MIPMAP_MODE_LINEAR, "bit 4: linear between mips");
+	DescribeSampler(device, 1, 0x02, &info);
+	Check(SamplerFilter(1, 0x02) == 0x14 && info.magFilter == VK_FILTER_LINEAR && info.minFilter == VK_FILTER_LINEAR
+		&& info.mipmapMode == VK_SAMPLER_MIPMAP_MODE_NEAREST && !info.anisotropyEnable, "filter 2: bilinear (D3D11 0x14)");
+	DescribeSampler(device, 2, 0x13, &info);
+	const bool anisotropic = SamplerFilter(2, 0x13) == 0x55 && info.magFilter == VK_FILTER_LINEAR && info.mipmapMode == VK_SAMPLER_MIPMAP_MODE_LINEAR
+		&& (device->samplerAnisotropy ? info.anisotropyEnable && info.maxAnisotropy == std::min(4.0f, device->properties.limits.maxSamplerAnisotropy)
+			: !info.anisotropyEnable);
+	Check(anisotropic, "filter 3 at quality 2: anisotropic, 4x (D3D11 0x55)");
+	DescribeSampler(device, 0, 0x05, &info);
+	Check(SamplerFilter(0, 0x05) == 0x95 && info.compareEnable && info.compareOp == VK_COMPARE_OP_GREATER && info.magFilter == VK_FILTER_LINEAR,
+		"filter 5: the shadow comparison, GREATER (D3D11 0x95)");
+	DescribeSampler(device, 1, 0xA0, &info);
+	Check(info.addressModeU == VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE && info.addressModeV == VK_SAMPLER_ADDRESS_MODE_REPEAT
+		&& info.addressModeW == VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE, "bits 5-7: clamp or wrap per axis");
+	Check(GetSampler(table, 0, 0x00) == GetSampler(table, 2, 0x00) && GetSampler(table, 0, 0x20) != GetSampler(table, 0, 0x00),
+		"the same description is one sampler, a different one another");
+	Check(GetSampler(table, 7, 0x10) == GetSampler(table, 2, 0x10), "a quality above 2 is 2");
+	DestroySamplers(table);
+	delete table;
+}
+
+// -- command contexts (vk_context.cpp)
+
+static bool SubmitAndWait(Device *device, VkCommandBuffer commands)
+{
+	VkFenceCreateInfo fenceInfo = {};
+	fenceInfo.sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO;
+	VkFence fence;
+	if (device->vk.CreateFence(device->handle, &fenceInfo, nullptr, &fence) != VK_SUCCESS)
+		return false;
+	VkSubmitInfo submit = {};
+	submit.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
+	submit.commandBufferCount = 1;
+	submit.pCommandBuffers = &commands;
+	const bool ok = device->vk.QueueSubmit(device->queue, 1, &submit, fence) == VK_SUCCESS
+		&& device->vk.WaitForFences(device->handle, 1, &fence, VK_TRUE, UINT64_MAX) == VK_SUCCESS;
+	device->vk.DestroyFence(device->handle, fence, nullptr);
+	return ok;
+}
+
+static void RunContexts(Device *device)
+{
+	std::printf("-- command contexts\n");
+	Allocator *allocator = new Allocator;
+	InitAllocator(allocator, device, 0);
+	Resources *resources = new Resources;
+	InitResources(resources, device, allocator, 0);
+	const uint32_t allocationsAtStart = allocator->stats.allocations;
+	enum { WORKERS = 4 };
+	CommandContext immediate;
+	CommandContext workers[WORKERS];
+	bool made = CreateContext(&immediate, device, resources, CONTEXT_IMMEDIATE, 0);
+	for (CommandContext &worker : workers)
+		made &= CreateContext(&worker, device, resources, CONTEXT_DEFERRED, 4096);
+	Check(made, "an immediate context and four deferred ones");
+
+	// outside a pass: each worker, on its own thread, writes constants and copies them into its quarter of a buffer
+	const VkDeviceSize QUARTER = 2048;
+	BufferDesc readDesc = {QUARTER * WORKERS, 0, BUFFER_READBACK};
+	Buffer readback = {};
+	CreateBuffer(resources, &readDesc, &readback);
+	bool recorded[WORKERS] = {};
+	std::vector<std::thread> threads;
+	for (uint32_t w = 0; w < WORKERS; ++w)
+	{
+		threads.emplace_back([&, w] {
+			CommandContext *context = &workers[w];
+			VkCommandBuffer commands = BeginContext(context, 0, nullptr);
+			bool ok = commands != VK_NULL_HANDLE;
+			for (uint32_t piece = 0; ok && piece < 4; ++piece)
+			{
+				Constants constants;
+				ok = AllocateConstants(context, QUARTER / 4, &constants) && constants.offset % context->alignment == 0;
+				if (!ok)
+					break;
+				std::memset(constants.data, static_cast<int>(0x10 * w + piece), QUARTER / 4);
+				VkBufferCopy region = {constants.offset, QUARTER * w + piece * (QUARTER / 4), QUARTER / 4};
+				device->vk.CmdCopyBuffer(commands, constants.buffer, readback.handle, 1, &region);
+			}
+			recorded[w] = ok && EndContext(context);
+		});
+	}
+	for (std::thread &thread : threads)
+		thread.join();
+	threads.clear();
+	VkCommandBuffer primary = BeginContext(&immediate, 0, nullptr);
+	VkCommandBuffer secondaries[WORKERS];
+	for (uint32_t w = 0; w < WORKERS; ++w)
+		secondaries[w] = workers[w].commands[0];
+	device->vk.CmdExecuteCommands(primary, WORKERS, secondaries);
+	bool ok = recorded[0] && recorded[1] && recorded[2] && recorded[3] && EndContext(&immediate) && SubmitAndWait(device, primary);
+	for (uint32_t w = 0; ok && w < WORKERS; ++w)
+		for (uint32_t piece = 0; piece < 4; ++piece)
+			for (VkDeviceSize i = 0; i < QUARTER / 4; ++i)
+				ok &= static_cast<unsigned char *>(readback.memory.mapped)[QUARTER * w + piece * (QUARTER / 4) + i] == 0x10 * w + piece;
+	Check(ok, "four threads record at once; their constants arrive where each copied them");
+	DestroyBuffer(resources, &readback);
+
+	// inside a pass: four workers clear narrowing columns of one colour target; executed in order, each covers the
+	// last, so the columns read 3, 2, 1, 0 from the left only if the engine's order was kept
+	ImageDesc targetDesc = {IMAGE_2D, 64, 32, 1, 1, 28, 1, IMAGE_COLOR_TARGET};
+	Image target;
+	ok = CreateImage(resources, &targetDesc, &target);
+	PassFormats pass = {};
+	pass.colorCount = 1;
+	pass.colors[0] = target.format;
+	pass.samples = VK_SAMPLE_COUNT_1_BIT;
+	for (uint32_t w = 0; w < WORKERS; ++w)
+	{
+		threads.emplace_back([&, w] {
+			VkCommandBuffer commands = BeginContext(&workers[w], 1, &pass);
+			if (commands == VK_NULL_HANDLE)
+			{
+				recorded[w] = false;
+				return;
+			}
+			VkClearAttachment clear = {};
+			clear.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+			clear.colorAttachment = 0;
+			clear.clearValue.color.float32[0] = w / 3.0f;
+			clear.clearValue.color.float32[3] = 1.0f;
+			VkClearRect rect = {};
+			rect.rect.extent.width = (WORKERS - w) * 16;
+			rect.rect.extent.height = 32;
+			rect.layerCount = 1;
+			device->vk.CmdClearAttachments(commands, 1, &clear, 1, &rect);
+			recorded[w] = EndContext(&workers[w]);
+		});
+	}
+	for (std::thread &thread : threads)
+		thread.join();
+	primary = BeginContext(&immediate, 1, nullptr);
+	ok &= primary != VK_NULL_HANDLE;
+	if (ok)
+	{
+		TransitionImage(device, primary, target.handle, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
+		VkRenderingAttachmentInfo color = {};
+		color.sType = VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO;
+		color.imageView = target.targetView;
+		color.imageLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+		color.loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
+		color.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
+		VkRenderingInfo rendering = {};
+		rendering.sType = VK_STRUCTURE_TYPE_RENDERING_INFO;
+		rendering.flags = VK_RENDERING_CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT;
+		rendering.renderArea.extent = {64, 32};
+		rendering.layerCount = 1;
+		rendering.colorAttachmentCount = 1;
+		rendering.pColorAttachments = &color;
+		device->vk.CmdBeginRendering(primary, &rendering);
+		for (uint32_t w = 0; w < WORKERS; ++w)
+			secondaries[w] = workers[w].commands[1];
+		device->vk.CmdExecuteCommands(primary, WORKERS, secondaries);
+		device->vk.CmdEndRendering(primary);
+		TransitionImage(device, primary, target.handle, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_GENERAL);
+		ok = recorded[0] && recorded[1] && recorded[2] && recorded[3] && EndContext(&immediate) && SubmitAndWait(device, primary);
+	}
+	target.layout = VK_IMAGE_LAYOUT_GENERAL;
+	std::vector<unsigned char> pixels(64 * 32 * 4);
+	ok = ok && ReadImage(resources, &target, 0, 0, pixels.data());
+	for (uint32_t y = 0; ok && y < 32; ++y)
+		for (uint32_t x = 0; x < 64; ++x)
+		{
+			const uint32_t expected = 3 - x / 16;
+			const unsigned char red = pixels[(y * 64 + x) * 4];
+			ok &= red == static_cast<unsigned char>(expected / 3.0f * 255.0f + 0.5f) && pixels[(y * 64 + x) * 4 + 3] == 255;
+		}
+	Check(ok, "four secondaries drawn inside one pass, executed in the engine's order");
+	DestroyImage(resources, &target);
+
+	// a ring that fills moves on to a larger buffer, and the slot's next frame reuses what it has
+	CommandContext small;
+	ok = CreateContext(&small, device, resources, CONTEXT_IMMEDIATE, 256);
+	std::vector<std::pair<unsigned char *, uint32_t>> blocks;
+	ok = ok && BeginContext(&small, 0, nullptr) != VK_NULL_HANDLE;
+	for (uint32_t i = 0; ok && i < 12; ++i)
+	{
+		Constants constants;
+		ok = AllocateConstants(&small, 200 + i * 40, &constants) && constants.offset % small.alignment == 0;
+		if (ok)
+		{
+			std::memset(constants.data, static_cast<int>(i + 1), 200 + i * 40);
+			blocks.push_back({static_cast<unsigned char *>(constants.data), 200 + i * 40});
+		}
+	}
+	for (uint32_t i = 0; ok && i < blocks.size(); ++i)
+		for (uint32_t b = 0; b < blocks[i].second; ++b)
+			ok &= blocks[i].first[b] == i + 1;
+	const uint32_t grown = small.rings[0].count;
+	ok = ok && EndContext(&small) && grown > 1;
+	Check(ok, "a full ring grows (every allocation aligned and its own)");
+	ok = BeginContext(&small, 0, nullptr) != VK_NULL_HANDLE;
+	for (uint32_t i = 0; ok && i < 12; ++i)
+	{
+		Constants constants;
+		ok = AllocateConstants(&small, 200 + i * 40, &constants);
+	}
+	ok = ok && EndContext(&small) && small.rings[0].count == grown;
+	Check(ok, "the slot's next frame reuses the grown ring");
+	Constants none;
+	Check(!AllocateConstants(&small, 16, &none), "no constants outside recording");
+	DestroyContext(&small);
+
+	DestroyContext(&immediate);
+	for (CommandContext &worker : workers)
+		DestroyContext(&worker);
+	Check(allocator->stats.allocations == allocationsAtStart, "every ring buffer gave its memory back");
+	DestroyResources(resources);
+	delete resources;
+	DestroyAllocator(allocator);
+	delete allocator;
+}
+
 int main(int argc, char **argv)
 {
 	const bool validate = argc > 1 && std::strcmp(argv[1], "--validate") == 0;
@@ -595,6 +836,8 @@ int main(int argc, char **argv)
 
 	RunMemory(&device);
 	RunResources(&device);
+	RunSamplers(&device);
+	RunContexts(&device);
 
 	if (messengerHandle != VK_NULL_HANDLE)
 	{

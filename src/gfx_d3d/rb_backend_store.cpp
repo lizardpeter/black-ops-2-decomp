@@ -13,6 +13,7 @@ void R_HW_ForceSamplerState(ID3D11DeviceContext *device,unsigned int samplerInde
     if(*slot==nullptr) {
         const int quality=Dvar_GetInt(r_texFilterQuality);
         D3D11_SAMPLER_DESC desc={};
+        // the filter field is not checked against the table (bugs.tsv B0117)
         desc.Filter=s_samplerFilterTable[((samplerState>>4)&1u)+((samplerState&7u)+static_cast<unsigned>(quality)*6u)*2u];
         desc.AddressU=s_samplerAddressTable[(samplerState>>5)&1u];
         desc.AddressV=s_samplerAddressTable[(samplerState>>6)&1u];

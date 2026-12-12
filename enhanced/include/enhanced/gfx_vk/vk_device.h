@@ -74,7 +74,11 @@ namespace gfxvk {
 	X(GetImageMemoryRequirements) \
 	X(BindImageMemory) \
 	X(CmdCopyBufferToImage) \
-	X(CmdCopyBuffer)
+	X(CmdCopyBuffer) \
+	X(CreateSampler) \
+	X(DestroySampler) \
+	X(CmdExecuteCommands) \
+	X(CmdClearAttachments)
 
 // vkGetPhysicalDeviceSurfacePresentModes2EXT and the two calls that take and give back the display: declared in the
 // Windows-only header, written out here so this header stays the same everywhere.

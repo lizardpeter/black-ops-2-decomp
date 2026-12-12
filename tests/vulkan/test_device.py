@@ -11,12 +11,26 @@ error fails the test; --require-validation makes their absence a failure too (CI
     python3 tests/vulkan/test_device.py [--work DIR] [--require-validation]
 """
 import argparse
+import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def filter_tables_agree():
+    """The Vulkan renderer's copy of R_HW_ForceSamplerState's filter table (vk_sampler.cpp) is the faithful source's
+    (include/gfx_d3d/r_store_local.h)."""
+    def numbers(path, start, end):
+        text = path.read_text()
+        body = text[text.index(start):]
+        body = body[body.index("{") + 1:body.index(end)]
+        return [int(n, 16) for n in re.findall(r"0x[0-9A-Fa-f]+", body)]
+    faithful = numbers(ROOT / "include" / "gfx_d3d" / "r_store_local.h", "s_samplerFilterTable[36]", "};")
+    vulkan = numbers(ROOT / "enhanced" / "gfx_vk" / "vk_sampler.cpp", "FILTERS[SAMPLER_QUALITIES][12]", "};")
+    return len(faithful) == 36 and faithful == vulkan
 
 
 def main():
@@ -30,9 +44,13 @@ def main():
     subprocess.run(["clang++", "-std=c++17", "-O1", "-Wall", "-Wextra", "-Werror", "-Wno-missing-field-initializers",
                     "-DT6_VULKAN", f"-I{ROOT / 'enhanced' / 'include'}", ROOT / "tests" / "vulkan" / "device_runner.cpp",
                     ROOT / "enhanced" / "gfx_vk" / "vk_device.cpp", ROOT / "enhanced" / "gfx_vk" / "vk_memory.cpp",
-                    ROOT / "enhanced" / "gfx_vk" / "vk_resources.cpp", "-lvulkan",
+                    ROOT / "enhanced" / "gfx_vk" / "vk_resources.cpp", ROOT / "enhanced" / "gfx_vk" / "vk_sampler.cpp",
+                    ROOT / "enhanced" / "gfx_vk" / "vk_context.cpp", "-lvulkan",
                     "-pthread", "-o", runner], check=True)
     failed = False
+    agree = filter_tables_agree()
+    print(f"{'ok  ' if agree else 'FAIL'} the samplers' filter table is the engine's (r_store_local.h)")
+    failed |= not agree
     plain = subprocess.run([runner], capture_output=True, text=True)
     print(plain.stdout, end="")
     failed |= plain.returncode != 0
