@@ -237,7 +237,35 @@ format, so everything above works unchanged.
 
 Done in the enhanced Store build (P0026, records/patches.tsv; tests/enhanced/test_console.py): `~` toggles the
 console, Shift+`~` its output window; keys reach Console_Key; the output window and input line draw again; the con_*
-dvars are registered with the server's defaults; Com_Printf prints to the console. Waiting on a check in the game.
+dvars are registered with the server's defaults; Com_Printf prints to the console. CI built and packaged it
+(run 48916158651, the enhanced-runtime artifact). Paused here, to come back to.
+
+What was done:
+- Faithful, matched on the server: the whole of client/cl_console.cpp; Com_EventLoop; CL_DrawScreen (and its Store
+  form); CG_DrawChangelistMismatch; Party_ShouldDisplayChangelistWarning; Field_Draw, Field_DrawTextOverride,
+  Field_Clear; CL_DrawTextWithCursor; SCR_DrawSmallStringExt; R_TextHeight, R_NormalizedTextScale;
+  Dvar_DomainToString_Internal, Dvar_VectorDomainToString, Dvar_GetVariantString; Cmd_GetAutoCompleteFileList,
+  FS_ListFiles, Sys_FreeFileList, Hunk_UserDestroy; CL_AllLocalClientsDisconnected;
+  Com_LocalClients_GetPrimaryDefault.
+- Identified in the Store (records/names.tsv): CL_KeyEvent, the text (R_AddCmdDrawTextWithCursorInternal), console
+  text and rotating stretch-pic commands, CL_LookupColor, Dvar_Sort, Dvar_CompareNames, FS_ListFilteredFiles,
+  fs_searchpaths, g_HunkUserAllocationSchemeMap, CL_ConsolePrint_AddLine (store_), Con_OneTimeInit, UI_KeyEvent,
+  sv_disableClientConsole and the rest the hooks call. The Store's console critical section is
+  s_criticalSection[0x11].
+- Enhanced (P0026): Com_EventLoop and CL_DrawScreen replaced; Con_DrawSolidConsole whole; the con_* dvars, colors,
+  history and completion state; Com_Printf to the console; sprintf, vsnprintf and ceil on the Store's CRT;
+  UI_IsFullscreen 0.
+
+What remains:
+- The check in the game: ~ and Shift+~ in the menus and in a match, a command with Enter, Tab completion and the dvar
+  hints, history (up/down), backspace, the output window's scrolling (Page Up/Down, the mouse wheel), and that chat
+  and the LUI menus still type as before.
+- Not decided: the con_* dvars are registered on the console's first use rather than at start (a config's values are
+  kept either way), with no flags (the server's 0x84000 isn't mapped to the Store's flag bits yet).
+- Not done: the mini console (con_minicon; the Store has none of it), the zombies and campaign Store builds (P0026
+  is multiplayer), the CPU budget of drawing the output every frame (as the server does), and store_1400D05C0 (the
+  frame-rate draw in CL_DrawScreen, not matched to a server function).
+
 What follows is how it was found and put back.
 
 The Store build has the console compiled out: the `~` key still checks `sv_disableClientConsole` (CL_KeyEvent,
