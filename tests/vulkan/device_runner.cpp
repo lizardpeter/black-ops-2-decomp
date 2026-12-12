@@ -15,6 +15,7 @@
 #include "enhanced/gfx_vk/vk_buffer.h"
 #include "enhanced/gfx_vk/vk_renderer.h"
 #include "enhanced/gfx_vk/vk_target.h"
+#include "enhanced/gfx_vk/vk_query.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -1649,6 +1650,17 @@ static void RunTargets(Device *device)
 	Check(chainHeld && waited && LiveTargetCount(targets) == 0 && LiveTextureCount(textures) == baseline && textures->overReleases == 0,
 		"an image outlives its engine reference while views hold it; all of it goes once its frames finish");
 
+	// the model lighting's staging volumes: D3D11's tight pitches, CPU-writable, eight at most
+	StagingTexture *staging[STAGING_TEXTURE_POOL_SIZE + 1] = {};
+	for (uint32_t i = 0; i <= STAGING_TEXTURE_POOL_SIZE; ++i)
+		staging[i] = CreateStagingTexture(textures, 0x200, 8, 4, 0x1c);
+	Check(staging[0] != nullptr && staging[0]->rowPitch == 0x800 && staging[0]->depthPitch == 0x4000 && staging[0]->buffer.memory.mapped != nullptr
+		&& staging[STAGING_TEXTURE_POOL_SIZE - 1] != nullptr && staging[STAGING_TEXTURE_POOL_SIZE] == nullptr
+		&& CreateStagingTexture(textures, 4, 4, 1, 71) == nullptr, "staging volumes: tight pitches, mapped, a full pool and a compressed format refused");
+	for (StagingTexture *texture : staging)
+		ReleaseStagingTexture(textures, texture);
+	Check(CreateStagingTexture(textures, 0x200, 8, 4, 0x1c) != nullptr, "a released staging volume's place is taken again");
+
 	DestroyContext(context);
 	delete context;
 	DestroyTargetStore(targets);
@@ -1659,6 +1671,65 @@ static void RunTargets(Device *device)
 	delete resources;
 	DestroyAllocator(allocator);
 	delete allocator;
+}
+
+// -- queries (vk_query.cpp): event queries as fences, occlusion queries in a ring of slots
+static void RunQueries(Device *device)
+{
+	std::printf("-- queries\n");
+	QueryStore *store = new QueryStore;
+	Check(CreateQueryStore(store, device), "query pool created");
+	Query *event = CreateQuery(store, QUERY_EVENT);
+	Query *occlusion = CreateQuery(store, QUERY_OCCLUSION);
+	Check(event != nullptr && occlusion != nullptr && CreateQuery(store, 2) == nullptr, "event and occlusion queries; other kinds refused");
+	uint64_t data = 99;
+	Check(GetQueryData(store, event, &data) == QUERY_DATA_NOT_READY && GetQueryData(store, occlusion, &data) == QUERY_DATA_NOT_READY,
+		"never ended: not ready");
+
+	// one frame: both ended in it, not ready while it is recorded, ready once it has finished
+	VkCommandBuffer commands = VK_NULL_HANDLE;
+	bool ok = BeginFrame(device, &commands) == FRAME_OK;
+	const uint32_t first = device->frameNumber;
+	if (ok)
+	{
+		BeginQuery(store, occlusion, commands);
+		EndQuery(store, occlusion, commands, first);
+		EndQuery(store, event, commands, first);
+		ok = GetQueryData(store, event, &data) == QUERY_DATA_NOT_READY && GetQueryData(store, occlusion, &data) == QUERY_DATA_NOT_READY;
+		ok = EndFrame(device) == FRAME_OK && ok;
+	}
+	device->vk.DeviceWaitIdle(device->handle);
+	uint64_t done = 0, samples = 99;
+	Check(ok && FrameFinished(device, first) && !FrameFinished(device, device->frameNumber)
+		&& GetQueryData(store, event, &done) == QUERY_DATA_READY && done == 1
+		&& GetQueryData(store, occlusion, &samples) == QUERY_DATA_READY && samples == 0,
+		"not ready while its frame is recorded; done, with its count (nothing drawn: 0), once the frame has finished");
+
+	// begun four times in one frame: three slots, the third reusing the finished frame's; the fourth finds every
+	// slot on its way and is dropped, leaving the last counted one as the result
+	ok = BeginFrame(device, &commands) == FRAME_OK;
+	const uint32_t second = device->frameNumber;
+	for (int i = 0; ok && i < 4; ++i)
+	{
+		BeginQuery(store, occlusion, commands);
+		EndQuery(store, occlusion, commands, second);
+	}
+	const uint32_t current = occlusion->current;
+	ok = ok && EndFrame(device) == FRAME_OK;
+	device->vk.DeviceWaitIdle(device->handle);
+	Check(ok && store->droppedBegins == 1 && current == 0 && occlusion->state == QUERY_ENDED
+		&& GetQueryData(store, occlusion, &samples) == QUERY_DATA_READY, "a begin with no free slot dropped and counted; the last result stands");
+
+	RetainQuery(store, event);
+	ReleaseQuery(store, event, device->frameNumber);
+	ReleaseQuery(store, event, device->frameNumber);
+	ReleaseQuery(store, event, device->frameNumber);  // once too often: counted, not freed twice
+	ReleaseQuery(store, occlusion, device->frameNumber);
+	const bool waiting = LiveQueryCount(store) == 2;
+	CollectReleasedQueries(store, device->frameNumber);
+	Check(waiting && LiveQueryCount(store) == 0 && store->overReleases == 1, "released queries go once their frame has finished");
+	DestroyQueryStore(store);
+	delete store;
 }
 
 // -- the engine's vertex and index buffers (vk_buffer.cpp)
@@ -1861,6 +1932,7 @@ int main(int argc, char **argv)
 	RunContexts(&device);
 	RunTextures(&device);
 	RunTargets(&device);
+	RunQueries(&device);
 	RunShaders(&device);
 	RunBuffers(&device);
 	RunPipelines(&device, std::getenv("GFXVK_TEST_SHADERS") != nullptr ? std::getenv("GFXVK_TEST_SHADERS") : ".");

@@ -75,6 +75,7 @@ void R_StoreWindowSettings(const GfxWindowParms *wndParms)
 }
 
 // 14071EE90  gfx_d3d/r_init.cpp (not in the server under this name; file inferred: device and window set-up)
+// The dynamic index buffers and the model lighting's staging volumes are never released (bugs.tsv B0123).
 void R_ReleaseDxResources()
 {
     if(DX(backBuffer)!=nullptr){

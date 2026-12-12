@@ -115,11 +115,14 @@ uint32_t RatePhysicalDevice(const Device *device, VkPhysicalDevice physical, uin
 		return 0;
 	VkPhysicalDeviceVulkan13Features features13 = {};
 	features13.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES;
+	VkPhysicalDeviceVulkan12Features features12 = {};
+	features12.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES;
+	features12.pNext = &features13;
 	VkPhysicalDeviceFeatures2 features = {};
 	features.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
-	features.pNext = &features13;
+	features.pNext = &features12;
 	device->vki.GetPhysicalDeviceFeatures2(physical, &features);
-	if (!features13.dynamicRendering || !features13.synchronization2 || !features.features.textureCompressionBC)
+	if (!features13.dynamicRendering || !features13.synchronization2 || !features12.hostQueryReset || !features.features.textureCompressionBC)
 		return 0;
 	*queueFamily = FindQueueFamily(device, physical);
 	if (*queueFamily == UINT32_MAX)
@@ -233,6 +236,18 @@ uint32_t FindMemoryType(const Device *device, uint32_t typeBits, VkMemoryPropert
 	return UINT32_MAX;
 }
 
+bool FrameFinished(const Device *device, uint32_t frame)
+{
+	const uint32_t age = device->frameNumber - frame;
+	if (age == 0 || age > 0x80000000u)
+		return false;  // the frame being recorded, or one not begun
+	if (age > FRAME_SLOTS)
+		return true;   // its slot has been waited for and used again since
+	const FrameSlot *slot = &device->frames[frame % FRAME_SLOTS];
+	// not submitted: BeginFrame has waited for it and reset the slot (or the frame never reached the GPU)
+	return !slot->submitted || device->vk.GetFenceStatus(device->handle, slot->finished) == VK_SUCCESS;
+}
+
 void TransitionImage(const Device *device, VkCommandBuffer commands, VkImage image, VkImageLayout from, VkImageLayout to)
 {
 	VkImageMemoryBarrier2 barrier = {};
@@ -318,7 +333,7 @@ bool CreateDevice(Device *device, const Host *host)
 	if (best == 0)
 	{
 		Message(device, "Vulkan: no graphics device here supports Vulkan 1.3 with dynamic rendering, synchronization2, "
-						"VK_KHR_swapchain and VK_KHR_push_descriptor and can present to the window");
+						"host query reset, VK_KHR_swapchain and VK_KHR_push_descriptor and can present to the window");
 		DestroyDevice(device);
 		return false;
 	}
@@ -343,18 +358,25 @@ bool CreateDevice(Device *device, const Host *host)
 	features13.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES;
 	features13.dynamicRendering = VK_TRUE;
 	features13.synchronization2 = VK_TRUE;
+	VkPhysicalDeviceVulkan12Features features12 = {};
+	features12.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES;
+	features12.pNext = &features13;
+	features12.hostQueryReset = VK_TRUE;  // a query's slot is reset by the CPU before it is begun again (vk_query.cpp)
 	VkPhysicalDeviceFeatures2 query = {};
 	query.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
 	device->vki.GetPhysicalDeviceFeatures2(device->physical, &query);
 	const VkPhysicalDeviceFeatures available = query.features;
 	VkPhysicalDeviceFeatures2 enabled = {};
 	enabled.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
-	enabled.pNext = &features13;
+	enabled.pNext = &features12;
 	enabled.features.textureCompressionBC = VK_TRUE;
 	enabled.features.samplerAnisotropy = available.samplerAnisotropy;
 	device->samplerAnisotropy = available.samplerAnisotropy == VK_TRUE;
 	enabled.features.fillModeNonSolid = available.fillModeNonSolid;
 	device->fillModeNonSolid = available.fillModeNonSolid == VK_TRUE;
+	// D3D11's occlusion queries count samples exactly; the sun flare compares two counts
+	enabled.features.occlusionQueryPrecise = available.occlusionQueryPrecise;
+	device->occlusionQueryPrecise = available.occlusionQueryPrecise == VK_TRUE;
 	VkDeviceCreateInfo deviceInfo = {};
 	deviceInfo.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO;
 	deviceInfo.pNext = &enabled;

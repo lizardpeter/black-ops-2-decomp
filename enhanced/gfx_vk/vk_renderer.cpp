@@ -41,6 +41,8 @@ bool CreateRenderer(Renderer *renderer, const RendererDesc *desc)
 	InitTargetStore(&renderer->targets, &renderer->textures);
 	InitShaderStore(&renderer->shaders, &renderer->device, desc->shaderArena, desc->shaderArenaSize);
 	InitBufferStore(&renderer->buffers, &renderer->resources);
+	if (!CreateQueryStore(&renderer->queries, &renderer->device))
+		return Fail(renderer, "Vulkan: the query pool could not be created");
 	if (!CreateContext(&renderer->immediate, &renderer->device, &renderer->resources, CONTEXT_IMMEDIATE, 0))
 		return Fail(renderer, "Vulkan: the render thread's command context could not be created");
 	const uint32_t deferred = desc->deferredContexts < RENDERER_DEFERRED_CONTEXTS ? desc->deferredContexts : RENDERER_DEFERRED_CONTEXTS;
@@ -63,6 +65,7 @@ void DestroyRenderer(Renderer *renderer)
 	for (uint32_t i = 0; i < renderer->deferredCount; ++i)
 		DestroyContext(&renderer->deferred[i]);
 	DestroyContext(&renderer->immediate);
+	DestroyQueryStore(&renderer->queries);
 	DestroyBufferStore(&renderer->buffers);
 	DestroyShaderStore(&renderer->shaders);
 	DestroyTargetStore(&renderer->targets);

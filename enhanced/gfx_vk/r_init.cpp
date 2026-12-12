@@ -234,4 +234,223 @@ bool R_InitHardware(const GfxWindowParms *wndParms)
 	++DX(windowCount);
 	return true;
 }
+// R_CreateForInitOrReset and R_ReleaseDxResources: what the device holds besides the targets.
+GfxImage *Image_AllocProg(int index, unsigned char category, unsigned char semantic);
+extern "C" void Store_ImageSetup(GfxImage *image, int width, int height, int depth, unsigned flags, unsigned format, void *data);
+void R_InitDynamicVertexBufferState(GfxVertexBufferState *state, int bytes);
+void R_InitRenderTargets();
+void RB_InitOcclusionQueries();
+void R_CreateParticleCloudBuffer();
+unsigned short RB_AllocOcclusionQuery(int localClientNum, const float *position, bool isWorldPos, float depthBias);
+void RB_ResetCoronas();
+void R_ShutdownRenderTargets();
+void R_FreeRenderBuffers();
+extern GfxIndexBufferState store_dynamicIndexBufferPool[2];
+extern const dvar_t *store_r_loadForRenderer;
+
+namespace {
+
+ID3D11Query *MakeQuery(uint32_t kind)
+{
+	return reinterpret_cast<ID3D11Query *>(gfxvk::CreateQuery(&gfxvk::g_renderer->queries, kind));
+}
+
+void ReleaseQuery(ID3D11Query *query)
+{
+	gfxvk::ReleaseQuery(&gfxvk::g_renderer->queries, reinterpret_cast<gfxvk::Query *>(query), gfxvk::g_renderer->device.frameNumber);
+}
+
+void ReleaseBuffer(ID3D11Buffer *buffer)
+{
+	gfxvk::ReleaseEngineBuffer(&gfxvk::g_renderer->buffers, reinterpret_cast<gfxvk::EngineBuffer *>(buffer), gfxvk::g_renderer->device.frameNumber);
+}
+
+}  // namespace
+
+// 14071EA30, Vulkan: the faithful function's work in its order, the device calls replaced: the model lighting's staging
+// volumes are CPU-written staging textures (vk_texture.h), the dynamic index buffers dynamic engine buffers, the fences
+// event queries and the occlusion queries occlusion queries (vk_query.h).
+bool R_CreateForInitOrReset()
+{
+	gfxvk::Renderer *const renderer = gfxvk::g_renderer;
+	R_InitRenderTargets();
+	RB_InitOcclusionQueries();
+	// RB_StreamInit: an image that doesn't register is dereferenced (bugs.tsv B0057)
+	for (int i = 0; i < 32; ++i)
+	{
+		char name[64];
+		Com_sprintf(name, sizeof(name), "%s%d", "streaming_temp_image_", i);
+		GfxImage *const image = Image_Register(name, 0);
+		s_tempRenderTargets[i].image = image;
+		image->streaming = 3;
+		s_tempRenderTargets[i].pad = -1;
+		s_tempRenderTargets[i].inUse = 0;
+	}
+	if (!g_allocateMinimalResources)
+	{
+		R_InitRenderBuffers();
+		// R_InitModelLightingImage: the image, and two staging copies the lighting is written into (R8G8B8A8_UNORM)
+		modelLightGlob.image = Image_AllocProg(0x19, 4, 1);
+		Store_ImageSetup(modelLightGlob.image, 0x200, static_cast<int>(modelLightGlob.imageHeight), 4, 10, 0x1c, nullptr);
+		for (int i = 0; i < 2; ++i)
+			modelLightGlob.stagingImages[i] = gfxvk::CreateStagingTexture(&renderer->textures, 0x200, modelLightGlob.imageHeight, 4, 0x1c);
+		modelLightGlob.currentImage = 0;
+	}
+	// R_CreateDynamicBuffers
+	for (int i = 0; i < 2; ++i)
+		R_InitDynamicVertexBufferState(&store_dynamicVertexBufferPool[i], 0x1400000);
+	for (int i = 0; i < 2; ++i)
+	{
+		store_dynamicIndexBufferPool[i].used = 0;
+		store_dynamicIndexBufferPool[i].total = 0xC000;
+		if (store_r_loadForRenderer != nullptr && Dvar_GetBool(store_r_loadForRenderer))
+			store_dynamicIndexBufferPool[i].buffer = reinterpret_cast<ID3D11Buffer *>(
+				gfxvk::CreateEngineBuffer(&renderer->buffers, 0x18000, gfxvk::ENGINE_INDEX_BUFFER, true, nullptr));
+	}
+	if (!g_allocateMinimalResources)
+		R_CreateParticleCloudBuffer();
+	// the fences: event queries
+	DX(nextFence) = 0;
+	DX(flushGpuQuery) = MakeQuery(gfxvk::QUERY_EVENT);
+	if (DX(flushGpuQuery) == nullptr)
+		return false;
+	for (unsigned i = 0; i < 8; ++i)
+	{
+		DX(fencePool)[i] = MakeQuery(gfxvk::QUERY_EVENT);
+		if (DX(fencePool)[i] == nullptr)
+			return false;
+	}
+	// RB_AllocOcclusionQueries: a query that can't be created is left null
+	EnterCriticalSection(&s_criticalSectionOcclusionQuery);
+	for (int i = 0; i < 40; ++i)
+	{
+		for (int j = 0; j < 2; ++j)
+		{
+			s_occlusionQueries[i].query[j] = MakeQuery(gfxvk::QUERY_OCCLUSION);
+			s_occlusionQueries[i].issued[j] = false;
+		}
+	}
+	LeaveCriticalSection(&s_criticalSectionOcclusionQuery);
+	if (!g_allocateMinimalResources)
+	{
+		// RB_AllocSunSpriteQueries; the position argument is dead in the Store build
+		for (unsigned view = 0; view < gfxCfg.maxClientViews; ++view)
+			sunFlareArray[view].occlusionQueryHandle = RB_AllocOcclusionQuery(static_cast<int>(view), nullptr, false, 0.0f);
+		for (unsigned view = 0; view < gfxCfg.maxClientViews; ++view)
+		{
+			for (int i = 0; i < 16; ++i)
+				RB_AllocSunFlareQueries(&coronaState[view].active[i]);
+			for (int i = 0; i < 16; ++i)
+				RB_AllocSunFlareQueries(&coronaState[view].pending[i]);
+		}
+		RB_ResetCoronas();
+		for (int i = 0; i < 4; ++i)
+			store_pixelCountQueries[i] = MakeQuery(gfxvk::QUERY_OCCLUSION);
+	}
+	return true;
+}
+
+// 14071EE90, Vulkan: the faithful release, with the device's objects given back to the renderer. Three things the
+// faithful function never releases, so that every device reset leaks them, are released here (bugs.tsv B0123): the
+// dynamic index buffers, the model lighting's staging volumes (and R_FreeRenderBuffers' index buffers, in its Vulkan
+// version). dx.backBuffer is always null in the Vulkan build.
+void R_ReleaseDxResources()
+{
+	gfxvk::Renderer *const renderer = gfxvk::g_renderer;
+	DX(backBuffer) = nullptr;
+	for (int i = 0; i < DX(windowCount); ++i)
+	{
+		gfxvk::ReleaseTargetView(&renderer->targets, static_cast<gfxvk::TargetView *>(static_cast<void *>(DX(windows)[i].view)), renderer->device.frameNumber);
+		DX(windows)[i].view = nullptr;
+	}
+	R_ShutdownRenderTargets();
+	if (modelLightGlob.image != nullptr)
+	{
+		Image_Release(modelLightGlob.image);
+		modelLightGlob.image = nullptr;
+	}
+	for (int i = 0; i < 2; ++i)
+	{
+		gfxvk::ReleaseStagingTexture(&renderer->textures, static_cast<gfxvk::StagingTexture *>(modelLightGlob.stagingImages[i]));
+		modelLightGlob.stagingImages[i] = nullptr;
+	}
+	for (int i = 0; i < 2; ++i)
+	{
+		if (store_dynamicVertexBufferPool[i].buffer != nullptr)
+		{
+			ReleaseBuffer(store_dynamicVertexBufferPool[i].buffer);
+			store_dynamicVertexBufferPool[i].buffer = nullptr;
+		}
+		if (store_dynamicIndexBufferPool[i].buffer != nullptr)
+		{
+			ReleaseBuffer(store_dynamicIndexBufferPool[i].buffer);
+			store_dynamicIndexBufferPool[i].buffer = nullptr;
+		}
+	}
+	if (store_particleCloudVertexBuffer != nullptr)
+	{
+		ReleaseBuffer(store_particleCloudVertexBuffer);
+		store_particleCloudVertexBuffer = nullptr;
+	}
+	if (store_particleCloudIndexBuffer != nullptr)
+	{
+		ReleaseBuffer(store_particleCloudIndexBuffer);
+		store_particleCloudIndexBuffer = nullptr;
+	}
+	if (!g_allocateMinimalResources)
+		R_FreeRenderBuffers();
+	if (DX(flushGpuQuery) != nullptr)
+	{
+		ReleaseQuery(DX(flushGpuQuery));
+		DX(flushGpuQuery) = nullptr;
+	}
+	for (int i = 0; i < 8; ++i)
+	{
+		if (DX(fencePool)[i] != nullptr)
+		{
+			ReleaseQuery(DX(fencePool)[i]);
+			DX(fencePool)[i] = nullptr;
+		}
+	}
+	for (int i = 0; i < 4; ++i)
+	{
+		const unsigned short handle = sunFlareArray[i].occlusionQueryHandle;
+		if (handle != 0xFFFFu)
+		{
+			EnterCriticalSection(&s_criticalSectionOcclusionQuery);
+			s_occlusionQueries[handle].enabled = false;
+			LeaveCriticalSection(&s_criticalSectionOcclusionQuery);
+			sunFlareArray[i].occlusionQueryHandle = 0xFFFFu;
+		}
+	}
+	for (unsigned client = 0; client < gfxCfg.maxClientViews; ++client)
+	{
+		for (int i = 0; i < 16; ++i)
+			RB_FreeSunFlareQueries(&coronaState[client].active[i]);
+		for (int i = 0; i < 16; ++i)
+			RB_FreeSunFlareQueries(&coronaState[client].pending[i]);
+	}
+	EnterCriticalSection(&s_criticalSectionOcclusionQuery);
+	for (int i = 0; i < 40; ++i)
+	{
+		for (int j = 0; j < 2; ++j)
+		{
+			if (s_occlusionQueries[i].query[j] != nullptr)
+			{
+				ReleaseQuery(s_occlusionQueries[i].query[j]);
+				s_occlusionQueries[i].query[j] = nullptr;
+			}
+		}
+	}
+	LeaveCriticalSection(&s_criticalSectionOcclusionQuery);
+	for (int i = 0; i < 4; ++i)
+	{
+		if (store_pixelCountQueries[i] != nullptr)
+		{
+			ReleaseQuery(store_pixelCountQueries[i]);
+			store_pixelCountQueries[i] = nullptr;
+		}
+	}
+}
+
 #endif

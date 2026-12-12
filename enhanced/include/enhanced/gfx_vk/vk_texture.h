@@ -51,6 +51,19 @@ struct ReleasedTexture
 	uint32_t frame;  // the frame it was released in
 };
 
+// A D3D11_USAGE_STAGING texture the CPU writes (R_CreateForInitOrReset's model-lighting staging volumes): host-visible
+// memory with D3D11's tight pitches, copied into an image on the GPU when the engine asks.
+struct StagingTexture
+{
+	bool live;
+	Buffer buffer;
+	uint32_t width, height, depth;
+	uint32_t dxgiFormat;
+	uint32_t rowPitch, depthPitch;
+};
+
+enum : uint32_t { STAGING_TEXTURE_POOL_SIZE = 8 };
+
 struct TextureStore
 {
 	Resources *resources;
@@ -62,6 +75,7 @@ struct TextureStore
 	ReleasedTexture released[TEXTURE_RELEASE_QUEUE];
 	uint32_t releasedCount;
 	uint32_t overReleases;  // releases of an image with no reference left (an engine bug; nothing is freed twice)
+	StagingTexture staging[STAGING_TEXTURE_POOL_SIZE];
 };
 
 void InitTextureStore(TextureStore *store, Resources *resources, uint32_t msaaSamples);
@@ -98,6 +112,12 @@ void ReleaseEngineTexture(TextureStore *store, Image *image, uint32_t frame);
 void CollectReleasedTextures(TextureStore *store, uint32_t finishedFrame);
 
 uint32_t LiveTextureCount(const TextureStore *store);
+
+// CreateTexture3D with D3D11_USAGE_STAGING and CPU write access (one mip). Null when the format has no Vulkan form or
+// the pool is full.
+StagingTexture *CreateStagingTexture(TextureStore *store, uint32_t width, uint32_t height, uint32_t depth, uint32_t dxgiFormat);
+// Rare (a device reset): waits for the GPU, which may still be copying from it.
+void ReleaseStagingTexture(TextureStore *store, StagingTexture *texture);
 
 }  // namespace gfxvk
 #endif  // T6_VULKAN

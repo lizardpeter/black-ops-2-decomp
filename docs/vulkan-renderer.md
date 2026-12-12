@@ -393,6 +393,20 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      depth images, targets only of images made as targets. The test (8 more checks) clears two mips through their own
      views and reads both back, checks the sRGB and depth views, the refusals, the back buffer's count, and that an
      image outlives its own reference while views hold it.
+   - The rest of what a device holds (`vk_query.cpp`, staging volumes in `vk_texture.cpp`; R_CreateForInitOrReset and
+     R_ReleaseDxResources in `enhanced/gfx_vk/r_init.cpp`, R_FreeRenderBuffers in `r_rendercmds.cpp`,
+     RB_AllocSunFlareQueries and RB_FreeSunFlareQueries in `rb_sky.cpp`, R_CreateParticleCloudBuffer in
+     `r_buffers.cpp`). Queries: an event query (the fences, dx.flushGpuQuery) is done once the frame it was ended in
+     has finished on the GPU; an occlusion query has a ring of three slots in one query pool, each reset by the CPU
+     once the frame that last used it has finished (Vulkan 1.2's host query reset, now required), so it can be begun
+     again while the last result is on its way; GetData never waits, as D3D11's doesn't. A begin that finds every
+     slot in flight is dropped and counted, and the last result stands. Counts are exact where the device has
+     occlusionQueryPrecise (enabled when present). The model lighting's staging volumes are CPU-written buffers with
+     D3D11's tight pitches. The particle cloud's geometry moved to `include/gfx_d3d/r_particle_cloud.h` so both builds
+     make it from the same code (the faithful test still passes). The release functions also release what the
+     faithful ones never do, which every device reset leaked (bugs.tsv B0123). The test (8 more checks) runs real
+     frames: queries not ready while their frame is recorded and ready after, a dropped begin, deferred release; the
+     occlusion count is checked only for an empty frame (0) until the draw path can draw into one.
 5. **World:** static and dynamic geometry, the lit, depth and shadow passes on the worker contexts, post-processing,
    resolves, queries, Bink.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch

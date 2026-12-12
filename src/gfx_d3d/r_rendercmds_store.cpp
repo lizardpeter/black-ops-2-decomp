@@ -69,6 +69,7 @@ void R_InitRenderBuffers()
 }
 
 // 14071B610  gfx_d3d/r_rendercmds.cpp (not in the server under this name; file inferred: with the server's R_FreeGlassRenderBuffers (r_rendercmds.cpp:641))
+// Only the meshes' vertex buffers are released; their index buffers (R_InitDynamicMesh) leak (bugs.tsv B0123).
 void R_FreeRenderBuffers()
 {
     for(int i=0;i<2;++i){

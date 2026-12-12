@@ -106,7 +106,14 @@ namespace gfxvk {
 	X(CmdSetScissor) \
 	X(CmdSetDepthBias) \
 	X(CmdSetStencilReference) \
-	X(CmdSetStencilWriteMask)
+	X(CmdSetStencilWriteMask) \
+	X(GetFenceStatus) \
+	X(CreateQueryPool) \
+	X(DestroyQueryPool) \
+	X(ResetQueryPool) \
+	X(CmdBeginQuery) \
+	X(CmdEndQuery) \
+	X(GetQueryPoolResults)
 
 // vkGetPhysicalDeviceSurfacePresentModes2EXT and the two calls that take and give back the display: declared in the
 // Windows-only header, written out here so this header stays the same everywhere.
@@ -190,6 +197,7 @@ struct Device
 	bool fullScreenExclusive;  // VK_EXT_full_screen_exclusive is enabled (docs/vulkan-renderer.md, "Decided")
 	bool samplerAnisotropy;    // enabled where the device has it (r_texFilterQuality's anisotropic filters)
 	bool fillModeNonSolid;     // enabled where the device has it (state bit 31's wireframe)
+	bool occlusionQueryPrecise;  // enabled where the device has it: occlusion queries count samples exactly
 	Swapchain swapchain;
 	FrameSlot frames[FRAME_SLOTS];
 	uint32_t frameNumber;      // frames begun
@@ -218,7 +226,7 @@ enum FrameStatus : uint32_t
 
 // The instance, the host's surface, the best physical device that can present to it, and the logical device.
 // False, with a message, when the machine can't run the renderer: Vulkan 1.3 with dynamic rendering and
-// synchronization2, BC texture compression (the zones' textures), VK_KHR_swapchain and VK_KHR_push_descriptor are
+// synchronization2, host query reset, BC texture compression (the zones' textures), VK_KHR_swapchain and VK_KHR_push_descriptor are
 // required.
 bool CreateDevice(Device *device, const Host *host);
 // Waits for the GPU, then destroys everything CreateDevice and CreateSwapchain made. Safe on a half-made device.
@@ -241,6 +249,9 @@ FrameStatus EndFrame(Device *device);
 // borderless window off as exclusive.
 bool AcquireFullScreenExclusive(Device *device);
 void ReleaseFullScreenExclusive(Device *device);
+
+// Whether frame `frame` (a device frameNumber) has finished on the GPU. False for the frame being recorded.
+bool FrameFinished(const Device *device, uint32_t frame);
 
 // The index of a memory type among `typeBits` with all of `flags`, or UINT32_MAX.
 uint32_t FindMemoryType(const Device *device, uint32_t typeBits, VkMemoryPropertyFlags flags);

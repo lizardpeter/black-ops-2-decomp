@@ -6,6 +6,7 @@
 #if defined(T6_STORE) && defined(T6_VULKAN)
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_buffer_store.h"
+#include "gfx_d3d/r_particle_cloud.h"
 #include "universal/dvar.h"
 #include "enhanced/gfx_vk/vk_renderer.h"
 #include <string.h>
@@ -13,6 +14,8 @@
 extern const dvar_t *store_imageCreateDvar;
 extern "C" {
 extern GfxVertexBufferState store_skinnedVertexPool[2];
+extern ID3D11Buffer *store_particleCloudVertexBuffer;
+extern ID3D11Buffer *store_particleCloudIndexBuffer;
 void *Store_SkinVirtualAlloc(int bytes);
 [[noreturn]] void Store_SkinAllocFatal();
 }
@@ -78,5 +81,14 @@ void R_InitDynamicMesh(GfxMeshData *mesh, unsigned indexCount, unsigned vertCoun
 	mesh->indexCount = 0;
 	mesh->vertSize = vertSize;
 	R_InitDynamicVertexBufferState(&mesh->vb, static_cast<int>(vertCount * vertSize));
+}
+// 140738DA0, Vulkan: the faithful geometry (r_particle_cloud.h) in two static buffers.
+void R_CreateParticleCloudBuffer()
+{
+	unsigned short indices[2][1024 * 6];
+	ParticleCloudVertex verts[2][1024 * 4];
+	R_BuildParticleCloud(verts, indices);
+	store_particleCloudVertexBuffer = Make(sizeof(verts), gfxvk::ENGINE_VERTEX_BUFFER, false, verts);
+	store_particleCloudIndexBuffer = Make(sizeof(indices), gfxvk::ENGINE_INDEX_BUFFER, false, indices);
 }
 #endif

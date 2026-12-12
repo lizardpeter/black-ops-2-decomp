@@ -82,6 +82,9 @@ void DestroyTextureStore(TextureStore *store)
 		return;
 	Lock lock(&store->lock);
 	FlushUploads(store->resources);
+	for (StagingTexture &texture : store->staging)
+		if (texture.live)
+			DestroyBuffer(store->resources, &texture.buffer);
 	// the views first, then the images they are views of
 	for (int pass = 0; pass < 2; ++pass)
 		for (uint32_t i = 0; i < TEXTURE_POOL_SIZE; ++i)
@@ -298,6 +301,47 @@ void CollectReleasedTextures(TextureStore *store, uint32_t finishedFrame)
 			store->released[kept++] = store->released[i];
 	}
 	store->releasedCount = kept;
+}
+
+StagingTexture *CreateStagingTexture(TextureStore *store, uint32_t width, uint32_t height, uint32_t depth, uint32_t dxgiFormat)
+{
+	FormatInfo info;
+	if (!DescribeDxgiFormat(dxgiFormat, &info) || info.blockSize != 1 || width == 0 || height == 0 || depth == 0)
+		return nullptr;
+	Lock lock(&store->lock);
+	StagingTexture *texture = nullptr;
+	for (StagingTexture &candidate : store->staging)
+		if (!candidate.live)
+		{
+			texture = &candidate;
+			break;
+		}
+	if (texture == nullptr)
+		return nullptr;
+	memset(texture, 0, sizeof(*texture));
+	texture->width = width;
+	texture->height = height;
+	texture->depth = depth;
+	texture->dxgiFormat = dxgiFormat;
+	texture->rowPitch = width * info.bytesPerBlock;
+	texture->depthPitch = texture->rowPitch * height;
+	BufferDesc desc = {};
+	desc.size = static_cast<VkDeviceSize>(texture->depthPitch) * depth;
+	desc.kind = BUFFER_STAGING;
+	if (!CreateBuffer(store->resources, &desc, &texture->buffer))
+		return nullptr;
+	texture->live = true;
+	return texture;
+}
+
+void ReleaseStagingTexture(TextureStore *store, StagingTexture *texture)
+{
+	if (texture == nullptr || !texture->live)
+		return;
+	Lock lock(&store->lock);
+	store->resources->device->vk.DeviceWaitIdle(store->resources->device->handle);
+	DestroyBuffer(store->resources, &texture->buffer);
+	memset(texture, 0, sizeof(*texture));
 }
 
 uint32_t LiveTextureCount(const TextureStore *store)

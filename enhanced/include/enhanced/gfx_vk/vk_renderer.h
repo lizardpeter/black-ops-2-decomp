@@ -12,6 +12,7 @@
 #include "enhanced/gfx_vk/vk_target.h"
 #include "enhanced/gfx_vk/vk_shader.h"
 #include "enhanced/gfx_vk/vk_buffer.h"
+#include "enhanced/gfx_vk/vk_query.h"
 
 namespace gfxvk {
 
@@ -30,6 +31,7 @@ struct Renderer
 	TargetStore targets;  // the views drawn into (StoreRenderTarget's colorView and depthView)
 	ShaderStore shaders;  // its compiler arena is allocated with the renderer
 	BufferStore buffers;
+	QueryStore queries;   // occlusion queries and the event queries used as fences
 	CommandContext immediate;                           // the render thread's (dx.context, gfxCmdBufState.prim.device)
 	CommandContext deferred[RENDERER_DEFERRED_CONTEXTS];  // the workers' (dx.cmdBuf[type].context[i])
 	uint32_t deferredCount;
