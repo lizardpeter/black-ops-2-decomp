@@ -773,6 +773,21 @@ float CL_GamepadAxisValue(LocalClientNum_t,int) { return 0.0f; }
 PlayerKeyState playerKeys[2];
 int I_stricmp(const char *,const char *) { return 0; }
 
+// WebM/url_load.cpp's worker (url_load_store.cpp, not replayed here)
+struct stbi_jpeg { alignas(8) unsigned char bytes[0x3798]; };  // the size of url_load_store.cpp's
+stbi_jpeg stbi_jpegYuv;
+FastCriticalSection url_loadLock;
+bool url_loadDestroying;
+thread_local void *stbi_allocFunc;
+thread_local void *stbi_freeFunc;
+thread_local void *stbi_memglob;
+thread_local int stbi_memglobUsed;
+thread_local int stbi_memglobSize;
+unsigned char *load_jpeg_image_yuv(stbi_jpeg *,int *,int *,int *,int *) { return nullptr; }
+extern "C" long long _time64(long long *) { return 0; }
+struct WebM_Url { bool Open(const char *,bool); };
+bool WebM_Url::Open(const char *,bool) { return false; }
+
 // WebM/WebM_camera_pc.cpp (webm_camera_pc_store.cpp, not replayed here)
 struct VideoCaptureDevice;
 extern "C" const unsigned long long PIN_CATEGORY_CAPTURE[2]{};

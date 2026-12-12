@@ -7609,3 +7609,143 @@ CASES.extend([
          {"times": (2000, 2000, 2010, 2000, 2000, 2010, 2000), "uninit_after": (1, 3)},
      )]},
 ])
+
+
+# ---- WebM/url_load.cpp: Url_Load_Work (140482C20) --------------------------------------------------------------------
+# The URL object's function table points at two functions faked here by name (its close at Sys_SetWebMStreamingEvent,
+# its read at WebM_Capture_Init); the decoded planes come from the faked load_jpeg_image_yuv.
+WORK_FUNCS = PLAY_BASE + 0xA000      # the URL function table
+WORK_YUV = PLAY_BASE + 0xA100        # the decoded planes
+_work = {}
+
+
+def _work_open(mu):
+    this = mu.reg_read(X.UC_X86_REG_RCX)
+    url = bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_RDX), 64)).split(b"\0")[0]
+    opens = _work["opens"]
+    n = _work["open_index"]
+    _work["open_index"] += 1
+    ok, length, impl = opens[min(n, len(opens) - 1)]
+    _play_log(b"OPEN", int.from_bytes(url[-6:].ljust(6, b"\0"), "little") | (mu.reg_read(X.UC_X86_REG_R8) & 0xFF) << 48)
+    if ok or impl:
+        _play["m"].program_write(this, struct.pack("<iIQQ", length, 0, WORK_FUNCS if impl != 2 else 0,
+                                                   0x7000 + n if impl else 0))
+    return 1 if ok else 0
+
+
+def _work_read(mu):
+    impl, buf = mu.reg_read(X.UC_X86_REG_RCX), mu.reg_read(X.UC_X86_REG_RDX)
+    size, wait = mu.reg_read(X.UC_X86_REG_R8) & 0xFFFFFFFF, mu.reg_read(X.UC_X86_REG_R9) & 0xFF
+    _play_log(b"READ", impl | size << 16 | wait << 48)
+    reads = _work["reads"]
+    n = _work["read_index"]
+    _work["read_index"] += 1
+    result = reads[min(n, len(reads) - 1)]
+    if 0 < result < 0x7FFFFFFF:
+        _play["m"].program_write(buf, bytes((n * 17 + i) & 0xFF for i in range(min(result, 64))))
+    return result & 0xFFFFFFFF
+
+
+def _work_close(mu):
+    _play_log(b"CLOS", mu.reg_read(X.UC_X86_REG_RCX))
+
+
+def _work_counter(mu):
+    t = _work["ticks"]
+    _work["tick_index"] += 1
+    return t[min(_work["tick_index"] - 1, len(t) - 1)]
+
+
+def _work_decode(mu):
+    ctx = mu.reg_read(X.UC_X86_REG_RCX)
+    _play_log(b"JPEG", ctx)
+    w, h, uvw, uvh = _work["decoded"]
+    rsp = mu.reg_read(X.UC_X86_REG_RSP)
+    out = [mu.reg_read(X.UC_X86_REG_RDX), mu.reg_read(X.UC_X86_REG_R8), mu.reg_read(X.UC_X86_REG_R9),
+           struct.unpack("<Q", bytes(mu.mem_read(rsp + 0x28, 8)))[0]]
+    for ptr, value in zip(out, (w, h, uvw, uvh)):
+        _play["m"].program_write(ptr, struct.pack("<i", value))
+    return WORK_YUV if _work["decode_ok"] else 0
+
+
+def _work_time(m, mu):
+    _play_log(b"TIME", mu.reg_read(X.UC_X86_REG_RCX))
+    mu.reg_write(X.UC_X86_REG_RAX, 0x65000000 + _work["time_calls"])
+    _work["time_calls"] += 1
+
+
+WORK_IMPORTS = {**PLAY_IMPORTS, "api-ms-win-crt-time-l1-1-0.dll!_time64": (_work_time, 1)}
+WORK_FAKES = {"?Open@WebM_Url@@QEAA_NPEBD_N@Z": _work_open, "WebM_Capture_Init": _work_read,
+              "Sys_SetWebMStreamingEvent": _work_close, "Sys_PerformanceCounter": _work_counter,
+              "load_jpeg_image_yuv": _work_decode}
+
+
+def work_setup(glob=True, bandwidth=False, pending=1, destroying=False, opens=((True, 3000, 1),), reads=(3000,),
+               ticks=(0,), decoded=(8, 4, 4, 2), decode_ok=True, width=12, height=4, desc=None, pitch=16,
+               free=17, read_locked=False, write_held=False, reader_on_glob=False, ticks_per_ms=1.0,
+               glob_write_held=False, contend_on_leave=False, write_on_leave=False):
+    """pending: how many requests are queued (each with its own image). opens: (ok, length, impl: 0 none, 1 set,
+    2 set without a function table) per Open. reads: each Read's result. ticks: the performance counter's values."""
+    def setup(w):
+        _play_reset(w, sleeps_until_free=2, free_on_sleep=(0x1441FC3B4,) if write_held else ())
+        _play.update(free_lock=(URL_GLOB,) if reader_on_glob or glob_write_held or contend_on_leave
+                     or write_on_leave else (),
+                     contend_on_leave=((URL_GLOB,) if contend_on_leave else ())
+                     + ((URL_GLOB + 4,) if write_on_leave else ()))
+        _work.update(opens=list(opens), open_index=0, reads=list(reads), read_index=0, ticks=list(ticks),
+                     tick_index=0, decoded=decoded, decode_ok=decode_ok, time_calls=0)
+        model = play_model(w, desc=desc, pitch=pitch)
+        play_image(w, model, width=width, height=height)
+        w.write(WORK_FUNCS, bytes(0x48) + struct.pack("<QQ", 0x1404B15A0, 0x1404B0F70))
+        w.write(WORK_YUV, bytes((i * 11 + 7) & 0xFF for i in range(0x200)))
+        w.write(0x1441FBFA8, struct.pack("<Q", URL_GLOB if glob else 0))
+        w.write(0x1441FC3B0, struct.pack("<ii", 0, 1 if write_held else 0))
+        w.u8(0x14413FEEE, 1 if destroying else 0)
+        w.write(URL_GLOB, struct.pack("<ii", 1 if reader_on_glob else 0, 1 if glob_write_held else 0))
+        w.write(URL_GLOB + 8, bytes(0x80))
+        w.write(URL_GLOB + 0x500008, struct.pack("<ii", 40, 2))
+        requests = [URL_GLOB + 0x500010 + 0x410 * i for i in range(20)]
+        for i in range(20):
+            w.write(requests[i], struct.pack("<iIQ", 100 + i, 0, PLAY_IMAGE) + b"http://x/%d.jpg\0" % i)
+        w.write(URL_GLOB + 0x505150, b"".join(struct.pack("<Q", requests[i] if i < pending else 0)
+                                             for i in range(20)))
+        w.write(URL_GLOB + 0x5051F0, b"".join(struct.pack("<Q", requests[19 - i] if i < free else 0)
+                                             for i in range(20)))
+        w.write(URL_GLOB + 0x505290, (b"http://speed/test\0" if bandwidth else b"\0").ljust(0x20, b"\0"))
+        w.write(URL_GLOB + 0x505490, struct.pack("<iIq", 77, 0, 5))
+        w.write(0x14438BD10, bytes([0x33]) * 0x3798)
+        w.write(0x140A4A5C0, struct.pack("<f", ticks_per_ms))
+    return setup
+
+
+CASES.extend([
+    {"name": "Url_Load_Work", "ret": "void", "builds": STORE, "imports": WORK_IMPORTS, "fakes": WORK_FAKES,
+     "inputs": [{"args": [], "setup": work_setup(**kw)} for kw in (
+         {}, {"glob": False}, {"pending": 0}, {"destroying": True}, {"pending": 3},
+         {"pending": 3, "opens": ((True, 3000, 1), (False, 0, 0), (True, 50, 1))},
+         {"opens": ((False, 0, 0),)}, {"opens": ((False, 0, 1),)}, {"opens": ((True, 3000, 0),)},
+         {"opens": ((False, 0, 2),)}, {"reads": (0,)}, {"reads": (-1,)}, {"reads": (0x7FFFFFFF,)},
+         {"decode_ok": False}, {"decoded": (9, 4, 4, 2)}, {"decoded": (8, 5, 4, 2)}, {"decoded": (8, 4, 4, 3)},
+         {"decoded": (6, 2, 3, 1)}, {"decoded": (0, 0, 0, 0)}, {"decoded": (12, 4, 0, 0)},
+         {"decoded": (8, 4, 4, 2), "pitch": 32}, {"desc": (0x10000, 12, 4)}, {"desc": (0, 12, 4)},
+         {"desc": (0x10000, 11, 4)}, {"width": 20, "height": 8, "decoded": (8, 4, 4, 2)},
+         {"free": 20}, {"free": 0}, {"write_held": True}, {"reader_on_glob": True},
+         {"bandwidth": True, "pending": 0, "opens": ((False, 0, 0),)},
+         {"bandwidth": True, "pending": 0, "opens": ((False, 0, 1),)},
+         {"bandwidth": True, "pending": 0, "reads": (1000,), "ticks": (0, 100, 600, 700, 900, 1800)},
+         {"bandwidth": True, "pending": 0, "reads": (0x7FFFFFFF, 1000, 0x7FFFFFFF, 50, 50),
+          "ticks": (0, 100, 501, 600, 700, 1200, 1700)},
+         {"bandwidth": True, "pending": 0, "reads": (-1, 10, 10), "ticks": (0, 10, 20, 2000)},
+         {"bandwidth": True, "pending": 0, "reads": (10, 10, -1), "ticks": (0, 501, 600, 700)},
+         {"bandwidth": True, "pending": 0, "opens": ((True, 0, 0),)},
+         {"bandwidth": True, "pending": 0, "opens": ((False, 0, 2),)},
+         {"glob_write_held": True}, {"contend_on_leave": True}, {"contend_on_leave": True, "pending": 2},
+         {"write_on_leave": True},
+         # limits between 2^63 and 2^64: the first phase's (x500) with the second ended by a failed read before
+         # its limit (x1000, past 2^64) is computed, then the second phase's alone
+         {"bandwidth": True, "pending": 0, "reads": (10, -1), "ticks": (0, -1, 0), "ticks_per_ms": 1.9e16},
+         {"bandwidth": True, "pending": 0, "reads": (10, 10), "ticks": (0, -1, 0, -1), "ticks_per_ms": 1.0e16},
+         {"bandwidth": True, "pending": 1, "opens": ((True, 0, 1), (True, 3000, 1)), "reads": (5, 5, 3000),
+          "ticks": (0, 501, 0, 1001)},
+     )]},
+])

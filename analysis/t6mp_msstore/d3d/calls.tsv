@@ -45,17 +45,17 @@ function	name	site	slot	interface	method	receiver	confidence
 1404828B0	Url_Load_Jpeg	140482B76	5	ID3D11Device	CreateTexture2D	dx.device	high
 1404828B0	Url_Load_Jpeg	140482BB5	7	ID3D11Device	CreateShaderResourceView	dx.device	high
 1404828B0	Url_Load_Jpeg	140482BCF	2	IUnknown	Release	unknown	medium
-140482C20		1404831D9	7		slot7	[[[global:1441FBFA8+0x505150]+0x8]+0x0]	low
-140482C20		1404831E9	10		slot10	unknown	low
-140482C20		1404831F4	2	IUnknown	Release	unknown	medium
-140482C20		140483223	2	IUnknown	Release	[[[global:1441FBFA8+0x505150]+0x8]+0x0]	medium
-140482C20		140483296	5	ID3D11Device	CreateTexture2D	dx.device	high
-140482C20		1404832D5	7	ID3D11Device	CreateShaderResourceView	dx.device	high
-140482C20		1404832E8	2	IUnknown	Release	unknown	medium
-140482C20		140483303	7		slot7	[[[global:1441FBFA8+0x505150]+0x8]+0x0]	low
-140482C20		14048332C	14	ID3D11DeviceContext	Map	dx.context	high
-140482C20		14048341C	15	ID3D11DeviceContext	Unmap	dx.context	high
-140482C20		140483427	2	IUnknown	Release	unknown	medium
+140482C20	Url_Load_Work	1404831D9	7		slot7	[[[global:1441FBFA8+0x505150]+0x8]+0x0]	low
+140482C20	Url_Load_Work	1404831E9	10		slot10	unknown	low
+140482C20	Url_Load_Work	1404831F4	2	IUnknown	Release	unknown	medium
+140482C20	Url_Load_Work	140483223	2	IUnknown	Release	[[[global:1441FBFA8+0x505150]+0x8]+0x0]	medium
+140482C20	Url_Load_Work	140483296	5	ID3D11Device	CreateTexture2D	dx.device	high
+140482C20	Url_Load_Work	1404832D5	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+140482C20	Url_Load_Work	1404832E8	2	IUnknown	Release	unknown	medium
+140482C20	Url_Load_Work	140483303	7		slot7	[[[global:1441FBFA8+0x505150]+0x8]+0x0]	low
+140482C20	Url_Load_Work	14048332C	14	ID3D11DeviceContext	Map	dx.context	high
+140482C20	Url_Load_Work	14048341C	15	ID3D11DeviceContext	Unmap	dx.context	high
+140482C20	Url_Load_Work	140483427	2	IUnknown	Release	unknown	medium
 1404869E0	WebM_UpdateImageTexture	140486A0C	7		slot7	[arg0+0x0]	low
 1404869E0	WebM_UpdateImageTexture	140486A1A	10		slot10	unknown	low
 1404869E0	WebM_UpdateImageTexture	140486A24	2	IUnknown	Release	unknown	medium
