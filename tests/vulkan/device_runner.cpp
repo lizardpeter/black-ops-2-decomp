@@ -12,6 +12,7 @@
 #include "enhanced/gfx_vk/vk_pipeline.h"
 #include "enhanced/gfx_vk/vk_texture.h"
 #include "enhanced/gfx_vk/vk_shader.h"
+#include "enhanced/gfx_vk/vk_buffer.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -1514,6 +1515,76 @@ static void RunShaders(Device *device)
 	delete store;
 }
 
+// -- the engine's vertex and index buffers (vk_buffer.cpp)
+
+static void RunBuffers(Device *device)
+{
+	std::printf("-- the engine's vertex and index buffers\n");
+	Allocator *allocator = new Allocator;
+	InitAllocator(allocator, device, 0);
+	Resources *resources = new Resources;
+	InitResources(resources, device, allocator, 0);
+	BufferStore *store = new BufferStore;
+	InitBufferStore(store, resources);
+	std::mt19937 random(77);
+
+	// a zone's vertex data: device-local, filled through staging, checked by copying it back
+	const std::vector<unsigned char> vertices = RandomBytes(random, 4000);
+	EngineBuffer *zone = CreateEngineBuffer(store, 4000, ENGINE_VERTEX_BUFFER, false, vertices.data());
+	BufferDesc readDesc = {4000, 0, BUFFER_READBACK};
+	Buffer readback = {};
+	bool ok = zone != nullptr && zone->regions == 1 && CreateBuffer(resources, &readDesc, &readback)
+		&& CopyBuffer(resources, &zone->buffer, 0, &readback, 0, 4000) && FlushUploads(resources)
+		&& std::memcmp(readback.memory.mapped, vertices.data(), 4000) == 0;
+	Check(ok, "a static vertex buffer holds the zone's bytes");
+	DestroyBuffer(resources, &readback);
+	Check(MapEngineBuffer(store, zone, true, 0) == nullptr, "a static buffer can't be mapped");
+	Check(CreateEngineBuffer(store, 0, ENGINE_VERTEX_BUFFER, true, nullptr) == nullptr
+		&& CreateEngineBuffer(store, 64, ENGINE_INDEX_BUFFER, false, nullptr) == nullptr, "an empty buffer, or a static one without data, refused");
+
+	// a dynamic buffer: each discard a fresh copy, appends in the current one
+	EngineBuffer *dynamic = CreateEngineBuffer(store, 256, ENGINE_INDEX_BUFFER, true, nullptr);
+	unsigned char *first = static_cast<unsigned char *>(MapEngineBuffer(store, dynamic, true, 0));
+	const VkDeviceSize firstOffset = dynamic != nullptr ? EngineBufferOffset(dynamic) : 0;
+	unsigned char *append = static_cast<unsigned char *>(MapEngineBuffer(store, dynamic, false, 0));
+	ok = first != nullptr && append == first && firstOffset == 256;
+	if (ok)
+	{
+		std::memset(first, 0xAB, 256);
+		unsigned char *second = static_cast<unsigned char *>(MapEngineBuffer(store, dynamic, true, 0));
+		ok = second != nullptr && second != first && EngineBufferOffset(dynamic) == 512 && first[0] == 0xAB;
+	}
+	Check(ok, "WRITE_DISCARD moves to a fresh copy at a new offset, NO_OVERWRITE stays, the old copy is left alone");
+	// frame 0 has taken copies 1 and 2; 0 and 3-7 are free: six more discards, then none
+	uint32_t taken = 0;
+	while (MapEngineBuffer(store, dynamic, true, 0) != nullptr && taken < 100)
+		++taken;
+	Check(taken == 6 && store->refusedDiscards == 1, "one frame takes each copy once, then is refused memory the GPU may be reading");
+	Check(MapEngineBuffer(store, dynamic, true, 1) == nullptr && store->refusedDiscards == 2, "and so is the next frame, while frame 0 may still be on the GPU");
+	Check(MapEngineBuffer(store, dynamic, true, 2) != nullptr, "two frames on, the copies are free again");
+	EngineBuffer *wrapped = CreateEngineBuffer(store, 16, ENGINE_VERTEX_BUFFER, true, nullptr);
+	ok = wrapped != nullptr && MapEngineBuffer(store, wrapped, true, 0xFFFFFFFFu) != nullptr;
+	for (uint32_t i = 0; ok && i < 7; ++i)
+		ok = MapEngineBuffer(store, wrapped, true, 0xFFFFFFFFu) != nullptr;
+	ok = ok && MapEngineBuffer(store, wrapped, true, 0) == nullptr && MapEngineBuffer(store, wrapped, true, 1) != nullptr;
+	Check(ok, "frame numbers compared across their wrap");
+
+	ReleaseEngineBuffer(store, zone, 5);
+	ReleaseEngineBuffer(store, dynamic, 5);
+	ReleaseEngineBuffer(store, wrapped, 6);
+	CollectReleasedBuffers(store, 5);
+	const bool partly = LiveBufferCount(store) == 1;
+	CollectReleasedBuffers(store, 6);
+	Check(partly && LiveBufferCount(store) == 0, "released buffers freed once their frame has finished");
+	DestroyBufferStore(store);
+	delete store;
+	DestroyResources(resources);
+	delete resources;
+	Check(allocator->stats.allocations == 0, "every buffer's memory given back");
+	DestroyAllocator(allocator);
+	delete allocator;
+}
+
 int main(int argc, char **argv)
 {
 	const bool validate = argc > 1 && std::strcmp(argv[1], "--validate") == 0;
@@ -1583,6 +1654,7 @@ int main(int argc, char **argv)
 	RunContexts(&device);
 	RunTextures(&device);
 	RunShaders(&device);
+	RunBuffers(&device);
 	RunPipelines(&device, std::getenv("GFXVK_TEST_SHADERS") != nullptr ? std::getenv("GFXVK_TEST_SHADERS") : ".");
 
 	if (messengerHandle != VK_NULL_HANDLE)

@@ -348,6 +348,17 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      are not in the repository), compiles them through the store, builds a declaration from out-of-order elements over
      two buffers with one the shader doesn't read, and draws with it: every pixel's colour is its own texture
      coordinate. 9 more checks.
+   - Vertex and index buffers (`vk_buffer.cpp`, and `enhanced/gfx_vk/r_buffers.cpp`): Load_VertexBuffer and
+     Load_IndexBuffer make device-local buffers filled through staging; R_InitDynamicVertexBufferState and
+     R_InitDynamicMesh make dynamic ones, R_ShutdownSkinnedVertexBuffers releases the skinned pool's. A dynamic
+     buffer is eight copies in one persistently mapped buffer: a WRITE_DISCARD map moves to the next copy (Direct3D
+     renames the buffer instead), WRITE_NO_OVERWRITE stays, and a draw binds at the current copy's offset. A copy is
+     taken again only two frames after it was last taken, once BeginFrame has waited for that frame; a frame that
+     discards one buffer more often than the copies allow gets no memory rather than memory the GPU may be reading,
+     and the store counts it. The engine functions that map these buffers (R_SetVertexData,
+     R_SetIndexDataIndexCount, RB_UploadDynamicBuffers) bind them on a command context, so they come with the
+     drawing. The test (10 more checks) found a bug of this layer's own before it was committed: a copy's frame was
+     stored plus one, with 0 for "never taken", so copies taken in frame 0xFFFFFFFF looked free in the next.
 5. **World:** static and dynamic geometry, the lit, depth and shadow passes on the worker contexts, post-processing,
    resolves, queries, Bink.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch
