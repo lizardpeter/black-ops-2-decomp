@@ -1,0 +1,91 @@
+// enhanced/include/enhanced/gfx_vk/vk_texture.h: the engine's textures (GfxImage) as Vulkan images
+// (docs/vulkan-renderer.md, "One place per engine object": a GfxImage's texture field holds an Image from here).
+//
+// What the engine asks for is described the way its Direct3D build describes it (Store_DescribeImage2D, 3D, Cube:
+// the format families of depth targets, attachment use with flag 0x20000, multisampling with 0x40000, a mip count of
+// 0 meaning the full chain) and made through vk_resources.h. Uploads follow Store_ImageUploadData and
+// Store_ImageUploadVolume: the same set of formats is uploaded and others are skipped as the engine skips them, but
+// with each format's real row and slice size (the engine's tables give 4 bytes a texel to the 8-byte formats 10 and
+// 11, and no slice size to several formats: bugs.tsv B0118, B0119).
+//
+// A released image may still be used by frames in flight; it is destroyed once the frame it was released in has
+// finished on the GPU (CollectReleasedTextures). Images come from a fixed pool. Every call takes the store's lock: the
+// engine creates and uploads textures from its loading threads as well as the render thread.
+//
+// Freestanding: no C++ library, no allocation beyond the device's.
+#pragma once
+#ifdef T6_VULKAN
+#include "enhanced/gfx_vk/vk_resources.h"
+
+namespace gfxvk {
+
+enum : uint32_t { TEXTURE_POOL_SIZE = 32768, TEXTURE_RELEASE_QUEUE = 8192 };
+
+// GfxImage.mapType
+enum EngineMapType : uint32_t { ENGINE_MAP_2D = 3, ENGINE_MAP_3D = 4, ENGINE_MAP_CUBE = 5 };
+
+// Store_DescribeImage2D's flags
+enum : uint32_t { ENGINE_IMAGE_TARGET = 0x20000, ENGINE_IMAGE_MULTISAMPLE = 0x40000 };
+
+struct EngineTextureDesc
+{
+	uint32_t mapType;               // EngineMapType
+	uint32_t width, height, depth;  // truncated to 16 bits, as the engine stores them
+	uint32_t levels;                // 0: every mip down to 1x1
+	uint32_t flags;                 // 2D only: ENGINE_IMAGE_TARGET, ENGINE_IMAGE_MULTISAMPLE
+	uint32_t format;                // DXGI
+};
+
+// D3D11_SUBRESOURCE_DATA, as the engine passes initial contents: one per subresource, mips inner, faces outer.
+struct SubresourceData
+{
+	const void *data;
+	uint32_t rowPitch;
+	uint32_t slicePitch;
+};
+static_assert(sizeof(void *) != 8 || sizeof(SubresourceData) == 16, "D3D11_SUBRESOURCE_DATA");
+
+struct ReleasedTexture
+{
+	Image *image;
+	uint32_t frame;  // the frame it was released in
+};
+
+struct TextureStore
+{
+	Resources *resources;
+	uint32_t msaaSamples;  // r_aaSamples: what ENGINE_IMAGE_MULTISAMPLE asks for (the engine's dx.multiSampleType)
+	volatile int lock;
+	Image images[TEXTURE_POOL_SIZE];
+	uint32_t freeImages[TEXTURE_POOL_SIZE];
+	uint32_t freeCount;
+	ReleasedTexture released[TEXTURE_RELEASE_QUEUE];
+	uint32_t releasedCount;
+};
+
+void InitTextureStore(TextureStore *store, Resources *resources, uint32_t msaaSamples);
+// The GPU must be idle: destroys every image still alive.
+void DestroyTextureStore(TextureStore *store);
+
+// The image Store_DescribeImage2D/3D/Cube describes, as an ImageDesc.
+bool DescribeEngineTexture(const EngineTextureDesc *engine, uint32_t msaaSamples, ImageDesc *desc);
+
+// Creates the image, and fills it from `initial` (one entry per subresource) when that is not null. Null when it can't
+// be made.
+Image *CreateEngineTexture(TextureStore *store, const EngineTextureDesc *engine, const SubresourceData *initial);
+
+// Store_ImageUploadData: one face's mip, rows tightly packed, for the formats the engine uploads; a volume's mip with
+// every slice. False (nothing uploaded) for a format the engine's upload skips.
+bool UploadEngineTexture(TextureStore *store, Image *image, uint32_t format, uint32_t face, uint32_t mip, const void *pixels);
+// Makes everything uploaded so far usable by the GPU (the engine's uploads take effect before its next draw).
+bool FlushEngineTextures(TextureStore *store);
+
+// Image_Release: the image goes once the frame `frame` has finished.
+void ReleaseEngineTexture(TextureStore *store, Image *image, uint32_t frame);
+// Destroys the images released in frames up to and including `finishedFrame`.
+void CollectReleasedTextures(TextureStore *store, uint32_t finishedFrame);
+
+uint32_t LiveTextureCount(const TextureStore *store);
+
+}  // namespace gfxvk
+#endif  // T6_VULKAN

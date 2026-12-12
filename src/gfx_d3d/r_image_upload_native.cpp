@@ -37,7 +37,8 @@ unsigned RowBytes(unsigned fmt,unsigned w,unsigned &step) {
     }
 }
 }
-// Store MP 1407770F0 / ZM 140774C30 / SP 14061C9E0.
+// Store MP 1407770F0 / ZM 140774C30 / SP 14061C9E0. The slice's subresource index and the slice-size table are
+// kept as the original has them (bugs.tsv B0119).
 extern "C" void Store_ImageUploadVolume(GfxImage *image,unsigned format,unsigned mip,const unsigned char *pixels)
 {
     const unsigned w=Mip(Read16(image,0x18),mip), h=Mip(Read16(image,0x1a),mip), d=Mip(Read16(image,0x1c),mip);
@@ -68,7 +69,7 @@ extern "C" void Store_ImageUploadVolume(GfxImage *image,unsigned format,unsigned
     Sys_LeaveCriticalSection(CRITSECT_DXCONTEXT);
     IUnknown_Release(resource);
 }
-// Store MP 140777440 / ZM 140774F80 / SP 14061CD30.
+// Store MP 140777440 / ZM 140774F80 / SP 14061CD30. Formats 10 and 11 get 4 bytes a texel here (bugs.tsv B0118).
 extern "C" void Store_ImageUploadData(GfxImage *image,unsigned format,int face,int mip,const unsigned char *pixels)
 {
     if(Bytes(image)[8]==4) { Store_ImageUploadVolume(image,format,mip,pixels); return; }

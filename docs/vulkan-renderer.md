@@ -318,7 +318,22 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
    The Khronos headers are the build machine's (`libvulkan-dev`, or a Vulkan SDK named by `VULKAN_SDK`), reached
    through a directory that holds only them; they are not copied into this repo.
 4. **First frame:** device and swapchain from R_CreateDeviceInternal, clears and present, then the 2D path
-   (RB_DrawStretchPic and the UI quads): the menus.
+   (RB_DrawStretchPic and the UI quads): the menus. Every function that calls Direct3D on the way from start-up to
+   the menus needs its Vulkan version first, since the Vulkan build has no Direct3D device to fall back on. Done so
+   far:
+   - `vk_renderer.h`: the renderer's one instance (device, memory, uploads, samplers, pipeline layout and cache,
+     textures) that the engine-facing functions work through.
+   - Textures (`vk_texture.cpp`, and `enhanced/gfx_vk/r_image.cpp` for the engine's functions):
+     Image_Create2DTexture_PC, Image_Create3DTexture_PC, Image_CreateCubeTexture_PC, Store_ImageUploadData,
+     Store_ImageUploadVolume and Image_Release. A GfxImage's texture field holds the renderer's image; each
+     function keeps the faithful one's bookkeeping (the size and type fields, the memory counters) and replaces only
+     the Direct3D work. Descriptions follow Store_DescribeImage2D/3D/Cube (the depth families, flag 0x20000 for
+     targets, 0x40000 for multisampling at r_aaSamples, 0 mips for the full chain); initial data is read as
+     D3D11_SUBRESOURCE_DATA, faces outer and mips inner; uploads take the formats the engine uploads and skip the
+     rest as it does, but at each format's real size (the original's tables are wrong for formats 10 and 11 and for
+     a volume's slices: bugs.tsv B0118, B0119). A released image is destroyed once the frame it was released in has
+     finished. The build's symbol table shows these replacing the faithful functions at their addresses. The test
+     adds 15 checks on lavapipe.
 5. **World:** static and dynamic geometry, the lit, depth and shadow passes on the worker contexts, post-processing,
    resolves, queries, Bink.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch

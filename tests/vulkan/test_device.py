@@ -56,7 +56,8 @@ def main():
                     "-DT6_VULKAN", f"-I{ROOT / 'enhanced' / 'include'}", ROOT / "tests" / "vulkan" / "device_runner.cpp",
                     ROOT / "enhanced" / "gfx_vk" / "vk_device.cpp", ROOT / "enhanced" / "gfx_vk" / "vk_memory.cpp",
                     ROOT / "enhanced" / "gfx_vk" / "vk_resources.cpp", ROOT / "enhanced" / "gfx_vk" / "vk_sampler.cpp",
-                    ROOT / "enhanced" / "gfx_vk" / "vk_context.cpp", ROOT / "enhanced" / "gfx_vk" / "vk_pipeline.cpp", "-lvulkan",
+                    ROOT / "enhanced" / "gfx_vk" / "vk_context.cpp", ROOT / "enhanced" / "gfx_vk" / "vk_pipeline.cpp",
+                    ROOT / "enhanced" / "gfx_vk" / "vk_texture.cpp", "-lvulkan",
                     "-pthread", "-o", runner], check=True)
     # the pipeline test's shaders, bound as the game's are (vk_pipeline.h)
     for stage in ("vert", "frag"):

@@ -10,6 +10,7 @@
 #include "enhanced/gfx_vk/vk_sampler.h"
 #include "enhanced/gfx_vk/vk_context.h"
 #include "enhanced/gfx_vk/vk_pipeline.h"
+#include "enhanced/gfx_vk/vk_texture.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -1110,6 +1111,145 @@ static void RunPipelines(Device *device, const char *shaderDir)
 	delete samplers;
 }
 
+// -- the engine's textures (vk_texture.cpp)
+
+static std::vector<unsigned char> RandomBytes(std::mt19937 &random, size_t size)
+{
+	std::vector<unsigned char> bytes(size);
+	for (unsigned char &b : bytes)
+		b = static_cast<unsigned char>(random());
+	return bytes;
+}
+
+static void RunTextures(Device *device)
+{
+	std::printf("-- the engine's textures\n");
+	ImageDesc desc;
+	EngineTextureDesc plain = {ENGINE_MAP_2D, 100, 30, 1, 0, 0, 71};
+	Check(DescribeEngineTexture(&plain, 4, &desc) && desc.type == IMAGE_2D && desc.mips == 7 && desc.usage == IMAGE_SAMPLED && desc.samples == 1,
+		"a 2D texture with 0 mips: the full chain, sampled only");
+	EngineTextureDesc colorTarget = {ENGINE_MAP_2D, 64, 64, 1, 1, ENGINE_IMAGE_TARGET, 28};
+	EngineTextureDesc depthTarget = {ENGINE_MAP_2D, 64, 64, 1, 1, ENGINE_IMAGE_TARGET, 45};
+	ImageDesc depthDesc;
+	Check(DescribeEngineTexture(&colorTarget, 4, &desc) && desc.usage == (IMAGE_SAMPLED | IMAGE_COLOR_TARGET)
+		&& DescribeEngineTexture(&depthTarget, 4, &depthDesc) && depthDesc.usage == (IMAGE_SAMPLED | IMAGE_DEPTH_TARGET),
+		"flag 0x20000: a render target, or a depth target for format 45");
+	EngineTextureDesc msaa = {ENGINE_MAP_2D, 64, 64, 1, 1, ENGINE_IMAGE_TARGET | ENGINE_IMAGE_MULTISAMPLE, 28};
+	ImageDesc single;
+	Check(DescribeEngineTexture(&msaa, 4, &desc) && desc.samples == 4 && DescribeEngineTexture(&msaa, 1, &single) && single.samples == 1
+		&& DescribeEngineTexture(&colorTarget, 4, &desc) && desc.samples == 1, "flag 0x40000 multisamples at r_aaSamples, only with more than one");
+	EngineTextureDesc cube = {ENGINE_MAP_CUBE, 32, 999, 1, 0, 0, 28};
+	EngineTextureDesc volume = {ENGINE_MAP_3D, 8, 8, 4, 1, 0, 28};
+	EngineTextureDesc wide = {ENGINE_MAP_2D, 0x10040, 0x20008, 1, 1, 0, 28};
+	ImageDesc volumeDesc, wideDesc;
+	Check(DescribeEngineTexture(&cube, 1, &desc) && desc.type == IMAGE_CUBE && desc.height == 32 && desc.mips == 6
+		&& DescribeEngineTexture(&volume, 1, &volumeDesc) && volumeDesc.depth == 4 && DescribeEngineTexture(&wide, 1, &wideDesc)
+		&& wideDesc.width == 0x40 && wideDesc.height == 8, "a cube takes one size, a volume its depth; sizes truncated to 16 bits");
+	EngineTextureDesc bad = {7, 4, 4, 1, 1, 0, 28};
+	Check(!DescribeEngineTexture(&bad, 1, &desc), "an unknown map type refused");
+
+	Allocator *allocator = new Allocator;
+	InitAllocator(allocator, device, 0);
+	Resources *resources = new Resources;
+	InitResources(resources, device, allocator, 0);
+	TextureStore *store = new TextureStore;
+	InitTextureStore(store, resources, 4);
+	std::mt19937 random(31);
+
+	// initial data as D3D11_SUBRESOURCE_DATA: every mip of a face, then the next face's
+	{
+		EngineTextureDesc desc2D = {ENGINE_MAP_2D, 16, 8, 1, 0, 0, 28};
+		std::vector<std::vector<unsigned char>> mips;
+		std::vector<SubresourceData> initial;
+		for (uint32_t mip = 0; mip < 5; ++mip)
+		{
+			const uint32_t w = std::max(16u >> mip, 1u), h = std::max(8u >> mip, 1u);
+			mips.push_back(RandomBytes(random, (w * 4 + 12) * h));
+			initial.push_back({mips.back().data(), w * 4 + 12, 0});
+		}
+		Image *image = CreateEngineTexture(store, &desc2D, initial.data());
+		bool ok = image != nullptr && image->desc.mips == 5;
+		for (uint32_t mip = 0; ok && mip < 5; ++mip)
+		{
+			const uint32_t w = std::max(16u >> mip, 1u), h = std::max(8u >> mip, 1u);
+			std::vector<unsigned char> got(w * 4 * h);
+			ok = ReadImage(resources, image, mip, 0, got.data());
+			for (uint32_t y = 0; ok && y < h; ++y)
+				ok = std::memcmp(got.data() + y * w * 4, mips[mip].data() + y * (w * 4 + 12), w * 4) == 0;
+		}
+		Check(ok, "a texture made with initial data for every mip (padded rows)");
+		ReleaseEngineTexture(store, image, 0);
+	}
+	{
+		EngineTextureDesc cubeDesc = {ENGINE_MAP_CUBE, 4, 4, 1, 2, 0, 28};
+		std::vector<std::vector<unsigned char>> faces;
+		std::vector<SubresourceData> initial;
+		for (uint32_t face = 0; face < 6; ++face)
+			for (uint32_t mip = 0; mip < 2; ++mip)
+			{
+				const uint32_t w = 4 >> mip;
+				faces.push_back(RandomBytes(random, w * w * 4));
+				initial.push_back({faces.back().data(), w * 4, 0});
+			}
+		Image *image = CreateEngineTexture(store, &cubeDesc, initial.data());
+		bool ok = image != nullptr && image->layers == 6;
+		for (uint32_t face = 0; ok && face < 6; ++face)
+			for (uint32_t mip = 0; ok && mip < 2; ++mip)
+			{
+				std::vector<unsigned char> got(faces[face * 2 + mip].size());
+				ok = ReadImage(resources, image, mip, face, got.data()) && got == faces[face * 2 + mip];
+			}
+		Check(ok, "a cube with initial data: faces outer, mips inner, as D3D11 numbers subresources");
+		// Store_ImageUploadData into one face's mip
+		const std::vector<unsigned char> replacement = RandomBytes(random, 2 * 2 * 4);
+		std::vector<unsigned char> got(replacement.size());
+		ok = UploadEngineTexture(store, image, 28, 3, 1, replacement.data()) && ReadImage(resources, image, 1, 3, got.data()) && got == replacement;
+		Check(ok, "Store_ImageUploadData: face 3's mip 1 replaced");
+		ReleaseEngineTexture(store, image, 0);
+	}
+	{
+		// the 8-byte format 10, at its real row size (the engine's table says 4 bytes a texel: B0118)
+		EngineTextureDesc floatDesc = {ENGINE_MAP_2D, 4, 4, 1, 1, 0, 10};
+		Image *image = CreateEngineTexture(store, &floatDesc, nullptr);
+		const std::vector<unsigned char> texels = RandomBytes(random, 4 * 4 * 8);
+		std::vector<unsigned char> got(texels.size());
+		bool ok = image != nullptr && UploadEngineTexture(store, image, 10, 0, 0, texels.data()) && ReadImage(resources, image, 0, 0, got.data()) && got == texels;
+		Check(ok, "format 10 (R16G16B16A16_FLOAT) uploaded at 8 bytes a texel");
+		Check(!UploadEngineTexture(store, image, 61, 0, 0, texels.data()), "a format the engine's upload skips (61) is skipped");
+		ReleaseEngineTexture(store, image, 0);
+	}
+	{
+		EngineTextureDesc volumeDesc2 = {ENGINE_MAP_3D, 4, 4, 3, 1, 0, 28};
+		Image *image = CreateEngineTexture(store, &volumeDesc2, nullptr);
+		const std::vector<unsigned char> texels = RandomBytes(random, 4 * 4 * 4 * 3);
+		std::vector<unsigned char> got(texels.size());
+		bool ok = image != nullptr && UploadEngineTexture(store, image, 28, 0, 0, texels.data()) && ReadImage(resources, image, 0, 0, got.data()) && got == texels;
+		Check(ok, "a volume's mip uploaded with every slice in place");
+		ReleaseEngineTexture(store, image, 0);
+	}
+	CollectReleasedTextures(store, 0);
+	Check(LiveTextureCount(store) == 0, "released textures destroyed once their frame has finished");
+	EngineTextureDesc small = {ENGINE_MAP_2D, 4, 4, 1, 1, 0, 28};
+	Image *late = CreateEngineTexture(store, &small, nullptr);
+	ReleaseEngineTexture(store, late, 10);
+	CollectReleasedTextures(store, 9);
+	const bool kept = LiveTextureCount(store) == 1;
+	CollectReleasedTextures(store, 10);
+	Check(kept && LiveTextureCount(store) == 0, "a texture released in frame 10 lives through frame 9's collection, not 10's");
+	Image *wrapped = CreateEngineTexture(store, &small, nullptr);
+	ReleaseEngineTexture(store, wrapped, 0xFFFFFFFFu);
+	CollectReleasedTextures(store, 1);
+	Check(LiveTextureCount(store) == 0, "frame numbers compared across their wrap");
+	const uint32_t allocations = allocator->stats.allocations;
+	DestroyTextureStore(store);
+	delete store;
+	DestroyResources(resources);
+	delete resources;
+	Check(allocations == 1 && allocator->stats.allocations == 0, "every texture's memory given back");
+	DestroyAllocator(allocator);
+	delete allocator;
+}
+
 int main(int argc, char **argv)
 {
 	const bool validate = argc > 1 && std::strcmp(argv[1], "--validate") == 0;
@@ -1177,6 +1317,7 @@ int main(int argc, char **argv)
 	RunResources(&device);
 	RunSamplers(&device);
 	RunContexts(&device);
+	RunTextures(&device);
 	RunPipelines(&device, std::getenv("GFXVK_TEST_SHADERS") != nullptr ? std::getenv("GFXVK_TEST_SHADERS") : ".");
 
 	if (messengerHandle != VK_NULL_HANDLE)
