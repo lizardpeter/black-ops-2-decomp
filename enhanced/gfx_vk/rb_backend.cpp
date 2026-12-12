@@ -33,6 +33,8 @@ void store_1407362F0();
 void WebM_FrameAllAutoFrames();
 extern bool store_1421E2467;
 extern bool store_14421181E;
+extern ID3D11Resource *store_143063C70;
+extern ID3D11Resource *store_143063C78;
 extern HANDLE store_143063C80;
 void R_ShutdownRenderTargets();
 void R_InitRenderTargets();
@@ -135,9 +137,86 @@ void RB_ResizeBuffers()
 	DX(doResizeBuffers) = false;
 }
 
+namespace {
+
+// A read of the back buffer asked for by another thread (R_GetBackBufferData, the screenshot command on the main
+// thread). Direct3D lets that thread copy the back buffer through the immediate context under its lock; the Vulkan
+// frame is the render thread's alone, so the render thread makes the copy at the end of its next frame, waits for it
+// and hands it over.
+struct BackBufferRead
+{
+	HANDLE done;           // set once `result` is the copy, or null
+	volatile LONG state;   // 0 nothing asked, 1 asked, 2 being made by the render thread
+	gfxvk::StagingTexture *result;
+};
+BackBufferRead s_backBufferRead;
+
+// On the render thread, before the frame is presented: the copy, when one was asked for.
+gfxvk::Image *BeginBackBufferRead(gfxvk::Renderer *renderer, gfxvk::StagingTexture **readback)
+{
+	*readback = nullptr;
+	if (_InterlockedCompareExchange(&s_backBufferRead.state, 2, 1) != 1)
+		return nullptr;
+	gfxvk::PassState *pass = gfxvk::RendererPass(renderer, DX(context));
+	const VkExtent2D extent = renderer->device.swapchain.extent;
+	if (pass == nullptr)
+		return nullptr;
+	// the back buffer is BGRA or RGBA as the surface has it: copied into an RGBA image (the Direct3D build's back
+	// buffer format) on the way
+	const gfxvk::ImageDesc desc = {gfxvk::IMAGE_2D, extent.width, extent.height, 1, 1, 0x1C, 1, gfxvk::IMAGE_SAMPLED};
+	gfxvk::Image *copy = gfxvk::CreateStoreImage(&renderer->textures, &desc);
+	*readback = gfxvk::CreateReadbackTexture(&renderer->textures, extent.width, extent.height, 0x1C);
+	if (copy != nullptr && *readback != nullptr)
+	{
+		gfxvk::CopyBackBuffer(pass, copy);
+		gfxvk::CopyImageToStaging(pass, *readback, copy);
+	}
+	return copy;
+}
+
+// After it: the frame waited for and the copy handed over (null if the frame never reached the GPU).
+void EndBackBufferRead(gfxvk::Renderer *renderer, gfxvk::Image *copy, gfxvk::StagingTexture *readback, uint32_t framesBefore)
+{
+	if (s_backBufferRead.state != 2)
+		return;
+	const bool submitted = renderer->device.frameNumber != framesBefore;
+	if (submitted && readback != nullptr && copy != nullptr && gfxvk::WaitFrame(&renderer->device, framesBefore))
+		s_backBufferRead.result = readback;
+	else
+	{
+		s_backBufferRead.result = nullptr;
+		gfxvk::ReleaseStagingTexture(&renderer->textures, readback, gfxvk::ReleaseFrame());
+	}
+	gfxvk::ReleaseEngineTexture(&renderer->textures, copy, gfxvk::ReleaseFrame());
+	_InterlockedExchange(&s_backBufferRead.state, 0);
+	SetEvent(s_backBufferRead.done);
+}
+
+}  // namespace
+
+gfxvk::StagingTexture *R_VkReadBackBuffer()
+{
+	if (s_backBufferRead.done == nullptr)
+		s_backBufferRead.done = CreateEventA(nullptr, FALSE, FALSE, nullptr);
+	if (s_backBufferRead.done == nullptr)
+		return nullptr;
+	s_backBufferRead.result = nullptr;
+	_InterlockedExchange(&s_backBufferRead.state, 1);
+	// a render thread that draws no frame (none to draw, or stopped) leaves the read undone
+	if (WaitForSingleObject(s_backBufferRead.done, 2000) != WAIT_OBJECT_0)
+	{
+		if (_InterlockedCompareExchange(&s_backBufferRead.state, 0, 1) == 1)
+			return nullptr;
+		WaitForSingleObject(s_backBufferRead.done, INFINITE);  // taken just now: its frame is under way
+	}
+	return s_backBufferRead.result;
+}
+
 // 140735BC0, Vulkan: the faithful end-of-frame chores around the renderer's present. While a high-resolution
-// screenshot is taken the frame is not presented, as in the Direct3D build; the copy of the back buffer it makes then
-// is not in the Vulkan renderer yet, so the screenshot's thread is released without one (docs/vulkan-renderer.md).
+// screenshot is taken the frame is not presented, as in the Direct3D build: the back buffer is copied into the tile
+// image and its staging copy, the frame submitted without presenting and waited for (the Direct3D build's map of the
+// staging copy waits for the copy; here the screenshot's thread is released only once it is made), and the next
+// frame draws on into the same swapchain image.
 void RB_SwapBuffers()
 {
 	gfxvk::Renderer *renderer = gfxvk::g_renderer;
@@ -145,9 +224,27 @@ void RB_SwapBuffers()
 	if (store_1421E2467 && store_14421181E)
 		store_1407362F0();
 	if (s_hiResShot.active)
+	{
+		Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
+		if (gfxvk::PassState *pass = gfxvk::RendererPass(renderer, DX(context)))
+		{
+			gfxvk::Image *tile = reinterpret_cast<gfxvk::Image *>(store_143063C70);
+			gfxvk::CopyBackBuffer(pass, tile);
+			gfxvk::CopyImageToStaging(pass, reinterpret_cast<gfxvk::StagingTexture *>(store_143063C78), tile);
+		}
+		Sys_LeaveCriticalSection(CRITSECT_DXCONTEXT);
+		if (!gfxvk::RendererFinishUnpresented(renderer))
+			Com_Printf(8, "^3The Vulkan renderer could not finish a screenshot tile's frame.\n");
 		SetEvent(store_143063C80);
+	}
 	else
+	{
+		gfxvk::StagingTexture *readback;
+		const uint32_t framesBefore = renderer->device.frameNumber;
+		gfxvk::Image *copy = BeginBackBufferRead(renderer, &readback);
 		gfxvk::RendererPresent(renderer, Dvar_GetBool(r_vsync) || Dvar_GetBool(r_loadingScreen));
+		EndBackBufferRead(renderer, copy, readback, framesBefore);
+	}
 	WebM_FrameAllAutoFrames();
 	if (Dvar_HasLatchedValue(r_texFilterQuality))
 	{

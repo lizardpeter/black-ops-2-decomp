@@ -101,7 +101,7 @@ void RB_SetUIStencilState(bool stencilWrite, unsigned char stencilIndex, unsigne
 		bits0 &= 0xe7ffffffu;
 		origStateBits[1] = bits1;
 		origStateBits[0] = bits0;
-		const gfxvk::StateObject *blend = gfxvk::BlendState(&gfxvk::g_renderer->states, bits0);
+		const auto *blend = reinterpret_cast<const gfxvk::StateObject *>(R_HW_CreateBlendState(bits0));
 		if (reinterpret_cast<const gfxvk::StateObject *>(gfxCmdBufState.blendState) != blend)
 		{
 			if (gfxvk::PassState *pass = gfxvk::RendererPass(gfxvk::g_renderer, gfxCmdBufState.prim.device))

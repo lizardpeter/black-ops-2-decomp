@@ -1659,8 +1659,13 @@ static void RunTargets(Device *device)
 		&& staging[STAGING_TEXTURE_POOL_SIZE - 1] != nullptr && staging[STAGING_TEXTURE_POOL_SIZE] == nullptr
 		&& CreateStagingTexture(textures, 4, 4, 1, 71) == nullptr, "staging volumes: tight pitches, mapped, a full pool and a compressed format refused");
 	for (StagingTexture *texture : staging)
-		ReleaseStagingTexture(textures, texture);
-	Check(CreateStagingTexture(textures, 0x200, 8, 4, 0x1c) != nullptr, "a released staging volume's place is taken again");
+		ReleaseStagingTexture(textures, texture, 5);
+	const bool kept = CreateStagingTexture(textures, 0x200, 8, 4, 0x1c) == nullptr;
+	CollectReleasedTextures(textures, 4);
+	const bool stillKept = CreateStagingTexture(textures, 0x200, 8, 4, 0x1c) == nullptr;
+	CollectReleasedTextures(textures, 5);
+	Check(kept && stillKept && CreateStagingTexture(textures, 0x200, 8, 4, 0x1c) != nullptr,
+		"a released staging volume's place is taken again once its frame has finished, not before");
 
 	DestroyContext(context);
 	delete context;
@@ -1836,7 +1841,7 @@ static void RunPasses(Device *device)
 	for (uint32_t i = 0; copied && i < 64; ++i)
 		copied = pixels[i] == static_cast<unsigned char>(i * 3);
 	Check(copied, "the staging texture's bytes in the image");
-	ReleaseStagingTexture(textures, staging);
+	ReleaseStagingTexture(textures, staging, 0);
 	ReleaseEngineTexture(textures, plane, 0);
 
 	ReleaseTargetView(targets, aView, 0);
@@ -1956,10 +1961,59 @@ static void RunCopies(Device *device)
 			"the back buffer's red copied, in the image's channel order");
 	}
 
+	// a frame that is not presented (a high-resolution screenshot's tile): its copy read back once it is waited for,
+	// and the next frame drawing on into the same, kept swapchain image
+	StagingTexture *readback = readBack ? CreateReadbackTexture(textures, device->swapchain.extent.width, device->swapchain.extent.height, 28) : nullptr;
+	StagingTexture *again = readBack ? CreateReadbackTexture(textures, device->swapchain.extent.width, device->swapchain.extent.height, 28) : nullptr;
+	if (readBack)
+	{
+		const float yellow[4] = {1, 1, 0, 1};
+		bool unpresented = ok && BeginFrame(device, &frame) == FRAME_OK;
+		commands = unpresented ? BeginContext(context, device->frameNumber % FRAME_SLOTS, nullptr) : VK_NULL_HANDLE;
+		unpresented = unpresented && commands != VK_NULL_HANDLE && readback != nullptr && again != nullptr;
+		const uint32_t image = device->imageIndex;
+		uint32_t unpresentedFrame = 0;
+		if (unpresented)
+		{
+			SetTargets(state, &back, 1, nullptr);
+			ClearColor(state, back, yellow);
+			PrepareDraw(state, nullptr);
+			CopyBackBuffer(state, backCopy);
+			CopyImageToStaging(state, readback, backCopy);
+			EndPass(state);
+			unpresentedFrame = device->frameNumber;
+			unpresented = EndContext(context) && EndFrame(device, &commands, 1, false) == FRAME_OK && device->imageHeld;
+		}
+		unpresented = unpresented && WaitFrame(device, unpresentedFrame) && FrameFinished(device, unpresentedFrame);
+		const unsigned char *bytes = readback != nullptr ? static_cast<const unsigned char *>(readback->buffer.memory.mapped) : nullptr;
+		Check(unpresented && bytes != nullptr && bytes[0] == 255 && bytes[1] == 255 && bytes[2] == 0 && bytes[3] == 255,
+			"a frame submitted without presenting, waited for: its back buffer copy readable by the CPU");
+		bool drawnOn = unpresented && BeginFrame(device, &frame) == FRAME_OK && device->imageIndex == image && !device->imageHeld;
+		commands = drawnOn ? BeginContext(context, device->frameNumber % FRAME_SLOTS, nullptr) : VK_NULL_HANDLE;
+		if (drawnOn && commands != VK_NULL_HANDLE)
+		{
+			SetTargets(state, &back, 1, nullptr);
+			PrepareDraw(state, nullptr);  // nothing cleared: what the last frame drew is kept
+			CopyBackBuffer(state, backCopy);
+			CopyImageToStaging(state, again, backCopy);
+			EndPass(state);
+			const uint32_t presentedFrame = device->frameNumber;
+			drawnOn = EndContext(context) && EndFrame(device, &commands, 1) == FRAME_OK && WaitFrame(device, presentedFrame);
+		}
+		else
+			drawnOn = false;
+		bytes = again != nullptr ? static_cast<const unsigned char *>(again->buffer.memory.mapped) : nullptr;
+		Check(drawnOn && bytes != nullptr && bytes[0] == 255 && bytes[1] == 255 && bytes[2] == 0,
+			"the next frame keeps the swapchain image and what it held, and presents it");
+		device->vk.DeviceWaitIdle(device->handle);
+	}
+
 	ReleaseTargetView(targets, targetView, 0);
 	ReleaseTargetView(targets, msView, 0);
 	ReleaseTargetView(targets, back, 0);
-	ReleaseStagingTexture(textures, staging);
+	ReleaseStagingTexture(textures, staging, 0);
+	ReleaseStagingTexture(textures, readback, 0);
+	ReleaseStagingTexture(textures, again, 0);
 	for (Image *image : {target, multisampled, copy, resolved, corner, volume, backCopy})
 		if (image != nullptr)
 			ReleaseEngineTexture(textures, image, 0);

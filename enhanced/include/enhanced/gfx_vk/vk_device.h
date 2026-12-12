@@ -207,6 +207,10 @@ struct Device
 	uint32_t frameNumber;      // frames begun
 	uint32_t imageIndex;       // the swapchain image of the frame being recorded
 	bool recording;
+	// The frame ended without presenting (EndFrame's `present` false, as the Direct3D build skips Present while a
+	// high-resolution screenshot is taken): its image is still ours, and the next frame draws on into it.
+	bool imageHeld;
+	bool imageAcquired;        // the frame being recorded acquired its image (its slot's semaphore is to be waited on)
 	bool exclusiveRequested;   // the swapchain was made with a fullscreen request chained
 	bool exclusiveHeld;        // the display is ours (AcquireFullScreenExclusive)
 };
@@ -241,11 +245,15 @@ bool CreateSwapchain(Device *device, const SwapchainDesc *desc);
 void DestroySwapchain(Device *device);
 
 // Begins the next frame: waits until its slot's previous frame has left the GPU, takes the next swapchain image and
-// starts the slot's command buffer with the image ready to be a colour attachment.
+// starts the slot's command buffer with the image ready to be a colour attachment. After a frame that was not
+// presented the image is the one that frame drew, kept as it is.
 FrameStatus BeginFrame(Device *device, VkCommandBuffer *commands);
 // Ends it: the frame's command buffer, then `commands` (the renderer's own primaries, at most
-// FRAME_MAX_COMMAND_BUFFERS) are submitted, the image is handed to presentation and the frame presented.
-FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands = nullptr, uint32_t commandCount = 0);
+// FRAME_MAX_COMMAND_BUFFERS) are submitted, the image is handed to presentation and the frame presented. With
+// `present` false the commands are submitted and the image kept for the next frame.
+FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands = nullptr, uint32_t commandCount = 0, bool present = true);
+// Waits until frame `frame` has finished on the GPU. False for the frame being recorded (it never would).
+bool WaitFrame(Device *device, uint32_t frame);
 
 // Exclusive fullscreen, application controlled (docs/vulkan-renderer.md, "Decided"): the swapchain is made with the
 // request in SwapchainDesc::next, then the display is taken here where the Direct3D build calls SetFullscreenState,

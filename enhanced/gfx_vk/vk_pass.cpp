@@ -577,6 +577,44 @@ void CopyStagingToImage(PassState *state, StagingTexture *source, Image *destina
 	Record(state, &barriers);
 }
 
+void CopyImageToStaging(PassState *state, StagingTexture *destination, Image *source)
+{
+	if (source == nullptr || destination == nullptr || !destination->readback)
+		return;
+	Image *const from = Owner(source);
+	if (from->desc.width != destination->width || from->desc.height != destination->height || from->desc.samples != 1 ||
+	    from->info.depth || from->info.bytesPerBlock * destination->width != destination->rowPitch)
+		return;
+	const VkCommandBuffer commands = CopyCommands(state);
+	if (commands == VK_NULL_HANDLE)
+		return;
+	Barriers barriers = {};
+	CopyLayouts layouts;
+	BeginCopyLayouts(&layouts, from);
+	CopyMove(state, &barriers, &layouts, 0, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
+	Record(state, &barriers);
+	VkBufferImageCopy region = {};
+	region.imageSubresource = Layers(from, 0);
+	region.imageSubresource.layerCount = 1;
+	region.imageExtent = {destination->width, destination->height, 1};
+	const Device *device = state->context->device;
+	device->vk.CmdCopyImageToBuffer(commands, from->handle, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, destination->buffer.handle, 1, &region);
+	EndCopyLayouts(&barriers, &layouts);
+	Record(state, &barriers);
+	// the copy's writes made visible to the host once the frame has finished (the fence wait does the rest)
+	VkMemoryBarrier2 host = {};
+	host.sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER_2;
+	host.srcStageMask = VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT;
+	host.srcAccessMask = VK_ACCESS_2_TRANSFER_WRITE_BIT;
+	host.dstStageMask = VK_PIPELINE_STAGE_2_HOST_BIT;
+	host.dstAccessMask = VK_ACCESS_2_HOST_READ_BIT;
+	VkDependencyInfo dependency = {};
+	dependency.sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO;
+	dependency.memoryBarrierCount = 1;
+	dependency.pMemoryBarriers = &host;
+	device->vk.CmdPipelineBarrier2(commands, &dependency);
+}
+
 void CopyImage(PassState *state, Image *destination, Image *source)
 {
 	if (source == nullptr || destination == nullptr)

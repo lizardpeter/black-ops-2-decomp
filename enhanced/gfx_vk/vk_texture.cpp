@@ -302,9 +302,17 @@ void CollectReleasedTextures(TextureStore *store, uint32_t finishedFrame)
 			store->released[kept++] = store->released[i];
 	}
 	store->releasedCount = kept;
+	for (StagingTexture &texture : store->staging)
+		if (texture.live && texture.released && static_cast<int32_t>(finishedFrame - texture.releasedFrame) >= 0)
+		{
+			DestroyBuffer(store->resources, &texture.buffer);
+			memset(&texture, 0, sizeof(texture));
+		}
 }
 
-StagingTexture *CreateStagingTexture(TextureStore *store, uint32_t width, uint32_t height, uint32_t depth, uint32_t dxgiFormat)
+namespace {
+
+StagingTexture *MakeStagingTexture(TextureStore *store, uint32_t width, uint32_t height, uint32_t depth, uint32_t dxgiFormat, bool readback)
 {
 	FormatInfo info;
 	if (!DescribeDxgiFormat(dxgiFormat, &info) || info.blockSize != 1 || width == 0 || height == 0 || depth == 0)
@@ -328,21 +336,35 @@ StagingTexture *CreateStagingTexture(TextureStore *store, uint32_t width, uint32
 	texture->depthPitch = texture->rowPitch * height;
 	BufferDesc desc = {};
 	desc.size = static_cast<VkDeviceSize>(texture->depthPitch) * depth;
-	desc.kind = BUFFER_STAGING;
+	desc.kind = readback ? BUFFER_READBACK : BUFFER_STAGING;
 	if (!CreateBuffer(store->resources, &desc, &texture->buffer))
 		return nullptr;
+	texture->readback = readback;
 	texture->live = true;
 	return texture;
 }
 
-void ReleaseStagingTexture(TextureStore *store, StagingTexture *texture)
+}  // namespace
+
+StagingTexture *CreateStagingTexture(TextureStore *store, uint32_t width, uint32_t height, uint32_t depth, uint32_t dxgiFormat)
 {
-	if (texture == nullptr || !texture->live)
+	return MakeStagingTexture(store, width, height, depth, dxgiFormat, false);
+}
+
+StagingTexture *CreateReadbackTexture(TextureStore *store, uint32_t width, uint32_t height, uint32_t dxgiFormat)
+{
+	return MakeStagingTexture(store, width, height, 1, dxgiFormat, true);
+}
+
+void ReleaseStagingTexture(TextureStore *store, StagingTexture *texture, uint32_t frame)
+{
+	if (texture == nullptr)
 		return;
 	Lock lock(&store->lock);
-	store->resources->device->vk.DeviceWaitIdle(store->resources->device->handle);
-	DestroyBuffer(store->resources, &texture->buffer);
-	memset(texture, 0, sizeof(*texture));
+	if (!texture->live || texture->released)
+		return;
+	texture->released = true;
+	texture->releasedFrame = frame;
 }
 
 uint32_t LiveTextureCount(const TextureStore *store)

@@ -171,11 +171,26 @@ void R_DrawIndexedPrimitive(const GfxCmdBufState *__restrict, GfxCmdBufPrimState
 		gfxvk::DrawIndexed(pass, &gfxvk::g_renderer->pipelines, static_cast<uint32_t>(args->triCount * 3), static_cast<uint32_t>(args->baseIndex), 0);
 }
 
+// 1407665C0 (MP; ZM 140764100, SP 14060C320), Vulkan: the renderer's blend state object for the bits (vk_state.h,
+// decoded through the same tables as the faithful D3D11_BLEND_DESC). The objects live with the renderer, one per
+// distinct description, as Direct3D 11 hands back one object per distinct description.
+ID3D11BlendState *R_HW_CreateBlendState(unsigned int stateBits0)
+{
+	return reinterpret_cast<ID3D11BlendState *>(const_cast<gfxvk::StateObject *>(gfxvk::BlendState(&gfxvk::g_renderer->states, stateBits0)));
+}
+
+// 1407666D0 (MP; ZM 140764210, SP 14060C430), Vulkan: the renderer's depth-stencil state object for the bits and
+// stencil write mask.
+ID3D11DepthStencilState *R_HW_CreateDepthStencilState(unsigned int stateBits1, unsigned char stencilMask)
+{
+	return reinterpret_cast<ID3D11DepthStencilState *>(const_cast<gfxvk::StateObject *>(gfxvk::DepthStencilState(&gfxvk::g_renderer->states, stateBits1, stencilMask)));
+}
+
 // 140766860 (MP; ZM 1407643A0, SP 14060C5C0), Vulkan: the state object for the bits and mask, bound unless the
 // state's cached one is the same; as in the faithful function, the cache is compared and not updated (bugs.tsv B0037).
 void R_HW_SetDepthStencilState(GfxCmdBufState *state, unsigned int stateBits1, unsigned char stencilRef, unsigned char stencilMask)
 {
-	const gfxvk::StateObject *object = gfxvk::DepthStencilState(&gfxvk::g_renderer->states, stateBits1, stencilMask);
+	const gfxvk::StateObject *object = StateOf(R_HW_CreateDepthStencilState(stateBits1, stencilMask));
 	if (StateOf(state->depthStencilState) != object)
 	{
 		if (gfxvk::PassState *pass = PassOf(state->prim.device))

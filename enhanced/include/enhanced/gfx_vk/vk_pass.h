@@ -147,6 +147,8 @@ void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount
 // CopyResource from a staging texture into an image of the same size and format (Bink's frames, the model lighting
 // volume).
 void CopyStagingToImage(PassState *state, StagingTexture *source, Image *destination);
+// CopyResource from an image into a readback staging texture of its size and format: its first mip and layer.
+void CopyImageToStaging(PassState *state, StagingTexture *destination, Image *source);
 // CopyResource between two images of the same size, format family, mips and samples: every mip and layer.
 void CopyImage(PassState *state, Image *destination, Image *source);
 // CopySubresourceRegion(destination, 0, 0, 0, 0, source, 0, nullptr): the first mip of the source's image (a view's

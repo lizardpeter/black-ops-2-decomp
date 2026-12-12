@@ -61,6 +61,9 @@ struct StagingTexture
 	uint32_t width, height, depth;
 	uint32_t dxgiFormat;
 	uint32_t rowPitch, depthPitch;
+	bool readback;  // D3D11_CPU_ACCESS_READ: copied into by the GPU and read by the CPU (else written by the CPU)
+	bool released;          // given back, and waiting for the frame it was released in to finish
+	uint32_t releasedFrame;
 };
 
 enum : uint32_t { STAGING_TEXTURE_POOL_SIZE = 64 };  // the model lighting's 2 and Bink's planes (4 per frame it buffers)
@@ -117,8 +120,12 @@ uint32_t LiveTextureCount(const TextureStore *store);
 // CreateTexture3D with D3D11_USAGE_STAGING and CPU write access (one mip). Null when the format has no Vulkan form or
 // the pool is full.
 StagingTexture *CreateStagingTexture(TextureStore *store, uint32_t width, uint32_t height, uint32_t depth, uint32_t dxgiFormat);
-// Rare (a device reset): waits for the GPU, which may still be copying from it.
-void ReleaseStagingTexture(TextureStore *store, StagingTexture *texture);
+// A staging texture the GPU copies into for the CPU to read (D3D11_USAGE_STAGING with D3D11_CPU_ACCESS_READ), mapped
+// for its whole life like the others; what a copy put there is readable once its frame has finished.
+StagingTexture *CreateReadbackTexture(TextureStore *store, uint32_t width, uint32_t height, uint32_t dxgiFormat);
+// Given back once frame `frame` has finished (CollectReleasedTextures), as the GPU may still be copying from or into it
+// until then. Safe from any thread.
+void ReleaseStagingTexture(TextureStore *store, StagingTexture *texture, uint32_t frame);
 
 }  // namespace gfxvk
 #endif  // T6_VULKAN

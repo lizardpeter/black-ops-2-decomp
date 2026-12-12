@@ -79,6 +79,11 @@ PassState *RendererPass(Renderer *renderer, void *engineContext);
 // IDXGISwapChain::Present: ends the frame (begun if nothing was recorded) and presents it. `vsync` picks FIFO or
 // immediate presentation; a change remakes the swapchain before the next frame, as does a swapchain out of date.
 FrameStatus RendererPresent(Renderer *renderer, bool vsync);
+// The frame ended without presenting and waited for on the GPU, so what it copied for the CPU can be read: the
+// Direct3D build's map of a staging copy, which waits for the copy, and its skipped Present while a high-resolution
+// screenshot is taken. The next frame draws on into the same swapchain image. False, with nothing ended, while a
+// worker's commands for the frame are being recorded or wait to be executed (they belong to this frame).
+bool RendererFinishUnpresented(Renderer *renderer);
 // The swapchain made again from swapchainDesc now, between frames (the render thread's), with the display taken again
 // if it was held.
 bool RendererRemakeSwapchain(Renderer *renderer);

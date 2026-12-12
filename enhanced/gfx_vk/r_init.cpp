@@ -467,7 +467,7 @@ void R_ReleaseDxResources()
 	}
 	for (int i = 0; i < 2; ++i)
 	{
-		gfxvk::ReleaseStagingTexture(&renderer->textures, static_cast<gfxvk::StagingTexture *>(modelLightGlob.stagingImages[i]));
+		gfxvk::ReleaseStagingTexture(&renderer->textures, static_cast<gfxvk::StagingTexture *>(modelLightGlob.stagingImages[i]), renderer->device.frameNumber);
 		modelLightGlob.stagingImages[i] = nullptr;
 	}
 	for (int i = 0; i < 2; ++i)

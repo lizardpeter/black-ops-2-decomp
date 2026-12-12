@@ -40,10 +40,10 @@ void BinkMoviePlayer::R_Cinematic_ReleaseImages(CinematicTextureSet *textureSet)
 	for (int i = 0; i < cinematicBinkGlob.binkTextureSet.bink_buffers.TotalFrames; ++i)
 	{
 		BINKFRAMETEXTURES *tex = &cinematicBinkGlob.binkTextureSet.textures[i];
-		gfxvk::ReleaseStagingTexture(textures, StagingOf(tex->Ytexture));
-		gfxvk::ReleaseStagingTexture(textures, StagingOf(tex->cRtexture));
-		gfxvk::ReleaseStagingTexture(textures, StagingOf(tex->cBtexture));
-		gfxvk::ReleaseStagingTexture(textures, StagingOf(tex->Atexture));
+		gfxvk::ReleaseStagingTexture(textures, StagingOf(tex->Ytexture), gfxvk::ReleaseFrame());
+		gfxvk::ReleaseStagingTexture(textures, StagingOf(tex->cRtexture), gfxvk::ReleaseFrame());
+		gfxvk::ReleaseStagingTexture(textures, StagingOf(tex->cBtexture), gfxvk::ReleaseFrame());
+		gfxvk::ReleaseStagingTexture(textures, StagingOf(tex->Atexture), gfxvk::ReleaseFrame());
 	}
 }
 

@@ -179,7 +179,9 @@ PassState *RendererPass(Renderer *renderer, void *engineContext)
 	return pass;
 }
 
-FrameStatus RendererPresent(Renderer *renderer, bool vsync)
+namespace {
+
+FrameStatus EndRendererFrame(Renderer *renderer, bool present)
 {
 	if (RendererFrameContext(renderer) == nullptr)
 		return FRAME_FAILED;
@@ -188,8 +190,30 @@ FrameStatus RendererPresent(Renderer *renderer, bool vsync)
 	if (EndContext(&renderer->immediate))
 	{
 		const VkCommandBuffer commands = renderer->immediate.commands[renderer->immediate.slot];
-		status = EndFrame(&renderer->device, &commands, 1);
+		status = EndFrame(&renderer->device, &commands, 1, present);
 	}
+	return status;
+}
+
+}  // namespace
+
+bool RendererFinishUnpresented(Renderer *renderer)
+{
+	for (uint32_t i = 0; i < renderer->deferredCount; ++i)
+		if (renderer->deferred[i].recording || renderer->deferredPasses[i].finished)
+			return false;
+	const FrameStatus status = EndRendererFrame(renderer, false);
+	if (status != FRAME_OK)
+	{
+		++renderer->frameFailures;
+		return false;
+	}
+	return WaitFrame(&renderer->device, renderer->device.frameNumber - 1);
+}
+
+FrameStatus RendererPresent(Renderer *renderer, bool vsync)
+{
+	const FrameStatus status = EndRendererFrame(renderer, true);
 	if (status == FRAME_FAILED)
 		++renderer->frameFailures;
 	if (status == FRAME_OUT_OF_DATE)

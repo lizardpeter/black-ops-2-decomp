@@ -166,6 +166,7 @@ void DestroySwapchainImages(Device *device)
 		swapchain->images[i] = VK_NULL_HANDLE;
 	}
 	swapchain->imageCount = 0;
+	device->imageHeld = false;  // a kept image goes with its swapchain
 }
 
 bool CreateFrameSlots(Device *device)
@@ -255,6 +256,18 @@ bool FrameFinished(const Device *device, uint32_t frame)
 	const FrameSlot *slot = &device->frames[frame % FRAME_SLOTS];
 	// not submitted: BeginFrame has waited for it and reset the slot (or the frame never reached the GPU)
 	return !slot->submitted || device->vk.GetFenceStatus(device->handle, slot->finished) == VK_SUCCESS;
+}
+
+bool WaitFrame(Device *device, uint32_t frame)
+{
+	const uint32_t age = device->frameNumber - frame;
+	if (age == 0 || age > 0x80000000u)
+		return false;
+	if (age > FRAME_SLOTS)
+		return true;
+	const FrameSlot *slot = &device->frames[frame % FRAME_SLOTS];
+	// the fence stays signalled: BeginFrame waits on it again and resets it
+	return !slot->submitted || device->vk.WaitForFences(device->handle, 1, &slot->finished, VK_TRUE, UINT64_MAX) == VK_SUCCESS;
 }
 
 void TransitionImage(const Device *device, VkCommandBuffer commands, VkImage image, VkImageLayout from, VkImageLayout to)
@@ -681,17 +694,23 @@ FrameStatus BeginFrame(Device *device, VkCommandBuffer *commands)
 		device->vk.ResetFences(device->handle, 1, &slot->finished);
 		slot->submitted = false;
 	}
-	const VkResult acquired = device->vk.AcquireNextImageKHR(device->handle, device->swapchain.handle, UINT64_MAX, slot->acquired, VK_NULL_HANDLE, &device->imageIndex);
-	if (acquired == VK_ERROR_OUT_OF_DATE_KHR)
-		return FRAME_OUT_OF_DATE;
-	if (acquired == VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT)
+	const bool held = device->imageHeld;
+	if (!held)
 	{
-		device->exclusiveHeld = false;
-		return FRAME_FULLSCREEN_LOST;
+		const VkResult acquired = device->vk.AcquireNextImageKHR(device->handle, device->swapchain.handle, UINT64_MAX, slot->acquired, VK_NULL_HANDLE, &device->imageIndex);
+		if (acquired == VK_ERROR_OUT_OF_DATE_KHR)
+			return FRAME_OUT_OF_DATE;
+		if (acquired == VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT)
+		{
+			device->exclusiveHeld = false;
+			return FRAME_FULLSCREEN_LOST;
+		}
+		// a suboptimal image is still ours and still presentable: the frame is drawn, and EndFrame reports it
+		if (acquired != VK_SUCCESS && acquired != VK_SUBOPTIMAL_KHR)
+			return FRAME_FAILED;
 	}
-	// a suboptimal image is still ours and still presentable: the frame is drawn, and EndFrame reports it
-	if (acquired != VK_SUCCESS && acquired != VK_SUBOPTIMAL_KHR)
-		return FRAME_FAILED;
+	device->imageHeld = false;
+	device->imageAcquired = !held;
 	if (device->vk.ResetCommandPool(device->handle, slot->pool, 0) != VK_SUCCESS)
 		return FRAME_FAILED;
 	VkCommandBufferBeginInfo beginInfo = {};
@@ -699,14 +718,15 @@ FrameStatus BeginFrame(Device *device, VkCommandBuffer *commands)
 	beginInfo.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
 	if (device->vk.BeginCommandBuffer(slot->commands, &beginInfo) != VK_SUCCESS)
 		return FRAME_FAILED;
-	// what the image held is not kept: the frame draws all of it
-	TransitionImage(device, slot->commands, device->swapchain.images[device->imageIndex], VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
+	// what a newly acquired image held is not kept: the frame draws all of it. A kept one is drawn on.
+	TransitionImage(device, slot->commands, device->swapchain.images[device->imageIndex],
+		held ? VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL : VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
 	device->recording = true;
 	*commands = slot->commands;
 	return FRAME_OK;
 }
 
-FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands, uint32_t commandCount)
+FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands, uint32_t commandCount, bool present)
 {
 	if (!device->recording)
 		return FRAME_FAILED;
@@ -715,6 +735,29 @@ FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands, uint32_t c
 	const uint32_t image = device->imageIndex;
 	if (device->vk.EndCommandBuffer(slot->commands) != VK_SUCCESS)
 		return FRAME_FAILED;
+	const VkPipelineStageFlags waitStage = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+	VkCommandBuffer submitted[FRAME_MAX_COMMAND_BUFFERS + 2];
+	uint32_t count = 0;
+	submitted[count++] = slot->commands;
+	for (uint32_t i = 0; i < commandCount && i < FRAME_MAX_COMMAND_BUFFERS; ++i)
+		submitted[count++] = commands[i];
+	VkSubmitInfo submit = {};
+	submit.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
+	submit.waitSemaphoreCount = device->imageAcquired ? 1 : 0;
+	submit.pWaitSemaphores = &slot->acquired;
+	submit.pWaitDstStageMask = &waitStage;
+	submit.pCommandBuffers = submitted;
+	if (!present)
+	{
+		// the image stays a colour attachment, still ours, for the next frame
+		submit.commandBufferCount = count;
+		if (device->vk.QueueSubmit(device->queue, 1, &submit, slot->finished) != VK_SUCCESS)
+			return FRAME_FAILED;
+		slot->submitted = true;
+		++device->frameNumber;
+		device->imageHeld = true;
+		return FRAME_OK;
+	}
 	// the image goes to presentation after everything the frame recorded
 	VkCommandBufferBeginInfo beginInfo = {};
 	beginInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
@@ -724,34 +767,22 @@ FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands, uint32_t c
 	TransitionImage(device, slot->present, device->swapchain.images[image], VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR);
 	if (device->vk.EndCommandBuffer(slot->present) != VK_SUCCESS)
 		return FRAME_FAILED;
-	VkCommandBuffer submitted[FRAME_MAX_COMMAND_BUFFERS + 2];
-	uint32_t count = 0;
-	submitted[count++] = slot->commands;
-	for (uint32_t i = 0; i < commandCount && i < FRAME_MAX_COMMAND_BUFFERS; ++i)
-		submitted[count++] = commands[i];
 	submitted[count++] = slot->present;
-	const VkPipelineStageFlags waitStage = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
-	VkSubmitInfo submit = {};
-	submit.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
-	submit.waitSemaphoreCount = 1;
-	submit.pWaitSemaphores = &slot->acquired;
-	submit.pWaitDstStageMask = &waitStage;
 	submit.commandBufferCount = count;
-	submit.pCommandBuffers = submitted;
 	submit.signalSemaphoreCount = 1;
 	submit.pSignalSemaphores = &device->swapchain.rendered[image];
 	if (device->vk.QueueSubmit(device->queue, 1, &submit, slot->finished) != VK_SUCCESS)
 		return FRAME_FAILED;
 	slot->submitted = true;
 	++device->frameNumber;
-	VkPresentInfoKHR present = {};
-	present.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
-	present.waitSemaphoreCount = 1;
-	present.pWaitSemaphores = &device->swapchain.rendered[image];
-	present.swapchainCount = 1;
-	present.pSwapchains = &device->swapchain.handle;
-	present.pImageIndices = &image;
-	const VkResult presented = device->vk.QueuePresentKHR(device->queue, &present);
+	VkPresentInfoKHR presentInfo = {};
+	presentInfo.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
+	presentInfo.waitSemaphoreCount = 1;
+	presentInfo.pWaitSemaphores = &device->swapchain.rendered[image];
+	presentInfo.swapchainCount = 1;
+	presentInfo.pSwapchains = &device->swapchain.handle;
+	presentInfo.pImageIndices = &image;
+	const VkResult presented = device->vk.QueuePresentKHR(device->queue, &presentInfo);
 	if (presented == VK_ERROR_OUT_OF_DATE_KHR || presented == VK_SUBOPTIMAL_KHR)
 		return FRAME_OUT_OF_DATE;
 	if (presented == VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT)

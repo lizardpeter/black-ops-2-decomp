@@ -34,6 +34,11 @@ inline uint32_t ReleaseFrame()
 
 }  // namespace gfxvk
 
+// The back buffer as the render thread's next frame leaves it, for a thread other than the render thread
+// (enhanced/gfx_vk/rb_backend.cpp): an RGBA readback staging texture of the swapchain's size, or null when no frame
+// came within two seconds. The caller gives it back (ReleaseStagingTexture).
+gfxvk::StagingTexture *R_VkReadBackBuffer();
+
 #ifdef T6_GFX_ENGINE_HELPERS
 // r_store_local.h's inline helpers that call Direct3D, for the Vulkan renderer (for files that include r_store_local.h;
 // define T6_GFX_ENGINE_HELPERS before this header).

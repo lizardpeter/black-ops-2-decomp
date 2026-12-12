@@ -531,9 +531,35 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      around saving the screen is not kept: it is taken only when the Direct3D device was made through NvAPI, which this
      build never does. 123 of the 147 now have Vulkan versions. The test (10 more checks) reads back each copy; without
      the swapchain image's return to an attachment the validation layers report it, and without the source mip's move
-     the mip chain is wrong. Left: TXAA (RB_ResolveTXAA, TxaaResolveDX), R_HW_CreateBlendState and
-     R_HW_CreateDepthStencilState (unused once state objects are the renderer's), RB_RenderThread, the DirectDraw memory
-     queries, screenshots and the WebM, VCS, URL image and playlist texture code.
+     the mip chain is wrong.
+   - R_HW_CreateBlendState and R_HW_CreateDepthStencilState (`r_state.cpp`) hand out the renderer's state objects for
+     the bits, and Load_CreateStateBits, R_HW_SetDepthStencilState and RB_SetUIStencilState call them as the faithful
+     functions do. 125 of the 147.
+   - Screenshots (`r_screenshot.cpp`, `jpeg_screenshot.cpp`, `demo_playback.cpp`, the swap in `rb_backend.cpp`). A
+     frame can end without presenting (EndFrame's `present`): its commands are submitted, the swapchain image stays
+     ours, and the next frame draws on into it, as the Direct3D build skips Present while a high-resolution screenshot
+     is taken. Readback staging textures (CPU-readable, mapped for their life) take copies of images. Each tile of a
+     high-resolution screenshot is copied from the back buffer into the tile image and its staging copy, the frame
+     ended unpresented and waited for, and only then is the screenshot's thread released, where the Direct3D build's
+     map of the staging copy waits for the copy instead. The screenshot command runs on the main thread, where the
+     Direct3D build copies the back buffer through the immediate context under its lock; the Vulkan frame belongs to
+     the render thread, so the main thread asks for the copy and the render thread makes it at the end of its next
+     frame, waits for it and hands it over (R_VkReadBackBuffer; no frame within two seconds is no picture).
+     Staging textures are now given back once their frame has finished instead of waiting for the whole device, which
+     no thread but the render thread may do while it submits. 128 of the 147. The test (5 more checks) reads back a
+     copy from a frame that was not presented, then checks the next frame keeps and presents the same image with what
+     it held; waiting on the acquire semaphore for a kept image hangs the frame.
+   - Not ported, with reasons:
+     - TXAA (RB_ResolveTXAA, TxaaResolveDX): NVIDIA's TXAA library, linked into the exe, draws with Direct3D 11
+       itself. The Direct3D build turns it on (r_txaaSupported) only when the device was made through NvAPI and the
+       library opened on it; the Vulkan build never does, so r_txaa is turned off as on any other card, and the
+       faithful RB_BloomLDR never calls RB_ResolveTXAA. A temporal resolve of the renderer's own is a later
+       enhancement.
+     - RB_RenderThread is the enhanced build's shared loop (`enhanced/gfx_d3d/rb_backend.cpp`), which calls the
+       renderer's own frame, resize and swapchain functions and makes no Direct3D call in the Vulkan build.
+     - R_GetDirectDrawAvailableVidMem and R_GetDirectDrawTotalVidMem query DirectDraw, not Direct3D 11, and work
+       without a Direct3D device.
+   - Left: the WebM video playback and capture, VCS, the URL image loads and the playlist population texture.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch
    on the GPU, Reflex, HDR.
 

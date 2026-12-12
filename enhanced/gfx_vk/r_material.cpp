@@ -50,8 +50,8 @@ void Load_CreateStateBits()
 		slope = static_cast<float>(polygonOffset);
 	}
 	stateBits->rasterizerState = reinterpret_cast<ID3D11RasterizerState *>(const_cast<gfxvk::StateObject *>(gfxvk::RasterState(states, bits0, bits1, bias, slope)));
-	stateBits->blendState = reinterpret_cast<ID3D11BlendState *>(const_cast<gfxvk::StateObject *>(gfxvk::BlendState(states, bits0)));
-	stateBits->depthStencilState = reinterpret_cast<ID3D11DepthStencilState *>(const_cast<gfxvk::StateObject *>(gfxvk::DepthStencilState(states, bits1, 0xff)));
+	stateBits->blendState = R_HW_CreateBlendState(bits0);
+	stateBits->depthStencilState = R_HW_CreateDepthStencilState(bits1, 0xff);
 }
 
 void Load_CreateMaterialPixelShader(GfxPixelShaderLoadDef *loadDef, MaterialPixelShader *mtlShader)
