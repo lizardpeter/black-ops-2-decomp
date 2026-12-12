@@ -65,3 +65,6 @@ CASES = [
                 for old in range(4) for new in range(4)
                 for t, reset in ((1000, 0), (1000, 1100), (1000, 1000), (1000, 900), (5, -7))]},
 ]
+
+CASES.append({"name": "Com_LocalClients_GetPrimaryDefault", "ret": "int", "builds": SERVER,
+              "inputs": [{"args": [], "setup": primary(v)} for v in (0, 1, -1, 3)]})

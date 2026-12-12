@@ -44,6 +44,13 @@ LocalClientNum_t Com_LocalClients_GetPrimary()
 	return primaryLocalClient;
 }
 
+// 006B5F00  qcommon/com_clients.cpp:272
+// The primary local client, or the first when none is set.
+LocalClientNum_t Com_LocalClients_GetPrimaryDefault()
+{
+	return primaryLocalClient != INVALID_LOCAL_CLIENT ? primaryLocalClient : LOCAL_CLIENT_0;
+}
+
 // 006B6300  qcommon/com_clients.cpp:615
 // A change of input device only takes after it has persisted for 200 ms. Switching to or from the gamepad rebinds the
 // vehicle controls.

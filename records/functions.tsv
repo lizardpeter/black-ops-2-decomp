@@ -1097,3 +1097,4 @@ CoDMPServer_PC	00A284C0	matches	src/gfx_d3d/r_font.cpp	R_NormalizedTextScale (as
 CoDMPServer_PC	00506940	matches	src/client/cl_main.cpp	CL_DrawTextWithCursor; tests/differential/test_cl_main.py
 CoDMPServer_PC	00982FA0	matches	src/client/splitscreen.cpp	CL_AllLocalClientsDisconnected; tests/differential/test_splitscreen.py
 CoDMPServer_PC	006C03C0	matches	src/qcommon/common.cpp	Field_Clear; tests/differential/test_common.py
+CoDMPServer_PC	006B5F00	matches	src/qcommon/com_clients.cpp	Com_LocalClients_GetPrimaryDefault; tests/differential/test_com_clients.py
