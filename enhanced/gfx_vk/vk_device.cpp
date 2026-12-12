@@ -353,6 +353,8 @@ bool CreateDevice(Device *device, const Host *host)
 	enabled.features.textureCompressionBC = VK_TRUE;
 	enabled.features.samplerAnisotropy = available.samplerAnisotropy;
 	device->samplerAnisotropy = available.samplerAnisotropy == VK_TRUE;
+	enabled.features.fillModeNonSolid = available.fillModeNonSolid;
+	device->fillModeNonSolid = available.fillModeNonSolid == VK_TRUE;
 	VkDeviceCreateInfo deviceInfo = {};
 	deviceInfo.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO;
 	deviceInfo.pNext = &enabled;

@@ -58,7 +58,7 @@ jobs:
           python-version: '3.12'
       - run: |
           sudo apt-get update
-          sudo apt-get install -y clang mesa-vulkan-drivers libvulkan-dev vulkan-tools vulkan-validationlayers
+          sudo apt-get install -y clang mesa-vulkan-drivers libvulkan-dev vulkan-tools vulkan-validationlayers glslang-tools
       - name: Device layer on lavapipe, and again under the validation layers
         run: python tests/vulkan/test_device.py --require-validation
   build:

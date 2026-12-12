@@ -287,11 +287,32 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      alignment, moving on to a buffer twice as large when it fills and keeping it for the slot's later frames.
    - The test adds: the sampler decoding and sharing; four threads recording at once with their constants copied
      where each asked; four secondaries clearing narrowing columns inside one pass, which comes out right only in
-     the engine's order; a ring growing and being reused; every ring buffer given back. 71 checks, then 74 under
-     the validation layers, which report nothing.
+     the engine's order; a ring growing and being reused; every ring buffer given back.
+   - `vk_pipeline.cpp`: the pipeline layout, the state bits and the pipelines. Measured over all 3923 shaders of
+     the multiplayer zones, vertex shaders declare cb0-cb3 only and pixel shaders cb0-cb3, t0-t15 and s0-s15:
+     36 bindings, more than the 32 push descriptors devices guarantee. So set 0 is pushed (the constant buffers at
+     bindings 0-3, the textures at 4-19, which change per draw) and set 1 holds the samplers (0-15) as descriptor
+     sets made once per combination and kept (a hashed cache, safe for the workers); the shader compiler is given
+     the same layout. A GfxStateBits' two words become the rasterizer, blend and depth-stencil state exactly as
+     Load_CreateStateBits, R_HW_CreateBlendState and R_HW_CreateDepthStencilState build theirs, through the same
+     tables (the test checks them against `r_store_local.h`) and with their quirks: stencil only when the front
+     face asks, a one-sided stencil copied to the back face, a blend with no valid D3D11 value leaving the default
+     state as a failed CreateBlendState does. Viewport (flipped, Direct3D's y down), scissor, depth bias (the
+     shadow maps' from sm_polygonOffsetBias/Scale), stencil reference and write mask are dynamic. Pipelines go
+     through a VkPipelineCache whose data is saved and given back next time; data the driver doesn't recognise is
+     ignored, or the cache starts empty. Wireframe (state bit 31) needs fillModeNonSolid, enabled where present.
+   - The test adds: the state decoding (culling, wireframe, write masks, blending and its invalid cases, polygon
+     offsets, one- and two-sided stencil), the layout and the sampler-set cache, then real draws with GLSL shaders
+     bound as the game's are: a textured quad that comes out with Direct3D's orientation (the texture's top-left
+     at the target's, clockwise triangles front-facing; with Vulkan's default winding it fails), front-face
+     culling, alpha blending, and reversed depth with GREATER keeping the nearer of three quads; and the pipeline
+     cache saved, reloaded and fed garbage (lavapipe's cache data is a 32-byte header: the reload is exercised,
+     the caching itself is only measured on a real driver). 90 checks, then 93 under the validation layers, which
+     report nothing.
 
-   Not done yet: the images and buffers behind the engine's own fields (GfxImage, the vertex and index buffers), the
-   pipeline layout with its push descriptors, the pipelines and their cache. The Windows host and the exclusive fullscreen calls compile for Windows but
+   Not done yet: the engine's own objects on top of this: GfxImage's texture, the vertex and index buffers, the
+   vertex declarations as VertexLayouts, a material's pipelines made when its zone loads, and the cache file in the
+   game folder. That is the first frame's work (step 4). The Windows host and the exclusive fullscreen calls compile for Windows but
    have not run: no test machine here has a display, so they are first exercised with the first frame (step 4).
 
    The Khronos headers are the build machine's (`libvulkan-dev`, or a Vulkan SDK named by `VULKAN_SDK`), reached
@@ -320,6 +341,11 @@ Each step is checked against frames from the Direct3D 11 build on the same scene
   quietly use a borderless window.
 
 ## Open
+
+- **D3D11's blend validation with blending off.** The pipelines treat a blend description the engine's tables make
+  invalid (a 0 factor or operation) as CreateBlendState failing only when blending is on. Whether the D3D11 runtime
+  also rejects such a description with blending off (which would leave those materials on the default state, every
+  channel written, whatever their write mask) is to be checked on Windows before the switch-over.
 
 - **Zombies and campaign.** Everything here is measured on multiplayer. The Zombies and campaign exes have the same
   renderer at other addresses; their census and shaders follow multiplayer.

@@ -78,7 +78,34 @@ namespace gfxvk {
 	X(CreateSampler) \
 	X(DestroySampler) \
 	X(CmdExecuteCommands) \
-	X(CmdClearAttachments)
+	X(CmdClearAttachments) \
+	X(CreateShaderModule) \
+	X(DestroyShaderModule) \
+	X(CreateDescriptorSetLayout) \
+	X(DestroyDescriptorSetLayout) \
+	X(CreatePipelineLayout) \
+	X(DestroyPipelineLayout) \
+	X(CreateDescriptorPool) \
+	X(DestroyDescriptorPool) \
+	X(AllocateDescriptorSets) \
+	X(UpdateDescriptorSets) \
+	X(CreatePipelineCache) \
+	X(DestroyPipelineCache) \
+	X(GetPipelineCacheData) \
+	X(CreateGraphicsPipelines) \
+	X(DestroyPipeline) \
+	X(CmdBindPipeline) \
+	X(CmdBindDescriptorSets) \
+	X(CmdPushDescriptorSetKHR) \
+	X(CmdBindVertexBuffers) \
+	X(CmdBindIndexBuffer) \
+	X(CmdDraw) \
+	X(CmdDrawIndexed) \
+	X(CmdSetViewport) \
+	X(CmdSetScissor) \
+	X(CmdSetDepthBias) \
+	X(CmdSetStencilReference) \
+	X(CmdSetStencilWriteMask)
 
 // vkGetPhysicalDeviceSurfacePresentModes2EXT and the two calls that take and give back the display: declared in the
 // Windows-only header, written out here so this header stays the same everywhere.
@@ -160,7 +187,8 @@ struct Device
 	VkPhysicalDeviceProperties properties;
 	VkPhysicalDeviceMemoryProperties memory;
 	bool fullScreenExclusive;  // VK_EXT_full_screen_exclusive is enabled (docs/vulkan-renderer.md, "Decided")
-	bool samplerAnisotropy;    // enabled where the device has it (r_texFilterAnisoMax needs it)
+	bool samplerAnisotropy;    // enabled where the device has it (r_texFilterQuality's anisotropic filters)
+	bool fillModeNonSolid;     // enabled where the device has it (state bit 31's wireframe)
 	Swapchain swapchain;
 	FrameSlot frames[FRAME_SLOTS];
 	uint32_t frameNumber;      // frames begun

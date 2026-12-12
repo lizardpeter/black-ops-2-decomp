@@ -9,10 +9,15 @@
 #include "enhanced/gfx_vk/vk_resources.h"
 #include "enhanced/gfx_vk/vk_sampler.h"
 #include "enhanced/gfx_vk/vk_context.h"
+#include "enhanced/gfx_vk/vk_pipeline.h"
 
 #include <algorithm>
 #include <cstdio>
+#include <cmath>
+#include <cstdlib>
 #include <cstring>
+#include <fstream>
+#include <string>
 #include <map>
 #include <memory>
 #include <random>
@@ -771,6 +776,340 @@ static void RunContexts(Device *device)
 	delete allocator;
 }
 
+// -- pipelines (vk_pipeline.cpp)
+
+static std::vector<uint32_t> ReadSpirv(const std::string &path)
+{
+	std::ifstream file(path, std::ios::binary);
+	std::vector<char> bytes((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+	std::vector<uint32_t> words(bytes.size() / 4);
+	if (!words.empty())
+		std::memcpy(words.data(), bytes.data(), words.size() * 4);
+	return words;
+}
+
+// State bits as the engine's materials carry them (GfxStateBits.loadBits)
+enum : uint32_t
+{
+	WRITE_RGBA = 0x18000000u,
+	CULL_NONE = 0u << 14,
+	CULL_BACK = 2u << 14,   // CULL_TABLE[2] = D3D11_CULL_BACK
+	CULL_FRONT = 3u << 14,  // CULL_TABLE[3] = D3D11_CULL_FRONT
+	// SRC_ALPHA, INV_SRC_ALPHA, ADD for colour; ONE, ZERO, ADD for alpha
+	ALPHA_BLEND = 5u | (6u << 4) | (1u << 8) | (2u << 16) | (1u << 20) | (1u << 24),
+	NO_DEPTH = 2u,                      // bits1 bit 1: depth off
+	DEPTH_GREATER_WRITE = 1u | (1u << 2),  // write, DEPTH_TEST_TABLE[1] = GREATER
+};
+
+struct DrawTest
+{
+	Device *device;
+	Resources *resources;
+	CommandContext *context;
+	PipelineLayout *layout;
+	PipelineCache *cache;
+	SamplerTable *samplers;
+	VkShaderModule vertex, pixel;
+	VertexLayout vertexLayout;
+	Buffer quad;
+	Image texture;
+	Image color;
+	Image depth;
+};
+
+static void DepthBarrier(Device *device, VkCommandBuffer commands, VkImage image, VkImageLayout from, VkImageLayout to)
+{
+	VkImageMemoryBarrier2 barrier = {};
+	barrier.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2;
+	barrier.srcStageMask = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT;
+	barrier.srcAccessMask = VK_ACCESS_2_MEMORY_WRITE_BIT;
+	barrier.dstStageMask = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT;
+	barrier.dstAccessMask = VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT;
+	barrier.oldLayout = from;
+	barrier.newLayout = to;
+	barrier.srcQueueFamilyIndex = barrier.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+	barrier.image = image;
+	barrier.subresourceRange = {VK_IMAGE_ASPECT_DEPTH_BIT, 0, 1, 0, 1};
+	VkDependencyInfo dependency = {};
+	dependency.sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO;
+	dependency.imageMemoryBarrierCount = 1;
+	dependency.pImageMemoryBarriers = &barrier;
+	device->vk.CmdPipelineBarrier2(commands, &dependency);
+}
+
+struct Quad
+{
+	uint32_t bits0, bits1;
+	float offset[4];  // x, y, depth
+	float tint[4];
+};
+
+// Clears the target to `clear`, draws the quads in order with their own pipelines, and reads the target back.
+static bool Draw(DrawTest *test, const float clear[4], const Quad *quads, uint32_t count, std::vector<unsigned char> *pixels, bool withDepth)
+{
+	Device *device = test->device;
+	PassFormats pass = {};
+	pass.colorCount = 1;
+	pass.colors[0] = test->color.format;
+	pass.depth = withDepth ? test->depth.format : VK_FORMAT_UNDEFINED;
+	pass.samples = VK_SAMPLE_COUNT_1_BIT;
+	std::vector<VkPipeline> pipelines(count, VK_NULL_HANDLE);
+	for (uint32_t i = 0; i < count; ++i)
+	{
+		PipelineDesc desc = {};
+		desc.vertex = test->vertex;
+		desc.pixel = test->pixel;
+		desc.vertexLayout = &test->vertexLayout;
+		desc.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
+		desc.stateBits0 = quads[i].bits0;
+		desc.stateBits1 = quads[i].bits1;
+		desc.pass = pass;
+		if (!CreatePipeline(test->cache, test->layout, &desc, &pipelines[i]))
+			return false;
+	}
+	VkCommandBuffer commands = BeginContext(test->context, 0, nullptr);
+	bool ok = commands != VK_NULL_HANDLE;
+	if (ok)
+	{
+		const uint32_t width = test->color.desc.width, height = test->color.desc.height;
+		TransitionImage(device, commands, test->color.handle, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
+		if (withDepth)
+			DepthBarrier(device, commands, test->depth.handle, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL);
+		VkRenderingAttachmentInfo color = {};
+		color.sType = VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO;
+		color.imageView = test->color.targetView;
+		color.imageLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+		color.loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
+		color.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
+		std::memcpy(color.clearValue.color.float32, clear, 16);
+		VkRenderingAttachmentInfo depth = color;
+		depth.imageView = test->depth.targetView;
+		depth.imageLayout = VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL;
+		depth.clearValue.depthStencil = {0.0f, 0};  // reversed depth: far is 0
+		depth.storeOp = VK_ATTACHMENT_STORE_OP_DONT_CARE;
+		VkRenderingInfo rendering = {};
+		rendering.sType = VK_STRUCTURE_TYPE_RENDERING_INFO;
+		rendering.renderArea.extent = {width, height};
+		rendering.layerCount = 1;
+		rendering.colorAttachmentCount = 1;
+		rendering.pColorAttachments = &color;
+		rendering.pDepthAttachment = withDepth ? &depth : nullptr;
+		device->vk.CmdBeginRendering(commands, &rendering);
+		// Direct3D's viewport: y down from the top, as a flipped Vulkan viewport
+		VkViewport viewport = {0.0f, static_cast<float>(height), static_cast<float>(width), -static_cast<float>(height), 0.0f, 1.0f};
+		VkRect2D scissor = {{0, 0}, {width, height}};
+		VkSampler bound[PIPELINE_SAMPLERS] = {};
+		bound[0] = GetSampler(test->samplers, 0, 0x00);  // point, wrapping
+		const VkDescriptorSet samplerSet = SamplerSet(test->layout, bound);
+		ok = samplerSet != VK_NULL_HANDLE;
+		for (uint32_t i = 0; ok && i < count; ++i)
+		{
+			device->vk.CmdBindPipeline(commands, VK_PIPELINE_BIND_POINT_GRAPHICS, pipelines[i]);
+			device->vk.CmdSetViewport(commands, 0, 1, &viewport);
+			device->vk.CmdSetScissor(commands, 0, 1, &scissor);
+			device->vk.CmdSetDepthBias(commands, 0.0f, 0.0f, 0.0f);
+			device->vk.CmdSetStencilReference(commands, VK_STENCIL_FACE_FRONT_AND_BACK, 0);
+			device->vk.CmdSetStencilWriteMask(commands, VK_STENCIL_FACE_FRONT_AND_BACK, 0xFF);
+			Constants placement, tint;
+			ok = AllocateConstants(test->context, 16, &placement) && AllocateConstants(test->context, 16, &tint);
+			if (!ok)
+				break;
+			std::memcpy(placement.data, quads[i].offset, 16);
+			std::memcpy(tint.data, quads[i].tint, 16);
+			PushConstantBuffer(test->layout, commands, 0, placement.buffer, placement.offset, 16);
+			PushConstantBuffer(test->layout, commands, 1, tint.buffer, tint.offset, 16);
+			PushTexture(test->layout, commands, 0, test->texture.view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+			BindSamplerSet(test->layout, commands, samplerSet);
+			const VkDeviceSize zero = 0;
+			device->vk.CmdBindVertexBuffers(commands, 0, 1, &test->quad.handle, &zero);
+			device->vk.CmdDraw(commands, 6, 1, 0, 0);
+		}
+		device->vk.CmdEndRendering(commands);
+		TransitionImage(device, commands, test->color.handle, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_GENERAL);
+		ok = EndContext(test->context) && ok && SubmitAndWait(device, commands);
+	}
+	for (VkPipeline pipeline : pipelines)
+		device->vk.DestroyPipeline(device->handle, pipeline, nullptr);
+	test->color.layout = VK_IMAGE_LAYOUT_GENERAL;
+	pixels->assign(test->color.desc.width * test->color.desc.height * 4, 0);
+	return ok && ReadImage(test->resources, &test->color, 0, 0, pixels->data());
+}
+
+static bool Near(unsigned char got, float want)
+{
+	return std::fabs(got - want * 255.0f) <= 1.5f;
+}
+
+// Every pixel of the quadrant (0 top-left, 1 top-right, 2 bottom-left, 3 bottom-right) is the colour.
+static bool QuadrantIs(const std::vector<unsigned char> &pixels, uint32_t size, uint32_t quadrant, const float rgba[4])
+{
+	const uint32_t half = size / 2, x0 = (quadrant & 1) * half, y0 = (quadrant >> 1) * half;
+	for (uint32_t y = y0; y < y0 + half; ++y)
+		for (uint32_t x = x0; x < x0 + half; ++x)
+			for (uint32_t c = 0; c < 4; ++c)
+				if (!Near(pixels[(y * size + x) * 4 + c], rgba[c]))
+					return false;
+	return true;
+}
+
+static void RunPipelines(Device *device, const char *shaderDir)
+{
+	std::printf("-- pipelines\n");
+	// the state bits, decoded as the engine's own decoders build their D3D11 descriptions
+	StateDescription state;
+	DescribeState(WRITE_RGBA | CULL_BACK, 0, &state);
+	Check(state.cullMode == VK_CULL_MODE_BACK_BIT && state.polygonMode == VK_POLYGON_MODE_FILL && !state.blend.blendEnable
+		&& state.blend.colorWriteMask == 0xF && state.depthTest && !state.depthWrite && state.depthCompare == VK_COMPARE_OP_ALWAYS,
+		"opaque bits: back culling, no blending, RGBA written, depth tested (ALWAYS) without writing");
+	DescribeState(0x08000000u | CULL_FRONT | 0x80000000u, NO_DEPTH, &state);
+	Check(state.cullMode == VK_CULL_MODE_FRONT_BIT && state.polygonMode == VK_POLYGON_MODE_LINE && state.blend.colorWriteMask == 7 && !state.depthTest,
+		"bit 31 wireframe, cull 3 front, bit 27 alone writes RGB, bits1 bit 1 turns depth off");
+	DescribeState(ALPHA_BLEND | WRITE_RGBA, 0, &state);
+	Check(state.blendCreated && state.blend.blendEnable && state.blend.srcColorBlendFactor == VK_BLEND_FACTOR_SRC_ALPHA
+		&& state.blend.dstColorBlendFactor == VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA && state.blend.colorBlendOp == VK_BLEND_OP_ADD
+		&& state.blend.srcAlphaBlendFactor == VK_BLEND_FACTOR_ONE && state.blend.dstAlphaBlendFactor == VK_BLEND_FACTOR_ZERO, "alpha blending decoded");
+	DescribeState(5u | (6u << 4) | (6u << 8) | WRITE_RGBA, 0, &state);
+	Check(!state.blendCreated && !state.blend.blendEnable && state.blend.colorWriteMask == 0xF, "blend op 6 (no D3D11 value): the default state, as when CreateBlendState fails");
+	DescribeState(ALPHA_BLEND | (3u << 16) | WRITE_RGBA, 0, &state);
+	Check(!state.blendCreated, "a colour factor for alpha refused, as D3D11 does");
+	DescribeState(0, (2u << 4), &state);
+	Check(state.polygonOffset == 2 && state.depthBiasConstant == 512.0f && state.depthBiasSlope == 2.0f, "polygon offset 2: bias 512, slope 2");
+	DescribeState(0, (3u << 4), &state);
+	Check(state.polygonOffset == 3 && state.depthBiasConstant == 0.0f, "polygon offset 3: the shadow maps', set per draw");
+	// one-sided stencil: front pass REPLACE (op 2 -> table 3), fail KEEP, depth fail INCR_SAT, func EQUAL (2 -> table 3)
+	const uint32_t stencil = 0x40u | (2u << 8) | (0u << 11) | (3u << 14) | (2u << 17);
+	DescribeState(0, stencil, &state);
+	Check(state.stencilTest && state.front.passOp == VK_STENCIL_OP_REPLACE && state.front.failOp == VK_STENCIL_OP_KEEP
+		&& state.front.depthFailOp == VK_STENCIL_OP_INCREMENT_AND_CLAMP && state.front.compareOp == VK_COMPARE_OP_EQUAL
+		&& state.back.passOp == state.front.passOp && state.back.compareOp == state.front.compareOp, "one-sided stencil: the back face copies the front");
+	DescribeState(0, 0x80u | (1u << 20), &state);
+	Check(!state.stencilTest, "a back-face-only stencil leaves stencil off, as the engine's decoder does");
+
+	SamplerTable *samplers = new SamplerTable;
+	CreateSamplers(samplers, device);
+	PipelineLayout *layout = new PipelineLayout;
+	Check(CreatePipelineLayout(layout, device, samplers), "pipeline layout: a pushed set of 20, a cached sampler set of 16");
+	const ShaderBindings bindings = PipelineShaderBindings();
+	Check(bindings.constantSet == 0 && bindings.textureSet == 0 && bindings.textureBinding == 4 && bindings.samplerSet == 1 && bindings.samplerBinding == 0,
+		"the shader compiler is given the same layout");
+	VkSampler a[PIPELINE_SAMPLERS] = {}, b[PIPELINE_SAMPLERS] = {};
+	a[0] = GetSampler(samplers, 1, 0x02);
+	a[3] = GetSampler(samplers, 1, 0x60);
+	b[0] = a[0];
+	const VkDescriptorSet setA = SamplerSet(layout, a), setAgain = SamplerSet(layout, a), setB = SamplerSet(layout, b);
+	Check(setA != VK_NULL_HANDLE && setA == setAgain && setB != setA && layout->entryCount == 2, "sampler sets: made once per combination, then found");
+
+	Allocator *allocator = new Allocator;
+	InitAllocator(allocator, device, 0);
+	Resources *resources = new Resources;
+	InitResources(resources, device, allocator, 0);
+	CommandContext *context = new CommandContext;
+	CreateContext(context, device, resources, CONTEXT_IMMEDIATE, 0);
+	PipelineCache cache;
+	CreatePipelineCache(&cache, device, nullptr, 0);
+
+	DrawTest test = {};
+	test.device = device;
+	test.resources = resources;
+	test.context = context;
+	test.layout = layout;
+	test.cache = &cache;
+	test.samplers = samplers;
+	const std::vector<uint32_t> vs = ReadSpirv(std::string(shaderDir) + "/pipeline_test.vert.spv");
+	const std::vector<uint32_t> ps = ReadSpirv(std::string(shaderDir) + "/pipeline_test.frag.spv");
+	bool ok = !vs.empty() && !ps.empty() && CreateShaderModule(device, vs.data(), static_cast<uint32_t>(vs.size()), &test.vertex)
+		&& CreateShaderModule(device, ps.data(), static_cast<uint32_t>(ps.size()), &test.pixel);
+	Check(ok, "the test shaders loaded");
+	test.vertexLayout.bindingCount = 1;
+	test.vertexLayout.bindings[0] = {0, 16, VK_VERTEX_INPUT_RATE_VERTEX};
+	test.vertexLayout.attributeCount = 2;
+	test.vertexLayout.attributes[0] = {0, 0, VK_FORMAT_R32G32_SFLOAT, 0};
+	test.vertexLayout.attributes[1] = {1, 0, VK_FORMAT_R32G32_SFLOAT, 8};
+	// a screen-covering quad in Direct3D's terms: y up in clip space, v down in the texture, clockwise triangles
+	const float quad[6][4] = {{-1, 1, 0, 0}, {1, 1, 1, 0}, {-1, -1, 0, 1}, {1, 1, 1, 0}, {1, -1, 1, 1}, {-1, -1, 0, 1}};
+	BufferDesc quadDesc = {sizeof(quad), VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, BUFFER_STATIC};
+	ok = ok && CreateBuffer(resources, &quadDesc, &test.quad) && UploadBuffer(resources, &test.quad, 0, quad, sizeof(quad));
+	// a 2x2 texture: red, green / blue, white
+	const unsigned char texels[16] = {255, 0, 0, 255, 0, 255, 0, 255, 0, 0, 255, 255, 255, 255, 255, 255};
+	ImageDesc textureDesc = {IMAGE_2D, 2, 2, 1, 1, 28, 1, IMAGE_SAMPLED};
+	ImageDesc colorDesc = {IMAGE_2D, 32, 32, 1, 1, 28, 1, IMAGE_COLOR_TARGET};
+	ImageDesc depthDesc = {IMAGE_2D, 32, 32, 1, 1, 39, 1, IMAGE_DEPTH_TARGET};
+	ok = ok && CreateImage(resources, &textureDesc, &test.texture) && UploadImage(resources, &test.texture, 0, 0, texels, 8, 0)
+		&& CreateImage(resources, &colorDesc, &test.color) && CreateImage(resources, &depthDesc, &test.depth) && FlushUploads(resources);
+	Check(ok, "a vertex buffer, a texture and the targets made");
+
+	const float black[4] = {0, 0, 0, 1}, white[4] = {1, 1, 1, 1};
+	const float red[4] = {1, 0, 0, 1}, green[4] = {0, 1, 0, 1}, blue[4] = {0, 0, 1, 1};
+
+	std::vector<unsigned char> pixels;
+	if (ok)
+	{
+		Quad textured = {WRITE_RGBA | CULL_BACK, NO_DEPTH, {0, 0, 0.5f, 0}, {1, 1, 1, 1}};
+		ok = Draw(&test, black, &textured, 1, &pixels, false);
+		Check(ok && QuadrantIs(pixels, 32, 0, red) && QuadrantIs(pixels, 32, 1, green) && QuadrantIs(pixels, 32, 2, blue) && QuadrantIs(pixels, 32, 3, white),
+			"a textured quad: Direct3D's orientation kept (the texture's top-left at the target's), back faces culled");
+		Quad culled = {WRITE_RGBA | CULL_FRONT, NO_DEPTH, {0, 0, 0.5f, 0}, {1, 1, 1, 1}};
+		ok = Draw(&test, black, &culled, 1, &pixels, false);
+		Check(ok && QuadrantIs(pixels, 32, 0, black) && QuadrantIs(pixels, 32, 3, black), "culling the front: the clockwise quad is not drawn");
+		const Quad blended[2] = {{WRITE_RGBA | CULL_NONE, NO_DEPTH, {0, 0, 0.5f, 0}, {1, 1, 1, 1}},
+			{ALPHA_BLEND | WRITE_RGBA | CULL_NONE, NO_DEPTH, {0, 0, 0.5f, 0}, {0.0f, 0.0f, 0.0f, 0.25f}}};
+		ok = Draw(&test, black, blended, 2, &pixels, false);
+		const float redBlended[4] = {0.75f, 0, 0, 0.25f}, whiteBlended[4] = {0.75f, 0.75f, 0.75f, 0.25f};
+		Check(ok && QuadrantIs(pixels, 32, 0, redBlended) && QuadrantIs(pixels, 32, 3, whiteBlended), "alpha blending: 25% black over the texture");
+		// reversed depth: cleared to 0, GREATER passes nearer (larger) depths. The textured quad at 0.5; a green one
+		// behind it (0.25) over the whole target, which would turn the left half black (green times red or blue) if
+		// drawn; then the textured quad moved right by half the target, nearer (0.75), which puts the texture's left
+		// column (red over blue) in the right half
+		const Quad layered[3] = {{WRITE_RGBA, DEPTH_GREATER_WRITE, {0, 0, 0.5f, 0}, {1, 1, 1, 1}},
+			{WRITE_RGBA, DEPTH_GREATER_WRITE, {0, 0, 0.25f, 0}, {0, 1, 0, 1}},
+			{WRITE_RGBA, DEPTH_GREATER_WRITE, {1.0f, 0, 0.75f, 0}, {1, 1, 1, 1}}};
+		ok = Draw(&test, black, layered, 3, &pixels, true);
+		Check(ok && QuadrantIs(pixels, 32, 0, red) && QuadrantIs(pixels, 32, 1, red) && QuadrantIs(pixels, 32, 2, blue) && QuadrantIs(pixels, 32, 3, blue),
+			"depth: GREATER with reversed depth keeps the nearer quad (a farther one is hidden, a nearer one drawn)");
+	}
+
+	// the pipeline cache: saved, and taken back by a new cache; garbage is not trusted
+	size_t size = 0;
+	ok = GetPipelineCacheData(&cache, nullptr, &size) && size > 0;
+	std::vector<unsigned char> saved(size);
+	ok = ok && GetPipelineCacheData(&cache, saved.data(), &size);
+	PipelineCache reloaded, junk;
+	std::vector<unsigned char> garbage(4096, 0x5A);
+	ok = ok && CreatePipelineCache(&reloaded, device, saved.data(), size) && CreatePipelineCache(&junk, device, garbage.data(), garbage.size());
+	if (ok)
+	{
+		test.cache = &reloaded;
+		const Quad again = {WRITE_RGBA | CULL_BACK, NO_DEPTH, {0, 0, 0.5f, 0}, {1, 1, 1, 1}};
+		ok = Draw(&test, black, &again, 1, &pixels, false) && QuadrantIs(pixels, 32, 1, green);
+		test.cache = &junk;
+		ok = ok && Draw(&test, black, &again, 1, &pixels, false) && QuadrantIs(pixels, 32, 2, blue);
+	}
+	char line[160];
+	std::snprintf(line, sizeof(line), "pipeline cache saved (%zu bytes), reloaded, and garbage ignored", size);
+	Check(ok, line);
+	DestroyPipelineCache(&junk);
+	DestroyPipelineCache(&reloaded);
+	DestroyPipelineCache(&cache);
+	DestroyImage(resources, &test.depth);
+	DestroyImage(resources, &test.color);
+	DestroyImage(resources, &test.texture);
+	DestroyBuffer(resources, &test.quad);
+	if (test.vertex != VK_NULL_HANDLE)
+		device->vk.DestroyShaderModule(device->handle, test.vertex, nullptr);
+	if (test.pixel != VK_NULL_HANDLE)
+		device->vk.DestroyShaderModule(device->handle, test.pixel, nullptr);
+	DestroyContext(context);
+	delete context;
+	DestroyResources(resources);
+	delete resources;
+	DestroyAllocator(allocator);
+	delete allocator;
+	DestroyPipelineLayout(layout);
+	delete layout;
+	DestroySamplers(samplers);
+	delete samplers;
+}
+
 int main(int argc, char **argv)
 {
 	const bool validate = argc > 1 && std::strcmp(argv[1], "--validate") == 0;
@@ -838,6 +1177,7 @@ int main(int argc, char **argv)
 	RunResources(&device);
 	RunSamplers(&device);
 	RunContexts(&device);
+	RunPipelines(&device, std::getenv("GFXVK_TEST_SHADERS") != nullptr ? std::getenv("GFXVK_TEST_SHADERS") : ".");
 
 	if (messengerHandle != VK_NULL_HANDLE)
 	{
