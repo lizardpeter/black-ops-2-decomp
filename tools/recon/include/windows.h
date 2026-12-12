@@ -550,3 +550,9 @@ WINBASEAPI void *WINAPI VirtualAlloc(void *address, __SIZE_TYPE__ size, DWORD al
 typedef struct HDC__ *HDC;
 typedef BOOL(WINAPI *MONITORENUMPROC)(HMONITOR, HDC, LPRECT, LPARAM);
 WINUSERAPI BOOL WINAPI EnumDisplayMonitors(HDC hdc, const RECT *clip, MONITORENUMPROC callback, LPARAM data);
+
+// The Vulkan renderer's gamma ramp in exclusive fullscreen (enhanced/gfx_vk/vk_win32.cpp)
+WINUSERAPI HDC WINAPI GetDC(HWND hwnd);
+WINUSERAPI int WINAPI ReleaseDC(HWND hwnd, HDC hdc);
+extern "C" __declspec(dllimport) BOOL WINAPI SetDeviceGammaRamp(HDC hdc, void *ramp);
+extern "C" __declspec(dllimport) BOOL WINAPI GetDeviceGammaRamp(HDC hdc, void *ramp);

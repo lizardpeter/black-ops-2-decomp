@@ -22,5 +22,11 @@ struct Win32FullScreenRequest
 };
 const void *Win32_FullScreenRequest(Win32FullScreenRequest *request, HMONITOR monitor, bool exclusive);
 
+// The display's gamma ramp (3 x 256 entries, red, green, blue) for the window's monitor, the display's own ramp saved
+// the first time; Win32_RestoreGammaRamp puts that back (nothing to do when none was set). False when Windows refuses
+// the ramp (it rejects ramps too far from the identity).
+bool Win32_SetGammaRamp(HWND window, const WORD ramp[3 * 256]);
+void Win32_RestoreGammaRamp(HWND window);
+
 }  // namespace gfxvk
 #endif

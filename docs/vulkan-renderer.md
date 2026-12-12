@@ -449,8 +449,19 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      `r_state.cpp`), R_InitCmdBufState and R_ShutdownCmdBufState (`r_state_utils.cpp`) and RB_EndTessSurface, the 2D
      path's draw with its viewport and scissor (`rb_shade.cpp`). The draw-list functions that set viewports inline
      (Store_FlushViewportToHardware) and the workers' contexts are the world's (step 5). Of the 147 functions that
-     call Direct3D, 58 now have their Vulkan versions; analysis/t6mp_msstore/d3d/functions.tsv against the Vulkan
-     build's symbol table gives the rest.
+     call Direct3D, 58 had their Vulkan versions at that point; analysis/t6mp_msstore/d3d/functions.tsv against the
+     Vulkan build's symbol table gives the rest.
+   - The frame's commands and the front end's pieces (`rb_backend_store.cpp`, `r_ui3d.cpp`, `r_image_store.cpp`,
+     R_GetMonitorDimensions in `r_init.cpp`): RB_CallExecuteRenderCommands (its end-of-frame fence an event query),
+     RB_SetUIStencilState, RB_UI3D_RenderToTexture and R_UI3D_Shutdown (the front end's 3D windows),
+     Image_ReleaseStreamed (the fallback texture shared with a reference of its own, as the faithful AddRef),
+     Store_ReleaseStateObjects (nothing to release: samplers exist for every quality and state objects live with the
+     renderer) and R_GetMonitorDimensions (r_monitor in EnumDisplayMonitors' order). RB_SetGammaRamp applies the
+     faithful brightness curve only while exclusive fullscreen is held, as DXGI's gamma control does, through the
+     display's GDI ramp (Vulkan has none), and the display's own ramp is put back when exclusive fullscreen goes
+     (RB_SwapBuffers); whether Windows accepts the darkest settings' ramps (it refuses ramps far from the identity) is
+     to be seen on Windows. 66 of the 147 now have Vulkan versions. R_GetDirectDrawAvailableVidMem and
+     R_GetDirectDrawTotalVidMem call DirectDraw, not Direct3D 11, and work unchanged without a Direct3D device.
 5. **World:** static and dynamic geometry, the lit, depth and shadow passes on the worker contexts, post-processing,
    resolves, queries, Bink.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch

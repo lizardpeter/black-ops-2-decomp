@@ -23,6 +23,7 @@ void store_14071E6E0();
 bool R_CreateForInitOrReset();
 void R_StoreWindowSettings(const GfxWindowParms *wndParms);
 void R_SetRenderTarget(const StoreCmdBufContext *context, unsigned char target);
+void RB_SetGammaRamp();
 extern GfxWindowParms store_wndParms;
 extern float store_gammaBrightness;
 extern bool s_gammaNeedUpdate;
@@ -168,6 +169,43 @@ void R_SetFullscreenOutput()
 	MonitorFor(Dvar_GetInt(r_monitor), static_cast<HWND>(renderer->device.host.window), &monitorIndex);
 	gfxvk::AcquireFullScreenExclusive(&renderer->device);
 	Dvar_SetIntFromSource(r_currentMonitor, monitorIndex, DVAR_SOURCE_INTERNAL);
+	RB_SetGammaRamp();
+}
+
+// 14071F190, Vulkan: r_monitor's monitor (EnumDisplayMonitors' order, as R_SetFullscreenOutput takes it); 0 or a number
+// past the last is the first, as DXGI's output 0 is in the faithful function. Before there is a device the faithful
+// function answers with the primary display's size, and so does this.
+void R_GetMonitorDimensions(int *x, int *y, int *width, int *height)
+{
+	const int monitorIdx = Dvar_GetInt(r_monitor);
+	if (gfxvk::g_renderer == nullptr)
+	{
+		*x = 0;
+		*y = 0;
+		*width = GetSystemMetrics(0);
+		*height = GetSystemMetrics(1);
+		return;
+	}
+	MonitorList list = {};
+	EnumDisplayMonitors(nullptr, nullptr, CollectMonitor, reinterpret_cast<LPARAM>(&list));
+	const int index = monitorIdx - 1 >= 0 ? monitorIdx - 1 : 0;
+	MONITORINFO mi = {};
+	mi.cbSize = sizeof(MONITORINFO);
+	if (index < list.count && GetMonitorInfoA(list.monitors[index], &mi))
+	{
+		*x = mi.rcMonitor.left;
+		*y = mi.rcMonitor.top;
+		*width = mi.rcMonitor.right - mi.rcMonitor.left;
+		*height = mi.rcMonitor.bottom - mi.rcMonitor.top;
+	}
+	else
+	{
+		Dvar_SetIntFromSource(r_currentMonitor, 0, DVAR_SOURCE_INTERNAL);
+		*x = 0;
+		*y = 0;
+		*width = DX(adapterFullscreenWidth);
+		*height = DX(adapterFullscreenHeight);
+	}
 }
 
 // 1407203B0, Vulkan: as the faithful R_InitHardware, with the renderer's worker contexts in dx.cmdBuf where the

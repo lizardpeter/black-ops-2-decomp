@@ -64,5 +64,36 @@ const void *Win32_FullScreenRequest(Win32FullScreenRequest *request, HMONITOR mo
 	return &request->info;
 }
 
+namespace {
+
+WORD s_savedRamp[3 * 256];
+bool s_rampSaved;
+
+}  // namespace
+
+bool Win32_SetGammaRamp(HWND window, const WORD ramp[3 * 256])
+{
+	HDC dc = GetDC(window);
+	if (dc == nullptr)
+		return false;
+	if (!s_rampSaved)
+		s_rampSaved = GetDeviceGammaRamp(dc, s_savedRamp) != FALSE;
+	const bool set = SetDeviceGammaRamp(dc, const_cast<WORD *>(ramp)) != FALSE;
+	ReleaseDC(window, dc);
+	return set;
+}
+
+void Win32_RestoreGammaRamp(HWND window)
+{
+	if (!s_rampSaved)
+		return;
+	HDC dc = GetDC(window);
+	if (dc == nullptr)
+		return;
+	SetDeviceGammaRamp(dc, s_savedRamp);
+	ReleaseDC(window, dc);
+	s_rampSaved = false;
+}
+
 }  // namespace gfxvk
 #endif

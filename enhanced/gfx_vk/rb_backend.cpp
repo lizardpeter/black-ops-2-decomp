@@ -15,6 +15,7 @@
 #include "universal/win_common.h"
 #include "win32/win_local.h"
 #include "enhanced/gfx_vk/engine_objects.h"
+#include "enhanced/gfx_vk/vk_win32.h"
 #include <string.h>
 
 extern const dvar_t *r_vsync;
@@ -181,6 +182,9 @@ void RB_SwapBuffers()
 	// exclusive fullscreen lost (alt-tab): minimized, as the Direct3D build does when its swap chain left fullscreen
 	if (Dvar_GetInt(r_fullscreen) == 1 && !renderer->device.exclusiveHeld)
 		ShowWindow(DX(windows)[0].hwnd, SW_MINIMIZE);
+	// the display's own gamma ramp back once exclusive fullscreen is gone (RB_SetGammaRamp set it while held)
+	if (!renderer->device.exclusiveHeld)
+		gfxvk::Win32_RestoreGammaRamp(static_cast<HWND>(renderer->device.host.window));
 	// (NVIDIA stereo: the Vulkan build has no stereo handle)
 	DX(nvStereoActivated) = false;
 }

@@ -7,3 +7,5 @@ GetRawInputData
 SetWindowLongPtrA
 GetMessageTime
 EnumDisplayMonitors
+GetDC
+ReleaseDC
