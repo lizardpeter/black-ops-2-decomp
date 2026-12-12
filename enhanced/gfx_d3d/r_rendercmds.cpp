@@ -30,4 +30,35 @@ void R_ToggleSmpFrameCmd(unsigned int type)
 	Sys_WakeRenderer(data);
 	Sys_LeaveCriticalSection(CRITSECT_DXCONTEXT);
 }
+
+// ---- the console's draws (P0026) -------------------------------------------------------------------------------------
+// The console draws with the server's text and stretch-pic commands. The Store has neither in that form: its only text
+// command (14071C880) is R_AddCmdDrawTextWithCursorInternal (no cursor is -1), and its only stretch pic
+// (14071C740) is the rotating one. These are the server's two on top of them, drawing what the server's draw.
+
+struct Font_s;
+struct Material;
+union vec4_t;
+
+void R_AddCmdDrawTextWithCursorInternal(const char *text, int maxChars, Font_s *font, float x, float y, float w,
+                                        float xScale, float yScale, float rotation, const vec4_t &color, int style,
+                                        int cursorPos, char cursor, float padding);
+void store_R_AddCmdDrawStretchPicRotateXYInternal(float x, float y, float unused, float w, float h, float s0, float t0,
+                                                  float s1, float t1, float angle, const vec4_t &color,
+                                                  Material *material);
+
+// server 00A2C5C0
+void R_AddCmdDrawTextInternal(const char *text, int maxChars, Font_s *font, float x, float y, float xScale,
+                              float yScale, float rotation, const vec4_t &color, int style)
+{
+	R_AddCmdDrawTextWithCursorInternal(text, maxChars, font, x, y, 1.0f, xScale, yScale, rotation, color, style, -1,
+	                                   0, 0.0f);
+}
+
+// server 00A2C120
+void R_AddCmdDrawStretchPicInternal(float x, float y, float w, float h, float s0, float t0, float s1, float t1,
+                                    const vec4_t &color, Material *material)
+{
+	store_R_AddCmdDrawStretchPicRotateXYInternal(x, y, 1.0f, w, h, s0, t0, s1, t1, 0.0f, color, material);
+}
 #endif

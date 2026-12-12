@@ -233,7 +233,12 @@ below (server reference sizes):
 With the official servers cut, the enhanced build keeps the profile locally (or on our server later) in the same DDL
 format, so everything above works unchanged.
 
-## Developer console (in progress)
+## Developer console (P0026)
+
+Done in the enhanced Store build (P0026, records/patches.tsv; tests/enhanced/test_console.py): `~` toggles the
+console, Shift+`~` its output window; keys reach Console_Key; the output window and input line draw again; the con_*
+dvars are registered with the server's defaults; Com_Printf prints to the console. Waiting on a check in the game.
+What follows is how it was found and put back.
 
 The Store build has the console compiled out: the `~` key still checks `sv_disableClientConsole` (CL_KeyEvent,
 1401A70B0), but without Shift it does nothing and with Shift it flips a flag nothing reads, and when the console would

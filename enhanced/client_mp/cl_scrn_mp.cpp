@@ -142,4 +142,30 @@ void SCR_UpdateScreen()
 		updateScreenCalled = false;
 	}
 }
+
+// ---- the console (P0026) ---------------------------------------------------------------------------------------------
+
+void CG_DrawChangelistMismatch(LocalClientNum_t localClientNum);  // cgame/cg_draw_debug.cpp
+void Con_DrawConsole(LocalClientNum_t localClientNum);            // client/cl_console.cpp
+void R_AddCmdProjectionSet2DInternal();
+void R_AddCmdSetViewportValuesInternal(int x, int y, int width, int height);
+void store_1400D05C0(LocalClientNum_t localClientNum);
+extern const dvar_t *cg_draw2D;
+
+// 1401BC660: the original's (src/client_mp/cl_scrn_mp.cpp), whose Con_DrawConsole now reaches the whole
+// Con_DrawSolidConsole (enhanced/client/cl_console.cpp): the output window and the input line are drawn again.
+void Con_RegisterDvars_Enhanced();  // enhanced/client/cl_console.cpp
+
+void CL_DrawScreen(LocalClientNum_t localClientNum)
+{
+	Con_RegisterDvars_Enhanced();
+	R_AddCmdSetViewportValuesInternal(0, 0, cls.vidConfig.displayWidth, cls.vidConfig.displayHeight);
+	R_AddCmdProjectionSet2DInternal();
+	CG_DrawChangelistMismatch(localClientNum);
+	store_1400D05C0(localClientNum);
+	if (Dvar_GetBool(cg_draw2D))
+	{
+	}
+	Con_DrawConsole(localClientNum);
+}
 #endif
