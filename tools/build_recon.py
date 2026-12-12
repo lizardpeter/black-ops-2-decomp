@@ -350,6 +350,18 @@ def main():
             print("note: defined in src/ but not in the original MAP (not exported):", ", ".join(stray))
     elif stray:
         print(f"note: {len(stray)} function(s) in src/ are not identified in {build} yet (not exported)")
+    # An enhanced function replaces the original only through its exact decorated name. One whose scoped plain name
+    # an identified original has, but whose decoration differs (a wrong prototype, or a mistyped names.tsv row), still
+    # builds and passes tests that call it directly, while the game keeps running the original: refuse it.
+    if enhanced_defs:
+        scoped = {}
+        for o in symbols.table(build):
+            scoped.setdefault(symbols.scoped_name(o), []).append(o)
+        unreplaced = [f"{e}  (identified: {', '.join(scoped[symbols.scoped_name(e)])})" for e in sorted(enhanced_defs)
+                      if not where(e) and symbols.scoped_name(e) in scoped and not e.startswith("??0")]
+        if unreplaced:
+            sys.exit("enhanced function would not replace the original (decorated names differ):\n  "
+                     + "\n  ".join(unreplaced))
     exports = [e for e in exports if e in in_orig or e in enhanced_defs]
 
     hybrid = ["symbol\tkind\tva"]
