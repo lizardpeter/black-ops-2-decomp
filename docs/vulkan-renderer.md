@@ -482,6 +482,10 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      taking the display back, WM_ACTIVATE letting it go) they are asked for and made before the render thread's next
      frame. ResizeTarget becomes the display's mode in exclusive fullscreen and the window's client size otherwise.
      MainWndProc's WM_ACTIVATE no longer reaches a null swap chain (B0110). 74 of the 147 now have Vulkan versions.
+   - R_SetQuadMeshData (`r_meshdata.cpp`) and R_ShutdownInternal (`r_init.cpp`): at shutdown the display gets its own
+     mode and gamma ramp back, then the renderer is destroyed and its memory freed. Two objects the faithful shutdown
+     releases (store_142C3EA18, store_142C3EA30) are made by code not identified yet; nothing makes them in this build,
+     so they are dropped, with a message if one is ever set. 76 of the 147 now have Vulkan versions.
 5. **World:** static and dynamic geometry, the lit, depth and shadow passes on the worker contexts, post-processing,
    resolves, queries, Bink.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch
