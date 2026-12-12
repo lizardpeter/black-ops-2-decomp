@@ -120,6 +120,11 @@ void Con_ClearNotify(LocalClientNum_t localClientNum);
 void Con_ClearMessageWindow(MessageWindow *msgwnd);
 void CL_ConsolePrint(LocalClientNum_t localClientNum, int channel, const char *txt, int duration, int pixelWidth,
                      int flags);
+#ifdef T6_STORE
+// the Store's CL_ConsolePrint_AddLine (1401A0F20): the server's without the color and flags arguments
+char store_CL_ConsolePrint_AddLine(LocalClientNum_t localClientNum, int channel, const char *txt, int duration,
+                                   int pixelWidth);
+#endif
 LocalClientNum_t Com_LocalClients_GetPrimary();  // qcommon/com_clients.cpp
 
 // Where printed text goes: the console's output, a local client's mini console or errors, or one of its four game
@@ -874,6 +879,15 @@ char CL_ConsolePrint_AddLine(LocalClientNum_t localClientNum, int channel, const
 void CL_ConsolePrint(LocalClientNum_t localClientNum, int channel, const char *txt, int duration, int pixelWidth,
                      int flags)
 {
+#ifdef T6_STORE
+	// inlined at each caller (CL_DeathMessagePrint 1401A1580, 140103CC0, ...): no cl_noprint, no channel 8 test,
+	// and the line added by the Store's own CL_ConsolePrint_AddLine, which takes no color and no flags
+	if (!con.initialized)
+		Con_OneTimeInit();
+	Sys_EnterCriticalSection(CRITSECT_CONSOLE);
+	store_CL_ConsolePrint_AddLine(localClientNum, channel, txt, duration, pixelWidth);
+	Sys_LeaveCriticalSection(CRITSECT_CONSOLE);
+#else
 	assert_at(1399, txt);
 	if (Dvar_GetBool(cl_noprint) || channel == 8)
 		return;
@@ -886,6 +900,7 @@ void CL_ConsolePrint(LocalClientNum_t localClientNum, int channel, const char *t
 	Sys_EnterCriticalSection(CRITSECT_CONSOLE);
 	CL_ConsolePrint_AddLine(localClientNum, channel, txt, duration, pixelWidth, '7', flags);
 	Sys_LeaveCriticalSection(CRITSECT_CONSOLE);
+#endif
 }
 
 // 004F96A0  client/cl_console.cpp:1454
