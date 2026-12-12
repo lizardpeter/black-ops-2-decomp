@@ -61,6 +61,7 @@ struct TextureStore
 	uint32_t freeCount;
 	ReleasedTexture released[TEXTURE_RELEASE_QUEUE];
 	uint32_t releasedCount;
+	uint32_t overReleases;  // releases of an image with no reference left (an engine bug; nothing is freed twice)
 };
 
 void InitTextureStore(TextureStore *store, Resources *resources, uint32_t msaaSamples);
@@ -80,7 +81,18 @@ bool UploadEngineTexture(TextureStore *store, Image *image, uint32_t format, uin
 // Makes everything uploaded so far usable by the GPU (the engine's uploads take effect before its next draw).
 bool FlushEngineTextures(TextureStore *store);
 
-// Image_Release: the image goes once the frame `frame` has finished.
+// An image made from a description of the renderer's own (the textures Direct3D's CreateTexture2D makes for the
+// engine without a GfxImage: the targets' depth buffers). One reference.
+Image *CreateStoreImage(TextureStore *store, const ImageDesc *desc);
+// A shader resource view of part of `source` (or of the image `source` is a view of): `dxgiFormat` from the image's
+// family, mips from `baseMip` (`mips` 0: the rest). It holds a reference to the image, as a Direct3D view holds its
+// resource; it has one reference itself. Null when the format can't view the image.
+Image *CreateEngineTextureView(TextureStore *store, Image *source, uint32_t dxgiFormat, uint32_t baseMip, uint32_t mips);
+
+// Images are counted as COM objects are: every image starts with one reference; Retain adds one, and Image_Release /
+// IUnknown::Release take one away. The image goes once its last reference is released and the frame `frame` it was
+// released in has finished.
+void RetainEngineTexture(TextureStore *store, Image *image);
 void ReleaseEngineTexture(TextureStore *store, Image *image, uint32_t frame);
 // Destroys the images released in frames up to and including `finishedFrame`.
 void CollectReleasedTextures(TextureStore *store, uint32_t finishedFrame);

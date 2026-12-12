@@ -14,6 +14,7 @@
 #include "enhanced/gfx_vk/vk_shader.h"
 #include "enhanced/gfx_vk/vk_buffer.h"
 #include "enhanced/gfx_vk/vk_renderer.h"
+#include "enhanced/gfx_vk/vk_target.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -1516,6 +1517,150 @@ static void RunShaders(Device *device)
 	delete store;
 }
 
+// -- the views the engine draws into (vk_target.cpp) and views of images (vk_texture.cpp)
+
+// Clears `view` (one mip of an image) to `value` with a render pass, as the engine's targets are drawn into.
+static bool ClearTarget(Device *device, CommandContext *context, const TargetView *view, float value)
+{
+	VkCommandBuffer commands = BeginContext(context, 0, nullptr);
+	if (commands == VK_NULL_HANDLE)
+		return false;
+	VkRenderingAttachmentInfo color = {};
+	color.sType = VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO;
+	color.imageView = view->view;
+	color.imageLayout = VK_IMAGE_LAYOUT_GENERAL;
+	color.loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
+	color.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
+	color.clearValue.color.float32[0] = value;
+	color.clearValue.color.float32[1] = value;
+	color.clearValue.color.float32[2] = value;
+	color.clearValue.color.float32[3] = value;
+	VkRenderingInfo rendering = {};
+	rendering.sType = VK_STRUCTURE_TYPE_RENDERING_INFO;
+	rendering.renderArea.extent = {view->width, view->height};
+	rendering.layerCount = 1;
+	rendering.colorAttachmentCount = 1;
+	rendering.pColorAttachments = &color;
+	device->vk.CmdBeginRendering(commands, &rendering);
+	device->vk.CmdEndRendering(commands);
+	return EndContext(context) && SubmitAndWait(device, commands);
+}
+
+static void RunTargets(Device *device)
+{
+	std::printf("-- render targets and views\n");
+	Allocator *allocator = new Allocator;
+	InitAllocator(allocator, device, 0);
+	Resources *resources = new Resources;
+	InitResources(resources, device, allocator, 0);
+	TextureStore *textures = new TextureStore;
+	InitTextureStore(textures, resources, 4);
+	TargetStore *targets = new TargetStore;
+	InitTargetStore(targets, textures);
+	CommandContext *context = new CommandContext;
+	bool ok = CreateContext(context, device, resources, CONTEXT_IMMEDIATE, 0);
+	const uint32_t baseline = LiveTextureCount(textures);
+
+	// $ssao_csz's shape: R32_FLOAT with every mip, each mip a target of its own (R_ShareRenderTargetMip)
+	const EngineTextureDesc chainDesc = {ENGINE_MAP_2D, 16, 16, 1, 0, ENGINE_IMAGE_TARGET, 41};
+	Image *chain = CreateEngineTexture(textures, &chainDesc, nullptr);
+	TargetView *mip0 = CreateTargetView(targets, chain, 41, 0);
+	TargetView *mip2 = CreateTargetView(targets, chain, 41, 2);
+	Image *mip2Texture = CreateEngineTextureView(textures, chain, 41, 2, 1);
+	Check(chain != nullptr && chain->desc.mips == 5 && mip0 != nullptr && mip2 != nullptr && mip2->width == 4 && mip2->height == 4
+		&& mip2->kind == TARGET_COLOR && mip2Texture != nullptr && mip2Texture->owner == chain && mip2Texture->desc.mips == 1
+		&& chain->refs == 4, "a mip as a target and as a texture, each holding the image");
+	Check(CreateTargetView(targets, chain, 41, 5) == nullptr && CreateEngineTextureView(textures, chain, 41, 5, 1) == nullptr,
+		"a mip past the last refused");
+	if (ok && chain != nullptr && mip0 != nullptr && mip2 != nullptr)
+	{
+		VkCommandBuffer commands = BeginContext(context, 0, nullptr);
+		ok = commands != VK_NULL_HANDLE;
+		if (ok)
+		{
+			TransitionImage(device, commands, chain->handle, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_GENERAL);
+			ok = EndContext(context) && SubmitAndWait(device, commands);
+		}
+		chain->layout = VK_IMAGE_LAYOUT_GENERAL;
+		ok = ok && ClearTarget(device, context, mip0, 1.0f) && ClearTarget(device, context, mip2, 0.25f);
+		std::vector<float> top(16 * 16), third(4 * 4);
+		ok = ok && ReadImage(resources, chain, 0, 0, top.data()) && ReadImage(resources, chain, 2, 0, third.data());
+		for (float v : top)
+			ok &= v == 1.0f;
+		for (float v : third)
+			ok &= v == 0.25f;
+		Check(ok, "drawing into mip 2's view writes mip 2 and leaves mip 0 as its own view left it");
+	}
+
+	// the scene's shape: R8G8B8A8_TYPELESS drawn as UNORM, read as sRGB (R_InitRenderTargets' program image 24)
+	const EngineTextureDesc sceneDesc = {ENGINE_MAP_2D, 8, 8, 1, 1, ENGINE_IMAGE_TARGET, 27};
+	Image *scene = CreateEngineTexture(textures, &sceneDesc, nullptr);
+	TargetView *sceneView = CreateTargetView(targets, scene, 28, 0);
+	Image *sceneSrgb = CreateEngineTextureView(textures, sceneView != nullptr ? sceneView->image : nullptr, 29, 0, 0);
+	Check(sceneView != nullptr && sceneView->format == VK_FORMAT_R8G8B8A8_UNORM && sceneView->dxgiFormat == 28
+		&& sceneSrgb != nullptr && sceneSrgb->format == VK_FORMAT_R8G8B8A8_SRGB, "a typeless target drawn as UNORM and sampled as sRGB");
+	const EngineTextureDesc plainDesc = {ENGINE_MAP_2D, 8, 8, 1, 1, ENGINE_IMAGE_TARGET, 28};
+	Image *plain = CreateEngineTexture(textures, &plainDesc, nullptr);
+	const EngineTextureDesc sampledDesc = {ENGINE_MAP_2D, 8, 8, 1, 1, 0, 28};
+	Image *sampled = CreateEngineTexture(textures, &sampledDesc, nullptr);
+	Check(plain != nullptr && CreateEngineTextureView(textures, plain, 29, 0, 0) == nullptr && CreateTargetView(targets, plain, 20, 0) == nullptr
+		&& sampled != nullptr && CreateTargetView(targets, sampled, 28, 0) == nullptr,
+		"refused as Direct3D refuses: another format of a non-typeless image, a depth view of colour, a target of a texture");
+
+	// a depth buffer as R_InitSizedRenderTargetImage makes it: the typeless family, drawn as D32_FLOAT_S8X24_UINT and
+	// read as R32_FLOAT_X8X24_TYPELESS (R_CreateDepthReadImage)
+	ImageDesc depthDesc = {IMAGE_2D, 8, 8, 1, 1, 0x13, 1, IMAGE_DEPTH_TARGET | IMAGE_SAMPLED};
+	Image *depth = CreateStoreImage(textures, &depthDesc);
+	TargetView *depthView = CreateTargetView(targets, depth, 0x14, 0);
+	ReleaseEngineTexture(textures, depth, 1);  // the faithful function releases the texture once its view exists
+	Image *depthRead = CreateEngineTextureView(textures, depthView != nullptr ? depthView->image : nullptr, 0x15, 0, 0);
+	Check(depthView != nullptr && depthView->kind == TARGET_DEPTH && (depthView->aspect & VK_IMAGE_ASPECT_STENCIL_BIT)
+		&& depthRead != nullptr && depthRead->view != VK_NULL_HANDLE && depthRead->owner == depth && depth->refs == 2,
+		"a depth buffer kept alive by its view, and read through a view of its depth");
+
+	// the back buffer as the engine shares it: its view, dx.windows[0].view and target 3 (B0122)
+	TargetView *back = CreateBackBufferView(targets, 640, 360, VK_FORMAT_B8G8R8A8_UNORM);
+	RetainTargetView(targets, back);
+	RetainTargetView(targets, back);
+	for (int i = 0; i < 3; ++i)
+		ReleaseTargetView(targets, back, 2);
+	ReleaseTargetView(targets, back, 2);  // once more than it was referenced: counted, not freed twice
+	Check(back != nullptr && back->kind == TARGET_BACK_BUFFER && targets->overReleases == 1 && targets->releasedCount == 1,
+		"the back buffer's view: three references, three releases, and a fourth refused");
+
+	// everything released, in the frames the engine would release it in
+	ReleaseEngineTexture(textures, chain, 3);
+	const bool chainHeld = chain->refs == 3 && textures->releasedCount == 0;
+	ReleaseTargetView(targets, mip0, 3);
+	ReleaseTargetView(targets, mip2, 3);
+	ReleaseEngineTexture(textures, mip2Texture, 3);
+	ReleaseTargetView(targets, sceneView, 3);
+	ReleaseEngineTexture(textures, sceneSrgb, 3);
+	ReleaseEngineTexture(textures, scene, 3);
+	ReleaseEngineTexture(textures, plain, 3);
+	ReleaseEngineTexture(textures, sampled, 3);
+	ReleaseTargetView(targets, depthView, 3);
+	ReleaseEngineTexture(textures, depthRead, 3);
+	device->vk.DeviceWaitIdle(device->handle);
+	CollectReleasedTargets(targets, 2);
+	const bool waited = LiveTargetCount(targets) == 4 && LiveTextureCount(textures) > baseline;
+	CollectReleasedTargets(targets, 3);
+	CollectReleasedTextures(textures, 3);
+	Check(chainHeld && waited && LiveTargetCount(targets) == 0 && LiveTextureCount(textures) == baseline && textures->overReleases == 0,
+		"an image outlives its engine reference while views hold it; all of it goes once its frames finish");
+
+	DestroyContext(context);
+	delete context;
+	DestroyTargetStore(targets);
+	delete targets;
+	DestroyTextureStore(textures);
+	delete textures;
+	DestroyResources(resources);
+	delete resources;
+	DestroyAllocator(allocator);
+	delete allocator;
+}
+
 // -- the engine's vertex and index buffers (vk_buffer.cpp)
 
 static void RunBuffers(Device *device)
@@ -1715,6 +1860,7 @@ int main(int argc, char **argv)
 	RunSamplers(&device);
 	RunContexts(&device);
 	RunTextures(&device);
+	RunTargets(&device);
 	RunShaders(&device);
 	RunBuffers(&device);
 	RunPipelines(&device, std::getenv("GFXVK_TEST_SHADERS") != nullptr ? std::getenv("GFXVK_TEST_SHADERS") : ".");

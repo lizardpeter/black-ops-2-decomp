@@ -56,8 +56,12 @@ Image *TakeImage(TextureStore *store)
 
 void GiveBack(TextureStore *store, Image *image)
 {
+	Image *const owner = image->owner;
 	DestroyImage(store->resources, image);
 	store->freeImages[store->freeCount++] = static_cast<uint32_t>(image - store->images);
+	// a view held its owner: the owner goes with its last reference (its frames are over, as this view's are)
+	if (owner != nullptr && --owner->refs == 0)
+		GiveBack(store, owner);
 }
 
 }  // namespace
@@ -78,9 +82,11 @@ void DestroyTextureStore(TextureStore *store)
 		return;
 	Lock lock(&store->lock);
 	FlushUploads(store->resources);
-	for (uint32_t i = 0; i < TEXTURE_POOL_SIZE; ++i)
-		if (store->images[i].handle != VK_NULL_HANDLE)
-			DestroyImage(store->resources, &store->images[i]);
+	// the views first, then the images they are views of
+	for (int pass = 0; pass < 2; ++pass)
+		for (uint32_t i = 0; i < TEXTURE_POOL_SIZE; ++i)
+			if (store->images[i].handle != VK_NULL_HANDLE && (store->images[i].owner != nullptr) == (pass == 0))
+				DestroyImage(store->resources, &store->images[i]);
 	store->resources = nullptr;
 }
 
@@ -143,6 +149,7 @@ Image *CreateEngineTexture(TextureStore *store, const EngineTextureDesc *engine,
 		store->freeImages[store->freeCount++] = static_cast<uint32_t>(image - store->images);
 		return nullptr;
 	}
+	image->refs = 1;
 	if (initial != nullptr)
 	{
 		// D3D11's initial data: one entry per subresource, every mip of the first layer, then the next layer's
@@ -179,11 +186,92 @@ bool FlushEngineTextures(TextureStore *store)
 	return FlushUploads(store->resources);
 }
 
+Image *CreateStoreImage(TextureStore *store, const ImageDesc *desc)
+{
+	Lock lock(&store->lock);
+	Image *image = TakeImage(store);
+	if (image == nullptr)
+		return nullptr;
+	if (!CreateImage(store->resources, desc, image))
+	{
+		store->freeImages[store->freeCount++] = static_cast<uint32_t>(image - store->images);
+		return nullptr;
+	}
+	image->refs = 1;
+	return image;
+}
+
+Image *CreateEngineTextureView(TextureStore *store, Image *source, uint32_t dxgiFormat, uint32_t baseMip, uint32_t mips)
+{
+	if (source == nullptr)
+		return nullptr;
+	Image *const owner = source->owner != nullptr ? source->owner : source;
+	FormatInfo info;
+	if (!DescribeDxgiFormat(dxgiFormat, &info) || baseMip >= owner->desc.mips)
+		return nullptr;
+	if (mips == 0 || mips > owner->desc.mips - baseMip)
+		mips = owner->desc.mips - baseMip;
+	// a depth image is seen as its depth whichever member of its family names the view; a colour view takes the
+	// image's format, or one of its family when the image is mutable (made from a *_TYPELESS format)
+	VkFormat format = owner->format;
+	if (info.depth != owner->info.depth)
+		return nullptr;
+	if (!owner->info.depth && info.format != owner->format)
+	{
+		if (!owner->info.typeless || info.bytesPerBlock != owner->info.bytesPerBlock || info.blockSize != owner->info.blockSize)
+			return nullptr;
+		format = info.format;
+	}
+	Lock lock(&store->lock);
+	Image *image = TakeImage(store);
+	if (image == nullptr)
+		return nullptr;
+	*image = *owner;
+	image->memory = Allocation();
+	image->targetView = VK_NULL_HANDLE;
+	image->pending = false;
+	image->owner = owner;
+	image->info = info;
+	image->desc.dxgiFormat = dxgiFormat;
+	image->desc.mips = mips;
+	const VkImageViewType type = owner->desc.type == IMAGE_CUBE ? VK_IMAGE_VIEW_TYPE_CUBE
+		: owner->desc.type == IMAGE_3D ? VK_IMAGE_VIEW_TYPE_3D : VK_IMAGE_VIEW_TYPE_2D;
+	const ImageViewDesc view = {type, format, owner->info.depth ? static_cast<VkImageAspectFlags>(VK_IMAGE_ASPECT_DEPTH_BIT)
+		: static_cast<VkImageAspectFlags>(VK_IMAGE_ASPECT_COLOR_BIT), baseMip, mips, info.swizzle};
+	image->format = format;
+	image->view = CreateImageView(store->resources, owner, &view);
+	if (image->view == VK_NULL_HANDLE)
+	{
+		memset(image, 0, sizeof(*image));
+		store->freeImages[store->freeCount++] = static_cast<uint32_t>(image - store->images);
+		return nullptr;
+	}
+	image->refs = 1;
+	++owner->refs;
+	return image;
+}
+
+void RetainEngineTexture(TextureStore *store, Image *image)
+{
+	if (image == nullptr)
+		return;
+	Lock lock(&store->lock);
+	++image->refs;
+}
+
 void ReleaseEngineTexture(TextureStore *store, Image *image, uint32_t frame)
 {
 	if (image == nullptr)
 		return;
 	Lock lock(&store->lock);
+	if (image->refs == 0)
+	{
+		// released more often than it was referenced: counted, and nothing is queued twice
+		++store->overReleases;
+		return;
+	}
+	if (--image->refs != 0)
+		return;
 	if (store->releasedCount == TEXTURE_RELEASE_QUEUE)
 	{
 		// the queue is full: wait for the GPU and empty it (a level unloading thousands of images at once)

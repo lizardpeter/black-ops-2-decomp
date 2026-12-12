@@ -207,6 +207,7 @@ void R_InitRenderTargets()
     do{  // ID3D11Device::CreateRenderTargetView (slot 9)
         T6_COM_CALL(DX(device),9,HRESULT(WINAPI *)(ID3D11Device *,void *,const void *,void **),DX(backBuffer),nullptr,&store_renderTargets[2].colorView);
     }while(alwaysfails!=0);
+    // no reference of its own: R_ReleaseDxResources releases it once more than it is referenced (bugs.tsv B0122)
     DX(windows)[0].view=static_cast<ID3D11View *>(store_renderTargets[2].colorView);
     if(g_allocateMinimalResources){
         store_renderTargets[2].depthView=nullptr;

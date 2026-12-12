@@ -10,7 +10,7 @@
 #include "gfx_d3d/r_image_create.h"
 #include "gfx_d3d/r_image_release.h"
 #include "universal/dvar.h"
-#include "enhanced/gfx_vk/vk_renderer.h"
+#include "enhanced/gfx_vk/engine_objects.h"
 #include <string.h>
 
 extern const dvar_t *store_imageCreateDvar;
@@ -21,17 +21,8 @@ extern unsigned store_imageLoadedBytes;
 
 namespace {
 
-gfxvk::Image *TextureOf(const GfxImage *image)
-{
-	gfxvk::Image *texture;
-	memcpy(&texture, &image->texture, sizeof(texture));
-	return texture;
-}
-
-void SetTexture(GfxImage *image, gfxvk::Image *texture)
-{
-	memcpy(&image->texture, &texture, sizeof(texture));
-}
+using gfxvk::SetTexture;
+using gfxvk::TextureOf;
 
 void Create(GfxImage *image, unsigned mapType, unsigned w, unsigned h, unsigned d, unsigned levels, unsigned flags,
 	unsigned format, const void *data)

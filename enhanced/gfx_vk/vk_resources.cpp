@@ -162,33 +162,8 @@ VkImageAspectFlags AspectOf(const FormatInfo &info)
 
 VkImageView MakeView(Resources *resources, const Image *image, VkImageViewType type, VkImageAspectFlags aspect, uint32_t mips, Swizzle swizzle)
 {
-	VkImageViewCreateInfo info = {};
-	info.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
-	info.image = image->handle;
-	info.viewType = type;
-	info.format = image->format;
-	info.components.r = VK_COMPONENT_SWIZZLE_IDENTITY;
-	info.components.g = VK_COMPONENT_SWIZZLE_IDENTITY;
-	info.components.b = VK_COMPONENT_SWIZZLE_IDENTITY;
-	info.components.a = VK_COMPONENT_SWIZZLE_IDENTITY;
-	if (swizzle == SWIZZLE_ALPHA_FROM_RED)
-	{
-		info.components.r = VK_COMPONENT_SWIZZLE_ZERO;
-		info.components.g = VK_COMPONENT_SWIZZLE_ZERO;
-		info.components.b = VK_COMPONENT_SWIZZLE_ZERO;
-		info.components.a = VK_COMPONENT_SWIZZLE_R;
-	}
-	else if (swizzle == SWIZZLE_ALPHA_ONE)
-	{
-		info.components.a = VK_COMPONENT_SWIZZLE_ONE;
-	}
-	info.subresourceRange.aspectMask = aspect;
-	info.subresourceRange.levelCount = mips;
-	info.subresourceRange.layerCount = image->layers;
-	VkImageView view = VK_NULL_HANDLE;
-	if (resources->device->vk.CreateImageView(resources->device->handle, &info, nullptr, &view) != VK_SUCCESS)
-		return VK_NULL_HANDLE;
-	return view;
+	ImageViewDesc desc = {type, image->format, aspect, 0, mips, swizzle};
+	return CreateImageView(resources, image, &desc);
 }
 
 // The whole image from one layout to another, with the accesses on either side of the change.
@@ -417,6 +392,38 @@ void DestroyBuffer(Resources *resources, Buffer *buffer)
 	memset(buffer, 0, sizeof(*buffer));
 }
 
+VkImageView CreateImageView(Resources *resources, const Image *image, const ImageViewDesc *desc)
+{
+	VkImageViewCreateInfo info = {};
+	info.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
+	info.image = image->handle;
+	info.viewType = desc->type;
+	info.format = desc->format;
+	info.components.r = VK_COMPONENT_SWIZZLE_IDENTITY;
+	info.components.g = VK_COMPONENT_SWIZZLE_IDENTITY;
+	info.components.b = VK_COMPONENT_SWIZZLE_IDENTITY;
+	info.components.a = VK_COMPONENT_SWIZZLE_IDENTITY;
+	if (desc->swizzle == SWIZZLE_ALPHA_FROM_RED)
+	{
+		info.components.r = VK_COMPONENT_SWIZZLE_ZERO;
+		info.components.g = VK_COMPONENT_SWIZZLE_ZERO;
+		info.components.b = VK_COMPONENT_SWIZZLE_ZERO;
+		info.components.a = VK_COMPONENT_SWIZZLE_R;
+	}
+	else if (desc->swizzle == SWIZZLE_ALPHA_ONE)
+	{
+		info.components.a = VK_COMPONENT_SWIZZLE_ONE;
+	}
+	info.subresourceRange.aspectMask = desc->aspect;
+	info.subresourceRange.baseMipLevel = desc->baseMip;
+	info.subresourceRange.levelCount = desc->mips;
+	info.subresourceRange.layerCount = image->layers;
+	VkImageView view = VK_NULL_HANDLE;
+	if (resources->device->vk.CreateImageView(resources->device->handle, &info, nullptr, &view) != VK_SUCCESS)
+		return VK_NULL_HANDLE;
+	return view;
+}
+
 bool CreateImage(Resources *resources, const ImageDesc *desc, Image *image)
 {
 	memset(image, 0, sizeof(*image));
@@ -526,6 +533,14 @@ void DestroyImage(Resources *resources, Image *image)
 	if (image->pending)
 		FlushUploads(resources);
 	const Device *device = resources->device;
+	if (image->owner != nullptr)
+	{
+		// a view of another image: the image and its memory are the owner's
+		if (image->view != VK_NULL_HANDLE)
+			device->vk.DestroyImageView(device->handle, image->view, nullptr);
+		memset(image, 0, sizeof(*image));
+		return;
+	}
 	if (image->view != VK_NULL_HANDLE)
 		device->vk.DestroyImageView(device->handle, image->view, nullptr);
 	if (image->targetView != VK_NULL_HANDLE)

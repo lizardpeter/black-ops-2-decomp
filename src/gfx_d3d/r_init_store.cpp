@@ -81,6 +81,7 @@ void R_ReleaseDxResources()
         IUnknown_Release(DX(backBuffer));
         DX(backBuffer)=nullptr;
     }
+    // the back buffer's view, which R_InitRenderTargets stored here without a reference (bugs.tsv B0122)
     for(int i=0;i<DX(windowCount);++i){
         do{
             IUnknown_Release(DX(windows)[i].view);

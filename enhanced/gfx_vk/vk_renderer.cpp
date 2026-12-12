@@ -38,6 +38,7 @@ bool CreateRenderer(Renderer *renderer, const RendererDesc *desc)
 	if (!CreatePipelineCache(&renderer->cache, &renderer->device, desc->pipelineCacheData, desc->pipelineCacheSize))
 		return Fail(renderer, "Vulkan: the pipeline cache could not be created");
 	InitTextureStore(&renderer->textures, &renderer->resources, desc->msaaSamples);
+	InitTargetStore(&renderer->targets, &renderer->textures);
 	InitShaderStore(&renderer->shaders, &renderer->device, desc->shaderArena, desc->shaderArenaSize);
 	InitBufferStore(&renderer->buffers, &renderer->resources);
 	if (!CreateContext(&renderer->immediate, &renderer->device, &renderer->resources, CONTEXT_IMMEDIATE, 0))
@@ -64,6 +65,7 @@ void DestroyRenderer(Renderer *renderer)
 	DestroyContext(&renderer->immediate);
 	DestroyBufferStore(&renderer->buffers);
 	DestroyShaderStore(&renderer->shaders);
+	DestroyTargetStore(&renderer->targets);
 	DestroyTextureStore(&renderer->textures);
 	DestroyPipelineCache(&renderer->cache);
 	DestroyPipelineLayout(&renderer->layout);

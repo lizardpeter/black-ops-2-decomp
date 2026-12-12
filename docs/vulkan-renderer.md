@@ -377,6 +377,22 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      a machine without a surface is refused with nothing left behind: 13 more checks. Not yet run on Windows; the
      next functions on the way to the menus are R_CreateForInitOrReset's render targets, R_SetRenderTarget, the
      present (RB_SwapBuffers) and the window's activation handling, which still call the null swap chain.
+   - Render targets (`vk_target.cpp`, views in `vk_texture.cpp`, and `enhanced/gfx_vk/r_rendertarget.cpp`):
+     Store_ImageSetupRenderTarget, Store_InitSizedTargetWithDepth, R_InitSizedRenderTargetImage, R_ShareRenderTargetMip,
+     R_CreateDepthReadImage, R_AllocateTempRenderTarget, R_InitRenderTargets, R_ShutdownRenderTargets and
+     R_ShutdownExtraCamRenderTargets. A StoreRenderTarget's colorView and depthView hold TargetViews: one mip of an
+     image as an attachment, in the view description's format; the back buffer's is whichever swapchain image the
+     frame acquired. Direct3D's other shader resource views are views of an image too (a mip of $ssao_csz and of the
+     depth of field chain, the scene read as sRGB, a depth buffer read as its depth), held in the GfxImage like any
+     texture. Images and views are counted as COM objects are: the engine's AddRef and Release become Retain and
+     Release one for one, a view holds its image as a Direct3D view holds its resource, and an object goes once its
+     last reference is released and that frame has finished. A release with no reference left is counted and frees
+     nothing; the faithful code does that with the back buffer's view (dx.windows[0].view is stored without a
+     reference and released once too often, bugs.tsv B0122), which the Vulkan R_InitRenderTargets gives its own
+     reference. Format rules follow Direct3D's: another format only of a typeless (mutable) image, depth views only of
+     depth images, targets only of images made as targets. The test (8 more checks) clears two mips through their own
+     views and reads both back, checks the sRGB and depth views, the refusals, the back buffer's count, and that an
+     image outlives its own reference while views hold it.
 5. **World:** static and dynamic geometry, the lit, depth and shadow passes on the worker contexts, post-processing,
    resolves, queries, Bink.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch

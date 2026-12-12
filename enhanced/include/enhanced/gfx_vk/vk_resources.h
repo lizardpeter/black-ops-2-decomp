@@ -102,6 +102,21 @@ struct Image
 	VkImageView targetView;         // mip 0 and every layer as an attachment; null unless a target
 	VkImageLayout layout;           // every subresource's layout between upload batches
 	bool pending;                   // in the batch being recorded
+	// A view of another image (vk_texture.h, CreateEngineTextureView): handle, format and sizes are the owner's, `view`
+	// is this one's own, and only the view is destroyed with it. Null for an image that owns its memory.
+	Image *owner;
+	uint32_t refs;                  // the engine's references (vk_texture.h); 0 outside a TextureStore
+};
+
+// A view of part of an image, as a Direct3D view description picks it: a format of the image's family, mips and the
+// aspect (a depth image is seen as its depth).
+struct ImageViewDesc
+{
+	VkImageViewType type;
+	VkFormat format;
+	VkImageAspectFlags aspect;
+	uint32_t baseMip, mips;
+	Swizzle swizzle;
 };
 
 enum : uint32_t { RESOURCES_MAX_PENDING = 1024 };
@@ -132,8 +147,12 @@ void DestroyBuffer(Resources *resources, Buffer *buffer);
 // Creates the image and its views. The memory is device-local; the contents are undefined until uploaded or drawn.
 // False, with a message, when the format can't be used the way `usage` asks on this device.
 bool CreateImage(Resources *resources, const ImageDesc *desc, Image *image);
-// Waits for the batch if the image is in it; the GPU must be done with the image otherwise.
+// Waits for the batch if the image is in it; the GPU must be done with the image otherwise. For a view of another
+// image (`owner` set) only its view goes.
 void DestroyImage(Resources *resources, Image *image);
+// A view of `image` (every layer), null on failure. The format must be the image's own, or of its family when the image
+// was made mutable (a *_TYPELESS format).
+VkImageView CreateImageView(Resources *resources, const Image *image, const ImageViewDesc *desc);
 
 // Buffer contents. A static buffer is written through staging, in queue order, wherever its memory is; the other
 // kinds are copied straight into their mapped memory (keeping clear of what the GPU is reading is the caller's job).

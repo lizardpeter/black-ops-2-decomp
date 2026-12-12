@@ -9,6 +9,7 @@
 #include "enhanced/gfx_vk/vk_sampler.h"
 #include "enhanced/gfx_vk/vk_pipeline.h"
 #include "enhanced/gfx_vk/vk_texture.h"
+#include "enhanced/gfx_vk/vk_target.h"
 #include "enhanced/gfx_vk/vk_shader.h"
 #include "enhanced/gfx_vk/vk_buffer.h"
 
@@ -26,6 +27,7 @@ struct Renderer
 	PipelineLayout layout;
 	PipelineCache cache;
 	TextureStore textures;
+	TargetStore targets;  // the views drawn into (StoreRenderTarget's colorView and depthView)
 	ShaderStore shaders;  // its compiler arena is allocated with the renderer
 	BufferStore buffers;
 	CommandContext immediate;                           // the render thread's (dx.context, gfxCmdBufState.prim.device)
