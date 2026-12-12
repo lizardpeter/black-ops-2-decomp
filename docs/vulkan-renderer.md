@@ -359,6 +359,24 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      R_SetIndexDataIndexCount, RB_UploadDynamicBuffers) bind them on a command context, so they come with the
      drawing. The test (10 more checks) found a bug of this layer's own before it was committed: a copy's frame was
      stored plus one, with 0 for "never taken", so copies taken in frame 0xFFFFFFFF looked free in the next.
+   - The device (`vk_renderer.cpp`, and `enhanced/gfx_vk/r_init.cpp`): CreateRenderer makes everything from one
+     description (device, swapchain, memory, uploads, samplers, layout, pipeline cache, the texture, shader and buffer
+     stores, the render thread's context and 4x33 worker contexts) and undoes it all when any part fails;
+     DestroyRenderer waits for the GPU and tears it down in reverse. R_CreateDeviceInternal makes the renderer for the
+     game's window (in memory from VirtualAlloc, with the shader compiler's 16 MiB arena) at the swap chain
+     description's size, v-sync from r_vsync, and with the fullscreen request for r_monitor's monitor when the window
+     parms ask for fullscreen; it keeps the faithful bookkeeping (OutputWindow, r_shaderWarming registered but off,
+     the fullscreen and native sizes), puts the render thread's context in dx.context and leaves dx.device and
+     dx.swapChain null. R_SetFullscreenOutput takes the display and sets r_currentMonitor; when exclusive fullscreen
+     can't be had the renderer says so and the window is minimised, as the Direct3D build does when
+     SetFullscreenState fails. R_InitHardware is the faithful one with the worker contexts in dx.cmdBuf where it
+     creates deferred contexts (and no topology call: that is pipeline state). Error text goes through Com_Printf,
+     which the enhanced build restores (the Store exe compiled Com_PrintError out). P0005's Direct3D device creation
+     (`enhanced/gfx_d3d/r_init.cpp`) is left out of the Vulkan build. The test makes the renderer twice with every
+     worker context (watched by the validation layers for its whole life), records on the last worker, and checks
+     a machine without a surface is refused with nothing left behind: 13 more checks. Not yet run on Windows; the
+     next functions on the way to the menus are R_CreateForInitOrReset's render targets, R_SetRenderTarget, the
+     present (RB_SwapBuffers) and the window's activation handling, which still call the null swap chain.
 5. **World:** static and dynamic geometry, the lit, depth and shadow passes on the worker contexts, post-processing,
    resolves, queries, Bink.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch
@@ -386,6 +404,10 @@ Each step is checked against frames from the Direct3D 11 build on the same scene
   invalid (a 0 factor or operation) as CreateBlendState failing only when blending is on. Whether the D3D11 runtime
   also rejects such a description with blending off (which would leave those materials on the default state, every
   channel written, whatever their write mask) is to be checked on Windows before the switch-over.
+
+- **r_monitor's numbering.** In the Direct3D build `r_monitor` N is the adapter's Nth DXGI output; the Vulkan build
+  takes the Nth monitor EnumDisplayMonitors reports (0, or a number past the last: the monitor holding the window).
+  The two orders are assumed to agree; to be checked on a machine with several monitors.
 
 - **Zombies and campaign.** Everything here is measured on multiplayer. The Zombies and campaign exes have the same
   renderer at other addresses; their census and shaders follow multiplayer.

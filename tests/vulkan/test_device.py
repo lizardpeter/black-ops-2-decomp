@@ -58,7 +58,8 @@ def main():
                     ROOT / "enhanced" / "gfx_vk" / "vk_resources.cpp", ROOT / "enhanced" / "gfx_vk" / "vk_sampler.cpp",
                     ROOT / "enhanced" / "gfx_vk" / "vk_context.cpp", ROOT / "enhanced" / "gfx_vk" / "vk_pipeline.cpp",
                     ROOT / "enhanced" / "gfx_vk" / "vk_texture.cpp", ROOT / "enhanced" / "gfx_vk" / "vk_shader.cpp",
-                    ROOT / "enhanced" / "gfx_vk" / "dxbc_spirv.cpp", ROOT / "enhanced" / "gfx_vk" / "vk_buffer.cpp", "-lvulkan",
+                    ROOT / "enhanced" / "gfx_vk" / "dxbc_spirv.cpp", ROOT / "enhanced" / "gfx_vk" / "vk_buffer.cpp",
+                    ROOT / "enhanced" / "gfx_vk" / "vk_renderer.cpp", "-lvulkan",
                     "-pthread", "-o", runner], check=True)
     # the pipeline test's shaders, bound as the game's are (vk_pipeline.h)
     for stage in ("vert", "frag"):

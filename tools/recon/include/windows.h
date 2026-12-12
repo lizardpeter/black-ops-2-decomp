@@ -541,3 +541,12 @@ WINBASEAPI BOOL WINAPI SetPriorityClass(HANDLE hProcess, DWORD dwPriorityClass);
 WINBASEAPI DWORD WINAPI SetThreadExecutionState(DWORD esFlags);
 extern "C" __declspec(dllimport) BOOL WINAPI WTSRegisterSessionNotification(HWND hWnd, DWORD dwFlags);
 extern "C" __declspec(dllimport) BOOL WINAPI WTSUnRegisterSessionNotification(HWND hWnd);
+
+// The Vulkan renderer's device creation (enhanced/gfx_vk/r_init.cpp)
+#define MEM_COMMIT 0x00001000
+#define MEM_RESERVE 0x00002000
+#define PAGE_READWRITE 0x04
+WINBASEAPI void *WINAPI VirtualAlloc(void *address, __SIZE_TYPE__ size, DWORD allocationType, DWORD protect);
+typedef struct HDC__ *HDC;
+typedef BOOL(WINAPI *MONITORENUMPROC)(HMONITOR, HDC, LPRECT, LPARAM);
+WINUSERAPI BOOL WINAPI EnumDisplayMonitors(HDC hdc, const RECT *clip, MONITORENUMPROC callback, LPARAM data);

@@ -13,6 +13,7 @@
 #include "enhanced/gfx_vk/vk_texture.h"
 #include "enhanced/gfx_vk/vk_shader.h"
 #include "enhanced/gfx_vk/vk_buffer.h"
+#include "enhanced/gfx_vk/vk_renderer.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -1585,6 +1586,67 @@ static void RunBuffers(Device *device)
 	delete allocator;
 }
 
+// The renderer as R_CreateDeviceInternal makes it (vk_renderer.cpp): everything from one description, the render
+// thread's context and all of R_InitHardware's 4x33 worker contexts, torn down to nothing, made again (a device reset
+// destroys and recreates it), and a machine that can't make the device refused without anything left behind.
+static void RunRenderer(const Host *host, const VkDebugUtilsMessengerCreateInfoEXT *messenger)
+{
+	std::printf("renderer lifecycle\n");
+	std::unique_ptr<Renderer> renderer(new Renderer);
+	std::vector<unsigned char> arena(16u << 20);
+	RendererDesc desc = {};
+	desc.host = host;
+	desc.swapchain.width = 1280;
+	desc.swapchain.height = 720;
+	desc.msaaSamples = 1;
+	desc.shaderArena = arena.data();
+	desc.shaderArenaSize = arena.size();
+	desc.deferredContexts = RENDERER_DEFERRED_CONTEXTS + 10;  // more than there are slots for: clamped
+	desc.deferredRingSize = 64u << 10;
+	for (int round = 0; round < 2; ++round)
+	{
+		const bool created = CreateRenderer(renderer.get(), &desc);
+		Check(created && renderer->created, "  renderer created");
+		if (!created)
+			return;
+		// under validation, watched for its whole life (the messenger chained to the instance covers only its creation
+		// and destruction)
+		VkDebugUtilsMessengerEXT watching = VK_NULL_HANDLE;
+		const VkInstance instance = renderer->device.instance;
+		if (messenger != nullptr)
+		{
+			const PFN_vkCreateDebugUtilsMessengerEXT create = reinterpret_cast<PFN_vkCreateDebugUtilsMessengerEXT>(vkGetInstanceProcAddr(instance, "vkCreateDebugUtilsMessengerEXT"));
+			Check(create != nullptr && create(instance, messenger, nullptr, &watching) == VK_SUCCESS, "  validation layers watching");
+		}
+		Check(renderer->device.swapchain.handle != VK_NULL_HANDLE && renderer->device.swapchain.imageCount > 0, "  with its swapchain");
+		Check(renderer->layout.handle != VK_NULL_HANDLE, "  and its pipeline layout");
+		bool contexts = renderer->immediate.kind == CONTEXT_IMMEDIATE && renderer->immediate.commands[0] != VK_NULL_HANDLE;
+		for (uint32_t i = 0; i < renderer->deferredCount; ++i)
+			contexts = contexts && renderer->deferred[i].kind == CONTEXT_DEFERRED && renderer->deferred[i].commands[0] != VK_NULL_HANDLE
+				&& renderer->deferred[i].ringSize == desc.deferredRingSize;
+		Check(contexts && renderer->deferredCount == RENDERER_DEFERRED_CONTEXTS, "  the render thread's context and 4x33 worker contexts");
+		// a worker records and submits through the immediate context, as a frame does
+		const VkCommandBuffer worker = BeginContext(&renderer->deferred[RENDERER_DEFERRED_CONTEXTS - 1], 0, nullptr);
+		Check(worker != VK_NULL_HANDLE && EndContext(&renderer->deferred[RENDERER_DEFERRED_CONTEXTS - 1]), "  the last worker context records");
+		if (watching != VK_NULL_HANDLE)
+		{
+			// the renderer's work done before the messenger goes, so nothing it does unwatched remains
+			renderer->device.vk.DeviceWaitIdle(renderer->device.handle);
+			reinterpret_cast<PFN_vkDestroyDebugUtilsMessengerEXT>(vkGetInstanceProcAddr(instance, "vkDestroyDebugUtilsMessengerEXT"))(instance, watching, nullptr);
+		}
+		DestroyRenderer(renderer.get());
+		Check(!renderer->created && renderer->device.handle == VK_NULL_HANDLE && renderer->device.instance == VK_NULL_HANDLE
+			&& renderer->deferredCount == 0, "  renderer destroyed");
+		DestroyRenderer(renderer.get());  // twice is harmless (a failed creation already destroyed it)
+	}
+	// no surface for the window: refused, and nothing is left to destroy
+	Host noSurface = *host;
+	noSurface.createSurface = [](const Host *, VkInstance, VkSurfaceKHR *) { return VK_ERROR_INITIALIZATION_FAILED; };
+	noSurface.message = [](const char *) {};
+	desc.host = &noSurface;
+	Check(!CreateRenderer(renderer.get(), &desc) && !renderer->created && renderer->device.instance == VK_NULL_HANDLE, "  a machine without a surface is refused");
+}
+
 int main(int argc, char **argv)
 {
 	const bool validate = argc > 1 && std::strcmp(argv[1], "--validate") == 0;
@@ -1664,6 +1726,7 @@ int main(int argc, char **argv)
 	}
 	DestroyDevice(&device);
 	Check(device.instance == VK_NULL_HANDLE && device.handle == VK_NULL_HANDLE, "device destroyed");
+	RunRenderer(&host, validate ? &messenger : nullptr);
 	if (validate)
 		Check(g_validationMessages == 0, "no validation warnings or errors");
 	std::printf("%s\n", g_failures == 0 ? "PASS" : "FAILED");

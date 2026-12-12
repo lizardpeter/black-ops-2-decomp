@@ -224,6 +224,7 @@ void R_WaitForFrameLatency()
 	}
 }
 
+#ifndef T6_VULKAN  // the Vulkan renderer makes its own device (enhanced/gfx_vk/r_init.cpp)
 // src: Store 14071FEA0 R_CreateDeviceInternal. Enhanced: when the device and its flip-model swap chain can't be made,
 // they are made again with the next description down (without the waitable object, then the original swap chain);
 // the device queues at most one frame; and the waitable object is taken (P0007).
@@ -381,4 +382,5 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int behaviorFlags, DXGI_SWAP_CHAIN_DES
 	ID3D11DeviceContext_PSSetConstantBuffers(DX(context), 0, 4, DX(constBuffer));
 	return hr;
 }
+#endif  // !T6_VULKAN
 #endif

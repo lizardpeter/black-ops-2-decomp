@@ -6,3 +6,4 @@ RegisterRawInputDevices
 GetRawInputData
 SetWindowLongPtrA
 GetMessageTime
+EnumDisplayMonitors
