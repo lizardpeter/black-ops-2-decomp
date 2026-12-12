@@ -317,3 +317,21 @@ typedef struct D3D11_RECT
 {
 	int left, top, right, bottom;
 } D3D11_RECT;
+
+// ID3D11Device::CreateTexture2D's description (gfx_d3d/jpeg_screenshot_store.cpp)
+typedef struct D3D11_TEXTURE2D_DESC
+{
+	UINT Width;
+	UINT Height;
+	UINT MipLevels;
+	UINT ArraySize;
+	UINT Format;
+	DXGI_SAMPLE_DESC SampleDesc;
+	UINT Usage;
+	UINT BindFlags;
+	UINT CPUAccessFlags;
+	UINT MiscFlags;
+} D3D11_TEXTURE2D_DESC;
+#define D3D11_USAGE_STAGING 3
+#define D3D11_CPU_ACCESS_READ 0x20000
+#define D3D11_MAP_READ 1

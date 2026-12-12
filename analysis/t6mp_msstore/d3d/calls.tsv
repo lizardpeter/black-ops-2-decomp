@@ -156,12 +156,12 @@ function	name	site	slot	interface	method	receiver	confidence
 1404B15B0	WebM_Capture_Frame	1404B1B67	2	IUnknown	Release	unknown	medium
 1404B15B0	WebM_Capture_Frame	1404B1B76	2	IUnknown	Release	unknown	medium
 1404B15B0	WebM_Capture_Frame	1404B1B85	2	IUnknown	Release	unknown	medium
-1405CD260		1405CD2C2	14	ID3D11DeviceContext	Map	dx.context	high
-1405CD260		1405CD920	15	ID3D11DeviceContext	Unmap	dx.context	high
-1405DF940		1405E0028	5	ID3D11Device	CreateTexture2D	dx.device	high
-1405DF940		1405E005A	5	ID3D11Device	CreateTexture2D	dx.device	high
-1405DF940		1405E021E	2	IUnknown	Release	global:143063C70	medium
-1405DF940		1405E0234	2	IUnknown	Release	global:143063C78	medium
+1405CD260	HiResScreenshot_draw	1405CD2C2	14	ID3D11DeviceContext	Map	dx.context	high
+1405CD260	HiResScreenshot_draw	1405CD920	15	ID3D11DeviceContext	Unmap	dx.context	high
+1405DF940	Demo_HiResScreenshotInternal	1405E0028	5	ID3D11Device	CreateTexture2D	dx.device	high
+1405DF940	Demo_HiResScreenshotInternal	1405E005A	5	ID3D11Device	CreateTexture2D	dx.device	high
+1405DF940	Demo_HiResScreenshotInternal	1405E021E	2	IUnknown	Release	global:143063C70	medium
+1405DF940	Demo_HiResScreenshotInternal	1405E0234	2	IUnknown	Release	global:143063C78	medium
 140717650	R_ShutdownCmdBufState	14071768C	19	ID3D11DeviceContext	IASetIndexBuffer	state.prim.device	medium
 140717650	R_ShutdownCmdBufState	1407176D3	8	ID3D11DeviceContext	PSSetShaderResources	state.prim.device	medium
 140717D30	RB_SonarRenderToTexture	140717E0D	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium

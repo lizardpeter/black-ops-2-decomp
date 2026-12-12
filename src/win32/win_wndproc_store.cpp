@@ -10,6 +10,7 @@
 #include "universal/dvar.h"
 #include "win32/win_local.h"
 #include "qcommon/qcommon.h"
+#include "client/client.h"
 #include "t6_static.h"
 
 // win_input.cpp's file statics, which the Store build reads here (inlined IN_ActivateMouse; WM_DISPLAYCHANGE recentres the cursor)
@@ -45,8 +46,6 @@ T6_STATIC int s_arrowCursorGuard T6_AT("MainWndProc", "arrowCursorGuard");  // 1
 T6_STATIC HCURSOR s_gameCursors800x600[5] T6_AT("MainWndProc", "gameCursors800x600");  // 1444DCFD8 (names made up)
 T6_STATIC HCURSOR s_gameCursors[5] T6_AT("MainWndProc", "gameCursors");      // 1444DCFB0
 extern int store_uiCursorType;              // 1421212EC (name made up): which of the five game cursors
-extern int store_uiScreenWidth;             // 142CC0658 (names made up): the UI's screen size
-extern int store_uiScreenHeight;            // 142CC065C
 extern "C" T6_THREAD int _Init_thread_epoch;  // TLS +0xC (the CRT's)
 extern "C" void _Init_thread_header(int *guard);  // 14078A59C (the CRT's)
 extern "C" void _Init_thread_footer(int *guard);  // 14078A53C
@@ -214,8 +213,8 @@ LRESULT WINAPI MainWndProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPARAM lParam)
             return 1;
         }
         if(g_showGameCursor){  // the cursor type indexes the caches unchecked (B0113)
-            if(r_fullscreen!=nullptr && Dvar_GetInt(r_fullscreen)==1 && store_uiScreenWidth==800
-                && store_uiScreenHeight==600){
+            if(r_fullscreen!=nullptr && Dvar_GetInt(r_fullscreen)==1 && cls.vidConfig.displayWidth==800
+                && cls.vidConfig.displayHeight==600){
                 HCURSOR cursor=s_gameCursors800x600[store_uiCursorType];
                 if(cursor==nullptr){
                     const int ids[5]={0x8b,0x89,0x87,0x8a,0x88};

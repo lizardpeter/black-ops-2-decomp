@@ -23,7 +23,20 @@ enum demoCameraMode
 // revision has the free camera's lock 0x80 bytes further on (its CL_CreateCmd 140194E20).
 struct demoPlayback
 {
-	unsigned char unknown0[0xD4C00];
+	unsigned char unknown0[0x14];
+	bool requestedForScreenshotCapture;
+#if defined(_WIN64)
+	unsigned char unknown15[0x63579 - 0x15];  // the Store's hide flags are 0x10 further on (Demo_HiResScreenshotInternal)
+#else
+	unsigned char unknown15[0x63569 - 0x15];
+#endif
+	bool hideGameHud;
+	bool hideDemoHud;
+#if defined(_WIN64)
+	unsigned char unknown6357B[0xD4C00 - 0x6357B];
+#else
+	unsigned char unknown6356B[0xD4C00 - 0x6356B];
+#endif
 	demoCameraMode cameraMode;
 #if defined(_WIN64)
 	unsigned char unknownD4C04[0xEBD34 - 0xD4C04];
@@ -56,9 +69,12 @@ struct demoMain
 static_assert(__builtin_offsetof(demoMain, state) == 0x88, "demoMain.state (Store)");
 static_assert(__builtin_offsetof(demoMain, playbackInited) == 0xB0688, "demoMain.playbackInited (Store)");
 static_assert(__builtin_offsetof(demoPlayback, freeCameraLockedOnEntityActive) == 0xEBD38, "demoPlayback (Store)");
+// Demo_HiResScreenshotInternal 1405DF940: +0x14 cleared after the capture, +0x6357A and +0x63579 saved, set, restored
+static_assert(__builtin_offsetof(demoPlayback, hideGameHud) == 0x63579, "demoPlayback.hideGameHud (Store)");
 #else
 static_assert(__builtin_offsetof(demoMain, playbackInited) == 0xB0684, "demoMain.playbackInited");
 static_assert(__builtin_offsetof(demoPlayback, freeCameraLockedOnEntityActive) == 0xEBCB8, "demoPlayback");
+static_assert(__builtin_offsetof(demoPlayback, hideDemoHud) == 0x6356A, "demoPlayback.hideDemoHud");
 #endif
 
 extern demoMain demo;  // demo_common.cpp

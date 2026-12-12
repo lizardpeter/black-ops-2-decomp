@@ -1103,3 +1103,5 @@ t6mp_msstore	1404797C0	matches	src/vcs/vcs_hooks_store.cpp	VCS_Frame; tests/diff
 t6mp_msstore	140482C20	matches	src/webm/url_load_store.cpp	Url_Load_Work; tests/differential/test_r_state.py
 t6mp_msstore	140405380	matches	src/ui_mp/ui_main_mp_store.cpp	UI_GeneratePlaylistPopulationTextureInternal; tests/differential/test_r_state.py
 t6mp_msstore	14049F960	matches	src/win32/win_wndproc_store.cpp	MainWndProc; tests/differential/test_win_wndproc.py
+t6mp_msstore	1405CD260	matches	src/gfx_d3d/jpeg_screenshot_store.cpp	HiResScreenshot_draw; tests/differential/test_jpeg_screenshot.py
+t6mp_msstore	1405DF940	matches	src/demo/demo_playback_store.cpp	Demo_HiResScreenshotInternal; tests/differential/test_jpeg_screenshot.py

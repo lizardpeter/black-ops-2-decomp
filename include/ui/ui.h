@@ -58,7 +58,14 @@ struct HiResShot
 	int active;
 	float scale[2];
 	float offset[2];  // the tile being drawn, in screens (ScrPlace_HiResApplyRect)
+	// Demo_HiResScreenshotInternal 1405DF940 writes scale[] and offset[] a second time here (the Xbox 360's
+	// R_BeginHiResShot and R_UpdateHiResShot keep a renderer-side copy) and clears the qword at +0x28
+	float unknown14[2];
+	float unknown1C[2];
+	int unknown24;
+	unsigned long long unknown28;
 };
+static_assert(sizeof(HiResShot) == 0x30, "HiResShot");
 extern HiResShot s_hiResShot;  // client/screen_placement.cpp
 #endif
 

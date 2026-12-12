@@ -10,7 +10,9 @@
 // differently past predictedPlayerState (its offsets from the Store code named beside the static_asserts).
 struct cg_t
 {
-	unsigned char unknown0[0x480A8];
+	unsigned char unknown0[0x14];
+	int renderScreen;  // the server PDB's; Demo_HiResScreenshotInternal 1405DF940 sets it around the capture
+	unsigned char unknown18[0x480A8 - 0x18];
 	playerState_s predictedPlayerState;
 #ifdef T6_STORE
 	unsigned char unknown4AAB0[0x64B54 - 0x4AAB0];
@@ -33,6 +35,7 @@ struct cg_t
 // t6mp_msstore: CG_IsSprinting 140192650 (predicted pm_flags at 0x480B4); CL_KeyMove 140192D50 (weaponSelect)
 static_assert(__builtin_offsetof(cg_t, predictedPlayerState) == 0x480A8, "cg_t.predictedPlayerState");
 static_assert(__builtin_offsetof(cg_t, weaponSelect) == 0x6B554, "cg_t.weaponSelect");
+static_assert(__builtin_offsetof(cg_t, renderScreen) == 0x14, "cg_t.renderScreen");
 // CL_CreateCmd 140194E20 (CL_CopyDamageKickAngles inlined)
 static_assert(__builtin_offsetof(cg_t, damageKickAngles) == 0x64B54, "cg_t.damageKickAngles");
 #else

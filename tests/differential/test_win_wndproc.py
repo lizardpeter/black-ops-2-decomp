@@ -24,7 +24,8 @@ S_WMV = 0x14420E658             # WinMouseVars_t: oldButtonState +0, mouseActive
 IN_APPACTIVE = 0x14420D61C
 CENTER_X, CENTER_Y = 0x14420E668, 0x14420D59C
 SHOW_CURSOR, SHOW_GAME_CURSOR = 0x1421E2460, 0x142121314
-CURSOR_TYPE, UI_W, UI_H = 0x1421212EC, 0x142CC0658, 0x142CC065C
+CURSOR_TYPE = 0x1421212EC
+DISPLAY_SIZE = 0x142CC0658       # cls.vidConfig.displayWidth, displayHeight
 CURSORS_800, CURSORS = 0x1444DCFD8, 0x1444DCFB0
 ARROW, GUARD, SIZING = 0x1444DCFA0, 0x1444DCFA8, 0x1444DCFAC
 DISABLE_VID_RESTART, STORE_140E61798, RENDERER_INIT = 0x1441FC3CA, 0x140E61798, 0x1427E7511
@@ -326,7 +327,7 @@ def setup(p):
         w.write(SHOW_CURSOR, struct.pack("<i", p["show"]))
         w.write(SHOW_GAME_CURSOR, struct.pack("<i", p["show_game"]))
         w.write(CURSOR_TYPE, struct.pack("<i", p["cursor_type"]))
-        w.write(UI_W, struct.pack("<ii", *p["ui"]))
+        w.write(DISPLAY_SIZE, struct.pack("<ii", *p["ui"]))
         w.write(CURSORS_800, b"".join(struct.pack("<Q", c) for c in p["cache_800"]))
         w.write(CURSORS, b"".join(struct.pack("<Q", c) for c in p["cache"]))
         w.write(ARROW, struct.pack("<Q", p["arrow"]))
