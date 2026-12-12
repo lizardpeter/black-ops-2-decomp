@@ -122,6 +122,10 @@ bool SetConstants(PassState *state, uint32_t slot, const void *data, uint32_t si
 // DrawIndexed: the pass opened, the pipeline found (made if new), the bindings recorded and the draw.
 void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex, int32_t baseVertex);
 
+// CopyResource from a staging texture into an image of the same size and format (Bink's frames): recorded outside any
+// pass (the open one ends), the image moved to a transfer layout and back to its resting shader-read one.
+void CopyStagingToImage(PassState *state, StagingTexture *source, Image *destination);
+
 // The view's image as an attachment (the swapchain image for the back buffer).
 VkImageView AttachmentView(const PassState *state, const TargetView *view);
 

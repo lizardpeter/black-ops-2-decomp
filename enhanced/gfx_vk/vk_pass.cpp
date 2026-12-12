@@ -1,6 +1,7 @@
 // enhanced/gfx_vk/vk_pass.cpp: bound state and render passes (vk_pass.h).
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_pass.h"
+#include "enhanced/gfx_vk/vk_texture.h"
 
 #include <string.h>
 
@@ -420,6 +421,49 @@ VkCommandBuffer PrepareDraw(PassState *state, PassFormats *formats)
 		}
 	}
 	return state->context->commands[state->context->slot];
+}
+
+void CopyStagingToImage(PassState *state, StagingTexture *source, Image *destination)
+{
+	if (source == nullptr || destination == nullptr || !Recording(state))
+		return;
+	Image *const owner = Owner(destination);
+	if (owner->desc.width != source->width || owner->desc.height != source->height || owner->info.depth)
+		return;
+	EndPass(state);
+	CommandContext *context = state->context;
+	const VkCommandBuffer commands = context->commands[context->slot];
+	const VkImageLayout resting = (owner->desc.usage & IMAGE_SAMPLED) ? VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL : VK_IMAGE_LAYOUT_GENERAL;
+	VkImageMemoryBarrier2 barrier = {};
+	barrier.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2;
+	StageAccess(owner->layout, &barrier.srcStageMask, &barrier.srcAccessMask);
+	StageAccess(VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &barrier.dstStageMask, &barrier.dstAccessMask);
+	barrier.oldLayout = owner->layout;
+	barrier.newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+	barrier.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+	barrier.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+	barrier.image = owner->handle;
+	barrier.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+	barrier.subresourceRange.levelCount = 1;
+	barrier.subresourceRange.layerCount = 1;
+	VkDependencyInfo dependency = {};
+	dependency.sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO;
+	dependency.imageMemoryBarrierCount = 1;
+	dependency.pImageMemoryBarriers = &barrier;
+	const Device *device = context->device;
+	device->vk.CmdPipelineBarrier2(commands, &dependency);
+	VkBufferImageCopy region = {};
+	region.bufferRowLength = 0;  // tightly packed, as the staging texture's pitch is
+	region.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+	region.imageSubresource.layerCount = 1;
+	region.imageExtent = {source->width, source->height, 1};
+	device->vk.CmdCopyBufferToImage(commands, source->buffer.handle, owner->handle, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+	barrier.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+	barrier.newLayout = resting;
+	StageAccess(VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &barrier.srcStageMask, &barrier.srcAccessMask);
+	StageAccess(resting, &barrier.dstStageMask, &barrier.dstAccessMask);
+	device->vk.CmdPipelineBarrier2(commands, &dependency);
+	owner->layout = resting;
 }
 
 }  // namespace gfxvk

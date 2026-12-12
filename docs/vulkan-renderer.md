@@ -462,6 +462,16 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      (RB_SwapBuffers); whether Windows accepts the darkest settings' ramps (it refuses ramps far from the identity) is
      to be seen on Windows. 66 of the 147 now have Vulkan versions. R_GetDirectDrawAvailableVidMem and
      R_GetDirectDrawTotalVidMem call DirectDraw, not Direct3D 11, and work unchanged without a Direct3D device.
+   - Videos (`r_cinematic_bink.cpp`, CopyStagingToImage in `vk_pass.cpp`): Bink decodes each frame's planes into
+     staging textures, mapped for their whole life, so the lock hands out their memory and pitch and the unlock has
+     nothing to unmap; the frame shown is copied into the draw planes (sampled R8 images) on the render thread's
+     context, outside any pass, as the Direct3D build's CopyResource. A plane's texture pointer and its draw image's
+     view, two objects in Direct3D, are one image here with one reference. A plane being copied in a frame still on
+     the GPU is not waited for when Bink writes it again; Bink writes its frames in turn, and BeginFrame has waited for
+     all but the last two frames, so this holds as long as Bink buffers at least three frames (to be checked on
+     Windows). Like Direct3D's immediate context, the render thread's is used from the cinematic code under
+     s_criticalSectionDxDevice. 71 of the 147 now have Vulkan versions. The test adds a staging copy read back
+     (2 more checks).
 5. **World:** static and dynamic geometry, the lit, depth and shadow passes on the worker contexts, post-processing,
    resolves, queries, Bink.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch

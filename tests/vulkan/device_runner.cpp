@@ -1768,6 +1768,8 @@ static void RunPasses(Device *device)
 	TargetView *depthView = CreateTargetView(targets, depth, 0x2D, 0);
 	TargetView *back = CreateBackBufferView(targets, device->swapchain.extent.width, device->swapchain.extent.height, device->swapchain.format);
 	ok = ok && a && b && depth && aView && bView && depthView && back;
+	StagingTexture *staging = nullptr;
+	Image *plane = nullptr;
 	Check(ok, "targets made");
 
 	VkCommandBuffer frame = VK_NULL_HANDLE;
@@ -1806,6 +1808,17 @@ static void RunPasses(Device *device)
 		SetShaderResource(state, 1, b);
 		PrepareDraw(state, nullptr);
 		Check(state->open && state->passes == 5 && b->mipLayouts[0] == VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, "a layout change ends and reopens the pass");
+		// a Bink plane: written by the CPU into a staging texture, copied into the image the material samples
+		staging = CreateStagingTexture(textures, 8, 8, 1, 0x3D);
+		const ImageDesc planeDesc = {IMAGE_2D, 8, 8, 1, 1, 0x3D, 1, IMAGE_SAMPLED};
+		plane = CreateStoreImage(textures, &planeDesc);
+		if (staging != nullptr && plane != nullptr)
+		{
+			for (uint32_t i = 0; i < 64; ++i)
+				static_cast<unsigned char *>(staging->buffer.memory.mapped)[i] = static_cast<unsigned char>(i * 3);
+			CopyStagingToImage(state, staging, plane);
+		}
+		Check(!state->open && plane != nullptr && plane->layout == VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, "a staging copy ends the pass and leaves the image readable");
 		EndPass(state);
 		ok = EndContext(context) && EndFrame(device, &commands, 1) == FRAME_OK;
 	}
@@ -1819,6 +1832,12 @@ static void RunPasses(Device *device)
 		ok = ok && ReadImage(resources, b, 0, 0, pixels.data()) && AllPixels(pixels, 0, 0, 255, 255);
 	}
 	Check(ok, "the frame submitted with the context's commands: each target holds its clear");
+	bool copied = ok && plane != nullptr && ReadImage(resources, plane, 0, 0, pixels.data());
+	for (uint32_t i = 0; copied && i < 64; ++i)
+		copied = pixels[i] == static_cast<unsigned char>(i * 3);
+	Check(copied, "the staging texture's bytes in the image");
+	ReleaseStagingTexture(textures, staging);
+	ReleaseEngineTexture(textures, plane, 0);
 
 	ReleaseTargetView(targets, aView, 0);
 	ReleaseTargetView(targets, bView, 0);

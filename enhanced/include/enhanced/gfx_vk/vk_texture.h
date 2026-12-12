@@ -51,8 +51,9 @@ struct ReleasedTexture
 	uint32_t frame;  // the frame it was released in
 };
 
-// A D3D11_USAGE_STAGING texture the CPU writes (R_CreateForInitOrReset's model-lighting staging volumes): host-visible
-// memory with D3D11's tight pitches, copied into an image on the GPU when the engine asks.
+// A D3D11_USAGE_STAGING texture the CPU writes (R_CreateForInitOrReset's model-lighting staging volumes, Bink's frame
+// planes): host-visible memory, mapped for its whole life, with D3D11's tight pitches, copied into an image on the GPU
+// when the engine asks (CopyStagingToImage, vk_pass.h).
 struct StagingTexture
 {
 	bool live;
@@ -62,7 +63,7 @@ struct StagingTexture
 	uint32_t rowPitch, depthPitch;
 };
 
-enum : uint32_t { STAGING_TEXTURE_POOL_SIZE = 8 };
+enum : uint32_t { STAGING_TEXTURE_POOL_SIZE = 64 };  // the model lighting's 2 and Bink's planes (4 per frame it buffers)
 
 struct TextureStore
 {
