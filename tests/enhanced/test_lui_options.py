@@ -12,6 +12,8 @@ and its tab builders, the button list's selector and slider constructors, Engine
 - the Advanced tab gains com_menuMaxFps and com_loadingMaxFps selectors (with the controller, as dvar selectors take
   it) after the original's rows, the Graphics tab a cg_fovScale slider from 0.2 to 2 shown as %.2f, step 0.05;
 - each tab still returns what the original returned, and running the script twice wraps nothing twice.
+LUI_CoD_FFReader (B0124): every other raw file is read as the original reads it (test_lui_cod_fileio.py's inputs);
+the served script is handed over once, then the chunk ends (null, size 0) until LUI_CoD_GetRawFile gives it out again.
 """
 import json
 import shutil
@@ -205,5 +207,63 @@ def check_lua_keeps_other_values(ctx):
         assert menu == ["2:SAME AS MAX FPS=0"] + [f"2:{f}={f}" for f in values], (value, menu)
 
 
-CHECKS = [check_other_names_unchanged, check_ffotd_name_serves_the_lua, check_alias_gives_the_real_script,
+def check_reader_unchanged_for_other_files(ctx):
+    ctx.imports(lf.IMPORTS)
+    for inp in lf.reader_inputs("t6mp_msstore"):
+        runs = []
+        for fn in (ctx.original("LUI_CoD_FFReader"), ctx.enhanced("LUI_CoD_FFReader")):
+            got = ctx.m.call(fn, inp["args"], "uint64", inp["setup"], ctx.hooks({"LUI_ChecksumContinue": lf.crc}),
+                             ctx.hooks({"LUI_ChecksumContinue": "qii"}))
+            assert not isinstance(got[0], str), got[0]
+            runs.append((got[0], got[1], got[3]))
+        assert runs[0] == runs[1], runs
+
+
+SIZE = 0x31000000 + 0x1F0000  # in the harness's OBJECTS region
+
+
+class Session:
+    """Calls whose writes to the images (the DLL's globals) carry over to the next call, as in the game: the harness
+    rolls each call back, so each call's setup puts back what the calls before it left."""
+
+    def __init__(self, ctx):
+        self.ctx, self.state = ctx, {}
+
+    def call(self, fn, args, setup=None, fakes=None):
+        def full(w):
+            for a, v in self.state.items():
+                w.write(a, v)
+            if setup:
+                setup(w)
+        got = self.ctx.m.call(fn, args, "uint64", full, self.ctx.hooks(fakes or {}))
+        assert not isinstance(got[0], str), got[0]
+        self.state.update({a: v for a, v in got[2].items() if not SIZE <= a < SIZE + 8})
+        return got
+
+    def lookup(self, name):
+        def setup(w):
+            w.write(NAME, name.encode("latin-1") + b"\0")
+            lf.F.update(found=1)
+        return self.call(self.ctx.enhanced("LUI_CoD_GetRawFile"), [NAME], setup, {"DB_FindXAssetHeader": lf.find})[0]
+
+    def read(self, raw):
+        got = self.call(self.ctx.enhanced("LUI_CoD_FFReader"), [0, raw, SIZE],
+                        lambda w: w.u64(SIZE, 0xEEEEEEEEEEEEEEEE), {"LUI_ChecksumContinue": lf.crc})
+        size = b"".join(got[2].get(SIZE + i, bytes(self.ctx.m.mu.mem_read(SIZE + i, 1))) for i in range(8))
+        return got[0], struct.unpack("<Q", size)[0]
+
+
+def check_reader_ends_the_served_script(ctx):
+    ctx.imports(lf.IMPORTS)
+    session = Session(ctx)
+    raw = session.lookup("ui_mp/t6/ffotdmp.lua")
+    _, length, buffer = struct.unpack("<Qi4xQ", bytes(ctx.m.mu.mem_read(raw, 0x18)))
+    for _ in range(2):  # each load: looked up, then read until the reader ends the chunk
+        assert session.lookup("ui_mp/t6/ffotdmp.lua") == raw
+        assert session.read(raw) == (buffer, length)
+        assert session.read(raw) == (0, 0)
+        assert session.read(raw) == (0, 0)
+
+
+CHECKS = [check_other_names_unchanged, check_reader_unchanged_for_other_files, check_reader_ends_the_served_script, check_ffotd_name_serves_the_lua, check_alias_gives_the_real_script,
           check_lua_menu_rows, check_lua_keeps_other_values]

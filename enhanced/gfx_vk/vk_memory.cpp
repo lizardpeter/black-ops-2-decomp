@@ -3,6 +3,8 @@
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_memory.h"
 
+#include <string.h>
+
 namespace gfxvk {
 namespace {
 
@@ -162,7 +164,9 @@ bool AllocateFromBlock(Allocator *allocator, uint32_t blockIndex, VkDeviceSize s
 
 void InitAllocator(Allocator *allocator, Device *device, VkDeviceSize blockSize)
 {
-	*allocator = {};
+	// memset, not `*allocator = {}`: the allocator is 1.5 MB, and an unoptimised build makes the value-initialised
+	// temporary on the stack first, past the end of the render thread's (Wine hung there probing the stack)
+	memset(allocator, 0, sizeof(*allocator));
 	allocator->device = device;
 	if (blockSize == 0)
 	{
@@ -191,7 +195,7 @@ void DestroyAllocator(Allocator *allocator)
 		if (allocator->blocks[i].memory != VK_NULL_HANDLE)
 			allocator->device->vk.FreeMemory(allocator->device->handle, allocator->blocks[i].memory, nullptr);
 	}
-	*allocator = {};
+	memset(allocator, 0, sizeof(*allocator));  // as in InitAllocator
 }
 
 bool Allocate(Allocator *allocator, const VkMemoryRequirements *requirements, VkMemoryPropertyFlags flags, Allocation *allocation)

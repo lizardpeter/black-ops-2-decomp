@@ -45,6 +45,7 @@ struct Renderer
 	bool swapchainStale;          // out of date, or v-sync changed: remade before the next frame
 	uint32_t frameFailures;       // frames that could not be begun or presented
 	bool created;
+	uint32_t windowWidth, windowHeight;  // the window size a swapchain was last made again for (RendererFrameContext)
 };
 
 struct RendererDesc

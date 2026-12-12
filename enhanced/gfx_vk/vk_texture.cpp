@@ -82,6 +82,17 @@ void GiveBack(TextureStore *store, Image *image)
 
 }  // namespace
 
+uint32_t SupportedSamples(const Device *device, uint32_t wanted)
+{
+	const VkPhysicalDeviceLimits &limits = device->properties.limits;
+	const VkSampleCountFlags counts = limits.framebufferColorSampleCounts & limits.framebufferDepthSampleCounts &
+		limits.framebufferStencilSampleCounts & limits.sampledImageColorSampleCounts & limits.sampledImageDepthSampleCounts;
+	for (uint32_t samples = 64; samples > 1; samples >>= 1)
+		if (samples <= wanted && (counts & samples))
+			return samples;
+	return 1;
+}
+
 void InitTextureStore(TextureStore *store, Resources *resources, uint32_t msaaSamples)
 {
 	memset(store, 0, sizeof(*store));

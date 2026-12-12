@@ -28,6 +28,16 @@ VkResult CreateWin32Surface(const Host *host, VkInstance instance, VkSurfaceKHR 
 	return create(instance, &info, nullptr, surface);
 }
 
+bool ClientSize(const Host *host, uint32_t *width, uint32_t *height)
+{
+	RECT rect;
+	if (!GetClientRect(static_cast<HWND>(host->window), &rect))
+		return false;
+	*width = static_cast<uint32_t>(rect.right - rect.left);
+	*height = static_cast<uint32_t>(rect.bottom - rect.top);
+	return true;
+}
+
 }  // namespace
 
 bool Win32_InitHost(Host *host, HWND window, void (*message)(const char *text))
@@ -48,6 +58,7 @@ bool Win32_InitHost(Host *host, HWND window, void (*message)(const char *text))
 	host->instanceExtensionCount = sizeof(s_instanceExtensions) / sizeof(s_instanceExtensions[0]);
 	host->createSurface = CreateWin32Surface;
 	host->window = window;
+	host->windowSize = ClientSize;
 	return true;
 }
 

@@ -202,8 +202,13 @@ void BeginRendering(PassState *state, TargetView *const *colors, uint32_t colorC
 		info.loadOp = clearColor[i] ? VK_ATTACHMENT_LOAD_OP_CLEAR : colorDefined[i] ? VK_ATTACHMENT_LOAD_OP_LOAD : VK_ATTACHMENT_LOAD_OP_DONT_CARE;
 		info.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
 		info.clearValue.color = colorValue[i];
-		width = colors[i]->width < width ? colors[i]->width : width;
-		height = colors[i]->height < height ? colors[i]->height : height;
+		// the back buffer is the swapchain image, as large as the window now is: the engine's idea of its size (the
+		// size it asked for) can be larger, which Direct3D's swap chain scales and a pass may not draw past
+		const bool back = colors[i]->kind == TARGET_BACK_BUFFER;
+		const uint32_t viewWidth = back ? context->device->swapchain.extent.width : colors[i]->width;
+		const uint32_t viewHeight = back ? context->device->swapchain.extent.height : colors[i]->height;
+		width = viewWidth < width ? viewWidth : width;
+		height = viewHeight < height ? viewHeight : height;
 	}
 	VkRenderingInfo rendering = {};
 	rendering.sType = VK_STRUCTURE_TYPE_RENDERING_INFO;
@@ -492,8 +497,11 @@ void BeginCopyLayouts(CopyLayouts *layouts, Image *owner)
 {
 	layouts->owner = owner;
 	layouts->target = IsTarget(owner);
+	// an image in the upload batch being recorded is in its resting layout by the time the frame runs (the batch is
+	// submitted ahead of it)
+	const VkImageLayout layout = owner->pending ? ImageResting(owner) : owner->layout;
 	for (uint32_t mip = 0; mip < IMAGE_MAX_MIPS; ++mip)
-		layouts->mips[mip] = owner->layout;
+		layouts->mips[mip] = layout;
 }
 
 // One mip to `to`.
@@ -517,7 +525,8 @@ void EndCopyLayouts(Barriers *barriers, CopyLayouts *layouts)
 	for (uint32_t mip = 0; mip < layouts->owner->desc.mips && mip < IMAGE_MAX_MIPS; ++mip)
 		if (layouts->mips[mip] != resting)
 			AddBarrier(barriers, layouts->owner, mip, layouts->mips[mip], resting);
-	layouts->owner->layout = resting;
+	if (!layouts->owner->pending)  // the batch puts a pending image in its resting layout itself
+		layouts->owner->layout = resting;
 }
 
 // The open pass ended and the commands to record into, or null when nothing is being recorded.

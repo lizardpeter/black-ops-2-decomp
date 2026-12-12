@@ -102,6 +102,9 @@ struct TextureStore
 };
 
 void InitTextureStore(TextureStore *store, Resources *resources, uint32_t msaaSamples);
+// The most samples the device's colour and depth targets both take that is no more than `wanted` (1 if none is):
+// Direct3D 11 hardware takes 2, 4 and 8 for the engine's formats, a Vulkan device may not (lavapipe takes 1 and 4).
+uint32_t SupportedSamples(const Device *device, uint32_t wanted);
 // The GPU must be idle: destroys every image still alive.
 void DestroyTextureStore(TextureStore *store);
 

@@ -131,6 +131,15 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 		}
 		gfxvk::g_renderer = renderer;
 	}
+	// r_aaSamples as the device can take it: the engine picks its resolve shaders by DX(multiSampleType), so it is the
+	// count the targets are made with. Direct3D 11 hardware takes every count the menu offers; a Vulkan device that
+	// doesn't gets the most it takes below it, as the Direct3D build falls back to 1 where NVAPI is missing.
+	{
+		const uint32_t wanted = DX(multiSampleType) != 0 ? DX(multiSampleType) : 1u;
+		const uint32_t samples = gfxvk::SupportedSamples(&gfxvk::g_renderer->device, wanted);
+		DX(multiSampleType) = samples;
+		gfxvk::g_renderer->textures.msaaSamples = samples;
+	}
 	// the render thread's context where the Direct3D build keeps the immediate context. DX(device) and DX(swapChain)
 	// stay null: what still calls them is replaced in the steps that follow (docs/vulkan-renderer.md)
 	DX(context) = reinterpret_cast<ID3D11DeviceContext *>(&gfxvk::g_renderer->immediate);
@@ -149,7 +158,19 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 		DX(adapterNativeHeight) = GetSystemMetrics(SM_CYSCREEN);
 		DX(adapterNativeIsValid) = DX(adapterNativeWidth) > 0 && DX(adapterNativeHeight) > 0;
 	}
-	if (wndParms->fullscreen)
+	if (wndParms->fullscreen && !gfxvk::g_renderer->device.fullScreenExclusive)
+	{
+		// a driver with no exclusive fullscreen at all can't do r_fullscreen 1 (docs/vulkan-renderer.md, "Decided"):
+		// said so, and the game is a window (r_fullscreen 0) rather than minimized for good, which is what failing to
+		// take the display does (and would do again every frame, RB_SwapBuffers)
+		Report("Vulkan: this graphics driver has no exclusive fullscreen (VK_EXT_full_screen_exclusive): r_fullscreen 1 "
+		       "is not available with it, so the game runs in a window (r_fullscreen 0; 2 is a borderless window)");
+		DvarValue windowed;
+		windowed.integer = 0;
+		Dvar_SetVariant(const_cast<dvar_t *>(r_fullscreen), windowed, DVAR_SOURCE_INTERNAL);
+		R_UpdateWindowStyle(wndParms);
+	}
+	else if (wndParms->fullscreen)
 	{
 		EnterExclusive();  // R_SetFullscreenOutput, made here: the device is being made on the thread that will own it
 		if (!gfxvk::g_renderer->device.exclusiveHeld)

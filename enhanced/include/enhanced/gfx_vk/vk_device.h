@@ -156,6 +156,9 @@ struct Host
 	VkResult (*createSurface)(const Host *host, VkInstance instance, VkSurfaceKHR *surface);
 	void *window;
 	void (*message)(const char *text);              // told why something failed; may be null
+	// The window's drawable size now (its client area), for a renderer to notice a swapchain that no longer fits it
+	// when the window system doesn't say so (a swapchain made before the window got its size). May be null.
+	bool (*windowSize)(const Host *host, uint32_t *width, uint32_t *height);
 };
 
 enum : uint32_t { MAX_SWAPCHAIN_IMAGES = 8, FRAME_SLOTS = 2, FRAME_MAX_COMMAND_BUFFERS = 8 };

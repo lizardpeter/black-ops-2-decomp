@@ -587,6 +587,41 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
 
 Each step is checked against frames from the Direct3D 11 build on the same scene, and against the validation layers.
 
+## Running under Wine
+
+`python3 tools/build_runtime.py --build t6mp_msstore --vulkan` writes the Vulkan build's two DLLs to
+`build/t6mp_msstore/runtime-vulkan/`, installed like the Direct3D build's (docs/enhanced-build.md). Both builds were run
+under Wine 9.0 (Ubuntu's) on a virtual display with no GPU, from the R2 startup assets (`bo2/DUMP/`: the exe, XCurl,
+Bink, `localization_en.txt`, `zone/all/base.ipak`, `zone/english/en_base.ipak` and the startup fastfiles, with
+`patch_ui_mp.ff` and `frontend_patch.ff`), with `com_frameTiming 1`. The Direct3D build draws through Wine's wined3d
+(OpenGL on llvmpipe), the Vulkan build through winevulkan on lavapipe: both are Mesa's software rasterizers on the same
+two CPU cores, so the numbers say how the two builds compare there, not what a GPU does.
+
+| Main menu, 1280 x 720, after the first minute (80 one-second samples) | Direct3D 11 (wined3d) | Vulkan (lavapipe) |
+|---|---|---|
+| Frames per second, mean (median) | 6.6 (6.3) | 7.3 (7.2) |
+| Render thread per frame, ms | 168 | 137 |
+
+The Vulkan build draws the same main menu. Under the validation layers it reports nothing of its own (Wine's
+winevulkan reports one of its own). What the runs found, fixed:
+- **B0124** (both builds): LUI's raw file reader never ends a chunk, so the enhanced settings menu script (P0024, Lua
+  source) was compiled as its text repeated until the compiler gave up, and LUI stopped the game at startup with
+  EXE_UI_ERROR 42180. The reader is reconstructed (`LUI_CoD_FFReader`, MP 1406B15F0, ZM 1406AECE0) and the enhanced
+  one ends the served script after one pass.
+- The allocator (1.5 MB) was zeroed through a stack temporary in the unoptimised build, past the end of the render
+  thread's stack (Wine hung probing it).
+- r_aaSamples 2 is not a count every Vulkan device takes (lavapipe takes 1 and 4): the count is now the most the
+  device's targets take at or below it, in DX(multiSampleType) too, since the engine picks its resolve shaders by it.
+- A pass over the back buffer now ends at the swapchain image's real size, and a swapchain that no longer fits its
+  window's client area is made again (once per window size), as Windows sizes a swapchain by its window.
+- r_fullscreen 1 with no exclusive fullscreen (winevulkan has none): see "Decided".
+- Textures uploaded by the zones' loaders sat in the upload batch until it filled, so draws sampled them before they
+  were uploaded (the menu's logo was missing): the batch is now submitted before each frame, and an image still in it
+  is drawn in the layout it will have then.
+
+Not compared yet: a map (Custom Games needs the local Demonware service: docs/enhanced-build.md), and real GPUs, where
+the Direct3D build runs on the driver's own Direct3D 11.
+
 ## Decided
 
 - **Exclusive fullscreen is real exclusive fullscreen.** `r_fullscreen 1` takes the display with
@@ -599,9 +634,15 @@ Each step is checked against frames from the Direct3D 11 build on the same scene
   and re-acquires on activation, as the engine already minimises and restores. `r_fullscreen 0` is a window and
   `r_fullscreen 2` the borderless window it is today (R_InitHardware, R_UpdateWindowStyle), both with immediate
   presentation. A driver without the extension can't do mode 1: the renderer says so at start-up and does not
-  quietly use a borderless window.
+  quietly use a borderless window. It runs in a window instead (r_fullscreen set to 0), since what failing to take the
+  display does (minimizing, as the Direct3D build does) would otherwise happen again every frame.
 
 ## Open
+
+- **DXGI at start-up.** The exe's own start-up code, outside the 147 Direct3D 11 functions, still enumerates the
+  adapter's outputs and display modes through DXGI (seen under Wine: `GetDisplayModeList`, and wined3d loaded to answer
+  it). No Direct3D device is made; the mode list and adapter description it fills would need Vulkan and Win32 (or
+  `EnumDisplaySettings`) versions to leave DXGI out entirely.
 
 - **D3D11's blend validation with blending off.** The pipelines treat a blend description the engine's tables make
   invalid (a 0 factor or operation) as CreateBlendState failing only when blending is on. Whether the D3D11 runtime

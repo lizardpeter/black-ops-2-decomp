@@ -19,6 +19,10 @@ VkImageLayout ReadLayout(Image *texture)
 	Image *owner = Owner(texture);
 	if (owner->desc.usage & (IMAGE_COLOR_TARGET | IMAGE_DEPTH_TARGET))
 		return owner->info.depth ? VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL : VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+	// an image in the upload batch being recorded is back in its resting layout before the frame drawing it runs (the
+	// renderer submits the batch ahead of the frame: RendererPresent)
+	if (owner->pending)
+		return (owner->desc.usage & IMAGE_SAMPLED) ? VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL : VK_IMAGE_LAYOUT_GENERAL;
 	return owner->layout;
 }
 

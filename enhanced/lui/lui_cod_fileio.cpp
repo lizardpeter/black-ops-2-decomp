@@ -9,13 +9,16 @@
 //   and the current value when it's another (set in the console or a config);
 // - Advanced gains Menu FPS Limit (com_menuMaxFps) and Loading Screen FPS Limit (com_loadingMaxFps, P0021);
 // - Graphics gains Field of View Scale (cg_fovScale, P0018), a slider from 0.2 to 2.
-// The new rows set their dvars directly, which t6_enhanced.cfg keeps (P0023). Everything else is the original's.
+// Lua source is read by the reader below, which hands the text over once per load (the original's reader never ends a
+// chunk: B0124). The new rows set their dvars directly, which t6_enhanced.cfg keeps (P0023). Everything else is the original's.
 #if defined(T6_STORE) && !defined(T6_STORE_ZM)
 #define T6_SOURCE "lui/lui_cod_fileio.cpp"
 
 #include "database/db_registry.h"
+#include "universal/dvar.h"
 
 #include <ctype.h>
+#include <stdlib.h>
 #include <string.h>
 
 namespace
@@ -96,6 +99,8 @@ end
 const char s_ffotdName[] = "ui_mp/t6/ffotdmp.lua";
 const char s_originalName[] = "ui_mp/t6/ffotdmp_original.lua";
 RawFile s_enhancedFile = {s_ffotdName, (int)sizeof(s_enhancedLua) - 1, s_enhancedLua};
+// the served script was handed to the Lua loader since LUI_CoD_GetRawFile last gave it out (LUI loads on one thread)
+bool s_enhancedFileRead;
 }  // namespace
 
 // src: Store MP 1406B1680 LUI_CoD_GetRawFile. Enhanced (P0024): the FFOTD script's name gives the enhanced build's Lua,
@@ -109,6 +114,7 @@ XAssetHeader LUI_CoD_GetRawFile(const char *filename)
 	lowered[len] = 0;
 	if (!strcmp(lowered, s_ffotdName))
 	{
+		s_enhancedFileRead = false;  // luaL_loadfile looks the file up just before reading it
 		XAssetHeader header;
 		header.rawfile = &s_enhancedFile;
 		return header;
@@ -116,5 +122,39 @@ XAssetHeader LUI_CoD_GetRawFile(const char *filename)
 	if (!strcmp(lowered, s_originalName))
 		return DB_FindXAssetHeader(ASSET_TYPE_RAWFILE, s_ffotdName, false, 0);
 	return DB_FindXAssetHeader(ASSET_TYPE_RAWFILE, lowered, false, 0);
+}
+
+struct lua_State;
+extern const dvar_t *lui_checksum_enabled;
+extern unsigned int s_luiChecksum;
+unsigned int LUI_ChecksumContinue(const char *data, int len, unsigned int crc);
+
+// src: Store MP 1406B15F0 LUI_CoD_FFReader. Enhanced (P0024, B0124): the served script's text is handed over once
+// per load, then the end of the chunk (null, size 0). The original hands over the whole buffer on every call, which
+// only works for the game's bytecode (its loader reads exactly what the header says and stops); Lua source is read
+// until the reader says there is no more, so the original made the compiler see the script again and again until it
+// gave up ("too many registers"). Every other file is read as in the original.
+const char *LUI_CoD_FFReader(lua_State *L, void *ud, size_t *size)
+{
+	(void)L;
+	const RawFile *rawfile = static_cast<const RawFile *>(ud);
+	if (!rawfile)
+		return nullptr;
+	if (rawfile == &s_enhancedFile)
+	{
+		if (s_enhancedFileRead)
+		{
+			*size = 0;
+			return nullptr;
+		}
+		s_enhancedFileRead = true;
+	}
+	*size = rawfile->len;
+	if (!rawfile->len)
+		return nullptr;
+	const dvar_t *checksum = lui_checksum_enabled;
+	if (checksum && (checksum->type == DVAR_TYPE_BOOL ? checksum->current.enabled : atoi(checksum->current.string) != 0))
+		s_luiChecksum = LUI_ChecksumContinue(rawfile->buffer, rawfile->len, s_luiChecksum);
+	return rawfile->buffer;
 }
 #endif

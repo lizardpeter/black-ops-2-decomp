@@ -24,7 +24,9 @@ lobby show it. At most 31 characters. Multiplayer only for now.
 compiled Lua in the fastfiles, loaded through `LUI_CoD_GetRawFile`. After the menus, `LUI_CoD_Init` requires
 Treyarch's "fastfile of the day" script (`ui_mp/t6/ffotdmp.lua`); for that name the enhanced build hands LUI a file of
 Lua source instead (the Store's LUI compiles source as well as bytecode), which runs the game's own FFOTD script first
-and then adds to Options > Settings:
+and then adds to Options > Settings. LUI's reader (`LUI_CoD_FFReader`) hands a raw file's whole buffer over every time
+it is asked and never ends the chunk, which only bytecode survives; the enhanced reader ends the served script after one
+pass (B0124; without it LUI failed at startup with EXE_UI_ERROR 42180):
 - **Advanced > Max FPS** offers Unlimited and 30 to 1000 (the original stopped at 120), and keeps showing a value set in
   the console or a config.
 - **Advanced > Menu FPS Limit** and **Loading Screen FPS Limit** (`com_menuMaxFps`, `com_loadingMaxFps`, P0021);

@@ -118,6 +118,19 @@ CommandContext *RendererFrameContext(Renderer *renderer)
 	Device *device = &renderer->device;
 	if (device->recording)
 		return renderer->immediate.recording ? &renderer->immediate : nullptr;
+	// a swapchain that no longer fits its window is made again (Windows sizes a swapchain by the window's client area,
+	// and not every window system reports one that stopped fitting as out of date)
+	uint32_t width, height;
+	if (!renderer->swapchainStale && !device->imageHeld && device->host.windowSize != nullptr &&
+	    device->host.windowSize(&device->host, &width, &height) && width != 0 && height != 0 &&
+	    (width != device->swapchain.extent.width || height != device->swapchain.extent.height) &&
+	    (width != renderer->windowWidth || height != renderer->windowHeight))
+	{
+		// once per window size: a surface that keeps its own size whatever the window's is not made again every frame
+		renderer->windowWidth = width;
+		renderer->windowHeight = height;
+		renderer->swapchainStale = true;
+	}
 	if (renderer->swapchainStale && !RemakeSwapchain(renderer))
 	{
 		++renderer->frameFailures;
@@ -191,6 +204,9 @@ FrameStatus EndRendererFrame(Renderer *renderer, bool present)
 	if (RendererFrameContext(renderer) == nullptr)
 		return FRAME_FAILED;
 	EndPass(&renderer->immediatePass);
+	// the textures uploaded since the last frame, before the frame that draws with them (the same queue: the upload
+	// batch runs first). Images still in the batch were drawn as in their resting layout (vk_draw.cpp ReadLayout).
+	FlushEngineTextures(&renderer->textures);
 	FrameStatus status = FRAME_FAILED;
 	if (EndContext(&renderer->immediate))
 	{

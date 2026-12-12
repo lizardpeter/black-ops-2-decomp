@@ -9,7 +9,7 @@
 - XINPUT1_4.dll: the loader (runtime/loader): forwards XInput to the system DLL, selects the enhanced DLL
   for the supported exe, and applies its redirects.
 
-Then the package is checked the way the loader will use it: the loader exports XInput's ordinals 2, 3 and 4,
+With --vulkan the DLL is the Vulkan renderer's build (build/<build>/runtime-vulkan/). Then the package is checked the way the loader will use it: the loader exports XInput's ordinals 2, 3 and 4,
 and the enhanced DLL's redirect table holds, for each replaced function, an RVA inside the exe,
 the exe's own first bytes there, and the address of an export of the same name. Installing is in
 docs/enhanced-build.md.
@@ -93,19 +93,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", choices=TARGETS, default="t6mp_msstore")
     parser.add_argument("--renderer-native", action="store_true", help="opt-in complete Store MP renderer registration replacement")
+    parser.add_argument("--vulkan", action="store_true",
+                        help="the Vulkan renderer's build (docs/vulkan-renderer.md), into build/<build>/runtime-vulkan/")
     args = parser.parse_args()
     build = args.build
     if args.renderer_native and build != "t6mp_msstore":
         parser.error("--renderer-native is only available for t6mp_msstore")
+    if args.vulkan and build != "t6mp_msstore":
+        parser.error("--vulkan is only available for t6mp_msstore")
     exe = pefile.PE(str(original_exe(build)), fast_load=True)
-    out = ROOT / "build" / build / "runtime"
+    out = ROOT / "build" / build / ("runtime-vulkan" if args.vulkan else "runtime")
     dll_name = TARGETS[build]
     run(sys.executable, ROOT / "tools" / "build_recon.py", "--build", build, "--enhanced",
-        *(["--renderer-native"] if args.renderer_native else []))
+        *(["--renderer-native"] if args.renderer_native else []), *(["--vulkan"] if args.vulkan else []))
     out.mkdir(parents=True, exist_ok=True)
     work = out / "obj"
     work.mkdir(exist_ok=True)
-    shutil.copyfile(ROOT / "build" / build / "enhanced" / "recon.dll", out / dll_name)
+    shutil.copyfile(ROOT / "build" / build / ("enhanced-vulkan" if args.vulkan else "enhanced") / "recon.dll", out / dll_name)
     build_loader(work, out)
     for line in check(exe, out, dll_name):
         print("redirect", line)
