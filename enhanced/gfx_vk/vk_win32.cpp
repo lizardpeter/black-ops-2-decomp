@@ -223,15 +223,7 @@ uint32_t Win32_RefreshRates(HMONITOR monitor, uint32_t width, uint32_t height, u
 
 uint32_t Win32_CurrentRefreshRate(HMONITOR monitor)
 {
-	MONITORINFOEXA info = {};
-	info.info.cbSize = sizeof(info);
-	if (!GetMonitorInfoA(monitor, reinterpret_cast<MONITORINFO *>(&info)))
-		return 0;
-	DEVMODEA mode = {};
-	mode.dmSize = sizeof(mode);
-	if (!EnumDisplaySettingsA(info.szDevice, ENUM_CURRENT_SETTINGS, &mode) || mode.dmDisplayFrequency <= 1)
-		return 0;
-	return mode.dmDisplayFrequency;
+	return Sys_MonitorRefreshRate(monitor);  // enhanced/win32/win_display.cpp (shared with the Direct3D build)
 }
 
 bool Win32_NativeSize(HMONITOR monitor, uint32_t *width, uint32_t *height)

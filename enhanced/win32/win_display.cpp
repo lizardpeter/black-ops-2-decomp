@@ -1,5 +1,5 @@
-// enhanced/win32/win_display.cpp: a monitor's native size, for both renderers' display modes (B0130: r_mode defaults to
-// it). Windows' preferred mode for the display connected to the monitor (QueryDisplayConfig's target preferred mode):
+// enhanced/win32/win_display.cpp: a monitor's native size and current refresh rate, for both renderers' display modes
+// (B0130: r_mode defaults to the native size; B0131: r_displayRefreshRate is the rate). Windows' preferred mode for the display connected to the monitor (QueryDisplayConfig's target preferred mode):
 // what the panel is made for, which the desktop can be set away from. Moved here from the Vulkan renderer's
 // vk_win32.cpp (P0028) for the Direct3D build's R_PreCreateWindow (P0031). Store build only.
 #if defined(T6_STORE) && defined(_WIN32)
@@ -54,5 +54,19 @@ bool Sys_MonitorNativeSize(HMONITOR monitor, uint32_t *width, uint32_t *height)
 	}
 	VirtualFree(memory, 0, MEM_RELEASE);
 	return found;
+}
+
+// The rate `monitor` is running at (EnumDisplaySettings' current mode), 0 when Windows gives only its default (0 or 1).
+uint32_t Sys_MonitorRefreshRate(HMONITOR monitor)
+{
+	MONITORINFOEXA info = {};
+	info.info.cbSize = sizeof(info);
+	if (!GetMonitorInfoA(monitor, reinterpret_cast<MONITORINFO *>(&info)))
+		return 0;
+	DEVMODEA mode = {};
+	mode.dmSize = sizeof(mode);
+	if (!EnumDisplaySettingsA(info.szDevice, ENUM_CURRENT_SETTINGS, &mode) || mode.dmDisplayFrequency <= 1)
+		return 0;
+	return mode.dmDisplayFrequency;
 }
 #endif

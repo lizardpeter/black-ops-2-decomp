@@ -301,6 +301,15 @@ inline HRESULT IDXGISwapChain_Present(IDXGISwapChain *swapChain, UINT syncInterv
 {
 	return T6_COM_CALL(swapChain, 8, HRESULT(WINAPI *)(IDXGISwapChain *, UINT, UINT), syncInterval, flags);
 }
+// IDXGISwapChain::SetFullscreenState (slot 10), ResizeTarget (slot 14)
+inline HRESULT IDXGISwapChain_SetFullscreenState(IDXGISwapChain *swapChain, BOOL fullscreen, IDXGIOutput *target)
+{
+	return T6_COM_CALL(swapChain, 10, HRESULT(WINAPI *)(IDXGISwapChain *, BOOL, IDXGIOutput *), fullscreen, target);
+}
+inline HRESULT IDXGISwapChain_ResizeTarget(IDXGISwapChain *swapChain, const DXGI_MODE_DESC *mode)
+{
+	return T6_COM_CALL(swapChain, 14, HRESULT(WINAPI *)(IDXGISwapChain *, const DXGI_MODE_DESC *), mode);
+}
 inline HRESULT IDXGISwapChain_GetFullscreenState(IDXGISwapChain *swapChain, BOOL *fullscreen, IDXGIOutput **target)
 {
 	return T6_COM_CALL(swapChain, 11, HRESULT(WINAPI *)(IDXGISwapChain *, BOOL *, IDXGIOutput **), fullscreen,

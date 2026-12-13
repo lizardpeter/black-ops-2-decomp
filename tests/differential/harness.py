@@ -84,6 +84,18 @@ class Image:
         if hasattr(self.pe, "DIRECTORY_ENTRY_EXPORT"):
             for e in self.pe.DIRECTORY_ENTRY_EXPORT.symbols:
                 self.exports[e.name.decode()] = self.base + e.address
+        # every function linked into a reconstruction, from the link map beside it: build_recon.py exports only the
+        # functions the build identifies, so a src/ copy the enhanced code calls in a build that doesn't identify it
+        # yet (Dvar_GetInt in t6zm_msstore) is linked but not exported, and a fake of that name has to reach it too.
+        # hybrid.obj's redirects to the exe are left out: they jump to the exe's copy, which is hooked itself.
+        self.linked = {}
+        link_map = Path(path).with_suffix(".map")
+        if link_map.exists():
+            for line in link_map.read_text(errors="replace").splitlines():
+                parts = line.split()
+                if (len(parts) == 4 and parts[0].startswith("0001:") and parts[3].endswith(".obj")
+                        and parts[3] != "hybrid.obj"):
+                    self.linked.setdefault(parts[1], int(parts[2], 16))
         self.iat = {}  # import address table slot va -> "dll!name"
         for d in getattr(self.pe, "DIRECTORY_ENTRY_IMPORT", []):
             for imp in d.imports:

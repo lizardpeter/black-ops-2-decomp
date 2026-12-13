@@ -9,8 +9,8 @@
 //   and the current value when it's another (set in the console or a config);
 // - Advanced gains Menu FPS Limit (com_menuMaxFps) and Loading Screen FPS Limit (com_loadingMaxFps, P0021);
 // - Graphics gains Field of View Scale (cg_fovScale, P0018), a slider from 0.2 to 2;
-// - Graphics gains Refresh Rate right below Resolution (r_refreshRate, P0028; the Vulkan renderer's, so only where it
-//   registered r_displayRefreshRate: Highest or a rate the monitor lists at the resolution, labelled with the rate the
+// - Graphics gains Refresh Rate right below Resolution (r_refreshRate: the Vulkan renderer's P0028 and the Direct3D
+//   renderer's P0034, so only where the renderer registered r_displayRefreshRate: Highest or a rate the monitor lists at the resolution, labelled with the rate the
 //   display runs at; disabled outside exclusive fullscreen; a change asks for Apply and restarts the renderer like a
 //   resolution change).
 // Lua source is read by the reader below, which hands the text over once per load (the original's reader never ends a
@@ -114,7 +114,7 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 		if not (list and list.addDvarLeftRightSelector) then
 			return
 		end
-		-- only the Vulkan renderer registers the refresh rate dvars; the Direct3D build has no row
+		-- the renderer registers the refresh rate dvars (Vulkan P0028, Direct3D P0034); without them there is no row
 		local ok, shown = pcall(UIExpression.DvarString, nil, "r_displayRefreshRate")
 		if not ok or tonumber(shown) == nil then
 			return

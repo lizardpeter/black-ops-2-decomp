@@ -128,8 +128,12 @@ void R_UseBlitModel(DXGI_SWAP_CHAIN_DESC *swapChainDesc)
 }
 
 #ifndef T6_VULKAN  // the Vulkan renderer's is its own (enhanced/gfx_vk/r_init.cpp)
+static DXGI_RATIONAL R_FullscreenRefreshRate(UINT width, UINT height);  // P0034, below
+static void R_UpdateDisplayRefreshRate();
+
 // src: Store 14071E360. Enhanced: DXGI_SWAP_EFFECT_FLIP_DISCARD (two buffers, as before), and tearing allowed when DXGI
-// supports it. Used for the swap chain's creation and for every resize of its buffers.
+// supports it. Used for the swap chain's creation and for every resize of its buffers. In exclusive fullscreen the
+// description carries the refresh rate to ask for (P0034, B0131: the original's is 0/0, DXGI's choice).
 void R_SetupSwapChainDesc(DXGI_SWAP_CHAIN_DESC *swapChainDesc, const GfxWindowParms *wndParms)
 {
 	DX(multiSampleType) = s_nvapiFallback ? 1 : Dvar_GetInt(r_aaSamples);
@@ -149,6 +153,8 @@ void R_SetupSwapChainDesc(DXGI_SWAP_CHAIN_DESC *swapChainDesc, const GfxWindowPa
 	swapChainDesc->OutputWindow = wndParms->hwnd;
 	swapChainDesc->Windowed = TRUE;
 	swapChainDesc->Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH;
+	if (wndParms->fullscreen)
+		swapChainDesc->BufferDesc.RefreshRate = R_FullscreenRefreshRate(wndParms->displayWidth, wndParms->displayHeight);
 	// exclusive fullscreen keeps the original's swap chain (see the top of this file)
 	if (r_flipModel && !wndParms->fullscreen)
 	{
@@ -412,6 +418,7 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int behaviorFlags, DXGI_SWAP_CHAIN_DES
 
 	if (wndParms->fullscreen)
 		R_SetFullscreenOutput();
+	R_UpdateDisplayRefreshRate();  // P0034
 	BOOL fullscreen;
 	IDXGISwapChain_GetFullscreenState(DX(swapChain), &fullscreen, 0);
 	if (!fullscreen && wndParms->fullscreen)
@@ -574,18 +581,136 @@ static int R_NativeModeIndex(unsigned int output, const int (*modes)[2], int mod
 	return index < 0 ? 0 : index;
 }
 
-// The output the game starts on: r_monitor's (1 the first output), else the one showing Windows' primary monitor, else
-// the first
+// The game's output: r_monitor's (1 the first output), else the one showing the game's window, else (before there is
+// a window) the one showing Windows' primary monitor, else the first
 static unsigned int R_GameOutput()
 {
 	const int chosen = r_monitor ? Dvar_GetInt(r_monitor) : 0;
 	if (chosen > 0 && static_cast<unsigned int>(chosen) <= DX(monitorCount))
 		return static_cast<unsigned int>(chosen - 1);
-	const HMONITOR primary = MonitorFromWindow(nullptr, MONITOR_DEFAULTTOPRIMARY);
+	const HWND window = DX(windows)[0].hwnd;
+	const HMONITOR primary = MonitorFromWindow(window, window ? MONITOR_DEFAULTTONEAREST : MONITOR_DEFAULTTOPRIMARY);
 	for (unsigned int i = 0; i < DX(monitorCount); ++i)
 		if (s_outputMonitor[i] == primary)
 			return i;
 	return 0;
+}
+
+// P0034 (B0131): the refresh rate exclusive fullscreen asks for, and the settings the menu's Refresh Rate row shows
+// (enhanced/lui/lui_cod_fileio.cpp), as the Vulkan renderer's (P0028), from DXGI's own mode lists:
+// - r_refreshRate (archived): the rate to ask for, in Hz; 0, the default, is the highest the game's monitor lists at
+//   the resolution. A rate it doesn't list there is taken as 0.
+// - r_refreshRates (written here): those rates, highest first, as "240 144 60".
+// - r_displayRefreshRate (written here): the rate the game's monitor runs at, after every mode change.
+// A rate is the ratio DXGI lists (60000/1001 for 59.94 Hz); the settings name it in whole Hz, and of the rates that
+// round to the same number the highest is the one asked for.
+static const dvar_t *r_refreshRate;
+static const dvar_t *r_refreshRates;
+static const dvar_t *r_displayRefreshRate;
+const dvar_t *_Dvar_RegisterString(const char *dvarName, const char *value, unsigned int flags);  // 14046CA30, no description
+
+static void R_RegisterRefreshRateDvars()
+{
+	if (r_refreshRate != nullptr)
+		return;
+	r_refreshRate = _Dvar_RegisterInt("r_refreshRate", 0, 0, 10000, DVAR_ARCHIVE,
+		"Exclusive fullscreen's refresh rate in Hz; 0 is the highest the monitor lists at the resolution");
+	r_refreshRates = _Dvar_RegisterString("r_refreshRates", "", 0);
+	r_displayRefreshRate = _Dvar_RegisterInt("r_displayRefreshRate", 0, 0, 10000, 0,
+		"The refresh rate the game's monitor is running at (Hz)");
+}
+
+static unsigned int R_RateHz(const DXGI_RATIONAL &rate)
+{
+	return rate.Denominator ? (rate.Numerator + rate.Denominator / 2) / rate.Denominator : 0;
+}
+
+static bool R_RateAbove(const DXGI_RATIONAL &a, const DXGI_RATIONAL &b)
+{
+	return 1ull * a.Numerator * b.Denominator > 1ull * b.Numerator * a.Denominator;
+}
+
+// The progressive rates `output` lists at `width` x `height`, one per whole Hz (the highest of those that round to it),
+// highest first, at most `capacity`. Returns the count.
+static unsigned int R_OutputRates(unsigned int output, UINT width, UINT height, DXGI_RATIONAL *rates, unsigned int capacity)
+{
+	unsigned int count = 0;
+	for (unsigned int i = 0; output < 8 && i < DX(displayModeCount)[output]; ++i)
+	{
+		const DXGI_MODE_DESC &mode = DX(displayModes)[output][i];
+		if (mode.Width != width || mode.Height != height || mode.RefreshRate.Denominator == 0 || mode.RefreshRate.Numerator == 0)
+			continue;
+		if (mode.ScanlineOrdering == 2 || mode.ScanlineOrdering == 3)  // DXGI_MODE_SCANLINE_ORDER_UPPER/LOWER_FIELD_FIRST
+			continue;
+		unsigned int j = 0;
+		while (j < count && R_RateHz(rates[j]) != R_RateHz(mode.RefreshRate))
+			++j;
+		if (j < count)
+		{
+			if (R_RateAbove(mode.RefreshRate, rates[j]))
+				rates[j] = mode.RefreshRate;
+		}
+		else if (count < capacity)
+			rates[count++] = mode.RefreshRate;
+	}
+	for (unsigned int i = 1; i < count; ++i)  // highest first
+		for (unsigned int j = i; j > 0 && R_RateAbove(rates[j], rates[j - 1]); --j)
+		{
+			const DXGI_RATIONAL t = rates[j];
+			rates[j] = rates[j - 1];
+			rates[j - 1] = t;
+		}
+	return count;
+}
+
+// The rate exclusive fullscreen asks the game's monitor for at `width` x `height`: r_refreshRate's when listed there,
+// else the highest listed there; 0/0 (DXGI's choice, as the original) when it lists none
+static DXGI_RATIONAL R_FullscreenRefreshRate(UINT width, UINT height)
+{
+	DXGI_RATIONAL rates[64];
+	const unsigned int count = R_OutputRates(R_GameOutput(), width, height, rates, 64);
+	if (count == 0)
+	{
+		const DXGI_RATIONAL none = {0, 0};
+		return none;
+	}
+	const int wanted = r_refreshRate != nullptr ? Dvar_GetInt(r_refreshRate) : 0;
+	for (unsigned int i = 0; i < count; ++i)
+		if (wanted > 0 && R_RateHz(rates[i]) == static_cast<unsigned int>(wanted))
+			return rates[i];
+	return rates[0];
+}
+
+// r_refreshRates: the rates at r_mode's size on the game's monitor
+static void R_UpdateRefreshRateList()
+{
+	if (r_refreshRates == nullptr || r_mode == nullptr)
+		return;
+	char text[64 * 6] = "";
+	const int mode = Dvar_GetInt(r_mode);
+	const char *name = mode >= 0 ? DX(resolutionNameTable)[mode] : nullptr;  // "%ix%i"
+	const char *x = name != nullptr ? strchr(name, 'x') : nullptr;
+	if (x != nullptr && atoi(name) > 0 && atoi(x + 1) > 0)
+	{
+		DXGI_RATIONAL rates[64];
+		const unsigned int count = R_OutputRates(R_GameOutput(), static_cast<UINT>(atoi(name)), static_cast<UINT>(atoi(x + 1)),
+		                                         rates, 64);
+		char *at = text;
+		for (unsigned int i = 0; i < count; ++i)
+			at += sprintf(at, i == 0 ? "%u" : " %u", R_RateHz(rates[i]));
+	}
+	DvarValue value;
+	value.string = text;
+	Dvar_SetVariant(const_cast<dvar_t *>(r_refreshRates), value, DVAR_SOURCE_INTERNAL);
+}
+
+// r_displayRefreshRate: the rate the game's monitor runs at
+static void R_UpdateDisplayRefreshRate()
+{
+	const unsigned int output = R_GameOutput();
+	if (r_displayRefreshRate != nullptr && output < 8 && s_outputMonitor[output] != nullptr)
+		Dvar_SetIntFromSource(r_displayRefreshRate, static_cast<int>(Sys_MonitorRefreshRate(s_outputMonitor[output])),
+		                      DVAR_SOURCE_INTERNAL);
 }
 
 // An output's display modes into dx.displayModes[monitor], as the original's, with the mode buffer freed (B0127).
@@ -661,6 +786,16 @@ static void R_ListOutputModes(IDXGIOutput *output, unsigned int monitor)
 // Everything else is the original's, in the same order.
 void R_PreCreateWindow()
 {
+	// B0132 (P0034): per-monitor DPI aware before the game's window is made, so sizes are the display's real pixels, as
+	// the Vulkan renderer does (P0029). The exe declares no DPI awareness, so on a scaled display (a 2880x1620 laptop at
+	// 150%) Windows told it the desktop was 1920x1080, sized its window in those units and stretched what it drew.
+	static bool dpiAware;
+	if (!dpiAware)
+	{
+		dpiAware = true;
+		SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+	}
+	R_RegisterRefreshRateDvars();
 	DX(adapterFullscreenWidth) = GetSystemMetrics(SM_CXSCREEN);
 	DX(adapterFullscreenHeight) = GetSystemMetrics(SM_CYSCREEN);
 	IDXGIFactory1 *factory;
@@ -780,6 +915,7 @@ void R_PreCreateWindow()
 		_Dvar_RegisterEnum(dvarName, DX(monitorResolutionNameTable)[monitor - 1], defaultIndex, 0x4000);
 	}
 	Dvar_SetIntFromSource(store_r_monitorCount, DX(monitorCount), DVAR_SOURCE_INTERNAL);
+	R_UpdateRefreshRateList();  // P0034
 }
 
 // src: Store MP 14071F490 R_ValidateModeDvar (name made up). Enhanced (B0130): r_mode from r_defaultMode when that names
@@ -809,6 +945,145 @@ void R_ValidateModeDvar(bool external)
 		}
 	if (s_nativeMode >= 0 && s_nativeMode < count)
 		Dvar_SetIntFromSource(r_mode, s_nativeMode, source);
+}
+
+void R_SetWndParms(GfxWindowParms *wndParms);
+void R_UpdateWindowStyle(const GfxWindowParms *wndParms);
+void R_StoreWindowSettings(const GfxWindowParms *wndParms);
+void R_SetDefaultModeDvar();
+extern const dvar_t *r_fullscreen;
+extern const dvar_t *r_aaSamples;
+extern const dvar_t *r_previousFullscreen;  // MP 1427E7280, ZM 1427E5300
+
+// r_fullscreen's value, 0 without the dvar (as the faithful file's)
+static int R_FullscreenMode()
+{
+	return r_fullscreen != nullptr ? Dvar_GetInt(r_fullscreen) : 0;
+}
+
+// Out of exclusive fullscreen, and the window's frame put back (as the faithful file's R_LeaveFullscreen)
+static void R_LeaveFullscreen()
+{
+	GfxWindowParms wndParms;
+	DX(ignoreResize) = true;
+	R_SetWndParms(&wndParms);
+	wndParms.hwnd = DX(windows)[0].hwnd;
+	IDXGISwapChain_SetFullscreenState(DX(swapChain), FALSE, nullptr);  // the result is not looked at (B0060)
+	R_UpdateWindowStyle(&wndParms);
+	DX(ignoreResize) = false;
+}
+
+// src: Store MP 140721060 R_CheckAndApplyVidRestart (name made up). Enhanced (P0034, B0131): after the switch into
+// exclusive fullscreen the target is resized at the chosen refresh rate (R_SetupSwapChainDesc's, R_FullscreenRefreshRate)
+// where the original zeroed it and left DXGI to choose; leaving fullscreen still passes 0/0 (a window runs at the
+// desktop's rate). r_displayRefreshRate and r_refreshRates follow each change. Its quirks are kept (B0061, B0062).
+void R_CheckAndApplyVidRestart()
+{
+	if (!DX(vidRestart))
+		return;
+	bool fullscreenChanged = false, modeChanged = false, aaChanged = false, monitorChanged;
+	if (!Dvar_ValuesEqual(static_cast<dvarType_t>(r_fullscreen->type), r_fullscreen->current, r_fullscreen->latched))
+	{
+		if (R_FullscreenMode() != 0)
+			Dvar_SetIntFromSource(r_previousFullscreen, R_FullscreenMode(), DVAR_SOURCE_INTERNAL);
+		Dvar_SetVariant(const_cast<dvar_t *>(r_fullscreen), r_fullscreen->latched, DVAR_SOURCE_INTERNAL);
+		fullscreenChanged = true;
+		if (R_FullscreenMode() == 2)
+		{
+			// borderless: out of exclusive fullscreen first, and the mode becomes the monitor's own
+			modeChanged = true;
+			R_LeaveFullscreen();
+			R_SetDefaultModeDvar();
+		}
+	}
+	if (!Dvar_ValuesEqual(static_cast<dvarType_t>(r_aaSamples->type), r_aaSamples->current, r_aaSamples->latched))
+	{
+		Dvar_SetVariant(const_cast<dvar_t *>(r_aaSamples), r_aaSamples->latched, DVAR_SOURCE_INTERNAL);
+		aaChanged = true;
+	}
+	if (!Dvar_ValuesEqual(static_cast<dvarType_t>(r_mode->type), r_mode->current, r_mode->latched))
+	{
+		Dvar_SetVariant(const_cast<dvar_t *>(r_mode), r_mode->latched, DVAR_SOURCE_INTERNAL);
+		modeChanged = true;
+	}
+	GfxWindowParms wndParms;
+	DXGI_SWAP_CHAIN_DESC swapChainDesc;
+	if (!Dvar_ValuesEqual(static_cast<dvarType_t>(r_monitor->type), r_monitor->current, r_monitor->latched))
+	{
+		Dvar_SetVariant(const_cast<dvar_t *>(r_monitor), r_monitor->latched, DVAR_SOURCE_INTERNAL);
+		monitorChanged = true;
+		R_SetWndParms(&wndParms);
+		wndParms.hwnd = DX(windows)[0].hwnd;
+		R_SetupSwapChainDesc(&swapChainDesc, &wndParms);
+		if (R_FullscreenMode() == 1)
+		{
+			// exclusive fullscreen moves to the other monitor: out, a second's wait (B0061), the window moved there, and
+			// in again on r_monitor's output. Nothing else that changed is applied this time except the antialiasing
+			// flag (B0062).
+			R_LeaveFullscreen();
+			Sleep(1000);
+			if (aaChanged)
+				DX(needResizeBuffers) = true;
+			R_UpdateWindowStyle(&wndParms);
+			IDXGISwapChain_ResizeTarget(DX(swapChain), &swapChainDesc.BufferDesc);
+			R_SetFullscreenOutput();
+			IDXGISwapChain_ResizeTarget(DX(swapChain), &swapChainDesc.BufferDesc);
+			R_UpdateDisplayRefreshRate();
+			R_UpdateRefreshRateList();
+			if (DX(resolutionCallback) != nullptr)
+				DX(resolutionCallback)(false);
+			DX(vidRestart) = false;
+			return;
+		}
+	}
+	else
+	{
+		R_SetWndParms(&wndParms);
+		wndParms.hwnd = DX(windows)[0].hwnd;
+		R_SetupSwapChainDesc(&swapChainDesc, &wndParms);
+		monitorChanged = false;
+	}
+	if (aaChanged)
+		DX(needResizeBuffers) = true;
+	if (modeChanged)
+		IDXGISwapChain_ResizeTarget(DX(swapChain), &swapChainDesc.BufferDesc);
+	if (fullscreenChanged)
+	{
+		if (R_FullscreenMode() == 1)
+		{
+			R_SetFullscreenOutput();
+		}
+		else
+		{
+			R_LeaveFullscreen();
+			DX(needResizeBuffers) = true;
+		}
+		R_UpdateWindowStyle(&wndParms);
+		if (!modeChanged)
+		{
+			R_StoreWindowSettings(&wndParms);
+			DX(needResizeBuffers) = true;
+			if (DX(resolutionCallback) != nullptr)
+				DX(resolutionCallback)(true);
+		}
+		// B0131: the chosen rate in exclusive fullscreen (the original zeroed it here, leaving the rate to DXGI); 0/0
+		// in a window, whose rate is the desktop's
+		if (R_FullscreenMode() != 1)
+		{
+			swapChainDesc.BufferDesc.RefreshRate.Numerator = 0;
+			swapChainDesc.BufferDesc.RefreshRate.Denominator = 0;
+		}
+		IDXGISwapChain_ResizeTarget(DX(swapChain), &swapChainDesc.BufferDesc);
+	}
+	else if (monitorChanged)
+	{
+		R_UpdateWindowStyle(&wndParms);
+	}
+	R_UpdateDisplayRefreshRate();
+	R_UpdateRefreshRateList();
+	if (DX(resolutionCallback) != nullptr)
+		DX(resolutionCallback)(false);
+	DX(vidRestart) = false;
 }
 #endif  // !T6_VULKAN
 #endif

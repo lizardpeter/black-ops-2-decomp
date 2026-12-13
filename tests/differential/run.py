@@ -135,7 +135,8 @@ def resolve_hooks(spec, build, m, recon, missing=None):
                 missing.append(key)
         elif missing is not None:
             missing.append(key)
-        for e, va in recon.exports.items():
+        # exported copies, then copies linked in but not exported (Image.linked)
+        for e, va in list(recon.exports.items()) + list(getattr(recon, "linked", {}).items()):
             # a decorated key hooks the reconstruction's copy with exactly that symbol (one overload, not every
             # function of the name); a plain key matches by scoped name, and as written as well, since scoped_name
             # reads a leading underscore as C decoration (_Dvar_RegisterFloat is the C++ name itself)

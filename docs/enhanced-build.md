@@ -35,7 +35,7 @@ pass (B0124; without it LUI failed at startup with EXE_UI_ERROR 42180):
   "Same as Max FPS" is 0, no limit of its own.
 - **Graphics > Field of View Scale** (`cg_fovScale`, P0018), a slider from 0.2 to 2 that multiplies the view's field of
   view. The Field of View slider (`cg_fov_default`, 65 to 90, kept in the hardware profile) is the original's.
-- **Graphics > Refresh Rate** (`r_refreshRate`, P0028; Vulkan renderer), right below Resolution: Highest, labelled
+- **Graphics > Refresh Rate** (`r_refreshRate`; P0028 in the Vulkan renderer, P0034 in Direct3D), right below Resolution: Highest, labelled
   with the rate it gives, and every rate the monitor lists at the resolution, in exclusive fullscreen; in a window or
   borderless the row shows the desktop's rate and is disabled (Windows sets that rate). Unlike the other new rows a
   change waits for the menu's Apply, which restarts the renderer as a resolution change does.
@@ -158,6 +158,15 @@ functions write, and every call they make, for both builds).
 - **No leaks.** Each monitor's mode list and a device NVAPI turns down are freed (B0127).
 - **A clear error without DXGI.** Where DXGI is unavailable the game used to crash on the unregistered `r_mode`
   (B0128); now it shows the renderer's error box, with the reason in the console (multiplayer).
+
+**P0034, refresh rate and DPI awareness (Direct3D):** the same as the Vulkan renderer's P0028 and P0029.
+- **Refresh rate.** Exclusive fullscreen asks for `r_refreshRate`: 0 (the default) is the highest rate the game's
+  monitor lists at the resolution, another value a rate it lists there (one it doesn't is taken as 0). The original
+  asked for no rate and got Windows' default, often 60 Hz on a 144 Hz monitor (B0131). `r_refreshRates` lists the
+  rates at `r_mode`'s size, and `r_displayRefreshRate` the rate the monitor runs at; the settings menu shows the
+  Refresh Rate row in this build too. A window or borderless keeps the desktop's rate.
+- **Sharp on a scaled desktop.** The game is per-monitor DPI aware before it asks Windows for any size, so at 125% or
+  150% scaling the sizes and the window are the monitor's real pixels, not scaled ones (B0132).
 
 **P0030, memory size:** the game records the machine's memory size without the original's 4 GB cap (`sys_sysMB`,
 B0125), so a 16 GB machine reads 16384 instead of 4096.

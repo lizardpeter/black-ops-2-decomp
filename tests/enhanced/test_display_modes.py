@@ -32,7 +32,10 @@ NEW, DELETE, PRINT = "??_U@YAPEAX_K@Z", "??_V@YAXPEAX@Z", "Com_Printf"
 # Windows' display configuration, as Sys_MonitorNativeSize asks it (enhanced/win32/win_display.cpp): each monitor handle
 # HMON + n is display n + 1 ("\\\\.\\DISPLAYn"), with a native size when DISPLAY["native"] has one for n
 HMON = 0x4D00
-DISPLAY = {"native": {}, "primary": HMON}
+DISPLAY = {"native": {}, "primary": HMON, "dpi": [], "hz": 0}
+# P0034's settings, as the fakes register them: {name: dvar address}, and what they were set to
+REFRESH_DVARS = {"r_refreshRate": rm.OBJECTS + 0xA00, "r_refreshRates": rm.OBJECTS + 0xA80,
+                 "r_displayRefreshRate": rm.OBJECTS + 0xB00}
 ALLOC = 0x3C300000  # VirtualAlloc's block, inside test_r_init_modes.py's buffer region (above what operator new[] uses)
 
 
@@ -72,7 +75,28 @@ def _alloc(m, mu):
     rm.ret(mu, ALLOC)
 
 
-DISPLAY_IMPORTS = {"user32.dll!MonitorFromWindow": (lambda m, mu: rm.ret(mu, DISPLAY["primary"]), 2),
+def _dpi_aware(m, mu):
+    DISPLAY["dpi"].append(struct.unpack("<q", struct.pack("<Q", rm.arg(mu, 0)))[0])
+    rm.ret(mu, 1)
+
+
+def _metrics(m, mu):  # test_r_init_modes.py's, noting when the first metric is asked for (after DPI awareness, P0034)
+    DISPLAY["dpi"].append("metrics")
+    rm.GetSystemMetrics(m, mu)
+
+
+def _current_settings(m, mu):  # EnumDisplaySettingsA: Sys_MonitorRefreshRate's current rate, else the faithful model
+    name = m.read_cstr(rm.arg(mu, 0)) if rm.arg(mu, 0) else b""
+    if name.startswith(b"\\\\.\\DISPLAY"):
+        m.program_write(rm.arg(mu, 2) + 0x78, struct.pack("<I", DISPLAY["hz"]))  # dmDisplayFrequency
+        return rm.ret(mu, 1)
+    rm.EnumDisplaySettingsA(m, mu)
+
+
+DISPLAY_IMPORTS = {"user32.dll!SetProcessDpiAwarenessContext": (_dpi_aware, 1),
+                   "user32.dll!GetSystemMetrics": (_metrics, 1),
+                   "user32.dll!EnumDisplaySettingsA": (_current_settings, 3),
+                   "user32.dll!MonitorFromWindow": (lambda m, mu: rm.ret(mu, DISPLAY["primary"]), 2),
                    "user32.dll!GetMonitorInfoA": (_monitor_info, 2),
                    "user32.dll!GetDisplayConfigBufferSizes": (_buffer_sizes, 3),
                    "user32.dll!QueryDisplayConfig": (_query, 6),
@@ -118,15 +142,44 @@ def hooks(ctx, log):
             i += 1
         log["print"].append(fmt.replace("%i", "%d") % tuple(values))
 
-    fakes = dict(rm.FAKES, **{NEW: new_array, DELETE: delete_array, PRINT: com_printf})
+    def register(mu):  # P0034's settings (_Dvar_RegisterInt, _Dvar_RegisterString)
+        return REFRESH_DVARS[rm.S["m"].read_cstr(rm.arg(mu, 0)).decode()]
+
+    def get_int(mu):  # r_mode's current index and r_refreshRate's, as the run asks (log["ints"])
+        return log["ints"].get(rm.arg(mu, 0), 0)
+
+    def set_variant(mu):
+        if rm.arg(mu, 0) == REFRESH_DVARS["r_refreshRates"]:
+            log["rates"].append(rm.S["m"].read_cstr(struct.unpack("<Q", bytes(mu.mem_read(rm.arg(mu, 1), 8)))[0]).decode())
+
+    def set_int(mu):
+        if rm.arg(mu, 0) == REFRESH_DVARS["r_displayRefreshRate"]:
+            log["display"].append(rm.arg(mu, 1) & 0xFFFFFFFF)
+
+    def sprintf(mu):  # test_r_init_modes.py's, with %u (P0034's rate list) as well as %i
+        m = rm.S["m"]
+        fmt = m.read_cstr(rm.arg(mu, 1)).decode()
+        values, i = [], 2
+        for spec in fmt.split("%")[1:]:
+            raw = rm.arg(mu, i) & 0xFFFFFFFF
+            values.append(raw if spec[:1] == "u" else struct.unpack("<i", struct.pack("<I", raw))[0])
+            i += 1
+        text = (fmt.replace("%i", "%d").replace("%u", "%d") % tuple(values)).encode()
+        rm.write(rm.arg(mu, 0), text + b"\0")
+        return len(text)
+
+    fakes = dict(rm.FAKES, **{NEW: new_array, DELETE: delete_array, PRINT: com_printf, "sprintf": sprintf,
+                              "_Dvar_RegisterInt": register,
+                              "_Dvar_RegisterString": register, "Dvar_GetInt": get_int, "Dvar_SetVariant": set_variant,
+                              "Dvar_SetIntFromSource": set_int})
     observe = {k: v for k, v in rm.OBSERVE.items() if k != DELETE}
     return ctx.hooks(fakes), ctx.hooks(observe)
 
 
-def run(ctx, fn, p, limit=20_000_000, native=None, primary=HMON, described=False):
-    log = {"new": [], "delete": [], "print": []}
+def run(ctx, fn, p, limit=20_000_000, native=None, primary=HMON, described=False, ints=None, hz=0):
+    log = {"new": [], "delete": [], "print": [], "rates": [], "display": [], "ints": ints or {}}
     fakes, observe = hooks(ctx, log)
-    DISPLAY.update(native=native or {}, primary=primary)
+    DISPLAY.update(native=native or {}, primary=primary, dpi=[], hz=hz)
     ctx.imports(dict(rm.IMPORTS, **DISPLAY_IMPORTS))
     setup = rm.setup(ctx.build, p)
     if described:
@@ -147,7 +200,7 @@ def canonical(ctx, observed, defaults=True):
     register = set(ctx.hooks({"_Dvar_RegisterEnum": 0}))
     out = []
     for c in observed:
-        if c[0] == "va":
+        if c[0] == "va" or b"%u" in c or b" %u" in c:  # P0034's r_refreshRates, printed by sprintf: the enhanced build's own
             continue
         c = (ctx.canon.code(c[0]),) + tuple(c[1:])
         if not defaults and c[0] in {ctx.canon.code(a) for a in register}:
