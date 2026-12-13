@@ -2,6 +2,8 @@
 // vk_win32.cpp does with the modes EnumDisplaySettingsExA lists (sorting them, each once, choosing which fit
 // dx.displayModes, the refresh rates at one size). Header-only so tests/vulkan/test_display_modes.py runs it on the host.
 #pragma once
+#include "enhanced/display_mode_select.h"
+
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -57,23 +59,10 @@ inline uint32_t DisplayModes_Select(const Win32DisplayMode *all, uint32_t count,
 			memcpy(out, all, count * sizeof(*out));
 		return count;
 	}
-	uint32_t kept = 0;
-	for (uint32_t rank = 0; kept < capacity; ++rank)
-	{
-		bool any = false;
-		for (uint32_t i = 0; i < count && kept < capacity; ++i)
-		{
-			// a mode's rank in its size: how many modes of the same size follow it (the rates rise within a size)
-			uint32_t after = 0;
-			while (i + after + 1 < count && all[i + after + 1].width == all[i].width && all[i + after + 1].height == all[i].height)
-				++after;
-			if (after == rank)
-				out[kept++] = all[i];
-			any = any || after >= rank;
-		}
-		if (!any)
-			break;
-	}
+	const uint32_t kept = DisplayModes_TakeBySize(all, count, out, capacity,
+	                                              [](const Win32DisplayMode &a, const Win32DisplayMode &b) {
+		                                              return a.width == b.width && a.height == b.height;
+	                                              });
 	qsort(out, kept, sizeof(*out), DisplayModes_Compare);
 	return kept;
 }

@@ -22,7 +22,9 @@
 #ifdef T6_STORE
 #define T6_SOURCE "gfx_d3d/r_init.cpp"
 
+#include "enhanced/display_mode_select.h"
 #include "enhanced/dxgi_flip.h"
+#include "enhanced/win_display.h"
 
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_nvapi.h"
@@ -438,6 +440,8 @@ const dvar_t *_Dvar_RegisterEnum(const char *dvarName, const char **valueList, i
 void R_ValidateModeDvar(bool external);
 [[noreturn]] void R_FatalInitError();  // 14071E350 (its message parameter dropped: src/gfx_d3d/r_init_store.cpp)
 extern const dvar_t *r_mode;
+extern const dvar_t *r_monitor;
+extern const dvar_t *r_defaultMode;
 int R_CompareModes(const void *a, const void *b);
 
 static const int R_MODE_LIST_MAX = 512;  // r_mode's and each r_mode%i's table hold 512 names and the null after them
@@ -501,6 +505,89 @@ static int R_AddUniqueModes(unsigned int monitor, int (*modes)[2], int *modeCoun
 	return dropped;
 }
 
+// By width, height, then refresh rate (as the ratio it is), scanline order, scaling and format: a size's modes adjacent,
+// its highest rate last (DisplayModes_TakeBySize's order)
+static int R_CompareModesByRate(const void *a, const void *b)
+{
+	const DXGI_MODE_DESC *x = static_cast<const DXGI_MODE_DESC *>(a);
+	const DXGI_MODE_DESC *y = static_cast<const DXGI_MODE_DESC *>(b);
+	if (x->Width != y->Width)
+		return x->Width < y->Width ? -1 : 1;
+	if (x->Height != y->Height)
+		return x->Height < y->Height ? -1 : 1;
+	// the rates as the ratios they are; one with no denominator counts as below every other
+	const DXGI_RATIONAL &p = x->RefreshRate, &q = y->RefreshRate;
+	if ((p.Denominator == 0) != (q.Denominator == 0))
+		return p.Denominator == 0 ? -1 : 1;
+	if (p.Denominator != 0)
+	{
+		const unsigned long long lhs = 1ull * p.Numerator * q.Denominator, rhs = 1ull * q.Numerator * p.Denominator;
+		if (lhs != rhs)
+			return lhs < rhs ? -1 : 1;
+	}
+	if (x->ScanlineOrdering != y->ScanlineOrdering)
+		return x->ScanlineOrdering < y->ScanlineOrdering ? -1 : 1;
+	if (x->Scaling != y->Scaling)
+		return x->Scaling < y->Scaling ? -1 : 1;
+	return x->Format < y->Format ? -1 : x->Format > y->Format ? 1 : 0;
+}
+
+// Each output's monitor and desktop size, for its default mode (B0130)
+static HMONITOR s_outputMonitor[8];
+static int s_outputDesktop[8][2];
+// r_mode's index for the game monitor's native size (R_PreCreateWindow), R_ValidateModeDvar's default
+static int s_nativeMode;
+
+static int R_FindMode(const int (*modes)[2], int modeCount, int width, int height)
+{
+	for (int i = 0; i < modeCount; ++i)
+		if (modes[i][0] == width && modes[i][1] == height)
+			return i;
+	return -1;
+}
+
+// The default mode for an output: its monitor's native size (Sys_MonitorNativeSize), else its desktop size, else the
+// largest of the output's own sizes (in r_mode's list, which holds every output's, not a size only another monitor
+// has) (B0130: the original's default is the first, smallest mode, usually 800 x 600)
+static int R_NativeModeIndex(unsigned int output, const int (*modes)[2], int modeCount)
+{
+	uint32_t width = 0, height = 0;
+	int index = -1;
+	if (s_outputMonitor[output] && Sys_MonitorNativeSize(s_outputMonitor[output], &width, &height))
+		index = R_FindMode(modes, modeCount, static_cast<int>(width), static_cast<int>(height));
+	if (index < 0)
+		index = R_FindMode(modes, modeCount, s_outputDesktop[output][0], s_outputDesktop[output][1]);
+	if (index >= 0)
+		return index;
+	long long largest = -1;
+	for (unsigned int i = 0; i < DX(displayModeCount)[output]; ++i)
+	{
+		const DXGI_MODE_DESC &mode = DX(displayModes)[output][i];
+		const int listed = R_FindMode(modes, modeCount, static_cast<int>(mode.Width), static_cast<int>(mode.Height));
+		const long long area = 1ll * mode.Width * mode.Height;
+		if (listed >= 0 && area > largest)
+		{
+			largest = area;
+			index = listed;
+		}
+	}
+	return index < 0 ? 0 : index;
+}
+
+// The output the game starts on: r_monitor's (1 the first output), else the one showing Windows' primary monitor, else
+// the first
+static unsigned int R_GameOutput()
+{
+	const int chosen = r_monitor ? Dvar_GetInt(r_monitor) : 0;
+	if (chosen > 0 && static_cast<unsigned int>(chosen) <= DX(monitorCount))
+		return static_cast<unsigned int>(chosen - 1);
+	const HMONITOR primary = MonitorFromWindow(nullptr, MONITOR_DEFAULTTOPRIMARY);
+	for (unsigned int i = 0; i < DX(monitorCount); ++i)
+		if (s_outputMonitor[i] == primary)
+			return i;
+	return 0;
+}
+
 // An output's display modes into dx.displayModes[monitor], as the original's, with the mode buffer freed (B0127).
 static void R_ListOutputModes(IDXGIOutput *output, unsigned int monitor)
 {
@@ -543,10 +630,22 @@ static void R_ListOutputModes(IDXGIOutput *output, unsigned int monitor)
 	}
 	if (hr >= 0)
 	{
-		for (UINT i = 0; i < modeCount && DX(displayModeCount)[monitor] < 512; ++i)
+		if (modeCount > 512)
 		{
-			DX(displayModes)[monitor][DX(displayModeCount)[monitor]] = modes[i];
-			++DX(displayModeCount)[monitor];
+			// B0129: the original kept the first 512 in DXGI's order (smallest sizes first, each rate and scaling) and lost
+			// the largest sizes, the native one too; here every size's highest rates first (enhanced/display_mode_select.h)
+			qsort(modes, modeCount, sizeof(DXGI_MODE_DESC), R_CompareModesByRate);
+			modeCount = DisplayModes_TakeBySize(modes, modeCount, DX(displayModes)[monitor], 512u,
+			                                    [](const DXGI_MODE_DESC &a, const DXGI_MODE_DESC &b) {
+				                                    return a.Width == b.Width && a.Height == b.Height;
+			                                    });
+			DX(displayModeCount)[monitor] = modeCount;
+		}
+		else
+		{
+			for (UINT i = 0; i < modeCount; ++i)
+				DX(displayModes)[monitor][i] = modes[i];
+			DX(displayModeCount)[monitor] = modeCount;
 		}
 	}
 	delete[] modes;
@@ -567,6 +666,8 @@ void R_PreCreateWindow()
 	IDXGIFactory1 *factory;
 	if (CreateDXGIFactory1(&IID_IDXGIFactory1, reinterpret_cast<void **>(&factory)) < 0)
 		R_DisplayModeFatal("DXGI is unavailable: no display adapter or mode can be listed");
+	memset(s_outputMonitor, 0, sizeof(s_outputMonitor));
+	memset(s_outputDesktop, 0, sizeof(s_outputDesktop));
 	IDXGIAdapter1 *adapter;
 	for (int adapterIndex = 0; IDXGIFactory1_EnumAdapters1(factory, adapterIndex, &adapter) >= 0; ++adapterIndex)
 	{
@@ -616,6 +717,9 @@ void R_PreCreateWindow()
 				break;
 			DXGI_OUTPUT_DESC outputDesc;
 			IDXGIOutput_GetDesc(output, &outputDesc);
+			s_outputMonitor[DX(monitorCount)] = outputDesc.Monitor;
+			s_outputDesktop[DX(monitorCount)][0] = outputDesc.DesktopCoordinates.right - outputDesc.DesktopCoordinates.left;
+			s_outputDesktop[DX(monitorCount)][1] = outputDesc.DesktopCoordinates.bottom - outputDesc.DesktopCoordinates.top;
 			R_ListOutputModes(output, DX(monitorCount));
 			IUnknown_Release(output);
 		}
@@ -650,9 +754,11 @@ void R_PreCreateWindow()
 	if (modeCount == 0)
 		R_DisplayModeFatal("No valid resolutions of 800 x 600 or above found");
 	char *text = DX(modeText);
-	const int defaultMode = R_BuildModeNames(modes, modeCount, DX(resolutionNameTable), &text);
+	R_BuildModeNames(modes, modeCount, DX(resolutionNameTable), &text);
+	// B0130: the game monitor's native size, not the first (smallest) size
+	s_nativeMode = R_NativeModeIndex(R_GameOutput(), modes, modeCount);
 	const dvar_t *existing = Dvar_FindMalleableVar("r_mode");
-	r_mode = _Dvar_RegisterEnum("r_mode", DX(resolutionNameTable), defaultMode, 0x21);
+	r_mode = _Dvar_RegisterEnum("r_mode", DX(resolutionNameTable), s_nativeMode, 0x21);
 	if (existing == nullptr)
 		R_ValidateModeDvar(false);
 
@@ -666,13 +772,43 @@ void R_PreCreateWindow()
 		R_AddUniqueModes(monitor, modes, &monitorModes);  // at most 512: the output's own modes
 		if (monitorModes == 0)
 			R_DisplayModeFatal("No valid resolutions of 800 x 600 or above found");
-		const int defaultIndex = R_BuildModeNames(modes, monitorModes, DX(monitorResolutionNameTable)[monitor], &text);
+		R_BuildModeNames(modes, monitorModes, DX(monitorResolutionNameTable)[monitor], &text);
+		const int defaultIndex = R_NativeModeIndex(monitor, modes, monitorModes);  // B0130
 		++monitor;
 		char dvarName[32];
 		sprintf(dvarName, "r_mode%i", monitor);
 		_Dvar_RegisterEnum(dvarName, DX(monitorResolutionNameTable)[monitor - 1], defaultIndex, 0x4000);
 	}
 	Dvar_SetIntFromSource(store_r_monitorCount, DX(monitorCount), DVAR_SOURCE_INTERNAL);
+}
+
+// src: Store MP 14071F490 R_ValidateModeDvar (name made up). Enhanced (B0130): r_mode from r_defaultMode when that names
+// a listed mode, as the original's; otherwise the game monitor's native size (R_PreCreateWindow's s_nativeMode), where
+// the original asks for the desktop's size and, when that isn't listed, leaves r_mode at its first, smallest mode.
+// The Vulkan renderer's is the same (enhanced/gfx_vk/r_init.cpp).
+void R_ValidateModeDvar(bool external)
+{
+	const char *defStr = "";
+	if (r_defaultMode != nullptr)
+	{
+		if (r_defaultMode->type == DVAR_TYPE_ENUM)
+		{
+			if (r_defaultMode->domain.enumeration.stringCount != 0)
+				defStr = r_defaultMode->domain.enumeration.strings[r_defaultMode->current.integer];
+		}
+		else
+			defStr = r_defaultMode->current.string;
+	}
+	const DvarSetSource source = external ? DVAR_SOURCE_EXTERNAL : DVAR_SOURCE_INTERNAL;
+	int count = 0;
+	for (; DX(resolutionNameTable)[count] != nullptr; ++count)
+		if (strcmp(defStr, DX(resolutionNameTable)[count]) == 0)
+		{
+			Dvar_SetIntFromSource(r_mode, count, source);
+			return;
+		}
+	if (s_nativeMode >= 0 && s_nativeMode < count)
+		Dvar_SetIntFromSource(r_mode, s_nativeMode, source);
 }
 #endif  // !T6_VULKAN
 #endif

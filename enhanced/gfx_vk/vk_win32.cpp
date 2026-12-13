@@ -2,6 +2,7 @@
 // (enhanced/include/enhanced/gfx_vk/vk_win32.h, docs/vulkan-renderer.md).
 #if defined(T6_VULKAN) && defined(_WIN32)
 #include "enhanced/gfx_vk/vk_win32.h"
+#include "enhanced/win_display.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -235,53 +236,7 @@ uint32_t Win32_CurrentRefreshRate(HMONITOR monitor)
 
 bool Win32_NativeSize(HMONITOR monitor, uint32_t *width, uint32_t *height)
 {
-	MONITORINFOEXA info = {};
-	info.info.cbSize = sizeof(info);
-	if (!GetMonitorInfoA(monitor, reinterpret_cast<MONITORINFO *>(&info)))
-		return false;
-	UINT32 pathCount = 0, modeCount = 0;
-	if (GetDisplayConfigBufferSizes(QDC_ONLY_ACTIVE_PATHS, &pathCount, &modeCount) != 0 || pathCount == 0)
-		return false;
-	// one allocation for both arrays (the paths first: 72 bytes each keeps the modes 8-byte aligned)
-	const size_t bytes = pathCount * sizeof(DISPLAYCONFIG_PATH_INFO) + modeCount * sizeof(DISPLAYCONFIG_MODE_INFO);
-	void *memory = VirtualAlloc(nullptr, bytes, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
-	if (memory == nullptr)
-		return false;
-	DISPLAYCONFIG_PATH_INFO *paths = static_cast<DISPLAYCONFIG_PATH_INFO *>(memory);
-	DISPLAYCONFIG_MODE_INFO *modes = reinterpret_cast<DISPLAYCONFIG_MODE_INFO *>(paths + pathCount);
-	bool found = false;
-	if (QueryDisplayConfig(QDC_ONLY_ACTIVE_PATHS, &pathCount, paths, &modeCount, modes, nullptr) == 0)
-	{
-		for (UINT32 i = 0; i < pathCount && !found; ++i)
-		{
-			// the path whose source is the monitor's display device ("\\.\DISPLAYn")
-			DISPLAYCONFIG_SOURCE_DEVICE_NAME source = {};
-			source.header.type = DISPLAYCONFIG_DEVICE_INFO_GET_SOURCE_NAME;
-			source.header.size = sizeof(source);
-			source.header.adapterId = paths[i].sourceInfo.adapterId;
-			source.header.id = paths[i].sourceInfo.id;
-			if (DisplayConfigGetDeviceInfo(&source.header) != 0)
-				continue;
-			size_t c = 0;
-			while (c < 32 && info.szDevice[c] != 0 && source.viewGdiDeviceName[c] == static_cast<WCHAR>(static_cast<unsigned char>(info.szDevice[c])))
-				++c;
-			if (c == 32 || info.szDevice[c] != 0 || source.viewGdiDeviceName[c] != 0)
-				continue;
-			DISPLAYCONFIG_TARGET_PREFERRED_MODE preferred = {};
-			preferred.header.type = DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_PREFERRED_MODE;
-			preferred.header.size = sizeof(preferred);
-			preferred.header.adapterId = paths[i].targetInfo.adapterId;
-			preferred.header.id = paths[i].targetInfo.id;
-			if (DisplayConfigGetDeviceInfo(&preferred.header) == 0 && preferred.width != 0 && preferred.height != 0)
-			{
-				*width = preferred.width;
-				*height = preferred.height;
-				found = true;
-			}
-		}
-	}
-	VirtualFree(memory, 0, MEM_RELEASE);
-	return found;
+	return Sys_MonitorNativeSize(monitor, width, height);  // enhanced/win32/win_display.cpp (shared with the Direct3D build)
 }
 
 uint32_t Win32_PrimaryAdapter(char *description, size_t size)

@@ -145,6 +145,13 @@ functions write, and every call they make, for both builds).
 - **One device, on the adapter the modes come from.** The original made a Direct3D device to choose the adapter, threw
   it away and made a second one, on Windows' default adapter whichever one it had chosen (B0127). Now the device it
   chose the adapter with is the renderer's, and only the swap chain is made afterwards, on that device.
+- **Every size a monitor has.** DXGI lists each size once per refresh rate and scaling, so a high-refresh monitor
+  easily lists more than the 512 modes the game keeps; the original kept the first 512, smallest sizes first, and
+  lost the largest, often the native one (B0129). Now all are read and, when they don't fit, every size keeps its
+  highest refresh rates first (as the Vulkan renderer's P0028).
+- **The native size by default.** `r_mode` defaults to the game monitor's native size (Windows' preferred mode for the
+  display), else its desktop size, else its largest; the original defaulted to the smallest, usually 800 x 600
+  (B0130). Each monitor's `r_mode1`, `r_mode2`, ... defaults to its own.
 - **Up to 512 screen sizes.** With several monitors, more than 512 different sizes between them overflowed `r_mode`'s
   list and the stack (B0126). `r_mode` now lists the first 512, and says in the console how many more the other
   monitors have; each monitor's `r_mode1`, `r_mode2`, ... still lists all of its own.
