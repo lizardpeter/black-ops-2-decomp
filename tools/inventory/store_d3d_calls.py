@@ -135,6 +135,20 @@ def writes(md, insn, reg_name):
     return full_reg(md, op.reg) == reg_name
 
 
+# Whether the function being read keeps a frame pointer in rbp (it sets rbp from rsp near its entry). LTCG code
+# without one uses rbp as an ordinary register, receivers included.
+FRAME = [False]
+
+
+def frame_pointer(md, insns):
+    for insn in insns[:24]:
+        if insn.id in (x86.X86_INS_MOV, x86.X86_INS_LEA) and writes(md, insn, "rbp"):
+            src = insn.operands[1]
+            reg = src.reg if src.type == x86.X86_OP_REG else src.mem.base if src.type == x86.X86_OP_MEM else 0
+            return bool(reg) and full_reg(md, reg) == "rsp"
+    return False
+
+
 def define(md, insns, i, reg_name, depth=0):
     """Where the value in reg_name at instruction index i came from: a provenance string.
 
@@ -164,7 +178,7 @@ def define(md, insns, i, reg_name, depth=0):
             if inner.startswith("&global:"):
                 return f"&global:{int(inner[8:], 16) + src.mem.disp:X}"
             return "unknown"
-        if base in ("rsp", "rbp"):
+        if base == "rsp" or (base == "rbp" and FRAME[0]):
             # a spilled value: find the store to the same slot
             for k in range(j - 1, max(-1, j - 400), -1):
                 st = insns[k]
@@ -262,6 +276,7 @@ def main():
     for va, size in fns:
         code = text_bytes[va - text_va:va - text_va + size]
         insns = list(md.disasm(code, va))
+        FRAME[0] = frame_pointer(md, insns)
         per_fn = []
         for i, insn in enumerate(insns):
             if insn.id != x86.X86_INS_CALL or insn.operands[0].type != x86.X86_OP_MEM:
@@ -270,7 +285,7 @@ def main():
             if not m.base or m.index or m.disp < 0 or m.disp % 8 or m.disp > 0x400:
                 continue
             vt = full_reg(md, m.base)
-            if vt in ("rip", "rsp", "rbp"):
+            if vt in ("rip", "rsp") or (vt == "rbp" and FRAME[0]):
                 continue
             # the vtable register must have been loaded from [receiver]
             recv_reg = None
@@ -282,7 +297,8 @@ def main():
                     if (d.id == x86.X86_INS_MOV and d.operands[1].type == x86.X86_OP_MEM
                             and d.operands[1].mem.base and not d.operands[1].mem.index
                             and d.operands[1].mem.disp == 0
-                            and full_reg(md, d.operands[1].mem.base) not in ("rip", "rsp", "rbp")):
+                            and full_reg(md, d.operands[1].mem.base) not in ("rip", "rsp")
+                            and not (full_reg(md, d.operands[1].mem.base) == "rbp" and FRAME[0])):
                         recv_reg = (j, full_reg(md, d.operands[1].mem.base))
                     break
             if not recv_reg:

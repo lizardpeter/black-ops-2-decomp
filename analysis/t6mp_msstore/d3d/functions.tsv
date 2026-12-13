@@ -109,7 +109,7 @@ function	name	source	status	sites	unclassified	methods
 1407666D0	R_HW_CreateDepthStencilState	gfx_d3d/r_state.cpp	matches	1	0	Device::CreateDepthStencilState
 140766860	R_HW_SetDepthStencilState	gfx_d3d/r_state.cpp	matches	1	0	DeviceContext::OMSetDepthStencilState
 1407669E0	Store_ReleaseStateObjects	gfx_d3d/r_state.cpp	matches	3	0	IUnknown::Releasex3
-140766BC0	R_TextureOverride	gfx_d3d/r_state.cpp	matches	1	1	
+140766BC0	R_TextureOverride	gfx_d3d/r_state.cpp	matches	1	0	DeviceContext::PSSetShaderResources
 140766F00	R_SetRenderTarget	gfx_d3d/r_state.cpp	matches	3	0	DeviceContext::OMSetRenderTargets DeviceContext::PSSetShaderResources DeviceContext::RSSetViewports
 1407670F0	Store_ClearScreen	gfx_d3d/r_state.cpp	matches	2	0	DeviceContext::ClearDepthStencilView DeviceContext::ClearRenderTargetView
 140767D00	R_DrawLitCmd	gfx_d3d/r_draw_lit.cpp	matches	4	4	
@@ -125,7 +125,7 @@ function	name	source	status	sites	unclassified	methods
 140770980	R_TessRopeMeshList	gfx_d3d/rb_tess.cpp	matches	1	1	
 140770CB0	R_TessGlassMeshList	gfx_d3d/rb_tess.cpp	matches	1	0	DeviceContext::IASetIndexBuffer
 140771000	R_TessMarkMeshList	gfx_d3d/rb_tess.cpp	matches	2	2	
-140771940	R_TessParticleCloudList	gfx_d3d/rb_tess.cpp	matches	1	1	
+140771940	R_TessParticleCloudList	gfx_d3d/rb_tess.cpp	matches	1	0	DeviceContext::IASetIndexBuffer
 140771B60	R_DrawXModelSkinnedUncached	gfx_d3d/rb_tess.cpp	matches	1	1	
 140771C60	R_DrawXModelSkinnedModelSurf	gfx_d3d/rb_tess.cpp	matches	1	0	DeviceContext::IASetIndexBuffer
 140771D60	R_TessXModelSkinnedDrawSurfList	gfx_d3d/rb_tess.cpp	matches	1	0	DeviceContext::RSSetViewports
@@ -135,16 +135,17 @@ function	name	source	status	sites	unclassified	methods
 1407734C0	R_TessBModel	gfx_d3d/rb_tess.cpp	matches	2	2	
 140773CF0	R_SetupPassPerObjectArgs	gfx_d3d/r_shade.cpp	matches	1	0	DeviceContext::PSSetShaderResources
 140774090	R_SetPassShaderStableArguments	gfx_d3d/r_shade.cpp	matches	2	0	DeviceContext::PSSetShaderResourcesx2
-1407743E0	R_SetIndexDataIndexCount	gfx_d3d/r_shade.cpp	matches	3	1	DeviceContext::Map DeviceContext::Unmap
+1407743E0	R_SetIndexDataIndexCount	gfx_d3d/r_shade.cpp	matches	3	0	DeviceContext::IASetIndexBuffer DeviceContext::Map DeviceContext::Unmap
 140774530	R_UpdateVertexDecl	gfx_d3d/r_shade.cpp	matches	2	0	DeviceContext::IASetInputLayout DeviceContext::VSSetShader
 140774620	R_SetupPass	gfx_d3d/r_shade.cpp	matches	1	0	DeviceContext::PSSetShader
 140774700	R_SetVertexData	gfx_d3d/r_shade.cpp	matches	2	0	DeviceContext::Map DeviceContext::Unmap
-1407747F0	R_DrawXModelSurfLitInternal	gfx_d3d/r_draw_xmodel.cpp	matches	1	1	
+1407747F0	R_DrawXModelSurfLitInternal	gfx_d3d/r_draw_xmodel.cpp	matches	1	0	DeviceContext::IASetIndexBuffer
 1407751B0	R_DrawTriangles	gfx_d3d/r_draw_bsp.cpp	matches	1	1	
 1407756A0	R_DrawStaticModelSurf	gfx_d3d/r_draw_staticmodel.cpp	matches	1	0	DeviceContext::IASetIndexBuffer
-140775820	R_DrawStaticModelLitNoPrepass	gfx_d3d/r_draw_staticmodel.cpp	matches	2	2	
+140775820	R_DrawStaticModelLitNoPrepass	gfx_d3d/r_draw_staticmodel.cpp	matches	2	0	DeviceContext::IASetIndexBuffer DeviceContext::PSSetShaderResources
 140775B20	R_DrawStaticModelLitLightmapVCNoPrepass	gfx_d3d/r_draw_staticmodel.cpp	matches	4	4	
 140776890	R_SetStreamsForBspSurface	gfx_d3d/r_draw_bsp.cpp	matches	1	1	
+1407769C0	R_DrawBspDrawSurfsLit	gfx_d3d/r_draw_bsp.cpp	matches	2	2	
 1407770F0	Store_ImageUploadVolume	gfx_d3d/r_image.cpp	matches	4	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Release
 140777440	Store_ImageUploadData	gfx_d3d/r_image.cpp	matches	4	2	DeviceContext::UpdateSubresource IUnknown::Release
 1407777C0	R_GetDirectDrawAvailableVidMem	gfx_d3d/r_image_load_common.cpp	matches	2	1	IUnknown::Release

@@ -19,12 +19,14 @@ receiver came from (`dx.device`, `dx.context`, `dx.swapChain`, a command-buffer 
 
 Measured on `t6mp_msstore`:
 
-- **652 call sites in 151 functions.** 150 of the functions are reconstructed in `src/` and verified against the
-  original. The last four found (`R_PreCreateWindow`, `DB_UnbindRenderState`, `XModelReleaseResources`,
-  `Material_ReleaseMaterialResources`) were missed by earlier versions of the tool, which only knew a context it was
-  handed; the Vulkan build reached all four on the way into a match. The one left is NVIDIA's `TxaaResolveDX` (status `located`): third-party library code linked into the
+- **654 call sites in 152 functions.** 151 of the functions are reconstructed in `src/` and verified against the
+  original. The last five found (`R_PreCreateWindow`, `DB_UnbindRenderState`, `XModelReleaseResources`,
+  `Material_ReleaseMaterialResources`, `R_DrawBspDrawSurfsLit`) were missed by earlier versions of the tool, which
+  only knew a context it was handed and took every read through rbp for a frame slot (code without a frame pointer
+  keeps ordinary values there, `R_DrawBspDrawSurfsLit`'s context included); the Vulkan build reached all five in a
+  match. The one left is NVIDIA's `TxaaResolveDX` (status `located`): third-party library code linked into the
   exe, not the engine's, so it is not reconstructed; the Vulkan renderer has no TXAA (below).
-- 130 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
+- 126 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
   listed with `slot<n>` for review, not guessed. Nearly all are in reconstructed functions, whose source names the call.
 - Outside the renderer's own object files (`140710000`-`140780000`) the callers are: the livestream's frame grab at
   `1404B0E60`-`1404B15B0` (`src/webm/webm_capture_pc_store.cpp`, reconstructed: its own shaders, layout and a full
@@ -583,7 +585,7 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      copy once its frame has finished, and three copies take turns where the Direct3D build has two, which keeps the
      next frame's copy off the one the thread may still be reading. 142 of the 147: everything but the four
      functions not ported with reasons above and RB_RenderThread. With the four the census found later (see "The
-     surface"), 146 of 151.
+     surface"), 147 of 152.
    - The test (9 more checks) writes a dynamic texture before and during frames and reads each frame's contents back,
      and draws the quad as a non-indexed strip with bindings set back after.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch
@@ -623,17 +625,23 @@ winevulkan reports one of its own). What the runs found, fixed:
   were uploaded (the menu's logo was missing): the batch is now submitted before each frame, and an image still in it
   is drawn in the layout it will have then.
 
-Into a match (`--custom-games`, Start Match on Aftermath, Team Deathmatch): the Vulkan build reaches the lobby and
-starts the match, and its loading screen draws; the listen server loads mp_la and runs the match (save/main/games_mp.log:
-InitGame, the player joins). On the way, fixed: the upload batch and the queue raced between the loading threads and the
-render thread (lavapipe crashed in its queue thread); dx.device is the renderer's device while it lives (R_Init chooses a
-device reset or a new window by it); and four Direct3D functions the census had missed now have Vulkan versions
-(DB_UnbindRenderState, XModelReleaseResources, Material_ReleaseMaterialResources, R_PreCreateWindow). Neither build
-gets past the loading screen here: in both, the client stays at the same point of the bar while the server plays the
-whole match (10 minutes) and returns to the lobby, with the database thread idle and the software rasterizer drawing
-the loading screen. It is the same in both builds, so it is not the Vulkan renderer's; whether it is slowness on two
-cores without a GPU or a wait that never ends is still to be found. Not compared yet: real GPUs, where the Direct3D build
-runs on the driver's own Direct3D 11.
+Into a match (`--custom-games`, Start Match on Aftermath, Team Deathmatch): both builds load mp_la and spawn the
+player, and the Vulkan build's frame at the spawn matches the Direct3D build's; under the validation layers it reports
+nothing of its own there either. On the way, fixed:
+- The upload batch and the queue raced between the loading threads and the render thread (lavapipe crashed in its
+  queue thread): the renderer's resources and its queue now each have a lock.
+- dx.device is the renderer's device while it lives (R_Init chooses a device reset or a new window by it).
+- Five Direct3D functions the census had missed now have Vulkan versions (DB_UnbindRenderState,
+  XModelReleaseResources, Material_ReleaseMaterialResources, R_PreCreateWindow, R_DrawBspDrawSurfsLit). The last is the
+  lit world draw: the exe's own ran, and its reflection probe and lightmap binds went into the renderer's context, so
+  t13 kept a 3D volume and the world's ground and walls drew black.
+- Pixel shaders with discard use SPIR-V's demote to helper invocation, which is a Vulkan 1.3 feature the device must
+  enable: it is now required and enabled.
+
+A match needs `zone/all/faction_fbi_mp.ff` and `faction_pmc_mp.ff` (and `zone/english/en_faction_*`), the factions'
+fastfiles mp_la loads. Without them both builds stayed on the loading screen while the server played the match: the
+zones' total stayed short and the loaded fraction never reached one. Frame rates in a match on lavapipe are not
+measured yet. Not compared yet: real GPUs, where the Direct3D build runs on the driver's own Direct3D 11.
 
 ## Decided
 

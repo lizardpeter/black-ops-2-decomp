@@ -127,8 +127,8 @@ uint32_t RatePhysicalDevice(const Device *device, VkPhysicalDevice physical, uin
 	features.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
 	features.pNext = &features12;
 	device->vki.GetPhysicalDeviceFeatures2(physical, &features);
-	if (!features13.dynamicRendering || !features13.synchronization2 || !features12.hostQueryReset || !robustness2.nullDescriptor
-		|| !features.features.textureCompressionBC)
+	if (!features13.dynamicRendering || !features13.synchronization2 || !features13.shaderDemoteToHelperInvocation
+		|| !features12.hostQueryReset || !robustness2.nullDescriptor || !features.features.textureCompressionBC)
 		return 0;
 	*queueFamily = FindQueueFamily(device, physical);
 	if (*queueFamily == UINT32_MAX)
@@ -401,6 +401,8 @@ bool CreateDevice(Device *device, const Host *host)
 	features13.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES;
 	features13.dynamicRendering = VK_TRUE;
 	features13.synchronization2 = VK_TRUE;
+	// a pixel shader's discard keeps the invocation running for its neighbours' derivatives, as in D3D11 (dxbc_spirv.cpp)
+	features13.shaderDemoteToHelperInvocation = VK_TRUE;
 	VkPhysicalDeviceVulkan12Features features12 = {};
 	features12.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES;
 	features12.pNext = &features13;

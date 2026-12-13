@@ -67,4 +67,89 @@ void R_DrawTriangles(const StoreCmdBufContext *context,const StoreBspSurface *su
     }
     R_DrawIndexedPrimitive(state,&state->prim,&args);
 }
+// 1407769C0  gfx_d3d/r_draw_bsp.cpp:950 (CoDMPServer_PC 00AA69A0)
+// Vulkan: the probe and lightmap bound with the renderer's PSSetShaderResources (the census missed this function until
+// it read rbp as an ordinary register, so the exe's own ran and its two binds went into the renderer's context).
+// Original Store MP 1407769C0, ZM 140774500, SP 140618120.
+void R_DrawBspDrawSurfsLit(GfxTrianglesDrawStream *drawStream,GfxCmdBufState *state)
+{
+    const unsigned int useProbe=drawStream->customSamplerFlags&1u;
+    const unsigned int useLmap=drawStream->customSamplerFlags&2u;
+    const GfxTexture *curProbeTex=drawStream->reflectionProbeTexture;
+    const GfxTexture *curLmapTex=drawStream->lightmapSecondaryTexture;
+    const GfxTexture *probeTextures=g_worldDraw->reflectionProbeTextures;
+    ID3D11DeviceContext *device=state->prim.device;
+    const StoreBspSurfNode *prevSurf=nullptr;
+    unsigned int curBaseIndex=0;
+    unsigned int mergedTriCount=0;
+    unsigned short curVertexCount=0;
+    unsigned int curVbOffset0=0xffffffffu;
+    unsigned int curProbeIdx=0xffu;
+    unsigned int curLmapIdx=0x1fu;
+    for(;;){
+        const unsigned int *pos=drawStream->primDrawSurfPos;
+        const unsigned int count=*pos;
+        const unsigned short *list=reinterpret_cast<const unsigned short *>(pos+2);
+        drawStream->surfCount=count;
+        drawStream->primDrawSurfPos=reinterpret_cast<const unsigned int *>(list);
+        if(count==0) break;
+        drawStream->surfList=list;
+        drawStream->primDrawSurfPos=reinterpret_cast<const unsigned int *>(list)+((count+1u)>>1)*2u;
+        for(unsigned i=0;i<count;++i){
+            const StoreBspSurfNode *surf=&drawStream->surfaces[list[i]];
+            const unsigned int probeDiff=curProbeIdx-surf->reflectionProbeIndex;
+            const unsigned int lmapDiff=curLmapIdx-surf->lightmapIndex;
+            const unsigned int vbDiff=static_cast<unsigned int>(surf->tris.vertexDataOffset0)-curVbOffset0;
+            const unsigned int idxDiff=static_cast<unsigned int>(surf->tris.baseIndex)-(curBaseIndex+mergedTriCount*3u);
+            if((probeDiff|lmapDiff|vbDiff|idxDiff)!=0){
+                if(prevSurf!=nullptr){
+                    GfxDrawPrimArgs args{curVertexCount,static_cast<int>(mergedTriCount),static_cast<int>(curBaseIndex)};
+                    R_DrawIndexedPrimitive(state,&state->prim,&args);
+                }
+                curBaseIndex=static_cast<unsigned int>(surf->tris.baseIndex);
+                curVertexCount=surf->tris.vertexCount;
+                mergedTriCount=0;
+                prevSurf=surf;
+                if(vbDiff!=0){
+                    curVbOffset0=static_cast<unsigned int>(surf->tris.vertexDataOffset0);
+                    unsigned int declType=4;
+                    if((state->technique->flags&8)!=0)
+                        declType=static_cast<unsigned int>(state->material->techniqueSet->worldVertFormat)+4u;
+                    state->prim.vertDeclType=static_cast<int>(declType);
+                    R_UpdateVertexDecl(state);
+                    R_SetStreamsForBspSurface(&state->prim,&surf->tris);
+                }
+            }
+            if((probeDiff|lmapDiff)!=0){
+                if(useProbe!=0){
+                    curProbeIdx=surf->reflectionProbeIndex;
+                    const GfxTexture *probeTex=&probeTextures[curProbeIdx];
+                    if(curProbeTex!=probeTex){
+                        curProbeTex=probeTex;
+                        Vk_PSSetShaderResources(device,15u,1u,probeTex);
+                        const GfxReflectionProbe &probe=g_worldDraw->reflectionProbes[curProbeIdx];
+                        memcpy(state->prim.constants[3]+0x80,&probe.lightingSH,0x30);
+                        state->prim.constantsDirty[3]=true;
+                    }
+                }
+                curLmapIdx=surf->lightmapIndex;
+                if(curLmapIdx!=0x1fu && useLmap!=0){
+                    const GfxTexture *lmapTex=&g_worldDraw->lightmapSecondaryTextures[curLmapIdx];
+                    if(curLmapTex!=lmapTex){
+                        curLmapTex=lmapTex;
+                        Vk_PSSetShaderResources(device,13u,1u,lmapTex);
+                    }
+                }
+            }
+            mergedTriCount+=surf->tris.triCount;
+        }
+    }
+    if(prevSurf!=nullptr){
+        GfxDrawPrimArgs args{curVertexCount,static_cast<int>(mergedTriCount),static_cast<int>(curBaseIndex)};
+        R_DrawIndexedPrimitive(state,&state->prim,&args);
+    }
+    drawStream->reflectionProbeTexture=curProbeTex;
+    drawStream->lightmapSecondaryTexture=curLmapTex;
+}
+
 #endif

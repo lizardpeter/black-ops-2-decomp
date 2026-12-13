@@ -1,8 +1,8 @@
 interface	method	sites	functions
 	slot7	49	33
-	slot8	13	11
+	slot8	13	10
 	slot10	11	10
-	slot19	11	11
+	slot19	7	7
 	slot16	5	5
 	slot24	5	5
 	slot18	5	4
@@ -44,11 +44,11 @@ ID3D11DeviceContext	Map	23	19
 ID3D11DeviceContext	ClearRenderTargetView	23	13
 ID3D11DeviceContext	Unmap	22	18
 ID3D11DeviceContext	RSSetViewports	15	14
-ID3D11DeviceContext	PSSetShaderResources	12	10
+ID3D11DeviceContext	PSSetShaderResources	14	12
+ID3D11DeviceContext	IASetIndexBuffer	13	13
 ID3D11DeviceContext	CopyResource	10	6
 ID3D11DeviceContext	ExecuteCommandList	10	4
 ID3D11DeviceContext	PSSetShader	9	7
-ID3D11DeviceContext	IASetIndexBuffer	9	9
 ID3D11DeviceContext	RSSetScissorRects	7	4
 ID3D11DeviceContext	VSSetShader	6	5
 ID3D11DeviceContext	OMSetDepthStencilState	6	5
