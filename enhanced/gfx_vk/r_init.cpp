@@ -36,6 +36,7 @@ extern const dvar_t *store_r_multiGpu;
 extern "C" const dvar_t *store_r_monitorCount;  // 1427E7008
 const dvar_t *_Dvar_RegisterEnum(const char *dvarName, const char **valueList, int defaultIndex, unsigned int flags);
 const dvar_t *_Dvar_RegisterString(const char *dvarName, const char *value, unsigned int flags);  // 14046CA30, no description
+extern "C" int vsnprintf(char *buffer, size_t bufferCount, const char *format, va_list args);  // enhanced/universal/crt_store.cpp
 void R_ValidateModeDvar(bool external);
 [[noreturn]] void R_FatalInitError();  // 14071E350 (its message parameter dropped: src/gfx_d3d/r_init_store.cpp)
 
@@ -45,8 +46,55 @@ const size_t SHADER_ARENA_SIZE = 16u << 20;
 // a deferred context's first constant ring; it grows when a worker's pass needs more
 const VkDeviceSize DEFERRED_RING_SIZE = 64u << 10;
 
+// t6_vulkan.log next to t6_enhanced.dll: what the renderer found and did at start-up and on every mode change, and why
+// it failed. Written from the first line on (made anew each run), so it is there even when the game stops with its
+// "DirectX encountered an unrecoverable error" box before the console can be seen.
+HANDLE s_log = nullptr;  // INVALID_HANDLE_VALUE once making the file failed
+
+void LogLine(const char *text)
+{
+	if (s_log == nullptr)
+	{
+		wchar_t path[600];
+		DWORD n = GetModuleFileNameW(GetModuleHandleW(L"t6_enhanced.dll"), path, 520);
+		if (n == 0 || n >= 520)
+		{
+			s_log = INVALID_HANDLE_VALUE;
+			return;
+		}
+		while (n != 0 && path[n - 1] != L'\\' && path[n - 1] != L'/')
+			--n;
+		const wchar_t *name = L"t6_vulkan.log";
+		for (int i = 0; name[i] != 0; ++i)
+			path[n++] = name[i];
+		path[n] = 0;
+		s_log = CreateFileW(path, GENERIC_WRITE, FILE_SHARE_READ, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+	}
+	if (s_log == INVALID_HANDLE_VALUE)
+		return;
+	char line[600];
+	int length = sprintf(line, "%8lu ", static_cast<unsigned long>(GetTickCount()));
+	for (size_t i = 0; text[i] != 0 && length < static_cast<int>(sizeof(line)) - 3; ++i)
+		line[length++] = text[i];
+	line[length++] = '\r';
+	line[length++] = '\n';
+	DWORD written = 0;
+	WriteFile(s_log, line, static_cast<DWORD>(length), &written, nullptr);
+}
+
+void Log(const char *format, ...)
+{
+	char text[512];
+	va_list args;
+	va_start(args, format);
+	vsnprintf(text, sizeof(text), format, args);  // enhanced/universal/crt_store.cpp's
+	va_end(args);
+	LogLine(text);
+}
+
 void Report(const char *text)
 {
+	LogLine(text);
 	Com_Printf(8, "^1%s\n", text);  // the Store exe compiled Com_PrintError out; Com_Printf is enhanced/client/cl_console.cpp's
 }
 
@@ -320,6 +368,17 @@ void R_PreCreateWindow()
 		const unsigned int output = DX(monitorCount)++;
 		outputMonitors[output] = list.monitors[monitor];
 		DX(displayModeCount)[output] = count;
+		{
+			uint32_t nativeWidth = 0, nativeHeight = 0;
+			const bool native = gfxvk::Win32_NativeSize(list.monitors[monitor], &nativeWidth, &nativeHeight);
+			MONITORINFO info = {};
+			info.cbSize = sizeof(info);
+			GetMonitorInfoA(list.monitors[monitor], &info);
+			Log("monitor %u: %u modes kept, largest %ux%u, native %s%ux%u, desktop %ldx%ld at %u Hz", output + 1, count,
+			    listed[count - 1].width, listed[count - 1].height, native ? "" : "(not reported) ", nativeWidth, nativeHeight,
+			    info.rcMonitor.right - info.rcMonitor.left, info.rcMonitor.bottom - info.rcMonitor.top,
+			    gfxvk::Win32_CurrentRefreshRate(list.monitors[monitor]));
+		}
 		for (uint32_t i = 0; i < count; ++i)
 		{
 			DXGI_MODE_DESC *mode = &DX(displayModes)[output][i];
@@ -366,6 +425,8 @@ void R_PreCreateWindow()
 	Dvar_SetIntFromSource(store_r_monitorCount, DX(monitorCount), DVAR_SOURCE_INTERNAL);
 	UpdateRefreshRateList();
 	UpdateDisplayRefreshRate();
+	Log("r_mode %s (default %s, %d sizes), r_refreshRate %d, rates there: %s", DX(resolutionNameTable)[Dvar_GetInt(r_mode)],
+	    DX(resolutionNameTable)[s_nativeMode], modeCount, Dvar_GetInt(r_refreshRate), r_refreshRates->current.string);
 }
 
 // 14071F490 (name made up), enhanced (B0130): r_mode from r_defaultMode when that names a listed mode, as the faithful
@@ -417,6 +478,8 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 	DX(needsShaderWarming) = Dvar_GetBool(r_shaderWarming);
 	DX(adapterFullscreenWidth) = GetSystemMetrics(SM_CXSCREEN);
 	DX(adapterFullscreenHeight) = GetSystemMetrics(SM_CYSCREEN);
+	Log("renderer for %ux%u, r_fullscreen %d, %d samples%s", swapChainDesc->BufferDesc.Width, swapChainDesc->BufferDesc.Height,
+	    Dvar_GetInt(r_fullscreen), DX(multiSampleType), gfxvk::g_renderer != nullptr ? " (kept)" : "");
 	if (gfxvk::g_renderer == nullptr)
 	{
 		void *memory = VirtualAlloc(nullptr, sizeof(gfxvk::Renderer) + SHADER_ARENA_SIZE, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
@@ -444,9 +507,11 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 		desc.deferredRingSize = DEFERRED_RING_SIZE;
 		if (!gfxvk::CreateRenderer(renderer, &desc))
 		{
+			Report("Vulkan: the renderer could not be made (the line before says why)");
 			VirtualFree(memory, 0, MEM_RELEASE);
 			return -1;
 		}
+		Log("renderer made: swapchain %ux%u", renderer->device.swapchain.extent.width, renderer->device.swapchain.extent.height);
 		gfxvk::g_renderer = renderer;
 	}
 	// r_aaSamples as the device can take it: the engine picks its resolve shaders by DX(multiSampleType), so it is the
@@ -526,6 +591,9 @@ static void EnterExclusive()
 	Dvar_SetIntFromSource(r_currentMonitor, monitorIndex, DVAR_SOURCE_INTERNAL);
 	RB_SetGammaRamp();
 	UpdateDisplayRefreshRate();
+	Log("exclusive fullscreen %ux%u on monitor %d: %s, display at %d Hz", renderer->swapchainDesc.width,
+	    renderer->swapchainDesc.height, monitorIndex, renderer->device.exclusiveHeld ? "held" : "not held",
+	    Dvar_GetInt(r_displayRefreshRate));
 }
 
 // What SetFullscreenState(FALSE) does: the display given back with its own mode and gamma ramp, and the next swapchain

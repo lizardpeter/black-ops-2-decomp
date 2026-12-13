@@ -593,6 +593,14 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
 
 Each step is checked against frames from the Direct3D 11 build on the same scene, and against the validation layers.
 
+## Start-up log
+
+The Vulkan build writes `t6_vulkan.log` next to `t6_enhanced.dll` (made anew each run): every monitor's modes (how
+many were kept, the largest, the native size, the desktop's size and rate), the `r_mode` and refresh rate chosen, each
+attempt to make the renderer (size, `r_fullscreen`, samples) with the reason it failed, and each change of exclusive
+fullscreen. R_Init retries a failed renderer at fewer samples and then smaller modes before the game's "DirectX
+encountered an unrecoverable error" box, which says nothing; the log says which step failed.
+
 ## Running under Wine
 
 `python3 tools/build_runtime.py --build t6mp_msstore --vulkan` writes the Vulkan build's two DLLs to
