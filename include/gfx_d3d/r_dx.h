@@ -36,6 +36,12 @@ struct GfxWindowTarget
 typedef GfxWindowTarget GfxWindowTargets[1];
 typedef ID3D11Buffer *GfxConstBuffers[4];
 typedef const char *GfxResolutionNameTable[513];
+// The display modes of up to 8 outputs, 512 each (the server's larger DxGlobals), with their r_mode strings
+typedef unsigned int GfxDisplayModeCounts[8];
+typedef DXGI_MODE_DESC GfxDisplayModes[8][512];
+typedef char GfxModeText[10240];
+typedef GfxResolutionNameTable GfxMonitorResolutionNameTables[8];
+typedef char GfxMonitorModeText[81920];
 struct ID3D11Query;
 typedef ID3D11Query *GfxFencePool[8];
 struct DxCmdBuf
@@ -79,7 +85,13 @@ struct DxGlobals
 	T6_DX_FIELD(bool, needsShaderWarming, 0x448, 0x488);
 	T6_DX_FIELD(int, lastMaterialWarmed, 0x44C, 0x48C);
 	T6_DX_FIELD(GfxDxCmdBufs, cmdBuf, 0x454, 0x498);
+	T6_DX_FIELD(unsigned int, monitorCount, 0xA84, 0xEF8);
+	T6_DX_FIELD(GfxDisplayModeCounts, displayModeCount, 0xA88, 0xEFC);
+	T6_DX_FIELD(GfxDisplayModes, displayModes, 0xAA8, 0xF1C);
 	T6_DX_FIELD(GfxResolutionNameTable, resolutionNameTable, 0x1CAA8, 0x1CF20);
+	T6_DX_FIELD(GfxModeText, modeText, 0x1D2AC, 0x1DF28);
+	T6_DX_FIELD(GfxMonitorResolutionNameTables, monitorResolutionNameTable, 0x1FAAC, 0x20728);
+	T6_DX_FIELD(GfxMonitorModeText, monitorModeText, 0x23ACC, 0x28768);
 	T6_DX_FIELD(GfxFencePool, fencePool, 0x37ACC, 0x3C768);
 	T6_DX_FIELD(unsigned int, nextFence, 0x37AEC, 0x3C7A8);
 	T6_DX_FIELD(int, gpuCount, 0x37AF0, 0x3C7AC);
@@ -98,6 +110,7 @@ struct DxGlobals
 };
 #undef T6_DX_FIELD
 static_assert(sizeof(void *) != 8 || sizeof(GfxWindowTarget) == 0x20, "GfxWindowTarget (x64)");
+static_assert(sizeof(DXGI_MODE_DESC) == 0x1C, "DXGI_MODE_DESC");
 
 extern DxGlobals dx;
 #define DX(name) (dx.name.value)

@@ -108,6 +108,24 @@ inline HRESULT IDXGIFactory1_EnumAdapters1(IDXGIFactory1 *factory, UINT index, I
 	return T6_COM_CALL(factory, 12, HRESULT(WINAPI *)(IDXGIFactory1 *, UINT, IDXGIAdapter1 **), index, adapter);
 }
 
+// IDXGIAdapter: EnumOutputs (slot 7), GetDesc (slot 8)
+inline HRESULT IDXGIAdapter_EnumOutputs(void *adapter, UINT index, IDXGIOutput **output)
+{
+	return T6_COM_CALL(adapter, 7, HRESULT(WINAPI *)(void *, UINT, IDXGIOutput **), index, output);
+}
+inline HRESULT IDXGIAdapter_GetDesc(void *adapter, DXGI_ADAPTER_DESC *desc)
+{
+	return T6_COM_CALL(adapter, 8, HRESULT(WINAPI *)(void *, DXGI_ADAPTER_DESC *), desc);
+}
+
+// IDXGIOutput::GetDisplayModeList (slot 8)
+inline HRESULT IDXGIOutput_GetDisplayModeList(IDXGIOutput *output, DXGI_FORMAT format, UINT flags, UINT *count,
+                                              DXGI_MODE_DESC *modes)
+{
+	return T6_COM_CALL(output, 8, HRESULT(WINAPI *)(IDXGIOutput *, DXGI_FORMAT, UINT, UINT *, DXGI_MODE_DESC *), format,
+	                   flags, count, modes);
+}
+
 // IDXGIOutput::GetDesc (slot 7)
 inline HRESULT IDXGIOutput_GetDesc(IDXGIOutput *output, DXGI_OUTPUT_DESC *desc)
 {

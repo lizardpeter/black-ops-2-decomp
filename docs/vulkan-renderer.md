@@ -637,21 +637,34 @@ the Direct3D build runs on the driver's own Direct3D 11.
   quietly use a borderless window. It runs in a window instead (r_fullscreen set to 0), since what failing to take the
   display does (minimizing, as the Direct3D build does) would otherwise happen again every frame.
 
-## Open
+- **No DXGI at start-up either.** Two of the exe's start-up functions outside the 147 Direct3D 11 functions used
+  DXGI, and one of them made a Direct3D device, and so did one of the enhanced Direct3D build's that the Vulkan build
+  linked: `R_PreCreateWindow` (MP 14071F5A0, ZM 14071D150) creates a Direct3D 11 device
+  on the first adapter that has an output (through NVAPI on NVIDIA's), lists every output's display modes into
+  `dx.displayModes` for `r_mode`, `r_mode1` ... and `r_monitorCount`, and keeps the device in `dx.device` for
+  R_CreateDeviceInternal, which releases it and makes its own (B0127); `Sys_FindInfo` (MP 14049AF90, ZM 14049BC00)
+  names the video card from DXGI's first adapter; and the enhanced Direct3D build's flip-model swap chain description
+  (`R_SetupSwapChainDesc`, P0005) asks a DXGI factory whether it may tear. The exe's two are reconstructed in `src/`
+  (tested against both exes), and all three have Vulkan versions: `enhanced/gfx_vk/r_init.cpp` lists each
+  monitor's modes from Windows (`EnumDisplaySettingsExA` on the monitor's display device, 32 bits per pixel, as
+  `DXGI_MODE_DESC`s) in `EnumDisplayMonitors`' order, the order `r_monitor` already counts in this build, and makes
+  no device; `enhanced/gfx_vk/win_main.cpp` names the card from the primary display adapter
+  (`EnumDisplayDevicesA`); the swap chain description is the original's, the present mode deciding tearing. Under
+  Wine with relay tracing on dxgi and d3d11 the Vulkan build calls neither (the Direct3D build: four
+  `CreateDXGIFactory1`, `D3D11CreateDevice`, `D3D11CreateDeviceAndSwapChain`). dxgi.dll and d3d11.dll are still
+  loaded, because the exe imports them, and Wine's d3d11 loads wined3d with it; nothing calls into them.
 
-- **DXGI at start-up.** The exe's own start-up code, outside the 147 Direct3D 11 functions, still enumerates the
-  adapter's outputs and display modes through DXGI (seen under Wine: `GetDisplayModeList`, and wined3d loaded to answer
-  it). No Direct3D device is made; the mode list and adapter description it fills would need Vulkan and Win32 (or
-  `EnumDisplaySettings`) versions to leave DXGI out entirely.
+## Open
 
 - **D3D11's blend validation with blending off.** The pipelines treat a blend description the engine's tables make
   invalid (a 0 factor or operation) as CreateBlendState failing only when blending is on. Whether the D3D11 runtime
   also rejects such a description with blending off (which would leave those materials on the default state, every
   channel written, whatever their write mask) is to be checked on Windows before the switch-over.
 
-- **r_monitor's numbering.** In the Direct3D build `r_monitor` N is the adapter's Nth DXGI output; the Vulkan build
-  takes the Nth monitor EnumDisplayMonitors reports (0, or a number past the last: the monitor holding the window).
-  The two orders are assumed to agree; to be checked on a machine with several monitors.
+- **r_monitor's numbering.** In the Direct3D build `r_monitor` N (and `r_modeN`'s modes) is the adapter's Nth DXGI
+  output; the Vulkan build takes the Nth monitor EnumDisplayMonitors reports for both (0, or a number past the last:
+  the monitor holding the window), so the two agree with each other there. That DXGI's order is the same is assumed;
+  to be checked on a machine with several monitors.
 
 - **Zombies and campaign.** Everything here is measured on multiplayer. The Zombies and campaign exes have the same
   renderer at other addresses; their census and shaders follow multiplayer.

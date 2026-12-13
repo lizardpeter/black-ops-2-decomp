@@ -33,6 +33,26 @@ typedef struct DXGI_MODE_DESC
 	UINT Scaling;
 } DXGI_MODE_DESC;
 
+// IDXGIOutput::GetDisplayModeList: the flag for modes the output scales to, and the errors it returns
+#define DXGI_ENUM_MODES_SCALING 2
+#define DXGI_ERROR_NOT_FOUND ((HRESULT)0x887A0002L)
+#define DXGI_ERROR_MORE_DATA ((HRESULT)0x887A0003L)
+#define DXGI_ERROR_NOT_CURRENTLY_AVAILABLE ((HRESULT)0x887A0022L)
+
+// DXGI_ADAPTER_DESC (0x130 bytes): the adapter's name, then its PCI identity and memory sizes
+typedef struct DXGI_ADAPTER_DESC
+{
+	WCHAR Description[128];
+	UINT VendorId;
+	UINT DeviceId;
+	UINT SubSysId;
+	UINT Revision;
+	SIZE_T DedicatedVideoMemory;
+	SIZE_T DedicatedSystemMemory;
+	SIZE_T SharedSystemMemory;
+	LUID AdapterLuid;
+} DXGI_ADAPTER_DESC;
+
 typedef struct DXGI_SAMPLE_DESC
 {
 	UINT Count;

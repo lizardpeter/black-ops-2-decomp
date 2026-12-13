@@ -11,3 +11,5 @@ GetDC
 ReleaseDC
 EnumDisplaySettingsA
 ChangeDisplaySettingsExA
+EnumDisplayDevicesA
+EnumDisplaySettingsExA

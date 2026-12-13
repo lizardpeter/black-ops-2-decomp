@@ -145,5 +145,85 @@ void Win32_RestoreDisplayMode()
 	s_modeChanged = false;
 }
 
+uint32_t Win32_DisplayModes(HMONITOR monitor, Win32DisplayMode *modes, uint32_t capacity)
+{
+	MONITORINFOEXA info = {};
+	info.info.cbSize = sizeof(info);
+	if (capacity == 0 || !GetMonitorInfoA(monitor, reinterpret_cast<MONITORINFO *>(&info)))
+		return 0;
+	uint32_t count = 0;
+	DEVMODEA mode = {};
+	mode.dmSize = sizeof(mode);
+	for (DWORD i = 0; count < capacity && EnumDisplaySettingsExA(info.szDevice, i, &mode, 0); ++i)
+	{
+		if (mode.dmBitsPerPel != 32)
+			continue;
+		const Win32DisplayMode listed = {mode.dmPelsWidth, mode.dmPelsHeight, mode.dmDisplayFrequency,
+		                                 (mode.dmDisplayFlags & DM_INTERLACED) != 0};
+		uint32_t j = 0;
+		while (j < count && !(modes[j].width == listed.width && modes[j].height == listed.height
+		                      && modes[j].refreshHz == listed.refreshHz && modes[j].interlaced == listed.interlaced))
+			++j;
+		if (j == count)
+			modes[count++] = listed;
+		mode.dmSize = sizeof(mode);
+	}
+	if (count == 0 && EnumDisplaySettingsExA(info.szDevice, ENUM_CURRENT_SETTINGS, &mode, 0))
+		modes[count++] = {mode.dmPelsWidth, mode.dmPelsHeight, mode.dmDisplayFrequency, (mode.dmDisplayFlags & DM_INTERLACED) != 0};
+	return count;
+}
+
+uint32_t Win32_PrimaryAdapter(char *description, size_t size)
+{
+	DISPLAY_DEVICEA device = {};
+	DISPLAY_DEVICEA chosen = {};
+	bool found = false;
+	device.cb = sizeof(device);
+	for (DWORD i = 0; EnumDisplayDevicesA(nullptr, i, &device, 0); ++i)
+	{
+		const bool primary = (device.StateFlags & DISPLAY_DEVICE_PRIMARY_DEVICE) != 0;
+		if (primary || !found)
+		{
+			chosen = device;
+			found = true;
+		}
+		if (primary)
+			break;
+		device.cb = sizeof(device);
+	}
+	if (!found)
+		return 0;
+	if (size != 0)
+	{
+		size_t n = 0;
+		while (n + 1 < size && n < sizeof(chosen.DeviceString) && chosen.DeviceString[n] != 0)
+		{
+			description[n] = chosen.DeviceString[n];
+			++n;
+		}
+		description[n] = 0;
+	}
+	// DeviceID: "PCI\VEN_10DE&DEV_2206&..."
+	for (size_t i = 0; i + 8 <= sizeof(chosen.DeviceID) && chosen.DeviceID[i] != 0; ++i)
+	{
+		const char *id = chosen.DeviceID + i;
+		if (id[0] == 'V' && id[1] == 'E' && id[2] == 'N' && id[3] == '_')
+		{
+			uint32_t vendor = 0;
+			for (int k = 4; k < 8; ++k)
+			{
+				const char c = id[k];
+				const int digit = c >= '0' && c <= '9' ? c - '0' : c >= 'A' && c <= 'F' ? c - 'A' + 10
+				                  : c >= 'a' && c <= 'f' ? c - 'a' + 10 : -1;
+				if (digit < 0)
+					return 0;
+				vendor = vendor * 16 + static_cast<uint32_t>(digit);
+			}
+			return vendor;
+		}
+	}
+	return 0;
+}
+
 }  // namespace gfxvk
 #endif

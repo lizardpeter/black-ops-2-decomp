@@ -1107,3 +1107,9 @@ t6mp_msstore	140405380	matches	src/ui_mp/ui_main_mp_store.cpp	UI_GeneratePlaylis
 t6mp_msstore	14049F960	matches	src/win32/win_wndproc_store.cpp	MainWndProc; tests/differential/test_win_wndproc.py
 t6mp_msstore	1405CD260	matches	src/gfx_d3d/jpeg_screenshot_store.cpp	HiResScreenshot_draw; tests/differential/test_jpeg_screenshot.py
 t6mp_msstore	1405DF940	matches	src/demo/demo_playback_store.cpp	Demo_HiResScreenshotInternal; tests/differential/test_jpeg_screenshot.py
+t6mp_msstore	14049AF90	matches	src/win32/win_main_store.cpp	Sys_FindInfo; tests/differential/test_win_main_store.py
+t6zm_msstore	14049BC00	matches	src/win32/win_main_store.cpp	Sys_FindInfo; tests/differential/test_win_main_store.py
+t6mp_msstore	14071F580	matches	src/gfx_d3d/r_init_store.cpp	R_CompareModes; tests/differential/test_r_init_modes.py
+t6mp_msstore	14071F5A0	matches	src/gfx_d3d/r_init_store.cpp	R_PreCreateWindow; tests/differential/test_r_init_modes.py
+t6zm_msstore	14071D130	matches	src/gfx_d3d/r_init_store.cpp	R_CompareModes; tests/differential/test_r_init_modes.py
+t6zm_msstore	14071D150	matches	src/gfx_d3d/r_init_store.cpp	R_PreCreateWindow; tests/differential/test_r_init_modes.py

@@ -4,6 +4,9 @@
 #define T6_SOURCE "gfx_d3d/r_init.cpp"
 #ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
+#include "t6_static.h"
+#include <stdio.h>
+#include <stdlib.h>
 
 // 140720F70  gfx_d3d/r_init.cpp (not in the server under this name; file inferred: with the server's R_SetVidRestart (r_init.cpp:3481))
 void R_CheckVidRestartDvars()
@@ -270,6 +273,224 @@ void R_ValidateModeDvar(bool external)
         }
     }
     R_SetModeDvar(DX(adapterFullscreenWidth),DX(adapterFullscreenHeight),external);
+}
+
+// 14071F580  gfx_d3d/r_init.cpp (not in the server; name made up): qsort's order for display modes, by width, then
+// height, then the refresh rate's numerator (differences of the unsigned fields, as int)
+int R_CompareModes(const void *a, const void *b)
+{
+    const DXGI_MODE_DESC *modeA=static_cast<const DXGI_MODE_DESC *>(a);
+    const DXGI_MODE_DESC *modeB=static_cast<const DXGI_MODE_DESC *>(b);
+    if(modeA->Width!=modeB->Width)
+        return static_cast<int>(modeA->Width-modeB->Width);
+    if(modeA->Height!=modeB->Height)
+        return static_cast<int>(modeA->Height-modeB->Height);
+    return static_cast<int>(modeA->RefreshRate.Numerator-modeB->RefreshRate.Numerator);
+}
+
+extern "C" const IID IID_IDXGIFactory1;
+extern "C" int __cdecl NvAPI_Initialize();
+extern "C" int __cdecl NvAPI_D3D11_CreateDevice(IDXGIAdapter1 *adapter,D3D_DRIVER_TYPE driverType,void *software,
+                                                UINT flags,const D3D_FEATURE_LEVEL *featureLevels,UINT featureLevelCount,
+                                                UINT sdkVersion,ID3D11Device **device,D3D_FEATURE_LEVEL *featureLevel,
+                                                ID3D11DeviceContext **immediateContext,int *supportedLevel);
+extern "C" const dvar_t *store_r_monitorCount;                     // 1427E7008
+T6_STATIC const D3D_FEATURE_LEVEL s_featureLevels[3] T6_AT("","s_featureLevels");  // 11_0, 10_1, 10_0
+const dvar_t *_Dvar_RegisterEnum(const char *dvarName,const char **valueList,int defaultIndex,unsigned int flags);
+// 14071E350 (Xbox 360 client: R_FatalInitError(const char *), r_init.obj). The Store's shows a fixed, localized error
+// box (14049B350) and never reads the message, so link-time code generation dropped the parameter: callers still
+// format it with va, and pass nothing.
+[[noreturn]] void R_FatalInitError();
+
+[[noreturn]] static void R_NoValidResolutions()
+{
+    va("No valid resolutions of %i x %i or above found",800,600);  // the message R_FatalInitError no longer takes
+    R_FatalInitError();
+}
+
+// The r_mode strings of a list of unique modes: "%ix%i" each, at *text (moved past them), a null after the last.
+// Returns the default: the first mode, moved on while it is smaller than 640 x 480 (every listed mode is 800 x 600
+// or more, so it stays).
+static int R_BuildModeNames(const int (*modes)[2],int modeCount,const char **names,char **text)
+{
+    int defaultMode=0;
+    int i=0;
+    for(;i<modeCount;++i){
+        names[i]=*text;
+        *text+=sprintf(*text,"%ix%i",modes[i][0],modes[i][1])+1;
+        if(modes[defaultMode][0]<640||modes[defaultMode][1]<480)
+            defaultMode=i;
+    }
+    names[i]=nullptr;
+    return defaultMode;
+}
+
+// The unique sizes of 800 x 600 or more among an output's modes, added to the list (B0126: unbounded)
+static void R_AddUniqueModes(unsigned int monitor,int (*modes)[2],int *modeCount)
+{
+    for(unsigned int i=0;i<DX(displayModeCount)[monitor];++i){
+        const int width=static_cast<int>(DX(displayModes)[monitor][i].Width);
+        const int height=static_cast<int>(DX(displayModes)[monitor][i].Height);
+        int j=0;
+        while(j<*modeCount&&!(modes[j][0]==width&&modes[j][1]==height))
+            ++j;
+        if(j==*modeCount&&width>=800&&height>=600){
+            modes[*modeCount][0]=width;
+            modes[*modeCount][1]=height;
+            ++*modeCount;
+        }
+    }
+}
+
+// 14071F5A0  gfx_d3d/r_init.cpp (Xbox 360 client MAP: R_PreCreateWindow 8325C998, there returning bool)
+// Before the window exists: the desktop size, then the first DXGI adapter that makes a Direct3D 11 device (through NVAPI on
+// NVIDIA's) at feature level 10_0 or above and has an output; the device and its context are kept in dx for
+// R_CreateDeviceInternal (which releases them and makes its own). Each output's display modes (R8G8B8A8, scaling
+// included, at most 512) go to dx.displayModes, sorted; the unique sizes of 800 x 600 or more across all outputs
+// become r_mode's values, and each output's own become r_mode1, r_mode2, ... (flag 0x4000); r_monitorCount is set
+// to the number of outputs. In a remote session, where DXGI has no modes, the desktop's current mode stands in.
+// No such mode at all is a fatal error.
+// B0126: the unique sizes go into a 512-entry list on the stack and r_mode's 513-entry table, unchecked.
+// B0127: each output's mode buffer is never freed, nor the device and context of an NVIDIA adapter NVAPI turns down.
+// B0128: without a DXGI factory it returns at once, with r_mode never registered.
+void R_PreCreateWindow()
+{
+    DX(adapterFullscreenWidth)=GetSystemMetrics(SM_CXSCREEN);
+    DX(adapterFullscreenHeight)=GetSystemMetrics(SM_CYSCREEN);
+    IDXGIFactory1 *factory;
+    if(CreateDXGIFactory1(&IID_IDXGIFactory1,reinterpret_cast<void **>(&factory))<0)
+        return;
+    // The adapter's description, then the unique modes (the same stack)
+    union {
+        DXGI_ADAPTER_DESC adapterDesc;
+        int modes[512][2];
+    } local;
+    IDXGIAdapter1 *adapter;
+    for(int adapterIndex=0;IDXGIFactory1_EnumAdapters1(factory,adapterIndex,&adapter)>=0;++adapterIndex){
+        IDXGIAdapter_GetDesc(adapter,&local.adapterDesc);
+        ID3D11Device *device;
+        ID3D11DeviceContext *context;
+        D3D_FEATURE_LEVEL featureLevel;
+        if(local.adapterDesc.VendorId==0x10DE){
+            if(!DX(nvInitialized))
+                DX(nvInitialized)=NvAPI_Initialize()==0;
+            int supportedLevel;
+            if(NvAPI_D3D11_CreateDevice(adapter,D3D_DRIVER_TYPE_UNKNOWN,nullptr,0,s_featureLevels,3,D3D11_SDK_VERSION,
+                                        &device,&featureLevel,&context,&supportedLevel)!=0||supportedLevel<1){
+                IUnknown_Release(adapter);
+                continue;
+            }
+        }else if(D3D11CreateDevice(adapter,D3D_DRIVER_TYPE_UNKNOWN,nullptr,0,s_featureLevels,3,D3D11_SDK_VERSION,
+                                   &device,&featureLevel,&context)<0){
+            IUnknown_Release(adapter);
+            continue;
+        }
+        if(featureLevel<D3D_FEATURE_LEVEL_10_0){
+            IUnknown_Release(device);
+            IUnknown_Release(context);
+            IUnknown_Release(adapter);
+            continue;
+        }
+        for(DX(monitorCount)=0;DX(monitorCount)<8;++DX(monitorCount)){
+            IDXGIOutput *output=nullptr;
+            if(IDXGIAdapter_EnumOutputs(adapter,DX(monitorCount),&output)<0)
+                break;
+            DXGI_OUTPUT_DESC outputDesc;
+            IDXGIOutput_GetDesc(output,&outputDesc);
+            UINT modeCount=512;
+            DXGI_MODE_DESC *modes=new DXGI_MODE_DESC[512];
+            HRESULT hr=IDXGIOutput_GetDisplayModeList(output,DXGI_FORMAT_R8G8B8A8_UNORM,DXGI_ENUM_MODES_SCALING,&modeCount,modes);
+            if(hr==DXGI_ERROR_NOT_FOUND){
+                modeCount=0;
+                DX(displayModeCount)[DX(monitorCount)]=0;
+            }else{
+                if(hr==DXGI_ERROR_NOT_CURRENTLY_AVAILABLE){
+                    DEVMODEA devMode;
+                    if(GetSystemMetrics(SM_REMOTESESSION)){
+                        devMode.dmSize=sizeof(devMode);
+                        if(EnumDisplaySettingsA(nullptr,ENUM_CURRENT_SETTINGS,&devMode)){
+                            hr=0;  // S_OK
+                            modeCount=1;
+                            modes[0].Width=devMode.dmPelsWidth;
+                            modes[0].Height=devMode.dmPelsHeight;
+                            modes[0].Format=DXGI_FORMAT_R8G8B8A8_UNORM;
+                            modes[0].RefreshRate.Numerator=60;
+                            modes[0].RefreshRate.Denominator=1;
+                            modes[0].ScanlineOrdering=1;  // progressive
+                            modes[0].Scaling=1;           // centered
+                        }
+                    }
+                }else if(hr==DXGI_ERROR_MORE_DATA){
+                    if(IDXGIOutput_GetDisplayModeList(output,DXGI_FORMAT_R8G8B8A8_UNORM,DXGI_ENUM_MODES_SCALING,&modeCount,nullptr)<0)
+                        goto noModes;
+                    delete[] modes;
+                    modes=new DXGI_MODE_DESC[modeCount];
+                    hr=IDXGIOutput_GetDisplayModeList(output,DXGI_FORMAT_R8G8B8A8_UNORM,DXGI_ENUM_MODES_SCALING,&modeCount,modes);
+                    if(hr<0){
+                    noModes:
+                        modeCount=0;
+                        DX(displayModeCount)[DX(monitorCount)]=0;
+                        goto release;
+                    }
+                }
+                DX(displayModeCount)[DX(monitorCount)]=0;
+                if(hr>=0){
+                    for(UINT i=0;i<modeCount;++i){
+                        if(DX(displayModeCount)[DX(monitorCount)]>=512)
+                            break;
+                        DX(displayModes)[DX(monitorCount)][DX(displayModeCount)[DX(monitorCount)]]=modes[i];
+                        ++DX(displayModeCount)[DX(monitorCount)];
+                    }
+                }
+            }
+        release:
+            IUnknown_Release(output);
+        }
+        IUnknown_Release(adapter);
+        if(DX(monitorCount)!=0){
+            DX(vendorId)=local.adapterDesc.VendorId;
+            DX(device)=device;
+            DX(context)=context;
+            DX(adapterIndex)=adapterIndex;
+            break;
+        }
+        IUnknown_Release(device);
+        IUnknown_Release(context);
+    }
+    if(factory)
+        IUnknown_Release(factory);
+
+    // r_mode: the unique sizes of every output
+    int modeCount=0;
+    for(unsigned int monitor=0;monitor<DX(monitorCount);++monitor){
+        qsort(DX(displayModes)[monitor],DX(displayModeCount)[monitor],sizeof(DXGI_MODE_DESC),R_CompareModes);
+        R_AddUniqueModes(monitor,local.modes,&modeCount);
+    }
+    if(modeCount==0)
+        R_NoValidResolutions();
+    char *text=DX(modeText);
+    const int defaultMode=R_BuildModeNames(local.modes,modeCount,DX(resolutionNameTable),&text);
+    const dvar_t *existing=Dvar_FindMalleableVar("r_mode");
+    r_mode=_Dvar_RegisterEnum("r_mode",DX(resolutionNameTable),defaultMode,0x21);
+    if(existing==nullptr)
+        R_ValidateModeDvar(false);
+
+    // r_mode1 ...: each output's own
+    text=DX(monitorModeText);
+    for(unsigned int monitor=0;monitor<DX(monitorCount);){
+        if(DX(displayModeCount)[monitor]==0)
+            R_NoValidResolutions();
+        int monitorModes=0;
+        R_AddUniqueModes(monitor,local.modes,&monitorModes);
+        if(monitorModes==0)
+            R_NoValidResolutions();
+        const int defaultIndex=R_BuildModeNames(local.modes,monitorModes,DX(monitorResolutionNameTable)[monitor],&text);
+        ++monitor;
+        char dvarName[32];
+        sprintf(dvarName,"r_mode%i",monitor);
+        _Dvar_RegisterEnum(dvarName,DX(monitorResolutionNameTable)[monitor-1],defaultIndex,0x4000);
+    }
+    Dvar_SetIntFromSource(store_r_monitorCount,DX(monitorCount),DVAR_SOURCE_INTERNAL);
 }
 
 // 140720E00  gfx_d3d/r_init.cpp (not in the server under this name; file inferred: device and window set-up)

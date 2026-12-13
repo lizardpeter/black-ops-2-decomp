@@ -67,6 +67,7 @@ bool r_latencyWaitable = true;
 static bool s_tearingChecked;
 static bool s_nvapiFallback;
 
+#ifndef T6_VULKAN  // the Vulkan renderer asks no DXGI factory (enhanced/gfx_vk/r_init.cpp)
 // Whether DXGI can present with tearing (IDXGIFactory5::CheckFeatureSupport(PRESENT_ALLOW_TEARING)); false with a
 // factory older than DXGI 1.5. Asked once.
 bool R_CheckTearingSupport()
@@ -89,6 +90,8 @@ bool R_CheckTearingSupport()
 	IUnknown_Release(factory);
 	return r_allowTearing = allowTearing != FALSE;
 }
+
+#endif  // !T6_VULKAN
 
 // The next description down, from now on, after the system refused this one: without the waitable object first (before
 // Windows 8.1), then the original blit model.
@@ -113,6 +116,7 @@ void R_UseBlitModel(DXGI_SWAP_CHAIN_DESC *swapChainDesc)
 	swapChainDesc->Flags &= ~(UINT)(DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING | DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT);
 }
 
+#ifndef T6_VULKAN  // the Vulkan renderer's is its own (enhanced/gfx_vk/r_init.cpp)
 // src: Store 14071E360. Enhanced: DXGI_SWAP_EFFECT_FLIP_DISCARD (two buffers, as before), and tearing allowed when DXGI
 // supports it. Used for the swap chain's creation and for every resize of its buffers.
 void R_SetupSwapChainDesc(DXGI_SWAP_CHAIN_DESC *swapChainDesc, const GfxWindowParms *wndParms)
@@ -144,6 +148,7 @@ void R_SetupSwapChainDesc(DXGI_SWAP_CHAIN_DESC *swapChainDesc, const GfxWindowPa
 			swapChainDesc->Flags |= DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT;
 	}
 }
+#endif  // !T6_VULKAN
 
 // ---- P0007: the frame-latency waitable object ------------------------------------------------------------------------
 static HANDLE s_frameLatencyWaitable;        // the swap chain's waitable object, or 0 (no waits)

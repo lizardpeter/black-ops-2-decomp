@@ -8,12 +8,13 @@
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/gfx_vk/vk_renderer.h"
 #include "enhanced/gfx_vk/vk_win32.h"
+#include <stdio.h>
+#include <stdlib.h>
 #undef Com_sprintf
 
 extern const dvar_t *r_shaderWarming;
 extern const dvar_t *r_vsync;
 void R_SetDefaultModeDvar();
-void R_SetupSwapChainDesc(DXGI_SWAP_CHAIN_DESC *swapChainDesc, const GfxWindowParms *wndParms);
 void R_InitCmdBufState(GfxCmdBufState *state, const GfxBackEndData *data);
 void R_UpdateWindowStyle(const GfxWindowParms *wndParms);
 void store_140215300();
@@ -32,6 +33,10 @@ extern bool s_gammaNeedUpdate;
 extern const dvar_t *store_r_resolution;
 extern const dvar_t *store_r_fontResolution;
 extern const dvar_t *store_r_multiGpu;
+extern "C" const dvar_t *store_r_monitorCount;  // 1427E7008
+const dvar_t *_Dvar_RegisterEnum(const char *dvarName, const char **valueList, int defaultIndex, unsigned int flags);
+void R_ValidateModeDvar(bool external);
+[[noreturn]] void R_FatalInitError();  // 14071E350 (its message parameter dropped: src/gfx_d3d/r_init_store.cpp)
 
 namespace {
 
@@ -81,7 +86,152 @@ HMONITOR MonitorFor(int monitorIndex, HWND window, int *index)
 
 gfxvk::Win32FullScreenRequest s_fullScreenRequest;
 
+// The unique sizes of 800 x 600 or more among an output's modes, added to the list; at most `capacity` (the faithful
+// function has no bound, B0126)
+void AddUniqueModes(unsigned int monitor, int (*modes)[2], int *modeCount, int capacity)
+{
+	for (unsigned int i = 0; i < DX(displayModeCount)[monitor] && *modeCount < capacity; ++i)
+	{
+		const int width = static_cast<int>(DX(displayModes)[monitor][i].Width);
+		const int height = static_cast<int>(DX(displayModes)[monitor][i].Height);
+		int j = 0;
+		while (j < *modeCount && !(modes[j][0] == width && modes[j][1] == height))
+			++j;
+		if (j == *modeCount && width >= 800 && height >= 600)
+		{
+			modes[*modeCount][0] = width;
+			modes[*modeCount][1] = height;
+			++*modeCount;
+		}
+	}
+}
+
+// r_mode's strings for a list of unique modes, as the faithful function makes them: "%ix%i" each at *text (moved past
+// them), a null after the last; the default is the first (the faithful choice: the first mode while it is under
+// 640 x 480, which no listed mode is)
+int BuildModeNames(const int (*modes)[2], int modeCount, const char **names, char **text)
+{
+	int defaultMode = 0;
+	int i = 0;
+	for (; i < modeCount; ++i)
+	{
+		names[i] = *text;
+		*text += sprintf(*text, "%ix%i", modes[i][0], modes[i][1]) + 1;
+		if (modes[defaultMode][0] < 640 || modes[defaultMode][1] < 480)
+			defaultMode = i;
+	}
+	names[i] = nullptr;
+	return defaultMode;
+}
+
+[[noreturn]] void NoValidResolutions()
+{
+	va("No valid resolutions of %i x %i or above found", 800, 600);
+	R_FatalInitError();
+}
+
 }  // namespace
+
+
+// 14071E360 (Store only; name made up), Vulkan: the faithful description (src/gfx_d3d/r_init.cpp): the multisampling
+// from r_aaSamples and the window's size, which is what the renderer reads of it. The enhanced Direct3D build's
+// (enhanced/gfx_d3d/r_init.cpp: the flip model, P0005) asks DXGI whether it may tear; here the present mode decides
+// that (r_vsync), so no DXGI factory is made.
+void R_SetupSwapChainDesc(DXGI_SWAP_CHAIN_DESC *swapChainDesc, const GfxWindowParms *wndParms)
+{
+	DX(multiSampleType) = Dvar_GetInt(r_aaSamples);
+	DX(multiSampleQuality) = 0;
+	if (DX(multiSampleType) == 16)
+	{
+		DX(multiSampleType) = 4;
+		DX(multiSampleQuality) = 16;
+	}
+	memset(swapChainDesc, 0, sizeof(*swapChainDesc));
+	swapChainDesc->BufferDesc.Width = wndParms->displayWidth;
+	swapChainDesc->BufferDesc.Height = wndParms->displayHeight;
+	swapChainDesc->BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+	swapChainDesc->SampleDesc.Count = 1;
+	swapChainDesc->BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+	swapChainDesc->BufferCount = 2;
+	swapChainDesc->OutputWindow = wndParms->hwnd;
+	swapChainDesc->Windowed = TRUE;
+	swapChainDesc->Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH;
+}
+
+int R_CompareModes(const void *a, const void *b);  // 14071F580, the faithful one (src/gfx_d3d/r_init_store.cpp)
+
+// 14071F5A0, Vulkan: R_PreCreateWindow without DXGI or a Direct3D device. The faithful function makes a Direct3D 11
+// device on the first adapter that has outputs, only to list the outputs' modes and keep the device for
+// R_CreateDeviceInternal, which releases it; here R_CreateDeviceInternal makes the renderer, so no device is made and
+// dx.device and dx.context stay null until it does (it sets dx.context). The outputs are the monitors in
+// EnumDisplayMonitors' order (MonitorFor's: the order r_monitor, r_mode1, r_mode2, ... count), at most 8; each one's
+// modes are what Windows lists for its display device at 32 bits per pixel, as DXGI_MODE_DESCs (R8G8B8A8, the
+// refresh rate in whole hertz, progressive or upper field first, scaling unspecified), at most 512 as DXGI's list is
+// cut. A monitor Windows lists no mode for has its current one (where the faithful function, in a remote session,
+// has the desktop's). dx.vendorId is the primary display adapter's PCI vendor and NVAPI is not started: nothing in
+// this build reads either. The rest is the faithful function's: the outputs' modes sorted, r_mode from the unique
+// sizes of 800 x 600 or more (bounded here, B0126), r_mode1 ... from each monitor's, r_monitorCount, and the fatal
+// error when there is no such size.
+void R_PreCreateWindow()
+{
+	DX(adapterFullscreenWidth) = GetSystemMetrics(SM_CXSCREEN);
+	DX(adapterFullscreenHeight) = GetSystemMetrics(SM_CYSCREEN);
+	char adapterName[128];
+	DX(vendorId) = gfxvk::Win32_PrimaryAdapter(adapterName, sizeof(adapterName));
+	MonitorList list = {};
+	EnumDisplayMonitors(nullptr, nullptr, CollectMonitor, reinterpret_cast<LPARAM>(&list));
+	static gfxvk::Win32DisplayMode listed[512];
+	DX(monitorCount) = 0;
+	for (int monitor = 0; monitor < list.count && DX(monitorCount) < 8; ++monitor)
+	{
+		const uint32_t count = gfxvk::Win32_DisplayModes(list.monitors[monitor], listed, 512);
+		if (count == 0)
+			continue;  // gone since EnumDisplayMonitors
+		const unsigned int output = DX(monitorCount)++;
+		DX(displayModeCount)[output] = count;
+		for (uint32_t i = 0; i < count; ++i)
+		{
+			DXGI_MODE_DESC *mode = &DX(displayModes)[output][i];
+			mode->Width = listed[i].width;
+			mode->Height = listed[i].height;
+			mode->RefreshRate.Numerator = listed[i].refreshHz;
+			mode->RefreshRate.Denominator = 1;
+			mode->Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+			mode->ScanlineOrdering = listed[i].interlaced ? 2 : 1;  // upper field first, or progressive
+			mode->Scaling = 0;                                       // unspecified
+		}
+	}
+
+	int modes[512][2];
+	int modeCount = 0;
+	for (unsigned int monitor = 0; monitor < DX(monitorCount); ++monitor)
+	{
+		qsort(DX(displayModes)[monitor], DX(displayModeCount)[monitor], sizeof(DXGI_MODE_DESC), R_CompareModes);
+		AddUniqueModes(monitor, modes, &modeCount, 512);
+	}
+	if (modeCount == 0)
+		NoValidResolutions();
+	char *text = DX(modeText);
+	const int defaultMode = BuildModeNames(modes, modeCount, DX(resolutionNameTable), &text);
+	const dvar_t *existing = Dvar_FindMalleableVar("r_mode");
+	r_mode = _Dvar_RegisterEnum("r_mode", DX(resolutionNameTable), defaultMode, 0x21);
+	if (existing == nullptr)
+		R_ValidateModeDvar(false);
+	text = DX(monitorModeText);
+	for (unsigned int monitor = 0; monitor < DX(monitorCount);)
+	{
+		int monitorModes = 0;
+		AddUniqueModes(monitor, modes, &monitorModes, 512);
+		if (monitorModes == 0)
+			NoValidResolutions();
+		const int defaultIndex = BuildModeNames(modes, monitorModes, DX(monitorResolutionNameTable)[monitor], &text);
+		++monitor;
+		char dvarName[32];
+		sprintf(dvarName, "r_mode%i", monitor);
+		_Dvar_RegisterEnum(dvarName, DX(monitorResolutionNameTable)[monitor - 1], defaultIndex, 0x4000);
+	}
+	Dvar_SetIntFromSource(store_r_monitorCount, DX(monitorCount), DVAR_SOURCE_INTERNAL);
+}
 
 static void EnterExclusive();
 
@@ -574,7 +724,6 @@ void R_ReleaseDxResources()
 void R_SetWndParms(GfxWindowParms *wndParms);
 void R_UpdateWindowStyle(const GfxWindowParms *wndParms);
 extern const dvar_t *store_r_previousFullscreen;
-extern const dvar_t *r_aaSamples;
 
 static int R_FullscreenMode()
 {

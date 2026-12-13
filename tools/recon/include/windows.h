@@ -582,3 +582,59 @@ WINUSERAPI LONG WINAPI ChangeDisplaySettingsExA(const char *device, DEVMODEA *de
 #define SWP_NOMOVE 0x0002
 #define SWP_NOZORDER 0x0004
 #define SWP_NOACTIVATE 0x0010
+
+// Memory status (Sys_FindInfo), message boxes, display devices and their modes (the renderer's mode lists)
+typedef wchar_t WCHAR;
+typedef unsigned __int64 SIZE_T;
+typedef struct _LUID { DWORD LowPart; LONG HighPart; } LUID;
+typedef struct _MEMORYSTATUS
+{
+	DWORD dwLength;
+	DWORD dwMemoryLoad;
+	SIZE_T dwTotalPhys;
+	SIZE_T dwAvailPhys;
+	SIZE_T dwTotalPageFile;
+	SIZE_T dwAvailPageFile;
+	SIZE_T dwTotalVirtual;
+	SIZE_T dwAvailVirtual;
+} MEMORYSTATUS;
+static_assert(sizeof(MEMORYSTATUS) == 0x38, "MEMORYSTATUS");
+typedef struct _MEMORYSTATUSEX
+{
+	DWORD dwLength;
+	DWORD dwMemoryLoad;
+	unsigned __int64 ullTotalPhys;
+	unsigned __int64 ullAvailPhys;
+	unsigned __int64 ullTotalPageFile;
+	unsigned __int64 ullAvailPageFile;
+	unsigned __int64 ullTotalVirtual;
+	unsigned __int64 ullAvailVirtual;
+	unsigned __int64 ullAvailExtendedVirtual;
+} MEMORYSTATUSEX;
+static_assert(sizeof(MEMORYSTATUSEX) == 0x40, "MEMORYSTATUSEX");
+WINBASEAPI void WINAPI GlobalMemoryStatus(MEMORYSTATUS *buffer);
+WINBASEAPI BOOL WINAPI DeleteFileA(const char *fileName);
+WINUSERAPI HWND WINAPI GetActiveWindow(void);
+WINUSERAPI int WINAPI MessageBoxA(HWND hwnd, const char *text, const char *caption, UINT type);
+#define MB_YESNO 0x00000004
+#define MB_ICONWARNING 0x00000030
+#define IDYES 6
+typedef struct _DISPLAY_DEVICEA
+{
+	DWORD cb;
+	char DeviceName[32];
+	char DeviceString[128];
+	DWORD StateFlags;
+	char DeviceID[128];
+	char DeviceKey[128];
+} DISPLAY_DEVICEA;
+static_assert(sizeof(DISPLAY_DEVICEA) == 424, "DISPLAY_DEVICEA");
+#define DISPLAY_DEVICE_ATTACHED_TO_DESKTOP 0x00000001
+#define DISPLAY_DEVICE_PRIMARY_DEVICE 0x00000004
+WINUSERAPI BOOL WINAPI EnumDisplayDevicesA(const char *device, DWORD devNum, DISPLAY_DEVICEA *displayDevice, DWORD flags);
+WINUSERAPI BOOL WINAPI EnumDisplaySettingsExA(const char *device, DWORD modeNum, DEVMODEA *devMode, DWORD flags);
+#ifndef ENUM_CURRENT_SETTINGS
+#define ENUM_CURRENT_SETTINGS ((DWORD)-1)
+#endif
+#define SM_REMOTESESSION 0x1000
+#define DM_INTERLACED 0x00000002

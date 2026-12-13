@@ -41,3 +41,20 @@ void IN_GamepadsMove();
 void IN_SetCursorPos(int x, int y);
 void IN_ShowSystemCursor(int show);
 void IN_ClampMouseMove(POINT *curPos);
+
+// What the game knows of the machine, filled once at start-up by Sys_FindInfo (the server PDB's SysInfo: 0x260
+// bytes on both architectures, no pointers)
+struct SysInfo
+{
+	double cpuGHz;
+	double configureGHz;
+	int logicalCpuCount;
+	int physicalCpuCount;
+	int sysMB;
+	char gpuDescription[512];
+	char cpuVendor[13];
+	char cpuName[49];
+};
+static_assert(sizeof(SysInfo) == 0x260, "SysInfo");
+extern SysInfo sys_info;  // Store MP 14420FA90, ZM 14420DB10
+

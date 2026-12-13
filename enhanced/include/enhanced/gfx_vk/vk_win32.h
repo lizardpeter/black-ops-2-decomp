@@ -34,5 +34,23 @@ void Win32_RestoreGammaRamp(HWND window);
 bool Win32_SetDisplayMode(HMONITOR monitor, uint32_t width, uint32_t height);
 void Win32_RestoreDisplayMode();
 
+// A display mode Windows lists for a monitor, at 32 bits per pixel.
+struct Win32DisplayMode
+{
+	uint32_t width;
+	uint32_t height;
+	uint32_t refreshHz;  // dmDisplayFrequency: 0 or 1 is the display's default
+	bool interlaced;
+};
+
+// The monitor's modes (EnumDisplaySettingsExA on its display device), each size, rate and scan once, in Windows' order,
+// at most `capacity`; its current mode alone when it lists none. Returns the count (0 when the monitor is gone).
+uint32_t Win32_DisplayModes(HMONITOR monitor, Win32DisplayMode *modes, uint32_t capacity);
+
+// The primary display adapter (EnumDisplayDevicesA, the device holding the primary desktop, else the first): its
+// description into `description` (at most `size` bytes with the null; left alone when there is no adapter) and its
+// PCI vendor id from the DeviceID's VEN_xxxx (0 when there is none or it isn't PCI).
+uint32_t Win32_PrimaryAdapter(char *description, size_t size);
+
 }  // namespace gfxvk
 #endif
