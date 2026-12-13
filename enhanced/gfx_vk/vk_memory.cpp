@@ -2,6 +2,7 @@
 // (enhanced/include/enhanced/gfx_vk/vk_memory.h).
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_memory.h"
+#include "enhanced/gfx_vk/vk_lock.h"
 
 #include <string.h>
 
@@ -10,20 +11,6 @@ namespace {
 
 const VkDeviceSize DEFAULT_BLOCK_SIZE = 64ull << 20;
 
-struct Lock
-{
-	volatile int *flag;
-	explicit Lock(volatile int *f) : flag(f)
-	{
-		// held for a list walk at most
-		while (__atomic_exchange_n(flag, 1, __ATOMIC_ACQUIRE) != 0)
-		{
-			while (__atomic_load_n(flag, __ATOMIC_RELAXED) != 0)
-				__builtin_ia32_pause();
-		}
-	}
-	~Lock() { __atomic_store_n(flag, 0, __ATOMIC_RELEASE); }
-};
 
 uint32_t TakeRange(Allocator *allocator)
 {

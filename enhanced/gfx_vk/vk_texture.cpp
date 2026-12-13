@@ -1,26 +1,12 @@
 // enhanced/gfx_vk/vk_texture.cpp: the engine's textures (vk_texture.h).
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_texture.h"
+#include "enhanced/gfx_vk/vk_lock.h"
 
 #include <string.h>
 
 namespace gfxvk {
 namespace {
-
-struct Lock
-{
-	volatile int *flag;
-	explicit Lock(volatile int *f) : flag(f)
-	{
-		while (__atomic_exchange_n(flag, 1, __ATOMIC_ACQUIRE) != 0)
-		{
-			while (__atomic_load_n(flag, __ATOMIC_RELAXED) != 0)
-			{
-			}
-		}
-	}
-	~Lock() { __atomic_store_n(flag, 0, __ATOMIC_RELEASE); }
-};
 
 uint32_t FullMipCount(uint32_t width, uint32_t height, uint32_t depth)
 {
@@ -316,7 +302,7 @@ void ReleaseEngineTexture(TextureStore *store, Image *image, uint32_t frame)
 	if (store->releasedCount == TEXTURE_RELEASE_QUEUE)
 	{
 		// the queue is full: wait for the GPU and empty it (a level unloading thousands of images at once)
-		store->resources->device->vk.DeviceWaitIdle(store->resources->device->handle);
+		WaitDeviceIdle(store->resources->device);
 		for (uint32_t i = 0; i < store->releasedCount; ++i)
 			GiveBack(store, store->released[i].image);
 		store->releasedCount = 0;

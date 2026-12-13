@@ -13,6 +13,10 @@ The Store build is LTCG: there is no D3D wrapper layer left, each engine functio
   dx.device (global)                        ID3D11Device                    high
   dx.context, dx.cmdBuf[].context (global)  ID3D11DeviceContext             high
   dx.swapChain, dx.windows[].swapChain      IDXGISwapChain                  high
+  gfxCmdBufState.prim.device (global)       ID3D11DeviceContext             high (the render thread's state, read
+                                                                            directly by code outside the renderer)
+  Release (slot 2) in an asset type's        IUnknown                        medium (DB_RemoveXAssetHandler's
+  remove handler                                                            functions release what the loaders made)
   [reg+0xD0] / [reg+0] loads (prim.device,  ID3D11DeviceContext             medium: slot > 42, or the same receiver
   GfxCmdBuf.device), arguments                                              also makes a call only a context has
   anything else                             by slot within renderer code    low (listed for review, not guessed)
@@ -178,10 +182,32 @@ def define(md, insns, i, reg_name, depth=0):
     return {"rcx": "arg0", "rdx": "arg1", "r8": "arg2", "r9": "arg3"}.get(reg_name, "unknown")
 
 
+# GfxCmdBufState.prim.device's offset (include/gfx_d3d/r_state_store.h); the global's address is records/names.tsv's
+STATE_PRIM_DEVICE = 0xD0
+STATE_GLOBALS = set()  # gfxCmdBufState's prim.device, set by main() from records/names.tsv
+REMOVE_HANDLERS_COUNT = 0x3C  # ASSET_TYPE_COUNT (the server PDB's XAssetType): DB_RemoveXAssetHandler's entries
+
+
+def remove_handlers(pe, base, table_va):
+    """The functions DB_RemoveXAssetHandler points at, through the one-jump thunks LTCG leaves for some."""
+    out = set()
+    for k in range(REMOVE_HANDLERS_COUNT):
+        target = pe.get_qword_at_rva(table_va - base + 8 * k)
+        if not target:
+            continue
+        code = pe.get_data(target - base, 5)
+        if code[0] == 0xE9:
+            target = target + 5 + int.from_bytes(code[1:5], "little", signed=True)
+        out.add(target)
+    return out
+
+
 def classify_receiver(prov):
     """(receiver name, interface, confidence) from a provenance string."""
     if prov.startswith("global:"):
         va = int(prov[7:], 16)
+        if va in STATE_GLOBALS:
+            return "gfxCmdBufState.prim.device", "ID3D11DeviceContext", "high"
         if DX <= va < DX + DX_SIZE:
             f = dx_field(va - DX)
             if f:
@@ -214,11 +240,16 @@ def main():
             if text_va <= va < text_va + len(text_bytes) and size:
                 fns.append((va, size))
     names, sources = {}, {}
+    handler_table = None
     with open(ROOT / "records" / "names.tsv", newline="") as f:
         for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
             if r["build"] == build and r["kind"] == "function":
                 names[int(r["va"], 16)] = r["name"]
                 sources[int(r["va"], 16)] = r["source"]
+            if r["build"] == build and r["kind"] == "data" and r["name"] == "gfxCmdBufState":
+                STATE_GLOBALS.add(int(r["va"], 16) + STATE_PRIM_DEVICE)
+            if r["build"] == build and r["kind"] == "data" and r["name"] == "DB_RemoveXAssetHandler":
+                handler_table = int(r["va"], 16)
     status = {}
     with open(ROOT / "records" / "functions.tsv", newline="") as f:
         for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
@@ -272,6 +303,13 @@ def main():
         by_fn[s[0]].append(s)
     renderer = {s[0] for s in sites if s[5] == "high"}
     renderer |= {va for va in gfx if va in by_fn}
+    # an asset type's remove handler releases what that type's loader made: for the renderer's types (models,
+    # materials, technique sets, images) Direct3D objects
+    for va in (remove_handlers(pe, base, handler_table) if handler_table else ()):
+        for s in by_fn.get(va, []):
+            if not s[4] and s[2] == 2:
+                s[3], s[4], s[5] = "asset object", "IUnknown", "medium"
+                renderer.add(va)
     for va, ss in by_fn.items():
         in_span = span[0] <= va < span[1]
         # state->prim.device (GfxCmdBufState + 0xD0, include/gfx_d3d/r_state_store.h): the state's context

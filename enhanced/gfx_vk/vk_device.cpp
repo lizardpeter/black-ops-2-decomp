@@ -2,6 +2,7 @@
 // docs/vulkan-renderer.md).
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_device.h"
+#include "enhanced/gfx_vk/vk_lock.h"
 
 namespace gfxvk {
 namespace {
@@ -246,6 +247,24 @@ uint32_t FindMemoryType(const Device *device, uint32_t typeBits, VkMemoryPropert
 	return UINT32_MAX;
 }
 
+VkResult SubmitToQueue(const Device *device, uint32_t count, const VkSubmitInfo *submits, VkFence fence)
+{
+	Lock lock(&device->queueLock);
+	return device->vk.QueueSubmit(device->queue, count, submits, fence);
+}
+
+VkResult PresentToQueue(const Device *device, const VkPresentInfoKHR *present)
+{
+	Lock lock(&device->queueLock);
+	return device->vk.QueuePresentKHR(device->queue, present);
+}
+
+void WaitDeviceIdle(const Device *device)
+{
+	Lock lock(&device->queueLock);
+	device->vk.DeviceWaitIdle(device->handle);
+}
+
 bool FrameFinished(const Device *device, uint32_t frame)
 {
 	const uint32_t age = device->frameNumber - frame;
@@ -439,7 +458,7 @@ void DestroySwapchain(Device *device)
 {
 	if (device->handle == VK_NULL_HANDLE || device->vk.DeviceWaitIdle == nullptr)
 		return;
-	device->vk.DeviceWaitIdle(device->handle);
+	WaitDeviceIdle(device);
 	ReleaseFullScreenExclusive(device);
 	DestroySwapchainImages(device);
 	if (device->swapchain.handle != VK_NULL_HANDLE)
@@ -503,7 +522,7 @@ void DestroyDevice(Device *device)
 bool CreateSwapchain(Device *device, const SwapchainDesc *desc)
 {
 	// nothing may still be drawing to the images that are about to go
-	device->vk.DeviceWaitIdle(device->handle);
+	WaitDeviceIdle(device);
 
 	// a fullscreen request only means something to a device with the extension; without it the swapchain is an
 	// ordinary one and AcquireFullScreenExclusive says no
@@ -751,7 +770,7 @@ FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands, uint32_t c
 	{
 		// the image stays a colour attachment, still ours, for the next frame
 		submit.commandBufferCount = count;
-		if (device->vk.QueueSubmit(device->queue, 1, &submit, slot->finished) != VK_SUCCESS)
+		if (SubmitToQueue(device, 1, &submit, slot->finished) != VK_SUCCESS)
 			return FRAME_FAILED;
 		slot->submitted = true;
 		++device->frameNumber;
@@ -771,7 +790,7 @@ FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands, uint32_t c
 	submit.commandBufferCount = count;
 	submit.signalSemaphoreCount = 1;
 	submit.pSignalSemaphores = &device->swapchain.rendered[image];
-	if (device->vk.QueueSubmit(device->queue, 1, &submit, slot->finished) != VK_SUCCESS)
+	if (SubmitToQueue(device, 1, &submit, slot->finished) != VK_SUCCESS)
 		return FRAME_FAILED;
 	slot->submitted = true;
 	++device->frameNumber;
@@ -782,7 +801,7 @@ FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands, uint32_t c
 	presentInfo.swapchainCount = 1;
 	presentInfo.pSwapchains = &device->swapchain.handle;
 	presentInfo.pImageIndices = &image;
-	const VkResult presented = device->vk.QueuePresentKHR(device->queue, &presentInfo);
+	const VkResult presented = PresentToQueue(device, &presentInfo);
 	if (presented == VK_ERROR_OUT_OF_DATE_KHR || presented == VK_SUBOPTIMAL_KHR)
 		return FRAME_OUT_OF_DATE;
 	if (presented == VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT)

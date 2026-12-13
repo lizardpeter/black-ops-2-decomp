@@ -54,6 +54,15 @@ void Load_CreateStateBits()
 	stateBits->depthStencilState = R_HW_CreateDepthStencilState(bits1, 0xff);
 }
 
+// 140211020, Vulkan: nothing to release. The faithful Material_ReleaseMaterialResources (src/gfx_d3d/r_material_store.cpp)
+// gives back the material's references to its blend, depth-stencil and rasterizer states; the renderer's state
+// objects are interned, one per set of bits for the renderer's life (vk_state.h), as Direct3D 11 keeps one object per
+// description, and are not counted, so the material's go with nothing to do. Release on them would be a call into
+// the state object itself.
+void Material_ReleaseMaterialResources(Material *)
+{
+}
+
 void Load_CreateMaterialPixelShader(GfxPixelShaderLoadDef *loadDef, MaterialPixelShader *mtlShader)
 {
 	if (!Dvar_GetBool(store_imageCreateDvar))

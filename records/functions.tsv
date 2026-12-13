@@ -1113,3 +1113,9 @@ t6mp_msstore	14071F580	matches	src/gfx_d3d/r_init_store.cpp	R_CompareModes; test
 t6mp_msstore	14071F5A0	matches	src/gfx_d3d/r_init_store.cpp	R_PreCreateWindow; tests/differential/test_r_init_modes.py
 t6zm_msstore	14071D130	matches	src/gfx_d3d/r_init_store.cpp	R_CompareModes; tests/differential/test_r_init_modes.py
 t6zm_msstore	14071D150	matches	src/gfx_d3d/r_init_store.cpp	R_PreCreateWindow; tests/differential/test_r_init_modes.py
+t6mp_msstore	140216470	matches	src/database/db_registry_store.cpp	DB_UnbindRenderState; tests/differential/test_db_registry_store.py
+t6zm_msstore	140217F60	matches	src/database/db_registry_store.cpp	DB_UnbindRenderState; tests/differential/test_db_registry_store.py
+t6mp_msstore	140210F70	matches	src/xanim/xmodel_store.cpp	XModelReleaseResources; tests/differential/test_asset_release_store.py
+t6zm_msstore	140212B10	matches	src/xanim/xmodel_store.cpp	XModelReleaseResources; tests/differential/test_asset_release_store.py
+t6mp_msstore	140211020	matches	src/gfx_d3d/r_material_store.cpp	Material_ReleaseMaterialResources; tests/differential/test_asset_release_store.py
+t6zm_msstore	140212BC0	matches	src/gfx_d3d/r_material_store.cpp	Material_ReleaseMaterialResources; tests/differential/test_asset_release_store.py

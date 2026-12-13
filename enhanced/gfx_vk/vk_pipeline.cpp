@@ -1,6 +1,7 @@
 // enhanced/gfx_vk/vk_pipeline.cpp: the pipeline layout, the state bits, the pipelines and their cache (vk_pipeline.h).
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_pipeline.h"
+#include "enhanced/gfx_vk/vk_lock.h"
 
 #include <string.h>
 
@@ -16,20 +17,6 @@ const uint8_t DEPTH_TEST_TABLE[4] = {8, 5, 3, 7};
 const uint8_t STENCIL_OP_TABLE[8] = {1, 2, 3, 4, 5, 6, 7, 8};
 const uint8_t STENCIL_FUNC_TABLE[8] = {1, 2, 3, 4, 5, 6, 7, 8};
 
-struct Lock
-{
-	volatile int *flag;
-	explicit Lock(volatile int *f) : flag(f)
-	{
-		while (__atomic_exchange_n(flag, 1, __ATOMIC_ACQUIRE) != 0)
-		{
-			while (__atomic_load_n(flag, __ATOMIC_RELAXED) != 0)
-			{
-			}
-		}
-	}
-	~Lock() { __atomic_store_n(flag, 0, __ATOMIC_RELEASE); }
-};
 
 // D3D11_BLEND (1-10) as a Vulkan factor; false for 0, which CreateBlendState rejects. An alpha factor may not be a
 // colour one (D3D11 rejects SRC_COLOR, INV_SRC_COLOR, DEST_COLOR and INV_DEST_COLOR there).

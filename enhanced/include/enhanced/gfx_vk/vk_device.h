@@ -216,6 +216,10 @@ struct Device
 	bool imageAcquired;        // the frame being recorded acquired its image (its slot's semaphore is to be waited on)
 	bool exclusiveRequested;   // the swapchain was made with a fullscreen request chained
 	bool exclusiveHeld;        // the display is ours (AcquireFullScreenExclusive)
+	// The queue's lock: Vulkan leaves submitting, presenting and waiting for the device to the application to
+	// serialize, and the render thread's frames and the uploads of any thread share the one queue (SubmitToQueue,
+	// PresentToQueue, WaitDeviceIdle)
+	mutable volatile int queueLock;
 };
 
 struct SwapchainDesc
@@ -268,6 +272,12 @@ void ReleaseFullScreenExclusive(Device *device);
 
 // Whether frame `frame` (a device frameNumber) has finished on the GPU. False for the frame being recorded.
 bool FrameFinished(const Device *device, uint32_t frame);
+
+// vkQueueSubmit, vkQueuePresentKHR and vkDeviceWaitIdle with the queue's lock held: the only way the renderer reaches
+// the queue, from any thread.
+VkResult SubmitToQueue(const Device *device, uint32_t count, const VkSubmitInfo *submits, VkFence fence);
+VkResult PresentToQueue(const Device *device, const VkPresentInfoKHR *present);
+void WaitDeviceIdle(const Device *device);
 
 // The index of a memory type among `typeBits` with all of `flags`, or UINT32_MAX.
 uint32_t FindMemoryType(const Device *device, uint32_t typeBits, VkMemoryPropertyFlags flags);

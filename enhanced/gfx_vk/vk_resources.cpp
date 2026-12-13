@@ -315,18 +315,22 @@ void DestroyResources(Resources *resources)
 	Device *device = resources->device;
 	if (device == nullptr)
 		return;
-	FlushUploads(resources);
-	if (resources->staging.handle != VK_NULL_HANDLE)
-		DestroyBuffer(resources, &resources->staging);
-	if (resources->fence != VK_NULL_HANDLE)
-		device->vk.DestroyFence(device->handle, resources->fence, nullptr);
-	if (resources->pool != VK_NULL_HANDLE)
-		device->vk.DestroyCommandPool(device->handle, resources->pool, nullptr);
-	memset(resources, 0, sizeof(*resources));
+	{
+		RecursiveLock lock(&resources->lock);
+		FlushUploads(resources);
+		if (resources->staging.handle != VK_NULL_HANDLE)
+			DestroyBuffer(resources, &resources->staging);
+		if (resources->fence != VK_NULL_HANDLE)
+			device->vk.DestroyFence(device->handle, resources->fence, nullptr);
+		if (resources->pool != VK_NULL_HANDLE)
+			device->vk.DestroyCommandPool(device->handle, resources->pool, nullptr);
+	}
+	memset(resources, 0, sizeof(*resources));  // the lock too: nothing may use the resources from here on
 }
 
 bool CreateBuffer(Resources *resources, const BufferDesc *desc, Buffer *buffer)
 {
+	RecursiveLock lock(&resources->lock);
 	memset(buffer, 0, sizeof(*buffer));
 	const Device *device = resources->device;
 	VkBufferCreateInfo info = {};
@@ -383,6 +387,7 @@ bool CreateBuffer(Resources *resources, const BufferDesc *desc, Buffer *buffer)
 
 void DestroyBuffer(Resources *resources, Buffer *buffer)
 {
+	RecursiveLock lock(&resources->lock);
 	if (buffer->handle == VK_NULL_HANDLE)
 		return;
 	if (resources->recording && buffer->kind == BUFFER_STATIC)
@@ -394,6 +399,7 @@ void DestroyBuffer(Resources *resources, Buffer *buffer)
 
 VkImageView CreateImageView(Resources *resources, const Image *image, const ImageViewDesc *desc)
 {
+	RecursiveLock lock(&resources->lock);
 	VkImageViewCreateInfo info = {};
 	info.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
 	info.image = image->handle;
@@ -426,6 +432,7 @@ VkImageView CreateImageView(Resources *resources, const Image *image, const Imag
 
 bool CreateImage(Resources *resources, const ImageDesc *desc, Image *image)
 {
+	RecursiveLock lock(&resources->lock);
 	memset(image, 0, sizeof(*image));
 	const Device *device = resources->device;
 	if (!DescribeDxgiFormat(desc->dxgiFormat, &image->info))
@@ -528,6 +535,7 @@ bool CreateImage(Resources *resources, const ImageDesc *desc, Image *image)
 
 void DestroyImage(Resources *resources, Image *image)
 {
+	RecursiveLock lock(&resources->lock);
 	if (image->handle == VK_NULL_HANDLE)
 		return;
 	if (image->pending)
@@ -553,6 +561,7 @@ void DestroyImage(Resources *resources, Image *image)
 
 bool UploadBuffer(Resources *resources, Buffer *buffer, VkDeviceSize offset, const void *data, VkDeviceSize size)
 {
+	RecursiveLock lock(&resources->lock);
 	if (offset > buffer->size || size > buffer->size - offset)
 		return false;
 	// a static buffer is written in queue order (the GPU may still be reading it, as with UpdateSubresource), even
@@ -587,6 +596,7 @@ bool UploadBuffer(Resources *resources, Buffer *buffer, VkDeviceSize offset, con
 
 bool CopyBuffer(Resources *resources, Buffer *from, VkDeviceSize fromOffset, Buffer *to, VkDeviceSize toOffset, VkDeviceSize size)
 {
+	RecursiveLock lock(&resources->lock);
 	if (fromOffset > from->size || size > from->size - fromOffset || toOffset > to->size || size > to->size - toOffset)
 		return false;
 	if (!BeginBatch(resources))
@@ -623,6 +633,7 @@ void SubresourceSize(const Image *image, uint32_t mip, uint32_t *rowBytes, uint3
 
 bool UploadImage(Resources *resources, Image *image, uint32_t mip, uint32_t layer, const void *data, uint32_t rowPitch, uint32_t slicePitch)
 {
+	RecursiveLock lock(&resources->lock);
 	if (mip >= image->desc.mips || layer >= image->layers || image->info.depth || image->desc.samples != 1)
 		return false;
 	uint32_t rowBytes, rows, slices;
@@ -683,6 +694,7 @@ bool UploadImage(Resources *resources, Image *image, uint32_t mip, uint32_t laye
 
 bool FlushUploads(Resources *resources)
 {
+	RecursiveLock lock(&resources->lock);
 	if (!resources->recording)
 		return true;
 	const Device *device = resources->device;
@@ -702,7 +714,7 @@ bool FlushUploads(Resources *resources)
 	submit.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
 	submit.commandBufferCount = 1;
 	submit.pCommandBuffers = &resources->commands;
-	if (device->vk.QueueSubmit(device->queue, 1, &submit, resources->fence) != VK_SUCCESS)
+	if (SubmitToQueue(device, 1, &submit, resources->fence) != VK_SUCCESS)
 		return false;
 	const bool waited = device->vk.WaitForFences(device->handle, 1, &resources->fence, VK_TRUE, UINT64_MAX) == VK_SUCCESS;
 	device->vk.ResetFences(device->handle, 1, &resources->fence);
@@ -711,6 +723,7 @@ bool FlushUploads(Resources *resources)
 
 bool ReadImage(Resources *resources, Image *image, uint32_t mip, uint32_t layer, void *out)
 {
+	RecursiveLock lock(&resources->lock);
 	if (mip >= image->desc.mips || layer >= image->layers || image->info.depth || image->desc.samples != 1)
 		return false;
 	if (!FlushUploads(resources))

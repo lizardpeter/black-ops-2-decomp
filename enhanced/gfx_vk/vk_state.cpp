@@ -1,26 +1,12 @@
 // enhanced/gfx_vk/vk_state.cpp: the engine's state objects (vk_state.h).
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_state.h"
+#include "enhanced/gfx_vk/vk_lock.h"
 
 #include <string.h>
 
 namespace gfxvk {
 namespace {
-
-struct Lock
-{
-	volatile int *flag;
-	explicit Lock(volatile int *f) : flag(f)
-	{
-		while (__atomic_exchange_n(flag, 1, __ATOMIC_ACQUIRE) != 0)
-		{
-			while (__atomic_load_n(flag, __ATOMIC_RELAXED) != 0)
-			{
-			}
-		}
-	}
-	~Lock() { __atomic_store_n(flag, 0, __ATOMIC_RELEASE); }
-};
 
 const StateObject *Find(StateStore *store, const StateObject &wanted)
 {

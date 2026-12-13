@@ -1,5 +1,8 @@
 function	name	source	status	sites	unclassified	methods
 1400022B0	TxaaResolveDX	gfx_d3d/rb_postfx.cpp	located	16	9	DeviceContext::Map DeviceContext::OMSetRenderTargets DeviceContext::PSSetSamplers DeviceContext::PSSetShader DeviceContext::PSSetShaderResources DeviceContext::RSSetViewports DeviceContext::VSSetShader
+140210F70	XModelReleaseResources	xanim/xmodel.cpp	matches	2	0	IUnknown::Releasex2
+140211020	Material_ReleaseMaterialResources	gfx_d3d/r_material.cpp	matches	3	0	IUnknown::Releasex3
+140216470	DB_UnbindRenderState	database/db_registry.cpp	matches	3	0	DeviceContext::IASetInputLayout DeviceContext::PSSetShader DeviceContext::VSSetShader
 140405380	UI_GeneratePlaylistPopulationTextureInternal	ui_mp/ui_main_mp.cpp	matches	12	3	Device::CreateShaderResourceView Device::CreateTexture2D DeviceContext::Map DeviceContext::Unmap IUnknown::Releasex5
 140479140	VCS_Start	vcs/vcs_hooks.cpp	matches	7	2	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex3
 1404797C0	VCS_Frame	vcs/vcs_hooks.cpp	matches	4	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Release
@@ -35,6 +38,7 @@ function	name	source	status	sites	unclassified	methods
 14071EA30	R_CreateForInitOrReset	gfx_d3d/r_init.cpp	matches	5	0	Device::CreateBuffer Device::CreateQueryx3 Device::CreateTexture3D
 14071EE90	R_ReleaseDxResources	gfx_d3d/r_init.cpp	matches	9	0	IUnknown::Releasex5 Query::Releasex2 SwapChain::Release Texture2D::Release
 14071F190	R_GetMonitorDimensions	gfx_d3d/r_init.cpp	matches	7	3	IUnknown::QueryInterface IUnknown::Releasex3
+14071F5A0	R_PreCreateWindow	gfx_d3d/r_init.cpp	matches	17	7	IUnknown::Releasex10
 14071FEA0	R_CreateDeviceInternal	gfx_d3d/r_init.cpp	matches	19	5	Device::CheckMultisampleQualityLevels Device::CreateBuffer Device::QueryInterface Device::Release DeviceContext::PSSetConstantBuffers DeviceContext::Release DeviceContext::VSSetConstantBuffers IUnknown::Releasex5 SwapChain::GetContainingOutput SwapChain::GetFullscreenState
 1407203B0	R_InitHardware	gfx_d3d/r_init.cpp	matches	2	0	Device::CreateDeferredContext DeviceContext::IASetPrimitiveTopology
 140720E00	R_SetFullscreenOutput	gfx_d3d/r_init.cpp	matches	12	4	Device::QueryInterface IUnknown::Releasex5 SwapChain::GetContainingOutput SwapChain::SetFullscreenState
@@ -51,14 +55,14 @@ function	name	source	status	sites	unclassified	methods
 14072B330	R_SetState	gfx_d3d/rb_backend.cpp	matches	3	0	DeviceContext::OMSetBlendState DeviceContext::OMSetDepthStencilState DeviceContext::RSSetState
 14072C680	R_Resolve	gfx_d3d/rb_backend.cpp	matches	7	4	DeviceContext::ResolveSubresource IUnknown::Releasex2
 14072C760	R_ResolveFloatZ	gfx_d3d/rb_backend.cpp	matches	1	0	DeviceContext::PSSetShaderResources
-14072D570	RB_SetUIStencilState	gfx_d3d/rb_backend.cpp	matches	1	1	
+14072D570	RB_SetUIStencilState	gfx_d3d/rb_backend.cpp	matches	1	0	DeviceContext::OMSetBlendState
 14072E9F0	R_DrawSurfs	gfx_d3d/rb_backend.cpp	matches	1	0	DeviceContext::RSSetViewports
 14072ED10	R_DrawSurfsBsp	gfx_d3d/rb_backend.cpp	matches	2	0	DeviceContext::IASetIndexBuffer DeviceContext::RSSetViewports
 14072F070	R_DrawSurfsStaticModel	gfx_d3d/rb_backend.cpp	matches	1	0	DeviceContext::RSSetViewports
 14072F570	RB_SetGammaRamp	gfx_d3d/rb_backend.cpp	matches	5	2	IUnknown::Releasex2 SwapChain::GetContainingOutput
 140731C40	RB_PCCopyImageGenMIPCmd	gfx_d3d/rb_backend.cpp	matches	13	4	Device::CreateShaderResourceView Device::CreateTexture2D DeviceContext::CopySubresourceRegion DeviceContext::GenerateMips IUnknown::Releasex5
 140735BC0	RB_SwapBuffers	gfx_d3d/rb_backend.cpp	matches	6	1	DeviceContext::CopyResource DeviceContext::ResolveSubresource IUnknown::Releasex2 SwapChain::GetFullscreenState
-1407366F0	RB_CallExecuteRenderCommands	gfx_d3d/rb_backend.cpp	matches	2	1	DeviceContext::End
+1407366F0	RB_CallExecuteRenderCommands	gfx_d3d/rb_backend.cpp	matches	2	0	DeviceContext::End DeviceContext::IASetIndexBuffer
 140736BA0	RB_UploadDynamicBuffers	gfx_d3d/rb_backend.cpp	matches	4	0	DeviceContext::Mapx2 DeviceContext::Unmapx2
 140736CD0	RB_RenderThread	gfx_d3d/rb_backend.cpp	matches	4	0	DeviceContext::Map DeviceContext::Unmap SwapChain::ResizeBuffers Texture2D::Release
 140737520	R_DrawSurfsDepthOnly	gfx_d3d/r_drawsurf.cpp	matches	4	1	DeviceContext::IASetIndexBuffer DeviceContext::PSSetShader DeviceContext::RSSetViewports
@@ -96,7 +100,7 @@ function	name	source	status	sites	unclassified	methods
 14075DF60	RB_BloomLDR	gfx_d3d/rb_postfx.cpp	matches	6	0	DeviceContext::ClearRenderTargetViewx6
 140760950	RB_DepthOfFieldFX	gfx_d3d/rb_postfx.cpp	matches	2	0	DeviceContext::ClearRenderTargetViewx2
 140760FA0	RB_DepthOfFieldHQ	gfx_d3d/rb_postfx.cpp	matches	2	0	DeviceContext::ClearRenderTargetViewx2
-1407619E0	R_ForceDefaultSamplers	gfx_d3d/r_state.cpp	matches	1	1	
+1407619E0	R_ForceDefaultSamplers	gfx_d3d/r_state.cpp	matches	1	0	DeviceContext::PSSetShaderResources
 140764AC0	R_InitCmdBufState	gfx_d3d/r_state_utils.cpp	matches	4	0	DeviceContext::OMSetBlendState DeviceContext::OMSetDepthStencilState DeviceContext::RSSetScissorRects DeviceContext::RSSetState
 140766320	R_SetReflectionProbe	gfx_d3d/r_state.cpp	matches	1	0	DeviceContext::PSSetShaderResources
 140766400	R_ClearAllStreamSources	gfx_d3d/r_state.cpp	matches	1	1	

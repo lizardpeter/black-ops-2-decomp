@@ -5,12 +5,16 @@
 // turned into Vulkan formats here, once. Uploads take a whole subresource the way ID3D11DeviceContext::UpdateSubresource
 // does (one mip of one layer, with the caller's row and slice pitches) into a staging buffer, and are recorded into one
 // command buffer that FlushUploads submits; a batch larger than the staging buffer is split across flushes, down to a
-// row of blocks at a time. A Resources belongs to one thread (the loader's, or the render thread's).
+// row of blocks at a time. One Resources serves every thread (the engine creates textures and buffers on its loading
+// threads while the render thread and the workers draw): each call takes its lock (vk_lock.h), so a batch is never
+// begun again while another thread's submission of it is still running, and the calls that make up another (an upload
+// that flushes a full batch) take it again on the same thread.
 //
 // Freestanding: no C++ library and no allocation beyond the device's (vk_memory.h).
 #pragma once
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_memory.h"
+#include "enhanced/gfx_vk/vk_lock.h"
 
 namespace gfxvk {
 
@@ -140,6 +144,7 @@ struct Resources
 	bool recording;
 	Image *pending[RESOURCES_MAX_PENDING];  // images written in the batch: made readable again when it is submitted
 	uint32_t pendingCount;
+	RecursiveLockState lock;  // every call below holds it
 };
 
 // The staging buffer is `stagingSize` bytes (0 picks 32 MiB).

@@ -15,6 +15,14 @@ function	name	site	slot	interface	method	receiver	confidence
 1400022B0	TxaaResolveDX	14000356D	17		slot17	unknown	low
 1400022B0	TxaaResolveDX	140003580	24		slot24	unknown	low
 1400022B0	TxaaResolveDX	140003595	13		slot13	unknown	low
+140210F70	XModelReleaseResources	140210FA7	2	IUnknown	Release	asset object	medium
+140210F70	XModelReleaseResources	140210FC5	2	IUnknown	Release	asset object	medium
+140211020	Material_ReleaseMaterialResources	14021107C	2	IUnknown	Release	asset object	medium
+140211020	Material_ReleaseMaterialResources	14021108B	2	IUnknown	Release	asset object	medium
+140211020	Material_ReleaseMaterialResources	14021109A	2	IUnknown	Release	asset object	medium
+140216470	DB_UnbindRenderState	140216507	9	ID3D11DeviceContext	PSSetShader	gfxCmdBufState.prim.device	high
+140216470	DB_UnbindRenderState	140216531	11	ID3D11DeviceContext	VSSetShader	gfxCmdBufState.prim.device	high
+140216470	DB_UnbindRenderState	140216555	17	ID3D11DeviceContext	IASetInputLayout	gfxCmdBufState.prim.device	high
 140405380	UI_GeneratePlaylistPopulationTextureInternal	140405479	7		slot7	[arg0+0x0]	low
 140405380	UI_GeneratePlaylistPopulationTextureInternal	14040548A	10		slot10	unknown	low
 140405380	UI_GeneratePlaylistPopulationTextureInternal	140405497	2	IUnknown	Release	unknown	medium
@@ -164,8 +172,8 @@ function	name	site	slot	interface	method	receiver	confidence
 1405DF940	Demo_HiResScreenshotInternal	1405E0234	2	IUnknown	Release	global:143063C78	medium
 140717650	R_ShutdownCmdBufState	14071768C	19	ID3D11DeviceContext	IASetIndexBuffer	state.prim.device	medium
 140717650	R_ShutdownCmdBufState	1407176D3	8	ID3D11DeviceContext	PSSetShaderResources	state.prim.device	medium
-140717D30	RB_SonarRenderToTexture	140717E0D	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
-140717D30	RB_SonarRenderToTexture	140717E3D	53	ID3D11DeviceContext	ClearDepthStencilView	global:142C414F0	medium
+140717D30	RB_SonarRenderToTexture	140717E0D	50	ID3D11DeviceContext	ClearRenderTargetView	gfxCmdBufState.prim.device	high
+140717D30	RB_SonarRenderToTexture	140717E3D	53	ID3D11DeviceContext	ClearDepthStencilView	gfxCmdBufState.prim.device	high
 140717D30	RB_SonarRenderToTexture	140717EB8	58	ID3D11DeviceContext	ExecuteCommandList	dx.context	high
 140717D30	RB_SonarRenderToTexture	140717ECC	2	IUnknown	Release	[unknown+0x0]	medium
 140717F80	RB_DrawLitCommandBuffer	140718066	58	ID3D11DeviceContext	ExecuteCommandList	dx.context	high
@@ -187,16 +195,16 @@ function	name	site	slot	interface	method	receiver	confidence
 140718370	RB_StandardDrawCommands	1407190F9	58	ID3D11DeviceContext	ExecuteCommandList	dx.context	high
 140718370	RB_StandardDrawCommands	14071910D	2	IUnknown	Release	[unknown+0x0]	medium
 140718370	RB_StandardDrawCommands	1407191F9	28	ID3D11DeviceContext	End	dx.context	high
-140719390	R_SetAndClearSceneTarget	140719586	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
-140719390	R_SetAndClearSceneTarget	1407195B6	53	ID3D11DeviceContext	ClearDepthStencilView	global:142C414F0	medium
-1407195E0	RB_CompositeSceneGroup	140719769	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
+140719390	R_SetAndClearSceneTarget	140719586	50	ID3D11DeviceContext	ClearRenderTargetView	gfxCmdBufState.prim.device	high
+140719390	R_SetAndClearSceneTarget	1407195B6	53	ID3D11DeviceContext	ClearDepthStencilView	gfxCmdBufState.prim.device	high
+1407195E0	RB_CompositeSceneGroup	140719769	50	ID3D11DeviceContext	ClearRenderTargetView	gfxCmdBufState.prim.device	high
 140719AB0	Load_CreateStateBits	140719C14	22	ID3D11Device	CreateRasterizerState	dx.device	high
 140719C70	Load_CreateMaterialPixelShader	140719CEC	15	ID3D11Device	CreatePixelShader	dx.device	high
 140719D10	Load_CreateMaterialVertexShader	140719D69	12	ID3D11Device	CreateVertexShader	dx.device	high
 140719DA0	Material_BuildVertexDecl	140719EDD	11	ID3D11Device	CreateInputLayout	dx.device	high
-14071A000	Material_ReleaseTechniqueSetResources	14071A06A	2	IUnknown	Release	[[unknown+0x0]+0x8]	medium
-14071A000	Material_ReleaseTechniqueSetResources	14071A09B	2	IUnknown	Release	[[unknown+-0x8]+0x8]	medium
-14071A000	Material_ReleaseTechniqueSetResources	14071A0DB	2	IUnknown	Release	unknown	medium
+14071A000	Material_ReleaseTechniqueSetResources	14071A06A	2	IUnknown	Release	asset object	medium
+14071A000	Material_ReleaseTechniqueSetResources	14071A09B	2	IUnknown	Release	asset object	medium
+14071A000	Material_ReleaseTechniqueSetResources	14071A0DB	2	IUnknown	Release	asset object	medium
 14071A140	Material_WarmAllShaders	14071A267	9	ID3D11DeviceContext	PSSetShader	dx.context	high
 14071A140	Material_WarmAllShaders	14071A27C	12	ID3D11DeviceContext	DrawIndexed	dx.context	high
 14071A140	Material_WarmAllShaders	14071A291	9	ID3D11DeviceContext	PSSetShader	dx.context	high
@@ -226,6 +234,23 @@ function	name	site	slot	interface	method	receiver	confidence
 14071F190	R_GetMonitorDimensions	14071F295	2	IUnknown	Release	unknown	medium
 14071F190	R_GetMonitorDimensions	14071F300	2	IUnknown	Release	unknown	medium
 14071F190	R_GetMonitorDimensions	14071F30B	2	IUnknown	Release	unknown	medium
+14071F5A0	R_PreCreateWindow	14071F63F	12		slot12	unknown	low
+14071F5A0	R_PreCreateWindow	14071F681	8		slot8	unknown	low
+14071F5A0	R_PreCreateWindow	14071F717	2	IUnknown	Release	unknown	medium
+14071F5A0	R_PreCreateWindow	14071F777	2	IUnknown	Release	unknown	medium
+14071F5A0	R_PreCreateWindow	14071F793	2	IUnknown	Release	unknown	medium
+14071F5A0	R_PreCreateWindow	14071F79E	2	IUnknown	Release	unknown	medium
+14071F5A0	R_PreCreateWindow	14071F7AB	2	IUnknown	Release	unknown	medium
+14071F5A0	R_PreCreateWindow	14071F7D4	7		slot7	unknown	low
+14071F5A0	R_PreCreateWindow	14071F7EB	7		slot7	unknown	low
+14071F5A0	R_PreCreateWindow	14071F8D6	8		slot8	unknown	low
+14071F5A0	R_PreCreateWindow	14071F939	8		slot8	unknown	low
+14071F5A0	R_PreCreateWindow	14071F9E0	2	IUnknown	Release	unknown	medium
+14071F5A0	R_PreCreateWindow	14071FA04	2	IUnknown	Release	unknown	medium
+14071F5A0	R_PreCreateWindow	14071FA18	2	IUnknown	Release	unknown	medium
+14071F5A0	R_PreCreateWindow	14071FA23	2	IUnknown	Release	unknown	medium
+14071F5A0	R_PreCreateWindow	14071FA40	12		slot12	unknown	low
+14071F5A0	R_PreCreateWindow	14071FA84	2	IUnknown	Release	unknown	medium
 14071FEA0	R_CreateDeviceInternal	14071FF51	2	ID3D11Device	Release	dx.device	high
 14071FEA0	R_CreateDeviceInternal	14071FF5E	2	ID3D11DeviceContext	Release	dx.context	high
 14071FEA0	R_CreateDeviceInternal	14071FF8D	12		slot12	unknown	low
@@ -272,9 +297,9 @@ function	name	site	slot	interface	method	receiver	confidence
 1407236E0	R_UI3D_Shutdown	14072373F	2	IUnknown	Release	global:142C3F9E0	medium
 1407236E0	R_UI3D_Shutdown	140723773	2	IUnknown	Release	global:142C3F9B8	medium
 1407236E0	R_UI3D_Shutdown	140723785	2	IUnknown	Release	global:142C3F9C0	medium
-140723D60	RB_UI3D_RenderToTexture	140723F67	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
-140723D60	RB_UI3D_RenderToTexture	140723FF7	45	ID3D11DeviceContext	RSSetScissorRects	global:142C414F0	medium
-140723D60	RB_UI3D_RenderToTexture	140724068	45	ID3D11DeviceContext	RSSetScissorRects	global:142C414F0	medium
+140723D60	RB_UI3D_RenderToTexture	140723F67	50	ID3D11DeviceContext	ClearRenderTargetView	gfxCmdBufState.prim.device	high
+140723D60	RB_UI3D_RenderToTexture	140723FF7	45	ID3D11DeviceContext	RSSetScissorRects	gfxCmdBufState.prim.device	high
+140723D60	RB_UI3D_RenderToTexture	140724068	45	ID3D11DeviceContext	RSSetScissorRects	gfxCmdBufState.prim.device	high
 140724270	RB_HW_ReadOcclusionQuery	1407242AB	29	ID3D11DeviceContext	GetData	dx.context	high
 140724270	RB_HW_ReadOcclusionQuery	1407242F6	29	ID3D11DeviceContext	GetData	dx.context	high
 140724890	RB_SampleSunFlareQueries	14072497E	27	ID3D11DeviceContext	Begin	dx.context	high
@@ -299,7 +324,7 @@ function	name	site	slot	interface	method	receiver	confidence
 14072C680	R_Resolve	14072C739	2	IUnknown	Release	unknown	medium
 14072C680	R_Resolve	14072C744	2	IUnknown	Release	unknown	medium
 14072C760	R_ResolveFloatZ	14072C893	8	ID3D11DeviceContext	PSSetShaderResources	state.prim.device	medium
-14072D570	RB_SetUIStencilState	14072D6FD	35		slot35	global:142C414F0	low
+14072D570	RB_SetUIStencilState	14072D6FD	35	ID3D11DeviceContext	OMSetBlendState	gfxCmdBufState.prim.device	high
 14072E9F0	R_DrawSurfs	14072EAD3	44	ID3D11DeviceContext	RSSetViewports	state.prim.device	medium
 14072ED10	R_DrawSurfsBsp	14072EDF9	44	ID3D11DeviceContext	RSSetViewports	state.prim.device	medium
 14072ED10	R_DrawSurfsBsp	14072EFA5	19	ID3D11DeviceContext	IASetIndexBuffer	state.prim.device	medium
@@ -328,7 +353,7 @@ function	name	site	slot	interface	method	receiver	confidence
 140735BC0	RB_SwapBuffers	140735C84	47	ID3D11DeviceContext	CopyResource	dx.context	high
 140735BC0	RB_SwapBuffers	140735D92	2	IUnknown	Release	global:142C48470	medium
 140735BC0	RB_SwapBuffers	140735F2B	11	IDXGISwapChain	GetFullscreenState	dx.swapChain	high
-1407366F0	RB_CallExecuteRenderCommands	1407368CE	19		slot19	global:142C414F0	low
+1407366F0	RB_CallExecuteRenderCommands	1407368CE	19	ID3D11DeviceContext	IASetIndexBuffer	gfxCmdBufState.prim.device	high
 1407366F0	RB_CallExecuteRenderCommands	14073692B	28	ID3D11DeviceContext	End	dx.context	high
 140736BA0	RB_UploadDynamicBuffers	140736C01	14	ID3D11DeviceContext	Map	dx.context	high
 140736BA0	RB_UploadDynamicBuffers	140736C2F	15	ID3D11DeviceContext	Unmap	dx.context	high
@@ -348,7 +373,7 @@ function	name	site	slot	interface	method	receiver	confidence
 140738D30	R_ShutdownSkinnedVertexBuffers	140738D5D	2	IUnknown	Release	global:142C3E738	medium
 140738DA0	R_CreateParticleCloudBuffer	1407392EB	3	ID3D11Device	CreateBuffer	dx.device	high
 140738DA0	R_CreateParticleCloudBuffer	14073934B	3	ID3D11Device	CreateBuffer	dx.device	high
-14073B6B0	Image_Release	14073B6E8	2	IUnknown	Release	[arg0+0x0]	medium
+14073B6B0	Image_Release	14073B6E8	2	IUnknown	Release	asset object	medium
 14073B7D0	Image_Create2DTexture_PC	14073B8D6	5	ID3D11Device	CreateTexture2D	dx.device	high
 14073B7D0	Image_Create2DTexture_PC	14073B955	7	ID3D11Device	CreateShaderResourceView	dx.device	high
 14073B7D0	Image_Create2DTexture_PC	14073B968	2	IUnknown	Release	unknown	medium
@@ -375,9 +400,9 @@ function	name	site	slot	interface	method	receiver	confidence
 14073CC00	R_GetBackBufferData	14073CE82	2	IUnknown	Release	unknown	medium
 14073CC00	R_GetBackBufferData	14073CE8F	2	IUnknown	Release	result	medium
 14073D540	R_SetStreamSource	14073D5FF	18		slot18	[arg0+0x0]	low
-14073D680	RB_EndTessSurface	14073D757	44	ID3D11DeviceContext	RSSetViewports	global:142C414F0	medium
-14073D680	RB_EndTessSurface	14073D7C3	45	ID3D11DeviceContext	RSSetScissorRects	global:142C414F0	medium
-14073D680	RB_EndTessSurface	14073D90C	45	ID3D11DeviceContext	RSSetScissorRects	global:142C414F0	medium
+14073D680	RB_EndTessSurface	14073D757	44	ID3D11DeviceContext	RSSetViewports	gfxCmdBufState.prim.device	high
+14073D680	RB_EndTessSurface	14073D7C3	45	ID3D11DeviceContext	RSSetScissorRects	gfxCmdBufState.prim.device	high
+14073D680	RB_EndTessSurface	14073D90C	45	ID3D11DeviceContext	RSSetScissorRects	gfxCmdBufState.prim.device	high
 14073EA00	r_draw_lit_static_modelCallback	14073EA82	7		slot7	unknown	low
 14073EA00	r_draw_lit_static_modelCallback	14073EA98	16		slot16	[unknown+0x0]	low
 14073EA00	r_draw_lit_static_modelCallback	14073EAA9	24		slot24	[unknown+0x0]	low
@@ -447,13 +472,13 @@ function	name	site	slot	interface	method	receiver	confidence
 14075A9D0	R_SetQuadMeshData	14075AA4F	14	ID3D11DeviceContext	Map	dx.context	high
 14075A9D0	R_SetQuadMeshData	14075AB9C	15	ID3D11DeviceContext	Unmap	dx.context	high
 14075BE80	RB_CreateVisionLut	14075C0FC	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
-14075C240	RB_AdditionalPostFX	14075C54A	53	ID3D11DeviceContext	ClearDepthStencilView	global:142C414F0	medium
+14075C240	RB_AdditionalPostFX	14075C54A	53	ID3D11DeviceContext	ClearDepthStencilView	gfxCmdBufState.prim.device	high
 14075C240	RB_AdditionalPostFX	14075CC10	7		slot7	[global:142C3F7B0+0x0]	low
 14075C240	RB_AdditionalPostFX	14075CC48	2	IUnknown	Release	unknown	medium
-14075D000	RB_SSAO	14075D10A	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
-14075D000	RB_SSAO	14075D23C	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
-14075D000	RB_SSAO	14075D34B	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
-14075D000	RB_SSAO	14075D59D	50	ID3D11DeviceContext	ClearRenderTargetView	global:142C414F0	medium
+14075D000	RB_SSAO	14075D10A	50	ID3D11DeviceContext	ClearRenderTargetView	gfxCmdBufState.prim.device	high
+14075D000	RB_SSAO	14075D23C	50	ID3D11DeviceContext	ClearRenderTargetView	gfxCmdBufState.prim.device	high
+14075D000	RB_SSAO	14075D34B	50	ID3D11DeviceContext	ClearRenderTargetView	gfxCmdBufState.prim.device	high
+14075D000	RB_SSAO	14075D59D	50	ID3D11DeviceContext	ClearRenderTargetView	gfxCmdBufState.prim.device	high
 14075D840	RB_ResolveTXAA	14075D8BB	95	ID3D11DeviceContext	RSGetViewports	dx.context	high
 14075D840	RB_ResolveTXAA	14075D8D8	89	ID3D11DeviceContext	OMGetRenderTargets	dx.context	high
 14075D840	RB_ResolveTXAA	14075D8F6	73	ID3D11DeviceContext	PSGetShaderResources	dx.context	high
@@ -508,7 +533,7 @@ function	name	site	slot	interface	method	receiver	confidence
 140760950	RB_DepthOfFieldFX	140760DE6	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
 140760FA0	RB_DepthOfFieldHQ	1407612F2	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
 140760FA0	RB_DepthOfFieldHQ	14076143B	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
-1407619E0	R_ForceDefaultSamplers	140761A31	8		slot8	global:142C414F0	low
+1407619E0	R_ForceDefaultSamplers	140761A31	8	ID3D11DeviceContext	PSSetShaderResources	gfxCmdBufState.prim.device	high
 140764AC0	R_InitCmdBufState	140764C89	45	ID3D11DeviceContext	RSSetScissorRects	state.prim.device	medium
 140764AC0	R_InitCmdBufState	140764CA3	35	ID3D11DeviceContext	OMSetBlendState	state.prim.device	medium
 140764AC0	R_InitCmdBufState	140764CB4	36	ID3D11DeviceContext	OMSetDepthStencilState	state.prim.device	medium

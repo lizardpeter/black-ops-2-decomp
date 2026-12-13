@@ -290,9 +290,12 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 		DX(multiSampleType) = samples;
 		gfxvk::g_renderer->textures.msaaSamples = samples;
 	}
-	// the render thread's context where the Direct3D build keeps the immediate context. DX(device) and DX(swapChain)
-	// stay null: what still calls them is replaced in the steps that follow (docs/vulkan-renderer.md)
+	// the render thread's context where the Direct3D build keeps the immediate context, and the renderer's device where
+	// it keeps its device: every call made on either is replaced (docs/vulkan-renderer.md), and the exe's own code
+	// tests dx.device for whether there is a device (R_Init: a restart that kept the window only resets the device;
+	// DB_UnbindRenderState: the streams are cleared only with one). DX(swapChain) stays null.
 	DX(context) = reinterpret_cast<ID3D11DeviceContext *>(&gfxvk::g_renderer->immediate);
+	DX(device) = reinterpret_cast<ID3D11Device *>(&gfxvk::g_renderer->device);
 	// the native resolution: the monitor the window is on
 	MONITORINFO monitorInfo;
 	monitorInfo.cbSize = sizeof(monitorInfo);
@@ -897,6 +900,7 @@ static void R_VkDestroyRenderer()
 	gfxvk::g_renderer = nullptr;
 	VirtualFree(renderer, 0, MEM_RELEASE);
 	DX(context) = nullptr;
+	DX(device) = nullptr;  // no device: the next R_Init makes the window and the renderer again
 	for (int type = 0; type < 4; ++type)
 		for (int i = 0; i < 33; ++i)
 			DX(cmdBuf)[type].context[i] = nullptr;

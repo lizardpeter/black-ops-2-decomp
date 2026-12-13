@@ -1,26 +1,12 @@
 // enhanced/gfx_vk/vk_shader.cpp: the engine's shaders and vertex declarations (vk_shader.h).
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_shader.h"
+#include "enhanced/gfx_vk/vk_lock.h"
 
 #include <string.h>
 
 namespace gfxvk {
 namespace {
-
-struct Lock
-{
-	volatile int *flag;
-	explicit Lock(volatile int *f) : flag(f)
-	{
-		while (__atomic_exchange_n(flag, 1, __ATOMIC_ACQUIRE) != 0)
-		{
-			while (__atomic_load_n(flag, __ATOMIC_RELAXED) != 0)
-			{
-			}
-		}
-	}
-	~Lock() { __atomic_store_n(flag, 0, __ATOMIC_RELEASE); }
-};
 
 uint32_t Read32(const uint8_t *p)
 {

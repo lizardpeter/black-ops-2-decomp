@@ -535,6 +535,56 @@ static void RunResources(Device *device)
 	Image refused;
 	Check(!CreateImage(resources, &unusable, &refused) && refused.handle == VK_NULL_HANDLE, "a BC1 colour target refused");
 
+	// the engine's threads at once on one upload context, as its loading threads make textures and buffers while the
+	// render thread flushes: four threads uploading images and static buffers through the 4 KB staging buffer (so the
+	// batch fills and is submitted all the time) and reading them back, and one more flushing. A batch begun again
+	// while another thread's submission of it runs is what the validation layers catch (vkResetCommandPool on a
+	// command buffer in use) and what crashed the game's queue on lavapipe.
+	{
+		bool threadsOk[4] = {false, false, false, false};
+		volatile bool uploading = true;
+		std::vector<std::thread> threads;
+		for (int t = 0; t < 4; ++t)
+		{
+			threads.emplace_back([&, t] {
+				std::mt19937 threadRandom(2000 + t);
+				bool ok = true;
+				for (int step = 0; step < 6 && ok; ++step)
+				{
+					const uint32_t formats[] = {28, 71, 10};
+					const uint32_t format = formats[(t + step) % 3];
+					ImageDesc desc = {IMAGE_2D, 64u << (step % 2), 64, 1, FullMipCount(64u << (step % 2), 64, 1), format, 1, IMAGE_SAMPLED};
+					Image image;
+					ok = CreateImage(small, &desc, &image) && RoundTrip(small, &image, threadRandom);
+					DestroyImage(small, &image);
+					std::vector<unsigned char> data(20000 + 1000 * t);
+					for (unsigned char &byte : data)
+						byte = static_cast<unsigned char>(threadRandom());
+					BufferDesc staticDesc = {data.size(), VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, BUFFER_STATIC};
+					BufferDesc readDesc = {data.size(), 0, BUFFER_READBACK};
+					Buffer vertices = {}, readback = {};
+					ok = ok && CreateBuffer(small, &staticDesc, &vertices) && CreateBuffer(small, &readDesc, &readback)
+						&& UploadBuffer(small, &vertices, 0, data.data(), data.size())
+						&& CopyBuffer(small, &vertices, 0, &readback, 0, data.size()) && FlushUploads(small)
+						&& std::memcmp(readback.memory.mapped, data.data(), data.size()) == 0;
+					DestroyBuffer(small, &vertices);
+					DestroyBuffer(small, &readback);
+				}
+				threadsOk[t] = ok;
+			});
+		}
+		std::thread flusher([&] {
+			while (uploading)
+				FlushUploads(small);
+		});
+		for (std::thread &thread : threads)
+			thread.join();
+		uploading = false;
+		flusher.join();
+		Check(threadsOk[0] && threadsOk[1] && threadsOk[2] && threadsOk[3],
+			"four threads uploading images and buffers through one 4 KB staging buffer while another flushes, all intact");
+	}
+
 	DestroyResources(small);
 	delete small;
 	Check(allocator->stats.allocations == allocationsAtStart, "every image and buffer gave its memory back");

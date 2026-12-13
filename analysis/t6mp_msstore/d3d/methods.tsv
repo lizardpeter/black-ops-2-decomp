@@ -1,15 +1,15 @@
 interface	method	sites	functions
-	slot7	47	32
-	slot19	12	12
+	slot7	49	33
+	slot8	13	11
 	slot10	11	10
-	slot8	11	11
+	slot19	11	11
 	slot16	5	5
 	slot24	5	5
 	slot18	5	4
 	slot6	4	3
 	slot114	4	4
 	slot15	3	3
-	slot35	2	2
+	slot12	3	2
 	slot13	2	2
 	slot4	2	1
 	slot3	2	1
@@ -17,9 +17,9 @@ interface	method	sites	functions
 	slot23	2	2
 	slot43	1	1
 	slot36	1	1
+	slot35	1	1
 	slot17	1	1
 	slot5	1	1
-	slot12	1	1
 	slot47	1	1
 	slot20	1	1
 ID3D11Device	CreateTexture2D	25	18
@@ -44,20 +44,20 @@ ID3D11DeviceContext	Map	23	19
 ID3D11DeviceContext	ClearRenderTargetView	23	13
 ID3D11DeviceContext	Unmap	22	18
 ID3D11DeviceContext	RSSetViewports	15	14
-ID3D11DeviceContext	PSSetShaderResources	11	9
+ID3D11DeviceContext	PSSetShaderResources	12	10
 ID3D11DeviceContext	CopyResource	10	6
 ID3D11DeviceContext	ExecuteCommandList	10	4
-ID3D11DeviceContext	PSSetShader	8	6
-ID3D11DeviceContext	IASetIndexBuffer	8	8
+ID3D11DeviceContext	PSSetShader	9	7
+ID3D11DeviceContext	IASetIndexBuffer	9	9
 ID3D11DeviceContext	RSSetScissorRects	7	4
+ID3D11DeviceContext	VSSetShader	6	5
 ID3D11DeviceContext	OMSetDepthStencilState	6	5
+ID3D11DeviceContext	OMSetBlendState	6	5
 ID3D11DeviceContext	ClearDepthStencilView	6	6
 ID3D11DeviceContext	OMSetRenderTargets	5	4
-ID3D11DeviceContext	VSSetShader	5	4
+ID3D11DeviceContext	IASetInputLayout	5	4
 ID3D11DeviceContext	RSSetState	5	4
-ID3D11DeviceContext	OMSetBlendState	5	4
 ID3D11DeviceContext	End	5	4
-ID3D11DeviceContext	IASetInputLayout	4	3
 ID3D11DeviceContext	ResolveSubresource	4	4
 ID3D11DeviceContext	PSSetSamplers	3	3
 ID3D11DeviceContext	IASetPrimitiveTopology	3	2
@@ -92,6 +92,6 @@ IDXGISwapChain	ResizeTarget	3	1
 IDXGISwapChain	GetBuffer	2	2
 IDXGISwapChain	Release	1	1
 IDXGISwapChain	ResizeBuffers	1	1
-IUnknown	Release	161	55
+IUnknown	Release	176	58
 IUnknown	AddRef	6	2
 IUnknown	QueryInterface	1	1

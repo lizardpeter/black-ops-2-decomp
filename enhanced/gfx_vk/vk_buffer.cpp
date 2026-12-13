@@ -1,26 +1,12 @@
 // enhanced/gfx_vk/vk_buffer.cpp: the engine's vertex and index buffers (vk_buffer.h).
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_buffer.h"
+#include "enhanced/gfx_vk/vk_lock.h"
 
 #include <string.h>
 
 namespace gfxvk {
 namespace {
-
-struct Lock
-{
-	volatile int *flag;
-	explicit Lock(volatile int *f) : flag(f)
-	{
-		while (__atomic_exchange_n(flag, 1, __ATOMIC_ACQUIRE) != 0)
-		{
-			while (__atomic_load_n(flag, __ATOMIC_RELAXED) != 0)
-			{
-			}
-		}
-	}
-	~Lock() { __atomic_store_n(flag, 0, __ATOMIC_RELEASE); }
-};
 
 // A copy can be written in `frame` if it was never taken, or was last taken two or more frames ago (those frames have
 // left the GPU once the current one began). Frame numbers wrap: compared by difference.
@@ -117,7 +103,7 @@ void ReleaseEngineBuffer(BufferStore *store, EngineBuffer *buffer, uint32_t fram
 	Lock lock(&store->lock);
 	if (store->releasedCount == BUFFER_RELEASE_QUEUE)
 	{
-		store->resources->device->vk.DeviceWaitIdle(store->resources->device->handle);
+		WaitDeviceIdle(store->resources->device);
 		for (uint32_t i = 0; i < store->releasedCount; ++i)
 			GiveBack(store, store->released[i].buffer);
 		store->releasedCount = 0;

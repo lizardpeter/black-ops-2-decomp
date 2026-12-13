@@ -638,3 +638,4 @@ WINUSERAPI BOOL WINAPI EnumDisplaySettingsExA(const char *device, DWORD modeNum,
 #endif
 #define SM_REMOTESESSION 0x1000
 #define DM_INTERLACED 0x00000002
+WINBASEAPI BOOL WINAPI SwitchToThread(void);

@@ -1,26 +1,12 @@
 // enhanced/gfx_vk/vk_query.cpp: the engine's queries (vk_query.h).
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_query.h"
+#include "enhanced/gfx_vk/vk_lock.h"
 
 #include <string.h>
 
 namespace gfxvk {
 namespace {
-
-struct Lock
-{
-	volatile int *flag;
-	explicit Lock(volatile int *f) : flag(f)
-	{
-		while (__atomic_exchange_n(flag, 1, __ATOMIC_ACQUIRE) != 0)
-		{
-			while (__atomic_load_n(flag, __ATOMIC_RELAXED) != 0)
-			{
-			}
-		}
-	}
-	~Lock() { __atomic_store_n(flag, 0, __ATOMIC_RELEASE); }
-};
 
 void GiveBack(QueryStore *store, Query *query)
 {
@@ -100,7 +86,7 @@ void ReleaseQuery(QueryStore *store, Query *query, uint32_t frame)
 	if (store->releasedCount == QUERY_RELEASE_QUEUE)
 	{
 		// the queue is full: wait for the GPU, then this one can go now
-		store->device->vk.DeviceWaitIdle(store->device->handle);
+		WaitDeviceIdle(store->device);
 		GiveBack(store, query);
 		return;
 	}

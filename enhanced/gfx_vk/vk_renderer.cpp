@@ -66,7 +66,7 @@ void DestroyRenderer(Renderer *renderer)
 		return;
 	Device *device = &renderer->device;
 	if (device->handle != VK_NULL_HANDLE)
-		device->vk.DeviceWaitIdle(device->handle);
+		WaitDeviceIdle(device);
 	for (uint32_t i = 0; i < renderer->deferredCount; ++i)
 		DestroyContext(&renderer->deferred[i]);
 	DestroyContext(&renderer->immediate);
@@ -93,7 +93,7 @@ bool RemakeSwapchain(Renderer *renderer)
 {
 	Device *device = &renderer->device;
 	// the images of the frames on their way are still in use
-	device->vk.DeviceWaitIdle(device->handle);
+	WaitDeviceIdle(device);
 	renderer->swapchainStale = false;
 	// a new swapchain starts without the display: taken again when the old one had it
 	const bool held = device->exclusiveHeld;

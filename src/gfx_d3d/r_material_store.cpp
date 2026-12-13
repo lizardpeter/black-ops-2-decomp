@@ -123,6 +123,20 @@ void Load_BuildVertexDecl(MaterialVertexDeclaration **mtlVertDecl,MaterialPass *
     (*mtlVertDecl)->isLoaded=true;
 }
 
+extern const dvar_t *store_r_loadForRenderer;  // 1427E7070
+
+// 140211020  gfx_d3d/r_material.cpp:1693 (CoDMPServer_PC 00A29410; the asset type's release handler, 1408E8A50)
+// With r_loadForRenderer, each state-bits entry's three state objects released: depth-stencil, blend, rasterizer.
+void Material_ReleaseMaterialResources(Material *mtl) {
+    if(store_r_loadForRenderer==nullptr||!Dvar_GetBool(store_r_loadForRenderer))
+        return;
+    for(int i=0;i<mtl->stateBitsCount;++i){
+        IUnknown_Release(mtl->stateBitsTable[i].depthStencilState);
+        IUnknown_Release(mtl->stateBitsTable[i].blendState);
+        IUnknown_Release(mtl->stateBitsTable[i].rasterizerState);
+    }
+}
+
 // 14071A000  gfx_d3d/r_material.cpp:1773 (CoDMPServer_PC 00A29B10)
 // Original Store MP 14071A000, ZM 140717BB0, SP 1405C0B70.
 // Each resource pointer is cleared to nullptr inside the alwaysfails retry loop (records/bugs.tsv B0031).

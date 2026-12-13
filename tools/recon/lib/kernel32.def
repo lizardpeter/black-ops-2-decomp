@@ -19,3 +19,4 @@ GetTickCount64
 MoveFileExW
 GetFileSizeEx
 DeleteFileW
+SwitchToThread

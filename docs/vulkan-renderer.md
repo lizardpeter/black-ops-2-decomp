@@ -13,15 +13,18 @@ Status: the surface is measured, the shader path is built and verified; no engin
 
 The Store build is LTCG, so there is no D3D wrapper layer left to swap out: each engine function calls the COM
 vtables itself. `tools/inventory/store_d3d_calls.py` finds every such call in the exe and classifies it by where its
-receiver came from (`dx.device`, `dx.context`, `dx.swapChain`, a command-buffer state's `prim.device`, an argument).
-The result is generated into `analysis/t6mp_msstore/d3d/` (`calls.tsv`, `functions.tsv`, `methods.tsv`).
+receiver came from (`dx.device`, `dx.context`, `dx.swapChain`, a command-buffer state's `prim.device`, the global
+`gfxCmdBufState.prim.device`, an argument), and counts every Release in an asset type's remove handler
+(`DB_RemoveXAssetHandler`) as a renderer object's. The result is generated into `analysis/t6mp_msstore/d3d/` (`calls.tsv`, `functions.tsv`, `methods.tsv`).
 
 Measured on `t6mp_msstore`:
 
-- **627 call sites in 147 functions.** 146 of the functions are reconstructed in `src/` and verified against the
-  original. The one left is NVIDIA's `TxaaResolveDX` (status `located`): third-party library code linked into the
+- **652 call sites in 151 functions.** 150 of the functions are reconstructed in `src/` and verified against the
+  original. The last four found (`R_PreCreateWindow`, `DB_UnbindRenderState`, `XModelReleaseResources`,
+  `Material_ReleaseMaterialResources`) were missed by earlier versions of the tool, which only knew a context it was
+  handed; the Vulkan build reached all four on the way into a match. The one left is NVIDIA's `TxaaResolveDX` (status `located`): third-party library code linked into the
   exe, not the engine's, so it is not reconstructed; the Vulkan renderer has no TXAA (below).
-- 126 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
+- 130 sites have a receiver the tool can't classify by itself (a view or resource fetched through a local): they are
   listed with `slot<n>` for review, not guessed. Nearly all are in reconstructed functions, whose source names the call.
 - Outside the renderer's own object files (`140710000`-`140780000`) the callers are: the livestream's frame grab at
   `1404B0E60`-`1404B15B0` (`src/webm/webm_capture_pc_store.cpp`, reconstructed: its own shaders, layout and a full
@@ -579,7 +582,8 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      for it; a Vulkan frame can only be waited for once it is submitted, so the thread is told about the previous
      copy once its frame has finished, and three copies take turns where the Direct3D build has two, which keeps the
      next frame's copy off the one the thread may still be reading. 142 of the 147: everything but the four
-     functions not ported with reasons above and RB_RenderThread.
+     functions not ported with reasons above and RB_RenderThread. With the four the census found later (see "The
+     surface"), 146 of 151.
    - The test (9 more checks) writes a dynamic texture before and during frames and reads each frame's contents back,
      and draws the quad as a non-indexed strip with bindings set back after.
 6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch
