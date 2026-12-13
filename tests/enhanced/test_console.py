@@ -4,7 +4,7 @@ The enhanced Com_EventLoop is the Store's (14039BC20) with the console's input p
 (Sys_GetEvent faked), fakes the Store's CL_KeyEvent (it sets the key's down and repeat counts, and for the console
 key with Shift toggles the output window, as the Store's does), and observes what the console gets:
 - ` or ~ pressed (first press) toggles the console; with Shift the Store's output toggle is undone and the server's
-  done (opening the console first when closed); a repeat, a release, and sv_disableClientConsole outside a local
+  done (opening the console first when closed), except that an open console showing its output closes (B0133); a repeat, a release, and sv_disableClientConsole outside a local
   server do nothing;
 - a key down with the console's catcher goes to Console_Key; Escape, a release, location selection, or no console
   don't;
@@ -135,8 +135,13 @@ def check_shift_console_key_opens_output(ctx):
     calls, visible = loop(ctx, [(0, KEY, 0x60, 1)], 0, shift=True, returns={"Con_IsActive": 0})
     assert calls == [("Con_IsActive", 0), ("Con_ToggleConsole",), ("Con_ToggleConsoleOutput",)], calls
     assert visible in (None, 0), f"the Store's own toggle left the output at {visible}"
-    calls, visible = loop(ctx, [(0, KEY, 0x60, 1)], 1, shift=True, returns={"Con_IsActive": 1}, visible=1)
+    # open with the output hidden: the output is shown
+    calls, visible = loop(ctx, [(0, KEY, 0x60, 1)], 1, shift=True, returns={"Con_IsActive": 1}, visible=0)
     assert calls == [("Con_IsActive", 0), ("Con_ToggleConsoleOutput",)], calls
+    assert visible in (None, 0), f"the Store's own toggle left the output at {visible}"
+    # open with the output showing: B0133, the console closes (the same key opens and closes it)
+    calls, visible = loop(ctx, [(0, KEY, 0x7E, 1)], 1, shift=True, returns={"Con_IsActive": 1}, visible=1)
+    assert calls == [("Con_IsActive", 0), ("Con_ToggleConsole",)], calls
     assert visible in (None, 1), f"the Store's own toggle left the output at {visible}"
 
 

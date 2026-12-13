@@ -3,7 +3,8 @@
 // The Store's Com_EventLoop (14039BC20, which inlines CL_CharEvent) with the console's input put back where the
 // Store removed it, as the server does it (004FFE20 CL_KeyEvent, 00501520 CL_CharEvent):
 // - The console key: the Store's CL_KeyEvent (1401A70B0) only toggles the output window, with Shift, where the
-//   server toggles the console (Con_ToggleConsole; with Shift, opening it first if closed, then the output). Where
+//   server toggles the console (Con_ToggleConsole; with Shift, opening it first if closed, then the output, and here
+//   closing it when it is open with its output showing, B0133). Where
 //   its CL_KeyEvent reached that point (a first press of ` or ~, down, and not stopped by sv_disableClientConsole
 //   outside a local server), the Store's toggle is undone and the server's done.
 // - Console_Key: where the server calls it (down, the console's catcher on, not the console key or Escape, no
@@ -93,7 +94,16 @@ static void Con_KeyEvent_Enhanced(int key, int down, int keyCatchers)
 		if (keys[K_SHIFT].down)
 		{
 			con.outputVisible = !con.outputVisible;  // the Store's toggle, undone
-			if (!Con_IsActive(LOCAL_CLIENT_0))
+			const bool open = Con_IsActive(LOCAL_CLIENT_0);
+			if (open && con.outputVisible)
+			{
+				// B0133: an open console showing its output closes, so the same key (~ is Shift+` on most keyboards)
+				// opens and closes it; the server only ever toggled the output window with Shift, leaving the console
+				// open until ` was pressed without it
+				Con_ToggleConsole();
+				return;
+			}
+			if (!open)
 				Con_ToggleConsole();
 			Con_ToggleConsoleOutput();
 		}
