@@ -19,6 +19,8 @@ original's 62.5 and 30), 0 to 1000; 0 is no cap of its own (`com_maxfps` only). 
 user's gamertag, which the enhanced build doesn't have, so the name was blank. It's now the `name` setting, "Player"
 until you set it: add `seta name "YourName"` to `t6_enhanced.cfg` (with the game closed), and the menus, scoreboard and
 lobby show it. At most 31 characters. Multiplayer only for now.
+The menus' player card (top right) showed no name all the same: its expression, GetSelfGamertag, gave a name only to a
+player connected to Xbox Live. P0033 has it give the record's name whenever there is one (B0135).
 
 **P0024, the enhanced build's options in the settings menu** (`enhanced/lui/lui_cod_fileio.cpp`). LUI's menus are
 compiled Lua in the fastfiles, loaded through `LUI_CoD_GetRawFile`. After the menus, `LUI_CoD_Init` requires

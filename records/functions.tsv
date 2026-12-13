@@ -1127,3 +1127,4 @@ CoDMPServer_PC	0052CE20	matches	src/client_mp/partyhost.cpp	PartyHost_HandleJoin
 CoDMPServer_PC	006C0820	matches	src/qcommon/common.cpp	Com_UseRawUDP; tests/differential/test_common.py
 CoDMPServer_PC	006CAEA0	matches	src/qcommon/msg.cpp	MSG_ReadFloat; tests/differential/test_msg.py
 t6mp_msstore	1401E7820	matches	src/client_mp/partyhost.cpp	PartyHost_HandleJoinPartyRequest (Party_NetAdrToPlatformNetAdr, Com_UseRawUDP, MSG_ReadFloat, Party_IsInTempBannedXuidList, Party_MsgPrint and Party_CloseDWConnectionIfDone inlined; well-formed requests only, as on the server); tests/differential/test_partyhost.py
+t6mp_msstore	140451730	matches	src/universal/com_expressions_eval.cpp	GetSelfGamertag (the record's connection test inlined); tests/differential/test_com_expressions_eval.py
