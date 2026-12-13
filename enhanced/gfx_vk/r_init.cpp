@@ -234,6 +234,9 @@ void R_PreCreateWindow()
 }
 
 static void EnterExclusive();
+// r_fullscreen 1 became 2 for want of exclusive fullscreen (R_CreateDeviceInternal): the window's parameters were made
+// for mode 1, whose position (vid_xpos, vid_ypos) a borderless window must not take
+static bool s_borderlessFallback;
 
 // 14071FEA0 (Store only; name made up), Vulkan: the renderer for `hwnd`, its swapchain at the description's size.
 // Exclusive fullscreen is requested on r_monitor's monitor when wndParms asks for it, taken by R_SetFullscreenOutput,
@@ -314,14 +317,15 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 	if (wndParms->fullscreen && !gfxvk::g_renderer->device.fullScreenExclusive)
 	{
 		// a driver with no exclusive fullscreen at all can't do r_fullscreen 1 (docs/vulkan-renderer.md, "Decided"):
-		// said so, and the game is a window (r_fullscreen 0) rather than minimized for good, which is what failing to
+		// said so, and the game is a borderless window covering the monitor (r_fullscreen 2, R_InitHardware sets the
+		// mode and the window up just after this returns), rather than minimized for good, which is what failing to
 		// take the display does (and would do again every frame, RB_SwapBuffers)
 		Report("Vulkan: this graphics driver has no exclusive fullscreen (VK_EXT_full_screen_exclusive): r_fullscreen 1 "
-		       "is not available with it, so the game runs in a window (r_fullscreen 0; 2 is a borderless window)");
-		DvarValue windowed;
-		windowed.integer = 0;
-		Dvar_SetVariant(const_cast<dvar_t *>(r_fullscreen), windowed, DVAR_SOURCE_INTERNAL);
-		R_UpdateWindowStyle(wndParms);
+		       "is not available with it, so the game runs in a borderless window covering the monitor (r_fullscreen 2)");
+		s_borderlessFallback = true;
+		DvarValue borderless;
+		borderless.integer = 2;
+		Dvar_SetVariant(const_cast<dvar_t *>(r_fullscreen), borderless, DVAR_SOURCE_INTERNAL);
 	}
 	else if (wndParms->fullscreen)
 	{
@@ -459,7 +463,17 @@ bool R_InitHardware(const GfxWindowParms *wndParms)
 	if (r_fullscreen != nullptr && Dvar_GetInt(r_fullscreen) == 2)
 	{
 		R_SetDefaultModeDvar();
-		R_UpdateWindowStyle(wndParms);
+		GfxWindowParms placed = *wndParms;
+		if (s_borderlessFallback)
+		{
+			// at the monitor's corner, as the exe places a window it makes for mode 2
+			int width = 0, height = 0;
+			R_GetMonitorDimensions(&placed.x, &placed.y, &width, &height);
+			store_wndParms.x = placed.x;
+			store_wndParms.y = placed.y;
+			s_borderlessFallback = false;
+		}
+		R_UpdateWindowStyle(&placed);
 	}
 	Dvar_SetIntFromSource(store_r_resolution, wndParms->displayHeight, DVAR_SOURCE_INTERNAL);
 	Dvar_SetIntFromSource(store_r_fontResolution, 720, DVAR_SOURCE_INTERNAL);

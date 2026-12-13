@@ -618,7 +618,7 @@ winevulkan reports one of its own). What the runs found, fixed:
   device's targets take at or below it, in DX(multiSampleType) too, since the engine picks its resolve shaders by it.
 - A pass over the back buffer now ends at the swapchain image's real size, and a swapchain that no longer fits its
   window's client area is made again (once per window size), as Windows sizes a swapchain by its window.
-- r_fullscreen 1 with no exclusive fullscreen (winevulkan has none): see "Decided".
+- r_fullscreen 1 with no exclusive fullscreen (winevulkan has none): see "Decided" (now a borderless window).
 - Textures uploaded by the zones' loaders sat in the upload batch until it filled, so draws sampled them before they
   were uploaded (the menu's logo was missing): the batch is now submitted before each frame, and an image still in it
   is drawn in the layout it will have then.
@@ -647,8 +647,10 @@ runs on the driver's own Direct3D 11.
   and re-acquires on activation, as the engine already minimises and restores. `r_fullscreen 0` is a window and
   `r_fullscreen 2` the borderless window it is today (R_InitHardware, R_UpdateWindowStyle), both with immediate
   presentation. A driver without the extension can't do mode 1: the renderer says so at start-up and does not
-  quietly use a borderless window. It runs in a window instead (r_fullscreen set to 0), since what failing to take the
-  display does (minimizing, as the Direct3D build does) would otherwise happen again every frame.
+  quietly pass a borderless window off as exclusive: it reports it, and sets r_fullscreen to 2, the borderless window
+  covering the monitor, which is the closest to what mode 1 asks for (an ordinary window, which it used before, sat
+  offset by its title bar and border on a screen its size and lost as much at the right and bottom). What failing to
+  take the display does in the Direct3D build (minimizing) would otherwise happen again every frame.
 
 - **No DXGI at start-up either.** Two of the exe's start-up functions outside the 147 Direct3D 11 functions used
   DXGI, and one of them made a Direct3D device, and so did one of the enhanced Direct3D build's that the Vulkan build
