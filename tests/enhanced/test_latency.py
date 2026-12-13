@@ -127,8 +127,8 @@ def check_swap_chain_waitable_acquired(ctx):
                                                                       ri.window_parms(0x5150, False)], "int", setup, fk,
                              ob)
             assert not isinstance(got[0], str), f"input {i}: {got[0]}"
-            if got[0] in (-1, 0xFFFFFFFF):
-                continue  # the NVAPI device was refused: the function returns before the swap chain matters
+            if got[0] & 0x80000000:
+                continue  # no swap chain was made (P0031: its factory or its creation failed): nothing to wait on
             calls = [c for c in got[3] if c[0] == "com" and c[1] in ("IDXGISwapChain", "IUnknown") and
                      c[2] in (0, 31 * 8, 33 * 8)]
             handle = struct.unpack("<Q", read(got[2], v["s_frameLatencyWaitable"], 8))[0]

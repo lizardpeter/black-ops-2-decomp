@@ -107,6 +107,13 @@ inline HRESULT IDXGIFactory1_EnumAdapters1(IDXGIFactory1 *factory, UINT index, I
 {
 	return T6_COM_CALL(factory, 12, HRESULT(WINAPI *)(IDXGIFactory1 *, UINT, IDXGIAdapter1 **), index, adapter);
 }
+// IDXGIFactory::CreateSwapChain (slot 10)
+inline HRESULT IDXGIFactory1_CreateSwapChain(IDXGIFactory1 *factory, void *device, DXGI_SWAP_CHAIN_DESC *desc,
+                                             IDXGISwapChain **swapChain)
+{
+	return T6_COM_CALL(factory, 10, HRESULT(WINAPI *)(IDXGIFactory1 *, void *, DXGI_SWAP_CHAIN_DESC *, IDXGISwapChain **),
+	                   device, desc, swapChain);
+}
 
 // IDXGIAdapter: EnumOutputs (slot 7), GetDesc (slot 8)
 inline HRESULT IDXGIAdapter_EnumOutputs(void *adapter, UINT index, IDXGIOutput **output)

@@ -1,6 +1,10 @@
 #ifdef T6_STORE
 #include "gfx_d3d/r_nvapi.h"
 
+// Whether the last call made its device with Direct3D 11 because NVAPI is unavailable (P0031: the device R_PreCreateWindow
+// keeps is the renderer's, and R_CreateDeviceInternal sets it up by who made it)
+bool r_nvapiDeviceFallback;
+
 extern "C" int NvAPI_D3D11_CreateDevice(
 	IDXGIAdapter1 *adapter, D3D_DRIVER_TYPE driverType, void *software, UINT flags,
 	const D3D_FEATURE_LEVEL *featureLevels, UINT featureLevelCount, UINT sdkVersion,
@@ -10,7 +14,8 @@ extern "C" int NvAPI_D3D11_CreateDevice(
 	const int status = R_NvAPICreateDevice(adapter, driverType, software, flags, featureLevels,
 	                                     featureLevelCount, sdkVersion, device, featureLevel,
 	                                     immediateContext, supportedLevel);
-	if (!R_NvAPIUnavailable(status))
+	r_nvapiDeviceFallback = R_NvAPIUnavailable(status);
+	if (!r_nvapiDeviceFallback)
 		return status;
 
 	D3D_FEATURE_LEVEL level;

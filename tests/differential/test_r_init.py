@@ -68,10 +68,12 @@ D3D = {("IDXGIFactory", 12 * 8): "ip", ("IDXGIFactory", 8 * 8): "qi", ("IDXGIFac
        ("ID3D11Device", 0): "pp", ("ID3D11Device", 2 * 8): "", ("ID3D11Device", 30 * 8): "iip",
        ("ID3D11Device", 3 * 8): "ppp", ("ID3D11DeviceContext", 2 * 8): "", ("ID3D11DeviceContext", 7 * 8): "iip",
        ("ID3D11DeviceContext", 16 * 8): "iip", ("IDXGISwapChain", 15 * 8): "p", ("IDXGISwapChain", 11 * 8): "pp",
-       ("IDXGIOutput", 7 * 8): "p", ("IDXGIOutput", 2 * 8): ""}
+       ("IDXGIOutput", 7 * 8): "p", ("IDXGIOutput", 2 * 8): "",
+       # IDXGIFactory::CreateSwapChain: the enhanced build's swap chain on the device it keeps (P0031)
+       ("IDXGIFactory", 10 * 8): "ppp"}
 DUMPS = {("IDXGIAdapter", 6 * 8): {0: 16}, ("IUnknown", 6 * 8): {0: 16}, ("ID3D11Device", 0): {0: 16},
          ("ID3D11Device", 3 * 8): {0: 24}, ("ID3D11DeviceContext", 7 * 8): {2: 32},
-         ("ID3D11DeviceContext", 16 * 8): {2: 32}}
+         ("ID3D11DeviceContext", 16 * 8): {2: 32}, ("IDXGIFactory", 10 * 8): {1: 0x48}}
 
 
 def m_():
@@ -201,6 +203,15 @@ def device_setup(p):
         def out_obj(kind):
             return lambda call: (call.out_object(len(call.args) - 1, kind), 0)[1]
 
+        def create_swap_chain(call):  # as D3D11CreateDeviceAndSwapChain's swap chain (create_device)
+            if not p["create_ok"]:
+                return 0x887A0004
+            if p["swapchain"]:
+                call.out_object(2, "IDXGISwapChain")
+            else:
+                call.write(call.arg(2), bytes(8))
+            return 0
+        model.results[("IDXGIFactory", 10 * 8)] = create_swap_chain
         model.results[("IDXGIFactory", 12 * 8)] = lambda call: (
             call.out_object(1, "IDXGIAdapter") if p["enum_hr"] >= 0 else None, p["enum_hr"])[1]
         model.results[("ID3D11Device", 0)] = out_obj("IUnknown")

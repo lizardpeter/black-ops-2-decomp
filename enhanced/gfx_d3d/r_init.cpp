@@ -16,6 +16,8 @@
 // shown unscaled at its buffers' size where the blit model stretched it to the display mode. A change of r_fullscreen
 // restarts the renderer (R_CheckVidRestartDvars), so each swap chain is made for one of the two. P0005's device latency
 // of one frame applies to both.
+// P0031 (B0126, B0127, B0128): R_PreCreateWindow bounds r_mode's list, frees what it allocates and fails clearly without
+// DXGI, and the device it chooses the adapter with is the renderer's: R_CreateDeviceInternal makes only the swap chain.
 // Store build only. Everything else is the original's (src/gfx_d3d/r_init.cpp).
 #ifdef T6_STORE
 #define T6_SOURCE "gfx_d3d/r_init.cpp"
@@ -24,10 +26,13 @@
 
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_nvapi.h"
+#include "qcommon/qcommon.h"
 #include "t6_static.h"
 #include "universal/dvar.h"
 #include "win32/win_local.h"
 
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 extern const dvar_t *r_aaSamples;
@@ -66,6 +71,10 @@ bool r_flipSwapChain;  // the current swap chain is flip model (false: the origi
 bool r_latencyWaitable = true;
 static bool s_tearingChecked;
 static bool s_nvapiFallback;
+// P0031: whether NVAPI made the device dx keeps (R_PreCreateWindow's, or R_CreateDeviceInternal's own when there is
+// none), and whether R_CreateDeviceInternal has set that device up (stereo, multisampling, TXAA): once per device.
+static bool s_deviceByNvAPI;
+static bool s_deviceSetUp;
 
 #ifndef T6_VULKAN  // the Vulkan renderer asks no DXGI factory (enhanced/gfx_vk/r_init.cpp)
 // Whether DXGI can present with tearing (IDXGIFactory5::CheckFeatureSupport(PRESENT_ALLOW_TEARING)); false with a
@@ -230,9 +239,62 @@ void R_WaitForFrameLatency()
 }
 
 #ifndef T6_VULKAN  // the Vulkan renderer makes its own device (enhanced/gfx_vk/r_init.cpp)
-// src: Store 14071FEA0 R_CreateDeviceInternal. Enhanced: when the device and its flip-model swap chain can't be made,
-// they are made again with the next description down (without the waitable object, then the original swap chain);
-// the device queues at most one frame; and the waitable object is taken (P0007).
+// P0031: a device on the adapter R_PreCreateWindow chose (dx.adapterIndex), made as R_PreCreateWindow makes one (through
+// NVAPI on NVIDIA's, feature level 10_0 or above), for when dx has none (R_CreateDeviceInternal).
+static HRESULT R_CreateAdapterDevice()
+{
+	IDXGIFactory1 *factory;
+	HRESULT hr = CreateDXGIFactory1(&IID_IDXGIFactory1, (void **)&factory);
+	if (hr < 0)
+		return hr;
+	IDXGIAdapter1 *adapter;
+	hr = IDXGIFactory1_EnumAdapters1(factory, DX(adapterIndex), &adapter);
+	IUnknown_Release(factory);
+	if (hr < 0)
+		return hr;
+	ID3D11Device *device = nullptr;
+	ID3D11DeviceContext *context = nullptr;
+	D3D_FEATURE_LEVEL featureLevel = static_cast<D3D_FEATURE_LEVEL>(0);
+	bool byNvAPI = false;
+	if (DX(vendorId) == 0x10DE)
+	{
+		if (!DX(nvInitialized))
+			DX(nvInitialized) = NvAPI_Initialize() == 0;
+		int supportedLevel = 0;
+		const int status = NvAPI_D3D11_CreateDevice(adapter, D3D_DRIVER_TYPE_UNKNOWN, nullptr, 0, s_featureLevels, 3,
+		                                            D3D11_SDK_VERSION, &device, &featureLevel, &context,
+		                                            &supportedLevel);
+		hr = status == 0 && supportedLevel >= 1 ? 0 : -1;
+		byNvAPI = !r_nvapiDeviceFallback;
+	}
+	else
+	{
+		hr = D3D11CreateDevice(adapter, D3D_DRIVER_TYPE_UNKNOWN, nullptr, 0, s_featureLevels, 3, D3D11_SDK_VERSION,
+		                       &device, &featureLevel, &context);
+	}
+	IUnknown_Release(adapter);
+	if (hr >= 0 && featureLevel < D3D_FEATURE_LEVEL_10_0)
+		hr = -1;
+	if (hr < 0)
+	{
+		if (device)
+			IUnknown_Release(device);
+		if (context)
+			IUnknown_Release(context);
+		return hr;
+	}
+	DX(device) = device;
+	DX(context) = context;
+	s_deviceByNvAPI = byNvAPI;
+	s_deviceSetUp = false;
+	return 0;
+}
+
+// src: Store 14071FEA0 R_CreateDeviceInternal. Enhanced: when the flip-model swap chain can't be made, it's made again
+// with the next description down (without the waitable object, then the original swap chain); the device queues at
+// most one frame; and the waitable object is taken (P0007). The device is the one R_PreCreateWindow kept, on the
+// adapter it chose, and only the swap chain is made here (P0031, B0127): the original released that device and made
+// a second one, on the default adapter (D3D11CreateDeviceAndSwapChain with no adapter) whichever adapter it chose.
 HRESULT R_CreateDeviceInternal(HWND hwnd, int behaviorFlags, DXGI_SWAP_CHAIN_DESC *swapChainDesc,
                                const GfxWindowParms *wndParms)
 {
@@ -243,47 +305,27 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int behaviorFlags, DXGI_SWAP_CHAIN_DES
 	DX(needsShaderWarming) = Dvar_GetBool(r_shaderWarming);
 	DX(adapterFullscreenWidth) = GetSystemMetrics(SM_CXSCREEN);
 	DX(adapterFullscreenHeight) = GetSystemMetrics(SM_CYSCREEN);
-	IUnknown_Release(DX(device));
-	IUnknown_Release(DX(context));
-
-	IDXGIFactory1 *factory;
-	HRESULT hr = CreateDXGIFactory1(&IID_IDXGIFactory1, (void **)&factory);
-	if (hr < 0)
-		return hr;
-	IDXGIAdapter1 *adapter;
-	hr = IDXGIFactory1_EnumAdapters1(factory, DX(adapterIndex), &adapter);
-	if (hr < 0)
-		return hr;
-	IUnknown_Release(factory);
-
-	D3D_FEATURE_LEVEL featureLevel;
-	bool nvDeviceCreated = false;
-	if (DX(vendorId) == 0x10DE)
+	// B0127 (P0031): the renderer's device is the one R_PreCreateWindow chose the adapter with (or this function's own,
+	// from an earlier attempt R_Init retries), on that adapter: no second device. Only when there is none (dx keeps a
+	// context R_Shutdown left) is one made here, on the same adapter.
+	if (!DX(device))
 	{
-		if (!DX(nvInitialized))
-			DX(nvInitialized) = NvAPI_Initialize() == 0;
-		int supportedLevel;
-		int status = NvAPI_D3D11_CreateDeviceAndSwapChain(0, D3D_DRIVER_TYPE_HARDWARE, 0, 0, s_featureLevels, 3,
-		                                                  D3D11_SDK_VERSION, swapChainDesc, &DX(swapChain),
-		                                                  &DX(device), &featureLevel, &DX(context), &supportedLevel);
-		while (status != 0 && !R_NvAPIUnavailable(status)
-		       && swapChainDesc->SwapEffect == DXGI_SWAP_EFFECT_FLIP_DISCARD)
+		if (DX(context))
+			IUnknown_Release(DX(context));
+		DX(context) = nullptr;
+		const HRESULT made = R_CreateAdapterDevice();
+		if (made < 0)
+			return made;
+	}
+	if (!s_deviceSetUp)
+	{
+		if (DX(vendorId) == 0x10DE && s_deviceByNvAPI)
 		{
-			R_FallBack(swapChainDesc);
-			status = NvAPI_D3D11_CreateDeviceAndSwapChain(0, D3D_DRIVER_TYPE_HARDWARE, 0, 0, s_featureLevels, 3,
-			                                              D3D11_SDK_VERSION, swapChainDesc, &DX(swapChain),
-			                                              &DX(device), &featureLevel, &DX(context),
-			                                              &supportedLevel);
-		}
-		if (status == 0)
-		{
-			if (supportedLevel < 1)
-				return -1;
-			nvDeviceCreated = true;
 			if (NvAPI_Stereo_CreateHandleFromIUnknown(DX(device), &DX(nvStereoHandle)) == 0)
 			{
-				NvAPI_Stereo_IsActivated(DX(nvStereoHandle), (unsigned char *)&behaviorFlags);
-				DX(nvStereoActivated) = *(unsigned char *)&behaviorFlags != 0;
+				unsigned char stereoOn = 0;
+				NvAPI_Stereo_IsActivated(DX(nvStereoHandle), &stereoOn);
+				DX(nvStereoActivated) = stereoOn != 0;
 			}
 			else
 			{
@@ -296,45 +338,46 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int behaviorFlags, DXGI_SWAP_CHAIN_DES
 			if (TxaaOpenDX(&DX(txaaCtx), DX(device), DX(context)) == 0)
 				Dvar_SetBool(r_txaaSupported, true);
 		}
-		else if (!R_NvAPIUnavailable(status))
+		else if (DX(vendorId) == 0x10DE)
 		{
-			return -1;
-		}
-	}
-	if (!nvDeviceCreated)
-	{
-		HRESULT created = D3D11CreateDeviceAndSwapChain(0, D3D_DRIVER_TYPE_HARDWARE, 0, 0, s_featureLevels, 3,
-		                                                D3D11_SDK_VERSION, swapChainDesc, &DX(swapChain),
-		                                                &DX(device), &featureLevel, &DX(context));
-		while (created < 0 && swapChainDesc->SwapEffect == DXGI_SWAP_EFFECT_FLIP_DISCARD)
-		{
-			R_FallBack(swapChainDesc);
-			created = D3D11CreateDeviceAndSwapChain(0, D3D_DRIVER_TYPE_HARDWARE, 0, 0, s_featureLevels, 3,
-			                                        D3D11_SDK_VERSION, swapChainDesc, &DX(swapChain), &DX(device),
-			                                        &featureLevel, &DX(context));
-		}
-		if (created < 0)
-			return created;
-		if (DX(vendorId) == 0x10DE)
-		{
-			// The settings selected for the NVIDIA path can request unsupported multisampled render targets.
+			// NVAPI is unavailable: the settings selected for the NVIDIA path can request unsupported multisampled
+			// render targets.
 			s_nvapiFallback = true;
 			DX(multiSampleType) = 1;
 			DX(multiSampleQuality) = 0;
 			DX(nvStereoActivated) = false;
 		}
+		s_deviceSetUp = true;
 	}
 
+	// The swap chain, on the device's own factory: flip model, the next description down when it's refused (P0005)
 	IDXGIDevice1 *dxgiDevice;
+	IDXGIAdapter1 *adapter;
+	IDXGIFactory1 *factory;
 	IUnknown_QueryInterface(DX(device), &IID_IDXGIDevice1, (void **)&dxgiDevice);
 	IDXGIDevice1_SetMaximumFrameLatency(dxgiDevice, 1);  // at most one frame queued for the display
 	IDXGIObject_GetParent(dxgiDevice, &IID_IDXGIAdapter1, (void **)&adapter);
-	hr = IDXGIObject_GetParent(adapter, &IID_IDXGIFactory1, (void **)&factory);
-	IDXGIFactory1_MakeWindowAssociation(factory, hwnd,
-	                                    DXGI_MWA_NO_WINDOW_CHANGES | DXGI_MWA_NO_ALT_ENTER | DXGI_MWA_NO_PRINT_SCREEN);
-	IUnknown_Release(factory);
+	HRESULT hr = IDXGIObject_GetParent(adapter, &IID_IDXGIFactory1, (void **)&factory);
+	if (hr >= 0)
+	{
+		hr = IDXGIFactory1_CreateSwapChain(factory, DX(device), swapChainDesc, &DX(swapChain));
+		while (hr < 0 && swapChainDesc->SwapEffect == DXGI_SWAP_EFFECT_FLIP_DISCARD)
+		{
+			R_FallBack(swapChainDesc);
+			hr = IDXGIFactory1_CreateSwapChain(factory, DX(device), swapChainDesc, &DX(swapChain));
+		}
+		if (hr >= 0)
+			IDXGIFactory1_MakeWindowAssociation(factory, hwnd, DXGI_MWA_NO_WINDOW_CHANGES | DXGI_MWA_NO_ALT_ENTER
+			                                                       | DXGI_MWA_NO_PRINT_SCREEN);
+		IUnknown_Release(factory);
+	}
 	IUnknown_Release(adapter);
 	IUnknown_Release(dxgiDevice);
+	if (hr < 0)
+	{
+		DX(swapChain) = nullptr;
+		return hr;
+	}
 	r_flipSwapChain = swapChainDesc->SwapEffect == DXGI_SWAP_EFFECT_FLIP_DISCARD;
 	R_AcquireFrameLatencyWaitable((swapChainDesc->Flags & DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT) != 0);
 
@@ -386,6 +429,250 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int behaviorFlags, DXGI_SWAP_CHAIN_DES
 	ID3D11DeviceContext_VSSetConstantBuffers(DX(context), 0, 4, DX(constBuffer));
 	ID3D11DeviceContext_PSSetConstantBuffers(DX(context), 0, 4, DX(constBuffer));
 	return hr;
+}
+#endif  // !T6_VULKAN
+#ifndef T6_VULKAN  // the Vulkan renderer lists the monitors' modes without DXGI (enhanced/gfx_vk/r_init.cpp)
+// P0031: R_PreCreateWindow without its three bugs, and the device it chooses the adapter with kept as the renderer's.
+extern "C" const dvar_t *store_r_monitorCount;  // 1427E7008
+const dvar_t *_Dvar_RegisterEnum(const char *dvarName, const char **valueList, int defaultIndex, unsigned int flags);
+void R_ValidateModeDvar(bool external);
+[[noreturn]] void R_FatalInitError();  // 14071E350 (its message parameter dropped: src/gfx_d3d/r_init_store.cpp)
+extern const dvar_t *r_mode;
+int R_CompareModes(const void *a, const void *b);
+
+static const int R_MODE_LIST_MAX = 512;  // r_mode's and each r_mode%i's table hold 512 names and the null after them
+
+// The console's line for what R_PreCreateWindow left out or why it stops. MP only: the Store exe compiled
+// Com_PrintError out, and the console that prints (enhanced/client/cl_console.cpp, P0026) isn't identified in the
+// Zombies exe yet, so there the error box (R_FatalInitError) is all the player sees, as in the original.
+#ifndef T6_STORE_ZM
+#define R_DISPLAY_MODE_PRINT(...) Com_Printf(8, __VA_ARGS__)
+#else
+#define R_DISPLAY_MODE_PRINT(...) ((void)0)
+#endif
+
+[[noreturn]] static void R_DisplayModeFatal(const char *why)
+{
+	R_DISPLAY_MODE_PRINT("^1%s\n", why);
+	(void)why;
+	R_FatalInitError();
+}
+
+// The r_mode strings of a list of unique modes, as the original's (src/gfx_d3d/r_init_store.cpp R_BuildModeNames)
+static int R_BuildModeNames(const int (*modes)[2], int modeCount, const char **names, char **text)
+{
+	int defaultMode = 0;
+	int i = 0;
+	for (; i < modeCount; ++i)
+	{
+		names[i] = *text;
+		*text += sprintf(*text, "%ix%i", modes[i][0], modes[i][1]) + 1;
+		if (modes[defaultMode][0] < 640 || modes[defaultMode][1] < 480)
+			defaultMode = i;
+	}
+	names[i] = nullptr;
+	return defaultMode;
+}
+
+// The unique sizes of 800 x 600 or more among an output's modes, added to the list while it has room (B0126: the
+// original's had no bound). Returns how many it had no room for.
+static int R_AddUniqueModes(unsigned int monitor, int (*modes)[2], int *modeCount)
+{
+	int dropped = 0;
+	for (unsigned int i = 0; i < DX(displayModeCount)[monitor]; ++i)
+	{
+		const int width = static_cast<int>(DX(displayModes)[monitor][i].Width);
+		const int height = static_cast<int>(DX(displayModes)[monitor][i].Height);
+		int j = 0;
+		while (j < *modeCount && !(modes[j][0] == width && modes[j][1] == height))
+			++j;
+		if (j == *modeCount && width >= 800 && height >= 600)
+		{
+			if (*modeCount == R_MODE_LIST_MAX)
+			{
+				++dropped;
+				continue;
+			}
+			modes[*modeCount][0] = width;
+			modes[*modeCount][1] = height;
+			++*modeCount;
+		}
+	}
+	return dropped;
+}
+
+// An output's display modes into dx.displayModes[monitor], as the original's, with the mode buffer freed (B0127).
+static void R_ListOutputModes(IDXGIOutput *output, unsigned int monitor)
+{
+	UINT modeCount = 512;
+	DXGI_MODE_DESC *modes = new DXGI_MODE_DESC[512];
+	DX(displayModeCount)[monitor] = 0;
+	HRESULT hr = IDXGIOutput_GetDisplayModeList(output, DXGI_FORMAT_R8G8B8A8_UNORM, DXGI_ENUM_MODES_SCALING,
+	                                            &modeCount, modes);
+	if (hr == DXGI_ERROR_NOT_CURRENTLY_AVAILABLE)
+	{
+		DEVMODEA devMode;
+		if (GetSystemMetrics(SM_REMOTESESSION))
+		{
+			devMode.dmSize = sizeof(devMode);
+			if (EnumDisplaySettingsA(nullptr, ENUM_CURRENT_SETTINGS, &devMode))
+			{
+				hr = 0;  // S_OK
+				modeCount = 1;
+				modes[0].Width = devMode.dmPelsWidth;
+				modes[0].Height = devMode.dmPelsHeight;
+				modes[0].Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+				modes[0].RefreshRate.Numerator = 60;
+				modes[0].RefreshRate.Denominator = 1;
+				modes[0].ScanlineOrdering = 1;  // progressive
+				modes[0].Scaling = 1;           // centered
+			}
+		}
+	}
+	else if (hr == DXGI_ERROR_MORE_DATA)
+	{
+		hr = IDXGIOutput_GetDisplayModeList(output, DXGI_FORMAT_R8G8B8A8_UNORM, DXGI_ENUM_MODES_SCALING, &modeCount,
+		                                    nullptr);
+		if (hr >= 0)
+		{
+			delete[] modes;
+			modes = new DXGI_MODE_DESC[modeCount];
+			hr = IDXGIOutput_GetDisplayModeList(output, DXGI_FORMAT_R8G8B8A8_UNORM, DXGI_ENUM_MODES_SCALING,
+			                                    &modeCount, modes);
+		}
+	}
+	if (hr >= 0)
+	{
+		for (UINT i = 0; i < modeCount && DX(displayModeCount)[monitor] < 512; ++i)
+		{
+			DX(displayModes)[monitor][DX(displayModeCount)[monitor]] = modes[i];
+			++DX(displayModeCount)[monitor];
+		}
+	}
+	delete[] modes;
+}
+
+// src: Store MP 14071F5A0, ZM 14071D150 R_PreCreateWindow. Enhanced (P0031):
+// - B0128: without a DXGI factory it's the renderer's fatal error, saying so in the console, instead of returning with
+//   r_mode never registered (the original's next read of r_mode faulted);
+// - B0126: r_mode lists at most 512 sizes, the room its table has: further sizes from the later outputs are left out
+//   (each output's own r_mode%i still lists all of its sizes, at most 512 as its modes are);
+// - B0127: each output's mode buffer is freed, and so are the device and context of an NVIDIA adapter NVAPI turns down;
+//   the device kept for the chosen adapter is the one R_CreateDeviceInternal renders with (no second device).
+// Everything else is the original's, in the same order.
+void R_PreCreateWindow()
+{
+	DX(adapterFullscreenWidth) = GetSystemMetrics(SM_CXSCREEN);
+	DX(adapterFullscreenHeight) = GetSystemMetrics(SM_CYSCREEN);
+	IDXGIFactory1 *factory;
+	if (CreateDXGIFactory1(&IID_IDXGIFactory1, reinterpret_cast<void **>(&factory)) < 0)
+		R_DisplayModeFatal("DXGI is unavailable: no display adapter or mode can be listed");
+	IDXGIAdapter1 *adapter;
+	for (int adapterIndex = 0; IDXGIFactory1_EnumAdapters1(factory, adapterIndex, &adapter) >= 0; ++adapterIndex)
+	{
+		DXGI_ADAPTER_DESC adapterDesc;
+		IDXGIAdapter_GetDesc(adapter, &adapterDesc);
+		ID3D11Device *device;
+		ID3D11DeviceContext *context;
+		D3D_FEATURE_LEVEL featureLevel;
+		bool byNvAPI = false;
+		if (adapterDesc.VendorId == 0x10DE)
+		{
+			if (!DX(nvInitialized))
+				DX(nvInitialized) = NvAPI_Initialize() == 0;
+			int supportedLevel;
+			if (NvAPI_D3D11_CreateDevice(adapter, D3D_DRIVER_TYPE_UNKNOWN, nullptr, 0, s_featureLevels, 3,
+			                             D3D11_SDK_VERSION, &device, &featureLevel, &context, &supportedLevel) != 0)
+			{
+				IUnknown_Release(adapter);
+				continue;
+			}
+			if (supportedLevel < 1)
+			{
+				IUnknown_Release(device);  // B0127: the original kept them
+				IUnknown_Release(context);
+				IUnknown_Release(adapter);
+				continue;
+			}
+			byNvAPI = !r_nvapiDeviceFallback;
+		}
+		else if (D3D11CreateDevice(adapter, D3D_DRIVER_TYPE_UNKNOWN, nullptr, 0, s_featureLevels, 3,
+		                           D3D11_SDK_VERSION, &device, &featureLevel, &context) < 0)
+		{
+			IUnknown_Release(adapter);
+			continue;
+		}
+		if (featureLevel < D3D_FEATURE_LEVEL_10_0)
+		{
+			IUnknown_Release(device);
+			IUnknown_Release(context);
+			IUnknown_Release(adapter);
+			continue;
+		}
+		for (DX(monitorCount) = 0; DX(monitorCount) < 8; ++DX(monitorCount))
+		{
+			IDXGIOutput *output = nullptr;
+			if (IDXGIAdapter_EnumOutputs(adapter, DX(monitorCount), &output) < 0)
+				break;
+			DXGI_OUTPUT_DESC outputDesc;
+			IDXGIOutput_GetDesc(output, &outputDesc);
+			R_ListOutputModes(output, DX(monitorCount));
+			IUnknown_Release(output);
+		}
+		IUnknown_Release(adapter);
+		if (DX(monitorCount) != 0)
+		{
+			DX(vendorId) = adapterDesc.VendorId;
+			DX(device) = device;
+			DX(context) = context;
+			DX(adapterIndex) = adapterIndex;
+			s_deviceByNvAPI = byNvAPI;
+			s_deviceSetUp = false;
+			break;
+		}
+		IUnknown_Release(device);
+		IUnknown_Release(context);
+	}
+	IUnknown_Release(factory);
+
+	// r_mode: the unique sizes of every output
+	int modes[R_MODE_LIST_MAX][2];
+	int modeCount = 0;
+	int dropped = 0;
+	for (unsigned int monitor = 0; monitor < DX(monitorCount); ++monitor)
+	{
+		qsort(DX(displayModes)[monitor], DX(displayModeCount)[monitor], sizeof(DXGI_MODE_DESC), R_CompareModes);
+		dropped += R_AddUniqueModes(monitor, modes, &modeCount);
+	}
+	if (dropped)
+		R_DISPLAY_MODE_PRINT("^3r_mode lists the first %i display sizes; %i more on the other monitors are in their "
+		                     "r_mode%%i\n", R_MODE_LIST_MAX, dropped);
+	if (modeCount == 0)
+		R_DisplayModeFatal("No valid resolutions of 800 x 600 or above found");
+	char *text = DX(modeText);
+	const int defaultMode = R_BuildModeNames(modes, modeCount, DX(resolutionNameTable), &text);
+	const dvar_t *existing = Dvar_FindMalleableVar("r_mode");
+	r_mode = _Dvar_RegisterEnum("r_mode", DX(resolutionNameTable), defaultMode, 0x21);
+	if (existing == nullptr)
+		R_ValidateModeDvar(false);
+
+	// r_mode1 ...: each output's own
+	text = DX(monitorModeText);
+	for (unsigned int monitor = 0; monitor < DX(monitorCount);)
+	{
+		if (DX(displayModeCount)[monitor] == 0)
+			R_DisplayModeFatal("No valid resolutions of 800 x 600 or above found");
+		int monitorModes = 0;
+		R_AddUniqueModes(monitor, modes, &monitorModes);  // at most 512: the output's own modes
+		if (monitorModes == 0)
+			R_DisplayModeFatal("No valid resolutions of 800 x 600 or above found");
+		const int defaultIndex = R_BuildModeNames(modes, monitorModes, DX(monitorResolutionNameTable)[monitor], &text);
+		++monitor;
+		char dvarName[32];
+		sprintf(dvarName, "r_mode%i", monitor);
+		_Dvar_RegisterEnum(dvarName, DX(monitorResolutionNameTable)[monitor - 1], defaultIndex, 0x4000);
+	}
+	Dvar_SetIntFromSource(store_r_monitorCount, DX(monitorCount), DVAR_SOURCE_INTERNAL);
 }
 #endif  // !T6_VULKAN
 #endif

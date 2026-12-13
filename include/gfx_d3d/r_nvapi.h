@@ -9,6 +9,7 @@ extern "C" int NvAPI_D3D11_CreateDevice(
 	ID3D11DeviceContext **immediateContext, int *supportedLevel);
 
 decltype(NvAPI_D3D11_CreateDevice) R_NvAPICreateDevice;
+extern bool r_nvapiDeviceFallback;  // enhanced/gfx_d3d/r_nvapi.cpp (P0031)
 
 inline bool R_NvAPIUnavailable(int status)
 {

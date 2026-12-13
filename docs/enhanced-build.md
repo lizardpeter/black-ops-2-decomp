@@ -139,6 +139,20 @@ functions write, and every call they make, for both builds).
 - **Resizing keeps working.** The render thread resizes the buffers with the swap chain's own flags (B0025).
 - A system that can't create the flip-model swap chain gets the original one.
 
+**P0031, start-up on one device:**
+- **One device, on the adapter the modes come from.** The original made a Direct3D device to choose the adapter, threw
+  it away and made a second one, on Windows' default adapter whichever one it had chosen (B0127). Now the device it
+  chose the adapter with is the renderer's, and only the swap chain is made afterwards, on that device.
+- **Up to 512 screen sizes.** With several monitors, more than 512 different sizes between them overflowed `r_mode`'s
+  list and the stack (B0126). `r_mode` now lists the first 512, and says in the console how many more the other
+  monitors have; each monitor's `r_mode1`, `r_mode2`, ... still lists all of its own.
+- **No leaks.** Each monitor's mode list and a device NVAPI turns down are freed (B0127).
+- **A clear error without DXGI.** Where DXGI is unavailable the game used to crash on the unregistered `r_mode`
+  (B0128); now it shows the renderer's error box, with the reason in the console (multiplayer).
+
+**P0030, memory size:** the game records the machine's memory size without the original's 4 GB cap (`sys_sysMB`,
+B0125), so a 16 GB machine reads 16384 instead of 4096.
+
 **P0009, one frame on the CPU:**
 - **Input read after the render thread is done.** The original lets the main thread read input and build the next
   frame while the render thread is still submitting the last one: two frames on the CPU, and when the render thread

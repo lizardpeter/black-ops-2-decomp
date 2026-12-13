@@ -2,9 +2,9 @@
 
 - The swap chain description is the original's with DXGI_SWAP_EFFECT_FLIP_DISCARD, plus
   DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING exactly when IDXGIFactory5 reports tearing support.
-- Device creation makes the original's calls, plus IDXGIDevice1::SetMaximumFrameLatency(1) on the DXGI device; when
-  the flip-model swap chain can't be created (D3D11 or NVAPI), it is created again with the original description
-  and the flip model is off from then on.
+- Device creation makes the original's calls on the device it keeps (P0031: R_PreCreateWindow's, with the swap chain
+  made on its factory), plus IDXGIDevice1::SetMaximumFrameLatency(1) on the DXGI device; when the flip-model swap
+  chain can't be created, it is created again with the original description and the flip model is off from then on.
 - RB_SwapBuffers presents with DXGI_PRESENT_ALLOW_TEARING exactly when the swap chain is flip model, tearing is
   allowed, the sync interval is 0 and the swap chain isn't in exclusive fullscreen; on the flip model the render targets bound before the present
   are bound again after it (and the references released); everything else is the original's.
@@ -96,95 +96,184 @@ def check_description_is_flip_model(ctx):
             assert exe == {a: b for a, b in want[2].items() if a < 0x180000000}, "the exe's globals differ"
 
 
+DX_DEVICE_FIELDS = ((ri.F["device"], 16), (ri.F["constBuffer"], 32), (ri.F["swapChain"], 8))
+NVAPI_CREATE = set()  # NvAPI_D3D11_CreateDeviceAndSwapChain's hooked addresses (nvapi_create below)
+CREATION_CALLS = {("com", "IDXGIFactory", 12 * 8), ("com", "IUnknown", 12 * 8), ("com", "IDXGIFactory", 10 * 8)}
+
+
+def objectified(ctx, calls):
+    """Object addresses inside dumped arguments (the constant buffers' array) as com.py's ids, read while the call's
+    model is still the machine's."""
+    objects = ctx.m._com.objects
+    def fix(x):
+        if not (isinstance(x, tuple) and x[:1] == ("bytes",) and len(x[1]) % 8 == 0):
+            return x
+        values = struct.unpack(f"<{len(x[1]) // 8}Q", x[1])
+        return ("objects", tuple(objects[v] if v in objects else v for v in values))
+    buffers = {("com", "ID3D11DeviceContext", 7 * 8), ("com", "ID3D11DeviceContext", 16 * 8)}  # VS/PSSetConstantBuffers
+    # a faked callee's arguments: an object passed by address (NVAPI's stereo handle and TXAA get the device)
+    ref = lambda x: ("ref",) + objects[x] if isinstance(x, int) and x in objects else x
+    return [c[:4] + tuple(fix(x) for x in c[4:]) if c[:3] in buffers else
+            c if c[0] == "com" else (c[0],) + tuple(ref(x) for x in c[1:]) for c in calls]
+
+
+def renumbered(calls):
+    """Calls with com.py's object ids renumbered per kind in order of first use: the original makes the device and
+    swap chain during the call, the enhanced build keeps the device it was given (P0031), so their ids differ."""
+    ids = {}
+
+    def obj(kind, oid):
+        return ids.setdefault((kind, oid), (kind, sum(1 for k in ids if k[0] == kind)))
+
+    def arg(x):
+        if isinstance(x, tuple) and x[:1] == ("obj",):
+            return ("obj", obj("?", x[1]))
+        if isinstance(x, tuple) and x[:1] == ("objects",):
+            return ("objects", tuple(obj(*v) if isinstance(v, tuple) else v for v in x[1]))
+        if isinstance(x, tuple) and x[:1] == ("ref",):
+            return ("ref",) + obj(x[1], x[2])
+        return x
+    return [c[:3] + (obj(c[1], c[3]),) + tuple(arg(x) for x in c[4:]) if c[0] == "com" else
+            (c[0],) + tuple(arg(x) for x in c[1:]) for c in calls]
+
+
+def nvapi_create(ctx):
+    NVAPI_CREATE.update(ctx.hooks({"NvAPI_D3D11_CreateDeviceAndSwapChain": 0}))
+
+
+def without_creation(calls, original):
+    """The device's creation set aside. The original: the old device and context released, the factory and adapter
+    enumerated (and that factory released), the device and swap chain made in one call. The enhanced build: the
+    device's latency (checked on its own) and the swap chain made on the device's factory (P0031)."""
+    out, released_factory, queried = [], False, False
+    for c in calls:
+        queried = queried or c[:3] == ("com", "ID3D11Device", 0)
+        if c[:3] in CREATION_CALLS:
+            continue
+        if original and not queried and c[:3] in (("com", "ID3D11Device", 16), ("com", "ID3D11DeviceContext", 16)):
+            continue
+        if original and c[:3] == ("com", "IDXGIFactory", 16) and not released_factory:
+            released_factory = True
+            continue
+        if c[0] in NVAPI_CREATE:
+            continue
+        out.append(c)
+    return out
+
+
 def _device_compare(ctx, inputs, extra_check):
+    """The original's machines where it makes a working device (not NVIDIA's: its device is checked by who made it in
+    test_graphics_startup.py): the enhanced build's calls on the device it keeps are the original's, apart from the
+    creation, and so is what it writes into the exe's globals apart from the device's own objects."""
     ctx.imports(ri.DEVICE_IMPORTS)
     fk, ob = ctx.hooks(ri.DEVICE_FAKES), ctx.hooks(ri.DEVICE_SEEN)
     used = 0
     for i, inp in enumerate(inputs):
+        p = inp["params"]
+        if p["vendor"] == 0x10DE or p["factory_hr"] < 0 or p["enum_hr"] < 0 or p["parent_hr"] < 0:
+            continue
         want = ctx.m.call(ctx.original("R_CreateDeviceInternal"), inp["args"], "int", inp["setup"], fk, ob)
         if isinstance(want[0], str):
             continue
+        want = want[:3] + (objectified(ctx, want[3]),)
         got = ctx.m.call(ctx.enhanced("R_CreateDeviceInternal"), inp["args"], "int", inp["setup"], fk, ob)
         assert not isinstance(got[0], str), f"input {i}: {got[0]}"
+        got = got[:3] + (objectified(ctx, got[3]),)
         used += 1
         extra_check(i, want, got)
-    assert used > 100, f"only {used} inputs ran"
+    assert used > 50, f"only {used} inputs ran"
+
+
+def exe_writes(writes):
+    skip = {ri.DX + off + k for off, n in DX_DEVICE_FIELDS for k in range(n)}
+    return {a: b for a, b in writes.items() if 0x140000000 <= a < 0x180000000 and a not in skip}
+
+
+def logged(writes):
+    """test_r_init.py's log of the imports' calls, without D3D11CreateDeviceAndSwapChain's (the original's device)."""
+    b = lambda a: writes.get(a, b"\0")
+    n = struct.unpack("<I", b"".join(b(ri.LOG + k) for k in range(4)))[0]
+    entries = [struct.unpack("<QQ", b"".join(b(ri.LOG + 8 + 16 * e + k) for k in range(16))) for e in range(n)]
+    return [e for e in entries if e[0] != 0xD3D]
 
 
 def check_device_limits_frame_latency(ctx):
-    """The original's inputs (the description is not flip model): the original's calls plus SetMaximumFrameLatency(1)
-    on the DXGI device, right after the QueryInterface that gets it."""
+    """The original's inputs (the description is not flip model), with the device R_PreCreateWindow kept in dx:
+    no device is made or released; SetMaximumFrameLatency(1) on the DXGI device right after the QueryInterface that
+    gets it; the swap chain made with the description on the device's own factory (P0031); everything else the
+    original's."""
     ri.D3D[("IUnknown", 12 * 8)] = "i"
 
     def extra(i, want, got):
         calls = [(ctx.canon.code(c[0]),) + tuple(c[1:]) for c in got[3]]  # reconstructed callees as the original's
+        assert not any(c[:3] in (("com", "ID3D11Device", 16), ("com", "ID3D11DeviceContext", 16)) for c in calls), \
+            f"input {i}: the kept device was released"
         latency = [k for k, c in enumerate(calls) if c[:3] == ("com", "IUnknown", 12 * 8)]
-        queried = any(c[:3] == ("com", "ID3D11Device", 0) for c in calls)
-        assert len(latency) == queried, f"input {i}: {calls}"
-        if queried:
-            assert calls[latency[0]][4:] == (1,), f"input {i}: {calls[latency[0]]}"
-            assert calls[latency[0] - 1][:3] == ("com", "ID3D11Device", 0), f"input {i}: not after the QueryInterface"
-            del calls[latency[0]]
-        assert calls == want[3], f"input {i}: calls differ"
+        assert len(latency) == 1 and calls[latency[0]][4:] == (1,), f"input {i}: {calls}"
+        assert calls[latency[0] - 1][:3] == ("com", "ID3D11Device", 0), f"input {i}: not after the QueryInterface"
+        made = [c for c in calls if c[:3] == ("com", "IDXGIFactory", 10 * 8)]
+        assert len(made) == 1 and made[0][4] == ("obj", 1), f"input {i}: {made}"  # the kept device, dx's first object
+        assert made[0][5] == ("bytes", inp_desc[i]), f"input {i}: not the description"
+        a, b = renumbered(without_creation(calls, False)), renumbered(without_creation(want[3], True))
+        assert a == b, f"input {i}: calls differ:\n{a}\n{b}"
         assert got[0] == want[0] and got[1] == want[1], f"input {i}: result or buffers differ"
-        exe = lambda w: {a: b for a, b in w.items() if a < 0x180000000}
-        assert exe(got[2]) == exe(want[2]), f"input {i}: the exe's globals differ"
+        assert logged(got[2]) == logged(want[2]), f"input {i}: the imports' calls differ"
+        g, w = exe_writes(got[2]), exe_writes(want[2])
+        diff = sorted(a for a in set(g) | set(w) if g.get(a) != w.get(a))
+        assert not diff, f"input {i}: the exe's globals differ at {[(hex(a), g.get(a), w.get(a)) for a in diff[:12]]}"
     # the description without the waitable flag (0xCC bytes have it): this check is about the device's latency, P0007's
     # acquisition of the waitable object is checked in test_latency.py
-    inputs = []
-    for inp in ri.CASES[-1]["inputs"]:
+    inputs, inp_desc = [], {}
+    for k, (inp, p) in enumerate(zip(ri.CASES[-1]["inputs"], ri.device_inputs())):
         args = list(inp["args"])
         desc = bytearray(args[2])
         desc[DESC_FLAGS] &= ~WAITABLE
         args[2] = bytes(desc)
-        inputs.append(dict(inp, args=args))
+        desc[0x30:0x38] = struct.pack("<Q", args[0])  # OutputWindow, as the function sets it
+        inp_desc[k] = bytes(desc)
+        inputs.append(dict(inp, args=args, params=p))
     _device_compare(ctx, inputs, extra)
 
 
 def check_device_falls_back_to_blit_model(ctx):
-    """A flip-model description the creation refuses (both paths): created again with the original's swap effect and
-    without ALLOW_TEARING; r_flipModel and r_allowTearing are then false."""
+    """A flip-model description the swap chain's creation refuses: made again without the waitable flag (if it had
+    it), then with the original's swap effect and without ALLOW_TEARING; r_flipModel and r_allowTearing are then
+    false. The device is the one dx keeps throughout (P0031): nothing is made again but the swap chain."""
     ri.D3D[("IUnknown", 12 * 8)] = "i"
     flip_va, tearing_va, _ = flags_of(ctx)
     seen = []
-
-    def refuse_flip(mu, desc_index):
-        desc = ri.stack_arg(mu, desc_index)
-        effect, flags = struct.unpack("<II", bytes(mu.mem_read(desc + DESC_SWAP_EFFECT, 8)))
-        seen.append((effect, flags))
-        return effect == FLIP_DISCARD
-
-    def d3d(m, mu):
-        if refuse_flip(mu, 7):
-            mu.reg_write(x86.UC_X86_REG_RAX, 0x887A0001)
-            return
-        ri.D3D11CreateDeviceAndSwapChain(m, mu)
-
-    def nv(mu):
-        if refuse_flip(mu, 7):
-            return -1
-        return ri.nv_create(mu)
-    ctx.imports(dict(ri.DEVICE_IMPORTS, **{"d3d11.dll!D3D11CreateDeviceAndSwapChain": (d3d, 12)}))
-    fk = ctx.hooks(dict(ri.DEVICE_FAKES, NvAPI_D3D11_CreateDeviceAndSwapChain=nv))
-    ob = ctx.hooks(ri.DEVICE_SEEN)
+    ctx.imports(ri.DEVICE_IMPORTS)
+    fk, ob = ctx.hooks(ri.DEVICE_FAKES), ctx.hooks(ri.DEVICE_SEEN)
     ran = 0
     for i, p in enumerate(ri.device_inputs(60, seed=5)):
         waitable = i % 2  # with the waitable flag the first fallback drops only that (P0007)
         desc = bytearray(0x48)
         struct.pack_into("<II", desc, DESC_SWAP_EFFECT, FLIP_DISCARD,
                          ALLOW_MODE_SWITCH | ALLOW_TEARING | (WAITABLE if waitable else 0))
-        if p["factory_hr"] < 0 or p["enum_hr"] < 0 or not p["create_ok"] or not p["swapchain"]:
+        if p["parent_hr"] < 0 or not p["create_ok"] or not p["swapchain"]:
             continue
-        p = dict(p, nv_status=0, nv_level=1)
+        base = ri.device_setup(p)
+
+        def setup(w, base=base):
+            base(w)
+            model = w.m._com
+            made = model.results[("IDXGIFactory", 10 * 8)]
+
+            def refuse_flip(call):
+                effect, flags = struct.unpack("<II", bytes(call.mu.mem_read(call.arg(1) + DESC_SWAP_EFFECT, 8)))
+                seen.append((effect, flags))
+                return 0x887A0001 if effect == FLIP_DISCARD else made(call)
+            model.results[("IDXGIFactory", 10 * 8)] = refuse_flip
         seen.clear()
         args = [0x5150, 0, bytes(desc), ri.window_parms(0x5150, False)]
-        got = ctx.m.call(ctx.enhanced("R_CreateDeviceInternal"), args, "int", ri.device_setup(p), fk, ob)
+        got = ctx.m.call(ctx.enhanced("R_CreateDeviceInternal"), args, "int", setup, fk, ob)
         assert not isinstance(got[0], str), f"input {i}: {got[0]}"
         want = [(FLIP_DISCARD, ALLOW_MODE_SWITCH | ALLOW_TEARING | WAITABLE)] if waitable else []
         want += [(FLIP_DISCARD, ALLOW_MODE_SWITCH | ALLOW_TEARING), (0, ALLOW_MODE_SWITCH)]
         assert seen == want, f"input {i}: {seen}"
         assert struct.unpack_from("<II", got[1][0], DESC_SWAP_EFFECT) == (0, ALLOW_MODE_SWITCH), f"input {i}"
         assert read(got[2], flip_va, 1, 1) == b"\0" and read(got[2], tearing_va, 1) == b"\0", f"input {i}: flags"
+        assert not any(c[0] in ("NvAPI_D3D11_CreateDeviceAndSwapChain",) for c in got[3]), f"input {i}"
         ran += 1
     assert ran > 10, f"only {ran} inputs ran"
 

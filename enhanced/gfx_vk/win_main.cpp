@@ -3,6 +3,7 @@
 #if defined(T6_STORE) && defined(T6_VULKAN)
 #include "win32/win_local.h"
 #include "enhanced/gfx_vk/vk_win32.h"
+#include "enhanced/sys_memory.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -14,7 +15,8 @@ void Sys_DetectCpuVendorAndName(char vendor[13], char name[49]);
 void Sys_GetPhysicalCpuCount(SysInfo *info);
 void Sys_NormalExit();
 
-// 14049AF90, Vulkan: as the faithful Sys_FindInfo (src/win32/win_main_store.cpp), with the video card's name from
+// 14049AF90, Vulkan: as the faithful Sys_FindInfo (src/win32/win_main_store.cpp), with the memory size of the enhanced
+// build's (P0030, enhanced/win32/win_main.cpp) and the video card's name from
 // Windows' primary display adapter (EnumDisplayDevicesA's description, gfxvk::Win32_PrimaryAdapter) instead of the
 // first DXGI adapter's: the two are the same card where the primary display is on DXGI's first adapter, which is how
 // DXGI orders them. Without an adapter it stays "Unknown video card", as the faithful one's does without DXGI.
@@ -54,19 +56,7 @@ void Sys_FindInfo()
 			exit(0);
 		}
 	}
-	const float total = static_cast<float>(totalPhys);
-	float scaled = total * 9.5367431640625e-07f;  // ceil(total / 1048576), inlined
-	int mb = static_cast<int>(scaled);
-	if (mb != static_cast<int>(0x80000000u) && static_cast<float>(mb) != scaled)
-	{
-		if (!(scaled < 0.0f))
-			mb++;
-		scaled = static_cast<float>(mb);
-	}
-	mb = static_cast<int>(scaled);
-	if (!(static_cast<float>(mb) * 1048576.0f >= total) || mb > 0x1000)  // comiss + jc: below, or unordered
-		mb = 0x1000;
-	sys_info.sysMB = mb;  // B0125, kept: no more than 4096
+	sys_info.sysMB = Sys_PhysicalMemoryMB(totalPhys);  // no 4 GB cap (P0030, B0125)
 
 	memcpy(sys_info.gpuDescription, "Unknown video card", 19);
 	gfxvk::Win32_PrimaryAdapter(sys_info.gpuDescription, sizeof(sys_info.gpuDescription));
