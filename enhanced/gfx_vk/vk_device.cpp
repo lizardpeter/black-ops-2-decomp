@@ -4,6 +4,8 @@
 #include "enhanced/gfx_vk/vk_device.h"
 #include "enhanced/gfx_vk/vk_lock.h"
 
+#include <stdio.h>
+
 namespace gfxvk {
 namespace {
 
@@ -381,6 +383,15 @@ bool CreateDevice(Device *device, const Host *host)
 	}
 	device->vki.GetPhysicalDeviceProperties(device->physical, &device->properties);
 	device->vki.GetPhysicalDeviceMemoryProperties(device->physical, &device->memory);
+	{
+		char text[400];
+		sprintf(text, "Vulkan: %s (vendor %04X, device %04X, driver %08X, Vulkan %u.%u.%u), exclusive fullscreen extension %s",
+		        device->properties.deviceName, device->properties.vendorID, device->properties.deviceID,
+		        device->properties.driverVersion, VK_API_VERSION_MAJOR(device->properties.apiVersion),
+		        VK_API_VERSION_MINOR(device->properties.apiVersion), VK_API_VERSION_PATCH(device->properties.apiVersion),
+		        device->fullScreenExclusive ? "present" : "absent");
+		Message(device, text);
+	}
 	// exclusive fullscreen needs the surface queries that take the fullscreen request
 	device->fullScreenExclusive = device->fullScreenExclusive && HostHasInstanceExtension(host, VK_KHR_GET_SURFACE_CAPABILITIES_2_EXTENSION_NAME);
 
@@ -654,9 +665,32 @@ bool CreateSwapchain(Device *device, const SwapchainDesc *desc)
 	device->swapchain = {};
 	if (result != VK_SUCCESS)
 	{
-		Message(device, "Vulkan: the swapchain could not be created");
+		char text[400];
+		sprintf(text, "Vulkan: the swapchain could not be created (VkResult %d): %ux%u (window %ux%u, surface %ux%u to %ux%u), "
+		        "%u images, format %d, present mode %d, fullscreen request %s",
+		        static_cast<int>(result), extent.width, extent.height, desc->width, desc->height,
+		        capabilities.minImageExtent.width, capabilities.minImageExtent.height, capabilities.maxImageExtent.width,
+		        capabilities.maxImageExtent.height, imageCount, static_cast<int>(info.imageFormat), static_cast<int>(presentMode),
+		        request == nullptr ? "none" : desc->refusedNext != nullptr ? "exclusive" : "chained");
+		Message(device, text);
+		if (request != nullptr && desc->refusedNext != nullptr)
+		{
+			// The driver has the extension but won't make an exclusive swapchain for this window and monitor: exclusive
+			// fullscreen is not to be had here, as on a driver without the extension (docs/vulkan-renderer.md,
+			// "Decided"). The swapchain is made for a borderless window instead, and the caller told (exclusiveRefused).
+			Message(device, "Vulkan: the driver refused an exclusive fullscreen swapchain; making one for a borderless window");
+			SwapchainDesc windowed = *desc;
+			windowed.next = desc->refusedNext;
+			windowed.refusedNext = nullptr;
+			if (!CreateSwapchain(device, &windowed))
+				return false;
+			device->exclusiveRefused = true;
+			device->exclusiveRequested = false;  // nothing to acquire
+			return true;
+		}
 		return false;
 	}
+	device->exclusiveRefused = false;
 
 	Swapchain *const swapchain = &device->swapchain;
 	swapchain->handle = handle;

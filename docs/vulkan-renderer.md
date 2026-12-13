@@ -599,7 +599,13 @@ The Vulkan build writes `t6_vulkan.log` next to `t6_enhanced.dll` (made anew eac
 many were kept, the largest, the native size, the desktop's size and rate), the `r_mode` and refresh rate chosen, each
 attempt to make the renderer (size, `r_fullscreen`, samples) with the reason it failed, and each change of exclusive
 fullscreen. R_Init retries a failed renderer at fewer samples and then smaller modes before the game's "DirectX
-encountered an unrecoverable error" box, which says nothing; the log says which step failed.
+encountered an unrecoverable error" box, which says nothing; the log says which step failed. The GPU and driver are
+logged too, and a swapchain that can't be made is logged with its VkResult and parameters.
+
+The exe declares no DPI awareness, so on a scaled display Windows reported scaled sizes (B0132); the Vulkan build makes
+the process per-monitor DPI aware before the window exists (P0029). A driver that has `VK_EXT_full_screen_exclusive`
+but refuses an exclusive swapchain for the window is treated like one without the extension: a borderless window
+covering the monitor, said in the log.
 
 ## Running under Wine
 

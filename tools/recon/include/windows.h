@@ -698,4 +698,9 @@ WINUSERAPI LONG WINAPI GetDisplayConfigBufferSizes(UINT32 flags, UINT32 *numPath
 WINUSERAPI LONG WINAPI QueryDisplayConfig(UINT32 flags, UINT32 *numPathArrayElements, DISPLAYCONFIG_PATH_INFO *pathArray,
                                           UINT32 *numModeInfoArrayElements, DISPLAYCONFIG_MODE_INFO *modeInfoArray, void *currentTopologyId);
 WINUSERAPI LONG WINAPI DisplayConfigGetDeviceInfo(DISPLAYCONFIG_DEVICE_INFO_HEADER *requestPacket);
+
+// The Vulkan renderer's DPI awareness (enhanced/gfx_vk/r_init.cpp, B0132)
+#define DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 ((HANDLE)(long long)-4)
+WINUSERAPI BOOL WINAPI SetProcessDpiAwarenessContext(HANDLE value);
+WINBASEAPI DWORD WINAPI GetLastError(void);
 WINBASEAPI BOOL WINAPI SwitchToThread(void);

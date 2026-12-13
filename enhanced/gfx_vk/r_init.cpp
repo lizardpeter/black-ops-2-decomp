@@ -134,6 +134,7 @@ HMONITOR MonitorFor(int monitorIndex, HWND window, int *index)
 }
 
 gfxvk::Win32FullScreenRequest s_fullScreenRequest;
+gfxvk::Win32FullScreenRequest s_borderlessRequest;  // what an exclusive swapchain the driver refuses is made with instead
 
 // The unique sizes of 800 x 600 or more among an output's modes, added to the list; at most `capacity` (the faithful
 // function has no bound, B0126)
@@ -350,6 +351,16 @@ int R_CompareModes(const void *a, const void *b);  // 14071F580, the faithful on
 // and the refresh rate dvars are registered and filled (B0131).
 void R_PreCreateWindow()
 {
+	// B0132: per-monitor DPI aware before the game's window is made, so sizes are the display's real pixels. The exe
+	// declares no DPI awareness, so on a scaled display (a 2880x1620 laptop at 150%) Windows told it the desktop was
+	// 1920x1080, sized its window in those units and stretched what it drew.
+	static bool dpiAware;
+	if (!dpiAware)
+	{
+		dpiAware = true;
+		const BOOL set = SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+		Log("per-monitor DPI awareness %s (error %lu)", set ? "set" : "not set", static_cast<unsigned long>(set ? 0 : GetLastError()));
+	}
 	RegisterRefreshDvars();
 	DX(adapterFullscreenWidth) = GetSystemMetrics(SM_CXSCREEN);
 	DX(adapterFullscreenHeight) = GetSystemMetrics(SM_CYSCREEN);
@@ -500,6 +511,7 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 		desc.swapchain.height = swapChainDesc->BufferDesc.Height;
 		desc.swapchain.vsync = Dvar_GetBool(r_vsync);
 		desc.swapchain.next = gfxvk::Win32_FullScreenRequest(&s_fullScreenRequest, monitor, wndParms->fullscreen);
+		desc.swapchain.refusedNext = wndParms->fullscreen ? gfxvk::Win32_FullScreenRequest(&s_borderlessRequest, monitor, false) : nullptr;
 		desc.msaaSamples = DX(multiSampleType);
 		desc.shaderArena = static_cast<unsigned char *>(memory) + sizeof(gfxvk::Renderer);
 		desc.shaderArenaSize = SHADER_ARENA_SIZE;
@@ -557,6 +569,17 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 		borderless.integer = 2;
 		Dvar_SetVariant(const_cast<dvar_t *>(r_fullscreen), borderless, DVAR_SOURCE_INTERNAL);
 	}
+	else if (wndParms->fullscreen && gfxvk::g_renderer->device.exclusiveRefused)
+	{
+		// the driver has the extension but refused the exclusive swapchain (CreateSwapchain made a borderless one, and
+		// t6_vulkan.log has the VkResult): as above, a borderless window covering the monitor
+		Report("Vulkan: exclusive fullscreen was refused by the driver for this window: the game runs in a borderless "
+		       "window covering the monitor (r_fullscreen 2)");
+		s_borderlessFallback = true;
+		DvarValue borderless;
+		borderless.integer = 2;
+		Dvar_SetVariant(const_cast<dvar_t *>(r_fullscreen), borderless, DVAR_SOURCE_INTERNAL);
+	}
 	else if (wndParms->fullscreen)
 	{
 		EnterExclusive();  // R_SetFullscreenOutput, made here: the device is being made on the thread that will own it
@@ -584,6 +607,7 @@ static void EnterExclusive()
 	// at r_refreshRate, or the highest rate the monitor lists at that size (B0131)
 	SetFullscreenDisplayMode(monitor, renderer->swapchainDesc.width, renderer->swapchainDesc.height);
 	renderer->swapchainDesc.next = gfxvk::Win32_FullScreenRequest(&s_fullScreenRequest, monitor, true);
+	renderer->swapchainDesc.refusedNext = gfxvk::Win32_FullScreenRequest(&s_borderlessRequest, monitor, false);
 	if (!renderer->device.exclusiveRequested || renderer->device.swapchain.extent.width != renderer->swapchainDesc.width
 		|| renderer->device.swapchain.extent.height != renderer->swapchainDesc.height)
 		gfxvk::RendererRemakeSwapchain(renderer);
@@ -607,6 +631,7 @@ static void LeaveExclusive()
 	int monitorIndex = 0;
 	const HMONITOR monitor = MonitorFor(Dvar_GetInt(r_monitor), static_cast<HWND>(renderer->device.host.window), &monitorIndex);
 	renderer->swapchainDesc.next = gfxvk::Win32_FullScreenRequest(&s_fullScreenRequest, monitor, false);
+	renderer->swapchainDesc.refusedNext = nullptr;
 	renderer->swapchainStale = true;
 	UpdateDisplayRefreshRate();
 }

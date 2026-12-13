@@ -16,3 +16,4 @@ EnumDisplaySettingsExA
 GetDisplayConfigBufferSizes
 QueryDisplayConfig
 DisplayConfigGetDeviceInfo
+SetProcessDpiAwarenessContext

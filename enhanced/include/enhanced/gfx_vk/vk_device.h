@@ -216,6 +216,8 @@ struct Device
 	bool imageAcquired;        // the frame being recorded acquired its image (its slot's semaphore is to be waited on)
 	bool exclusiveRequested;   // the swapchain was made with a fullscreen request chained
 	bool exclusiveHeld;        // the display is ours (AcquireFullScreenExclusive)
+	bool exclusiveRefused;     // the last swapchain asked for exclusive fullscreen, the driver refused, and it was made
+	                           // for a borderless window instead (CreateSwapchain)
 	// The queue's lock: Vulkan leaves submitting, presenting and waiting for the device to the application to
 	// serialize, and the render thread's frames and the uploads of any thread share the one queue (SubmitToQueue,
 	// PresentToQueue, WaitDeviceIdle)
@@ -229,6 +231,9 @@ struct SwapchainDesc
 	// The window system's fullscreen request (VkSurfaceFullScreenExclusiveInfoEXT and what goes with it), or null.
 	// Chained to the surface queries and to VkSwapchainCreateInfoKHR, as the extension requires of both.
 	const void *next;
+	// When `next` asks for exclusive fullscreen: the request to make the swapchain with if the driver refuses that one
+	// (a borderless window's), or null to fail instead. CreateSwapchain then sets Device::exclusiveRefused.
+	const void *refusedNext;
 };
 
 enum FrameStatus : uint32_t
