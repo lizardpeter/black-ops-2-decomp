@@ -623,8 +623,17 @@ winevulkan reports one of its own). What the runs found, fixed:
   were uploaded (the menu's logo was missing): the batch is now submitted before each frame, and an image still in it
   is drawn in the layout it will have then.
 
-Not compared yet: a map (Custom Games needs the local Demonware service: docs/enhanced-build.md), and real GPUs, where
-the Direct3D build runs on the driver's own Direct3D 11.
+Into a match (`--custom-games`, Start Match on Aftermath, Team Deathmatch): the Vulkan build reaches the lobby and
+starts the match, and its loading screen draws; the listen server loads mp_la and runs the match (save/main/games_mp.log:
+InitGame, the player joins). On the way, fixed: the upload batch and the queue raced between the loading threads and the
+render thread (lavapipe crashed in its queue thread); dx.device is the renderer's device while it lives (R_Init chooses a
+device reset or a new window by it); and four Direct3D functions the census had missed now have Vulkan versions
+(DB_UnbindRenderState, XModelReleaseResources, Material_ReleaseMaterialResources, R_PreCreateWindow). Neither build
+gets past the loading screen here: in both, the client stays at the same point of the bar while the server plays the
+whole match (10 minutes) and returns to the lobby, with the database thread idle and the software rasterizer drawing
+the loading screen. It is the same in both builds, so it is not the Vulkan renderer's; whether it is slowness on two
+cores without a GPU or a wait that never ends is still to be found. Not compared yet: real GPUs, where the Direct3D build
+runs on the driver's own Direct3D 11.
 
 ## Decided
 
