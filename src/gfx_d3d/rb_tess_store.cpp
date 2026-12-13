@@ -305,8 +305,8 @@ unsigned int R_TessMarkMeshList(const GfxDrawSurfListArgs *listArgs)
                     GfxImage *lmapImg=g_worldDraw->lightmaps[lmapIndex].secondary;  // +0x20, 1407712D5
                     if(state->samplerTexture[13]!=lmapImg){
                         state->samplerTexture[13]=lmapImg;
-                        T6_COM_CALL(state->prim.device,8,void(WINAPI *)(ID3D11DeviceContext *,unsigned,unsigned,GfxImage *const *),
-                                    13u,1u,&state->samplerTexture[13]);
+                        T6_COM_CALL(state->prim.device,8,void(WINAPI *)(ID3D11DeviceContext *,unsigned,unsigned,GfxImage *),
+                                    13u,1u,lmapImg);
                     }
                     if(state->refSamplerState[13]!=0x62){
                         state->refSamplerState[13]=0x62;
@@ -883,8 +883,8 @@ unsigned int R_TessBModel(const GfxDrawSurfListArgs *listArgs)
                 GfxImage *lmapImg=g_worldDraw->lightmaps[lmapIndex].secondary;  // +0x20, 1407736A6
                 if(state->samplerTexture[13]!=lmapImg){
                     state->samplerTexture[13]=lmapImg;
-                    T6_COM_CALL(state->prim.device,8,void(WINAPI *)(ID3D11DeviceContext *,unsigned,unsigned,GfxImage *const *),
-                                13u,1u,&state->samplerTexture[13]);
+                    T6_COM_CALL(state->prim.device,8,void(WINAPI *)(ID3D11DeviceContext *,unsigned,unsigned,GfxImage *),
+                                13u,1u,lmapImg);
                 }
                 if(state->refSamplerState[13]!=0x62){
                     state->refSamplerState[13]=0x62;

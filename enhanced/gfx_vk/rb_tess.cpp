@@ -312,7 +312,7 @@ unsigned int R_TessMarkMeshList(const GfxDrawSurfListArgs *listArgs)
                     if(state->samplerTexture[13]!=lmapImg){
                         state->samplerTexture[13]=lmapImg;
                         Vk_PSSetShaderResources(state->prim.device,
-                                    13u,1u,&state->samplerTexture[13]);
+                                    13u,1u,lmapImg);
                     }
                     if(state->refSamplerState[13]!=0x62){
                         state->refSamplerState[13]=0x62;
@@ -825,7 +825,7 @@ unsigned int R_TessBModel(const GfxDrawSurfListArgs *listArgs)
                 if(state->samplerTexture[13]!=lmapImg){
                     state->samplerTexture[13]=lmapImg;
                     Vk_PSSetShaderResources(state->prim.device,
-                                13u,1u,&state->samplerTexture[13]);
+                                13u,1u,lmapImg);
                 }
                 if(state->refSamplerState[13]!=0x62){
                     state->refSamplerState[13]=0x62;

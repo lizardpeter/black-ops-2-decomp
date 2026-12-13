@@ -91,6 +91,9 @@ PIPE_DUMPS = {
     ("ID3D11Device", 20 * 8): {0: 0x108},
     ("ID3D11Device", 21 * 8): {0: 0x34},
     ("ID3D11Device", 22 * 8): {0: 0x28},
+    # PSSetShaderResources' views: the views array's first entry, by content (a GfxImage starts with its view, so an
+    # image passed for the array is right and a pointer to a pointer to one is not)
+    ("ID3D11DeviceContext", 8 * 8): {2: 8},
     ("ID3D11DeviceContext", 44 * 8): {1: 24},
     ("ID3D11DeviceContext", 45 * 8): {1: 16},
 }

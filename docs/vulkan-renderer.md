@@ -637,11 +637,25 @@ nothing of its own there either. On the way, fixed:
   t13 kept a 3D volume and the world's ground and walls drew black.
 - Pixel shaders with discard use SPIR-V's demote to helper invocation, which is a Vulkan 1.3 feature the device must
   enable: it is now required and enabled.
+- A reconstruction error, in the faithful code too: the mark-mesh and brush-model lists (R_TessMarkMeshList,
+  R_TessBModel) bound the lightmap with the address of `samplerTexture[13]` where the exe passes the image itself
+  (1407712D9, 1407736AA: `r9` is `lightmaps[i].secondary`). The Vulkan build then read an engine GfxImage as its own
+  Image and, a minute or two into a match, faulted on the render thread. The differential test compared that argument
+  only as "a pointer"; PSSetShaderResources' views are now compared by content, and both tests fail on the old code.
+- Under Wine that fault did not stop the game: Wine's unwinder faulted again on every frame of the render thread's
+  stack until the stack ran out and the thread ended, and the main thread waited for it forever. Why the unwind fails
+  through the DLL's frames is still to be looked at; until then such a crash hangs the game there instead of reporting
+  an error.
 
 A match needs `zone/all/faction_fbi_mp.ff` and `faction_pmc_mp.ff` (and `zone/english/en_faction_*`), the factions'
 fastfiles mp_la loads. Without them both builds stayed on the loading screen while the server played the match: the
-zones' total stayed short and the loaded fraction never reached one. Frame rates in a match on lavapipe are not
-measured yet. Not compared yet: real GPUs, where the Direct3D build runs on the driver's own Direct3D 11.
+zones' total stayed short and the loaded fraction never reached one.
+
+| In the match, Choose Class over the world, 1280 x 720 (about 450 one-second samples each) | Direct3D 11 (wined3d) | Vulkan (lavapipe) |
+|---|---|---|
+| Frames per second | 0.8 | 1.0 |
+
+The player walks, turns, fires and strafes in the Vulkan build, and the match runs on with nothing reported. Not compared yet: real GPUs, where the Direct3D build runs on the driver's own Direct3D 11.
 
 ## Decided
 
