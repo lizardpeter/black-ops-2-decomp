@@ -518,3 +518,18 @@ void Field_Clear(field_t *edit)
 	edit->scroll = 0;
 	edit->drawWidth = 256;
 }
+
+// 006C0820  qcommon/common.cpp:8138 (inlined in the Store build: PartyHost_HandleJoinPartyRequest 1401E7820)
+// Whether the platform sends raw UDP rather than going through DemonWare: only the Xbox 360 does.
+bool Com_UseRawUDP()
+{
+#ifdef T6_STORE
+	// The Store still calls Com_IsDedicatedServer (1400A9960) where this is inlined, but nothing depends on the
+	// answer: a PC client is never the Xbox 360, so the result folds to false while the call (which reaches atoi)
+	// stays. The binary doesn't show which expression its source used; this keeps the call and the result.
+	Com_IsDedicatedServer();
+	return false;
+#else
+	return Com_GetClientPlatform() == CLIENT_PLATFORM_XENON;
+#endif
+}

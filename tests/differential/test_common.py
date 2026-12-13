@@ -107,3 +107,16 @@ def field_full(cursor, scroll, width):
 CASES.append({"name": "Field_Clear", "ret": "void", "builds": SERVER,
               "inputs": [{"args": [_FIELD_CLEAR], "setup": field_full(c, s, wd)}
                          for c, s, wd in ((5, 2, 40), (0, 0, 0), (255, 200, 256))]})
+
+
+# -- Com_UseRawUDP (server: the Store inlines it, covered by test_partyhost.py's Store cases): whether the client
+# platform (the server's g_clientPlatform) is the Xbox 360
+G_CLIENT_PLATFORM = 0x07AC40C8
+
+
+def platform_input(platform):
+    return {"args": [], "setup": lambda w: w.u32(G_CLIENT_PLATFORM, platform)}
+
+
+CASES += [{"name": "Com_UseRawUDP", "ret": "bool", "builds": SERVER,
+           "inputs": [platform_input(p) for p in (0, 1, 2, 3, 4, -1, 0x102)]}]

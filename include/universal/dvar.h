@@ -175,4 +175,5 @@ int Dvar_GetDomainEnumStringCount(const dvar_t *dvar);
 const char **Dvar_GetDomainEnumStrings(const dvar_t *dvar);
 void Dvar_ForEachName(void (*callback)(const char *));
 int Dvar_GetInt(const dvar_t *dvar);
+const char *Dvar_GetString(const dvar_t *dvar);
 float Dvar_GetFloat(const dvar_t *dvar);

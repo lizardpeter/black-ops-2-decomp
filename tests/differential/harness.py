@@ -213,11 +213,113 @@ def _crt_atoi(mu):
     mu.reg_write(X.UC_X86_REG_RAX, max(-2**31, min(2**31 - 1, v)) & 0xFFFFFFFF)
 
 
-CRT_WRITERS = (_crt_memset, _crt_memmove)
+def _printf_format(mu, fmt: bytes, args: int) -> bytes:
+    """printf's formatting over guest memory, for UCRT's vsprintf family: `args` is the va_list (x64: a pointer to
+    8-byte slots, a float passed as its double). Flags, width and precision (also `*`), the length modifiers (hh h l
+    ll L I32 I64 z j t), and d i u o x X c s p f F e E g G a A %."""
+    out, i, slot = bytearray(), 0, [args]
+
+    def take():
+        v = struct.unpack("<Q", bytes(mu.mem_read(slot[0], 8)))[0]
+        slot[0] += 8
+        return v
+
+    while i < len(fmt):
+        c = fmt[i:i + 1]
+        if c != b"%":
+            out += c
+            i += 1
+            continue
+        j = i + 1
+        flags = b""
+        while j < len(fmt) and fmt[j:j + 1] in b"-+ #0":
+            flags += fmt[j:j + 1]
+            j += 1
+        width = b""
+        if fmt[j:j + 1] == b"*":
+            w = take() & 0xFFFFFFFF
+            w = w - (1 << 32) if w & 0x80000000 else w
+            if w < 0:
+                flags, w = flags + b"-", -w
+            width, j = str(w).encode(), j + 1
+        else:
+            while j < len(fmt) and fmt[j:j + 1].isdigit():
+                width += fmt[j:j + 1]
+                j += 1
+        prec = None
+        if fmt[j:j + 1] == b".":
+            j += 1
+            if fmt[j:j + 1] == b"*":
+                p = take() & 0xFFFFFFFF
+                prec, j = (None if p & 0x80000000 else p), j + 1
+            else:
+                k = j
+                while j < len(fmt) and fmt[j:j + 1].isdigit():
+                    j += 1
+                prec = int(fmt[k:j] or b"0")
+        size = 32
+        for mod, bits in ((b"I64", 64), (b"I32", 32), (b"ll", 64), (b"hh", 8), (b"h", 16), (b"l", 32),
+                          (b"L", 64), (b"z", 64), (b"j", 64), (b"t", 64), (b"I", 64)):
+            if fmt[j:j + len(mod)] == mod:
+                size, j = bits, j + len(mod)
+                break
+        conv = fmt[j:j + 1].decode("latin1")
+        j += 1
+        spec = "%" + flags.decode() + width.decode() + ("" if prec is None else f".{prec}")
+        if conv == "%":
+            out += b"%"
+        elif conv in "di":
+            v = take() & ((1 << size) - 1)
+            v = v - (1 << size) if v >> (size - 1) else v
+            out += ((spec + "d") % v).encode()
+        elif conv in "uoxX":
+            out += ((spec + conv) % (take() & ((1 << size) - 1))).encode()
+        elif conv == "c":
+            out += bytes([take() & 0xFF])
+        elif conv == "s":
+            p = take()
+            s = b"(null)" if p == 0 else _crt_cstr(mu, p)
+            out += ((spec + "s") % s.decode("latin1")).encode("latin1")
+        elif conv == "p":
+            out += b"%016X" % take()
+        elif conv in "fFeEgGaA":
+            v = struct.unpack("<d", struct.pack("<Q", take()))[0]
+            out += ((spec + conv) % v if conv not in "aA" else (v.hex().upper() if conv == "A" else v.hex())).encode()
+        else:
+            raise ValueError(f"printf model: unsupported conversion %{conv} in {bytes(fmt)!r}")
+        i = j
+    return bytes(out)
+
+
+def _crt_stdio_common_vsprintf(m, mu):
+    """UCRT __stdio_common_vsprintf(options, buffer, count, format, locale, va_list): what vsnprintf, _vsnprintf and
+    the sprintf family call. With _CRT_INTERNAL_PRINTF_STANDARD_SNPRINTF_BEHAVIOR (options bit 1) it is C99
+    vsnprintf: the text truncated and null-terminated, returning the full length. Without it, the legacy _vsnprintf:
+    a text that doesn't fit leaves `count` characters with no terminator and returns -1."""
+    options, buf, count, fmt = _crt_args(mu, 4)
+    rsp = mu.reg_read(X.UC_X86_REG_RSP)
+    args = struct.unpack("<Q", bytes(mu.mem_read(rsp + 0x30, 8)))[0]
+    text = _printf_format(mu, _crt_cstr(mu, fmt), args)
+    if options & 2:
+        if buf and count:
+            m._emulated_write(buf, text[:count - 1] + b"\0")
+        result = len(text)
+    elif len(text) < count:
+        m._emulated_write(buf, text + b"\0")
+        result = len(text)
+    else:
+        if buf and count:
+            m._emulated_write(buf, text[:count])
+        result = len(text) if len(text) == count else -1
+    mu.reg_write(X.UC_X86_REG_RAX, result & MASK64)
+
+
+CRT_WRITERS = (_crt_memset, _crt_memmove, _crt_stdio_common_vsprintf)
 CRT_MODELS_X64 = {"vcruntime140.dll!memset": _crt_memset, "vcruntime140.dll!memcpy": _crt_memmove,
                   "vcruntime140.dll!memmove": _crt_memmove, "vcruntime140.dll!strchr": _crt_strchr,
                   "api-ms-win-crt-string-l1-1-0.dll!strlen": _crt_strlen,
-                  "api-ms-win-crt-convert-l1-1-0.dll!atoi": _crt_atoi}
+                  "api-ms-win-crt-convert-l1-1-0.dll!atoi": _crt_atoi,
+                  "api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vsprintf": _crt_stdio_common_vsprintf}
 
 
 class Machine:
@@ -466,8 +568,9 @@ class Machine:
         """Call the function at va. ret: int, uint, int64, uint64, bool, char, uchar, short, ushort, float, double,
         void, or cstr (a returned char pointer, compared as its string).
         convention (x86): one entry per argument, "stack" or the register the function takes it in ("eax", "ecx",
-        "edx", "ebx", "esi", "edi", "xmm0".."xmm3"): link-time code generation gives static-looking functions custom
-        conventions. Register arguments are set after the reset; the rest are pushed as usual.
+        "edx", "ebx", "esi", "edi", "xmm0".."xmm3"), or "none" for one the function no longer takes at all: link-time
+        code generation gives static-looking functions custom conventions. Register arguments are set after the reset;
+        the rest are pushed as usual.
         Returns (value, [buffer contents after the call], {address: byte} written in mapped images, [observed]).
         A crash returns ("fault: ...", [], writes, observed).
         cover: (set, begin, end) to record the address of every instruction executed in [begin, end) (run.py
@@ -506,7 +609,7 @@ class Machine:
         in_regs = []
         if convention:
             assert not self.x64 and len(convention) == len(slots), "convention: one entry per argument (x86)"
-            in_regs = [(where, slot) for where, slot in zip(convention, slots) if where != "stack"]
+            in_regs = [(where, slot) for where, slot in zip(convention, slots) if where not in ("stack", "none")]
             slots = [slot for where, slot in zip(convention, slots) if where == "stack"]
         if self.x64:
             for r in RESET64:

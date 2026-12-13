@@ -189,7 +189,7 @@ def adapter(q, va, locations):
     """x86 thunk into an original with a custom calling convention (records/conventions.tsv): the reconstruction calls
     it with cdecl, so copy each argument from the caller's frame into its register or onto a new frame. EBX, ESI and
     EDI are saved around the call (they may carry arguments, and the callee's convention may not preserve them).
-    Arguments are 32-bit."""
+    Arguments are 32-bit words; "none" is one the original no longer takes (its optimiser dropped the parameter)."""
     asm = [f"\t.globl {q}", f"{q}:", "\tpushl %ebp", "\tmovl %esp, %ebp", "\tpushl %ebx", "\tpushl %esi",
            "\tpushl %edi"]
     for i in reversed([i for i, loc in enumerate(locations) if loc == "stack"]):
@@ -197,7 +197,7 @@ def adapter(q, va, locations):
     for i, loc in enumerate(locations):
         if loc.startswith("xmm"):
             asm.append(f"\tmovss {8 + 4 * i}(%ebp), %{loc}")
-        elif loc != "stack":
+        elif loc not in ("stack", "none"):
             asm.append(f"\tmovl {8 + 4 * i}(%ebp), %{loc}")
     label = f"t6_adapter_ret_{va:08X}"
     asm += [f"\tpushl ${label}", f"\tpushl ${va:#x}", "\tretl", f"{label}:", "\tleal -12(%ebp), %esp",

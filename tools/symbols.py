@@ -150,7 +150,8 @@ def table(build: str) -> dict:
 def conventions(build: str) -> dict:
     """{va: [location per argument]} for the build's functions with a custom calling convention
     (records/conventions.tsv): link-time code generation passes some arguments of functions it sees all callers of in
-    registers. A location is "stack" or a register ("eax", "ecx", "edx", "ebx", "esi", "edi", "xmm0".."xmm3")."""
+    registers. A location is "stack", a register ("eax", "ecx", "edx", "ebx", "esi", "edi", "xmm0".."xmm3"), or "none"
+    for a parameter the optimiser dropped (the caller's word isn't passed)."""
     path = ROOT / "records" / "conventions.tsv"
     if not path.exists():
         return {}

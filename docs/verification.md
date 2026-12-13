@@ -57,7 +57,7 @@ keeping it would change behaviour (q_shared.cpp `Info_RemoveKey_Big`: the dead v
 
 Custom calling conventions: the server's link-time code generation passed many functions' arguments in registers
 (EAX, ECX, EDX, ESI, EDI, XMM0) instead of on the stack. `records/conventions.tsv` (authored) lists them per build:
-each argument's register or `stack`, with the evidence from the disassembly. `tools/conventions.py` helps find them:
+each argument's register or `stack` (one entry per 32-bit word: a structure passed by value takes one per word), or `none` for a parameter the optimiser removed from the original altogether (PartyHost_AttemptJoinParty's lanChalRespKey: the reconstruction still passes it, the adapter drops it), with the evidence from the disassembly. `tools/conventions.py` helps find them:
 it computes each function's live-in registers into `analysis/<build>/conventions.tsv`. The reconstruction keeps the
 standard convention, so `build_recon.py` reaches such an original through an adapter thunk (saves EBX/ESI/EDI, loads
 the register arguments, pushes the stack ones, calls, restores), and the tests call the original with its convention.
@@ -90,11 +90,17 @@ Harness specifics:
 - **Imports:** an import with no model faults, naming it, until a test registers one with
   `Machine.on_import(name, fn, nargs)`. On x86, Win32 imports are stdcall, and a stub that doesn't pop their
   arguments would silently corrupt the stack. On x64 the harness models the CRT calls the Store build makes
-  (`CRT_MODELS_X64`: `memset`, `memcpy`, `memmove`, `strchr`, `strlen`, `atoi`), since the reconstruction calls
-  what the Store inlines (CL_CreateCmd's `memset`) and some Store code calls them itself (Info_RemoveKey_Big's
-  `strchr`). Before, an unmodelled x64 import returned 0 in both runs, which hid both. The models that write
-  (`memset`, `memcpy`, `memmove`) write as the program would, journaled and compared: before, a copy into compared
-  memory made through the import was invisible to the comparison (found by a missed mutation in `RB_RenderThread`).
+  (`CRT_MODELS_X64`: `memset`, `memcpy`, `memmove`, `strchr`, `strlen`, `atoi`, `__stdio_common_vsprintf`), since the
+  reconstruction calls what the Store inlines (CL_CreateCmd's `memset`) and some Store code calls them itself
+  (Info_RemoveKey_Big's `strchr`, va's `__stdio_common_vsprintf`). Before, an unmodelled x64 import returned 0 in both
+  runs, which hid both. The models that write (`memset`, `memcpy`, `memmove`, `__stdio_common_vsprintf`) write as the
+  program would, journaled and compared: before, a copy into compared memory made through the import was invisible to
+  the comparison (found by a missed mutation in `RB_RenderThread`). `__stdio_common_vsprintf` is UCRT's formatter
+  under the whole sprintf family: the model formats printf's conversions, flags, widths and length modifiers from the
+  x64 va_list's 8-byte slots, and follows the options' snprintf bit (C99: truncate, terminate, return the full length;
+  legacy `_vsnprintf`: no terminator when the text fills the buffer, -1 when it doesn't fit). The reconstruction's
+  x64 `_vsnprintf` is the UCRT's header inline over it (`tools/recon/include/stdio.h`), as the Store's code is: the
+  exe has no `_vsnprintf` of its own to link to.
 - **Functions that never return** (a thread's loop): a fake or an import model calls `Machine.end_call()` and the
   run stops there as if it had returned; the test scripts how far both runs go (`RB_RenderThread`).
 - **`T6_TRACE=<n>`** prints the last n instruction addresses of a run that faults.

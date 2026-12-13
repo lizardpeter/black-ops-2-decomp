@@ -45,6 +45,79 @@ enum netsrc_t
 {
 	NS_NULL = -1,
 	NS_CLIENT1 = 0,
+	NS_CLIENT2 = 1,
+	NS_CLIENT3 = 2,
+	NS_CLIENT4 = 3,
+	NS_SERVER = 4,
+	NS_MAXCLIENTS = 4,
+	NS_PACKET = 5,
+};
+
+// net_chan.cpp: an address (0x14 bytes, no pointers: the same layout in both builds)
+enum netadrtype_t
+{
+	NA_BOT = 0,
+	NA_BAD = 1,
+	NA_LOOPBACK = 2,
+	NA_BROADCAST = 3,
+	NA_IP = 4,
+};
+
+struct netadr_t
+{
+	union
+	{
+		unsigned char ip[4];
+		unsigned int inaddr;
+	};
+	unsigned short port;
+	netadrtype_t type;
+	netsrc_t localNetID;
+	unsigned short serverID;
+};
+static_assert(sizeof(netadr_t) == 0x14, "netadr_t");
+static_assert(__builtin_offsetof(netadr_t, type) == 0x8, "netadr_t");
+
+bool NET_OutOfBandPrint(netsrc_t sock, netadr_t adr, const char *data);
+
+// msg.cpp: a network message being read (0x30 bytes on the server, 0x38 in the Store: its two pointers widen)
+struct msg_t
+{
+	int overflowed;
+	int readOnly;
+	unsigned char *data;
+	unsigned char *splitData;
+	int maxsize;
+	int cursize;
+	int splitSize;
+	int readcount;
+	int bit;
+	int lastEntityRef;
+	int flush;
+	netsrc_t targetLocalNetID;
+};
+#ifdef T6_STORE
+static_assert(sizeof(msg_t) == 0x38, "msg_t (Store)");
+static_assert(__builtin_offsetof(msg_t, readcount) == 0x24, "msg_t (Store)");  // MSG_ReadByte 1403AD200
+#else
+static_assert(sizeof(msg_t) == 0x30, "msg_t");
+static_assert(__builtin_offsetof(msg_t, readcount) == 0x1C, "msg_t");
+#endif
+
+int MSG_ReadBit(msg_t *msg);
+int MSG_ReadByte(msg_t *msg);
+int MSG_ReadShort(msg_t *msg);
+int MSG_ReadLong(msg_t *msg);
+unsigned long long MSG_ReadInt64(msg_t *msg);
+float MSG_ReadFloat(msg_t *msg);
+
+enum clientplatform_t
+{
+	CLIENT_PLATFORM_PC = 0,
+	CLIENT_PLATFORM_PS3 = 1,
+	CLIENT_PLATFORM_XENON = 2,
+	CLIENT_PLATFORM_WIIU = 3,
+	MAX_CLIENT_PLATFORMS = 4,
 };
 
 enum LastInput_t
@@ -121,11 +194,16 @@ static_assert(sizeof(SlowMotionCommon) == 0x38, "SlowMotionCommon");
 extern SlowMotionCommon g_slowmoCommon;
 float Com_ViewScaleMsec(float sec);
 void Com_Printf(int channel, const char *fmt, ...);
+void Com_DPrintf(int channel, const char *fmt, ...);
 void Com_PrintWarning(int channel, const char *fmt, ...);
 void Com_PrintError(int channel, const char *fmt, ...);
 
 // sv_main_pc_mp.cpp (the dedicated server's answer)
 bool Com_IsClientConsole();
+clientplatform_t Com_GetClientPlatform();
+
+// common.cpp
+bool Com_UseRawUDP();
 
 // cmd.cpp
 const char *Cmd_Argv(int argIndex);

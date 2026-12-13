@@ -1119,3 +1119,11 @@ t6mp_msstore	140210F70	matches	src/xanim/xmodel_store.cpp	XModelReleaseResources
 t6zm_msstore	140212B10	matches	src/xanim/xmodel_store.cpp	XModelReleaseResources; tests/differential/test_asset_release_store.py
 t6mp_msstore	140211020	matches	src/gfx_d3d/r_material_store.cpp	Material_ReleaseMaterialResources; tests/differential/test_asset_release_store.py
 t6zm_msstore	140212BC0	matches	src/gfx_d3d/r_material_store.cpp	Material_ReleaseMaterialResources; tests/differential/test_asset_release_store.py
+CoDMPServer_PC	00516690	matches	src/client_mp/party.cpp	Party_MsgPrint; tests/differential/test_party.py
+CoDMPServer_PC	00516730	matches	src/client_mp/party.cpp	Party_NetAdrToPlatformNetAdr; tests/differential/test_party.py
+CoDMPServer_PC	00519AF0	matches	src/client_mp/party.cpp	Party_IsInTempBannedXuidList; tests/differential/test_party.py
+CoDMPServer_PC	005249D0	matches	src/client_mp/partyhost.cpp	Party_CloseDWConnectionIfDone; tests/differential/test_partyhost.py
+CoDMPServer_PC	0052CE20	matches	src/client_mp/partyhost.cpp	PartyHost_HandleJoinPartyRequest (well-formed requests: a subparty count of 18 or more, B0120, and a request that ends before the ban loop, B0134, run past the code's own behaviour); tests/differential/test_partyhost.py
+CoDMPServer_PC	006C0820	matches	src/qcommon/common.cpp	Com_UseRawUDP; tests/differential/test_common.py
+CoDMPServer_PC	006CAEA0	matches	src/qcommon/msg.cpp	MSG_ReadFloat; tests/differential/test_msg.py
+t6mp_msstore	1401E7820	matches	src/client_mp/partyhost.cpp	PartyHost_HandleJoinPartyRequest (Party_NetAdrToPlatformNetAdr, Com_UseRawUDP, MSG_ReadFloat, Party_IsInTempBannedXuidList, Party_MsgPrint and Party_CloseDWConnectionIfDone inlined; well-formed requests only, as on the server); tests/differential/test_partyhost.py
