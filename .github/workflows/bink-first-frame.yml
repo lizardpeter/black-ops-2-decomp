@@ -7,6 +7,7 @@ name: Bink first real-frame source verification
 on:
   push:
     paths:
+      - .github/actions/llvm/**
       - reconstructed_dlls/bink/**
       - tests/dlls/experimental_first_luma.py
       - tests/dlls/differential_first_color_keyframe.py
@@ -32,6 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/llvm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

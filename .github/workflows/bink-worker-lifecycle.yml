@@ -2,6 +2,7 @@ name: Bink original async worker lifecycle
 on:
   push:
     paths:
+      - .github/actions/llvm/**
       - reconstructed_dlls/bink/async_lifecycle.*
       - tests/dlls/differential_bink_lifecycle.py
       - .github/workflows/bink-worker-lifecycle.yml
@@ -15,10 +16,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
+            .github/actions
             reconstructed_dlls/bink
             tests/differential
             tests/dlls
             tools/dlls
+      - uses: ./.github/actions/llvm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

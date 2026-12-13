@@ -2,6 +2,7 @@ name: Bink real caller lookahead verification
 on:
   push:
     paths:
+      - .github/actions/llvm/**
       - .github/workflows/bink-original-end.yml
       - tests/differential/harness.py
   workflow_dispatch:
@@ -18,11 +19,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
+            .github/actions
             reconstructed_dlls/bink
             tests/differential
             tests/dlls
             tools/dlls
             docs
+      - uses: ./.github/actions/llvm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

@@ -103,6 +103,9 @@ These apply to every agent and every patch. Work that skips them is merged only 
 
 ## Building and testing
 
+The toolchain is LLVM/Clang 23 from apt.llvm.org (clang, lld, llvm tools), first on `PATH` in every workflow
+(`.github/actions/llvm`); build with the same locally (`/usr/lib/llvm-23/bin` first on `PATH`).
+
 `tools/build_recon.py --build <id>` compiles every `.cpp` under `src/` into one Windows DLL for the build's
 architecture, hybrid-linked against its original exe: anything not reconstructed yet resolves to the original
 (`tools/symbols.py`). `tests/differential/run.py --build <id>` runs each exported function and the original on the

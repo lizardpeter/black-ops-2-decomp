@@ -2,6 +2,7 @@ name: XCurl original remaining handle lifecycle
 on:
   push:
     paths:
+      - .github/actions/llvm/**
       - reconstructed_dlls/xcurl/multi_lifecycle.*
       - reconstructed_dlls/xcurl/easy_lifecycle.*
       - reconstructed_dlls/xcurl/engine_scheduler.*
@@ -20,10 +21,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
+            .github/actions
             reconstructed_dlls/xcurl
             tests/differential
             tests/dlls
             tools/dlls
+      - uses: ./.github/actions/llvm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

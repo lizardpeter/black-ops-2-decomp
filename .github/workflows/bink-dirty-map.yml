@@ -2,6 +2,7 @@ name: Bink original decoder dirty-map verification
 on:
   push:
     paths:
+      - .github/actions/llvm/**
       - reconstructed_dlls/bink/video_luma_first_keyframe.cpp
       - reconstructed_dlls/bink/video_plane.h
       - tests/dlls/differential_bink_coordinator.py
@@ -18,6 +19,7 @@ jobs:
         clip: [la_pip_seq_6, generalstore, yemen_mendz, blackout_virus, karma_pip_helipad]
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/llvm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

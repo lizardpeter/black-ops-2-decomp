@@ -2,6 +2,7 @@ name: Bink original custom allocator
 on:
   push:
     paths:
+      - .github/actions/llvm/**
       - reconstructed_dlls/bink/bink_allocator.*
       - tests/dlls/differential_bink_allocator.py
       - .github/workflows/bink-allocator.yml
@@ -15,10 +16,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
+            .github/actions
             reconstructed_dlls/bink
             tests/differential
             tests/dlls
             tools/dlls
+      - uses: ./.github/actions/llvm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

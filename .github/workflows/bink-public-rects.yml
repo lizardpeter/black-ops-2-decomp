@@ -2,6 +2,7 @@ name: Bink public rectangle and playback equivalence
 on:
   push:
     paths:
+      - .github/actions/llvm/**
       - .github/workflows/bink-public-rects.yml
       - reconstructed_dlls/bink/video_registered.h
       - reconstructed_dlls/bink/resident_video_session.*
@@ -22,11 +23,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
+            .github/actions
             reconstructed_dlls/bink
             tools/dlls
             tests/dlls
             tests/differential
             docs
+      - uses: ./.github/actions/llvm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

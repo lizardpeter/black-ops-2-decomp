@@ -35,12 +35,13 @@ jobs:
       T6_ORIGINALS: originals
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/llvm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Toolchain
         run: |
-          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q clang lld llvm lua5.1 >/dev/null
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q lua5.1 >/dev/null
           clang --version | head -1
           pip install -q -r tests/differential/requirements.txt
       - name: Reconstructed external-DLL source-body tests (not differential yet)

@@ -18,6 +18,7 @@ jobs:
       T6_ORIGINALS: originals
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/llvm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -27,8 +28,6 @@ jobs:
           cache: false
       - run: |
           sudo apt-get update
-          sudo apt-get install -y clang-19 lld-19 llvm-19
-          export PATH="/usr/lib/llvm-19/bin:$PATH"
           pip install -r tests/differential/requirements.txt
           for mode in mp zm; do
             python tools/fetch_originals.py "t6${mode}_msstore" originals --only exe

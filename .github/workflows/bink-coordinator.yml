@@ -2,6 +2,7 @@ name: Bink whole-frame coordinator verification
 on:
   push:
     paths:
+      - .github/actions/llvm/**
       - tests/dlls/differential_bink_coordinator.py
       - reconstructed_dlls/bink/video_packet.h
       - reconstructed_dlls/bink/video_playback.*
@@ -20,6 +21,7 @@ jobs:
         clip: [la_pip_seq_6, generalstore, yemen_mendz, blackout_virus, karma_pip_helipad]
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/llvm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

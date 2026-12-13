@@ -2,6 +2,7 @@ name: Bink original Store file-backed lifecycle
 on:
   push:
     paths:
+      - .github/actions/llvm/**
       - tests/dlls/probe_bink_memory_open.py
       - .github/workflows/bink-file-open.yml
   workflow_dispatch:
@@ -19,11 +20,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
+            .github/actions
             tests/differential
             tests/dlls
             tools/dlls
             docs
             reconstructed_dlls/bink
+      - uses: ./.github/actions/llvm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

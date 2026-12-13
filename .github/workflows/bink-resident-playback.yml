@@ -2,6 +2,7 @@ name: Bink resident handle playback integration
 on:
   push:
     paths:
+      - .github/actions/llvm/**
       - reconstructed_dlls/bink/resident_video_session.*
       - reconstructed_dlls/bink/resident_frame_state.*
       - reconstructed_dlls/bink/resident_bootstrap.*
@@ -23,6 +24,7 @@ jobs:
         clip: [la_pip_seq_6, generalstore, yemen_mendz, blackout_virus, karma_pip_helipad]
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/llvm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

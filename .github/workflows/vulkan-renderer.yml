@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - .github/actions/llvm/**
       - 'enhanced/gfx_vk/**'
       - 'enhanced/include/enhanced/gfx_vk/**'
       - 'tests/vulkan/**'
@@ -36,13 +37,14 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/llvm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install numpy==2.2.1
       - run: |
           sudo apt-get update
-          sudo apt-get install -y clang mesa-vulkan-drivers libvulkan-dev spirv-tools glslang-tools
+          sudo apt-get install -y mesa-vulkan-drivers libvulkan-dev spirv-tools glslang-tools
       - name: Shaders of the test zones
         run: python tools/shaders/extract.py /tmp/zones /tmp/dxbc
       - name: Shader census matches the committed one
@@ -55,12 +57,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/llvm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: |
           sudo apt-get update
-          sudo apt-get install -y clang mesa-vulkan-drivers libvulkan-dev vulkan-tools vulkan-validationlayers glslang-tools
+          sudo apt-get install -y mesa-vulkan-drivers libvulkan-dev vulkan-tools vulkan-validationlayers glslang-tools
       - name: Device layer on lavapipe, and again under the validation layers
         run: python tests/vulkan/test_device.py --require-validation
       - name: Display mode lists on the host (tests/vulkan/test_display_modes.py)
@@ -69,13 +72,14 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/llvm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install -q -r tests/differential/requirements.txt
       - run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld llvm libvulkan-dev
+          sudo apt-get install -y libvulkan-dev
       - run: python tools/fetch_originals.py t6mp_msstore originals --only exe
       - name: Enhanced build with the Vulkan renderer's code (Windows x64)
         run: python tools/build_recon.py --build t6mp_msstore --enhanced --vulkan
