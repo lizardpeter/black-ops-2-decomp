@@ -104,7 +104,10 @@ def build(probe, out_dir, sources=(), defines=("T6_STORE",), fakes=()):
     out_dir = pathlib.Path(out_dir)
     so = out_dir / (pathlib.Path(probe).stem + ".so")
     cxx = shutil.which("clang++") or "g++"
-    flags = ["-std=c++17", "-O2", "-ffp-contract=off", "-fms-extensions", "-Wall", "-Wextra", "-Werror",
+    # -fshort-wchar: wchar_t is 2 bytes, as on Windows, so the Windows structures that hold one keep their layout (the
+    # replay calls no host wide-character function); tools/recon/include/windows.h does the same for long under
+    # T6_REPLAY
+    flags = ["-std=c++17", "-O2", "-ffp-contract=off", "-fms-extensions", "-fshort-wchar", "-Wall", "-Wextra", "-Werror",
              "-Wno-unused-parameter", "-Wno-unused-function", "-fPIC", "-DT6_NO_ASSERTS", "-DT6_REPLAY",
              *[f"-D{d}" for d in defines], f"-I{ROOT / 'include'}", f"-I{ROOT / 'src'}",
              # after the system headers: t6_assert.h, t6_static.h; the C library itself is the host's

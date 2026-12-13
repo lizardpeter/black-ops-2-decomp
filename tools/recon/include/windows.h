@@ -11,8 +11,16 @@ typedef int BOOL;
 typedef unsigned int UINT;
 typedef __UINTPTR_TYPE__ WPARAM;  // UINT_PTR
 typedef __INTPTR_TYPE__ LPARAM;   // LONG_PTR
-typedef long LONG;
-typedef unsigned long DWORD;
+// Windows is LLP64: long is 32 bits there. tests/replay builds this header for the x86-64 Linux host, where long is
+// 64 bits, so there LONG and DWORD (and ULONG) are int, keeping every Windows structure's layout. The Windows builds
+// keep long: it's part of the decorated names the exe's symbols have (K, not I, for an unsigned long).
+#if defined(T6_REPLAY) && __SIZEOF_LONG__ == 8
+#define T6_WIN_LONG int
+#else
+#define T6_WIN_LONG long
+#endif
+typedef T6_WIN_LONG LONG;
+typedef unsigned T6_WIN_LONG DWORD;
 
 struct HWND__ { int unused; };
 typedef struct HWND__ *HWND;
@@ -65,7 +73,7 @@ WINUSERAPI BOOL WINAPI PostMessageA(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM l
 // they're real imports of the enhanced DLL (tools/recon/lib/user32.def).
 typedef void *HANDLE;
 typedef unsigned short USHORT;
-typedef unsigned long ULONG;
+typedef unsigned T6_WIN_LONG ULONG;
 typedef __INTPTR_TYPE__ LRESULT;  // LONG_PTR
 typedef void *HRAWINPUT;
 typedef LRESULT(WINAPI *WNDPROC)(HWND, UINT, WPARAM, LPARAM);
@@ -283,7 +291,7 @@ typedef __UINTPTR_TYPE__ UINT_PTR;
 typedef __UINTPTR_TYPE__ DWORD_PTR;
 typedef unsigned short WORD;
 typedef char CHAR;
-typedef long LONG;
+typedef T6_WIN_LONG LONG;
 typedef UINT MMVERSION;
 struct HMIXER__ { int unused; };
 typedef struct HMIXER__ *HMIXER, **LPHMIXER;
@@ -441,7 +449,7 @@ WINUSERAPI BOOL WINAPI GetMonitorInfoA(HMONITOR hMonitor, LPMONITORINFO lpmi);
 
 typedef struct _GUID
 {
-	unsigned long Data1;
+	unsigned T6_WIN_LONG Data1;
 	unsigned short Data2;
 	unsigned short Data3;
 	unsigned char Data4[8];
