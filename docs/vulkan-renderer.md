@@ -593,6 +593,16 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
 
 Each step is checked against frames from the Direct3D 11 build on the same scene, and against the validation layers.
 
+## Optimisation
+
+The Vulkan build is compiled with `-O2 -fno-strict-aliasing` (`tools/build_recon.py`: always with `--vulkan`, and
+with `--optimize` for any build); every other build stays at `-O0`. Until December 2026 the Vulkan build was `-O0`
+too, so every draw went through unoptimised code: on an Intel Arc laptop it ran at about 70 FPS with the GPU mostly
+idle, against about 180 FPS for the original Direct3D game. The emulated tests (tests/enhanced, tests/differential)
+run the `-O0` Direct3D build; run against an `--optimize` build, four of them can't find statics or imports that
+optimisation removed or inlined (P0009's timing log state, P0014/P0022's SRW lock), which is the harness's reliance
+on the unoptimised layout, not a change in behaviour.
+
 ## Start-up log
 
 The Vulkan build writes `t6_vulkan.log` next to `t6_enhanced.dll` (made anew each run): every monitor's modes (how

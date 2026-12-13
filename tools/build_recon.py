@@ -4,7 +4,8 @@
     python3 tools/build_recon.py                          # the reference build (CoDMPServer_PC, x86)
     python3 tools/build_recon.py --build t6mp_msstore     # the Store build (x64)
     python3 tools/build_recon.py --build <id> --enhanced  # the enhanced build: src/ plus enhanced/
-    python3 tools/build_recon.py --build t6mp_msstore --enhanced --vulkan  # with the Vulkan renderer's code
+    python3 tools/build_recon.py --build t6mp_msstore --enhanced --vulkan  # with the Vulkan renderer's code (-O2)
+    python3 tools/build_recon.py --build <id> --enhanced --optimize  # -O2 -fno-strict-aliasing instead of -O0
     -> build/<build>/[enhanced/ | enhanced-vulkan/]recon.dll, recon.symbols.tsv, hybrid.tsv
 
 --vulkan compiles the code under enhanced/gfx_vk/ (T6_VULKAN; docs/vulkan-renderer.md). Until the Vulkan renderer draws
@@ -295,6 +296,10 @@ def main():
     vulkan = "--vulkan" in sys.argv
     if vulkan and (build != "t6mp_msstore" or not enhanced):
         sys.exit("--vulkan requires --build t6mp_msstore --enhanced")
+    # The runtime DLL people run is optimised (-O2; strict aliasing off, as the reconstruction reads the engine's
+    # structures through casts the way MSVC allows). The Vulkan build is always: its renderer is the game's hottest
+    # code. --optimize does the same for any build (the tests run the Direct3D enhanced build both ways).
+    optimize = vulkan or "--optimize" in sys.argv
     BUILD = out_dir(build, enhanced, vulkan)
     BUILD.mkdir(parents=True, exist_ok=True)
 
@@ -324,6 +329,8 @@ def main():
             # one section per function: the src/ copies an exe-first thunk replaces are dropped from the DLL
             # (tools/runtime_link.py), not left as unnamed code
             flags.append("-ffunction-sections")
+        if optimize:
+            flags += ["-O2", "-fno-strict-aliasing"]  # after COMMON's -O0, so it wins
         compile_unit(src, obj, arch, flags)
         objs.append(obj)
         sources.append(obj)
