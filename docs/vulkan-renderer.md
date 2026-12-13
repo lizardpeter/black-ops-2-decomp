@@ -687,7 +687,9 @@ The player walks, turns, fires and strafes in the Vulkan build, and the match ru
   (tested against both exes), and all three have Vulkan versions: `enhanced/gfx_vk/r_init.cpp` lists each
   monitor's modes from Windows (`EnumDisplaySettingsExA` on the monitor's display device, 32 bits per pixel, as
   `DXGI_MODE_DESC`s) in `EnumDisplayMonitors`' order, the order `r_monitor` already counts in this build, and makes
-  no device; `enhanced/gfx_vk/win_main.cpp` names the card from the primary display adapter
+  no device (the whole list is read and sorted before the 512 that fit are chosen, every size keeping its highest
+  rates, and `r_mode` defaults to the monitor's native size: P0028, B0129, B0130; exclusive fullscreen takes
+  `r_refreshRate`'s rate, the highest at the size by default, B0131); `enhanced/gfx_vk/win_main.cpp` names the card from the primary display adapter
   (`EnumDisplayDevicesA`); the swap chain description is the original's, the present mode deciding tearing. Under
   Wine with relay tracing on dxgi and d3d11 the Vulkan build calls neither (the Direct3D build: four
   `CreateDXGIFactory1`, `D3D11CreateDevice`, `D3D11CreateDeviceAndSwapChain`). dxgi.dll and d3d11.dll are still

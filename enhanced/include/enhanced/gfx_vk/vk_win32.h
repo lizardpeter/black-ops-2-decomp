@@ -4,6 +4,7 @@
 #if defined(T6_VULKAN) && defined(_WIN32)
 #include <windows.h>
 #include "enhanced/gfx_vk/vk_device.h"
+#include "enhanced/gfx_vk/vk_display_modes.h"
 #include <vulkan/vulkan_win32.h>
 
 namespace gfxvk {
@@ -29,23 +30,31 @@ bool Win32_SetGammaRamp(HWND window, const WORD ramp[3 * 256]);
 void Win32_RestoreGammaRamp(HWND window);
 
 // The monitor's display mode for exclusive fullscreen (what DXGI's SetFullscreenState does with the swap chain's
-// buffers' size): `width` x `height` at the monitor's current depth and refresh rate. Win32_RestoreDisplayMode gives
-// the monitor its registry mode back (nothing to do when none was set). False when the monitor has no such mode.
-bool Win32_SetDisplayMode(HMONITOR monitor, uint32_t width, uint32_t height);
+// buffers' size): `width` x `height` at the monitor's current depth and `refreshHz` (0: the current mode's rate).
+// Win32_RestoreDisplayMode gives the monitor its registry mode back (nothing to do when none was set). False when the
+// monitor has no such mode.
+bool Win32_SetDisplayMode(HMONITOR monitor, uint32_t width, uint32_t height, uint32_t refreshHz);
 void Win32_RestoreDisplayMode();
 
-// A display mode Windows lists for a monitor, at 32 bits per pixel.
-struct Win32DisplayMode
-{
-	uint32_t width;
-	uint32_t height;
-	uint32_t refreshHz;  // dmDisplayFrequency: 0 or 1 is the display's default
-	bool interlaced;
-};
+// The refresh rate the monitor is running at now (its current mode's), 0 when Windows doesn't say.
+uint32_t Win32_CurrentRefreshRate(HMONITOR monitor);
 
-// The monitor's modes (EnumDisplaySettingsExA on its display device), each size, rate and scan once, in Windows' order,
-// at most `capacity`; its current mode alone when it lists none. Returns the count (0 when the monitor is gone).
+// The monitor's native size: the preferred mode its EDID gives (QueryDisplayConfig's target for the monitor's display
+// device, DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_PREFERRED_MODE). False when Windows doesn't report one (the caller
+// takes the desktop's size).
+bool Win32_NativeSize(HMONITOR monitor, uint32_t *width, uint32_t *height);
+
+
+// The monitor's modes (EnumDisplaySettingsExA on its display device), each size, rate and scan once, sorted by width,
+// height and refresh rate; its current mode alone when it lists none. Returns the count (0 when the monitor is gone).
+// Every mode Windows lists is read before any is dropped: when there are more than `capacity`, every size keeps its
+// highest refresh rate first, then its next highest, and so on (the original cut Windows' list at 512 before sorting,
+// which on a monitor with many sizes and rates dropped the largest sizes, its native one included: B0129).
 uint32_t Win32_DisplayModes(HMONITOR monitor, Win32DisplayMode *modes, uint32_t capacity);
+
+// The refresh rates the monitor lists at `width` x `height` (progressive, 32 bits per pixel), highest first, at most
+// `capacity`. Returns the count.
+uint32_t Win32_RefreshRates(HMONITOR monitor, uint32_t width, uint32_t height, uint32_t *rates, uint32_t capacity);
 
 // The primary display adapter (EnumDisplayDevicesA, the device holding the primary desktop, else the first): its
 // description into `description` (at most `size` bytes with the null; left alone when there is no adapter) and its

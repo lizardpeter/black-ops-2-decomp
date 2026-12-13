@@ -35,6 +35,7 @@ extern const dvar_t *store_r_fontResolution;
 extern const dvar_t *store_r_multiGpu;
 extern "C" const dvar_t *store_r_monitorCount;  // 1427E7008
 const dvar_t *_Dvar_RegisterEnum(const char *dvarName, const char **valueList, int defaultIndex, unsigned int flags);
+const dvar_t *_Dvar_RegisterString(const char *dvarName, const char *value, unsigned int flags);  // 14046CA30, no description
 void R_ValidateModeDvar(bool external);
 [[noreturn]] void R_FatalInitError();  // 14071E350 (its message parameter dropped: src/gfx_d3d/r_init_store.cpp)
 
@@ -130,6 +131,130 @@ int BuildModeNames(const int (*modes)[2], int modeCount, const char **names, cha
 	R_FatalInitError();
 }
 
+// The enhanced build's refresh rate settings (B0131; the settings menu's Refresh Rate row, enhanced/lui/lui_cod_fileio.cpp):
+// - r_refreshRate (archived, so t6_enhanced.cfg keeps it): the rate exclusive fullscreen asks for; 0, the default, is
+//   the highest the monitor lists at the resolution. A rate the monitor doesn't list there is taken as 0.
+// - r_refreshRates (written here): the rates the monitor lists at r_mode's resolution, highest first, as "500 240 144".
+// - r_displayRefreshRate (written here): the rate the game's monitor is running at, after every mode change.
+// A windowed or borderless game runs at the desktop's rate, which only Windows sets.
+const dvar_t *r_refreshRate;
+const dvar_t *r_refreshRates;
+const dvar_t *r_displayRefreshRate;
+
+void RegisterRefreshDvars()
+{
+	if (r_refreshRate != nullptr)
+		return;
+	r_refreshRate = _Dvar_RegisterInt("r_refreshRate", 0, 0, 10000, DVAR_ARCHIVE,
+		"Exclusive fullscreen's refresh rate in Hz; 0 is the highest the monitor lists at the resolution");
+	r_refreshRates = _Dvar_RegisterString("r_refreshRates", "", 0);
+	r_displayRefreshRate = _Dvar_RegisterInt("r_displayRefreshRate", 0, 0, 10000, 0,
+		"The refresh rate the game's monitor is running at (Hz)");
+}
+
+// The monitor r_monitor names, or the one holding the game's window (the primary one before there is a window)
+HMONITOR GameMonitor()
+{
+	const HWND window = DX(windows)[0].hwnd;
+	if (window == nullptr && (r_monitor == nullptr || Dvar_GetInt(r_monitor) == 0))
+		return MonitorFromWindow(nullptr, MONITOR_DEFAULTTOPRIMARY);
+	int index = 0;
+	return MonitorFor(r_monitor != nullptr ? Dvar_GetInt(r_monitor) : 0, window, &index);
+}
+
+// The rate exclusive fullscreen asks `monitor` for at `width` x `height`: r_refreshRate when the monitor lists it at
+// that size, otherwise the highest it lists there (0, the current rate, when it lists none)
+uint32_t FullscreenRefreshRate(HMONITOR monitor, uint32_t width, uint32_t height)
+{
+	uint32_t rates[64];
+	const uint32_t count = gfxvk::Win32_RefreshRates(monitor, width, height, rates, 64);
+	if (count == 0)
+		return 0;
+	const int wanted = r_refreshRate != nullptr ? Dvar_GetInt(r_refreshRate) : 0;
+	for (uint32_t i = 0; i < count; ++i)
+		if (wanted > 0 && rates[i] == static_cast<uint32_t>(wanted))
+			return rates[i];
+	return rates[0];
+}
+
+// The display put in `width` x `height` at FullscreenRefreshRate's rate
+void SetFullscreenDisplayMode(HMONITOR monitor, uint32_t width, uint32_t height)
+{
+	gfxvk::Win32_SetDisplayMode(monitor, width, height, FullscreenRefreshRate(monitor, width, height));
+}
+
+void UpdateDisplayRefreshRate()
+{
+	if (r_displayRefreshRate != nullptr)
+		Dvar_SetIntFromSource(r_displayRefreshRate, static_cast<int>(gfxvk::Win32_CurrentRefreshRate(GameMonitor())),
+		                      DVAR_SOURCE_INTERNAL);
+}
+
+// r_refreshRates for r_mode's resolution on the game's monitor
+void UpdateRefreshRateList()
+{
+	if (r_refreshRates == nullptr || r_mode == nullptr)
+		return;
+	char text[64 * 6] = "";
+	const int mode = Dvar_GetInt(r_mode);
+	int width = 0, height = 0;
+	const char *name = mode >= 0 ? DX(resolutionNameTable)[mode] : nullptr;  // "%ix%i"
+	const char *x = name != nullptr ? strchr(name, 'x') : nullptr;
+	if (x != nullptr)
+	{
+		width = atoi(name);
+		height = atoi(x + 1);
+	}
+	if (width > 0 && height > 0)
+	{
+		uint32_t rates[64];
+		const uint32_t count = gfxvk::Win32_RefreshRates(GameMonitor(), width, height, rates, 64);
+		char *at = text;
+		for (uint32_t i = 0; i < count; ++i)
+			at += sprintf(at, i == 0 ? "%u" : " %u", rates[i]);
+	}
+	DvarValue value;
+	value.string = text;
+	Dvar_SetVariant(const_cast<dvar_t *>(r_refreshRates), value, DVAR_SOURCE_INTERNAL);
+}
+
+// The index of `width` x `height` in a list of unique modes, or -1
+int FindMode(const int (*modes)[2], int modeCount, int width, int height)
+{
+	for (int i = 0; i < modeCount; ++i)
+		if (modes[i][0] == width && modes[i][1] == height)
+			return i;
+	return -1;
+}
+
+// The default mode for a monitor: its native size (Win32_NativeSize), else its desktop size, else the largest listed
+// (B0130: the original's default is the first, smallest mode, usually 800 x 600)
+int NativeModeIndex(HMONITOR monitor, const int (*modes)[2], int modeCount)
+{
+	uint32_t width = 0, height = 0;
+	int index = -1;
+	if (gfxvk::Win32_NativeSize(monitor, &width, &height))
+		index = FindMode(modes, modeCount, static_cast<int>(width), static_cast<int>(height));
+	if (index < 0)
+	{
+		MONITORINFO info = {};
+		info.cbSize = sizeof(info);
+		if (GetMonitorInfoA(monitor, &info))
+			index = FindMode(modes, modeCount, info.rcMonitor.right - info.rcMonitor.left, info.rcMonitor.bottom - info.rcMonitor.top);
+	}
+	if (index < 0)
+	{
+		index = 0;
+		for (int i = 1; i < modeCount; ++i)
+			if (static_cast<long long>(modes[i][0]) * modes[i][1] > static_cast<long long>(modes[index][0]) * modes[index][1])
+				index = i;
+	}
+	return index;
+}
+
+// r_mode's index for the game monitor's native size (NativeModeIndex), set by R_PreCreateWindow
+int s_nativeMode;
+
 }  // namespace
 
 
@@ -166,14 +291,18 @@ int R_CompareModes(const void *a, const void *b);  // 14071F580, the faithful on
 // dx.device and dx.context stay null until it does (it sets dx.context). The outputs are the monitors in
 // EnumDisplayMonitors' order (MonitorFor's: the order r_monitor, r_mode1, r_mode2, ... count), at most 8; each one's
 // modes are what Windows lists for its display device at 32 bits per pixel, as DXGI_MODE_DESCs (R8G8B8A8, the
-// refresh rate in whole hertz, progressive or upper field first, scaling unspecified), at most 512 as DXGI's list is
-// cut. A monitor Windows lists no mode for has its current one (where the faithful function, in a remote session,
-// has the desktop's). dx.vendorId is the primary display adapter's PCI vendor and NVAPI is not started: nothing in
-// this build reads either. The rest is the faithful function's: the outputs' modes sorted, r_mode from the unique
-// sizes of 800 x 600 or more (bounded here, B0126), r_mode1 ... from each monitor's, r_monitorCount, and the fatal
-// error when there is no such size.
+// refresh rate in whole hertz, progressive or upper field first, scaling unspecified), at most 512 as dx.displayModes
+// holds, chosen after the whole list is read (Win32_DisplayModes: every size keeps its highest rates, where the
+// faithful function keeps DXGI's first 512 and loses the largest sizes, B0129). A monitor Windows lists no mode for
+// has its current one (where the faithful function, in a remote session, has the desktop's). dx.vendorId is the
+// primary display adapter's PCI vendor and NVAPI is not started: nothing in this build reads either. The rest is the
+// faithful function's: the outputs' modes sorted, r_mode from the unique sizes of 800 x 600 or more (bounded here,
+// B0126), r_mode1 ... from each monitor's, r_monitorCount, and the fatal error when there is no such size; except
+// that r_mode's default (and r_mode1 ...'s) is the monitor's native size rather than the first, smallest one (B0130),
+// and the refresh rate dvars are registered and filled (B0131).
 void R_PreCreateWindow()
 {
+	RegisterRefreshDvars();
 	DX(adapterFullscreenWidth) = GetSystemMetrics(SM_CXSCREEN);
 	DX(adapterFullscreenHeight) = GetSystemMetrics(SM_CYSCREEN);
 	char adapterName[128];
@@ -181,6 +310,7 @@ void R_PreCreateWindow()
 	MonitorList list = {};
 	EnumDisplayMonitors(nullptr, nullptr, CollectMonitor, reinterpret_cast<LPARAM>(&list));
 	static gfxvk::Win32DisplayMode listed[512];
+	HMONITOR outputMonitors[8] = {};  // each output's monitor
 	DX(monitorCount) = 0;
 	for (int monitor = 0; monitor < list.count && DX(monitorCount) < 8; ++monitor)
 	{
@@ -188,6 +318,7 @@ void R_PreCreateWindow()
 		if (count == 0)
 			continue;  // gone since EnumDisplayMonitors
 		const unsigned int output = DX(monitorCount)++;
+		outputMonitors[output] = list.monitors[monitor];
 		DX(displayModeCount)[output] = count;
 		for (uint32_t i = 0; i < count; ++i)
 		{
@@ -212,9 +343,10 @@ void R_PreCreateWindow()
 	if (modeCount == 0)
 		NoValidResolutions();
 	char *text = DX(modeText);
-	const int defaultMode = BuildModeNames(modes, modeCount, DX(resolutionNameTable), &text);
+	BuildModeNames(modes, modeCount, DX(resolutionNameTable), &text);
+	s_nativeMode = NativeModeIndex(GameMonitor(), modes, modeCount);
 	const dvar_t *existing = Dvar_FindMalleableVar("r_mode");
-	r_mode = _Dvar_RegisterEnum("r_mode", DX(resolutionNameTable), defaultMode, 0x21);
+	r_mode = _Dvar_RegisterEnum("r_mode", DX(resolutionNameTable), s_nativeMode, 0x21);
 	if (existing == nullptr)
 		R_ValidateModeDvar(false);
 	text = DX(monitorModeText);
@@ -224,13 +356,46 @@ void R_PreCreateWindow()
 		AddUniqueModes(monitor, modes, &monitorModes, 512);
 		if (monitorModes == 0)
 			NoValidResolutions();
-		const int defaultIndex = BuildModeNames(modes, monitorModes, DX(monitorResolutionNameTable)[monitor], &text);
+		BuildModeNames(modes, monitorModes, DX(monitorResolutionNameTable)[monitor], &text);
+		const int defaultIndex = NativeModeIndex(outputMonitors[monitor], modes, monitorModes);
 		++monitor;
 		char dvarName[32];
 		sprintf(dvarName, "r_mode%i", monitor);
 		_Dvar_RegisterEnum(dvarName, DX(monitorResolutionNameTable)[monitor - 1], defaultIndex, 0x4000);
 	}
 	Dvar_SetIntFromSource(store_r_monitorCount, DX(monitorCount), DVAR_SOURCE_INTERNAL);
+	UpdateRefreshRateList();
+	UpdateDisplayRefreshRate();
+}
+
+// 14071F490 (name made up), enhanced (B0130): r_mode from r_defaultMode when that names a listed mode, as the faithful
+// function does; otherwise the game monitor's native size (R_PreCreateWindow's s_nativeMode) where the faithful one
+// asks for the desktop's size and, when that isn't listed, leaves r_mode at its first, smallest mode.
+void R_ValidateModeDvar(bool external)
+{
+	const char *defStr = "";
+	if (r_defaultMode != nullptr)
+	{
+		if (r_defaultMode->type == DVAR_TYPE_ENUM)
+		{
+			if (r_defaultMode->domain.enumeration.stringCount != 0)
+				defStr = r_defaultMode->domain.enumeration.strings[r_defaultMode->current.integer];
+		}
+		else
+			defStr = r_defaultMode->current.string;
+	}
+	const DvarSetSource source = external ? DVAR_SOURCE_EXTERNAL : DVAR_SOURCE_INTERNAL;
+	for (int i = 0; DX(resolutionNameTable)[i] != nullptr; ++i)
+		if (defStr != nullptr && defStr[0] != 0 && strcmp(defStr, DX(resolutionNameTable)[i]) == 0)
+		{
+			Dvar_SetIntFromSource(r_mode, i, source);
+			return;
+		}
+	int count = 0;
+	while (DX(resolutionNameTable)[count] != nullptr)
+		++count;
+	if (s_nativeMode >= 0 && s_nativeMode < count)
+		Dvar_SetIntFromSource(r_mode, s_nativeMode, source);
 }
 
 static void EnterExclusive();
@@ -351,7 +516,8 @@ static void EnterExclusive()
 	const HMONITOR monitor = MonitorFor(Dvar_GetInt(r_monitor), static_cast<HWND>(renderer->device.host.window), &monitorIndex);
 	// the display in the buffers' mode, and a swapchain made with the request for that monitor (one made for a window
 	// disallows exclusive fullscreen), then the display taken
-	gfxvk::Win32_SetDisplayMode(monitor, renderer->swapchainDesc.width, renderer->swapchainDesc.height);
+	// at r_refreshRate, or the highest rate the monitor lists at that size (B0131)
+	SetFullscreenDisplayMode(monitor, renderer->swapchainDesc.width, renderer->swapchainDesc.height);
 	renderer->swapchainDesc.next = gfxvk::Win32_FullScreenRequest(&s_fullScreenRequest, monitor, true);
 	if (!renderer->device.exclusiveRequested || renderer->device.swapchain.extent.width != renderer->swapchainDesc.width
 		|| renderer->device.swapchain.extent.height != renderer->swapchainDesc.height)
@@ -359,6 +525,7 @@ static void EnterExclusive()
 	gfxvk::AcquireFullScreenExclusive(&renderer->device);
 	Dvar_SetIntFromSource(r_currentMonitor, monitorIndex, DVAR_SOURCE_INTERNAL);
 	RB_SetGammaRamp();
+	UpdateDisplayRefreshRate();
 }
 
 // What SetFullscreenState(FALSE) does: the display given back with its own mode and gamma ramp, and the next swapchain
@@ -373,6 +540,7 @@ static void LeaveExclusive()
 	const HMONITOR monitor = MonitorFor(Dvar_GetInt(r_monitor), static_cast<HWND>(renderer->device.host.window), &monitorIndex);
 	renderer->swapchainDesc.next = gfxvk::Win32_FullScreenRequest(&s_fullScreenRequest, monitor, false);
 	renderer->swapchainStale = true;
+	UpdateDisplayRefreshRate();
 }
 
 // Asked for from any thread; made now when called on the render thread.
@@ -772,12 +940,15 @@ static void ResizeTarget(const DXGI_MODE_DESC *mode)
 	if (renderer->device.exclusiveHeld)
 	{
 		int monitorIndex = 0;
-		gfxvk::Win32_SetDisplayMode(MonitorFor(Dvar_GetInt(r_monitor), window, &monitorIndex), mode->Width, mode->Height);
+		SetFullscreenDisplayMode(MonitorFor(Dvar_GetInt(r_monitor), window, &monitorIndex), mode->Width, mode->Height);
+		UpdateDisplayRefreshRate();
+		UpdateRefreshRateList();
 		return;
 	}
 	RECT rect = {0, 0, static_cast<LONG>(mode->Width), static_cast<LONG>(mode->Height)};
 	AdjustWindowRect(&rect, static_cast<DWORD>(GetWindowLongA(window, GWL_STYLE)), FALSE);
 	SetWindowPos(window, nullptr, 0, 0, rect.right - rect.left, rect.bottom - rect.top, SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
+	UpdateRefreshRateList();
 }
 
 // 140721060 (name made up), Vulkan: the faithful function with its swap chain calls the renderer's (ResizeTarget,

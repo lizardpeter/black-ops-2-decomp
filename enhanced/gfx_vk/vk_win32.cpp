@@ -3,6 +3,7 @@
 #if defined(T6_VULKAN) && defined(_WIN32)
 #include "enhanced/gfx_vk/vk_win32.h"
 
+#include <stdlib.h>
 #include <string.h>
 
 namespace gfxvk {
@@ -115,7 +116,7 @@ bool s_modeChanged;
 
 }  // namespace
 
-bool Win32_SetDisplayMode(HMONITOR monitor, uint32_t width, uint32_t height)
+bool Win32_SetDisplayMode(HMONITOR monitor, uint32_t width, uint32_t height, uint32_t refreshHz)
 {
 	MONITORINFOEXA info = {};
 	info.info.cbSize = sizeof(info);
@@ -125,11 +126,14 @@ bool Win32_SetDisplayMode(HMONITOR monitor, uint32_t width, uint32_t height)
 	mode.dmSize = sizeof(mode);
 	if (!EnumDisplaySettingsA(info.szDevice, ENUM_CURRENT_SETTINGS, &mode))
 		return false;
-	if (mode.dmPelsWidth == width && mode.dmPelsHeight == height)
+	if (refreshHz == 0)
+		refreshHz = mode.dmDisplayFrequency;
+	if (mode.dmPelsWidth == width && mode.dmPelsHeight == height && mode.dmDisplayFrequency == refreshHz)
 		return true;  // already there
 	mode.dmPelsWidth = width;
 	mode.dmPelsHeight = height;
-	mode.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+	mode.dmDisplayFrequency = refreshHz;
+	mode.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT | DM_DISPLAYFREQUENCY;
 	if (ChangeDisplaySettingsExA(info.szDevice, &mode, nullptr, CDS_FULLSCREEN, nullptr) != DISP_CHANGE_SUCCESSFUL)
 		return false;
 	memcpy(s_modeDevice, info.szDevice, sizeof(s_modeDevice));
@@ -145,32 +149,139 @@ void Win32_RestoreDisplayMode()
 	s_modeChanged = false;
 }
 
-uint32_t Win32_DisplayModes(HMONITOR monitor, Win32DisplayMode *modes, uint32_t capacity)
+namespace {
+
+// Every mode the monitor's display device lists at 32 bits per pixel, sorted, each once (DisplayModes_SortUnique); the current
+// mode alone when it lists none. In memory of its own (VirtualAlloc, freed with ReleaseListed): no limit is put on
+// how many Windows lists. Returns the count, 0 (and no memory) when the monitor is gone.
+uint32_t ListAll(HMONITOR monitor, Win32DisplayMode **out)
 {
+	*out = nullptr;
 	MONITORINFOEXA info = {};
 	info.info.cbSize = sizeof(info);
-	if (capacity == 0 || !GetMonitorInfoA(monitor, reinterpret_cast<MONITORINFO *>(&info)))
+	if (!GetMonitorInfoA(monitor, reinterpret_cast<MONITORINFO *>(&info)))
 		return 0;
-	uint32_t count = 0;
 	DEVMODEA mode = {};
 	mode.dmSize = sizeof(mode);
-	for (DWORD i = 0; count < capacity && EnumDisplaySettingsExA(info.szDevice, i, &mode, 0); ++i)
+	uint32_t listed = 0;
+	while (EnumDisplaySettingsExA(info.szDevice, listed, &mode, 0))
 	{
-		if (mode.dmBitsPerPel != 32)
-			continue;
-		const Win32DisplayMode listed = {mode.dmPelsWidth, mode.dmPelsHeight, mode.dmDisplayFrequency,
-		                                 (mode.dmDisplayFlags & DM_INTERLACED) != 0};
-		uint32_t j = 0;
-		while (j < count && !(modes[j].width == listed.width && modes[j].height == listed.height
-		                      && modes[j].refreshHz == listed.refreshHz && modes[j].interlaced == listed.interlaced))
-			++j;
-		if (j == count)
-			modes[count++] = listed;
+		++listed;
+		mode.dmSize = sizeof(mode);
+	}
+	const uint32_t room = listed != 0 ? listed : 1;
+	Win32DisplayMode *modes = static_cast<Win32DisplayMode *>(
+		VirtualAlloc(nullptr, room * sizeof(Win32DisplayMode), MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE));
+	if (modes == nullptr)
+		return 0;
+	uint32_t count = 0;
+	for (DWORD i = 0; count < room && EnumDisplaySettingsExA(info.szDevice, i, &mode, 0); ++i)
+	{
+		if (mode.dmBitsPerPel == 32)
+			modes[count++] = {mode.dmPelsWidth, mode.dmPelsHeight, mode.dmDisplayFrequency, (mode.dmDisplayFlags & DM_INTERLACED) != 0};
 		mode.dmSize = sizeof(mode);
 	}
 	if (count == 0 && EnumDisplaySettingsExA(info.szDevice, ENUM_CURRENT_SETTINGS, &mode, 0))
 		modes[count++] = {mode.dmPelsWidth, mode.dmPelsHeight, mode.dmDisplayFrequency, (mode.dmDisplayFlags & DM_INTERLACED) != 0};
-	return count;
+	if (count == 0)
+	{
+		VirtualFree(modes, 0, MEM_RELEASE);
+		return 0;
+	}
+	*out = modes;
+	return DisplayModes_SortUnique(modes, count);
+}
+
+void ReleaseListed(Win32DisplayMode *modes)
+{
+	if (modes != nullptr)
+		VirtualFree(modes, 0, MEM_RELEASE);
+}
+
+}  // namespace
+
+uint32_t Win32_DisplayModes(HMONITOR monitor, Win32DisplayMode *modes, uint32_t capacity)
+{
+	if (capacity == 0)
+		return 0;
+	Win32DisplayMode *all = nullptr;
+	const uint32_t count = ListAll(monitor, &all);
+	const uint32_t kept = DisplayModes_Select(all, count, modes, capacity);  // B0129
+	ReleaseListed(all);
+	return kept;
+}
+
+uint32_t Win32_RefreshRates(HMONITOR monitor, uint32_t width, uint32_t height, uint32_t *rates, uint32_t capacity)
+{
+	Win32DisplayMode *all = nullptr;
+	const uint32_t count = ListAll(monitor, &all);
+	const uint32_t found = DisplayModes_Rates(all, count, width, height, rates, capacity);
+	ReleaseListed(all);
+	return found;
+}
+
+uint32_t Win32_CurrentRefreshRate(HMONITOR monitor)
+{
+	MONITORINFOEXA info = {};
+	info.info.cbSize = sizeof(info);
+	if (!GetMonitorInfoA(monitor, reinterpret_cast<MONITORINFO *>(&info)))
+		return 0;
+	DEVMODEA mode = {};
+	mode.dmSize = sizeof(mode);
+	if (!EnumDisplaySettingsA(info.szDevice, ENUM_CURRENT_SETTINGS, &mode) || mode.dmDisplayFrequency <= 1)
+		return 0;
+	return mode.dmDisplayFrequency;
+}
+
+bool Win32_NativeSize(HMONITOR monitor, uint32_t *width, uint32_t *height)
+{
+	MONITORINFOEXA info = {};
+	info.info.cbSize = sizeof(info);
+	if (!GetMonitorInfoA(monitor, reinterpret_cast<MONITORINFO *>(&info)))
+		return false;
+	UINT32 pathCount = 0, modeCount = 0;
+	if (GetDisplayConfigBufferSizes(QDC_ONLY_ACTIVE_PATHS, &pathCount, &modeCount) != 0 || pathCount == 0)
+		return false;
+	// one allocation for both arrays (the paths first: 72 bytes each keeps the modes 8-byte aligned)
+	const size_t bytes = pathCount * sizeof(DISPLAYCONFIG_PATH_INFO) + modeCount * sizeof(DISPLAYCONFIG_MODE_INFO);
+	void *memory = VirtualAlloc(nullptr, bytes, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+	if (memory == nullptr)
+		return false;
+	DISPLAYCONFIG_PATH_INFO *paths = static_cast<DISPLAYCONFIG_PATH_INFO *>(memory);
+	DISPLAYCONFIG_MODE_INFO *modes = reinterpret_cast<DISPLAYCONFIG_MODE_INFO *>(paths + pathCount);
+	bool found = false;
+	if (QueryDisplayConfig(QDC_ONLY_ACTIVE_PATHS, &pathCount, paths, &modeCount, modes, nullptr) == 0)
+	{
+		for (UINT32 i = 0; i < pathCount && !found; ++i)
+		{
+			// the path whose source is the monitor's display device ("\\.\DISPLAYn")
+			DISPLAYCONFIG_SOURCE_DEVICE_NAME source = {};
+			source.header.type = DISPLAYCONFIG_DEVICE_INFO_GET_SOURCE_NAME;
+			source.header.size = sizeof(source);
+			source.header.adapterId = paths[i].sourceInfo.adapterId;
+			source.header.id = paths[i].sourceInfo.id;
+			if (DisplayConfigGetDeviceInfo(&source.header) != 0)
+				continue;
+			size_t c = 0;
+			while (c < 32 && info.szDevice[c] != 0 && source.viewGdiDeviceName[c] == static_cast<WCHAR>(static_cast<unsigned char>(info.szDevice[c])))
+				++c;
+			if (c == 32 || info.szDevice[c] != 0 || source.viewGdiDeviceName[c] != 0)
+				continue;
+			DISPLAYCONFIG_TARGET_PREFERRED_MODE preferred = {};
+			preferred.header.type = DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_PREFERRED_MODE;
+			preferred.header.size = sizeof(preferred);
+			preferred.header.adapterId = paths[i].targetInfo.adapterId;
+			preferred.header.id = paths[i].targetInfo.id;
+			if (DisplayConfigGetDeviceInfo(&preferred.header) == 0 && preferred.width != 0 && preferred.height != 0)
+			{
+				*width = preferred.width;
+				*height = preferred.height;
+				found = true;
+			}
+		}
+	}
+	VirtualFree(memory, 0, MEM_RELEASE);
+	return found;
 }
 
 uint32_t Win32_PrimaryAdapter(char *description, size_t size)

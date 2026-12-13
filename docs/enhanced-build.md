@@ -33,9 +33,27 @@ pass (B0124; without it LUI failed at startup with EXE_UI_ERROR 42180):
   "Same as Max FPS" is 0, no limit of its own.
 - **Graphics > Field of View Scale** (`cg_fovScale`, P0018), a slider from 0.2 to 2 that multiplies the view's field of
   view. The Field of View slider (`cg_fov_default`, 65 to 90, kept in the hardware profile) is the original's.
+- **Graphics > Refresh Rate** (`r_refreshRate`, P0028; Vulkan renderer), right below Resolution: Highest, labelled
+  with the rate it gives, and every rate the monitor lists at the resolution, in exclusive fullscreen; in a window or
+  borderless the row shows the desktop's rate and is disabled (Windows sets that rate). Unlike the other new rows a
+  change waits for the menu's Apply, which restarts the renderer as a resolution change does.
 
 The new rows change their settings at once and are kept in `t6_enhanced.cfg` (P0023); Max FPS stays in the hardware
 profile, applied with the menu's Apply as before. Multiplayer only for now.
+
+**P0028, display modes and refresh rate** (Vulkan renderer: `enhanced/gfx_vk/r_init.cpp`, `vk_win32.cpp`,
+`enhanced/include/enhanced/gfx_vk/vk_display_modes.h`):
+- **Every resolution is listed.** The original keeps only the first 512 modes DXGI lists (each size at each rate and
+  scaling, smallest first) before sorting them, so a high-refresh monitor with many sizes lost its largest ones, the
+  native resolution included; players deleted modes with CRU to get it back (B0129). The whole list is read now, and
+  when more than 512 modes remain every size keeps its highest rates first.
+- **Native resolution by default.** `r_mode` starts at the monitor's native size (its EDID's preferred mode, through
+  QueryDisplayConfig; else the desktop's size), not the first, smallest mode, usually 800x600 (B0130). The same goes
+  for `r_mode1` ... A resolution already chosen in the hardware profile is kept.
+- **Refresh rate.** Exclusive fullscreen asks for `r_refreshRate`: 0 (the default) is the highest rate the monitor
+  lists at the resolution, another value a rate it lists there (one it doesn't is taken as 0). `r_displayRefreshRate`
+  holds the rate the monitor is running at after every mode change, and `r_refreshRates` the rates at `r_mode`'s
+  size (B0131). The settings menu shows and sets it (P0024's Refresh Rate row).
 
 **P0023, settings that stay set** (`enhanced/qcommon/enhanced_config.cpp`). The Store build saves only what its two
 profiles hold: the graphics options in the hardware profile (`hardwareprofiles\hardware_mp.chp`, the 34 dvars

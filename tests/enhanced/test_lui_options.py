@@ -84,10 +84,16 @@ def check_alias_gives_the_real_script(ctx):
 HARNESS = r"""
 local log = {}
 local function note(...) local t = {...} for i = 1, select("#", ...) do t[i] = tostring(t[i]) end log[#log + 1] = table.concat(t, " ") end
-local dvars = { com_menuMaxFps = "%MENU%", com_loadingMaxFps = "240" }
+local dvars = { com_menuMaxFps = "%MENU%", com_loadingMaxFps = "240", r_refreshRate = "%REFRESH%",
+  r_refreshRates = "%RATES%", r_displayRefreshRate = "%DISPLAY%" }
 Engine = {
   Localize = function(k) return "loc:" .. k end,
-  GetHardwareProfileValueAsString = function(k) note("hwget", k) return "%MAXFPS%" end,
+  GetHardwareProfileValueAsString = function(k)
+    note("hwget", k)
+    if k == "r_fullscreen" then return "%FULLSCREEN%" end
+    return "%MAXFPS%"
+  end,
+  SetDvar = function(k, v) note("setdvar", k, v) dvars[k] = tostring(v) end,
 }
 UIExpression = { DvarString = function(controller, name) return dvars[name] end }
 local function newSelector(kind)
@@ -95,7 +101,13 @@ local function newSelector(kind)
   if kind == "hw" then
     function s:addChoice(label, value) self.choices[#self.choices + 1] = label .. "=" .. tostring(value) end
   else
-    function s:addChoice(controller, label, value) self.choices[#self.choices + 1] = tostring(controller) .. ":" .. label .. "=" .. tostring(value) end
+    s.callbacks = {}
+    function s:addChoice(controller, label, value, extra, callback)
+      self.choices[#self.choices + 1] = tostring(controller) .. ":" .. label .. "=" .. tostring(value)
+      self.callbacks[#self.callbacks + 1] = { callback = callback, value = value }
+    end
+    function s:disableSelector() self.disabled = true end
+    function s:enableSelector() self.disabled = false end
   end
   return s
 end
@@ -118,8 +130,15 @@ CoD.OptionsSettings.CreateAdvancedTab = function(menu, controller)
   menu.buttonList = newList() menu.buttonList.rows[1] = { "original advanced" } tabs.advanced = { tag = "advanced" } return tabs.advanced
 end
 CoD.OptionsSettings.CreateGraphicsTab = function(menu, controller)
-  menu.buttonList = newList() menu.buttonList.rows[1] = { "original graphics" } tabs.graphics = { tag = "graphics" } return tabs.graphics
+  -- Resolution, its choices, then Display Mode (the original's order)
+  menu.buttonList = newList() menu.buttonList.rows[1] = { "original resolution" }
+  CoD.OptionsSettings.Button_AddChoices_Resolution({})
+  menu.buttonList.rows[#menu.buttonList.rows + 1] = { "original display mode" }
+  tabs.graphics = { tag = "graphics" } return tabs.graphics
 end
+CoD.OptionsSettings.Button_AddChoices_Resolution = function() note("resolution choices") end
+CoD.OptionsSettings.SelectorChanged = function(menu, event) note("selector changed", event.selector.m_profileVarName) end
+CoD.OptionsSettings.ApplyPopup_DeclineApply = function() note("decline") end
 CoD.OptionsSettings.Button_AddChoices_MaxFPS = function() error("original max fps choices") end
 local required = {}
 require = function(name)
@@ -136,11 +155,31 @@ report.advanced = {}
 for i, row in ipairs(menu.buttonList.rows) do
   if row[1] == "selector" then report.advanced[i] = { row[1], row[2], row[3], row[4], row[5], row[6].choices } else report.advanced[i] = { row[1] } end
 end
-local menu2 = {}
+local menu2 = { addApplyPrompt = function(self) note("apply prompt") end }
 report.graphicsReturn = CoD.OptionsSettings.CreateGraphicsTab(menu2, 3) == tabs.graphics
 report.graphics = {}
+local refresh = nil
 for i, row in ipairs(menu2.buttonList.rows) do
-  if row[1] == "slider" then report.graphics[i] = { row[1], row[2], row[3], row[4], row[5], row[6], row[7], row[8].format, row[8].step } else report.graphics[i] = { row[1] } end
+  if row[1] == "slider" then report.graphics[i] = { row[1], row[2], row[3], row[4], row[5], row[6], row[7], row[8].format, row[8].step }
+  elseif row[1] == "selector" then report.graphics[i] = { row[1], row[2], row[3], row[4], row[5], row[6].choices, row[6].disabled == true } refresh = row[6]
+  else report.graphics[i] = { row[1] } end
+end
+-- a monitor change calls the choices again: no second row
+CoD.OptionsSettings.Button_AddChoices_Resolution({})
+report.graphicsRows = #menu2.buttonList.rows
+if refresh then
+  local c = refresh.callbacks[#refresh.callbacks]
+  c.callback({ value = c.value }, false)  -- the selector showing its value: no Apply
+  report.needAfterShow = CoD.OptionsSettings.NeedVidRestart == true
+  c.callback({ value = c.value }, true)   -- the player picks it
+  report.needAfterPick = CoD.OptionsSettings.NeedVidRestart == true
+  report.picked = dvars.r_refreshRate
+  CoD.OptionsSettings.SelectorChanged(menu2, { selector = { m_profileVarName = "r_fullscreen", getCurrentValue = function() return "2" end } })
+  report.disabledBorderless = refresh.disabled == true
+  CoD.OptionsSettings.SelectorChanged(menu2, { selector = { m_profileVarName = "r_fullscreen", getCurrentValue = function() return "1" end } })
+  report.disabledFullscreen = refresh.disabled == true
+  CoD.OptionsSettings.ApplyPopup_DeclineApply()
+  report.declined = dvars.r_refreshRate
 end
 report.log = log
 local function enc(v)
@@ -160,11 +199,14 @@ print(enc(report))
 """
 
 
-def run_lua(script, maxfps="144", menu="0", ffotd_fails=False):
+def run_lua(script, maxfps="144", menu="0", ffotd_fails=False, fullscreen="1", refresh="0", rates="500 240 144 60",
+            display="500"):
     lua = shutil.which("lua5.1") or shutil.which("lua")
     assert lua, "lua5.1 is needed (apt install lua5.1)"
     code = (HARNESS.replace("%SCRIPT%", "[==[" + script + "]==]").replace("%MAXFPS%", maxfps)
-            .replace("%MENU%", menu).replace("%FFOTD_FAILS%", "true" if ffotd_fails else "false"))
+            .replace("%MENU%", menu).replace("%FFOTD_FAILS%", "true" if ffotd_fails else "false")
+            .replace("%FULLSCREEN%", fullscreen).replace("%REFRESH%", refresh).replace("%RATES%", rates)
+            .replace("%DISPLAY%", display))
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "harness.lua"
         path.write_text(code)
@@ -190,8 +232,11 @@ def check_lua_menu_rows(ctx):
             assert row[:5] == ["selector", 2, row[2], dvar, True], row
             assert row[5][0] == "2:SAME AS MAX FPS=0" and row[5][1:] == [f"2:{f}={f}" for f in FPS], row[5]
         gfx = r["graphics"]
-        assert gfx[0] == ["original graphics"] and len(gfx) == 2, gfx
-        assert gfx[1] == ["slider", 3, "FIELD OF VIEW SCALE", "cg_fovScale", 0.2, 2, True, "%.2f", 0.05], gfx[1]
+        assert gfx[0] == ["original resolution"] and gfx[2] == ["original display mode"] and len(gfx) == 4, gfx
+        assert gfx[1] == ["selector", 3, "REFRESH RATE", "r_refreshRate", True,
+                          ["3:HIGHEST (500 HZ)=0", "3:500 HZ=500", "3:240 HZ=240", "3:144 HZ=144", "3:60 HZ=60"], False], gfx[1]
+        assert gfx[3] == ["slider", 3, "FIELD OF VIEW SCALE", "cg_fovScale", 0.2, 2, True, "%.2f", 0.05], gfx[3]
+        assert r["graphicsRows"] == 4, r["graphicsRows"]
 
 
 def check_lua_keeps_other_values(ctx):
@@ -265,5 +310,27 @@ def check_reader_ends_the_served_script(ctx):
         assert session.read(raw) == (0, 0)
 
 
+def check_lua_refresh_rate_row(ctx):
+    """Refresh Rate (P0028, B0131) right below Resolution: Highest and the listed rates in fullscreen, a value set
+    elsewhere kept as a choice, the desktop's rate (disabled) in a window or borderless; a pick asks for Apply (a
+    renderer restart), showing the value doesn't, Display Mode enables and disables the row, declining puts it back."""
+    ctx.imports(lf.IMPORTS)
+    _, script = served(ctx)
+    r = run_lua(script, refresh="240")
+    assert r["graphics"][1][5] == ["3:HIGHEST (500 HZ)=0", "3:500 HZ=500", "3:240 HZ=240", "3:144 HZ=144", "3:60 HZ=60"], r
+    assert not r["needAfterShow"] and r["needAfterPick"] and r["picked"] == "60", r
+    assert "apply prompt" in r["log"], r["log"]
+    assert r["disabledBorderless"] and not r["disabledFullscreen"] and r["declined"] == "240", r
+    r = run_lua(script, refresh="165")
+    assert r["graphics"][1][5][-1] == "3:165 HZ=165", r["graphics"][1]
+    r = run_lua(script, rates="", display="0")
+    assert r["graphics"][1][5] == ["3:HIGHEST=0"], r["graphics"][1]
+    r = run_lua(script, display="", rates="")  # the Direct3D build: no r_displayRefreshRate, no row
+    assert [row[0] for row in r["graphics"]] == ["original resolution", "original display mode", "slider"], r["graphics"]
+    for mode in ("0", "2"):
+        r = run_lua(script, fullscreen=mode, refresh="240", display="165")
+        assert r["graphics"][1][5] == ["3:165 HZ (DESKTOP)=240"] and r["graphics"][1][6], (mode, r["graphics"][1])
+
+
 CHECKS = [check_other_names_unchanged, check_reader_unchanged_for_other_files, check_reader_ends_the_served_script, check_ffotd_name_serves_the_lua, check_alias_gives_the_real_script,
-          check_lua_menu_rows, check_lua_keeps_other_values]
+          check_lua_menu_rows, check_lua_keeps_other_values, check_lua_refresh_rate_row]

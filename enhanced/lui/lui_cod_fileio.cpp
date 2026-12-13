@@ -8,7 +8,11 @@
 // - Max FPS (Advanced, com_maxfps in the hardware profile) offers 30 to 1000 instead of the original's 30 to 120,
 //   and the current value when it's another (set in the console or a config);
 // - Advanced gains Menu FPS Limit (com_menuMaxFps) and Loading Screen FPS Limit (com_loadingMaxFps, P0021);
-// - Graphics gains Field of View Scale (cg_fovScale, P0018), a slider from 0.2 to 2.
+// - Graphics gains Field of View Scale (cg_fovScale, P0018), a slider from 0.2 to 2;
+// - Graphics gains Refresh Rate right below Resolution (r_refreshRate, P0028; the Vulkan renderer's, so only where it
+//   registered r_displayRefreshRate: Highest or a rate the monitor lists at the resolution, labelled with the rate the
+//   display runs at; disabled outside exclusive fullscreen; a change asks for Apply and restarts the renderer like a
+//   resolution change).
 // Lua source is read by the reader below, which hands the text over once per load (the original's reader never ends a
 // chunk: B0124). The new rows set their dvars directly, which t6_enhanced.cfg keeps (P0023). Everything else is the original's.
 #if defined(T6_STORE) && !defined(T6_STORE_ZM)
@@ -78,9 +82,136 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 		return tab
 	end
 
+	-- Refresh Rate, right below Resolution (B0131): r_refreshRate's choices are Highest (0) and the rates the monitor
+	-- lists at the resolution (r_refreshRates, which the renderer writes); the labels show the rate the display is
+	-- running at (r_displayRefreshRate). Exclusive fullscreen only: in a window or borderless the desktop's rate is
+	-- shown and the row is disabled. A change asks for Apply, which restarts the renderer, as a resolution change does.
+	local function dvarNumber(name)
+		return tonumber(UIExpression.DvarString(nil, name)) or 0
+	end
+
+	local function listedRates()
+		local rates, text, at = {}, UIExpression.DvarString(nil, "r_refreshRates") or "", 1
+		while true do
+			local first, last = string.find(text, "%d+", at)
+			if not first then
+				break
+			end
+			rates[#rates + 1] = tonumber(string.sub(text, first, last))
+			at = last + 1
+		end
+		return rates
+	end
+
+	local function fullscreenChosen()
+		return Engine.GetHardwareProfileValueAsString("r_fullscreen") == "1"
+	end
+
+	local refreshRow = nil  -- { menu, controller, selector, value when the tab was made }
+
+	local function addRefreshRateRow(menu, controller)
+		local list = menu and menu.buttonList
+		if not (list and list.addDvarLeftRightSelector) then
+			return
+		end
+		-- only the Vulkan renderer registers the refresh rate dvars; the Direct3D build has no row
+		local ok, shown = pcall(UIExpression.DvarString, nil, "r_displayRefreshRate")
+		if not ok or tonumber(shown) == nil then
+			return
+		end
+		local display = dvarNumber("r_displayRefreshRate")
+		local current = dvarNumber("r_refreshRate")
+		local rates = listedRates()
+		local hint = "The display's refresh rate in fullscreen. Highest is the most the monitor offers at this resolution."
+		if display > 0 then
+			hint = hint .. " Running at " .. display .. " Hz now."
+		end
+		local selector = list:addDvarLeftRightSelector(controller, "REFRESH RATE", "r_refreshRate", hint)
+		if not selector then
+			return
+		end
+		local function changed(choice, userRequested)
+			Engine.SetDvar("r_refreshRate", choice.value)
+			if userRequested then
+				OptionsSettings.NeedVidRestart = true
+				if menu.addApplyPrompt then
+					menu:addApplyPrompt()
+				end
+			end
+		end
+		local function add(label, value)
+			selector:addChoice(controller, label, value, nil, changed)
+		end
+		local fullscreen = fullscreenChosen()
+		if not fullscreen then
+			-- the desktop's rate, whatever r_refreshRate holds
+			add(display > 0 and (display .. " HZ (DESKTOP)") or "DESKTOP", current)
+		else
+			local highest = rates[1] or display
+			add(highest > 0 and ("HIGHEST (" .. highest .. " HZ)") or "HIGHEST", 0)
+			local listed = current == 0
+			for _, rate in ipairs(rates) do
+				listed = listed or rate == current
+				add(rate .. " HZ", rate)
+			end
+			if not listed then
+				add(current .. " HZ", current)  -- set in the console or a config, not listed at this size
+			end
+		end
+		if not fullscreen and selector.disableSelector then
+			selector:disableSelector()
+		end
+		refreshRow = { menu = menu, controller = controller, selector = selector, value = current }
+	end
+
+	-- the original adds Resolution's choices right after its row, so a row added here comes next
+	local addResolutionChoices = OptionsSettings.Button_AddChoices_Resolution
+	local pendingGraphicsTab = nil
+	OptionsSettings.Button_AddChoices_Resolution = function(selector, ...)
+		local result = addResolutionChoices(selector, ...)
+		local tab = pendingGraphicsTab
+		pendingGraphicsTab = nil  -- once per tab (a monitor change in the menu calls this again)
+		if tab then
+			addRefreshRateRow(tab.menu, tab.controller)
+		end
+		return result
+	end
+
+	-- Display Mode changed in the menu: the row is usable in fullscreen only
+	local selectorChanged = OptionsSettings.SelectorChanged
+	OptionsSettings.SelectorChanged = function(menu, event, ...)
+		local result = selectorChanged(menu, event, ...)
+		local row = refreshRow
+		if row and row.menu == menu and event and event.selector and event.selector.m_profileVarName == "r_fullscreen" then
+			local enable = event.selector.getCurrentValue and event.selector:getCurrentValue() == "1"
+			if enable and row.selector.enableSelector then
+				row.selector:enableSelector()
+			elseif not enable and row.selector.disableSelector then
+				row.selector:disableSelector()
+			end
+		end
+		return result
+	end
+
+	-- declining the changes puts the rate back too
+	for _, name in ipairs({ "ApplyPopup_DeclineApply", "LeaveApplyPopup_DeclineApply" }) do
+		local decline = OptionsSettings[name]
+		if decline then
+			OptionsSettings[name] = function(...)
+				local row = refreshRow
+				if row then
+					Engine.SetDvar("r_refreshRate", row.value)
+				end
+				return decline(...)
+			end
+		end
+	end
+
 	local createGraphicsTab = OptionsSettings.CreateGraphicsTab
 	OptionsSettings.CreateGraphicsTab = function(menu, controller)
+		pendingGraphicsTab = { menu = menu, controller = controller }
 		local tab = createGraphicsTab(menu, controller)
+		pendingGraphicsTab = nil
 		local list = menu and menu.buttonList
 		if list and list.addDvarLeftRightSlider then
 			local slider = list:addDvarLeftRightSlider(controller, "FIELD OF VIEW SCALE", "cg_fovScale", 0.2, 2,

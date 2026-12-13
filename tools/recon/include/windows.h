@@ -638,4 +638,64 @@ WINUSERAPI BOOL WINAPI EnumDisplaySettingsExA(const char *device, DWORD modeNum,
 #endif
 #define SM_REMOTESESSION 0x1000
 #define DM_INTERLACED 0x00000002
+#define DM_DISPLAYFREQUENCY 0x00400000L
+#define MONITOR_DEFAULTTOPRIMARY 0x00000001
+
+// The display configuration (the Vulkan renderer's native mode: each monitor's preferred mode, enhanced/gfx_vk/vk_win32.cpp)
+typedef unsigned int UINT32;
+typedef struct DISPLAYCONFIG_RATIONAL { UINT32 Numerator, Denominator; } DISPLAYCONFIG_RATIONAL;
+typedef struct DISPLAYCONFIG_PATH_SOURCE_INFO { LUID adapterId; UINT32 id, modeInfoIdx, statusFlags; } DISPLAYCONFIG_PATH_SOURCE_INFO;
+typedef struct DISPLAYCONFIG_PATH_TARGET_INFO
+{
+	LUID adapterId;
+	UINT32 id, modeInfoIdx, outputTechnology, rotation, scaling;
+	DISPLAYCONFIG_RATIONAL refreshRate;
+	UINT32 scanLineOrdering;
+	BOOL targetAvailable;
+	UINT32 statusFlags;
+} DISPLAYCONFIG_PATH_TARGET_INFO;
+typedef struct DISPLAYCONFIG_PATH_INFO
+{
+	DISPLAYCONFIG_PATH_SOURCE_INFO sourceInfo;
+	DISPLAYCONFIG_PATH_TARGET_INFO targetInfo;
+	UINT32 flags;
+} DISPLAYCONFIG_PATH_INFO;
+static_assert(sizeof(DISPLAYCONFIG_PATH_INFO) == 72, "DISPLAYCONFIG_PATH_INFO");
+typedef struct DISPLAYCONFIG_VIDEO_SIGNAL_INFO
+{
+	unsigned __int64 pixelRate;
+	DISPLAYCONFIG_RATIONAL hSyncFreq, vSyncFreq;
+	UINT32 activeWidth, activeHeight, totalWidth, totalHeight;
+	UINT32 videoStandard;  // a union with the additional signal info's bit fields
+	UINT32 scanLineOrdering;
+} DISPLAYCONFIG_VIDEO_SIGNAL_INFO;
+static_assert(sizeof(DISPLAYCONFIG_VIDEO_SIGNAL_INFO) == 48, "DISPLAYCONFIG_VIDEO_SIGNAL_INFO");
+typedef struct DISPLAYCONFIG_MODE_INFO
+{
+	UINT32 infoType, id;
+	LUID adapterId;
+	union { DISPLAYCONFIG_VIDEO_SIGNAL_INFO targetVideoSignalInfo; unsigned char raw[48]; } mode;  // target, source or desktop image
+} DISPLAYCONFIG_MODE_INFO;
+static_assert(sizeof(DISPLAYCONFIG_MODE_INFO) == 64, "DISPLAYCONFIG_MODE_INFO");
+typedef struct DISPLAYCONFIG_DEVICE_INFO_HEADER { UINT32 type, size; LUID adapterId; UINT32 id; } DISPLAYCONFIG_DEVICE_INFO_HEADER;
+typedef struct DISPLAYCONFIG_SOURCE_DEVICE_NAME
+{
+	DISPLAYCONFIG_DEVICE_INFO_HEADER header;
+	WCHAR viewGdiDeviceName[32];
+} DISPLAYCONFIG_SOURCE_DEVICE_NAME;
+static_assert(sizeof(DISPLAYCONFIG_SOURCE_DEVICE_NAME) == 84, "DISPLAYCONFIG_SOURCE_DEVICE_NAME");
+typedef struct DISPLAYCONFIG_TARGET_PREFERRED_MODE
+{
+	DISPLAYCONFIG_DEVICE_INFO_HEADER header;
+	UINT32 width, height;
+	struct { DISPLAYCONFIG_VIDEO_SIGNAL_INFO targetVideoSignalInfo; } targetMode;
+} DISPLAYCONFIG_TARGET_PREFERRED_MODE;
+static_assert(sizeof(DISPLAYCONFIG_TARGET_PREFERRED_MODE) == 80, "DISPLAYCONFIG_TARGET_PREFERRED_MODE");
+#define QDC_ONLY_ACTIVE_PATHS 0x00000002
+#define DISPLAYCONFIG_DEVICE_INFO_GET_SOURCE_NAME 1
+#define DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_PREFERRED_MODE 3
+WINUSERAPI LONG WINAPI GetDisplayConfigBufferSizes(UINT32 flags, UINT32 *numPathArrayElements, UINT32 *numModeInfoArrayElements);
+WINUSERAPI LONG WINAPI QueryDisplayConfig(UINT32 flags, UINT32 *numPathArrayElements, DISPLAYCONFIG_PATH_INFO *pathArray,
+                                          UINT32 *numModeInfoArrayElements, DISPLAYCONFIG_MODE_INFO *modeInfoArray, void *currentTopologyId);
+WINUSERAPI LONG WINAPI DisplayConfigGetDeviceInfo(DISPLAYCONFIG_DEVICE_INFO_HEADER *requestPacket);
 WINBASEAPI BOOL WINAPI SwitchToThread(void);

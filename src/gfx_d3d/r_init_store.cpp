@@ -272,7 +272,7 @@ void R_ValidateModeDvar(bool external)
             return;
         }
     }
-    R_SetModeDvar(DX(adapterFullscreenWidth),DX(adapterFullscreenHeight),external);
+    R_SetModeDvar(DX(adapterFullscreenWidth),DX(adapterFullscreenHeight),external);  // does nothing when not listed (B0130)
 }
 
 // 14071F580  gfx_d3d/r_init.cpp (not in the server; name made up): qsort's order for display modes, by width, then
@@ -353,6 +353,10 @@ static void R_AddUniqueModes(unsigned int monitor,int (*modes)[2],int *modeCount
 // B0126: the unique sizes go into a 512-entry list on the stack and r_mode's 513-entry table, unchecked.
 // B0127: each output's mode buffer is never freed, nor the device and context of an NVIDIA adapter NVAPI turns down.
 // B0128: without a DXGI factory it returns at once, with r_mode never registered.
+// B0129: only the first 512 modes DXGI lists are kept, before sorting: a monitor with many sizes and rates loses its
+// largest sizes, the native one included.
+// B0130: r_mode's default is the first, smallest size (800 x 600 on most monitors), and R_ValidateModeDvar moves it to
+// the desktop's size only when that size is listed.
 void R_PreCreateWindow()
 {
     DX(adapterFullscreenWidth)=GetSystemMetrics(SM_CXSCREEN);
@@ -435,6 +439,7 @@ void R_PreCreateWindow()
                 }
                 DX(displayModeCount)[DX(monitorCount)]=0;
                 if(hr>=0){
+                    // B0129: the first 512 of DXGI's list (smallest sizes first, each rate and scaling), before the sort
                     for(UINT i=0;i<modeCount;++i){
                         if(DX(displayModeCount)[DX(monitorCount)]>=512)
                             break;

@@ -1,7 +1,8 @@
 name: Vulkan renderer
 # docs/vulkan-renderer.md: the Direct3D call census stays reproducible, the shader compiler handles every shader of the
 # test zones exactly (tests/vulkan/test_shaders.py, on Mesa lavapipe), the device layer runs clean under the validation
-# layers (tests/vulkan/test_device.py), and the Vulkan build compiles for Windows.
+# layers (tests/vulkan/test_device.py), the display mode lists keep what they should (tests/vulkan/test_display_modes.py),
+# and the Vulkan build compiles for Windows.
 on:
   workflow_dispatch:
   push:
@@ -12,6 +13,7 @@ on:
       - 'tools/shaders/**'
       - 'tools/inventory/store_d3d_calls.py'
       - 'tools/build_recon.py'
+      - 'tools/recon/**'
       - 'analysis/t6mp_msstore/d3d/**'
       - 'analysis/t6mp_msstore/shaders/**'
       - 'records/names.tsv'
@@ -61,6 +63,8 @@ jobs:
           sudo apt-get install -y clang mesa-vulkan-drivers libvulkan-dev vulkan-tools vulkan-validationlayers glslang-tools
       - name: Device layer on lavapipe, and again under the validation layers
         run: python tests/vulkan/test_device.py --require-validation
+      - name: Display mode lists on the host (tests/vulkan/test_display_modes.py)
+        run: python tests/vulkan/test_display_modes.py
   build:
     runs-on: ubuntu-24.04
     steps:
