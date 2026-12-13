@@ -642,10 +642,12 @@ nothing of its own there either. On the way, fixed:
   (1407712D9, 1407736AA: `r9` is `lightmaps[i].secondary`). The Vulkan build then read an engine GfxImage as its own
   Image and, a minute or two into a match, faulted on the render thread. The differential test compared that argument
   only as "a pointer"; PSSetShaderResources' views are now compared by content, and both tests fail on the old code.
-- Under Wine that fault did not stop the game: Wine's unwinder faulted again on every frame of the render thread's
-  stack until the stack ran out and the thread ended, and the main thread waited for it forever. Why the unwind fails
-  through the DLL's frames is still to be looked at; until then such a crash hangs the game there instead of reporting
-  an error.
+- Under Wine that fault did not stop the game: the unwinder faulted again on every frame of the render thread's stack
+  until the stack ran out and the thread ended, and the main thread waited for it forever. The DLL had no unwind table
+  at all: with -ffreestanding and -fno-exceptions, clang leaves out the .pdata/.xdata that x64 Windows needs for every
+  function that moves the stack, so no exception could be dispatched through the DLL's frames, on Windows either.
+  Every x64 build is now compiled with -fasynchronous-unwind-tables, and build_recon.py fails the link if a function
+  compiled from src/ or enhanced/ moves the stack without an entry (hybrid.obj's one-jump thunks need none).
 
 A match needs `zone/all/faction_fbi_mp.ff` and `faction_pmc_mp.ff` (and `zone/english/en_faction_*`), the factions'
 fastfiles mp_la loads. Without them both builds stayed on the loading screen while the server played the match: the

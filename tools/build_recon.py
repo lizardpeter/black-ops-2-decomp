@@ -60,10 +60,13 @@ ARCH = {
     # VS2019 16.11 (cl 19.29). -mcmodel=large: every global is reached as `movabsq $sym, %reg`, the one form
     # exe_relative_asm rewrites into a slot load. -fno-jump-tables: large-model COFF jump tables store 32-bit
     # cross-section differences, a negative one comes back 4 GB off. -fno-threadsafe-statics: one source serves
-    # both builds, and VS2010 (the servers) had no thread-safe statics.
+    # both builds, and VS2010 (the servers) had no thread-safe statics. -fasynchronous-unwind-tables: with
+    # -ffreestanding and -fno-exceptions clang leaves out the unwind table (.pdata/.xdata) that x64 Windows needs for
+    # every function that moves the stack pointer; without it no exception can be dispatched through the DLL's frames
+    # (the unwinder misreads them and faults again until the thread's stack is gone).
     "x64": {"triple": "--target=x86_64-pc-windows-msvc",
             "cflags": ["-fms-compatibility-version=19.29", "-mcmodel=large", "-fno-jump-tables",
-                       "-fno-threadsafe-statics"]},
+                       "-fno-threadsafe-statics", "-fasynchronous-unwind-tables"]},
 }
 SLOT_PREFIX = "t6x@"  # x64: the slot holding the exe address of a symbol the reconstruction uses as data
 csv.field_size_limit(1 << 30)
@@ -242,6 +245,42 @@ def check_no_exe_addresses(dll, exe_base, exe_size):
                    for h in re.findall(r"0x([0-9a-fA-F]+)", line.split(":", 1)[1]))]
     if bad:
         sys.exit(f"{dll}: code refers to the exe's image directly ({len(bad)}):\n  " + "\n  ".join(bad[:20]))
+
+
+def check_unwind_tables(dll, recon_map):
+    """x64: every function compiled from src/ or enhanced/ that moves the stack pointer has an unwind entry (.pdata):
+    without one, an exception raised in or beneath it can't be dispatched (the unwinder takes the top of the stack for
+    the return address and faults again). A function with no entry must be a leaf that leaves rsp alone. hybrid.obj's
+    thunks (one jump each) and crt_x64's helpers are hand-written and not checked here."""
+    import capstone
+    import pefile
+    from capstone import x86_const as x86
+    pe = pefile.PE(str(dll), fast_load=True)
+    pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_EXCEPTION"]])
+    base = pe.OPTIONAL_HEADER.ImageBase
+    starts = {base + e.struct.BeginAddress for e in getattr(pe, "DIRECTORY_ENTRY_EXCEPTION", [])}
+    syms = []
+    for line in Path(recon_map).read_text().splitlines():
+        m = re.match(r"\s*0001:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{16})\s+(\S+)$", line)
+        if m:
+            syms.append((int(m.group(2), 16), m.group(1), m.group(3)))
+    syms.sort()
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    md.detail = True
+    missing = []
+    for i, (va, sym, obj) in enumerate(syms):
+        if va in starts or obj in ("hybrid.obj", "crt_x64.obj") or i + 1 == len(syms):
+            continue
+        code = pe.get_data(va - base, syms[i + 1][0] - va)
+        for insn in md.disasm(code, va):
+            if insn.id == x86.X86_INS_RET:
+                continue  # a leaf's return pops only what its caller pushed
+            if insn.id in (x86.X86_INS_PUSH, x86.X86_INS_CALL) or x86.X86_REG_RSP in insn.regs_access()[1]:
+                missing.append(f"{va:X} {sym} ({obj})")
+                break
+    if missing:
+        sys.exit(f"{dll}: functions that move the stack without an unwind entry ({len(missing)}):\n  "
+                 + "\n  ".join(missing[:20]))
 
 
 def main():
@@ -499,6 +538,7 @@ def main():
         *ordered, *env_objs, *import_libs, quiet_duplicates=enhanced)
     if arch == "x64":
         check_no_exe_addresses(dll, exe_base, exe_size)
+        check_unwind_tables(dll, BUILD / "recon.map")
     if exe_first:
         import runtime_link
         n = runtime_link.check_reachable(dll, BUILD / "recon.map", hybrid[1:], [u for _, u in redirects])
