@@ -967,7 +967,9 @@ void Info_SetValueForKey(char *s, const char *key, const char *value)
 	if (strlen(s) >= MAX_INFO_STRING)
 	{
 		assertfail_at(1811, "Info_SetValueForKey: oversize infostring");
+#ifndef T6_STORE  // compiled out of the Store build (its message isn't in the exe)
 		Com_Printf(10, "\x15" "Info_SetValueForKey: oversize infostring");
+#endif
 		return;
 	}
 
@@ -988,19 +990,25 @@ void Info_SetValueForKey(char *s, const char *key, const char *value)
 	if (strchr(key, '\\'))
 	{
 		assertfail_at(1834, va("Can't use keys with a \\\nkey: '%s'\nvalue: '%s'", key, value));
+#ifndef T6_STORE  // compiled out of the Store build (its message isn't in the exe)
 		Com_Printf(10, "\x15" "Can't use keys with a \\\nkey: '%s'\nvalue: '%s'", key, value);
+#endif
 		return;
 	}
 	if (strchr(key, ';'))
 	{
 		assertfail_at(1841, va("Can't use keys with a semicolon\nkey: '%s'\nvalue: '%s'", key, value));
+#ifndef T6_STORE  // compiled out of the Store build (its message isn't in the exe)
 		Com_Printf(10, "\x15" "Can't use keys with a semicolon\nkey: '%s'\nvalue: '%s'", key, value);
+#endif
 		return;
 	}
 	if (strchr(key, '"'))
 	{
 		assertfail_at(1848, va("Can't use keys with a \"\nkey: '%s'\nvalue: '%s'", key, value));
+#ifndef T6_STORE  // compiled out of the Store build (its message isn't in the exe)
 		Com_Printf(10, "\x15" "Can't use keys with a \"\nkey: '%s'\nvalue: '%s'", key, value);
+#endif
 		return;
 	}
 
@@ -1010,15 +1018,19 @@ void Info_SetValueForKey(char *s, const char *key, const char *value)
 	if (Com_sprintf(newi, sizeof(newi), "\\%s\\%s", key, cleanValue) <= 0)
 	{
 		assertfail_at(1861, "Info buffer length exceeded, not including key/value pair in response\n");
+#ifndef T6_STORE  // compiled out of the Store build (its message isn't in the exe)
 		Com_Printf(10, "\x15" "Info buffer length exceeded, not including key/value pair in response\n");
+#endif
 		return;
 	}
 	if (strlen(newi) + strlen(s) > MAX_INFO_STRING)
 	{
 		assertfail_at(1868, va("Info string length exceeded\nkey: '%s'\nvalue: '%s'\nInfo string:\n%s\n", key,
 		                       value, s));
+#ifndef T6_STORE  // compiled out of the Store build (its message isn't in the exe)
 		Com_Printf(10, "\x15" "Info string length exceeded\nkey: '%s'\nvalue: '%s'\nInfo string:\n%s\n", key, value,
 		           s);
+#endif
 		return;
 	}
 	strcat(s, newi);
@@ -1034,7 +1046,9 @@ void Info_SetValueForKey_Big(char *s, const char *key, const char *value)
 	assert_at(1893, value);
 	if (strlen(s) >= BIG_INFO_STRING)
 	{
+#ifndef T6_STORE  // compiled out of the Store build (its message isn't in the exe)
 		Com_Printf(10, "\x15" "Info_SetValueForKey: oversize infostring");
+#endif
 		return;
 	}
 
@@ -1054,17 +1068,23 @@ void Info_SetValueForKey_Big(char *s, const char *key, const char *value)
 
 	if (strchr(key, '\\'))
 	{
+#ifndef T6_STORE  // compiled out of the Store build (its message isn't in the exe)
 		Com_Printf(10, "\x15" "Can't use keys with a \\\nkey: '%s'\nvalue: '%s'", key, value);
+#endif
 		return;
 	}
 	if (strchr(key, ';'))
 	{
+#ifndef T6_STORE  // compiled out of the Store build (its message isn't in the exe)
 		Com_Printf(10, "\x15" "Can't use keys with a semicolon\nkey: '%s'\nvalue: '%s'", key, value);
+#endif
 		return;
 	}
 	if (strchr(key, '"'))
 	{
+#ifndef T6_STORE  // compiled out of the Store build (its message isn't in the exe)
 		Com_Printf(10, "\x15" "Can't use keys with a \"\nkey: '%s'\nvalue: '%s'", key, value);
+#endif
 		return;
 	}
 
@@ -1073,13 +1093,17 @@ void Info_SetValueForKey_Big(char *s, const char *key, const char *value)
 		return;
 	if (Com_sprintf(newi, sizeof(newi), "\\%s\\%s", key, cleanValue) <= 0)
 	{
+#ifndef T6_STORE  // compiled out of the Store build (its message isn't in the exe)
 		Com_Printf(10, "\x15" "Info buffer length exceeded, not including key/value pair in response\n");
+#endif
 		return;
 	}
 	if (strlen(newi) + strlen(s) > BIG_INFO_STRING)
 	{
+#ifndef T6_STORE  // compiled out of the Store build (its message isn't in the exe)
 		Com_Printf(10, "\x15" "Big info string length exceeded\nkey: '%s'\nvalue: '%s'\nInfo string:\n%s\n", key,
 		           value, s);
+#endif
 		return;
 	}
 	strcat(s, newi);

@@ -1130,3 +1130,7 @@ t6mp_msstore	1401E7820	matches	src/client_mp/partyhost.cpp	PartyHost_HandleJoinP
 t6mp_msstore	140451730	matches	src/universal/com_expressions_eval.cpp	GetSelfGamertag (the record's connection test inlined); tests/differential/test_com_expressions_eval.py
 t6mp_msstore	140789A60	matches	src/win32/win_gdk.cpp	GdkUserGetGamertag; tests/differential/test_demonware_auth.py
 t6zm_msstore	1407875A0	matches	src/win32/win_gdk.cpp	GdkUserGetGamertag; tests/differential/test_demonware_auth.py
+t6mp_msstore	1404724D0	matches	src/universal/q_shared.cpp	Info_SetValueForKey (Info_RemoveKey inlined; the Store build compiled its Com_Printf warnings out); tests/differential/test_q_shared.py
+t6mp_msstore	140472750	matches	src/universal/q_shared.cpp	Info_SetValueForKey_Big (Info_RemoveKey inlined; the Store build compiled its Com_Printf warnings out); tests/differential/test_q_shared.py
+t6zm_msstore	1404731C0	matches	src/universal/q_shared.cpp	Info_SetValueForKey (Info_RemoveKey inlined; the Store build compiled its Com_Printf warnings out); tests/differential/test_q_shared.py
+t6zm_msstore	140473440	matches	src/universal/q_shared.cpp	Info_SetValueForKey_Big (Info_RemoveKey inlined; the Store build compiled its Com_Printf warnings out); tests/differential/test_q_shared.py

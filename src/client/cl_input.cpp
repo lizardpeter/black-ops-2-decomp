@@ -143,7 +143,9 @@ void IN_KeyDown(kbutton_t *b, int k, unsigned int time, float value)
 	}
 	else
 	{
+#ifndef T6_STORE  // compiled out of the Store build (its message isn't in the exe)
 		Com_Printf(25, "Three keys down for a button!\n");
+#endif
 		return;
 	}
 	if (b->active)
@@ -196,7 +198,9 @@ void IN_KeyDownCheat(kbutton_t *b)
 	}
 	else
 	{
+#ifndef T6_STORE  // compiled out of the Store build (its message isn't in the exe)
 		Com_Printf(25, "Three keys down for a button!\n");
+#endif
 		return;
 	}
 	if (b->active)

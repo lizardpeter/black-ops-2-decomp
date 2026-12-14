@@ -147,6 +147,10 @@ def set_inputs(size):
 
 SET_FAKES = {**ASSERT_FAKE, "Com_Printf": returns(None), "Sys_GetValue": returns(VA_INFO)}
 SET_SEEN = {**ASSERT_SEEN, "Com_Printf": "is"}
+# the Store builds compiled the warnings out (none of their messages is in either exe), so nothing is faked there
+STORE_SET = {"fakes": {k: v for k, v in SET_FAKES.items() if k != "Com_Printf"},
+             "observe": {k: v for k, v in SET_SEEN.items() if k != "Com_Printf"}}
+SET_BY_BUILD = {b: STORE_SET for b in ("t6mp_msstore", "t6zm_msstore")}
 
 
 # -- config strings to structs -----------------------------------------------------------------------------------
@@ -396,9 +400,10 @@ CASES = [
      "fakes": {"Com_Error": returns(None)}, "observe": {"Com_Error": "is"}},
     {"name": "Info_Validate", "ret": "int",
      "inputs": [[cstr(s)] for s in INFO + ['a"b', "a;b", '";', "plain text", ";", '"']]},
-    {"name": "Info_SetValueForKey", "ret": "void", "inputs": set_inputs(1024), "fakes": SET_FAKES, "observe": SET_SEEN},
+    {"name": "Info_SetValueForKey", "ret": "void", "inputs": set_inputs(1024), "fakes": SET_FAKES, "observe": SET_SEEN,
+     "by_build": SET_BY_BUILD},
     {"name": "Info_SetValueForKey_Big", "ret": "void", "inputs": set_inputs(20480), "fakes": SET_FAKES,
-     "observe": SET_SEEN},
+     "observe": SET_SEEN, "by_build": SET_BY_BUILD},
     {"name": "ParseConfigStringToStruct", "ret": "int", "inputs": config_inputs(), "fakes": CONFIG_FAKES,
      "observe": CONFIG_SEEN},
     {"name": "ParseConfigStringToStructMerged", "ret": "int", "inputs": merged_inputs(), "fakes": CONFIG_FAKES,

@@ -448,14 +448,9 @@ int R_CompareModes(const void *a, const void *b);
 
 static const int R_MODE_LIST_MAX = 512;  // r_mode's and each r_mode%i's table hold 512 names and the null after them
 
-// The console's line for what R_PreCreateWindow left out or why it stops. MP only: the Store exe compiled
-// Com_PrintError out, and the console that prints (enhanced/client/cl_console.cpp, P0026) isn't identified in the
-// Zombies exe yet, so there the error box (R_FatalInitError) is all the player sees, as in the original.
-#ifndef T6_STORE_ZM
+// The console's line for what R_PreCreateWindow left out or why it stops: the Store exes compiled Com_PrintError out,
+// so it goes to the console that prints again (enhanced/client/cl_console.cpp, P0026), in both builds.
 #define R_DISPLAY_MODE_PRINT(...) Com_Printf(8, __VA_ARGS__)
-#else
-#define R_DISPLAY_MODE_PRINT(...) ((void)0)
-#endif
 
 [[noreturn]] static void R_DisplayModeFatal(const char *why)
 {

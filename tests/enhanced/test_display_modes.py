@@ -238,7 +238,7 @@ def check_matches_original_and_frees_buffers(ctx):
         assert not isinstance(got[0], str), got[0]
         # these machines have at most 16 sizes: the only console line is the reason for a fatal error the original
         # shows too
-        fatal = ("R_FatalInitError",) in want[3] and ctx.build == "t6mp_msstore"  # ZM prints nothing (P0026 is MP's)
+        fatal = ("R_FatalInitError",) in want[3]
         assert got_log["print"] == (["^1No valid resolutions of 800 x 600 or above found\n"] if fatal else []), \
             (got_log["print"], p)
         assert canonical(ctx, got[3], False) == canonical(ctx, want[3], False), p
@@ -288,7 +288,7 @@ def check_no_factory_is_fatal(ctx):
     assert ("R_FatalInitError",) not in want[3] and not any(c[0] in register for c in want[3])
     assert ("R_FatalInitError",) in got[3], got[3]
     assert not any(c[0] in register for c in got[3]), got[3]
-    assert any("DXGI" in line for line in log["print"]) == (ctx.build == "t6mp_msstore"), log
+    assert any("DXGI" in line for line in log["print"]), log
 
 
 def check_more_than_512_sizes(ctx):
@@ -313,10 +313,7 @@ def check_more_than_512_sizes(ctx):
     for monitor in range(8):
         table = dx + rm.MONITOR_NAMES + monitor * 513 * 8
         assert all(q(table + 8 * i) for i in range(512)) and q(table + 8 * 512) == 0, monitor
-    if ctx.build == "t6mp_msstore":  # ZM prints nothing (P0026's console is MP's)
-        assert log["print"] and "3584" in log["print"][0], log["print"]
-    else:
-        assert log["print"] == [], log["print"]
+    assert log["print"] and "3584" in log["print"][0], log["print"]
 
 
 def device_vars(ctx):
