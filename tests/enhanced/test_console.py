@@ -11,18 +11,19 @@ key with Shift toggles the output window, as the Store's does), and observes wha
 - a typed character with the console's catcher goes to the console's line (backspace first cancels a completion);
   with the chat line's, to the chat field; with no catcher and disconnected, to the console's line.
 """
+from store_globals import at  # Store MP globals at the build under test
 import struct
 
 from unicorn import x86_const as x86
 
 from test_mouse import _map
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0026"
-UI_FLAGS, KEY_CATCHERS, CONN_STATE = 0x140E61790, 0x140E61794, 0x140E61798
-KEYS = 0x140E5D240 + 0x124  # playerKeys[0].keys: down, repeats (0x10 apart)
-OUTPUT_VISIBLE = 0x143C23644
-SV_RUNNING, SV_DISABLE_CLIENT_CONSOLE = 0x141F048F0, 0x14210A6A8
+UI_FLAGS, KEY_CATCHERS, CONN_STATE = at(0x140E61790), at(0x140E61790) + 4, at(0x140E61798)
+KEYS = at(0x140E5D240) + 0x124  # playerKeys[0].keys: down, repeats (0x10 apart)
+OUTPUT_VISIBLE = at(0x143C133F0) + 0x10254
+SV_RUNNING, SV_DISABLE_CLIENT_CONSOLE = at(0x141F048F0), at(0x14210A6A8)
 SCRATCH = 0x31000000
 DVARS = SCRATCH + 0x8000
 S = {}

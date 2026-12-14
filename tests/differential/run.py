@@ -213,6 +213,8 @@ def first_diff(a, b):
 def main():
     build = sys.argv[sys.argv.index("--build") + 1] if "--build" in sys.argv else symbols.reference_build()
     only = sys.argv[sys.argv.index("-k") + 1] if "-k" in sys.argv else None
+    import store_globals
+    store_globals.BUILD = build  # before the test modules load: their Store globals are this build's
     global ASSERTS
     ASSERTS = bool(symbols.build_spec(build).get("asserts"))
     enhanced = "--enhanced" in sys.argv

@@ -5,6 +5,7 @@ Sys_Milliseconds (win32/win_shared.cpp), Sys_TryEnterCriticalSection (universal/
 Every callee of the frame is faked and observed; the clock (timeGetTime) is modelled: it moves only when Sleep is
 called, or by a scripted step per call. Dvars are scratch dvar_ts; the frame's globals start from scripted values.
 """
+from store_globals import at, store_build  # Store MP globals at the build under test
 import random
 import struct
 
@@ -12,23 +13,23 @@ from unicorn import x86_const as x86
 
 from harness import OBJECTS
 
-SERVER, STORE = "CoDMPServer_PC", "t6mp_msstore"
+SERVER, STORE = "CoDMPServer_PC", store_build()  # the Store build under test (store_globals)
 F = {}                        # the current input's parameters and machine
 LOG = OBJECTS + 0x1F0000      # import effects: count, then (tag, value) pairs
 DVARS = OBJECTS + 0x1E0000
 SERVER_INFO = OBJECTS + 0x1D0000
 TASK = OBJECTS + 0x1C0000     # what operator new hands out
-QUEUE = 0x1441AFEF0
-G = {"com_maxfps": 0x141F03820, "com_dedicated": 0x141F04908, "com_statmon": 0x141F04920, "cl_paused": 0x141F04888,
-     "sv_running": 0x141F048F0, "com_frameTime": 0x141F04894, "com_lastFrameIndex": 0x143F81DEC,
-     "com_lastFrameTime": 0x143F81DE0, "com_lastFrameTime_base": 0x143F81E30, "sys_timeBase": 0x1421E448C,
-     "initialized": 0x14449E974, "serverInfo": 0x140E53B70, "clientGameStates": None, "primary": 0x140A53D88,
-     "cls": 0x142CB7C80, "demo": 0x1425A3280, "store_140E61798": 0x140E61798, "store_14413FEED": 0x14413FEED,
-     "g_dvarCritSect.writeCount": 0x14413FEE4, "store_14413FEE8": 0x14413FEE8, "store_143ED0528": 0x143ED0528,
-     "store_143E039FF": 0x143E039FF, "store_143ED03D4": 0x143ED03D4, "store_143ED0578": 0x143ED0578,
-     "store_143E33FED": 0x143E33FED, "store_143C0A758": 0x143C0A758, "store_142155E08": 0x142155E08,
-     "store_1444BA284": 0x1444BA284, "store_140E5CB94": 0x140E5CB94, "store_140A5AAAB": 0x140A5AAAB,
-     "store_1427F1B58": 0x1427F1B58, "s_gamePads": 0x14420D5A0, "store_141EF8518": 0x141EF8518}
+QUEUE = at(0x1441AFEF0)
+G = {"com_maxfps": at(0x141F03820), "com_dedicated": at(0x141F04908), "com_statmon": at(0x141F04920), "cl_paused": at(0x141F04888),
+     "sv_running": at(0x141F048F0), "com_frameTime": at(0x141F04894), "com_lastFrameIndex": at(0x143F81DEC),
+     "com_lastFrameTime": at(0x143F81DE0), "com_lastFrameTime_base": at(0x143F81E30), "sys_timeBase": at(0x1421E448C),
+     "initialized": at(0x14449E974), "serverInfo": at(0x140E53B70), "clientGameStates": None, "primary": at(0x140A53D88),
+     "cls": at(0x142CB7C80), "demo": at(0x1425A3280), "store_140E61798": at(0x140E61798), "store_14413FEED": at(0x14413FEED),
+     "g_dvarCritSect.writeCount": at(0x14413FEE0) + 4, "store_14413FEE8": at(0x14413FEE8), "store_143ED0528": at(0x143ED0528),
+     "store_143E039FF": at(0x143E039FF), "store_143ED03D4": at(0x143ED03D4), "store_143ED0578": at(0x143ED0578),
+     "store_143E33FED": at(0x143E33FED), "store_143C0A758": at(0x143C0A758), "store_142155E08": at(0x142155E08),
+     "store_1444BA284": at(0x1444BA284), "store_140E5CB94": at(0x140E5CB94), "store_140A5AAAB": at(0x140A5AAAB),
+     "store_1427F1B58": at(0x1427F1B58), "s_gamePads": at(0x14420D5A0), "store_141EF8518": at(0x141EF8518)}
 
 
 def arg(mu, i):
@@ -169,7 +170,7 @@ def frame_setup(p):
         w.write(G["store_140E61798"], struct.pack("<i", p["mode"]))
         w.write(G["store_14413FEED"], bytes([p["queue"]]))
         w.write(G["g_dvarCritSect.writeCount"], struct.pack("<i", 1 if p["busy"] else 0))
-        w.write(0x142161684, struct.pack("<I", p["flags"]))
+        w.write(at(0x142161684), struct.pack("<I", p["flags"]))
         w.write(G["store_14413FEE8"], struct.pack("<i", p["queueCount"]))
         for k in range(p["queueCount"]):
             w.write(QUEUE + 0x18 * k, struct.pack("<B7xQQ", k % 3 != 1, callback_va(), 0x1000 + k))

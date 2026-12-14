@@ -105,6 +105,11 @@ DISPLAY_IMPORTS = {"user32.dll!SetProcessDpiAwarenessContext": (_dpi_aware, 1),
                    "kernel32.dll!VirtualFree": (lambda m, mu: rm.ret(mu, 1), 3)}
 
 
+# For checks that only pass through P0034's refresh rate (R_GameOutput asks for the game's monitor): no monitor, so the
+# game's output is the first; with no modes listed exclusive fullscreen then asks for no rate (0/0), as the original
+NO_MONITOR = {"user32.dll!MonitorFromWindow": (lambda m, mu: rm.ret(mu, 0), 2)}
+
+
 def with_outputs_described(setup, outputs):
     """The faithful setup, with each output's description giving its monitor handle and desktop size."""
     def run(w):
@@ -327,7 +332,7 @@ def check_kept_nvapi_device_is_set_up_once(ctx):
         return  # test_r_init.py's device model is the MP build's (dx at 1427F1D80); ZM's function is the same source
     ri.D3D[("IUnknown", 12 * 8)] = "i"
     by_nvapi, set_up = device_vars(ctx)
-    ctx.imports(ri.DEVICE_IMPORTS)
+    ctx.imports(dict(ri.DEVICE_IMPORTS, **NO_MONITOR))
     fk, ob = ctx.hooks(ri.DEVICE_FAKES), ctx.hooks(ri.DEVICE_SEEN)
     nv_init = set(ctx.hooks({"NvAPI_Initialize": 0}))
     tf.nvapi_create(ctx)
@@ -387,7 +392,7 @@ def check_device_made_on_the_chosen_adapter(ctx):
         ri.out(ri.stack_arg(mu, 8), ri.DEV["p"]["level"], "<I")
         ri.out(ri.stack_arg(mu, 9), model.new("ID3D11DeviceContext", mu))
         mu.reg_write(x86.UC_X86_REG_RAX, 0)
-    ctx.imports(dict(ri.DEVICE_IMPORTS, **{"d3d11.dll!D3D11CreateDevice": (create, 10)}))
+    ctx.imports(dict(ri.DEVICE_IMPORTS, **{"d3d11.dll!D3D11CreateDevice": (create, 10)}, **NO_MONITOR))
     fk, ob = ctx.hooks(ri.DEVICE_FAKES), ctx.hooks(ri.DEVICE_SEEN)
     args = [0x5150, 0, bytes(0x48), ri.window_parms(0x5150, False)]
     for adapter_index in (0, 1, 2):

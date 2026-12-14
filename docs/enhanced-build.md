@@ -9,6 +9,11 @@ The enhanced loader changes the inlined `ui_drawBuildNumber` registration defaul
 
 ## Multiplayer enhancements
 
+**In Zombies too:** the mouse and key input (P0002, P0003, P0004), the presentation and frame pacing (P0005 to
+P0009), the developer console (P0026), the menu and loading frame rates (P0021), the display modes, refresh rate and
+DPI awareness (P0031, P0034) and the memory size (P0030), in `t6_enhanced_zm.dll`. Zombies now presents flip model as
+multiplayer does. The rest of this section is multiplayer only for now, as each says.
+
 **P0021, menu and loading screen frame rates** (`enhanced/client_mp/cl_scrn_mp.cpp`). The original updates the screen
 outside a game at most every 16 ms in the menus (62.5 fps) and every 33 ms while loading, whatever `com_maxfps` says
 (B0049): the main loop kept running at hundreds of frames a second while drawing about 62. Here each is a setting, timed

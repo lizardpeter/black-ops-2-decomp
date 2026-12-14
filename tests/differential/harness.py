@@ -386,12 +386,8 @@ class Machine:
                 mu.reg_write(reg, 2 << 3)
             mu.reg_write(X.UC_X86_REG_FS, 3 << 3)
         # import stubs: `xor eax, eax; ret`, with Python hooked on the ret
-        self._stub_names, self._import_fns = {}, {}
-        if self.x64:
-            # the Store build links the CRT dynamically: its own code inlines most of these, the reconstruction
-            # (and some original code) calls them
-            for name, fn in CRT_MODELS_X64.items():
-                self.on_import(name, (lambda f: lambda mu: f(self, mu))(fn) if fn in CRT_WRITERS else fn)
+        self._stub_names = {}
+        self.reset_imports()
         for img in images:
             for slot, name in img.iat.items():
                 stub = STUBS + 0x10 * len(self._stub_names)
@@ -474,6 +470,16 @@ class Machine:
         except UcError:
             return f"<unreadable {va:#x}>"
         return data.split(b"\0", 1)[0]
+
+    def reset_imports(self):
+        """Only the CRT's import models (the defaults): every other model is a test's, set with on_import, and a
+        runner that clears them between checks keeps each check from depending on what an earlier one modelled."""
+        self._import_fns = {}
+        if self.x64:
+            # the Store build links the CRT dynamically: its own code inlines most of these, the reconstruction
+            # (and some original code) calls them
+            for name, fn in CRT_MODELS_X64.items():
+                self.on_import(name, (lambda f: lambda mu: f(self, mu))(fn) if fn in CRT_WRITERS else fn)
 
     def import_stub(self, name):
         """Entry address of the stub behind import `name` ("kernel32.dll!Sleep", any case), or None."""

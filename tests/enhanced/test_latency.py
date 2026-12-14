@@ -8,6 +8,7 @@
   50 ms, at most 1 s); a wait that times out marks the next frame to drain every pending signal instead of counting.
 - The frame waits after the server and before the client's second event loop (keys) and its screen (mouse).
 """
+from store_globals import at  # Store MP globals at the build under test
 import struct
 
 from unicorn import x86_const as x86
@@ -16,12 +17,13 @@ import test_com_frame as cf
 import test_framepace as fp
 import test_r_init as ri
 import test_rb_backend as rb
+from test_display_modes import NO_MONITOR
 from test_mouse import _map, read
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0007"
 WAITABLE_HANDLE = 0x7A17
-VID_CONFIG = 0x14282E5C0
+VID_CONFIG = at(0x14282E5C0)
 W = {}
 
 
@@ -98,7 +100,8 @@ def check_swap_chain_waitable_acquired(ctx):
     ri.DUMPS[("IDXGISwapChain", 0)] = {0: 16}
     ri.D3D[("IUnknown", 31 * 8)] = "i"
     ri.D3D[("IUnknown", 33 * 8)] = ""
-    ctx.imports(dict(ri.DEVICE_IMPORTS, **{"kernel32.dll!CloseHandle": (lambda m, mu: cf.result(mu, 1), 1)}))
+    ctx.imports(dict(ri.DEVICE_IMPORTS, **{"kernel32.dll!CloseHandle": (lambda m, mu: cf.result(mu, 1), 1)},
+                     **NO_MONITOR))
     fk, ob = ctx.hooks(ri.DEVICE_FAKES), ctx.hooks(ri.DEVICE_SEEN)
     v = dll_vars(ctx)
     ran = 0

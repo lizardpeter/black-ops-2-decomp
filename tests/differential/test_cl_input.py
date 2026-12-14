@@ -3,6 +3,7 @@
 The setups write CoDMPServer_PC's globals at their addresses (MAP, statics.tsv), so the cases run there. Functions
 the server gave custom conventions are called with them (records/conventions.tsv).
 """
+from store_globals import at  # Store MP globals at the build under test
 import random
 import struct
 
@@ -60,11 +61,11 @@ STRAFE_RESTRICTION, CAMERA_RESTRICTION = 0x7114, 0x7115
 FLOAT_DVARS = {ANGLESPEEDKEY, YAWSPEED, PITCHSPEED, MOUSE_ACCEL, M_SIDE, M_YAW, M_PITCH, M_FORWARD,
                STRAFE_RESTRICTION, CAMERA_RESTRICTION}
 BOOL_DVARS = {M_FILTER, DAMAGE_KICK, SHOW_RATE, FREELOOK}
-DVAR_STORE = {STANDING: 0x14265A860,   # the Store's dvar pointers identified so far (records/names.tsv)
-              M_FILTER: 0x140E60788, MOUSE_ACCEL: 0x140E61BF0, M_SIDE: 0x140E61BE8, M_YAW: 0x140E5D238,
-              FREELOOK: 0x140E5D108, M_PITCH: 0x140E5CDB8, M_FORWARD: 0x140E5CCD8,
-              STRAFE_RESTRICTION: 0x140E4F870, CAMERA_RESTRICTION: 0x140E4F860, DAMAGE_KICK: 0x14265CDC0,
-              PAUSED: 0x141F04888}
+DVAR_STORE = {STANDING: at(0x14265A860),   # the Store's dvar pointers identified so far (records/names.tsv)
+              M_FILTER: at(0x140E60788), MOUSE_ACCEL: at(0x140E61BF0), M_SIDE: at(0x140E61BE8), M_YAW: at(0x140E5D238),
+              FREELOOK: at(0x140E5D108), M_PITCH: at(0x140E5CDB8), M_FORWARD: at(0x140E5CCD8),
+              STRAFE_RESTRICTION: at(0x140E4F870), CAMERA_RESTRICTION: at(0x140E4F860), DAMAGE_KICK: at(0x14265CDC0),
+              PAUSED: at(0x141F04888)}
 DVAR_OBJECTS = OBJECTS + 0x1C0000      # one dvar_t per handle, 0x80 apart, in the build's layout
 
 
@@ -129,9 +130,9 @@ ADDR = {
     "x86": {"client_ui": CLIENT_UI, "max_local_clients": CL_MAX_LOCAL_CLIENTS, "clients_ptr": CLIENTS_PTR,
             "cg_array_ptr": CG_ARRAY_PTR, "cls_frametime": CLS_FRAMETIME, "com_frametime": COM_FRAMETIME,
             "frame_msec": FRAME_MSEC, "players_kb": PLAYERS_KB},
-    "x64": {"client_ui": 0x140E61790, "max_local_clients": 0x140E5CA9C, "clients_ptr": 0x140E61BF8,
-            "cg_array_ptr": 0x140E53A20, "com_frametime": 0x141F04894, "frame_msec": 0x140E5C804,
-            "players_kb": 0x143C0C790, "cls_frametime": 0x142CB7DD0},
+    "x64": {"client_ui": at(0x140E61790), "max_local_clients": at(0x140E5CA9C), "clients_ptr": at(0x140E61BF8),
+            "cg_array_ptr": at(0x140E53A20), "com_frametime": at(0x141F04894), "frame_msec": at(0x140E5C804),
+            "players_kb": at(0x143C0C790), "cls_frametime": at(0x142CB7C80) + 0x150},
 }
 
 
@@ -420,8 +421,8 @@ def mouse_inputs(n=400):
 # The Store build inlines CL_GetMouseMovement, Com_LocalClient_GetControllerIndex, GPad_InUse, Demo_IsPlaying,
 # AimAssist_UpdateMouseInput and SetMeleeChargeCmd into CL_MouseMove: its case sets their state (Store addresses,
 # records/names.tsv) and fakes only what both builds still call.
-S_MOUSE_IN, S_CLIENT_GAME_STATES, S_DEMO_STATE = 0x140E5C7F0, 0x141EF91E0, 0x1425A3308
-S_AA_GLOB = 0x142C64990  # aaGlobArray[0]: ps.weaponstate +0x48, initialized +0x6C, prev_button_bits +0x12B0
+S_MOUSE_IN, S_CLIENT_GAME_STATES, S_DEMO_STATE = at(0x140E5C7F0), at(0x141EF91E0), at(0x1425A3280) + 0x88
+S_AA_GLOB = at(0x142C64990)  # aaGlobArray[0]: ps.weaponstate +0x48, initialized +0x6C, prev_button_bits +0x12B0
 S_PS, S_FOV_SCALE, S_MAX_PITCH_SPEED, S_MAX_YAW_SPEED, S_VIEWANGLES = 0x88, 0x2C0C, 0x2C10, 0x2C14, 0x2CA4
 
 
@@ -538,13 +539,13 @@ def store_mouse_edges():
 # CL_CreateCmd on the Store (140194E20): CL_AdjustAngles, Com_ViewScaleMsec, GPad_IsActive, the catcher tests,
 # CL_HandleSpecialStateInput, AngleDelta, the demo camera's clamps (Demo_ClampViewAngleForLockedOnEntity with
 # CG_GetEntity and the AI lock-on lookup) and CL_CopyDamageKickAngles are inlined, so the case sets their state.
-S_CLS = 0x142CB7C80              # frametime +0x150, frametime_base +0x154
-S_SLOWMO = 0x141F02F10           # g_slowmoCommon
-S_GAMEPADS = 0x14420D5A0         # GamePad[], 0x7C apart: enabled
-S_SYSTEM_UI = 0x1443C54F8        # 0x24 bytes per controller: active
-S_DEMO = 0x1425A3280             # state +0x88, playback +0xB0680, playbackInited +0xB0688
-S_CG_ENTITIES = 0x140E4F8E0      # cg_entitiesArray[0]
-S_AI_TYPES = 0x140E59268         # cg_level.aiTypes
+S_CLS = at(0x142CB7C80)              # frametime +0x150, frametime_base +0x154
+S_SLOWMO = at(0x141F02F10)           # g_slowmoCommon
+S_GAMEPADS = at(0x14420D5A0)         # GamePad[], 0x7C apart: enabled
+S_SYSTEM_UI = at(0x1443C54F8)        # 0x24 bytes per controller: active
+S_DEMO = at(0x1425A3280)             # state +0x88, playback +0xB0680, playbackInited +0xB0688
+S_CG_ENTITIES = at(0x140E4F8E0)      # cg_entitiesArray[0]
+S_AI_TYPES = at(0x140E59268)         # cg_level.aiTypes
 S_CG_DAMAGE_KICK, S_CG_PM_TYPE, S_CG_OTHER_FLAGS = 0x64B54, 0x480AC, 0x480C0
 S_CAMERA_MODE = OBJECTS + 0x188000          # demoPlayback (0x26A980 bytes) placed so its fields land in the
 S_PLAYBACK = S_CAMERA_MODE - 0xD4C00        # objects region: cameraMode, then the lock at +0xEBD34
@@ -555,7 +556,7 @@ NAN = float("nan")
 
 def keystate(mu):
     """CL_KeyState's fake: each button's fraction from STATE (by its index in playersKb)."""
-    i = (argq(mu, 0) - 0x143C0C790) // KB_SIZE
+    i = (argq(mu, 0) - at(0x143C0C790)) // KB_SIZE
     return STATE.get("keys", {}).get(i, 0.0)
 
 
@@ -632,7 +633,7 @@ def store_create_cmd_setup(r, pitch, dpitch, demo_state, inited, mode, locked, a
                 S_CLIENT_GAME_STATES: struct.pack("<6i", 0, ctrl_lc, 0, 0, 0, 1),
                 S_GAMEPADS: struct.pack("<B", r.random() < 0.3),
                 S_SYSTEM_UI: struct.pack("<B", r.random() < 0.1),
-                0x140E61794: struct.pack("<i", r.choice([0, 0, 0, 4, 0x10, 0x14, 0x40])),  # keyCatchers
+                at(0x140E61790) + 4: struct.pack("<i", r.choice([0, 0, 0, 4, 0x10, 0x14, 0x40])),  # keyCatchers
                 S_DEMO + 0x88: struct.pack("<i", demo_state), S_DEMO + 0xB0680: struct.pack("<Q", S_PLAYBACK),
                 S_DEMO + 0xB0688: struct.pack("<B", inited), S_CAMERA_MODE: struct.pack("<i", mode),
                 S_PLAYBACK + 0xEBD34: struct.pack("<iB", locked, active)}
@@ -677,7 +678,7 @@ def store_create_cmd(mu):
 STORE_NEW_COMMANDS = {
     "fakes": {"CL_CreateCmd": store_create_cmd, "MSG_SetDefaultUserCmd": lambda mu: None},
     "observe": {"CL_CreateCmd": "xi", "MSG_SetDefaultUserCmd": "qq"},
-    "inputs": [{"args": [0], "setup": setup(ui_state=u, client={0x44AC4: n}, globals_={0x140E617A0: mig},
+    "inputs": [{"args": [0], "setup": setup(ui_state=u, client={0x44AC4: n}, globals_={at(0x140E61790) + 0x10: mig},
                                             server_time=n * 7)}
                for u in (8, 9, 10) for n in (0, 126, 127, 0x7FFFFFFF) for mig in range(4)],
 }
@@ -687,7 +688,7 @@ STORE_INPUT = {
     # CL_SplitscreenEnabled is false and CL_IsFirstActiveLocalClient inlined: cl_paused is still read
     "fakes": {"IN_Frame": lambda mu: None, "CL_CreateNewCommands": lambda mu: None},
     "observe": {"IN_Frame": "", "CL_CreateNewCommands": "i"},
-    "inputs": [{"args": [0], "setup": setup(ui_state=u, dvars={PAUSED: pz}, globals_={0x140E61790: fl})}
+    "inputs": [{"args": [0], "setup": setup(ui_state=u, dvars={PAUSED: pz}, globals_={at(0x140E61790): fl})}
                for u in (9, 10, 11) for pz in (0, 1) for fl in (0, 1)],
 }
 

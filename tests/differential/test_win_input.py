@@ -3,6 +3,7 @@
 The window, the cursor and ShowCursor's count are modelled in the harness's OBJECTS region, whose writes are
 compared: both runs start from the same window and cursor and must leave the same.
 """
+from store_globals import at  # Store MP globals at the build under test
 import random
 import struct
 
@@ -129,16 +130,16 @@ def setup(cursor=(500, 400), rect=(100, 50, 1380, 770), foreground=HWND, show_co
 # The Store build (records/names.tsv). Its IN_MouseMove inlines CL_MouseEvent (Store revision), UI_GetInfo,
 # UI_UpdateMouseScreenPosition, UI_MouseEvent, IN_ShowSystemCursor, IN_ClampMouseMove and IN_RecenterMouse, so their
 # state is set rather than faked.
-S_G_WV = 0x1421E4510               # WinVars_t (x64): hWnd +0x10, recenterMouse +0x28
-S_S_WMV = 0x14420E658              # WinMouseVars_t: oldPos +4, mouseActive +0xC, mouseInitialized +0xD
-S_CENTER_X, S_CENTER_Y, S_SHOW_CURSOR = 0x14420E668, 0x14420D59C, 0x1421E2460
-S_R_FULLSCREEN, S_PRIMARY, S_FLAG = 0x1427E7230, 0x140A53D88, 0x1427F1B60
-S_UI = 0x1421214C0                 # uiInfoArray[0]: cursor +0x10, isCursorVisible +0x18, menuCount +0x27B8,
+S_G_WV = at(0x1421E4510)               # WinVars_t (x64): hWnd +0x10, recenterMouse +0x28
+S_S_WMV = at(0x14420E658)              # WinMouseVars_t: oldPos +4, mouseActive +0xC, mouseInitialized +0xD
+S_CENTER_X, S_CENTER_Y, S_SHOW_CURSOR = at(0x14420E668), at(0x14420D59C), at(0x1421E2460)
+S_R_FULLSCREEN, S_PRIMARY, S_FLAG = at(0x1427E7230), at(0x140A53D88), at(0x1427F1B60)
+S_UI = at(0x1421214C0)                 # uiInfoArray[0]: cursor +0x10, isCursorVisible +0x18, menuCount +0x27B8,
                                    # currentMenuType +0x414C
-S_SCR_PLACE = 0x140E63300          # scrPlaceFull: scaleVirtualToFull at +8
-S_KEY_CATCHERS = 0x140E61794       # clientUIActives[0].keyCatchers
-S_MOUSE_IN = 0x140E5C7F0           # mouseIn: dx[2], dy[2], index
-S_CLIENT_GAME_STATES = 0x141EF91E0
+S_SCR_PLACE = at(0x140E63300)          # scrPlaceFull: scaleVirtualToFull at +8
+S_KEY_CATCHERS = at(0x140E61790) + 4       # clientUIActives[0].keyCatchers
+S_MOUSE_IN = at(0x140E5C7F0)           # mouseIn: dx[2], dy[2], index
+S_CLIENT_GAME_STATES = at(0x141EF91E0)
 S_DVAR = OBJECTS + 0x1E0000        # r_fullscreen's dvar_t (x64: type +0x18, value +0x20)
 
 

@@ -14,7 +14,7 @@ from unicorn import x86_const as x86
 import test_com_frame as cf
 from test_mouse import _map, read
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0006"
 QPC_HZ = 10_000_000
 T = {}
@@ -78,7 +78,11 @@ IMPORTS = dict(cf.IMPORTS, **{"winmm.dll!timeGetTime": (time_get_time, 0), "kern
                               "kernel32.dll!QueryPerformanceFrequency": (qpf, 1),
                               "kernel32.dll!CreateWaitableTimerExW": (create_timer, 4),
                               "kernel32.dll!SetWaitableTimer": (set_timer, 6),
-                              "kernel32.dll!WaitForSingleObject": (wait, 2)})
+                              "kernel32.dll!WaitForSingleObject": (wait, 2),
+                              # MP's frame saves changed settings (P0023, enhanced/qcommon/enhanced_config.cpp): no path
+                              # to t6_enhanced.dll here, so it gives up and writes no file
+                              "kernel32.dll!GetModuleHandleW": (lambda m, mu: cf.result(mu, 0), 1),
+                              "kernel32.dll!GetModuleFileNameW": (lambda m, mu: cf.result(mu, 0), 3)})
 
 
 def event_loop(mu):

@@ -62,12 +62,7 @@ T6_STATIC const UINT s_constBufferSizes[4] T6_AT("", "s_constBufferSizes");
 static const IID IID_IDXGISwapChain2_Enhanced = {0xA8BE2AC4, 0x199F, 0x4946, {0xB3, 0x31, 0x79, 0x59, 0x9F, 0xB9, 0x8D, 0xE7}};
 static const IID IID_IDXGIFactory5_Enhanced = {0x7632E1F5, 0xEE65, 0x4DCA, {0x87, 0xFD, 0x84, 0xCD, 0x75, 0xF8, 0x83, 0x8D}};
 
-#ifdef T6_STORE_ZM
-// The Zombies render loop uses the original blit-model presentation.
-bool r_flipModel = false;
-#else
-bool r_flipModel = true;
-#endif
+bool r_flipModel = true;  // both Store builds present through the enhanced RB_SwapBuffers (P0005)
 bool r_allowTearing;
 bool r_flipSwapChain;  // the current swap chain is flip model (false: the original blit model)
 bool r_latencyWaitable = true;

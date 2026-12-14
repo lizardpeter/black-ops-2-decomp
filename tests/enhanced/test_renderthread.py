@@ -15,9 +15,10 @@ import struct
 from unicorn import x86_const as x86
 
 import test_rb_backend as rb
+from test_display_modes import NO_MONITOR
 from harness import OBJECTS
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0008"
 E = {}
 EV = rb.EV
@@ -102,7 +103,7 @@ def set_event(m, mu):
 IMPORTS = dict(rb.RT_IMPORTS, **{"kernel32.dll!WaitForSingleObject": (wait_single, 2),
                                  "kernel32.dll!WaitForMultipleObjects": (wait_multiple, 4),
                                  "kernel32.dll!Sleep": (sleep, 1), "kernel32.dll!ResetEvent": (reset, 1),
-                                 "kernel32.dll!SetEvent": (set_event, 1)})
+                                 "kernel32.dll!SetEvent": (set_event, 1)}, **NO_MONITOR)
 
 
 def work(name):

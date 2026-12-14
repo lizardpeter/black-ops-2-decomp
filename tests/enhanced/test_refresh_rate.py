@@ -78,7 +78,7 @@ def check_vid_restart(ctx):
         return  # test_r_state.py's machines are the MP build's
     import test_r_state as rs
     case = next(c for c in rs.CASES if c["name"] == "R_CheckAndApplyVidRestart")
-    ctx.imports(case["imports"])
+    ctx.imports(dict(case["imports"], **dm.NO_MONITOR))
     fakes, observe = ctx.hooks(case["fakes"]), ctx.hooks(case["observe"])
     canon = lambda obs: [(ctx.canon.code(c[0]),) + tuple(c[1:]) for c in obs]
     resized = ("com", "IDXGISwapChain", 14 * 8)

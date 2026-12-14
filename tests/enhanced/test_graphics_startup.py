@@ -4,6 +4,7 @@ import struct
 from unicorn import x86_const as x86
 
 import test_r_init as ri
+from test_display_modes import NO_MONITOR
 from test_mouse import _map, read
 
 BUILDS = ["t6mp_msstore"]
@@ -64,7 +65,7 @@ def check_swap_chain_falls_back_when_nvapi_is_unavailable(ctx):
         return -2
 
     ri.D3D[("IUnknown", 12 * 8)] = "i"
-    ctx.imports(dict(ri.DEVICE_IMPORTS, **{"d3d11.dll!D3D11CreateDevice": (create, 10)}))
+    ctx.imports(dict(ri.DEVICE_IMPORTS, **{"d3d11.dll!D3D11CreateDevice": (create, 10)}, **NO_MONITOR))
     fakes = ctx.hooks(dict(ri.DEVICE_FAKES, NvAPI_AcquireInterface=nv_unavailable,
                            NvAPI_D3D11_CreateDeviceAndSwapChain=lambda mu: calls.append(("nvapi swap chain",)) or 0,
                            NvAPI_Stereo_CreateHandleFromIUnknown=lambda mu: calls.append(("stereo",)) or -1,

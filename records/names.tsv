@@ -2837,3 +2837,291 @@ t6mp_msstore	140E630B8	data	party_disconnectPlayerOnJoinFailed	?party_disconnect
 t6mp_msstore	140451730	function	GetSelfGamertag	?GetSelfGamertag@@YAXW4LocalClientNum_t@@PEAUitemDef_s@@PEAUOperandStack@@@Z	universal/com_expressions_eval.cpp	semantic+differential	the expression function table 1409032B0 holds it at GetSelfGamertag's index in the expression names 140902350 (114) plus 6, the offset GetClanTagAndName (126 -> 1404513E0, the clan tag before the record's name) confirms; like the server's 00745EC0 it pushes the controller's name as a string only when connected (here the record's state above 0, inlined) and the empty string otherwise; tests/differential/test_com_expressions_eval.py	high
 t6zm_msstore	14046D720	function	_Dvar_RegisterString	?_Dvar_RegisterString@@YAPEBUdvar_t@@PEBD0I@Z	universal/dvar.cpp	behaviour	Store MP 14046CA30 (_Dvar_RegisterString): the same 180 bytes by .pdata and the same instructions with addresses set aside, 0xCF0 above MP as ZM's _Dvar_RegisterBool 14046D1B0 and _Dvar_RegisterInt 14046D270 are; the address ZM's Store_UI_RegisterString row labels	high
 t6zm_msstore	1427E5300	data	r_previousFullscreen	?r_previousFullscreen@@3PEBUdvar_t@@EB	gfx_d3d/r_dvars.cpp	string	registered at 14070C66D from the name string 1409A9768 "r_previousFullscreen"; read by R_CheckAndApplyVidRestart 14071EC10 at the place MP's (140721060) reads 1427E7280	high
+t6zm_msstore	14049A680	function	IN_MouseMove	?IN_MouseMove@@YAXXZ	win32/win_input.cpp	behaviour	Store MP 140499A10: unique masked body.	high
+t6zm_msstore	140733770	function	RB_SwapBuffers	?RB_SwapBuffers@@YAXXZ	gfx_d3d/rb_backend.cpp	caller	Store MP 140735BC0: 2 aligned references from matched functions.	high
+t6zm_msstore	140734880	function	RB_RenderThread	?RB_RenderThread@@YAXI@Z	gfx_d3d/rb_backend.cpp	behaviour	Store MP 140736CD0: unique masked body.	high
+t6zm_msstore	1403A4330	function	Com_Frame_Try_Block_Function	?Com_Frame_Try_Block_Function@@YAXXZ	qcommon/common.cpp	caller	Store MP 1403A4010: 1 aligned references from matched functions.	high
+t6zm_msstore	140719430	function	R_ToggleSmpFrameCmd	?R_ToggleSmpFrameCmd@@YAXI@Z	gfx_d3d/r_rendercmds.cpp	behaviour	Store MP 14071B880: unique masked body.	high
+t6zm_msstore	140196660	function	CL_MouseMove	?CL_MouseMove@@YAXW4LocalClientNum_t@@PAUusercmd_s@@M@Z	client/cl_input.cpp	callee	called by CL_CreateCmd 140198410 at 1401986EA, the ninth of its 16 direct calls, which line up one for one with Store MP CL_CreateCmd 140194E20's (MP 1401950FA calls 1401930F0): after CL_CmdButtons 140197550 and CL_KeyMove 1401962C0	high
+t6zm_msstore	1400F45F0	function	CG_ShouldUpdateViewAngles	?CG_ShouldUpdateViewAngles@@YA_NW4LocalClientNum_t@@@Z	cgame_mp/cg_gamepad.cpp	behaviour	Store MP 1400F1E90: unique masked body.	high
+t6zm_msstore	1401A9F50	function	CL_KeyEvent	?CL_KeyEvent@@YAXW4LocalClientNum_t@@HHI@Z	client/cl_keys.cpp	caller	Store MP 1401A70B0: 1 aligned references from matched functions.	high
+t6zm_msstore	140391830	function	Cbuf_AddText	?Cbuf_AddText@@YAXW4LocalClientNum_t@@PEBD@Z	qcommon/cmd.cpp	behaviour	Store MP 140391460: unique masked body.	high
+t6zm_msstore	140391EE0	function	Cbuf_Execute	?Cbuf_Execute@@YAXW4LocalClientNum_t@@W4ControllerIndex_t@@@Z	qcommon/cmd.cpp	behaviour	Store MP 140391B10: unique masked body.	high
+t6zm_msstore	140391900	function	Cbuf_InsertText	?Cbuf_InsertText@@YAXW4LocalClientNum_t@@PEBD@Z	qcommon/cmd.cpp	behaviour	Store MP 140391530: unique masked body.	high
+t6zm_msstore	140392770	function	Cmd_TokenizeStringKernel	?Cmd_TokenizeStringKernel@@YAXW4LocalClientNum_t@@W4ControllerIndex_t@@PEAUitemDef_s@@PEBDH_NPEAUCmdArgs@@@Z	qcommon/cmd.cpp	behaviour	Store MP 1403923A0: unique masked body.	high
+t6zm_msstore	14039B630	function	Com_ClientPacketEvent	?Com_ClientPacketEvent@@YAXXZ	qcommon/common.cpp	caller	Store MP 14039B390: 1 aligned references from matched functions.	high
+t6zm_msstore	14039B130	function	Com_ErrorAbort	?Com_ErrorAbort@@YAXXZ	qcommon/common.cpp	behaviour	Store MP 14039AE90: unique masked body.	high
+t6zm_msstore	1400A9960	function	Com_IsDedicatedServer	?Com_IsDedicatedServer@@YA_NXZ	qcommon/qcommon.h	behaviour	Store MP 1400A9960: unique masked body.	high
+t6zm_msstore	1403A3C90	function	Com_TimeScaleMsec	?Com_TimeScaleMsec@@YAHH@Z	qcommon/common.cpp	behaviour	Store MP 1403A3970: unique masked body.	high
+t6zm_msstore	14046B050	function	Dvar_Sort	?Dvar_Sort@@YAXXZ	universal/dvar.cpp	behaviour	Store MP 14046A360: unique masked body.	high
+t6zm_msstore	14045F060	function	FS_ListFilteredFiles	?FS_ListFilteredFiles@@YAPEAPEBDPEAUsearchpath_s@@PEBD11W4FsListBehavior_e@@PEAHH@Z	universal/com_files.cpp	behaviour	Store MP 14045E370: unique masked body.	high
+t6zm_msstore	14265C8F8	data	LUI_luaVM	?LUI_luaVM@@3PEAUlua_State@@EA	ui/lui.cpp	caller	Store MP 14265E878: 678 aligned references from matched functions.	high
+t6zm_msstore	14007C3B0	function	NvAPI_Stereo_DestroyHandle	?NvAPI_Stereo_DestroyHandle@@YAHPEAX@Z	nvapi/nvapi.cpp	behaviour	Store MP 14007C3B0: unique masked body.	high
+t6zm_msstore	140734C80	function	RB_InitCodeImages	?RB_InitCodeImages@@YAXXZ	gfx_d3d/rb_backend.cpp	caller	Store MP 1407370D0: 1 aligned references from matched functions.	high
+t6zm_msstore	14071F120	function	R_Init	?R_Init@@YAXXZ	gfx_d3d/r_init.cpp	behaviour	Store MP 140721570: unique masked body.	high
+t6zm_msstore	140719B50	function	R_ToggleSmpFrame	?R_ToggleSmpFrame@@YAXXZ	gfx_d3d/r_rendercmds.cpp	caller	Store MP 14071BFA0: 1 aligned references from matched functions.	high
+t6zm_msstore	140789370	function	Sys_PerformanceCounter	?Sys_PerformanceCounter@@YA_JXZ	win32/win_shared.cpp	behaviour	Store MP 14078B830: unique masked body.	high
+t6zm_msstore	140468BC0	function	TaskManager2_ProcessTasks	?TaskManager2_ProcessTasks@@YAXW4ControllerIndex_t@@@Z	online/taskmanager2.cpp	behaviour	Store MP 140467ED0: unique masked body.	high
+t6zm_msstore	140002210	function	TxaaCloseDX	?TxaaCloseDX@@YAXPEAUTxaaCtxDX@@@Z	nvapi/txaa.cpp	behaviour	Store MP 140002210: unique masked body.	high
+t6zm_msstore	1404041D0	function	UI_KeyEvent	?UI_KeyEvent@@YAXW4LocalClientNum_t@@HH@Z	ui/ui_main.cpp	behaviour	Store MP 1404036A0: unique masked body.	high
+t6zm_msstore	140479C70	function	VCS_RunFrame	?VCS_RunFrame@@YA_NPEAUMachine@@@Z	vcs/vcs.cpp	behaviour	Store MP 140478F80: unique masked body.	high
+t6zm_msstore	142C62A10	data	aaGlobArray	?aaGlobArray@@3PAUAimAssistGlobals@@A	aim_assist/aim_assist.cpp	caller	Store MP 142C64990: 3 aligned references from matched functions.	high
+t6zm_msstore	1407EB000	function	bdLobbyService_getMessaging	?bdLobbyService_getMessaging@@YAPEAXPEAX@Z	_external/demonware	behaviour	Store MP 1407ED4C0: unique masked body.	high
+t6zm_msstore	140E5AB1C	data	cl_maxLocalClients	?cl_maxLocalClients@@3HA	client_mp/cl_main_mp.cpp	caller	Store MP 140E5CA9C: 48 aligned references from matched functions.	high
+t6zm_msstore	141F02988	data	com_dedicated	?com_dedicated@@3PEBUdvar_t@@EB	qcommon/common.cpp	caller	Store MP 141F04908: 5 aligned references from matched functions.	high
+t6zm_msstore	141F02914	data	com_frameTime	?com_frameTime@@3HA	qcommon/common.cpp	caller	Store MP 141F04894: 2 aligned references from matched functions.	high
+t6zm_msstore	141F029A0	data	com_statmon	?com_statmon@@3PEBUdvar_t@@EB	qcommon/common.cpp	caller	Store MP 141F04920: 1 aligned references from matched functions.	high
+t6zm_msstore	1425A1300	data	demo	?demo@@3UdemoMain@@A	demo/demo_common.cpp	caller	Store MP 1425A3280: 9 aligned references from matched functions.	high
+t6zm_msstore	140223EE0	function	dwGetTwitchService	?dwGetTwitchService@@YAPEAXH@Z	online/dw.cpp	caller	Store MP 140222480: 70 aligned references from matched functions.	high
+t6zm_msstore	140E5A884	data	frame_msec	?frame_msec@@3IA	client_mp/cl_main_mp.cpp	caller	Store MP 140E5C804: 1 aligned references from matched functions.	high
+t6zm_msstore	1427E53A0	data	frontEndDataOut	?frontEndDataOut@@3PEAUGfxBackEndData@@EA	gfx_d3d/r_rendercmds.cpp	caller	Store MP 1427E7320: 91 aligned references from matched functions.	high
+t6zm_msstore	142156FB0	data	fs_searchpaths	?fs_searchpaths@@3PEAUsearchpath_s@@EA	universal/com_files.cpp	caller	Store MP 142158F30: 16 aligned references from matched functions.	high
+t6zm_msstore	140A53FA0	data	g_HunkUserAllocationSchemeMap	?g_HunkUserAllocationSchemeMap@@3PAUALLOCATION_SCHEME_FUNCTIONS@@A	universal/mem_userhunk.cpp	caller	Store MP 140A55FA0: 18 aligned references from matched functions.	high
+t6zm_msstore	140E5E6F0	data	g_consoleField	?g_consoleField@@3Ufield_t@@A	client/cl_keys.cpp	caller	Store MP 140E60670: 2 aligned references from matched functions.	high
+t6zm_msstore	140A4D8B8	data	g_console_field_width	?g_console_field_width@@3HA	client/cl_console.cpp	caller	Store MP 140A4F8B8: 1 aligned references from matched functions.	high
+t6zm_msstore	1421E04E0	data	g_showCursor	?g_showCursor@@3HA	win32/win_input.cpp	caller	Store MP 1421E2460: 4 aligned references from matched functions.	high
+t6zm_msstore	1421E04E8	data	in_mouse	?in_mouse@@3PEBUdvar_t@@EB	win32/win_input.cpp	caller	Store MP 1421E2468: 5 aligned references from matched functions.	high
+t6zm_msstore	14078A3C0	function	jqPoll	?jqPoll@@YA_NPEAUjqBatchGroup@@@Z	_external/jobqueue_all.cpp	caller	Store MP 14078C880: 44 aligned references from matched functions.	high
+t6zm_msstore	140493350	function	lua_getfield	?lua_getfield@@YAXPEAUlua_State@@HPEBD@Z	ui/lui.cpp	behaviour	Store MP 140492660: unique masked body.	high
+t6zm_msstore	14069B180	function	lua_pcall	?lua_pcall@@YAHPEAUlua_State@@HHH@Z	ui/lui.cpp	behaviour	Store MP 14069DA90: unique masked body.	high
+t6zm_msstore	140E5B2C0	data	playerKeys	?playerKeys@@3PAUPlayerKeyState@@A	client/cl_keys.cpp	caller	Store MP 140E5D240: 6 aligned references from matched functions.	high
+t6zm_msstore	143041C48	data	r_sceneentGroup	?r_sceneentGroup@@3UjqBatchGroup@@A	gfx_d3d/r_dpvs.cpp	caller	Store MP 143043BC8: 3 aligned references from matched functions.	high
+t6zm_msstore	1441FA008	data	s_framebuffer	?s_framebuffer@@3PEAUGfxImage@@EA	vcs/vcs_hooks.cpp	caller	Store MP 1441FBF88: 9 aligned references from matched functions.	high
+t6zm_msstore	1421DFBD8	data	s_game	?s_game@@3UROMInfo@@A	vcs/vcs_hooks.cpp	caller	Store MP 1421E1B58: 2 aligned references from matched functions.	high
+t6zm_msstore	1441D737C	data	s_localClientNum	?s_localClientNum@@3W4LocalClientNum_t@@A	vcs/vcs_hooks.cpp	caller	Store MP 1441D92FC: 2 aligned references from matched functions.	high
+t6zm_msstore	1441FA010	data	s_machine	?s_machine@@3PEAUMachine@@EA	vcs/vcs_hooks.cpp	caller	Store MP 1441FBF90: 6 aligned references from matched functions.	high
+t6zm_msstore	1441FA01C	data	s_machineTime	?s_machineTime@@3IA	vcs/vcs_hooks.cpp	caller	Store MP 1441FBF9C: 1 aligned references from matched functions.	high
+t6zm_msstore	1441FA020	data	s_pixels	?s_pixels@@3PEAEEA	vcs/vcs_hooks.cpp	caller	Store MP 1441FBFA0: 2 aligned references from matched functions.	high
+t6zm_msstore	14449CDA0	data	s_renderThreadBackEndData	?s_renderThreadBackEndData@@3PEAXEA	gfx_d3d/rb_backend.cpp	caller	Store MP 14449ED18: 6 aligned references from matched functions.	high
+t6zm_msstore	140E61380	data	scrPlaceFull	?scrPlaceFull@@3UScreenPlacement@@A	client/screen_placement.cpp	caller	Store MP 140E63300: 4 aligned references from matched functions.	high
+t6zm_msstore	140E61300	data	scrPlaceFullUnsafe	?scrPlaceFullUnsafe@@3UScreenPlacement@@A	client/screen_placement.cpp	caller	Store MP 140E63280: 3 aligned references from matched functions.	high
+t6zm_msstore	140733EA0	function	store_1407362F0	?store_1407362F0@@YAXXZ	gfx_d3d/rb_backend.cpp	behaviour	Store MP 1407362F0: unique masked body.	high
+t6zm_msstore	140A5B90F	data	store_140A5AAAB	?store_140A5AAAB@@3_NA	qcommon/common.cpp	caller	Store MP 140A5AAAB: 46 aligned references from matched functions.	high
+t6zm_msstore	140E5F818	data	store_140E61798	?store_140E61798@@3HA	qcommon/common.cpp	caller	Store MP 140E61798: 61 aligned references from matched functions.	high
+t6zm_msstore	141EF6598	data	store_141EF8518	?store_141EF8518@@3PEAXEA	qcommon/common.cpp	caller	Store MP 141EF8518: 8 aligned references from matched functions.	high
+t6zm_msstore	14211F210	data	store_142121190	?store_142121190@@3HA	qcommon/common.cpp	caller	Store MP 142121190: 34 aligned references from matched functions.	high
+t6zm_msstore	14211F380	data	store_142121300	?store_142121300@@3_NA	lui/lui_cod.cpp	caller	Store MP 142121300: 1 aligned references from matched functions.	high
+t6zm_msstore	142153E88	data	store_142155E08	?store_142155E08@@3HA	qcommon/common.cpp	caller	Store MP 142155E08: 7 aligned references from matched functions.	high
+t6zm_msstore	14215F704	data	store_142161684	?store_142161684@@3IA	qcommon/common.cpp	caller	Store MP 142161684: 6 aligned references from matched functions.	high
+t6zm_msstore	1421E04E7	data	store_1421E2467	?store_1421E2467@@3_NA	gfx_d3d/rb_backend.cpp	caller	Store MP 1421E2467: 7 aligned references from matched functions.	high
+t6zm_msstore	1427EFDEC	data	store_1427F1D6C	?store_1427F1D6C@@3PAMA	gfx_d3d/r_rendercmds.cpp	caller	Store MP 1427F1D6C: 2 aligned references from matched functions.	high
+t6zm_msstore	142C3C7E0	data	store_142C3E760	?store_142C3E760@@3PEAXEA	gfx_d3d/r_rendercmds.cpp	caller	Store MP 142C3E760: 4 aligned references from matched functions.	high
+t6zm_msstore	142C3D858	data	store_142C3F7D8	?store_142C3F7D8@@3PEAUID3D11View@@EA	gfx_d3d/rb_backend.cpp	caller	Store MP 142C3F7D8: 2 aligned references from matched functions.	high
+t6zm_msstore	143061CF8	data	store_143063C78	?store_143063C78@@3PEAUID3D11Resource@@EA	gfx_d3d/rb_backend.cpp	caller	Store MP 143063C78: 1 aligned references from matched functions.	high
+t6zm_msstore	143061D00	data	store_143063C80	?store_143063C80@@3PEAXEA	gfx_d3d/rb_backend.cpp	caller	Store MP 143063C80: 1 aligned references from matched functions.	high
+t6zm_msstore	143E01A7F	data	store_143E039FF	?store_143E039FF@@3_NA	qcommon/common.cpp	caller	Store MP 143E039FF: 2 aligned references from matched functions.	high
+t6zm_msstore	143E3206D	data	store_143E33FED	?store_143E33FED@@3_NA	qcommon/common.cpp	caller	Store MP 143E33FED: 2 aligned references from matched functions.	high
+t6zm_msstore	143ECE454	data	store_143ED03D4	?store_143ED03D4@@3HA	qcommon/common.cpp	caller	Store MP 143ED03D4: 2 aligned references from matched functions.	high
+t6zm_msstore	143ECE5A8	data	store_143ED0528	?store_143ED0528@@3PEAXEA	qcommon/common.cpp	caller	Store MP 143ED0528: 11 aligned references from matched functions.	high
+t6zm_msstore	143ED7A98	data	store_143ED9A18	?store_143ED9A18@@3PA_KA	qcommon/common.cpp	caller	Store MP 143ED9A18: 2 aligned references from matched functions.	high
+t6zm_msstore	14406E088	data	store_144070008	?store_144070008@@3PEAXEA	gfx_d3d/rb_backend.cpp	caller	Store MP 144070008: 3 aligned references from matched functions.	high
+t6zm_msstore	14406E0C8	data	store_144070048	?store_144070048@@3PEAXEA	gfx_d3d/rb_backend.cpp	caller	Store MP 144070048: 2 aligned references from matched functions.	high
+t6zm_msstore	14413DF68	data	store_14413FEE8	?store_14413FEE8@@3HA	qcommon/common.cpp	caller	Store MP 14413FEE8: 3 aligned references from matched functions.	high
+t6zm_msstore	14413DF6D	data	store_14413FEED	?store_14413FEED@@3_NA	qcommon/common.cpp	caller	Store MP 14413FEED: 2 aligned references from matched functions.	high
+t6zm_msstore	1441ADF70	data	store_1441AFEF0	?store_1441AFEF0@@3PAUStoreQueuedCall@@A	qcommon/common.cpp	caller	Store MP 1441AFEF0: 1 aligned references from matched functions.	high
+t6zm_msstore	14420F89E	data	store_14421181E	?store_14421181E@@3_NA	gfx_d3d/rb_backend.cpp	caller	Store MP 14421181E: 1 aligned references from matched functions.	high
+t6zm_msstore	1401A3D90	function	store_CL_ConsolePrint_AddLine	?store_CL_ConsolePrint_AddLine@@YADW4LocalClientNum_t@@HPEBDHH@Z	client/cl_console.cpp	behaviour	Store MP 1401A0F20: unique masked body.	high
+t6zm_msstore	1406AB600	function	store_LUI_CharEvent	?store_LUI_CharEvent@@YAXW4LocalClientNum_t@@H@Z	lui/lui_cod.cpp	caller	Store MP 1406ADF10: 1 aligned references from matched functions.	high
+t6zm_msstore	141EF7264	data	store_chatPlacementSplit	?store_chatPlacementSplit@@3HA	client/screen_placement.cpp	caller	Store MP 141EF91E4: 43 aligned references from matched functions.	high
+t6zm_msstore	141EF726C	data	store_chatPlacementView	?store_chatPlacementView@@3HA	client/screen_placement.cpp	caller	Store MP 141EF91EC: 6 aligned references from matched functions.	high
+t6zm_msstore	1400C8400	function	sub_1400C7720	?sub_1400C7720@@YAXH@Z	qcommon/common.cpp	behaviour	Store MP 1400C7720: unique masked body.	high
+t6zm_msstore	14034F030	function	sub_14034E880	?sub_14034E880@@YAXXZ	qcommon/common.cpp	behaviour	Store MP 14034E880: unique masked body.	high
+t6zm_msstore	14034F140	function	sub_14034E990	?sub_14034E990@@YAXXZ	qcommon/common.cpp	behaviour	Store MP 14034E990: unique masked body.	high
+t6zm_msstore	1403A3310	function	sub_1403A2FF0	?sub_1403A2FF0@@YAXW4LocalClientNum_t@@@Z	qcommon/common.cpp	behaviour	Store MP 1403A2FF0: unique masked body.	high
+t6zm_msstore	1403A40A0	function	sub_1403A3D80	?sub_1403A3D80@@YAXXZ	qcommon/common.cpp	behaviour	Store MP 1403A3D80: unique masked body.	high
+t6zm_msstore	1403B72E0	function	sub_1403B6FA0	?sub_1403B6FA0@@YAXHHPEBD@Z	qcommon/common.cpp	behaviour	Store MP 1403B6FA0: unique masked body.	high
+t6zm_msstore	1403CE620	function	sub_1403CE3A0	?sub_1403CE3A0@@YAXXZ	qcommon/common.cpp	behaviour	Store MP 1403CE3A0: unique masked body.	high
+t6zm_msstore	140407EC0	function	sub_1404071C0	?sub_1404071C0@@YAXW4LocalClientNum_t@@H@Z	qcommon/common.cpp	caller	Store MP 1404071C0: 3 aligned references from matched functions.	high
+t6zm_msstore	140431B80	function	sub_140430860	?sub_140430860@@YAHXZ	qcommon/common.cpp	caller	Store MP 140430860: 1 aligned references from matched functions.	high
+t6zm_msstore	1404747A0	function	sub_140473AB0	?sub_140473AB0@@YAXXZ	qcommon/common.cpp	behaviour	Store MP 140473AB0: unique masked body.	high
+t6zm_msstore	1405B4C60	function	sub_1405B5DB0	?sub_1405B5DB0@@YAXW4ControllerIndex_t@@H@Z	qcommon/common.cpp	behaviour	Store MP 1405B5DB0: unique masked body.	high
+t6zm_msstore	1405B6AC0	function	sub_1405B7C10	?sub_1405B7C10@@YAXHPEAX@Z	qcommon/common.cpp	behaviour	Store MP 1405B7C10: unique masked body.	high
+t6zm_msstore	1405B7280	function	sub_1405B83D0	?sub_1405B83D0@@YAXH@Z	qcommon/common.cpp	behaviour	Store MP 1405B83D0: unique masked body.	high
+t6zm_msstore	142108728	data	sv_disableClientConsole	?sv_disableClientConsole@@3PEBUdvar_t@@EB	server_mp/sv_main_mp.cpp	caller	Store MP 14210A6A8: 1 aligned references from matched functions.	high
+t6zm_msstore	141F02970	data	sv_running	?sv_running@@3PEBUdvar_t@@EB	server/sv_init.cpp	caller	Store MP 141F048F0: 31 aligned references from matched functions.	high
+t6zm_msstore	1421DFFA8	data	vp8HeapDec	?vp8HeapDec@@3PEAXEA	WebM/WebM_heap.cpp	caller	Store MP 1421E1F28: 7 aligned references from matched functions.	high
+t6zm_msstore	1441FAA78	data	webm_cameraImage	?webm_cameraImage@@3PEAUGfxImage@@EA	WebM/WebM_camera_pc.cpp	caller	Store MP 1441FC9F8: 2 aligned references from matched functions.	high
+t6zm_msstore	1441FAA68	data	webm_cameraPC	?webm_cameraPC@@3PEAUVideoCapture@@EA	WebM/WebM_camera_pc.cpp	caller	Store MP 1441FC9E8: 8 aligned references from matched functions.	high
+t6zm_msstore	1441FAA70	data	webm_cameraPixels	?webm_cameraPixels@@3PEAEEA	WebM/WebM_camera_pc.cpp	caller	Store MP 1441FC9F0: 7 aligned references from matched functions.	high
+t6zm_msstore	1441FA450	data	webm_playbacks	?webm_playbacks@@3PEAUwebmPlayback@@EA	WebM/vp8dec_webm.cpp	caller	Store MP 1441FC3D0: 5 aligned references from matched functions.	high
+t6zm_msstore	1441FA440	data	webm_playbacksLock	?webm_playbacksLock@@3UFastCriticalSection@@A	WebM/vp8dec_webm.cpp	caller	Store MP 1441FC3C0: 5 aligned references from matched functions.	high
+t6zm_msstore	14007D170	function	NvAPI_Stereo_SetConvergence	_NvAPI_Stereo_SetConvergence	_external/nvapi	behaviour	Store MP 14007D170: unique masked body.	high
+t6zm_msstore	1405A3620	function	StoreLiveStatsAreFetched	StoreLiveStatsAreFetched	demonware/live_stats.cpp	caller	Store MP 1405A4700: 2 aligned references from matched functions.	high
+t6zm_msstore	14059A800	function	StoreLiveStatsReset	StoreLiveStatsReset	demonware/live_stats.cpp	caller	Store MP 14059A800: 2 aligned references from matched functions.	high
+t6zm_msstore	140407AC0	function	StoreLuiTransitionToMenu	StoreLuiTransitionToMenu	ui/lui.cpp	behaviour	Store MP 140406DC0: unique masked body.	high
+t6zm_msstore	14086E5BC	function	_setjmp	_setjmp	_external/crt	caller	Store MP 140870ACC: 16 aligned references from matched functions.	high
+t6zm_msstore	14259FC70	data	store_playerStatsSchema	store_playerStatsSchema	demonware/live_stats.cpp	caller	Store MP 1425A1BF0: 8 aligned references from matched functions.	high
+t6zm_msstore	143C11470	data	con	t6s@client/cl_console.cpp@@con	client/cl_console.cpp	caller	Store MP 143C133F0: 5 aligned references from matched functions.	high
+t6zm_msstore	143C113E0	data	conDrawInputGlob	t6s@client/cl_console.cpp@@conDrawInputGlob	client/cl_console.cpp	caller	Store MP 143C13360: 1 aligned references from matched functions.	high
+t6zm_msstore	143C0A810	data	playersKb	t6s@client/cl_input.cpp@@playersKb	client/cl_input.cpp	caller	Store MP 143C0C790: 4 aligned references from matched functions.	high
+t6zm_msstore	143EFE4F8	data	cmd_functions	t6s@qcommon/cmd.cpp@@cmd_functions	qcommon/cmd.cpp	caller	Store MP 143F00478: 364 aligned references from matched functions.	high
+t6zm_msstore	143F7FE60	data	com_lastFrameTime	t6s@qcommon/common.cpp@@com_lastFrameTime	qcommon/common.cpp	caller	Store MP 143F81DE0: 1 aligned references from matched functions.	high
+t6zm_msstore	143F7FEB0	data	com_lastFrameTime_base	t6s@qcommon/common.cpp@@com_lastFrameTime_base	qcommon/common.cpp	caller	Store MP 143F81E30: 1 aligned references from matched functions.	high
+t6zm_msstore	14406E0D0	data	renderPausedEvent	t6s@qcommon/threads.cpp@@renderPausedEvent	qcommon/threads.cpp	caller	Store MP 144070050: 3 aligned references from matched functions.	high
+t6zm_msstore	14406DCE8	data	rendererRunningEvent	t6s@qcommon/threads.cpp@@rendererRunningEvent	qcommon/threads.cpp	caller	Store MP 14406FC68: 1 aligned references from matched functions.	high
+t6zm_msstore	14406DB70	data	smpData	t6s@qcommon/threads.cpp@@smpData	qcommon/threads.cpp	caller	Store MP 14406FAF0: 2 aligned references from matched functions.	high
+t6zm_msstore	14406DC58	data	win32QuitEvent	t6s@qcommon/threads.cpp@@win32QuitEvent	qcommon/threads.cpp	caller	Store MP 14406FBD8: 2 aligned references from matched functions.	high
+t6zm_msstore	14420B620	data	s_gamePads	t6s@win32/win_gamepad.cpp@@s_gamePads	win32/win_gamepad.cpp	caller	Store MP 14420D5A0: 11 aligned references from matched functions.	high
+t6zm_msstore	14420B69C	data	in_appactive	t6s@win32/win_input.cpp@@in_appactive	win32/win_input.cpp	caller	Store MP 14420D61C: 2 aligned references from matched functions.	high
+t6zm_msstore	1400A9B90	function	AimAssist_UpdateTweakables	?AimAssist_UpdateTweakables@@YAXPBUAimInput@@W4LocalClientNum_t@@@Z	aim_assist/aim_assist.cpp	behaviour	Store MP 1400A9B90: unique masked body.	high
+t6zm_msstore	140191500	function	CG_GetAirburstMarkDistance	?CG_GetAirburstMarkDistance@@YAHW4LocalClientNum_t@@PAUplayerState_s@@AAV?$bitarray@$0EA@@@PAIH@Z	cgame/cg_weapons.cpp	behaviour	Store MP 14018E200: unique masked body.	high
+t6zm_msstore	1404317C0	function	Display_MouseMove	?Display_MouseMove@@YAHW4LocalClientNum_t@@PAUUiContext@@@Z	ui/ui_shared.cpp	behaviour	Store MP 1404304A0: unique masked body.	high
+t6zm_msstore	140E4D8E0	data	cg_airburstCameraRestriction	?cg_airburstCameraRestriction@@3PBUdvar_t@@B	cgame_mp/cg_main_mp.cpp	caller	Store MP 140E4F860: 1 aligned references from matched functions.	high
+t6zm_msstore	140E4D8F0	data	cg_airburstStrafeRestriction	?cg_airburstStrafeRestriction@@3PBUdvar_t@@B	cgame_mp/cg_main_mp.cpp	caller	Store MP 140E4F870: 1 aligned references from matched functions.	high
+t6zm_msstore	140E5B188	data	cl_freelook	?cl_freelook@@3PBUdvar_t@@B	client_mp/cl_main_mp.cpp	caller	Store MP 140E5D108: 1 aligned references from matched functions.	high
+t6zm_msstore	141F02908	data	cl_paused	?cl_paused@@3PBUdvar_t@@B	client_mp/cl_main_mp.cpp	caller	Store MP 141F04888: 6 aligned references from matched functions.	high
+t6zm_msstore	140E5FC78	data	clients	?clients@@3PAUclientActive_t@@A	client_mp/cl_main_mp.cpp	caller	Store MP 140E61BF8: 49 aligned references from matched functions.	high
+t6zm_msstore	140E5AD58	data	m_forward	?m_forward@@3PBUdvar_t@@B	client_mp/cl_main_mp.cpp	caller	Store MP 140E5CCD8: 1 aligned references from matched functions.	high
+t6zm_msstore	140E5AE38	data	m_pitch	?m_pitch@@3PBUdvar_t@@B	client_mp/cl_main_mp.cpp	caller	Store MP 140E5CDB8: 1 aligned references from matched functions.	high
+t6zm_msstore	140E5FC68	data	m_side	?m_side@@3PBUdvar_t@@B	client_mp/cl_main_mp.cpp	caller	Store MP 140E61BE8: 24 aligned references from matched functions.	high
+t6zm_msstore	1421245F0	data	sharedUiInfo	sharedUiInfo	ui/ui_main.cpp	caller	Store MP 142126570: 1 aligned references from matched functions.	high
+t6zm_msstore	140725B50	function	store_140727FA0	store_140727FA0	gfx_d3d/r_init.cpp	behaviour	Store MP 140727FA0: unique masked body.	high
+t6zm_msstore	140725FC0	function	store_140728410	store_140728410	gfx_d3d/r_init.cpp	behaviour	Store MP 140728410: unique masked body.	high
+t6zm_msstore	1427E4B08	data	store_1427E6A88	store_1427E6A88	gfx_d3d/r_init.cpp	caller	Store MP 1427E6A88: 1 aligned references from matched functions.	high
+t6zm_msstore	1427E4B10	data	store_1427E6A90	store_1427E6A90	gfx_d3d/r_init.cpp	caller	Store MP 1427E6A90: 2 aligned references from matched functions.	high
+t6zm_msstore	14283C040	data	store_14283DFC0	store_14283DFC0	gfx_d3d/r_init.cpp	caller	Store MP 14283DFC0: 6 aligned references from matched functions.	high
+t6zm_msstore	142C3E360	data	store_142C402E0	store_142C402E0	gfx_d3d/r_init.cpp	caller	Store MP 142C402E0: 3 aligned references from matched functions.	high
+t6zm_msstore	142C627B8	data	store_cinematicTextures	store_cinematicTextures	gfx_d3d/r_cinematic.cpp	caller	Store MP 142C64738: 5 aligned references from matched functions.	high
+t6zm_msstore	1427E5591	data	store_rendererInitialized	store_rendererInitialized	gfx_d3d/r_init.cpp	caller	Store MP 1427E7511: 9 aligned references from matched functions.	high
+t6zm_msstore	1443C35AD	data	store_streamThreadsStarted	store_streamThreadsStarted	gfx_d3d/r_stream.cpp	caller	Store MP 1443C552D: 1 aligned references from matched functions.	high
+t6zm_msstore	140A485C0	data	store_ticksPerMsec	store_ticksPerMsec	WebM/WebM_capture_pc.cpp	caller	Store MP 140A4A5C0: 14 aligned references from matched functions.	high
+t6zm_msstore	14425FBA0	data	store_webmCaptureBlendState	store_webmCaptureBlendState	WebM/WebM_capture_pc.cpp	caller	Store MP 144261B20: 1 aligned references from matched functions.	high
+t6zm_msstore	14425FBA8	data	store_webmCaptureDepthState	store_webmCaptureDepthState	WebM/WebM_capture_pc.cpp	caller	Store MP 144261B28: 1 aligned references from matched functions.	high
+t6zm_msstore	14425FBD8	data	store_webmCaptureFrameCount	store_webmCaptureFrameCount	WebM/WebM_capture_pc.cpp	caller	Store MP 144261B58: 1 aligned references from matched functions.	high
+t6zm_msstore	14425FBE4	data	store_webmCaptureHeight	store_webmCaptureHeight	WebM/WebM_capture_pc.cpp	caller	Store MP 144261B64: 4 aligned references from matched functions.	high
+t6zm_msstore	14425FB98	data	store_webmCaptureInputLayout	store_webmCaptureInputLayout	WebM/WebM_capture_pc.cpp	caller	Store MP 144261B18: 1 aligned references from matched functions.	high
+t6zm_msstore	14425FB88	data	store_webmCapturePixelShader	store_webmCapturePixelShader	WebM/WebM_capture_pc.cpp	caller	Store MP 144261B08: 1 aligned references from matched functions.	high
+t6zm_msstore	14425FBB0	data	store_webmCaptureRasterState	store_webmCaptureRasterState	WebM/WebM_capture_pc.cpp	caller	Store MP 144261B30: 1 aligned references from matched functions.	high
+t6zm_msstore	14425FBC0	data	store_webmCaptureStaging	store_webmCaptureStaging	WebM/WebM_capture_pc.cpp	caller	Store MP 144261B40: 1 aligned references from matched functions.	high
+t6zm_msstore	14425FBB8	data	store_webmCaptureTexture	store_webmCaptureTexture	WebM/WebM_capture_pc.cpp	caller	Store MP 144261B38: 2 aligned references from matched functions.	high
+t6zm_msstore	14420F89C	data	store_webmCaptureUnpaced	store_webmCaptureUnpaced	WebM/WebM_capture_pc.cpp	caller	Store MP 14421181C: 4 aligned references from matched functions.	high
+t6zm_msstore	14420F89D	data	store_webmCaptureUnpacedSeen	store_webmCaptureUnpacedSeen	WebM/WebM_capture_pc.cpp	caller	Store MP 14421181D: 5 aligned references from matched functions.	high
+t6zm_msstore	14425FB90	data	store_webmCaptureVertexBuffer	store_webmCaptureVertexBuffer	WebM/WebM_capture_pc.cpp	caller	Store MP 144261B10: 1 aligned references from matched functions.	high
+t6zm_msstore	14425FB80	data	store_webmCaptureVertexShader	store_webmCaptureVertexShader	WebM/WebM_capture_pc.cpp	caller	Store MP 144261B00: 1 aligned references from matched functions.	high
+t6zm_msstore	14425FBD0	data	store_webmCaptureView	store_webmCaptureView	WebM/WebM_capture_pc.cpp	caller	Store MP 144261B50: 2 aligned references from matched functions.	high
+t6zm_msstore	14425FB70	data	store_webmCaptureWidth	store_webmCaptureWidth	WebM/WebM_capture_pc.cpp	caller	Store MP 144261AF0: 6 aligned references from matched functions.	high
+t6zm_msstore	1421EB668	data	store_webmStreamingEvent	store_webmStreamingEvent	WebM/WebM_capture_pc.cpp	caller	Store MP 1421ED5E8: 1 aligned references from matched functions.	high
+t6zm_msstore	1400AD970	function	AimAssist_ApplyAutoMelee	?AimAssist_ApplyAutoMelee@@YAXPBUAimInput@@PAUAimOutput@@@Z	aim_assist/aim_assist.cpp	callee	Store MP 1400ADA20: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	1400A9EE0	function	AimAssist_UpdateAdsLerp	?AimAssist_UpdateAdsLerp@@YAXPBUAimInput@@@Z	aim_assist/aim_assist.cpp	callee	Store MP 1400A9EE0: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	1401A5AA0	function	CL_GamepadAxisValue	?CL_GamepadAxisValue@@YAMW4LocalClientNum_t@@H@Z	client/cl_gamepad.cpp	callee	Store MP 1401A2C30: at the same place in the call and reference order of 11 matched function(s) whose orders line up.	high
+t6zm_msstore	1405D95F0	function	Demo_Frame	?Demo_Frame@@YAXHH@Z	demo/demo_common.cpp	callee	Store MP 1405D9F80: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	1406A9CC0	function	Store_LUIMouseEvent	?Store_LUIMouseEvent@@YAXW4LocalClientNum_t@@HH@Z	client/cl_input.cpp	callee	Store MP 1406AC5D0: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	141F018A0	data	com_maxfps	?com_maxfps@@3PBUdvar_t@@B	qcommon/common.cpp	callee	Store MP 141F03820: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	140E5A9B0	data	con_gameMsgWindowNFadeInTime_Descs	?con_gameMsgWindowNFadeInTime_Descs@@3PAY0DG@DA	client/cl_console.cpp	callee	Store MP 140E5C930: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	140E5AF90	data	con_gameMsgWindowNFadeOutTime_Descs	?con_gameMsgWindowNFadeOutTime_Descs@@3PAY0DH@DA	client/cl_console.cpp	callee	Store MP 140E5CF10: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	140E5ACE0	data	con_gameMsgWindowNFadeOutTime_Names	?con_gameMsgWindowNFadeOutTime_Names@@3PAY0BO@DA	client/cl_console.cpp	callee	Store MP 140E5CC60: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	140E5B190	data	con_gameMsgWindowNLineCount_Descs	?con_gameMsgWindowNLineCount_Descs@@3PAY0EJ@DA	client/cl_console.cpp	callee	Store MP 140E5D110: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	140E5AD60	data	con_gameMsgWindowNLineCount_Names	?con_gameMsgWindowNLineCount_Names@@3PAY0BM@DA	client/cl_console.cpp	callee	Store MP 140E5CCE0: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	140E5B070	data	con_gameMsgWindowNMsgTime_Descs	?con_gameMsgWindowNMsgTime_Descs@@3PAY0EF@DA	client/cl_console.cpp	callee	Store MP 140E5CFF0: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	140E5ADD0	data	con_gameMsgWindowNMsgTime_Names	?con_gameMsgWindowNMsgTime_Names@@3PAY0BK@DA	client/cl_console.cpp	callee	Store MP 140E5CD50: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	140E5AE40	data	con_gameMsgWindowNScrollTime_Descs	?con_gameMsgWindowNScrollTime_Descs@@3PAY0FE@DA	client/cl_console.cpp	callee	Store MP 140E5CDC0: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	140E5AC20	data	con_gameMsgWindowNSplitscreenScale_Descs	?con_gameMsgWindowNSplitscreenScale_Descs@@3PAY0DA@DA	client/cl_console.cpp	callee	Store MP 140E5CBA0: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	140E5AA90	data	con_gameMsgWindowNSplitscreenScale_Names	?con_gameMsgWindowNSplitscreenScale_Names@@3PAY0CD@DA	client/cl_console.cpp	callee	Store MP 140E5CA10: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	140E5AA88	data	con_typewriterColorBase	?con_typewriterColorBase@@3PEBUdvar_t@@EB	client/cl_console.cpp	callee	Store MP 140E5CA08: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	14211F394	data	g_showGameCursor	?g_showGameCursor@@3HA	ui/ui_main.cpp	callee	Store MP 142121314: at the same place in the call and reference order of 4 matched function(s) whose orders line up.	high
+t6zm_msstore	140E5A870	data	mouseIn	?mouseIn@@3UclientMouse_t@@A	client/cl_input.cpp	callee	Store MP 140E5C7F0: at the same place in the call and reference order of 3 matched function(s) whose orders line up.	high
+t6zm_msstore	140217C40	function	store_140216140	store_140216140	gfx_d3d/r_init.cpp	callee	Store MP 140216140: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	140E5AC14	data	store_140E5CB94	?store_140E5CB94@@3HA	qcommon/common.cpp	callee	Store MP 140E5CB94: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	1422681A0	data	store_14226A120	?store_14226A120@@3HA	qcommon/common.cpp	callee	Store MP 14226A120: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	1427E4AD0	data	store_1427E6A50	store_1427E6A50	gfx_d3d/r_init.cpp	callee	Store MP 1427E6A50: at the same place in the call and reference order of 14 matched function(s) whose orders line up.	high
+t6zm_msstore	1427EFBD8	data	store_1427F1B58	?store_1427F1B58@@3HA	qcommon/common.cpp	callee	Store MP 1427F1B58: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	14283C058	data	store_14283DFD8	store_14283DFD8	gfx_d3d/r_init.cpp	callee	Store MP 14283DFD8: at the same place in the call and reference order of 4 matched function(s) whose orders line up.	high
+t6zm_msstore	142C3CA88	data	store_142C3EA08	store_142C3EA08	gfx_d3d/r_init.cpp	callee	Store MP 142C3EA08: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	142C3CA98	data	store_142C3EA18	store_142C3EA18	gfx_d3d/r_init.cpp	callee	Store MP 142C3EA18: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	142C3CAA0	data	store_142C3EA20	store_142C3EA20	gfx_d3d/r_init.cpp	callee	Store MP 142C3EA20: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	142C3CAB0	data	store_142C3EA30	store_142C3EA30	gfx_d3d/r_init.cpp	callee	Store MP 142C3EA30: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	143061CF0	data	store_143063C70	?store_143063C70@@3PEAUID3D11Resource@@EA	gfx_d3d/rb_backend.cpp	callee	Store MP 143063C70: at the same place in the call and reference order of 5 matched function(s) whose orders line up.	high
+t6zm_msstore	143C087D8	data	store_143C0A758	?store_143C0A758@@3HA	qcommon/common.cpp	callee	Store MP 143C0A758: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	143ECE5F0	data	store_143ED0570	?store_143ED0570@@3PEAXEA	qcommon/common.cpp	callee	Store MP 143ED0570: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	143ECE5F8	data	store_143ED0578	?store_143ED0578@@3_NA	qcommon/common.cpp	callee	Store MP 143ED0578: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	1443C369D	data	store_1443C561D	?store_1443C561D@@3PAY0LA@_NA	qcommon/common.cpp	callee	Store MP 1443C561D: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	1443C375D	data	store_1443C56DD	?store_1443C56DD@@3_NA	qcommon/common.cpp	callee	Store MP 1443C56DD: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	1444B82F4	data	store_1444BA284	?store_1444BA284@@3HA	qcommon/common.cpp	callee	Store MP 1444BA284: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	1443E3F10	data	store_rendererRegistered	store_rendererRegistered	gfx_d3d/r_init.cpp	callee	Store MP 1443E5E90: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	1443C785C	data	store_shutdownDestroyWindow	store_shutdownDestroyWindow	gfx_d3d/r_init.cpp	callee	Store MP 1443C97DC: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	14425FB7C	data	store_webmCaptureFrame	store_webmCaptureFrame	WebM/WebM_capture_pc.cpp	callee	Store MP 144261AFC: at the same place in the call and reference order of 4 matched function(s) whose orders line up.	high
+t6zm_msstore	14425FBE0	data	store_webmCaptureInterval	store_webmCaptureInterval	WebM/WebM_capture_pc.cpp	callee	Store MP 144261B60: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	14425FB74	data	store_webmCaptureSkip	store_webmCaptureSkip	WebM/WebM_capture_pc.cpp	callee	Store MP 144261AF4: at the same place in the call and reference order of 4 matched function(s) whose orders line up.	high
+t6zm_msstore	1401B12F0	function	sub_1401AE430	?sub_1401AE430@@YAXW4LocalClientNum_t@@H@Z	qcommon/common.cpp	callee	Store MP 1401AE430: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	1403D8FB0	function	sub_1403D8DA0	?sub_1403D8DA0@@YAHHH@Z	qcommon/common.cpp	callee	Store MP 1403D8DA0: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	1408289E0	function	sub_14082AEF0	?sub_14082AEF0@@YAHPEAXPEAUStoreFrameTask@@@Z	qcommon/common.cpp	callee	Store MP 14082AEF0: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	143C11340	data	con_gameMsgWindowNFadeInTime	t6s@client/cl_console.cpp@@con_gameMsgWindowNFadeInTime	client/cl_console.cpp	callee	Store MP 143C132C0: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	143F7FE6C	data	com_lastFrameIndex	t6s@qcommon/common.cpp@@com_lastFrameIndex	qcommon/common.cpp	callee	Store MP 143F81DEC: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	14420C6D8	data	s_wmv	t6s@win32/win_input.cpp@@s_wmv	win32/win_input.cpp	callee	Store MP 14420E658: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	14420C6E8	data	window_center_x	t6s@win32/win_input.cpp@@window_center_x	win32/win_input.cpp	callee	Store MP 14420E668: at the same place in the call and reference order of 3 matched function(s) whose orders line up.	high
+t6zm_msstore	14420B61C	data	window_center_y	t6s@win32/win_input.cpp@@window_center_y	win32/win_input.cpp	callee	Store MP 14420D59C: at the same place in the call and reference order of 3 matched function(s) whose orders line up.	high
+t6zm_msstore	140E608FC	data	cg_hudSplitscreenScale	cg_hudSplitscreenScale	client/screen_placement.cpp	caller	Store MP 140E6287C: 14 aligned references from matched functions.	high
+t6zm_msstore	140903728	data	colorWhite	?colorWhite@@3Tvec4_t@@B	universal/q_shared.cpp	caller	Store MP 140905728: 4 aligned references from matched functions.	high
+t6zm_msstore	1441F9AE0	data	g_luiCriticalSection	?g_luiCriticalSection@@3U_RTL_CRITICAL_SECTION@@A	ui/lui.cpp	caller	Store MP 1441FBA60: 114 aligned references from matched functions.	high
+t6zm_msstore	140A51D88	data	primaryLocalClient	?primaryLocalClient@@3W4LocalClientNum_t@@A	qcommon/com_clients.cpp	caller	Store MP 140A53D88: 270 aligned references from matched functions.	high
+t6zm_msstore	1427EFBE0	data	s_hiResShot	s_hiResShot	client/screen_placement.cpp	caller	Store MP 1427F1B60: 21 aligned references from matched functions.	high
+t6zm_msstore	140E61410	data	scrPlaceView	scrPlaceView	client/screen_placement.cpp	caller	Store MP 140E63390: 19 aligned references from matched functions.	high
+t6zm_msstore	140E5A884	data	store_140E5C804	?store_140E5C804@@3HA	qcommon/common.cpp	caller	Store MP 140E5C804: 1 aligned references from matched functions.	high
+t6zm_msstore	14211F540	data	uiInfoArray	?uiInfoArray@@3PAUuiInfo_s@@A	ui/ui_main.cpp	caller	Store MP 1421214C0: 67 aligned references from matched functions.	high
+t6zm_msstore	141EF7260	data	clientGameStates	?clientGameStates@@3PAUClientGameState@@A	qcommon/com_clients.cpp	caller	Store MP 141EF91E0: 123 aligned references from matched functions; the same address as store_uiRefresh_controllerTable, this build's made-up name for it	high
+t6zm_msstore	1404996C0	function	sub_140498A50	?sub_140498A50@@YAXW4ControllerIndex_t@@@Z	qcommon/common.cpp	behaviour	name made up (MP's sub_140498A50, name unknown). Store MP 140498A50: unique masked body; the same address as Store_UI_UpdateController, this build's made-up name for it	high
+t6zm_msstore	14039BEC0	function	Com_EventLoop	?Com_EventLoop@@YAXXZ	qcommon/common.cpp	behaviour	Store MP 14039BC20: unique masked body.	high
+t6zm_msstore	140394A70	function	Com_LocalClient_LastInput_Set	?Com_LocalClient_LastInput_Set@@YAXW4LocalClientNum_t@@W4LastInput_t@@@Z	qcommon/com_clients.cpp	callee	Store MP 1403946A0: at the same place in the call and reference order of 5 matched function(s) whose orders line up.	high
+t6zm_msstore	1401A28B0	function	Con_OneTimeInit	?Con_OneTimeInit@@YAXXZ	client/cl_console.cpp	caller	Store MP 14019FA40: 4 aligned references from matched functions.	high
+t6zm_msstore	1401A7AC0	function	Field_CharEvent	?Field_CharEvent@@YA_NW4LocalClientNum_t@@PEBUScreenPlacement@@PEAUfield_t@@H@Z	client/cl_keys.cpp	behaviour	Store MP 1401A4C20: unique masked body.	high
+t6zm_msstore	1401A7740	function	Field_Paste	?Field_Paste@@YA_NW4LocalClientNum_t@@PEBUScreenPlacement@@PEAUfield_t@@@Z	client/cl_keys.cpp	behaviour	Store MP 1401A48A0: unique masked body.	high
+t6zm_msstore	14049AD10	function	IN_Frame	?IN_Frame@@YAXXZ	win32/win_input.cpp	behaviour	Store MP 14049A0A0: unique masked body.	high
+t6zm_msstore	1407505E0	function	R_InitRenderTargets	?R_InitRenderTargets@@YAXXZ	gfx_d3d/r_rendertarget.cpp	behaviour	Store MP 140752AA0: unique masked body.	high
+t6zm_msstore	14071F410	function	R_ShutdownInternal	?R_ShutdownInternal@@YAXXZ	gfx_d3d/r_init.cpp	behaviour	Store MP 140721860: unique masked body.	high
+t6zm_msstore	140D387F0	data	dobj_skelModule	?dobj_skelModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A770: its field at +0x18 paired through 1 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D386D0	data	dobj_skinModule	?dobj_skinModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A650: its field at +0x18 paired through 1 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D38910	data	fx_drawModule	?fx_drawModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A890: its field at +0x18 paired through 1 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D38760	data	fx_marks_drawModule	?fx_marks_drawModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A6E0: its field at +0x18 paired through 1 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D388B0	data	fx_spawnModule	?fx_spawnModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A830: its field at +0x18 paired through 1 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D387C0	data	fx_updateModule	?fx_updateModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A740: its field at +0x18 paired through 1 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D38700	data	fx_update_remainingModule	?fx_update_remainingModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A680: its field at +0x18 paired through 2 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D38730	data	fx_update_spotModule	?fx_update_spotModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A6B0: its field at +0x18 paired through 3 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140A6A380	data	nuge_physicsModule	?nuge_physicsModule@@3UjqModule@@A	win32/win_workercmds.cpp	caller	Store MP 140A6C350: its field at +0x18 paired through 1 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D38640	data	r_add_bspModule	?r_add_bspModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A5C0: its field at +0x18 paired through 1 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D38880	data	r_add_bsp_sunModule	?r_add_bsp_sunModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A800: its field at +0x18 paired through 1 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D37F80	data	r_add_draw_callsModule	?r_add_draw_callsModule@@3UjqModule@@A	gfx_d3d/r_scene.cpp	caller	Store MP 140D39F00: its field at +0x18 paired through 1 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D388E0	data	r_add_staticmodelModule	?r_add_staticmodelModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A860: its field at +0x18 paired through 2 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D38820	data	r_add_staticmodel_sunModule	?r_add_staticmodel_sunModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A7A0: its field at +0x18 paired through 2 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D38670	data	r_dpvs_dynbrushModule	?r_dpvs_dynbrushModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A5F0: its field at +0x18 paired through 1 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D386A0	data	r_dpvs_dynmodelModule	?r_dpvs_dynmodelModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A620: its field at +0x18 paired through 1 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D38790	data	r_dpvs_sceneentModule	?r_dpvs_sceneentModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A710: its field at +0x18 paired through 1 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D38850	data	r_dpvs_staticModule	?r_dpvs_staticModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A7D0: its field at +0x18 paired through 7 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	140D38610	data	r_model_skinModule	?r_model_skinModule@@3UjqModule@@A	gfx_d3d/r_workercmds.cpp	caller	Store MP 140D3A590: its field at +0x18 paired through 1 aligned reference(s) in matched functions; the profiler module records here keep MP's spacing (the 18 under 140D3A900 each 0x1F80 lower)	high
+t6zm_msstore	1421E2590	data	g_wv	?g_wv@@3UWinVars_t@@A	win32/win_wndproc.cpp	caller	Store MP 1421E4510: its fields at +0x10, +0x20, +0x24 and +0x28 each paired through 3 to 5 aligned references in matched functions, all giving this address	high
+t6zm_msstore	1404DAEA0	function	Phys_RunToTime	?Phys_RunToTime@@YAXH@Z	physics/phys_main.cpp	behaviour	Store MP 1404DA1B0 (analysis/t6mp_msstore/match: the server's 007F2FC0 by its unique string 'Physics update (obj=%d)'): unique masked body.	high
+t6zm_msstore	140215720	function	DB_LoadLoadFastfilesForNewContent	?DB_LoadLoadFastfilesForNewContent@@YAXXZ	database/db_registry.cpp	behaviour	Store MP 140213B80 (analysis/t6mp_msstore/match: the server's 005572B0 by its unique string '%s_load%s'): unique masked body.	high
+t6zm_msstore	140E5C3F0	data	historyEditLines	?historyEditLines@@3PAUfield_t@@A	client/cl_keys.cpp	caller	Store MP 140E5E370: its first field's buffer (+0x11C) paired through an aligned reference in a matched function; 0x1F80 lower, as the 14 other paired data between MP 140E5D000 and 140E60000	medium
+t6zm_msstore	140E4D960	data	cg_entitiesArray	?cg_entitiesArray@@3PAPAUcentity_t@@A	cgame_mp/cg_main_mp.cpp	caller	Store MP 140E4F8E0: 109 aligned references from matched functions.	high
+t6zm_msstore	140E51AA0	data	cgArray	?cgArray@@3PAUcg_t@@A	cgame_mp/cg_main_mp.cpp	caller	Store MP 140E53A20: 650 aligned references from matched functions.	high
+t6zm_msstore	140E572E8	data	cg_level	?cg_level@@3Ucg_level_locals_t@@A	cgame_mp/cg_scr_main_mp.cpp	caller	Store MP 140E59268: 5 aligned references from matched functions.	high
+t6zm_msstore	140E5B2B8	data	m_yaw	?m_yaw@@3PBUdvar_t@@B	client_mp/cl_main_mp.cpp	caller	Store MP 140E5D238: 1 aligned references from matched functions.	high
+t6zm_msstore	140E5E808	data	m_filter	?m_filter@@3PBUdvar_t@@B	client_mp/cl_main_mp.cpp	caller	Store MP 140E60788: 1 aligned references from matched functions.	high
+t6zm_msstore	140E5FC70	data	cl_mouseAccel	?cl_mouseAccel@@3PBUdvar_t@@B	client_mp/cl_main_mp.cpp	caller	Store MP 140E61BF0: 7 aligned references from matched functions.	high
+t6zm_msstore	141F00F90	data	g_slowmoCommon	?g_slowmoCommon@@3USlowMotionCommon@@A	qcommon/common.cpp	caller	Store MP 141F02F10: 4 aligned references from matched functions.	high
+t6zm_msstore	1426588E0	data	player_standingViewHeight	?player_standingViewHeight@@3PBUdvar_t@@B	bgame/bg_misc.cpp	caller	Store MP 14265A860: 11 aligned references from matched functions.	high
+t6zm_msstore	14265AE40	data	bg_useClientDamageKick	?bg_useClientDamageKick@@3PBUdvar_t@@B	bgame/bg_misc.cpp	caller	Store MP 14265CDC0: 1 aligned references from matched functions.	high
+t6zm_msstore	1443C3578	data	s_systemUi	t6s@live/live_win.cpp@@s_systemUi	live/live_win.cpp	caller	Store MP 1443C54F8: 1 aligned references from matched functions.	high
+t6zm_msstore	14046C640	function	Dvar_GetInt	?Dvar_GetInt@@YAHPBUdvar_t@@@Z	universal/dvar.cpp	callee	Store MP 14046B950: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	140659230	function	BG_GetFireType	?BG_GetFireType@@YA?AW4weapFireType_t@@TWeapon@@@Z	bgame/bg_weapons_util.cpp	behaviour	Store MP 14065BB40: unique masked body.	high
+t6zm_msstore	1401979D0	function	CG_HandleLocationSelectionInput	?CG_HandleLocationSelectionInput@@YA_NW4LocalClientNum_t@@PAUusercmd_s@@@Z	client/cl_input.cpp	caller	Store MP 140194460: 1 aligned references from matched functions.	high
+t6zm_msstore	140197550	function	CL_CmdButtons	?CL_CmdButtons@@YAXW4LocalClientNum_t@@PAUusercmd_s@@@Z	client/cl_input.cpp	behaviour	Store MP 140193FE0: unique masked body.	high
+t6zm_msstore	1401A61F0	function	CL_FinishMove	?CL_FinishMove@@YAXW4LocalClientNum_t@@PAUusercmd_s@@@Z	client_mp/cl_input_mp.cpp	caller	Store MP 1401A3350: 1 aligned references from matched functions.	high
+t6zm_msstore	140196F40	function	CL_GamepadMove	?CL_GamepadMove@@YAXW4LocalClientNum_t@@PAUusercmd_s@@M@Z	client/cl_input.cpp	behaviour	Store MP 1401939D0: unique masked body.	high
+t6zm_msstore	1401AA5F0	function	Key_ClearStates	?Key_ClearStates@@YAXW4LocalClientNum_t@@@Z	client/cl_keys.cpp	behaviour	Store MP 1401A7750: unique masked body.	high
+t6zm_msstore	1403ADEB0	function	MSG_SetDefaultUserCmd	?MSG_SetDefaultUserCmd@@YAXPAUplayerState_s@@PAUusercmd_s@@@Z	qcommon/msg.cpp	callee	Store MP 1403ADB70: at the same place in the call and reference order of 2 matched function(s) whose orders line up.	high
+t6zm_msstore	140717CF0	function	Material_WarmAllShaders	?Material_WarmAllShaders@@YAXXZ	gfx_d3d/r_material.cpp	callee	Store MP 14071A140: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	140734500	function	RB_RenderThreadFrame	?RB_RenderThreadFrame@@YAXXZ	gfx_d3d/rb_backend.cpp	behaviour	Store MP 140736950: unique masked body.	high
+t6zm_msstore	1404B2180	function	WebM_Capture_Frame	?WebM_Capture_Frame@@YAXXZ	WebM/WebM_capture_pc.cpp	behaviour	Store MP 1404B15B0: unique masked body.	high
+t6zm_msstore	140488080	function	WebM_FrameAllAutoFrames	?WebM_FrameAllAutoFrames@@YAXXZ	WebM/vp8dec_webm.cpp	behaviour	Store MP 140487390: unique masked body.	high
+t6zm_msstore	14047A4B0	function	VCS_Frame	?VCS_Frame@@YAXXZ	vcs/vcs_hooks.cpp	behaviour	Store MP 1404797C0: unique masked body.	high
+t6zm_msstore	1407B2D10	function	LongSwap	?LongSwap@@YAHH@Z	universal/q_shared.cpp	behaviour	Store MP 1407B51D0: the same 36 bytes (to its ret), which occur once in this build's image	high
+t6zm_msstore	140336FA0	function	GamerProfile_GetInt	?GamerProfile_GetInt@@YAHW4profile_setting@@W4ControllerIndex_t@@@Z	game/gamerprofile.cpp	behaviour	Store MP 140336920: unique masked body.	high
+t6zm_msstore	1401960E0	function	CL_UpdateAirburstMarkDistance	?CL_UpdateAirburstMarkDistance@@YAXW4LocalClientNum_t@@PAUplayerState_s@@PAUusercmd_s@@MMMMM@Z	client/cl_input.cpp	behaviour	Store MP 140192B70: unique masked body.	high
+t6zm_msstore	1403C2F90	function	Sys_WaitRenderer	?Sys_WaitRenderer@@YAHXZ	qcommon/threads.cpp	behaviour	Store MP 1403C2C50: unique masked body.	high
+t6zm_msstore	1404639B0	function	AngleNormalize360	?AngleNormalize360@@YAMM@Z	universal/com_math.cpp	caller	Store MP 140462CC0: 41 aligned references from matched functions.	high
+t6zm_msstore	140196240	function	CL_AddCurrentStanceToCmd	?CL_AddCurrentStanceToCmd@@YAXW4LocalClientNum_t@@PAUusercmd_s@@@Z	client/cl_input.cpp	callee	Store MP 140192CD0: at the same place in the call and reference order of 1 matched function(s) whose orders line up.	high
+t6zm_msstore	140198410	function	CL_CreateCmd	?CL_CreateCmd@@YA?AUusercmd_s@@W4LocalClientNum_t@@@Z	client/cl_input.cpp	behaviour	Store MP 140194E20: unique masked body.	high
+t6zm_msstore	140198B20	function	CL_CreateNewCommands	?CL_CreateNewCommands@@YAXW4LocalClientNum_t@@@Z	client/cl_input.cpp	behaviour	Store MP 1401954D0: unique masked body.	high
+t6zm_msstore	1401962C0	function	CL_KeyMove	?CL_KeyMove@@YAXW4LocalClientNum_t@@PAUusercmd_s@@@Z	client/cl_input.cpp	behaviour	Store MP 140192D50: unique masked body.	high
+t6zm_msstore	140195C40	function	CL_KeyState	?CL_KeyState@@YAMPAUkbutton_t@@@Z	client/cl_input.cpp	caller	Store MP 1401926D0: 4 aligned references from matched functions.	high
+t6zm_msstore	140197FE0	function	CL_HandleSpectatorInput	?CL_HandleSpectatorInput@@YAXW4LocalClientNum_t@@PAV?$bitarray@$0EA@@@@Z	client/cl_input.cpp	callee	called by CL_CreateCmd 140198410 at 14019874C, the eleventh of its 16 direct calls, which line up one for one with Store MP CL_CreateCmd 140194E20's (MP 140195154 calls 140194A70): after CL_GamepadMove 140196F40	high

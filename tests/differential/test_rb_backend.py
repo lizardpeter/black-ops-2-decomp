@@ -4,6 +4,7 @@ COM objects come from com.py's model (every method call is compared, with its ar
 count, message queue, window, events, critical sections) are modelled here and leave their effects in the
 harness's OBJECTS region, whose writes are compared.
 """
+from store_globals import at, store_build  # Store MP globals at the build under test
 import random
 import struct
 
@@ -13,7 +14,7 @@ import symbols
 from com import ComModel
 from harness import OBJECTS
 
-SERVER, STORE = "CoDMPServer_PC", "t6mp_msstore"
+SERVER, STORE = "CoDMPServer_PC", store_build()  # the Store build under test (store_globals)
 STATE = {}
 
 ADDR = {
@@ -21,12 +22,12 @@ ADDR = {
              "r_warmShaders": 0x083D1F60, "r_fullscreen": 0x083D1E74, "r_convergence": 0x083D20D8,
              "g_showCursor": 0x07AB770C, "g_showGameCursor": 0x078AC6F8, "s_samplerStates": 0x08503D18,
              "win32QuitEvent": 0x0780031C},
-    STORE: {"dx": 0x1427F1D80, "r_vsync": 0x1427E70C8, "r_loadingScreen": 0x1427E6FB8,
-            "r_texFilterQuality": 0x1427E71A8, "r_warmShaders": 0x1427E7228, "r_fullscreen": 0x1427E7230,
-            "r_convergence": 0x1427E71C8, "g_showCursor": 0x1421E2460, "g_showGameCursor": 0x142121314,
-            "s_samplerStates": 0x142C48470, "win32QuitEvent": 0x14406FBD8, "capture": 0x1427F1B60,
-            "capture_view": 0x142C3F7D8, "capture_resolve": 0x143063C70, "capture_copy": 0x143063C78,
-            "capture_event": 0x143063C80, "flag_a": 0x1421E2467, "flag_b": 0x14421181E},
+    STORE: {"dx": at(0x1427F1D80), "r_vsync": at(0x1427E70C8), "r_loadingScreen": at(0x1427E6FB8),
+            "r_texFilterQuality": at(0x1427E71A8), "r_warmShaders": at(0x1427E7228), "r_fullscreen": at(0x1427E7230),
+            "r_convergence": at(0x1427E71C8), "g_showCursor": at(0x1421E2460), "g_showGameCursor": at(0x142121314),
+            "s_samplerStates": at(0x142C48470), "win32QuitEvent": at(0x14406FBD8), "capture": at(0x1427F1B60),
+            "capture_view": at(0x142C3F7D8), "capture_resolve": at(0x143063C70), "capture_copy": at(0x143063C78),
+            "capture_event": at(0x143063C80), "flag_a": at(0x1421E2467), "flag_b": at(0x14421181E)},
 }
 # DxGlobals fields (x86, x64 Store)
 DX = {"context": (0x8, 0x10), "nvStereoActivated": (0x35, 0x51), "nvStereoHandle": (0x38, 0x58),
@@ -279,10 +280,10 @@ RT_VALUES, RT_JMPBUF = OBJECTS + 0x10000, OBJECTS + 0x10100
 RT_UPLOAD, RT_SOURCE, RT_MAPPED = OBJECTS + 0x10400, OBJECTS + 0x10500, OBJECTS + 0x11000
 EV = {"rendererRunning": 0x1406FC68, "renderPaused": 0x14070050, "backend1": 0x1406FC58, "e8": 0x14070008,
       "e48": 0x14070048, "quit": 0xE0E0}
-RT_ADDR = {"smpData": 0x14406FAF0, "backendEvent": 0x14406FC50, "rendererRunningEvent": 0x14406FC68,
-           "renderPausedEvent": 0x144070050, "e8": 0x144070008, "e48": 0x144070048,
-           "backEndData": 0x14449ED18, "busy": 0x142155DFC, "r_glob": 0x1427E7330, "vidConfig": 0x14282E5C0,
-           "win32QuitEvent": 0x14406FBD8, "dx": 0x1427F1D80}
+RT_ADDR = {"smpData": at(0x14406FAF0), "backendEvent": at(0x14406FC50), "rendererRunningEvent": at(0x14406FC68),
+           "renderPausedEvent": at(0x144070050), "e8": at(0x144070008), "e48": at(0x144070048),
+           "backEndData": at(0x14449ED18), "busy": at(0x142155DFC), "r_glob": at(0x1427E7330), "vidConfig": at(0x14282E5C0),
+           "win32QuitEvent": at(0x14406FBD8), "dx": at(0x1427F1D80)}
 
 
 def rt_wait(m, mu):

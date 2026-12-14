@@ -56,6 +56,8 @@ class Context:
 def main():
     build = sys.argv[sys.argv.index("--build") + 1] if "--build" in sys.argv else symbols.reference_build()
     only = sys.argv[sys.argv.index("-k") + 1] if "-k" in sys.argv else None
+    import store_globals
+    store_globals.BUILD = build  # before the test modules load: their Store globals are this build's
     ctx = Context(build)
     failed = passed = 0
     for path in sorted(Path(__file__).parent.glob("test_*.py")):
@@ -67,6 +69,7 @@ def main():
         for check in getattr(mod, "CHECKS", []):
             if only and only not in check.__name__ and only != getattr(mod, "PATCH", ""):
                 continue
+            ctx.m.reset_imports()  # a check models the imports it reaches itself, whatever ran before it
             try:
                 check(ctx)
                 passed += 1

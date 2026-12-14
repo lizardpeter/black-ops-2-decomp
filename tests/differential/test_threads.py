@@ -7,6 +7,7 @@ end's job check, and the hand-off of a frame to the render thread.
   renderer wait, jqPoll and R_ToggleSmpFrame faked and observed; the Win32 calls logged).
 The Win32 calls log to the compared OBJECTS region.
 """
+from store_globals import at, store_build  # Store MP globals at the build under test
 import random
 import struct
 
@@ -15,7 +16,7 @@ from unicorn import x86_const as x86
 import symbols
 from harness import OBJECTS, TLS_BLOCK
 
-SERVER, STORE = "CoDMPServer_PC", "t6mp_msstore"
+SERVER, STORE = "CoDMPServer_PC", store_build()  # the Store build under test (store_globals)
 STATE = {}
 LOG = OBJECTS + 0x1F0000  # count, then (tag, value) pairs
 DATA = 0x38000000         # a back-end data block for R_ToggleSmpFrameCmd (Store offsets reach 0x4BEA50)
@@ -201,7 +202,7 @@ def toggle_setup(p):
 
 
 def toggle_inputs():
-    r = random.Random(0x14071B880)
+    r = random.Random(at(0x14071B880))
     out = []
     for _ in range(60):
         polls = [r.choice([0, 0, 0, 1]) for _ in range(r.randrange(0, 70))]

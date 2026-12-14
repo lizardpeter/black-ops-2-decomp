@@ -19,11 +19,12 @@ import struct
 from unicorn import x86_const as x86
 
 import test_r_init as ri
+from test_display_modes import NO_MONITOR
 import test_rb_backend as rb
 from com import ComModel
 from test_mouse import _map, canon, read
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0005"
 DESC_SWAP_EFFECT, DESC_FLAGS = 0x3C, 0x40
 FLIP_DISCARD, ALLOW_TEARING, ALLOW_MODE_SWITCH, PRESENT_ALLOW_TEARING = 4, 0x800, 2, 0x200
@@ -72,6 +73,7 @@ def tearing_model(ctx):
 def check_description_is_flip_model(ctx):
     holder = {}
     tearing_imports(ctx, holder)
+    ctx.imports(NO_MONITOR)
     for factory5, support in ((False, False), (True, False), (True, True)):
         TEARING.update(factory5=factory5, support=support)
         for (t, v), fullscreen in [(aa, 0) for aa in ri.AA[:6]] + [(aa, 1) for aa in ri.AA[:2]]:
@@ -165,7 +167,7 @@ def _device_compare(ctx, inputs, extra_check):
     """The original's machines where it makes a working device (not NVIDIA's: its device is checked by who made it in
     test_graphics_startup.py): the enhanced build's calls on the device it keeps are the original's, apart from the
     creation, and so is what it writes into the exe's globals apart from the device's own objects."""
-    ctx.imports(ri.DEVICE_IMPORTS)
+    ctx.imports(dict(ri.DEVICE_IMPORTS, **NO_MONITOR))
     fk, ob = ctx.hooks(ri.DEVICE_FAKES), ctx.hooks(ri.DEVICE_SEEN)
     used = 0
     for i, inp in enumerate(inputs):
@@ -242,7 +244,7 @@ def check_device_falls_back_to_blit_model(ctx):
     ri.D3D[("IUnknown", 12 * 8)] = "i"
     flip_va, tearing_va, _ = flags_of(ctx)
     seen = []
-    ctx.imports(ri.DEVICE_IMPORTS)
+    ctx.imports(dict(ri.DEVICE_IMPORTS, **NO_MONITOR))
     fk, ob = ctx.hooks(ri.DEVICE_FAKES), ctx.hooks(ri.DEVICE_SEEN)
     ran = 0
     for i, p in enumerate(ri.device_inputs(60, seed=5)):
@@ -358,7 +360,7 @@ def idle_wait_times_out(m, mu):
 
 def check_resize_uses_swap_chain_flags(ctx):
     flip_va, tearing_va, checked_va = flags_of(ctx)
-    ctx.imports(dict(rb.RT_IMPORTS, **{"kernel32.dll!WaitForMultipleObjects": (idle_wait_times_out, 4)}))
+    ctx.imports(dict(rb.RT_IMPORTS, **{"kernel32.dll!WaitForMultipleObjects": (idle_wait_times_out, 4)}, **NO_MONITOR))
     fk, ob = ctx.hooks(rb.RT_FAKES), ctx.hooks(rb.RT_SEEN)
     ran = 0
     for k, inp in enumerate(rb.rt_inputs(120, seed=7)):

@@ -9,16 +9,17 @@
 - The game's window is subclassed once.
 - The raw input window records keyboard reports while the game is in front.
 """
+from store_globals import at  # Store MP globals at the build under test
 import struct
 
 from unicorn import x86_const as x86
 
 from test_mouse import _map, read
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0004"
-SYS_TIME_BASE, SYS_TIME_INIT = 0x1421E448C, 0x14449E974
-G_WV = 0x1421E4510
+SYS_TIME_BASE, SYS_TIME_INIT = at(0x1421E448C), at(0x14449E974)
+G_WV = at(0x1421E4510)
 HWND_SLOT, SYS_MSG_TIME = G_WV + 0x10, G_WV + 0x38
 WM_KEYDOWN, WM_KEYUP, WM_SYSKEYDOWN, WM_SYSKEYUP, WM_CHAR = 0x100, 0x101, 0x104, 0x105, 0x102
 STATE = {}

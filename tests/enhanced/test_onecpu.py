@@ -10,6 +10,7 @@
   milliseconds, the main thread's work being its frame less its waits, to t6_frame_timing.log next to
   t6_enhanced.dll.
 """
+from store_globals import at  # Store MP globals at the build under test
 import random
 import struct
 
@@ -22,10 +23,10 @@ import test_threads as th
 from harness import TLS_BLOCK
 from test_mouse import _map
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0009"
-RENDER_COMPLETED = 0x14406FBE0
-THREAD_ID = 0x14406FBF0
+RENDER_COMPLETED = at(0x14406FBE0)
+THREAD_ID = at(0x14406FBF0)
 COMPLETED_HANDLE = 0xE0E0
 
 

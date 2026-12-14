@@ -1,13 +1,14 @@
 """gfx_d3d/r_init.cpp (Store only: the server's renderer has no device code)."""
+from store_globals import at, store_build  # Store MP globals at the build under test
 import struct
 
 from harness import OBJECTS
 
-STORE = ["t6mp_msstore"]
-R_AA_SAMPLES = 0x1427E7158  # const dvar_t *
+STORE = [store_build()]  # the Store build under test (store_globals)
+R_AA_SAMPLES = at(0x1427E7158)  # const dvar_t *
 DVAR = OBJECTS + 0x1000     # a dvar_t (x64: type +0x18, current +0x20)
 TEXT = OBJECTS + 0x1100
-DX_MULTISAMPLE = 0x14282E538
+DX_MULTISAMPLE = at(0x1427F1D80) + 0x3C7B8
 
 
 def aa(dvar_type, value):
@@ -54,11 +55,11 @@ from unicorn import x86_const as x86  # noqa: E402
 
 from com import ComModel  # noqa: E402
 
-DX = 0x1427F1D80
+DX = at(0x1427F1D80)
 F = {"device": 8, "context": 0x10, "constBuffer": 0x18, "vendorId": 0x38, "nativeValid": 0x3C, "nativeW": 0x40,
      "fsW": 0x48, "nvInitialized": 0x50, "stereoActivated": 0x51, "stereoHandle": 0x58, "adapterIndex": 0x480,
      "needsShaderWarming": 0x488, "swapChain": 0x3C7F8}
-R_SHADER_WARMING, R_AA_SAMPLES_MAX, R_TXAA_SUPPORTED = 0x1427E7220, 0x1427E7150, 0x1427E6EF8
+R_SHADER_WARMING, R_AA_SAMPLES_MAX, R_TXAA_SUPPORTED = at(0x1427E7220), at(0x1427E7150), at(0x1427E6EF8)
 WARM_DVAR, TXAA_DVAR, DVAR_TEXT = OBJECTS + 0x2000, OBJECTS + 0x2100, OBJECTS + 0x2200
 LOG = OBJECTS + 0x3000
 DEV = {}

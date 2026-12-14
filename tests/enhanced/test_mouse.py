@@ -18,6 +18,7 @@ build).
 - In the game: the loader's 14-byte jumps at the exe's CL_MouseMove and IN_MouseMove reach the replacements (the
   redirect table applied to the emulated exe as runtime/loader does it).
 """
+from store_globals import at  # Store MP globals at the build under test
 import random
 import struct
 
@@ -29,7 +30,7 @@ import test_win_input as tw
 IMPORTS = dict(tw.IMPORTS, **{"user32.dll!SetWindowLongPtrA": (lambda m, mu: tw.result(mu, 0), 0)})
 
 PATCH = "P0002"  # and P0003 (records/patches.tsv)
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 
 YAW = tc.CLIENTS + tc.S_VIEWANGLES + 4
 MOUSE_IN = range(tc.S_MOUSE_IN, tc.S_MOUSE_IN + 0x14)
@@ -386,7 +387,7 @@ def check_window_procedure(ctx):
 
     ctx.imports({"user32.dll!GetRawInputData": (get_raw_input_data, 0), "user32.dll!GetForegroundWindow": (foreground, 0),
                  "user32.dll!DefWindowProcA": (default, 0)})
-    hwnd_slot = 0x1421E4510 + 0x10  # g_wv.hWnd
+    hwnd_slot = at(0x1421E4510) + 0x10  # g_wv.hWnd
     for msg, kind, flags, fg, x, y, adds in ((0xFF, 0, 0, 0x5150, 7, -9, True), (0xFF, 0, 1, 0x5150, 7, -9, False),
                                              (0xFF, 1, 0, 0x5150, 7, -9, False), (0xFF, 0, 0, 0x9999, 7, -9, False),
                                              (0x200, 0, 0, 0x5150, 7, -9, False), (0xFF, 0, 0, 0x5150, -2**31 + 1, 2**31 - 1, True)):
