@@ -1,10 +1,12 @@
-// lui/lui_cod_fileio.cpp, enhanced: the enhanced build's own menu options (P0024; Store MP).
+// lui/lui_cod_fileio.cpp, enhanced: the enhanced build's own menu options (P0024; Store MP and ZM).
 //
 // LUI loads its Lua through LUI_CoD_GetRawFile (src/lui/lui_cod_fileio.cpp). LUI_CoD_Init requires "T6.ffotdmp" once
 // the menus are loaded (Treyarch's "fastfile of the day" patch script, ui_mp/t6/ffotdmp.lua). Here that name gives a
 // raw file of Lua source (the Store's LUI state isn't secure, so source compiles like the game's bytecode): it first
 // requires the game's own script under another name ("T6.ffotdmp_original", which gives the real
-// ui_mp/t6/ffotdmp.lua), then adds to the settings menu (CoD.OptionsSettings):
+// ui_mp/t6/ffotdmp.lua), then adds to the settings menu (CoD.OptionsSettings). Zombies requires its own,
+// "T6.Zombie.ffotdzm" (ui_mp/t6/zombie/ffotdzm.lua), so there the names are that one's; its settings menu is the same
+// script (ui/t6/menus/optionssettings.lua is the same 39626 bytes in patch_mp.ff and patch_zm.ff).
 // - Max FPS (Advanced, com_maxfps in the hardware profile) offers 30 to 1000 instead of the original's 30 to 120,
 //   and the current value when it's another (set in the console or a config);
 // - Advanced gains Menu FPS Limit (com_menuMaxFps) and Loading Screen FPS Limit (com_loadingMaxFps, P0021);
@@ -15,7 +17,7 @@
 //   resolution change).
 // Lua source is read by the reader below, which hands the text over once per load (the original's reader never ends a
 // chunk: B0124). The new rows set their dvars directly, which t6_enhanced.cfg keeps (P0023). Everything else is the original's.
-#if defined(T6_STORE) && !defined(T6_STORE_ZM)
+#if defined(T6_STORE)
 #define T6_SOURCE "lui/lui_cod_fileio.cpp"
 
 #include "database/db_registry.h"
@@ -27,8 +29,20 @@
 
 namespace
 {
+// the FFOTD script each build's LUI_CoD_Init requires (its own string), the alias the original is required under, and
+// the files those names give
+#ifdef T6_STORE_ZM
+#define T6_FFOTD_ORIGINAL_MODULE "T6.Zombie.ffotdzm_original"
+#define T6_FFOTD_FILE "ui_mp/t6/zombie/ffotdzm.lua"
+#define T6_FFOTD_ORIGINAL_FILE "ui_mp/t6/zombie/ffotdzm_original.lua"
+#else
+#define T6_FFOTD_ORIGINAL_MODULE "T6.ffotdmp_original"
+#define T6_FFOTD_FILE "ui_mp/t6/ffotdmp.lua"
+#define T6_FFOTD_ORIGINAL_FILE "ui_mp/t6/ffotdmp_original.lua"
+#endif
+
 const char s_enhancedLua[] = R"lua(-- t6_enhanced: the enhanced build's settings menu options (enhanced/lui/lui_cod_fileio.cpp)
-pcall(require, "T6.ffotdmp_original")
+)lua" "pcall(require, \"" T6_FFOTD_ORIGINAL_MODULE "\")" R"lua(
 require("T6.Menus.OptionsSettings")
 
 local OptionsSettings = CoD.OptionsSettings
@@ -227,8 +241,8 @@ end
 )lua";
 
 // what the game's own require("T6.ffotdmp") gets, and the name the script requires the original under
-const char s_ffotdName[] = "ui_mp/t6/ffotdmp.lua";
-const char s_originalName[] = "ui_mp/t6/ffotdmp_original.lua";
+const char s_ffotdName[] = T6_FFOTD_FILE;
+const char s_originalName[] = T6_FFOTD_ORIGINAL_FILE;
 RawFile s_enhancedFile = {s_ffotdName, (int)sizeof(s_enhancedLua) - 1, s_enhancedLua};
 // the served script was handed to the Lua loader since LUI_CoD_GetRawFile last gave it out (LUI loads on one thread)
 bool s_enhancedFileRead;

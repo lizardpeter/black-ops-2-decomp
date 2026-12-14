@@ -27,7 +27,7 @@ import test_q_shared as q  # tests/differential is on sys.path (tests/enhanced/r
 from harness import _crt_cstr
 
 PATCH = "P0027"
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 
 MAX_INFO_STRING = 1024
 BIG_INFO_STRING = 20480

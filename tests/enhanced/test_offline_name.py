@@ -7,15 +7,16 @@
   setting, cut to 31 characters, or "Player" when it's empty; with one signed in, or when the name already matches,
   nothing is written.
 """
+from store_globals import at  # Store MP globals at the build under test
 import struct
 
 import test_com_startup as cs
 import test_enhanced_config as ec
 from test_mouse import _map, read
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0025"
-STATE, RECORD_NAME = 0x143051578, 0x143052692
+STATE, RECORD_NAME = at(0x143051578), at(0x143052692)
 DVAR, TEXT = 0x31000000 + 0x1EC000, 0x31000000 + 0x1ED000
 
 

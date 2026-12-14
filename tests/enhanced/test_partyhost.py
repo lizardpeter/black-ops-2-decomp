@@ -14,12 +14,13 @@ PartyHost_AttemptJoinParty faked, the replies observed with the text va() made o
 - Every well-formed request (all of test_partyhost.py's Store inputs) is handled exactly as the original handles it:
   the same message read, the same calls, the same replies.
 """
+from store_globals import at  # Store MP globals at the build under test
 import struct
 
 import test_partyhost as T  # tests/differential is on sys.path (tests/enhanced/run.py adds it)
 
 PATCH = "P0032"
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 NAME = "PartyHost_HandleJoinPartyRequest"
 HEADER = 28           # netVersion, msgChecksum, playlistVersion, lanChalRespKey, playlistID, ping, clientChangelist, count
 ENTRY = 9             # a subparty: byte, long, float
@@ -59,7 +60,7 @@ def check_handler_is_redirected(ctx):
         rva, target = struct.unpack("<QQ", bytes(ctx.m.mu.mem_read(table + 8 + 32 * k, 16)))
         entries[exe.base + rva] = target
     original = ctx.original(NAME)
-    assert original == 0x1401E7820, f"{NAME} identified at {original:X}"
+    assert original == at(0x1401E7820), f"{NAME} identified at {original:X}"
     assert original in entries, f"{NAME} isn't in the runtime's redirect table: the game would run the original"
     assert entries[original] == ctx.enhanced(NAME), "the redirect doesn't reach the enhanced handler"
 

@@ -7,7 +7,7 @@ import test_r_init as ri
 from test_display_modes import NO_MONITOR
 from test_mouse import _map, read
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0011"
 
 

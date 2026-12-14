@@ -56,3 +56,21 @@ def store_build():
     """The Store build the Store cases run on: the build under test when it is one, else Store MP (a run of the
     server build still loads the Store cases, and lists them against Store MP)."""
     return BUILD if BUILD in STORE_BUILDS else REFERENCE
+
+
+# The enhanced build's own files in each Store build (enhanced/include/enhanced/enhanced_files.h), and the names the
+# originals use that differ between the two
+STORE_FILES = {
+    "t6mp_msstore": {"dll": "t6_enhanced.dll", "cfg": "t6_enhanced.cfg", "timing_log": "t6_frame_timing.log",
+                     "hardware_profile": "hardware_mp", "ffotd": "ui_mp/t6/ffotdmp.lua",
+                     "ffotd_original": "ui_mp/t6/ffotdmp_original.lua", "ffotd_original_module": "T6.ffotdmp_original"},
+    "t6zm_msstore": {"dll": "t6_enhanced_zm.dll", "cfg": "t6_enhanced_zm.cfg", "timing_log": "t6_frame_timing_zm.log",
+                     "hardware_profile": "hardware_zm", "ffotd": "ui_mp/t6/zombie/ffotdzm.lua",
+                     "ffotd_original": "ui_mp/t6/zombie/ffotdzm_original.lua",
+                     "ffotd_original_module": "T6.Zombie.ffotdzm_original"},
+}
+
+
+def store_file(kind):
+    """The Store build under test's name for one of STORE_FILES' kinds."""
+    return STORE_FILES[store_build()][kind]

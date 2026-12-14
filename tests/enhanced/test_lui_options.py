@@ -1,4 +1,5 @@
-"""P0024: the enhanced build's settings menu options, served as LUI's FFOTD script (Store MP).
+"""P0024: the enhanced build's settings menu options, served as LUI's FFOTD script (Store MP; Zombies serves its own
+FFOTD script's name, ui_mp/t6/zombie/ffotdzm.lua, and requires the original as T6.Zombie.ffotdzm_original).
 
 LUI_CoD_GetRawFile in the enhanced build against the original (test_lui_cod_fileio.py's fakes):
 - any other name: the same lookup, with the same lowercased name, and the same result;
@@ -15,6 +16,7 @@ and its tab builders, the button list's selector and slider constructors, Engine
 LUI_CoD_FFReader (B0124): every other raw file is read as the original reads it (test_lui_cod_fileio.py's inputs);
 the served script is handed over once, then the chunk ends (null, size 0) until LUI_CoD_GetRawFile gives it out again.
 """
+from store_globals import store_file  # the build under test's file names
 import json
 import shutil
 import struct
@@ -24,7 +26,7 @@ from pathlib import Path
 
 import test_lui_cod_fileio as lf
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0024"
 NAME = 0x31000000 + 0x1E0000  # in the harness's OBJECTS region
 
@@ -47,7 +49,7 @@ def check_other_names_unchanged(ctx):
     ctx.imports(lf.IMPORTS)
     for inp in lf.inputs():
         name = inp["args"][0][:-1].decode("latin-1")
-        if name.lower() in ("ui_mp/t6/ffotdmp.lua", "ui_mp/t6/ffotdmp_original.lua"):
+        if name.lower() in (store_file("ffotd"), store_file("ffotd_original")):
             continue  # the two names the patch serves (the checks below)
         want = get(ctx, ctx.original("LUI_CoD_GetRawFile"), name)
         got = get(ctx, ctx.enhanced("LUI_CoD_GetRawFile"), name)
@@ -55,7 +57,7 @@ def check_other_names_unchanged(ctx):
 
 
 def served(ctx):
-    got = get(ctx, ctx.enhanced("LUI_CoD_GetRawFile"), "UI_MP/T6/FfotdMP.lua")
+    got = get(ctx, ctx.enhanced("LUI_CoD_GetRawFile"), store_file("ffotd").upper())  # any letter case
     assert not got[3], f"looked up: {got[3]}"
     raw = got[0]
     mu = ctx.m.mu
@@ -69,14 +71,14 @@ def served(ctx):
 def check_ffotd_name_serves_the_lua(ctx):
     ctx.imports(lf.IMPORTS)
     name, text = served(ctx)
-    assert name == "ui_mp/t6/ffotdmp.lua", name
+    assert name == store_file("ffotd"), name
     assert text.startswith("--") and "CoD.OptionsSettings" in text and "\x1b" not in text, text[:80]
 
 
 def check_alias_gives_the_real_script(ctx):
     ctx.imports(lf.IMPORTS)
-    got = get(ctx, ctx.enhanced("LUI_CoD_GetRawFile"), "ui_mp/T6/ffotdmp_original.lua")
-    assert lookups(got) == [(41, b"ui_mp/t6/ffotdmp.lua", 0, 0)], lookups(got)
+    got = get(ctx, ctx.enhanced("LUI_CoD_GetRawFile"), store_file("ffotd_original").replace("t6", "T6"))
+    assert lookups(got) == [(41, store_file("ffotd").encode(), 0, 0)], lookups(got)
     assert got[0] == 0x7700, hex(got[0])
 
 
@@ -143,7 +145,7 @@ CoD.OptionsSettings.Button_AddChoices_MaxFPS = function() error("original max fp
 local required = {}
 require = function(name)
   required[#required + 1] = name
-  if name == "T6.ffotdmp_original" and %FFOTD_FAILS% then error("no ffotd") end
+  if name == "%FFOTD_ORIGINAL%" and %FFOTD_FAILS% then error("no ffotd") end
 end
 local chunk = assert(loadstring(%SCRIPT%, "@ffotdmp.lua"))
 chunk() chunk()
@@ -205,6 +207,7 @@ def run_lua(script, maxfps="144", menu="0", ffotd_fails=False, fullscreen="1", r
     assert lua, "lua5.1 is needed (apt install lua5.1)"
     code = (HARNESS.replace("%SCRIPT%", "[==[" + script + "]==]").replace("%MAXFPS%", maxfps)
             .replace("%MENU%", menu).replace("%FFOTD_FAILS%", "true" if ffotd_fails else "false")
+            .replace("%FFOTD_ORIGINAL%", store_file("ffotd_original_module"))
             .replace("%FULLSCREEN%", fullscreen).replace("%REFRESH%", refresh).replace("%RATES%", rates)
             .replace("%DISPLAY%", display))
     with tempfile.TemporaryDirectory() as tmp:
@@ -223,7 +226,7 @@ def check_lua_menu_rows(ctx):
     _, script = served(ctx)
     for ffotd_fails in (False, True):
         r = run_lua(script, ffotd_fails=ffotd_fails)
-        assert r["required"][:2] == ["T6.ffotdmp_original", "T6.Menus.OptionsSettings"], r["required"]
+        assert r["required"][:2] == [store_file("ffotd_original_module"), "T6.Menus.OptionsSettings"], r["required"]
         assert r["maxfps"] == ["loc:MENU_UNLIMITED=0"] + [f"{f}={f}" for f in FPS], r["maxfps"]
         assert r["advancedReturn"] and r["graphicsReturn"], r
         adv = r["advanced"]
@@ -301,10 +304,10 @@ class Session:
 def check_reader_ends_the_served_script(ctx):
     ctx.imports(lf.IMPORTS)
     session = Session(ctx)
-    raw = session.lookup("ui_mp/t6/ffotdmp.lua")
+    raw = session.lookup(store_file("ffotd"))
     _, length, buffer = struct.unpack("<Qi4xQ", bytes(ctx.m.mu.mem_read(raw, 0x18)))
     for _ in range(2):  # each load: looked up, then read until the reader ends the chunk
-        assert session.lookup("ui_mp/t6/ffotdmp.lua") == raw
+        assert session.lookup(store_file("ffotd")) == raw
         assert session.read(raw) == (buffer, length)
         assert session.read(raw) == (0, 0)
         assert session.read(raw) == (0, 0)

@@ -8,6 +8,7 @@
 #define T6_SOURCE "win32/win_input.cpp"
 
 #include "enhanced/raw_input.h"
+#include "enhanced/enhanced_files.h"
 
 #include "client/client.h"
 #include "qcommon/qcommon.h"
@@ -63,7 +64,7 @@ void IN_MouseMove()
 	// The enhanced build turns the view only by raw counts; there is no quiet fallback to the cursor.
 	if (!IN_StartRawInput())
 		Com_Error(ERR_FATAL, "\x15" "Raw mouse input could not be registered (Windows error %u). The enhanced build "
-		                     "needs it: remove XINPUT1_4.dll and t6_enhanced.dll to play without it.",
+		                     "needs it: remove XINPUT1_4.dll and " T6_ENHANCED_DLL_A " to play without it.",
 		          IN_RawInputError());
 	IN_TimeWindowMessages();
 	int rawDx, rawDy;

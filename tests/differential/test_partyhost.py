@@ -19,6 +19,7 @@ Only requests the code is defined on are compared. A subparty count of 19 or mor
 before the ban loop does never leave it (B0134): what either does next depends on the stack and the
 instruction limit, not on the code. tests/enhanced/test_partyhost.py checks the fixes for both.
 """
+from store_globals import at, store_build  # Store MP globals at the build under test
 import struct
 
 from unicorn import x86_const as x86
@@ -26,20 +27,20 @@ from unicorn import x86_const as x86
 from harness import OBJECTS, SCRATCH, TLS_BLOCK
 from test_q_shared import ASSERT_FAKE, VA_INFO, returns
 
-SERVER, STORE = "CoDMPServer_PC", "t6mp_msstore"
+SERVER, STORE = "CoDMPServer_PC", store_build()  # the Store build under test (store_globals)
 BOTH = [SERVER, STORE]
 ADDR = {
     SERVER: {"g_lobbyData": 0x01316820, "lobbyBans": 0x9290, "partyId": 0x9528, "hostNum": 0x9408,
              "party_disconnectPlayerOnJoinFailed": 0x013162C0, "g_clientPlatform": 0x07AC40C8,
              "_BigShort": 0x07A8DCC0, "_BigLong": 0x07A8DCC4, "_BigLong64": 0x07A8DCB0,
              "ShortNoSwap": 0x0078DCE0, "LongNoSwap": 0x00834010, "Long64NoSwap": 0x0078DDD0},
-    STORE: {"g_lobbyData": 0x142D72DE0, "lobbyBans": 0x9E30, "partyId": 0xA0CC, "hostNum": 0x9FA8,
-            "party_disconnectPlayerOnJoinFailed": 0x140E630B8,
+    STORE: {"g_lobbyData": at(0x142D72DE0), "lobbyBans": 0x9E30, "partyId": 0xA0CC, "hostNum": 0x9FA8,
+            "party_disconnectPlayerOnJoinFailed": at(0x140E630B8),
             # the swap pointers MSG_ReadShort/Long/Int64 call through (1403AD2D4, 1403AD3B1, 1403AD540) and the
             # no-swap functions its startup stores in them (14029BF9B, 140721570): movzx eax, cx / mov eax, ecx /
             # return the argument
-            "_BigShort": 0x1441C4FA8, "_BigLong": 0x1441C4FA0, "_BigLong64": 0x1441B2F38,
-            "ShortNoSwap": 0x140471A70, "LongNoSwap": 0x140471A80, "Long64NoSwap": 0x1400DEAB0},
+            "_BigShort": at(0x1441C4FA8), "_BigLong": at(0x1441C4FA0), "_BigLong64": at(0x1441B2F38),
+            "ShortNoSwap": at(0x140471A70), "LongNoSwap": at(0x140471A80), "Long64NoSwap": at(0x1400DEAB0)},
 }
 PARTY = OBJECTS + 0x100000   # the party (0xBE70 bytes covers both builds' PartyData_s)
 MSG = OBJECTS + 0x80000      # msg_t

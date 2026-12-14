@@ -12,7 +12,7 @@ import struct
 
 import test_com_expressions_eval as ce
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0033"
 TOP = ce.STACK  # the pushed operand: dataType at 0, the string at 8
 

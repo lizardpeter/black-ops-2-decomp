@@ -10,7 +10,7 @@
   milliseconds, the main thread's work being its frame less its waits, to t6_frame_timing.log next to
   t6_enhanced.dll.
 """
-from store_globals import at  # Store MP globals at the build under test
+from store_globals import at, store_file  # Store MP globals at the build under test
 import random
 import struct
 
@@ -128,7 +128,7 @@ STAGES = ["main", "wait renderer", "wait display", "wait jobs", "render frame", 
 TOTALS = 0x18  # FrameTimingTotals: ticks, count, max
 LOG_HANDLE = 0x10C
 MODULE = 0x7E57
-DLL_PATH = "C:\\XboxGames\\Call of Duty Black Ops II\\Content\\t6_enhanced.dll"
+DLL_PATH = "C:\\XboxGames\\Call of Duty Black Ops II\\Content\\" + store_file("dll")
 IO = {}
 
 
@@ -309,8 +309,8 @@ def check_timing_opens_its_log_once(ctx):
     st = base_state(r)
     st.update(log=-1, logFailed=0)
     end_frame(ctx, st, 1)
-    path = DLL_PATH.rsplit("\\", 1)[0] + "\\t6_frame_timing.log"
-    assert IO["calls"] == [("GetModuleHandleW", "t6_enhanced.dll"), ("GetModuleFileNameW", MODULE, 520),
+    path = DLL_PATH.rsplit("\\", 1)[0] + "\\" + store_file("timing_log")
+    assert IO["calls"] == [("GetModuleHandleW", store_file("dll")), ("GetModuleFileNameW", MODULE, 520),
                            ("CreateFileW", path, 0x40000000, 1, 2, 0x80)], IO["calls"]
     assert len(IO["writes"]) == 2 and IO["writes"][0][1].startswith("t6_enhanced frame timing"), IO["writes"]
     assert IO["writes"][1][1] == expected_line(st), IO["writes"]

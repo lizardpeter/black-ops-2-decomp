@@ -1,7 +1,8 @@
-// enhanced/qcommon/enhanced_config.cpp: archived settings kept in t6_enhanced.cfg (P0023; B0051).
+// enhanced/qcommon/enhanced_config.cpp: archived settings kept in t6_enhanced.cfg (Zombies: t6_enhanced_zm.cfg) (P0023;
+// B0051).
 //
 // The Store build keeps settings in two places only: the graphics options in the hardware profile
-// (hardwareprofiles\hardware_mp.chp, the members of ddl/profile_hardware.ddl, each named after its dvar) and the gamer
+// (hardwareprofiles\hardware_mp.chp, Zombies' hardware_zm.chp, the members of ddl/profile_hardware.ddl, each named after its dvar) and the gamer
 // profile's own fields. Anything else marked DVAR_ARCHIVE is written nowhere (only the writeconfig command writes
 // seta lines), so a setting such as m_sens, com_menuMaxFps or cg_fovScale is lost when the game closes. Here:
 // - at startup, with the other startup configs (Com_ExecStartupConfigs, enhanced/qcommon/common.cpp), the file is run
@@ -11,11 +12,13 @@
 //   if its text changed: a seta line for each archived dvar whose value isn't its default, sorted by name. The hardware
 //   profile's members are left to it, and a value equal to its default isn't written, so a later change of default
 //   (the enhanced build's, for example) isn't pinned by an old copy of it.
-// The file sits next to t6_enhanced.dll and is written whole through a temporary file. Store MP only.
-#if defined(T6_STORE) && !defined(T6_STORE_ZM)
+// The file sits next to the enhanced DLL (enhanced/include/enhanced/enhanced_files.h) and is written whole through a
+// temporary file.
+#if defined(T6_STORE)
 #define T6_SOURCE "qcommon/common.cpp"
 
 #include "enhanced/enhanced_config.h"
+#include "enhanced/enhanced_files.h"
 
 #include "qcommon/qcommon.h"
 #include "universal/dvar.h"
@@ -48,7 +51,7 @@ const wchar_t *ConfigPath()
 {
 	if (s_path[0] || s_pathFailed)
 		return s_path[0] ? s_path : nullptr;
-	DWORD n = GetModuleFileNameW(GetModuleHandleW(L"t6_enhanced.dll"), s_path, 520);
+	DWORD n = GetModuleFileNameW(GetModuleHandleW(T6_ENHANCED_DLL), s_path, 520);
 	if (!n || n >= 520)
 	{
 		s_path[0] = 0;
@@ -57,7 +60,7 @@ const wchar_t *ConfigPath()
 	}
 	while (n && s_path[n - 1] != L'\\' && s_path[n - 1] != L'/')
 		n--;
-	const wchar_t *name = L"t6_enhanced.cfg";
+	const wchar_t *name = T6_ENHANCED_CFG;
 	for (int i = 0; name[i]; i++)
 		s_path[n++] = name[i];
 	s_path[n] = 0;
@@ -121,8 +124,13 @@ bool BuildConfigText(unsigned *length)
 		archived[at] = dvar;
 	}
 	Text text = {};
+#ifdef T6_STORE_ZM
+	text.Add("// t6_enhanced: settings the game doesn't save itself, written when one changes. The graphics options "
+	         "are kept in hardwareprofiles\\hardware_zm.chp.\r\n");
+#else
 	text.Add("// t6_enhanced: settings the game doesn't save itself, written when one changes. The graphics options "
 	         "are kept in hardwareprofiles\\hardware_mp.chp.\r\n");
+#endif
 	for (int i = 0; i < count; i++)
 	{
 		// the hardware profile keeps its own (and is applied after this file)

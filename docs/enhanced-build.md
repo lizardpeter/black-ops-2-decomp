@@ -9,10 +9,13 @@ The enhanced loader changes the inlined `ui_drawBuildNumber` registration defaul
 
 ## Multiplayer enhancements
 
-**In Zombies too:** the mouse and key input (P0002, P0003, P0004), the presentation and frame pacing (P0005 to
-P0009), the developer console (P0026), the menu and loading frame rates (P0021), the display modes, refresh rate and
-DPI awareness (P0031, P0034) and the memory size (P0030), in `t6_enhanced_zm.dll`. Zombies now presents flip model as
-multiplayer does. The rest of this section is multiplayer only for now, as each says.
+**In Zombies too:** everything in this section but the Vulkan renderer (P0028, P0029), in `t6_enhanced_zm.dll`: the
+offline services (P0010), input (P0002 to P0004), presentation and frame pacing (P0005 to P0009, P0011), the menu and
+loading frame rates (P0021), the settings menu's rows (P0024), the console (P0026), the security fixes (P0027, P0032),
+the offline name and player card (P0025, P0033), the memory size, display modes, refresh rate and DPI awareness
+(P0030, P0031, P0034). Zombies keeps its settings in `t6_enhanced_zm.cfg` and its frame timing in
+`t6_frame_timing_zm.log`, next to its DLL, so the two modes never share a file; it presents flip model as multiplayer
+does.
 
 **P0021, menu and loading screen frame rates** (`enhanced/client_mp/cl_scrn_mp.cpp`). The original updates the screen
 outside a game at most every 16 ms in the menus (62.5 fps) and every 33 ms while loading, whatever `com_maxfps` says
@@ -66,7 +69,8 @@ profile, applied with the menu's Apply as before. Multiplayer only for now.
 profiles hold: the graphics options in the hardware profile (`hardwareprofiles\hardware_mp.chp`, the 34 dvars
 `ddl/profile_hardware.ddl` lists, such as `r_vsync`, `com_maxfps` and `cg_fov_default`) and the gamer profile's own
 fields. Every other archived setting went back to its default each time the game started (B0051), the enhanced
-build's own included. Now they're kept in `t6_enhanced.cfg` next to `t6_enhanced.dll`:
+build's own included. Now they're kept in `t6_enhanced.cfg` next to `t6_enhanced.dll` (Zombies: `t6_enhanced_zm.cfg`
+next to `t6_enhanced_zm.dll`):
 - At startup the file runs as config text once, with the game's other startup configs (`Com_ExecStartupConfigs`),
   before the hardware profile is applied; any command works there, as in any config.
 - When an archived setting changes, the next frame writes the file again (whole, through `t6_enhanced.cfg.tmp`) if its

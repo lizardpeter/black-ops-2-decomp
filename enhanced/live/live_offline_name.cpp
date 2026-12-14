@@ -1,4 +1,4 @@
-// enhanced/live/live_offline_name.cpp: the offline player's name (P0025; B0053; Store MP).
+// enhanced/live/live_offline_name.cpp: the offline player's name (P0025; B0053; Store MP and ZM).
 //
 // The Store takes the player's name from the Xbox user: Com_Init (1403A06D0, at 1403A24BD) asks XUserGetGamertag for
 // the default user and, when controller 0 is signed in (state 2) and its live user record has no name yet, copies the
@@ -8,7 +8,7 @@
 //
 // Here the name is a setting, `name` (archived, so t6_enhanced.cfg keeps it; "Player" until set), and the record's field
 // follows it whenever no Xbox user is signed in: once the startup configs have run, and each frame after.
-#if defined(T6_STORE) && !defined(T6_STORE_ZM)
+#if defined(T6_STORE)
 #include "enhanced/live_offline_name.h"
 
 #include "universal/dvar.h"

@@ -1,12 +1,13 @@
 """P0010: exercise the shipped game entry points through the DLL redirect table."""
 
+from store_globals import at  # Store MP globals at the build under test
 import struct
 
 from unicorn import x86_const as x86
 
 from test_mouse import read
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0010"
 EXE = 0x140000000
 
@@ -80,7 +81,7 @@ def model_enhanced_module(machine, mu):
 
 
 def check_gdk_initializes_local_save(ctx):
-    save_path, save_ready = 0x143ED0420, 0x143E33FF1
+    save_path, save_ready = at(0x143ED0420), at(0x143E33FF1)
     # the save folder is in the game's folder: <folder of the exe>\save
     exe = r"C:\Games\Black Ops II\t6mp.exe"
     directory = r"C:\Games\Black Ops II\save"

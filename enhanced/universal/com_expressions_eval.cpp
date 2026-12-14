@@ -1,4 +1,4 @@
-// universal/com_expressions_eval.cpp, enhanced: the player card's name for the offline player (P0033; B0135; Store MP).
+// universal/com_expressions_eval.cpp, enhanced: the player card's name for the offline player (P0033; B0135; Store MP and ZM).
 //
 // The menus' player card (ui/t6/playercard.lua, top right of the main menu) shows UIExpression.GetSelfGamertag. The
 // Store's (140451730, src/universal/com_expressions_eval.cpp) gives the controller's name only while its live user
@@ -7,7 +7,7 @@
 // (P0025 keeps it as the `name` setting). Here a record that isn't connected still gives its name when it has one; an
 // Xbox user's record is unchanged. A local client with no controller (-1) gets the empty string instead of the record
 // before controller 0's.
-#if defined(T6_STORE) && !defined(T6_STORE_ZM)
+#if defined(T6_STORE)
 #define T6_SOURCE "universal/com_expressions_eval.cpp"
 #include "universal/com_expressions.h"
 

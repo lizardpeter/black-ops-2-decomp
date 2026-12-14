@@ -125,10 +125,8 @@ void Com_Frame_Try_Block_Function()
 	CustomGames_UpdateStartup();
 	LocalClientNum_t localClientNum = Com_LocalClients_GetPrimary();
 	sub_1403A2FF0(localClientNum);
-#ifndef T6_STORE_ZM
 	EnhancedConfig_WriteIfChanged();  // P0023: archived settings to t6_enhanced.cfg when one changed
 	OfflinePlayerName_Update();       // P0025: the offline player's name follows the `name` setting
-#endif
 	store_14226A120 = 0;
 	int minMsec = 1;
 	int maxFps = Com_FrameMaxFps();
@@ -159,13 +157,12 @@ void Com_Frame_Try_Block_Function()
 	FrameTiming_Add(FRAME_TIMING_MAIN_FRAME, frameStart);
 	FrameTiming_EndFrame();
 }
-#ifndef T6_STORE_ZM
 #include "database/db_registry.h"
 #include "universal/q_shared.h"
 
 extern const char *store_14420E670;
 
-// src: Store MP 1403A0290 Com_ExecStartupConfigs. Enhanced (P0023): t6_enhanced.cfg's text is added after the bindings,
+// src: Store MP 1403A0290, ZM 1403A0590 Com_ExecStartupConfigs. Enhanced (P0023): t6_enhanced.cfg's text is added after the bindings,
 // before the buffer runs, so its settings are in place before the hardware profile is applied (Com_Init applies it
 // next) and before anything reads them.
 void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configFile)
@@ -180,7 +177,11 @@ void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configF
 		Cbuf_AddText(localClientNum, "exec default_mp_controls.cfg\n");
 	if (configFile)
 		Cbuf_AddText(localClientNum, va("exec %s\n", configFile));
+#ifdef T6_STORE_ZM
+	Cbuf_AddText(localClientNum, va("binds %s\n", "bindings_zm.bdg"));
+#else
 	Cbuf_AddText(localClientNum, va("binds %s\n", "bindings_mp.bdg"));
+#endif
 	Cbuf_AddText(localClientNum, va("updateMustHaveBindings\n"));
 	OfflinePlayerName_Register();  // P0025, so the file can set it
 	EnhancedConfig_AddToBuffer(localClientNum);
@@ -188,6 +189,5 @@ void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configF
 	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));
 	OfflinePlayerName_Update();
 }
-#endif
 
 #endif

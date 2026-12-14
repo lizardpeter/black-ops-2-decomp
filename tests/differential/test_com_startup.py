@@ -5,6 +5,7 @@ lookup for the language's controls config (found or not), the dedicated test, an
 into scratch memory as the originals would. Inputs vary the dedicated test, the lookup's result, the language text,
 the client's controller mapping and the optional config file.
 """
+from store_globals import at, store_build  # Store MP globals at the build under test
 import random
 import struct
 
@@ -12,8 +13,8 @@ from unicorn import x86_const as x86
 
 from harness import OBJECTS
 
-STORE = "t6mp_msstore"
-CLIENT_GAME_STATES, CONTROLS_LANGUAGE = 0x141EF91E0, 0x14420E670
+STORE = store_build()  # the Store build under test (store_globals)
+CLIENT_GAME_STATES, CONTROLS_LANGUAGE = at(0x141EF91E0), at(0x14420E670)
 STRINGS = OBJECTS + 0x1A0000  # the inputs' strings
 VA = OBJECTS + 0x1B0000       # what the va fake hands out (four 1 KB buffers, as the original's)
 F = {}

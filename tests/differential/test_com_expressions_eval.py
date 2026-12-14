@@ -6,11 +6,12 @@ store_143051578) gives the sign-in state and, at 0x111A past it, the name. The o
 objects region with lists already pushed, so the string pushed (the record's name, or the exe's empty string) is
 compared as a write.
 """
+from store_globals import at, store_build  # Store MP globals at the build under test
 import struct
 
-STORE = ["t6mp_msstore"]
-CLIENT_GAME_STATES = 0x141EF91E0
-RECORDS, RECORD_SIZE, NAME = 0x143051578, 0x1170, 0x143052692
+STORE = [store_build()]  # the Store build under test (store_globals)
+CLIENT_GAME_STATES = at(0x141EF91E0)
+RECORDS, RECORD_SIZE, NAME = at(0x143051578), 0x1170, at(0x143052692)
 STACK = 0x31000000 + 0x100000
 
 

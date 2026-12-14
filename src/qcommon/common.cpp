@@ -151,7 +151,11 @@ void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configF
 		Cbuf_AddText(localClientNum, "exec default_mp_controls.cfg\n");
 	if (configFile)
 		Cbuf_AddText(localClientNum, va("exec %s\n", configFile));
+#ifdef T6_STORE_ZM
+	Cbuf_AddText(localClientNum, va("binds %s\n", "bindings_zm.bdg"));  // Zombies' (Store ZM 1403A0590)
+#else
 	Cbuf_AddText(localClientNum, va("binds %s\n", "bindings_mp.bdg"));
+#endif
 	Cbuf_AddText(localClientNum, va("updateMustHaveBindings\n"));
 	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));
 	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));

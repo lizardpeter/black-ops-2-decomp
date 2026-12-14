@@ -32,6 +32,9 @@ builds, for example, drop overflowed instant messages instead of handling them.
 
 ### Fixed in the enhanced build
 
+The fixes below are in both Store builds' enhanced DLLs (multiplayer and Zombies, whose code here is the same: the
+functions pair by identical bodies). The addresses given are Store MP's; `records/patches.tsv` has Zombies'.
+
 - **B0004 — info-string off-by-one (`Info_SetValueForKey`, `Info_SetValueForKey_Big`).** The append was refused only
   when `strlen(newi) + strlen(s) > buffer size`, so the result could reach exactly the buffer size and place its
   terminator one byte past a `MAX_INFO_STRING` (1024) or `BIG_INFO_STRING` (20480) buffer. Quake III, the shared

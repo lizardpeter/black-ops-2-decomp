@@ -13,6 +13,7 @@
 // Com_Printf is compiled out). Off, the timing costs a branch per stage. Store build only.
 #ifdef T6_STORE
 #include "enhanced/frame_timing.h"
+#include "enhanced/enhanced_files.h"
 
 #include "universal/dvar.h"
 
@@ -118,12 +119,12 @@ static bool FrameTiming_OpenLog()
 		return false;
 	s_logFailed = true;
 	wchar_t path[600];
-	DWORD n = GetModuleFileNameW(GetModuleHandleW(L"t6_enhanced.dll"), path, 520);
+	DWORD n = GetModuleFileNameW(GetModuleHandleW(T6_ENHANCED_DLL), path, 520);
 	if (!n || n >= 520)
 		return false;
 	while (n && path[n - 1] != L'\\' && path[n - 1] != L'/')
 		n--;
-	const wchar_t *name = L"t6_frame_timing.log";
+	const wchar_t *name = T6_FRAME_TIMING_LOG;
 	for (int i = 0; name[i]; i++)
 		path[n++] = name[i];
 	path[n] = 0;

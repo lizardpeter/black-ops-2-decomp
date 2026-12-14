@@ -1,4 +1,5 @@
-"""P0023 (B0051): archived settings kept in t6_enhanced.cfg next to t6_enhanced.dll (Store MP).
+"""P0023 (B0051): archived settings kept in t6_enhanced.cfg next to t6_enhanced.dll (Zombies: t6_enhanced_zm.cfg next to
+t6_enhanced_zm.dll).
 
 Com_ExecStartupConfigs in the enhanced build against the original, with test_com_startup.py's fakes and inputs:
 - without the file, the same calls as the original;
@@ -11,6 +12,7 @@ EnhancedConfig_WriteIfChanged, the frame's save:
   leaving out cl_cdkey, the hardware profile's members and dvars without DVAR_ARCHIVE;
 - when that text is what the file already holds, it writes nothing.
 """
+from store_globals import at, store_file  # Store MP globals at the build under test
 import struct
 
 from unicorn import x86_const as x86
@@ -18,14 +20,14 @@ from unicorn import x86_const as x86
 import test_com_startup as cs
 from test_mouse import _map, read
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0023"
 OBJ = 0x31000000 + 0x1E0000  # in the harness's OBJECTS region
 DVARS, NAMES, VALUES = OBJ, OBJ + 0x4000, OBJ + 0x8000
 HANDLE = 0x5150
 DLL_DIR = "C:\\Games\\BO2\\"
 S = {}
-MODIFIED_FLAGS, SORTED_DVARS, DVAR_COUNT = 0x142161684, 0x14413FEF0, 0x142161680
+MODIFIED_FLAGS, SORTED_DVARS, DVAR_COUNT = at(0x142161684), at(0x14413FEF0), at(0x142161680)
 
 
 def arg(mu, i):
@@ -52,7 +54,7 @@ def get_module_handle(m, mu):
 
 
 def get_module_file_name(m, mu):
-    path = (DLL_DIR + "t6_enhanced.dll").encode("utf-16-le") + b"\0\0"
+    path = (DLL_DIR + store_file("dll")).encode("utf-16-le") + b"\0\0"
     m.program_write(arg(mu, 1), path)
     ret(mu, len(path) // 2 - 1)
 
@@ -150,7 +152,7 @@ def check_startup_adds_the_file(ctx):
         first = next(i for i, c in enumerate(want) if c[0] == "Cbuf_Execute")
         expect = want[:first] + [("Cbuf_AddText", 0, (text + "\n").encode())] + want[first:]
         assert named(ctx, got[3]) == expect, f"{named(ctx, got[3])} != {expect}"
-        assert ("CreateFileW", DLL_DIR + "t6_enhanced.cfg", 0x80000000) in S["calls"], S["calls"]
+        assert ("CreateFileW", DLL_DIR + store_file("cfg"), 0x80000000) in S["calls"], S["calls"]
 
 
 # dvars: (name, flags, latched, reset); values are ints, shown by the Dvar_ValueToString fake as their decimal text
@@ -187,7 +189,7 @@ def expected_text():
                     if flags & 1 and latched != reset and n.lower() not in ("cl_cdkey", "r_vsync", "com_maxfps")),
                    key=lambda x: x[0].lower())
     return ("// t6_enhanced: settings the game doesn't save itself, written when one changes. The graphics options are "
-            "kept in hardwareprofiles\\hardware_mp.chp.\r\n" +
+            "kept in hardwareprofiles\\" + store_file("hardware_profile") + ".chp.\r\n" +
             "".join(f'seta {n} "{v}"\r\n' for n, v in lines)).encode()
 
 
@@ -206,7 +208,7 @@ def write(ctx, flags, written=b""):
             d = struct.pack("<QQiIi4x", NAMES + 0x40 * i, 0, 0, dflags, 6) + bytes(16)
             d += struct.pack("<i12x", latched) + struct.pack("<i12x", reset) + bytes(0x18)
             w.write(DVARS + 0x80 * i, d)
-        w.write(0x14413FEE0, bytes(8))  # g_dvarCritSect: no readers, no writer
+        w.write(at(0x14413FEE0), bytes(8))  # g_dvarCritSect: no readers, no writer
         w.write(dll[text_name], written)
         w.write(dll[length_name], struct.pack("<I", len(written)))
     got = ctx.m.call(ctx.enhanced("EnhancedConfig_WriteIfChanged"), [], "void", setup, ctx.hooks(WRITE_FAKES))
@@ -224,7 +226,7 @@ def check_written_on_a_change(ctx):
     ctx.imports(IMPORTS)
     got, flags = write(ctx, 0x3)
     assert flags == 0x2, f"flags after: {flags:#x}"
-    path = DLL_DIR + "t6_enhanced.cfg"
+    path = DLL_DIR + store_file("cfg")
     assert ("CreateFileW", path + ".tmp", 0x40000000) in S["calls"], S["calls"]
     assert ("MoveFileExW", path + ".tmp", path, 1 | 8) in S["calls"], S["calls"]
     assert bytes(S["writing"]) == expected_text(), bytes(S["writing"])
