@@ -3,7 +3,7 @@
 import struct
 
 from harness import OBJECTS
-from test_service_lifecycle import METHOD, RELEASE, get32, query_user, reg, user_setup
+from test_service_lifecycle import METHOD, OBJECT, RELEASE, TEST, get32, query_user, reg, user_setup
 
 AUTH = OBJECTS + 0x30000
 TASK = AUTH + 0x3600
@@ -74,4 +74,23 @@ CASES.append({
                for available in (False, True)],
     "fakes": {"GdkQueryApi": query_user, METHOD: lambda _: 7, RELEASE: lambda _: 0},
     "observe": {METHOD: "qqiiqq", RELEASE: "q"},
+})
+
+
+def query_user_gamertag(mu):
+    """GdkQueryApi for XUserGetGamertag's interface: the XUser class, its gamertag interface (Store MP 1408AC420)."""
+    assert bytes(mu.mem_read(reg(mu, 0), 16)).hex() == "77d1ac01f9916347a38eccbb55ce32e0"
+    assert bytes(mu.mem_read(reg(mu, 1), 16)).hex() == "c0faf4ce7676944aa1194c43f9eb5b74"
+    if not get32(mu, TEST):
+        return 0x80004002
+    mu.mem_write(reg(mu, 2), struct.pack("<Q", OBJECT))
+    return 0
+
+
+CASES.append({
+    "name": "GdkUserGetGamertag", "builds": ["t6mp_msstore", "t6zm_msstore"], "ret": "uint",
+    "inputs": [{"args": [user, 0, 16, bytes(16), bytes(8)], "setup": user_setup(3, available)}
+               for user in (0x1234, 0) for available in (False, True)],
+    "fakes": {"GdkQueryApi": query_user_gamertag, METHOD: lambda _: 0x80070057, RELEASE: lambda _: 0},
+    "observe": {METHOD: "qqiqqq", RELEASE: "q"},
 })

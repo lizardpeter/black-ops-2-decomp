@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The compiled shaders of the Store zones, one file each, for the shader tests and the census.
 
-    python3 tools/shaders/extract.py <zone-dir> <out-dir>
+    python3 tools/shaders/extract.py <zone-dir> <out-dir> [--build t6mp_msstore | t6zm_msstore]
 
 Fetches the zones below from R2 into <zone-dir> unless they are already there (sha256 pinned), inflates them
 (tools/assets/fastfile.py) and writes every DXBC container found in the zone data to <out-dir>/<vs|ps>_<sha1[:16]>.dxbc.
@@ -9,8 +9,9 @@ A shader is a `MaterialVertexShader` / `MaterialPixelShader` asset's program byt
 container's own total-size field gives its length, so they are found by their `DXBC` tag without walking the assets.
 Identical shaders in several zones are written once.
 
-The zones: the multiplayer front end, common assets, one map, the post-processing code zone and the patches. Add a
-zone here (with its sha256) to widen the tests; every Store zone is in R2 under the same prefix.
+The zones, per Store build: multiplayer's front end, common assets, one map, the post-processing code zone and the
+patches; Zombies' code zones, common assets, UI and patches and its one map in R2, Tranzit (zm_transit). Add a zone
+here (with its sha256) to widen the tests; every Store zone is in R2 under the same prefix.
 """
 import hashlib
 import struct
@@ -25,7 +26,7 @@ sys.path.insert(0, str(ROOT / "tools" / "assets"))
 import fastfile  # noqa: E402
 
 PREFIX = "bo2/DUMP/zone/all/"
-ZONES = {
+ZONES_MP = {
     "code_post_gfx_mp.ff": "9ab4ca29e3e858b47a67cea44dd6812ed47f5e7494b586b91dc4ad90c9acc55b",
     "code_pre_gfx_mp.ff": "ff9138ef0d9a17c82eb16f6c778b4ad7babb30a47f710efaca8585962beef405",
     "common_mp.ff": "acabaef2c60f2df6d601cec67bf097281b340d1d7092affad5878933b524783d",
@@ -35,6 +36,16 @@ ZONES = {
     "patch_mp.ff": "959e0651e39f1d9f10fde973ef2c724a24430c99553caceaa5fcb036f2961ec3",
     "ui_mp.ff": "e80af6022c295b410a87eb0b92295edaa297aeec89b1994c0f22997cdfde4965",
 }
+ZONES_ZM = {
+    "code_post_gfx_zm.ff": "f6064306d3d61370775aa8eb24d85af772baf2fa4532513653e8374404bea4d8",
+    "code_pre_gfx_zm.ff": "7208f17adec3535f332bdfe245adfce82314fbb5a5109920d1281678c8b24bd8",
+    "common_zm.ff": "140d4e72efce31224dc34f94edc6bc3cd370eb81e9ea1271b70c46b9677dadbe",
+    "patch_zm.ff": "b481885be2492c0753c42df1a1e315ce0845f9cdd488b66c9b4a8c6a8c352b6a",
+    "patch_ui_zm.ff": "921b5c773496979d82605152d2ed5263d77001b66e6a659a959eb9a95c64617d",
+    "ui_zm.ff": "c2b0c13094c838e01acb687d00ff438995aee139de2309c99a3b028c841d94b3",
+    "zm_transit.ff": "c27ac7ce9237992437e8040b7728d17e39c63baf619d2055a32272963935ea66",
+}
+ZONES_BY_BUILD = {"t6mp_msstore": ZONES_MP, "t6zm_msstore": ZONES_ZM}
 
 
 def fetch(zone_dir: Path, name: str, sha256: str) -> Path:
@@ -70,6 +81,8 @@ def shaders(zone: bytes):
 
 def main():
     zone_dir, out = Path(sys.argv[1]), Path(sys.argv[2])
+    build = sys.argv[sys.argv.index("--build") + 1] if "--build" in sys.argv else "t6mp_msstore"
+    ZONES = ZONES_BY_BUILD[build]
     zone_dir.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     seen = set()

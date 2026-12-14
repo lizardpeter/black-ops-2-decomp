@@ -1,5 +1,6 @@
 #ifdef T6_STORE
 #include "enhanced/custom_games.h"
+#include "enhanced/live_offline_name.h"
 #include "enhanced/local_demonware.h"
 #include "win32/win_gdk.h"
 #include "qcommon/qcommon.h"
@@ -67,6 +68,31 @@ extern "C" long GdkLoadRuntime()
 }
 
 extern "C" char t6_store_save_path[260];
+// src: Store MP 140789A60, ZM 1407875A0 GdkUserGetGamertag (XUserGetGamertag's dispatch). Enhanced (P0035, B0136): the
+// offline player (no Xbox user) has a gamertag, its name setting (P0025), so everything that asks the GDK for one
+// gets it: Com_Init's copy into controller 0's live user record, and the party's, which the lobby lists. The GDK
+// fails for a null user and the original left the caller's buffer empty: the lobby showed no name. A real user's is
+// the GDK's.
+long GdkUserGetGamertag(void *user, unsigned component, unsigned long long size, char *gamertag,
+                        unsigned long long *used)
+{
+	if (user)
+		return GdkUserGetGamertagImpl(user, component, size, gamertag, used);
+	if (!gamertag || !size)
+		return static_cast<long>(0x80070057u);  // E_INVALIDARG, as the GDK answers a buffer it can't write
+	const char *name = OfflinePlayerName();
+	unsigned long long n = 0;
+	while (name[n] && n + 1 < size)
+	{
+		gamertag[n] = name[n];
+		++n;
+	}
+	gamertag[n] = 0;
+	if (used)
+		*used = n + 1;
+	return 0;
+}
+
 extern "C" unsigned char t6_store_save_ready;
 
 extern "C" long InitializeApiImpl(unsigned long long, unsigned long long)

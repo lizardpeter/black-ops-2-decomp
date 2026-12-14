@@ -2,6 +2,9 @@
 
 long GdkUserCheckPrivilege(void *user, unsigned options, unsigned privilege, bool *hasPrivilege, unsigned *reason);
 long GdkUserCheckPrivilegeImpl(void *user, unsigned options, unsigned privilege, bool *hasPrivilege, unsigned *reason);
+long GdkUserGetGamertag(void *user, unsigned component, unsigned long long size, char *gamertag, unsigned long long *used);
+long GdkUserGetGamertagImpl(void *user, unsigned component, unsigned long long size, char *gamertag,
+                            unsigned long long *used);
 
 extern "C" long GdkLoadRuntime();
 extern "C" long GdkInitializeRuntime(unsigned long long flags);

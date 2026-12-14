@@ -9,7 +9,8 @@ The enhanced loader changes the inlined `ui_drawBuildNumber` registration defaul
 
 ## Multiplayer enhancements
 
-**In Zombies too:** everything in this section but the Vulkan renderer (P0028, P0029), in `t6_enhanced_zm.dll`: the
+**In Zombies too:** everything in this section, in `t6_enhanced_zm.dll` (the Vulkan renderer's build too, P0028 and
+P0029: docs/vulkan-renderer.md): the
 offline services (P0010), input (P0002 to P0004), presentation and frame pacing (P0005 to P0009, P0011), the menu and
 loading frame rates (P0021), the settings menu's rows (P0024), the console (P0026), the security fixes (P0027, P0032),
 the offline name and player card (P0025, P0033), the memory size, display modes, refresh rate and DPI awareness
@@ -25,8 +26,12 @@ original's 62.5 and 30), 0 to 1000; 0 is no cap of its own (`com_maxfps` only). 
 
 **P0025, the player's name** (`enhanced/live/live_offline_name.cpp`). The Store takes the name from the signed-in Xbox
 user's gamertag, which the enhanced build doesn't have, so the name was blank. It's now the `name` setting, "Player"
-until you set it: add `seta name "YourName"` to `t6_enhanced.cfg` (with the game closed), and the menus, scoreboard and
-lobby show it. At most 31 characters. Multiplayer only for now.
+until you set it: add `seta name "YourName"` to `t6_enhanced.cfg` (Zombies: `t6_enhanced_zm.cfg`) with the game closed,
+and the menus, scoreboard and lobby show it. At most 31 characters (15 where the game asks the GDK for a gamertag).
+The offline player counts as signed in, so its record's name follows the setting while it is empty or still the one
+P0025 wrote; a real Xbox user's gamertag stays. P0035 makes the offline player's gamertag the same setting
+(`GdkUserGetGamertag`, XUserGetGamertag's dispatch, answers it when there is no Xbox user): the custom games lobby,
+which copies the gamertag into the party, listed no name before (B0136).
 The menus' player card (top right) showed no name all the same: its expression, GetSelfGamertag, gave a name only to a
 player connected to Xbox Live. P0033 has it give the record's name whenever there is one (B0135).
 
@@ -294,7 +299,9 @@ Checks before anything ships (the build fails otherwise):
   its first 14 bytes.
 - **No traps:** nothing reachable from a replacement is something the Store build doesn't identify yet. That would
   crash in the game rather than fail a test. This follows calls, jumps, and references to functions such as the
-  input thread's window procedure.
+  input thread's window procedure. A function that reaches a thread-local the build doesn't identify counts as a trap too:
+  such an access has no stand-in that fails (it reads or writes the TLS block at whatever offset the stand-in got),
+  and it once let the Zombies Vulkan build write past its TLS block from WebM_FrameAllAutoFrames.
 - **The package:** `tools/build_runtime.py` checks the pinned executable, the loader's XInput ordinals, and each
   table entry's address, bytes and target.
 - **Behaviour:** `tests/enhanced/test_mouse.py` covers each change against the original Store functions, and runs

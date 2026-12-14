@@ -122,6 +122,20 @@ half one API and half the other, so there is no per-function switch. When the Vu
 becomes the enhanced build and the Direct3D-only enhancements (`enhanced/gfx_d3d/`, P0005, P0007, P0011) are retired.
 There is no fallback to Direct3D afterwards.
 
+**Zombies.** The same code builds for the Store Zombies exe: `tools/build_recon.py --build t6zm_msstore --enhanced
+--vulkan`, packaged by `tools/build_runtime.py --build t6zm_msstore --vulkan`. Zombies' renderer is multiplayer's:
+`tools/inventory/store_d3d_calls.py --build t6zm_msstore` (from its `.pdata`, since it has no Ghidra analysis; on MP
+that gives Ghidra's 152 functions exactly) finds the same 152 Direct3D-calling functions, the build replaces the same
+191 exe functions as multiplayer's, and the 9 it leaves are the same 9 (TXAA, the Bink player WebM replaced, DirectDraw's
+memory queries). Its zones' shaders (`tools/shaders/extract.py --build t6zm_msstore`: the code zones, common, UI, the
+patches and Tranzit) are 3637, 1825 of them not in multiplayer's test zones; they use two things multiplayer's don't (a
+16-float4 cb2, relative indexing into cb1), and all compile and agree with the reference interpreter
+(`tests/vulkan/test_shaders.py`), seven hash-noise vertex shaders undecided as multiplayer's are
+(`tests/vulkan/undecided.txt`). Under Wine on lavapipe (zombies' zones as under "Running under Wine", with
+`so_zclassic_zm_transit.ff` and `zm_transit_patch.ff`), the Zombies Vulkan build reaches the main menu and, through
+`--custom-games`, a Green Run (Tranzit) match: the bus depot, zombies, the HUD, no fault; the Direct3D build's frame
+of the same match shows the same scene.
+
 ## Shaders
 
 The zones hold compiled Direct3D shaders (DXBC, shader model 4). The game hands those bytes to the driver when a
@@ -605,7 +619,8 @@ on the unoptimised layout, not a change in behaviour.
 
 ## Start-up log
 
-The Vulkan build writes `t6_vulkan.log` next to `t6_enhanced.dll` (made anew each run): every monitor's modes (how
+The Vulkan build writes `t6_vulkan.log` next to `t6_enhanced.dll` (Zombies: `t6_vulkan_zm.log` next to
+`t6_enhanced_zm.dll`; made anew each run): every monitor's modes (how
 many were kept, the largest, the native size, the desktop's size and rate), the `r_mode` and refresh rate chosen, each
 attempt to make the renderer (size, `r_fullscreen`, samples) with the reason it failed, and each change of exclusive
 fullscreen. R_Init retries a failed renderer at fewer samples and then smaller modes before the game's "DirectX

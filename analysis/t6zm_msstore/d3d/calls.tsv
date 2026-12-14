@@ -1,0 +1,654 @@
+function	name	site	slot	interface	method	receiver	confidence
+1400022B0	TxaaResolveDX	14000233E	8		slot8	unknown	low
+1400022B0	TxaaResolveDX	14000238A	44		slot44	unknown	low
+1400022B0	TxaaResolveDX	1400023A0	11		slot11	unknown	low
+1400022B0	TxaaResolveDX	1400023B6	9		slot9	unknown	low
+1400022B0	TxaaResolveDX	1400023CE	10		slot10	unknown	low
+1400022B0	TxaaResolveDX	140002400	14		slot14	unknown	low
+1400022B0	TxaaResolveDX	1400034F6	15		slot15	unknown	low
+1400022B0	TxaaResolveDX	14000350A	7		slot7	unknown	low
+1400022B0	TxaaResolveDX	14000351F	16		slot16	unknown	low
+1400022B0	TxaaResolveDX	140003531	43		slot43	unknown	low
+1400022B0	TxaaResolveDX	140003546	36		slot36	unknown	low
+1400022B0	TxaaResolveDX	14000355D	35		slot35	unknown	low
+1400022B0	TxaaResolveDX	14000356D	17		slot17	unknown	low
+1400022B0	TxaaResolveDX	140003580	24		slot24	unknown	low
+1400022B0	TxaaResolveDX	140003595	13		slot13	unknown	low
+140212B10	XModelReleaseResources	140212B47	2	IUnknown	Release	asset object	medium
+140212B10	XModelReleaseResources	140212B65	2	IUnknown	Release	asset object	medium
+140212BC0	Material_ReleaseMaterialResources	140212C1C	2	IUnknown	Release	asset object	medium
+140212BC0	Material_ReleaseMaterialResources	140212C2B	2	IUnknown	Release	asset object	medium
+140212BC0	Material_ReleaseMaterialResources	140212C3A	2	IUnknown	Release	asset object	medium
+140217F60	DB_UnbindRenderState	140217FF7	9	ID3D11DeviceContext	PSSetShader	gfxCmdBufState.prim.device	high
+140217F60	DB_UnbindRenderState	140218021	11	ID3D11DeviceContext	VSSetShader	gfxCmdBufState.prim.device	high
+140217F60	DB_UnbindRenderState	140218045	17	ID3D11DeviceContext	IASetInputLayout	gfxCmdBufState.prim.device	high
+140406080	UI_GeneratePlaylistPopulationTextureInternal	140406179	7		slot7	[arg0+0x0]	low
+140406080	UI_GeneratePlaylistPopulationTextureInternal	14040618A	10		slot10	[unknown+0x80]	low
+140406080	UI_GeneratePlaylistPopulationTextureInternal	140406197	2	IUnknown	Release	[unknown+0x80]	medium
+140406080	UI_GeneratePlaylistPopulationTextureInternal	1404061B5	2	IUnknown	Release	[arg0+0x0]	medium
+140406080	UI_GeneratePlaylistPopulationTextureInternal	140406206	5	ID3D11Device	CreateTexture2D	dx.device	high
+140406080	UI_GeneratePlaylistPopulationTextureInternal	140406239	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+140406080	UI_GeneratePlaylistPopulationTextureInternal	140406243	2	IUnknown	Release	[unknown+0x78]	medium
+140406080	UI_GeneratePlaylistPopulationTextureInternal	140406263	7		slot7	[arg0+0x0]	low
+140406080	UI_GeneratePlaylistPopulationTextureInternal	14040628C	14	ID3D11DeviceContext	Map	dx.context	high
+140406080	UI_GeneratePlaylistPopulationTextureInternal	1404062A5	2	IUnknown	Release	unknown	medium
+140406080	UI_GeneratePlaylistPopulationTextureInternal	140406AB4	15	ID3D11DeviceContext	Unmap	dx.context	high
+140406080	UI_GeneratePlaylistPopulationTextureInternal	140406ABF	2	IUnknown	Release	unknown	medium
+140479E30	VCS_Start	14047A000	7		slot7	[[[result+0x68]+0x10]+0x0]	low
+140479E30	VCS_Start	14047A00E	10		slot10	unknown	low
+140479E30	VCS_Start	14047A018	2	IUnknown	Release	unknown	medium
+140479E30	VCS_Start	14047A035	2	IUnknown	Release	[global:1441FA008+0x0]	medium
+140479E30	VCS_Start	14047A0B5	5	ID3D11Device	CreateTexture2D	dx.device	high
+140479E30	VCS_Start	14047A0F9	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+140479E30	VCS_Start	14047A10B	2	IUnknown	Release	unknown	medium
+14047A4B0	VCS_Frame	14047A854	7		slot7	[global:1441FA008+0x0]	low
+14047A4B0	VCS_Frame	14047A87E	14	ID3D11DeviceContext	Map	dx.context	high
+14047A4B0	VCS_Frame	14047A8BC	15	ID3D11DeviceContext	Unmap	dx.context	high
+14047A4B0	VCS_Frame	14047A8C7	2	IUnknown	Release	unknown	medium
+1404835A0	Url_Load_Jpeg	140483782	7		slot7	[unknown+0x0]	low
+1404835A0	Url_Load_Jpeg	140483790	10		slot10	[unknown+0x30]	low
+1404835A0	Url_Load_Jpeg	14048379A	2	IUnknown	Release	[unknown+0x30]	medium
+1404835A0	Url_Load_Jpeg	1404837B5	2	IUnknown	Release	[unknown+0x0]	medium
+1404835A0	Url_Load_Jpeg	140483866	5	ID3D11Device	CreateTexture2D	dx.device	high
+1404835A0	Url_Load_Jpeg	1404838A5	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+1404835A0	Url_Load_Jpeg	1404838BF	2	IUnknown	Release	[unknown+0x38]	medium
+140483910	Url_Load_Work	140483EC9	7		slot7	[[[arg1+0x505150]+0x8]+0x0]	low
+140483910	Url_Load_Work	140483ED9	10		slot10	unknown	low
+140483910	Url_Load_Work	140483EE4	2	IUnknown	Release	unknown	medium
+140483910	Url_Load_Work	140483F13	2	IUnknown	Release	[[[arg1+0x505150]+0x8]+0x0]	medium
+140483910	Url_Load_Work	140483F86	5	ID3D11Device	CreateTexture2D	dx.device	high
+140483910	Url_Load_Work	140483FC5	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+140483910	Url_Load_Work	140483FD8	2	IUnknown	Release	[unknown+-0x60]	medium
+140483910	Url_Load_Work	140483FF3	7		slot7	[[[arg1+0x505150]+0x8]+0x0]	low
+140483910	Url_Load_Work	14048401C	14	ID3D11DeviceContext	Map	dx.context	high
+140483910	Url_Load_Work	14048410C	15	ID3D11DeviceContext	Unmap	dx.context	high
+140483910	Url_Load_Work	140484117	2	IUnknown	Release	unknown	medium
+1404876D0	WebM_UpdateImageTexture	1404876FC	7		slot7	[arg0+0x0]	low
+1404876D0	WebM_UpdateImageTexture	14048770A	10		slot10	unknown	low
+1404876D0	WebM_UpdateImageTexture	140487714	2	IUnknown	Release	unknown	medium
+1404876D0	WebM_UpdateImageTexture	140487749	2	IUnknown	Release	arg0	medium
+1404876D0	WebM_UpdateImageTexture	1404877A5	5	ID3D11Device	CreateTexture2D	dx.device	high
+1404876D0	WebM_UpdateImageTexture	1404877E6	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+1404876D0	WebM_UpdateImageTexture	1404877F9	2	IUnknown	Release	[unknown+0x18]	medium
+1404879F0	WebM_Frame	140487C89	7		slot7	[[arg0+0x28c8]+0x0]	low
+1404879F0	WebM_Frame	140487CB6	14	ID3D11DeviceContext	Map	dx.context	high
+1404879F0	WebM_Frame	140487E3B	15	ID3D11DeviceContext	Unmap	dx.context	high
+1404879F0	WebM_Frame	140487E46	2	IUnknown	Release	unknown	medium
+140488080	WebM_FrameAllAutoFrames	1404880DB	7		slot7	[unknown+0x0]	low
+140488080	WebM_FrameAllAutoFrames	140488104	14	ID3D11DeviceContext	Map	dx.context	high
+140488080	WebM_FrameAllAutoFrames	1404881AE	15	ID3D11DeviceContext	Unmap	dx.context	high
+140488080	WebM_FrameAllAutoFrames	1404881B9	2	IUnknown	Release	unknown	medium
+1404886D0	WebM_Clear	140488812	7		slot7	[unknown+0x0]	low
+1404886D0	WebM_Clear	14048883E	14	ID3D11DeviceContext	Map	dx.context	high
+1404886D0	WebM_Clear	14048885A	2	IUnknown	Release	unknown	medium
+1404886D0	WebM_Clear	1404889A7	15	ID3D11DeviceContext	Unmap	dx.context	high
+1404886D0	WebM_Clear	1404889B5	2	IUnknown	Release	unknown	medium
+140491720	WebM_camera_Enable	1404917E8	15		slot15	[global:1441FAA68+0x10]	low
+140491720	WebM_camera_Enable	140491806	4		slot4	[global:1441FAA68+0x0]	low
+140491720	WebM_camera_Enable	140491813	4		slot4	[global:1441FAA68+0x0]	low
+140491720	WebM_camera_Enable	140491827	3		slot3	[global:1441FAA68+0x0]	low
+140491720	WebM_camera_Enable	14049183C	3		slot3	[global:1441FAA68+0x0]	low
+140491720	WebM_camera_Enable	1404918B8	8		slot8	[global:1441FAA68+0x8]	low
+140491720	WebM_camera_Enable	1404918CB	7		slot7	[global:1441FAA68+0x10]	low
+140491720	WebM_camera_Enable	1404918E4	7		slot7	[global:1441FAA68+0x10]	low
+140491720	WebM_camera_Enable	140491905	5		slot5	[global:1441FAA68+0x28]	low
+140491720	WebM_camera_Enable	140491954	7		slot7	[[[result+0x68]+0x10]+0x0]	low
+140491720	WebM_camera_Enable	140491963	10		slot10	unknown	low
+140491720	WebM_camera_Enable	14049196D	2	IUnknown	Release	unknown	medium
+140491720	WebM_camera_Enable	14049199C	2	IUnknown	Release	[[[result+0x68]+0x10]+0x0]	medium
+140491720	WebM_camera_Enable	140491A06	5	ID3D11Device	CreateTexture2D	dx.device	high
+140491720	WebM_camera_Enable	140491A45	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+140491720	WebM_camera_Enable	140491A58	2	IUnknown	Release	unknown	medium
+1404A05F0	MainWndProc	1404A09D0	10	IDXGISwapChain	SetFullscreenState	dx.swapChain	high
+1404A05F0	MainWndProc	1404A0B4B	11	IDXGISwapChain	GetFullscreenState	dx.swapChain	high
+1404B1A30	WebM_Capture_CreateTargets	1404B1AA4	5	ID3D11Device	CreateTexture2D	dx.device	high
+1404B1A30	WebM_Capture_CreateTargets	1404B1AD1	5	ID3D11Device	CreateTexture2D	dx.device	high
+1404B1A30	WebM_Capture_CreateTargets	1404B1AED	5	ID3D11Device	CreateTexture2D	dx.device	high
+1404B1A30	WebM_Capture_CreateTargets	1404B1B23	9	ID3D11Device	CreateRenderTargetView	dx.device	high
+1404B1B40	WebM_Capture_Init	1404B1B7B	12	ID3D11Device	CreateVertexShader	dx.device	high
+1404B1B40	WebM_Capture_Init	1404B1BA4	15	ID3D11Device	CreatePixelShader	dx.device	high
+1404B1B40	WebM_Capture_Init	1404B1C1F	3	ID3D11Device	CreateBuffer	dx.device	high
+1404B1B40	WebM_Capture_Init	1404B1C8E	11	ID3D11Device	CreateInputLayout	dx.device	high
+1404B1B40	WebM_Capture_Init	1404B1CBB	20	ID3D11Device	CreateBlendState	dx.device	high
+1404B1B40	WebM_Capture_Init	1404B1CF5	21	ID3D11Device	CreateDepthStencilState	dx.device	high
+1404B1B40	WebM_Capture_Init	1404B1D3F	22	ID3D11Device	CreateRasterizerState	dx.device	high
+1404B1DB0	WebM_Capture_Thread	1404B1EEF	14	ID3D11DeviceContext	Map	dx.context	high
+1404B1DB0	WebM_Capture_Thread	1404B20A3	15	ID3D11DeviceContext	Unmap	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B2269	89	ID3D11DeviceContext	OMGetRenderTargets	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B2284	73	ID3D11DeviceContext	PSGetShaderResources	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B22A4	76	ID3D11DeviceContext	VSGetShader	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B22C4	74	ID3D11DeviceContext	PSGetShader	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B22DF	75	ID3D11DeviceContext	PSGetSamplers	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B22F3	94	ID3D11DeviceContext	RSGetState	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B230C	92	ID3D11DeviceContext	OMGetDepthStencilState	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B2329	91	ID3D11DeviceContext	OMGetBlendState	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B233D	78	ID3D11DeviceContext	IAGetInputLayout	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B2358	95	ID3D11DeviceContext	RSGetViewports	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B237B	7		slot7	global:142C3D858	low
+1404B2180	WebM_Capture_Frame	1404B2390	7		slot7	[global:142C3D8F0+0x0]	low
+1404B2180	WebM_Capture_Frame	1404B23A7	47	ID3D11DeviceContext	CopyResource	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B23B5	2	IUnknown	Release	unknown	medium
+1404B2180	WebM_Capture_Frame	1404B23C0	2	IUnknown	Release	unknown	medium
+1404B2180	WebM_Capture_Frame	1404B240A	44	ID3D11DeviceContext	RSSetViewports	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B2428	33	ID3D11DeviceContext	OMSetRenderTargets	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B2445	8	ID3D11DeviceContext	PSSetShaderResources	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B245F	11	ID3D11DeviceContext	VSSetShader	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B2479	9	ID3D11DeviceContext	PSSetShader	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B248D	43	ID3D11DeviceContext	RSSetState	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B24A7	36	ID3D11DeviceContext	OMSetDepthStencilState	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B24C7	35	ID3D11DeviceContext	OMSetBlendState	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B24DE	17	ID3D11DeviceContext	IASetInputLayout	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B24F3	24	ID3D11DeviceContext	IASetPrimitiveTopology	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B2526	18	ID3D11DeviceContext	IASetVertexBuffers	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B253D	13	ID3D11DeviceContext	Draw	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B2566	47	ID3D11DeviceContext	CopyResource	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B25BF	24	ID3D11DeviceContext	IASetPrimitiveTopology	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B25DE	33	ID3D11DeviceContext	OMSetRenderTargets	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B25F9	8	ID3D11DeviceContext	PSSetShaderResources	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B2611	11	ID3D11DeviceContext	VSSetShader	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B2629	9	ID3D11DeviceContext	PSSetShader	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B2641	10	ID3D11DeviceContext	PSSetSamplers	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B2652	43	ID3D11DeviceContext	RSSetState	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B266B	36	ID3D11DeviceContext	OMSetDepthStencilState	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B2688	35	ID3D11DeviceContext	OMSetBlendState	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B269C	17	ID3D11DeviceContext	IASetInputLayout	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B26B6	44	ID3D11DeviceContext	RSSetViewports	dx.context	high
+1404B2180	WebM_Capture_Frame	1404B26C9	2	IUnknown	Release	unknown	medium
+1404B2180	WebM_Capture_Frame	1404B26D9	2	IUnknown	Release	unknown	medium
+1404B2180	WebM_Capture_Frame	1404B26E9	2	IUnknown	Release	unknown	medium
+1404B2180	WebM_Capture_Frame	1404B26F9	2	IUnknown	Release	unknown	medium
+1404B2180	WebM_Capture_Frame	1404B2709	2	IUnknown	Release	unknown	medium
+1404B2180	WebM_Capture_Frame	1404B2719	2	IUnknown	Release	unknown	medium
+1404B2180	WebM_Capture_Frame	1404B2728	2	IUnknown	Release	[unknown+-0x80]	medium
+1404B2180	WebM_Capture_Frame	1404B2737	2	IUnknown	Release	[unknown+-0x78]	medium
+1404B2180	WebM_Capture_Frame	1404B2746	2	IUnknown	Release	[unknown+-0x70]	medium
+1404B2180	WebM_Capture_Frame	1404B2755	2	IUnknown	Release	[unknown+-0x68]	medium
+1405CC070	HiResScreenshot_draw	1405CC0D2	14	ID3D11DeviceContext	Map	dx.context	high
+1405CC070	HiResScreenshot_draw	1405CC730	15	ID3D11DeviceContext	Unmap	dx.context	high
+1405DF0A0	Demo_HiResScreenshotInternal	1405DF788	5	ID3D11Device	CreateTexture2D	dx.device	high
+1405DF0A0	Demo_HiResScreenshotInternal	1405DF7BA	5	ID3D11Device	CreateTexture2D	dx.device	high
+1405DF0A0	Demo_HiResScreenshotInternal	1405DF97E	2	IUnknown	Release	global:143061CF0	medium
+1405DF0A0	Demo_HiResScreenshotInternal	1405DF994	2	IUnknown	Release	global:143061CF8	medium
+140715200	R_ShutdownCmdBufState	14071523C	19	ID3D11DeviceContext	IASetIndexBuffer	state.prim.device	medium
+140715200	R_ShutdownCmdBufState	140715283	8	ID3D11DeviceContext	PSSetShaderResources	state.prim.device	medium
+1407158E0	RB_SonarRenderToTexture	1407159BD	50	ID3D11DeviceContext	ClearRenderTargetView	gfxCmdBufState.prim.device	high
+1407158E0	RB_SonarRenderToTexture	1407159ED	53	ID3D11DeviceContext	ClearDepthStencilView	gfxCmdBufState.prim.device	high
+1407158E0	RB_SonarRenderToTexture	140715A68	58	ID3D11DeviceContext	ExecuteCommandList	dx.context	high
+1407158E0	RB_SonarRenderToTexture	140715A7C	2	IUnknown	Release	[unknown+0x0]	medium
+140715B30	RB_DrawLitCommandBuffer	140715C16	58	ID3D11DeviceContext	ExecuteCommandList	dx.context	high
+140715B30	RB_DrawLitCommandBuffer	140715C25	2	IUnknown	Release	[[unknown+0x0]+0x0]	medium
+140715CC0	RB_DrawMiscCommandBuffer	140715D65	58	ID3D11DeviceContext	ExecuteCommandList	dx.context	high
+140715CC0	RB_DrawMiscCommandBuffer	140715D74	2	IUnknown	Release	[[unknown+0x0]+0x0]	medium
+140715F20	RB_StandardDrawCommands	140716040	58	ID3D11DeviceContext	ExecuteCommandList	dx.context	high
+140715F20	RB_StandardDrawCommands	140716054	2	IUnknown	Release	[unknown+0x0]	medium
+140715F20	RB_StandardDrawCommands	14071613D	58	ID3D11DeviceContext	ExecuteCommandList	dx.context	high
+140715F20	RB_StandardDrawCommands	140716149	2	IUnknown	Release	[unknown+0x0]	medium
+140715F20	RB_StandardDrawCommands	140716231	58	ID3D11DeviceContext	ExecuteCommandList	dx.context	high
+140715F20	RB_StandardDrawCommands	140716244	2	IUnknown	Release	[[unknown+0x4bedf0]+0x0]	medium
+140715F20	RB_StandardDrawCommands	140716A31	58	ID3D11DeviceContext	ExecuteCommandList	dx.context	high
+140715F20	RB_StandardDrawCommands	140716A45	2	IUnknown	Release	[unknown+0x0]	medium
+140715F20	RB_StandardDrawCommands	140716AFC	58	ID3D11DeviceContext	ExecuteCommandList	dx.context	high
+140715F20	RB_StandardDrawCommands	140716B10	2	IUnknown	Release	[unknown+0x0]	medium
+140715F20	RB_StandardDrawCommands	140716BDC	58	ID3D11DeviceContext	ExecuteCommandList	dx.context	high
+140715F20	RB_StandardDrawCommands	140716BF0	2	IUnknown	Release	[unknown+0x0]	medium
+140715F20	RB_StandardDrawCommands	140716CA9	58	ID3D11DeviceContext	ExecuteCommandList	dx.context	high
+140715F20	RB_StandardDrawCommands	140716CBD	2	IUnknown	Release	[unknown+0x0]	medium
+140715F20	RB_StandardDrawCommands	140716DA9	28	ID3D11DeviceContext	End	dx.context	high
+140716F40	R_SetAndClearSceneTarget	140717136	50	ID3D11DeviceContext	ClearRenderTargetView	gfxCmdBufState.prim.device	high
+140716F40	R_SetAndClearSceneTarget	140717166	53	ID3D11DeviceContext	ClearDepthStencilView	gfxCmdBufState.prim.device	high
+140717190	RB_CompositeSceneGroup	140717319	50	ID3D11DeviceContext	ClearRenderTargetView	gfxCmdBufState.prim.device	high
+140717660	Load_CreateStateBits	1407177C4	22	ID3D11Device	CreateRasterizerState	dx.device	high
+140717820	Load_CreateMaterialPixelShader	14071789C	15	ID3D11Device	CreatePixelShader	dx.device	high
+1407178C0	Load_CreateMaterialVertexShader	140717919	12	ID3D11Device	CreateVertexShader	dx.device	high
+140717950	Material_BuildVertexDecl	140717A8D	11	ID3D11Device	CreateInputLayout	dx.device	high
+140717BB0	Material_ReleaseTechniqueSetResources	140717C1A	2	IUnknown	Release	asset object	medium
+140717BB0	Material_ReleaseTechniqueSetResources	140717C4B	2	IUnknown	Release	asset object	medium
+140717BB0	Material_ReleaseTechniqueSetResources	140717C8B	2	IUnknown	Release	asset object	medium
+140717CF0	Material_WarmAllShaders	140717E17	9	ID3D11DeviceContext	PSSetShader	dx.context	high
+140717CF0	Material_WarmAllShaders	140717E2C	12	ID3D11DeviceContext	DrawIndexed	dx.context	high
+140717CF0	Material_WarmAllShaders	140717E41	9	ID3D11DeviceContext	PSSetShader	dx.context	high
+140718DB0	R_InitDynamicMesh	140718E46	3	ID3D11Device	CreateBuffer	dx.device	high
+1407191C0	R_FreeRenderBuffers	140719206	2	IUnknown	Release	global:1427E5348	medium
+1407191C0	R_FreeRenderBuffers	140719286	2	IUnknown	Release	global:14336C0B8	medium
+1407191C0	R_FreeRenderBuffers	1407192D6	2	IUnknown	Release	global:142C3E468	medium
+1407191C0	R_FreeRenderBuffers	14071935B	2	IUnknown	Release	unknown	medium
+14071C5E0	R_CreateForInitOrReset	14071C711	6	ID3D11Device	CreateTexture3D	dx.device	high
+14071C5E0	R_CreateForInitOrReset	14071C7D4	3	ID3D11Device	CreateBuffer	dx.device	high
+14071C5E0	R_CreateForInitOrReset	14071C81B	24	ID3D11Device	CreateQuery	dx.device	high
+14071C5E0	R_CreateForInitOrReset	14071C8CA	24	ID3D11Device	CreateQuery	dx.device	high
+14071C5E0	R_CreateForInitOrReset	14071C9EA	24	ID3D11Device	CreateQuery	dx.device	high
+14071CA40	R_ReleaseDxResources	14071CA70	2	ID3D11Texture2D	Release	dx.backBuffer	high
+14071CA40	R_ReleaseDxResources	14071CA96	2	IDXGISwapChain	Release	dx.windows[0].swapChain	high
+14071CA40	R_ReleaseDxResources	14071CAEB	2	IUnknown	Release	global:142C3C7F0	medium
+14071CA40	R_ReleaseDxResources	14071CB15	2	IUnknown	Release	global:142C3C818	medium
+14071CA40	R_ReleaseDxResources	14071CB39	2	IUnknown	Release	global:142C3C820	medium
+14071CA40	R_ReleaseDxResources	14071CB6B	2	ID3D11Query	Release	dx.flushGpuQuery	high
+14071CA40	R_ReleaseDxResources	14071CB9B	2	ID3D11Query	Release	dx.fencePool[0]	high
+14071CA40	R_ReleaseDxResources	14071CCB3	2	IUnknown	Release	global:142C3CE78	medium
+14071CA40	R_ReleaseDxResources	14071CCFB	2	IUnknown	Release	global:1427E5408	medium
+14071CD40	R_GetMonitorDimensions	14071CDF4	0	IUnknown	QueryInterface	unknown	medium
+14071CD40	R_GetMonitorDimensions	14071CE0A	6		slot6	unknown	low
+14071CD40	R_GetMonitorDimensions	14071CE24	7		slot7	unknown	low
+14071CD40	R_GetMonitorDimensions	14071CE3A	7		slot7	unknown	low
+14071CD40	R_GetMonitorDimensions	14071CE45	2	IUnknown	Release	unknown	medium
+14071CD40	R_GetMonitorDimensions	14071CEB0	2	IUnknown	Release	unknown	medium
+14071CD40	R_GetMonitorDimensions	14071CEBB	2	IUnknown	Release	unknown	medium
+14071D150	R_PreCreateWindow	14071D1EF	12		slot12	arg0	low
+14071D150	R_PreCreateWindow	14071D231	8		slot8	[unknown+0x1118]	low
+14071D150	R_PreCreateWindow	14071D2C7	2	IUnknown	Release	[unknown+0x1118]	medium
+14071D150	R_PreCreateWindow	14071D327	2	IUnknown	Release	[unknown+0x1118]	medium
+14071D150	R_PreCreateWindow	14071D343	2	IUnknown	Release	unknown	medium
+14071D150	R_PreCreateWindow	14071D34E	2	IUnknown	Release	unknown	medium
+14071D150	R_PreCreateWindow	14071D35B	2	IUnknown	Release	[unknown+0x1118]	medium
+14071D150	R_PreCreateWindow	14071D384	7		slot7	[unknown+0x1118]	low
+14071D150	R_PreCreateWindow	14071D39B	7		slot7	unknown	low
+14071D150	R_PreCreateWindow	14071D486	8		slot8	unknown	low
+14071D150	R_PreCreateWindow	14071D4E9	8		slot8	unknown	low
+14071D150	R_PreCreateWindow	14071D590	2	IUnknown	Release	unknown	medium
+14071D150	R_PreCreateWindow	14071D5B4	2	IUnknown	Release	[unknown+0x1118]	medium
+14071D150	R_PreCreateWindow	14071D5C8	2	IUnknown	Release	unknown	medium
+14071D150	R_PreCreateWindow	14071D5D3	2	IUnknown	Release	unknown	medium
+14071D150	R_PreCreateWindow	14071D5F0	12		slot12	unknown	low
+14071D150	R_PreCreateWindow	14071D634	2	IUnknown	Release	unknown	medium
+14071DA50	R_CreateDeviceInternal	14071DB01	2	ID3D11Device	Release	dx.device	high
+14071DA50	R_CreateDeviceInternal	14071DB0E	2	ID3D11DeviceContext	Release	dx.context	high
+14071DA50	R_CreateDeviceInternal	14071DB3D	12		slot12	unknown	low
+14071DA50	R_CreateDeviceInternal	14071DB50	2	IUnknown	Release	unknown	medium
+14071DA50	R_CreateDeviceInternal	14071DC49	30	ID3D11Device	CheckMultisampleQualityLevels	dx.device	high
+14071DA50	R_CreateDeviceInternal	14071DD65	0	IUnknown	QueryInterface	arg0	medium
+14071DA50	R_CreateDeviceInternal	14071DD79	6		slot6	[unknown+-0x78]	low
+14071DA50	R_CreateDeviceInternal	14071DD8F	6		slot6	[unknown+-0x80]	low
+14071DA50	R_CreateDeviceInternal	14071DDA6	8		slot8	unknown	low
+14071DA50	R_CreateDeviceInternal	14071DDB2	2	IUnknown	Release	unknown	medium
+14071DA50	R_CreateDeviceInternal	14071DDBC	2	IUnknown	Release	[unknown+-0x80]	medium
+14071DA50	R_CreateDeviceInternal	14071DDC6	2	IUnknown	Release	[unknown+-0x78]	medium
+14071DA50	R_CreateDeviceInternal	14071DDDC	15	IDXGISwapChain	GetContainingOutput	dx.swapChain	high
+14071DA50	R_CreateDeviceInternal	14071DDEA	7		slot7	[unknown+0x70]	low
+14071DA50	R_CreateDeviceInternal	14071DDF4	2	IUnknown	Release	[unknown+0x70]	medium
+14071DA50	R_CreateDeviceInternal	14071DE83	11	IDXGISwapChain	GetFullscreenState	dx.swapChain	high
+14071DA50	R_CreateDeviceInternal	14071DEF9	3	ID3D11Device	CreateBuffer	dx.device	high
+14071DA50	R_CreateDeviceInternal	14071DF20	7	ID3D11DeviceContext	VSSetConstantBuffers	dx.context	high
+14071DA50	R_CreateDeviceInternal	14071DF3A	16	ID3D11DeviceContext	PSSetConstantBuffers	dx.context	high
+14071DF60	R_InitHardware	14071E00F	27	ID3D11Device	CreateDeferredContext	dx.device	high
+14071DF60	R_InitHardware	14071E16C	24	ID3D11DeviceContext	IASetPrimitiveTopology	dx.context	high
+14071E9B0	R_SetFullscreenOutput	14071EA1C	0	ID3D11Device	QueryInterface	dx.device	high
+14071E9B0	R_SetFullscreenOutput	14071EA32	6		slot6	unknown	low
+14071E9B0	R_SetFullscreenOutput	14071EA49	7		slot7	unknown	low
+14071E9B0	R_SetFullscreenOutput	14071EA60	10	IDXGISwapChain	SetFullscreenState	dx.swapChain	high
+14071E9B0	R_SetFullscreenOutput	14071EA7A	15	IDXGISwapChain	GetContainingOutput	dx.swapChain	high
+14071E9B0	R_SetFullscreenOutput	14071EA8E	7		slot7	unknown	low
+14071E9B0	R_SetFullscreenOutput	14071EAB4	2	IUnknown	Release	unknown	medium
+14071E9B0	R_SetFullscreenOutput	14071EAC6	7		slot7	unknown	low
+14071E9B0	R_SetFullscreenOutput	14071EADB	2	IUnknown	Release	unknown	medium
+14071E9B0	R_SetFullscreenOutput	14071EAFC	2	IUnknown	Release	unknown	medium
+14071E9B0	R_SetFullscreenOutput	14071EB07	2	IUnknown	Release	unknown	medium
+14071E9B0	R_SetFullscreenOutput	14071EB12	2	IUnknown	Release	unknown	medium
+14071EC10	R_CheckAndApplyVidRestart	14071EDAD	10	IDXGISwapChain	SetFullscreenState	dx.swapChain	high
+14071EC10	R_CheckAndApplyVidRestart	14071EF43	10	IDXGISwapChain	SetFullscreenState	dx.swapChain	high
+14071EC10	R_CheckAndApplyVidRestart	14071EF90	14	IDXGISwapChain	ResizeTarget	dx.swapChain	high
+14071EC10	R_CheckAndApplyVidRestart	14071EFEB	14	IDXGISwapChain	ResizeTarget	dx.swapChain	high
+14071EC10	R_CheckAndApplyVidRestart	14071F06E	10	IDXGISwapChain	SetFullscreenState	dx.swapChain	high
+14071EC10	R_CheckAndApplyVidRestart	14071F0CC	14	IDXGISwapChain	ResizeTarget	dx.swapChain	high
+14071F410	R_ShutdownInternal	14071F493	2	IUnknown	Release	global:142C3CA98	medium
+14071F410	R_ShutdownInternal	14071F4B7	2	IUnknown	Release	global:142C3CAB0	medium
+14071F410	R_ShutdownInternal	14071F659	2	ID3D11Device	Release	dx.device	high
+140721290	R_UI3D_Shutdown	1407212DD	2	IUnknown	Release	global:142C3DA58	medium
+140721290	R_UI3D_Shutdown	1407212EF	2	IUnknown	Release	global:142C3DA60	medium
+140721290	R_UI3D_Shutdown	140721323	2	IUnknown	Release	global:142C3DA38	medium
+140721290	R_UI3D_Shutdown	140721335	2	IUnknown	Release	global:142C3DA40	medium
+140721910	RB_UI3D_RenderToTexture	140721B17	50	ID3D11DeviceContext	ClearRenderTargetView	gfxCmdBufState.prim.device	high
+140721910	RB_UI3D_RenderToTexture	140721BA7	45	ID3D11DeviceContext	RSSetScissorRects	gfxCmdBufState.prim.device	high
+140721910	RB_UI3D_RenderToTexture	140721C18	45	ID3D11DeviceContext	RSSetScissorRects	gfxCmdBufState.prim.device	high
+140721E20	RB_HW_ReadOcclusionQuery	140721E5B	29	ID3D11DeviceContext	GetData	dx.context	high
+140721E20	RB_HW_ReadOcclusionQuery	140721EA6	29	ID3D11DeviceContext	GetData	dx.context	high
+140722440	RB_SampleSunFlareQueries	14072252E	27	ID3D11DeviceContext	Begin	dx.context	high
+140722440	RB_SampleSunFlareQueries	140722590	28	ID3D11DeviceContext	End	dx.context	high
+140722440	RB_SampleSunFlareQueries	1407225C2	27	ID3D11DeviceContext	Begin	dx.context	high
+140722440	RB_SampleSunFlareQueries	140722624	28	ID3D11DeviceContext	End	dx.context	high
+140722B90	RB_AllocSunFlareQueries	140722BC0	24	ID3D11Device	CreateQuery	dx.device	high
+140722B90	RB_AllocSunFlareQueries	140722BF2	24	ID3D11Device	CreateQuery	dx.device	high
+140722C20	RB_FreeSunFlareQueries	140722C53	2	IUnknown	Release	[unknown+0x28]	medium
+140722C20	RB_FreeSunFlareQueries	140722C73	2	IUnknown	Release	[unknown+0x0]	medium
+140728AC0	R_HW_ForceSamplerState	140728C82	23	ID3D11Device	CreateSamplerState	dx.device	high
+140728AC0	R_HW_ForceSamplerState	140728CA3	10		slot10	unknown	low
+140728CC0	R_ChangeDepthRange	140728D84	44	ID3D11DeviceContext	RSSetViewports	state.prim.device	medium
+140728EE0	R_SetState	140728F18	35	ID3D11DeviceContext	OMSetBlendState	state.prim.device	medium
+140728EE0	R_SetState	140728F3F	36	ID3D11DeviceContext	OMSetDepthStencilState	state.prim.device	medium
+140728EE0	R_SetState	140728F63	43	ID3D11DeviceContext	RSSetState	state.prim.device	medium
+14072A230	R_Resolve	14072A268	7		slot7	unknown	low
+14072A230	R_Resolve	14072A276	7		slot7	[arg1+0x0]	low
+14072A230	R_Resolve	14072A295	8		slot8	unknown	low
+14072A230	R_Resolve	14072A2CA	57	ID3D11DeviceContext	ResolveSubresource	state.prim.device	medium
+14072A230	R_Resolve	14072A2DB	47		slot47	unknown	low
+14072A230	R_Resolve	14072A2E9	2	IUnknown	Release	unknown	medium
+14072A230	R_Resolve	14072A2F4	2	IUnknown	Release	unknown	medium
+14072A310	R_ResolveFloatZ	14072A443	8	ID3D11DeviceContext	PSSetShaderResources	state.prim.device	medium
+14072B120	RB_SetUIStencilState	14072B2AD	35	ID3D11DeviceContext	OMSetBlendState	gfxCmdBufState.prim.device	high
+14072C5A0	R_DrawSurfs	14072C683	44	ID3D11DeviceContext	RSSetViewports	state.prim.device	medium
+14072C8C0	R_DrawSurfsBsp	14072C9A9	44	ID3D11DeviceContext	RSSetViewports	state.prim.device	medium
+14072C8C0	R_DrawSurfsBsp	14072CB55	19	ID3D11DeviceContext	IASetIndexBuffer	state.prim.device	medium
+14072CC20	R_DrawSurfsStaticModel	14072CD08	44	ID3D11DeviceContext	RSSetViewports	state.prim.device	medium
+14072D120	RB_SetGammaRamp	14072D144	15	IDXGISwapChain	GetContainingOutput	dx.swapChain	high
+14072D120	RB_SetGammaRamp	14072D157	13		slot13	unknown	low
+14072D120	RB_SetGammaRamp	14072D169	2	IUnknown	Release	unknown	medium
+14072D120	RB_SetGammaRamp	14072D370	14		slot14	unknown	low
+14072D120	RB_SetGammaRamp	14072D37E	2	IUnknown	Release	unknown	medium
+14072F7F0	RB_PCCopyImageGenMIPCmd	14072F817	7		slot7	[[[arg0+0x0]+0x10]+0x0]	low
+14072F7F0	RB_PCCopyImageGenMIPCmd	14072F825	10		slot10	unknown	low
+14072F7F0	RB_PCCopyImageGenMIPCmd	14072F82F	2	IUnknown	Release	unknown	medium
+14072F7F0	RB_PCCopyImageGenMIPCmd	14072F857	2	IUnknown	Release	[[[arg0+0x0]+0x10]+0x0]	medium
+14072F7F0	RB_PCCopyImageGenMIPCmd	14072F8A7	5	ID3D11Device	CreateTexture2D	dx.device	high
+14072F7F0	RB_PCCopyImageGenMIPCmd	14072F8E5	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+14072F7F0	RB_PCCopyImageGenMIPCmd	14072F8F8	2	IUnknown	Release	unknown	medium
+14072F7F0	RB_PCCopyImageGenMIPCmd	14072F909	7		slot7	[[[arg0+0x0]+0x10]+0x0]	low
+14072F7F0	RB_PCCopyImageGenMIPCmd	14072F91A	7		slot7	global:142C3DB38	low
+14072F7F0	RB_PCCopyImageGenMIPCmd	14072F94E	46	ID3D11DeviceContext	CopySubresourceRegion	dx.context	high
+14072F7F0	RB_PCCopyImageGenMIPCmd	14072F966	54	ID3D11DeviceContext	GenerateMips	dx.context	high
+14072F7F0	RB_PCCopyImageGenMIPCmd	14072F973	2	IUnknown	Release	unknown	medium
+14072F7F0	RB_PCCopyImageGenMIPCmd	14072F97D	2	IUnknown	Release	unknown	medium
+140733770	RB_SwapBuffers	1407337DB	7		slot7	global:142C3D858	low
+140733770	RB_SwapBuffers	140733808	57	ID3D11DeviceContext	ResolveSubresource	dx.context	high
+140733770	RB_SwapBuffers	140733819	2	IUnknown	Release	unknown	medium
+140733770	RB_SwapBuffers	140733834	47	ID3D11DeviceContext	CopyResource	dx.context	high
+140733770	RB_SwapBuffers	140733942	2	IUnknown	Release	global:142C464F0	medium
+140733770	RB_SwapBuffers	140733ADB	11	IDXGISwapChain	GetFullscreenState	dx.swapChain	high
+1407342A0	RB_CallExecuteRenderCommands	14073447E	19	ID3D11DeviceContext	IASetIndexBuffer	gfxCmdBufState.prim.device	high
+1407342A0	RB_CallExecuteRenderCommands	1407344DB	28	ID3D11DeviceContext	End	dx.context	high
+140734750	RB_UploadDynamicBuffers	1407347B1	14	ID3D11DeviceContext	Map	dx.context	high
+140734750	RB_UploadDynamicBuffers	1407347DF	15	ID3D11DeviceContext	Unmap	dx.context	high
+140734750	RB_UploadDynamicBuffers	140734831	14	ID3D11DeviceContext	Map	dx.context	high
+140734750	RB_UploadDynamicBuffers	14073485F	15	ID3D11DeviceContext	Unmap	dx.context	high
+140734880	RB_RenderThread	1407349D1	14	ID3D11DeviceContext	Map	dx.context	high
+140734880	RB_RenderThread	140734A0D	15	ID3D11DeviceContext	Unmap	dx.context	high
+140734880	RB_RenderThread	140734AF3	2	ID3D11Texture2D	Release	dx.backBuffer	high
+140734880	RB_RenderThread	140734BFA	13	IDXGISwapChain	ResizeBuffers	dx.swapChain	high
+1407350D0	R_DrawSurfsDepthOnly	1407351CF	44	ID3D11DeviceContext	RSSetViewports	state.prim.device	medium
+1407350D0	R_DrawSurfsDepthOnly	1407354CB	9	ID3D11DeviceContext	PSSetShader	state.prim.device	medium
+1407350D0	R_DrawSurfsDepthOnly	1407355A4	19	ID3D11DeviceContext	IASetIndexBuffer	state.prim.device	medium
+1407350D0	R_DrawSurfsDepthOnly	140735952	19		slot19	[unknown+0x0]	low
+140736630	Load_IndexBuffer	1407366B7	3	ID3D11Device	CreateBuffer	dx.device	high
+1407366E0	Load_VertexBuffer	140736777	3	ID3D11Device	CreateBuffer	dx.device	high
+1407367B0	R_InitDynamicVertexBufferState	140736836	3	ID3D11Device	CreateBuffer	dx.device	high
+1407368E0	R_ShutdownSkinnedVertexBuffers	14073690D	2	IUnknown	Release	global:142C3C7B8	medium
+140736950	R_CreateParticleCloudBuffer	140736E9B	3	ID3D11Device	CreateBuffer	dx.device	high
+140736950	R_CreateParticleCloudBuffer	140736EFB	3	ID3D11Device	CreateBuffer	dx.device	high
+1407391E0	Image_Release	140739218	2	IUnknown	Release	asset object	medium
+140739300	Image_Create2DTexture_PC	140739406	5	ID3D11Device	CreateTexture2D	dx.device	high
+140739300	Image_Create2DTexture_PC	140739485	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+140739300	Image_Create2DTexture_PC	140739498	2	IUnknown	Release	unknown	medium
+1407394C0	Image_Create3DTexture_PC	140739557	6	ID3D11Device	CreateTexture3D	dx.device	high
+1407394C0	Image_Create3DTexture_PC	140739598	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+1407394C0	Image_Create3DTexture_PC	1407395AC	2	IUnknown	Release	unknown	medium
+1407395D0	Image_CreateCubeTexture_PC	14073965A	5	ID3D11Device	CreateTexture2D	dx.device	high
+1407395D0	Image_CreateCubeTexture_PC	14073969D	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+1407395D0	Image_CreateCubeTexture_PC	1407396B3	2	IUnknown	Release	unknown	medium
+1407396D0	Image_ReleaseStreamed	1407397B8	1	IUnknown	AddRef	[global:142836288+0x0]	medium
+14073A730	R_GetBackBufferData	14073A76B	9	IDXGISwapChain	GetBuffer	dx.swapChain	high
+14073A730	R_GetBackBufferData	14073A781	10		slot10	unknown	low
+14073A730	R_GetBackBufferData	14073A78F	7		slot7	unknown	low
+14073A730	R_GetBackBufferData	14073A7E8	5	ID3D11Device	CreateTexture2D	dx.device	high
+14073A730	R_GetBackBufferData	14073A829	57	ID3D11DeviceContext	ResolveSubresource	dx.context	high
+14073A730	R_GetBackBufferData	14073A84B	10		slot10	unknown	low
+14073A730	R_GetBackBufferData	14073A855	2	IUnknown	Release	unknown	medium
+14073A730	R_GetBackBufferData	14073A880	5	ID3D11Device	CreateTexture2D	dx.device	high
+14073A730	R_GetBackBufferData	14073A8B3	47	ID3D11DeviceContext	CopyResource	dx.context	high
+14073A730	R_GetBackBufferData	14073A8BF	2	IUnknown	Release	unknown	medium
+14073A730	R_GetBackBufferData	14073A8E7	14	ID3D11DeviceContext	Map	dx.context	high
+14073A730	R_GetBackBufferData	14073A904	2	IUnknown	Release	unknown	medium
+14073A730	R_GetBackBufferData	14073A99B	15	ID3D11DeviceContext	Unmap	dx.context	high
+14073A730	R_GetBackBufferData	14073A9B2	2	IUnknown	Release	unknown	medium
+14073A730	R_GetBackBufferData	14073A9BF	2	IUnknown	Release	result	medium
+14073B070	R_SetStreamSource	14073B12F	18		slot18	arg0	low
+14073B1B0	RB_EndTessSurface	14073B287	44	ID3D11DeviceContext	RSSetViewports	gfxCmdBufState.prim.device	high
+14073B1B0	RB_EndTessSurface	14073B2F3	45	ID3D11DeviceContext	RSSetScissorRects	gfxCmdBufState.prim.device	high
+14073B1B0	RB_EndTessSurface	14073B43C	45	ID3D11DeviceContext	RSSetScissorRects	gfxCmdBufState.prim.device	high
+14073C530	r_draw_lit_static_modelCallback	14073C5B2	7		slot7	unknown	low
+14073C530	r_draw_lit_static_modelCallback	14073C5C8	16		slot16	[unknown+0x0]	low
+14073C530	r_draw_lit_static_modelCallback	14073C5D9	24		slot24	[unknown+0x0]	low
+14073C530	r_draw_lit_static_modelCallback	14073C6DB	114		slot114	unknown	low
+14073C710	r_draw_depthCallback	14073C76B	7		slot7	unknown	low
+14073C710	r_draw_depthCallback	14073C781	16		slot16	[unknown+0x0]	low
+14073C710	r_draw_depthCallback	14073C792	24		slot24	[unknown+0x0]	low
+14073C710	r_draw_depthCallback	14073C810	114		slot114	unknown	low
+14073DDB0	RB_DrawOcclusionQuerySprite	14073E091	27	ID3D11DeviceContext	Begin	dx.context	high
+14073DDB0	RB_DrawOcclusionQuerySprite	14073E0C8	28	ID3D11DeviceContext	End	dx.context	high
+14074FD40	R_AllocateTempRenderTarget	14074FDBC	2	IUnknown	Release	[unknown+0x0]	medium
+14074FD40	R_AllocateTempRenderTarget	14074FE26	5	ID3D11Device	CreateTexture2D	dx.device	high
+14074FD40	R_AllocateTempRenderTarget	14074FE65	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+14074FD40	R_AllocateTempRenderTarget	14074FE79	2	IUnknown	Release	[unknown+0x38]	medium
+14074FEA0	R_ShareRenderTargetMip	14074FF1B	7		slot7	[arg2+0x0]	low
+14074FEA0	R_ShareRenderTargetMip	14074FF36	9	ID3D11Device	CreateRenderTargetView	dx.device	high
+14074FEA0	R_ShareRenderTargetMip	14074FF77	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+14074FEA0	R_ShareRenderTargetMip	14074FF8B	2	IUnknown	Release	unknown	medium
+14074FFB0	Store_ImageSetupRenderTarget	1407500C7	7		slot7	[[unknown+0x0]+0x0]	low
+14074FFB0	Store_ImageSetupRenderTarget	1407500E5	10	ID3D11Device	CreateDepthStencilView	dx.device	high
+14074FFB0	Store_ImageSetupRenderTarget	140750133	7		slot7	[unknown+0x0]	low
+14074FFB0	Store_ImageSetupRenderTarget	14075015B	9	ID3D11Device	CreateRenderTargetView	dx.device	high
+14074FFB0	Store_ImageSetupRenderTarget	140750172	2	IUnknown	Release	unknown	medium
+1407501A0	Store_InitSizedTargetWithDepth	140750247	5	ID3D11Device	CreateTexture2D	dx.device	high
+1407501A0	Store_InitSizedTargetWithDepth	140750288	10	ID3D11Device	CreateDepthStencilView	dx.device	high
+1407501A0	Store_InitSizedTargetWithDepth	14075029B	2	IUnknown	Release	unknown	medium
+1407502C0	R_InitSizedRenderTargetImage	1407503FB	5	ID3D11Device	CreateTexture2D	dx.device	high
+1407502C0	R_InitSizedRenderTargetImage	140750441	10	ID3D11Device	CreateDepthStencilView	dx.device	high
+1407502C0	R_InitSizedRenderTargetImage	14075044F	2	IUnknown	Release	unknown	medium
+1407504E0	R_CreateDepthReadImage	140750506	7		slot7	[arg1+0x10]	low
+1407504E0	R_CreateDepthReadImage	140750516	8		slot8	[arg1+0x10]	low
+1407504E0	R_CreateDepthReadImage	140750597	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+1407504E0	R_CreateDepthReadImage	1407505AB	2	IUnknown	Release	unknown	medium
+1407505E0	R_InitRenderTargets	14075062A	9	IDXGISwapChain	GetBuffer	dx.swapChain	high
+1407505E0	R_InitRenderTargets	14075066B	9	ID3D11Device	CreateRenderTargetView	dx.device	high
+1407505E0	R_InitRenderTargets	14075071A	5	ID3D11Device	CreateTexture2D	dx.device	high
+1407505E0	R_InitRenderTargets	14075075E	10	ID3D11Device	CreateDepthStencilView	dx.device	high
+1407505E0	R_InitRenderTargets	140750774	2	IUnknown	Release	unknown	medium
+1407505E0	R_InitRenderTargets	14075083D	1	IUnknown	AddRef	unknown	medium
+1407505E0	R_InitRenderTargets	14075084F	1	IUnknown	AddRef	global:142C3D880	medium
+1407505E0	R_InitRenderTargets	140750880	1	IUnknown	AddRef	unknown	medium
+1407505E0	R_InitRenderTargets	140750892	1	IUnknown	AddRef	global:142C3D8E0	medium
+1407505E0	R_InitRenderTargets	1407508E8	1	IUnknown	AddRef	unknown	medium
+1407505E0	R_InitRenderTargets	140750C8D	7		slot7	global:142C3D898	low
+1407505E0	R_InitRenderTargets	140750CA0	8		slot8	global:142C3D898	low
+1407505E0	R_InitRenderTargets	140750CFB	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+1407505E0	R_InitRenderTargets	140750D12	2	IUnknown	Release	unknown	medium
+1407511A0	R_ShutdownRenderTargets	1407511CC	2	IUnknown	Release	global:142C3D818	medium
+1407511A0	R_ShutdownRenderTargets	1407511DB	2	IUnknown	Release	global:142C3D820	medium
+140751380	R_ShutdownExtraCamRenderTargets	14075139A	2	IUnknown	Release	global:142C3DA78	medium
+140751380	R_ShutdownExtraCamRenderTargets	1407513AC	2	IUnknown	Release	global:142C3DA80	medium
+140751380	R_ShutdownExtraCamRenderTargets	1407513E0	2	IUnknown	Release	global:142C3DA98	medium
+140751380	R_ShutdownExtraCamRenderTargets	1407513F2	2	IUnknown	Release	global:142C3DAA0	medium
+140751380	R_ShutdownExtraCamRenderTargets	140751426	2	IUnknown	Release	global:142C3DAB8	medium
+140751380	R_ShutdownExtraCamRenderTargets	140751438	2	IUnknown	Release	global:142C3DAC0	medium
+140751380	R_ShutdownExtraCamRenderTargets	14075146C	2	IUnknown	Release	global:142C3DAD8	medium
+140751380	R_ShutdownExtraCamRenderTargets	14075147E	2	IUnknown	Release	global:142C3DAE0	medium
+140751380	R_ShutdownExtraCamRenderTargets	1407514B2	2	IUnknown	Release	global:142C3DAF8	medium
+140751380	R_ShutdownExtraCamRenderTargets	1407514C4	2	IUnknown	Release	global:142C3DB00	medium
+140751380	R_ShutdownExtraCamRenderTargets	1407514F8	2	IUnknown	Release	global:142C3DB18	medium
+140751380	R_ShutdownExtraCamRenderTargets	14075150A	2	IUnknown	Release	global:142C3DB20	medium
+1407536B0	R_UploadModelLighting	140753750	14	ID3D11DeviceContext	Map	dx.context	high
+1407536B0	R_UploadModelLighting	1407538B1	15	ID3D11DeviceContext	Unmap	dx.context	high
+1407536B0	R_UploadModelLighting	1407538CD	7		slot7	[global:14444CAD8+0x0]	low
+1407536B0	R_UploadModelLighting	1407538E2	47	ID3D11DeviceContext	CopyResource	dx.context	high
+1407536B0	R_UploadModelLighting	1407538FD	2	IUnknown	Release	unknown	medium
+140758510	R_SetQuadMeshData	14075858F	14	ID3D11DeviceContext	Map	dx.context	high
+140758510	R_SetQuadMeshData	1407586DC	15	ID3D11DeviceContext	Unmap	dx.context	high
+1407599C0	RB_CreateVisionLut	140759C3C	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+140759D80	RB_AdditionalPostFX	14075A08A	53	ID3D11DeviceContext	ClearDepthStencilView	gfxCmdBufState.prim.device	high
+140759D80	RB_AdditionalPostFX	14075A750	7		slot7	[global:142C3D830+0x0]	low
+140759D80	RB_AdditionalPostFX	14075A788	2	IUnknown	Release	[unknown+0x6f]	medium
+14075AB40	RB_SSAO	14075AC4A	50	ID3D11DeviceContext	ClearRenderTargetView	gfxCmdBufState.prim.device	high
+14075AB40	RB_SSAO	14075AD7C	50	ID3D11DeviceContext	ClearRenderTargetView	gfxCmdBufState.prim.device	high
+14075AB40	RB_SSAO	14075AE8B	50	ID3D11DeviceContext	ClearRenderTargetView	arg0	medium
+14075AB40	RB_SSAO	14075B0DD	50	ID3D11DeviceContext	ClearRenderTargetView	gfxCmdBufState.prim.device	high
+14075B380	RB_ResolveTXAA	14075B3FB	95	ID3D11DeviceContext	RSGetViewports	dx.context	high
+14075B380	RB_ResolveTXAA	14075B418	89	ID3D11DeviceContext	OMGetRenderTargets	dx.context	high
+14075B380	RB_ResolveTXAA	14075B436	73	ID3D11DeviceContext	PSGetShaderResources	dx.context	high
+14075B380	RB_ResolveTXAA	14075B455	76	ID3D11DeviceContext	VSGetShader	dx.context	high
+14075B380	RB_ResolveTXAA	14075B474	74	ID3D11DeviceContext	PSGetShader	dx.context	high
+14075B380	RB_ResolveTXAA	14075B490	75	ID3D11DeviceContext	PSGetSamplers	dx.context	high
+14075B380	RB_ResolveTXAA	14075B4AF	72	ID3D11DeviceContext	VSGetConstantBuffers	dx.context	high
+14075B380	RB_ResolveTXAA	14075B4C3	94	ID3D11DeviceContext	RSGetState	dx.context	high
+14075B380	RB_ResolveTXAA	14075B4DE	92	ID3D11DeviceContext	OMGetDepthStencilState	dx.context	high
+14075B380	RB_ResolveTXAA	14075B4FA	91	ID3D11DeviceContext	OMGetBlendState	dx.context	high
+14075B380	RB_ResolveTXAA	14075B50E	78	ID3D11DeviceContext	IAGetInputLayout	dx.context	high
+14075B380	RB_ResolveTXAA	14075B751	7		slot7	global:142C3DF18	low
+14075B380	RB_ResolveTXAA	14075B75E	7		slot7	[global:142C3DEF0+0x0]	low
+14075B380	RB_ResolveTXAA	14075B7B4	57	ID3D11DeviceContext	ResolveSubresource	dx.context	high
+14075B380	RB_ResolveTXAA	14075B7D9	2	IUnknown	Release	[unknown+-0x80]	medium
+14075B380	RB_ResolveTXAA	14075B7E3	2	IUnknown	Release	[unknown+-0x78]	medium
+14075B380	RB_ResolveTXAA	14075B81C	7		slot7	global:142C3DF18	low
+14075B380	RB_ResolveTXAA	14075B82D	7		slot7	global:142C3D8F8	low
+14075B380	RB_ResolveTXAA	14075B842	47	ID3D11DeviceContext	CopyResource	dx.context	high
+14075B380	RB_ResolveTXAA	14075B84F	2	IUnknown	Release	[unknown+-0x80]	medium
+14075B380	RB_ResolveTXAA	14075B859	2	IUnknown	Release	[unknown+-0x78]	medium
+14075B380	RB_ResolveTXAA	14075B873	44	ID3D11DeviceContext	RSSetViewports	dx.context	high
+14075B380	RB_ResolveTXAA	14075B890	33	ID3D11DeviceContext	OMSetRenderTargets	dx.context	high
+14075B380	RB_ResolveTXAA	14075B8A9	8	ID3D11DeviceContext	PSSetShaderResources	dx.context	high
+14075B380	RB_ResolveTXAA	14075B8C0	11	ID3D11DeviceContext	VSSetShader	dx.context	high
+14075B380	RB_ResolveTXAA	14075B8D7	9	ID3D11DeviceContext	PSSetShader	dx.context	high
+14075B380	RB_ResolveTXAA	14075B8F0	10	ID3D11DeviceContext	PSSetSamplers	dx.context	high
+14075B380	RB_ResolveTXAA	14075B906	7	ID3D11DeviceContext	VSSetConstantBuffers	dx.context	high
+14075B380	RB_ResolveTXAA	14075B91C	16	ID3D11DeviceContext	PSSetConstantBuffers	dx.context	high
+14075B380	RB_ResolveTXAA	14075B930	43	ID3D11DeviceContext	RSSetState	dx.context	high
+14075B380	RB_ResolveTXAA	14075B94B	36	ID3D11DeviceContext	OMSetDepthStencilState	dx.context	high
+14075B380	RB_ResolveTXAA	14075B967	35	ID3D11DeviceContext	OMSetBlendState	dx.context	high
+14075B380	RB_ResolveTXAA	14075B97B	17	ID3D11DeviceContext	IASetInputLayout	dx.context	high
+14075B380	RB_ResolveTXAA	14075B98D	2	IUnknown	Release	[unknown+-0x60]	medium
+14075B380	RB_ResolveTXAA	14075B99C	2	IUnknown	Release	[unknown+-0x58]	medium
+14075B380	RB_ResolveTXAA	14075B9B1	2	IUnknown	Release	[unknown+0x0]	medium
+14075B380	RB_ResolveTXAA	14075B9CA	2	IUnknown	Release	[unknown+-0x50]	medium
+14075B380	RB_ResolveTXAA	14075B9D9	2	IUnknown	Release	[unknown+-0x48]	medium
+14075B380	RB_ResolveTXAA	14075B9EE	2	IUnknown	Release	[unknown+0x0]	medium
+14075B380	RB_ResolveTXAA	14075BA0B	2	IUnknown	Release	[unknown+0x0]	medium
+14075B380	RB_ResolveTXAA	14075BA24	2	IUnknown	Release	[unknown+-0x40]	medium
+14075B380	RB_ResolveTXAA	14075BA33	2	IUnknown	Release	[unknown+-0x38]	medium
+14075B380	RB_ResolveTXAA	14075BA42	2	IUnknown	Release	[unknown+-0x30]	medium
+14075B380	RB_ResolveTXAA	14075BA51	2	IUnknown	Release	[unknown+-0x28]	medium
+14075BAA0	RB_BloomLDR	14075BD4A	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075BAA0	RB_BloomLDR	14075BFD3	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075BAA0	RB_BloomLDR	14075C1F9	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075BAA0	RB_BloomLDR	14075C3F3	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075BAA0	RB_BloomLDR	14075C6E3	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075BAA0	RB_BloomLDR	14075CA52	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075E490	RB_DepthOfFieldFX	14075E843	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075E490	RB_DepthOfFieldFX	14075E926	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075EAE0	RB_DepthOfFieldHQ	14075EE32	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075EAE0	RB_DepthOfFieldHQ	14075EF7B	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14075F520	R_ForceDefaultSamplers	14075F571	8	ID3D11DeviceContext	PSSetShaderResources	gfxCmdBufState.prim.device	high
+140762600	R_InitCmdBufState	1407627C9	45	ID3D11DeviceContext	RSSetScissorRects	state.prim.device	medium
+140762600	R_InitCmdBufState	1407627E3	35	ID3D11DeviceContext	OMSetBlendState	state.prim.device	medium
+140762600	R_InitCmdBufState	1407627F4	36	ID3D11DeviceContext	OMSetDepthStencilState	state.prim.device	medium
+140762600	R_InitCmdBufState	140762802	43	ID3D11DeviceContext	RSSetState	state.prim.device	medium
+140763E60	R_SetReflectionProbe	140763EC0	8	ID3D11DeviceContext	PSSetShaderResources	state.prim.device	medium
+140763F40	R_ClearAllStreamSources	140763FFA	18		slot18	arg0	low
+140764010	R_DrawIndexedPrimitive	140764089	14		slot14	[arg1+0x0]	low
+140764010	R_DrawIndexedPrimitive	1407640A9	15		slot15	[arg1+0x0]	low
+140764100	R_HW_CreateBlendState	1407641E7	20	ID3D11Device	CreateBlendState	dx.device	high
+140764210	R_HW_CreateDepthStencilState	140764377	21	ID3D11Device	CreateDepthStencilState	dx.device	high
+1407643A0	R_HW_SetDepthStencilState	1407644F8	36	ID3D11DeviceContext	OMSetDepthStencilState	state.prim.device	medium
+140764520	Store_ReleaseStateObjects	14076454B	2	IUnknown	Release	global:142C464F0	medium
+140764520	Store_ReleaseStateObjects	140764577	2	IUnknown	Release	[[global:143249450+0x0]+0x28]	medium
+140764520	Store_ReleaseStateObjects	14076463A	2	IUnknown	Release	[[global:143249460+0x0]+0x28]	medium
+140764700	R_TextureOverride	1407647A6	8	ID3D11DeviceContext	PSSetShaderResources	state.prim.device	medium
+140764A40	R_SetRenderTarget	140764ACA	8	ID3D11DeviceContext	PSSetShaderResources	state.prim.device	medium
+140764A40	R_SetRenderTarget	140764B73	33		slot33	unknown	low
+140764A40	R_SetRenderTarget	140764BE9	44		slot44	unknown	low
+140764C30	Store_ClearScreen	140764C80	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+140764C30	Store_ClearScreen	140764CB4	53	ID3D11DeviceContext	ClearDepthStencilView	state.prim.device	medium
+140765840	R_DrawLitCmd	140765890	7		slot7	unknown	low
+140765840	R_DrawLitCmd	1407658A6	16		slot16	[unknown+0x0]	low
+140765840	R_DrawLitCmd	1407658B7	24		slot24	[unknown+0x0]	low
+140765840	R_DrawLitCmd	140765A6B	114		slot114	unknown	low
+140765AE0	R_DrawLitBspCmd	140765B30	7		slot7	unknown	low
+140765AE0	R_DrawLitBspCmd	140765B46	16		slot16	[unknown+0x0]	low
+140765AE0	R_DrawLitBspCmd	140765B57	24		slot24	[unknown+0x0]	low
+140765AE0	R_DrawLitBspCmd	140765C62	114		slot114	unknown	low
+140766320	R_DrawSpotShadowMapCallback	14076639B	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+140766320	R_DrawSpotShadowMapCallback	1407663C8	53	ID3D11DeviceContext	ClearDepthStencilView	state.prim.device	medium
+1407678B0	RB_FilterImage	1407679F8	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14076ABF0	BinkMoviePlayer::R_Cinematic_ReleaseImages	14076AC40	2	IUnknown	Release	global:142C62708	medium
+14076ABF0	BinkMoviePlayer::R_Cinematic_ReleaseImages	14076AC4E	2	IUnknown	Release	global:142C62710	medium
+14076ABF0	BinkMoviePlayer::R_Cinematic_ReleaseImages	14076AC5D	2	IUnknown	Release	global:142C62718	medium
+14076ABF0	BinkMoviePlayer::R_Cinematic_ReleaseImages	14076AC6C	2	IUnknown	Release	global:142C62720	medium
+14076AC90	BinkMoviePlayer::MakeBinkTexturePC	14076AD1A	5	ID3D11Device	CreateTexture2D	dx.device	high
+14076AC90	BinkMoviePlayer::MakeBinkTexturePC	14076AD8D	14	ID3D11DeviceContext	Map	dx.context	high
+14076AC90	BinkMoviePlayer::MakeBinkTexturePC	14076ADB0	15	ID3D11DeviceContext	Unmap	dx.context	high
+14076AC90	BinkMoviePlayer::MakeBinkTexturePC	14076ADD5	2	IUnknown	Release	unknown	medium
+14076ADF0	BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures	14076AEB9	5	ID3D11Device	CreateTexture2D	dx.device	high
+14076ADF0	BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures	14076AEE2	2	IUnknown	Release	unknown	medium
+14076ADF0	BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures	14076AF2C	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+14076ADF0	BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures	14076AF8F	5	ID3D11Device	CreateTexture2D	dx.device	high
+14076ADF0	BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures	14076AFB8	2	IUnknown	Release	unknown	medium
+14076ADF0	BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures	14076B002	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+14076ADF0	BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures	14076B065	5	ID3D11Device	CreateTexture2D	dx.device	high
+14076ADF0	BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures	14076B08E	2	IUnknown	Release	unknown	medium
+14076ADF0	BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures	14076B0D8	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+14076ADF0	BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures	14076B13B	5	ID3D11Device	CreateTexture2D	dx.device	high
+14076ADF0	BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures	14076B164	2	IUnknown	Release	unknown	medium
+14076ADF0	BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures	14076B1AE	7	ID3D11Device	CreateShaderResourceView	dx.device	high
+14076B3D0	BinkMoviePlayer::R_Cinematic_Unlock_textures	14076B421	15	ID3D11DeviceContext	Unmap	dx.context	high
+14076B3D0	BinkMoviePlayer::R_Cinematic_Unlock_textures	14076B438	15	ID3D11DeviceContext	Unmap	dx.context	high
+14076B3D0	BinkMoviePlayer::R_Cinematic_Unlock_textures	14076B44F	15	ID3D11DeviceContext	Unmap	dx.context	high
+14076B3D0	BinkMoviePlayer::R_Cinematic_Unlock_textures	14076B46C	15	ID3D11DeviceContext	Unmap	dx.context	high
+14076B3D0	BinkMoviePlayer::R_Cinematic_Unlock_textures	14076B4D3	47	ID3D11DeviceContext	CopyResource	dx.context	high
+14076B3D0	BinkMoviePlayer::R_Cinematic_Unlock_textures	14076B4F2	47	ID3D11DeviceContext	CopyResource	dx.context	high
+14076B3D0	BinkMoviePlayer::R_Cinematic_Unlock_textures	14076B511	47	ID3D11DeviceContext	CopyResource	dx.context	high
+14076B3D0	BinkMoviePlayer::R_Cinematic_Unlock_textures	14076B535	47	ID3D11DeviceContext	CopyResource	dx.context	high
+14076B900	BinkMoviePlayer::R_Cinematic_Lock_textures	14076B982	14	ID3D11DeviceContext	Map	dx.context	high
+14076B900	BinkMoviePlayer::R_Cinematic_Lock_textures	14076B9BA	14	ID3D11DeviceContext	Map	dx.context	high
+14076B900	BinkMoviePlayer::R_Cinematic_Lock_textures	14076B9F4	14	ID3D11DeviceContext	Map	dx.context	high
+14076B900	BinkMoviePlayer::R_Cinematic_Lock_textures	14076BA33	14	ID3D11DeviceContext	Map	dx.context	high
+14076E080	R_TessCodeMeshList	14076E16F	19	ID3D11DeviceContext	IASetIndexBuffer	[unknown+0x0]	medium
+14076E080	R_TessCodeMeshList	14076E2A1	44	ID3D11DeviceContext	RSSetViewports	[unknown+0x0]	medium
+14076E4C0	R_TessRopeMeshList	14076E611	19		slot19	[unknown+0x0]	low
+14076E7F0	R_TessGlassMeshList	14076E937	19	ID3D11DeviceContext	IASetIndexBuffer	state.prim.device	medium
+14076EB40	R_TessMarkMeshList	14076ECBB	19		slot19	[unknown+0x0]	low
+14076EB40	R_TessMarkMeshList	14076EE3E	8		slot8	[unknown+0x0]	low
+14076F480	R_TessParticleCloudList	14076F5D2	19	ID3D11DeviceContext	IASetIndexBuffer	state.prim.device	medium
+14076F6A0	R_DrawXModelSkinnedUncached	14076F70F	19		slot19	[unknown+0x0]	low
+14076F7A0	R_DrawXModelSkinnedModelSurf	14076F80F	19	ID3D11DeviceContext	IASetIndexBuffer	state.prim.device	medium
+14076F8A0	R_TessXModelSkinnedDrawSurfList	14076FC9E	44	ID3D11DeviceContext	RSSetViewports	state.prim.device	medium
+14076FE80	R_TessXModelRigidDrawSurfList	140770281	44	ID3D11DeviceContext	RSSetViewports	state.prim.device	medium
+1407702D0	R_TessXModelRigidSkinnedDrawSurfList	140770479	44	ID3D11DeviceContext	RSSetViewports	state.prim.device	medium
+140770BC0	R_TessTrianglesList	140770CD7	19	ID3D11DeviceContext	IASetIndexBuffer	state.prim.device	medium
+140771000	R_TessBModel	140771149	19		slot19	[unknown+0x0]	low
+140771000	R_TessBModel	14077120B	8		slot8	[unknown+0x0]	low
+140771830	R_SetupPassPerObjectArgs	14077195D	8	ID3D11DeviceContext	PSSetShaderResources	state.prim.device	medium
+140771BD0	R_SetPassShaderStableArguments	140771D83	8	ID3D11DeviceContext	PSSetShaderResources	state.prim.device	medium
+140771BD0	R_SetPassShaderStableArguments	140771EB3	8	ID3D11DeviceContext	PSSetShaderResources	state.prim.device	medium
+140771F20	R_SetIndexDataIndexCount	140771FC2	14	ID3D11DeviceContext	Map	dx.context	high
+140771F20	R_SetIndexDataIndexCount	140771FFC	15	ID3D11DeviceContext	Unmap	dx.context	high
+140771F20	R_SetIndexDataIndexCount	140772023	19	ID3D11DeviceContext	IASetIndexBuffer	state.prim.device	medium
+140772070	R_UpdateVertexDecl	1407720C9	17	ID3D11DeviceContext	IASetInputLayout	state.prim.device	medium
+140772070	R_UpdateVertexDecl	14077212C	11	ID3D11DeviceContext	VSSetShader	state.prim.device	medium
+140772160	R_SetupPass	1407721EE	9	ID3D11DeviceContext	PSSetShader	state.prim.device	medium
+140772240	R_SetVertexData	1407722BF	14	ID3D11DeviceContext	Map	dx.context	high
+140772240	R_SetVertexData	1407722F0	15	ID3D11DeviceContext	Unmap	dx.context	high
+140772330	R_DrawXModelSurfLitInternal	1407725AA	19	ID3D11DeviceContext	IASetIndexBuffer	state.prim.device	medium
+140772CF0	R_DrawTriangles	140772D4B	19		slot19	[unknown+0x0]	low
+1407731E0	R_DrawStaticModelSurf	140773242	19	ID3D11DeviceContext	IASetIndexBuffer	state.prim.device	medium
+140773360	R_DrawStaticModelLitNoPrepass	1407733C6	19	ID3D11DeviceContext	IASetIndexBuffer	state.prim.device	medium
+140773360	R_DrawStaticModelLitNoPrepass	1407734A5	8		slot8	unknown	low
+140773660	R_DrawStaticModelLitLightmapVCNoPrepass	1407736CB	19		slot19	[unknown+0x0]	low
+140773660	R_DrawStaticModelLitLightmapVCNoPrepass	1407737BE	8		slot8	unknown	low
+140773660	R_DrawStaticModelLitLightmapVCNoPrepass	1407738A0	18		slot18	unknown	low
+140773660	R_DrawStaticModelLitLightmapVCNoPrepass	1407739FB	18		slot18	unknown	low
+1407743D0	R_SetStreamsForBspSurface	1407744E3	18		slot18	[unknown+0x0]	low
+140774500	R_DrawBspDrawSurfsLit	14077470C	8		slot8	[unknown+0x0]	low
+140774500	R_DrawBspDrawSurfsLit	140774791	8		slot8	[unknown+0x0]	low
+140774C30	Store_ImageUploadVolume	140774D12	7		slot7	[arg0+0x0]	low
+140774C30	Store_ImageUploadVolume	140774D7B	14	ID3D11DeviceContext	Map	dx.context	high
+140774C30	Store_ImageUploadVolume	140774E6A	15	ID3D11DeviceContext	Unmap	dx.context	high
+140774C30	Store_ImageUploadVolume	140774EAB	2	IUnknown	Release	unknown	medium
+140774F80	Store_ImageUploadData	140775031	7		slot7	arg0	low
+140774F80	Store_ImageUploadData	140775044	10		slot10	unknown	low
+140774F80	Store_ImageUploadData	14077508E	48	ID3D11DeviceContext	UpdateSubresource	dx.context	high
+140774F80	Store_ImageUploadData	1407750AD	2	IUnknown	Release	unknown	medium
+140775300	R_GetDirectDrawAvailableVidMem	14077534E	23		slot23	arg0	low
+140775300	R_GetDirectDrawAvailableVidMem	14077535E	2	IUnknown	Release	unknown	medium
+1407753B0	R_GetDirectDrawTotalVidMem	140775443	20		slot20	unknown	low
+1407753B0	R_GetDirectDrawTotalVidMem	140775461	2	IUnknown	Release	unknown	medium
+1407753B0	R_GetDirectDrawTotalVidMem	1407754A4	23		slot23	arg0	low
+1407753B0	R_GetDirectDrawTotalVidMem	1407754C0	2	IUnknown	Release	unknown	medium
+14077AAD0	R_DrawSunShadowMapCallback	14077AB44	50	ID3D11DeviceContext	ClearRenderTargetView	state.prim.device	medium
+14077AAD0	R_DrawSunShadowMapCallback	14077AB71	53	ID3D11DeviceContext	ClearDepthStencilView	state.prim.device	medium
+14077AAD0	R_DrawSunShadowMapCallback	14077ABE2	45	ID3D11DeviceContext	RSSetScissorRects	state.prim.device	medium
+14077AAD0	R_DrawSunShadowMapCallback	14077AC29	45	ID3D11DeviceContext	RSSetScissorRects	state.prim.device	medium

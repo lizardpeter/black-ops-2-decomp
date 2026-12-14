@@ -6,6 +6,7 @@
 #define T6_SOURCE "gfx_d3d/r_init.cpp"
 #if defined(T6_STORE) && defined(T6_VULKAN)
 #include "gfx_d3d/r_store_local.h"
+#include "enhanced/enhanced_files.h"
 #include "enhanced/gfx_vk/vk_renderer.h"
 #include "enhanced/gfx_vk/vk_win32.h"
 #include <stdio.h>
@@ -56,7 +57,7 @@ void LogLine(const char *text)
 	if (s_log == nullptr)
 	{
 		wchar_t path[600];
-		DWORD n = GetModuleFileNameW(GetModuleHandleW(L"t6_enhanced.dll"), path, 520);
+		DWORD n = GetModuleFileNameW(GetModuleHandleW(T6_ENHANCED_DLL), path, 520);
 		if (n == 0 || n >= 520)
 		{
 			s_log = INVALID_HANDLE_VALUE;
@@ -64,7 +65,7 @@ void LogLine(const char *text)
 		}
 		while (n != 0 && path[n - 1] != L'\\' && path[n - 1] != L'/')
 			--n;
-		const wchar_t *name = L"t6_vulkan.log";
+		const wchar_t *name = T6_VULKAN_LOG;
 		for (int i = 0; name[i] != 0; ++i)
 			path[n++] = name[i];
 		path[n] = 0;

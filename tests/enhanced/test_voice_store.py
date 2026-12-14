@@ -5,7 +5,7 @@ Reuses tests/differential/test_win_voice.py's mixer model (x64 there for the Sto
 import test_win_voice as v
 
 PATCH = "P0001"
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 MIXER_STATE = range(v.MODEL, v.MIXERS + 0x20 * 16)
 TABLE = v.STORE_G["s_waveInLineInfo"]
 

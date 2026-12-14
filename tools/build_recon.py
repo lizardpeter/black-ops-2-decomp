@@ -35,7 +35,9 @@ Thread-local variables (`__declspec(thread)`, e.g. threads.cpp's g_dwTlsIndex) a
 and an offset into the TLS block, not an address. The original's TLS index variable (`__tls_index`, x64 `_tls_index`)
 is linked like any data, and each original TLS variable is placed in the DLL's own .tls section at the offset it has
 in the original's TLS template, so the offsets the compiler emits are the original's. Nothing else in the
-reconstruction may use TLS. Ported from ghosts-decomp.
+reconstruction may use TLS. Ported from ghosts-decomp. A thread-local the build doesn't identify has no trap (the
+code would read or write the TLS block at the stand-in's offset): each function that reaches one counts as a trap, so
+an enhanced replacement that can reach it stops the link.
 
 This is the `compiles` gate. It is not byte matching: that needs the original compilers.
 """
@@ -89,6 +91,27 @@ def run(*cmd, quiet_duplicates=False):
         print("\n".join(out))
     if r.returncode:
         raise subprocess.CalledProcessError(r.returncode, cmd)
+
+
+def tls_references(objs):
+    """{thread-local: the functions that reach it}: the targets of SECREL relocations (an offset into the TLS block,
+    which only an original TLS variable placed by tls_asm can give; neither a trap nor an exe slot can), by the
+    function (one section each) the relocation is in."""
+    users = {}
+    hits = subprocess.run(["llvm-objdump", "-r", *map(str, objs)], capture_output=True, text=True, check=True).stdout
+    if "_SECREL" not in hits:
+        return users
+    for obj in objs:
+        out = subprocess.run(["llvm-objdump", "-dr", "--no-show-raw-insn", str(obj)], capture_output=True, text=True,
+                             check=True).stdout
+        fn = None
+        for line in out.splitlines():
+            m = re.match(r"^[0-9a-f]+ <(.+)>:$", line)
+            if m:
+                fn = m.group(1)
+            elif "_SECREL" in line and fn:
+                users.setdefault(line.split()[-1], set()).add(fn)
+    return users
 
 
 def nm(obj, *flags):
@@ -294,8 +317,8 @@ def main():
     triple = ARCH[arch]["triple"]
     reference = symbols.has_map(build)
     vulkan = "--vulkan" in sys.argv
-    if vulkan and (build != "t6mp_msstore" or not enhanced):
-        sys.exit("--vulkan requires --build t6mp_msstore --enhanced")
+    if vulkan and (build not in ("t6mp_msstore", "t6zm_msstore") or not enhanced):
+        sys.exit("--vulkan requires --build t6mp_msstore or t6zm_msstore, and --enhanced")
     # The runtime DLL people run is optimised (-O2; strict aliasing off, as the reconstruction reads the engine's
     # structures through casts the way MSVC allows). The Vulkan build is always: its renderer is the game's hottest
     # code. --optimize does the same for any build (the tests run the Direct3D enhanced build both ways).
@@ -415,6 +438,12 @@ def main():
     rewritten, slots_used = 0, 0
     tls_lo, tls_hi = tls_template(build)
     tls = []
+    # a thread-local the build doesn't identify in its TLS template has no trap: the code would read or write the TLS
+    # block at whatever offset its stand-in got. Every function that reaches one is listed as a trap of its own
+    # ("tls-trap"), so the runtime check (runtime_link.check_reachable) stops a replacement that can reach it.
+    for u, fns in sorted(tls_references(objs + env_objs).items()):
+        if u in undefined and (not where(u) or where(u)[1] != "data" or not tls_lo <= where(u)[0] < tls_hi):
+            hybrid += [f"{fn}\ttls-trap\t{u}" for fn in sorted(fns)]
 
     def tls_var(u, va):
         """An original TLS variable: placed in the DLL's .tls at its offset (tls_asm)."""

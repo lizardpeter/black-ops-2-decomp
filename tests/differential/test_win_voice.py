@@ -3,6 +3,7 @@
 The Windows mixer (winmm.dll) is modelled in the emulated thread's TLS block, which the harness journals and compares
 like the images' globals: each test starts from a set of mixers and checks what both runs leave in them.
 """
+from store_globals import at, store_build  # Store MP globals at the build under test
 import random
 import struct
 
@@ -23,7 +24,7 @@ G = {"winvoice_mic_mute": 0x07ACD71C, "winvoice_mic_reclevel": 0x07ACD614, "winv
      "wavein_current_reclevel": 0x07ACD60C, "recording": 0x07ACD878, "playing": 0x07ACD879,
      "currentRecordingSample": 0x07ACD87C}
 # t6mp_msstore: the saved line table (Mixer_InitWaveInLineInfo 14049F270 clears 0xA0 bytes there)
-STORE_G = {"s_waveInLineInfo": 0x144211720}
+STORE_G = {"s_waveInLineInfo": at(0x144211720)}
 DVARS = {"winvoice_mic_mute": 0x7001, "winvoice_mic_reclevel": 0x7002, "winvoice_save_voice": 0x7003,
          "winvoice_mic_scaler": 0x7004, "winvoice_loopback": 0x7005, "winvoice_voice_level": 0x7006}
 
@@ -386,8 +387,8 @@ CASES = [
     {"name": "Voice_IsClientTalking", "ret": "bool", "builds": SERVER, "inputs": talking_inputs(),
      "fakes": BACKEND_FAKES, "observe": {"Assert_MyHandler": "siiss", "Sys_Milliseconds": ""}},
     {"name": "Mixer_InitWaveInLineInfo", "ret": "void", "imports": IMPORTS,
-     "builds": SERVER + ["t6mp_msstore"],
-     "by_build": {"t6mp_msstore": {"inputs": [
+     "builds": SERVER + [store_build()],
+     "by_build": {store_build(): {"inputs": [
          {"args": [], "setup": store_mixer_setup(mixers(rng.randrange(0, 9), rng.choice([0, 1, 3])), [(1, 9, 9, 9, 9)] * 3)}
          for _ in range(60)]}},
      "inputs": [{"args": [], "setup": setup(model=mixers(rng.randrange(0, 9), rng.choice([0, 1, 3])),

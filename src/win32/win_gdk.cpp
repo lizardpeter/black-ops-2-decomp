@@ -137,6 +137,9 @@ alignas(4) constexpr unsigned char userClass[] =
 	{0x77, 0xd1, 0xac, 0x01, 0xf9, 0x91, 0x63, 0x47, 0xa3, 0x8e, 0xcc, 0xbb, 0x55, 0xce, 0x32, 0xe0};
 alignas(4) constexpr unsigned char userInterface[] =
 	{0xe3, 0x15, 0x94, 0x07, 0x27, 0x67, 0x7f, 0x43, 0x8e, 0x9d, 0x8f, 0x8f, 0x9b, 0x24, 0x39, 0xf7};
+// the XUser interface XUserGetGamertag is on (Store MP 1408AC420): the same class, another interface
+alignas(4) constexpr unsigned char userGamertagInterface[] =
+	{0xc0, 0xfa, 0xf4, 0xce, 0x76, 0x76, 0x94, 0x4a, 0xa1, 0x19, 0x4c, 0x43, 0xf9, 0xeb, 0x5b, 0x74};
 
 void ReleaseInterface(void *object, void **vtable)
 {
@@ -193,6 +196,30 @@ long GdkUserCheckPrivilegeImpl(void *user, unsigned options, unsigned privilege,
 	auto *vtable = *static_cast<void ***>(object);
 	using Method = long (WINAPI *)(void *, void *, unsigned, unsigned, bool *, unsigned *);
 	const long result = reinterpret_cast<Method>(vtable[20])(object, user, options, privilege, hasPrivilege, reason);
+	ReleaseInterface(object, vtable);
+	return result;
+}
+
+// Store MP 140789A60, ZM 1407875A0 (name made up: XUserGetGamertag's dispatch). The gamertag interface's slot 3: the
+// user, the component (0, the classic gamertag), the buffer's size, the buffer and the length written (with its null).
+// Com_Init (1403A24BD) asks for controller 0's into 16 bytes; with no user (the enhanced build's offline player) the
+// GDK fails and leaves the buffer as the caller zeroed it (B0136).
+long GdkUserGetGamertag(void *user, unsigned component, unsigned long long size, char *gamertag,
+                        unsigned long long *used)
+{
+	return GdkUserGetGamertagImpl(user, component, size, gamertag, used);
+}
+
+long GdkUserGetGamertagImpl(void *user, unsigned component, unsigned long long size, char *gamertag,
+                            unsigned long long *used)
+{
+	void *object;
+	const long queryStatus = GdkQueryApi(userClass, userGamertagInterface, &object);
+	if (queryStatus < 0)
+		return queryStatus;
+	auto *vtable = *static_cast<void ***>(object);
+	using Method = long (WINAPI *)(void *, void *, unsigned, unsigned long long, char *, unsigned long long *);
+	const long result = reinterpret_cast<Method>(vtable[3])(object, user, component, size, gamertag, used);
 	ReleaseInterface(object, vtable);
 	return result;
 }

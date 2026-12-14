@@ -77,8 +77,9 @@ GetFrameStatistics GetLastPresentCount""".split()
 assert len(DEVICE) == 43 and len(CONTEXT) == 115 and len(SWAPCHAIN) == 18
 METHODS = {"ID3D11Device": DEVICE, "ID3D11DeviceContext": CONTEXT, "IDXGISwapChain": SWAPCHAIN}
 
-# The Store's dx (include/gfx_d3d/r_dx.h): offsets of the COM pointers it holds.
-DX = 0x1427F1D80
+# The Store's dx (include/gfx_d3d/r_dx.h): offsets of the COM pointers it holds (the same in both Store builds); its
+# address is the build's records/names.tsv row, set by main()
+DX = None
 DX_SIZE = 0x3C810
 
 
@@ -222,7 +223,7 @@ def classify_receiver(prov):
         va = int(prov[7:], 16)
         if va in STATE_GLOBALS:
             return "gfxCmdBufState.prim.device", "ID3D11DeviceContext", "high"
-        if DX <= va < DX + DX_SIZE:
+        if DX is not None and DX <= va < DX + DX_SIZE:
             f = dx_field(va - DX)
             if f:
                 return f[0], f[1], "high"
@@ -239,8 +240,8 @@ def main():
     data = exe.read_bytes()
     if hashlib.sha256(data).hexdigest() != spec["exe"]["sha256"]:
         sys.exit("exe sha256 does not match target.toml")
-    if build != "t6mp_msstore":
-        sys.exit("dx offsets are mapped for t6mp_msstore only")
+    if build not in ("t6mp_msstore", "t6zm_msstore"):
+        sys.exit("dx offsets are mapped for the Store builds only (t6mp_msstore, t6zm_msstore)")
     pe = pefile.PE(data=data, fast_load=True)
     base = pe.OPTIONAL_HEADER.ImageBase
     text = next(s for s in pe.sections if s.Name.rstrip(b"\0") == b".text")
@@ -248,11 +249,28 @@ def main():
     text_bytes = text.get_data()
 
     fns = []
-    with open(ROOT / "analysis" / build / "functions.tsv", newline="") as f:
-        for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
-            va, size = int(r["va"], 16), int(r["size"])
-            if text_va <= va < text_va + len(text_bytes) and size:
-                fns.append((va, size))
+    root = {}  # a chained .pdata part's function
+    listing = ROOT / "analysis" / build / "functions.tsv"
+    if listing.exists():  # Ghidra's functions
+        with open(listing, newline="") as f:
+            for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+                va, size = int(r["va"], 16), int(r["size"])
+                if text_va <= va < text_va + len(text_bytes) and size:
+                    fns.append((va, size))
+    else:  # a build without a Ghidra analysis (t6zm_msstore): .pdata, every non-leaf function and its chained parts
+        parent = {}
+        with open(ROOT / "analysis" / build / "pdata.tsv", newline="") as f:
+            for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+                va, size = int(r["va"], 16), int(r["size"])
+                if text_va <= va < text_va + len(text_bytes) and size:
+                    fns.append((va, size))
+                    if r.get("part_of"):
+                        parent[va] = int(r["part_of"], 16)
+        for va in parent:
+            top = va
+            while top in parent:
+                top = parent[top]
+            root[va] = top
     names, sources = {}, {}
     handler_table = None
     with open(ROOT / "records" / "names.tsv", newline="") as f:
@@ -262,6 +280,9 @@ def main():
                 sources[int(r["va"], 16)] = r["source"]
             if r["build"] == build and r["kind"] == "data" and r["name"] == "gfxCmdBufState":
                 STATE_GLOBALS.add(int(r["va"], 16) + STATE_PRIM_DEVICE)
+            if r["build"] == build and r["kind"] == "data" and r["name"] == "dx":
+                global DX
+                DX = int(r["va"], 16)
             if r["build"] == build and r["kind"] == "data" and r["name"] == "DB_RemoveXAssetHandler":
                 handler_table = int(r["va"], 16)
     status = {}
@@ -307,6 +328,10 @@ def main():
             recv, iface, conf = classify_receiver(prov)
             per_fn.append([va, insn.address, m.disp // 8, recv, iface, conf, prov])
         sites += per_fn
+    if DX is None:
+        sys.exit(f"records/names.tsv has no dx row for {build}")
+    for s_ in sites:
+        s_[0] = root.get(s_[0], s_[0])
 
     # The renderer's own object files: the span holding the middle 90% of the functions records/names.tsv attributes
     # to gfx_d3d sources, widened to 64 KiB (the outliers are inlined helpers the linker placed elsewhere). Other

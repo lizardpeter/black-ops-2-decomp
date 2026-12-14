@@ -28,3 +28,12 @@ vs_c1d5bfc76d91d1b1  5 written output components skipped in every run (0 with an
 vs_c3e0752b9b823997  4 written output components skipped in every run (0 with an undefined reference value, 4 unstable)
 vs_c40c43f10aa11400  1 written output components skipped in every run (0 with an undefined reference value, 1 unstable)
 vs_ca16fc9ae55f5025  2 written output components skipped in every run (0 with an undefined reference value, 2 unstable)
+# Zombies' zones (tools/shaders/extract.py --build t6zm_msstore): vertex shaders hashing with the chained
+# dot(x, (81.24, 17.35, 37.35, 59.39)) noise
+vs_2d77951d3162f470  1 written output components skipped in every run (0 with an undefined reference value, 1 unstable)
+vs_3b1870d33b48b6a8  1 written output components skipped in every run (0 with an undefined reference value, 1 unstable)
+vs_4efeca9188ceffa4  1 written output components skipped in every run (0 with an undefined reference value, 1 unstable)
+vs_8b1d545e10258149  1 written output components skipped in every run (0 with an undefined reference value, 1 unstable)
+vs_9e1eb9243159753d  1 written output components skipped in every run (0 with an undefined reference value, 1 unstable)
+vs_c68735b316eb452a  1 written output components skipped in every run (0 with an undefined reference value, 1 unstable)
+vs_ff775923026c96f8  1 written output components skipped in every run (0 with an undefined reference value, 1 unstable)

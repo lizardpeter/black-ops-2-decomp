@@ -5,7 +5,7 @@ import struct
 import test_demonware_net_start as faithful
 
 PATCH = "P0015"
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 # offsets in include/demonware/bd_net_start.h's BdNetStartParams (x64)
 OFFSETS = {"publicAddress": 56, "publicPort": 188, "upnpConfig": 368}
 

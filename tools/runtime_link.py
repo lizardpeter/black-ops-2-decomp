@@ -98,7 +98,8 @@ _MAP_LINE = re.compile(r"^\s*\w+:\w+\s+(\S+)\s+([0-9a-fA-F]{16})\s")
 
 def check_reachable(dll, recon_map, hybrid_rows, roots):
     """No trap is reachable from the replacements. Follows direct calls and jumps, and any reference to the start of a
-    function (thread procedures, window procedures), through the linked DLL; a thunk into the exe ends a path."""
+    function (thread procedures, window procedures), through the linked DLL; a thunk into the exe ends a path. A
+    function that reaches a thread-local the build doesn't identify (build_recon.py's tls-trap rows) is a trap too."""
     at, addr = {}, {}
     for line in recon_map.read_text().splitlines():
         m = _MAP_LINE.match(line)
@@ -112,6 +113,8 @@ def check_reachable(dll, recon_map, hybrid_rows, roots):
             traps[addr[sym]] = sym
         elif kind == "unresolved-data" and f"t6x@{sym}" in addr:
             traps[addr[f"t6x@{sym}"]] = sym
+        elif kind == "tls-trap" and sym in addr:  # a function reaching a thread-local the build doesn't identify
+            traps[addr[sym]] = f"{sym} uses thread-local {row.split(chr(9))[2]}"
     starts = sorted(at)
     text = subprocess.run(["llvm-objdump", "-d", "--no-show-raw-insn", str(dll)], capture_output=True,
                           text=True, check=True).stdout

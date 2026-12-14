@@ -187,7 +187,7 @@ void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configF
 	EnhancedConfig_AddToBuffer(localClientNum);
 	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));
 	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));
-	OfflinePlayerName_Update();
+	OfflinePlayerName_UpdateAtStartup();
 }
 
 #endif

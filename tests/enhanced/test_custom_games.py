@@ -1,17 +1,18 @@
 """Exercise the opt-in Custom Games transition through the shipped DLL."""
+from store_globals import at  # Store MP globals at the build under test
 import struct
 
 from harness import Writer
 from unicorn import x86_const as x86
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0012"
 
 
 def check_custom_games_opens_native_lobby_once(ctx):
     machine = ctx.m
-    state_pointer = 0x14265E878
-    stats_schema_pointer = 0x1425A1BF0
+    state_pointer = at(0x14265E878)
+    stats_schema_pointer = at(0x1425A1BF0)
     state = 0x30010000
     stack = state + 0x100
     lua_ready = False
@@ -91,7 +92,7 @@ def check_custom_games_opens_native_lobby_once(ctx):
     def devmap_calls(mode):
         result, _, _, observed_calls = machine.call(
             redirect, [b"mp_la\0"], "void",
-            setup=lambda writer: writer.u32(0x143ED9A14, mode),
+            setup=lambda writer: writer.u32(at(0x143ED9A14), mode),
             fakes=devmap_fakes, observe={activate: "ib"},
         )
         assert result is None, result
@@ -125,7 +126,7 @@ def check_custom_games_opens_native_lobby_once(ctx):
 
 
 def check_devmap_fallback_matches_original(ctx):
-    mode_flags = 0x143ED9A14
+    mode_flags = at(0x143ED9A14)
     original = ctx.original("CL_MapLoading_SetupDevmapParty")
     reconstruction = ctx.enhanced("CL_MapLoading_SetupDevmapParty")
     observed = {
@@ -139,9 +140,9 @@ def check_devmap_fallback_matches_original(ctx):
     for mode, condition, backup in ((0, 0, 0), (2, 0, 0), (4, 0, 0), (0, 4, 0), (9, 0, 1)):
         def setup(writer):
             writer.u32(mode_flags, mode)
-            writer.u32(0x143ED8224, condition)
-            writer.u32(0x141EF91E8, 1)
-            writer.u8(0x141EF8675, backup)
+            writer.u32(at(0x143ED8224), condition)
+            writer.u32(at(0x141EF91E8), 1)
+            writer.u8(at(0x141EF8675), backup)
 
         args = [b"mp_la\0"]
         stock = ctx.m.call(original, args, "void", setup=setup, fakes=fakes, observe=observed)

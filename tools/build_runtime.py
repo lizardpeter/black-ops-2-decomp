@@ -99,8 +99,8 @@ def main():
     build = args.build
     if args.renderer_native and build != "t6mp_msstore":
         parser.error("--renderer-native is only available for t6mp_msstore")
-    if args.vulkan and build != "t6mp_msstore":
-        parser.error("--vulkan is only available for t6mp_msstore")
+    if args.vulkan and build not in ("t6mp_msstore", "t6zm_msstore"):
+        parser.error("--vulkan is only available for the Store builds (t6mp_msstore, t6zm_msstore)")
     exe = pefile.PE(str(original_exe(build)), fast_load=True)
     out = ROOT / "build" / build / ("runtime-vulkan" if args.vulkan else "runtime")
     dll_name = TARGETS[build]

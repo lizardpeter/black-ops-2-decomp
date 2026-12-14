@@ -7,7 +7,13 @@
 // without an Xbox user (the offline player of win_gdk.cpp), so nothing fills the field and the name is blank.
 //
 // Here the name is a setting, `name` (archived, so t6_enhanced.cfg keeps it; "Player" until set), and the record's field
-// follows it whenever no Xbox user is signed in: once the startup configs have run, and each frame after.
+// follows it: once the startup configs have run, when controller 0 isn't signed in, and each frame after. The offline
+// player counts as signed in too (state 2, as the enhanced build's sign-in leaves it), so state alone can't tell it
+// from an Xbox user. Com_Init's gamertag copy, which comes after the startup configs, can: for the offline player
+// it copies an empty gamertag, clearing the field's first byte (the name read "\0layer" and the lobby showed none).
+// So each frame the field follows the setting while it is empty or still holds what this file last wrote; an Xbox
+// user's gamertag is neither, and stays. The startup copy keeps the state check, so it never takes the place of the
+// gamertag Com_Init is about to copy.
 #if defined(T6_STORE)
 #include "enhanced/live_offline_name.h"
 
@@ -24,6 +30,7 @@ namespace
 {
 constexpr int signedIn = 2;
 const dvar_t *s_name;
+char s_writtenName[32];  // what this file last put in the field
 }  // namespace
 
 void OfflinePlayerName_Register()
@@ -32,13 +39,37 @@ void OfflinePlayerName_Register()
 		s_name = _Dvar_RegisterString("name", "Player", DVAR_ARCHIVE);
 }
 
-void OfflinePlayerName_Update()
+const char *OfflinePlayerName()
 {
-	if (!s_name || store_143051578 == signedIn)
-		return;  // an Xbox user's gamertag is the game's own
-	const char *name = s_name->current.string && *s_name->current.string ? s_name->current.string : "Player";
+	return s_name && s_name->current.string && *s_name->current.string ? s_name->current.string : "Player";
+}
+
+namespace
+{
+void CopyName()
+{
+	const char *name = OfflinePlayerName();
 	if (!I_strncmp(store_143052692, name, sizeof(store_143052692) - 1))
 		return;
 	I_strncpyz(store_143052692, name, sizeof(store_143052692));
+	I_strncpyz(s_writtenName, store_143052692, sizeof(s_writtenName));
+}
+}  // namespace
+
+void OfflinePlayerName_UpdateAtStartup()
+{
+	if (!s_name || store_143051578 == signedIn)
+		return;  // Com_Init copies a signed-in player's gamertag next, into an empty field only
+	CopyName();
+}
+
+void OfflinePlayerName_Update()
+{
+	if (!s_name)
+		return;
+	const bool ours = !store_143052692[0] || (s_writtenName[0] && !I_strncmp(store_143052692, s_writtenName, sizeof(s_writtenName) - 1));
+	if (store_143051578 == signedIn && !ours)
+		return;  // an Xbox user's gamertag is the game's own
+	CopyName();
 }
 #endif
