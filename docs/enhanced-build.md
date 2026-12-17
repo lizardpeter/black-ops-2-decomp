@@ -52,6 +52,14 @@ start it over instead of running past it (P0043, B0030). A shader argument's mat
 within the material's table, and a multi-row pixel constant's rows all go stale (P0044, B0032, B0033). B0021 (the
 device on the default adapter) was already fixed by P0031.
 
+**P0045 to P0047, textures and targets.** Half-float and 16-bit RGBA textures are uploaded with their full row pitch,
+and a volume texture's mip is mapped once, as the one subresource it is, with each depth slice copied at its own
+offset (P0045, B0118, B0119). The screenshot resamplers use every channel of the pixel size they're given and no
+longer write a pixel past the source (P0046, B0042). Every device call that makes the frame's own targets is
+checked: a failure names the step and its HRESULT on the console and stops the renderer, instead of going on with a
+null or stale pointer (P0047, B0073). Each HRESULT is held in a local before its object is checked, because as two
+arguments of one call the x64 ABI evaluates them right to left and would read the object before the call made it.
+
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
 game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS it is 127 ms, shorter than a healthy
