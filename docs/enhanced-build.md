@@ -44,6 +44,14 @@ copied in only when it fits (P0040, B0115). The window procedure, the picture lo
 file for both renderers (`enhanced/win32/win_wndproc.cpp`, `enhanced/webm/url_load.cpp`,
 `enhanced/demo/demo_playback.cpp`), the Vulkan build's differences under `T6_VULKAN`.
 
+**P0041 to P0044, more of the ledger.** The window procedure's session lock pauses only a game that isn't paused and
+ends only its own pause; WM_MOVE and the cursor caches are checked (P0041, B0111 to B0113). After a video restart the
+settings match what the display did: a refused switch into or out of exclusive fullscreen, or a refused mode, puts
+r_fullscreen or r_mode back (P0042, B0060). Immediate-mode vertices that don't fit what is left of the frame's buffer
+start it over instead of running past it (P0043, B0030). A shader argument's material constant or texture is looked up
+within the material's table, and a multi-row pixel constant's rows all go stale (P0044, B0032, B0033). B0021 (the
+device on the default adapter) was already fixed by P0031.
+
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
 game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS it is 127 ms, shorter than a healthy

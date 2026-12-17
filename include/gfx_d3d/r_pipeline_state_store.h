@@ -176,6 +176,7 @@ struct Material {
 };
 static_assert(offsetof(Material,surfaceTypeBits)==0x1c,"Store Material surfaceTypeBits");
 static_assert(offsetof(Material,stateBitsEntry)==0x30,"Store Material stateBitsEntry");
+static_assert(offsetof(Material,textureCount)==0x54 && offsetof(Material,constantCount)==0x55,"Store Material counts");
 static_assert(offsetof(Material,techniqueSet)==0x60,"Store Material techniqueSet");
 static_assert(offsetof(Material,textureTable)==0x68,"Store Material textureTable");
 static_assert(offsetof(Material,constantTable)==0x70,"Store Material constantTable");

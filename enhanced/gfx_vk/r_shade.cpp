@@ -4,6 +4,7 @@
 // src/gfx_d3d/r_shade_store.cpp.
 #define T6_SOURCE "gfx_d3d/r_shade.cpp"
 #if defined(T6_STORE) && defined(T6_VULKAN)
+#include "enhanced/material_lookup.h"
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/gfx_vk/engine_objects.h"
 #include <string.h>
@@ -81,8 +82,8 @@ void R_SetupPassPerObjectArgs(const StoreCmdBufContext *context)
 	} while (arg->type == MTL_ARG_CODE_PIXEL_SAMPLER);
 }
 
-// 140774090 (MP; ZM 140771BD0, SP 140615850), Vulkan: the faithful function with its texture binds the renderer's;
-// the unbounded table scans are kept (bugs.tsv B0032).
+// 140774090 (MP; ZM 140771BD0, SP 140615850), Vulkan: the faithful function with its texture binds the renderer's,
+// and its table lookups bounded (P0044, B0032: enhanced/material_lookup.h).
 void R_SetPassShaderStableArguments(const StoreCmdBufContext *context, unsigned int argCount, const MaterialShaderArgument *arg)
 {
 	const Material *material = context->state->material;
@@ -91,13 +92,20 @@ void R_SetPassShaderStableArguments(const StoreCmdBufContext *context, unsigned 
 	{
 		do
 		{
-			while (constDef->nameHash != arg->u.nameHash)
-				++constDef;
+			const MaterialConstantDef *def =
+				Material_FindByHash(constDef, material->constantTable, material->constantCount, arg->u.nameHash);
 			GfxCmdBufState *state = context->state;
+			if (def == nullptr)  // not in the table: nothing set
+			{
+				++arg;
+				if (--argCount == 0)
+					return;
+				continue;
+			}
 			const unsigned offset = arg->location.offset;
 			const unsigned buffer = arg->buffer;
 			state->vertexConstState[buffer][offset >> 2] = ~0ull;
-			memcpy(state->prim.constants[buffer] + offset, constDef->literal, arg->size);
+			memcpy(state->prim.constants[buffer] + offset, def->literal, arg->size);
 			state->prim.constantsDirty[buffer] = true;
 			++arg;
 			if (--argCount == 0)
@@ -125,8 +133,16 @@ void R_SetPassShaderStableArguments(const StoreCmdBufContext *context, unsigned 
 		do
 		{
 			const Material *curMat = context->state->material;
-			while (texDef->nameHash != arg->u.nameHash)
-				++texDef;
+			const MaterialTextureDef *def =
+				Material_FindByHash(texDef, material->textureTable, material->textureCount, arg->u.nameHash);
+			if (def == nullptr)  // not in the table: nothing bound
+			{
+				++arg;
+				if (--argCount == 0)
+					return;
+				continue;
+			}
+			texDef = def;
 			GfxImage *image = texDef->image;
 			const unsigned char sampState = texDef->samplerState;
 			if (texDef->isMatureContent != 0 && context->source->input.data->hideMatureContent != 0)
@@ -247,16 +263,19 @@ void R_SetupPass(const StoreCmdBufContext *context, unsigned int passIndex)
 }
 
 // 140774700 (MP; ZM 140772240, SP 140615E90), Vulkan: 32-byte vertices appended to the frame's dynamic vertex buffer;
-// nothing starts it over (bugs.tsv B0030, kept).
+// a batch that doesn't fit in what is left starts it over at offset 0 (P0043, B0030: as the Direct3D build's, where
+// Map at 0 is WRITE_DISCARD), and one larger than the whole buffer isn't written.
 int R_SetVertexData(GfxCmdBufState *state, const void *data, int vertexCount)
 {
 	Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
 	const int bytes = vertexCount << 5;
 	GfxVertexBufferState *vb = state->backEndData->dynamicVertexBuffer;
+	if (static_cast<long long>(vb->used) + bytes > vb->total)
+		vb->used = 0;
 	const int used = vb->used;
 	unsigned char *mapped = static_cast<unsigned char *>(Map(vb->buffer, used));
 	unsigned char *dest = mapped != nullptr ? mapped + static_cast<long long>(used) : nullptr;
-	if (dest != nullptr)
+	if (dest != nullptr && bytes >= 0 && bytes <= vb->total)
 		memcpy(dest, data, static_cast<size_t>(bytes));
 	const int offset = vb->used;
 	vb->used = offset + bytes;

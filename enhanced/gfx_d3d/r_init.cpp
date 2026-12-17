@@ -979,9 +979,44 @@ static void R_LeaveFullscreen()
 	DX(ignoreResize) = true;
 	R_SetWndParms(&wndParms);
 	wndParms.hwnd = DX(windows)[0].hwnd;
-	IDXGISwapChain_SetFullscreenState(DX(swapChain), FALSE, nullptr);  // the result is not looked at (B0060)
+	IDXGISwapChain_SetFullscreenState(DX(swapChain), FALSE, nullptr);  // whether it took: R_MatchDvarsToDisplay (P0042)
 	R_UpdateWindowStyle(&wndParms);
 	DX(ignoreResize) = false;
+}
+
+// P0042 (B0060): after a video restart, the dvars put back to what the display did when a change didn't take. A
+// switch into exclusive fullscreen that DXGI refused (the window not in front, the output taken) leaves the swap
+// chain windowed; a switch out that failed leaves it fullscreen; a mode ResizeTarget refused leaves the old size. The
+// original left r_fullscreen and r_mode holding the new values and the window styled for them.
+static void R_MatchDvarsToDisplay(const DvarValue &oldFullscreen, int oldFullscreenMode, bool fullscreenChanged,
+                                  const DvarValue &oldMode, bool modeRefused)
+{
+	bool restyle = false;
+	BOOL inFullscreen = FALSE;
+	if (fullscreenChanged && IDXGISwapChain_GetFullscreenState(DX(swapChain), &inFullscreen, nullptr) >= 0
+	    && (R_FullscreenMode() == 1) != (inFullscreen != FALSE))
+	{
+		// the mode the display is in: exclusive if the swap chain still is, else the one before (windowed when that
+		// was exclusive too); the old value itself when it is that mode, whatever the dvar's type
+		const int now = inFullscreen ? 1 : oldFullscreenMode == 1 ? 0 : oldFullscreenMode;
+		if (now == oldFullscreenMode)
+			Dvar_SetVariant(const_cast<dvar_t *>(r_fullscreen), oldFullscreen, DVAR_SOURCE_INTERNAL);
+		else
+			Dvar_SetIntFromSource(r_fullscreen, now, DVAR_SOURCE_INTERNAL);
+		restyle = true;
+	}
+	if (modeRefused)
+	{
+		Dvar_SetVariant(const_cast<dvar_t *>(r_mode), oldMode, DVAR_SOURCE_INTERNAL);
+		restyle = true;
+	}
+	if (!restyle)
+		return;
+	GfxWindowParms wndParms;
+	R_SetWndParms(&wndParms);
+	wndParms.hwnd = DX(windows)[0].hwnd;
+	R_UpdateWindowStyle(&wndParms);
+	DX(needResizeBuffers) = true;
 }
 
 // src: Store MP 140721060 R_CheckAndApplyVidRestart (name made up). Enhanced (P0034, B0131): after the switch into
@@ -993,6 +1028,10 @@ void R_CheckAndApplyVidRestart()
 	if (!DX(vidRestart))
 		return;
 	bool fullscreenChanged = false, modeChanged = false, aaChanged = false, monitorChanged;
+	const DvarValue oldFullscreen = r_fullscreen->current;  // P0042: what the display has now
+	const int oldFullscreenMode = R_FullscreenMode();
+	const DvarValue oldMode = r_mode->current;
+	bool modeRefused = false;
 	if (!Dvar_ValuesEqual(static_cast<dvarType_t>(r_fullscreen->type), r_fullscreen->current, r_fullscreen->latched))
 	{
 		if (R_FullscreenMode() != 0)
@@ -1039,6 +1078,8 @@ void R_CheckAndApplyVidRestart()
 			IDXGISwapChain_ResizeTarget(DX(swapChain), &swapChainDesc.BufferDesc);
 			R_SetFullscreenOutput();
 			IDXGISwapChain_ResizeTarget(DX(swapChain), &swapChainDesc.BufferDesc);
+			// out and in again: whether it is back in, whatever r_fullscreen did
+			R_MatchDvarsToDisplay(oldFullscreen, oldFullscreenMode, true, oldMode, false);
 			R_UpdateDisplayRefreshRate();
 			R_UpdateRefreshRateList();
 			if (DX(resolutionCallback) != nullptr)
@@ -1057,7 +1098,7 @@ void R_CheckAndApplyVidRestart()
 	if (aaChanged)
 		DX(needResizeBuffers) = true;
 	if (modeChanged)
-		IDXGISwapChain_ResizeTarget(DX(swapChain), &swapChainDesc.BufferDesc);
+		modeRefused = IDXGISwapChain_ResizeTarget(DX(swapChain), &swapChainDesc.BufferDesc) < 0;
 	if (fullscreenChanged)
 	{
 		if (R_FullscreenMode() == 1)
@@ -1090,6 +1131,7 @@ void R_CheckAndApplyVidRestart()
 	{
 		R_UpdateWindowStyle(&wndParms);
 	}
+	R_MatchDvarsToDisplay(oldFullscreen, oldFullscreenMode, fullscreenChanged, oldMode, modeRefused);
 	R_UpdateDisplayRefreshRate();
 	R_UpdateRefreshRateList();
 	if (DX(resolutionCallback) != nullptr)

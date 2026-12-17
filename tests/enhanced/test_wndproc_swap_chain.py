@@ -1,7 +1,7 @@
 """P0038 (B0110): MainWndProc leaves fullscreen only through a swap chain that exists (Store MP and ZM, Direct3D build).
 
 The window procedure in the enhanced build against the original, with tests/differential/test_win_wndproc.py's models:
-- every input of that test (each message, with a swap chain whenever WM_ACTIVATE needs one): the same result, the
+- every input of that test but the session lock's (P0041 changes that; each message, with a swap chain whenever WM_ACTIVATE needs one): the same result, the
   same calls and the same writes;
 - WM_ACTIVATE losing focus in exclusive fullscreen (r_fullscreen 1, WA_INACTIVE, minimized or not) with no swap chain:
   where the original faults, the enhanced build does what it does with one, less IDXGISwapChain::SetFullscreenState:
@@ -28,6 +28,8 @@ def canon(ctx, calls):
 def check_same_as_original(ctx):
     original, enhanced = ctx.original("MainWndProc"), ctx.enhanced("MainWndProc")
     for args, p in wp.PARAMS:
+        if args[1] == wp.WM["WTSSESSION_CHANGE"]:
+            continue  # the session lock's pause is P0041's (test_wndproc_fixes.py)
         want, got = run(ctx, original, args, p), run(ctx, enhanced, args, p)
         assert got[0] == want[0], (args, got[0], want[0])
         assert canon(ctx, got[3]) == canon(ctx, want[3]), (args, got[3], want[3])

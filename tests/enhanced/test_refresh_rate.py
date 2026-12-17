@@ -83,11 +83,18 @@ def check_vid_restart(ctx):
     canon = lambda obs: [(ctx.canon.code(c[0]),) + tuple(c[1:]) for c in obs]
     resized = ("com", "IDXGISwapChain", 14 * 8)
     kept = 0
+    import test_vid_restart_display as vd
     for i, inp in enumerate(case["inputs"]):
-        want = ctx.m.call(ctx.original("R_CheckAndApplyVidRestart"), [], "void", inp["setup"], fakes, observe)
-        got = ctx.m.call(ctx.enhanced("R_CheckAndApplyVidRestart"), [], "void", inp["setup"], fakes, observe)
+        # a swap chain that does what it is asked (P0042 asks it afterwards whether it did): its question left out
+        setup, state = vd.display_follows(inp["setup"])
+        fk = ctx.hooks(vd.fakes(state)[0])
+        want = ctx.m.call(ctx.original("R_CheckAndApplyVidRestart"), [], "void", setup, fk, observe)
+        setup, state = vd.display_follows(inp["setup"])
+        fk = ctx.hooks(vd.fakes(state)[0])
+        got = ctx.m.call(ctx.enhanced("R_CheckAndApplyVidRestart"), [], "void", setup, fk, observe)
         assert not isinstance(got[0], str), (i, got[0])
-        a, b = canon(got[3]), canon(want[3])
+        a = [c for c in canon(got[3]) if c[:3] != ("com",) + vd.GET_FS]
+        b = canon(want[3])
         assert len(a) == len(b), (i, a, b)
         for x, y in zip(a, b):
             if x == y:

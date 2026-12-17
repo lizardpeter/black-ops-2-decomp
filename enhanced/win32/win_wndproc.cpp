@@ -51,6 +51,7 @@ T6_STATIC HCURSOR s_arrowCursor T6_AT("MainWndProc", "arrowCursor");        // 1
 T6_STATIC int s_arrowCursorGuard T6_AT("MainWndProc", "arrowCursorGuard");  // 1444DCFA8: its thread-safe-static guard
 T6_STATIC HCURSOR s_gameCursors800x600[5] T6_AT("MainWndProc", "gameCursors800x600");  // 1444DCFD8 (names made up)
 T6_STATIC HCURSOR s_gameCursors[5] T6_AT("MainWndProc", "gameCursors");      // 1444DCFB0
+bool s_sessionLockPaused;  // P0041: whether cl_paused is the session lock's pause (not static: the tests set it)
 extern int store_uiCursorType;              // 1421212EC (name made up): which of the five game cursors
 extern "C" T6_THREAD int _Init_thread_epoch;  // TLS +0xC (the CRT's)
 extern "C" void _Init_thread_header(int *guard);  // 14078A59C (the CRT's)
@@ -112,8 +113,11 @@ LRESULT WINAPI MainWndProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPARAM lParam)
             AdjustWindowRect(&r,GetWindowLongA(hWnd,GWL_STYLE),FALSE);
             Dvar_SetIntFromSource(vid_xpos,static_cast<short>(lParam)+r.left,DVAR_SOURCE_INTERNAL);
             Dvar_SetIntFromSource(vid_ypos,static_cast<short>(lParam>>16)+r.top,DVAR_SOURCE_INTERNAL);
-            const_cast<dvar_t *>(vid_xpos)->modified=false;  // unchecked, unlike the set above (B0111)
-            const_cast<dvar_t *>(vid_ypos)->modified=false;
+            // P0041 (B0111): checked, as the set above already tolerates a missing dvar
+            if(vid_xpos!=nullptr)
+                const_cast<dvar_t *>(vid_xpos)->modified=false;
+            if(vid_ypos!=nullptr)
+                const_cast<dvar_t *>(vid_ypos)->modified=false;
             if(g_wv.activeApp)
                 IN_Activate(true);  // inline
         }else if(s_wmv.mouseInitialized){  // IN_ActivateMouse(0), inline
@@ -239,7 +243,9 @@ LRESULT WINAPI MainWndProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPARAM lParam)
             SetCursor(s_arrowCursor);
             return 1;
         }
-        if(g_showGameCursor){  // the cursor type indexes the caches unchecked (B0113)
+        // P0041 (B0113): a cursor type outside the five cached cursors is left to Windows' default, where the original
+        // indexed past both caches and the resource ids
+        if(g_showGameCursor && store_uiCursorType>=0 && store_uiCursorType<5){
             if(r_fullscreen!=nullptr && Dvar_GetInt(r_fullscreen)==1 && cls.vidConfig.displayWidth==800
                 && cls.vidConfig.displayHeight==600){
                 HCURSOR cursor=s_gameCursors800x600[store_uiCursorType];
@@ -357,16 +363,18 @@ LRESULT WINAPI MainWndProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPARAM lParam)
             return BROADCAST_QUERY_DENY;
         break;
     case WM_WTSSESSION_CHANGE:
+        // P0041 (B0112): the lock pauses a game that isn't paused, and the unlock ends only that pause, if nothing has
+        // changed it since; the original counted locks in cl_paused itself, so a pause or unpause from elsewhere left
+        // it at -1, or 2
         if(wParam==WTS_SESSION_LOCK){
-            const int paused=Dvar_GetInt(cl_paused)+1;
-            Dvar_SetIntFromSource(cl_paused,paused,DVAR_SOURCE_INTERNAL);
-            if(paused==1)
+            if(!s_sessionLockPaused && Dvar_GetInt(cl_paused)==0){
                 Dvar_SetIntFromSource(cl_paused,1,DVAR_SOURCE_INTERNAL);
+                s_sessionLockPaused=true;
+            }
         }else if(wParam==WTS_SESSION_UNLOCK){
-            const int paused=Dvar_GetInt(cl_paused)-1;
-            if(paused==0)
+            if(s_sessionLockPaused && Dvar_GetInt(cl_paused)==1)
                 Dvar_SetIntFromSource(cl_paused,0,DVAR_SOURCE_INTERNAL);
-            Dvar_SetIntFromSource(cl_paused,paused,DVAR_SOURCE_INTERNAL);
+            s_sessionLockPaused=false;
         }
         break;
     }
