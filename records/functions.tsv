@@ -1140,3 +1140,5 @@ t6zm_msstore	1404A05F0	matches	src/win32/win_wndproc_store.cpp	MainWndProc; test
 CoDMPServer_PC	00643AA0	matches	src/game_mp/g_utils_mp.cpp	G_Spawn; tests/differential/test_g_utils_mp.py
 t6mp_msstore	140309F60	matches	src/game_mp/g_utils_mp.cpp	G_Spawn (SV_LocateGameData inlined; no G_PrintEntities); tests/differential/test_g_utils_mp.py
 t6zm_msstore	14030A2D0	matches	src/game_mp/g_utils_mp.cpp	G_Spawn (SV_LocateGameData inlined; no G_PrintEntities); tests/differential/test_g_utils_mp.py
+t6mp_msstore	14050C200	matches	src/clientscript/cscr_variable_store.cpp	Scr_InitVariables (Store revision: 32-bit child entries, no debug pools); tests/replay/verify_cscr_variable.py
+t6zm_msstore	14050D390	matches	src/clientscript/cscr_variable_store.cpp	Scr_InitVariables (Store revision: 32-bit child entries, no debug pools); tests/replay/verify_cscr_variable.py

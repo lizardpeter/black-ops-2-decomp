@@ -342,12 +342,12 @@ differentially against the C++ version. Same approach as Ghosts.
   `server_mp/`). Make the tick rate configurable on our own server, with lag compensation tuned to it.
 - **Mod support:** custom GSC and maps, loaded from the game folder, as Plutonium does.
 - **Raised asset and engine limits** (fastfile, entity and string table caps), recorded as `limit` rows. The two
-  long-Zombies-game crashes are B0139 (1022 entities, "G_Spawn: no free entities") and B0140 (the script VM's
-  variable pools, "exceeded maximum number of child script variables"). Neither is one constant: entity numbers
-  are 10 bits on the wire (MSG_WriteEntityIndex) and in the client's tables, and script variables are 16-bit
-  indices throughout the VM. A larger entity table can stay local to a Zombies host whose clients are all enhanced
-  (solo is the simple case); the script pools are local to the process. Needs first: G_Spawn (done), G_FreeEntity,
-  the snapshot entity writers and readers, and clientscript/cscr_variable.cpp.
+  long-Zombies-game crashes are B0139 (1022 entities, "G_Spawn: no free entities") and B0140 ("exceeded maximum
+  number of child script variables"). B0140 is fixed (P0048): the Store already had 32-bit child indices and a
+  262143-entry pool, and only its free list stopped at 65535. B0139 is not one constant: entity numbers are 10 bits
+  on the wire (MSG_WriteEntityIndex) and in the client's tables. A larger entity table can stay local to a Zombies
+  host whose clients are all enhanced (solo is the simple case). Needs first: G_Spawn (done), G_FreeEntity and the
+  snapshot entity writers and readers.
 - **Ultrawide and UI scaling:** HUD anchoring, safe areas, menus at any aspect ratio.
 - **Theater and demos** recorded and played back at any frame rate.
 - **Offline progression:** stats and unlocks kept locally (or on our server) without Demonware.

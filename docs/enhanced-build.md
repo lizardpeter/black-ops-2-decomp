@@ -60,6 +60,15 @@ checked: a failure names the step and its HRESULT on the console and stops the r
 null or stale pointer (P0047, B0073). Each HRESULT is held in a local before its object is checked, because as two
 arguments of one call the x64 ABI evaluates them right to left and would read the object before the call made it.
 
+**P0048, four times the script variables** (`enhanced/clientscript/cscr_variable_store.cpp`). Long Zombies games
+end with "exceeded maximum number of child server script variables" (B0140). The Store build had already widened
+the script VM's child variables to 32-bit indices and allocated 262143 of them, but Scr_InitVariables still linked
+the free list with 16-bit values, so the list ended at entry 65535 and three quarters of the pool was never used.
+The enhanced function links all of it; nothing else changes. The check runs natively beside the mapped exe: the
+pools are the original's byte for byte apart from those links, and the original's own allocation and free code
+hands out every one of the 262143 children, takes them back and hands them out again
+(`tests/enhanced/test_script_variables.py`). No child-pool indexing in either exe takes a 16-bit value.
+
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
 game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS it is 127 ms, shorter than a healthy
