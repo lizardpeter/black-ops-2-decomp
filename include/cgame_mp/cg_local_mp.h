@@ -8,11 +8,33 @@
 
 // Only the fields reconstructed code uses, at each build's offsets: the Store revision's cg_t is laid out
 // differently past predictedPlayerState (its offsets from the Store code named beside the static_asserts).
+// A snapshot from the server (0x24000 bytes on the server); only its head.
+struct snapshot_s
+{
+	int snapFlags;
+	int ping;
+	int serverTime;
+	int physicsTime;
+	playerState_s ps;
+};
+
 struct cg_t
 {
 	unsigned char unknown0[0x14];
 	int renderScreen;  // the server PDB's; Demo_HiResScreenshotInternal 1405DF940 sets it around the capture
-	unsigned char unknown18[0x480A8 - 0x18];
+#ifdef T6_STORE
+	unsigned char unknown18[0x30 - 0x18];
+#else
+	unsigned char unknown18[0x24 - 0x18];
+#endif
+	snapshot_s *nextSnap;
+#ifdef T6_STORE
+	unsigned char unknown38[0x4808C - 0x38];
+#else
+	unsigned char unknown28[0x4808C - 0x28];
+#endif
+	int time;
+	unsigned char unknown48090[0x480A8 - 0x48090];
 	playerState_s predictedPlayerState;
 #ifdef T6_STORE
 	unsigned char unknown4AAB0[0x64B54 - 0x4AAB0];
@@ -36,12 +58,17 @@ struct cg_t
 static_assert(__builtin_offsetof(cg_t, predictedPlayerState) == 0x480A8, "cg_t.predictedPlayerState");
 static_assert(__builtin_offsetof(cg_t, weaponSelect) == 0x6B554, "cg_t.weaponSelect");
 static_assert(__builtin_offsetof(cg_t, renderScreen) == 0x14, "cg_t.renderScreen");
+// CG_DrawDisconnect 1400DA680: nextSnap at 0x30 (its ps.commandTime at +0x10), time at 0x4808C
+static_assert(__builtin_offsetof(cg_t, nextSnap) == 0x30, "cg_t.nextSnap");
+static_assert(__builtin_offsetof(cg_t, time) == 0x4808C, "cg_t.time");
+static_assert(__builtin_offsetof(snapshot_s, ps) == 0x10, "snapshot_s.ps");
 // CL_CreateCmd 140194E20 (CL_CopyDamageKickAngles inlined)
 static_assert(__builtin_offsetof(cg_t, damageKickAngles) == 0x64B54, "cg_t.damageKickAngles");
 #else
 static_assert(sizeof(cg_t) == 0x87F00, "cg_t");
 static_assert(__builtin_offsetof(cg_t, predictedPlayerState) == 0x480A8, "cg_t.predictedPlayerState");
 static_assert(__builtin_offsetof(cg_t, damageKickAngles) == 0x64A74, "cg_t.damageKickAngles");
+static_assert(__builtin_offsetof(cg_t, nextSnap) == 0x24 && __builtin_offsetof(cg_t, time) == 0x4808C, "cg_t (server PDB)");
 static_assert(__builtin_offsetof(cg_t, weaponSelect) == 0x69674, "cg_t.weaponSelect");
 #endif
 

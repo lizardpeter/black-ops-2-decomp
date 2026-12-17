@@ -78,6 +78,20 @@ static_assert(sizeof(clientUIActive_t) == 0x458, "clientUIActive_t");
 
 extern clientUIActive_t clientUIActives[1];  // cl_main.cpp
 
+// The connection to the server (0x24360 bytes on the server); only what reconstructed code reads, at the server's
+// offset and the Store revision's (CG_DrawDisconnect 1400DA680's inlined CL_IsServerRestarting).
+struct clientConnection_t
+{
+#ifdef T6_STORE
+	unsigned char unknown0[0x24554];
+#else
+	unsigned char unknown0[0x2434C];
+#endif
+	bool isServerRestarting;
+};
+
+extern clientConnection_t *clientConnections;  // cl_main.cpp: allocated for cl_maxLocalClients
+
 // client/client.h's per-local-client accessors (the asserts name the header as client_mp's sources include it). One
 // local client: the index is always 0.
 
@@ -87,6 +101,15 @@ inline clientUIActive_t *CL_GetLocalClientUIGlobals(LocalClientNum_t localClient
 	assertf_in("c:\\t6\\code\\src\\client_mp\\../client/client.h", 644, (localClientNum == 0),
 	           "(localClientNum) = %i", localClientNum);
 	return &clientUIActives[0];
+}
+
+// 004648D0  client/client.h:683 (inlined in the Store build)
+inline clientConnection_t *CL_GetLocalClientConnection(LocalClientNum_t localClientNum)
+{
+	assert_in("c:\\t6\\code\\src\\client_mp\\../client/client.h", 684, clientConnections);
+	assertf_in("c:\\t6\\code\\src\\client_mp\\../client/client.h", 689, (localClientNum == 0),
+	           "(localClientNum) = %i", localClientNum);
+	return clientConnections;
 }
 
 // 0041D9A0  client/client.h:696
@@ -302,6 +325,11 @@ inline clientActive_t *CL_GetLocalClientGlobals(LocalClientNum_t localClientNum)
 	           "(localClientNum) = %i", localClientNum);
 	return clients;
 }
+
+// cl_cgame_mp.cpp: the cgame's view of the command ring and the connection
+int CL_GetUserCmd(LocalClientNum_t localClientNum, int cmdNumber, usercmd_s *ucmd);
+int CL_GetCurrentCmdNumber(LocalClientNum_t localClientNum);
+bool CL_IsServerRestarting(LocalClientNum_t localClientNum);
 
 // cl_input.cpp
 bool IN_IsTalkKeyHeld();

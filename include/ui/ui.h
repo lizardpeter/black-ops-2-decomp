@@ -7,6 +7,7 @@
 
 struct Font_s;
 struct Material;
+union vec4_t;
 
 // The 640x480 virtual screen's mapping to the window (0x7C bytes, no pointers: the same in every build).
 struct ScreenPlacement
@@ -128,6 +129,17 @@ enum
 
 Font_s *UI_GetFontHandleDefault(float scale);
 Font_s *UI_GetFontHandle(const ScreenPlacement *scrPlace, int fontEnum, float scale);
+int UI_TextWidth(LocalClientNum_t localClientNum, const char *text, int maxChars, Font_s *font, float scale);
+void UI_DrawTextPadding(LocalClientNum_t localClientNum, const ScreenPlacement *scrPlace, const char *text,
+                        int maxChars, Font_s *font, float x, float y, int horzAlign, int vertAlign, float scale,
+                        const vec4_t &color, int style, float padding);
+void UI_DrawText(const ScreenPlacement *scrPlace, const char *text, int maxChars, Font_s *font, float x, float y,
+                 int horzAlign, int vertAlign, float scale, const vec4_t &color, int style,
+                 LocalClientNum_t localClientNum);
+const char *UI_SafeTranslateString(const char *reference);
+// ui_atoms.cpp
+void UI_DrawHandlePic(const ScreenPlacement *scrPlace, float x, float y, float w, float h, int horzAlign,
+                      int vertAlign, const vec4_t &color, Material *material);
 
 // One UI context (0x21B4 bytes on the server); only the fields reconstructed code uses. Pointers in the menu table
 // before menuCount make the x64 offsets larger (tools/pdb/layout64.py; the Store's IN_MouseMove agrees).

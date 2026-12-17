@@ -35,6 +35,13 @@ which copies the gamertag into the party, listed no name before (B0136).
 The menus' player card (top right) showed no name all the same: its expression, GetSelfGamertag, gave a name only to a
 player connected to Xbox Live. P0033 has it give the record's name whenever there is one (B0135).
 
+**P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
+the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
+game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS it is 127 ms, shorter than a healthy
+round trip, so the warning flickered on good connections (B0001). The enhanced build asks the same question of time:
+nothing acknowledged from the last 2116 ms (127 frames at 60 FPS). At 60 FPS it is unchanged; at any other frame rate
+it shows only after the same 2.1 s. Everything else (when it is never shown, what it draws) is the original's.
+
 **P0024, the enhanced build's options in the settings menu** (`enhanced/lui/lui_cod_fileio.cpp`). LUI's menus are
 compiled Lua in the fastfiles, loaded through `LUI_CoD_GetRawFile`. After the menus, `LUI_CoD_Init` requires
 Treyarch's "fastfile of the day" script (`ui_mp/t6/ffotdmp.lua`); for that name the enhanced build hands LUI a file of

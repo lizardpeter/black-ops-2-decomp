@@ -7,11 +7,14 @@
 #define T6_SOURCE "ui/ui_main.cpp"
 
 #include "ui/ui.h"
+#include "gfx_d3d/r_font.h"
 
 #include "universal/dvar.h"
 
 #include "t6_assert.h"
 #include "t6_static.h"
+
+#include <math.h>
 
 void CL_ShowSystemCursor(int show);  // client/cl_input.cpp
 
@@ -70,6 +73,24 @@ void UI_MouseEvent(LocalClientNum_t localClientNum, int x, int y)
 	UiContext *dc = &UI_GetInfo(localClientNum)->uiDC;
 	if (dc->isCursorVisible && dc->menuCount > 0)
 		Display_MouseMove(localClientNum, dc);
+}
+
+// 0070FF80  ui/ui_main.cpp:1122 (inlined in the Store build: CG_DrawDisconnect 1400DA680)
+// The width of text drawn at scale, in virtual pixels, rounded to the nearest.
+int UI_TextWidth(LocalClientNum_t localClientNum, const char *text, int maxChars, Font_s *font, float scale)
+{
+	const float normalizedScale = R_NormalizedTextScale(font, scale);
+	return static_cast<int>(floorf(static_cast<float>(R_TextWidth(localClientNum, text, maxChars, font)) *
+	                               normalizedScale + 0.5f));
+}
+
+// 007134F0  ui/ui_main.cpp:1165 (inlined in the Store build: a UI_DrawTextPadding call)
+void UI_DrawText(const ScreenPlacement *scrPlace, const char *text, int maxChars, Font_s *font, float x, float y,
+                 int horzAlign, int vertAlign, float scale, const vec4_t &color, int style,
+                 LocalClientNum_t localClientNum)
+{
+	UI_DrawTextPadding(localClientNum, scrPlace, text, maxChars, font, x, y, horzAlign, vertAlign, scale, color, style,
+	                   0.0f);
 }
 
 // 00710500  ui/ui_main.cpp:1228

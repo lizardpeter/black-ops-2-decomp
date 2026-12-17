@@ -153,6 +153,20 @@ void Cbuf_Execute(LocalClientNum_t localClientNum, ControllerIndex_t controllerI
 // common.cpp: startup
 void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configFile);
 UIContextIndex_t Com_LocalClient_GetUIContextIndex(LocalClientNum_t localClientNum);
+
+// com_sessionmodes.cpp: which kinds of session are on (a bit per mode)
+enum eSessionModes
+{
+	SESSIONMODE_OFFLINE = 0,
+	SESSIONMODE_SYSTEMLINK = 1,
+	SESSIONMODE_ONLINE = 2,
+	SESSIONMODE_PRIVATE = 3,
+	SESSIONMODE_ZOMBIES = 4,
+	SESSIONMODE_MAX = 5,
+	INVALID_SESSIONMODE = 6,
+};
+bool Com_SessionMode_IsMode(eSessionModes mode);
+bool Com_SessionMode_CanPauseZombiesGame();
 void Com_LocalClient_LastInput_Set(LocalClientNum_t localClientNum, LastInput_t lastInput);
 LastInput_t Com_LocalClient_LastInput_Get(LocalClientNum_t localClientNum);
 

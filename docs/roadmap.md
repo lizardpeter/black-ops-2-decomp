@@ -62,11 +62,13 @@ The plan, on the decoupled tick loop (commands at 5 ms whatever the frame rate):
 
 Found and recorded: the warning counts commands, not time. `CG_DrawDisconnect` shows it when the usercmd from 127
 commands ago is newer than the last acknowledged one. With one command per frame the window is 127 frames: about
-1 s at 125 FPS, 127 ms at 1000 FPS. During kill cams the acknowledged time stops moving, so it shows even sooner.
-That's why it plagues high frame rates and kill cams.
+1 s at 125 FPS, 127 ms at 1000 FPS. That's why it plagues high frame rates.
 
 Fix in two parts:
-- **Measure the right thing:** time since the last acknowledgement against a real threshold.
+- **Measure the right thing:** done (P0036): nothing acknowledged from the last 2116 ms, the original's 127 commands
+  at the 60 FPS `com_maxfps` defaults to in CoDMPServer_PC (the Store exes default to 0, uncapped). Whether
+  `commandTime` really stops in a kill cam isn't checked; if it does, the warning there now takes 2.1 s at any frame
+  rate.
 - **Decouple command generation from frame rate:** a fixed command rate with input sampled at the latest moment
   (late latch). Then the 128-command buffer covers a fixed span of time, and the server doesn't receive one command
   per rendered frame.
@@ -76,8 +78,9 @@ Fix in two parts:
   viewmodel's movement), so it can be changed in one place. To confirm with BO2's own Pmove (slide, dolphin dive,
   mantle) once it runs in the emulator.
 
-Before changing anything, confirm whether a wrapped buffer also costs real command redundancy in `CL_WritePacket`
-(the "interrupted" state may not be purely cosmetic).
+Checked in the server's `CL_WritePacket` (004FCB30): it resends only the commands since the packet `cl_packetdup`
+back, so a wrapped ring costs no resends. Its 32-command cap per packet does lose input above about 960 FPS with the
+default 30 packets a second (B0137); the fixed command rate above removes that too.
 
 First: `cgame_mp/cg_draw_net_mp.cpp`, `client/cl_input.cpp`, `client_mp/cl_input_mp.cpp`.
 
