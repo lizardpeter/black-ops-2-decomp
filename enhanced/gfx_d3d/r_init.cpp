@@ -293,6 +293,9 @@ static HRESULT R_CreateAdapterDevice()
 	return 0;
 }
 
+// E_NOINTERFACE: what a DXGI step that succeeded but gave no object counts as (B0022)
+static const HRESULT R_NO_INTERFACE = static_cast<HRESULT>(0x80004002u);
+
 // src: Store 14071FEA0 R_CreateDeviceInternal. Enhanced: when the flip-model swap chain can't be made, it's made again
 // with the next description down (without the waitable object, then the original swap chain); the device queues at
 // most one frame; and the waitable object is taken (P0007). The device is the one R_PreCreateWindow kept, on the
@@ -354,13 +357,26 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int behaviorFlags, DXGI_SWAP_CHAIN_DES
 	}
 
 	// The swap chain, on the device's own factory: flip model, the next description down when it's refused (P0005)
-	IDXGIDevice1 *dxgiDevice;
-	IDXGIAdapter1 *adapter;
-	IDXGIFactory1 *factory;
-	IUnknown_QueryInterface(DX(device), &IID_IDXGIDevice1, (void **)&dxgiDevice);
+	// B0022: each step's result is checked (the original went on with whatever the failed call left)
+	IDXGIDevice1 *dxgiDevice = nullptr;
+	IDXGIAdapter1 *adapter = nullptr;
+	IDXGIFactory1 *factory = nullptr;
+	HRESULT hr = IUnknown_QueryInterface(DX(device), &IID_IDXGIDevice1, (void **)&dxgiDevice);
+	if (hr >= 0 && !dxgiDevice)
+		hr = R_NO_INTERFACE;
+	if (hr < 0)
+	{
+		DX(swapChain) = nullptr;
+		return hr;
+	}
 	IDXGIDevice1_SetMaximumFrameLatency(dxgiDevice, 1);  // at most one frame queued for the display
-	IDXGIObject_GetParent(dxgiDevice, &IID_IDXGIAdapter1, (void **)&adapter);
-	HRESULT hr = IDXGIObject_GetParent(adapter, &IID_IDXGIFactory1, (void **)&factory);
+	hr = IDXGIObject_GetParent(dxgiDevice, &IID_IDXGIAdapter1, (void **)&adapter);
+	if (hr >= 0 && !adapter)
+		hr = R_NO_INTERFACE;
+	if (hr >= 0)
+		hr = IDXGIObject_GetParent(adapter, &IID_IDXGIFactory1, (void **)&factory);
+	if (hr >= 0 && !factory)
+		hr = R_NO_INTERFACE;
 	if (hr >= 0)
 	{
 		hr = IDXGIFactory1_CreateSwapChain(factory, DX(device), swapChainDesc, &DX(swapChain));
@@ -374,7 +390,8 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int behaviorFlags, DXGI_SWAP_CHAIN_DES
 			                                                       | DXGI_MWA_NO_PRINT_SCREEN);
 		IUnknown_Release(factory);
 	}
-	IUnknown_Release(adapter);
+	if (adapter)
+		IUnknown_Release(adapter);
 	IUnknown_Release(dxgiDevice);
 	if (hr < 0)
 	{
@@ -388,14 +405,17 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int behaviorFlags, DXGI_SWAP_CHAIN_DES
 	bool haveMonitor = false;
 	if (DX(swapChain))
 	{
-		IDXGIOutput *output;
-		IDXGISwapChain_GetContainingOutput(DX(swapChain), &output);
+		// B0022: no containing output (DXGI_ERROR_NOT_FOUND: the window is on no output of this adapter) leaves the
+		// system metrics below, as a failed GetMonitorInfoA does
+		IDXGIOutput *output = nullptr;
 		DXGI_OUTPUT_DESC outputDesc;
-		IDXGIOutput_GetDesc(output, &outputDesc);
-		IUnknown_Release(output);
+		const bool haveOutput = IDXGISwapChain_GetContainingOutput(DX(swapChain), &output) >= 0 && output
+		                        && IDXGIOutput_GetDesc(output, &outputDesc) >= 0;
+		if (output)
+			IUnknown_Release(output);
 		MONITORINFO monitorInfo;
 		monitorInfo.cbSize = sizeof(monitorInfo);
-		if (GetMonitorInfoA(outputDesc.Monitor, &monitorInfo))
+		if (haveOutput && GetMonitorInfoA(outputDesc.Monitor, &monitorInfo))
 		{
 			DX(adapterNativeWidth) = monitorInfo.rcMonitor.right - monitorInfo.rcMonitor.left;
 			DX(adapterNativeHeight) = monitorInfo.rcMonitor.bottom - monitorInfo.rcMonitor.top;
@@ -414,9 +434,10 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int behaviorFlags, DXGI_SWAP_CHAIN_DES
 	if (wndParms->fullscreen)
 		R_SetFullscreenOutput();
 	R_UpdateDisplayRefreshRate();  // P0034
-	BOOL fullscreen;
-	IDXGISwapChain_GetFullscreenState(DX(swapChain), &fullscreen, 0);
-	if (!fullscreen && wndParms->fullscreen)
+	// B0022: the window is minimized only when the swap chain says it isn't fullscreen (a failed query says nothing)
+	BOOL fullscreen = FALSE;
+	const bool fullscreenKnown = IDXGISwapChain_GetFullscreenState(DX(swapChain), &fullscreen, 0) >= 0;
+	if (fullscreenKnown && !fullscreen && wndParms->fullscreen)
 		ShowWindow(wndParms->hwnd, SW_MINIMIZE);
 
 	D3D11_BUFFER_DESC bufferDesc;

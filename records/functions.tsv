@@ -1136,3 +1136,4 @@ t6zm_msstore	1404731C0	matches	src/universal/q_shared.cpp	Info_SetValueForKey (I
 t6zm_msstore	140473440	matches	src/universal/q_shared.cpp	Info_SetValueForKey_Big (Info_RemoveKey inlined; the Store build compiled its Com_Printf warnings out); tests/differential/test_q_shared.py
 t6mp_msstore	1400DA680	matches	src/cgame_mp/cg_draw_net_mp.cpp	CG_DrawDisconnect (CL_IsServerRestarting, CL_GetCurrentCmdNumber, CL_GetUserCmd, Com_SessionMode_IsMode, ScrPlace_GetView, UI_GetFontHandle, UI_TextWidth and UI_DrawText inlined); tests/differential/test_cg_draw_net_mp.py
 t6zm_msstore	1400DC640	matches	src/cgame_mp/cg_draw_net_mp.cpp	CG_DrawDisconnect (CL_IsServerRestarting, CL_GetCurrentCmdNumber, CL_GetUserCmd, Com_SessionMode_IsMode, ScrPlace_GetView, UI_GetFontHandle, UI_TextWidth and UI_DrawText inlined); tests/differential/test_cg_draw_net_mp.py
+t6zm_msstore	1404A05F0	matches	src/win32/win_wndproc_store.cpp	MainWndProc; tests/differential/test_win_wndproc.py

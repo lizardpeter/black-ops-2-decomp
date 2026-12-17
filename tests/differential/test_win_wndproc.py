@@ -15,30 +15,32 @@ from unicorn import x86_const as x86
 from com import ComModel
 from harness import OBJECTS, TLS_BLOCK
 
+from store_globals import at  # Store MP globals at the build under test
 STORE = "t6mp_msstore"
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 STATE = {}
 rng = random.Random(1999)
 
-G_WV = 0x1421E4510              # WinVars_t: hWnd +0x10, activeApp +0x20, isMinimized +0x24, sysMsgTime +0x38
-S_WMV = 0x14420E658             # WinMouseVars_t: oldButtonState +0, mouseActive +0xC, mouseInitialized +0xD
-IN_APPACTIVE = 0x14420D61C
-CENTER_X, CENTER_Y = 0x14420E668, 0x14420D59C
-SHOW_CURSOR, SHOW_GAME_CURSOR = 0x1421E2460, 0x142121314
-CURSOR_TYPE = 0x1421212EC
-DISPLAY_SIZE = 0x142CC0658       # cls.vidConfig.displayWidth, displayHeight
-CURSORS_800, CURSORS = 0x1444DCFD8, 0x1444DCFB0
-ARROW, GUARD, SIZING = 0x1444DCFA0, 0x1444DCFA8, 0x1444DCFAC
-DISABLE_VID_RESTART, STORE_140E61798, RENDERER_INIT = 0x1441FC3CA, 0x140E61798, 0x1427E7511
-PRIMARY, VIDCONFIG = 0x140A53D88, 0x14282E5C0
-TIME_BASE, TIME_INIT = 0x1421E448C, 0x14449E974
-DX = 0x1427F1D80
+G_WV = at(0x1421E4510)              # WinVars_t: hWnd +0x10, activeApp +0x20, isMinimized +0x24, sysMsgTime +0x38
+S_WMV = at(0x14420E658)             # WinMouseVars_t: oldButtonState +0, mouseActive +0xC, mouseInitialized +0xD
+IN_APPACTIVE = at(0x14420D61C)
+CENTER_X, CENTER_Y = at(0x14420E668), at(0x14420D59C)
+SHOW_CURSOR, SHOW_GAME_CURSOR = at(0x1421E2460), at(0x142121314)
+CURSOR_TYPE = at(0x1421212EC)
+DISPLAY_SIZE = at(0x142CB7C80) + 0x89D8  # cls.vidConfig.displayWidth, displayHeight
+CURSORS_800, CURSORS = at(0x1444DCFD8), at(0x1444DCFB0)
+ARROW, GUARD, SIZING = at(0x1444DCFA0), at(0x1444DCFA8), at(0x1444DCFAC)
+DISABLE_VID_RESTART, STORE_140E61798, RENDERER_INIT = at(0x1441FC3CA), at(0x140E61798), at(0x1427E7511)
+PRIMARY, VIDCONFIG = at(0x140A53D88), at(0x14282E5C0)
+TIME_BASE, TIME_INIT = at(0x1421E448C), at(0x14449E974)
+DX = at(0x1427F1D80)
 SWAP_CHAIN, WINDOWS, NEED_RESIZE, IGNORE_RESIZE, RES_TABLE = (DX + 0x3C7F8, DX + 0x3C7D8, DX + 0x485, DX + 0x487,
                                                               DX + 0x1CF20)
 EPOCH = TLS_BLOCK + 0xC         # the CRT's _Init_thread_epoch
-DVAR_SLOTS = {"in_mouse": 0x1421E2468, "r_fullscreen": 0x1427E7230, "r_previousFullscreen": 0x1427E7280,
-              "vid_xpos": 0x1427E7288, "vid_ypos": 0x1427E7278, "r_mode": 0x1427E6F98, "cl_paused": 0x141F04888,
-              "r_autopriority": 0x144211810}
-MSH_MOUSEWHEEL = 0x144211808
+DVAR_SLOTS = {"in_mouse": at(0x1421E2468), "r_fullscreen": at(0x1427E7230), "r_previousFullscreen": at(0x1427E7280),
+              "vid_xpos": at(0x1427E7288), "vid_ypos": at(0x1427E7278), "r_mode": at(0x1427E6F98), "cl_paused": at(0x141F04888),
+              "r_autopriority": at(0x144211810)}
+MSH_MOUSEWHEEL = at(0x144211808)
 
 HWND, OTHER = 0x5150, 0x9999
 BASE = OBJECTS + 0x1C0000
@@ -385,7 +387,8 @@ def lparam_for(msg):
     return rng.choice([0, 1, 0x001C0001, 0xC01C0001, 0x20380001])
 
 
-def inputs(n=900, alt_enter=80):
+def params(n=900, alt_enter=80):
+    """(args, p) for every input: the message's arguments and setup(p)'s memory picture."""
     out = []
     messages = list(WM.values()) + [0xC0DE, 0xC0DE]
     for k in range(n + alt_enter):
@@ -425,11 +428,18 @@ def inputs(n=900, alt_enter=80):
              # leaving exclusive fullscreen on WM_ACTIVATE needs a swap chain: the original faults without one (B0110)
              "swap": 1 if msg == WM["ACTIVATE"] else rng.choice([0, 1, 1, 1]), "ignore_resize": rng.choice([0, 0, 0, 1]),
              "resolutions": rng.choice([RESOLUTIONS, RESOLUTIONS[:2], []])}
-        out.append({"args": [HWND, msg, wparam, lparam], "setup": setup(p)})
+        out.append(([HWND, msg, wparam, lparam], p))
     return out
 
 
+PARAMS = params()
+
+
+def inputs():
+    return [{"args": args, "setup": setup(p)} for args, p in PARAMS]
+
+
 CASES = [
-    {"name": "MainWndProc", "ret": "int64", "builds": [STORE], "fakes": FAKES, "observe": SEEN, "imports": IMPORTS,
+    {"name": "MainWndProc", "ret": "int64", "builds": BUILDS, "fakes": FAKES, "observe": SEEN, "imports": IMPORTS,
      "inputs": inputs()},
 ]

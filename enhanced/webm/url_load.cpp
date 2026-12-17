@@ -1,12 +1,18 @@
-// enhanced/gfx_vk/url_load.cpp: WebM/url_load.cpp's downloaded pictures for the Vulkan renderer: the faithful file
-// (src/webm/url_load_store.cpp) with each texture the renderer's CPU-writable one (vk_texture.h) and its Map and Unmap
-// the renderer's. Its original functions that need no change are declared, not repeated.
+// enhanced/webm/url_load.cpp: WebM/url_load.cpp's downloaded pictures (the faithful file is
+// src/webm/url_load_store.cpp), for both renderers.
+// - Both: a download is read at most to the loader's 1 MB buffer, and a picture larger than it is refused (P0039,
+//   B0106: the original read the server's content length into it, unbounded).
+// - Direct3D: the texture's Map result is checked (B0105).
+// - Vulkan: each texture the renderer's CPU-writable one (vk_texture.h) and its Map and Unmap the renderer's; so
+//   Url_Load_Jpeg is here too (Direct3D's is the faithful one).
 #define T6_SOURCE "WebM/url_load.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
+#ifdef T6_VULKAN
 #include "gfx_d3d/r_pipeline_state_store.h"  // GfxImage, for engine_objects.h
 #include "enhanced/gfx_vk/vk_renderer.h"
 #include "enhanced/gfx_vk/engine_objects.h"
+#endif
 #include "t6_static.h"
 #include <string.h>
 #undef Com_sprintf  // r_store_local.h maps it to _snprintf for the renderer files; this one calls Com_sprintf 140471EC0
@@ -176,6 +182,7 @@ static inline unsigned char *stbi_jpeg_load_from_memory_yuv(unsigned char *buffe
 Material *Material_RegisterHandle(const char *name,int imageTrack,bool errorIfMissing,int waitTime);
 int Com_sprintf(char *dest,int size,const char *fmt,...);
 
+#ifdef T6_VULKAN
 // 1404828B0: queues a download of url into the material's first image and returns the request's id, or 0 when the
 // loader isn't made, the material or its image is missing, the image is a 1-pixel placeholder, or no request is free.
 // The console clears the image at once; the Store build only makes it a CPU-writable A8 texture (initially black)
@@ -239,6 +246,7 @@ int Url_Load_Jpeg(const char *url,const char *materialName)
     __sync_sub_and_fetch(&glob->lock.writeCount,1);
     return id;
 }
+#endif
 // 140482C20: the loader's worker, run by its thread in a loop. With a bandwidth URL set it reads from it for half a
 // second, then counts the bytes read in the next second as the bandwidth (0 if a read failed). Then it takes the
 // pending requests in order until none is left or the loader is being destroyed: each is downloaded whole into the
@@ -325,7 +333,18 @@ void Url_Load_Work()
         url.funcs=nullptr;
         url.impl=nullptr;
         if(url.Open(request->url,false)){
-            const int length=WebM_Url_Read(&url,url_loadGlob->buffer,url.length,false);
+            // P0039 (B0106): WebM_Url's read (140492420) reads until the server stops sending, up to the size it is
+            // given (the content length when that is -1): the original gave it the server's content length, so a
+            // picture over 1 MB ran past the buffer into the decoder's pool and the loader's state. A picture that
+            // says it is larger is refused unread; one of unknown length (negative) is read to the buffer's size,
+            // and refused if it fills it (there may be more)
+            const int bufferSize=static_cast<int>(sizeof(url_loadGlob->buffer));
+            int length=-2;
+            if(url.length<=bufferSize){
+                length=WebM_Url_Read(&url,url_loadGlob->buffer,url.length>=0?url.length:bufferSize,false);
+                if(url.length<0 && length>=bufferSize)
+                    length=-2;
+            }
             WebM_Url_Close(&url);
             if(length>0){
                 glob=url_loadGlob;
@@ -342,6 +361,7 @@ void Url_Load_Work()
                     && uvHeight*2<=image->height){
                     image->width=static_cast<unsigned short>(width+uvWidth);
                     image->height=static_cast<unsigned short>(height);
+#ifdef T6_VULKAN
                     // Vulkan: GetDesc's test, and the texture made again as the renderer's CPU-writable A8_UNORM one
                     // at the image's size
                     if(!Vk_IsCpuWritable(image,image->width,image->height))
@@ -351,6 +371,50 @@ void Url_Load_Work()
                     // checked (B0105), the renderer's can fail (no copy free) and then the picture is not written
                     UrlLoadMappedSubresource mapped={};
                     if(Vk_MapImage(image,&mapped.data,&mapped.rowPitch)){
+#else
+                    void *resource;
+                    UrlLoadTexture2DDesc desc;
+                    T6_COM_CALL(image->texture.basemap,7,void(WINAPI *)(void *,void **),&resource);  // GetResource
+                    T6_COM_CALL(resource,10,void(WINAPI *)(void *,UrlLoadTexture2DDesc *),&desc);    // GetDesc
+                    T6_COM_CALL(resource,2,unsigned long(WINAPI *)(void *));                          // Release
+                    if(desc.cpuAccessFlags!=0x10000 || desc.width!=image->width || desc.height!=image->height){
+                        if(image->texture.basemap!=nullptr)
+                            T6_COM_CALL(image->texture.basemap,2,unsigned long(WINAPI *)(void *));
+                        desc.miscFlags=0;
+                        desc.width=image->width;
+                        desc.height=image->height;
+                        desc.mipLevels=1;
+                        desc.arraySize=1;
+                        desc.format=0x41;             // DXGI_FORMAT_A8_UNORM
+                        desc.sampleCount=1;
+                        desc.sampleQuality=0;
+                        desc.usage=2;                 // D3D11_USAGE_DYNAMIC
+                        desc.bindFlags=8;             // D3D11_BIND_SHADER_RESOURCE
+                        desc.cpuAccessFlags=0x10000;  // D3D11_CPU_ACCESS_WRITE
+                        void *texture;
+                        do {
+                            T6_COM_CALL(DX(device),5,long(WINAPI *)(void *,const UrlLoadTexture2DDesc *,const void *,
+                                void **),&desc,nullptr,&texture);  // CreateTexture2D
+                        } while(alwaysfails);
+                        UrlLoadShaderResourceViewDesc viewDesc;
+                        viewDesc.format=desc.format;
+                        viewDesc.viewDimension=4;     // D3D11_SRV_DIMENSION_TEXTURE2D
+                        viewDesc.mostDetailedMip=0;
+                        viewDesc.unused=0;
+                        viewDesc.mipLevels=0xffffffff;
+                        do {
+                            T6_COM_CALL(DX(device),7,long(WINAPI *)(void *,void *,const UrlLoadShaderResourceViewDesc *,
+                                void *),texture,&viewDesc,image);  // CreateShaderResourceView, into image->texture
+                        } while(alwaysfails);
+                        T6_COM_CALL(texture,2,unsigned long(WINAPI *)(void *));
+                    }
+                    EnterCriticalSection(&s_criticalSectionDxDevice);
+                    T6_COM_CALL(image->texture.basemap,7,void(WINAPI *)(void *,void **),&resource);
+                    UrlLoadMappedSubresource mapped;
+                    // B0105: the picture is written only when Map succeeds (D3D11_MAP_WRITE_DISCARD)
+                    if(T6_COM_CALL(DX(context),14,long(WINAPI *)(void *,void *,unsigned int,unsigned int,unsigned int,
+                        void *),resource,0,4,0,&mapped)>=0){
+#endif
                     const int pitch=mapped.rowPitch;
                     unsigned char *to=mapped.data;
                     const unsigned char *from=yuv;
@@ -376,8 +440,14 @@ void Url_Load_Work()
                         from+=uvWidth;
                         to+=pitch;
                     }
+#ifdef T6_VULKAN
                     Vk_UnmapImage(image);
                     }
+#else
+                    T6_COM_CALL(DX(context),15,void(WINAPI *)(void *,void *,unsigned int),resource,0);  // Unmap
+                    }
+                    T6_COM_CALL(resource,2,unsigned long(WINAPI *)(void *));
+#endif
                     LeaveCriticalSection(&s_criticalSectionDxDevice);
                 }
             }

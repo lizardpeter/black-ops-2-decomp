@@ -1,9 +1,12 @@
-// enhanced/gfx_vk/win_wndproc.cpp: the Store's MainWndProc (win32/win_wndproc.cpp) for the Vulkan renderer: the
-// faithful file (src/win32/win_wndproc_store.cpp) with its two swap chain calls the renderer's. On WM_SIZE the
-// question whether the swap chain is in fullscreen is whether the renderer holds the display; on WM_ACTIVATE leaving
-// fullscreen is asked of the render thread, which owns the swapchain and makes the change before its next frame.
+// enhanced/win32/win_wndproc.cpp: the Store's MainWndProc (win32/win_wndproc.cpp) for both renderers: the faithful
+// file (src/win32/win_wndproc_store.cpp) with its two swap chain calls changed.
+// - Direct3D: WM_ACTIVATE leaves fullscreen only when there is a swap chain (P0038, B0110: the faithful call has no
+//   check, where WM_SIZE in the same procedure has one).
+// - Vulkan: on WM_SIZE the question whether the swap chain is in fullscreen is whether the renderer holds the display;
+//   on WM_ACTIVATE leaving fullscreen is asked of the render thread, which owns the swapchain and makes the change
+//   before its next frame.
 #define T6_SOURCE "win32/win_wndproc.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#ifdef T6_STORE
 #include <cstring>
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_vidconfig.h"
@@ -12,7 +15,9 @@
 #include "qcommon/qcommon.h"
 #include "client/client.h"
 #include "t6_static.h"
+#ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_renderer.h"
+#endif
 
 // win_input.cpp's file statics, which the Store build reads here (inlined IN_ActivateMouse; WM_DISPLAYCHANGE recentres the cursor)
 #ifdef T6_REPLAY
@@ -59,7 +64,9 @@ void Com_Quit_f();                          // 1403A5EE0
 void Cbuf_AddText(LocalClientNum_t localClientNum,const char *text);  // 140391460
 extern "C" int _snprintf(char *buffer,size_t count,const char *format,...);  // 140101390
 void R_SetFullscreenOutput();               // 140720E00
+#ifdef T6_VULKAN
 void R_VkRequestFullscreen(bool enter);     // enhanced/gfx_vk/r_init.cpp
+#endif
 void R_CheckVidRestartDvars();              // 140720F70
 void R_SetWndParms(GfxWindowParms *wndParms);  // 140720AE0
 void R_UpdateWindowStyle(const GfxWindowParms *wndParms);  // 1407206E0
@@ -124,12 +131,20 @@ LRESULT WINAPI MainWndProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPARAM lParam)
             GetClientRect(hWnd,&client);
             if(client.top!=0 || client.bottom!=0){
                 BOOL inFullscreen;
+#ifdef T6_VULKAN
                 // the display not held (IDXGISwapChain::GetFullscreenState's answer): taken again
                 (void)inFullscreen;
                 if(fullscreen==1 && store_rendererInitialized && gfxvk::g_renderer!=nullptr && !DX(ignoreResize)
                     && !gfxvk::g_renderer->device.exclusiveHeld
                     && r_fullscreen!=nullptr && Dvar_GetInt(r_fullscreen)==1)
                     R_SetFullscreenOutput();
+#else
+                if(fullscreen==1 && store_rendererInitialized && DX(swapChain)!=nullptr && !DX(ignoreResize)
+                    && (T6_COM_CALL(DX(swapChain),11,long(WINAPI *)(void *,BOOL *,void **),&inFullscreen,nullptr),
+                        !inFullscreen)  // IDXGISwapChain::GetFullscreenState
+                    && r_fullscreen!=nullptr && Dvar_GetInt(r_fullscreen)==1)
+                    R_SetFullscreenOutput();
+#endif
                 const int height=client.bottom-client.top;
                 const int width=client.right-client.left;
                 if(!DX(ignoreResize) && width!=0 && height!=0
@@ -154,10 +169,17 @@ LRESULT WINAPI MainWndProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPARAM lParam)
             GfxWindowParms wndParms;
             R_SetWndParms(&wndParms);
             wndParms.hwnd=DX(windows)[0].hwnd;
+#ifdef T6_VULKAN
             // SetFullscreenState(FALSE): asked of the render thread, which owns the swapchain (made before its next
             // frame). With no renderer there is nothing to leave (the faithful call has no check: B0110).
             if(gfxvk::g_renderer!=nullptr)
                 R_VkRequestFullscreen(false);
+#else
+            // P0038 (B0110): only a swap chain that exists leaves fullscreen (before it is made, or after
+            // R_CreateDeviceInternal failed and left none, there is nothing to leave)
+            if(DX(swapChain)!=nullptr)
+                T6_COM_CALL(DX(swapChain),10,long(WINAPI *)(void *,BOOL,void *),FALSE,nullptr);  // SetFullscreenState
+#endif
             R_UpdateWindowStyle(&wndParms);
             ShowWindow(hWnd,SW_MINIMIZE);
             s_minimizingFullscreen=false;

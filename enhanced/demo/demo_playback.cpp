@@ -1,8 +1,11 @@
-// enhanced/gfx_vk/demo_playback.cpp: demo/demo_playback.cpp's high-resolution screenshot for the Vulkan renderer: the
-// faithful file (src/demo/demo_playback_store.cpp) with the tile image and its staging copy made and released by the
-// renderer.
+// enhanced/demo/demo_playback.cpp: demo/demo_playback.cpp's high-resolution screenshot (the faithful file is
+// src/demo/demo_playback_store.cpp), for both renderers.
+// - Both: the JPEG never runs past the caller's buffer (P0040, B0115): the encoder writes each piece (the header,
+//   each 16-row stripe, the end) into scratch memory sized past its worst case, and a piece is copied in only when it
+//   fits; one that doesn't is a retry at lower quality, as the original's overrun was.
+// - Vulkan: the tile image and its staging copy made and released by the renderer.
 #define T6_SOURCE "demo/demo_playback.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#ifdef T6_STORE
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_image_release.h"
 #include "gfx_d3d/jpeg_screenshot.h"
@@ -12,9 +15,12 @@
 #include "cgame_mp/cg_local_mp.h"
 #include "demo/demo.h"
 #include "ui/ui.h"
+#ifdef T6_VULKAN
 #include "gfx_d3d/r_pipeline_state_store.h"  // GfxImage, for engine_objects.h
 #include "enhanced/gfx_vk/vk_renderer.h"
 #include "enhanced/gfx_vk/engine_objects.h"
+#endif
+#include <string.h>
 
 extern "C" int alwaysfails;
 extern ID3D11Resource *store_143063C70;  // the tile the frame is resolved into (rb_backend.cpp)
@@ -65,16 +71,31 @@ void SetBool(const dvar_t *dvar,bool value)
     Dvar_SetVariant(const_cast<dvar_t *>(dvar),v,DVAR_SOURCE_INTERNAL);
 }
 
-// A write past the end of the buffer is caught only after the fact: a small overrun retries at a lower quality, one
-// of 32 KB or more is an error (the Xbox 360 does the same).
-bool Overflowed(unsigned char *end,unsigned char *buffer,int bufferSize)
+// P0040 (B0115): the encoder (jpeg_encode::begin 1405CD110, jpeg_screenshot_chunk 1405CD950) writes freely through
+// the pointer it is given, so each piece is written into scratch memory sized past its worst case and copied into the
+// caller's buffer only when it fits. A baseline JPEG's 8x8 block is at most 27 bits of DC (a 16-bit code and 11 bits)
+// and 63 AC coefficients of 26 bits (16 and 10): 209 bytes, 418 if every byte needs a stuffed zero; a 16-row stripe
+// of the 4:2:0 frame is six blocks per 16 columns. The scratch allows 1024 bytes a block, with a stripe more than the
+// frame is wide, and 4 KB for the headers (the tables and markers begin writes are a little over 600 bytes).
+const long long JPEG_BLOCK_BOUND=1024;
+const long long JPEG_HEADER_BOUND=0x1000;
+const long long JPEG_END_BOUND=2*4+2;  // the bit buffer's four bytes, each maybe stuffed, and the EOI marker
+
+long long JpegScratchSize(int width)
 {
-    if(end-buffer<=static_cast<long long>(bufferSize))
+    const long long stripe=(static_cast<long long>(width>0?width:0)/16+2)*6*JPEG_BLOCK_BOUND;
+    return stripe>JPEG_HEADER_BOUND?stripe:JPEG_HEADER_BOUND;
+}
+
+// Copies the piece [scratch, end) to out when it fits in the buffer; false (nothing written) when it doesn't.
+bool AppendPiece(unsigned char *&out,const unsigned char *scratch,const unsigned char *end,unsigned char *buffer,
+    int bufferSize)
+{
+    const long long n=end-scratch;
+    if(n<0 || (out-buffer)+n>static_cast<long long>(bufferSize))
         return false;
-    const int written=static_cast<int>(reinterpret_cast<unsigned long long>(end))
-        -static_cast<int>(reinterpret_cast<unsigned long long>(buffer));
-    if(written>=bufferSize+0x8000)
-        Com_Error(ERR_DROP,"\x15" "Demo_HiResScreenshotInternal: capture overflow (%d)",written-bufferSize+0x8000);
+    memcpy(out,scratch,static_cast<size_t>(n));
+    out+=n;
     return true;
 }
 
@@ -142,12 +163,18 @@ bool Demo_HiResScreenshotInternal(LocalClientNum_t localClientNum,int height,int
     *size=0;
     jpeg_encode encoder;
     int attempt=0;
-    do{
+    const long long scratchSize=JpegScratchSize(width);
+    unsigned char *const scratch=static_cast<unsigned char *>(
+        VirtualAlloc(nullptr,static_cast<SIZE_T>(scratchSize),MEM_COMMIT|MEM_RESERVE,PAGE_READWRITE));
+    if(scratch==nullptr)
+        attempt=3;  // no picture, everything restored below
+    while(attempt<3){
         if(quality>0x800 || done)
             break;
-        unsigned char *out=encoder.begin(buffer,width,height,quality);
-        if(Overflowed(out,buffer,bufferSize)){
+        unsigned char *out=buffer;
+        if(!AppendPiece(out,scratch,encoder.begin(scratch,width,height,quality),buffer,bufferSize)){
             quality*=2;
+            ++attempt;
             continue;
         }
         const int tileCount=((tileWidth-1+width)/tileWidth)*(height/ENCODE_ROWS);
@@ -162,6 +189,7 @@ bool Demo_HiResScreenshotInternal(LocalClientNum_t localClientNum,int height,int
                 const float progress=static_cast<float>(tileIndex)*invTileCount;
                 ++tileIndex;
                 if(store_143063C78==nullptr){
+#ifdef T6_VULKAN
                     // Vulkan: the tile the frame is copied into (R8G8B8A8_UNORM, render target 2's size) and the
                     // staging texture it is read back through; neither result is checked, as in the faithful code
                     // (B0116)
@@ -171,6 +199,30 @@ bool Demo_HiResScreenshotInternal(LocalClientNum_t localClientNum,int height,int
                     store_143063C70=reinterpret_cast<ID3D11Resource *>(gfxvk::CreateStoreImage(textures,&desc));
                     store_143063C78=reinterpret_cast<ID3D11Resource *>(
                         gfxvk::CreateReadbackTexture(textures,desc.width,desc.height,0x1C));
+#else
+                    D3D11_TEXTURE2D_DESC desc;
+                    desc.Width=store_renderTargets[2].width;
+                    desc.Height=store_renderTargets[2].height;
+                    desc.MipLevels=1;
+                    desc.ArraySize=1;
+                    desc.Format=0x1C;  // DXGI_FORMAT_R8G8B8A8_UNORM
+                    desc.SampleDesc.Count=1;
+                    desc.SampleDesc.Quality=0;
+                    desc.Usage=0;
+                    desc.BindFlags=0;
+                    desc.CPUAccessFlags=0;
+                    desc.MiscFlags=0;
+                    do{  // ID3D11Device::CreateTexture2D (slot 5); the result is not checked (B0116)
+                        T6_COM_CALL(DX(device),5,long(WINAPI *)(void *,const D3D11_TEXTURE2D_DESC *,const void *,
+                            ID3D11Resource **),&desc,nullptr,&store_143063C70);
+                    }while(alwaysfails);
+                    desc.Usage=D3D11_USAGE_STAGING;
+                    desc.CPUAccessFlags=D3D11_CPU_ACCESS_READ;
+                    do{
+                        T6_COM_CALL(DX(device),5,long(WINAPI *)(void *,const D3D11_TEXTURE2D_DESC *,const void *,
+                            ID3D11Resource **),&desc,nullptr,&store_143063C78);
+                    }while(alwaysfails);
+#endif
                 }
                 if(store_143063C80==nullptr)
                     store_143063C80=CreateEventA(nullptr,FALSE,FALSE,nullptr);
@@ -203,13 +255,13 @@ bool Demo_HiResScreenshotInternal(LocalClientNum_t localClientNum,int height,int
             }while(tileX<width);
         }
         for(int row=0;row<height && !failed;row+=ENCODE_ROWS){
-            out=jpeg_screenshot_chunk(out,row,&encoder);
-            if(Overflowed(out,buffer,bufferSize)){
+            if(!AppendPiece(out,scratch,jpeg_screenshot_chunk(scratch,row,&encoder),buffer,bufferSize)){
                 failed=true;
                 quality*=2;
             }
         }
         // jpeg_screenshot_done
+#ifdef T6_VULKAN
         // Vulkan: both given back once the frame that last copied into them has finished
         gfxvk::ReleaseEngineTexture(&gfxvk::g_renderer->textures,reinterpret_cast<gfxvk::Image *>(store_143063C70),
             gfxvk::ReleaseFrame());
@@ -217,34 +269,46 @@ bool Demo_HiResScreenshotInternal(LocalClientNum_t localClientNum,int height,int
         gfxvk::ReleaseStagingTexture(&gfxvk::g_renderer->textures,reinterpret_cast<gfxvk::StagingTexture *>(store_143063C78),
             gfxvk::ReleaseFrame());
         store_143063C78=nullptr;
+#else
+        T6_COM_CALL(store_143063C70,2,unsigned long(WINAPI *)(void *));  // Release (B0116: unchecked)
+        store_143063C70=nullptr;
+        T6_COM_CALL(store_143063C78,2,unsigned long(WINAPI *)(void *));
+        store_143063C78=nullptr;
+#endif
         CloseHandle(store_143063C80);
         store_143063C80=nullptr;
         VirtualFree(s_jpegYuv,0,MEM_RELEASE);
         s_jpegYuv=nullptr;
-        if(failed)
+        if(failed){
+            ++attempt;
             continue;
+        }
         // jpeg_encode::end: flush the bit buffer (a 0xFF byte is followed by a stuffed 0), then the EOI marker
+        unsigned char *end=scratch;
         if(encoder.unknown184!=0){
             encoder.unknown180<<=(32-encoder.unknown184)&31;
-            for(unsigned n=(encoder.unknown184+7u)>>3;n!=0;--n){
+            for(unsigned n=(encoder.unknown184+7u)>>3;n!=0 && end-scratch<JPEG_END_BOUND-2;--n){
                 const unsigned char byte=static_cast<unsigned char>(encoder.unknown180>>24);
-                *out++=byte;
+                *end++=byte;
                 if(byte==0xFF)
-                    *out++=0;
+                    *end++=0;
                 encoder.unknown180<<=8;
             }
         }
-        out[0]=0xFF;
-        out[1]=0xD9;
-        out+=2;
-        if(Overflowed(out,buffer,bufferSize)){
+        end[0]=0xFF;
+        end[1]=0xD9;
+        end+=2;
+        if(!AppendPiece(out,scratch,end,buffer,bufferSize)){
             quality*=2;
+            ++attempt;
             continue;
         }
         done=true;
-        *size=static_cast<int>(reinterpret_cast<unsigned long long>(out))
-            -static_cast<int>(reinterpret_cast<unsigned long long>(buffer));
-    }while(++attempt<3);
+        *size=static_cast<int>(out-buffer);
+        ++attempt;
+    }
+    if(scratch!=nullptr)
+        VirtualFree(scratch,0,MEM_RELEASE);
 
     // R_EndHiResShot
     s_hiResShot.active=0;

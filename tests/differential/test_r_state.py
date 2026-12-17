@@ -7687,8 +7687,8 @@ WORK_FAKES = {"?Open@WebM_Url@@QEAA_NPEBD_N@Z": _work_open, "WebM_Capture_Init":
 def work_setup(glob=True, bandwidth=False, pending=1, destroying=False, opens=((True, 3000, 1),), reads=(3000,),
                ticks=(0,), decoded=(8, 4, 4, 2), decode_ok=True, width=12, height=4, desc=None, pitch=16,
                free=17, read_locked=False, write_held=False, reader_on_glob=False, ticks_per_ms=1.0,
-               glob_write_held=False, contend_on_leave=False, write_on_leave=False):
-    """pending: how many requests are queued (each with its own image). opens: (ok, length, impl: 0 none, 1 set,
+               glob_write_held=False, contend_on_leave=False, write_on_leave=False, map_hr=0):
+    """pending: how many requests are queued (each with its own image). map_hr: what Map returns. opens: (ok, length, impl: 0 none, 1 set,
     2 set without a function table) per Open. reads: each Read's result. ticks: the performance counter's values."""
     def setup(w):
         _play_reset(w, sleeps_until_free=2, free_on_sleep=(0x1441FC3B4,) if write_held else ())
@@ -7698,7 +7698,7 @@ def work_setup(glob=True, bandwidth=False, pending=1, destroying=False, opens=((
                      + ((URL_GLOB + 4,) if write_on_leave else ()))
         _work.update(opens=list(opens), open_index=0, reads=list(reads), read_index=0, ticks=list(ticks),
                      tick_index=0, decoded=decoded, decode_ok=decode_ok, time_calls=0)
-        model = play_model(w, desc=desc, pitch=pitch)
+        model = play_model(w, desc=desc, pitch=pitch, map_hr=map_hr)
         play_image(w, model, width=width, height=height)
         w.write(WORK_FUNCS, bytes(0x48) + struct.pack("<QQ", 0x1404B15A0, 0x1404B0F70))
         w.write(WORK_YUV, bytes((i * 11 + 7) & 0xFF for i in range(0x200)))

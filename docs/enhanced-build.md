@@ -35,6 +35,15 @@ which copies the gamertag into the party, listed no name before (B0136).
 The menus' player card (top right) showed no name all the same: its expression, GetSelfGamertag, gave a name only to a
 player connected to Xbox Live. P0033 has it give the record's name whenever there is one (B0135).
 
+**P0037 to P0040, crashes and overruns from the bug ledger.** Device creation checks each DXGI step and doesn't
+describe an output a window isn't on (P0037, B0022). Losing focus in exclusive fullscreen leaves fullscreen only
+through a swap chain that exists (P0038, B0110). A downloaded picture is read at most to the loader's 1 MB buffer,
+and a texture is written only through a Map that succeeded (P0039, B0106, B0105). The high-resolution screenshot's
+JPEG never runs past its buffer: each piece is encoded into scratch memory sized past the format's worst case and
+copied in only when it fits (P0040, B0115). The window procedure, the picture loader and the screenshot are each one
+file for both renderers (`enhanced/win32/win_wndproc.cpp`, `enhanced/webm/url_load.cpp`,
+`enhanced/demo/demo_playback.cpp`), the Vulkan build's differences under `T6_VULKAN`.
+
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
 game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS it is 127 ms, shorter than a healthy
