@@ -346,8 +346,10 @@ differentially against the C++ version. Same approach as Ghosts.
   number of child script variables"). B0140 is fixed (P0048): the Store already had 32-bit child indices and a
   262143-entry pool, and only its free list stopped at 65535. B0139 is not one constant: entity numbers are 10 bits
   on the wire (MSG_WriteEntityIndex) and in the client's tables. A larger entity table can stay local to a Zombies
-  host whose clients are all enhanced (solo is the simple case). Needs first: G_Spawn (done), G_FreeEntity and the
-  snapshot entity writers and readers.
+  host whose clients are all enhanced (solo is the simple case), but ENTITYNUM_WORLD and ENTITYNUM_NONE are
+  immediates in 138 and 673 Store ZM functions, so it waits until most of the game, server and cgame code is
+  reconstructed. Needs first: G_Spawn (done), G_FreeEntity, the snapshot entity writers and readers, and every
+  function holding those constants.
 - **Ultrawide and UI scaling:** HUD anchoring, safe areas, menus at any aspect ratio.
 - **Theater and demos** recorded and played back at any frame rate.
 - **Offline progression:** stats and unlocks kept locally (or on our server) without Demonware.

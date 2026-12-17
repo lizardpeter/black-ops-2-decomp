@@ -69,6 +69,18 @@ pools are the original's byte for byte apart from those links, and the original'
 hands out every one of the 262143 children, takes them back and hands them out again
 (`tests/enhanced/test_script_variables.py`). No child-pool indexing in either exe takes a 16-bit value.
 
+**P0049, model draw batches.** Consecutive surfaces of one model are drawn as a batch until an entity needs
+different state. The original compared only the lowest bit of the entities' texture override indices, so an
+entity with no override could share a batch with one using override 1, 3 and so on, and be drawn with its textures
+(B0034). The camera pass also compared entities against depth-hack flags of 0 rather than the batch's own, so a
+world surface after a view-model one was drawn in the view-model's depth range (B0035). One check now serves the
+rigid camera pass and the skinned list, in both renderers (`enhanced/include/enhanced/xmodel_break.h`,
+`tests/enhanced/test_xmodel_batches.py`).
+
+**P0050, UI quads with replacement images.** Consecutive UI quad commands were merged into one batch without
+comparing their replacement images, so a run of quads that should each show a different image all showed the
+first one (B0039). The batch now also breaks when the image changes (`tests/enhanced/test_ui_quads_replace.py`).
+
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
 game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS it is 127 ms, shorter than a healthy

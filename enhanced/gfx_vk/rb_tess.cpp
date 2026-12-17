@@ -4,6 +4,7 @@
 #define T6_SOURCE "gfx_d3d/rb_tess.cpp"
 #if defined(T6_STORE) && defined(T6_VULKAN)
 #include "gfx_d3d/r_store_local.h"
+#include "enhanced/xmodel_break.h"
 #define T6_GFX_ENGINE_HELPERS
 #include "enhanced/gfx_vk/engine_objects.h"
 
@@ -546,19 +547,10 @@ unsigned int R_TessXModelSkinnedDrawSurfList(const GfxDrawSurfListArgs *listArgs
         if(info->cameraView!=0){
             const unsigned short nextGfxEntIndex=modelSurf->info.gfxEntIndex;
             if(nextGfxEntIndex!=firstGfxEntIndex){
-                // B0034: inlined R_DrawXModelSurfCheckBreak gates textureOverrideIndex comparison with bitwise & 1
-                // (TEXTURE_OVERRIDE = 1), checking only parity bit 0.
-                unsigned int diff;
-                if(nextGfxEntIndex!=0){
-                    const GfxEntity &ent=data->gfxEnts[nextGfxEntIndex];
-                    diff=((static_cast<unsigned int>(currTextureOverride)^static_cast<unsigned int>(ent.textureOverrideIndex))&1u)
-                        |((ent.renderFxFlags&0x40000000u)^depthHackFlags)
-                        |(firstBurnBits^Store_FloatBits(ent.destructibleBurnAmount))
-                        |(firstMaterialTimeBits^Store_FloatBits(ent.materialTime));
-                } else {
-                    diff=((~static_cast<unsigned int>(currTextureOverride))&1u)|firstBurnBits|firstMaterialTimeBits|depthHackFlags;
-                }
-                if(diff!=0) break;
+                // P0049 (B0034): the whole override index, not its lowest bit
+                const GfxEntity *ent=nextGfxEntIndex!=0?&data->gfxEnts[nextGfxEntIndex]:nullptr;
+                if(Enhanced_XModelEntityBreaksBatch(ent,currTextureOverride,depthHackFlags,firstMaterialTimeBits,firstBurnBits))
+                    break;
             }
         }
     }
