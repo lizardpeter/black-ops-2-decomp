@@ -295,7 +295,8 @@ extern "C" int __cdecl NvAPI_D3D11_CreateDevice(IDXGIAdapter1 *adapter,D3D_DRIVE
                                                 UINT sdkVersion,ID3D11Device **device,D3D_FEATURE_LEVEL *featureLevel,
                                                 ID3D11DeviceContext **immediateContext,int *supportedLevel);
 extern "C" const dvar_t *store_r_monitorCount;                     // 1427E7008
-T6_STATIC const D3D_FEATURE_LEVEL s_featureLevels[3] T6_AT("","s_featureLevels");  // 11_0, 10_1, 10_0
+T6_STATIC const D3D_FEATURE_LEVEL s_featureLevels[3] T6_AT("","s_featureLevels")
+    T6_INIT(={D3D_FEATURE_LEVEL_11_0,D3D_FEATURE_LEVEL_10_1,D3D_FEATURE_LEVEL_10_0});
 const dvar_t *_Dvar_RegisterEnum(const char *dvarName,const char **valueList,int defaultIndex,unsigned int flags);
 // 14071E350 (Xbox 360 client: R_FatalInitError(const char *), r_init.obj). The Store's shows a fixed, localized error
 // box (14049B350) and never reads the message, so link-time code generation dropped the parameter: callers still

@@ -673,6 +673,39 @@ TxaaCtxDX txaaCtx{};
 bool vidRestart = false;
 int lastMaterialWarmed = 0;
 const char *resolutionNameTable[513]{};
+// R_PreCreateWindow's display-mode tables (in r_init_store.cpp, not replayed here)
+unsigned long vendorId = 0;
+int adapterIndex = 0;
+unsigned int monitorCount = 0;
+unsigned int displayModeCount[8]{};
+DXGI_MODE_DESC displayModes[8][512]{};
+char modeText[10240]{};
+const char *monitorResolutionNameTable[8][513]{};
+char monitorModeText[81920]{};
+extern "C" {
+extern const IID IID_IDXGIFactory1;
+const IID IID_IDXGIFactory1{0x770AAE78u,0xF26F,0x4DBA,{0xA8,0x29,0x25,0x3C,0x83,0xD1,0xB3,0x87}};
+const dvar_t *store_r_monitorCount = nullptr;
+}
+// what the start-up functions of r_init_store.cpp (R_PreCreateWindow) and db_registry_store.cpp's asset-pool locks
+// call, none of them replayed here
+extern "C" {
+HRESULT WINAPI CreateDXGIFactory1(const IID *, void **) { return -1; }
+HRESULT WINAPI D3D11CreateDevice(IDXGIAdapter1 *, D3D_DRIVER_TYPE, void *, UINT, const D3D_FEATURE_LEVEL *, UINT, UINT,
+                                 ID3D11Device **, D3D_FEATURE_LEVEL *, ID3D11DeviceContext **) { return -1; }
+BOOL WINAPI EnumDisplaySettingsA(const char *, unsigned int, DEVMODEA *) { return FALSE; }
+int __cdecl NvAPI_Initialize() { return -1; }
+int __cdecl NvAPI_D3D11_CreateDevice(IDXGIAdapter1 *, D3D_DRIVER_TYPE, void *, UINT, const D3D_FEATURE_LEVEL *, UINT, UINT,
+                                     ID3D11Device **, D3D_FEATURE_LEVEL *, ID3D11DeviceContext **, int *) { return -1; }
+}
+[[noreturn]] void R_FatalInitError() { __builtin_trap(); }
+const dvar_t *_Dvar_RegisterEnum(const char *, const char **, int, unsigned int) { return nullptr; }
+dvar_t *Dvar_FindMalleableVar(const char *) { return nullptr; }
+bool Sys_IsMainThread() { return true; }
+void R_BeginRemoteScreenUpdate() {}
+void R_EndRemoteScreenUpdate() {}
+// r_material_store.cpp's Material_LoadForRenderer reads it (not replayed here)
+const dvar_t *store_r_loadForRenderer = nullptr;
 ID3D11Query *fencePool[8]{};
 unsigned int nextFence = 0;
 int targetWindowIndex = 0;

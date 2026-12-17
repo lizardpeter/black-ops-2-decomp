@@ -22,6 +22,11 @@ def main():
     pe=pefile.PE(str(exe),fast_load=True)
     base=pe.OPTIONAL_HEADER.ImageBase
     rows=list(csv.DictReader((ROOT/"records/store-renderer-bindings.tsv").open(),delimiter="\t"))
+    # Zombies identifies some of these aliases from MP (records/names.tsv, evidence citing "MP <va>"): each must be the
+    # same kind and cite this file's MP address
+    zm_rows={r["symbol"]:r for r in csv.DictReader((ROOT/"records/names.tsv").open(),delimiter="\t",
+                                                   quoting=csv.QUOTE_NONE) if r["build"]=="t6zm_msstore"}
+    in_zm=0
     refs={int(x["va"],16) for x in evidence["references"]}
     calls={int(x["target"],16) for x in evidence["calls"] if x["target"]}
     slots=set()
@@ -31,7 +36,10 @@ def main():
         role=r["role"]
         name=r["symbol"]
         assert symbols.resolve("t6mp_msstore",name)==(va,r["kind"]),name
-        assert symbols.resolve("t6zm_msstore",name) is None,name
+        zm=symbols.resolve("t6zm_msstore",name)
+        if zm is not None:
+            assert zm[1]==r["kind"] and f"MP {va:X}" in zm_rows[name]["evidence"],(name,zm)
+            in_zm+=1
         sec=pe.get_section_by_rva(va-base)
         assert sec is not None,name
         if r["kind"]=="function":
@@ -68,6 +76,6 @@ def main():
         assert count>=256,count
         subprocess.run(["clang",build_recon.ARCH["x64"]["triple"],"-c",str(asm),"-o",str(body)],check=True)
         assert body.stat().st_size>0 and hook.stat().st_size>0
-        print(f"{len(rows)} exact MP-only aliases; {len(slots)} result slots; {count} rebased native references; Windows x64 body and hook objects compiled")
+        print(f"{len(rows)} exact MP aliases ({in_zm} also identified in Zombies from MP); {len(slots)} result slots; {count} rebased native references; Windows x64 body and hook objects compiled")
 if __name__=="__main__":
     main()

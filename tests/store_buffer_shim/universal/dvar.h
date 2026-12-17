@@ -59,6 +59,7 @@ int Dvar_GetInt(const dvar_t *dvar);
 float Dvar_GetFloat(const dvar_t *dvar);
 int Dvar_ValuesEqual(dvarType_t type,DvarValue val0,DvarValue val1);
 void Dvar_SetBoolFromSource(const dvar_t *dvar,bool value,DvarSetSource source);
+dvar_t *Dvar_FindMalleableVar(const char *dvarName);
 void Dvar_SetIntFromSource(const dvar_t *dvar,int value,DvarSetSource source);
 void Dvar_SetFloatFromSource(const dvar_t *dvar,float value,DvarSetSource source);
 void Dvar_SetBool(const dvar_t *dvar,bool value);

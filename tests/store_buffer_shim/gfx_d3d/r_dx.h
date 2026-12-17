@@ -1,5 +1,6 @@
 #pragma once
 #define WINAPI __attribute__((ms_abi))
+#define __cdecl __attribute__((ms_abi))  // x64 Windows has one calling convention
 #define T6_COM_CALL(obj,slot,type,...) (((type)((*(void ***)(obj))[slot]))((obj), ##__VA_ARGS__))
 using HRESULT=int;
 using BOOL=int;
@@ -30,7 +31,7 @@ struct HMONITOR__;
 using HMONITOR = HMONITOR__ *;
 struct RECT { LONG left, top, right, bottom; };
 struct MONITORINFO { DWORD cbSize; RECT rcMonitor; RECT rcWork; DWORD dwFlags; };
-enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN = 0, DXGI_FORMAT_R8_UNORM = 61 };
+enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN = 0, DXGI_FORMAT_R8G8B8A8_UNORM = 28, DXGI_FORMAT_R8_UNORM = 61 };
 struct GUID { unsigned int Data1; unsigned short Data2; unsigned short Data3; unsigned char Data4[8]; };
 using IID = GUID;
 struct DXGI_OUTPUT_DESC {
@@ -40,6 +41,67 @@ struct DXGI_OUTPUT_DESC {
     int Rotation;
     HMONITOR Monitor;
 };
+struct DXGI_RATIONAL { UINT Numerator; UINT Denominator; };
+struct DXGI_MODE_DESC {
+    UINT Width;
+    UINT Height;
+    DXGI_RATIONAL RefreshRate;
+    DXGI_FORMAT Format;
+    int ScanlineOrdering;
+    int Scaling;
+};
+// R_PreCreateWindow's device and display-mode listing (gfx_d3d/r_init_store.cpp): DXGI and D3D11 as the Windows SDK
+// declares them, with the SDK's vtable slots and Win32's 32-bit DWORD and 16-bit WCHAR (not Linux's 64-bit unsigned
+// long and 32-bit wchar_t)
+struct IDXGIFactory1;
+struct DXGI_ADAPTER_DESC {
+    char16_t Description[128];
+    UINT VendorId, DeviceId, SubSysId, Revision;
+    __SIZE_TYPE__ DedicatedVideoMemory, DedicatedSystemMemory, SharedSystemMemory;
+    struct { unsigned int LowPart; int HighPart; } AdapterLuid;
+};
+static_assert(sizeof(DXGI_ADAPTER_DESC) == 0x130, "DXGI_ADAPTER_DESC (x64)");
+static_assert(sizeof(DXGI_MODE_DESC) == 0x1C, "DXGI_MODE_DESC");
+enum D3D_DRIVER_TYPE { D3D_DRIVER_TYPE_UNKNOWN = 0 };
+enum D3D_FEATURE_LEVEL { D3D_FEATURE_LEVEL_10_0 = 0xA000, D3D_FEATURE_LEVEL_10_1 = 0xA100, D3D_FEATURE_LEVEL_11_0 = 0xB000 };
+#define D3D11_SDK_VERSION 7
+#define DXGI_ENUM_MODES_SCALING 2u
+#define DXGI_ERROR_NOT_FOUND static_cast<HRESULT>(0x887A0002u)
+#define DXGI_ERROR_MORE_DATA static_cast<HRESULT>(0x887A0003u)
+#define DXGI_ERROR_NOT_CURRENTLY_AVAILABLE static_cast<HRESULT>(0x887A0022u)
+extern "C" HRESULT WINAPI CreateDXGIFactory1(const IID *riid,void **factory);
+extern "C" HRESULT WINAPI D3D11CreateDevice(IDXGIAdapter1 *adapter,D3D_DRIVER_TYPE driverType,void *software,UINT flags,
+                                            const D3D_FEATURE_LEVEL *featureLevels,UINT featureLevelCount,UINT sdkVersion,
+                                            ID3D11Device **device,D3D_FEATURE_LEVEL *featureLevel,
+                                            ID3D11DeviceContext **immediateContext);
+inline HRESULT IDXGIFactory1_EnumAdapters1(IDXGIFactory1 *f,UINT i,IDXGIAdapter1 **a)
+    {return T6_COM_CALL(f,12,HRESULT(WINAPI *)(IDXGIFactory1 *,UINT,IDXGIAdapter1 **),i,a);}
+inline HRESULT IDXGIAdapter_EnumOutputs(IDXGIAdapter1 *a,UINT i,IDXGIOutput **o)
+    {return T6_COM_CALL(a,7,HRESULT(WINAPI *)(IDXGIAdapter1 *,UINT,IDXGIOutput **),i,o);}
+inline HRESULT IDXGIAdapter_GetDesc(IDXGIAdapter1 *a,DXGI_ADAPTER_DESC *d)
+    {return T6_COM_CALL(a,8,HRESULT(WINAPI *)(IDXGIAdapter1 *,DXGI_ADAPTER_DESC *),d);}
+inline HRESULT IDXGIOutput_GetDesc(IDXGIOutput *o,DXGI_OUTPUT_DESC *d)
+    {return T6_COM_CALL(o,7,HRESULT(WINAPI *)(IDXGIOutput *,DXGI_OUTPUT_DESC *),d);}
+inline HRESULT IDXGIOutput_GetDisplayModeList(IDXGIOutput *o,DXGI_FORMAT f,UINT flags,UINT *n,DXGI_MODE_DESC *m)
+    {return T6_COM_CALL(o,8,HRESULT(WINAPI *)(IDXGIOutput *,DXGI_FORMAT,UINT,UINT *,DXGI_MODE_DESC *),f,flags,n,m);}
+#define SM_CXSCREEN 0
+#define SM_CYSCREEN 1
+#define SM_REMOTESESSION 0x1000
+#define ENUM_CURRENT_SETTINGS 0xFFFFFFFFu
+struct DEVMODEA {
+    char dmDeviceName[32];
+    unsigned short dmSpecVersion, dmDriverVersion, dmSize, dmDriverExtra;
+    unsigned int dmFields;
+    unsigned char dmPosition[16];  // the printer fields or dmPosition, dmDisplayOrientation and dmDisplayFixedOutput
+    short dmColor, dmDuplex, dmYResolution, dmTTOption, dmCollate;
+    char dmFormName[32];
+    unsigned short dmLogPixels;
+    unsigned int dmBitsPerPel, dmPelsWidth, dmPelsHeight, dmDisplayFlags, dmDisplayFrequency;
+    unsigned int dmICMMethod, dmICMIntent, dmMediaType, dmDitherType, dmReserved1, dmReserved2, dmPanningWidth,
+                 dmPanningHeight;
+};
+static_assert(sizeof(DEVMODEA) == 156 && __builtin_offsetof(DEVMODEA, dmPelsWidth) == 108, "DEVMODEA");
+extern "C" BOOL WINAPI EnumDisplaySettingsA(const char *deviceName,unsigned int modeNum,DEVMODEA *devMode);
 struct D3D11_MAPPED_SUBRESOURCE {void *pData;unsigned RowPitch,DepthPitch;};
 #define D3D11_MAP_WRITE_DISCARD 4
 // State descriptions (D3D11_BLEND_DESC, D3D11_DEPTH_STENCIL_DESC, D3D11_RASTERIZER_DESC, D3D11_SAMPLER_DESC), with
@@ -124,6 +186,15 @@ extern TxaaCtxDX txaaCtx;
 extern bool vidRestart;
 extern int lastMaterialWarmed;
 extern const char *resolutionNameTable[513];
+// the display modes of up to 8 outputs, 512 each, with their r_mode strings (include/gfx_d3d/r_dx.h's types)
+extern unsigned long vendorId;
+extern int adapterIndex;
+extern unsigned int monitorCount;
+extern unsigned int displayModeCount[8];
+extern DXGI_MODE_DESC displayModes[8][512];
+extern char modeText[10240];
+extern const char *monitorResolutionNameTable[8][513];
+extern char monitorModeText[81920];
 extern ID3D11Query *fencePool[8];
 extern unsigned int nextFence;
 extern int targetWindowIndex;
