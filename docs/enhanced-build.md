@@ -98,6 +98,13 @@ workers. It deliberately helps only those groups: the engine's general assist-an
 the queue, and on the main thread that hung loading a Zombies match, while the restricted version loads and plays one
 (`tests/enhanced/test_frontend_jobs_wait.py`).
 
+**P0055, the microphone mute works.** winvoice_mic_mute only ever muted the Windows recording devices, which P0001
+stopped the game from touching, so in the Store build it muted nothing (B0029). The Store records with DirectSound
+and hands each captured block to Record_QueueAudioDataForEncoding (now reconstructed, `src/groupvoice/record_store.cpp`),
+which scales it, feeds a running WebM stream, and Speex-encodes it into voice packets while the talk key is held.
+Muted, the enhanced version encodes and queues nothing (packets already queued still go), feeds no stream, and
+reports a level of 0 (`tests/enhanced/test_mic_mute.py`). The talking indicator still follows the talk key alone.
+
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
 game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS it is 127 ms, shorter than a healthy
