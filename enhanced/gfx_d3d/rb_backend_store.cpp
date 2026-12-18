@@ -1,7 +1,56 @@
-// gfx_d3d/rb_backend.cpp, Store build, enhanced (both renderers): drawing UI quads with a replacement image.
+// gfx_d3d/rb_backend.cpp, Store build, enhanced (both renderers): debug triangles' normals, UI quads with a replacement
+// image.
 #define T6_SOURCE "gfx_d3d/rb_backend.cpp"
 #ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
+
+// 1407309A0  gfx_d3d/rb_backend.cpp:3572 (CoDMPServer_PC 00A55290)
+// Original Store MP 1407309A0, ZM 14072E550, SP 1405D1780 (server RB_DrawTriangles_Internal 00A55290).
+// Enhanced: P0052, the normal packed from all three components.
+void RB_DrawTriangles_Internal(const Material *material,unsigned char techType,short indexCount,const unsigned short *indices,short vertexCount,const float (*xyzw)[4],const float (*normal)[3],const unsigned int *color,const float (*st)[2]){
+    if(tess.indexCount!=0){
+        RB_EndTessSurface();
+    }
+    Store_Set3DView(&gfxCmdBufSourceState);
+    RB_SetTessTechnique(material,techType);
+    Store_EnsureTessSpace(vertexCount,indexCount);
+
+    for(int i=0;i<indexCount;++i){
+        tess.indices[tess.indexCount+i]=static_cast<unsigned short>(indices[i]+static_cast<unsigned short>(tess.vertexCount));
+    }
+
+    static const float s_packScale[3]={511.0f,523264.0f,535822336.0f};
+    static const unsigned int s_packMask[3]={0x3ffu,0xffc00u,0x3ff00000u};
+    for(int i=0;i<vertexCount;++i){
+        GfxVertex *v=&tess.verts[tess.vertexCount+i];
+        v->xyzw[0]=xyzw[i][0];
+        v->xyzw[1]=xyzw[i][1];
+        v->xyzw[2]=xyzw[i][2];
+        v->xyzw[3]=xyzw[i][3];
+
+        // P0052 (B0040): the normal's own x, y and z, as the server packs them; the original's shuffle chain put x in
+        // the z lane and its mask cleared the other two
+        const float vec[3]={normal[i][0],normal[i][1],normal[i][2]};
+        unsigned int packedNormal=0;
+        for(int k=0;k<3;++k){
+            float n=vec[k];
+            if(n<-1.0f) n=-1.0f;
+            if(n>1.0f) n=1.0f;
+            const float scaled=n*s_packScale[k];
+            int q=0;
+            __asm__("cvtss2si %1, %0" : "=r"(q) : "x"(scaled));
+            packedNormal|=static_cast<unsigned int>(q)&s_packMask[k];
+        }
+        v->normal=packedNormal;
+        v->color=color[i];
+        v->texCoord[0]=st[i][0];
+        v->texCoord[1]=st[i][1];
+    }
+
+    tess.indexCount+=indexCount;
+    tess.vertexCount+=vertexCount;
+    RB_EndTessSurface();
+}
 
 // 140731140  gfx_d3d/rb_backend.cpp:3788 (CoDMPServer_PC 00A55940)
 // Original Store MP 140731140, ZM 14072ECF0, SP 1405D1F20 (server RB_DrawUIQuadsReplaceImageCmd 00A55940).

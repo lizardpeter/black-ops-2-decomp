@@ -81,6 +81,12 @@ rigid camera pass and the skinned list, in both renderers (`enhanced/include/enh
 comparing their replacement images, so a run of quads that should each show a different image all showed the
 first one (B0039). The batch now also breaks when the image changes (`tests/enhanced/test_ui_quads_replace.py`).
 
+**P0051 and P0052, emissive effects and triangle normals.** The emissive effects pass set the resolved scene and
+float-Z images on the global source state instead of the one it was drawing with, so its shaders never saw them
+(B0041); they now go to the active source (`tests/enhanced/test_emissive_fx_source.py`). The immediate triangle
+drawer packed each normal's x into the z field and cleared x and y (B0040); it now packs x, y and z as the server
+does (`tests/enhanced/test_triangle_normals.py`).
+
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
 game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS it is 127 ms, shorter than a healthy
