@@ -1,8 +1,9 @@
-// enhanced/gfx_d3d/r_rendercmds.cpp: the hand-off of a frame to the render thread, timed (P0009).
+// enhanced/gfx_d3d/r_rendercmds.cpp: the hand-off of a frame to the render thread, timed (P0009), with the main thread
+// helping the front end's jobs finish instead of polling them (P0054).
 //
 // The faithful R_ToggleSmpFrameCmd (src/gfx_d3d/r_rendercmds.cpp) with its two waits timed for com_frameTiming: the
 // wait for the render thread (with one frame on the CPU it is already done by then, and returns at once) and the
-// Sleep(0) polls of the front end's jobs (B0028). Store build only.
+// wait for the front end's jobs. Store build only.
 #ifdef T6_STORE
 #include "enhanced/frame_timing.h"
 
@@ -13,15 +14,76 @@
 
 #include <windows.h>
 
-// src: Store 14071B880 R_ToggleSmpFrameCmd. Enhanced: its waits timed.
+extern jqModule fx_spawnModule, fx_update_spotModule, fx_updateModule, fx_update_remainingModule,
+	r_add_staticmodelModule, r_add_staticmodel_sunModule, r_add_bspModule, r_add_bsp_sunModule, r_dpvs_staticModule,
+	r_dpvs_sceneentModule, r_dpvs_dynmodelModule, r_dpvs_dynbrushModule, dobj_skelModule, dobj_skinModule,
+	fx_drawModule, fx_marks_drawModule, r_model_skinModule, nuge_physicsModule, r_add_draw_callsModule;
+extern jqBatchGroup r_sceneentGroup;
+struct jqQueue;
+// The job queue's own help (server jobqueue.cpp): whether the group has queued batches, and running batches on this
+// thread as a temporary worker until the callback says stop. Sys_AssistSingleCallback stops after one batch.
+bool jqAreJobsQueued(jqBatchGroup *GroupID);
+void jqAssistWithBatches(bool (*callback)(void *), void *context, jqBatchGroup *GroupID, jqQueue *Queue);
+bool Sys_AssistSingleCallback(void *context);
+
+// Runs the group's queued batches on this thread, one at a time, until none are queued; true if it ran any. Only the
+// group's own: jqAssistWithBatches given a group pops batches of that group alone.
+static bool R_AssistFrontendGroup(jqBatchGroup *group)
+{
+	bool helped = false;
+	while (jqAreJobsQueued(group))
+	{
+		int count = 1;
+		jqAssistWithBatches(Sys_AssistSingleCallback, &count, group, nullptr);
+		helped = true;
+	}
+	return helped;
+}
+
+// P0054 (B0028): the original waited for the front end's 20 job groups by polling them with Sleep(0) between polls,
+// so the main thread spun while batches waited in the queue for a worker. It now runs those groups' queued batches
+// itself, and yields as the original did only while the last ones execute on workers. Only the front end's own
+// groups: the engine's Sys_AssistAndWaitWorkerCmdInternal goes on to run any batch in the queue, and on the main
+// thread that took a loading job that waits for the main thread (the game hung loading a Zombies match). The
+// original's check that all 20 are idle at once still decides when the frame is handed over. (Each group is named
+// in the code rather than taken from a table: the hybrid link resolves the exe's data only in code.)
+static void R_WaitFrontendWorkerCmds()
+{
+	while (!R_FinishedFrontendWorkerCmds())
+	{
+		bool helped = R_AssistFrontendGroup(&fx_spawnModule.Group);
+		helped |= R_AssistFrontendGroup(&fx_update_spotModule.Group);
+		helped |= R_AssistFrontendGroup(&fx_updateModule.Group);
+		helped |= R_AssistFrontendGroup(&fx_update_remainingModule.Group);
+		helped |= R_AssistFrontendGroup(&r_add_staticmodelModule.Group);
+		helped |= R_AssistFrontendGroup(&r_add_staticmodel_sunModule.Group);
+		helped |= R_AssistFrontendGroup(&r_add_bspModule.Group);
+		helped |= R_AssistFrontendGroup(&r_add_bsp_sunModule.Group);
+		helped |= R_AssistFrontendGroup(&r_dpvs_staticModule.Group);
+		helped |= R_AssistFrontendGroup(&r_dpvs_sceneentModule.Group);
+		helped |= R_AssistFrontendGroup(&r_dpvs_dynmodelModule.Group);
+		helped |= R_AssistFrontendGroup(&r_dpvs_dynbrushModule.Group);
+		helped |= R_AssistFrontendGroup(&r_sceneentGroup);
+		helped |= R_AssistFrontendGroup(&dobj_skelModule.Group);
+		helped |= R_AssistFrontendGroup(&dobj_skinModule.Group);
+		helped |= R_AssistFrontendGroup(&fx_drawModule.Group);
+		helped |= R_AssistFrontendGroup(&fx_marks_drawModule.Group);
+		helped |= R_AssistFrontendGroup(&r_model_skinModule.Group);
+		helped |= R_AssistFrontendGroup(&nuge_physicsModule.Group);
+		helped |= R_AssistFrontendGroup(&r_add_draw_callsModule.Group);
+		if (!helped)
+			Sleep(0);
+	}
+}
+
+// src: Store 14071B880 R_ToggleSmpFrameCmd. Enhanced: its waits timed (P0009); the jobs waited for by helping (P0054).
 void R_ToggleSmpFrameCmd(unsigned int type)
 {
 	long long start = FrameTiming_Now();
 	Sys_WaitRenderer();
 	FrameTiming_Add(FRAME_TIMING_WAIT_RENDERER, start);
 	start = FrameTiming_Now();
-	while (!R_FinishedFrontendWorkerCmds())
-		Sleep(0);
+	R_WaitFrontendWorkerCmds();
 	FrameTiming_Add(FRAME_TIMING_WAIT_JOBS, start);
 	R_UpdateSkinCacheUsage();
 	Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);

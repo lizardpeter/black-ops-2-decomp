@@ -87,6 +87,17 @@ float-Z images on the global source state instead of the one it was drawing with
 drawer packed each normal's x into the z field and cleared x and y (B0040); it now packs x, y and z as the server
 does (`tests/enhanced/test_triangle_normals.py`).
 
+**P0053, the camera reports success.** WebM_camera_Enable returned false on every path, so the UI always
+reported that the camera failed to start (B0098). It now returns true once the camera is running and its image is
+set up (`tests/enhanced/test_camera_enable.py`).
+
+**P0054, the main thread helps the front end's jobs.** Before handing a frame to the render thread, the main thread
+waited for the front end's 20 job groups by polling them with Sleep(0), idle while batches sat in the queue (B0028).
+It now runs those groups' queued batches itself, one at a time, and yields only when the last ones are executing on
+workers. It deliberately helps only those groups: the engine's general assist-and-wait also runs any other batch in
+the queue, and on the main thread that hung loading a Zombies match, while the restricted version loads and plays one
+(`tests/enhanced/test_frontend_jobs_wait.py`).
+
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
 game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS it is 127 ms, shorter than a healthy

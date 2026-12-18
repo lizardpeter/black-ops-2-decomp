@@ -214,9 +214,8 @@ extern int store_webmCaptureInterval;           // 144261B60: grab every this ma
 // size and copied to a staging texture; from the second frame on the capture thread is told which one to map
 // (Sys_SetWebMStreamingEvent, inlined). The immediate context's state is read out first and set back after. Unpaced,
 // a frame is grabbed every store_webmCaptureInterval frames once the thread has taken the last one; paced, only
-// while store_webmCaptureUnpacedSeen is set. The state is put back with the vertex and pixel shaders swapped, the
-// class instances it reads are never released and the topology is reset to a triangle list rather than restored
-// (bugs.tsv B0087).
+// while store_webmCaptureUnpacedSeen is set. The topology goes back to a triangle list, the renderer's standing one
+// (bugs.tsv B0087, kept).
 void WebM_Capture_Frame()
 {
     if(!store_1421E2467)

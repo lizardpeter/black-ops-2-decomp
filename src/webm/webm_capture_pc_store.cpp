@@ -283,9 +283,9 @@ static void Store_ReleaseIfSet(void *object)
 // size and copied to a staging texture; from the second frame on the capture thread is told which one to map
 // (Sys_SetWebMStreamingEvent, inlined). The immediate context's state is read out first and set back after. Unpaced,
 // a frame is grabbed every store_webmCaptureInterval frames once the thread has taken the last one; paced, only
-// while store_webmCaptureUnpacedSeen is set. The state is put back with the vertex and pixel shaders swapped, the
-// class instances it reads are never released and the topology is reset to a triangle list rather than restored
-// (bugs.tsv B0087).
+// while store_webmCaptureUnpacedSeen is set. The topology goes back to a triangle list, the renderer's standing one
+// (R_InitContext and every worker command buffer set it), rather than what was read; the shaders' class instances are
+// read but there are none to release or pass back (the game's shaders use no class linkage). bugs.tsv B0087 (kept).
 void WebM_Capture_Frame()
 {
     if(!store_1421E2467)
@@ -314,19 +314,19 @@ void WebM_Capture_Frame()
         return;
     }
     void *const context=DX(context);
-    void *savedRenderTarget,*savedDepthStencil,*savedTexture,*savedPixelShader,*savedVertexShader,*savedSampler;
+    void *savedRenderTarget,*savedDepthStencil,*savedTexture,*savedVertexShader,*savedPixelShader,*savedSampler;
     void *savedRasterState,*savedDepthState,*savedBlendState,*savedInputLayout;
-    void *pixelClassInstance,*vertexClassInstance;
-    unsigned int pixelClassCount=1;
+    void *vertexClassInstance,*pixelClassInstance;
     unsigned int vertexClassCount=1;
+    unsigned int pixelClassCount=1;
     unsigned int viewportCount=1;
     unsigned int stencilRef,sampleMask;
     float blendFactor[4];
     float savedViewports[6*16];
     T6_COM_CALL(context,89,void(WINAPI *)(void *,unsigned int,void **,void **),1u,&savedRenderTarget,&savedDepthStencil);  // OMGetRenderTargets
     T6_COM_CALL(context,73,void(WINAPI *)(void *,unsigned int,unsigned int,void **),0u,1u,&savedTexture);  // PSGetShaderResources
-    T6_COM_CALL(context,76,void(WINAPI *)(void *,void **,void **,unsigned int *),&savedPixelShader,&pixelClassInstance,&pixelClassCount);  // PSGetShader
-    T6_COM_CALL(context,74,void(WINAPI *)(void *,void **,void **,unsigned int *),&savedVertexShader,&vertexClassInstance,&vertexClassCount);  // VSGetShader
+    T6_COM_CALL(context,76,void(WINAPI *)(void *,void **,void **,unsigned int *),&savedVertexShader,&vertexClassInstance,&vertexClassCount);  // VSGetShader
+    T6_COM_CALL(context,74,void(WINAPI *)(void *,void **,void **,unsigned int *),&savedPixelShader,&pixelClassInstance,&pixelClassCount);  // PSGetShader
     T6_COM_CALL(context,75,void(WINAPI *)(void *,unsigned int,unsigned int,void **),0u,1u,&savedSampler);  // PSGetSamplers
     T6_COM_CALL(context,94,void(WINAPI *)(void *,void **),&savedRasterState);  // RSGetState
     T6_COM_CALL(context,92,void(WINAPI *)(void *,void **,unsigned int *),&savedDepthState,&stencilRef);  // OMGetDepthStencilState
@@ -375,12 +375,12 @@ void WebM_Capture_Frame()
         SetEvent(store_webmStreamingEvent);
     }
     ++store_webmCaptureFrameCount;
-    // the state put back (the two shaders swapped: bugs.tsv B0087)
+    // the state put back
     T6_COM_CALL(DX(context),24,void(WINAPI *)(void *,unsigned int),4u);  // triangle list
     T6_COM_CALL(DX(context),33,void(WINAPI *)(void *,unsigned int,void *const *,void *),1u,&savedRenderTarget,savedDepthStencil);
     T6_COM_CALL(DX(context),8,void(WINAPI *)(void *,unsigned int,unsigned int,void *const *),0u,1u,&savedTexture);
-    T6_COM_CALL(DX(context),11,void(WINAPI *)(void *,void *,void *,unsigned int),savedPixelShader,nullptr,0u);
-    T6_COM_CALL(DX(context),9,void(WINAPI *)(void *,void *,void *,unsigned int),savedVertexShader,nullptr,0u);
+    T6_COM_CALL(DX(context),11,void(WINAPI *)(void *,void *,void *,unsigned int),savedVertexShader,nullptr,0u);  // VSSetShader
+    T6_COM_CALL(DX(context),9,void(WINAPI *)(void *,void *,void *,unsigned int),savedPixelShader,nullptr,0u);    // PSSetShader
     T6_COM_CALL(DX(context),10,void(WINAPI *)(void *,unsigned int,unsigned int,void *const *),0u,1u,&savedSampler);  // PSSetSamplers
     T6_COM_CALL(DX(context),43,void(WINAPI *)(void *,void *),savedRasterState);
     T6_COM_CALL(DX(context),36,void(WINAPI *)(void *,void *,unsigned int),savedDepthState,stencilRef);
@@ -390,14 +390,14 @@ void WebM_Capture_Frame()
     Store_ReleaseIfSet(savedRenderTarget);
     Store_ReleaseIfSet(savedDepthStencil);
     Store_ReleaseIfSet(savedTexture);
-    Store_ReleaseIfSet(savedPixelShader);
     Store_ReleaseIfSet(savedVertexShader);
+    Store_ReleaseIfSet(savedPixelShader);
     Store_ReleaseIfSet(savedSampler);
     Store_ReleaseIfSet(savedRasterState);
     Store_ReleaseIfSet(savedDepthState);
     Store_ReleaseIfSet(savedBlendState);
     Store_ReleaseIfSet(savedInputLayout);
-    (void)pixelClassInstance;
     (void)vertexClassInstance;
+    (void)pixelClassInstance;
 }
 #endif

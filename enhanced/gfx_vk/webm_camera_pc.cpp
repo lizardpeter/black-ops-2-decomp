@@ -70,7 +70,8 @@ void VideoCaptureDevice_Free(VideoCaptureDevice *device);  // 140490410 (name ma
 // graph is run, and the image takes the connected format's size as a CPU-writable RGBA texture, with a frame buffer
 // of 3 bytes a pixel for the capture callback. If the graph won't run the camera is deleted, without releasing any
 // of its DirectShow objects (bugs.tsv B0099). The connected media type's format block is never freed (B0100).
-// Always returns false, success or not (B0098): the Lua UI's WebM_camera_Enable reports failure either way.
+// Enhanced: P0053 (B0098), true once the camera runs and its image is set up, where the original returned false on
+// every path and the Lua UI's WebM_camera_Enable always reported failure.
 bool WebM_camera_Enable(const char *materialName)
 {
     VideoCapture *camera=webm_cameraPC;
@@ -152,6 +153,6 @@ bool WebM_camera_Enable(const char *materialName)
     operator delete(webm_cameraPixels,0);  // as above (B0101)
     webm_cameraPixels=static_cast<unsigned char *>(operator new[](webm_cameraHeight*webm_cameraWidth*3));
     webm_cameraImage=image;
-    return false;
+    return true;  // P0053 (B0098)
 }
 #endif
