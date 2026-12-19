@@ -231,7 +231,7 @@ void sub_1405B7C10(int controller, void *arg);
 bool sub_1407893BC(void *context, int arg1, int arg2);
 void sub_1403A2FF0(LocalClientNum_t localClientNum);
 void sub_1403CE3A0();
-int sub_1403D8DA0(int unused, int scaledMsec);  // returns scaledMsec; the caller leaves its first argument unset
+int SV_Frame(ControllerIndex_t controllerIndex, int msec);  // returns msec; the caller leaves controllerIndex unset
 void sub_1403A3D80();
 extern int store_142121190;        // the time Phys_RunToTime is given on a dedicated server
 void sub_1405B83D0(int arg);
@@ -385,7 +385,7 @@ bool Com_FrameAfterWait(LocalClientNum_t localClientNum, int minMsec, int index,
 	int scaledMsec = Com_TimeScaleMsec(msec);
 	Demo_Frame(msec, scaledMsec);
 	sub_1403CE3A0();
-	msec = sub_1403D8DA0(0, scaledMsec);
+	msec = SV_Frame((ControllerIndex_t)0, scaledMsec);
 	sub_1403A3D80();
 	if (Dvar_GetInt(com_dedicated))
 	{

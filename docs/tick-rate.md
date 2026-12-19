@@ -78,5 +78,24 @@ build: a host that isn't sends 20 snapshots a second, which enhanced clients han
 with the rate (6.4 times today's at 128 Hz, a rough estimate of 10 Mbit/s for 17 clients, to be measured); 60 or 64
 is the practical default, 128 for hosts with the upload.
 
+## In the Store build (MP; ZM to follow)
+
+- `SV_Frame` (1403D8DA0) has `SV_FrameInternal` inlined: 50 ms steps of `sv.levelTime` (sv 14210A6C0: timeResidual
+  at +8, levelTime at +0xC), and the server-behind scaling (`msec * 50 / (sv.levelTime - svs.time)`).
+- `SV_ServerThread` (1403D80B0) has `SV_RunFrame` inlined: `svs.time` (142FFE104) += 50, `G_RunFrame` (1402A0510),
+  `SV_PostFrame` (1403D7D20), then `SV_SendClientMessages` (1403E0DB0). Between frames the thread runs the network
+  every `1000 / sv_network_fps` ms: `sv_network_fps` defaults to 100 (20 to 200), so players' commands, and so their
+  positions, are processed every 10 ms.
+- `SV_SendClientMessages` archives the frame antilag rewinds from itself (`SV_ArchiveSnapshot` 1403C5770, from its
+  chunk 1403E1500), and `SV_BuildClientSnapshot` takes the entities from a cache keyed by `svs.time` (16 slots,
+  `svs.serverSnapshotTimes`), building it from the live entities the first time a time is asked for.
+
+So a send at a new `svs.time` between game frames carries, and archives, the players' latest positions. The design:
+`svs.time` becomes a finer clock, game frames stay on 50 ms boundaries (`G_RunFrame` is still called with the
+boundary time), and sends between them go at boundary + k * interval, always increasing; the server thread's network
+loop sends when one is due, and `sv_network_fps` rises with the snapshot rate. Still to settle before writing it:
+the network loop's hook point, and that a send from there is safe beside the main thread (in a game frame the main
+thread waits; between frames it runs the host's own client, which reads its snapshots over loopback).
+
 All of this was read in the server PDB build; each function is checked again in the Store builds as it is
 reconstructed (the `snaps 20`/`rate 5000` connect string is the Store's, at MP 14096BCF0).
