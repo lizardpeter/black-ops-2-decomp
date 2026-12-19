@@ -11,6 +11,7 @@ replaced exe function at its replacement. Everything else stays the exe's own co
   else jumps into those bytes; and no trap (a function or exe data this build doesn't identify yet) is reachable
   from a replacement, which in the game would crash instead of failing a test.
 """
+import hashlib
 import re
 import subprocess
 import sys
@@ -33,8 +34,44 @@ def redirect_asm(pe, redirects):
     return asm
 
 
+# Two leaf functions with no stack frame and hence no .pdata entry. The two builds share the instruction
+# streams. Check the entire bodies through their final RET, normalising only the four RIP displacements
+# for the SH constants, whose values are checked separately. Keep the branch-interior scan for both.
+_RENDER_LEAVES = {
+    "R_CullBoxLeaf": ({"t6mp_msstore": 0x140756090, "t6zm_msstore": 0x140753BD0}, 149,
+                      "33b199127e539ff76377e6267525cb7d76c235bf18f330c1ff389d167133f616"),
+    "R_EncodeLightingSH": ({"t6mp_msstore": 0x140755480, "t6zm_msstore": 0x140752FC0}, 545,
+                           "5e4510339a9056a007b72189d6c9923f65906e7f8364db0835aea4a443abd1a6"),
+}
+
+
+def verified_render_leaf(build, pe, sizes, va, sym):
+    import struct
+    import symbols
+
+    name = symbols.scoped_name(sym)
+    if name not in _RENDER_LEAVES:
+        return False
+    addresses, length, digest = _RENDER_LEAVES[name]
+    if addresses.get(build) != va or length < PATCH_SIZE:
+        return False
+    if any(start < va + length and start + size > va for start, size in sizes.items()):
+        return False
+    rva = va - pe.OPTIONAL_HEADER.ImageBase
+    code = bytearray(pe.get_data(rva, length))
+    if len(code) != length:
+        return False
+    if name == "R_EncodeLightingSH":
+        for offset, value in ((8, 16.0), (19, -16.0), (42, 2047.96875), (54, 0.5)):
+            ref = rva + offset + 4 + struct.unpack_from("<i", code, offset)[0]
+            if pe.get_data(ref, 4) != struct.pack("<f", value):
+                return False
+            code[offset:offset + 4] = bytes(4)
+    return hashlib.sha256(code).hexdigest() == digest
+
+
 def check_targets(build, exe_path, pe, redirects):
-    """Each replaced exe function is at least PATCH_SIZE bytes (its .pdata entry) and no branch in the exe lands in
+    """Each replaced exe function is at least PATCH_SIZE bytes (unwind records or a verified leaf) and no branch in the exe lands in
     its first PATCH_SIZE bytes past the entry."""
     import pefile
     pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_EXCEPTION"]])
@@ -65,8 +102,8 @@ def check_targets(build, exe_path, pe, redirects):
     problems = []
     interiors = set()
     for va, sym in redirects:
-        if extent(va) < PATCH_SIZE:
-            problems.append(f"{sym} {va:X}: not a function entry of at least {PATCH_SIZE} bytes in .pdata")
+        if extent(va) < PATCH_SIZE and not verified_render_leaf(build, pe, sizes, va, sym):
+            problems.append(f"{sym} {va:X}: no verified function entry of at least {PATCH_SIZE} bytes")
         interiors.update(range(va + 1, va + PATCH_SIZE))
     hits = []
     if interiors and disasm.is_dir():
