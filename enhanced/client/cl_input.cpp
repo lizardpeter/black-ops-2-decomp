@@ -20,7 +20,7 @@
 //
 // IN_Stance_Up releases the KB_DOWN the stance key held while driving (P0057, B0014).
 //
-// Commands at most once a millisecond and packets at most every 8 ms (P0058, B0137): see CL_CreateNewCommands.
+// Packets to an internet host every 8 ms (P0058, B0137): see CL_ReadyToSendPacket.
 // Store build only.
 #ifdef T6_STORE
 #define T6_SOURCE "client/cl_input.cpp"
@@ -265,59 +265,14 @@ void IN_Stance_Up(LocalClientNum_t localClientNum, int key, unsigned int time)
 	cl->stanceHeld = false;
 }
 
-usercmd_s CL_CreateCmd(LocalClientNum_t localClientNum);
-void MSG_SetDefaultUserCmd(playerState_s *ps, usercmd_s *cmd);
 void CL_WritePacket(LocalClientNum_t localClientNum);
 
-// P0058 (B0137): the frame time of the frames that made no command (CL_CreateNewCommands), added to the next one's.
-// A function, not a bare global, so the tests can reach it (the DLL exports functions only).
-static float skippedFrametimeBase[1];
-float *CL_SkippedFrametimeBase(LocalClientNum_t localClientNum)
-{
-	return &skippedFrametimeBase[localClientNum];
-}
-
-// 004EF7A0  client/cl_input.cpp:2905 (Store MP 1401954D0, ZM 140198B20)
-// P0058 (B0137): one command a millisecond at most. The server runs a command only if its serverTime is later than
-// the last one it ran (SV_UserMove), and serverTime is in whole milliseconds, so above 1000 FPS the original made
-// commands the server threw away, and with CL_WritePacket's cap of 32 a packet then dropped the oldest commands it
-// should have carried. In the game, a frame in the same millisecond as the last command (frame_msec 0, the same
-// serverTime) makes none: its mouse movement, key presses and extra buttons wait for the next command, which takes
-// them all (they accumulate until read), and its frame time is added to that command's gamepad turning. Otherwise
-// (another millisecond, still connecting, a host migration) this is the original.
-void CL_CreateNewCommands(LocalClientNum_t localClientNum)
-{
-	if (CL_GetLocalClientConnectionState(localClientNum) < CA_PRIMED)
-		return;
-	clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
-	const clientMigState_t migration = CL_GetLocalClientMigrationState(localClientNum);
-	const bool migrating = migration != CMSTATE_INACTIVE && migration != CMSTATE_NEWHOSTCONNECT;
-	if (!migrating && CL_GetLocalClientConnectionState(localClientNum) == CA_ACTIVE && frame_msec == 0 &&
-	    cl->cmds[cl->cmdNumber & 0x7F].serverTime == cl->serverTime)
-	{
-		skippedFrametimeBase[localClientNum] += cls.frametime_base;
-		return;
-	}
-	++cl->cmdNumber;
-	int cmdNum = cl->cmdNumber & 0x7F;
-	if (migrating)
-	{
-		// the host is migrating: send a neutral command
-		MSG_SetDefaultUserCmd(&cl->snap.ps, &cl->cmds[cmdNum]);
-		return;
-	}
-	const float frametimeBase = cls.frametime_base;
-	cls.frametime_base += skippedFrametimeBase[localClientNum];
-	skippedFrametimeBase[localClientNum] = 0.0f;
-	cl->cmds[cmdNum] = CL_CreateCmd(localClientNum);
-	cls.frametime_base = frametimeBase;
-}
-
 // 004EBF80  client/cl_input.cpp:2942 (inlined in the Store's CL_SendCmd)
-// P0058 (B0137): a packet at most every 8 ms (125 a second) to a host on the internet, where the original waited
-// 33 ms (30 a second): an input now waits 4 ms for its packet on average, not 17. A packet carries the commands since
-// two packets back, so at one command a millisecond it holds about 16, within CL_WritePacket's cap of 32 at any frame
-// rate. Otherwise as the original.
+// P0058 (B0137): a packet every 8 ms (125 a second) to a host on the internet, where the original waited 33 ms
+// (30 a second): an input waits 4 ms for its packet on average instead of 17, at any frame rate. A packet carries the
+// commands of its 8 ms and, again, those of the packet before (cl_packetdup 1), and CL_WritePacket keeps the newest
+// 32 (one a frame): the copy of the previous packet's is cut only above 2000 FPS, this packet's own commands only
+// above 4000. At 30 a second the original cut this packet's own above about 970 FPS. Otherwise as the original.
 static inline int CL_ReadyToSendPacket(LocalClientNum_t localClientNum)
 {
 	clientConnection_t *clc = CL_GetLocalClientConnection(localClientNum);

@@ -4,7 +4,7 @@ test_cl_input.py's CL_CreateNewCommands case holds these for the Store builds (o
 inputs use MP addresses. CL_CreateCmd is faked: it returns a command stamped with the client's serverTime and
 cmdNumber, so where the caller stores it shows; MSG_SetDefaultUserCmd is faked and its arguments compared. The inputs
 cover the connection state either side of CA_PRIMED, every migration state, the ring wrapping and cmdNumber
-overflowing, and a server time equal to the last command's or not (tests/enhanced/test_command_rate.py relies on that).
+overflowing, and a server time equal to the last command's or not.
 """
 import random
 import struct
