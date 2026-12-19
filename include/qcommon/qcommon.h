@@ -79,6 +79,19 @@ static_assert(sizeof(netadr_t) == 0x14, "netadr_t");
 static_assert(__builtin_offsetof(netadr_t, type) == 0x8, "netadr_t");
 
 bool NET_OutOfBandPrint(netsrc_t sock, netadr_t adr, const char *data);
+bool Sys_IsLANAddress(netadr_t adr);  // win_net.cpp: a private, link-local or loopback address, or this machine's
+
+// net_chan.cpp: a connection's channel, as far as reconstructed code reads it (0x6C8 bytes on the server)
+struct netchan_t
+{
+	int outgoingSequence;
+	netsrc_t sock;
+	int dropped;
+	int incomingSequence;
+	netadr_t remoteAddress;
+	// qport .. prof: not read yet
+};
+static_assert(__builtin_offsetof(netchan_t, remoteAddress) == 0x10, "netchan_t.remoteAddress");
 
 // msg.cpp: a network message being read (0x30 bytes on the server, 0x38 in the Store: its two pointers widen)
 struct msg_t

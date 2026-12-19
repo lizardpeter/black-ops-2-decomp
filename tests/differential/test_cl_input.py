@@ -11,6 +11,7 @@ from unicorn import x86_const as x86
 
 from harness import OBJECTS, SCRATCH
 import test_in_stance_store as in_stance_store
+import test_cl_new_commands_store as new_commands_store
 
 rng = random.Random(2042)
 STATE = {}
@@ -921,8 +922,10 @@ CASES = [
                 for third, free in ((0, 0), (1, 0), (0, 1))
                 for kick in (0, 1)],
      "by_build": {"t6mp_msstore": dict(STORE_CREATE_CMD, inputs=store_create_cmd_inputs())}},
-    {"name": "CL_CreateNewCommands", "ret": "void", "builds": BOTH, "fakes": FAKES, "observe": SEEN,
-     "by_build": {"t6mp_msstore": STORE_NEW_COMMANDS},
+    {"name": "CL_CreateNewCommands", "ret": "void", "builds": BOTH + ["t6zm_msstore"], "fakes": FAKES, "observe": SEEN,
+     "by_build": {"t6mp_msstore": dict(STORE_NEW_COMMANDS, inputs=STORE_NEW_COMMANDS["inputs"] +
+                                       new_commands_store.STORE["t6mp_msstore"]["inputs"]),
+                  "t6zm_msstore": new_commands_store.STORE["t6zm_msstore"]},
      "inputs": [{"args": [0],
                  "setup": setup(ui_state=u, client={CMD_NUMBER: n, VIEWANGLES: struct.pack("<f", 10.0)},
                                 globals_={CLIENT_UI + 0x10: mig}, server_time=n * 7)}

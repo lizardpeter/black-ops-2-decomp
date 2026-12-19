@@ -1270,6 +1270,40 @@ void CL_CreateNewCommands(LocalClientNum_t localClientNum)
 	cl->cmds[cmdNum] = CL_CreateCmd(localClientNum);
 }
 
+#ifdef T6_STORE
+void CL_WritePacket(LocalClientNum_t localClientNum);
+
+// 004EBF80  client/cl_input.cpp:2942 (inlined in the Store's CL_SendCmd). The server's, with cl_maxpackets fixed at 30
+// and Sys_IsLANAddress where the server asks Live_GetUserSponsor: a host on loopback or the LAN gets a packet every
+// frame, any other one at most every 33 ms (B0137: with CL_WritePacket's cap of 32 commands, fast frame rates lose
+// commands), and before the game starts at most one a second.
+static inline int CL_ReadyToSendPacket(LocalClientNum_t localClientNum)
+{
+	clientConnection_t *clc = CL_GetLocalClientConnection(localClientNum);
+	if (Demo_IsPlaying())
+		return 0;
+	connstate_t state = clientUIActives[0].connectionState;
+	if (state == CA_CINEMATIC || state == CA_LOGO)
+		return 0;
+	if (CL_GetLocalClientMigrationState(localClientNum) == CMSTATE_LIMBO)
+		return 0;
+	if (state != CA_ACTIVE && state != CA_PRIMED && cls.realtime - clc->lastPacketSentTime < 1000)
+		return 0;
+	if (clc->netchan.remoteAddress.type == NA_LOOPBACK || Sys_IsLANAddress(clc->netchan.remoteAddress))
+		return 1;
+	clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
+	int oldPacketNum = (clc->netchan.outgoingSequence - 1) & cl->packetBackupMask;
+	return cls.realtime - cl->outPackets[oldPacketNum].p_realtime >= 1000 / 30;
+}
+
+// 004EC0A0  client/cl_input.cpp:3060 (Store MP 1401955B0, ZM 140198C00; the server's isn't reconstructed yet)
+void CL_SendCmd(LocalClientNum_t localClientNum)
+{
+	if (CL_ReadyToSendPacket(localClientNum))
+		CL_WritePacket(localClientNum);
+}
+#endif
+
 // 004EF8C0  client/cl_input.cpp:3318
 void CL_Input(LocalClientNum_t localClientNum)
 {

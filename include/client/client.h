@@ -78,17 +78,34 @@ static_assert(sizeof(clientUIActive_t) == 0x458, "clientUIActive_t");
 
 extern clientUIActive_t clientUIActives[1];  // cl_main.cpp
 
-// The connection to the server (0x24360 bytes on the server); only what reconstructed code reads, at the server's
-// offset and the Store revision's (CG_DrawDisconnect 1400DA680's inlined CL_IsServerRestarting).
+// The connection to the server (0x358A8 bytes on the server); only what reconstructed code reads, at the server's
+// offsets and the Store revision's (CG_DrawDisconnect 1400DA680's inlined CL_IsServerRestarting, CL_SendCmd
+// 1401955B0's inlined CL_ReadyToSendPacket).
 struct clientConnection_t
 {
+	int qport;
+	ClientNum_t clientNum;
+	int lastPacketSentTime;
+	int lastPacketTime;
 #ifdef T6_STORE
-	unsigned char unknown0[0x24554];
+	unsigned char unknown10[0x24554 - 0x10];  // serverAddress .. serverCommands
 #else
-	unsigned char unknown0[0x2434C];
+	unsigned char unknown10[0x2434C - 0x10];  // serverAddress .. serverCommands
 #endif
 	bool isServerRestarting;
+	bool areTexturesLoaded;
+	bool hostCompromised;
+	netchan_t netchan;
+	// netchanOutgoingBuffer .. : not read yet
 };
+#ifdef T6_STORE
+static_assert(__builtin_offsetof(clientConnection_t, isServerRestarting) == 0x24554, "clientConnection_t");
+static_assert(__builtin_offsetof(clientConnection_t, netchan) == 0x24558, "clientConnection_t.netchan");
+#else
+static_assert(__builtin_offsetof(clientConnection_t, isServerRestarting) == 0x2434C, "clientConnection_t");
+static_assert(__builtin_offsetof(clientConnection_t, netchan) == 0x24350, "clientConnection_t.netchan");
+#endif
+static_assert(__builtin_offsetof(clientConnection_t, lastPacketSentTime) == 0x8, "clientConnection_t");
 
 extern clientConnection_t *clientConnections;  // cl_main.cpp: allocated for cl_maxLocalClients
 
@@ -147,7 +164,13 @@ struct MatchState;
 struct entityState_s;
 struct clientState_s;
 struct actorState_s;
-struct outPacket_t;
+// cl_input.cpp: what each sent packet recorded (0xC bytes)
+struct outPacket_t
+{
+	int p_cmdNumber;
+	int p_serverTime;
+	int p_realtime;
+};
 
 // The server PDB's declaration. Pointer fields keep their types, so the Store build's x64 layout follows (they
 // widen to 8 bytes: everything from usingAds moves 0x18 further in), and its smaller usercmd_s shrinks the ring.
@@ -215,7 +238,10 @@ struct clientActive_t
 };
 #ifdef T6_STORE
 // t6mp_msstore, from its code: CL_KeyMove 140192D50, CL_MouseMove 1401930F0, CL_CreateNewCommands 1401954D0
+static_assert(__builtin_offsetof(clientActive_t, outPackets) == 0x40, "clientActive_t.outPackets");
+static_assert(__builtin_offsetof(clientActive_t, packetBackupMask) == 0x54, "clientActive_t.packetBackupMask");
 static_assert(__builtin_offsetof(clientActive_t, usingAds) == 0x5C, "clientActive_t.usingAds");
+static_assert(__builtin_offsetof(clientActive_t, serverTime) == 0x2ABC, "clientActive_t.serverTime");
 static_assert(__builtin_offsetof(clientActive_t, snap) == 0x68, "clientActive_t.snap");
 static_assert(__builtin_offsetof(clientActive_t, stanceHeld) == 0x2BE4, "clientActive_t.stanceHeld");
 static_assert(__builtin_offsetof(clientActive_t, switchingToInventory) == 0x2BFC, "clientActive_t.switchingToInventory");

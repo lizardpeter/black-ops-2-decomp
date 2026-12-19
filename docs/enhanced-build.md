@@ -114,6 +114,15 @@ let go of KB_VEHICLEMOVEDOWN, so KB_DOWN stayed held (B0014): the vehicle kept d
 change was ignored until +movedown was pressed and released. The enhanced IN_Stance_Up releases the KB_DOWN the key
 holds, in the vehicle or after leaving it (`tests/enhanced/test_stance_release.py`).
 
+**P0058, input at high frame rates.** The Store made one command a frame and sent a packet to an internet host at most
+every 33 ms, with at most 32 commands in it (B0137). The server only runs a command whose time, in whole
+milliseconds, is later than the last one's, so above 1000 FPS the extra commands were thrown away, and the cap cut the
+oldest commands out of each packet, losing quick key presses. The enhanced build makes at most one command a
+millisecond (a frame in the same millisecond leaves its mouse movement, keys and gamepad time for the next command)
+and sends every 8 ms, 125 packets a second whatever the frame rate: an input waits about 4 ms for its packet instead
+of about 17, and a packet holds about 16 commands. Hosts on loopback or the LAN still get a packet every frame, and
+the host's side is unchanged: it accepts packets at any rate (`tests/enhanced/test_command_rate.py`).
+
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
 game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS it is 127 ms, shorter than a healthy

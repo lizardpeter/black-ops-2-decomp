@@ -1146,3 +1146,6 @@ t6mp_msstore	14034C1B0	matches	src/groupvoice/record_store.cpp	Record_QueueAudio
 t6zm_msstore	14034C960	matches	src/groupvoice/record_store.cpp	Record_QueueAudioDataForEncoding (Store: WebM stream feed added, encoder and send helpers inlined); tests/differential/test_record_store.py
 t6mp_msstore	140192940	matches	src/client/cl_input.cpp	IN_Stance_Up (Store: IN_KeyUp, the connection check and CL_GetLocalClientGlobals inlined; no BG_WeaponBlocksProne check when sprinting); tests/differential/test_cl_input.py
 t6zm_msstore	140195EB0	matches	src/client/cl_input.cpp	IN_Stance_Up (as Store MP 140192940); tests/differential/test_cl_input.py
+t6mp_msstore	1401955B0	matches	src/client/cl_input.cpp	CL_SendCmd (CL_ReadyToSendPacket inlined: cl_maxpackets fixed at 30, Sys_IsLANAddress for Live_GetUserSponsor); tests/differential/test_cl_send_cmd.py
+t6zm_msstore	140198C00	matches	src/client/cl_input.cpp	CL_SendCmd (as Store MP 1401955B0); tests/differential/test_cl_send_cmd.py
+t6zm_msstore	140198B20	matches	src/client/cl_input.cpp	CL_CreateNewCommands; tests/differential/test_cl_input.py (Store cases in test_cl_new_commands_store.py)
