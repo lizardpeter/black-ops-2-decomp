@@ -90,12 +90,25 @@ is the practical default, 128 for hosts with the upload.
   chunk 1403E1500), and `SV_BuildClientSnapshot` takes the entities from a cache keyed by `svs.time` (16 slots,
   `svs.serverSnapshotTimes`), building it from the live entities the first time a time is asked for.
 
-So a send at a new `svs.time` between game frames carries, and archives, the players' latest positions. The design:
-`svs.time` becomes a finer clock, game frames stay on 50 ms boundaries (`G_RunFrame` is still called with the
-boundary time), and sends between them go at boundary + k * interval, always increasing; the server thread's network
-loop sends when one is due, and `sv_network_fps` rises with the snapshot rate. Still to settle before writing it:
-the network loop's hook point, and that a send from there is safe beside the main thread (in a game frame the main
-thread waits; between frames it runs the host's own client, which reads its snapshots over loopback).
+So a send at a new `svs.time` between game frames carries the players' latest positions. But
+`SV_SendClientMessages` does more than send, once a call, and not all of it may run faster:
+
+- `sv.clientsPositionArchive` (100 entries), the player positions antilag rewinds through: one a call. At 128 Hz
+  100 entries are 0.78 s, more than antilag's 400 ms limit: it can run at the snapshot rate, and should.
+- `SV_ArchiveSnapshot`, the archive killcams and theater replay from: one frame a call, and its readers count frames
+  at 20 a second (`SV_GetArchivedSnapshot...`: `archivedFrame = next - archiveTime * 20 / 1000`, a ring of 1200
+  frames, 60 s; keyframes every `svsHeader.fps` frames). It must stay on the game frame, or killcams would start from
+  the wrong time and keep a sixth of their history.
+- `Demo_BuildDemoSnapshot` (theater recording): stays on the game frame too.
+- The byte budget is per call (`Live_GetNecessaryBandwidth / 160`): per snapshot round, right as it is. The 20-entry
+  `sv.bpsWindow` is only read here (stats and demo streaming).
+
+The design: `svs.time` becomes a finer clock; game frames stay on 50 ms boundaries (`G_RunFrame` is still called with
+the boundary time) and send as now, archive and demo included; between them, at boundary + k * interval and always
+increasing, the server thread's network loop (`SV_RunEventLoop`, every `1000 / sv_network_fps` ms, where packets are
+already processed beside the main thread) runs a send-only round: snapshots and the antilag positions, no archive, no
+demo snapshot. `sv_network_fps` rises with the snapshot rate. This needs `SV_SendClientMessages` reconstructed
+(Store MP 1403E0DB0), so the enhanced build can run it with or without its once-a-frame parts.
 
 All of this was read in the server PDB build; each function is checked again in the Store builds as it is
 reconstructed (the `snaps 20`/`rate 5000` connect string is the Store's, at MP 14096BCF0).
