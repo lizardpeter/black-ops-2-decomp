@@ -105,7 +105,7 @@ static int Record_DvarInt(const dvar_t *dvar)
 	return atoi(dvar->current.string);
 }
 
-// 0068BDA0  groupvoice/record.cpp:52 (Store MP 14034C1B0, ZM 14034C2B0, the capture callback)
+// 0068BDA0  groupvoice/record.cpp:52 (Store MP 14034C1B0, ZM 14034C960, the capture callback)
 // Scales the block by voice_current_scaler and takes its average level; hands it to a running WebM stream; then, with
 // cl_voice on and the talk key held, Speex-encodes it a frame at a time (a frame's worth of samples left over waits in
 // partial_audio_buffer for the next block) and queues each frame as a voice packet, sent every 200 ms or 10 packets.
@@ -114,7 +114,9 @@ static int Record_DvarInt(const dvar_t *dvar)
 // game's own capture. The original mute set the Windows recording devices' mute state, which P0001 (no device changes)
 // leaves alone, so nothing muted the Store build. Muted, a block is treated as silence the player isn't sending: its
 // level reads 0, it isn't fed to a WebM stream, and it is encoded and queued as if the talk key were up (the packets
-// already queued, from before the mute, are still sent). Unmuted, this is the original.
+// already queued, from before the mute, are still sent). P0056 (B0012): a scaled sample is clipped to the 16-bit range
+// instead of wrapping, so a gain above 1 (winvoice_mic_scaler allows up to 1.5 here) no longer turns loud samples into
+// their opposite sign. Unmuted, and with no sample out of range, this is the original.
 int Record_QueueAudioDataForEncoding(audioSample_t *sample)
 {
 	const bool muted = winvoice_mic_mute != nullptr && Dvar_GetBool(winvoice_mic_mute);
@@ -127,7 +129,12 @@ int Record_QueueAudioDataForEncoding(audioSample_t *sample)
 		do
 		{
 			short *samples = reinterpret_cast<short *>(sample->buffer);
-			samples[i] = static_cast<short>(static_cast<int>(static_cast<float>(samples[i]) * voice_current_scaler));
+			int scaled = static_cast<int>(static_cast<float>(samples[i]) * voice_current_scaler);
+			if (scaled > 32767)
+				scaled = 32767;
+			else if (scaled < -32768)
+				scaled = -32768;
+			samples[i] = static_cast<short>(scaled);
 			const int value = reinterpret_cast<short *>(sample->buffer)[i];
 			level = static_cast<float>(value < 0 ? -value : value) + voice_current_voicelevel;
 			voice_current_voicelevel = level;

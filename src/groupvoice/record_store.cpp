@@ -103,7 +103,7 @@ static int Record_DvarInt(const dvar_t *dvar)
 	return atoi(dvar->current.string);
 }
 
-// 0068BDA0  groupvoice/record.cpp:52 (Store MP 14034C1B0, ZM 14034C2B0, the capture callback)
+// 0068BDA0  groupvoice/record.cpp:52 (Store MP 14034C1B0, ZM 14034C960, the capture callback)
 // Scales the block by voice_current_scaler and takes its average level; hands it to a running WebM stream; then, with
 // cl_voice on and the talk key held, Speex-encodes it a frame at a time (a frame's worth of samples left over waits in
 // partial_audio_buffer for the next block) and queues each frame as a voice packet, sent every 200 ms or 10 packets.

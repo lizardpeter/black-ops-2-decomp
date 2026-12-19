@@ -105,6 +105,10 @@ which scales it, feeds a running WebM stream, and Speex-encodes it into voice pa
 Muted, the enhanced version encodes and queues nothing (packets already queued still go), feeds no stream, and
 reports a level of 0 (`tests/enhanced/test_mic_mute.py`). The talking indicator still follows the talk key alone.
 
+**P0056, the microphone gain clips.** winvoice_mic_scaler (copied into the capture gain, clamped to 0.5-1.5) multiplies
+each sample, and the original converted the product back to 16 bits by truncation, so above a gain of 1 a loud sample
+wrapped to the opposite sign: a full-scale crackle (B0012). The enhanced callback clips to -32768..32767 instead.
+
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
 game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS it is 127 ms, shorter than a healthy

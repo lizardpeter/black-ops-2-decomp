@@ -1,4 +1,10 @@
-"""P0055 (B0029): winvoice_mic_mute mutes the microphone in Record_QueueAudioDataForEncoding (Store MP and ZM).
+"""P0055 (B0029) and P0056 (B0012) in Record_QueueAudioDataForEncoding (Store MP and ZM).
+
+P0056: a sample scaled out of the 16-bit range is clipped instead of wrapping. The original is the reference with the
+block it would have seen had the samples already been clipped (scaled and clipped here, then a gain of 1), so every
+other effect (level, stream feed, encoding, packets) is checked against the original too.
+
+P0055: winvoice_mic_mute mutes the microphone in Record_QueueAudioDataForEncoding (Store MP and ZM).
 
 On every input of tests/differential/test_record_store.py:
 - with winvoice_mic_mute off (or not registered), the enhanced build is the original: the same result, writes and
@@ -9,12 +15,29 @@ On every input of tests/differential/test_record_store.py:
 """
 import struct
 
+import numpy as np
+
 import test_record_store as rec
 
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
-PATCH = "P0055"
+PATCH = "P0055"  # and P0056
 NAME = "Record_QueueAudioDataForEncoding"
 MUTE_DVAR = rec.DVARS + 0x100  # dvar slot 2
+
+
+def scaled(p):
+    """The samples the callback should leave, and whether any was out of range (None when it doesn't scale)."""
+    if p["bps"] != 2 or p["count"] <= 0:
+        return None, False
+    n = min(p["count"], len(p["samples"]))
+    raw = [int(np.float32(v) * np.float32(p["scaler"])) for v in p["samples"][:n]]
+    return [min(32767, max(-32768, v)) for v in raw] + p["samples"][n:], any(v != min(32767, max(-32768, v)) for v in raw)
+
+
+def clipped(p):
+    """The original's input that matches what P0056 does with p."""
+    samples, out = scaled(p)
+    return dict(p, samples=samples, scaler=1.0) if out else p
 
 
 def with_mute(build, p, mute):
@@ -44,7 +67,8 @@ def check_unmuted_is_the_original(ctx):
     for k, p in enumerate(rec.params()):
         for mute in (None, False):
             s = with_mute(ctx.build, p, mute)
-            want, got = call(ctx, ctx.original(NAME), s), call(ctx, ctx.enhanced(NAME), s)
+            want = call(ctx, ctx.original(NAME), with_mute(ctx.build, clipped(p), mute))
+            got = call(ctx, ctx.enhanced(NAME), s)
             assert got[0] == want[0], (k, mute)
             assert ctx.canon.writes(got[2]) == ctx.canon.writes(want[2]), (k, mute)
             assert calls(ctx, got) == calls(ctx, want), (k, mute)
@@ -56,7 +80,7 @@ def check_muted_sends_nothing(ctx):
     sent = 0
     for k, p in enumerate(rec.params()):
         got = call(ctx, ctx.enhanced(NAME), with_mute(ctx.build, p, True))
-        silent = dict(p, talk=0, stream=False)
+        silent = dict(clipped(p), talk=0, stream=False)
         want = call(ctx, ctx.original(NAME), with_mute(ctx.build, silent, True))
         assert got[0] == want[0] == 0, (k, got[0], want[0])
         assert calls(ctx, got) == calls(ctx, want), (k, calls(ctx, got)[:4], calls(ctx, want)[:4])
@@ -70,4 +94,22 @@ def check_muted_sends_nothing(ctx):
     assert sent > 40, sent  # inputs where the original would have encoded and sent the block
 
 
-CHECKS = [check_unmuted_is_the_original, check_muted_sends_nothing]
+def check_loud_samples_clip(ctx):
+    ctx.imports(rec.IMPORTS)
+    samples = [30000, -30000, 21845, -21846, 32767, -32768, 100, -100]
+    p = dict(rec.params()[0], samples=samples * 40, scaler=1.5, talk=0)
+    got = call(ctx, ctx.enhanced(NAME), with_mute(ctx.build, p, False))
+    # the block is on the scratch heap, which isn't journaled; the level is the average of what the samples became
+    level = rec.va(ctx.build, "voice_current_voicelevel")
+    total = np.float32(0)
+    for v in [32767, -32768, 32767, -32768, 32767, -32768, 150, -150] * 40:
+        total = np.float32(abs(v)) + total
+    want = float(total / np.float32(len(samples) * 40))
+    assert want > 24000, want  # clipped about 24613; wrapped (45000 to -20536, ...) about 17460
+    have = struct.unpack("<f", b"".join(got[2][level + i] for i in range(4)))[0]
+    assert have == want, (have, want)
+    out = sum(scaled(q)[1] for q in rec.params())
+    assert out > 10, out  # inputs of the other checks with a sample out of range
+
+
+CHECKS = [check_unmuted_is_the_original, check_muted_sends_nothing, check_loud_samples_clip]
