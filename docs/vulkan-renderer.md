@@ -764,3 +764,16 @@ The player walks, turns, fires and strafes in the Vulkan build, and the match ru
 
 - **Zombies and campaign.** Everything here is measured on multiplayer. The Zombies and campaign exes have the same
   renderer at other addresses; their census and shaders follow multiplayer.
+
+## Shared renderer SIMD (Store MP and Zombies)
+
+P0061 and P0062 run in the enhanced Direct3D and Vulkan builds. The faithful reconstruction stays separate.
+The lighting converter packs the 56 exterior samples of each 4×4×4 volume with SSE2 or, when the CPU and OS
+support it, AVX2. SH encoding and four-plane box tests use SSE2. A group of fewer than four planes stays scalar.
+The overrides use -O2 with floating-point contraction disabled for the multiply/add sequences.
+
+Run `python tests/enhanced/run.py --build t6mp_msstore -k P0061` after an enhanced build for the native lighting
+benchmark and executable comparisons. Use `-k P0062` for culling and repeat on `t6zm_msstore` for its executable.
+The host benchmark checks 20,000 patches and prints times per patch. It excludes staging copies and GPU uploads.
+Four-plane tests can cost more when the first plane alone rejects the box. Profile representative camera paths
+before deciding whether to batch across objects in the caller.
