@@ -58,6 +58,7 @@ struct DrawBindings
 struct DrawStats
 {
 	uint32_t attempts, pipelineLookups, samplerLookups, dynamicWrites, vertexBinds, indexBinds;
+	uint32_t modelBatches, batchedModels;
 
 	void Add(const DrawStats &other)
 	{
@@ -67,6 +68,8 @@ struct DrawStats
 		dynamicWrites += other.dynamicWrites;
 		vertexBinds += other.vertexBinds;
 		indexBinds += other.indexBinds;
+		modelBatches += other.modelBatches;
+		batchedModels += other.batchedModels;
 	}
 };
 
@@ -173,6 +176,11 @@ void SetIndexBuffer(PassState *state, EngineBuffer *buffer, uint32_t offset);
 bool SetConstants(PassState *state, uint32_t slot, const void *data, uint32_t size);
 // DrawIndexed: the pass opened, the pipeline found (made if new), the bindings recorded and the draw.
 void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex, int32_t baseVertex);
+// A batch varies the four placement rows and, on lit surfaces, four lighting rows. The pixel shader
+// sees the first record, so every row it uses must be shared by the whole batch.
+bool CanInstanceModels(const PassState *state, bool lit);
+bool DrawModelBatch(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex,
+                    int32_t baseVertex, const Constants &records, uint32_t count, bool lit);
 // Draw (non-indexed) with the topology IASetPrimitiveTopology set: the same binding as DrawIndexed, no index buffer.
 void Draw(PassState *state, PipelineTable *pipelines, VkPrimitiveTopology topology, uint32_t vertexCount, uint32_t firstVertex);
 

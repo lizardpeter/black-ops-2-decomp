@@ -17,6 +17,7 @@
 #include "enhanced/gfx_vk/vk_target.h"
 #include "enhanced/gfx_vk/vk_query.h"
 #include "enhanced/gfx_vk/vk_pass.h"
+#include "enhanced/gfx_vk/vk_model_batch.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -1418,8 +1419,55 @@ static std::vector<uint32_t> TestPixelProgram()
 		Opcode(OP_RET, 1)});
 }
 
+static void RunModelGroups()
+{
+	struct Model
+	{
+		float axis[3][3], origin[3], scale;
+		unsigned reflectionProbeIndex;
+		struct { const int *lmapVertexColorsVB; } lmapVertexInfo[4];
+	};
+	Model objects[4]{};
+	unsigned short indices[65] = {2, 0, 1, 3};
+	const unsigned char lod[] = {0, 1, 2, 3};
+	int vb[2] = {};
+	for (unsigned i = 0; i < 4; ++i)
+		objects[i].lmapVertexInfo[i].lmapVertexColorsVB = &vb[i == 1];
+	objects[3].reflectionProbeIndex = 1;
+	Check(ModelRun(objects, indices, 65, false, nullptr) == 64 && !ModelRun(objects, indices, 0, true, lod)
+	      && ModelRun(objects, indices, 1, true, lod) == 1, "model run limits and empty lists");
+	Check(ModelRun(objects, indices, 4, true, nullptr) == 3 && ModelRun(objects, indices, 4, true, lod) == 2 &&
+	      ModelRun(objects, indices + 2, 2, false, lod) == 1, "model runs split at the first changed probe or LOD colour buffer");
+	std::mt19937 random(19);
+	std::uniform_real_distribution<float> input(-100, 100);
+	bool same = true;
+	for (unsigned trial = 0; trial < 4096; ++trial)
+	{
+		Model &object = objects[0];
+		float ref[3], expected[4][4] = {};
+		object.scale = input(random);
+		for (unsigned i = 0; i < 3; ++i)
+		{
+			for (unsigned j = 0; j < 3; ++j)
+			{
+				object.axis[i][j] = input(random);
+				expected[j][i] = object.axis[i][j] * object.scale;
+			}
+			object.origin[i] = input(random);
+			ref[i] = input(random);
+			expected[i][3] = object.origin[i] - ref[i];
+		}
+		expected[3][3] = 1;
+		unsigned char actual[66] = {};
+		ModelPlacement(actual + 1, object, ref);
+		same &= !memcmp(actual + 1, expected, 64) && !actual[0] && !actual[65];
+	}
+	Check(same, "4096 model placements match scalar transforms including unaligned writes");
+}
+
 static void RunShaders(Device *device)
 {
+	RunModelGroups();
 	std::printf("-- the engine's shaders and vertex declarations\n");
 	const std::vector<uint8_t> vsBytes = BuildDxbc(TestVertexProgram(), {{"POSITION", 0, 0, 0xF}, {"TEXCOORD", 0, 1, 0x3}});
 	const std::vector<uint8_t> psBytes = BuildDxbc(TestPixelProgram(), {});
@@ -2390,6 +2438,91 @@ static void RunDraws(Device *device, const char *shaderDir)
 	DestroyContext(workerContext);
 	delete workerContext;
 	delete worker;
+
+	// A vertex shader reading two placement rows and a colour from cb3. Its normal module must keep using
+	// the original constants immediately after the instanced pipeline draws the same geometry twice.
+	const uint32_t cb = Swizzled(8, XYZW) + (1u << 20); // 2D immediate constant-buffer operand
+	const auto modelCode = Program(0x00010040u, {
+		Opcode(89, 4), cb, 3, 8,
+		Opcode(OP_DCL_INPUT, 3), Operand(REG_INPUT, 15), 0,
+		Opcode(OP_DCL_OUTPUT_SIV, 4), Operand(REG_OUTPUT, 15), 0, 1,
+		Opcode(OP_DCL_OUTPUT, 3), Operand(REG_OUTPUT, 3), 1,
+		Opcode(50, 11), Operand(REG_OUTPUT, 15), 0, Swizzled(REG_INPUT, XYZW), 0, cb, 3, 0, cb, 3, 1,
+		Opcode(OP_MOV, 6), Operand(REG_OUTPUT, 3), 1, cb, 3, 7,
+		Opcode(OP_RET, 1)});
+	const auto modelDxbc = BuildDxbc(modelCode, {{"POSITION", 0, 0, 15}});
+	const auto colorDxbc = BuildDxbc(TestPixelProgram(), {});
+	std::vector<uint8_t> arena(16u << 20);
+	ShaderStore *modelStore = new ShaderStore;
+	InitShaderStore(modelStore, device, arena.data(), arena.size());
+	Shader *modelVS = CreateEngineShader(modelStore, modelDxbc.data(), modelDxbc.size(), SHADER_STAGE_VERTEX);
+	Shader *modelPS = CreateEngineShader(modelStore, colorDxbc.data(), colorDxbc.size(), SHADER_STAGE_PIXEL);
+	bool instanced = workerOk && modelVS && modelPS && modelVS->modelModule && modelVS->info.modelRowMask == 0x83;
+	Check(instanced, "static model vertex variant and cb3 row mask");
+	VertexLayout modelLayout = vertexLayout;
+	modelLayout.attributeCount = 1;
+	float modelData[3][MODEL_ROWS][4] = {};
+	for (unsigned i = 0; i < 3; ++i)
+	{
+		modelData[i][0][0] = i == 2 ? 0.25f : 0.5f;
+		modelData[i][0][1] = modelData[i][0][3] = 1;
+		modelData[i][1][0] = i == 0 ? -0.5f : i == 1 ? 0.5f : 0;
+		modelData[i][7][0] = i == 1 ? 0 : 1;
+		modelData[i][7][1] = i == 0 ? 0 : 1;
+	}
+	if (instanced)
+	{
+		SetShaders(state, modelVS, modelPS);
+		SetVertexLayout(state, &modelLayout);
+		modelPS->info.modelRowMask = 0x10;
+		Check(!CanInstanceModels(state, true) && CanInstanceModels(state, false), "per-model pixel lighting splits only lit runs");
+		modelPS->info.modelRowMask = ~0u;
+		Check(!CanInstanceModels(state, false), "relative pixel cb3 reads cannot be batched");
+		modelPS->info.modelRowMask = 0;
+		instanced = BeginFrame(device, &frame) == FRAME_OK;
+		commands = instanced ? BeginContext(context, device->frameNumber % FRAME_SLOTS, nullptr) : VK_NULL_HANDLE;
+		instanced = commands != VK_NULL_HANDLE;
+	}
+	if (instanced)
+	{
+		const float black[4] = {0, 0, 0, 1};
+		SetTargets(state, &firstView, 1, nullptr);
+		SetShaderResource(state, 0, nullptr);
+		SetScissor(state, 0, 0, 32, 32);
+		ClearColor(state, firstView, black);
+		Constants records{};
+		const auto before = state->draws;
+		instanced = SetConstants(state, 3, modelData[2], MODEL_BYTES) && AllocateConstants(context, MODEL_BYTES * 2, &records);
+		if (instanced)
+		{
+			memcpy(records.data, modelData, MODEL_BYTES * 2);
+			Check(!DrawModelBatch(state, pipelines, 6, 3, 2, records, 1, true)
+			      && !DrawModelBatch(state, pipelines, 6, 3, 2, records, MODEL_BATCH + 1, true), "invalid instance counts rejected");
+			instanced = DrawModelBatch(state, pipelines, 6, 3, 2, records, 2, true);
+			DrawIndexed(state, pipelines, 6, 3, 2);
+			Check(state->draws == before + 2 && state->stats.modelBatches == 1 && state->stats.batchedModels == 2,
+			      "one instanced draw and one ordinary draw");
+		}
+		EndPass(state);
+		instanced = EndContext(context) && EndFrame(device, &commands, 1) == FRAME_OK && instanced;
+	}
+	device->vk.DeviceWaitIdle(device->handle);
+	if (instanced)
+	{
+		first->layout = first->mipLayouts[0];
+		instanced = ReadImage(resources, first, 0, 0, pixels.data());
+		for (unsigned y = 0; instanced && y < 32; ++y)
+			for (unsigned x = 0; instanced && x < 32; ++x)
+			{
+				const auto *p = pixels.data() + 4 * (32 * y + x);
+				instanced = p[0] == (x < 20 ? 255 : 0) && p[1] == (x >= 12 ? 255 : 0) && p[2] == 0 && p[3] == 255;
+			}
+	}
+	Check(instanced, "instance-indexed DXBC renders red and green halves, then the ordinary cb3 renders a yellow centre");
+	ReleaseEngineShader(modelStore, modelVS);
+	ReleaseEngineShader(modelStore, modelPS);
+	DestroyShaderStore(modelStore);
+	delete modelStore;
 
 	// the engine's state objects: the same bits give the same object, and binding three puts the words together again
 	StateStore *states = new StateStore;

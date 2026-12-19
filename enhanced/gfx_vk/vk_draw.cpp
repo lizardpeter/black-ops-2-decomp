@@ -151,7 +151,8 @@ namespace {
 
 // The pass opened and everything a draw reads bound: the pipeline, dynamic state, descriptors and vertex streams.
 // The command buffer, or null (the draw is counted as skipped).
-VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitiveTopology topology)
+VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitiveTopology topology,
+                         const Constants *models = nullptr, uint32_t modelCount = 1)
 {
 	PassFormats formats;
 	const VkCommandBuffer commands = PrepareDraw(state, &formats);
@@ -162,7 +163,7 @@ VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitive
 	}
 	PipelineDesc desc;
 	memset(&desc, 0, sizeof(desc));  // the table compares descriptions byte for byte
-	desc.vertex = state->vertexShader->module;
+	desc.vertex = models ? state->vertexShader->modelModule : state->vertexShader->module;
 	desc.pixel = state->pixelShader != nullptr ? state->pixelShader->module : VK_NULL_HANDLE;
 	desc.vertexLayout = state->vertexLayout;
 	desc.topology = topology;
@@ -242,6 +243,12 @@ VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitive
 	VkWriteDescriptorSet writes[2] = {};
 	for (uint32_t i = 0; i < PIPELINE_CONSTANT_BUFFERS; ++i)
 	{
+		// Only this draw sees the batch. Keep the normal constant bindings free of temporary ring pointers.
+		if (i == 3 && models)
+		{
+			buffers[i] = {models->buffer, models->offset, MODEL_BYTES * modelCount};
+			continue;
+		}
 		// contents set in an earlier recording are uploaded again into this one's ring
 		if (state->constants[i].data != nullptr && state->constants[i].epoch != state->context->epoch && !Upload(state, i))
 		{
@@ -309,18 +316,17 @@ VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitive
 	return commands;
 }
 
-}  // namespace
-
-void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex, int32_t baseVertex)
+bool RecordIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex, int32_t baseVertex,
+                   const Constants *models, uint32_t count)
 {
 	if (state->vertexShader == nullptr || state->vertexLayout == nullptr || state->indexBuffer == nullptr)
 	{
 		++state->skippedDraws;
-		return;
+		return false;
 	}
-	const VkCommandBuffer commands = BindDraw(state, pipelines, VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST);
+	const VkCommandBuffer commands = BindDraw(state, pipelines, VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST, models, count);
 	if (commands == VK_NULL_HANDLE)
-		return;
+		return false;
 	const Device *device = state->context->device;
 	const VkDeviceSize offset = EngineBufferOffset(state->indexBuffer) + state->indexOffset;
 	if (state->bound.index != state->indexBuffer->buffer.handle || state->bound.indexOffset != offset)
@@ -330,8 +336,36 @@ void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount
 		state->bound.indexOffset = offset;
 		++state->stats.indexBinds;
 	}
-	device->vk.CmdDrawIndexed(commands, indexCount, 1, firstIndex, baseVertex, 0);
+	device->vk.CmdDrawIndexed(commands, indexCount, count, firstIndex, baseVertex, 0);
 	++state->draws;
+	return true;
+}
+
+}  // namespace
+
+void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex, int32_t baseVertex)
+{
+	RecordIndexed(state, pipelines, indexCount, firstIndex, baseVertex, nullptr, 1);
+}
+
+bool CanInstanceModels(const PassState *state, bool lit)
+{
+	if (!state || !state->vertexShader || !state->vertexShader->modelModule)
+		return false;
+	const uint32_t varying = lit ? 0xffu : 0x0fu;
+	return !state->pixelShader || !(state->pixelShader->info.modelRowMask & varying);
+}
+
+bool DrawModelBatch(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex,
+                    int32_t baseVertex, const Constants &records, uint32_t count, bool lit)
+{
+	if (count < 2 || count > MODEL_BATCH || !records.buffer || !CanInstanceModels(state, lit))
+		return false;
+	if (!RecordIndexed(state, pipelines, indexCount, firstIndex, baseVertex, &records, count))
+		return false;
+	++state->stats.modelBatches;
+	state->stats.batchedModels += count;
+	return true;
 }
 
 void Draw(PassState *state, PipelineTable *pipelines, VkPrimitiveTopology topology, uint32_t vertexCount, uint32_t firstVertex)

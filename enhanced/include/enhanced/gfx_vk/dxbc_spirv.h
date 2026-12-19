@@ -33,6 +33,9 @@ enum ShaderStage : uint32_t { SHADER_STAGE_VERTEX, SHADER_STAGE_PIXEL };
 // The texture dimensions a shader declares (D3D10_SB_RESOURCE_DIMENSION values).
 enum ShaderTextureDim : uint8_t { SHADER_TEX_NONE = 0, SHADER_TEX_2D = 3, SHADER_TEX_2DMS = 4, SHADER_TEX_3D = 5, SHADER_TEX_CUBE = 6 };
 
+// Static draws store up to 64 complete cb3 records in one 12 KiB uniform block.
+enum : uint32_t { MODEL_ROWS = 12, MODEL_BYTES = MODEL_ROWS * 16, MODEL_BATCH = 64 };
+
 // What the shader reads and writes: everything pipeline creation needs to know about it.
 struct ShaderInterface
 {
@@ -46,9 +49,15 @@ struct ShaderInterface
 	uint32_t compareTextures;       // bit n: t<n> is sampled with a comparison (its image view must be a depth view)
 	uint32_t samplers;              // bit n: s<n> is declared
 	uint32_t compareSamplers;       // bit n: s<n> is a comparison sampler
+	uint32_t modelRowMask;          // cb3 rows read by instructions, all bits for relative indexing
 	bool readsFragCoord;
 	bool discards;
 };
+
+inline bool SupportsModelVariant(const ShaderInterface &info)
+{
+	return info.stage == SHADER_STAGE_VERTEX && (info.modelRowMask & 15u) != 0 && info.constantBufferVec4s[3] <= MODEL_ROWS;
+}
 
 struct ShaderResult
 {
@@ -61,6 +70,7 @@ struct ShaderResult
 
 // Compiles one DXBC container (vs_4_0 or ps_4_0). False with result.error set when the container is malformed or uses
 // something not handled; nothing is ever approximated.
-bool DxbcToSpirv(const void *dxbc, size_t size, const ShaderBindings &bindings, Arena &arena, ShaderResult &result);
+bool DxbcToSpirv(const void *dxbc, size_t size, const ShaderBindings &bindings, Arena &arena, ShaderResult &result,
+                 bool instanceModels = false);
 
 }  // namespace gfxvk

@@ -55,15 +55,15 @@ static bool s_logFailed;
 
 #ifdef T6_VULKAN
 // Only the render thread submits, including completed secondary command lists. Sample at presentation, never per draw.
-static unsigned long long s_drawCounts[7];
-static const char *const s_drawLabels[] = {"frames", "attempts", "pipelines", "samplers", "dynamic", "vertex", "index"};
+static unsigned long long s_drawCounts[9];
+static const char *const s_drawLabels[] = {"frames", "attempts", "pipelines", "samplers", "dynamic", "vertex", "index", "model batches", "batched models"};
 void FrameTiming_SubmitDrawStats(const gfxvk::DrawStats &stats)
 {
 	if (!s_timingOn)
 		return;
 	const unsigned values[] = {1, stats.attempts, stats.pipelineLookups, stats.samplerLookups,
-	                           stats.dynamicWrites, stats.vertexBinds, stats.indexBinds};
-	for (unsigned i = 0; i < 7; ++i)
+	                           stats.dynamicWrites, stats.vertexBinds, stats.indexBinds, stats.modelBatches, stats.batchedModels};
+	for (unsigned i = 0; i < 9; ++i)
 		__atomic_fetch_add(&s_drawCounts[i], values[i], __ATOMIC_RELAXED);
 }
 #endif
@@ -200,7 +200,7 @@ static void FrameTiming_WriteLine(long long now)
 #ifdef T6_VULKAN
 	const auto frames = __atomic_exchange_n(&s_drawCounts[0], 0, __ATOMIC_RELAXED);
 	line.Add(" | vk per present");
-	for (unsigned i = 1; i < 7; ++i)
+	for (unsigned i = 1; i < 9; ++i)
 	{
 		const auto count = __atomic_exchange_n(&s_drawCounts[i], 0, __ATOMIC_RELAXED);
 		line.Add(" ");

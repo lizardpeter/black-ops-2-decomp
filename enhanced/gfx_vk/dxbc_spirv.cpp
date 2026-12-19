@@ -65,7 +65,7 @@ enum : u32
 	DecNoContraction = 42,
 };
 enum : u32 { ScUniformConstant = 0, ScInput = 1, ScUniform = 2, ScOutput = 3, ScPrivate = 6, ScFunction = 7 };
-enum : u32 { BuiltInPosition = 0, BuiltInFragCoord = 15 };
+enum : u32 { BuiltInPosition = 0, BuiltInFragCoord = 15, BuiltInInstanceIndex = 43 };
 enum : u32 { ImgBias = 1, ImgLod = 2, ImgGrad = 4, ImgConstOffset = 8, ImgSample = 0x40 };
 
 // ---- shader model 4 ----
@@ -222,6 +222,8 @@ struct Compiler
 	bool inputIsPosition[32];
 	u32 outputVar[32];
 	u32 cbVar[14];
+	bool instanceModels;
+	u32 instanceBase;
 	u32 texVar[32], texType[32];
 	u32 sampVar[32];
 	u32 icbVar, icbCount;
@@ -550,6 +552,9 @@ struct Compiler
 			Emit(body, OpULessThan, Scalar(T_BOOL), inside, asUint.id, Constant(T_UINT, count));
 			index = Ext(GlslUMin, T_UINT, 1, asUint.id, Constant(T_UINT, count - 1));
 		}
+		// Apply the base after the original per-record range check. A relative read must never cross records.
+		if (instanceBase && array == cbVar[3])
+			index = Binary(OpIAdd, T_UINT, Cast(index, T_UINT), {instanceBase, T_UINT, 1});
 		const u32 pointer = NewId(), id = NewId();
 		if (blockMember)
 			Emit(body, OpAccessChain, Pointer(storage, Type(type, 4)), pointer, array, Constant(T_INT, 0), index.id);
@@ -594,6 +599,11 @@ struct Compiler
 		{
 			if (reg >= 14 || !cbVar[reg] || o.dimension != 2)
 				return Fail("undeclared constant buffer", in.offset);
+			if (reg == 3)
+			{
+				const auto &row = o.index[1];
+				iface.modelRowMask |= row.relative >= 0 || row.immediate >= 32 ? ~0u : 1u << row.immediate;
+			}
 			return Element(in, o, 1, cbVar[reg], iface.constantBufferVec4s[reg], ScUniform, T_FLOAT, true, out);
 		}
 		case OT_IMMEDIATE_CONSTANT_BUFFER:
@@ -972,7 +982,17 @@ struct Compiler
 		if (reg >= 14 || !vec4s || vec4s > 4096)
 			return Fail("constant buffer register or size", 0);
 		const u32 array = NewId(), block = NewId();
-		Emit(globals, OpTypeArray, array, Type(T_FLOAT, 4), Constant(T_UINT, vec4s));
+		if (instanceModels && reg == 3)
+		{
+			if (!vertex || vec4s > MODEL_ROWS)
+				return Fail("incompatible static model constants", 0);
+			const u32 instance = Global(ScInput, Scalar(T_UINT)), index = NewId();
+			Emit(decorations, OpDecorate, instance, DecBuiltIn, BuiltInInstanceIndex);
+			Emit(body, OpLoad, Scalar(T_UINT), index, instance);
+			instanceBase = NewId();
+			Emit(body, OpIMul, Scalar(T_UINT), instanceBase, index, Constant(T_UINT, MODEL_ROWS));
+		}
+		Emit(globals, OpTypeArray, array, Type(T_FLOAT, 4), Constant(T_UINT, instanceModels && reg == 3 ? MODEL_BATCH * MODEL_ROWS : vec4s));
 		Emit(decorations, OpDecorate, array, DecArrayStride, 16);
 		Emit(globals, OpTypeStruct, block, array);
 		Emit(decorations, OpDecorate, block, DecBlock);
@@ -1626,7 +1646,8 @@ constexpr u32 FourCC(char a, char b, char c, char d)
 
 }  // namespace
 
-bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindings, Arena &arena, ShaderResult &result)
+bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindings, Arena &arena, ShaderResult &result,
+                 bool instanceModels)
 {
 	memset(&result, 0, sizeof(result));
 	const u8 *dxbc = static_cast<const u8 *>(dxbcData);
@@ -1659,6 +1680,7 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 	memset(c, 0, sizeof(*c));
 	c->arena = &arena;
 	c->bindings = bindings;
+	c->instanceModels = instanceModels;
 	c->nextId = 1;
 	Words *const sections[4] = {&c->decorations, &c->globals, &c->locals, &c->body};
 	for (Words *w : sections)

@@ -43,6 +43,22 @@ int main(int argc, char **argv)
 		if (!o || fwrite(result.words, 4, result.wordCount, o) != result.wordCount)
 			return 2;
 		fclose(o);
+		if (gfxvk::SupportsModelVariant(result.info))
+		{
+			arena.used = 0;
+			gfxvk::ShaderResult variant;
+			if (!gfxvk::DxbcToSpirv(data.data(), data.size(), bindings, arena, variant, true))
+			{
+				printf("error %s.model %u %s\n", name.c_str(), variant.errorToken, variant.error);
+				++failures;
+				continue;
+			}
+			FILE *model = fopen((out + ".model").c_str(), "wb");
+			if (!model || fwrite(variant.words, 4, variant.wordCount, model) != variant.wordCount)
+				return 2;
+			fclose(model);
+			printf("model %s\n", name.c_str());
+		}
 		printf("ok %s %s %u\n", name.c_str(), result.info.stage == gfxvk::SHADER_STAGE_VERTEX ? "vs" : "ps", result.wordCount);
 	}
 	return failures ? 1 : 0;

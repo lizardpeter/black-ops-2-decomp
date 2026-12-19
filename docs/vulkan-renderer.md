@@ -777,3 +777,23 @@ benchmark and executable comparisons. Use `-k P0062` for culling and repeat on `
 The host benchmark checks 20,000 patches and prints times per patch. It excludes staging copies and GPU uploads.
 Four-plane tests can cost more when the first plane alone rejects the box. Profile representative camera paths
 before deciding whether to batch across objects in the caller.
+
+## Static model instancing (P0063)
+
+`r_vkModelInstancing` defaults to 1. Set it to 0 to draw each model separately. This applies to the Vulkan
+static surface, lit and vertex-colour lightmap paths in multiplayer and Zombies. With `com_frameTiming 1`,
+`model batches` counts instanced draws per present and `batched models` counts the models in those draws.
+Subtract the former from the latter to get the number of submissions saved at the same camera position.
+Compare render time after warming both paths. The first use of a variant can require pipeline creation.
+
+Each list keeps its order. Split at 64, a reflection probe change when probes are used, or a different
+LOD colour buffer when vertex lighting is used. Each run occupies up to 12 KiB of the recording context's
+uniform ring. It stores all twelve float4 rows of cb3 per model. The vertex variant uses InstanceIndex to
+select the record after the original indexing checks. The pixel shader reads the first record, so the draw
+stays separate if the pixel shader reads any row that varies across the run. Relative reads are conservative.
+The ordinary vertex module remains available. A failed allocation or missing variant leaves the original draws
+in place. After a batch the engine's last model stays dirty for the next ordinary draw.
+
+The device suite checks run boundaries and placement bytes, then reads back two differently positioned and
+coloured instances followed by a non-instanced draw. The zone shader suite validates each eligible extra module
+with spirv-val. The original shader comparisons continue to use the ordinary module.

@@ -110,8 +110,12 @@ void DestroyShaderStore(ShaderStore *store)
 	if (store->device == nullptr)
 		return;
 	for (uint32_t i = 0; i < SHADER_POOL_SIZE; ++i)
+	{
 		if (store->shaders[i].module != VK_NULL_HANDLE)
 			store->device->vk.DestroyShaderModule(store->device->handle, store->shaders[i].module, nullptr);
+		if (store->shaders[i].modelModule != VK_NULL_HANDLE)
+			store->device->vk.DestroyShaderModule(store->device->handle, store->shaders[i].modelModule, nullptr);
+	}
 	memset(store, 0, sizeof(*store));
 }
 
@@ -144,6 +148,18 @@ Shader *CreateEngineShader(ShaderStore *store, const void *dxbc, size_t size, Sh
 	}
 	--store->freeShaderCount;
 	shader->info = result.info;
+	// Keep normal draws on their original module. Only shaders reading a placement can benefit.
+	if (SupportsModelVariant(shader->info))
+	{
+		store->arena.used = 0;
+		ShaderResult variant;
+		if (DxbcToSpirv(dxbc, size, PipelineShaderBindings(), store->arena, variant, true))
+		{
+			VkShaderModule module;
+			if (CreateShaderModule(store->device, variant.words, variant.wordCount, &module))
+				shader->modelModule = module;
+		}
+	}
 	if (stage == SHADER_STAGE_VERTEX && !ReadInputSignature(dxbc, size, shader->inputs, SIGNATURE_MAX, &shader->inputCount))
 		shader->inputCount = 0;  // a shader without inputs (it builds its vertices from SV_VertexID)
 	return shader;
@@ -154,6 +170,8 @@ void ReleaseEngineShader(ShaderStore *store, Shader *shader)
 	if (shader == nullptr)
 		return;
 	Lock lock(&store->lock);
+	if (shader->modelModule != VK_NULL_HANDLE)
+		store->device->vk.DestroyShaderModule(store->device->handle, shader->modelModule, nullptr);
 	store->device->vk.DestroyShaderModule(store->device->handle, shader->module, nullptr);
 	memset(shader, 0, sizeof(*shader));
 	store->freeShaders[store->freeShaderCount++] = static_cast<uint32_t>(shader - store->shaders);
