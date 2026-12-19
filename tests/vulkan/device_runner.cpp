@@ -610,7 +610,7 @@ static void RunSamplers(Device *device)
 	bool all = true;
 	for (uint32_t q = 0; q < SAMPLER_QUALITIES; ++q)
 		for (uint32_t s = 0; s < SAMPLER_STATES; ++s)
-			all &= GetSampler(table, q, s) != VK_NULL_HANDLE;
+			all &= GetSamplerIndex(table, q, s) < table->uniqueCount && GetSampler(table, q, s) != VK_NULL_HANDLE;
 	char line[160];
 	std::snprintf(line, sizeof(line), "768 states share %u samplers", table->uniqueCount);
 	Check(all && table->uniqueCount > 4 && table->uniqueCount < SAMPLER_MAX_UNIQUE, line);
@@ -2227,7 +2227,7 @@ static void RunDraws(Device *device, const char *shaderDir)
 		SetStateBits(state, WRITE, NODEPTH);
 		SetVertexStream(state, 1, vertexBuffer, 0, 16);
 		SetIndexBuffer(state, indexBuffer, 0);
-		SetSampler(state, 0, GetSampler(samplers, 0, 0x00));  // point, wrapping
+		SetSampler(state, 0, GetSamplerIndex(samplers, 0, 0x00));  // point, wrapping
 		SetConstants(state, 0, offset, sizeof(offset));
 		SetConstants(state, 1, tint, sizeof(tint));
 		// into the first target: the texture
@@ -2242,10 +2242,14 @@ static void RunDraws(Device *device, const char *shaderDir)
 		SetConstants(state, 1, halfTint, sizeof(halfTint));
 		DrawIndexed(state, pipelines, 6, 3, 2);
 		Check(state->draws == 2 && state->skippedDraws == 0 && pipelines->count == 1, "two draws, one pipeline made and found again");
+		Check(state->stats.attempts == 2 && state->stats.pipelineLookups == 1 && state->stats.samplerLookups == 1 &&
+			state->stats.dynamicWrites == 5 && state->stats.vertexBinds == 1 && state->stats.indexBinds == 1,
+			"only constants and textures change for the second draw");
 		// a draw with an unbound texture register reads zeros, as Direct3D's unbound view does
 		SetShaderResource(state, 0, nullptr);
 		SetScissor(state, 0, 0, 16, 32);  // only the left half
 		DrawIndexed(state, pipelines, 6, 3, 2);
+		Check(state->stats.dynamicWrites == 6, "scissor change sends one command");
 		SetVertexStream(state, 1, nullptr, 0, 0);
 		DrawIndexed(state, pipelines, 6, 3, 2);
 		Check(state->draws == 3 && state->skippedDraws == 1, "a draw from a stream with no buffer is skipped, not recorded");
@@ -2298,6 +2302,7 @@ static void RunDraws(Device *device, const char *shaderDir)
 	}
 	Check(later, "constants bound in an earlier frame are uploaded again into the frame drawing with them");
 
+	Check(state->stats.samplerLookups == 3 && state->stats.pipelineLookups == 3, "each new recording rebinds its state");
 	// a non-indexed triangle strip (the WebM capture's quad), drawn with bindings read out first and set back after
 	bool strip = later && BeginFrame(device, &frame) == FRAME_OK;
 	commands = strip ? BeginContext(context, device->frameNumber % FRAME_SLOTS, nullptr) : VK_NULL_HANDLE;
@@ -2309,6 +2314,7 @@ static void RunDraws(Device *device, const char *shaderDir)
 		SetConstants(state, 1, tint, sizeof(tint));
 		PassBindings saved;
 		SaveBindings(state, &saved);
+		SetSampler(state, 1, GetSamplerIndex(samplers, 0, 0x20));
 		SetTargets(state, &secondView, 1, nullptr);
 		ClearColor(state, secondView, black);
 		SetShaderResource(state, 0, texture);
@@ -2319,7 +2325,7 @@ static void RunDraws(Device *device, const char *shaderDir)
 		SetShaders(state, nullptr, nullptr);
 		SetVertexStream(state, 1, nullptr, 0, 0);
 		RestoreBindings(state, &saved);
-		restored = state->colorCount == saved.colorCount && state->colors[0] == saved.colors[0] && state->vertexShader == &vs &&
+		restored = state->samplers[1] == saved.samplers[1] && state->colorCount == saved.colorCount && state->colors[0] == saved.colors[0] && state->vertexShader == &vs &&
 			state->streams[1].buffer == vertexBuffer && state->textures[0] == saved.textures[0];
 		EndPass(state);
 		strip = EndContext(context) && EndFrame(device, &commands, 1) == FRAME_OK && strip;
@@ -2357,7 +2363,7 @@ static void RunDraws(Device *device, const char *shaderDir)
 		SetStateBits(worker, WRITE, NODEPTH);
 		SetVertexStream(worker, 1, vertexBuffer, 0, 16);
 		SetIndexBuffer(worker, indexBuffer, 0);
-		SetSampler(worker, 0, GetSampler(samplers, 0, 0x00));
+		SetSampler(worker, 0, GetSamplerIndex(samplers, 0, 0x00));
 		SetConstants(worker, 0, offset, sizeof(offset));
 		SetConstants(worker, 1, tint, sizeof(tint));
 		SetTargets(worker, &secondView, 1, nullptr);

@@ -617,6 +617,22 @@ run the `-O0` Direct3D build; run against an `--optimize` build, four of them ca
 optimisation removed or inlined (P0009's timing log state, P0014/P0022's SRW lock), which is the harness's reliance
 on the unoptimised layout, not a change in behaviour.
 
+### Draw submission and profiling (P0060)
+
+The sampler table keeps a byte index per quality and state. The draw path compares the sixteen indices against
+the last successful set 1 bind. A repeated key skips the shared lookup and descriptor bind. A matching pipeline
+description also skips the shared table. Each recording tracks its own dynamic state, vertex buffers and index
+buffer, including offsets into renamed buffers. A new recording epoch or execution of a secondary command buffer
+invalidates the bindings. Set 0 still pushes the current constants and texture views on every draw.
+
+Set `com_frameTiming 1` to collect one-second reports in `t6_frame_timing.log` or `t6_frame_timing_zm.log`.
+Use `com_frameTiming 0` to stop. Compare the same camera path and frame cap after warming up the pipelines.
+`vk present` measures end-of-frame submission and presentation. `vk lighting` covers model-lighting volume updates.
+Both are CPU times included in render time. The maxima are per call. The final fields average counts per present
+across the immediate context and executed workers. Compare `attempts` with `pipelines` and `samplers` to see how
+often draws require table lookups. `dynamic`, `vertex` and `index` count emitted state commands. Check the existing
+render time and main-thread waits to determine whether lower command counts improve frame time.
+
 ## Start-up log
 
 The Vulkan build writes `t6_vulkan.log` next to `t6_enhanced.dll` (Zombies: `t6_vulkan_zm.log` next to

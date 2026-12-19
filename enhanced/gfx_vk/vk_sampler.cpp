@@ -107,7 +107,7 @@ bool CreateSamplers(SamplerTable *table, Device *device)
 				table->uniqueInfo[found] = info;
 				++table->uniqueCount;
 			}
-			table->byState[quality][state] = table->unique[found];
+			table->byState[quality][state] = static_cast<uint8_t>(found);
 		}
 	}
 	return true;

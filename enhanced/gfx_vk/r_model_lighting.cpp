@@ -6,6 +6,7 @@
 #include "gfx_d3d/r_store_local.h"
 #define T6_GFX_ENGINE_HELPERS
 #include "enhanced/gfx_vk/engine_objects.h"
+#include "enhanced/frame_timing.h"
 
 // 140755480: the faithful function
 void R_EncodeLightingSH(const GfxLightingSH &lightingSH,GfxLightingSHQuantized *encodedLightingSH);
@@ -26,6 +27,7 @@ void R_UploadModelLighting(const GfxModelLightingPatch *patchList,unsigned int p
     if(patchCount==0){
         return;
     }
+    const long long start = FrameTiming_Now();
     int curImg=static_cast<int>(modelLightGlob.currentImage);
     int idx=curImg&1;
     modelLightGlob.currentImage=static_cast<unsigned int>(curImg+1);
@@ -74,5 +76,6 @@ void R_UploadModelLighting(const GfxModelLightingPatch *patchList,unsigned int p
     if(gfxvk::PassState *pass=Vk_Pass(DX(context)))
         gfxvk::CopyStagingToImage(pass,stagingImg,gfxvk::TextureOf(modelLightGlob.image));
     LeaveCriticalSection(&s_criticalSectionDxDevice);
+    FrameTiming_Add(FRAME_TIMING_VK_LIGHTING, start);
 }
 #endif

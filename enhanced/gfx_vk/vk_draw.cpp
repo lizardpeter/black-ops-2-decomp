@@ -98,9 +98,9 @@ void SetScissor(PassState *state, int32_t left, int32_t top, int32_t right, int3
 	state->scissor.extent.height = bottom > top ? static_cast<uint32_t>(bottom - top) : 0;
 }
 
-void SetSampler(PassState *state, uint32_t slot, VkSampler sampler)
+void SetSampler(PassState *state, uint32_t slot, uint8_t sampler)
 {
-	if (slot < PIPELINE_SAMPLERS)
+	if (slot < PIPELINE_SAMPLERS && sampler < SAMPLER_MAX_UNIQUE)
 		state->samplers[slot] = sampler;
 }
 
@@ -169,7 +169,17 @@ VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitive
 	desc.stateBits0 = state->stateBits0;
 	desc.stateBits1 = state->stateBits1;
 	desc.pass = formats;
-	const VkPipeline pipeline = GetPipeline(pipelines, &desc);
+	DrawBindings &bound = state->bound;
+	DrawStats &stats = state->stats;
+	++stats.attempts;
+	// A pool can recycle the same command buffer handle. Executing a secondary clears boundCommands too.
+	const bool fresh = commands != state->boundCommands || bound.epoch != state->context->epoch || bound.table != pipelines;
+	VkPipeline pipeline = state->boundPipeline;
+	if (fresh || __builtin_memcmp(&bound.pipeline, &desc, sizeof(desc)) != 0)
+	{
+		++stats.pipelineLookups;
+		pipeline = GetPipeline(pipelines, &desc);
+	}
 	if (pipeline == VK_NULL_HANDLE)
 	{
 		++state->skippedDraws;
@@ -177,25 +187,54 @@ VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitive
 	}
 	const Device *device = state->context->device;
 	const PipelineLayout *layout = pipelines->layout;
-	if (commands != state->boundCommands)
+	if (fresh)
 	{
 		state->boundCommands = commands;
-		state->boundPipeline = VK_NULL_HANDLE;
+		bound = {};
+		bound.table = pipelines;
+		bound.epoch = state->context->epoch;
 	}
-	if (pipeline != state->boundPipeline)
+	if (fresh || pipeline != state->boundPipeline)
 	{
 		device->vk.CmdBindPipeline(commands, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
 		state->boundPipeline = pipeline;
+		__builtin_memcpy(&bound.pipeline, &desc, sizeof(desc));
 	}
 
 	// dynamic state: Direct3D's viewport (y down) flipped into Vulkan's, as everywhere in the renderer
 	const VkViewport &d3d = state->viewport;
 	const VkViewport viewport = {d3d.x, d3d.y + d3d.height, d3d.width, -d3d.height, d3d.minDepth, d3d.maxDepth};
-	device->vk.CmdSetViewport(commands, 0, 1, &viewport);
-	device->vk.CmdSetScissor(commands, 0, 1, &state->scissor);
-	device->vk.CmdSetDepthBias(commands, state->depthBiasConstant, 0.0f, state->depthBiasSlope);
-	device->vk.CmdSetStencilReference(commands, VK_STENCIL_FACE_FRONT_AND_BACK, state->stencilRef);
-	device->vk.CmdSetStencilWriteMask(commands, VK_STENCIL_FACE_FRONT_AND_BACK, state->stencilWriteMask);
+	if (fresh || __builtin_memcmp(&bound.viewport, &viewport, sizeof(viewport)) != 0)
+	{
+		device->vk.CmdSetViewport(commands, 0, 1, &viewport);
+		bound.viewport = viewport;
+		++stats.dynamicWrites;
+	}
+	if (fresh || __builtin_memcmp(&bound.scissor, &state->scissor, sizeof(state->scissor)) != 0)
+	{
+		device->vk.CmdSetScissor(commands, 0, 1, &state->scissor);
+		bound.scissor = state->scissor;
+		++stats.dynamicWrites;
+	}
+	if (fresh || bound.bias != state->depthBiasConstant || bound.slope != state->depthBiasSlope)
+	{
+		device->vk.CmdSetDepthBias(commands, state->depthBiasConstant, 0.0f, state->depthBiasSlope);
+		bound.bias = state->depthBiasConstant;
+		bound.slope = state->depthBiasSlope;
+		++stats.dynamicWrites;
+	}
+	if (fresh || bound.reference != state->stencilRef)
+	{
+		device->vk.CmdSetStencilReference(commands, VK_STENCIL_FACE_FRONT_AND_BACK, state->stencilRef);
+		bound.reference = state->stencilRef;
+		++stats.dynamicWrites;
+	}
+	if (fresh || bound.mask != state->stencilWriteMask)
+	{
+		device->vk.CmdSetStencilWriteMask(commands, VK_STENCIL_FACE_FRONT_AND_BACK, state->stencilWriteMask);
+		bound.mask = state->stencilWriteMask;
+		++stats.dynamicWrites;
+	}
 
 	// set 0 in one push: the constant buffers and the textures (an unbound one reads zeros: null descriptors)
 	VkDescriptorBufferInfo buffers[PIPELINE_CONSTANT_BUFFERS];
@@ -231,13 +270,20 @@ VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitive
 	writes[1].descriptorType = VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE;
 	writes[1].pImageInfo = images;
 	device->vk.CmdPushDescriptorSetKHR(commands, VK_PIPELINE_BIND_POINT_GRAPHICS, layout->handle, 0, 2, writes);
-	const VkDescriptorSet samplers = SamplerSet(pipelines->layout, state->samplers);
-	if (samplers == VK_NULL_HANDLE)
+	// Every pipeline in this table shares a layout. Pushing set 0 leaves compatible set 1 bound.
+	if (bound.set == VK_NULL_HANDLE || __builtin_memcmp(bound.samplers, state->samplers, sizeof(bound.samplers)) != 0)
 	{
-		++state->skippedDraws;
-		return VK_NULL_HANDLE;
+		++stats.samplerLookups;
+		const VkDescriptorSet set = SamplerSetByIndex(pipelines->layout, state->samplers);
+		if (set == VK_NULL_HANDLE)
+		{
+			++state->skippedDraws;
+			return VK_NULL_HANDLE;
+		}
+		BindSamplerSet(layout, commands, set);
+		bound.set = set;
+		__builtin_memcpy(bound.samplers, state->samplers, sizeof(bound.samplers));
 	}
-	BindSamplerSet(layout, commands, samplers);
 
 	// the vertex streams the declaration reads, each at its buffer's current copy
 	for (uint32_t i = 0; i < state->vertexLayout->bindingCount; ++i)
@@ -251,7 +297,14 @@ VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitive
 		}
 		const VkDeviceSize offset = EngineBufferOffset(buffer) + state->streams[binding].offset;
 		const VkDeviceSize stride = state->streams[binding].stride;
-		device->vk.CmdBindVertexBuffers2(commands, binding, 1, &buffer->buffer.handle, &offset, nullptr, &stride);
+		if (bound.vertices[binding] != buffer->buffer.handle || bound.offsets[binding] != offset || bound.strides[binding] != stride)
+		{
+			device->vk.CmdBindVertexBuffers2(commands, binding, 1, &buffer->buffer.handle, &offset, nullptr, &stride);
+			bound.vertices[binding] = buffer->buffer.handle;
+			bound.offsets[binding] = offset;
+			bound.strides[binding] = stride;
+			++stats.vertexBinds;
+		}
 	}
 	return commands;
 }
@@ -269,8 +322,14 @@ void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount
 	if (commands == VK_NULL_HANDLE)
 		return;
 	const Device *device = state->context->device;
-	device->vk.CmdBindIndexBuffer(commands, state->indexBuffer->buffer.handle, EngineBufferOffset(state->indexBuffer) + state->indexOffset,
-		VK_INDEX_TYPE_UINT16);
+	const VkDeviceSize offset = EngineBufferOffset(state->indexBuffer) + state->indexOffset;
+	if (state->bound.index != state->indexBuffer->buffer.handle || state->bound.indexOffset != offset)
+	{
+		device->vk.CmdBindIndexBuffer(commands, state->indexBuffer->buffer.handle, offset, VK_INDEX_TYPE_UINT16);
+		state->bound.index = state->indexBuffer->buffer.handle;
+		state->bound.indexOffset = offset;
+		++state->stats.indexBinds;
+	}
 	device->vk.CmdDrawIndexed(commands, indexCount, 1, firstIndex, baseVertex, 0);
 	++state->draws;
 }

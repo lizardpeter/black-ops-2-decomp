@@ -20,7 +20,7 @@ enum : uint32_t { SAMPLER_QUALITIES = 3, SAMPLER_STATES = 256, SAMPLER_MAX_UNIQU
 struct SamplerTable
 {
 	Device *device;
-	VkSampler byState[SAMPLER_QUALITIES][SAMPLER_STATES];
+	uint8_t byState[SAMPLER_QUALITIES][SAMPLER_STATES];
 	VkSampler unique[SAMPLER_MAX_UNIQUE];
 	VkSamplerCreateInfo uniqueInfo[SAMPLER_MAX_UNIQUE];
 	uint32_t uniqueCount;
@@ -35,9 +35,14 @@ void DescribeSampler(const Device *device, uint32_t quality, uint32_t samplerSta
 bool CreateSamplers(SamplerTable *table, Device *device);
 void DestroySamplers(SamplerTable *table);
 
-inline VkSampler GetSampler(const SamplerTable *table, uint32_t quality, uint32_t samplerState)
+inline uint8_t GetSamplerIndex(const SamplerTable *table, uint32_t quality, uint32_t samplerState)
 {
 	return table->byState[quality < SAMPLER_QUALITIES ? quality : SAMPLER_QUALITIES - 1][samplerState & 0xFF];
+}
+
+inline VkSampler GetSampler(const SamplerTable *table, uint32_t quality, uint32_t samplerState)
+{
+	return table->unique[GetSamplerIndex(table, quality, samplerState)];
 }
 
 }  // namespace gfxvk

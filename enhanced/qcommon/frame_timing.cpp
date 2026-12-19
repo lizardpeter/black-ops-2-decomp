@@ -18,6 +18,9 @@
 #include "universal/dvar.h"
 
 #include <windows.h>
+#ifdef T6_VULKAN
+#include "enhanced/gfx_vk/vk_pass.h"
+#endif
 
 static const dvar_t *r_renderOverlap;
 static const dvar_t *com_frameTiming;
@@ -49,6 +52,21 @@ static long long s_lastLine;      // the counter at the last line (0: none yet)
 static long long s_firstLine;
 static HANDLE s_log = INVALID_HANDLE_VALUE;
 static bool s_logFailed;
+
+#ifdef T6_VULKAN
+// Only the render thread submits, including completed secondary command lists. Sample at presentation, never per draw.
+static unsigned long long s_drawCounts[7];
+static const char *const s_drawLabels[] = {"frames", "attempts", "pipelines", "samplers", "dynamic", "vertex", "index"};
+void FrameTiming_SubmitDrawStats(const gfxvk::DrawStats &stats)
+{
+	if (!s_timingOn)
+		return;
+	const unsigned values[] = {1, stats.attempts, stats.pipelineLookups, stats.samplerLookups,
+	                           stats.dynamicWrites, stats.vertexBinds, stats.indexBinds};
+	for (unsigned i = 0; i < 7; ++i)
+		__atomic_fetch_add(&s_drawCounts[i], values[i], __ATOMIC_RELAXED);
+}
+#endif
 
 static long long FrameTiming_Counter()
 {
@@ -82,7 +100,7 @@ void FrameTiming_Add(FrameTimingStage stage, long long start)
 // ---- the log line ---------------------------------------------------------------------------------------------------
 struct FrameTimingLine
 {
-	char text[512];
+	char text[768];
 	int length;
 
 	void Add(const char *s)
@@ -140,7 +158,11 @@ static bool FrameTiming_OpenLog()
 }
 
 static const char *const s_stageNames[FRAME_TIMING_COUNT] = {"main", "wait renderer", "wait display", "wait jobs",
-                                                             "render frame", "render idle"};
+                                                             "render frame", "render idle",
+#ifdef T6_VULKAN
+                                                             "vk present", "vk lighting",
+#endif
+};
 
 static void FrameTiming_WriteLine(long long now)
 {
@@ -175,6 +197,18 @@ static void FrameTiming_WriteLine(long long now)
 		line.AddNumber(max[i] * toHundredthsMs / s_frequency);
 		line.Add(")");
 	}
+#ifdef T6_VULKAN
+	const auto frames = __atomic_exchange_n(&s_drawCounts[0], 0, __ATOMIC_RELAXED);
+	line.Add(" | vk per present");
+	for (unsigned i = 1; i < 7; ++i)
+	{
+		const auto count = __atomic_exchange_n(&s_drawCounts[i], 0, __ATOMIC_RELAXED);
+		line.Add(" ");
+		line.Add(s_drawLabels[i]);
+		line.Add(" ");
+		line.AddNumber(frames ? count * 100 / frames : 0);
+	}
+#endif
 	line.Add("\r\n");
 	DWORD written;
 	WriteFile(s_log, line.text, (DWORD)line.length, &written, 0);
@@ -202,6 +236,10 @@ void FrameTiming_EndFrame()
 	if (!s_timingOn || !s_lastLine)
 	{
 		// starting: the totals so far don't count
+#ifdef T6_VULKAN
+		for (auto &counter : s_drawCounts)
+			__atomic_store_n(&counter, 0, __ATOMIC_RELAXED);
+#endif
 		s_timingOn = true;
 		for (int i = 0; i < FRAME_TIMING_COUNT; i++)
 		{
