@@ -1144,3 +1144,5 @@ t6mp_msstore	14050C200	matches	src/clientscript/cscr_variable_store.cpp	Scr_Init
 t6zm_msstore	14050D390	matches	src/clientscript/cscr_variable_store.cpp	Scr_InitVariables (Store revision: 32-bit child entries, no debug pools); tests/replay/verify_cscr_variable.py
 t6mp_msstore	14034C1B0	matches	src/groupvoice/record_store.cpp	Record_QueueAudioDataForEncoding (Store: WebM stream feed added, encoder and send helpers inlined); tests/differential/test_record_store.py
 t6zm_msstore	14034C960	matches	src/groupvoice/record_store.cpp	Record_QueueAudioDataForEncoding (Store: WebM stream feed added, encoder and send helpers inlined); tests/differential/test_record_store.py
+t6mp_msstore	140192940	matches	src/client/cl_input.cpp	IN_Stance_Up (Store: IN_KeyUp, the connection check and CL_GetLocalClientGlobals inlined; no BG_WeaponBlocksProne check when sprinting); tests/differential/test_cl_input.py
+t6zm_msstore	140195EB0	matches	src/client/cl_input.cpp	IN_Stance_Up (as Store MP 140192940); tests/differential/test_cl_input.py

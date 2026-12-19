@@ -530,8 +530,8 @@ void IN_Stance_Down(LocalClientNum_t localClientNum, int key, unsigned int time,
 		cl->stance = CL_STANCE_CROUCH;
 }
 
-// 004EB730  client/cl_input.cpp:735
-// Driving, releases KB_VEHICLEMOVEDOWN, not the KB_DOWN IN_Stance_Down pressed (B0014).
+// 004EB730  client/cl_input.cpp:735 (Store MP 140192940, ZM 140195EB0)
+// Driving, releases KB_VEHICLEMOVEDOWN, not the KB_DOWN IN_Stance_Down pressed (B0014; the Store does the same).
 void IN_Stance_Up(LocalClientNum_t localClientNum, int key, unsigned int time)
 {
 	if (CL_GetLocalClientConnectionState(localClientNum) < CA_CONNECTED)
@@ -547,8 +547,13 @@ void IN_Stance_Up(LocalClientNum_t localClientNum, int key, unsigned int time)
 		return;
 	if (CG_IsSprinting(localClientNum))
 	{
+#ifdef T6_STORE
+		// the Store revision crouches whatever the weapon (no BG_WeaponBlocksProne check)
+		cl->stance = CL_STANCE_CROUCH;
+#else
 		if (!BG_WeaponBlocksProne(cl->snap.ps.weapon))
 			cl->stance = CL_STANCE_CROUCH;
+#endif
 		cl->stanceHeld = false;
 	}
 	if (cl->stanceHeld && cl->stancePosition == CL_STANCE_CROUCH)

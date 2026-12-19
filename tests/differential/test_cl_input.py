@@ -10,6 +10,7 @@ import struct
 from unicorn import x86_const as x86
 
 from harness import OBJECTS, SCRATCH
+import test_in_stance_store as in_stance_store
 
 rng = random.Random(2042)
 STATE = {}
@@ -785,8 +786,8 @@ CASES = [
          for now in (10036, 10037, 10038, 10000, 10099) for gap in (253, 299, 300)]},
     {"name": "IN_Stance_Down", "ret": "void", "builds": SERVER, "fakes": FAKES, "observe": SEEN,
      "inputs": stance_inputs(True)},
-    {"name": "IN_Stance_Up", "ret": "void", "builds": SERVER, "fakes": FAKES, "observe": SEEN,
-     "inputs": stance_inputs(False)},
+    {"name": "IN_Stance_Up", "ret": "void", "builds": SERVER + in_stance_store.BUILDS, "fakes": FAKES, "observe": SEEN,
+     "inputs": stance_inputs(False), "by_build": in_stance_store.STORE},
     {"name": "IN_WeapNextInventoryDown", "ret": "void", "builds": SERVER, "fakes": FAKES, "observe": SEEN,
      "inputs": [{"args": [0], "setup": setup(ui_state=u)} for u in (5, 6)]},
     {"name": "IN_WeapNextInventoryUp", "ret": "void", "builds": SERVER, "fakes": FAKES, "observe": SEEN,

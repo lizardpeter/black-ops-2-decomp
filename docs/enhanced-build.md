@@ -109,6 +109,11 @@ reports a level of 0 (`tests/enhanced/test_mic_mute.py`). The talking indicator 
 each sample, and the original converted the product back to 16 bits by truncation, so above a gain of 1 a loud sample
 wrapped to the opposite sign: a full-scale crackle (B0012). The enhanced callback clips to -32768..32767 instead.
 
+**P0057, stance after driving.** Driving, the stance key moves the vehicle down by holding KB_DOWN, but its release
+let go of KB_VEHICLEMOVEDOWN, so KB_DOWN stayed held (B0014): the vehicle kept descending, and on foot every stance
+change was ignored until +movedown was pressed and released. The enhanced IN_Stance_Up releases the KB_DOWN the key
+holds, in the vehicle or after leaving it (`tests/enhanced/test_stance_release.py`).
+
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
 game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS it is 127 ms, shorter than a healthy

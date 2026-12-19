@@ -17,6 +17,8 @@
 // - The yaw is brought back within [-180, 180) at the end, so its precision doesn't wear down after many turns the
 //   same way (B0018); the commands' angles are the same, since a short angle wraps at 360.
 // The rest (turn caps, strafing with +strafe, aim assist's auto-melee, the airburst sight) is as the original.
+//
+// IN_Stance_Up releases the KB_DOWN the stance key held while driving (P0057, B0014).
 // Store build only.
 #ifdef T6_STORE
 #define T6_SOURCE "client/cl_input.cpp"
@@ -223,5 +225,42 @@ void CL_MouseMove(LocalClientNum_t localClientNum, usercmd_s *cmd, float frameti
 	CL_WrapViewYaw(cl);  // after aim assist, which may turn the view too
 	CL_UpdateAirburstMarkDistance(localClientNum, &cl->snap.ps, cmd, cmd->forwardmove, cmd->rightmove,
 	                              cmd->pitchmove, cmd->yawmove, 127.0f);
+}
+
+extern kbutton_t playersKb[1][NUM_BUTTONS] __asm__("t6s@client/cl_input.cpp@@playersKb");
+void IN_KeyUp(kbutton_t *b, int k, unsigned int time);
+bool CG_IsSprinting(LocalClientNum_t localClientNum);
+
+// 004EB730  client/cl_input.cpp:735 (Store MP 140192940, ZM 140195EB0)
+// P0057 (B0014): pressed while driving, the stance key holds KB_DOWN (IN_Stance_Down, inlined in the Store's command
+// switch), but the original's release let go of KB_VEHICLEMOVEDOWN, so KB_DOWN stayed held: the vehicle kept
+// descending, and once out of it every stance change was ignored (IN_IsTempStanceKeyActive) until a key bound to
+// +movedown was pressed and released. The release now lets go of the KB_DOWN this key holds, driving or not (the
+// player may have left the vehicle with the key down), and then, driving, returns as before. Released by a key that
+// doesn't hold KB_DOWN, this is the original (KB_VEHICLEMOVEDOWN is still released while driving, as the original).
+void IN_Stance_Up(LocalClientNum_t localClientNum, int key, unsigned int time)
+{
+	if (CL_GetLocalClientConnectionState(localClientNum) < CA_CONNECTED)
+		return;
+	kbutton_t *kb = playersKb[localClientNum];
+	IN_KeyUp(&kb[KB_STANCE], key, time);
+	clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
+	if (key != 0 && (kb[KB_DOWN].down[0] == key || kb[KB_DOWN].down[1] == key))
+		IN_KeyUp(&kb[KB_DOWN], key, time);
+	if (cl->snap.ps.eFlags & EF_VEHICLE_DRIVER)
+	{
+		IN_KeyUp(&kb[KB_VEHICLEMOVEDOWN], key, time);
+		return;
+	}
+	if (kb[KB_PRONE].active || kb[KB_DOWN].active)
+		return;
+	if (CG_IsSprinting(localClientNum))
+	{
+		cl->stance = CL_STANCE_CROUCH;
+		cl->stanceHeld = false;
+	}
+	if (cl->stanceHeld && cl->stancePosition == CL_STANCE_CROUCH)
+		cl->stance = CL_STANCE_STAND;
+	cl->stanceHeld = false;
 }
 #endif
