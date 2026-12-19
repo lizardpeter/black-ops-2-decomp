@@ -806,3 +806,8 @@ uses SSE2 for the three output coordinates together. The translation is evaluate
 The caller owns each fourth word and writes it after the call. Weighted vertex routines already use packed
 math and remain unchanged. The executable comparisons in `tests/enhanced/test_skin_matrix.py` check the
 returned bytes, including these untouched words and the buffer tail.
+
+P0065 uses SSE2 for the forward and inverse quaternion conversions feeding the matrix composition. It preserves
+the animation weight stored alongside the translation. The build checks both original instruction streams and
+their referenced constants. Run `python tests/enhanced/run.py --build t6mp_msstore -k check_pose_conversions`
+for the executable comparison and repeat with `t6zm_msstore`.

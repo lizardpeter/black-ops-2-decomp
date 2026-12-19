@@ -32,4 +32,21 @@ def check_skin_matrix(ctx):
             assert got[1][2][offset:offset + 4] == args[2][offset:offset + 4], i
 
 
-CHECKS = [check_skin_matrix]
+
+def check_pose_conversions(ctx):
+    rng = random.Random(1470)
+    cases = [(0, 0, 0, 1, -0.0, 0, 0, 2), (0, 1, 0, 0, 2, -4, 8, 2),
+             (0.5, 0.5, -0.5, -0.5, 17, -18, 54, 2), (1, -1, 2, 0, 20, -30, 40, 0)]
+    for _ in range(30):
+        cases.append([rng.uniform(-1, 1) for _ in range(4)] +
+                     [rng.uniform(-10000, 10000) for _ in range(3)] + [rng.uniform(0, 4)])
+    for name in ("Store_QuatToSkinMatrix", "Store_QuatToInverseSkinMatrix"):
+        for i, pose in enumerate(cases):
+            args = [struct.pack("<8f", *pose), rng.randbytes(80)]
+            want = ctx.m.call(ctx.original(name), args, "void")
+            got = ctx.m.call(ctx.enhanced(name), args, "void")
+            assert want[0] is None and got[0] is None, (name, i, want[0], got[0])
+            assert got[1] == want[1], (name, i)
+
+
+CHECKS = [check_skin_matrix, check_pose_conversions]

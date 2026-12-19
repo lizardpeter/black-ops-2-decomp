@@ -47,28 +47,47 @@ _RENDER_LEAVES = {
 }
 
 
-def verified_render_leaf(build, pe, sizes, va, sym):
+# The conversions have unwind records. Additionally require byte identity with the reviewed MP math,
+# including the referenced 1.0 and negative-zero constants, on both builds.
+_POSE_CONVERSIONS = {
+    "Store_QuatToSkinMatrix": ({"t6mp_msstore": 0x140241470, "t6zm_msstore": 0x14023FC40}, 350,
+                               "46320e3797217b229f3736b67a0b049c036040e60348c65738a7ef691cbc3d1e"),
+    "Store_QuatToInverseSkinMatrix": ({"t6mp_msstore": 0x1402415D0, "t6zm_msstore": 0x14023FDA0}, 490,
+                                      "be5ac78811a8a053c82b333e99a1b512e9294e83926c64028726f7c7e490e1e3"),
+}
+_FLOAT_REFS = {
+    "R_EncodeLightingSH": ((8, 16.0), (19, -16.0), (42, 2047.96875), (54, 0.5)),
+    "Store_QuatToSkinMatrix": ((145, 1.0),),
+    "Store_QuatToInverseSkinMatrix": ((105, 1.0), (248, -0.0)),
+}
+
+
+def verified_render_body(build, pe, sizes, va, sym):
     import struct
     import symbols
 
     name = symbols.scoped_name(sym)
-    if name not in _RENDER_LEAVES:
+    if name in _POSE_CONVERSIONS:
+        addresses, length, digest = _POSE_CONVERSIONS[name]
+        if sizes.get(va) != length:
+            return False
+    elif name in _RENDER_LEAVES:
+        addresses, length, digest = _RENDER_LEAVES[name]
+        if any(start < va + length and start + size > va for start, size in sizes.items()):
+            return False
+    else:
         return False
-    addresses, length, digest = _RENDER_LEAVES[name]
     if addresses.get(build) != va or length < PATCH_SIZE:
-        return False
-    if any(start < va + length and start + size > va for start, size in sizes.items()):
         return False
     rva = va - pe.OPTIONAL_HEADER.ImageBase
     code = bytearray(pe.get_data(rva, length))
     if len(code) != length:
         return False
-    if name == "R_EncodeLightingSH":
-        for offset, value in ((8, 16.0), (19, -16.0), (42, 2047.96875), (54, 0.5)):
-            ref = rva + offset + 4 + struct.unpack_from("<i", code, offset)[0]
-            if pe.get_data(ref, 4) != struct.pack("<f", value):
-                return False
-            code[offset:offset + 4] = bytes(4)
+    for offset, value in _FLOAT_REFS.get(name, ()):
+        ref = rva + offset + 4 + struct.unpack_from("<i", code, offset)[0]
+        if pe.get_data(ref, 4) != struct.pack("<f", value):
+            return False
+        code[offset:offset + 4] = bytes(4)
     return hashlib.sha256(code).hexdigest() == digest
 
 
@@ -104,7 +123,7 @@ def check_targets(build, exe_path, pe, redirects):
     problems = []
     interiors = set()
     for va, sym in redirects:
-        if extent(va) < PATCH_SIZE and not verified_render_leaf(build, pe, sizes, va, sym):
+        if (extent(va) < PATCH_SIZE or sym in _POSE_CONVERSIONS) and not verified_render_body(build, pe, sizes, va, sym):
             problems.append(f"{sym} {va:X}: no verified function entry of at least {PATCH_SIZE} bytes")
         interiors.update(range(va + 1, va + PATCH_SIZE))
     hits = []
