@@ -352,7 +352,8 @@ def main():
             # one section per function: the src/ copies an exe-first thunk replaces are dropped from the DLL
             # (tools/runtime_link.py), not left as unnamed code
             flags.append("-ffunction-sections")
-        if optimize:
+        # Intrinsics expand into many spills at -O0. Test the same enhanced SIMD units the runtime uses.
+        if optimize or (tree == "enhanced" and rel.parent == Path("gfx_d3d") and rel.name.endswith("_simd.cpp")):
             flags += ["-O2", "-fno-strict-aliasing"]  # after COMMON's -O0, so it wins
         compile_unit(src, obj, arch, flags)
         objs.append(obj)
