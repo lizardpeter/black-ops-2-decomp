@@ -20,7 +20,8 @@
 //
 // IN_Stance_Up releases the KB_DOWN the stance key held while driving (P0057, B0014).
 //
-// Packets to an internet host every 8 ms (P0058, B0137): see CL_ReadyToSendPacket.
+// Packets to an internet host every 8 ms (P0058, B0137): see CL_ReadyToSendPacket. One command a millisecond where
+// nothing is lost by it (P0059, B0141): see CL_CreateNewCommands.
 // Store build only.
 #ifdef T6_STORE
 #define T6_SOURCE "client/cl_input.cpp"
@@ -266,13 +267,68 @@ void IN_Stance_Up(LocalClientNum_t localClientNum, int key, unsigned int time)
 }
 
 void CL_WritePacket(LocalClientNum_t localClientNum);
+usercmd_s CL_CreateCmd(LocalClientNum_t localClientNum);
+void MSG_SetDefaultUserCmd(playerState_s *ps, usercmd_s *cmd);
+
+// The buttons that hold a state rather than a press: the stance (CL_AddCurrentStanceToCmd sets and clears them).
+static const unsigned int stanceButtons[2] = {(0x80000000u >> BUTTON_PRONE) | (0x80000000u >> BUTTON_CROUCH) |
+                                                  (0x80000000u >> BUTTON_STANCE_KEY),
+                                              0};
+
+// 004EF7A0  client/cl_input.cpp:2905 (Store MP 1401954D0, ZM 140198B20)
+// P0059 (B0141): a frame in the same millisecond as the last command replaces it instead of adding another, when
+// nothing is lost by that. Above 1000 FPS the original made several commands with the same serverTime; the server
+// runs only the first (SV_UserMove: a later serverTime than the last run), so the newer input of the others reached
+// it a millisecond later, in the next command, and they filled packets toward CL_WritePacket's cap of 32. Every
+// frame still makes a command (the view turns every frame). It replaces the last one if that has the same
+// serverTime, hasn't been sent, and holds no press the new one lacks (a key tapped and released within the
+// millisecond: its command is kept so the tap reaches the server, as in the original); stance buttons are a state,
+// the newest wins. The server then runs the latest input of each millisecond, and there is one command a
+// millisecond. Anything else (another millisecond, a sent command, a released tap, still connecting, a host
+// migration) is the original.
+void CL_CreateNewCommands(LocalClientNum_t localClientNum)
+{
+	if (CL_GetLocalClientConnectionState(localClientNum) < CA_PRIMED)
+		return;
+	clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
+	cl->cmdNumber = (int)((unsigned int)cl->cmdNumber + 1u);  // wrapping, as the original's add
+	int cmdNum = cl->cmdNumber & 0x7F;
+	if (CL_GetLocalClientMigrationState(localClientNum) != CMSTATE_INACTIVE &&
+	    CL_GetLocalClientMigrationState(localClientNum) != CMSTATE_NEWHOSTCONNECT)
+	{
+		// the host is migrating: send a neutral command
+		MSG_SetDefaultUserCmd(&cl->snap.ps, &cl->cmds[cmdNum]);
+		return;
+	}
+	usercmd_s cmd = CL_CreateCmd(localClientNum);
+	usercmd_s *last = &cl->cmds[((unsigned int)cl->cmdNumber - 1u) & 0x7F];
+	if (CL_GetLocalClientConnectionState(localClientNum) == CA_ACTIVE && cmd.serverTime == last->serverTime)
+	{
+		const clientConnection_t *clc = CL_GetLocalClientConnection(localClientNum);
+		const int sentUpTo = cl->outPackets[(clc->netchan.outgoingSequence - 1) & cl->packetBackupMask].p_cmdNumber;
+		bool keepsPresses = true;
+		for (int i = 0; i < 2; ++i)
+			if ((unsigned int)last->button_bits.array[i] & ~(unsigned int)cmd.button_bits.array[i] & ~stanceButtons[i])
+				keepsPresses = false;
+		// wrapping like the command numbers (CL_WritePacket counts them by difference): sent if not after sentUpTo
+		const int unsent = (int)((unsigned int)cl->cmdNumber - 1u - (unsigned int)sentUpTo);
+		if (unsent > 0 && keepsPresses)
+		{
+			cl->cmdNumber = (int)((unsigned int)cl->cmdNumber - 1u);
+			*last = cmd;
+			return;
+		}
+	}
+	cl->cmds[cmdNum] = cmd;
+}
+
 
 // 004EBF80  client/cl_input.cpp:2942 (inlined in the Store's CL_SendCmd)
 // P0058 (B0137): a packet every 8 ms (125 a second) to a host on the internet, where the original waited 33 ms
 // (30 a second): an input waits 4 ms for its packet on average instead of 17, at any frame rate. A packet carries the
 // commands of its 8 ms and, again, those of the packet before (cl_packetdup 1), and CL_WritePacket keeps the newest
-// 32 (one a frame): the copy of the previous packet's is cut only above 2000 FPS, this packet's own commands only
-// above 4000. At 30 a second the original cut this packet's own above about 970 FPS. Otherwise as the original.
+// 32: with one command a millisecond (P0059, CL_CreateNewCommands) that is about 16, at any frame rate. At 30 a second
+// the original cut a packet's own commands above about 970 FPS. Otherwise as the original.
 static inline int CL_ReadyToSendPacket(LocalClientNum_t localClientNum)
 {
 	clientConnection_t *clc = CL_GetLocalClientConnection(localClientNum);

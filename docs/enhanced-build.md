@@ -118,9 +118,17 @@ holds, in the vehicle or after leaving it (`tests/enhanced/test_stance_release.p
 most 32 commands in it and one command made a frame (B0137), so above about 970 FPS each packet lost its oldest
 commands and with them quick key presses, and an input waited about 17 ms for its packet. The enhanced build sends
 every 8 ms, 125 packets a second at any frame rate: an input waits about 4 ms, the host runs it sooner, and a
-packet's own commands fit the cap up to about 4000 FPS (the copy of the previous packet's it also carries, up to
-2000). Commands and the view are as in the original, every frame. Hosts need no change: the packets stay within the
+packet's commands fit the cap at any frame rate (with P0059's one command a millisecond; without it, its own up to
+about 4000 FPS). Hosts need no change: the packets stay within the
 cap they check, and they accept packets at any rate (`tests/enhanced/test_command_rate.py`).
+
+**P0059, one command a millisecond.** The server runs a command only if its time, in whole milliseconds, is later than
+the last one's, so above 1000 FPS the original's extra commands in a millisecond were sent and thrown away: the server
+ran the first input of each millisecond (B0141). The enhanced build still makes a command every frame, but one in the
+same millisecond as the last command replaces it while it is unsent, so the server runs the newest input of each
+millisecond and packets hold one command a millisecond at any frame rate. A key tapped and released within the
+millisecond keeps its own command, as in the original. Prediction runs one command a millisecond too, so the view
+between snapshots is as in the original, and fresher when a snapshot arrives (`tests/enhanced/test_command_rate.py`).
 
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
