@@ -81,7 +81,9 @@ static_assert(__builtin_offsetof(netadr_t, type) == 0x8, "netadr_t");
 bool NET_OutOfBandPrint(netsrc_t sock, netadr_t adr, const char *data);
 bool Sys_IsLANAddress(netadr_t adr);  // win_net.cpp: a private, link-local or loopback address, or this machine's
 
-// net_chan.cpp: a connection's channel, as far as reconstructed code reads it (0x6C8 bytes on the server)
+// net_chan.cpp: a connection's channel, up to the last field reconstructed code reads (0x6C8 bytes on the server).
+// Its two pointers widen in the Store build (SV_SendClientMessages 1403E0DB0 reads unsentFragments at +0x3C,
+// unsentOnLoan +0x40, unsentBuffer +0x50, lowest_send_count +0xF0 of the client's netchan).
 struct netchan_t
 {
 	int outgoingSequence;
@@ -89,9 +91,34 @@ struct netchan_t
 	int dropped;
 	int incomingSequence;
 	netadr_t remoteAddress;
-	// qport .. prof: not read yet
+	int qport;
+	int fragmentSequence;
+	int fragmentLength;
+	unsigned char *fragmentBuffer;
+	int fragmentBufferSize;
+	int unsentFragments;
+	int unsentOnLoan;
+	int unsentFragmentStart;
+	int unsentLength;
+	unsigned char *unsentBuffer;
+	int unsentBufferSize;
+	int reliable_fragments;
+	unsigned char fragment_send_count[128];
+	unsigned int fragment_ack[4];
+	int lowest_send_count;
+	// prof: not read yet
 };
 static_assert(__builtin_offsetof(netchan_t, remoteAddress) == 0x10, "netchan_t.remoteAddress");
+#ifdef T6_STORE
+static_assert(__builtin_offsetof(netchan_t, unsentFragments) == 0x3C, "netchan_t.unsentFragments");
+static_assert(__builtin_offsetof(netchan_t, unsentOnLoan) == 0x40, "netchan_t.unsentOnLoan");
+static_assert(__builtin_offsetof(netchan_t, unsentBuffer) == 0x50, "netchan_t.unsentBuffer");
+static_assert(__builtin_offsetof(netchan_t, lowest_send_count) == 0xF0, "netchan_t.lowest_send_count");
+#else
+static_assert(__builtin_offsetof(netchan_t, unsentFragments) == 0x38, "netchan_t.unsentFragments");
+static_assert(__builtin_offsetof(netchan_t, unsentBuffer) == 0x48, "netchan_t.unsentBuffer");
+static_assert(__builtin_offsetof(netchan_t, lowest_send_count) == 0xE4, "netchan_t.lowest_send_count");
+#endif
 
 // msg.cpp: a network message being read (0x30 bytes on the server, 0x38 in the Store: its two pointers widen)
 struct msg_t
