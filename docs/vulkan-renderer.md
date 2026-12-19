@@ -797,3 +797,12 @@ in place. After a batch the engine's last model stays dirty for the next ordinar
 The device suite checks run boundaries and placement bytes, then reads back two differently positioned and
 coloured instances followed by a non-instanced draw. The zone shader suite validates each eligible extra module
 with spirv-val. The original shader comparisons continue to use the ordinary module.
+
+## Shared skinning matrix path (P0064)
+
+The active-bone loop in multiplayer calls a 536-byte scalar routine to combine an inverse base transform and
+a pose before vertex skinning. The enhanced build verifies that whole routine on both Store executables and
+uses SSE2 for the three output coordinates together. The translation is evaluated as two pairwise sums.
+The caller owns each fourth word and writes it after the call. Weighted vertex routines already use packed
+math and remain unchanged. The executable comparisons in `tests/enhanced/test_skin_matrix.py` check the
+returned bytes, including these untouched words and the buffer tail.

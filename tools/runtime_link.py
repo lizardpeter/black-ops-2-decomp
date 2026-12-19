@@ -34,10 +34,12 @@ def redirect_asm(pe, redirects):
     return asm
 
 
-# Two leaf functions with no stack frame and hence no .pdata entry. The two builds share the instruction
+# Renderer leaf functions with no stack frame and hence no .pdata entry. The two builds share the instruction
 # streams. Check the entire bodies through their final RET, normalising only the four RIP displacements
-# for the SH constants, whose values are checked separately. Keep the branch-interior scan for both.
+# for the SH constants, whose values are checked separately. Keep the branch-interior scan for every entry.
 _RENDER_LEAVES = {
+    "Store_ComposeSkinMatrix": ({"t6mp_msstore": 0x140778D90, "t6zm_msstore": 0x1407768D0}, 536,
+                                "55d33e999fe1084dd58099d299228df6f591a0cb79f23ccdda0a205cb4fc78be"),
     "R_CullBoxLeaf": ({"t6mp_msstore": 0x140756090, "t6zm_msstore": 0x140753BD0}, 149,
                       "33b199127e539ff76377e6267525cb7d76c235bf18f330c1ff389d167133f616"),
     "R_EncodeLightingSH": ({"t6mp_msstore": 0x140755480, "t6zm_msstore": 0x140752FC0}, 545,
