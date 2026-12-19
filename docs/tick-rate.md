@@ -1,0 +1,82 @@
+# Server tick and snapshot rate
+
+What the host's 20 Hz frame is tied to, measured on the server PDB build (CoDMPServer_PC), and the two ways to give
+players a modern update rate. The counts come from `tools/inventory/tick_constants.py` (tables in
+`analysis/CoDMPServer_PC/tick/`); every claim about a function below was read in its pseudocode.
+
+## How the host runs today
+
+- **The game frame is 50 ms, hard-coded.** `SV_FrameInternal` (006F2FA0) adds the frame's milliseconds to
+  `sv.timeResidual` and steps `sv.levelTime` by 50 (0x32) while 50 or more are left; `SV_RunFrame` (006F2080) steps
+  `svs.time` by 50 and calls `G_RunFrame(svs.time)`. There is no `sv_fps` dvar in the Store exes.
+- **`G_RunFrame` measures the frame:** `level.frametime = levelTime - level.previousTime` (and `level_bgs.frametime`).
+  Code that uses `level.frametime` follows any tick; code that writes 50, 0.05 or 20 itself does not.
+- **Players are simulated per command, not per frame.** `ClientThink_real` (game_mp/g_active_mp.cpp) runs `Pmove`
+  and updates the player's entity state for each command when its packet arrives, clamped to 200 ms ahead of
+  `level.time`. With P0058/P0059 that is a command a millisecond, sent every 8 ms.
+- **Snapshots go out once a frame.** `SV_SendClientMessages` (006FDBE0) sends to every client whose
+  `nextSnapshotTime` has come, each frame: 20 a second. The `snaps 20` and `rate 5000` every client puts in its connect
+  string do nothing: `SV_RateMsec` (006FD7F0) returns -1. The only limit is a total byte budget a frame,
+  `Live_GetNecessaryBandwidth(com_maxclients) / 160` (bits a second over 8 bits and 20 frames).
+- **The client adapts to the snapshot interval.** `CL_AdjustTimeDelta` (client_mp/cl_cgame_mp.cpp) renders other
+  players behind the newest snapshot by the measured interval between the last two snapshots plus
+  `unpausedTimeBehind` (40 ms in MP; Zombies lowers it to 5). Faster snapshots shorten that delay with no client
+  change, provided each snapshot's server time is later than the last (it is checked).
+- **Hit registration rewinds players from archived snapshot frames.** `G_AntiLagRewindClientPos` (0066C0D0) asks
+  `SV_GetClientPositionsAtTime` for the shooter's view time (at most 400 ms back, only when more than 50 ms back).
+  The frames are archived once a server frame, so the rewind's resolution is the snapshot interval. Actors' and
+  vehicles' antilag keeps its own ring of 20 frames at 50 ms (`G_GetActorAntilagFrame`, `G_GetVehicleAntilagFrame`).
+- **Script time counts frames.** The VM's `wait` (opcode 0x2B, clientscript/cscr_vm.cpp) converts seconds to frames,
+  times 20 on the server and 60 on the client, and script time advances one a server frame. `wait 0.05` is one frame
+  now; if the conversion uses the tick rate, it stays 50 ms at any tick, so scripts keep their real-time meaning
+  without being edited.
+
+## What else assumes 50 ms
+
+`tick_constants.py` finds 421 lines in 189 functions holding 50 / 0x32 or 20 / 0x14 next to a time word, a 0.05
+float, a division by 0xA0, or a frame counter. 17 functions are outside the engine (Speex, DemonWare) or devgui and
+not frame time, leaving **381 lines in 172 engine functions**; 2 of them are reconstructed today.
+
+| Where | Functions | What it is |
+|---|---|---|
+| game/ (vehicles, helicopters, missiles, turrets, AI actors, paths) | 99 | Physics integrated with a fixed 0.05 s step (`vel += accel * 0.05`, `VEH_SlideMove(..., 0.05)`, `LinearTrackAngle(..., 0.05)`), antilag rings of 20 frames |
+| game_mp/ (main, bots) | 15 | Frame counters (`level.framenum`), bot navigation steps |
+| server_mp/ | 7 | The 50 ms step, the per-frame byte budget, the 20-entry bandwidth window, fragment retries at 50 ms a send |
+| cgame, cgame_mp, client, bgame, gfx_d3d, EffectsCore, ui and others | 51 | Client-side lerps and effects at 0.05 s, the client's 60-a-second script frames, animation helpers |
+
+The heaviest: `VEH_UpdateClientPlane` (15 lines), `MissileTrajectory` (13), `VEH_UpdateMoveToGoalAircraft` (11),
+`VEH_UpdateClientChopper` (10), `VEH_UpdateMoveToGoalBoat` (10), `HELI_CalcAccel` (9), `VEH_UpdateClient` (8). Each
+line is a lead: the tables list them all, and a function counts as dependent only once it has been read.
+
+## Two ways to a modern update rate
+
+**A. Snapshots faster than the game frame (recommended first).** Keep the 20 Hz game frame (scripts, AI,
+vehicles, missiles unchanged) and send snapshots, and archive the frames antilag rewinds from, at 60, 64 or 128 Hz
+between game frames. Players already move on every command, so each snapshot carries their newest positions; other
+entities move in 50 ms steps as now. What it changes:
+- the host's loop: send (and archive) on its own schedule, with snapshot server times between game frames that only
+  increase, and the byte budget per send instead of per 50 ms frame;
+- the snapshot rings sized for the rate (the client keeps `packetBackupCount` snapshots for delta compression: 32 is
+  250 ms at 128 Hz, so round trips longer than that fall back to full snapshots);
+- nothing on the client to work (it measures the interval), and an enhanced client can lower its 40 ms margin.
+
+What players get: at 128 Hz, other players shown about 42 ms closer to the present (the client's delay, the snapshot
+interval plus 40 ms, goes from 90 ms to 48) and news of them reaching the client up to 42 ms sooner, and hits checked
+against positions 8 ms apart instead of 50.
+That is most of what Valorant's and CS2's tick rates are for. The reconstruction needed first: `SV_FrameInternal`,
+`SV_RunFrame`, `SV_SendClientMessages`, `SV_BuildClientSnapshot` and the snapshot caching and archiving
+(`server_mp/sv_snapshot_*_mp.cpp`), in the Store builds.
+
+**B. A real tick rate.** Run `G_RunFrame` at 60 or 128 Hz: every one of the 172 functions read and, where it
+assumes 50 ms, changed to the frame's time (and reconstructed first, faithful then enhanced), the VM's frame
+conversion and script clock, the antilag rings, the bandwidth window. It also makes vehicles, AI and effects
+smoother. It is the larger job by far, and it multiplies the host's game work: the host is a player's own game, so
+at 128 Hz it runs 6.4 times the simulation while rendering, and Zombies' AI is the heaviest case.
+
+Either way the rate should be the host's setting (20 keeps the original), and both need the host on the enhanced
+build: a host that isn't sends 20 snapshots a second, which enhanced clients handle as now. The host's upload grows
+with the rate (6.4 times today's at 128 Hz, a rough estimate of 10 Mbit/s for 17 clients, to be measured); 60 or 64
+is the practical default, 128 for hosts with the upload.
+
+All of this was read in the server PDB build; each function is checked again in the Store builds as it is
+reconstructed (the `snaps 20`/`rate 5000` connect string is the Store's, at MP 14096BCF0).

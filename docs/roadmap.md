@@ -338,8 +338,9 @@ differentially against the C++ version. Same approach as Ghosts.
 
 ## Also worth doing (suggestions)
 
-- **Server tick and snapshot rates:** measure BO2's server frame and snapshot rates (`sv_fps` and snapshot code in
-  `server_mp/`). Make the tick rate configurable on our own server, with lag compensation tuned to it.
+- **Server tick and snapshot rates:** measured in docs/tick-rate.md: a hard-coded 50 ms game frame and one snapshot a
+  frame (20 Hz), with 172 engine functions holding frame-time constants. First step: snapshots (and the frames
+  antilag rewinds from) at a host-set rate up to 128 Hz between game frames; a real tick rate after it.
 - **Mod support:** custom GSC and maps, loaded from the game folder, as Plutonium does.
 - **Raised asset and engine limits** (fastfile, entity and string table caps), recorded as `limit` rows. The two
   long-Zombies-game crashes are B0139 (1022 entities, "G_Spawn: no free entities") and B0140 ("exceeded maximum
