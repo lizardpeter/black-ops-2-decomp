@@ -1,0 +1,422 @@
+va	function	file	pseudocode	line	kind	text
+0058DAC0	FX_MarksGridCellFromPosition	EffectsCore/fx_marks.cpp	EffectsCore/fx_marks.cpp.c	5625	sec005	fVar6 = (position->_s_0).x * 0.05;
+0058DAC0	FX_MarksGridCellFromPosition	EffectsCore/fx_marks.cpp	EffectsCore/fx_marks.cpp.c	5630	sec005	fVar7 = (position->_s_0).y * 0.05;
+0058DAC0	FX_MarksGridCellFromPosition	EffectsCore/fx_marks.cpp	EffectsCore/fx_marks.cpp.c	5636	sec005	fVar6 = (position->_s_0).z * 0.05;
+005A0B70	FX_ProcessEmitting	EffectsCore/fx_update.cpp	EffectsCore/fx_update.cpp.c	910	hz20	fVar15 = (frameEnd->origin)._s_0.y - *(float *)(_frameBegin + 0x14);
+005A0B70	FX_ProcessEmitting	EffectsCore/fx_update.cpp	EffectsCore/fx_update.cpp.c	954	hz20	fVar3 = *(float *)(_frameBegin + 0x14);
+005A0B70	FX_ProcessEmitting	EffectsCore/fx_update.cpp	EffectsCore/fx_update.cpp.c	955	hz20	fVar4 = *(float *)(_frameBegin + 0x14);
+005A12C0	FX_CollisionResponse	EffectsCore/fx_update.cpp	EffectsCore/fx_update.cpp.c	1678	hz20	(float)((int)msecOnImpact - *(int *)(in_EDX + 0x50)),(orientation_t *)(in_EDX + 0x14)
+0059F5F0	FX_UpdateEffectBolt	EffectsCore/fx_update.cpp	EffectsCore/fx_update.cpp.c	3403	hz20	(in_ECX->frameNow).origin._s_0.y = *(float *)((int)quat + 0x14);
+0099D600	gjk_ray_cast	<external>/t6/code/tl/physics/source/phys_gjk.cpp	_external/source/phys_gjk.cpp.c	1017	sec005	if (0.051 <= this->m_geom_radii_sum) {
+0099D600	gjk_ray_cast	<external>/t6/code/tl/physics/source/phys_gjk.cpp	_external/source/phys_gjk.cpp.c	1021	sec005	local_28 = 0.051;
+00989840	physics_system	<external>/t6/code/tl/physics/source/physics_system_internal.cpp	_external/source/physics_system_internal.cpp.c	2965	sec005	this->m_max_delta_t = 0.051282052;
+00995EE0	lerp_float	<external>/t6/code/tl/physics/source/rbc_def_vehicle.cpp	_external/source/rbc_def_vehicle.cpp.c	577	sec005	if ((0.05 < fVar1) && (ABS(rate * delta_t) <= fVar1)) {
+009D2180	handleSteamReply	<external>/t6/code/DemonWare/bdLobby/bdAuthService-steam.cpp	_external/t6/code/DemonWare/bdLobby/bdAuthService-steam.cpp.c	64	hz20	*(undefined4 *)((this->m_authInfo).m_sessionKey + 0x14) = ticket.m_sessionKey._20_4_;
+009CC470	handleReply	<external>/t6/code/DemonWare/bdLobby/bdAuthService.cpp	_external/t6/code/DemonWare/bdLobby/bdAuthService.cpp.c	794	hz20	*(undefined4 *)((this->m_authTicket).m_sessionKey + 0x14);
+009CC470	handleReply	<external>/t6/code/DemonWare/bdLobby/bdAuthService.cpp	_external/t6/code/DemonWare/bdLobby/bdAuthService.cpp.c	872	hz20	*(undefined4 *)((this->m_authTicket).m_sessionKey + 0x14);
+009CC470	handleReply	<external>/t6/code/DemonWare/bdLobby/bdAuthService.cpp	_external/t6/code/DemonWare/bdLobby/bdAuthService.cpp.c	957	hz20	*(undefined4 *)((this->m_authTicket).m_sessionKey + 0x14);
+009CC470	handleReply	<external>/t6/code/DemonWare/bdLobby/bdAuthService.cpp	_external/t6/code/DemonWare/bdLobby/bdAuthService.cpp.c	1021	hz20	*(undefined4 *)((this->m_authTicket).m_sessionKey + 0x14);
+009DBD90	sanityCheckConfig	<external>/t6/code/DemonWare/bdNet/bdUPnP/bdUPnPConfig.cpp	_external/t6/code/DemonWare/bdNet/bdUPnP/bdUPnPConfig.cpp.c	61	hz20	if ((20.0 < this->m_connectTimeout) || (this->m_connectTimeout < 1.0)) {
+009E75C0	sanityCheckConfig	<external>/t6/code/DemonWare/bdSocket/bdNAT/bdIPDiscoveryConfig.cpp	_external/t6/code/DemonWare/bdSocket/bdNAT/bdIPDiscoveryConfig.cpp.c	25	sec005	if ((2.0 < this->m_requestTimeout) || (this->m_requestTimeout < 0.05)) {
+009E7520	sanityCheckConfig	<external>/t6/code/DemonWare/bdSocket/bdNAT/bdNATTypeDiscoveryConfig.cpp	_external/t6/code/DemonWare/bdSocket/bdNAT/bdNATTypeDiscoveryConfig.cpp.c	26	sec005	if ((2.0 < this->m_NtdcsSendTimeout) || (this->m_NtdcsSendTimeout < 0.05)) {
+009B1030	nb_encode	<external>/t6/code/speex-1.1.9/libspeex/nb_celp.c	_external/t6/code/speex-1.1.9/libspeex/nb_celp.c.c	288	sec005	*(float **)((int)state + 0x78),0xb,0.05,pcVar10);
+009B1030	nb_encode	<external>/t6/code/speex-1.1.9/libspeex/nb_celp.c	_external/t6/code/speex-1.1.9/libspeex/nb_celp.c.c	397	sec005	if (0.05 < (float)sub) {
+009B1030	nb_encode	<external>/t6/code/speex-1.1.9/libspeex/nb_celp.c	_external/t6/code/speex-1.1.9/libspeex/nb_celp.c.c	400	sec005	if ((float)sub < -0.05) {
+009B1030	nb_encode	<external>/t6/code/speex-1.1.9/libspeex/nb_celp.c	_external/t6/code/speex-1.1.9/libspeex/nb_celp.c.c	423	sec005	if ((((iVar5 == 0) || (0.05 < lsp_dist)) || (*(int *)((int)state + 200) == 0)) ||
+009B1030	nb_encode	<external>/t6/code/speex-1.1.9/libspeex/nb_celp.c	_external/t6/code/speex-1.1.9/libspeex/nb_celp.c.c	464	sec005	if (((iVar5 == 0) || (0.05 < lsp_dist)) ||
+009B1030	nb_encode	<external>/t6/code/speex-1.1.9/libspeex/nb_celp.c	_external/t6/code/speex-1.1.9/libspeex/nb_celp.c.c	484	sec005	(float)(int)res * 0.05 + *(float *)((int)state + 0xd8) * 0.95;
+009B2760	nb_decode	<external>/t6/code/speex-1.1.9/libspeex/nb_celp.c	_external/t6/code/speex-1.1.9/libspeex/nb_celp.c.c	1582	sec005	g = *pfVar12 * 0.05 + *(float *)((int)state + 0x1f0) * 0.95;
+009ACF80	sb_encode	<external>/t6/code/speex-1.1.9/libspeex/sb_celp.c	_external/t6/code/speex-1.1.9/libspeex/sb_celp.c.c	345	sec005	*(float **)((int)state_00 + 0x88),0xb,0.05,pcVar19);
+009ACF80	sb_encode	<external>/t6/code/speex-1.1.9/libspeex/sb_celp.c	_external/t6/code/speex-1.1.9/libspeex/sb_celp.c.c	431	sec005	*(float *)((int)state_00 + 0xd0) * 0.95 + (float)(int)state * 0.05;
+009ACF80	sb_encode	<external>/t6/code/speex-1.1.9/libspeex/sb_celp.c	_external/t6/code/speex-1.1.9/libspeex/sb_celp.c.c	492	sec005	lsp_enforce_margin(*(float **)((int)state_00 + 0x98),*(int *)((int)state_00 + 0x1c),0.05);
+009ACF80	sb_encode	<external>/t6/code/speex-1.1.9/libspeex/sb_celp.c	_external/t6/code/speex-1.1.9/libspeex/sb_celp.c.c	493	sec005	lsp_enforce_margin(*(float **)((int)state_00 + 0x9c),*(int *)((int)state_00 + 0x1c),0.05);
+009AE190	sb_decode	<external>/t6/code/speex-1.1.9/libspeex/sb_celp.c	_external/t6/code/speex-1.1.9/libspeex/sb_celp.c.c	1081	sec005	lsp_enforce_margin(*(float **)((int)state + 0x54),*(int *)((int)state + 0x18),0.05);
+009AC2C0	vbr_init	<external>/t6/code/speex-1.1.9/libspeex/vbr.c	_external/t6/code/speex-1.1.9/libspeex/vbr.c.c	21	sec005	vbr->noise_accum = (float)(extraout_ST0 * (float10)0.05);
+009AC2C0	vbr_init	<external>/t6/code/speex-1.1.9/libspeex/vbr.c	_external/t6/code/speex-1.1.9/libspeex/vbr.c.c	22	sec005	vbr->noise_accum_count = 0.05;
+009AC2C0	vbr_init	<external>/t6/code/speex-1.1.9/libspeex/vbr.c	_external/t6/code/speex-1.1.9/libspeex/vbr.c.c	23	sec005	vbr->noise_level = (float)(extraout_ST0 * (float10)0.05) / 0.05;
+009AC350	vbr_analysis	<external>/t6/code/speex-1.1.9/libspeex/vbr.c	_external/t6/code/speex-1.1.9/libspeex/vbr.c.c	131	sec005	pVVar10->noise_accum = (float)pVVar2 * 0.05;
+009AC350	vbr_analysis	<external>/t6/code/speex-1.1.9/libspeex/vbr.c	_external/t6/code/speex-1.1.9/libspeex/vbr.c.c	134	sec005	(((fVar3 < 0.3 && ((float)vbr < 0.05)) && ((float)pVVar2 < pVVar10->noise_level * 1.5)))) ||
+009AC350	vbr_analysis	<external>/t6/code/speex-1.1.9/libspeex/vbr.c	_external/t6/code/speex-1.1.9/libspeex/vbr.c.c	135	sec005	(((fVar3 < 0.4 && ((float)vbr < 0.05)) && ((float)pVVar2 < pVVar10->noise_level * 1.2)))) ||
+009AC350	vbr_analysis	<external>/t6/code/speex-1.1.9/libspeex/vbr.c	_external/t6/code/speex-1.1.9/libspeex/vbr.c.c	136	sec005	((fVar3 < 0.0 && ((float)vbr < 0.05)))) {
+009AC350	vbr_analysis	<external>/t6/code/speex-1.1.9/libspeex/vbr.c	_external/t6/code/speex-1.1.9/libspeex/vbr.c.c	144	sec005	pVVar10->noise_accum = (float)vbr * 0.05 + pVVar10->noise_accum * 0.95;
+009AC350	vbr_analysis	<external>/t6/code/speex-1.1.9/libspeex/vbr.c	_external/t6/code/speex-1.1.9/libspeex/vbr.c.c	145	sec005	pVVar10->noise_accum_count = pVVar10->noise_accum_count * 0.95 + 0.05;
+009AC350	vbr_analysis	<external>/t6/code/speex-1.1.9/libspeex/vbr.c	_external/t6/code/speex-1.1.9/libspeex/vbr.c.c	152	sec005	pVVar10->noise_accum = (float)pVVar2 * 0.05 + pVVar10->noise_accum * 0.95;
+009AC350	vbr_analysis	<external>/t6/code/speex-1.1.9/libspeex/vbr.c	_external/t6/code/speex-1.1.9/libspeex/vbr.c.c	153	sec005	pVVar10->noise_accum_count = pVVar10->noise_accum_count * 0.95 + 0.05;
+004046B0	AimAssist_RegisterDvars	aim_assist/aim_assist.cpp	aim_assist/aim_assist.cpp.c	613	sec005	"_Dvar_RegisterFloat("""",0.05,0.0,1.0,0x1080,"
+009228D0	BG_Dog_Look_At	bgame/bg_actor_dog_animations_mp.cpp	bgame/bg_actor_dog_animations_mp.cpp.c	191	sec005	XAnimSetGoalWeight(obj,0x2a,goalWeight,0.05,s_animRate,0,0,0,-1);
+009228D0	BG_Dog_Look_At	bgame/bg_actor_dog_animations_mp.cpp	bgame/bg_actor_dog_animations_mp.cpp.c	192	sec005	XAnimSetGoalWeight(obj,0x29,downWeight,0.05,s_animRate,0,0,0,-1);
+009228D0	BG_Dog_Look_At	bgame/bg_actor_dog_animations_mp.cpp	bgame/bg_actor_dog_animations_mp.cpp.c	193	sec005	XAnimSetGoalWeight(obj,0x2c,leftWeight,0.05,s_animRate,0,0,0,-1);
+009228D0	BG_Dog_Look_At	bgame/bg_actor_dog_animations_mp.cpp	bgame/bg_actor_dog_animations_mp.cpp.c	194	sec005	XAnimSetGoalWeight(obj,0x2b,rightWeight,0.05,s_animRate,0,0,0,-1);
+0092C410	BG_PlayAnim	bgame/bg_animation.cpp	bgame/bg_animation.cpp.c	2756	ms50	if ((!bVar5) || (ps->legsTimer < 0x32)) {
+0092C410	BG_PlayAnim	bgame/bg_animation.cpp	bgame/bg_animation.cpp.c	2876	ms50	if ((!bVar5) || (ps->torsoTimer < 0x32)) {
+00928F50	BG_SwingAngles	bgame/bg_animation.cpp	bgame/bg_animation.cpp.c	4180	sec005	fVar5 = ABS(fVar4) * 0.05;
+009384F0	BG_RegisterDvars	bgame/bg_misc.cpp	bgame/bg_misc.cpp.c	242	sec005	"_Dvar_RegisterVec2("""",0.055,0.025,0.0,1.0,0x4080,"
+009384F0	BG_RegisterDvars	bgame/bg_misc.cpp	bgame/bg_misc.cpp.c	261	sec005	"_Dvar_RegisterFloat("""",0.05,0.0,1.0,0,"
+009384F0	BG_RegisterDvars	bgame/bg_misc.cpp	bgame/bg_misc.cpp.c	569	sec005	"_Dvar_RegisterFloat("""",0.05,0.0,1.0,0x80,"""");"
+00943380	PM_GetWaterLevel	bgame/bg_pmove.cpp	bgame/bg_pmove.cpp.c	3371	sec005	waterHeight = fVar3 * 0.05;
+009542E0	create_gjkcc_info	bgame/bg_slidemove.cpp	bgame/bg_slidemove.cpp.c	214	sec005	center._s_0.x = (fVar1 + (this->m_maxs)._s_0.x) * 0.05;
+009542E0	create_gjkcc_info	bgame/bg_slidemove.cpp	bgame/bg_slidemove.cpp.c	215	sec005	center._s_0.y = (fVar2 + (this->m_maxs)._s_0.y) * 0.05;
+009542E0	create_gjkcc_info	bgame/bg_slidemove.cpp	bgame/bg_slidemove.cpp.c	216	sec005	center._s_0.z = (fVar10 + (this->m_mins)._s_0.z) * 0.05;
+0042F770	CG_DrawEntDObjBoneDebug	cgame/cg_draw_debug.cpp	cgame/cg_draw_debug.cpp.c	1759	sec005	CL_AddDebugString(&bonePos,&colorWhite,0.05,text,1);
+00432640	CG_DrawFPS	cgame/cg_draw_debug.cpp	cgame/cg_draw_debug.cpp.c	2234	sec005	fVar7 = (((float)(int)freeMem - 60.0) + 20.0) * 0.05;
+0043B3D0	CG_ScanForCrosshairEntityInternal	cgame/cg_draw_names.cpp	cgame/cg_draw_names.cpp.c	997	sec005	diff._s_0.x = (local_44._s_0.x - diff._s_0.x) * 0.05 + diff._s_0.x;
+0043B3D0	CG_ScanForCrosshairEntityInternal	cgame/cg_draw_names.cpp	cgame/cg_draw_names.cpp.c	998	sec005	diff._s_0.y = (local_44._s_0.y - diff._s_0.y) * 0.05 + diff._s_0.y;
+0043B3D0	CG_ScanForCrosshairEntityInternal	cgame/cg_draw_names.cpp	cgame/cg_draw_names.cpp.c	999	sec005	diff._s_0.z = (local_44._s_0.z - diff._s_0.z) * 0.05 + diff._s_0.z;
+0044FA90	CG_EntityEvent	cgame/cg_event.cpp	cgame/cg_event.cpp.c	2943	sec005	CG_StartShakeCamera(localClientNum,0.05,100,local_c8,100.0);
+004B5130	CG_RegisterSoundDvars	cgame/cg_sound.cpp	cgame/cg_sound.cpp.c	32	sec005	"_Dvar_RegisterFloat("""",0.05,0.0,2.0,0x80,"
+004BA5A0	CG_Vehicle_UpdateTurretRotateSounds	cgame/cg_vehicle.cpp	cgame/cg_vehicle.cpp.c	236	sec005	if (0.05 < fVar12) {
+004DE4F0	ChangeViewmodelDobj	cgame/cg_weapons.cpp	cgame/cg_weapons.cpp.c	3076	sec005	DObjUpdateClientInfo(viewModelInfo->viewModelDObj,0.05,0);
+0042C510	CG_CompassIncreaseRadarTime	cgame_mp/cg_compassfriendlies_mp.cpp	cgame_mp/cg_compassfriendlies_mp.cpp.c	1929	ms50	,(float)pcVar4->popUpSwayStartTime,0x32);
+0042D330	CG_CompassUpdateActors	cgame_mp/cg_compassfriendlies_mp.cpp	cgame_mp/cg_compassfriendlies_mp.cpp.c	2863	ms50	cgameGlob->time + 0x32;
+004374F0	CG_StartFadingBlur	cgame_mp/cg_draw_mp.cpp	cgame_mp/cg_draw_mp.cpp.c	1690	ms50	s_screenBlur[localClientNum].timeEnd = iVar1 + 0x32 + time;
+0043DCB0	CG_DrawLagometer	cgame_mp/cg_draw_net_mp.cpp	cgame_mp/cg_draw_net_mp.cpp.c	176	sec005	fVar6 = (float)lagometer.frameSamples[(lagometer.frameCount - iVar4) - 1U & 0x7f] * 0.053333335;
+00464BF0	CG_RegisterDvars_Project	cgame_mp/cg_main_mp.cpp	cgame_mp/cg_main_mp.cpp.c	348	sec005	"_Dvar_RegisterFloat("""",0.05,0.0,1.0,0x80,"
+00464BF0	CG_RegisterDvars_Project	cgame_mp/cg_main_mp.cpp	cgame_mp/cg_main_mp.cpp.c	351	sec005	"_Dvar_RegisterFloat("""",0.05,0.0,1.0,0x80,"
+00464BF0	CG_RegisterDvars_Project	cgame_mp/cg_main_mp.cpp	cgame_mp/cg_main_mp.cpp.c	526	sec005	"_Dvar_RegisterColor("""",0.69,0.07,0.05,1.0,0x80,"
+00464BF0	CG_RegisterDvars_Project	cgame_mp/cg_main_mp.cpp	cgame_mp/cg_main_mp.cpp.c	538	sec005	"_Dvar_RegisterColor("""",0.69,0.07,0.05,1.0,0x80,"
+00474F40	CG_DrawDemoControls	cgame_mp/cg_newDraw_mp.cpp	cgame_mp/cg_newDraw_mp.cpp.c	5799	sec005	outerBoxColor.v[0] = 0.05;
+00474F40	CG_DrawDemoControls	cgame_mp/cg_newDraw_mp.cpp	cgame_mp/cg_newDraw_mp.cpp.c	5820	sec005	controlNamesBoxColorFaded.v[3] = 0.05;
+00474F40	CG_DrawDemoControls	cgame_mp/cg_newDraw_mp.cpp	cgame_mp/cg_newDraw_mp.cpp.c	6262	hz20	timelineY = (float)currentTime * 4.0 + timelineX + 20.0;
+0048A4F0	CG_DrawCompetitiveClientScore	cgame_mp/cg_scoreboard_zm.cpp	cgame_mp/cg_scoreboard_zm.cpp.c	300	sec005	fVar7 = 0.05;
+0048A4F0	CG_DrawCompetitiveClientScore	cgame_mp/cg_scoreboard_zm.cpp	cgame_mp/cg_scoreboard_zm.cpp.c	341	sec005	fVar7 = -0.05;
+004C33F0	CG_ViewRegisterDvars	cgame_mp/cg_view_mp.cpp	cgame_mp/cg_view_mp.cpp.c	1703	sec005	"_Dvar_RegisterVec3("""",0.05,0.7,0.07,0.0,90.0,0x80,"
+004EB510	IN_Smoke_Down	client/cl_input.cpp	client/cl_input.cpp.c	1098	hz20	playersKb[in_EAX][0x14].downtime = time;
+004EB570	IN_Smoke_Up	client/cl_input.cpp	client/cl_input.cpp.c	1136	hz20	puVar1 = &playersKb[in_EAX][0x14].msec;
+004EB570	IN_Smoke_Up	client/cl_input.cpp	client/cl_input.cpp.c	1137	hz20	*puVar1 = *puVar1 + (time - playersKb[in_EAX][0x14].downtime);
+004EB570	IN_Smoke_Up	client/cl_input.cpp	client/cl_input.cpp.c	1142	hz20	puVar1 = &playersKb[in_EAX][0x14].msec;
+00506240	CL_RegisterDvars	client/cl_main.cpp	client/cl_main.cpp.c	5011	hz20	"cl_timeout = _Dvar_RegisterFloat("""",20.0,0.0,3600.0,0,"
+00848FF0	VM_Execute	clientscript/cscr_vm.cpp	clientscript/cscr_vm.cpp.c	3111	hz20	waitTime = ((-(uint)(local_84 != CONTROLLER_INDEX_0) & 0x28) + 0x14) *
+0055BAD0	DevGui_DrawDvarValue	devgui/devgui.cpp	devgui/devgui.cpp.c	1603	sec005	fVar4 = (float)dVar2 * 1.055 - 0.055;
+0055BAD0	DevGui_DrawDvarValue	devgui/devgui.cpp	devgui/devgui.cpp.c	1620	sec005	B = (dVar3 * 0.0556 - dVar5 * 0.204) + dVar2 * 1.057;
+0055BAD0	DevGui_DrawDvarValue	devgui/devgui.cpp	devgui/devgui.cpp.c	1626	sec005	dVar6 = (dVar6 - 0.055) * 1.055;
+0055C380	DevGui_DrawSliders	devgui/devgui.cpp	devgui/devgui.cpp.c	2009	sec005	dVar9 = (dVar8 * 0.0556 - dVar10 * 0.204) + dVar11 * 1.057;
+00867640	Actor_Think	game/actor.cpp	game/actor.cpp.c	3358	ms50	self->nextthink = level.time + 0x32;
+00867640	Actor_Think	game/actor.cpp	game/actor.cpp.c	3371	ms50	self->nextthink = level.time + 0x32;
+0086A350	Actor_PredictOriginAndAngles	game/actor.cpp	game/actor.cpp.c	9836	sec005	SV_DObjInitServerTime(ent,0.05);
+00860090	Path_UpdateMovementDelta	game/actor.cpp	game/actor.cpp.c	10829	sec005	fVar10 = fVar10 * 0.05;
+008606C0	Actor_AddStationaryMoveHistory	game/actor.cpp	game/actor.cpp.c	10946	ms50	if ((level.time / 0x32) % 10 != 0) {
+00875A10	Cmd_AI_SetValue	game/actor_fields.cpp	game/actor_fields.cpp.c	1890	hz20	if (*(code **)(unaff_EDI + 0x14) == ActorScr_SetTime) {
+00876EC0	Actor_UpdateLookAt	game/actor_lookat.cpp	game/actor_lookat.cpp.c	266	sec005	fVar4 = fVar4 - (self->lookAtInfo).fLookAtTurnAccel * 0.05;
+00876EC0	Actor_UpdateLookAt	game/actor_lookat.cpp	game/actor_lookat.cpp.c	285	sec005	fVar4 = (self->lookAtInfo).fLookAtTurnAccel * 0.05 + fVar4;
+00876EC0	Actor_UpdateLookAt	game/actor_lookat.cpp	game/actor_lookat.cpp.c	309	sec005	fVar4 = fVar4 * 0.05 + fVar5;
+00885430	Actor_UpdateBodyAngle	game/actor_orientation.cpp	game/actor_orientation.cpp.c	379	sec005	StepYaw(0.05,&fYaw,&fYawVeloc,*(float *)(in_ECX + 0x164),0.0);
+00885430	Actor_UpdateBodyAngle	game/actor_orientation.cpp	game/actor_orientation.cpp.c	395	sec005	fVar4 = fYaw * 0.05;
+00892AE0	Actor_TeamMoveCheckWaitTimer	game/actor_team_move.cpp	game/actor_team_move.cpp.c	91	ms50	*(int *)(unaff_EDI + 0x96c) = level.time + 0x32;
+00894FB0	DebugThreatStringAll	game/actor_threat.cpp	game/actor_threat.cpp.c	354	ms50	G_DebugLineWithDuration((vec3_t *)&stack0xffffffd0,&displayPos,&color,0,iVar3 / 0x32);
+00895180	DebugThreatStringSimple	game/actor_threat.cpp	game/actor_threat.cpp.c	432	ms50	G_DebugLineWithDuration(&start,&displayPos,unaff_EDI,0,iVar3 / 0x32);
+00895320	DebugThreatNodes	game/actor_threat.cpp	game/actor_threat.cpp.c	497	ms50	G_DebugLineWithDuration(&start,&end,color_2,1,iVar2 / 0x32);
+005AC480	P_DamageFeedback	game/g_active.cpp	game/g_active.cpp.c	420	hz20	ps->damageTime = iVar5 + -0x14 + level.time;
+005AC480	P_DamageFeedback	game/g_active.cpp	game/g_active.cpp.c	423	hz20	ps->damageTime = level.time + -0x14;
+005AD4A0	SpectatorClientEndFrame	game/g_active.cpp	game/g_active.cpp.c	1685	ms50	(client->sess).archiveTime = iVar7 + -0x32;
+005AF570	G_Animscripted	game/g_animscripted.cpp	game/g_animscripted.cpp.c	243	ms50	*(int *)((int)axis + 0x68) = level.time + -0x32;
+005AEC80	G_AnimScripted_Think_DeathPlant	game/g_animscripted.cpp	game/g_animscripted.cpp.c	455	sec005	fVar2 = paVar1->fOrientLerp + 0.05;
+005DBA70	HELI_UpdateJitter	game/g_helicopter.cpp	game/g_helicopter.cpp.c	221	sec005	if ((float)*in_ECX < 0.05) {
+005DBA70	HELI_UpdateJitter	game/g_helicopter.cpp	game/g_helicopter.cpp.c	259	sec005	fVar7 = DiffTrack(pfVar4[-3],*pfVar4,fVar6,0.05);
+005DBC50	HELI_CalcAccel	game/g_helicopter.cpp	game/g_helicopter.cpp.c	417	sec005	fVar9 = DiffTrack(0.0,fVar8,fVar6,0.05);
+005DBC50	HELI_CalcAccel	game/g_helicopter.cpp	game/g_helicopter.cpp.c	421	sec005	fVar7 = DiffTrack(*(float *)((int)tgtVel + iVar5),fVar10,fVar6,0.05);
+005DBC50	HELI_CalcAccel	game/g_helicopter.cpp	game/g_helicopter.cpp.c	426	sec005	fVar7 = DiffTrack(*(float *)((int)tgtVel + iVar5),fVar10,fVar7,0.05);
+005DBC50	HELI_CalcAccel	game/g_helicopter.cpp	game/g_helicopter.cpp.c	466	sec005	fVar7 = DiffTrack(tgtVel[2],fVar7,fVar8,0.05);
+005DBC50	HELI_CalcAccel	game/g_helicopter.cpp	game/g_helicopter.cpp.c	501	sec005	fVar7 = DiffTrack(fVar6,(pvVar1->phys).rotVel._s_0.y,velOrthogonal[9],0.05);
+005DBC50	HELI_CalcAccel	game/g_helicopter.cpp	game/g_helicopter.cpp.c	629	sec005	fVar9 = (fVar8 * fVar6 * -1.0 + pVVar4->tiltSpeed[0] * fVar6 * decel[7]) * 0.05 + fVar8;
+005DBC50	HELI_CalcAccel	game/g_helicopter.cpp	game/g_helicopter.cpp.c	632	sec005	(fVar10 * fVar6 * -1.0 + fVar7 * fVar6 * decel[8]) * 0.05 +
+005DBC50	HELI_CalcAccel	game/g_helicopter.cpp	game/g_helicopter.cpp.c	635	sec005	(in1->_s_0).x = (fVar8 + fVar9) * 0.5 * 0.05 + (in1->_s_0).x;
+005DBC50	HELI_CalcAccel	game/g_helicopter.cpp	game/g_helicopter.cpp.c	636	sec005	(pvVar1->phys).worldTilt._s_0.y = (fVar10 + fVar7) * 0.5 * 0.05 + (pvVar1->phys).worldTilt._s_0.y;
+005DCDC0	HELI_SoftenCollisions	game/g_helicopter.cpp	game/g_helicopter.cpp.c	855	sec005	iVar18 = VEH_SlideMove(ent,0,0.05,(uint *)0x0);
+005DCDC0	HELI_SoftenCollisions	game/g_helicopter.cpp	game/g_helicopter.cpp.c	869	sec005	fVar23 = (fVar23 * 0.05 + fVar4) - fVar13;
+005DCDC0	HELI_SoftenCollisions	game/g_helicopter.cpp	game/g_helicopter.cpp.c	870	sec005	fVar21 = (fVar19 * 0.05 + fVar1) - fVar11;
+005DCDC0	HELI_SoftenCollisions	game/g_helicopter.cpp	game/g_helicopter.cpp.c	871	sec005	fVar22 = (fVar2 * 0.05 + fVar3) - fVar12;
+005DDC30	VEH_UpdateClientChopper	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1367	sec005	(pvVar2->phys).rotVel._s_0.y = local_7c * 0.05 + (pvVar2->phys).rotVel._s_0.y;
+005DDC30	VEH_UpdateClientChopper	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1372	sec005	(pvVar2->phys).rotVel._s_0.y - (pvVar2->phys).rotVel._s_0.y * 0.05 * fVar17;
+005DDC30	VEH_UpdateClientChopper	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1374	sec005	fVar18 = ((pvVar2->phys).rotVel._s_0.y * 0.05 + (pvVar2->phys).prevAngles._s_0.y) * 0.0027777778;
+005DDC30	VEH_UpdateClientChopper	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1414	sec005	fVar18 = startPos._s_0.x * 0.05 + (in1->_s_0).x;
+005DDC30	VEH_UpdateClientChopper	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1416	sec005	fVar17 = startPos._s_0.y * 0.05 + (pvVar2->phys).vel._s_0.y;
+005DDC30	VEH_UpdateClientChopper	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1418	sec005	(pvVar2->phys).vel._s_0.z = startPos._s_0.z * 0.05 + (pvVar2->phys).vel._s_0.z;
+005DDC30	VEH_UpdateClientChopper	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1427	sec005	iVar13 = VEH_SlideMove(ent,0,0.05,(uint *)0x0);
+005DDC30	VEH_UpdateClientChopper	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1429	sec005	fVar18 = (pvVar2->phys).origin._s_0.x - (startVel._s_0.x * 0.05 + startPos._s_0.x);
+005DDC30	VEH_UpdateClientChopper	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1430	sec005	fVar14 = (pvVar2->phys).origin._s_0.y - (startVel._s_0.y * 0.05 + startPos._s_0.y);
+005DDC30	VEH_UpdateClientChopper	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1431	sec005	fVar15 = (pvVar2->phys).origin._s_0.z - (startVel._s_0.z * 0.05 + startPos._s_0.z);
+005DE8E0	VEH_UpdateClientPlane	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1736	sec005	fVar12 = 0.05;
+005DE8E0	VEH_UpdateClientPlane	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1738	sec005	fVar9 = DiffTrack(fVar9 * 0.05 * rollStick,(pvVar2->phys).rotVel._s_0.z,fVar8,fVar12);
+005DE8E0	VEH_UpdateClientPlane	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1739	sec005	fVar10 = DiffTrack(fVar10 * 0.05 * yawStick,(pvVar2->phys).rotVel._s_0.y,info->rotRate,0.05);
+005DE8E0	VEH_UpdateClientPlane	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1741	sec005	deltaTime = 0.05;
+005DE8E0	VEH_UpdateClientPlane	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1743	sec005	fVar11 = DiffTrack(fVar11 * 0.05 * pitchStick,(pvVar2->phys).rotVel._s_0.x,fVar12,deltaTime);
+005DE8E0	VEH_UpdateClientPlane	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1751	sec005	speedStick * 0.05 * info->accel + (pvVar2->phys).bodyVel._s_0.x;
+005DE8E0	VEH_UpdateClientPlane	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1764	sec005	end._s_0.x = (pvVar2->phys).vel._s_0.x * 0.05 + (phys->origin)._s_0.x;
+005DE8E0	VEH_UpdateClientPlane	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1765	sec005	end._s_0.y = (pvVar2->phys).vel._s_0.y * 0.05 + (pvVar2->phys).origin._s_0.y;
+005DE8E0	VEH_UpdateClientPlane	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1766	sec005	end._s_0.z = (pvVar2->phys).vel._s_0.z * 0.05 + (pvVar2->phys).origin._s_0.z;
+005DE8E0	VEH_UpdateClientPlane	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1768	sec005	end._s_0.x = fVar9 * 0.0 * 0.05 + end._s_0.x;
+005DE8E0	VEH_UpdateClientPlane	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1769	sec005	end._s_0.y = fVar9 * 0.0 * 0.05 + end._s_0.y;
+005DE8E0	VEH_UpdateClientPlane	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1770	sec005	end._s_0.z = fVar9 * -1.0 * 0.05 + end._s_0.z;
+005DE8E0	VEH_UpdateClientPlane	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1772	sec005	end._s_0.x = local_14 * fVar9 * 0.05 + end._s_0.x;
+005DE8E0	VEH_UpdateClientPlane	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1773	sec005	end._s_0.y = local_10 * fVar9 * 0.05 + end._s_0.y;
+005DE8E0	VEH_UpdateClientPlane	game/g_helicopter.cpp	game/g_helicopter.cpp.c	1774	sec005	end._s_0.z = local_c * fVar9 * 0.05 + end._s_0.z;
+005E5090	G_RunItem	game/g_items.cpp	game/g_items.cpp.c	2719	ms50	BG_EvaluateTrajectory(&(ent->s).lerp.pos,level.time + 0x32,&local_20);
+005E5090	G_RunItem	game/g_items.cpp	game/g_items.cpp.c	2791	ms50	(ent->s).lerp.pos.trDuration = 0x32;
+005EF4D0	G_RegisterMissileDvars	game/g_missile.cpp	game/g_missile.cpp.c	57	sec005	"missileJavTurnDecel = _Dvar_RegisterFloat("""",0.05,0.0,1.0,0x80,"""");"
+005F77C0	BounceMissile	game/g_missile.cpp	game/g_missile.cpp.c	1246	sec005	if (fVar11 * 0.05 < fStack_10c) {
+005F77C0	BounceMissile	game/g_missile.cpp	game/g_missile.cpp.c	1262	sec005	fVar11 = local_108 * 0.05 * 2.0 * 3.14159 + fStack_10c;
+005F2920	Missile_ApplyAttractorsRepulsors	game/g_missile.cpp	game/g_missile.cpp.c	4195	sec005	fVar7 = forceVector * 0.05 + *(float *)(in_ECX + 0x24);
+005F2920	Missile_ApplyAttractorsRepulsors	game/g_missile.cpp	game/g_missile.cpp.c	4197	sec005	fVar6 = local_10 * 0.05 + *(float *)(in_ECX + 0x28);
+005F2920	Missile_ApplyAttractorsRepulsors	game/g_missile.cpp	game/g_missile.cpp.c	4199	sec005	*(float *)(in_ECX + 0x2c) = local_c * 0.05 + *(float *)(in_ECX + 0x2c);
+005F2E20	RunMissile_Destabilize	game/g_missile.cpp	game/g_missile.cpp.c	4316	sec005	(unaff_ESI->field36_0x22c).mover.angle.decelTime * 0.05 +
+005F2E20	RunMissile_Destabilize	game/g_missile.cpp	game/g_missile.cpp.c	4319	sec005	(unaff_ESI->field36_0x22c).mover.angle.speed * 0.05 + (unaff_ESI->s).lerp.apos.trBase._s_0.y;
+005F2E20	RunMissile_Destabilize	game/g_missile.cpp	game/g_missile.cpp.c	4321	sec005	(unaff_ESI->field36_0x22c).mover.angle.midTime * 0.05 +
+005FAD90	RunMissile_CreateWaterSplash	game/g_missile.cpp	game/g_missile.cpp.c	4391	hz20	(pgVar6->s).surfType = (byte)((trace->s).lerp.pos.trDuration >> 0x14) & 0x3f;
+005F3E80	DroneRotateDir	game/g_missile.cpp	game/g_missile.cpp.c	5259	sec005	*(float *)(in_ECX + 0x18) = *(float *)(in_ECX + 0x24) * 0.05 + *(float *)(in_ECX + 0x18);
+005F3E80	DroneRotateDir	game/g_missile.cpp	game/g_missile.cpp.c	5260	sec005	*(float *)(in_ECX + 0x1c) = *(float *)(in_ECX + 0x28) * 0.05 + *(float *)(in_ECX + 0x1c);
+005F3E80	DroneRotateDir	game/g_missile.cpp	game/g_missile.cpp.c	5261	sec005	*(float *)(in_ECX + 0x20) = *(float *)(in_ECX + 0x2c) * 0.05 + *(float *)(in_ECX + 0x20);
+005F3E80	DroneRotateDir	game/g_missile.cpp	game/g_missile.cpp.c	5335	sec005	*(float *)(in_ECX + 0x18) = *(float *)(in_ECX + 0x24) * 0.05 + *(float *)(in_ECX + 0x18);
+005F3E80	DroneRotateDir	game/g_missile.cpp	game/g_missile.cpp.c	5336	sec005	*(float *)(in_ECX + 0x1c) = *(float *)(in_ECX + 0x28) * 0.05 + *(float *)(in_ECX + 0x1c);
+005F3E80	DroneRotateDir	game/g_missile.cpp	game/g_missile.cpp.c	5337	sec005	*(float *)(in_ECX + 0x20) = *(float *)(in_ECX + 0x2c) * 0.05 + *(float *)(in_ECX + 0x20);
+005F44F0	DroneRotateVelocity	game/g_missile.cpp	game/g_missile.cpp.c	5478	sec005	local_94 = fVar9 * 0.05 + local_94;
+005F5700	JavelinRotateVelocity	game/g_missile.cpp	game/g_missile.cpp.c	6173	sec005	len = fVar5 * 0.05 + len;
+005F5CD0	HeatSeekingSteering	game/g_missile.cpp	game/g_missile.cpp.c	6440	sec005	fVar7 = DiffTrack(fVar3 * fVar7 * fVar6,*(float *)(in_ECX + 0x24),maxTrack,0.05);
+005F5CD0	HeatSeekingSteering	game/g_missile.cpp	game/g_missile.cpp.c	6442	sec005	fVar4 = DiffTrack(fVar4 * fVar3 * fVar6,*(float *)(in_ECX + 0x28),fVar8,0.05);
+005F5CD0	HeatSeekingSteering	game/g_missile.cpp	game/g_missile.cpp.c	6444	sec005	fVar8 = DiffTrack(fVar5 * fVar3 * fVar6,*(float *)(in_ECX + 0x2c),fVar8,0.05);
+005FB190	MissileTrajectoryClientControlled	game/g_missile.cpp	game/g_missile.cpp.c	6551	sec005	(unaff_ESI->s).lerp.pos.trDelta._s_0.x * 0.05 + (unaff_ESI->s).lerp.pos.trBase._s_0.x;
+005FB190	MissileTrajectoryClientControlled	game/g_missile.cpp	game/g_missile.cpp.c	6553	sec005	(unaff_ESI->s).lerp.pos.trDelta._s_0.y * 0.05 + (unaff_ESI->s).lerp.pos.trBase._s_0.y;
+005FB190	MissileTrajectoryClientControlled	game/g_missile.cpp	game/g_missile.cpp.c	6555	sec005	(unaff_ESI->s).lerp.pos.trDelta._s_0.z * 0.05 + (unaff_ESI->s).lerp.pos.trBase._s_0.z;
+005FB3F0	TVMissileTrajectoryClientControlled	game/g_missile.cpp	game/g_missile.cpp.c	6626	sec005	fVar8 = (float)iVar7 * 0.05;
+005FB3F0	TVMissileTrajectoryClientControlled	game/g_missile.cpp	game/g_missile.cpp.c	6636	sec005	fVar8 = (float)iVar7 * 0.05;
+005FB620	GuidedMissileSteering	game/g_missile.cpp	game/g_missile.cpp.c	6821	sec005	fVar11 = (in_ECX->s).lerp.apos.trBase._s_0.z - (fVar11 - local_a0) * 0.05 * fVar12;
+005FB620	GuidedMissileSteering	game/g_missile.cpp	game/g_missile.cpp.c	6826	sec005	fVar11 = (local_a0 - fVar11) * 0.05 * fVar12 + fVar11;
+005FB620	GuidedMissileSteering	game/g_missile.cpp	game/g_missile.cpp.c	6869	sec005	(v->_s_0).x = toTargetRelative._s_0.x * 0.05 + (v->_s_0).x;
+005FB620	GuidedMissileSteering	game/g_missile.cpp	game/g_missile.cpp.c	6871	sec005	toTargetRelative._s_0.y * 0.05 + (in_ECX->s).lerp.pos.trDelta._s_0.y;
+005FB620	GuidedMissileSteering	game/g_missile.cpp	game/g_missile.cpp.c	6873	sec005	toTargetRelative._s_0.z * 0.05 + (in_ECX->s).lerp.pos.trDelta._s_0.z;
+005FBD40	MissileTrajectory	game/g_missile.cpp	game/g_missile.cpp.c	6960	sec005	fVar7 = (fVar7 / pWVar4->timeToAccelerate) * 0.05;
+005FBD40	MissileTrajectory	game/g_missile.cpp	game/g_missile.cpp.c	6970	sec005	in_ECX[3]._s_0.x = *(float *)((int)in_ECX + 0x25c) * 0.05 + in_ECX[3]._s_0.x;
+005FBD40	MissileTrajectory	game/g_missile.cpp	game/g_missile.cpp.c	6972	sec005	*(float *)((int)in_ECX + 0x260) * 0.05 + *(float *)((int)in_ECX + 0x28);
+005FBD40	MissileTrajectory	game/g_missile.cpp	game/g_missile.cpp.c	6973	sec005	*(float *)((int)in_ECX + 0x2c) = in_ECX[0x33]._s_0.x * 0.05 + *(float *)((int)in_ECX + 0x2c);
+005FBD40	MissileTrajectory	game/g_missile.cpp	game/g_missile.cpp.c	6983	sec005	in_ECX[2]._s_0.x = in_ECX[3]._s_0.x * 0.05 + in_ECX[2]._s_0.x;
+005FBD40	MissileTrajectory	game/g_missile.cpp	game/g_missile.cpp.c	6985	sec005	*(float *)((int)in_ECX + 0x28) * 0.05 + *(float *)((int)in_ECX + 0x1c);
+005FBD40	MissileTrajectory	game/g_missile.cpp	game/g_missile.cpp.c	6987	sec005	*(float *)((int)in_ECX + 0x2c) * 0.05 + *(float *)((int)in_ECX + 0x20);
+005FBD40	MissileTrajectory	game/g_missile.cpp	game/g_missile.cpp.c	6998	sec005	in_ECX[2]._s_0.x = in_ECX[3]._s_0.x * 0.05 + in_ECX[2]._s_0.x;
+005FBD40	MissileTrajectory	game/g_missile.cpp	game/g_missile.cpp.c	7000	sec005	*(float *)((int)in_ECX + 0x28) * 0.05 + *(float *)((int)in_ECX + 0x1c);
+005FBD40	MissileTrajectory	game/g_missile.cpp	game/g_missile.cpp.c	7002	sec005	*(float *)((int)in_ECX + 0x2c) * 0.05 + *(float *)((int)in_ECX + 0x20);
+005FBD40	MissileTrajectory	game/g_missile.cpp	game/g_missile.cpp.c	7017	sec005	in_ECX[2]._s_0.x = in_ECX[3]._s_0.x * 0.05 + in_ECX[2]._s_0.x;
+005FBD40	MissileTrajectory	game/g_missile.cpp	game/g_missile.cpp.c	7019	sec005	*(float *)((int)in_ECX + 0x28) * 0.05 + *(float *)((int)in_ECX + 0x1c);
+005FBD40	MissileTrajectory	game/g_missile.cpp	game/g_missile.cpp.c	7021	sec005	*(float *)((int)in_ECX + 0x2c) * 0.05 + *(float *)((int)in_ECX + 0x20);
+005F5F90	PredictBounceMissile	game/g_missile.cpp	game/g_missile.cpp.c	7916	hz20	uVar5 = (trace->s).lerp.pos.trDuration >> 0x14 & 0x3f;
+005F6330	G_PredictMissile	game/g_missile.cpp	game/g_missile.cpp.c	8047	ms50	BG_EvaluateTrajectory((trajectory_t *)local_b4,level.time + -0x32,&local_2c);
+00646930	VEH_CalcAccel	game/g_vehicle.cpp	game/g_vehicle.cpp.c	1721	sec005	fVar9 = ((pvVar4->phys).bodyVel._s_0.x - fVar14 * 0.05) * ABS((float)(int)cVar1) * 0.007874016
+00646930	VEH_CalcAccel	game/g_vehicle.cpp	game/g_vehicle.cpp.c	1729	sec005	fVar9 = (fVar14 * 0.05 + (pvVar4->phys).bodyVel._s_0.x) * ABS((float)(int)cVar1) * 0.007874016;
+00646930	VEH_CalcAccel	game/g_vehicle.cpp	game/g_vehicle.cpp.c	1785	sec005	fVar12 = (pVVar7->rotAccel * 0.05 + (pvVar4->phys).rotVel._s_0.y) *
+00646930	VEH_CalcAccel	game/g_vehicle.cpp	game/g_vehicle.cpp.c	1792	sec005	fVar12 = ((pvVar4->phys).rotVel._s_0.y - pVVar7->rotAccel * 0.05) *
+00647690	VEH_SlideMoveAndNotify	game/g_vehicle.cpp	game/g_vehicle.cpp.c	2293	sec005	iVar2 = VEH_SlideMove(unaff_EDI,0,0.05,(uint *)0x0);
+00647690	VEH_SlideMoveAndNotify	game/g_vehicle.cpp	game/g_vehicle.cpp.c	2295	sec005	fVar3 = (pvVar1->phys).origin._s_0.x - (startVel._s_0.x * 0.05 + fVar7);
+00647690	VEH_SlideMoveAndNotify	game/g_vehicle.cpp	game/g_vehicle.cpp.c	2296	sec005	fVar4 = (pvVar1->phys).origin._s_0.y - (startVel._s_0.y * 0.05 + fVar4);
+00647690	VEH_SlideMoveAndNotify	game/g_vehicle.cpp	game/g_vehicle.cpp.c	2297	sec005	fVar5 = (pvVar1->phys).origin._s_0.z - (startVel._s_0.z * 0.05 + fVar5);
+00647D20	VEH_GroundPlant	game/g_vehicle.cpp	game/g_vehicle.cpp.c	2734	sec005	fVar11 = (fVar11 - 40.0) * 0.05 + local_230[6];
+00647D20	VEH_GroundPlant	game/g_vehicle.cpp	game/g_vehicle.cpp.c	2859	sec005	fVar11 = DiffTrackAngle(local_1c8._s_0.x,(local_23c->prevAngles)._s_0.x,6.0,0.05);
+00647D20	VEH_GroundPlant	game/g_vehicle.cpp	game/g_vehicle.cpp.c	2862	sec005	local_244 = DiffTrackAngle(local_1c8._s_0.z,(pvVar5->prevAngles)._s_0.z,6.0,0.05);
+00649F70	VEH_PredictPlayerPosition	game/g_vehicle.cpp	game/g_vehicle.cpp.c	3780	ms50	BG_EvaluateTrajectory(&tr,svs.time + 0x32,unaff_ESI);
+0064A0C0	VEH_UpdateAim	game/g_vehicle.cpp	game/g_vehicle.cpp.c	3941	sec005	pVVar4->turretRotRate * pvVar1->turretRotScale,0.05);
+0064A0C0	VEH_UpdateAim	game/g_vehicle.cpp	game/g_vehicle.cpp.c	3943	sec005	pVVar4->turretRotRate * pvVar1->turretRotScale,0.05);
+0064AC00	VEH_UpdateGunnerAim	game/g_vehicle.cpp	game/g_vehicle.cpp.c	4237	sec005	pitch = LinearTrackAngle(tgtAngles._s_0.x,prevAngles._s_0.x,pVVar9->gunnerRotRate,0.05);
+0064AC00	VEH_UpdateGunnerAim	game/g_vehicle.cpp	game/g_vehicle.cpp.c	4238	sec005	yaw = LinearTrackAngle(tgtAngles._s_0.y,prevAngles._s_0.y,pVVar9->gunnerRotRate,0.05);
+0064AC00	VEH_UpdateGunnerAim	game/g_vehicle.cpp	game/g_vehicle.cpp.c	4306	sec005	if (((0.05 <= deltaAngles._s_0.x) &&
+0064AC00	VEH_UpdateGunnerAim	game/g_vehicle.cpp	game/g_vehicle.cpp.c	4308	sec005	|| ((0.05 <= deltaAngles._s_0.y &&
+0064B6B0	VEH_UpdateBody	game/g_vehicle.cpp	game/g_vehicle.cpp.c	4981	sec005	*(float *)(iVar1 + 0x650) = *(float *)(iVar1 + 0x650) - 0.05;
+0064B6B0	VEH_UpdateBody	game/g_vehicle.cpp	game/g_vehicle.cpp.c	4983	sec005	(float)info[1].flame_timed_damage[3].start_timestamp * 0.05 * 360.0 +
+00654960	VEH_UpdateDriverWeapons	game/g_vehicle.cpp	game/g_vehicle.cpp.c	5156	ms50	(pvVar5->turret).fireTime = iVar11 + -0x32;
+00654960	VEH_UpdateDriverWeapons	game/g_vehicle.cpp	game/g_vehicle.cpp.c	5157	ms50	if ((iVar3 < iVar11) && (iVar11 + -0x32 <= pWVar12->iReloadTime)) {
+00655390	VEH_UpdateClient	game/g_vehicle.cpp	game/g_vehicle.cpp.c	5529	sec005	(veh_00->phys).rotVel._s_0.x = rotAccel._s_0.x * 0.05 + (veh_00->phys).rotVel._s_0.x;
+00655390	VEH_UpdateClient	game/g_vehicle.cpp	game/g_vehicle.cpp.c	5530	sec005	(veh_00->phys).rotVel._s_0.y = rotAccel._s_0.y * 0.05 + (veh_00->phys).rotVel._s_0.y;
+00655390	VEH_UpdateClient	game/g_vehicle.cpp	game/g_vehicle.cpp.c	5531	sec005	(veh_00->phys).rotVel._s_0.z = rotAccel._s_0.z * 0.05 + (veh_00->phys).rotVel._s_0.z;
+00655390	VEH_UpdateClient	game/g_vehicle.cpp	game/g_vehicle.cpp.c	5532	sec005	fVar7 = ((veh_00->phys).rotVel._s_0.y * 0.05 + (veh_00->phys).prevAngles._s_0.y) * 0.0027777778;
+00655390	VEH_UpdateClient	game/g_vehicle.cpp	game/g_vehicle.cpp.c	5549	sec005	local_20 * bodyAccel._s_0.z) * 0.05 + (pvVar1->_s_0).x;
+00655390	VEH_UpdateClient	game/g_vehicle.cpp	game/g_vehicle.cpp.c	5552	sec005	local_1c * bodyAccel._s_0.z) * 0.05 + (veh_00->phys).vel._s_0.y;
+00655390	VEH_UpdateClient	game/g_vehicle.cpp	game/g_vehicle.cpp.c	5555	sec005	local_18 * bodyAccel._s_0.z) * 0.05 + (veh_00->phys).vel._s_0.z;
+00655390	VEH_UpdateClient	game/g_vehicle.cpp	game/g_vehicle.cpp.c	5560	sec005	VEH_AirMove(in_ECX,1,0.05);
+00655780	VEH_UpdatePathPosition	game/g_vehicle.cpp	game/g_vehicle.cpp.c	5787	sec005	VEH_GetNewSpeedAndAccel(veh_00,0.05,0,1.0,&veh_00->speed,&manualTime);
+00655780	VEH_UpdatePathPosition	game/g_vehicle.cpp	game/g_vehicle.cpp.c	5969	sec005	fVar13 = veh_00->speed * 0.05 + 15.0;
+0064BEB0	VEH_UpdateAngleAndAngularVel	game/g_vehicle.cpp	game/g_vehicle.cpp.c	6199	sec005	fVar3 = accel * 0.05;
+0064BEB0	VEH_UpdateAngleAndAngularVel	game/g_vehicle.cpp	game/g_vehicle.cpp.c	6200	sec005	if ((fVar5 < fVar3) && (ABS(fVar6) < fVar5 * 0.05)) {
+0064BEB0	VEH_UpdateAngleAndAngularVel	game/g_vehicle.cpp	game/g_vehicle.cpp.c	6218	sec005	fVar6 = fVar6 * 0.05 + *(float *)(unaff_ESI + 0x18 + unaff_EDI * 4);
+0064CCA0	VEH_CheckHorizontalVelocityToGoal	game/g_vehicle.cpp	game/g_vehicle.cpp.c	6677	sec005	fVar5 = ((fVar5 * fVar5) / (fVar6 * 2.0)) * 0.05;
+0064CCA0	VEH_CheckHorizontalVelocityToGoal	game/g_vehicle.cpp	game/g_vehicle.cpp.c	6742	sec005	fVar6 = fVar5 * fVar6 * fVar3 * -0.05;
+0064D060	VEH_CheckVerticalVelocityToGoal	game/g_vehicle.cpp	game/g_vehicle.cpp.c	6782	sec005	(fVar4 = (float)verticalDist / (fVar5 * 0.5), fVar4 < fVar5 * 0.05 * (-1.0 / fVar1))))) {
+0064D060	VEH_CheckVerticalVelocityToGoal	game/g_vehicle.cpp	game/g_vehicle.cpp.c	6790	sec005	fVar4 = (fVar5 * -0.05) / fVar4;
+0064D060	VEH_CheckVerticalVelocityToGoal	game/g_vehicle.cpp	game/g_vehicle.cpp.c	6793	sec005	fVar5 = *(float *)(unaff_ESI + 0x4ec) * 0.05 * 3.0;
+00656350	VEH_UpdateMove_CheckGoalAndNearGoal	game/g_vehicle.cpp	game/g_vehicle.cpp.c	6856	sec005	(fVar4 = veh->speed * 0.05 + veh->nearGoalNotifyDist, fVar3 < fVar4 * fVar4)) {
+00656350	VEH_UpdateMove_CheckGoalAndNearGoal	game/g_vehicle.cpp	game/g_vehicle.cpp.c	6860	sec005	fVar4 = veh->speed * 0.05;
+0064D1C0	VEH_UpdateMove_CheckStop	game/g_vehicle.cpp	game/g_vehicle.cpp.c	6927	sec005	fVar5 = *(float *)(unaff_ESI + 0x4ec) * 0.05;
+0064D1C0	VEH_UpdateMove_CheckStop	game/g_vehicle.cpp	game/g_vehicle.cpp.c	6947	sec005	if ((fVar6 < (float)distToGoal - fVar5 * 0.05) || (*(float *)(unaff_ESI + 0x4f4) <= 0.0)) {
+0064D1C0	VEH_UpdateMove_CheckStop	game/g_vehicle.cpp	game/g_vehicle.cpp.c	6952	sec005	(0.0 <= -(0.05 - ((float)distToGoal - fVar6) / *(float *)(unaff_ESI + 0x4f4)))) {
+00656610	VEH_UpdateMoveToGoal	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7250	sec005	dt = 0.05;
+00656610	VEH_UpdateMoveToGoal	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7361	sec005	if (dt < 0.05) {
+00656610	VEH_UpdateMoveToGoal	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7362	sec005	fVar7 = 0.05 - dt;
+0064D600	VEH_UpdateAngle	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7424	sec005	fVar2 = acceleration * 0.05 + *(float *)(in_EAX + 0x74 + in_ECX * 4);
+0064D600	VEH_UpdateAngle	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7439	sec005	fVar1 = *(float *)(in_EAX + 0x74 + in_ECX * 4) * 0.05 + *(float *)(in_EAX + 0x18 + in_ECX * 4);
+00657010	VEH_UpdateMoveToGoalAircraft	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7517	sec005	dt = 0.05;
+00657010	VEH_UpdateMoveToGoalAircraft	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7566	sec005	VEH_GetNewSpeedAndAccel(veh,0.05,hovering,1.0,&horizontalSpeed,&maxAcceleration);
+00657010	VEH_UpdateMoveToGoalAircraft	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7567	sec005	Avoid_UpdateGoal((uint)local_bc->avoidHandle,0.05,&position->origin,&(veh_00->phys).vel,
+00657010	VEH_UpdateMoveToGoalAircraft	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7658	sec005	newSpeed = maxAcceleration * 0.056818184;
+00657010	VEH_UpdateMoveToGoalAircraft	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7677	sec005	(veh_00->phys).vel._s_0.x = acceleration._s_0.x * 0.05 + prevVelocity._s_0.x;
+00657010	VEH_UpdateMoveToGoalAircraft	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7678	sec005	(veh_00->phys).vel._s_0.y = (veh_00->phys).accel._s_0.y * 0.05 + prevVelocity._s_0.y;
+00657010	VEH_UpdateMoveToGoalAircraft	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7679	sec005	(veh_00->phys).vel._s_0.z = (veh_00->phys).accel._s_0.z * 0.05 + prevVelocity._s_0.z;
+00657010	VEH_UpdateMoveToGoalAircraft	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7681	sec005	fVar6 = 0.05;
+00657010	VEH_UpdateMoveToGoalAircraft	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7688	sec005	if (dt < 0.05) {
+00657010	VEH_UpdateMoveToGoalAircraft	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7689	sec005	fVar5 = 0.05 - dt;
+00657010	VEH_UpdateMoveToGoalAircraft	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7726	sec005	fVar7 = info_00->accel * 0.056818184;
+00657AD0	VEH_UpdateMoveToGoalBoat	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7854	sec005	VEH_GetNewSpeedAndAccel(veh,0.05,0,1.0,&horizontalSpeed,&maxAcceleration);
+00657AD0	VEH_UpdateMoveToGoalBoat	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7855	sec005	Avoid_UpdateGoal((uint)local_dc->avoidHandle,0.05,&position->origin,&(veh_00->phys).vel,
+00657AD0	VEH_UpdateMoveToGoalBoat	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7891	sec005	fVar5 = 0.05;
+00657AD0	VEH_UpdateMoveToGoalBoat	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7899	sec005	horizontalSpeed = 0.05;
+00657AD0	VEH_UpdateMoveToGoalBoat	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7926	sec005	newVerticalSpeed = maxAcceleration * 0.056818184;
+00657AD0	VEH_UpdateMoveToGoalBoat	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7945	sec005	(veh_00->phys).vel._s_0.x = acceleration._s_0.x * 0.05 + prevVelocity._s_0.x;
+00657AD0	VEH_UpdateMoveToGoalBoat	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7946	sec005	(veh_00->phys).vel._s_0.y = (veh_00->phys).accel._s_0.y * 0.05 + prevVelocity._s_0.y;
+00657AD0	VEH_UpdateMoveToGoalBoat	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7947	sec005	(veh_00->phys).vel._s_0.z = (veh_00->phys).accel._s_0.z * 0.05 + prevVelocity._s_0.z;
+00657AD0	VEH_UpdateMoveToGoalBoat	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7954	sec005	if (horizontalSpeed < 0.05) {
+00657AD0	VEH_UpdateMoveToGoalBoat	game/g_vehicle.cpp	game/g_vehicle.cpp.c	7955	sec005	fVar4 = 0.05 - horizontalSpeed;
+0064D950	VEH_UpdatePlaneRoll	game/g_vehicle.cpp	game/g_vehicle.cpp.c	8184	sec005	fVar5 = *(float *)(iVar1 + 0x58c) + 0.05;
+0064DA70	VEH_UpdatePlaneOnCurve	game/g_vehicle.cpp	game/g_vehicle.cpp.c	8253	sec005	VEH_GetNewSpeedAndAccel(veh,0.05,0,1.0,&newSpeed,&frameDist);
+0064DA70	VEH_UpdatePlaneOnCurve	game/g_vehicle.cpp	game/g_vehicle.cpp.c	8255	sec005	frameDist = newSpeed * 0.05;
+0064DFC0	VEH_UpdatePlaneFree	game/g_vehicle.cpp	game/g_vehicle.cpp.c	8414	sec005	fVar7 = *(float *)(iVar4 + 0x4f4) * 0.05;
+0064E100	VEH_UpdatePathOffset	game/g_vehicle.cpp	game/g_vehicle.cpp.c	8655	sec005	fVar4 = veh->pathVariableOffsetTime + 0.05;
+0064E850	VEH_UpdatePathTransition	game/g_vehicle.cpp	game/g_vehicle.cpp.c	8771	sec005	fVar4 = *(float *)(unaff_ESI + 0x558) - 0.05;
+006589C0	VEH_Update	game/g_vehicle.cpp	game/g_vehicle.cpp.c	8978	sec005	fVar8 = 0.05;
+006589C0	VEH_Update	game/g_vehicle.cpp	game/g_vehicle.cpp.c	9024	sec005	(value->_s_0).x = (pvVar1->phys).accel._s_0.x * 0.05 + (pvVar1->phys).vel._s_0.x;
+006589C0	VEH_Update	game/g_vehicle.cpp	game/g_vehicle.cpp.c	9025	sec005	(pvVar1->phys).vel._s_0.y = (pvVar1->phys).accel._s_0.y * 0.05 + (pvVar1->phys).vel._s_0.y;
+006589C0	VEH_Update	game/g_vehicle.cpp	game/g_vehicle.cpp.c	9026	sec005	(pvVar1->phys).vel._s_0.z = (pvVar1->phys).accel._s_0.z * 0.05 + (pvVar1->phys).vel._s_0.z;
+0065AA90	Scr_Vehicle_Init	game/g_vehicle.cpp	game/g_vehicle.cpp.c	12336	ms50	pSelf->nextthink = level.time + 0x32;
+0065AB60	VEH_AvoidUpdate	game/g_vehicle.cpp	game/g_vehicle.cpp.c	12435	sec005	Avoid_UpdateGoal((uint)*(byte *)(in_ECX + 0x174),0.05,(vec3_t *)pos,vel,in_EAX,goalSpeed->v,
+0065B5C0	Scr_Vehicle_Think	game/g_vehicle.cpp	game/g_vehicle.cpp.c	12908	ms50	pSelf->nextthink = level.time + 0x32;
+0065B5C0	Scr_Vehicle_Think	game/g_vehicle.cpp	game/g_vehicle.cpp.c	12935	ms50	pSelf->nextthink = level.time + 0x32;
+0065B5C0	Scr_Vehicle_Think	game/g_vehicle.cpp	game/g_vehicle.cpp.c	13079	ms50	pSelf->nextthink = level.time + 0x32;
+0065F560	VP_DrawPath	game/g_vehicle_path.cpp	game/g_vehicle_path.cpp.c	2406	sec005	VP_Advance(vpp,0.05,1,0);
+0065F560	VP_DrawPath	game/g_vehicle_path.cpp	game/g_vehicle_path.cpp.c	2436	sec005	time_acc = time_acc + 0.05;
+006625F0	VP_TraversePath	game/g_vehicle_path.cpp	game/g_vehicle_path.cpp.c	2602	sec005	return (float)count * 0.05;
+006606D0	G_VehSetUpPathPos	game/g_vehicle_path.cpp	game/g_vehicle_path.cpp.c	3816	sec005	vpp->tot_time = vpp->tot_time + 0.05;
+006606D0	G_VehSetUpPathPos	game/g_vehicle_path.cpp	game/g_vehicle_path.cpp.c	3817	sec005	VP_Advance(vpp,0.05,vpp->use_spline_speed,1);
+00660AD0	G_VehUpdatePathPos	game/g_vehicle_path.cpp	game/g_vehicle_path.cpp.c	3887	sec005	fVar3 = 0.05;
+00660AD0	G_VehUpdatePathPos	game/g_vehicle_path.cpp	game/g_vehicle_path.cpp.c	3899	sec005	VP_Advance(vpp,0.05,vpp->use_spline_speed,1);
+00660AD0	G_VehUpdatePathPos	game/g_vehicle_path.cpp	game/g_vehicle_path.cpp.c	3909	sec005	fVar3 = 0.05;
+00660AD0	G_VehUpdatePathPos	game/g_vehicle_path.cpp	game/g_vehicle_path.cpp.c	3914	sec005	fVar3 = -0.05;
+00660AD0	G_VehUpdatePathPos	game/g_vehicle_path.cpp	game/g_vehicle_path.cpp.c	4008	sec005	fVar3 = vpp->speed * 0.05;
+006618F0	GScr_GetTimeFromVehicleNodeToNode	game/g_vehicle_path.cpp	game/g_vehicle_path.cpp.c	4610	sec005	Scr_AddFloat(SCRIPTINSTANCE_SERVER,(float)iVar3 * 0.05);
+00664280	VEH_UpdatePathFollow	game/g_vehicle_phys.cpp	game/g_vehicle_phys.cpp.c	75	sec005	fVar5 = DiffTrackAngle((angles->_s_0).y,(phys->prevAngles)._s_0.y,4.0,0.05);
+00664280	VEH_UpdatePathFollow	game/g_vehicle_phys.cpp	game/g_vehicle_phys.cpp.c	78	sec005	fVar5 = DiffTrackAngle((angles->_s_0).x,(v2->_s_0).x,6.0,0.05);
+00664280	VEH_UpdatePathFollow	game/g_vehicle_phys.cpp	game/g_vehicle_phys.cpp.c	82	sec005	fVar5 = DiffTrackAngle((angles->_s_0).x,(v2->_s_0).x,6.0,0.05);
+00664280	VEH_UpdatePathFollow	game/g_vehicle_phys.cpp	game/g_vehicle_phys.cpp.c	84	sec005	fVar5 = DiffTrackAngle((angles->_s_0).z,(phys->prevAngles)._s_0.z,6.0,0.05);
+00664280	VEH_UpdatePathFollow	game/g_vehicle_phys.cpp	game/g_vehicle_phys.cpp.c	120	sec005	VEH_UpdateTiltForAcceleration(phys,info,pvVar2,&prevVel,overrideAccel * 0.056818184,fVar5);
+00663D30	VEH_UpdateTiltForAcceleration	game/g_vehicle_phys.cpp	game/g_vehicle_phys.cpp.c	225	sec005	fVar8 = DiffTrack(fVar8,(phys->bodyTilt)._s_0.x,trackTiltRate,0.05);
+00663D30	VEH_UpdateTiltForAcceleration	game/g_vehicle_phys.cpp	game/g_vehicle_phys.cpp.c	228	sec005	fVar8 = DiffTrack(targetTilt._s_0.y,(phys->bodyTilt)._s_0.y,trackTiltRate,0.05);
+00663D30	VEH_UpdateTiltForAcceleration	game/g_vehicle_phys.cpp	game/g_vehicle_phys.cpp.c	245	sec005	fVar4 = DiffTrackAngle(fVar4,(phys->prevAngles)._s_0.x,trackAngleRate,0.05);
+00663D30	VEH_UpdateTiltForAcceleration	game/g_vehicle_phys.cpp	game/g_vehicle_phys.cpp.c	249	sec005	fVar8 = DiffTrackAngle(fVar8,(phys->prevAngles)._s_0.z,trackRoll,0.05);
+00663D30	VEH_UpdateTiltForAcceleration	game/g_vehicle_phys.cpp	game/g_vehicle_phys.cpp.c	279	sec005	fVar8 = fVar6 * 0.05 + (phys->rotVel)._s_0.z;
+00663D30	VEH_UpdateTiltForAcceleration	game/g_vehicle_phys.cpp	game/g_vehicle_phys.cpp.c	281	sec005	fVar8 = fVar8 * 0.05 + (phys->angles)._s_0.z;
+00666120	CMD_VEH_GetSpeedMPH	game/g_vehicle_script_cmd.cpp	game/g_vehicle_script_cmd.cpp.c	1540	sec005	Scr_AddFloat(SCRIPTINSTANCE_SERVER,pgVar1->vehicle->speed * 0.056818184);
+00666180	CMD_VEH_GetGoalSpeedMPH	game/g_vehicle_script_cmd.cpp	game/g_vehicle_script_cmd.cpp.c	1567	sec005	Scr_AddFloat(SCRIPTINSTANCE_SERVER,pgVar1->vehicle->manualSpeed * 0.056818184);
+00667610	VEH_GenerateCurveForPlane	game/g_vehicle_script_cmd.cpp	game/g_vehicle_script_cmd.cpp.c	3140	sec005	fVar10 = fVar9 * 0.05;
+0066C0D0	G_AntiLagRewindClientPos	game/g_weapon.cpp	game/g_weapon.cpp.c	111	ms50	if (0x32 < level.time - gameTime) {
+0066C8B0	G_GetActorAntilagFrame	game/g_weapon.cpp	game/g_weapon.cpp.c	363	ms50	iVar5 = (level.nextActorAntilagFrame - *unaff_EDI / 0x32) + -1;
+0066C8B0	G_GetActorAntilagFrame	game/g_weapon.cpp	game/g_weapon.cpp.c	364	hz20	iVar1 = level.nextActorAntilagFrame + -0x14;
+0066C8B0	G_GetActorAntilagFrame	game/g_weapon.cpp	game/g_weapon.cpp.c	366	ms50	*unaff_EDI = (level.nextActorAntilagFrame - iVar1) * 0x32;
+0066C8B0	G_GetActorAntilagFrame	game/g_weapon.cpp	game/g_weapon.cpp.c	371	ms50	*unaff_EDI = level.nextActorAntilagFrame * 0x32;
+0066C8B0	G_GetActorAntilagFrame	game/g_weapon.cpp	game/g_weapon.cpp.c	382	hz20	if (level.actorAntilagFrames + iVar5 % 0x14 != (actorAntilagFrame_t *)0x0) {
+0066C8B0	G_GetActorAntilagFrame	game/g_weapon.cpp	game/g_weapon.cpp.c	383	hz20	return level.actorAntilagFrames + iVar5 % 0x14;
+0066C8B0	G_GetActorAntilagFrame	game/g_weapon.cpp	game/g_weapon.cpp.c	386	ms50	*unaff_EDI = (level.nextActorAntilagFrame - iVar5) * 0x32;
+0066D620	G_AntiLag_RewindActorPos	game/g_weapon.cpp	game/g_weapon.cpp.c	1006	ms50	if (0x32 < level.time - gameTime) {
+0066DD90	G_ArchiveActorAntilagFrame	game/g_weapon.cpp	game/g_weapon.cpp.c	1229	hz20	iVar4 = level.nextActorAntilagFrame % 0x14;
+0066E130	G_GetVehicleAntilagFrame	game/g_weapon.cpp	game/g_weapon.cpp.c	1364	ms50	iVar5 = (level.nextVehicleAntilagFrame - *unaff_EDI / 0x32) + -1;
+0066E130	G_GetVehicleAntilagFrame	game/g_weapon.cpp	game/g_weapon.cpp.c	1365	hz20	iVar1 = level.nextVehicleAntilagFrame + -0x14;
+0066E130	G_GetVehicleAntilagFrame	game/g_weapon.cpp	game/g_weapon.cpp.c	1367	ms50	*unaff_EDI = (level.nextVehicleAntilagFrame - iVar1) * 0x32;
+0066E130	G_GetVehicleAntilagFrame	game/g_weapon.cpp	game/g_weapon.cpp.c	1372	ms50	*unaff_EDI = level.nextVehicleAntilagFrame * 0x32;
+0066E130	G_GetVehicleAntilagFrame	game/g_weapon.cpp	game/g_weapon.cpp.c	1383	hz20	if (level.vehicleAntilagFrames + iVar5 % 0x14 != (vehicleAntilagFrame_t *)0x0) {
+0066E130	G_GetVehicleAntilagFrame	game/g_weapon.cpp	game/g_weapon.cpp.c	1384	hz20	return level.vehicleAntilagFrames + iVar5 % 0x14;
+0066E130	G_GetVehicleAntilagFrame	game/g_weapon.cpp	game/g_weapon.cpp.c	1387	ms50	*unaff_EDI = (level.nextVehicleAntilagFrame - iVar5) * 0x32;
+0066EE50	G_AntiLag_RewindVehiclePos	game/g_weapon.cpp	game/g_weapon.cpp.c	1998	ms50	if (0x32 < level.time - gameTime) {
+0066F650	G_ArchiveVehicleAntilagFrame	game/g_weapon.cpp	game/g_weapon.cpp.c	2226	hz20	iVar6 = level.nextVehicleAntilagFrame % 0x14;
+005AFC40	ZBarrier_Think	game/g_zbarrier.cpp	game/g_zbarrier.cpp.c	159	ms50	pSelf->nextthink = level.time + 0x32;
+005AFEF0	SP_ZBarrier	game/g_zbarrier.cpp	game/g_zbarrier.cpp.c	250	ms50	iVar4 = level.time + 0x32;
+006797D0	SetPlayerFixedLinkOrigin	game/linkto.cpp	game/linkto.cpp.c	1497	ms50	fVar5 = (float)(level.time + 0x32) * 0.001 - (unaff_ESI->field36_0x22c).mover.angle.pos1._s_0.x;
+00898B10	Path_InitNodesDynamic	game/pathnode.cpp	game/pathnode.cpp.c	4424	hz20	*(undefined2 *)((int)(ppVar1->dynamic).dangerousNodeTime + iVar2 + 0x14) = 0xffff;
+00898FA0	Path_DrawDebugLink	game/pathnode.cpp	game/pathnode.cpp.c	4865	ms50	fVar14 = (float)(level.time / 0x32) * 0.1;
+008A2D30	Path_FlagUnconnectedNode	game/pathnode.cpp	game/pathnode.cpp.c	5147	framenum	nextFrame = level.framenum;
+008A2D30	Path_FlagUnconnectedNode	game/pathnode.cpp	game/pathnode.cpp.c	5150	framenum	if (level.framenum < nextFrame) {
+008A2D30	Path_FlagUnconnectedNode	game/pathnode.cpp	game/pathnode.cpp.c	5175	framenum	nextFrame = level.framenum + 1;
+008A9DA0	Sentient_NearestNodeDirty	game/sentient.cpp	game/sentient.cpp.c	1518	ms50	if ((*(int *)*in_ECX * 0x32 + level.time) % 1000 != 0) {
+00686E50	turret_clientaim	game/turret.cpp	game/turret.cpp.c	784	sec005	if ((0.05 <= ABS(deltaAngles._s_0.y)) || (0.05 <= ABS(ABS(deltaAngles._s_0.x)))) {
+00680F70	turret_UpdateSound	game/turret.cpp	game/turret.cpp.c	1046	ms50	pTVar3->fireSndDelay = pTVar3->fireSndDelay + -0x32;
+00681570	Turret_ScanForEnemies	game/turret.cpp	game/turret.cpp.c	1512	sec005	pWVar7->scanSpeed,0.05);
+00681570	Turret_ScanForEnemies	game/turret.cpp	game/turret.cpp.c	1543	sec005	fVar9 = pWVar7->scanAccel * 0.05 + pTVar2->scanSpeed;
+00681570	Turret_ScanForEnemies	game/turret.cpp	game/turret.cpp.c	1551	sec005	fVar9 = pTVar2->scanSpeed - pWVar7->scanAccel * 0.05;
+00681570	Turret_ScanForEnemies	game/turret.cpp	game/turret.cpp.c	1559	sec005	fVar9 * 0.05 * fVar10 + (unaff_ESI->s).lerp.u.primaryLight.intensity;
+00681570	Turret_ScanForEnemies	game/turret.cpp	game/turret.cpp.c	1565	sec005	if ((0.05 <= ABS(ABS(deltaAngles._s_0.y))) || (0.05 <= ABS(ABS(deltaAngles._s_0.x)))) {
+006818F0	turret_UpdateTargetAngles	game/turret.cpp	game/turret.cpp.c	1671	sec005	fVar9 = *(float *)((int)&fSpeed + iVar6 * 4) * 0.05;
+00682270	Turret_PredictPosition	game/turret.cpp	game/turret.cpp.c	2147	ms50	BG_EvaluateTrajectory(&tr,iVar4 * 0x32 + level.time,unaff_ESI);
+006877E0	turret_think_init	game/turret.cpp	game/turret.cpp.c	3514	ms50	self->nextthink = level.time + 0x32;
+00684450	turret_think	game/turret.cpp	game/turret.cpp.c	3732	ms50	self->nextthink = level.time + 0x32;
+00684450	turret_think	game/turret.cpp	game/turret.cpp.c	3758	ms50	pTVar4->fireTime = pTVar4->fireTime + -0x32;
+006857A0	G_SpawnTurret	game/turret.cpp	game/turret.cpp.c	4809	ms50	self->nextthink = level.time + 0x32;
+006881A0	DebugThreatStringAll	game/vehicle_threat.cpp	game/vehicle_threat.cpp.c	207	ms50	G_DebugLineWithDuration((vec3_t *)&stack0xffffffd0,&displayPos,&color,0,iVar3 / 0x32);
+00688380	DebugThreatStringSimple	game/vehicle_threat.cpp	game/vehicle_threat.cpp.c	287	ms50	G_DebugLineWithDuration(&start,&displayPos,unaff_EDI,0,iVar3 / 0x32);
+00688520	DebugThreatNodes	game/vehicle_threat.cpp	game/vehicle_threat.cpp.c	352	ms50	G_DebugLineWithDuration(&start,&end,color_2,1,iVar2 / 0x32);
+005B0C30	Bot_PredictPosition	game_mp/bot.cpp	game_mp/bot.cpp.c	85	ms50	BG_EvaluateTrajectory(&tr,numFrames * 0x32 + level.time,vPos);
+005B31A0	Bot_DrawDangerousAreas	game_mp/bot.cpp	game_mp/bot.cpp.c	1980	ms50	fVar2 = (float)(level.time / 0x32) * 0.1;
+005B8440	Bot_UpdateAvoidance	game_mp/bot_navigation.cpp	game_mp/bot_navigation.cpp.c	558	sec005	Avoid_UpdateGoal((uint)*(byte *)(*in_ECX + 0x174),0.05,position,&ppVar4->velocity,
+005B7010	Bot_ApplyTurnRates	game_mp/bot_navigation.cpp	game_mp/bot_navigation.cpp.c	985	sec005	fVar3 = LinearTrack(fVar3,steer->pitchDelta,fVar5 * fVar2,0.05);
+005B7010	Bot_ApplyTurnRates	game_mp/bot_navigation.cpp	game_mp/bot_navigation.cpp.c	992	sec005	fVar3 = LinearTrack(fVar4,steer->yawDelta,fVar5 * fVar2,0.05);
+005B7010	Bot_ApplyTurnRates	game_mp/bot_navigation.cpp	game_mp/bot_navigation.cpp.c	1006	sec005	*(float *)pitch = steer->pitchDelta * 0.05 * pitchTurnRate + *(float *)pitch;
+005B7010	Bot_ApplyTurnRates	game_mp/bot_navigation.cpp	game_mp/bot_navigation.cpp.c	1007	sec005	*yaw = steer->yawDelta * 0.05 * adjustedPitchAxis + *yaw;
+005B8B90	G_PlayerStateToEntityStateExtrapolate	game_mp/g_active_mp.cpp	game_mp/g_active_mp.cpp.c	33	ms50	(unaff_ESI->lerp).pos.trDuration = 0x32;
+005D2930	PlayerCmd_adsButtonPressed	game_mp/g_client_script_cmd_mp.cpp	game_mp/g_client_script_cmd_mp.cpp.c	5467	hz20	if ((((uint)(pgVar3->client->button_bitsSinceLastFrame).array[0] >> 0x14 & 1) == 0) &&
+005C8AA0	PlayerCmd_FakeDamageFrom	game_mp/g_client_script_cmd_mp.cpp	game_mp/g_client_script_cmd_mp.cpp.c	8832	hz20	pgVar6->client->damageTime = level.time + -0x14;
+005E8750	BG_RegisterServerDvars	game_mp/g_main_mp.cpp	game_mp/g_main_mp.cpp.c	585	sec005	"_Dvar_RegisterColor("""",0.69,0.07,0.05,1.0,0x80,"
+005E8750	BG_RegisterServerDvars	game_mp/g_main_mp.cpp	game_mp/g_main_mp.cpp.c	597	sec005	"_Dvar_RegisterColor("""",0.69,0.07,0.05,1.0,0x80,"
+005ECF20	G_RunFrameForEntity	game_mp/g_main_mp.cpp	game_mp/g_main_mp.cpp.c	2637	framenum	if (ent->processedFrame == level.framenum) {
+005ECF20	G_RunFrameForEntity	game_mp/g_main_mp.cpp	game_mp/g_main_mp.cpp.c	2640	framenum	ent->processedFrame = level.framenum;
+005EDF10	G_RunFrame	game_mp/g_main_mp.cpp	game_mp/g_main_mp.cpp.c	3222	framenum	level.framenum = level.framenum + 1;
+00603260	G_LoadLevelState	game_mp/g_save_mp.cpp	game_mp/g_save_mp.cpp.c	1587	framenum	MemFile_ReadData(memFile,4,&level.framenum);
+00604170	Heli_InitFirstThink	game_mp/g_scr_helicopter.cpp	game_mp/g_scr_helicopter.cpp.c	299	ms50	pSelf->nextthink = level.time + 0x32;
+006045D0	Helicopter_Think	game_mp/g_scr_helicopter.cpp	game_mp/g_scr_helicopter.cpp.c	617	ms50	ent->nextthink = level.time + 0x32;
+006406A0	hurt_touch	game_mp/g_trigger_mp.cpp	game_mp/g_trigger_mp.cpp.c	547	ms50	(self->field36_0x22c).trigger.timestamp = level.time + 0x32;
+00642E30	G_DObjUpdateServerTime	game_mp/g_utils_mp.cpp	game_mp/g_utils_mp.cpp.c	2031	sec005	SV_DObjUpdateServerTime(ent,0.05,bNotify);
+00A3BA80	_Unguarded_partition<GfxSurface_*,bool_(__cdecl*)(GfxSurface_const_&,GfxSurface_const_&)>	<external>/Program Files (x86)/Microsoft Visual Studio 10.0/VC/include/algorithm	gfx_d3d/r_bsp_load_obj.cpp.c	5995	bytes_a_frame	pGVar5 = _First + ((int)_Last - (int)_First) / 0xa0;
+00A29550	Material_WarmAllShaders	gfx_d3d/r_material.cpp	gfx_d3d/r_material.cpp.c	801	ms50	if (0x32 < perFrame) {
+00A29550	Material_WarmAllShaders	gfx_d3d/r_material.cpp	gfx_d3d/r_material.cpp.c	802	ms50	perFrame = 0x32;
+00A0FF80	R_AddOmniLightToScene	gfx_d3d/r_scene.cpp	gfx_d3d/r_scene.cpp.c	905	sec005	dVar4 = (double)((b + 0.055) * 0.94786733);
+00A0FF80	R_AddOmniLightToScene	gfx_d3d/r_scene.cpp	gfx_d3d/r_scene.cpp.c	914	sec005	dVar4 = (double)((g + 0.055) * 0.94786733);
+00A0FF80	R_AddOmniLightToScene	gfx_d3d/r_scene.cpp	gfx_d3d/r_scene.cpp.c	923	sec005	dVar4 = (double)((r + 0.055) * 0.94786733);
+00A101C0	R_AddSpotLightToScene	gfx_d3d/r_scene.cpp	gfx_d3d/r_scene.cpp.c	1025	sec005	dVar8 = (double)((b + 0.055) * 0.94786733);
+00A101C0	R_AddSpotLightToScene	gfx_d3d/r_scene.cpp	gfx_d3d/r_scene.cpp.c	1033	sec005	dVar8 = (double)((g + 0.055) * 0.94786733);
+00A101C0	R_AddSpotLightToScene	gfx_d3d/r_scene.cpp	gfx_d3d/r_scene.cpp.c	1041	sec005	dVar8 = (double)((r + 0.055) * 0.94786733);
+00A105F0	R_AddFlashLightToScene	gfx_d3d/r_scene.cpp	gfx_d3d/r_scene.cpp.c	1191	sec005	dVar11 = (double)((fVar9 + 0.055) * 0.94786733);
+00A105F0	R_AddFlashLightToScene	gfx_d3d/r_scene.cpp	gfx_d3d/r_scene.cpp.c	1199	sec005	dVar11 = (double)((fVar8 + 0.055) * 0.94786733);
+00A105F0	R_AddFlashLightToScene	gfx_d3d/r_scene.cpp	gfx_d3d/r_scene.cpp.c	1207	sec005	dVar11 = (double)((fVar7 + 0.055) * 0.94786733);
+00A53FF0	RB_SetGammaRamp	gfx_d3d/rb_backend.cpp	gfx_d3d/rb_backend.cpp.c	3206	sec005	fVar5 = (float)dVar6 * 1.055 - 0.055;
+00A56E70	SetupCOD7DecodeFXVars	gfx_d3d/rb_backend.cpp	gfx_d3d/rb_backend.cpp.c	5203	ms50	*unaff_ESI = gfxCmdBufSourceState.sceneDef.time / 0x32;
+00A27AE0	RB_StandardDrawCommands	gfx_d3d/rb_draw3d.cpp	gfx_d3d/rb_draw3d.cpp.c	1622	hz20	"(data,in_EAX,'\x16',R_DrawViewmodelFX,"""",0x14,GPU_TIMER_VIEWMODEL_FX);"
+008F43B0	Broom	glass/glass_renderer.cpp	glass/glass_renderer.cpp.c	3015	sec005	d3._s_0.x = fVar7 * 0.05;
+008F43B0	Broom	glass/glass_renderer.cpp	glass/glass_renderer.cpp.c	3016	sec005	d3._s_0.y = fVar9 * 0.05;
+0080B8B0	IK_UpdateDvarValues	ik/ik.cpp	ik/ik.cpp.c	490	ms50	ikState->nextUpdateDvarTime = iVar2 % 0x32 + 100 + ikState->timeMS;
+0080C500	IKImport_InitVars	ik/ik_import.cpp	ik/ik_import.cpp.c	106	sec005	"pdVar2 = _Dvar_RegisterFloat("""",0.05,0.01,5.0,0x1000,"
+007F3260	Phys_Init	physics/phys_main.cpp	physics/phys_main.cpp.c	1132	sec005	phys_sys::set_max_delta_t(0.05);
+006DA000	MSG_WriteDeltaFrameTime	qcommon/sv_msg_write.cpp	qcommon/sv_msg_write.cpp.c	912	ms50	if (time != ((int)time / 0x32) * 0x32) {
+006DA000	MSG_WriteDeltaFrameTime	qcommon/sv_msg_write.cpp	qcommon/sv_msg_write.cpp.c	930	ms50	iVar2 = (int)(time - in_EAX) / 0x32;
+006ED180	SV_ConnectionLog_Init	server_mp/sv_connection_log.cpp	server_mp/sv_connection_log.cpp.c	12	sec005	"_Dvar_RegisterFloat("""",0.05,0.0,10.0,0x20000,"
+006F2080	SV_RunFrame	server_mp/sv_main_mp.cpp	server_mp/sv_main_mp.cpp.c	1981	ms50	svs.time = svs.time + 0x32;
+006F2FA0	SV_FrameInternal	server_mp/sv_main_mp.cpp	server_mp/sv_main_mp.cpp.c	2697	ms50	if ((in_EAX != 0) && (iVar3 = sv.levelTime - svs.time, 0x32 < iVar3)) {
+006F2FA0	SV_FrameInternal	server_mp/sv_main_mp.cpp	server_mp/sv_main_mp.cpp.c	2708	ms50	sv.timeResidual = sv.timeResidual + -0x32;
+006F2FA0	SV_FrameInternal	server_mp/sv_main_mp.cpp	server_mp/sv_main_mp.cpp.c	2709	ms50	sv.levelTime = sv.levelTime + 0x32;
+006FA310	SV_GetCachedSnapshot	server_mp/sv_snapshot_caching_mp.cpp	server_mp/sv_snapshot_caching_mp.cpp.c	934	hz20	archivedFrame = svs.nextArchivedSnapshotFrames - (*pArchiveTime * 0x14) / 1000;
+006FA310	SV_GetCachedSnapshot	server_mp/sv_snapshot_caching_mp.cpp	server_mp/sv_snapshot_caching_mp.cpp.c	937	hz20	*pArchiveTime = ((svs.nextArchivedSnapshotFrames - iVar1) * 1000) / 0x14;
+006FA310	SV_GetCachedSnapshot	server_mp/sv_snapshot_caching_mp.cpp	server_mp/sv_snapshot_caching_mp.cpp.c	942	hz20	*pArchiveTime = (svs.nextArchivedSnapshotFrames * 1000) / 0x14;
+006FA310	SV_GetCachedSnapshot	server_mp/sv_snapshot_caching_mp.cpp	server_mp/sv_snapshot_caching_mp.cpp.c	955	ms50	*pArchiveTime = (svs.nextArchivedSnapshotFrames - archivedFrame) * 0x32;
+006FA6F0	SV_GetClientPositionsAtTimeInternal	server_mp/sv_snapshot_caching_mp.cpp	server_mp/sv_snapshot_caching_mp.cpp.c	1164	ms50	iVar8 = (svs.time - gametime) / 0x32 + iVar5;
+006FC1D0	SV_GetEarliestArchivedClientInfoTime	server_mp/sv_snapshot_caching_mp.cpp	server_mp/sv_snapshot_caching_mp.cpp.c	1941	ms50	iVar5 = (svs.nextArchivedSnapshotFrames - iVar5) * 0x32;
+006FDBE0	SV_SendClientMessages	server_mp/sv_snapshot_mp.cpp	server_mp/sv_snapshot_mp.cpp.c	1119	bytes_a_frame	iVar11 = iVar11 / 0xa0;
+006FDBE0	SV_SendClientMessages	server_mp/sv_snapshot_mp.cpp	server_mp/sv_snapshot_mp.cpp.c	1146	ms50	(pcVar12->header).netchan.lowest_send_count * 0x32 + -1 + svs.time;
+006FDBE0	SV_SendClientMessages	server_mp/sv_snapshot_mp.cpp	server_mp/sv_snapshot_mp.cpp.c	1462	sec005	(1.0 - ((float)msg.flush * 0.05) / ((fVar19 + fVar18) * 0.05)) * 100.0;
+008B6D40	DebugDrawWorldSound3D	sound/snd_debug.cpp	sound/snd_debug.cpp.c	72	sec005	fVar11 = 0.05;
+00712100	UI_DrawScrollingTextLong	ui/ui_main.cpp	ui/ui_main.cpp.c	4282	hz20	Dvar_SetFloat(ui_scrollTextYOffsetResetDelay,20.0);
+00712350	UI_DrawScrollingTextMOTD	ui/ui_main.cpp	ui/ui_main.cpp.c	4369	hz20	Dvar_SetFloat(ui_scrollMOTDYOffsetResetDelay,20.0);
+00724310	Item_Slider_HandleKey	ui/ui_shared.cpp	ui/ui_shared.cpp.c	9863	sec005	fVar4 = (peVar2->maxVal - peVar2->minVal) * 0.05;
+00765960	ColorSRGBtoLinear	universal/com_math.cpp	universal/com_math.cpp.c	3509	sec005	dVar2 = (double)((fVar1 + 0.055) * 0.94786733);
+00765960	ColorSRGBtoLinear	universal/com_math.cpp	universal/com_math.cpp.c	3519	sec005	dVar2 = (double)((fVar1 + 0.055) * 0.94786733);
+00765960	ColorSRGBtoLinear	universal/com_math.cpp	universal/com_math.cpp.c	3526	sec005	dVar2 = (double)((fVar1 + 0.055) * 0.94786733);
+007954D0	VCS_Start	vcs/vcs_hooks.cpp	vcs/vcs_hooks.cpp.c	170	hz20	(**(code **)((int)*(s_framebuffer->texture).basemap + 0x14))
+00795930	VCS_RunFrameFuncCallback_Implementation	vcs/vcs_hooks.cpp	vcs/vcs_hooks.cpp.c	261	ms50	s_machineTime = s_machineTime + 0x32;
+007D65B0	UpdateScriptVehicleControl	vehicle/nitrous_vehicle_controller.cpp	vehicle/nitrous_vehicle_controller.cpp.c	100	sec005	if ((local_38 * 0.05 * local_38 * 0.05 <= fVar9 * fVar9 + fVar11 * fVar11 + fVar12 * fVar12) ||
+007D56F0	UpdateControlsSpiderBot	vehicle/nitrous_vehicle_controller.cpp	vehicle/nitrous_vehicle_controller.cpp.c	1181	sec005	fVar3 = local_34->accel * 0.056818184 * rbveh->m_parameter->m_body_mass * (1.0 - fVar3 / fVar4);

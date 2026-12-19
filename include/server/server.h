@@ -4,13 +4,37 @@
 #pragma once
 
 #include "game_mp/g_local_mp.h"
+#include "qcommon/qcommon.h"
+
+// sv_snapshot_mp.cpp: the player positions antilag rewinds through, one entry a snapshot round (no pointers: the same
+// layout in both builds; SV_SendClientMessages 1403E0DB0 writes time +0, valid +4, flags +0x16, positions +0x28,
+// angles +0x100)
+struct clientsPositionArchive_t
+{
+	int time;
+	bool valid[18];
+	unsigned char flags[18];
+	vec3_t positions[18];
+	vec3_t angles[18];
+};
+static_assert(sizeof(clientsPositionArchive_t) == 0x1D8, "clientsPositionArchive_t");
+static_assert(__builtin_offsetof(clientsPositionArchive_t, angles) == 0x100, "clientsPositionArchive_t.angles");
 
 struct server_t
 {
+	int state;  // serverState_t
+	int physicsTime;
+	int timeResidual;
+	int levelTime;
+	bool inFrame;
+	bool allowNetPackets;
+	int restarting;
+	int start_frameTime;
+	int checksumFeed;
 #ifdef T6_STORE
-	unsigned char unknown0[0xA610];
+	unsigned char unknown20[0xA610 - 0x20];  // models ..
 #else
-	unsigned char unknown0[0x9E10];
+	unsigned char unknown20[0x9E10 - 0x20];  // models ..
 #endif
 	gentity_t *gentities;
 	int gentitySize;
@@ -19,21 +43,144 @@ struct server_t
 	int gameClientSize;
 	actor_t *gameActors;
 	int gameActorSize;
+	int checksum;
+	int skelTimeStamp;
+	int skelMemPos;
+	int bpsWindow[20];
+	int bpsWindowSteps;
+	int bpsTotalBytes;
+	int bpsMaxBytes;
+	int ubpsWindow[20];
+	int ubpsTotalBytes;
+	// the server's ubpsMaxBytes .. xpmods; the Store revision's are 0x10 bytes fewer and not identified yet
 #ifdef T6_STORE
-	unsigned char unknownA63C[0x16090 - 0xA63C];
+	unsigned char unknownA6F8[0xA820 - 0xA6F8];
 #else
-	unsigned char unknown9E2C[0x15888 - 0x9E2C];
+	unsigned char unknown9EE8[0xA018 - 0x9EE8];
 #endif
+	int nextClientsPositionArchive;
+	clientsPositionArchive_t clientsPositionArchive[100];
+	int securityChecksum[3];
 };
 #ifdef T6_STORE
 static_assert(sizeof(server_t) == 0x16090, "server_t");
+static_assert(__builtin_offsetof(server_t, allowNetPackets) == 0x11, "server_t.allowNetPackets");  // SV_RunEventLoop 1403D8010
 static_assert(__builtin_offsetof(server_t, gentities) == 0xA610, "server_t.gentities");
 static_assert(__builtin_offsetof(server_t, gameActorSize) == 0xA638, "server_t.gameActorSize");
+static_assert(__builtin_offsetof(server_t, bpsTotalBytes) == 0xA69C, "server_t.bpsTotalBytes");  // 1403E0DB0
+static_assert(__builtin_offsetof(server_t, ubpsTotalBytes) == 0xA6F4, "server_t.ubpsTotalBytes");
+static_assert(__builtin_offsetof(server_t, nextClientsPositionArchive) == 0xA820, "server_t.nextClientsPositionArchive");
 #else
 static_assert(sizeof(server_t) == 0x15888, "server_t");
+static_assert(__builtin_offsetof(server_t, allowNetPackets) == 0x11, "server_t.allowNetPackets");
 static_assert(__builtin_offsetof(server_t, gentities) == 0x9E10, "server_t.gentities");
 static_assert(__builtin_offsetof(server_t, gameActorSize) == 0x9E28, "server_t.gameActorSize");
+static_assert(__builtin_offsetof(server_t, bpsTotalBytes) == 0x9E8C, "server_t.bpsTotalBytes");
+static_assert(__builtin_offsetof(server_t, ubpsTotalBytes) == 0x9EE4, "server_t.ubpsTotalBytes");
+static_assert(__builtin_offsetof(server_t, nextClientsPositionArchive) == 0xA018, "server_t.nextClientsPositionArchive");
 #endif
+
+// server.h: a connection's state, as far as reconstructed code reads it
+struct clientHeader_t
+{
+	int state;  // clientConnectState_t: 1 zombie, 5 active (the states snapshots go to)
+	int sendAsActive;
+	int deltaMessage;
+	int rateDelayed;
+	int hasAckedBaselineData;
+	int hugeSnapshotSent;
+	netchan_t netchan;
+	// netchan's prof .. predictedVehicle: not read yet
+};
+
+// server.h: a client of the server (0x4E100 bytes on the server, 0x4E380 in the Store), as far as reconstructed code
+// reads it: at the server PDB's offsets, or the Store revision's (SV_SendClientMessages 1403E0DB0)
+struct client_t
+{
+	clientHeader_t header;
+#ifdef T6_STORE
+	unsigned char unknownHeader[0x53A4 - sizeof(clientHeader_t)];
+#else
+	unsigned char unknownHeader[0x5190 - sizeof(clientHeader_t)];
+#endif
+	int lastClientCommand;
+	char lastClientCommandString[1024];
+	gentity_t *gentity;
+#ifdef T6_STORE
+	unsigned char unknown57B0[0x580C - 0x57B0];  // name ..
+#else
+	unsigned char unknown5598[0x55F0 - 0x5598];  // name ..
+#endif
+	int nextSnapshotTime;
+	int lastSnapshotTime;
+#ifdef T6_STORE
+	unsigned char unknown5814[0x4048C - 0x5814];
+#else
+	unsigned char unknown55F8[0x40288 - 0x55F8];
+#endif
+	int bIsTestClient;
+#ifdef T6_STORE
+	unsigned char unknown40490[0x4E380 - 0x40490];
+#else
+	unsigned char unknown4028C[0x4E100 - 0x4028C];
+#endif
+};
+#ifdef T6_STORE
+static_assert(sizeof(client_t) == 0x4E380, "client_t");
+static_assert(__builtin_offsetof(client_t, header.netchan) == 0x18, "client_t.header.netchan");
+static_assert(__builtin_offsetof(client_t, header.netchan.remoteAddress.type) == 0x30, "client_t netchan type");
+static_assert(__builtin_offsetof(client_t, gentity) == 0x57A8, "client_t.gentity");
+static_assert(__builtin_offsetof(client_t, nextSnapshotTime) == 0x580C, "client_t.nextSnapshotTime");
+#else
+static_assert(sizeof(client_t) == 0x4E100, "client_t");
+static_assert(__builtin_offsetof(client_t, gentity) == 0x5594, "client_t.gentity");
+static_assert(__builtin_offsetof(client_t, nextSnapshotTime) == 0x55F0, "client_t.nextSnapshotTime");
+#endif
+
+struct entityState_s;
+struct cachedSnapshot_t;
+struct archivedEntity_s;
+
+// server.h: the server's static state, up to clients (0xEB00 bytes on the server). serverSnapshot_t is 0x64 bytes on
+// the server and 0xB0 in the Store (SV_BuildClientSnapshot 1403DD170), not laid out yet.
+struct serverStatic_t
+{
+	int clientCount;
+	int packetBackupCount;
+	int packetBackupMask;
+	entityState_s *noDeltaEntities;
+	entityState_s *snapshotEntities;
+	int numNoDeltaEntities;
+	int nextNoDeltaEntity;
+	cachedSnapshot_t *cachedSnapshotFrames;
+	archivedEntity_s *cachedSnapshotEntities;
+#ifdef T6_STORE
+	unsigned char snapshots[16][0xB0];
+#else
+	unsigned char snapshots[16][0x64];
+#endif
+	int serverSnapshotTimes[16];
+	int nextServerSnapshotIndex;
+	int baselineCreated;
+	int initialized;
+	int time;
+	int physicsTime;
+	int oldestArchiveTime;
+	int snapFlagServerBit;
+	client_t *clients;
+	// numCachedSnapshotMatchStates ..: not read yet
+};
+#ifdef T6_STORE
+static_assert(__builtin_offsetof(serverStatic_t, serverSnapshotTimes) == 0xB38, "serverStatic_t.serverSnapshotTimes");
+static_assert(__builtin_offsetof(serverStatic_t, time) == 0xB84, "serverStatic_t.time");
+static_assert(__builtin_offsetof(serverStatic_t, clients) == 0xB98, "serverStatic_t.clients");
+#else
+static_assert(__builtin_offsetof(serverStatic_t, serverSnapshotTimes) == 0x664, "serverStatic_t.serverSnapshotTimes");
+static_assert(__builtin_offsetof(serverStatic_t, time) == 0x6B0, "serverStatic_t.time");
+static_assert(__builtin_offsetof(serverStatic_t, clients) == 0x6C0, "serverStatic_t.clients");
+#endif
+
+extern serverStatic_t svs;  // sv_main_mp.cpp
 
 extern server_t sv;  // sv_main_mp.cpp
 
