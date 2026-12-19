@@ -1,4 +1,4 @@
-"""server_mp/sv_main_mp.cpp (Store MP): SV_RunEventLoop.
+"""server_mp/sv_main_mp.cpp (Store MP and ZM): SV_RunEventLoop.
 
 The Windows calls are modelled and logged in order (WaitForSingleObject, ResetEvent and SetEvent with their handles,
 GetCurrentThreadId), QueryPerformanceCounter steps a counter by a case's amount, and Com_ServerPacketEvent is faked
@@ -13,9 +13,9 @@ from unicorn import x86_const as x86
 import symbols
 from harness import OBJECTS, TLS_BLOCK
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 LOG = OBJECTS + 0x1F0000
-THREAD_ID_TLS = 0x3C  # g_currentThreadId's offset in the TLS block
+THREAD_ID_TLS = 0x3C  # g_currentThreadId's offset in the TLS block (both builds)
 S = {}
 rng = random.Random(0x1403D8010)
 
@@ -96,5 +96,6 @@ def params():
 FAKES = {"Com_ServerPacketEvent": lambda mu: None}
 OBSERVE = {"Com_ServerPacketEvent": ""}
 
-CASES = [{"name": "SV_RunEventLoop", "ret": "void", "builds": BUILDS, "imports": IMPORTS, "fakes": FAKES,
-          "observe": OBSERVE, "inputs": [{"args": [], "setup": setup(b, p)} for b in BUILDS for p in params()]}]
+CASES = [{"name": "SV_RunEventLoop", "ret": "void", "builds": BUILDS, "imports": IMPORTS, "inputs": [],
+          "by_build": {b: {"fakes": FAKES, "observe": OBSERVE, "inputs": [{"args": [], "setup": setup(b, p)} for p in params()]}
+                       for b in BUILDS}}]

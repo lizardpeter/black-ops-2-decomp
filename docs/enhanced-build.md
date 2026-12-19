@@ -135,7 +135,7 @@ players move on every command (B0142). With `sv_snapshotRate` raised (20 to 125,
 `sv_network_fps 200` above 100) the host's network loop also sends snapshot rounds between frames, at their own server
 times, so others' positions reach clients up to 42 ms sooner and antilag rewinds through positions 8 ms apart. Game
 frames, scripts and killcams stay on the 50 ms frame. Clients need no change (they measure the snapshot interval).
-Store MP only so far (`docs/tick-rate.md`, `tests/enhanced/test_snapshot_round.py`, `test_snapshot_rate.py`).
+Store MP and ZM (`docs/tick-rate.md`, `tests/enhanced/test_snapshot_round.py`, `test_snapshot_rate.py`).
 
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the

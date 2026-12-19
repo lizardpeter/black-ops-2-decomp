@@ -3473,3 +3473,25 @@ t6mp_msstore	14406FC40	data	allowServerNetworkEvent	t6s@qcommon/threads.cpp@@all
 t6mp_msstore	14406FB30	data	serverNetworkCompletedEvent	t6s@qcommon/threads.cpp@@serverNetworkCompletedEvent	qcommon/threads.cpp	semantic	the handle SV_RunEventLoop 1403D8010 resets before processing packets and sets after, the server's Sys_ResetServerNetworkCompletedEvent (006E0100) and Sys_SetServerNetworkCompletedEvent (006E0070) inlined	high
 t6mp_msstore	1420FA620	data	gEventLoopTicks	?gEventLoopTicks@@3_KA	server_mp/sv_main_mp.cpp	semantic	SV_RunEventLoop 1403D8010 adds the QueryPerformanceCounter ticks it took to this 64-bit total, as the server's	high
 t6mp_msstore	14039B8B0	function	Com_ServerPacketEvent	?Com_ServerPacketEvent@@YAXXZ	qcommon/common.cpp	callee	SV_RunEventLoop 1403D8010 calls it while sv.allowNetPackets is set, as the server's SV_RunEventLoop does	high
+t6zm_msstore	142FFB600	data	svs	?svs@@3UserverStatic_t@@A	server_mp/sv_main_mp.cpp	caller	Store MP 142FFD580: 11 aligned references from matched functions.	high
+t6zm_msstore	143FCC21C	data	msgInit	t6s@qcommon/msg.cpp@@msgInit	qcommon/msg.cpp	caller	Store MP 143FCE19C: 35 aligned references from matched functions.	high
+t6zm_msstore	141F028F8	data	com_maxclients	?com_maxclients@@3PBUdvar_t@@B	qcommon/common.cpp	caller	Store MP 141F04878: 71 aligned references from matched functions.	high
+t6zm_msstore	140D38CA4	data	lastClientSent	t6s@server_mp/sv_snapshot_mp.cpp@@lastClientSent	server_mp/sv_snapshot_mp.cpp	callee	Store MP 140D3AC1C: at the same place in the call and reference order of 6 matched function(s) whose orders line up.	high
+t6zm_msstore	14406DCC0	data	allowServerNetworkEvent	t6s@qcommon/threads.cpp@@allowServerNetworkEvent	qcommon/threads.cpp	caller	Store MP 14406FC40: 8 aligned references from matched functions.	high
+t6zm_msstore	14406DBB0	data	serverNetworkCompletedEvent	t6s@qcommon/threads.cpp@@serverNetworkCompletedEvent	qcommon/threads.cpp	caller	Store MP 14406FB30: 6 aligned references from matched functions.	high
+t6zm_msstore	1420F86A0	data	gEventLoopTicks	?gEventLoopTicks@@3_KA	server_mp/sv_main_mp.cpp	caller	Store MP 1420FA620: 3 aligned references from matched functions.	high
+t6zm_msstore	1403DD2F0	function	SV_BuildClientSnapshot	?SV_BuildClientSnapshot@@YAXPAUclient_t@@@Z	server_mp/sv_snapshot_build_mp.cpp	behaviour	Store MP 1403DD170: unique masked body.	high
+t6zm_msstore	1403DC680	function	SV_SetServerStaticHeader	?SV_SetServerStaticHeader@@YAXXZ	server/sv_snapshot.cpp	behaviour	Store MP 1403DC500: unique masked body.	high
+t6zm_msstore	1403E0E10	function	SV_RateMsec	?SV_RateMsec@@YAHPAUclient_t@@H@Z	server_mp/sv_snapshot_mp.cpp	behaviour	Store MP 1403E0CA0: unique masked body.	high
+t6zm_msstore	1403DBA60	function	SV_UpdateServerCommandsToClient	?SV_UpdateServerCommandsToClient@@YAXPAUclient_t@@PAUmsg_t@@@Z	server/sv_snapshot.cpp	caller	Store MP 1403DB8E0: 1 aligned references from matched functions.	high
+t6zm_msstore	1403AE070	function	MSG_InitHuffman	?MSG_InitHuffman@@YAXXZ	qcommon/msg.cpp	behaviour	Store MP 1403ADD30: unique masked body.	high
+t6zm_msstore	1403A6410	function	Live_GetNecessaryBandwidth	?Live_GetNecessaryBandwidth@@YAHH@Z	qcommon/console_mp.cpp	behaviour	Store MP 1403A6020: unique masked body.	high
+t6zm_msstore	1403D8220	function	SV_RunEventLoop	?SV_RunEventLoop@@YAXXZ	server_mp/sv_main_mp.cpp	behaviour	Store MP 1403D8010: unique masked body.	high
+t6zm_msstore	1403DB4E0	function	SV_Netchan_TransmitNextFragment	?SV_Netchan_TransmitNextFragment@@YA_NPAUclient_t@@PAUnetchan_t@@@Z	server_mp/sv_net_chan_mp.cpp	behaviour	Store MP 1403DB360: unique masked body.	high
+t6zm_msstore	1403E1C50	function	SV_AddModifiedStats	?SV_AddModifiedStats@@YAXW4ClientNum_t@@@Z	server/sv_snapshot_stats.cpp	behaviour	Store MP 1403E1AE0: unique masked body.	high
+t6zm_msstore	1403E0500	function	SV_WriteSnapshotToClient	?SV_WriteSnapshotToClient@@YAXPAUclient_t@@PAUmsg_t@@_N2@Z	server/sv_snapshot.cpp	behaviour	Store MP 1403E0390: unique masked body.	high
+t6zm_msstore	1403DC380	function	SV_EndClientSnapshot	?SV_EndClientSnapshot@@YAXPAUclient_t@@PAUmsg_t@@@Z	server/sv_snapshot.cpp	behaviour	Store MP 1403DC200: unique masked body.	high
+t6zm_msstore	14039BB50	function	Com_ServerPacketEvent	?Com_ServerPacketEvent@@YAXXZ	qcommon/common.cpp	caller	Store MP 14039B8B0: 1 aligned references from matched functions.	high
+t6zm_msstore	1403E0F20	function	SV_SendClientMessages	?SV_SendClientMessages@@YAXXZ	server_mp/sv_snapshot_mp.cpp	behaviour	Store MP 1403E0DB0: unique masked body.	high
+t6zm_msstore	1403D82C0	function	SV_ServerThread	?SV_ServerThread@@YAXI@Z	server_mp/sv_main_mp.cpp	behaviour	Store MP 1403D80B0: unique masked body.	high
+t6zm_msstore	14029E990	function	G_RunFrame	?G_RunFrame@@YAXH@Z	game_mp/g_main_mp.cpp	behaviour	Store MP 1402A0510: unique masked body.	high

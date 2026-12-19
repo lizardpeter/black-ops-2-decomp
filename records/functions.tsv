@@ -1150,3 +1150,4 @@ t6mp_msstore	1401955B0	matches	src/client/cl_input.cpp	CL_SendCmd (CL_ReadyToSen
 t6zm_msstore	140198C00	matches	src/client/cl_input.cpp	CL_SendCmd (as Store MP 1401955B0); tests/differential/test_cl_send_cmd.py
 t6zm_msstore	140198B20	matches	src/client/cl_input.cpp	CL_CreateNewCommands; tests/differential/test_cl_input.py (Store cases in test_cl_new_commands_store.py)
 t6mp_msstore	1403D8010	matches	src/server_mp/sv_main_mp.cpp	SV_RunEventLoop (Sys_WaitAllowServerNetworkLoop and the completed-event pair inlined); tests/differential/test_sv_main_mp.py
+t6zm_msstore	1403D8220	matches	src/server_mp/sv_main_mp.cpp	SV_RunEventLoop (Sys_WaitAllowServerNetworkLoop and the completed-event pair inlined); tests/differential/test_sv_main_mp.py

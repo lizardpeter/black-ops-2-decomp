@@ -1,12 +1,12 @@
 // enhanced/server_mp/sv_snapshot_mp.cpp: snapshots between game frames (P0060).
 //
-// SV_SendSnapshotRound is the send part of the Store's SV_SendClientMessages (MP 1403E0DB0: its two client loops,
+// SV_SendSnapshotRound is the send part of the Store's SV_SendClientMessages (MP 1403E0DB0, ZM 1403E0F20: MP's two client loops,
 // 1403E0DB0-1403E10EA, and the antilag position record, 1403E1389-1403E14E3), without its once-a-frame parts: the
 // killcam and theater archive (SV_ArchiveSnapshot), the demo snapshot, the bandwidth statistics and their once-a-second
 // work. enhanced/server_mp/sv_main_mp.cpp runs it between game frames. It also leaves out the va() the original formats
 // for a profiler marker it never uses.
-// Store MP only (P0060 is MP only so far).
-#if defined(T6_STORE) && !defined(T6_STORE_ZM)
+// Store build only.
+#ifdef T6_STORE
 #define T6_SOURCE "server_mp/sv_snapshot_mp.cpp"
 
 #include "server/server.h"

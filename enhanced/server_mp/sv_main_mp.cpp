@@ -10,8 +10,8 @@
 // SV_SendSnapshotRound (enhanced/server_mp/sv_snapshot_mp.cpp): the snapshots and the antilag position record.
 // The network loop runs every 1000 / sv_network_fps ms (100 by default, read when the server thread starts), so rates
 // above it need sv_network_fps raised (200, its maximum, for 125).
-// Store MP only: ZM's server functions aren't identified yet, and its dvar would do nothing.
-#if defined(T6_STORE) && !defined(T6_STORE_ZM)
+// Store build only.
+#ifdef T6_STORE
 #define T6_SOURCE "server_mp/sv_main_mp.cpp"
 
 #include "server/server.h"
@@ -87,7 +87,7 @@ static void SV_SendSnapshotsBetweenFrames()
 	svs.time = frameTime;
 }
 
-// 006F2140  server_mp/sv_main_mp.cpp:2407 (Store MP 1403D8010)
+// 006F2140  server_mp/sv_main_mp.cpp:2407 (Store MP 1403D8010, ZM 1403D8220)
 // The original's (src/server_mp/sv_main_mp.cpp), and after the packets, the round due between frames (P0060).
 void SV_RunEventLoop()
 {

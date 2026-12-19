@@ -18,7 +18,7 @@ from unicorn import x86_const as x86
 import symbols
 from harness import OBJECTS
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0060"
 CLIENT_SIZE = 0x4E380
 ENTITIES = OBJECTS + 0x150000   # gentity_t, 0x368 each
@@ -30,12 +30,17 @@ rng = random.Random(0x60)
 
 # what the original SV_SendClientMessages calls after its send part (MP), faked: the demo snapshot test, the stats,
 # the theater/killcam archive and the rest of the once-a-frame work
-AFTER = [0x1405D9D10, 0x1405F1220, 0x1405DA4C0, 0x1405F4E60, 0x140222480, 0x1407ED830, 0x1407ED570, 0x1407F6CF0,
-         0x1407F6B60, 0x1403D2300, 0x1403C5770, 0x140870AA2, 0x14039AEB0]
+# (MP; ZM's are the same functions, paired by body, call target or call order)
+AFTERS = {"t6mp_msstore": [0x1405D9D10, 0x1405F1220, 0x1405DA4C0, 0x1405F4E60, 0x140222480, 0x1407ED830, 0x1407ED570,
+                           0x1407F6CF0, 0x1407F6B60, 0x1403D2300, 0x1403C5770, 0x140870AA2, 0x14039AEB0],
+          "t6zm_msstore": [0x1405D9380, 0x1405F1120, 0x1405D9B30, 0x1405F4D60, 0x140223EE0, 0x1407EB370, 0x1407EB0B0,
+                           0x1407F4830, 0x1407F46A0, 0x1403D23B0, 0x1403C5AB0, 0x14086E592, 0x14039B150]}
+AFTER = []
+BUILD = ["t6mp_msstore"]  # the build the running check is for
 
 
 def va(name):
-    hit = symbols.resolve("t6mp_msstore", name)
+    hit = symbols.resolve(BUILD[0], name)
     assert hit, name
     return hit[0]
 
@@ -96,7 +101,7 @@ FAKES = {"Live_GetNecessaryBandwidth": lambda mu: S["p"]["bandwidth"], "SV_SetSe
          "MSG_InitHuffman": lambda mu: None, "SV_UpdateServerCommandsToClient": fake_commands,
          "SV_WriteSnapshotToClient": fake_write, "SV_EndClientSnapshot": fake_end,
          "va": lambda mu: LOG + 0xF000,  # the profiler marker's name: the round doesn't format it
-         **{a: (lambda mu: 0) for a in AFTER}}
+         }
 OBSERVE = {"Live_GetNecessaryBandwidth": "i", "SV_SetServerStaticHeader": "", "SV_RateMsec": "q",
            "SV_Netchan_TransmitNextFragment": "qq", "SV_AddModifiedStats": "i", "MSG_InitHuffman": ""}
 
@@ -178,11 +183,14 @@ def calls(ctx, got):
 
 
 def check_round_is_the_original_send(ctx):
+    BUILD[0] = ctx.build
+    AFTER[:] = AFTERS[ctx.build]
+    fakes = ctx.hooks({**FAKES, **{a: (lambda mu: 0) for a in AFTER}})
     sends = archived = 0
     for k, p in enumerate(params()):
         s = setup(p)
-        got = ctx.m.call(ctx.enhanced("SV_SendSnapshotRound"), [], "void", s, ctx.hooks(FAKES), ctx.hooks(OBSERVE))
-        want = ctx.m.call(ctx.original("SV_SendClientMessages"), [], "void", s, ctx.hooks(FAKES), ctx.hooks(OBSERVE))
+        got = ctx.m.call(ctx.enhanced("SV_SendSnapshotRound"), [], "void", s, fakes, ctx.hooks(OBSERVE))
+        want = ctx.m.call(ctx.original("SV_SendClientMessages"), [], "void", s, fakes, ctx.hooks(OBSERVE))
         assert not (isinstance(got[0], str) and got[0]), (k, got[0])
         assert not (isinstance(want[0], str) and want[0]), (k, want[0])
         g, w = kept(ctx, ctx.canon.writes(got[2])), kept(ctx, ctx.canon.writes(want[2]))

@@ -1,4 +1,4 @@
-"""P0060: SV_RunEventLoop sends the snapshot rounds due between game frames (Store MP).
+"""P0060: SV_RunEventLoop sends the snapshot rounds due between game frames (Store MP and ZM).
 
 On tests/differential/test_sv_main_mp.py's inputs, with sv_snapshotRate unset, 20 or 21 to 125, the game clock
 between frames or catching up (svs.time against sv.levelTime), any residual toward the next frame, and the rounds
@@ -17,10 +17,18 @@ import struct
 import test_com_startup as cs
 import test_sv_main_mp as ev
 
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0060"
 RATE_DVAR = ev.OBJECTS + 0x1E0000
-COM_FRAMETIME, SYS_TIMEBASE, INITIALIZED = 0x141F04894, 0x1421E448C, 0x14449E974
+BUILD = ["t6mp_msstore"]  # the build the running check is for
+
+
+def va(name):
+    return ev.va(BUILD[0], name)
+
+
+def clock():  # com_frameTime, sys_timeBase, and Sys_Milliseconds' first-call flag
+    return va("com_frameTime"), va("sys_timeBase"), va("t6s@win32/win_shared.cpp@Sys_Milliseconds@initialized")
 S = {}
 rng = random.Random(0x600)
 
@@ -32,21 +40,22 @@ def state_va(ctx):
 
 
 def fake_round(mu):
-    S["rounds"].append(struct.unpack("<i", bytes(mu.mem_read(ev.va("t6mp_msstore", "svs") + 0xB84, 4)))[0])
+    S["rounds"].append(struct.unpack("<i", bytes(mu.mem_read(va("svs") + 0xB84, 4)))[0])
 
 
 def setup(ctx, p, q, state):
-    base = ev.setup("t6mp_msstore", p)
+    base = ev.setup(BUILD[0], p)
 
     def run(w):
         base(w)
         S["rounds"] = []
-        sv, svs = ev.va("t6mp_msstore", "sv"), ev.va("t6mp_msstore", "svs")
+        sv, svs = va("sv"), va("svs")
         w.write(svs + 0xB84, struct.pack("<i", q["time"]))
         w.write(sv + 8, struct.pack("<ii", q["residual"], q["levelTime"]))
         w.write(RATE_DVAR + 0x18, struct.pack("<i", 6))
         w.write(RATE_DVAR + 0x20, struct.pack("<i", q["rate"] or 0))
         w.write(state, struct.pack("<Qii", RATE_DVAR if q["rate"] else 0, q["frameTime"], q["sent"]))
+        COM_FRAMETIME, SYS_TIMEBASE, INITIALIZED = clock()
         w.write(COM_FRAMETIME, struct.pack("<i", q["now"] - q["since"]))
         w.write(SYS_TIMEBASE, struct.pack("<i", 0))
         w.write(INITIALIZED, struct.pack("<i", 1))
@@ -79,9 +88,10 @@ def run(ctx, fn, setup_):
 
 
 def check_rounds_between_frames(ctx):
+    BUILD[0] = ctx.build
     ctx.imports({**ev.IMPORTS, "winmm.dll!timeGetTime": (time_get_time, 0)})
     state = state_va(ctx)
-    svs_time = ev.va("t6mp_msstore", "svs") + 0xB84
+    svs_time = va("svs") + 0xB84
     sent_any = 0
     for k, (p, q) in enumerate(cases()):
         S["now"] = q["now"]
@@ -111,6 +121,7 @@ def check_rounds_between_frames(ctx):
 
 def check_rate_registered_once(ctx):
     """sv_snapshotRate: an int, 20 (the original) by default, 20 to 125, archived (1); registered once."""
+    BUILD[0] = ctx.build
     state = state_va(ctx)
     calls = []
 

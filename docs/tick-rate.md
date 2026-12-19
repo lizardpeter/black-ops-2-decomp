@@ -113,7 +113,7 @@ demo snapshot. `sv_network_fps` rises with the snapshot rate. This needs `SV_Sen
 All of this was read in the server PDB build; each function is checked again in the Store builds as it is
 reconstructed (the `snaps 20`/`rate 5000` connect string is the Store's, at MP 14096BCF0).
 
-## Way A in the enhanced build (P0060, MP)
+## Way A in the enhanced build (P0060)
 
 `sv_snapshotRate` (20 to 125; 20, the default, is the original) is the host's snapshot rate. The server thread's
 network loop (`SV_RunEventLoop`), after processing packets and only once the frame's `svs.time` has caught up with
@@ -130,5 +130,6 @@ For rates above 100, set `sv_network_fps 200` too (it is read when the server th
 round is checked against the original's send (`tests/enhanced/test_snapshot_round.py`) and the schedule against the
 rule above (`tests/enhanced/test_snapshot_rate.py`). In a custom match at 125 the host sent 6 rounds every frame (the
 8 ms slots of the 50 ms frame) and played normally. Still to measure on a real connection: the client's snapshot
-interval and interpolation delay, killcams, and the upload per client. ZM follows once its server functions are
-identified; an enhanced client can then lower its 40 ms interpolation margin.
+interval and interpolation delay, killcams, and the upload per client. ZM has the same functions (paired by body, so the same
+layout) and the same tests; it isn't tried in game yet (in the Wine test setup its Solo Play stops at "UI Error
+26466" and Custom Games at an empty screen, with or without P0060). An enhanced client can then lower its 40 ms interpolation margin.
