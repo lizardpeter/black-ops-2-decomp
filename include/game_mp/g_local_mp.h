@@ -13,16 +13,69 @@ enum
 	ENTITYNUM_WORLD = MAX_GENTITIES - 2,
 };
 
+// q_shared.h / bg_public.h: an entity's networked state, as far as reconstructed code reads it. Everything up to
+// entityShared_t's broadcastTime has no pointers, so the server PDB's offsets are the Store's too (its
+// SV_SendClientMessages 1403E0DB0 reads pos.trBase at +0x18, apos.trBase +0x3C, clientLinkInfo.flags +0xBB of a gentity
+// and r.linked +0xF8, r.svFlags +0xFA, r.broadcastTime +0xFC).
+struct trajectory_t
+{
+	unsigned char trType;
+	unsigned char unknown1[0xC - 0x1];  // trTime, trDuration
+	vec3_t trBase;
+	unsigned char unknown18[0x24 - 0x18];  // trDelta
+};
+static_assert(sizeof(trajectory_t) == 0x24, "trajectory_t");
+
+struct LerpEntityState
+{
+	int eFlags;
+	int eFlags2;
+	trajectory_t pos;
+	trajectory_t apos;
+	unsigned char unknown50[0x7C - 0x50];  // u, useCount, faction, clientFields
+};
+static_assert(sizeof(LerpEntityState) == 0x7C, "LerpEntityState");
+
+struct clientLinkInfo_t
+{
+	short parentEnt;
+	unsigned char tagIndex;
+	unsigned char flags;
+};
+
+struct entityState_s
+{
+	int number;
+	LerpEntityState lerp;
+	unsigned char unknown80[0xB8 - 0x80];  // staticState ..
+	clientLinkInfo_t clientLinkInfo;
+	unsigned char unknownBC[0xF8 - 0xBC];
+};
+static_assert(sizeof(entityState_s) == 0xF8, "entityState_s");
+static_assert(__builtin_offsetof(entityState_s, clientLinkInfo) == 0xB8, "entityState_s.clientLinkInfo");
+
+struct entityShared_t
+{
+	unsigned char linked;
+	unsigned char bmodel;
+	unsigned char svFlags;
+	unsigned char inuse;
+	int broadcastTime;
+	// clientMask ..: not read yet
+};
+
 struct gentity_t
 {
+	entityState_s s;
+	entityShared_t r;
 #ifdef T6_STORE
-	unsigned char unknown0[0x1A8];
+	unsigned char unknown100[0x1A8 - 0xF8 - sizeof(entityShared_t)];
 	int eventTime;
 	unsigned char unknown1AC[0x350 - 0x1AC];
 	gentity_t *nextFree;
 	unsigned char unknown358[0x368 - 0x358];
 #else
-	unsigned char unknown0[0x18C];
+	unsigned char unknown100[0x18C - 0xF8 - sizeof(entityShared_t)];
 	int eventTime;
 	unsigned char unknown190[0x30C - 0x190];
 	gentity_t *nextFree;
@@ -31,6 +84,8 @@ struct gentity_t
 };
 #ifdef T6_STORE
 static_assert(sizeof(gentity_t) == 0x368, "gentity_t");
+static_assert(__builtin_offsetof(gentity_t, r.svFlags) == 0xFA, "gentity_t.r.svFlags");
+static_assert(__builtin_offsetof(gentity_t, r.broadcastTime) == 0xFC, "gentity_t.r.broadcastTime");
 static_assert(__builtin_offsetof(gentity_t, eventTime) == 0x1A8, "gentity_t.eventTime");
 static_assert(__builtin_offsetof(gentity_t, nextFree) == 0x350, "gentity_t.nextFree");
 #else

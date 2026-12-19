@@ -79,7 +79,7 @@ def check_startup_registers_then_copies(ctx):
         dvar_with(w, "Lizard")
         w.write(STATE, struct.pack("<i", 0))
         w.write(RECORD_NAME, bytes(32))
-    fakes = dict(cs.FAKES, _Dvar_RegisterString=register)
+    fakes = dict(cs.FAKES, _Dvar_RegisterString=register, _Dvar_RegisterInt=lambda mu: ec.RATE_DVAR)
     got = ctx.m.call(ctx.enhanced("Com_ExecStartupConfigs"), inp["args"], "void", setup, ctx.hooks(fakes),
                      ctx.hooks(cs.SEEN))
     assert not isinstance(got[0], str), got[0]
@@ -102,7 +102,7 @@ def check_startup_leaves_a_signed_in_player(ctx):
         dvar_with(w, "Lizard")
         w.write(STATE, struct.pack("<i", 2))
         w.write(RECORD_NAME, bytes(32))
-    fakes = dict(cs.FAKES, _Dvar_RegisterString=lambda mu: DVAR)
+    fakes = dict(cs.FAKES, _Dvar_RegisterString=lambda mu: DVAR, _Dvar_RegisterInt=lambda mu: ec.RATE_DVAR)
     got = ctx.m.call(ctx.enhanced("Com_ExecStartupConfigs"), inp["args"], "void", setup, ctx.hooks(fakes),
                      ctx.hooks(cs.SEEN))
     assert not isinstance(got[0], str), got[0]

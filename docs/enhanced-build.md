@@ -130,6 +130,13 @@ millisecond and packets hold one command a millisecond at any frame rate. A key 
 millisecond keeps its own command, as in the original. Prediction runs one command a millisecond too, so the view
 between snapshots is as in the original, and fresher when a snapshot arrives (`tests/enhanced/test_command_rate.py`).
 
+**P0060, snapshots up to 125 a second.** The host sent a snapshot once per 50 ms game frame, 20 a second, though
+players move on every command (B0142). With `sv_snapshotRate` raised (20 to 125, default 20; with
+`sv_network_fps 200` above 100) the host's network loop also sends snapshot rounds between frames, at their own server
+times, so others' positions reach clients up to 42 ms sooner and antilag rewinds through positions 8 ms apart. Game
+frames, scripts and killcams stay on the 50 ms frame. Clients need no change (they measure the snapshot interval).
+Store MP only so far (`docs/tick-rate.md`, `tests/enhanced/test_snapshot_round.py`, `test_snapshot_rate.py`).
+
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
 game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS it is 127 ms, shorter than a healthy

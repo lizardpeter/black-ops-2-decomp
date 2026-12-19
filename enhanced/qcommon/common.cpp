@@ -165,6 +165,10 @@ extern const char *store_14420E670;
 // src: Store MP 1403A0290, ZM 1403A0590 Com_ExecStartupConfigs. Enhanced (P0023): t6_enhanced.cfg's text is added after the bindings,
 // before the buffer runs, so its settings are in place before the hardware profile is applied (Com_Init applies it
 // next) and before anything reads them.
+#ifndef T6_STORE_ZM
+void SV_SnapshotRate_Register();  // enhanced/server_mp/sv_main_mp.cpp
+#endif
+
 void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configFile)
 {
 	Cbuf_AddText(localClientNum, "exec default_mp.cfg\n");
@@ -184,6 +188,9 @@ void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configF
 #endif
 	Cbuf_AddText(localClientNum, va("updateMustHaveBindings\n"));
 	OfflinePlayerName_Register();  // P0025, so the file can set it
+#ifndef T6_STORE_ZM
+	SV_SnapshotRate_Register();  // P0060, likewise (MP only so far)
+#endif
 	EnhancedConfig_AddToBuffer(localClientNum);
 	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));
 	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));
