@@ -354,7 +354,7 @@ def main():
             flags.append("-ffunction-sections")
         # Intrinsics expand into many spills at -O0. Test the same enhanced SIMD units the runtime uses.
         simd_units = {"gfx_d3d/r_dpvs_static_simd.cpp", "gfx_d3d/r_model_lighting_simd.cpp",
-                      "gfx_d3d/r_model_skin_simd.cpp"}
+                      "gfx_d3d/r_model_skin_simd.cpp", "qcommon/cm_trace_simd.cpp"}
         if optimize or (tree == "enhanced" and rel.as_posix() in simd_units):
             flags += ["-O2", "-fno-strict-aliasing"]  # after COMMON's -O0, so it wins
         compile_unit(src, obj, arch, flags)

@@ -13,6 +13,7 @@ replaced exe function at its replacement. Everything else stays the exe's own co
 """
 import hashlib
 import re
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -91,6 +92,23 @@ def verified_render_body(build, pe, sizes, va, sym):
     return hashlib.sha256(code).hexdigest() == digest
 
 
+def verified_brush_trace(build, pe, va, length):
+    """Match the entire MP sweep, allowing only the four RIP-relative constants to move."""
+    entries = {"t6mp_msstore": 0x140386BA0, "t6zm_msstore": 0x140386F70}
+    if entries.get(build) != va or length != 1002:
+        return False
+    rva = va - pe.OPTIONAL_HEADER.ImageBase
+    code = bytearray(pe.get_data(rva, length))
+    if len(code) != length:
+        return False
+    for offset, bits in [(35, 0xbf800000), (56, 0x3f800000), (109, 0x3e000000), (597, 0x7fffffff)]:
+        ref = rva + offset + 4 + struct.unpack_from("<i", code, offset)[0]
+        if pe.get_data(ref, 4) != struct.pack("<I", bits):
+            return False
+        code[offset:offset + 4] = bytes(4)
+    return hashlib.sha256(code).hexdigest() == "588a88b35ab9c2712c440d9c29893824d3371a2d2f5d89c7c3d16cb17fec22e2"
+
+
 def check_targets(build, exe_path, pe, redirects):
     """Each replaced exe function is at least PATCH_SIZE bytes (unwind records or a verified leaf) and no branch in the exe lands in
     its first PATCH_SIZE bytes past the entry."""
@@ -123,6 +141,8 @@ def check_targets(build, exe_path, pe, redirects):
     problems = []
     interiors = set()
     for va, sym in redirects:
+        if sym == "Store_TraceThroughBrush" and not verified_brush_trace(build, pe, va, extent(va)):
+            problems.append(f"{sym} {va:X}: sweep instructions or constants differ from Store MP")
         if (extent(va) < PATCH_SIZE or sym in _POSE_CONVERSIONS) and not verified_render_body(build, pe, sizes, va, sym):
             problems.append(f"{sym} {va:X}: no verified function entry of at least {PATCH_SIZE} bytes")
         interiors.update(range(va + 1, va + PATCH_SIZE))
