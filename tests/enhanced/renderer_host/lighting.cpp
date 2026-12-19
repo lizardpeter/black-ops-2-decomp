@@ -26,9 +26,12 @@ static void Reference(const GfxDecodedLightGridColors *src, unsigned char *out, 
 		for (unsigned y = 0; y < 4; ++y)
 			for (unsigned x = 0; x < 4; ++x)
 			{
-				if (x && x != 3 && y && y != 3 && z && z != 3)
-					continue;
 				auto *pixel = out + z * (delta + 3 * row) + y * row + 4 * x;
+				if (x && x != 3 && y && y != 3 && z && z != 3)
+				{
+					memset(pixel, 0, 4);
+					continue;
+				}
 				for (unsigned i = 0; i < 3; ++i)
 					pixel[i] = Byte(src->rgb[n][i]);
 				pixel[3] = 255;

@@ -22,7 +22,7 @@ inline void EncodeRow(const float *in, unsigned short *out)
 	_mm_storel_epi64(reinterpret_cast<__m128i *>(out), packed);
 }
 
-// A 4x4x4 volume minus the eight interior texels. Those bytes may already hold data.
+// A 4x4x4 volume minus the eight interior texels. Store writes each interior pair as a zero qword.
 // The input has no holes. The delta is from the last row of one slice to the first row of the next.
 inline void StoreShell(const unsigned *pixels, unsigned char *out, unsigned row, unsigned delta)
 {
@@ -33,6 +33,7 @@ inline void StoreShell(const unsigned *pixels, unsigned char *out, unsigned row,
 			if ((z == 1 || z == 2) && (y == 1 || y == 2))
 			{
 				__builtin_memcpy(out, pixels, 4);
+				__builtin_memset(out + 4, 0, 8);
 				__builtin_memcpy(out + 12, pixels + 1, 4);
 				pixels += 2;
 			}
