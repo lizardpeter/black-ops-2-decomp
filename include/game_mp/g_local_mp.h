@@ -49,9 +49,12 @@ struct entityState_s
 	LerpEntityState lerp;
 	unsigned char unknown80[0xB8 - 0x80];  // staticState ..
 	clientLinkInfo_t clientLinkInfo;
-	unsigned char unknownBC[0xF8 - 0xBC];
+	unsigned char unknownBC[0xD8 - 0xBC];
+	short eType;  // MSG_ReadDeltaEntity (Store 1403B0CA5) writes it and picks the entity's field list by it
+	unsigned char unknownDA[0xF8 - 0xDA];
 };
 static_assert(sizeof(entityState_s) == 0xF8, "entityState_s");
+static_assert(__builtin_offsetof(entityState_s, eType) == 0xD8, "entityState_s.eType");
 static_assert(__builtin_offsetof(entityState_s, clientLinkInfo) == 0xB8, "entityState_s.clientLinkInfo");
 
 struct entityShared_t

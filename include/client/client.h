@@ -8,6 +8,7 @@ struct Material;
 struct ScreenPlacement;
 
 #include "bgame/bg_public.h"
+#include "game_mp/g_local_mp.h"  // entityState_s
 #include "qcommon/qcommon.h"
 #include "t6_assert.h"
 #include "universal/q_shared.h"
@@ -212,17 +213,18 @@ struct alignas(8) clSnapshot_t  // playerState_s holds 8-byte members
 	int ping;
 	int cmdNum;
 	playerState_s ps;
-	unsigned char unknown2A28[0x2A48 - 0x2A28];
+	int numEntities;
+	int numClients;
+	int numActors;
+	int parseMatchStateIndex;
+	int parseEntitiesIndex;
+	unsigned char unknown2A3C[0x2A48 - 0x2A3C];  // parseClientsIndex, parseActorsIndex, serverCommandNum
 };
 static_assert(sizeof(clSnapshot_t) == 0x2A48, "clSnapshot_t");
+static_assert(__builtin_offsetof(clSnapshot_t, numEntities) == 0x2A28, "clSnapshot_t.numEntities");
+static_assert(__builtin_offsetof(clSnapshot_t, parseEntitiesIndex) == 0x2A38, "clSnapshot_t.parseEntitiesIndex");
 
 struct MatchState;
-// Only its size is needed: MSG_ReadDeltaEntity writes it and CL_ParseGamestate stores the baselines.
-struct entityState_s
-{
-	unsigned char unknown[0xF8];
-};
-static_assert(sizeof(entityState_s) == 0xF8, "entityState_s");
 struct clientState_s;
 struct actorState_s;
 // cl_input.cpp: what each sent packet recorded (0xC bytes)
@@ -232,6 +234,18 @@ struct outPacket_t
 	int p_serverTime;
 	int p_realtime;
 };
+
+// cl_parse.cpp: what the client predicted at a server time (0x78 bytes), for the fields a snapshot leaves out.
+struct ClientArchiveData
+{
+	int serverTime;
+	vec3_t origin;
+	vec3_t velocity;
+	int bobCycle;
+	int movementDir;
+	PlayerVehicleState playerVehStateClientArchive;
+};
+static_assert(sizeof(ClientArchiveData) == 0x78, "ClientArchiveData");
 
 // The server PDB's declaration. Pointer fields keep their types, so the Store build's x64 layout follows (they
 // widen to 8 bytes: everything from usingAds moves 0x18 further in), and its smaller usercmd_s shrinks the ring.
@@ -266,9 +280,13 @@ struct clientActive_t
 #ifdef T6_STORE
 	unsigned char unknown2AC8[0x2AD4 - 0x2AC8];  // serverTimeDelta .. newSnapshots
 	int serverId;  // CL_ParseGamestate 1401BA390's inlined CL_ServerIdChanged
-	unsigned char unknown2AD8[0x2BE4 - 0x2AD8];  // serverTimeError .. parseActorsIndex
+	unsigned char unknown2AD8[0x2BD8 - 0x2AD8];  // serverTimeError .. parseMatchStatesIndex
+	int parseEntitiesIndex;  // CL_ParsePacketEntities 1401BB1EC
+	unsigned char unknown2BDC[0x2BE4 - 0x2BDC];  // parseClientsIndex, parseActorsIndex
 #else
-	unsigned char unknown2AB0[0x2BCC - 0x2AB0];  // serverTimeDelta .. parseActorsIndex
+	unsigned char unknown2AB0[0x2BC0 - 0x2AB0];  // serverTimeDelta .. parseMatchStatesIndex
+	int parseEntitiesIndex;
+	unsigned char unknown2BC4[0x2BCC - 0x2BC4];  // parseClientsIndex, parseActorsIndex
 #endif
 	bool stanceHeld;
 	StanceState stance;
@@ -293,7 +311,8 @@ struct clientActive_t
 	usercmd_s cmds[128];  // a ring: cmdNumber & 0x7F
 	int cmdNumber;
 #ifdef T6_STORE
-	unsigned char unknown44AC8[0x4C2CC - 0x44AC8];  // clientArchive, clientArchiveIndex
+	ClientArchiveData clientArchive[256];  // a ring: the predicted origin and vehicle at each sent command's time
+	int clientArchiveIndex;
 	entityState_s entityBaselines[1024];  // MSG_ReadDeltaEntity's destination in CL_ParseGamestate
 	unsigned char unknown8A2CC[0x8A3D0 - 0x8A2CC];  // corruptedTranslationFile .. translationVersion
 #else
@@ -328,6 +347,9 @@ static_assert(__builtin_offsetof(clientActive_t, entityBaselines) == 0x4C2CC, "c
 static_assert(__builtin_offsetof(clientActive_t, lastFireTime) == 0x8A3D0, "clientActive_t.lastFireTime");
 static_assert(__builtin_offsetof(clientActive_t, useTime) == 0x8A3D8, "clientActive_t.useTime");
 static_assert(__builtin_offsetof(clientActive_t, wasInVehicle) == 0x8A3E0, "clientActive_t.wasInVehicle");
+static_assert(__builtin_offsetof(clientActive_t, parseEntitiesIndex) == 0x2BD8, "clientActive_t.parseEntitiesIndex (Store)");
+static_assert(__builtin_offsetof(clientActive_t, clientArchive) == 0x44AC8, "clientActive_t.clientArchive (Store)");
+static_assert(__builtin_offsetof(clientActive_t, clientArchiveIndex) == 0x4C2C8, "clientActive_t.clientArchiveIndex (Store)");
 static_assert(sizeof(clientActive_t) == 0x8A400, "clientActive_t (Store)");
 #else
 static_assert(sizeof(clientActive_t) == 0x8A7E0, "clientActive_t");
@@ -424,7 +446,9 @@ struct clientStatic_t
 #ifdef T6_STORE
 	unsigned char unknown8A10[0x8DA8 - 0x8A10];  // clientDebug .. xnaddrs
 	int serverId;  // CL_ParseGamestate's inlined CL_ServerIdChanged (142CC0A28)
-	unsigned char unknown8DAC[0x49814 - 0x8DAC];
+	unsigned char unknown8DAC[0xB810 - 0x8DAC];
+	int nextNoDeltaEntity;                   // CL_ParsePacketEntities 1401BB1D0 (142CC3490)
+	entityState_s noDeltaEntities[1024];     // a snapshot's entities when it has no delta frame (snapFlags 0x10)
 	gameState_t gameState;  // 142D01494: CL_ParseGamestate's gamestate parsing state
 #else
 	unsigned char unknown89F4[0x5EF88 - 0x89F4];
@@ -439,6 +463,7 @@ static_assert(__builtin_offsetof(clientStatic_t, consoleFont) == 0x89C8, "client
 static_assert(__builtin_offsetof(clientStatic_t, vidConfig) == 0x89D0, "clientStatic_t (Store)");
 static_assert(__builtin_offsetof(clientStatic_t, serverId) == 0x8DA8, "clientStatic_t.serverId (Store)");
 static_assert(__builtin_offsetof(clientStatic_t, gameState) == 0x49814, "clientStatic_t.gameState (Store)");
+static_assert(__builtin_offsetof(clientStatic_t, nextNoDeltaEntity) == 0xB810, "clientStatic_t.nextNoDeltaEntity (Store)");
 #else
 static_assert(sizeof(clientStatic_t) == 0x5EF88, "clientStatic_t");
 static_assert(__builtin_offsetof(clientStatic_t, uiStarted) == 0x14C, "clientStatic_t");
@@ -449,6 +474,11 @@ static_assert(__builtin_offsetof(clientStatic_t, vidConfig) == 0x89B4, "clientSt
 #endif
 
 extern clientStatic_t cls;  // cl_main.cpp
+
+// cl_parse.cpp, cl_parse_mp.cpp: a snapshot's entities
+void CL_CopyOldEntity(clientActive_t *cl, clSnapshot_t *frame, entityState_s *old);
+int CL_DeltaEntity(clientActive_t *cl, msg_t *msg, int time, clSnapshot_t *frame, int newnum, entityState_s *old);
+int CL_ParsePacketEntities(clientActive_t *cl, msg_t *msg, int time, clSnapshot_t *oldframe, clSnapshot_t *newframe);
 
 // cl_main.cpp
 extern unsigned int frame_msec;

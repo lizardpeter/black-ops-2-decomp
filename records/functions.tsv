@@ -1167,3 +1167,13 @@ CoDMPServer_PC	00859E90	matches	src/ddl/ddl_buffer.cpp	DDL_Buffer_WriteBits; tes
 CoDMPServer_PC	00857990	matches	src/ddl/ddl_api.cpp	DDL_SetRawBytes; tests/differential/test_ddl_buffer.py
 t6mp_msstore	140591C60	matches	src/live/live_stats.cpp	LiveStats_SetStatChangedInternal; tests/differential/test_live_stats.py
 t6zm_msstore	140592E40	matches	src/live/live_stats.cpp	LiveStats_SetStatChangedInternal; tests/differential/test_live_stats.py
+t6mp_msstore	1403B0B20	matches	src/qcommon/msg.cpp	MSG_ReadDeltaEntity; tests/differential/test_msg_read_delta_entity.py (the eType byte overrun is not run: the message then has no end to its unary counts)
+t6zm_msstore	1403B0E60	matches	src/qcommon/msg.cpp	MSG_ReadDeltaEntity; tests/differential/test_msg_read_delta_entity.py (as MP)
+t6mp_msstore	1403AE030	matches	src/qcommon/msg.cpp	MSG_ReadDeltaFields; tests/differential/test_msg_read_delta_fields.py
+t6zm_msstore	1403AE370	matches	src/qcommon/msg.cpp	MSG_ReadDeltaFields; tests/differential/test_msg_read_delta_fields.py
+t6mp_msstore	1403B0EF0	matches	src/qcommon/msg_mp.cpp	MSG_ReadDeltaHudElems; tests/differential/test_msg_read_delta_hudelems.py
+t6zm_msstore	1403B1230	matches	src/qcommon/msg_mp.cpp	MSG_ReadDeltaHudElems; tests/differential/test_msg_read_delta_hudelems.py
+t6mp_msstore	1403B1150	matches	src/qcommon/msg_mp.cpp	MSG_ReadDeltaPlayerstate; tests/differential/test_msg_read_delta_playerstate.py (ammo overruns and the demo-version Com_Error not run: see the test)
+t6zm_msstore	1403B1490	matches	src/qcommon/msg_mp.cpp	MSG_ReadDeltaPlayerstate; tests/differential/test_msg_read_delta_playerstate.py
+t6mp_msstore	1401BB1D0	matches	src/client_mp/cl_parse_mp.cpp	CL_ParsePacketEntities; tests/differential/test_cl_parse_packet_entities.py (the end-of-message Com_Error not run)
+t6zm_msstore	1401BC620	matches	src/client_mp/cl_parse_mp.cpp	CL_ParsePacketEntities; tests/differential/test_cl_parse_packet_entities.py

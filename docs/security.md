@@ -181,8 +181,8 @@ Store keeps the `cmp`/clamp):
 - `CL_VoicePacket` — a 260-byte `voicePacket` with a one-byte (<= 255) size and a corrupt-packet reject.
 - `bdByteBuffer::readBlob` (all the DemonWare `deserialize` readers) — clamps the read to `min(wireLength, *capacity)`
   and only logs when the wire length is larger; the DemonWare blobs are backend-facing, not P2P.
-- `CL_ParsePacketEntities` — the delta path is modulo-bounded by `numParseEntities`; the no-delta path walks a
-  sequential pointer, so the `index < nextNoDeltaEntity` assert guards a consistency check, not an array write.
+- `CL_ParsePacketEntities` — the delta path is modulo-bounded by `numParseEntities`. (Its no-delta path was taken
+  here for bounded too; it is not: see B0164 below.)
 - `CL_ParseServerMessage` (byte command index < 255), `SV_UserMove` / `SV_ExecuteClientMessage` /
   `SV_ProcessClientCommands` (client found by address, so the index is bounded by the lookup), and the
   `PartyClient_ParsePartyStateHeaderData` slot counts (they reach `Dvar_SetInt(party_maxplayers)`, which clamps to the
@@ -222,12 +222,59 @@ of the patterns the Store compiles even where the reference server used a compil
 The demo/theater readers (`demo/*`, `Demo_Destructible_ReadGameState`) parse local theater files, a separate
 file-parsing surface, not live network input; the DemonWare `deserialize` readers are backend-facing and bounded by
 `readBlob`'s `min(wireLen, capacity)` clamp. With B0143-B0148 fixed, no confirmed network-reachable memory-safety bug
-remains open in the readers swept. A reader kept below full reconstruction is verified bounded by reading, not by a
+remains open in the readers swept (but see B0160 in pass 4 below, in the delta codec they call). A reader kept below full reconstruction is verified bounded by reading, not by a
 differential test; the confirmed holes (B0120/B0134, B0143-B0148, B0106, B0004/B0005) are the ones reconstructed and
 fixed.
 
 Treat public P2P lobbies on the Store build as hardened against the known reader bugs, but not audited beyond the
 readers in `net_readers.py` (the asset, script and menu-input paths are separate surfaces).
+
+Audit pass 4 went one level down, into the delta codec those snapshot readers call, and found the one hole pass 3's
+reading missed:
+
+- **B0160 (fixed, P0076):** `MSG_ReadDeltaEntity` (Store MP 1403B0B20, ZM 1403B0E60; the server's
+  `MSG_ReadDeltaEntityStruct`, inlined) reads, for every entity of a host snapshot and every gamestate baseline, a
+  baseline row index and a run of changed-field indices, both Rice-Golomb coded, and uses them unchecked. Each
+  changed-field index toggles a bit of a 128-bit set on the client's stack, so a host could flip bits anywhere around
+  it; the row index copies from past the row table; an eType byte read past the end of the message is -1, which the
+  field-list getter clamps only from above; and a message that runs out inside an entity loops for ever (MSG_ReadBit
+  answers -1). The server bounds only the row index, and only by an assert. The function was reconstructed
+  (`src/qcommon/msg.cpp`, 77 differential cases per build with the exe's own bit readers, including split messages)
+  and the override rejects any out-of-range index, a negative eType or a read past the end by marking the message
+  overflowed, which `CL_ParseSnapshot` already drops (`tests/enhanced/test_msg_read_delta_entity.py`).
+- **B0161 (fixed, P0077):** `MSG_ReadDeltaFields` (Store MP 1403AE030, ZM 1403AE370), which decodes the match,
+  client, actor and player states of every snapshot, reads the last changed field's index and a skip count per changed
+  field. It accepts an index equal to the field count and never checks that the skips land on it (the server's two
+  bounds are asserts), so a skip past it walks `MSG_ReadDeltaField` through the bytes after the field array, writing
+  the decoded value wherever they point, and a message that runs out keeps it walking. Reconstructed
+  (`src/qcommon/msg.cpp`, 56 differential cases per build, every branch) and bounded: an index outside the array or a
+  skip past it marks the message overflowed (`tests/enhanced/test_msg_read_delta_fields.py`).
+
+- **B0163 (fixed, P0078):** `MSG_ReadDeltaHudElems` (Store MP 1403B0EF0, ZM 1403B1230) reads each HUD element's last
+  changed field (6 bits) and skips with no check against the HUD element field list, the same walk past the field
+  array as B0161; an in-use count read past the end of the message (-1) starts the clear of unused elements one
+  element before the array. Reconstructed (`src/qcommon/msg_mp.cpp`, 44 cases per build, every branch) and bounded
+  the same way (`tests/enhanced/test_msg_read_delta_hudelems.py`).
+- **B0162 (fixed, P0079):** the player-state reader `MSG_ReadDeltaPlayerstate` (Store MP 1403B1150, ZM 1403B1490)
+  has B0160's unbounded changed-field toggle on its stack set and B0161's unchecked last-changed index (up to
+  numFields + 1) and skips, plus 4-bit ammo indices into 15-entry arrays and toggle, unary and ammo loops that never
+  end once the message runs out. Reconstructed whole (`src/qcommon/msg_mp.cpp`, with the inlined field copies, skip
+  reader, archive lookups for the predicted origin and vehicle, stats, weapons, ammo, objectives and HUD calls; 58
+  cases per build reaching every branch the test can take) and bounded
+  (`tests/enhanced/test_msg_read_delta_playerstate.py`).
+
+- **B0164 (fixed, P0080):** `CL_ParsePacketEntities` (Store MP 1401BB1D0, ZM 1401BC620). A snapshot whose
+  snapFlags has 0x10 (no delta base; the host sets the flags) puts its entities in
+  `cls.noDeltaEntities[cls.nextNoDeltaEntity++]` with no bound on the 1024 entries, and entity numbers, which the
+  full 10-bit index form can repeat, are not kept in [0, 0x3FF): a host can write entity states past the array into
+  the rest of `cls`. Reconstructed (`src/client_mp/cl_parse_mp.cpp`, 44 cases per build) and bounded: the 1025th
+  entity of such a frame or a number outside [0, 0x3FF] marks the message overflowed
+  (`tests/enhanced/test_cl_parse_packet_entities.py`).
+
+`MSG_ReadDeltaField` itself (Store MP 1403AFD60) is bounded: every decoder writes a fixed 1-, 2-, 4- or 8-byte value
+at the offset of the field it is given, and its quantised-float helpers index only constant tables. The match, client
+and actor readers (1403AE1F0, 1403AE300, 1403AE3E0) only pick a fixed field list (`MSG_GetNetFieldList` with a
+constant type) before calling `MSG_ReadDeltaFields`.
 
 ## The demo/theater surface
 
