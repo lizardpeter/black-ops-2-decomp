@@ -38,11 +38,15 @@ func (s *profileStorage) upload(payload []byte) taskReply {
 		return taskReply{status: bdHandleTaskFailed}
 	}
 	data := body[8 : 8+size]
-	owner := body[8+size:]
-	// Up to seven trailing bytes are cipher padding. An explicit owner,
-	// when supplied, must be the same synthetic user as the connection.
-	if len(owner) > 7 && (len(owner) < 9 || len(owner) > 16 || owner[0] != 10 ||
-		binary.LittleEndian.Uint64(owner[1:9]) != localUserID) {
+	tail := body[8+size:]
+	// After the blob comes either an explicit owner (a typed uint64), which
+	// must be the same synthetic user as the connection, or the task's end:
+	// the client's closing zero byte and up to seven bytes of cipher padding.
+	if len(tail) > 0 && tail[0] == 10 {
+		if len(tail) < 9 || len(tail) > 16 || binary.LittleEndian.Uint64(tail[1:9]) != localUserID {
+			return taskReply{status: bdHandleTaskFailed}
+		}
+	} else if len(tail) > 8 {
 		return taskReply{status: bdHandleTaskFailed}
 	}
 	s.mu.Lock()

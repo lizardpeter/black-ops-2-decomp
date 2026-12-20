@@ -153,3 +153,30 @@ func TestLocalProfileStorageRoundTrip(t *testing.T) {
 		t.Fatalf("profile file result %+v", reply)
 	}
 }
+
+func TestHeatmap(t *testing.T) {
+	empty, err := zlibInflate(buildHeatmap(nil))
+	if err != nil || !bytes.Equal(empty, make([]byte, 4)) {
+		t.Fatalf("empty heatmap %x %v", empty, err)
+	}
+	data, err := zlibInflate(buildHeatmap([]heatmapPoint{{4071, -7401, 255}, {9000, 18000, 7}}))
+	if err != nil || len(data) != 4+4*5 || binary.LittleEndian.Uint32(data) != 4 {
+		t.Fatalf("heatmap %x %v", data, err)
+	}
+	// an empty point, the players (the second kept off its cell), an empty point
+	want := []int16{-9000, -18000, 4071, -7401, 8999, 17999, -9000, -18000}
+	for i, w := range want {
+		off := 4 + i/2*5 + i%2*2
+		if got := int16(binary.LittleEndian.Uint16(data[off:])); got != w {
+			t.Fatalf("value %d: %d, want %d", i, got, w)
+		}
+	}
+}
+
+func zlibInflate(data []byte) ([]byte, error) {
+	r, err := zlib.NewReader(bytes.NewReader(data))
+	if err != nil {
+		return nil, err
+	}
+	return io.ReadAll(r)
+}

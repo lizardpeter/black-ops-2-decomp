@@ -20,3 +20,5 @@ MoveFileExW
 GetFileSizeEx
 DeleteFileW
 SwitchToThread
+GetUserGeoID
+GetGeoInfoW

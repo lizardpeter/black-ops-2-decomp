@@ -37,6 +37,7 @@ class Platform:
         self.random = bytearray()
         self.unix, self.ms = 1_700_000_000, 0
         self.profile, self.publisher, self.folder = {}, {}, False
+        self.location = None  # (latitude, longitude) in hundredths of a degree
         self.traces = []
 
     def des(self, encrypt, key, iv, data, size):
@@ -73,6 +74,12 @@ class Platform:
         C.memmove(out, data, len(data))
         return len(data)
 
+    def where(self, latitude, longitude):
+        if self.location is None:
+            return 0
+        latitude[0], longitude[0] = self.location
+        return 1
+
     def write(self, name, data, size):
         self.profile[C.string_at(name).decode("latin-1")] = bytes(data[:size]) if size else b""
         return 1
@@ -97,9 +104,11 @@ class Service:
                  C.CFUNCTYPE(None, C.c_char_p),
                  C.CFUNCTYPE(C.c_int, C.c_int, C.c_char_p, U8P, C.c_uint),
                  C.CFUNCTYPE(C.c_int, C.c_char_p, U8P, C.c_uint),
-                 C.CFUNCTYPE(C.c_int)]
+                 C.CFUNCTYPE(C.c_int),
+                 C.CFUNCTYPE(C.c_int, C.POINTER(C.c_int), C.POINTER(C.c_int))]
         fns = [platform.des, platform.hmac, platform.iv, platform.rand, platform.clock,
-               lambda e: platform.traces.append(e), platform.read, platform.write, lambda: platform.folder]
+               lambda e: platform.traces.append(e), platform.read, platform.write, lambda: platform.folder,
+               platform.where]
         self.callbacks = [t(f) for t, f in zip(types, fns)]  # kept alive
         lib.Setup(*self.callbacks)
         lib.TestAnswerAuth.restype = C.c_uint
@@ -220,6 +229,72 @@ def check_auth(svc):
           flush=True)
 
 
+def globe_pixels(heatmap):
+    """The globe's heatmap as the Store client draws it onto the playlistpop image, in Python: the steps of
+    UI_GeneratePlaylistPopulationTextureInternal (Store MP 140405380, src/ui_mp/ui_main_mp_store.cpp). The zlib
+    stream's count, then 5-byte points (latitude, longitude in hundredths of a degree, a player count) binned onto a
+    1024 x 1024 grid, the point inflate returns with the end of the stream dropped (B0108); sorted by cell, each
+    cell's counts added up into its first point, the mean over every cell but the last, then every point but the
+    first shaded by its count's distance from the mean in standard deviations (-1..1 to 65..191). {(x, row): shade}."""
+    data = zlib.decompress(heatmap)
+    f32 = lambda v: struct.unpack("<f", struct.pack("<f", v))[0]
+    if len(data) == 4:
+        return {}  # the count's inflate returns the end of the stream: nothing drawn
+    count = struct.unpack_from("<I", data)[0]
+    points = []
+    for p in range(count):
+        if 4 + 5 * p + 5 > len(data):
+            break
+        lat, lon, weight = struct.unpack_from("<hhB", data, 4 + 5 * p)
+        if 4 + 5 * p + 5 == len(data):
+            break  # this point comes with the end of the stream
+        x = int(f32(f32(lon * f32(0.028444445)) + 512.0)) & 0x3FF
+        y = int(f32(f32(lat * f32(0.056888889)) + 512.0)) & 0x3FF
+        points.append([x, y, weight])
+    points.sort(key=lambda p: (p[0], p[1]))
+    if len(points) <= 1:
+        return {}
+    head, cells, total = 0, 0, 0.0
+    for i in range(1, len(points)):
+        if points[i][:2] == points[head][:2]:
+            points[head][2] += points[i][2]
+            points[i][2] = 0
+        else:
+            cells, total, head = cells + 1, total + points[head][2], i
+    cells = max(cells, 2)
+    mean = total / cells
+    spread = (sum((p[2] - mean) ** 2 for p in points[1:] if p[2]) / (cells - 1)) ** 0.5
+    return {(p[0], 0x3FF - p[1]): int(max(-1.0, min(1.0, (p[2] - mean) / spread)) * 63 + 128) & 0xFF
+            for p in points[1:] if p[2]}
+
+
+def check_heatmap(svc, key):
+    """The Online menu's globe: largeheatmap.raw, generated from where the local player is."""
+    session = C.create_string_buffer(struct.pack("<Q", 1) + key)
+
+    def get():
+        plain = bytes([0x0A, 3, 7, 16]) + b"largeheatmap.raw\0"
+        plain = bytes(4) + plain + bytes(-(4 + len(plain)) % 8)
+        mac = hmac.new(key, plain[5:], hashlib.sha1).digest()[:4]
+        seed = bytes([1, 2, 3, 4])
+        data = Cipher(TripleDES(key), modes.CBC(tiger.tiger(seed, BOXES)[:8])).encryptor().update(mac + plain[4:])
+        reply = decrypt_reply(key, bytes.fromhex(svc.frame(session, b"\x01" + seed + data, seed)))
+        assert struct.unpack_from("<I", reply, 15)[0] == 0 and reply[31:33] == bytes([19, 8]), reply[:40].hex()
+        return reply[37:37 + struct.unpack_from("<I", reply, 33)[0]]
+    svc.p.location = None
+    assert zlib.decompress(get()) == bytes(4), "a heatmap with no location has points"
+    for latitude, longitude in ((4071, -7401), (-3387, 15121), (0, 0), (9000, 18000), (-8999, -17999)):
+        svc.p.location = (latitude, longitude)
+        pixels = globe_pixels(get())
+        assert len(pixels) == 1 and list(pixels.values()) == [191], (latitude, longitude, pixels)
+    svc.p.location = (4071, -7401)  # New York: column 512 - 210.5, row 1023 - (512 + 231.6)
+    assert list(globe_pixels(get())) == [(301, 280)], globe_pixels(get())
+    svc.p.location = (9001, 0)  # out of range: no point
+    assert zlib.decompress(get()) == bytes(4)
+    svc.p.location = None
+    print("heatmap: the local player's place on the globe, drawn as the client draws it", flush=True)
+
+
 def check_publisher_folder(svc, key):
     """services/demonware/tasks_test.go's TestPublisherFileReply: a folder of publisher files in place of the
     generated bundles."""
@@ -255,6 +330,7 @@ def main(exe):
         check_vectors(svc, vectors)
         check_auth(svc)
         check_publisher_folder(svc, bytes.fromhex(vectors["key"]))
+        check_heatmap(svc, bytes.fromhex(vectors["key"]))
         assert svc.p.profile.get("a b/../c:d") == bytes([4]), "a profile file's name wasn't kept as given"
 
 

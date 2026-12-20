@@ -6,6 +6,7 @@ import (
 	"crypto/des"
 	"encoding/binary"
 	"errors"
+	"hash/adler32"
 	"io"
 	"os"
 	"path/filepath"
@@ -67,7 +68,47 @@ func buildLocalPublisherBundles() map[string][]byte {
 	return map[string][]byte{
 		"online_tu17_mp_english.wad": buildLocalPublisherBundle("playlists_mp.info"),
 		"online_tu17_zm_english.wad": buildLocalPublisherBundle("playlists_zm.info"),
+		"largeheatmap.raw":           buildHeatmap(nil),
 	}
+}
+
+// A player's place on the Online menu's globe, in hundredths of a degree.
+type heatmapPoint struct {
+	latitude, longitude int16
+	weight              byte
+}
+
+// The globe's heatmap (largeheatmap.raw): a zlib stream of a uint32 count and
+// that many 5-byte points (latitude, longitude, player count). The client
+// never draws the first point after sorting by cell and drops the point that
+// comes with the end of the stream, so the players sit between two empty
+// points in the grid's first cell, (-90, -180). Stored zlib, as the enhanced
+// build's local service writes it (enhanced/demonware/local_service.cpp).
+func buildHeatmap(players []heatmapPoint) []byte {
+	var points []byte
+	count := 0
+	if len(players) > 0 {
+		all := []heatmapPoint{{-9000, -18000, 0}}
+		for _, p := range players {
+			// The grid wraps at the north pole and at 180 degrees east onto
+			// the first cell: keep players off it.
+			p.latitude = min(max(p.latitude, -8980), 8999)
+			p.longitude = min(p.longitude, 17999)
+			all = append(all, p)
+		}
+		all = append(all, heatmapPoint{-9000, -18000, 0})
+		for _, p := range all {
+			points = binary.LittleEndian.AppendUint16(points, uint16(p.latitude))
+			points = binary.LittleEndian.AppendUint16(points, uint16(p.longitude))
+			points = append(points, p.weight)
+		}
+		count = len(all)
+	}
+	data := append(binary.LittleEndian.AppendUint32(nil, uint32(count)), points...)
+	n := len(data)
+	out := []byte{0x78, 0x01, 1, byte(n), byte(n >> 8), byte(^n), byte(^n >> 8)}
+	out = append(out, data...)
+	return binary.BigEndian.AppendUint32(out, adler32.Checksum(data))
 }
 
 func buildLocalPublisherBundle(playlist string) []byte {

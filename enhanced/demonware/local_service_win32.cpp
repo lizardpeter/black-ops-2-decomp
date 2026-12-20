@@ -65,6 +65,8 @@ struct FileTime
 };
 constexpr DWORD genericRead = 0x80000000, openExisting = 3;
 constexpr DWORD memCommit = 0x1000, memReserve = 0x2000, memRelease = 0x8000, pageReadWrite = 4;
+WINBASEAPI int WINAPI GetUserGeoID(int geoClass);
+WINBASEAPI int WINAPI GetGeoInfoW(int location, int geoType, wchar_t *data, int size, unsigned short language);
 WINBASEAPI BOOL WINAPI ReadFile(HANDLE, void *, DWORD, DWORD *, void *);
 WINBASEAPI void *WINAPI VirtualAlloc(void *, __SIZE_TYPE__, DWORD, DWORD);
 WINBASEAPI BOOL WINAPI VirtualFree(void *, __SIZE_TYPE__, DWORD);
@@ -439,6 +441,43 @@ int ReadPublisherFile(const char *name, u8 *out, unsigned capacity)
 	if (!FilePath(s_publisherDir, name, path, 600, L"", false))
 		return -1;
 	return ReadWholeFile(path, out, capacity);
+}
+
+// The local player's location, for the globe: the middle of the country Windows' region setting names (its
+// GEO_LATITUDE and GEO_LONGITUDE, decimal degrees as text). Read on this machine only, for the heatmap the local
+// service gives the game over loopback.
+bool LocalPlayerLocation(int &latitude, int &longitude)
+{
+	constexpr int nation = 16, geoLatitude = 2, geoLongitude = 3, invalidGeoId = -1;
+	const int geo = GetUserGeoID(nation);
+	if (geo == invalidGeoId)
+		return false;
+	int *const out[2] = {&latitude, &longitude};
+	const int types[2] = {geoLatitude, geoLongitude};
+	for (int i = 0; i < 2; ++i)
+	{
+		wchar_t text[32];
+		if (GetGeoInfoW(geo, types[i], text, 32, 0) <= 0)
+			return false;
+		// [-]degrees[.fraction], to hundredths of a degree (rounded)
+		const wchar_t *c = text;
+		const bool negative = *c == L'-';
+		if (negative || *c == L'+')
+			++c;
+		if (*c < L'0' || *c > L'9')
+			return false;
+		int value = 0;
+		for (; *c >= L'0' && *c <= L'9'; ++c)
+			if ((value = value * 10 + (*c - L'0')) > 1000)
+				return false;
+		value *= 1000;
+		if (*c == L'.' || *c == L',')
+			for (int scale = 100; *++c >= L'0' && *c <= L'9'; scale /= 10)
+				value += (*c - L'0') * scale;
+		value = (value + 5) / 10;
+		*out[i] = negative ? -value : value;
+	}
+	return true;
 }
 }  // namespace LocalService
 #endif
