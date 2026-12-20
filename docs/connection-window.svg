@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 246" width="1080" height="246" role="img" aria-labelledby="title desc">
+  <title id="title">When does “Connection interrupted” appear?</title>
+  <desc id="desc">The stock window is 127 frames, about 2117 ms at 60 FPS, 529 ms at 240 FPS and 127 ms at 1000 FPS. Enhanced uses 2116 ms at all three rates.</desc>
+  <rect width="1080" height="246" fill="#10161b"/>
+  <g font-family="Arial,Helvetica,sans-serif" font-size="22" fill="#f4f5ef">
+    <text x="32" y="42" font-weight="bold">Time allowed for acknowledgement</text>
+    <path d="M648 34h34" stroke="#b3c9d4" stroke-width="10"/>
+    <text x="694" y="41">Stock</text>
+    <path d="M818 34h34" stroke="#ff7926" stroke-width="10"/>
+    <text x="864" y="41">Enhanced</text>
+    <path d="M182 66V220M342 66V220M502 66V220M662 66V220M822 66V220" stroke="#34424c" stroke-dasharray="3 4"/>
+    <g text-anchor="end">
+      <text x="150" y="98">60 FPS</text>
+      <text x="150" y="155">240 FPS</text>
+      <text x="150" y="212">1,000 FPS</text>
+    </g>
+    <!-- Scale is 0.32 px per ms. The stock bars assume exactly one command per frame. -->
+    <path d="M182 80h677.33M182 137h169.33M182 194h40.64" stroke="#b3c9d4" stroke-width="12"/>
+    <path d="M182 102h677.12M182 159h677.12M182 216h677.12" stroke="#ff7926" stroke-width="12"/>
+    <g fill="#c6dbe5" font-size="20">
+      <text x="878" y="86">≈ 2,117 ms</text>
+      <text x="368" y="143">≈ 529 ms</text>
+      <text x="239" y="200">127 ms</text>
+    </g>
+    <g fill="#ffa065" font-size="20" font-weight="bold">
+      <text x="878" y="110">2,116 ms</text>
+      <text x="878" y="167">2,116 ms</text>
+      <text x="878" y="224">2,116 ms</text>
+    </g>
+  </g>
+</svg>

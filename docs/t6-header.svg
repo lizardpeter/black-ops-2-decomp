@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 320" width="1440" height="320" role="img" aria-labelledby="title">
+  <title id="title">Black Ops II — T6 PC decompilation</title>
+  <defs>
+    <linearGradient id="sky" x2="100%" y2="30%">
+      <stop stop-color="#0c1014"/><stop offset=".65" stop-color="#192229"/><stop offset="1" stop-color="#101418"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#0b0e12"/><stop offset=".4" stop-color="#0b0e12" stop-opacity=".96"/><stop offset=".67" stop-color="#0b0e12" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ember" x2="0" y2="1">
+      <stop stop-color="#ffb553"/><stop offset=".42" stop-color="#ff701a"/><stop offset="1" stop-color="#d53a05"/>
+    </linearGradient>
+    <pattern id="mesh" width="80" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 0L80 40M0 40L80 0" stroke="#91acbb" opacity=".22" fill="none"/>
+    </pattern>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6">
+      <path d="M0 6L6 0" stroke="#f8a35b" stroke-width="1.5"/>
+    </pattern>
+    <g id="block" stroke="#7c929e" stroke-linejoin="round">
+      <path d="M0 0l80 40 120-60-80-40Z" fill="#26343d"/>
+      <path d="M0 0v40l80 40V40Z" fill="#182129"/>
+      <path d="M80 40v40l120-60v-40Z" fill="#10161b"/>
+      <path d="M14 0l66 33 106-53-66-33ZM0 9l80 40 120-60M0 31l80 40 120-60" fill="none" opacity=".55"/>
+    </g>
+    <g id="rail" stroke-linejoin="round">
+      <path d="M0 0l56 28 244-122-56-28Z" fill="url(#ember)" stroke="#ffd2a1" stroke-width="2"/>
+      <path d="M0 0v48l56 28V28Z" fill="#e34b0a" stroke="#ff9444"/>
+      <path d="M56 28v48l244-122v-48Z" fill="#812606" stroke="#ff7820"/>
+      <path d="M56 28v48l244-122v-48Z" fill="url(#hatch)" opacity=".33"/>
+      <path d="M0 39l56 28 244-122M56 28l244-122" stroke="#ffac62" fill="none" stroke-width="2"/>
+    </g>
+    <path id="cross" d="M-9 0H9M0-9V9" stroke="#edf4f4" stroke-width="1.75"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1440V320H0Z"/>
+  <path fill="url(#mesh)" d="M0 0H1440V320H0Z"/>
+  <g opacity=".75">
+    <use xlink:href="#block" x="720" y="20"/>
+    <use xlink:href="#block" x="880" y="-20"/>
+    <use xlink:href="#block" x="800" y="100"/>
+    <use xlink:href="#block" x="960" y="20"/>
+    <use xlink:href="#block" x="680" y="200"/>
+    <use xlink:href="#block" x="760" y="280"/>
+    <use xlink:href="#block" x="1280" y="20"/>
+    <use xlink:href="#block" x="1360" y="100"/>
+    <use xlink:href="#block" x="1200" y="260"/>
+    <use xlink:href="#block" x="1320" y="240"/>
+    <use xlink:href="#block" x="1040" y="340"/>
+  </g>
+  <path d="M700 270L1330-45M860 350L1490 35M840-20L1540 330M650-10L1360 345" fill="none" stroke="#e3edf3" stroke-dasharray="7 7" opacity=".6"/>
+  <path d="M912 210l160 80 280-140-160-80Z" fill="#091016" stroke="#e77730"/>
+  <path d="M928 210l56 28 244-122-56-28ZM1016 254l56 28 244-122-56-28Z" stroke="#fd8334" fill="url(#hatch)" opacity=".6"/>
+  <path d="M928 210v-72m56 112v-72m32 100v-72m56 112v-72m244-38V88m-88 40V44" stroke="#ff8e3f" stroke-dasharray="4 4"/>
+  <use xlink:href="#rail" x="928" y="138"/>
+  <use xlink:href="#rail" x="1016" y="182"/>
+  <path fill="url(#shade)" d="M0 0H1440V320H0Z"/>
+  <use xlink:href="#cross" x="880" y="80"/>
+  <use xlink:href="#cross" x="1360" y="200"/>
+  <use xlink:href="#cross" x="960" y="280"/>
+  <g font-family="ui-monospace,Consolas,'Liberation Mono',monospace" font-weight="bold">
+    <path fill="#ff7820" d="M64 45H82V63H64Z"/>
+    <text x="99" y="64" fill="#ff8a3b" font-size="26" letter-spacing="4">T6 / PC DECOMPILATION</text>
+    <text x="64" y="275" fill="#becbd2" font-size="23" letter-spacing="4">MICROSOFT STORE  /  x64</text>
+  </g>
+  <!-- Geometric lettering, with counters cut out using even-odd fill. -->
+  <g transform="translate(64 96) scale(1.16 1.24)" fill="#f4f5ef" fill-rule="evenodd">
+    <path d="M0 0H47L59 12V42L51 49L60 57V88L48 100H0ZM20 17V41H39V17ZM20 58V83H40V58Z"/>
+    <path d="M68 0H89V82H119V100H68Z"/>
+    <path d="M121 100L139 0H171L189 100H167L164 80H145L142 100ZM148 62H161L155 16Z"/>
+    <path d="M205 0H242L254 12V38H233V18H214V82H233V62H254V88L242 100H205L193 88V12Z"/>
+    <path d="M263 0H284V40L304 0H327L302 47L328 100H304L287 64L284 70V100H263Z"/>
+    <path d="M367 0H405L417 12V88L405 100H367L355 88V12ZM376 18V82H396V18Z"/>
+    <path d="M426 0H475L487 12V52L475 64H447V100H426ZM447 18V46H466V18Z"/>
+    <path d="M506 0H542L554 12V32H534V17H515V36L554 53V88L542 100H505L493 88V67H514V83H533V64L494 47V12Z"/>
+    <path fill="#ff771d" d="M581 0H605V100H581ZM614 0H638V100H614Z"/>
+  </g>
+</svg>
