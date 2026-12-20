@@ -133,7 +133,7 @@ between snapshots is as in the original, and fresher when a snapshot arrives (`t
 **P0067, stat-sync overflow (B0148).** The host-to-client stat-update reader (`LiveStats_SetStatChangedInternal`)
 copied a one-byte field size into a 61-byte stack buffer, bounding it only against the bytes left in the message. A
 peer's stat message with an over-long field overran the host's stack. The enhanced reader rejects a field larger than
-the buffer as corruption, as the original already does for a field larger than the message. Store MP so far
+the buffer as corruption, as the original already does for a field larger than the message. Store MP and ZM
 (`docs/security.md`, `tests/enhanced/test_live_stats.py`).
 
 **P0060, snapshots up to 125 a second.** The host sent a snapshot once per 50 ms game frame, 20 a second, though

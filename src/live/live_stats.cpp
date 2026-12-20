@@ -1,4 +1,4 @@
-// live/live_stats.cpp (t6mp_msstore): LiveStats_SetStatChangedInternal, the host-to-client stat-update reader.
+// live/live_stats.cpp (t6mp_msstore and t6zm_msstore): LiveStats_SetStatChangedInternal, the host-to-client stat-update reader.
 //
 // Only this function is reconstructed here. The Store inlines its message reads, its session-mode gate (a flag byte
 // where the server calls Com_SessionMode_Is*), DDL_SetRawBytes (reconstructed in src/ddl/) and the anti-cheat body
@@ -8,7 +8,7 @@
 #define T6_ASSERT_FILE "c:\\t6\\code\\src\\live\\live_stats.cpp"
 #define T6_SOURCE "live/live_stats.cpp"
 
-#if defined(T6_STORE) && !defined(T6_STORE_ZM)
+#ifdef T6_STORE
 
 #include <stdlib.h>
 #include <string.h>
@@ -52,7 +52,12 @@ extern "C" void MSG_InitHuffman();
 
 extern int msgInit __asm__("t6s@qcommon/msg.cpp@@msgInit");
 extern statsDeltaRow_t s_statDeltas[64];
-extern "C" unsigned char s_liveStatsSessionFlags;
+#ifdef T6_STORE_ZM
+extern "C" unsigned char s_liveStatsSessionFlagsA;  // 143ED62A4: bit 0x20 must be clear
+extern "C" unsigned char s_liveStatsSessionFlagsB;  // 143ED7A94: bit 0x04 must be set
+#else
+extern "C" unsigned char s_liveStatsSessionFlags;   // 143ED9A14: bit 0x04 set, bit 0x08 clear
+#endif
 extern const dvar_t *live_disablestatsupload;
 
 // The Store reads a dvar's bool inline: a bool dvar's byte, else the virtual getter. (Same shape as cl_parse.cpp.)
@@ -80,9 +85,14 @@ void LiveStats_SetStatChangedInternal(ControllerIndex_t controllerIndex, unsigne
 {
 	if (!LiveStats_CanPerformStatOperation(controllerIndex))
 		return;
+#ifdef T6_STORE_ZM
+	if ((s_liveStatsSessionFlagsA & 0x20) || !(s_liveStatsSessionFlagsB & 4))
+		return;
+#else
 	const unsigned char flags = s_liveStatsSessionFlags;
 	if (!(flags & 4) || (flags & 8))
 		return;
+#endif
 	if (!StatsGateOpen(controllerIndex, "LiveStats_SetStatChangedInternal", 0x563))
 		return;
 

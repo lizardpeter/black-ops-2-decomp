@@ -195,7 +195,7 @@ The one confirmed network-reachable memory-safety bug this pass found that was n
 the original already treats a field longer than the remaining message. The whole handler was reconstructed first
 (`src/live/live_stats.cpp`, matching the Store across 60 differential cases) together with the DDL bit/byte writers it
 uses (`src/ddl/`); the anti-cheat tail calls `DDL_GetValue`, `LiveStats_SecurityErrorDetected` and
-`LiveStats_StoreOriginalValues` as the Store does. ZM to follow.
+`LiveStats_StoreOriginalValues` as the Store does. The same fix covers Store ZM (140592E40), which inlines a different session-mode flag gate.
 
 Until the planned entries are fixed, treat public P2P lobbies on the Store
 build as unsafe, exactly as the community guidance for these titles does.

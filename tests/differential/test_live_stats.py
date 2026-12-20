@@ -1,13 +1,15 @@
-"""live/live_stats.cpp LiveStats_SetStatChangedInternal (Store MP 140591C60).
+"""live/live_stats.cpp LiveStats_SetStatChangedInternal (Store MP 140591C60, ZM 140592E40).
 
-The host-to-client stat-update reader compared against the Store's own code. Each message is a run of fields
-(2-byte big-endian field id, 1-byte size, size bytes); the reader writes each field into the DDL stats buffer and,
-when the message ends with isMoreComing == 0, runs the anti-cheat pass over s_statDeltas. Every external is faked:
-the gate (CanPerformStatOperation, VerifyStatsPresent, GetStatsBuffer) opens and hands back a buffer in OBJECTS;
-DDL_GetValue / SecurityErrorDetected / StoreOriginalValues are observed. DDL_SetRawBytes (the per-field writer) is
-the reconstruction's own, so the buffer writes are compared. Only valid field sizes (<= sizeof(tmpData)) are used;
-the B0148 overflow is exercised in tests/enhanced/test_live_stats.py. s_statDeltas is zeroed, so the anti-cheat loop
-skips every row and only StoreOriginalValues is called.
+The host-to-client stat-update reader compared against the Store's own code, on both builds. Each message is a run of
+fields (2-byte little-endian field id, 1-byte size, size bytes); the reader writes each field into the DDL stats
+buffer and, when the message ends with isMoreComing == 0, runs the anti-cheat pass over s_statDeltas. Every external
+is faked: the gate (CanPerformStatOperation, VerifyStatsPresent, GetStatsBuffer) opens and hands back a buffer in
+OBJECTS; DDL_GetValue / SecurityErrorDetected / StoreOriginalValues are observed. The per-field DDL writes are the
+reconstruction's own (DDL_Buffer_WriteBits), so the buffer writes are compared. Only valid field sizes
+(<= sizeof(tmpData)) are used; the B0148 overflow is exercised in tests/enhanced/test_live_stats.py. s_statDeltas is
+zeroed, so the anti-cheat loop skips every row and only StoreOriginalValues is called. The loop body (DDL_GetValue
+compare) needs a valid DDL schema to run without faulting, so its field offsets are reconstructed from the server,
+not differentially run here.
 """
 import random
 import struct
@@ -18,41 +20,21 @@ from harness import OBJECTS, SCRATCH, INT_REGS64
 from store_globals import store_build
 
 BUILD = store_build()
-BUILDS = [BUILD]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 
 MSG = SCRATCH + 0x40000
 BUFFER = OBJECTS + 0x40000
-SESSION_FLAGS = 0x143ED9A14
-MSG_INIT = 0x143FCE19C
-STAT_DELTAS = 0x144273300
-DISABLE_DVAR = 0x1425A1F48
-BIGSHORT_PTR = 0x1441C4FA8
-SHORT_NOSWAP = 0x140471A70  # a valid short->short fn; the field id only needs both sides to agree
-rng = random.Random(0xB0148)
 
-STATE = {}
-
-
-def _a64(mu, i):
-    if i < 4:
-        return mu.reg_read(INT_REGS64[i])
-    sp = mu.reg_read(x86.UC_X86_REG_RSP)
-    return struct.unpack("<Q", bytes(mu.mem_read(sp + 8 + 8 * i, 8)))[0]
-
-
-def fake_get_buffer(mu):
-    return BUFFER
-
-
-FAKES = {
-    "LiveStats_CanPerformStatOperation": lambda mu: 1,
-    "LiveStorage_VerifyStatsPresent": lambda mu: 1,
-    "LiveStorage_GetStatsBufferWithCaller": fake_get_buffer,
-    "DDL_GetValue": lambda mu: 0,
-    "LiveStats_SecurityErrorDetected": lambda mu: None,
-    "LiveStats_StoreOriginalValues": lambda mu: None,
+# per-build global addresses: the session-mode flag(s), the MSG_Init flag, the stat-delta table, the online-stats
+# dvar, and the _BigShort function pointer the field-id read goes through (the game sets it to ShortNoSwap).
+ADDR = {
+    "t6mp_msstore": dict(msginit=0x143FCE19C, deltas=0x144273300, dvar=0x1425A1F48,
+                         bigshort=0x1441C4FA8, noswap=0x140471A70, zm=False, flags=0x143ED9A14),
+    "t6zm_msstore": dict(msginit=0x143FCC21C, deltas=0x144271380, dvar=0x14259FFC8,
+                         bigshort=0x1441C3028, noswap=0x140472760, zm=True,
+                         flags_a=0x143ED62A4, flags_b=0x143ED7A94),
 }
-OBSERVE = {"LiveStats_StoreOriginalValues": "iq", "LiveStats_SecurityErrorDetected": "i", "DDL_GetValue": "qqq"}
+rng = random.Random(0xB0148)
 
 
 def message(fields):
@@ -80,27 +62,43 @@ def field_sets():
     return out
 
 
-def setup(data, more):
+def setup(build, data):
+    a = ADDR[build]
+
     def run(w):
         w.write(BUFFER, bytes(0x400))
         w.write(MSG, data)
-        w.write(STAT_DELTAS, bytes(64 * 0x48))
-        w.u32(SESSION_FLAGS & ~3, 0)  # keep the dword clean, then set the flag byte
-        w.write(SESSION_FLAGS, bytes([4]))
-        w.u32(MSG_INIT, 1)
-        w.write(DISABLE_DVAR, struct.pack("<Q", 0))
-        w.write(BIGSHORT_PTR, struct.pack("<Q", SHORT_NOSWAP))
+        w.write(a["deltas"], bytes(64 * 0x48))
+        w.u32(a["msginit"], 1)
+        w.write(a["dvar"], struct.pack("<Q", 0))
+        w.write(a["bigshort"], struct.pack("<Q", a["noswap"]))
+        if a["zm"]:
+            w.write(a["flags_a"], bytes([0]))  # bit 0x20 clear
+            w.write(a["flags_b"], bytes([4]))  # bit 0x04 set
+        else:
+            w.u32(a["flags"], 0)
+            w.write(a["flags"], bytes([4]))    # bit 0x04 set, bit 0x08 clear
     return run
 
 
-def inputs():
+def inputs(build):
     out = []
     for fields in field_sets():
         data = message(fields)
         for more in (1, 0):  # isMoreComing: 1 skips the anti-cheat tail, 0 runs it (over zeroed rows)
-            out.append({"args": [0, MSG, len(data), more], "setup": setup(data, more)})
+            out.append({"args": [0, MSG, len(data), more], "setup": setup(build, data)})
     return out
 
 
-CASES = [{"name": "LiveStats_SetStatChangedInternal", "ret": "void", "builds": BUILDS,
-          "fakes": FAKES, "observe": OBSERVE, "inputs": inputs()}]
+FAKES = {
+    "LiveStats_CanPerformStatOperation": lambda mu: 1,
+    "LiveStorage_VerifyStatsPresent": lambda mu: 1,
+    "LiveStorage_GetStatsBufferWithCaller": lambda mu: BUFFER,
+    "DDL_GetValue": lambda mu: 0,
+    "LiveStats_SecurityErrorDetected": lambda mu: None,
+    "LiveStats_StoreOriginalValues": lambda mu: None,
+}
+OBSERVE = {"LiveStats_StoreOriginalValues": "iq", "LiveStats_SecurityErrorDetected": "i", "DDL_GetValue": "qqq"}
+
+CASES = [{"name": "LiveStats_SetStatChangedInternal", "ret": "void", "builds": BUILDS, "inputs": [],
+          "by_build": {b: {"fakes": FAKES, "observe": OBSERVE, "inputs": inputs(b)} for b in BUILDS}}]

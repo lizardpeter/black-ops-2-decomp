@@ -8,7 +8,7 @@ bounds and still writes into the DDL buffer, the override drops.
 import test_live_stats as T
 
 PATCH = "P0067"
-BUILDS = ["t6mp_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 NAME = "LiveStats_SetStatChangedInternal"
 
 
@@ -17,13 +17,13 @@ def buffer_bytes(writes, n=0x200):
 
 
 def call(ctx, va, data, more):
-    return ctx.m.call(va, [0, T.MSG, len(data), more], "void", T.setup(data, more), ctx.hooks(T.FAKES),
+    return ctx.m.call(va, [0, T.MSG, len(data), more], "void", T.setup(ctx.build, data), ctx.hooks(T.FAKES),
                       ctx.hooks(T.OBSERVE))
 
 
 def check_valid_messages_unchanged(ctx):
     same = 0
-    for inp in T.CASES[0]["inputs"]:
+    for inp in T.inputs(ctx.build):
         want = ctx.m.call(ctx.original(NAME), inp["args"], "void", inp["setup"], ctx.hooks(T.FAKES),
                           ctx.hooks(T.OBSERVE))
         got = ctx.m.call(ctx.enhanced(NAME), inp["args"], "void", inp["setup"], ctx.hooks(T.FAKES),

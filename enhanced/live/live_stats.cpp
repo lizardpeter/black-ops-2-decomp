@@ -1,4 +1,4 @@
-// live/live_stats.cpp, enhanced (P0067, B0148): LiveStats_SetStatChangedInternal bounds the per-field size against
+// live/live_stats.cpp, enhanced (P0067, B0148; Store MP and ZM): LiveStats_SetStatChangedInternal bounds the per-field size against
 // tmpData before the copy.
 //
 // The faithful reader (src/live/live_stats.cpp) copies a one-byte field size into a 0x3D-byte stack buffer, checking
@@ -9,7 +9,7 @@
 #define T6_ASSERT_FILE "c:\\t6\\code\\src\\live\\live_stats.cpp"
 #define T6_SOURCE "live/live_stats.cpp"
 
-#if defined(T6_STORE) && !defined(T6_STORE_ZM)
+#ifdef T6_STORE
 
 #include <stdlib.h>
 #include <string.h>
@@ -51,7 +51,12 @@ extern "C" void MSG_InitHuffman();
 
 extern int msgInit __asm__("t6s@qcommon/msg.cpp@@msgInit");
 extern statsDeltaRow_t s_statDeltas[64];
-extern "C" unsigned char s_liveStatsSessionFlags;
+#ifdef T6_STORE_ZM
+extern "C" unsigned char s_liveStatsSessionFlagsA;  // 143ED62A4: bit 0x20 must be clear
+extern "C" unsigned char s_liveStatsSessionFlagsB;  // 143ED7A94: bit 0x04 must be set
+#else
+extern "C" unsigned char s_liveStatsSessionFlags;   // 143ED9A14: bit 0x04 set, bit 0x08 clear
+#endif
 extern const dvar_t *live_disablestatsupload;
 
 static bool StoreDvarBool(const dvar_t *dvar)
@@ -75,9 +80,14 @@ void LiveStats_SetStatChangedInternal(ControllerIndex_t controllerIndex, unsigne
 {
 	if (!LiveStats_CanPerformStatOperation(controllerIndex))
 		return;
+#ifdef T6_STORE_ZM
+	if ((s_liveStatsSessionFlagsA & 0x20) || !(s_liveStatsSessionFlagsB & 4))
+		return;
+#else
 	const unsigned char flags = s_liveStatsSessionFlags;
 	if (!(flags & 4) || (flags & 8))
 		return;
+#endif
 	if (!StatsGateOpen(controllerIndex, "LiveStats_SetStatChangedInternal", 0x563))
 		return;
 
