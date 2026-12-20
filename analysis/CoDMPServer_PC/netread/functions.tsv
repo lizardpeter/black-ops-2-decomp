@@ -1,0 +1,238 @@
+va	name	file	line	role	reads	assert	copy	index	loop	store_mp	store_zm	patches
+009BDF10	readRangedUInt32	<external>/t6/code/DemonWare/bdCore/bdContainers/bdBitBuffer.cpp	265		1	0	0	0	0			
+009BDC30	readBits	<external>/t6/code/DemonWare/bdCore/bdContainers/bdBitBuffer.cpp	429		1	0	0	0	0			
+009BDD20	readDataType	<external>/t6/code/DemonWare/bdCore/bdContainers/bdBitBuffer.cpp	505		1	0	0	0	0			
+009BD3C0	readArrayStart	<external>/t6/code/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp	96		1	0	0	0	0			
+009BC900	read	<external>/t6/code/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp	357		1	0	0	0	0			
+009BCCE0	readBool	<external>/t6/code/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp	374		1	0	0	0	0			
+009BD300	readUByte8	<external>/t6/code/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp	415		1	0	0	0	0			
+009BCD20	readUInt16	<external>/t6/code/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp	430		1	0	0	0	0			
+009BCD70	readInt32	<external>/t6/code/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp	438		1	0	0	0	0			
+009BCDC0	readUInt32	<external>/t6/code/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp	445		1	0	0	0	0			
+009BCE10	readInt64	<external>/t6/code/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp	452		1	0	0	0	0			
+009BCE70	readUInt64	<external>/t6/code/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp	459		1	0	0	0	0			
+009BCED0	readFloat32	<external>/t6/code/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp	466		1	0	0	0	0			
+009BCF20	readString	<external>/t6/code/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp	512		1	0	1	0	0			
+009BCF80	readBlob	<external>/t6/code/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp	553		1	0	1	0	0			
+009BD010	readAndAllocateBlob	<external>/t6/code/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp	580		1	0	1	0	0			
+009BC990	readDataType	<external>/t6/code/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp	659		1	0	0	0	0			
+009BDE20	readInt32	<external>/t6/code/DemonWare/bdCore/bdContainers/bdbitbuffer.inl	318		1	0	0	0	0			
+009BDE60	readUInt32	<external>/t6/code/DemonWare/bdCore/bdContainers/bdbitbuffer.inl	331		1	0	0	0	0			
+009D8220	deserialize	<external>/t6/code/DemonWare/bdLobby/bdAntiCheat/bdAntiCheatChallenge.cpp	34		3	0	0	0	0			
+009D8480	deserialize	<external>/t6/code/DemonWare/bdLobby/bdAntiCheat/bdAntiCheatChallengeParam.cpp	77		1	0	1	0	0			
+009D1170	deserialize	<external>/t6/code/DemonWare/bdLobby/bdAntiCheat/bdAntiCheatChallenges.cpp	27		1	0	0	0	1			
+009D2180	handleSteamReply	<external>/t6/code/DemonWare/bdLobby/bdAuthService-steam.cpp	109		4	0	0	0	0			
+009CC470	handleReply	<external>/t6/code/DemonWare/bdLobby/bdAuthService.cpp	886		24	0	0	0	0			
+009D1F20	deserialize	<external>/t6/code/DemonWare/bdLobby/bdContentStreaming/bdFileID.cpp	27		1	0	0	0	0			
+009D0870	deserialize	<external>/t6/code/DemonWare/bdLobby/bdContentStreaming/bdFileMetaData.cpp	62		15	0	4	0	1			
+009D7900	deserialize	<external>/t6/code/DemonWare/bdLobby/bdContentStreaming/bdPreCopyResult.cpp	22		2	0	1	0	0			
+009D77E0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdContentStreaming/bdSummaryMetaHandler.cpp	20		2	0	1	0	0			
+009D7A60	deserialize	<external>/t6/code/DemonWare/bdLobby/bdContentStreaming/bdURL.cpp	24		4	0	2	0	0			
+009D0B20	deserialize	<external>/t6/code/DemonWare/bdLobby/bdDML/bdDMLHierarchicalInfo.cpp	25		4	0	0	0	0			
+009D7E10	deserialize	<external>/t6/code/DemonWare/bdLobby/bdDML/bdDMLInfo.cpp	28		6	0	4	0	0			
+009C3B30	deserialize	<external>/t6/code/DemonWare/bdLobby/bdEventLog/bdEventInfo.cpp	39		4	0	2	0	0			
+009D5DA0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdFeatureBan/bdFeatureBanInfo.cpp	23		2	0	0	0	0			
+009D0590	deserialize	<external>/t6/code/DemonWare/bdLobby/bdGroup/bdGroupCount.cpp	24		2	0	0	0	0			
+009D1910	deserialize	<external>/t6/code/DemonWare/bdLobby/bdKeyArchive/bdKeyValuePair.cpp	21		2	0	0	0	0			
+009D2AB0	handleRequestReply	<external>/t6/code/DemonWare/bdLobby/bdLSGServices/bdBandwidthTest.cpp	310		12	0	0	0	0			
+009D2EF0	handleFinalizeReply	<external>/t6/code/DemonWare/bdLobby/bdLSGServices/bdBandwidthTest.cpp	707		2	0	0	0	0			
+009D3C20	deserialize	<external>/t6/code/DemonWare/bdLobby/bdLSGServices/bdBandwidthTestResults.cpp	54		5	0	0	0	0			
+009CE0F0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdLeague/bdGenericLeagueID.cpp	21		1	0	0	0	0			
+009CE7A0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdLeague/bdLeagueStatsInfo.cpp	58		8	0	1	0	0			
+009CEA70	deserialize	<external>/t6/code/DemonWare/bdLobby/bdLeague/bdLeagueSubdivisionHistoryResult.cpp	22		2	0	0	0	0			
+009CFB70	deserialize	<external>/t6/code/DemonWare/bdLobby/bdLeague/bdLeagueSubdivisionInfo.cpp	33		6	0	1	0	0			
+009CE950	deserialize	<external>/t6/code/DemonWare/bdLobby/bdLeague/bdLeagueSubdivisionResult.cpp	24		4	0	1	0	0			
+009CF8C0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdLeague/bdLeagueTeamInfo.cpp	24		4	0	2	0	0			
+009CE500	deserialize	<external>/t6/code/DemonWare/bdLobby/bdLeague/bdLeagueTeamMemberInfo.cpp	27		5	0	1	0	0			
+009CFA10	deserialize	<external>/t6/code/DemonWare/bdLobby/bdLeague/bdLeagueUserTeamResult.cpp	24		4	0	2	0	0			
+009CFDC0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdLobbyCommon/bdBoolResult.cpp	22		1	0	0	0	0			
+009BF2E0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdMatchMaking/bdMatchMakingInfo.cpp	99		5	0	2	0	0			
+009C4210	deserialize	<external>/t6/code/DemonWare/bdLobby/bdMatchMaking/bdPerformanceValue.cpp	31		2	0	0	0	0			
+009BF8D0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdMatchMaking/bdSessionID.cpp	23		1	0	1	0	0			
+009D6180	deserialize	<external>/t6/code/DemonWare/bdLobby/bdMatchMaking/bdSessionInvite.cpp	24		4	0	3	0	0			
+009D5FD0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdMessaging/bdChannelInfo.cpp	27		3	0	0	0	0			
+009D5EB0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdMessaging/bdChannelMember.cpp	24		2	0	1	0	0			
+009C3770	deserialize	<external>/t6/code/DemonWare/bdLobby/bdMessaging/bdNotification.cpp	22		9	0	3	0	0			
+009C3130	handleTaskReply	<external>/t6/code/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTask.cpp	126		3	0	0	0	0			
+009C3290	handleAsyncTaskReply	<external>/t6/code/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTask.cpp	173		1	0	0	0	0			
+009C33E0	deserializeTaskReply	<external>/t6/code/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTask.cpp	220		2	0	0	0	0			
+009CB740	handleTaskReply	<external>/t6/code/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTaskManager.cpp	168		1	0	0	0	0			
+009CAFE0	handleAsyncResult	<external>/t6/code/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTaskManager.cpp	198		1	0	0	0	0			
+009CDE70	deserialize	<external>/t6/code/DemonWare/bdLobby/bdStats/bdStatsInfo.cpp	42		5	0	1	0	0			
+009CDF90	deserialize	<external>/t6/code/DemonWare/bdLobby/bdStats/bdStatsInfo.cpp	85		3	0	0	0	0			
+009CE390	deserialize	<external>/t6/code/DemonWare/bdLobby/bdStorage/bdFileData.cpp	28		1	0	1	0	0			
+009CE210	deserialize	<external>/t6/code/DemonWare/bdLobby/bdStorage/bdFileInfo.cpp	27		7	0	1	0	0			
+009D16D0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdSubscription/bdSubscriptionInfo.cpp	25		5	0	0	0	0			
+009D1580	deserialize	<external>/t6/code/DemonWare/bdLobby/bdTeams/bdTeamInfo.cpp	26		4	0	1	0	0			
+009D1810	deserialize	<external>/t6/code/DemonWare/bdLobby/bdTeams/bdTeamMember.cpp	26		5	0	1	0	0			
+009D5C10	deserialize	<external>/t6/code/DemonWare/bdLobby/bdTencent/bdTencentAASRecord.cpp	24		5	0	0	0	0			
+009D23D0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdTitleUtilities/bdTimeStamp.cpp	18		1	0	0	0	0			
+009CFCE0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdTwitch/bdTwitchUserInfo.cpp	22		2	0	2	0	0			
+009D24C0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdTwitter/bdTwitterAccount.cpp	20		2	0	1	0	0			
+009D26C0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdTwitter/bdTwitterSearchResult.cpp	22		4	0	3	0	0			
+009D25A0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdTwitter/bdTwitterUserAttribute.cpp	20		2	0	1	0	0			
+009D1C00	deserialize	<external>/t6/code/DemonWare/bdLobby/bdUCD/bdUCDAccountInfo.cpp	57		11	0	9	0	0			
+009D1420	deserialize	<external>/t6/code/DemonWare/bdLobby/bdUCD/bdUCDAccountStatus.cpp	29		6	0	0	0	0			
+009CD6C0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdVoteRank/bdRatingInfo.cpp	79		3	0	0	0	0			
+009D2080	deserialize	<external>/t6/code/DemonWare/bdLobby/bdVoteRank/bdVoteRankStatsInfo.cpp	41		5	0	1	0	0			
+009D0030	deserialize	<external>/t6/code/DemonWare/bdLobby/bdYouTube/bdYouTubeAuthorizationCode.cpp	18		2	0	2	0	0			
+009D5B10	deserialize	<external>/t6/code/DemonWare/bdLobby/bdYouTube/bdYouTubeRegistrationResult.cpp	21		1	0	0	0	0			
+009CFED0	deserialize	<external>/t6/code/DemonWare/bdLobby/bdYouTube/bdYouTubeUserToken.cpp	22		6	0	4	0	0			
+009C23A0	pump	<external>/t6/code/DemonWare/bdLobby/bdlobbyservice.cpp	251		2	0	0	0	0			
+009C0F10	handlePushMessage	<external>/t6/code/DemonWare/bdLobby/bdlobbyservice.cpp	1330		47	0	20	0	1			
+005653B0	deserialize	DW/LeaderBoardInfo.cpp	66		3	1	1	0	0			
+00565830	deserialize	DW/MatchMakingInfo.cpp	78		15	0	1	0	0			
+0056A460	deserialize	DW/TeamProfile.cpp	27		5	0	3	0	0			
+0056A530	deserialize	DW/TeamProfile.cpp	48		2	0	1	0	0			
+0055E8D0	dwInstantHandleTestMessage	DW/dwMessaging.cpp	72		1	0	0	0	0			
+0055E940	dwInstantDispatchMessage_Internal	DW/dwMessaging.cpp	154		3	1	0	0	0			
+0068FDF0	deserialize	DW/leaderboardinfo.h	34		1	0	0	0	1			
+00572DA0	DynEnt_ReadGameState	DynEntity/DynEntity_gamestate.cpp	129		16	0	0	0	0	140233D40	140232510	P0066
+00503960	CL_HandleRelayPacket	client/cl_main.cpp	3287		1	0	1	0	0			
+00503C90	CL_DispatchConnectionlessPacket	client/cl_main.cpp	3462		7	1	5	0	0			
+00504A30	CL_ConnectionlessPacket	client/cl_main.cpp	3957		5	0	2	0	0			
+00504CF0	CL_PacketEvent	client/cl_main.cpp	4201		1	1	0	0	0			
+00505040	CL_ParseBadPacket_f	client/cl_main.cpp	4731		2	1	0	0	0			
+00509800	HandleSaveDataMsg	client/cl_migration.cpp	571		4	3	1	0	0			
+005099A0	HandlePingMsg	client/cl_migration.cpp	621		1	0	0	0	0			
+005099F0	HandlePingAckMsg	client/cl_migration.cpp	633		2	0	0	3	0			
+00509A50	HandleHeaderMsg	client/cl_migration.cpp	669		1	1	1	0	0			
+0050C920	CL_ParsePacketMatchState	client/cl_parse.cpp	275		1	0	0	0	0			
+0050C980	CL_DeltaClient	client/cl_parse.cpp	295		1	0	0	0	2			
+0050CBC0	CL_ParsePacketClients	client/cl_parse.cpp	374		2	1	0	0	4			
+0050CFA0	CL_ParsePacketActors	client/cl_parse.cpp	544		4	1	0	0	3			
+0050D5E0	CL_ParseConfigStrings_Internal	client/cl_parse.cpp	841		7	0	0	0	2	1401BA180	1401BB5D0	
+0050D730	CL_ParseGamestate_Checksums	client/cl_parse.cpp	919		6	0	0	0	0			
+0050D7D0	CL_ParseGamestate	client/cl_parse.cpp	951		17	5	2	0	0	1401BA390	1401BB7E0	P0063
+0050DD20	CL_ParseServerMessage	client/cl_parse.cpp	1488		3	4	2	2	0			
+0050E0B0	CL_DeltaEntity	client_mp/cl_parse_mp.cpp	66		1	1	0	0	0			
+0050E200	CL_ParsePacketEntities	client_mp/cl_parse_mp.cpp	124		1	6	0	0	1			
+0050E820	CL_ReadPerformanceData	client_mp/cl_parse_mp.cpp	300		14	0	0	0	0			
+0050EA60	CL_ParseSnapshot	client_mp/cl_parse_mp.cpp	395		6	1	3	0	1			
+00512C30	CL_VoiceConnectionTestPacket	client_mp/cl_voice.cpp	1026		1	0	0	0	0			
+00513DD0	CL_VoicePacket	client_mp/cl_voice.cpp	1097		5	1	2	0	0			
+00512FB0	Com_ClientVoiceEvent	client_mp/cl_voice.cpp	1905		2	1	1	0	0			
+00517640	Party_ReadMemberField	client_mp/party.cpp	3139		7	2	2	0	0			
+00517840	Party_ReadMember	client_mp/party.cpp	3285		2	0	0	0	0			
+0051CB10	PartyClient_ParsePartyStateHeaderData	client_mp/party.cpp	4066		45	7	14	0	7			
+0051D8D0	PartyClient_ParseMemberList	client_mp/party.cpp	4644		2	3	0	0	0			
+005181C0	PartyClient_PreParsePartyState	client_mp/party.cpp	4949		6	5	1	0	0			
+00518900	PartyClient_HandleReconnect	client_mp/party.cpp	5320		3	0	1	0	0			
+005203F0	PartyClient_HandleNewLobby	client_mp/party.cpp	5457		4	1	1	0	1			
+0051E2F0	PartyClient_PartyAwakeMsg	client_mp/party.cpp	6598		1	0	0	0	0			
+0051E3B0	PartyClient_LeaderLeftMsg	client_mp/party.cpp	6622		1	0	0	0	0			
+00519D80	Party_DispatchInstantMessage	client_mp/party.cpp	8927		1	0	1	0	0			
+0052CE20	PartyHost_HandleJoinPartyRequest	client_mp/partyhost.cpp	5787		14	3	0	0	1	1401E7820	1401E94B0	P0032
+005297A0	PartyHost_HandleClientDisconnect	client_mp/partyhost.cpp	6299		1	0	1	0	0			
+005260A0	PartyHost_HandleProfileMsg	client_mp/partyhost.cpp	6510		1	0	1	0	0			
+0052DAE0	PartyHost_HandleLeagueStats	client_mp/partyhost.cpp	6670		4	0	0	0	0			
+005308C0	PartyMigrate_HandleSessionInfoMsg	client_mp/partymigrate.cpp	569		1	3	1	0	0			
+0052F3E0	parseBandwidthTestPacketSyn	client_mp/partymigrate.cpp	1047		2	0	0	0	0			
+0052F550	handleTestPacketAck	client_mp/partymigrate.cpp	1090		1	0	0	0	0			
+0052F680	PartyMigrate_HandleTestPacket	client_mp/partymigrate.cpp	1135		4	0	1	0	0			
+0052FA30	PartyMigrate_HostRead	client_mp/partymigrate.cpp	1552		3	0	0	0	0			
+0052FB30	PartyMigrate_ClientRead	client_mp/partymigrate.cpp	1597		4	0	0	0	1	1401EF000	1401F0C90	P0062
+005320E0	PartyProber_HandleMasterRequest	client_mp/partyprober.cpp	1784		8	3	1	0	2			
+005325B0	PartyProber_HandleMasterReply	client_mp/partyprober.cpp	1895		2	0	1	0	0			
+00905150	Demo_JumpToDollyCamKeyFrame	demo/demo_camera.cpp	1561		3	2	1	0	1			
+0090F790	Demo_ReadHeartbeat	demo/demo_party.cpp	596		8	0	0	0	0			
+0091AC20	Demo_ProcessKeyFrameJump	demo/demo_playback.cpp	2255		3	1	1	0	1			
+00911900	Demo_ReadCustomSnapshotInformation_Actors	demo/demo_playback.cpp	3206		6	2	0	0	0			
+00911AB0	Demo_ReadCustomSnapshotInformation	demo/demo_playback.cpp	3272		6	0	0	0	0			
+00918FD0	Demo_ParseClipCommand	demo/demo_playback.cpp	5461		24	2	11	0	0			
+0091B160	Demo_RestoreDemoPreviewPoint	demo/demo_playback.cpp	5839		3	2	1	0	1			
+00913B30	Demo_ReadHeader	demo/demo_playback.cpp	5991		12	1	0	0	0			
+0091B430	Demo_ReadGamestate	demo/demo_playback.cpp	6029		2	0	0	0	0			
+0091B650	Demo_ReadDemoMessage	demo/demo_playback.cpp	6299		4	8	0	0	0			
+00913FD0	Demo_ParseServerCommands	demo/demo_playback.cpp	6528		2	0	2	1	0			
+00914170	Demo_ReadMatchState	demo/demo_playback.cpp	6595		1	0	0	0	0			
+00914250	Demo_ReadPlayerStates	demo/demo_playback.cpp	6642		2	0	5	0	0			
+00914490	Demo_ReadPacketEntities	demo/demo_playback.cpp	6712		5	1	0	3	2			
+009149A0	Demo_ReadPacketClients	demo/demo_playback.cpp	6975		4	0	0	1	2			
+00914DD0	Demo_ReadPacketActors	demo/demo_playback.cpp	7129		4	0	0	0	4			
+009151A0	Demo_ParseClientPackets	demo/demo_playback.cpp	7531		7	0	0	0	2			
+00919A70	Demo_ParseSnapshot	demo/demo_playback.cpp	7601		26	2	6	0	4			
+0091A1A0	Demo_ParseServerMessage	demo/demo_playback.cpp	7877		2	3	0	0	1			
+009151F0	Demo_ReadFooter	demo/demo_playback.cpp	7994		41	0	7	0	5			
+008F1A00	ParseSnapshot	glass/glass_client.cpp	124		20	0	0	0	2			
+00693F50	League_MSGReadStats	live/live_leagues.cpp	1933		3	0	0	0	2			
+008D3270	GetQoSPayload	live/live_sessions.cpp	671		10	0	0	0	0			
+008DFB30	LiveStats_SetStatChangedInternal	live/live_stats.cpp	1348		5	3	1	0	1			
+008EFB20	Live_ProcessFriendInstantMessage	live/live_win.cpp	2607		1	0	1	0	0			
+007C75D0	Destructible_ReadGameState	physics/destructible.cpp	3458		4	0	0	0	2			P0064
+007C7720	Demo_Destructible_ReadGameState	physics/destructible.cpp	3510		7	0	0	0	3			
+007FFBB0	Rope_ReadGameState	physics/rope_gamestate.cpp	44		2	0	0	0	0			
+006B7E80	Com_GameMode_ReadModes	qcommon/com_gamemodes.cpp	192		1	1	0	0	0			
+006B8660	Com_GametypeSettings_Read	qcommon/com_gametypesettings.cpp	433		2	1	2	0	0	140395700	140395930	
+006BB680	Com_SessionMode_ReadModes	qcommon/com_sessionmodes.cpp	196		1	3	0	0	0			
+006CA1D0	MSG_ReadBit	qcommon/msg.cpp	314	primitive	1	1	0	0	0	1403AC400	1403AC740	
+006CA2E0	MSG_ReadBitsCompress	qcommon/msg.cpp	370	primitive	1	1	1	0	0	1403AC490	1403AC7D0	P0061
+006CA440	MSG_UnEmbed	qcommon/msg.cpp	468		2	0	0	0	0			
+006CAD00	MSG_ReadByte	qcommon/msg.cpp	792	primitive	1	1	0	0	0	1403AD200	1403AD540	
+006CADA0	MSG_ReadShort	qcommon/msg.cpp	812	primitive	1	0	0	0	0	1403AD260	1403AD5A0	
+006CADF0	MSG_ReadLong	qcommon/msg.cpp	839	primitive	1	0	0	0	0	1403AD300	1403AD640	
+006CAE40	MSG_ReadInt64	qcommon/msg.cpp	863	primitive	1	0	0	0	0	1403AD3E0	1403AD720	
+006CAEA0	MSG_ReadFloat	qcommon/msg.cpp	884	primitive	1	0	0	0	0			
+006CAF00	MSG_ReadString	qcommon/msg.cpp	903	primitive	1	2	1	0	0	1403AD570	1403AD8B0	
+006CB000	MSG_ReadBigString	qcommon/msg.cpp	933	primitive	1	2	0	0	0			
+006CB110	MSG_ReadStringLine	qcommon/msg.cpp	970	primitive	1	1	1	0	0			
+006CB200	MSG_ReadAngle	qcommon/msg.cpp	1004	primitive	2	0	0	0	0			
+006CB240	MSG_ReadAngle16	qcommon/msg.cpp	1013	primitive	1	0	0	0	0			
+006CB2A0	MSG_ReadRangedFloatBits	qcommon/msg.cpp	1022	primitive	2	2	0	0	0			
+006CB350	MSG_ReadRiceGolomb	qcommon/msg.cpp	1040	primitive	2	1	0	0	0			
+006CB410	MSG_ReadExpGolomb0	qcommon/msg.cpp	1052	primitive	3	1	0	2	0			
+006CB500	MSG_ReadSignedExpGolomb0	qcommon/msg.cpp	1091	primitive	3	0	0	0	0			
+006CB540	MSG_ReadSignedNonZeroExpGolomb	qcommon/msg.cpp	1104	primitive	4	0	0	0	0			
+006CB580	MSG_ReadSignedNonZeroExpGolomb0	qcommon/msg.cpp	1114	primitive	3	0	0	0	0			
+006CB5B0	MSG_ReadBits64	qcommon/msg.cpp	1124	primitive	4	2	0	0	0			
+006CB650	MSG_ReadData	qcommon/msg.cpp	1150	primitive	1	0	4	0	0			
+006CB760	MSG_ReadDeltaKey	qcommon/msg.cpp	1218	primitive	3	0	0	0	0			
+006CB7F0	MSG_ReadKey	qcommon/msg.cpp	1243	primitive	2	0	0	0	0			
+006CB8C0	MSG_ReadDeltaKeyByte	qcommon/msg.cpp	1270	primitive	3	0	0	0	0			
+006CB950	MSG_ReadDeltaKeyShort	qcommon/msg.cpp	1300	primitive	2	0	0	0	0			
+006CB9D0	MSG_ReadDeltaTime	qcommon/msg.cpp	1428	primitive	3	0	0	0	0			
+006CBA40	MSG_ReadDeltaEventField	qcommon/msg.cpp	1445	primitive	2	0	0	0	0			
+006CBA50	MSG_ReadDeltaEventParamField	qcommon/msg.cpp	1455	primitive	2	0	0	0	0			
+006CBA70	MSG_ReadEFlags	qcommon/msg.cpp	1465	primitive	4	2	0	0	0			
+006CBB10	MSG_ReadOriginFloat	qcommon/msg.cpp	1492	primitive	4	0	0	0	0			
+006CBB60	MSG_ReadOriginZFloat	qcommon/msg.cpp	1556	primitive	4	0	0	0	0			
+006CBBB0	MSG_ReadRangedFloat	qcommon/msg.cpp	1612	primitive	4	2	0	0	0			
+006CBDD0	MSG_ReadEntityIndex	qcommon/msg.cpp	1665	primitive	5	1	0	0	0			
+006CBF10	MSG_ReadValueNoXor	qcommon/msg.cpp	1797	primitive	2	2	0	0	0			
+006CC020	MSG_ReadValue	qcommon/msg.cpp	1813	primitive	2	2	0	0	0			
+006CC100	MSG_ReadDeltaAngle	qcommon/msg.cpp	1842	primitive	8	3	0	1	0			
+006CC270	MSG_ReadLastChangedField	qcommon/msg.cpp	1903	primitive	2	1	0	0	0			
+006CC2E0	MSG_ReadNumFieldsSkipped	qcommon/msg.cpp	1913	primitive	5	3	0	0	2			
+006CC520	MSG_ReadDeltaFields	qcommon/msg.cpp	2012	primitive	7	3	0	1	4			
+006CC720	MSG_ReadDeltaStruct	qcommon/msg.cpp	2189	primitive	3	1	0	0	0			
+006CC7E0	MSG_ReadDeltaMatchState	qcommon/msg.cpp	2214	primitive	4	0	0	0	0			
+006CC8F0	MSG_ReadDeltaClient	qcommon/msg.cpp	2254	primitive	3	0	0	0	0			
+006CC9D0	MSG_ReadDeltaActor	qcommon/msg.cpp	2290	primitive	3	0	0	0	0			
+006CCA90	MSG_ReadDeltaEntity	qcommon/msg.cpp	2332	primitive	2	0	0	0	0	1403B0B20	1403B0E60	
+006CD890	MSG_ReadBits	qcommon/msg_mp.cpp	35	primitive	1	2	0	0	0	1403AEDA0	1403AF0E0	
+006D07B0	MSG_ReadDeltaUsercmdKey	qcommon/msg_mp.cpp	526	primitive	48	0	0	0	0			
+006CDD80	MSG_ReadDeltaGroundEntity	qcommon/msg_mp.cpp	697	primitive	5	0	0	0	0			
+006CDDD0	MSG_ReadDemoRoundedFloat	qcommon/msg_mp.cpp	734	primitive	5	0	0	1	0			
+006CDEC0	MSG_ReadDeltaField	qcommon/msg_mp.cpp	806	primitive	60	6	1	0	0			
+006CEA30	MSG_ReadDeltaEntityStruct	qcommon/msg_mp.cpp	1260	primitive	10	8	1	7	4			
+006CF010	MSG_ReadDeltaArchivedEntity	qcommon/msg_mp.cpp	1517	primitive	3	2	0	0	0			
+006CF110	MSG_ReadDeltaHudElems	qcommon/msg_mp.cpp	1549	primitive	4	10	0	1	4			
+006CF4B0	MSG_ReadDeltaPlayerstate	qcommon/msg_mp.cpp	1664	primitive	49	17	2	3	8			
+006D3530	Netchan_Process	qcommon/net_chan.cpp	974		15	0	2	0	1			
+006E4E20	SV_ReceiveStats	server/sv_client.cpp	49		4	3	1	0	0			
+006E57E0	SV_AuthClient	server/sv_client.cpp	459		3	1	1	0	0			
+006F5DF0	HandleRatingMsg	server/sv_migration.cpp	998		2	0	0	0	1			
+006F5F00	HandleSaveAckMsg	server/sv_migration.cpp	1055		1	0	0	0	0			
+006F6070	SV_MigrationPacket	server/sv_migration.cpp	1125		1	2	0	0	0			
+006E89C0	SV_ProcessClientCommands	server_mp/sv_client_mp.cpp	3539		4	3	1	0	0			
+006EA840	SV_UserMove	server_mp/sv_client_mp.cpp	3613		19	6	0	1	2			
+006EB430	SV_ExecuteClientMessage	server_mp/sv_client_mp.cpp	3925		1	3	0	0	0			
+006F0BB0	SVC_Ping	server_mp/sv_main_mp.cpp	800		1	0	0	0	0			
+006F13D0	SV_ConnectionlessPacket	server_mp/sv_main_mp.cpp	1307		2	1	1	0	0			
+006F1780	SV_PacketEvent	server_mp/sv_main_mp.cpp	1631		5	2	0	0	0			
+006F4000	validateAndGetCmd	server_mp/sv_main_pc_mp.cpp	1282		3	0	1	0	0			
+006F4680	SVC_Perf	server_mp/sv_main_pc_mp.cpp	1456		1	0	1	0	0			
+006FBFA0	SV_HasCachedSnapshotInternal	server_mp/sv_snapshot_caching_mp.cpp	261		2	2	0	0	0			
+006F8EE0	SV_GetCachedSnapshotInternal	server_mp/sv_snapshot_caching_mp.cpp	358		33	34	0	0	9			
+006FC1D0	SV_GetEarliestArchivedClientInfoTime	server_mp/sv_snapshot_caching_mp.cpp	1426		2	5	0	1	0			
+0079B230	Sys_GetPacket	win32/win_net.cpp	373		2	1	1	0	0			

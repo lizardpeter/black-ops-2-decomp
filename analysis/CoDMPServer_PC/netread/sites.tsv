@@ -1,0 +1,551 @@
+va	function	kind	body_line	text
+005653B0	deserialize	copy	21	bVar2 = bdByteBuffer::readString(buffer.m_ptr,this->m_entityName,0x41);
+005653B0	deserialize	assert	24	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\Dw\\LeaderBoardInfo.cpp"",0x4a,0,"
+00565830	deserialize	copy	27	bVar1 = bdByteBuffer::readBlob(buffer.m_ptr,this->m_GAME_SECURITY_KEY,&secKeyLen);
+0056A460	deserialize	copy	18	bVar1 = bdByteBuffer::readBlob(param_1.m_ptr,this->m_memberemblem,(uint *)&local_4);
+0056A460	deserialize	copy	22	bVar1 = bdByteBuffer::readString(param_1.m_ptr,this->m_memberclantag,5);
+0056A460	deserialize	copy	24	bVar1 = bdByteBuffer::readString(param_1.m_ptr,this->m_membermotto,0x18);
+0056A530	deserialize	copy	12	bVar1 = bdByteBuffer::readString(param_1.m_ptr,this->m_membermotd,0x5f);
+0055E940	dwInstantDispatchMessage_Internal	assert	53	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\DW\\dwMessaging.cpp"",0x9e,0,""(0)"","""");"
+009C0F10	handlePushMessage	copy	96	bdByteBuffer::readString(message.m_ptr,member.m_userName + 4,0x40);
+009C0F10	handlePushMessage	copy	134	&& (bVar5 = bdByteBuffer::readString(message.m_ptr,(char *)senderName,0x40), bVar5)) {
+009C0F10	handlePushMessage	copy	151	bdByteBuffer::readBlob(message.m_ptr,invite.m_attachment + 4,&msgLength);
+009C0F10	handlePushMessage	copy	162	(bVar5 = bdByteBuffer::readString(message.m_ptr,member.m_userName,0x40), bVar5)) &&
+009C0F10	handlePushMessage	copy	201	if ((bVar5) && (bVar5 = bdByteBuffer::readString(message.m_ptr,(char *)senderName,0x40), bVar5))
+009C0F10	handlePushMessage	copy	218	bdByteBuffer::readString(message.m_ptr,member.m_userName + 4,0x40);
+009C0F10	handlePushMessage	copy	237	if ((bVar5) && (bVar5 = bdByteBuffer::readString(message.m_ptr,(char *)senderName,0x40), bVar5))
+009C0F10	handlePushMessage	copy	246	bdByteBuffer::readBlob(message.m_ptr,invite.m_attachment + 4,(uint *)&status);
+009C0F10	handlePushMessage	copy	261	if ((bVar5) && (bVar5 = bdByteBuffer::readString(message.m_ptr,(char *)senderName,0x40), bVar5))
+009C0F10	handlePushMessage	copy	271	bdByteBuffer::readBlob(message.m_ptr,invite.m_attachment + 4,(uint *)&status);
+009C0F10	handlePushMessage	copy	286	if ((bVar5) && (bVar5 = bdByteBuffer::readString(message.m_ptr,(char *)senderName,0x40), bVar5))
+009C0F10	handlePushMessage	copy	303	(bVar5 = bdByteBuffer::readString(message.m_ptr,member.m_userName + 4,0x40), bVar5)) {
+009C0F10	handlePushMessage	copy	312	bdByteBuffer::readBlob(message.m_ptr,invite.m_attachment + 4,(uint *)&status);
+009C0F10	handlePushMessage	copy	328	(bVar5 = bdByteBuffer::readString(message.m_ptr,member.m_userName + 8,0x40), bVar5)) {
+009C0F10	handlePushMessage	copy	338	(bVar5 = bdByteBuffer::readBlob(message.m_ptr,sessionID.m_sessionID.ab,(uint *)&status),
+009C0F10	handlePushMessage	copy	375	(bVar5 = bdByteBuffer::readString(message.m_ptr,member.m_userName + 8,0x40), bVar5)) {
+009C0F10	handlePushMessage	copy	433	&& (bVar5 = bdByteBuffer::readString(message.m_ptr,member.m_userName + 8,0x40), bVar5)) {
+009C0F10	handlePushMessage	copy	442	bdByteBuffer::readBlob(message.m_ptr,msg,(uint *)&status);
+009C0F10	handlePushMessage	loop	625	} while (uVar8 < msgLength);
+009C0F10	handlePushMessage	copy	641	&& (bVar5 = bdByteBuffer::readString(message.m_ptr,(char *)senderName,0x40), bVar5)) &&
+009C0F10	handlePushMessage	copy	642	(bVar5 = bdByteBuffer::readBlob(message.m_ptr,invite.m_attachment + 4,&msgLength), bVar5)) {
+009BCF20	readString	copy	2	bool __thiscall bdByteBuffer::readString(bdByteBuffer *this,char *s,uint maxLen)
+009BCF80	readBlob	copy	2	bool __thiscall bdByteBuffer::readBlob(bdByteBuffer *this,uchar *blob,uint *length)
+009BD010	readAndAllocateBlob	copy	2	bool __thiscall bdByteBuffer::readAndAllocateBlob(bdByteBuffer *this,uchar **blob,uint *length)
+009D8480	deserialize	copy	24	bVar1 = bdByteBuffer::readAndAllocateBlob(buffer.m_ptr,&this->m_data,&this->m_size);
+009D1170	deserialize	loop	79	} while (uVar7 < numChallenges);
+009D0870	deserialize	copy	32	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_ownerName,0x40);
+009D0870	deserialize	copy	36	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_fileName,0x80);
+009D0870	deserialize	copy	38	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_url,0x180);
+009D0870	deserialize	copy	50	bVar1 = bdByteBuffer::readBlob(buffer.m_ptr,this->m_metaData,&this->m_metaDataSize);
+009D0870	deserialize	loop	76	} while (uVar5 < this->m_numTags);
+009D7900	deserialize	copy	23	bVar2 = bdByteBuffer::readString(buffer.m_ptr,this->m_destination,0x180);
+009D77E0	deserialize	copy	20	bVar1 = bdByteBuffer::readString(buffer.m_ptr,&this->field_0xea,0x180);
+009D7A60	deserialize	copy	19	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_url,0x180);
+009D7A60	deserialize	copy	23	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_serverIndex,0x80);
+009D7E10	deserialize	copy	19	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_countryCode,3);
+009D7E10	deserialize	copy	21	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_country,0x41);
+009D7E10	deserialize	copy	23	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_region,0x41);
+009D7E10	deserialize	copy	25	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_city,0x81);
+009C3B30	deserialize	copy	28	bdByteBuffer::readString(buffer.m_ptr,(char *)this->m_eventDesc,this->m_length);
+009C3B30	deserialize	copy	31	bdByteBuffer::readBlob(buffer.m_ptr,this->m_eventDesc,&this->m_length);
+009CE7A0	deserialize	copy	23	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_name,0x41);
+009CFB70	deserialize	copy	29	bVar1 = bdByteBuffer::readBlob(buffer.m_ptr,this->m_metadata,&this->m_metadataLength);
+009CE950	deserialize	copy	26	bVar1 = bdByteBuffer::readBlob(buffer.m_ptr,this->m_metadata,&this->m_metadataLength);
+009CF8C0	deserialize	copy	21	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_name,0x41);
+009CF8C0	deserialize	copy	23	bVar1 = bdByteBuffer::readBlob(buffer.m_ptr,this->m_icon,&this->m_iconLength);
+009CE500	deserialize	copy	59	bVar1 = bdByteBuffer::readString(buffer.m_ptr,*s,0x41);
+009CFA10	deserialize	copy	21	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_name,0x41);
+009CFA10	deserialize	copy	23	bVar1 = bdByteBuffer::readBlob(buffer.m_ptr,this->m_icon,&this->m_iconLength);
+009BF2E0	deserialize	copy	20	bVar1 = bdByteBuffer::readBlob(buffer.m_ptr,this->m_hostAddr,&length);
+009BF2E0	deserialize	copy	24	bVar1 = bdByteBuffer::readBlob(buffer.m_ptr,(this->m_sessionID).ab,&length);
+009BF8D0	deserialize	copy	21	bVar1 = bdByteBuffer::readBlob(buffer.m_ptr,(this->m_sessionID).ab,&blobLength);
+009D6180	deserialize	copy	19	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_senderName,0x40);
+009D6180	deserialize	copy	29	bVar1 = bdByteBuffer::readBlob(buffer.m_ptr,(this->m_sessionID).m_sessionID.ab,&length);
+009D6180	deserialize	copy	39	bVar1 = bdByteBuffer::readBlob(buffer.m_ptr,this->m_attachment,&this->m_attachmentSize);
+009D5EB0	deserialize	copy	21	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_userName,0x40);
+009C3770	deserialize	copy	27	bdByteBuffer::readString(buffer.m_ptr,this->m_sourceUserName,0x40);
+009C3770	deserialize	copy	31	bdByteBuffer::readString(buffer.m_ptr,this->m_affectedUserName,0x40);
+009C3770	deserialize	copy	35	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_teamName,0x40);
+009CDE70	deserialize	copy	23	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_entityName,0x40);
+009CE390	deserialize	copy	17	bVar1 = bdByteBuffer::readBlob(buffer.m_ptr,this->m_fileData,&this->m_fileSize);
+009CE210	deserialize	copy	46	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_fileName,0x80);
+009D1580	deserialize	copy	19	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_teamName,0x40);
+009D1810	deserialize	copy	20	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_userName,0x40);
+009CFCE0	deserialize	copy	20	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_token,0x401);
+009CFCE0	deserialize	copy	22	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_username,0x401);
+009D24C0	deserialize	copy	22	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_accountName,0x80);
+009D26C0	deserialize	copy	19	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_screenName,0x400);
+009D26C0	deserialize	copy	21	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_profileImageURL,0x230);
+009D26C0	deserialize	copy	23	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_text,0x230);
+009D25A0	deserialize	copy	19	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_value,0x200);
+009D1C00	deserialize	copy	32	bVar2 = bdByteBuffer::readBlob(buffer.m_ptr,decryptionIV,&ivSize);
+009D1C00	deserialize	copy	36	bVar2 = bdByteBuffer::readAndAllocateBlob(buffer.m_ptr,&payload,&payloadSize);
+009D1C00	deserialize	copy	59	bVar2 = bdByteBuffer::readString(this_00,this->m_accountName,0x100);
+009D1C00	deserialize	copy	61	bVar2 = bdByteBuffer::readString(this_00,this->m_firstName,0x100);
+009D1C00	deserialize	copy	63	bVar2 = bdByteBuffer::readString(this_00,this->m_lastName,0x100);
+009D1C00	deserialize	copy	65	bVar2 = bdByteBuffer::readString(this_00,this->m_emailAddress,0x80);
+009D1C00	deserialize	copy	69	bVar2 = bdByteBuffer::readString(this_00,this->m_dateOfBirth,0xc);
+009D1C00	deserialize	copy	71	bVar2 = bdByteBuffer::readString(this_00,this->m_countryCode,4);
+009D1C00	deserialize	copy	73	bVar2 = bdByteBuffer::readString(this_00,this->m_zipCode,0x40);
+009D2080	deserialize	copy	25	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_fileOwnerName,0x41);
+009D0030	deserialize	copy	21	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_userCode,0x20);
+009D0030	deserialize	copy	23	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_verificationUrl,0x200);
+009CFED0	deserialize	copy	20	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_tokenType,0x81);
+009CFED0	deserialize	copy	22	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_token,0x1001);
+009CFED0	deserialize	copy	24	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_tokenSecret,0x401);
+009CFED0	deserialize	copy	26	bVar1 = bdByteBuffer::readString(buffer.m_ptr,this->m_keyIdentifier,0x201);
+00503960	CL_HandleRelayPacket	copy	42	pcVar2 = MSG_ReadString((msg_t *)msg,strBuf,0x400);
+00503C90	CL_DispatchConnectionlessPacket	assert	204	"(bVar30 = Assert_MyHandler(""c:\\t6\\code\\src\\client\\cl_main.cpp"",0xde7,0,"
+00503C90	CL_DispatchConnectionlessPacket	copy	252	pcVar33 = MSG_ReadStringLine(in_EDX,strBuf_2,0x400);
+00503C90	CL_DispatchConnectionlessPacket	copy	418	I_strncpyz(pcVar39->serverMessage,pcVar32,0x100);
+00503C90	CL_DispatchConnectionlessPacket	copy	477	pcVar32 = MSG_ReadStringLine(in_EDX,strBuf,0x400);
+00503C90	CL_DispatchConnectionlessPacket	copy	478	I_strncpyz(mapname,pcVar32,iVar34);
+00503C90	CL_DispatchConnectionlessPacket	copy	480	pcVar32 = MSG_ReadStringLine(in_EDX,strBuf,0x400);
+00504A30	CL_ConnectionlessPacket	copy	55	text_in = (byte *)MSG_ReadStringLine(msg,strBuf,0x400);
+00504A30	CL_ConnectionlessPacket	copy	121	text_in_00 = MSG_ReadStringLine(msg,strBuf,0x400);
+00504CF0	CL_PacketEvent	assert	38	"(bVar8 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\../client/client.h"",0x2bd,0,"
+00505040	CL_ParseBadPacket_f	assert	19	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\client\\cl_main.cpp"",0x128b,1,"""","
+00509800	HandleSaveDataMsg	assert	26	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\../client/client.h"",0x2f6,0,"
+00509800	HandleSaveDataMsg	assert	38	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\client\\cl_migration.cpp"",0x24f,0,""(block >= 0)"","
+00509800	HandleSaveDataMsg	assert	47	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\client\\cl_migration.cpp"",0x250,0,"
+00509800	HandleSaveDataMsg	copy	57	MSG_ReadData(msg,savebuf,uVar4);
+005099F0	HandlePingAckMsg	index	24	if (clientPings[clientNum].ping != 0) {
+005099F0	HandlePingAckMsg	index	25	iVar3 = (iVar3 + clientPings[clientNum].ping) / 2;
+005099F0	HandlePingAckMsg	index	27	clientPings[clientNum].ping = iVar3;
+00509A50	HandleHeaderMsg	assert	14	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\../client/client.h"",0x2f6,0,"
+00509A50	HandleHeaderMsg	copy	34	MSG_ReadData(msg,dst,0x480);
+0050C980	CL_DeltaClient	loop	77	} while (iVar6 < iVar4);
+0050C980	CL_DeltaClient	loop	91	for (iVar4 = 0x48; iVar4 != 0; iVar4 = iVar4 + -1) {
+0050CBC0	CL_ParsePacketClients	loop	42	while ((iVar3 == 0 && (iVar3 = MSG_ReadBit(msg), iVar3 != 0))) {
+0050CBC0	CL_ParsePacketClients	loop	47	while ((int)CVar4 < (int)newnum_00) {
+0050CBC0	CL_ParsePacketClients	loop	54	for (iVar3 = 0x48; iVar3 != 0; iVar3 = iVar3 + -1) {
+0050CBC0	CL_ParsePacketClients	assert	89	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\client\\cl_parse.cpp"",0x1d1,0,"
+0050CBC0	CL_ParsePacketClients	loop	111	for (iVar3 = 0x48; iVar3 != 0; iVar3 = iVar3 + -1) {
+0050CFA0	CL_ParsePacketActors	loop	42	while ((iVar3 == 0 && (iVar3 = MSG_ReadBit(msg), iVar3 != 0))) {
+0050CFA0	CL_ParsePacketActors	loop	47	while (iVar5 < iVar3) {
+0050CFA0	CL_ParsePacketActors	assert	95	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\client\\cl_parse.cpp"",0x27b,0,"
+0050CFA0	CL_ParsePacketActors	loop	123	for (iVar5 = 0x19; iVar5 != 0; iVar5 = iVar5 + -1) {
+0050D5E0	CL_ParseConfigStrings_Internal	loop	31	for (iVar1 = uVar3 + 1; iVar1 != 0; iVar1 = iVar1 + -1) {
+0050D5E0	CL_ParseConfigStrings_Internal	loop	45	for (iVar1 = uVar3 + 1; iVar1 != 0; iVar1 = iVar1 + -1) {
+0050D7D0	CL_ParseGamestate	assert	63	"(bVar7 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\../client/client.h"",0x2f6,0,"
+0050D7D0	CL_ParseGamestate	copy	84	MSG_ReadString(msg,mapname,0x20);
+0050D7D0	CL_ParseGamestate	copy	85	MSG_ReadString(msg,gametype,0x20);
+0050D7D0	CL_ParseGamestate	assert	120	"(bVar6 = Assert_MyHandler(""c:\\t6\\code\\src\\client\\cl_parse.cpp"",0x4aa,0,"
+0050D7D0	CL_ParseGamestate	assert	129	"(bVar6 = Assert_MyHandler(""c:\\t6\\code\\src\\client\\cl_parse.cpp"",0x4ae,0,"
+0050D7D0	CL_ParseGamestate	assert	138	"(bVar6 = Assert_MyHandler(""c:\\t6\\code\\src\\client\\cl_parse.cpp"",0x4b2,0,"
+0050D7D0	CL_ParseGamestate	assert	147	"(bVar6 = Assert_MyHandler(""c:\\t6\\code\\src\\client\\cl_parse.cpp"",0x4b6,0,"
+0050DD20	CL_ParseServerMessage	assert	64	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\client\\cl_parse.cpp"",0x56,0,"
+0050DD20	CL_ParseServerMessage	index	71	if (svc_strings[uVar5] == (char *)0x0) {
+0050DD20	CL_ParseServerMessage	assert	83	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\client\\cl_parse.cpp"",0x56,0,"
+0050DD20	CL_ParseServerMessage	copy	112	pcVar6 = MSG_ReadString(&msgCompressed,local_408,0x400);
+0050DD20	CL_ParseServerMessage	assert	114	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\../client/client.h"",0x2ac,0,"
+0050DD20	CL_ParseServerMessage	assert	121	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\../client/client.h"",0x2b1,0,"
+0050DD20	CL_ParseServerMessage	copy	131	I_strncpyz(pcVar2->serverCommands[uVar5 & 0x7f],pcVar6,0x400);
+0050DD20	CL_ParseServerMessage	index	131	I_strncpyz(pcVar2->serverCommands[uVar5 & 0x7f],pcVar6,0x400);
+0050E0B0	CL_DeltaEntity	assert	35	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\cl_parse_mp.cpp"",0x5c,0,"
+0050E200	CL_ParsePacketEntities	assert	57	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\cl_parse_mp.cpp"",0xac,0,"
+0050E200	CL_ParsePacketEntities	assert	87	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\cl_parse_mp.cpp"",0x6c,0,"
+0050E200	CL_ParsePacketEntities	assert	98	"bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\cl_parse_mp.cpp"",0xc6,0,"
+0050E200	CL_ParsePacketEntities	loop	115	} while (oldnum < (int)newnum_00);
+0050E200	CL_ParsePacketEntities	assert	133	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\cl_parse_mp.cpp"",0x6c,0,"
+0050E200	CL_ParsePacketEntities	assert	153	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\cl_parse_mp.cpp"",0xeb,0,"
+0050E200	CL_ParsePacketEntities	assert	188	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\cl_parse_mp.cpp"",0x6c,0,"
+0050EA60	CL_ParseSnapshot	assert	125	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\cl_parse_mp.cpp"",0x237,0,"
+0050EA60	CL_ParseSnapshot	loop	188	} while ((int)uVar7 < newSnap.messageNum);
+0050EA60	CL_ParseSnapshot	copy	191	memcpy((uchar *)&cls.noDeltaSnapshot,(uchar *)&newSnap,0x2a48);
+0050EA60	CL_ParseSnapshot	copy	194	memcpy((uchar *)&cl->snap,(uchar *)&newSnap,0x2a48);
+0050EA60	CL_ParseSnapshot	copy	210	memcpy((uchar *)(cl->snapshots + (cl->packetBackupMask & (cl->snap).messageNum)),
+00513DD0	CL_VoicePacket	copy	62	MSG_ReadData(msg,&relayList,4);
+00513DD0	CL_VoicePacket	copy	100	MSG_ReadData(local_118,voicePacket,uVar4 & 0xff);
+00513DD0	CL_VoicePacket	assert	168	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\../client/client.h"","
+00512FB0	Com_ClientVoiceEvent	assert	23	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\cl_voice.cpp"",0x77e,0,"
+00512FB0	Com_ClientVoiceEvent	copy	42	text_in = MSG_ReadStringLine(&netmsg,strBuf,0x400);
+00517640	Party_ReadMemberField	copy	17	MSG_ReadData(msg,pcVar4,field->size);
+00517640	Party_ReadMemberField	copy	23	MSG_ReadString(msg,pcVar4,field->size);
+00517640	Party_ReadMemberField	assert	28	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0xc58,0,"
+00517640	Party_ReadMemberField	assert	70	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0xc8f,0,"""",pcVar4);"
+0051CB10	PartyClient_ParsePartyStateHeaderData	copy	76	MSG_ReadData(in_ECX,&sessionInfo,8);
+0051CB10	PartyClient_ParsePartyStateHeaderData	copy	77	MSG_ReadData(in_ECX,&sessionInfo.hostAddress,0x25);
+0051CB10	PartyClient_ParsePartyStateHeaderData	copy	78	MSG_ReadData(in_ECX,&sessionInfo.keyExchangeKey,0x10);
+0051CB10	PartyClient_ParsePartyStateHeaderData	assert	100	"(bVar5 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0x1052,0,"
+0051CB10	PartyClient_ParsePartyStateHeaderData	assert	127	"bVar17 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0x107b,0,"
+0051CB10	PartyClient_ParsePartyStateHeaderData	copy	168	MSG_ReadData(in_ECX,&presenceSessionInfo,0x3d);
+0051CB10	PartyClient_ParsePartyStateHeaderData	assert	170	"(bVar18 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0x109d,0,"
+0051CB10	PartyClient_ParsePartyStateHeaderData	copy	186	MSG_ReadString(in_ECX,(char *)(party[1].subparties[2].members + 0xf),0x20);
+0051CB10	PartyClient_ParsePartyStateHeaderData	copy	191	pcVar10 = MSG_ReadString(in_ECX,strBuf,0x400);
+0051CB10	PartyClient_ParsePartyStateHeaderData	copy	195	pcVar13 = MSG_ReadString(in_ECX,strBuf,0x400);
+0051CB10	PartyClient_ParsePartyStateHeaderData	copy	206	pcVar10 = MSG_ReadString(in_ECX,strBuf,0x400);
+0051CB10	PartyClient_ParsePartyStateHeaderData	copy	214	pcVar10 = MSG_ReadString(in_ECX,strBuf,0x400);
+0051CB10	PartyClient_ParsePartyStateHeaderData	copy	218	pcVar10 = MSG_ReadString(in_ECX,strBuf,0x400);
+0051CB10	PartyClient_ParsePartyStateHeaderData	copy	222	pcVar10 = MSG_ReadString(in_ECX,strBuf,0x400);
+0051CB10	PartyClient_ParsePartyStateHeaderData	copy	231	pcVar10 = MSG_ReadString(in_ECX,strBuf,0x400);
+0051CB10	PartyClient_ParsePartyStateHeaderData	assert	291	"(bVar18 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0x1137,0,"
+0051CB10	PartyClient_ParsePartyStateHeaderData	loop	310	} while (iVar7 != 0);
+0051CB10	PartyClient_ParsePartyStateHeaderData	copy	324	pcVar10 = MSG_ReadString(in_ECX,strBuf,0x400);
+0051CB10	PartyClient_ParsePartyStateHeaderData	copy	335	pcVar10 = MSG_ReadString(in_ECX,strBuf,0x400);
+0051CB10	PartyClient_ParsePartyStateHeaderData	loop	373	for (iVar7 = 0xf; iVar7 != 0; iVar7 = iVar7 + -1) {
+0051CB10	PartyClient_ParsePartyStateHeaderData	loop	381	for (iVar7 = 0xf; iVar7 != 0; iVar7 = iVar7 + -1) {
+0051CB10	PartyClient_ParsePartyStateHeaderData	loop	414	for (iVar7 = 0xf; iVar7 != 0; iVar7 = iVar7 + -1) {
+0051CB10	PartyClient_ParsePartyStateHeaderData	loop	440	} while (3 < uVar8);
+0051CB10	PartyClient_ParsePartyStateHeaderData	loop	452	} while (3 < uVar8);
+0051CB10	PartyClient_ParsePartyStateHeaderData	assert	463	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0x11f2,0,"
+0051CB10	PartyClient_ParsePartyStateHeaderData	assert	492	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0x2255,0,"
+0051CB10	PartyClient_ParsePartyStateHeaderData	assert	504	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0x2255,0,"
+0051CB10	PartyClient_ParsePartyStateHeaderData	loop	517	for (iVar7 = 0xf; iVar7 != 0; iVar7 = iVar7 + -1) {
+0051D8D0	PartyClient_ParseMemberList	assert	198	"(bVar15 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0x1290,0,"
+0051D8D0	PartyClient_ParseMemberList	assert	209	"bVar15 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",iVar18,0,expr,"""""
+0051D8D0	PartyClient_ParseMemberList	assert	222	"(bVar15 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0x1295,0,"
+005181C0	PartyClient_PreParsePartyState	assert	21	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0x135f,0,""(segment < 6)"","""");"
+005181C0	PartyClient_PreParsePartyState	assert	38	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0x1368,0,"
+005181C0	PartyClient_PreParsePartyState	assert	47	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0x1369,0,"
+005181C0	PartyClient_PreParsePartyState	assert	56	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0x136a,0,"
+005181C0	PartyClient_PreParsePartyState	assert	65	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0x136b,0,"
+005181C0	PartyClient_PreParsePartyState	copy	73	MSG_ReadData(unaff_EDI,party[1].subparties[2].links + *(int *)(puVar1 + 0xc) + 0x16,
+00518900	PartyClient_HandleReconnect	copy	31	MSG_ReadData(msg,&newSessionInfo,0x3d);
+005203F0	PartyClient_HandleNewLobby	copy	68	MSG_ReadData(msg,&newSessionInfo,0x3d);
+005203F0	PartyClient_HandleNewLobby	assert	117	"(bVar5 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\party.cpp"",0x15b4,0,"
+005203F0	PartyClient_HandleNewLobby	loop	136	for (iVar6 = 0xf; iVar6 != 0; iVar6 = iVar6 + -1) {
+00519D80	Party_DispatchInstantMessage	copy	29	MSG_ReadStringLine(msg,partyMsg,0xffe);
+0052CE20	PartyHost_HandleJoinPartyRequest	assert	66	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\partyhost.cpp"",0x16bc,0,"
+0052CE20	PartyHost_HandleJoinPartyRequest	loop	89	while (iVar7 != 0) {
+0052CE20	PartyHost_HandleJoinPartyRequest	assert	93	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\partyhost.cpp"",0x16c9,0,"
+0052CE20	PartyHost_HandleJoinPartyRequest	assert	133	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\partyhost.cpp"",0x16e4,0,"
+005297A0	PartyHost_HandleClientDisconnect	copy	22	MSG_ReadString(msg,strBuf,0x400);
+005260A0	PartyHost_HandleProfileMsg	copy	25	MSG_ReadData(msg,(void *)((int)party->memberLeagueData + memberIdx * 0x410 + 8),0x400);
+005308C0	PartyMigrate_HandleSessionInfoMsg	assert	45	"bVar11 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\../client/client.h"",0x2f6,0,"
+005308C0	PartyMigrate_HandleSessionInfoMsg	assert	55	"bVar11 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\../client/client.h"",0x2f6,0,"
+005308C0	PartyMigrate_HandleSessionInfoMsg	copy	142	MSG_ReadData(msg,sessionInfo,0x3d);
+005308C0	PartyMigrate_HandleSessionInfoMsg	assert	160	"bVar11 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\partymigrate.cpp"",0x279,0,"
+0052F680	PartyMigrate_HandleTestPacket	copy	25	MSG_ReadString(msg,(char *)&bwString,2);
+0052FB30	PartyMigrate_ClientRead	loop	35	} while (iVar2 != 0);
+005320E0	PartyProber_HandleMasterRequest	copy	81	MSG_ReadData(in_ECX,info,0x3d);
+005320E0	PartyProber_HandleMasterRequest	loop	114	for (; iVar7 != 0; iVar7 = iVar7 + -1) {
+005320E0	PartyProber_HandleMasterRequest	assert	131	"bVar5 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\partyprober.cpp"",0xb0,0,""(party)"","""");"
+005320E0	PartyProber_HandleMasterRequest	assert	151	"bVar5 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\partyprober.cpp"",0x74d,0,"
+005320E0	PartyProber_HandleMasterRequest	assert	162	"bVar5 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\partyprober.cpp"",0x751,0,"
+005320E0	PartyProber_HandleMasterRequest	loop	182	for (iVar7 = 0x26; iVar7 != 0; iVar7 = iVar7 + -1) {
+005325B0	PartyProber_HandleMasterReply	copy	36	MSG_ReadData(msg,info,0x3d);
+00905150	Demo_JumpToDollyCamKeyFrame	assert	37	"(bVar5 = Assert_MyHandler(""c:\\t6\\code\\src\\cgame\\../cgame_mp/cg_local_mp.h"",0x890,0,"
+00905150	Demo_JumpToDollyCamKeyFrame	assert	48	"(bVar5 = Assert_MyHandler(""c:\\t6\\code\\src\\cgame\\../cgame_mp/cg_local_mp.h"",0x878,0,"
+00905150	Demo_JumpToDollyCamKeyFrame	copy	65	memcpy(demo.msgBuf1,
+00905150	Demo_JumpToDollyCamKeyFrame	loop	85	while (msgType == 2) {
+0091AC20	Demo_ProcessKeyFrameJump	assert	35	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\demo\\demo_playback.cpp"",0x8d6,0,"
+0091AC20	Demo_ProcessKeyFrameJump	copy	60	memcpy(demo.msgBuf1,
+0091AC20	Demo_ProcessKeyFrameJump	loop	83	while (iVar4 == 2) {
+00911900	Demo_ReadCustomSnapshotInformation_Actors	assert	41	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\cgame\\../cgame_mp/cg_local_mp.h"",0x878,0,"
+00911900	Demo_ReadCustomSnapshotInformation_Actors	assert	50	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\cgame\\../cgame_mp/cg_local_mp.h"",0x890,0,"
+00918FD0	Demo_ParseClipCommand	assert	47	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\cgame\\../cgame_mp/cg_local_mp.h"",0x878,0,"
+00918FD0	Demo_ParseClipCommand	copy	63	memcpy((uchar *)remoteFrom,(uchar *)remoteTo,0x2a08);
+00918FD0	Demo_ParseClipCommand	copy	64	memcpy((uchar *)remoteTo,(uchar *)&demo_defaultPlayerState,0x2a08);
+00918FD0	Demo_ParseClipCommand	copy	75	memcpy((uchar *)remoteTo,(uchar *)&demo_defaultPlayerState,0x2a08);
+00918FD0	Demo_ParseClipCommand	copy	118	MSG_ReadData(msg,&(demo.playback)->clipCameraOrigin,0xc);
+00918FD0	Demo_ParseClipCommand	copy	122	MSG_ReadData(msg,data,0xc);
+00918FD0	Demo_ParseClipCommand	copy	147	MSG_ReadData(msg,&(demo.playback)->clipCameraAngles,0xc);
+00918FD0	Demo_ParseClipCommand	copy	151	MSG_ReadData(msg,&pcVar4->viewangles,0xc);
+00918FD0	Demo_ParseClipCommand	copy	187	MSG_ReadData(msg,&(demo.playback)->clipCameraOffsetOrigin,0xc);
+00918FD0	Demo_ParseClipCommand	copy	188	MSG_ReadData(msg,&(demo.playback)->clipCameraOffsetAngles,0xc);
+00918FD0	Demo_ParseClipCommand	copy	191	MSG_ReadData(msg,&(demo.playback)->freeCameraOffsetOrigin,0xc);
+00918FD0	Demo_ParseClipCommand	copy	192	MSG_ReadData(msg,&(demo.playback)->freeCameraOffsetAngles,0xc);
+00918FD0	Demo_ParseClipCommand	assert	250	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\demo\\demo_playback.cpp"",0x1620,0,"""",pcVar8);"
+0091B160	Demo_RestoreDemoPreviewPoint	assert	36	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\cgame\\../cgame_mp/cg_local_mp.h"",0x890,0,"
+0091B160	Demo_RestoreDemoPreviewPoint	assert	47	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\cgame\\../cgame_mp/cg_local_mp.h"",0x878,0,"
+0091B160	Demo_RestoreDemoPreviewPoint	copy	64	memcpy(demo.msgBuf1,(demo.playback)->demoPreviewBuf[restorePoint],
+0091B160	Demo_RestoreDemoPreviewPoint	loop	71	while (msgType == 2) {
+00913B30	Demo_ReadHeader	assert	28	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\demo\\demo_playback.cpp"",0x176d,0,"
+0091B650	Demo_ReadDemoMessage	assert	45	"(bVar10 = Assert_MyHandler(""c:\\t6\\code\\src\\demo\\demo_playback.cpp"",0x18a1,0,"
+0091B650	Demo_ReadDemoMessage	assert	54	"(bVar10 = Assert_MyHandler(""c:\\t6\\code\\src\\demo\\demo_playback.cpp"",0x18a4,0,"
+0091B650	Demo_ReadDemoMessage	assert	67	"(bVar10 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\../client/client.h"",0x305,0,"
+0091B650	Demo_ReadDemoMessage	assert	84	"(bVar10 = Assert_MyHandler(""c:\\t6\\code\\src\\demo\\demo_playback.cpp"",0x18b3,0,"
+0091B650	Demo_ReadDemoMessage	assert	152	"(bVar10 = Assert_MyHandler(""c:\\t6\\code\\src\\demo\\demo_playback.cpp"",0x18e4,0,"
+0091B650	Demo_ReadDemoMessage	assert	166	"&& (bVar10 = Assert_MyHandler(""c:\\t6\\code\\src\\demo\\demo_playback.cpp"",0x191f,0,"
+0091B650	Demo_ReadDemoMessage	assert	176	"(bVar10 = Assert_MyHandler(""c:\\t6\\code\\src\\demo\\demo_playback.cpp"",0x18ed,0,"
+0091B650	Demo_ReadDemoMessage	assert	191	"(bVar10 = Assert_MyHandler(""c:\\t6\\code\\src\\demo\\demo_playback.cpp"",0x190f,0,"
+00913FD0	Demo_ParseServerCommands	copy	38	pcVar3 = MSG_ReadString(in_ECX,strBuf,0x400);
+00913FD0	Demo_ParseServerCommands	copy	59	I_strncpyz(pcVar5->serverCommands[uVar2 & 0x7f],pcVar3,0x400);
+00913FD0	Demo_ParseServerCommands	index	59	I_strncpyz(pcVar5->serverCommands[uVar2 & 0x7f],pcVar3,0x400);
+00914250	Demo_ReadPlayerStates	copy	54	memcpy((uchar *)ppVar5,(uchar *)&ps,0x2a08);
+00914250	Demo_ReadPlayerStates	copy	64	memcpy((uchar *)&(demo.playback)->clipRecordPS,(uchar *)ppVar5,0x2a08);
+00914250	Demo_ReadPlayerStates	copy	77	memcpy((uchar *)ppVar5,(uchar *)(demo.snapshot.ps + CVar2),0x2a08);
+00914250	Demo_ReadPlayerStates	copy	81	memcpy((uchar *)&ps,(uchar *)(demo.snapshot.ps + CVar2),0x2a08);
+00914250	Demo_ReadPlayerStates	copy	83	memcpy((uchar *)__return_storage_ptr__,(uchar *)&ps,0x2a08);
+00914490	Demo_ReadPacketEntities	loop	71	while (iVar3 == 0) {
+00914490	Demo_ReadPacketEntities	assert	74	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\demo\\demo_playback.cpp"",0x1a73,0,"
+00914490	Demo_ReadPacketEntities	loop	102	} while (oldnum < iVar3);
+00914490	Demo_ReadPacketEntities	index	160	demo.snapshot.entClientMask[iVar3][0] = 0;
+00914490	Demo_ReadPacketEntities	index	166	demo.snapshot.entClientMask[iVar3][0] = iVar9;
+00914490	Demo_ReadPacketEntities	index	176	MSG_WriteBits(&(demo.playback)->clipRecordingMsg,demo.snapshot.entClientMask[iVar3][0],0x12)
+009149A0	Demo_ReadPacketClients	loop	78	for (iVar5 = 0x48; iVar5 != 0; iVar5 = iVar5 + -1) {
+009149A0	Demo_ReadPacketClients	loop	113	} while (deltaNum < iVar5);
+009149A0	Demo_ReadPacketClients	index	153	&& (CVar4 == demo.snapshot.client[iVar5].clientIndex)) &&
+00914DD0	Demo_ReadPacketActors	loop	68	while ((iVar2 == 0 && (iVar2 = MSG_ReadBit(in_EDX), iVar2 != 0))) {
+00914DD0	Demo_ReadPacketActors	loop	90	} while (oldnum < iVar2);
+00914DD0	Demo_ReadPacketActors	loop	122	for (; iVar3 != 0; iVar3 = iVar3 + -1) {
+00914DD0	Demo_ReadPacketActors	loop	131	for (; iVar3 != 0; iVar3 = iVar3 + -1) {
+009151A0	Demo_ParseClientPackets	loop	11	while (iVar1 != 0) {
+009151A0	Demo_ParseClientPackets	loop	14	while (iVar1 != 0) {
+00919A70	Demo_ParseSnapshot	copy	48	memcpy((uchar *)&(demo.playback)->prevSnapshot,(uchar *)&demo.snapshot,0x71680);
+00919A70	Demo_ParseSnapshot	copy	98	memcpy(local_2a14,(uchar *)src,count);
+00919A70	Demo_ParseSnapshot	copy	99	memcpy((uchar *)&newSnap.ps,local_2a14,0x2a08);
+00919A70	Demo_ParseSnapshot	loop	135	while (iVar5 != 0) {
+00919A70	Demo_ParseSnapshot	loop	141	while (iVar5 != 0) {
+00919A70	Demo_ParseSnapshot	loop	148	while (iVar5 != 0) {
+00919A70	Demo_ParseSnapshot	copy	160	MSG_ReadData(in_ECX,demo.spawnDebugBuffer,demo.spawnDebugBufferPos);
+00919A70	Demo_ParseSnapshot	assert	170	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\demo\\demo_playback.cpp"",0x1e62,0,"
+00919A70	Demo_ParseSnapshot	assert	202	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\demo\\demo_playback.cpp"",0x1e8c,0,"
+00919A70	Demo_ParseSnapshot	loop	229	} while ((int)uVar6 < newSnap.messageNum);
+00919A70	Demo_ParseSnapshot	copy	231	memcpy((uchar *)&pcVar4->snap,(uchar *)&newSnap,0x2a48);
+00919A70	Demo_ParseSnapshot	copy	235	memcpy((uchar *)(pcVar1 + (uVar6 & (pcVar4->snap).messageNum)),(uchar *)&pcVar4->snap,0x2a48);
+0091A1A0	Demo_ParseServerMessage	loop	52	while ((iVar4 == 0 && (iVar4 = MSG_ReadByte(msg), iVar4 != 0xe))) {
+0091A1A0	Demo_ParseServerMessage	assert	54	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\demo\\demo_playback.cpp"",0x1ef0,0,"
+0091A1A0	Demo_ParseServerMessage	assert	72	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\demo\\demo_playback.cpp"",0x1ef7,0,"""",fmt);"
+0091A1A0	Demo_ParseServerMessage	assert	93	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\demo\\demo_playback.cpp"",0x1f13,0,"
+009151F0	Demo_ReadFooter	loop	86	} while (iVar1 < demo.footer.info.taggedPlayers.count);
+009151F0	Demo_ReadFooter	copy	88	MSG_ReadString(&msg,demo.footer.info.gameType,0x100);
+009151F0	Demo_ReadFooter	copy	89	MSG_ReadString(&msg,demo.footer.info.mapName,0x100);
+009151F0	Demo_ReadFooter	copy	90	MSG_ReadString(&msg,demo.footer.info.zmGameModeGroup,0x100);
+009151F0	Demo_ReadFooter	copy	91	MSG_ReadString(&msg,demo.footer.info.zmMapStartLoc,0x100);
+009151F0	Demo_ReadFooter	copy	92	MSG_ReadString(&msg,demo.footer.info.authorName,0x20);
+009151F0	Demo_ReadFooter	copy	93	MSG_ReadString(&msg,demo.footer.info.name,0x16);
+009151F0	Demo_ReadFooter	copy	96	MSG_ReadString(&msg,demo.footer.info.description,0x40);
+009151F0	Demo_ReadFooter	loop	121	} while (iVar1 < demo.footer.numConnectedPlayers);
+009151F0	Demo_ReadFooter	loop	155	} while (iVar1 < demo.footer.numDefaultBookmarks);
+009151F0	Demo_ReadFooter	loop	176	} while (iVar1 < demo.footer.numHeliPatches);
+009151F0	Demo_ReadFooter	loop	182	for (uVar6 = (uint)(demo.footer.numHeliPatches * 0x18) >> 2; uVar6 != 0; uVar6 = uVar6 - 1) {
+008F1A00	ParseSnapshot	loop	54	} while (uVar2 < this->numGlasses);
+008F1A00	ParseSnapshot	loop	79	} while (i < uVar2);
+0068FDF0	deserialize	loop	25	} while (bVar1);
+00693F50	League_MSGReadStats	loop	22	} while (iVar1 != 0);
+00693F50	League_MSGReadStats	loop	30	} while (iVar1 != 0);
+008DFB30	LiveStats_SetStatChangedInternal	assert	23	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\live\\live_stats.cpp"",0x547,0,"
+008DFB30	LiveStats_SetStatChangedInternal	assert	51	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\live\\live_stats.cpp"",0x558,0,""(buffer)"","""");"
+008DFB30	LiveStats_SetStatChangedInternal	loop	64	while ((0 < iVar3 && (iVar3 <= decodedMsg.cursize - decodedMsg.readcount))) {
+008DFB30	LiveStats_SetStatChangedInternal	copy	65	MSG_ReadData(&decodedMsg,tmpData,iVar3);
+008DFB30	LiveStats_SetStatChangedInternal	assert	83	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\live\\live_stats.cpp"",0x56b,0,"""",fmt);"
+008EFB20	Live_ProcessFriendInstantMessage	copy	64	MSG_ReadData(msg,&message,0x60);
+007C75D0	Destructible_ReadGameState	loop	15	while (iVar2 != 0x3ff) {
+007C75D0	Destructible_ReadGameState	loop	27	} while (iVar3 != 0);
+007C7720	Demo_Destructible_ReadGameState	loop	21	while (iVar1 != 0x3ff) {
+007C7720	Demo_Destructible_ReadGameState	loop	40	} while (local_8 != 0);
+007C7720	Demo_Destructible_ReadGameState	loop	53	} while (local_8 != 0);
+006B7E80	Com_GameMode_ReadModes	assert	14	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\com_gamemodes.cpp"",0xc2,0,"
+006B8660	Com_GametypeSettings_Read	copy	35	MSG_ReadData(msg,from,iVar4);
+006B8660	Com_GametypeSettings_Read	copy	63	memcpy(s_currentGametypeSettings,buffer,count);
+006B8660	Com_GametypeSettings_Read	assert	83	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\com_gametypesettings.cpp"",iVar4,0,expr,"""");"
+006BB680	Com_SessionMode_ReadModes	assert	14	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\com_sessionmodes.cpp"",0xc6,0,"
+006BB680	Com_SessionMode_ReadModes	assert	23	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\com_sessionmodes.cpp"",199,0,"
+006BB680	Com_SessionMode_ReadModes	assert	33	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\com_sessionmodes.cpp"",0xcd,0,"
+006CA1D0	MSG_ReadBit	assert	28	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\live\\../qcommon/msg.h"",0x2d0,0,"
+006CA2E0	MSG_ReadBitsCompress	copy	18	memcpy(to,src,count);
+006CA2E0	MSG_ReadBitsCompress	assert	34	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x198,0,"""",fmt);"
+006CAD00	MSG_ReadByte	assert	24	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\live\\../qcommon/msg.h"",0x2d0,0,"
+006CAF00	MSG_ReadString	copy	6	char * __cdecl MSG_ReadString(msg_t *msg,char *string,uint maxChars)
+006CAF00	MSG_ReadString	assert	19	"bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x38b,0,""(string)"","""");"
+006CAF00	MSG_ReadString	assert	35	"bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\live\\../qcommon/msg.h"",0x2d0,0,"
+006CB000	MSG_ReadBigString	assert	20	"bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x3aa,0,""(Sys_IsMainThread())"","""""
+006CB000	MSG_ReadBigString	assert	37	"bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\live\\../qcommon/msg.h"",0x2d0,0,"
+006CB110	MSG_ReadStringLine	copy	6	char * __cdecl MSG_ReadStringLine(msg_t *msg,char *string,uint maxChars)
+006CB110	MSG_ReadStringLine	assert	27	"bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\live\\../qcommon/msg.h"",0x2d0,0,"
+006CB2A0	MSG_ReadRangedFloatBits	assert	20	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x408,0,""(f >= begin)"","""");"
+006CB2A0	MSG_ReadRangedFloatBits	assert	28	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x409,0,""(f <= end)"","""");"
+006CB350	MSG_ReadRiceGolomb	assert	34	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\live\\../qcommon/msg.h"",0x2d0,0,"
+006CB410	MSG_ReadExpGolomb0	index	37	bVar4 = msg->data[iVar3];
+006CB410	MSG_ReadExpGolomb0	assert	41	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\live\\../qcommon/msg.h"",0x2d0,0,"
+006CB410	MSG_ReadExpGolomb0	index	49	bVar4 = msg->splitData[iVar3 - msg->cursize];
+006CB5B0	MSG_ReadBits64	assert	14	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x465,0,""(bits <= 64)"","""");"
+006CB5B0	MSG_ReadBits64	assert	22	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x466,0,""(bits > 0)"","""");"
+006CB650	MSG_ReadData	copy	4	void __cdecl MSG_ReadData(msg_t *msg,void *data,int len)
+006CB650	MSG_ReadData	copy	16	memcpy(data,msg->data + iVar2,len);
+006CB650	MSG_ReadData	copy	23	memcpy(data,msg->data + iVar2,count);
+006CB650	MSG_ReadData	copy	28	memcpy(data,msg->splitData + (msg->readcount - msg->cursize),len);
+006CBA70	MSG_ReadEFlags	assert	12	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x5bd,0,""(!msg->overflowed)"",""%s"""
+006CBA70	MSG_ReadEFlags	assert	27	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x5c8,0,"
+006CBBB0	MSG_ReadRangedFloat	assert	20	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x64d,0,""(end >= begin)"",""%s""),"
+006CBBB0	MSG_ReadRangedFloat	assert	28	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x64e,0,""(precision > 0)"",""%s"")"
+006CBDD0	MSG_ReadEntityIndex	assert	40	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x6a1,0,"
+006CBF10	MSG_ReadValueNoXor	assert	18	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x70a,0,""(bits >= 0)"",""""),"
+006CBF10	MSG_ReadValueNoXor	assert	42	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\live\\../qcommon/msg.h"",0x2d0,0,"
+006CC020	MSG_ReadValue	assert	21	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x721,0,""((absbits <= 32))"","
+006CC020	MSG_ReadValue	assert	43	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\live\\../qcommon/msg.h"",0x29b,0,"""","
+006CC100	MSG_ReadDeltaAngle	assert	28	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x743,0,"
+006CC100	MSG_ReadDeltaAngle	index	36	sVar1 = g_commonAngleDeltas[uVar5];
+006CC100	MSG_ReadDeltaAngle	assert	38	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x745,0,""(delta)"",""""), !bVar3"
+006CC100	MSG_ReadDeltaAngle	assert	58	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x759,0,""(delta)"",""""), !bVar3"
+006CC270	MSG_ReadLastChangedField	assert	23	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x774,0,"
+006CC2E0	MSG_ReadNumFieldsSkipped	loop	18	} while (iVar3 == 0);
+006CC2E0	MSG_ReadNumFieldsSkipped	assert	20	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x78f,0,"
+006CC2E0	MSG_ReadNumFieldsSkipped	assert	36	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x7a6,0,"
+006CC2E0	MSG_ReadNumFieldsSkipped	loop	42	while (iVar4 == iVar3) {
+006CC2E0	MSG_ReadNumFieldsSkipped	assert	46	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x7ae,0,"
+006CC520	MSG_ReadDeltaFields	loop	25	} while (iVar3 < numFields);
+006CC520	MSG_ReadDeltaFields	assert	43	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x82b,0,"
+006CC520	MSG_ReadDeltaFields	assert	53	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x82c,0,"
+006CC520	MSG_ReadDeltaFields	loop	61	while (fieldNum = fieldNum + 1, fieldNum < iVar4) {
+006CC520	MSG_ReadDeltaFields	index	64	if (((stateFields[iVar4].offset & stateFields[iVar4].size - 1U) != 0) &&
+006CC520	MSG_ReadDeltaFields	assert	65	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x837,0,"
+006CC520	MSG_ReadDeltaFields	loop	73	} while (iVar4 != iVar3);
+006CC520	MSG_ReadDeltaFields	loop	91	} while (iVar3 < numFields);
+006CC720	MSG_ReadDeltaStruct	assert	15	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg.cpp"",0x88e,0,"
+006CD890	MSG_ReadBits	assert	17	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x28,0,"
+006CD890	MSG_ReadBits	assert	43	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\live\\../qcommon/msg.h"",0x2d0,0,"
+006CDDD0	MSG_ReadDemoRoundedFloat	index	33	fVar1 = pvVar4->v[iVar2];
+006CDEC0	MSG_ReadDeltaField	assert	31	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x335,0,""(!msg->overflowed)"","
+006CDEC0	MSG_ReadDeltaField	assert	39	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x34b,0,"
+006CDEC0	MSG_ReadDeltaField	assert	55	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x352,0,"
+006CDEC0	MSG_ReadDeltaField	assert	125	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x3b2,0,"
+006CDEC0	MSG_ReadDeltaField	assert	154	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x3d2,0,"
+006CDEC0	MSG_ReadDeltaField	copy	367	MSG_ReadData(msg,toF,4);
+006CDEC0	MSG_ReadDeltaField	assert	375	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x4b6,0,"
+006CEA30	MSG_ReadDeltaEntityStruct	assert	45	"(bVar6 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x501,0,"
+006CEA30	MSG_ReadDeltaEntityStruct	assert	53	"(bVar6 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x510,0,"
+006CEA30	MSG_ReadDeltaEntityStruct	loop	69	for (iVar7 = 0x3e; iVar7 != 0; iVar7 = iVar7 + -1) {
+006CEA30	MSG_ReadDeltaEntityStruct	assert	112	"(bVar6 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x55e,0,"
+006CEA30	MSG_ReadDeltaEntityStruct	assert	120	"(bVar6 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x55f,0,"
+006CEA30	MSG_ReadDeltaEntityStruct	assert	129	"(bVar6 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x566,0,"
+006CEA30	MSG_ReadDeltaEntityStruct	copy	138	memcpy((uchar *)bitFieldsChanged,(uchar *)((pNVar9->bitFields).array + uVar14 * uVar11),uVar14 * 4
+006CEA30	MSG_ReadDeltaEntityStruct	loop	142	while (iVar8 != 0) {
+006CEA30	MSG_ReadDeltaEntityStruct	index	145	bitFieldsChanged[iVar7 >> 5] = bitFieldsChanged[iVar7 >> 5] ^ 1 << ((byte)iVar7 & 0x1f);
+006CEA30	MSG_ReadDeltaEntityStruct	index	166	uVar12 = (bitFieldsChanged[uVar11] >> 1 & 0x55555555) +
+006CEA30	MSG_ReadDeltaEntityStruct	index	167	(bitFieldsChanged[uVar11] & 0x55555555);
+006CEA30	MSG_ReadDeltaEntityStruct	index	172	uVar12 = (bitFieldsChanged[uVar11 + 1] >> 1 & 0x55555555) +
+006CEA30	MSG_ReadDeltaEntityStruct	index	173	(bitFieldsChanged[uVar11 + 1] & 0x55555555);
+006CEA30	MSG_ReadDeltaEntityStruct	loop	179	} while (uVar11 < uVar14);
+006CEA30	MSG_ReadDeltaEntityStruct	index	182	uVar11 = (bitFieldsChanged[uVar11] >> 1 & 0x55555555) + (bitFieldsChanged[uVar11] & 0x55555555);
+006CEA30	MSG_ReadDeltaEntityStruct	assert	190	"(bVar6 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x597,0,""(etype >= 0)"",""""),"
+006CEA30	MSG_ReadDeltaEntityStruct	index	213	if ((bitFieldsChanged[uVar11 >> 5] & 1 << ((byte)uVar11 & 0x1f)) == 0) {
+006CEA30	MSG_ReadDeltaEntityStruct	loop	230	} while (uVar11 < stateFieldList->count);
+006CEA30	MSG_ReadDeltaEntityStruct	assert	233	"(bVar6 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x5cf,0,"
+006CEA30	MSG_ReadDeltaEntityStruct	assert	271	"(bVar6 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x5d8,0,"
+006CF010	MSG_ReadDeltaArchivedEntity	assert	19	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x4dd,0,"
+006CF010	MSG_ReadDeltaArchivedEntity	assert	29	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x4dd,0,"
+006CF110	MSG_ReadDeltaHudElems	assert	30	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x618,0,"
+006CF110	MSG_ReadDeltaHudElems	assert	62	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x631,0,"
+006CF110	MSG_ReadDeltaHudElems	assert	72	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x632,0,"
+006CF110	MSG_ReadDeltaHudElems	loop	80	while (fieldNum = fieldNum + 1, fieldNum < iVar9) {
+006CF110	MSG_ReadDeltaHudElems	loop	86	} while (iVar9 < iVar8);
+006CF110	MSG_ReadDeltaHudElems	loop	89	while (iVar9 = iVar9 + 1, iVar9 < (int)uVar1) {
+006CF110	MSG_ReadDeltaHudElems	assert	93	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x65e,0,"
+006CF110	MSG_ReadDeltaHudElems	assert	101	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x65f,0,"
+006CF110	MSG_ReadDeltaHudElems	assert	110	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x662,0,"
+006CF110	MSG_ReadDeltaHudElems	assert	120	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x665,0,"
+006CF110	MSG_ReadDeltaHudElems	assert	130	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x668,0,"
+006CF110	MSG_ReadDeltaHudElems	assert	139	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x66b,0,"
+006CF110	MSG_ReadDeltaHudElems	index	152	puVar10 = &to[iVar6].type;
+006CF110	MSG_ReadDeltaHudElems	assert	159	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x672,0,"
+006CF110	MSG_ReadDeltaHudElems	loop	167	} while (iVar6 < count);
+006CF4B0	MSG_ReadDeltaPlayerstate	copy	66	memcpy((uchar *)remoteTo,(uchar *)remoteFrom,0x2a08);
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	93	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x72d,0,""(lc >= 0)"",""""),"
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	113	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x740,0,"
+006CF4B0	MSG_ReadDeltaPlayerstate	loop	131	} while (iVar9 < iVar6);
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	137	"bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x751,0,"
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	147	"bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x752,0,"
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	163	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x75a,0,"
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	177	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x75c,0,"
+006CF4B0	MSG_ReadDeltaPlayerstate	loop	196	} while (iVar6 < lc);
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	199	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x773,0,"
+006CF4B0	MSG_ReadDeltaPlayerstate	loop	212	} while (iVar6 < numFields);
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	229	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x6e6,0,"
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	239	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x6e7,0,"
+006CF4B0	MSG_ReadDeltaPlayerstate	copy	247	memcpy((uchar *)bitFieldsChanged,(uchar *)((pNVar7->bitFields).array + uVar1 * uVar8),uVar1 * 4)
+006CF4B0	MSG_ReadDeltaPlayerstate	loop	251	while (iVar9 != 0) {
+006CF4B0	MSG_ReadDeltaPlayerstate	index	254	bitFieldsChanged[iVar6 >> 5] = bitFieldsChanged[iVar6 >> 5] ^ 1 << ((byte)iVar6 & 0x1f);
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	276	"(bVar5 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x70c,0,"
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	290	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\qcommon\\msg_mp.cpp"",0x70e,0,"
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	322	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\../client/client.h"",0x29d,0,"
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	330	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\../client/client.h"",0x2a4,0,"
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	363	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\../client/client.h"",0x29d,0,"
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	371	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\../client/client.h"",0x2a4,0,"
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	403	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\../client/client.h"",0x29d,0,"
+006CF4B0	MSG_ReadDeltaPlayerstate	assert	411	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\client_mp\\../client/client.h"",0x2a4,0,"
+006CF4B0	MSG_ReadDeltaPlayerstate	loop	533	} while (field != (NetField *)0x0);
+006CF4B0	MSG_ReadDeltaPlayerstate	loop	542	while (iVar6 != 0) {
+006CF4B0	MSG_ReadDeltaPlayerstate	index	549	ppVar12->ammoNotInClip[iVar6].count = iVar9;
+006CF4B0	MSG_ReadDeltaPlayerstate	loop	559	while (iVar6 != 0) {
+006CF4B0	MSG_ReadDeltaPlayerstate	index	566	ppVar12->ammoInClip[iVar6].count = iVar9;
+006CF4B0	MSG_ReadDeltaPlayerstate	loop	593	} while (field != (NetField *)0x0);
+006D3530	Netchan_Process	copy	218	memcpy(chan->fragmentBuffer + fragmentOffset,msg->data + msg->readcount,fragmentSize);
+006D3530	Netchan_Process	loop	228	} while (iVar27 <= fragmented);
+006D3530	Netchan_Process	copy	240	memcpy(msg->data + 4,chan->fragmentBuffer,chan->fragmentLength);
+006E4E20	SV_ReceiveStats	assert	55	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server\\sv_client.cpp"",0x60,0,"
+006E4E20	SV_ReceiveStats	assert	65	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server\\sv_client.cpp"",0x61,0,""((size > 0))"","
+006E4E20	SV_ReceiveStats	assert	79	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server\\sv_client.cpp"",0x62,0,"
+006E4E20	SV_ReceiveStats	copy	87	MSG_ReadData(msg,drop->stats + uVar5 * 0x4c8,size);
+006E57E0	SV_AuthClient	assert	19	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\server\\sv_client.cpp"",0x1d2,0,"
+006E57E0	SV_AuthClient	copy	27	MSG_ReadData(msg,authBlob,authBlobSize);
+006F5DF0	HandleRatingMsg	loop	57	} while (iVar4 < iVar2);
+006F6070	SV_MigrationPacket	assert	24	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\server\\sv_migration.cpp"",0x46a,0,"
+006F6070	SV_MigrationPacket	assert	40	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\server\\sv_migration.cpp"",0x471,0,"
+006E89C0	SV_ProcessClientCommands	assert	41	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_client_mp.cpp"",0xd7c,0,"
+006E89C0	SV_ProcessClientCommands	copy	53	s1 = MSG_ReadString(in_ECX,local_408,0x400);
+006E89C0	SV_ProcessClientCommands	assert	75	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_client_mp.cpp"",0xda8,0,"
+006E89C0	SV_ProcessClientCommands	assert	96	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_client_mp.cpp"",0xdba,0,"
+006EA840	SV_UserMove	assert	52	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_client_mp.cpp"",0xe29,0,"
+006EA840	SV_UserMove	assert	72	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_client_mp.cpp"",0xe3f,0,"""","
+006EA840	SV_UserMove	assert	99	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_client_mp.cpp"",0xe5b,0,""(ps)"","
+006EA840	SV_UserMove	assert	107	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_client_mp.cpp"",0xe5c,0,"
+006EA840	SV_UserMove	loop	211	} while (i < iVar7);
+006EA840	SV_UserMove	index	288	if ((puVar12->serverTime <= (int)nullcmd[iVar9].weaponData) &&
+006EA840	SV_UserMove	loop	294	} while (iVar7 != 0);
+006EA840	SV_UserMove	assert	302	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_client_mp.cpp"",0xe46,0,"""","
+006EA840	SV_UserMove	assert	314	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_client_mp.cpp"",0xe37,0,"""",pcVar4);"
+006EB430	SV_ExecuteClientMessage	assert	33	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_client_mp.cpp"",0xf5a,0,"
+006EB430	SV_ExecuteClientMessage	assert	69	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_client_mp.cpp"",0xfb3,0,"
+006EB430	SV_ExecuteClientMessage	assert	87	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_client_mp.cpp"",0xfbd,0,"
+006F13D0	SV_ConnectionlessPacket	copy	40	pcVar3 = MSG_ReadStringLine(msg,strBuf,0x400);
+006F13D0	SV_ConnectionlessPacket	assert	43	"(bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\../qcommon/cmd.h"",0xec,0,"
+006F1780	SV_PacketEvent	assert	21	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_main_mp.cpp"",0x664,0,"
+006F1780	SV_PacketEvent	assert	72	"bVar2 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_main_mp.cpp"",0x6bb,0,"
+006F4000	validateAndGetCmd	copy	41	MSG_ReadData(in_ECX,tmpString,8);
+006F4680	SVC_Perf	copy	21	MSG_ReadData(payload,&uStack_1011c,4);
+006FBFA0	SV_HasCachedSnapshotInternal	assert	47	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"",0x11c,0,"
+006FBFA0	SV_HasCachedSnapshotInternal	assert	84	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"","
+006F8EE0	SV_GetCachedSnapshotInternal	assert	53	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"",0x18a,0,"
+006F8EE0	SV_GetCachedSnapshotInternal	assert	76	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"",0x19e,0,"
+006F8EE0	SV_GetCachedSnapshotInternal	assert	115	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"",0x332,"
+006F8EE0	SV_GetCachedSnapshotInternal	loop	147	while (iVar6 != 0) {
+006F8EE0	SV_GetCachedSnapshotInternal	assert	161	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"","
+006F8EE0	SV_GetCachedSnapshotInternal	assert	169	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"","
+006F8EE0	SV_GetCachedSnapshotInternal	loop	185	while (iVar6 != 0) {
+006F8EE0	SV_GetCachedSnapshotInternal	assert	194	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"","
+006F8EE0	SV_GetCachedSnapshotInternal	loop	210	while (iVar6 != 0x3ff) {
+006F8EE0	SV_GetCachedSnapshotInternal	assert	242	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"",0x3c9,"
+006F8EE0	SV_GetCachedSnapshotInternal	assert	250	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"",0x3ca,"
+006F8EE0	SV_GetCachedSnapshotInternal	assert	258	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"",0x3cb,"
+006F8EE0	SV_GetCachedSnapshotInternal	assert	267	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"",0x3cc,"
+006F8EE0	SV_GetCachedSnapshotInternal	assert	276	") && (bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"","
+006F8EE0	SV_GetCachedSnapshotInternal	assert	285	"&& (bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"","
+006F8EE0	SV_GetCachedSnapshotInternal	assert	294	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"",0x3cf,"
+006F8EE0	SV_GetCachedSnapshotInternal	assert	309	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"",0x1d4,0,"
+006F8EE0	SV_GetCachedSnapshotInternal	assert	330	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"","
+006F8EE0	SV_GetCachedSnapshotInternal	loop	374	while (iVar6 != 0) {
+006F8EE0	SV_GetCachedSnapshotInternal	assert	377	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"","
+006F8EE0	SV_GetCachedSnapshotInternal	loop	398	} while ((int)CVar9 < newnum);
+006F8EE0	SV_GetCachedSnapshotInternal	assert	404	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+006F8EE0	SV_GetCachedSnapshotInternal	assert	423	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+006F8EE0	SV_GetCachedSnapshotInternal	assert	432	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+006F8EE0	SV_GetCachedSnapshotInternal	assert	456	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+006F8EE0	SV_GetCachedSnapshotInternal	assert	471	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+006F8EE0	SV_GetCachedSnapshotInternal	assert	479	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+006F8EE0	SV_GetCachedSnapshotInternal	loop	507	while (iVar7 != 0) {
+006F8EE0	SV_GetCachedSnapshotInternal	assert	510	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"","
+006F8EE0	SV_GetCachedSnapshotInternal	loop	531	} while (iVar6 < newnum);
+006F8EE0	SV_GetCachedSnapshotInternal	assert	537	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+006F8EE0	SV_GetCachedSnapshotInternal	assert	546	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+006F8EE0	SV_GetCachedSnapshotInternal	assert	571	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+006F8EE0	SV_GetCachedSnapshotInternal	assert	582	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+006F8EE0	SV_GetCachedSnapshotInternal	assert	606	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"","
+006F8EE0	SV_GetCachedSnapshotInternal	assert	624	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+006F8EE0	SV_GetCachedSnapshotInternal	assert	639	"bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+006F8EE0	SV_GetCachedSnapshotInternal	assert	650	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+006F8EE0	SV_GetCachedSnapshotInternal	assert	660	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+006F8EE0	SV_GetCachedSnapshotInternal	loop	675	} while ((int)uVar14 < newnum);
+006F8EE0	SV_GetCachedSnapshotInternal	assert	690	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+006F8EE0	SV_GetCachedSnapshotInternal	assert	698	"(bVar3 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+006F8EE0	SV_GetCachedSnapshotInternal	loop	712	} while (newnum != 0x3ff);
+006FC1D0	SV_GetEarliestArchivedClientInfoTime	assert	30	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"",0x596,0,"
+006FC1D0	SV_GetEarliestArchivedClientInfoTime	assert	46	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"",0xa4,0"
+006FC1D0	SV_GetEarliestArchivedClientInfoTime	assert	72	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"","
+006FC1D0	SV_GetEarliestArchivedClientInfoTime	index	105	iVar6 = svs.archivedSnapshotFrames[iVar10 % 0x4b0].start;
+006FC1D0	SV_GetEarliestArchivedClientInfoTime	assert	107	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"","
+006FC1D0	SV_GetEarliestArchivedClientInfoTime	assert	122	"(bVar4 = Assert_MyHandler(""c:\\t6\\code\\src\\server_mp\\sv_snapshot_caching_mp.cpp"""
+0079B230	Sys_GetPacket	assert	63	"(bVar19 = Assert_MyHandler(""c:\\t6\\code\\src\\win32\\win_net.cpp"",0x18a,0,"
+0079B230	Sys_GetPacket	copy	95	memcpy(net_message->data,local_4f8,count);

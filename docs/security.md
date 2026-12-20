@@ -140,7 +140,10 @@ override dropping them, and every well-formed request handled the same.
 
 ## The wider audit
 
-The network readers in the Store builds were enumerated from the reference server by walking every caller of
+The network readers are listed by `tools/inventory/net_readers.py` (`analysis/CoDMPServer_PC/netread/`): every
+server function that calls `MSG_Read*`, `LobbyMsg_Read*`, `bdByteBuffer::read*` or `bdBitBuffer::read*` (185 besides
+the primitives), with its assert-only bounds, copies, read-driven indexes and loops, its Store pair and any patch. They
+were first enumerated by walking every caller of
 `MSG_Read*` / `LobbyMsg_Read*` / `bdByteBuffer::read*` (about 80 functions across `cl_parse`, `party*`,
 `partymigrate`, `partyprober`, `sv_*`, `cl_voice`, `netchan`, the DemonWare lobby code, and the gamestate readers).
 The Store Zombies copies of the MP readers in this report are mapped and covered as well (see the addresses above and
