@@ -180,6 +180,10 @@ streaming budgets.
 
 - **Official servers cut,** as for Ghosts and BO3: no Demonware, Xbox Live or Store traffic. The engine's own UDP
   networking stays, for peer/LAN play and our own server later.
+- **Our own online server (planned), in Rust:** the Demonware protocol the local service speaks, for many players:
+  accounts, stats and the profile's files, groups and their player counts, presence, matchmaking, parties, friends.
+  It replays `tests/demonware/parity_vectors.json`, the protocol's contract recorded from the in-game C++ service
+  (`enhanced/demonware/local_service.cpp`), so the two stay in step.
 - **External DLLs:** replace or reimplement them natively where they tie the game to vendors.
   - `XCurl.dll`: **true source-level reconstruction** of the used entry points and their transitive internal graph, from the pinned Store DLL; explicitly remove any unnecessary vendor-service callers.
   - `xgameruntime.dll` (GDK): offline implementation, as BO3.

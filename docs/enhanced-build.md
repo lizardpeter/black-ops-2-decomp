@@ -564,10 +564,12 @@ after start instead of 11.4 s, and the Online menu opened as soon as it was sele
 The game's own multiplayer networking uses a loopback public address (the native address override) with UPnP off.
 
 `tests/demonware/test_local_service.py` builds the service's protocol core (`enhanced/demonware/local_service.cpp`)
-for the host and replays `tests/demonware/parity_vectors.json`, what the standalone Go service in
-`services/demonware` (the service this replaced, kept as the base for a future online server) does on the same 181
-lobby frames and 11 auth frames, byte for byte; plus that service's own checks of tickets and the publisher folder.
-After changing the Go service, regenerate the vectors (`services/demonware/parity_test.go` says how).
+for the host and replays `tests/demonware/parity_vectors.json`: 11 auth frames and 184 lobby frames on one
+connection (`tests/demonware/vectors.py` makes them, deterministically) and the core's replies, byte for byte; plus
+the checks of tickets, the publisher folder and the globe's heatmap. The core is the reference: after a deliberate
+change to the protocol, `--write` records its new replies (review the diff). The file is the protocol's contract, for
+any other implementation of the service to replay as well (the online server, which is to be written in Rust; the Go
+service that came before this one was removed).
 
 In a loopback-only Wine run, the multiplayer client authenticated the lobby, accepted the server-time
 and region replies, and requested and uploaded local profile files. The generated publisher

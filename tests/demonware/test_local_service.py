@@ -1,10 +1,12 @@
-"""The enhanced build's in-process Demonware service (enhanced/demonware/local_service.cpp) against the standalone
-service it replaced (services/demonware): the protocol core built for the host, replaying parity_vectors.json (what
-the standalone service does on the same lobby traffic, written by services/demonware/parity_test.go), plus the
-checks of the standalone service's own tests that the vectors don't cover (auth tickets and their one use, the
-publisher folder).
+"""The enhanced build's in-process Demonware service (enhanced/demonware/local_service.cpp): its protocol core built for
+the host, replaying parity_vectors.json (the lobby traffic in vectors.py and the core's recorded replies: the
+protocol's contract, which any other implementation replays too), plus the checks the vectors don't cover (auth
+tickets and their one use, the publisher folder, the globe's heatmap).
 
-    python3 tests/demonware/test_local_service.py originals/t6mp_msstore.exe
+    python3 tests/demonware/test_local_service.py originals/t6mp_msstore.exe [--write]
+
+--write records the core's replies to vectors.py's traffic as the new parity_vectors.json (after a deliberate change
+to the protocol: review the diff).
 """
 import ctypes as C
 import hashlib
@@ -21,6 +23,7 @@ from cryptography.hazmat.decrepit.ciphers.algorithms import TripleDES
 from cryptography.hazmat.primitives.ciphers import Cipher, modes
 
 import tiger
+import vectors as traffic
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -149,45 +152,55 @@ def bundle_entries(file):
     return out
 
 
-def check_vectors(svc, vectors):
-    key = bytes.fromhex(vectors["key"])
-    # the lobby auth frames: a ticket the service issued, then the hello and the frame
+def replay(svc, boxes):
+    """The core's answers to vectors.py's traffic: the auth frames (title and ticket where the lobby accepts one) and
+    the replies to the task frames, in order on one connection."""
     hello = bytes([200, 0, 0, 0, 255, 255, 0, 0])
-    for v in vectors["auth"]:
-        payload = bytes.fromhex(v["payload"])
-        # (a title of 0 decodes, but neither service signs in without a title, so there's no ticket for it)
-        opens = bool(v["ticket"]) and v["title"] != 0
-        if opens:
-            svc.p.random += bytes(24) + bytes.fromhex(v["ticket"])
-            assert svc.auth(v["title"]), "the service issued no ticket"
+    auth = []
+    for payload in traffic.auth_payloads():
+        decoded = traffic.decode_lobby_auth(payload)
+        vector = {"payload": payload.hex(), "title": 0, "ticket": ""}
+        # (a title of 0 decodes, but the service signs in no one without a title, so there's no ticket for it)
+        if decoded and decoded[0]:
+            svc.p.random += bytes(24) + decoded[1]
+            assert svc.auth(decoded[0]), "the service issued no ticket"
         session, ack = svc.handshake(hello, payload)
-        assert (session is not None) == opens, v
         if session is not None:
             assert ack[:7] == bytes([11, 0, 0, 0, 0, 4, 10]), ack.hex()
             assert svc.handshake(hello, payload)[0] is None, "a ticket was accepted twice"
-    session = C.create_string_buffer(struct.pack("<Q", 1) + key)
-    for v in vectors["frames"]:
-        got = svc.frame(session, bytes.fromhex(v["frame"]), bytes.fromhex(v["seed"]))
-        want = v["reply"]
-        if v["kind"] == "bytes" or want in ("close", "") or got in ("close", ""):
-            assert got == want, (v["name"], got[:120], want[:120])
-            continue
-        g, w = decrypt_reply(key, bytes.fromhex(got)), decrypt_reply(key, bytes.fromhex(want))
-        if v["kind"] == "time":
-            assert g[:-8] == w[:-8] and struct.unpack_from("<I", g, len(g) - 8)[0] == svc.p.unix, v["name"]
-        else:  # the bundle: the same entries and contents, compressed differently
-            name = v["name"].split()[1]
-            expect = next(b for b in vectors["bundles"] if b["name"] == f"online_tu17_{name}_english.wad")
-            for reply in (g, w):
-                assert reply[:21] == w[:21] and reply[21:31] == bytes([8, 1, 0, 0, 0, 8, 1, 0, 0, 0]), reply[:40].hex()
-                size = struct.unpack_from("<I", reply, 33)[0]
-                assert bundle_entries(reply[37:37 + size]) == expect["entries"], v["name"]
-    print(f"parity: {len(vectors['auth'])} auth frames and {len(vectors['frames'])} lobby frames as the standalone "
-          "service", flush=True)
+            vector["title"], vector["ticket"] = decoded[0], decoded[1].hex()
+        auth.append(vector)
+    session = C.create_string_buffer(struct.pack("<Q", 1) + traffic.KEY)
+    frames = [{"name": name, "frame": frame.hex(), "seed": seed.hex(), "reply": svc.frame(session, frame, seed)}
+              for name, frame, seed in traffic.frames(boxes)]
+    return {"key": traffic.KEY.hex(), "auth": auth, "frames": frames, "bundles": traffic.BUNDLES}
+
+
+def check_vectors(got, vectors):
+    assert vectors["key"] == got["key"] and vectors["bundles"] == got["bundles"]
+    for what in ("auth", "frames"):
+        assert len(vectors[what]) == len(got[what]), (what, len(vectors[what]), len(got[what]))
+        for want, have in zip(vectors[what], got[what]):
+            assert want == have, (what, want.get("name"), {k: str(v)[:120] for k, v in want.items()},
+                                  {k: str(v)[:120] for k, v in have.items()})
+    # what the replies say, beyond being the recorded bytes: the time is the platform's, the bundles hold BUNDLES
+    key = bytes.fromhex(vectors["key"])
+    for v in got["frames"]:
+        if v["name"] == "time":
+            g = decrypt_reply(key, bytes.fromhex(v["reply"]))
+            assert struct.unpack_from("<I", g, len(g) - 8)[0] == 1_700_000_000, g.hex()
+        elif v["name"].startswith("bundle "):
+            g = decrypt_reply(key, bytes.fromhex(v["reply"]))
+            assert g[21:31] == bytes([8, 1, 0, 0, 0, 8, 1, 0, 0, 0]), g[:40].hex()
+            size = struct.unpack_from("<I", g, 33)[0]
+            expect = next(b for b in vectors["bundles"] if b["name"] == f"online_tu17_{v['name'][7:]}_english.wad")
+            assert bundle_entries(g[37:37 + size]) == expect["entries"], v["name"]
+    print(f"vectors: {len(vectors['auth'])} auth frames and {len(vectors['frames'])} lobby frames as recorded",
+          flush=True)
 
 
 def check_auth(svc):
-    """services/demonware/main_test.go and lobby_test.go's checks of the tickets."""
+    """The sign-in tickets: their contents, one use each, for their title, within a minute, 128 waiting at most."""
     response = json.loads(svc.auth(2410, 21))
     assert (response["auth_task"], response["code"], response["iv_seed"]) == (45, 700, 21), response
     import base64
@@ -225,8 +238,7 @@ def check_auth(svc):
     assert issued == 128, issued
     svc.p.ms += 61_000
     assert svc.auth(2410), "expired sign-ins were still counted"
-    print("auth: tickets, their one use, title, expiry and the 128 pending limit as the standalone service",
-          flush=True)
+    print("auth: tickets, their one use, title, expiry and the 128 pending limit", flush=True)
 
 
 def globe_pixels(heatmap):
@@ -296,8 +308,7 @@ def check_heatmap(svc, key):
 
 
 def check_publisher_folder(svc, key):
-    """services/demonware/tasks_test.go's TestPublisherFileReply: a folder of publisher files in place of the
-    generated bundles."""
+    """A folder of publisher files in place of the generated ones."""
     svc.p.folder = True
     svc.p.publisher = {"startup.wad": bytes([42, 53]), "big.wad": bytes(65492), "online_tu17_mp_english.wad": b"x"}
     session = C.create_string_buffer(struct.pack("<Q", 1) + key)
@@ -320,19 +331,23 @@ def check_publisher_folder(svc, key):
     print("publisher folder: files by name, no paths or device names, the size limit", flush=True)
 
 
-def main(exe):
+def main(exe, write=False):
     global BOXES
     BOXES = tiger.load_sboxes(exe)
-    vectors = json.loads((HERE / "parity_vectors.json").read_text())
+    path = HERE / "parity_vectors.json"
     with tempfile.TemporaryDirectory() as tmp:
         lib = build(tmp)
         svc = Service(lib, Platform(BOXES))
-        check_vectors(svc, vectors)
+        got = replay(svc, BOXES)
+        if write:
+            path.write_text(json.dumps(got, indent=1) + "\n")
+            print(f"wrote {path.relative_to(ROOT)}: {len(got['auth'])} auth frames, {len(got['frames'])} lobby frames")
+        check_vectors(got, json.loads(path.read_text()))
         check_auth(svc)
-        check_publisher_folder(svc, bytes.fromhex(vectors["key"]))
-        check_heatmap(svc, bytes.fromhex(vectors["key"]))
+        check_publisher_folder(svc, traffic.KEY)
+        check_heatmap(svc, traffic.KEY)
         assert svc.p.profile.get("a b/../c:d") == bytes([4]), "a profile file's name wasn't kept as given"
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], "--write" in sys.argv)
