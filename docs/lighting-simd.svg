@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 266" width="1080" height="266" role="img" aria-labelledby="title desc">
+  <title id="title">Model lighting conversion time per 4 × 4 × 4 volume</title>
+  <desc id="desc">Median across eleven Linux host runs, in nanoseconds. The test reference took 221.03, SSE2 took 87.72 and AVX2 took 46.87. Lower is faster.</desc>
+  <rect width="1080" height="266" fill="#10161b"/>
+  <g font-family="Arial,Helvetica,sans-serif" font-size="23" fill="#f4f5ef">
+    <text x="32" y="43" font-weight="bold">Model lighting · CPU time per volume</text>
+    <text x="1046" y="43" text-anchor="end" font-size="20" fill="#b3c9d4">Nanoseconds · lower is faster</text>
+    <path d="M182 64V217M332 64V217M482 64V217M632 64V217M782 64V217" stroke="#34424c" stroke-dasharray="3 4"/>
+    <text x="32" y="97">Reference</text>
+    <rect x="182" y="79" width="663.09" height="21" fill="#b3c9d4"/>
+    <text x="862.09" y="97" fill="#b3c9d4" font-weight="bold">221.03 ns</text>
+    <text x="32" y="151">SSE2</text>
+    <rect x="182" y="133" width="263.16" height="21" fill="#ffad60"/>
+    <text x="462.16" y="151" fill="#ffad60" font-weight="bold">87.72 ns  ·  2.52×</text>
+    <text x="32" y="205">AVX2</text>
+    <rect x="182" y="187" width="140.61" height="21" fill="#ff7822"/>
+    <text x="339.61" y="205" fill="#ff7822" font-weight="bold">46.87 ns  ·  4.72×</text>
+    <text x="32" y="246" fill="#b3c9d4" font-size="19">AMD EPYC 9V74   /   GCC 14.2   /   11 runs   /   CPU conversion only</text>
+  </g>
+</svg>
