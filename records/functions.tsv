@@ -1163,3 +1163,5 @@ t6zm_msstore	1401F0C90	matches	src/client_mp/partymigrate.cpp	PartyMigrate_Clien
 t6zm_msstore	1401BB7E0	matches	src/client/cl_parse.cpp	CL_ParseGamestate (as Store MP 1401BA390); tests/differential/test_cl_parse_gamestate.py
 t6mp_msstore	140233D40	matches	src/dynentity/dynentity_gamestate.cpp	DynEnt_ReadGameState (Store inline DynEnt_Get*/CL_LocalClient_IsFirstActive; in-range records); tests/differential/test_dynentity_gamestate.py
 t6zm_msstore	140232510	matches	src/dynentity/dynentity_gamestate.cpp	DynEnt_ReadGameState (as Store MP 140233D40); tests/differential/test_dynentity_gamestate.py
+CoDMPServer_PC	00859E90	matches	src/ddl/ddl_buffer.cpp	DDL_Buffer_WriteBits; tests/differential/test_ddl_buffer.py
+CoDMPServer_PC	00857990	matches	src/ddl/ddl_api.cpp	DDL_SetRawBytes; tests/differential/test_ddl_buffer.py
