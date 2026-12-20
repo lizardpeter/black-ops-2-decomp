@@ -172,5 +172,25 @@ Continuing the audit from `net_readers.py` (the host-to-client party path and th
   assert-free class as B0143-B0147; reachable from a peer's stat-sync message. The fix bounds the copy to the buffer
   (drop or ignore an over-long field) once the reader is reconstructed.
 
+Audit pass 2 (this session) swept the party, migration, voice, stats and snapshot readers down `net_readers.py`'s
+ranking. Reviewed and found still-bounded in the Store build (the originals phrase some bounds as asserts, but the
+Store keeps the `cmp`/clamp):
+
+- `Party_ReadMemberField` — `field->size`/`field->offset` are the static schema's, not the wire's; the value read is a
+  fixed-width field write.
+- `CL_VoicePacket` — a 260-byte `voicePacket` with a one-byte (<= 255) size and a corrupt-packet reject.
+- `bdByteBuffer::readBlob` (all the DemonWare `deserialize` readers) — clamps the read to `min(wireLength, *capacity)`
+  and only logs when the wire length is larger; the DemonWare blobs are backend-facing, not P2P.
+- `CL_ParsePacketEntities` — the delta path is modulo-bounded by `numParseEntities`; the no-delta path walks a
+  sequential pointer, so the `index < nextNoDeltaEntity` assert guards a consistency check, not an array write.
+- `CL_ParseServerMessage` (byte command index < 255), `SV_UserMove` / `SV_ExecuteClientMessage` /
+  `SV_ProcessClientCommands` (client found by address, so the index is bounded by the lookup), and the
+  `PartyClient_ParsePartyStateHeaderData` slot counts (they reach `Dvar_SetInt(party_maxplayers)`, which clamps to the
+  dvar domain, and `Com_SetPrivateClients`, not a fixed array) are bounded or non-indexing.
+
+The one confirmed network-reachable memory-safety bug this pass found that is not already fixed is B0148
+(`LiveStats_SetStatChangedInternal`). Its enhanced fix is in progress (the handler is heavily inlined in the Store
+build, so it is a full reconstruction before the bound can be added).
+
 Until the planned entries are fixed, treat public P2P lobbies on the Store
 build as unsafe, exactly as the community guidance for these titles does.
