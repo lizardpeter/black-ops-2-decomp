@@ -148,6 +148,30 @@ def frames(boxes):
     task("time", typed_task(0x0C, 6))
     for mode in ("mp", "zm"):
         task("bundle " + mode, typed_task(0x0A, 7, file(f"online_tu17_{mode}_english.wad")))
+    # groups: the player counts (a typed array: tag 108, element type 8 (uint32), its size in bytes, its count, the
+    # IDs: the Store client's setGroups for groups 0 and 293 is 6C 08 08000000 02000000 00000000 25010000)
+    def ids(*values, size=None, count=None, tag=108, kind=8):
+        raw = b"".join(struct.pack("<I", v) for v in values)
+        return bytes([tag, kind]) + struct.pack("<II", len(raw) if size is None else size,
+                                               len(values) if count is None else count) + raw
+    task("group counts before any", typed_task(0x1C, 4, ids(0, 1, 293)))
+    task("groups set", typed_task(0x1C, 1, ids(0, 293)))
+    task("group counts", typed_task(0x1C, 4, ids(0, 1, 293, 1023)))
+    task("groups set again", typed_task(0x1C, 1, ids(1, 31, 32, 1023)))
+    task("group counts after", typed_task(0x1C, 4, ids(0, 1, 31, 32, 293, 1023)))
+    task("group counts none", typed_task(0x1C, 4, ids()))
+    task("group counts past the table", typed_task(0x1C, 4, ids(5, 1024)))
+    task("groups set past the table", typed_task(0x1C, 1, ids(4, 4096)))
+    task("group counts kept after a bad set", typed_task(0x1C, 4, ids(1, 4)))
+    task("groups set wrong size", typed_task(0x1C, 1, ids(1, 2, size=4)))
+    task("groups set short", typed_task(0x1C, 1, ids(1, 2, size=800, count=200)))  # 200 IDs claimed, 2 sent
+    task("groups set wrong tag", typed_task(0x1C, 1, ids(1, tag=109)))
+    task("groups set wrong element type", typed_task(0x1C, 1, ids(1, kind=10)))
+    task("groups set as the client sends it", bytes.fromhex("1c0301" "6c080800000002000000000000002501000000"))
+    task("group counts as the client set them", typed_task(0x1C, 4, ids(0, 293, 294)))
+    task("groups set 1025", typed_task(0x1C, 1, ids(*range(1025))))
+    task("groups set none", typed_task(0x1C, 1, ids()))
+    task("group counts after none", typed_task(0x1C, 4, ids(1, 31)))
     # frames the service drops the connection for (each would end it: they're checked on their own)
     bad = bytearray(client_frame(boxes, seed_of(1), typed_task(0x0C, 6)))
     bad[-1] ^= 1

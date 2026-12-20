@@ -14,8 +14,8 @@
 // - Tasks answered: the console report (0x26/4, acknowledged and dropped), rich presence (0x44/1 set, 0x44/2 query),
 //   league teams and members (0x51/2, 6, 8: none), the profile's files (0x0A/1 upload, 0x0A/3 get, kept by the
 //   platform), publisher files (0x0A/7: a folder of them when there is one, else generated playlist and league
-//   bundles and the globe's heatmap), server time (0x0C/6), region (0x1B/3: "Local"). Everything else, the
-//   bandwidth test included, gets BD_SERVICE_NOT_AVAILABLE.
+//   bundles and the globe's heatmap), server time (0x0C/6), region (0x1B/3: "Local"), groups (0x1C/1 set, 0x1C/4
+//   counts: the player counts). Everything else, the bandwidth test included, gets BD_SERVICE_NOT_AVAILABLE.
 // (the Store builds, and tests/demonware's host build)
 #if defined(T6_STORE) || defined(T6_HOST_TEST)
 #include "enhanced/local_service.h"
@@ -193,6 +193,72 @@ void QueryPresence(const u8 *p, unsigned n, Reply &r)
 	Unlock();
 	if (r.status)
 		r.count = 0;
+}
+
+// ---- groups: the player counts ----
+// The client puts each player in numbered groups (LiveGroups: "online", "live", one per playlist, and so on, numbered
+// across its group sets, under 1024) and sends the ones it is in with bdGroup::setGroups; the menus' player counts
+// (GetTotalPlayersOnlineString, Playlist_GetCategoryPlayerCount) are getGroupCounts' answers. Both send a typed
+// array of uint32: the array tag (108), the element type (8), its size in bytes, its element count, the IDs (the
+// Store client's setGroups for groups 0 and 293: 6C 08 08000000 02000000 00000000 25010000). Here the players are
+// the one local player, so a group's count is 1 when the local player is in it.
+constexpr unsigned maxGroups = 1024;  // the client's group table (s_groupCounts, 0x1000 bytes)
+unsigned s_groups[maxGroups / 32];    // under Lock()
+
+// The IDs of a typed uint32 array, or false when the payload isn't one (or an ID is past the client's table).
+bool GroupIds(const u8 *p, unsigned n, const u8 *&ids, unsigned &count)
+{
+	if (n < 10 || p[0] != 108 || p[1] != 8)
+		return false;
+	const unsigned size = U32(p + 2);
+	count = U32(p + 6);
+	if (count > maxGroups || size != count * 4 || size > n - 10)
+		return false;
+	ids = p + 10;
+	for (unsigned i = 0; i < count; ++i)
+		if (U32(ids + i * 4) >= maxGroups)
+			return false;
+	return true;
+}
+
+unsigned SetGroups(const u8 *p, unsigned n)
+{
+	const u8 *ids;
+	unsigned count;
+	if (!GroupIds(p, n, ids, count))
+		return BD_HANDLE_TASK_FAILED;
+	Lock();
+	memset(s_groups, 0, sizeof(s_groups));
+	for (unsigned i = 0; i < count; ++i)
+	{
+		const unsigned id = U32(ids + i * 4);
+		s_groups[id / 32] |= 1u << (id % 32);
+	}
+	Unlock();
+	return BD_NO_ERROR;
+}
+
+void GroupCounts(const u8 *p, unsigned n, Reply &r)
+{
+	const u8 *ids;
+	unsigned count;
+	if (!GroupIds(p, n, ids, count))
+	{
+		r.status = BD_HANDLE_TASK_FAILED;
+		return;
+	}
+	Lock();
+	for (unsigned i = 0; i < count; ++i)
+	{
+		// bdGroupCount: a typed uint32 group ID and a typed uint32 count
+		const unsigned id = U32(ids + i * 4);
+		r.results.Byte(8);
+		r.results.U32(id);
+		r.results.Byte(8);
+		r.results.U32(s_groups[id / 32] >> (id % 32) & 1);
+	}
+	Unlock();
+	r.count = count;
 }
 
 // A storage request's file name ("\x10" name "\0", under 128 characters) and what follows it.
@@ -488,6 +554,10 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 		r.results.U32(unsigned(UnixTime()));
 		r.count = 1;
 	}
+	else if (service == 0x1C && task == 1)
+		r.status = SetGroups(p, n);
+	else if (service == 0x1C && task == 4)
+		GroupCounts(p, n, r);
 	else if (service == 0x1B && task == 3)
 	{
 		// bdDMLHierarchicalInfo: four location strings, two float32 coordinates, five uint32 hierarchy fields
