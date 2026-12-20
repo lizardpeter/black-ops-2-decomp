@@ -14,8 +14,8 @@
 // - Tasks answered: the console report (0x26/4, acknowledged and dropped), rich presence (0x44/1 set, 0x44/2 query),
 //   league teams and members (0x51/2, 6, 8: none), the profile's files (0x0A/1 upload, 0x0A/3 get, kept by the
 //   platform), publisher files (0x0A/7: a folder of them when there is one, else generated playlist and league
-//   bundles), server time (0x0C/6), region (0x1B/3: "Local"). Everything else, the bandwidth test included, gets
-//   BD_SERVICE_NOT_AVAILABLE.
+//   bundles and the globe's heatmap), server time (0x0C/6), region (0x1B/3: "Local"). Everything else, the
+//   bandwidth test included, gets BD_SERVICE_NOT_AVAILABLE.
 // (the Store builds, and tests/demonware's host build)
 #if defined(T6_STORE) || defined(T6_HOST_TEST)
 #include "enhanced/local_service.h"
@@ -286,9 +286,12 @@ void UploadProfileFile(const u8 *p, unsigned n, Reply &r)
 		r.status = BD_HANDLE_TASK_FAILED;
 		return;
 	}
-	// Up to seven trailing bytes are cipher padding; an owner, when given, must be the local profile
-	const unsigned ownerSize = bodySize - 8 - size;
-	if (ownerSize > 7 && !OwnerIsLocal(body + 8 + size, ownerSize))
+	// After the blob: an explicit owner (a typed uint64), which must be the local profile, or the task's end (the
+	// client's closing zero byte and up to seven bytes of cipher padding). The client's own uploads end that way, so
+	// with seven bytes of padding there are eight after the blob (mpClassSets, 932 bytes, did).
+	const u8 *tail = body + 8 + size;
+	const unsigned tailSize = bodySize - 8 - size;
+	if (tailSize && tail[0] == 10 ? !OwnerIsLocal(tail, tailSize) : tailSize > 8)
 	{
 		r.status = BD_HANDLE_TASK_FAILED;
 		return;
@@ -304,10 +307,10 @@ void UploadProfileFile(const u8 *p, unsigned n, Reply &r)
 	Unlock();
 }
 
-// zlib's stored (uncompressed) form, which any inflater reads
-void Zlib(Out &out, const char *text)
+// zlib's stored (uncompressed) form, which any inflater reads (one block: under 64 KB)
+void Zlib(Out &out, const void *data, unsigned n)
 {
-	const unsigned n = unsigned(strlen(text));
+	const u8 *bytes = static_cast<const u8 *>(data);
 	out.Byte(0x78);
 	out.Byte(0x01);
 	out.Byte(1);  // the final block, stored
@@ -315,15 +318,16 @@ void Zlib(Out &out, const char *text)
 	out.Byte(u8(n >> 8));
 	out.Byte(u8(~n));
 	out.Byte(u8(~n >> 8));
-	out.Bytes(text, n);
+	out.Bytes(bytes, n);
 	unsigned a = 1, b = 0;
 	for (unsigned i = 0; i < n; ++i)
 	{
-		a = (a + u8(text[i])) % 65521;
+		a = (a + bytes[i]) % 65521;
 		b = (b + a) % 65521;
 	}
 	out.U32BE(b << 16 | a);
 }
+void Zlib(Out &out, const char *text) { Zlib(out, text, unsigned(strlen(text))); }
 
 // A publisher bundle as the Store client's online-file unpacker reads it: a header (magic 543377AB, the entry count,
 // the publisher version -1 the client's no-update fallback also uses), 44-byte entries (name, then big-endian
@@ -351,6 +355,46 @@ unsigned Bundle(u8 *buffer, unsigned capacity, const char *playlist)
 		fields.U32BE(unsigned(strlen(texts[i])));
 		fields.U32BE(offset);
 	}
+	return out.ok ? out.size : 0;
+}
+
+// The heatmap the Online menu's globe draws (publisher file largeheatmap.raw): a zlib stream of a uint32 count and
+// that many 5-byte points, each a latitude and a longitude in hundredths of a degree (int16) and a player count. The
+// client fetches it into a 64 KB buffer (1405A49E3) and draws it onto the globe's playlistpop image
+// (UI_GeneratePlaylistPopulationTextureInternal, 140405380, src/ui_mp/ui_main_mp_store.cpp): it bins the points onto
+// a 1024 x 1024 grid, sorts them by cell, adds up each cell's counts and shades each cell by how far its count is
+// from the cells' mean, in standard deviations. It never draws the first point after sorting, and drops the point
+// that comes with the end of the stream (B0108), so the players online sit between two empty points in the grid's
+// first cell, (-90, -180). Here the players online are the local player, where the platform says it is; with no
+// location there are no points, and the globe stays empty.
+unsigned Heatmap(u8 *buffer, unsigned capacity)
+{
+	u8 points[4 + 3 * 5] = {};
+	unsigned count = 0;
+	int latitude, longitude;
+	if (LocalPlayerLocation(latitude, longitude) && latitude >= -9000 && latitude <= 9000 && longitude >= -18000 &&
+	    longitude <= 18000)
+	{
+		// The grid wraps at the north pole and at 180 degrees east, onto the first cell: keep the player's point off
+		// it (-89.8 degrees is the grid's second row)
+		latitude = latitude < -8980 ? -8980 : latitude > 8999 ? 8999 : latitude;
+		longitude = longitude > 17999 ? 17999 : longitude;
+		const int place[3][3] = {{-9000, -18000, 0}, {latitude, longitude, 255}, {-9000, -18000, 0}};
+		Out p{points, 4, sizeof(points)};
+		for (const int *point : place)
+		{
+			for (int i = 0; i < 2; ++i)
+			{
+				p.Byte(u8(point[i]));
+				p.Byte(u8(point[i] >> 8));
+			}
+			p.Byte(u8(point[2]));
+		}
+		count = 3;
+	}
+	points[0] = u8(count);
+	Out out{buffer, 0, capacity};
+	Zlib(out, points, 4 + count * 5);
 	return out.ok ? out.size : 0;
 }
 
@@ -402,6 +446,8 @@ void GetPublisherFile(const u8 *p, unsigned n, Reply &r)
 		                                                                     : nullptr;
 		if (playlist)
 			FileResult(r, data, Bundle(data, maxStorageFile, playlist));
+		else if (!strcmp(name, "largeheatmap.raw"))
+			FileResult(r, data, Heatmap(data, maxStorageFile));
 		else
 			r.status = BD_NO_FILE;
 	}

@@ -507,13 +507,59 @@ launch option and no separate program. The first lookup of a Demonware host star
   and anything else, `BD_NO_FILE` for missing files.
 - **The profile's files** (user storage upload and get) are saved in the game's folder, under `save\demonware\`,
   one file each, written whole through a temporary file, so the profile survives a restart. Up to 128 files a session.
+  After an upload's blob the client writes either a typed owner or its closing zero byte and the cipher padding (up to
+  eight bytes in all); the service once took at most seven, and rejected every upload whose padding was seven bytes
+  (`mpClassSets`, 932 bytes, was one: the class sets were never saved, and the game logged `WRITE FAIL:mpClassSets`
+  through the event log).
 - **Publisher files:** generated English bundles for multiplayer and Zombies (`online_tu17_mp_english.wad`,
   `online_tu17_zm_english.wad`: local playlist versions and synthetic league data). A folder named `publisher` beside
   the exe replaces them: its files are served by name (plain file names only, each fitting one lobby frame). The
   English Store client asked for `ffotd_tu17_mp_147.ff.00`, `online_tu17_mp_english.wad` and `largeheatmap.raw`
   during startup.
+- **The globe** in the Online menu (UI_DrawPlaylistPopulation) is drawn only once `largeheatmap.raw` has arrived; with
+  no file the client asked again after 2, 4, 8, 16 then every 30 seconds and the globe never showed. The service
+  generates it: a zlib stream of a point count and 5-byte points (latitude and longitude in hundredths of a degree, a
+  player count), which UI_GeneratePlaylistPopulationTextureInternal (`140405380`) bins onto the 1024 x 1024
+  `playlistpop` image, shading each cell by its count's distance from the mean. The players online here are the local
+  player, at the middle of the country Windows' region setting names (GetUserGeoID, GetGeoInfoW): one point between
+  two empty ones, since the client never draws the first point after sorting and drops the one that comes with the end
+  of the stream (B0108). `tests/demonware/test_local_service.py` checks the file against the client's drawing steps,
+  and the exe's own function, run on it in the emulator, lights the one cell. A `largeheatmap.raw` in the `publisher`
+  folder replaces it, like the other publisher files.
 
 If the lobby can't listen, the debugger output says so and the game's lobby connection fails as it would offline.
+
+### What the client asks for
+
+A loopback Wine run of the multiplayer client at the main menu, the services named from the server's
+`bdRemoteTaskManager::initTaskBuffer` calls (service/task):
+
+| Task | Function | Answer |
+|---|---|---|
+| 26/04 | anti-cheat console report | acknowledged |
+| 12/01 | bandwidth test | `BD_SERVICE_NOT_AVAILABLE` |
+| 0A/07 | bdStorage getPublisherFile (FFOTD, online WAD, heatmap) | the generated files; no FFOTD |
+| 0A/06 | bdStorage listAllPublisherFiles (the online WAD's timestamp) | not available |
+| 0A/03, 0A/01 | bdStorage getFile, uploadFile (`mpstatsCompressed`, `mpClassSets`, `mpdatabk0000`) | the profile's files |
+| 51/02, 51/06, 51/08 | bdLeague team IDs, infos, members | none |
+| 0C/06 | bdTitleUtilities getServerTime | the time |
+| 1B/03 | bdDML getUserHierarchicalData | "Local" |
+| 1C/01 | bdGroup setGroups | not available |
+| 17/02 | bdCounter (player counts) | not available |
+| 44/01 | bdRichPresence set | kept |
+| 08/01 | bdProfiles (public profile) | not available |
+| 21/02, 1F/03 | bdYouTube isRegistered, bdTwitch (every 10 to 20 s) | not available |
+| 43/05 | bdEventLog recordEventsMixed | not available |
+| 04/03 | bdStats (leaderboards) | not available |
+
+### Startup timing
+
+The Store build always waited 10 seconds before anything online (B0158): LiveStorage_ProcessOnlineWAD holds the online
+WAD until content discovery is done (`tu11_waitOnContent`), for up to `tu11_waitOnContentTimeout` (10000 ms), and the
+Store's Content_Init never marks discovery done. The stats read waits for the WAD, and the Online menu's "Connecting to
+online services" for the stats. P0075 marks discovery done when the content enumeration ends (P0019's
+XPackageEnumeratePackages, as the 360 client's Content_SetDiscovered): in the Wine run the first stats read came 1.5 s
+after start instead of 11.4 s, and the Online menu opened as soon as it was selected.
 
 The game's own multiplayer networking uses a loopback public address (the native address override) with UPnP off.
 

@@ -1,5 +1,9 @@
-"""P0019: the game folder's DLC owned and installed, through the game's own product and package callbacks."""
+"""P0019: the game folder's DLC owned and installed, through the game's own product and package callbacks. P0075:
+the content enumeration marks content discovered (Content_IsDiscovered's flag), which LiveStorage_ProcessOnlineWAD
+waits for (B0158)."""
 import struct
+
+import symbols
 
 from unicorn import x86_const as x86
 
@@ -70,4 +74,25 @@ def check_installed_packages(ctx):
         assert packages == want, (season_pass, kind, packages)
 
 
-CHECKS = [check_owned_products, check_installed_packages]
+def check_content_discovered(ctx):
+    """P0075: discovery ends with the content enumeration (kind 1, Content_Init's second), whatever the callback
+    answers; enumerating the game's own package (kind 0) or another kind leaves it alone."""
+    flag = symbols.resolve(ctx.build, "s_contentDiscovered")[0]
+    callback = ctx.original("Content_OnPackage")
+    for season_pass, kind, stop, discovered in (
+        (True, 1, False, True), (True, 1, True, True), (False, 1, False, True),
+        (True, 0, False, False), (True, 2, False, False),
+    ):
+        folder(ctx, season_pass)
+
+        def setup(w):
+            w.u8(flag, 0)
+        result = ctx.m.call(ctx.enhanced("XPackageEnumeratePackages"), [kind, 0, 0x1234, callback], "uint",
+                            setup=setup, fakes=ctx.hooks({"Content_OnPackage": lambda mu: 0 if stop else 1}))
+        assert result[0] == 0, result[0]
+        written = result[2].get(flag)
+        assert (written == b"\1") == discovered and (discovered or written in (None, b"\0")), \
+            (season_pass, kind, stop, written)
+
+
+CHECKS = [check_owned_products, check_installed_packages, check_content_discovered]

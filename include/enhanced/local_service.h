@@ -46,6 +46,9 @@ bool WriteProfileFile(const char *name, const u8 *data, unsigned size);
 // Publisher files from a folder of them, when there is one: as above; -2 when the file is too large or unreadable.
 bool HasPublisherFolder();
 int ReadPublisherFile(const char *name, u8 *out, unsigned capacity);
+// Where the local player is, for the Online menu's globe: latitude and longitude in hundredths of a degree, false
+// when the platform doesn't know.
+bool LocalPlayerLocation(int &latitude, int &longitude);
 
 // ---- the core ----
 

@@ -15,6 +15,12 @@
 // its package layout installs them), and the Personalization Pack always (it has no files: its camos, reticles and
 // cards are in the base game; the game reads its flags nowhere). The mount of the Season Pass fails (no Store), so
 // the game reads the merged files from the game's own folders, its fallback for an unmounted pack.
+//
+// P0075 (B0158): the content enumeration is also where discovery ends. The 360 client's platform content code calls
+// Content_SetDiscovered(true) once its packages are enumerated; the Store build's Content_Init never does, and nothing
+// else in either Store exe writes the flag, so LiveStorage_ProcessOnlineWAD (MP 1405AF0D0, ZM 1405ADF90) held the
+// online WAD, and with it the stats fetch and everything online, for the whole tu11_waitOnContentTimeout (10 s)
+// after every start. The content enumeration below marks discovery done, as the 360 client does.
 #ifdef T6_STORE
 #include <windows.h>
 
@@ -31,6 +37,9 @@ struct XStoreProduct
 	char *linkUri;
 	int productKind;
 };
+
+// Content_IsDiscovered's flag (Store MP 143E33FF3, ZM 143E32073; the 360 client's Content_SetDiscovered)
+extern "C" bool s_contentDiscovered;
 
 namespace
 {
@@ -110,11 +119,14 @@ extern "C" long XPackageEnumeratePackages(int kind, int, void *context, XPackage
 	{
 		details.packageIdentifier = "38985CA0.CODBO2PCMSSeasonPass";
 		details.storeId = seasonPassStoreId;
-		if (SeasonPassInstalled() && !callback(context, &details))
-			return S_OK_;
-		details.packageIdentifier = "38985CA0.CODBO2PCMSPersonalizationPack";
-		details.storeId = personalizationPackStoreId;
-		callback(context, &details);
+		if (!SeasonPassInstalled() || callback(context, &details))
+		{
+			details.packageIdentifier = "38985CA0.CODBO2PCMSPersonalizationPack";
+			details.storeId = personalizationPackStoreId;
+			callback(context, &details);
+		}
+		// Content_Init enumerates the game's package, then its content: every package has been reported (B0158)
+		s_contentDiscovered = true;
 	}
 	return S_OK_;
 }
