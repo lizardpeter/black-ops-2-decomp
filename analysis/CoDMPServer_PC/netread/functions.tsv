@@ -157,7 +157,7 @@ va	name	file	line	role	reads	assert	copy	index	loop	store_mp	store_zm	patches
 008F1A00	ParseSnapshot	glass/glass_client.cpp	124		20	0	0	0	2			
 00693F50	League_MSGReadStats	live/live_leagues.cpp	1933		3	0	0	0	2			
 008D3270	GetQoSPayload	live/live_sessions.cpp	671		10	0	0	0	0			
-008DFB30	LiveStats_SetStatChangedInternal	live/live_stats.cpp	1348		5	3	1	0	1			
+008DFB30	LiveStats_SetStatChangedInternal	live/live_stats.cpp	1348		5	3	1	0	1	140591C60	140592E40	P0067
 008EFB20	Live_ProcessFriendInstantMessage	live/live_win.cpp	2607		1	0	1	0	0			
 007C75D0	Destructible_ReadGameState	physics/destructible.cpp	3458		4	0	0	0	2			P0064
 007C7720	Demo_Destructible_ReadGameState	physics/destructible.cpp	3510		7	0	0	0	3			
