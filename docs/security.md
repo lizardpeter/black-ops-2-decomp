@@ -197,5 +197,34 @@ the original already treats a field longer than the remaining message. The whole
 uses (`src/ddl/`); the anti-cheat tail calls `DDL_GetValue`, `LiveStats_SecurityErrorDetected` and
 `LiveStats_StoreOriginalValues` as the Store does. The same fix covers Store ZM (140592E40), which inlines a different session-mode flag gate.
 
-Until the planned entries are fixed, treat public P2P lobbies on the Store
-build as unsafe, exactly as the community guidance for these titles does.
+Audit pass 3 (this session) finished the sweep: every remaining network-reachable reader in `net_readers.py` with a
+copy, index or loop driven by message data was read and checked against the Store build. All are bounded there, by one
+of the patterns the Store compiles even where the reference server used a compiled-out assert:
+
+- **Unsigned comparison.** `HandlePingAckMsg` reads `clientNum` from the message; the server's signed-looking
+  `clientNum < 18` is an unsigned `cmp/ja` in the Store (MP 1401B6DF0), so a negative index is rejected before
+  `clientPings[]` / `Session_IsUserRegistered`'s `users[]`.
+- **Modulo ring buffers.** The snapshot parsers (`CL_ParsePacketClients`, `CL_ParsePacketActors`, `CL_ParseSnapshot`)
+  write through `% numParseClients` / `% numParseActors` / `packetBackupMask` and stop on `msg->overflowed`, so a
+  malicious host can't drive a write past the ring or hang the loop.
+- **Fixed-size copies.** `PartyMigrate_HandleSessionInfoMsg`, `PartyClient_HandleNewLobby/HandleReconnect`,
+  `PartyProber_HandleMasterRequest/Reply` (0x3D), `HandleHeaderMsg` (0x480), `PartyHost_HandleClientDisconnect`,
+  `Party_DispatchInstantMessage`, `Com_ClientVoiceEvent`, the connectionless string readers (0x400), `validateAndGetCmd`,
+  `SVC_Perf` — all read a constant byte count into a buffer at least that size.
+- **Address- or caller-validated indices.** `PartyHost_HandleProfileMsg` indexes `memberLeagueData` by
+  `Party_FindMember(from)` (the sender's own slot, rejected when < 0); `HandleRatingMsg`, `SV_UserMove`,
+  `SV_ExecuteClientMessage`, `SV_ProcessClientCommands` index `svs.clients` by the caller's validated client number.
+- **Fixed loop counts.** `League_MSGReadStats` reads exactly 8 ints and 3 floats into fixed-size fields.
+- **Not an untrusted reader.** `SV_GetCachedSnapshotInternal` re-reads the server's own archived snapshot cache, not
+  peer input; `SV_AuthClient` (CVE-2018-20817 / B0121) and its Steam-auth path are absent from both Store builds
+  (no `authBlob` / `SteamAuth` strings).
+
+The demo/theater readers (`demo/*`, `Demo_Destructible_ReadGameState`) parse local theater files, a separate
+file-parsing surface, not live network input; the DemonWare `deserialize` readers are backend-facing and bounded by
+`readBlob`'s `min(wireLen, capacity)` clamp. With B0143-B0148 fixed, no confirmed network-reachable memory-safety bug
+remains open in the readers swept. A reader kept below full reconstruction is verified bounded by reading, not by a
+differential test; the confirmed holes (B0120/B0134, B0143-B0148, B0106, B0004/B0005) are the ones reconstructed and
+fixed.
+
+Treat public P2P lobbies on the Store build as hardened against the known reader bugs, but not audited beyond the
+readers in `net_readers.py` (the asset, script and menu-input paths are separate surfaces).
