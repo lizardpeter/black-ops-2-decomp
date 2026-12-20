@@ -189,8 +189,11 @@ Store keeps the `cmp`/clamp):
   dvar domain, and `Com_SetPrivateClients`, not a fixed array) are bounded or non-indexing.
 
 The one confirmed network-reachable memory-safety bug this pass found that is not already fixed is B0148
-(`LiveStats_SetStatChangedInternal`). Its enhanced fix is in progress (the handler is heavily inlined in the Store
-build, so it is a full reconstruction before the bound can be added).
+(`LiveStats_SetStatChangedInternal`). Its enhanced fix is a larger unit than the earlier ones: the Store inlines the entire anti-cheat tail
+(`LiveStats_CheckVsOriginalValues` and its `s_statDeltas`/`DDL_GetValue`/`CheckValidDelta`/`StoreOriginalValues`
+subsystem) into this function with no standalone copy to call, so a whole-function override has to reconstruct that
+subsystem faithfully before the one-line read-loop bound can be added. The read-loop overflow itself is fully
+understood (size byte not checked against `sizeof(tmpData)`); the blocker is the anti-cheat reconstruction, not the fix.
 
 Until the planned entries are fixed, treat public P2P lobbies on the Store
 build as unsafe, exactly as the community guidance for these titles does.
