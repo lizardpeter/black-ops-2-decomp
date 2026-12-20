@@ -516,6 +516,12 @@ launch option and no separate program. The first lookup of a Demonware host star
   the exe replaces them: its files are served by name (plain file names only, each fitting one lobby frame). The
   English Store client asked for `ffotd_tu17_mp_147.ff.00`, `online_tu17_mp_english.wad` and `largeheatmap.raw`
   during startup.
+- **Player counts** (the menus' players online, per playlist and category) are Demonware groups: the client puts the
+  player in numbered groups (LiveGroups: `online`, `live`, one per playlist, the local players and more, under 1024)
+  and sends them with bdGroup setGroups (0x1C/1); the menus read getGroupCounts (0x1C/4), which the client only asks
+  for after a setGroups has gone through, every `groupDownloadInterval`. Both are a typed uint32 array (tag 108,
+  element type 8, size in bytes, count, the IDs). The service keeps the local player's groups and counts 1 for each
+  of them, 0 for the rest. The generated playlist file has no playlists yet, so the Public Match list is empty.
 - **The globe** in the Online menu (UI_DrawPlaylistPopulation) is drawn only once `largeheatmap.raw` has arrived; with
   no file the client asked again after 2, 4, 8, 16 then every 30 seconds and the globe never showed. The service
   generates it: a zlib stream of a point count and 5-byte points (latitude and longitude in hundredths of a degree, a
@@ -544,8 +550,8 @@ A loopback Wine run of the multiplayer client at the main menu, the services nam
 | 51/02, 51/06, 51/08 | bdLeague team IDs, infos, members | none |
 | 0C/06 | bdTitleUtilities getServerTime | the time |
 | 1B/03 | bdDML getUserHierarchicalData | "Local" |
-| 1C/01 | bdGroup setGroups | not available |
-| 17/02 | bdCounter (player counts) | not available |
+| 1C/01, 1C/04 | bdGroup setGroups, getGroupCounts (the player counts) | the local player's groups, counted |
+| 17/02 | bdCounter getCounterTotals | not available |
 | 44/01 | bdRichPresence set | kept |
 | 08/01 | bdProfiles (public profile) | not available |
 | 21/02, 1F/03 | bdYouTube isRegistered, bdTwitch (every 10 to 20 s) | not available |
