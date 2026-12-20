@@ -1247,6 +1247,42 @@
    "reply": "3d00000001c5005ca3d9c62a6b6b8964a8e2431099b848fccccd5584b7a28bd687ae96f8c68c884116dad9f85c0999b96a91f7667571f987398bbeea1e6e40369d"
   },
   {
+   "name": "find sessions",
+   "frame": "01c6005ca37fe29566072b9a5c6b94bdb1d9223f92445951e9e0f2236a",
+   "seed": "c6005ca3",
+   "reply": "2500000001c6005ca39ebe5f07a95919d408ac648deb6cdfd6683e0d7a31631b7dfdb44c563eda6951"
+  },
+  {
+   "name": "create session",
+   "frame": "01c7005ca3ba74705f1b5b68ae281d7b969f2fafc99c8ebec80a56c223",
+   "seed": "c7005ca3",
+   "reply": "35000000015a5a5a5ac54b7b65645aa23b7819a633f99d421338b73a33a7849d30276aa445681d1810ca2a4d78a01ca4bc8cd0049d5f989c6e"
+  },
+  {
+   "name": "update session",
+   "frame": "01c8005ca3f16f0bf800138c9025b54158a2fbf642634d78a54d4abca6",
+   "seed": "c8005ca3",
+   "reply": "2500000001c8005ca368b1debaff448295876f03d21291d586bf517027fea58de6d75ca328a434e7f0"
+  },
+  {
+   "name": "update session players",
+   "frame": "01c9005ca3c723f26c46edc126adfce395d5b0a29512aad1bcfbaafa11",
+   "seed": "c9005ca3",
+   "reply": "2500000001c9005ca3827c3f2ec10c084ff430e030a4311c86bb4a407255dc867e1e1173a7332f9375"
+  },
+  {
+   "name": "delete session",
+   "frame": "01ca005ca35b5b4a74965eb003d8eadc1eb6d4342833e6a13e262e99d1",
+   "seed": "ca005ca3",
+   "reply": "2500000001ca005ca35019b70fa2957eb666d108fbb2aed35f7fab191044c993af16e63499e5bc56d2"
+  },
+  {
+   "name": "matchmaking, another task",
+   "frame": "01cb005ca33093dd48555bcee9",
+   "seed": "cb005ca3",
+   "reply": "1d00000001cb005ca391b3e01260f4b4d2d4eeb12ebc83bcbadf1556ae2a0c391a"
+  },
+  {
    "name": "close: bad mac",
    "frame": "0101005ca3d9534d8eb16ac4c2",
    "seed": "01005ca3",
