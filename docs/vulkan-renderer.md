@@ -617,6 +617,22 @@ run the `-O0` Direct3D build; run against an `--optimize` build, four of them ca
 optimisation removed or inlined (P0009's timing log state, P0014/P0022's SRW lock), which is the harness's reliance
 on the unoptimised layout, not a change in behaviour.
 
+### Draw submission and profiling (P0068)
+
+The sampler table keeps a byte index per quality and state. The draw path compares the sixteen indices against
+the last successful set 1 bind. A repeated key skips the shared lookup and descriptor bind. A matching pipeline
+description also skips the shared table. Each recording tracks its own dynamic state, vertex buffers and index
+buffer, including offsets into renamed buffers. A new recording epoch or execution of a secondary command buffer
+invalidates the bindings. Set 0 still pushes the current constants and texture views on every draw.
+
+Set `com_frameTiming 1` to collect one-second reports in `t6_frame_timing.log` or `t6_frame_timing_zm.log`.
+Use `com_frameTiming 0` to stop. Compare the same camera path and frame cap after warming up the pipelines.
+`vk present` measures end-of-frame submission and presentation. `vk lighting` covers model-lighting volume updates.
+Both are CPU times included in render time. The maxima are per call. The final fields average counts per present
+across the immediate context and executed workers. Compare `attempts` with `pipelines` and `samplers` to see how
+often draws require table lookups. `dynamic`, `vertex` and `index` count emitted state commands. Check the existing
+render time and main-thread waits to determine whether lower command counts improve frame time.
+
 ## Start-up log
 
 The Vulkan build writes `t6_vulkan.log` next to `t6_enhanced.dll` (Zombies: `t6_vulkan_zm.log` next to
@@ -748,3 +764,50 @@ The player walks, turns, fires and strafes in the Vulkan build, and the match ru
 
 - **Zombies and campaign.** Everything here is measured on multiplayer. The Zombies and campaign exes have the same
   renderer at other addresses; their census and shaders follow multiplayer.
+
+## Shared renderer SIMD (Store MP and Zombies)
+
+P0069 and P0070 run in the enhanced Direct3D and Vulkan builds. The faithful reconstruction stays separate.
+The lighting converter packs the 56 exterior samples of each 4×4×4 volume with SSE2 or, when the CPU and OS
+support it, AVX2. The eight interior texels are cleared. SH encoding and four-plane box tests use SSE2. A group of fewer than four planes stays scalar.
+The overrides use -O2 with floating-point contraction disabled for the multiply/add sequences.
+
+Run `python tests/enhanced/run.py --build t6mp_msstore -k P0069` after an enhanced build for the native lighting
+benchmark and executable comparisons. Use `-k P0070` for culling and repeat on `t6zm_msstore` for its executable.
+The host benchmark checks 20,000 patches and prints times per patch. It excludes staging copies and GPU uploads.
+Four-plane tests can cost more when the first plane alone rejects the box. Profile representative camera paths
+before deciding whether to batch across objects in the caller.
+
+## Static model instancing (P0071)
+
+`r_vkModelInstancing` defaults to 1. Set it to 0 to draw each model separately. This applies to the Vulkan
+static surface, lit and vertex-colour lightmap paths in multiplayer and Zombies. With `com_frameTiming 1`,
+`model batches` counts instanced draws per present and `batched models` counts the models in those draws.
+Subtract the former from the latter to get the number of submissions saved at the same camera position.
+Compare render time after warming both paths. The first use of a variant can require pipeline creation.
+
+Each list keeps its order. Split at 64, a reflection probe change when probes are used, or a different
+LOD colour buffer when vertex lighting is used. Each run occupies up to 12 KiB of the recording context's
+uniform ring. It stores all twelve float4 rows of cb3 per model. The vertex variant uses InstanceIndex to
+select the record after the original indexing checks. The pixel shader reads the first record, so the draw
+stays separate if the pixel shader reads any row that varies across the run. Relative reads are conservative.
+The ordinary vertex module remains available. A failed allocation or missing variant leaves the original draws
+in place. After a batch the engine's last model stays dirty for the next ordinary draw.
+
+The device suite checks run boundaries and placement bytes, then reads back two differently positioned and
+coloured instances followed by a non-instanced draw. The zone shader suite validates each eligible extra module
+with spirv-val. The original shader comparisons continue to use the ordinary module.
+
+## Shared skinning matrix path (P0072)
+
+The active-bone loop in multiplayer calls a 536-byte scalar routine to combine an inverse base transform and
+a pose before vertex skinning. The enhanced build verifies that whole routine on both Store executables and
+uses SSE2 for the three output coordinates together. The translation is evaluated as two pairwise sums.
+The caller owns each fourth word and writes it after the call. Weighted vertex routines already use packed
+math and remain unchanged. The executable comparisons in `tests/enhanced/test_skin_matrix.py` check the
+returned bytes, including these untouched words and the buffer tail.
+
+P0073 uses SSE2 for the forward and inverse quaternion conversions feeding the matrix composition. It preserves
+the animation weight stored alongside the translation. The build checks both original instruction streams and
+their referenced constants. Run `python tests/enhanced/run.py --build t6mp_msstore -k check_pose_conversions`
+for the executable comparison and repeat with `t6zm_msstore`.

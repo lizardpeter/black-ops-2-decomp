@@ -141,16 +141,22 @@ def main():
     spv = args.work / "spv"
     spv.mkdir(exist_ok=True)
     failures = []
+    variants = []
     for i in range(0, len(files), 500):
         r = subprocess.run([args.work / "dxbc_spirv_tool", spv, *files[i:i + 500]], capture_output=True, text=True)
         failures += [line for line in r.stdout.splitlines() if line.startswith("error")]
+        if r.returncode and not failures:
+            sys.exit(f"shader compiler failed: {r.stderr[-500:]}")
+        variants += [spv / (line[6:] + ".spv.model") for line in r.stdout.splitlines() if line.startswith("model ")]
     for line in failures[:20]:
         print(line)
     invalid = 0
-    for i in range(0, len(files), 64):
-        batch = [spv / (f.stem + ".spv") for f in files[i:i + 64]]
+    modules = [spv / (f.stem + ".spv") for f in files] + variants
+    print(f"Validating {len(variants)} additional static model vertex variants", flush=True)
+    for i in range(0, len(modules), 64):
+        batch = modules[i:i + 64]
         procs = [(m, subprocess.Popen(["spirv-val", "--target-env", "vulkan1.3", m], stderr=subprocess.PIPE, text=True))
-                 for m in batch if m.exists()]
+                 for m in batch]
         for m, p in procs:
             err = p.communicate()[1]
             if p.returncode:

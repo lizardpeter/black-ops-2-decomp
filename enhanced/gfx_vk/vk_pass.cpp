@@ -833,6 +833,7 @@ bool FinishCommandList(PassState *worker)
 	// the bound state back to its defaults (the layouts stay for ExecuteCommandList)
 	CommandContext *context = worker->context;
 	const uint32_t localCount = worker->localCount, overflow = worker->localOverflow, passes = worker->passes;
+	const DrawStats stats = worker->stats;
 	LocalLayout local[PASS_LOCAL_LAYOUTS];
 	memcpy(local, worker->local, sizeof(LocalLayout) * localCount);
 	InitPassState(worker, context);
@@ -840,6 +841,7 @@ bool FinishCommandList(PassState *worker)
 	worker->localCount = localCount;
 	worker->localOverflow = overflow;
 	worker->passes = passes;
+	worker->stats = stats;
 	worker->finished = true;
 	return true;
 }
@@ -868,6 +870,8 @@ void ExecuteCommandList(PassState *immediate, PassState *worker)
 	immediate->context->device->vk.CmdExecuteCommands(immediate->context->commands[immediate->context->slot], 1, &secondary);
 	// the immediate's own pipeline binding is gone after a secondary runs
 	immediate->boundCommands = VK_NULL_HANDLE;
+	immediate->stats.Add(worker->stats);
+	worker->stats = {};
 	worker->finished = false;
 	worker->localCount = 0;
 	worker->localOverflow = 0;

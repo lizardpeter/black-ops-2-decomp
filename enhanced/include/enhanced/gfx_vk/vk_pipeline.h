@@ -62,6 +62,9 @@ void DestroyPipelineLayout(PipelineLayout *layout);
 // made the first time the combination is asked for. Null when the cache is full.
 VkDescriptorSet SamplerSet(PipelineLayout *layout, const VkSampler samplers[PIPELINE_SAMPLERS]);
 
+// The engine already knows each register's index from CreateSamplers. Zero also serves an unbound slot.
+VkDescriptorSet SamplerSetByIndex(PipelineLayout *layout, const uint8_t (&key)[PIPELINE_SAMPLERS]);
+
 // Binding one constant buffer (cb register) or texture (t register) of set 0 in a command buffer.
 void PushConstantBuffer(const PipelineLayout *layout, VkCommandBuffer commands, uint32_t reg, VkBuffer buffer, VkDeviceSize offset, VkDeviceSize range);
 void PushTexture(const PipelineLayout *layout, VkCommandBuffer commands, uint32_t reg, VkImageView view, VkImageLayout imageLayout);

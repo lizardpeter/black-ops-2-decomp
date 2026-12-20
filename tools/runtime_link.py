@@ -11,7 +11,9 @@ replaced exe function at its replacement. Everything else stays the exe's own co
   else jumps into those bytes; and no trap (a function or exe data this build doesn't identify yet) is reachable
   from a replacement, which in the game would crash instead of failing a test.
 """
+import hashlib
 import re
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -33,8 +35,82 @@ def redirect_asm(pe, redirects):
     return asm
 
 
+# Renderer leaf functions with no stack frame and hence no .pdata entry. The two builds share the instruction
+# streams. Check the entire bodies through their final RET, normalising only the four RIP displacements
+# for the SH constants, whose values are checked separately. Keep the branch-interior scan for every entry.
+_RENDER_LEAVES = {
+    "Store_ComposeSkinMatrix": ({"t6mp_msstore": 0x140778D90, "t6zm_msstore": 0x1407768D0}, 536,
+                                "55d33e999fe1084dd58099d299228df6f591a0cb79f23ccdda0a205cb4fc78be"),
+    "R_CullBoxLeaf": ({"t6mp_msstore": 0x140756090, "t6zm_msstore": 0x140753BD0}, 149,
+                      "33b199127e539ff76377e6267525cb7d76c235bf18f330c1ff389d167133f616"),
+    "R_EncodeLightingSH": ({"t6mp_msstore": 0x140755480, "t6zm_msstore": 0x140752FC0}, 545,
+                           "5e4510339a9056a007b72189d6c9923f65906e7f8364db0835aea4a443abd1a6"),
+}
+
+
+# The conversions have unwind records. Additionally require byte identity with the reviewed MP math,
+# including the referenced 1.0 and negative-zero constants, on both builds.
+_POSE_CONVERSIONS = {
+    "Store_QuatToSkinMatrix": ({"t6mp_msstore": 0x140241470, "t6zm_msstore": 0x14023FC40}, 350,
+                               "46320e3797217b229f3736b67a0b049c036040e60348c65738a7ef691cbc3d1e"),
+    "Store_QuatToInverseSkinMatrix": ({"t6mp_msstore": 0x1402415D0, "t6zm_msstore": 0x14023FDA0}, 490,
+                                      "be5ac78811a8a053c82b333e99a1b512e9294e83926c64028726f7c7e490e1e3"),
+}
+_FLOAT_REFS = {
+    "R_EncodeLightingSH": ((8, 16.0), (19, -16.0), (42, 2047.96875), (54, 0.5)),
+    "Store_QuatToSkinMatrix": ((145, 1.0),),
+    "Store_QuatToInverseSkinMatrix": ((105, 1.0), (248, -0.0)),
+}
+
+
+def verified_render_body(build, pe, sizes, va, sym):
+    import struct
+    import symbols
+
+    name = symbols.scoped_name(sym)
+    if name in _POSE_CONVERSIONS:
+        addresses, length, digest = _POSE_CONVERSIONS[name]
+        if sizes.get(va) != length:
+            return False
+    elif name in _RENDER_LEAVES:
+        addresses, length, digest = _RENDER_LEAVES[name]
+        if any(start < va + length and start + size > va for start, size in sizes.items()):
+            return False
+    else:
+        return False
+    if addresses.get(build) != va or length < PATCH_SIZE:
+        return False
+    rva = va - pe.OPTIONAL_HEADER.ImageBase
+    code = bytearray(pe.get_data(rva, length))
+    if len(code) != length:
+        return False
+    for offset, value in _FLOAT_REFS.get(name, ()):
+        ref = rva + offset + 4 + struct.unpack_from("<i", code, offset)[0]
+        if pe.get_data(ref, 4) != struct.pack("<f", value):
+            return False
+        code[offset:offset + 4] = bytes(4)
+    return hashlib.sha256(code).hexdigest() == digest
+
+
+def verified_brush_trace(build, pe, va, length):
+    """Match the entire MP sweep, allowing only the four RIP-relative constants to move."""
+    entries = {"t6mp_msstore": 0x140386BA0, "t6zm_msstore": 0x140386F70}
+    if entries.get(build) != va or length != 1002:
+        return False
+    rva = va - pe.OPTIONAL_HEADER.ImageBase
+    code = bytearray(pe.get_data(rva, length))
+    if len(code) != length:
+        return False
+    for offset, bits in [(35, 0xbf800000), (56, 0x3f800000), (109, 0x3e000000), (597, 0x7fffffff)]:
+        ref = rva + offset + 4 + struct.unpack_from("<i", code, offset)[0]
+        if pe.get_data(ref, 4) != struct.pack("<I", bits):
+            return False
+        code[offset:offset + 4] = bytes(4)
+    return hashlib.sha256(code).hexdigest() == "588a88b35ab9c2712c440d9c29893824d3371a2d2f5d89c7c3d16cb17fec22e2"
+
+
 def check_targets(build, exe_path, pe, redirects):
-    """Each replaced exe function is at least PATCH_SIZE bytes (its .pdata entry) and no branch in the exe lands in
+    """Each replaced exe function is at least PATCH_SIZE bytes (unwind records or a verified leaf) and no branch in the exe lands in
     its first PATCH_SIZE bytes past the entry."""
     import pefile
     pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_EXCEPTION"]])
@@ -65,8 +141,10 @@ def check_targets(build, exe_path, pe, redirects):
     problems = []
     interiors = set()
     for va, sym in redirects:
-        if extent(va) < PATCH_SIZE:
-            problems.append(f"{sym} {va:X}: not a function entry of at least {PATCH_SIZE} bytes in .pdata")
+        if sym == "Store_TraceThroughBrush" and not verified_brush_trace(build, pe, va, extent(va)):
+            problems.append(f"{sym} {va:X}: sweep instructions or constants differ from Store MP")
+        if (extent(va) < PATCH_SIZE or sym in _POSE_CONVERSIONS) and not verified_render_body(build, pe, sizes, va, sym):
+            problems.append(f"{sym} {va:X}: no verified function entry of at least {PATCH_SIZE} bytes")
         interiors.update(range(va + 1, va + PATCH_SIZE))
     hits = []
     if interiors and disasm.is_dir():

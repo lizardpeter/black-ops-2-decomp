@@ -55,26 +55,25 @@ advance at 20 Hz. The [timing notes](docs/tick-rate.md) explain what the engine 
 
 ## SIMD and Vulkan
 
-**Implemented on [`codex/bo2-render-simd`](https://github.com/lizardpeter/black-ops-2-decomp/tree/codex/bo2-render-simd) · awaiting integration.**
-These changes target Enhanced Multiplayer and Zombies. They cover the CPU work behind model lighting,
-visibility, character animation and collision, plus the cost of submitting Vulkan draws.
-The links below point to revision [`ae439548`](https://github.com/lizardpeter/black-ops-2-decomp/commit/ae439548aafeb8a199ba9b02fab21fb9b2f5be4f) because
-the branch and `main` assigned the same patch numbers to different changes.
+**Enhanced Multiplayer and Zombies · [P0068–P0074](records/patches.tsv)**
+
+Both renderers use SIMD for model lighting (P0069), visibility (P0070), skeletal animation (P0072–P0073)
+and collision (P0074). Vulkan also reuses draw state (P0068) and batches compatible models (P0071).
 
 ### CPU vectorization
 
 | Hot path | What runs in parallel | What the tests check |
 | --- | --- | --- |
-| [Model lighting](https://github.com/lizardpeter/black-ops-2-decomp/blob/ae439548aafeb8a199ba9b02fab21fb9b2f5be4f/enhanced/gfx_d3d/r_model_lighting_simd.cpp) | SSE2 packs four light samples per loop iteration. AVX2 packs eight when the CPU and OS support it. SSE2 also quantizes spherical harmonic coefficients. | [Output bytes, padding and all eight interior texels](https://github.com/lizardpeter/black-ops-2-decomp/blob/ae439548aafeb8a199ba9b02fab21fb9b2f5be4f/tests/enhanced/test_model_lighting_simd.py) |
-| [Visibility](https://github.com/lizardpeter/black-ops-2-decomp/blob/ae439548aafeb8a199ba9b02fab21fb9b2f5be4f/enhanced/gfx_d3d/r_dpvs_static_simd.cpp) | SSE2 tests a bounding box against four clipping planes at once. Smaller groups stay scalar. | [Plane counts from 0 through 16, boundary decisions and unchanged inputs](https://github.com/lizardpeter/black-ops-2-decomp/blob/ae439548aafeb8a199ba9b02fab21fb9b2f5be4f/tests/enhanced/test_dpvs_simd.py) |
-| [Bone matrices](https://github.com/lizardpeter/black-ops-2-decomp/blob/ae439548aafeb8a199ba9b02fab21fb9b2f5be4f/enhanced/gfx_d3d/r_model_skin_simd.cpp) | SSE2 computes three components of each row together when combining bone transforms. | [Rounding and all 16 matrix entries, including the four the caller owns](https://github.com/lizardpeter/black-ops-2-decomp/blob/ae439548aafeb8a199ba9b02fab21fb9b2f5be4f/tests/enhanced/test_skin_matrix.py) |
-| [Pose conversion](https://github.com/lizardpeter/black-ops-2-decomp/blob/ae439548aafeb8a199ba9b02fab21fb9b2f5be4f/enhanced/gfx_d3d/r_model_skin_simd.cpp) | SSE2 converts quaternions to forward and inverse transforms for mesh skinning. | [Signed zero, translation weights and inverse translations](https://github.com/lizardpeter/black-ops-2-decomp/blob/ae439548aafeb8a199ba9b02fab21fb9b2f5be4f/tests/enhanced/test_skin_matrix.py) |
-| [Brush collision](https://github.com/lizardpeter/black-ops-2-decomp/blob/ae439548aafeb8a199ba9b02fab21fb9b2f5be4f/enhanced/qcommon/cm_trace_simd.cpp) | SSE2 sweeps along the three box axes together. Angled faces still use scalar clipping in the original order. | [104 trace cases per executable, including which face wins a tie](https://github.com/lizardpeter/black-ops-2-decomp/blob/ae439548aafeb8a199ba9b02fab21fb9b2f5be4f/tests/enhanced/test_brush_simd.py) |
+| [Model lighting](enhanced/gfx_d3d/r_model_lighting_simd.cpp) | SSE2 packs four light samples per loop iteration. AVX2 packs eight when the CPU and OS support it. SSE2 also quantizes spherical harmonic coefficients. | [Output bytes, padding and all eight interior texels](tests/enhanced/test_model_lighting_simd.py) |
+| [Visibility](enhanced/gfx_d3d/r_dpvs_static_simd.cpp) | SSE2 tests a bounding box against four clipping planes at once. Smaller groups stay scalar. | [Plane counts from 0 through 16, boundary decisions and unchanged inputs](tests/enhanced/test_dpvs_simd.py) |
+| [Bone matrices](enhanced/gfx_d3d/r_model_skin_simd.cpp) | SSE2 computes three components of each row together when combining bone transforms. | [Rounding and all 16 matrix entries, including the four the caller owns](tests/enhanced/test_skin_matrix.py) |
+| [Pose conversion](enhanced/gfx_d3d/r_model_skin_simd.cpp) | SSE2 converts quaternions to forward and inverse transforms for mesh skinning. | [Signed zero, translation weights and inverse translations](tests/enhanced/test_skin_matrix.py) |
+| [Brush collision](enhanced/qcommon/cm_trace_simd.cpp) | SSE2 sweeps along the three box axes together. Angled faces still use scalar clipping in the original order. | [104 trace cases per executable, including which face wins a tie](tests/enhanced/test_brush_simd.py) |
 
 ### Measured CPU cost of model lighting
 
 Packing one 4 × 4 × 4 light volume took **87.72 ns with SSE2** and **46.87 ns with AVX2** on the test host.
-The [benchmark's reference implementation](https://github.com/lizardpeter/black-ops-2-decomp/blob/ae439548aafeb8a199ba9b02fab21fb9b2f5be4f/tests/enhanced/renderer_host/lighting.cpp) took 221.03 ns.
+The [benchmark's reference implementation](tests/enhanced/renderer_host/lighting.cpp) took 221.03 ns.
 All 20,000 randomized correctness cases passed on each run.
 
 ![Median conversion times per light volume. Reference 221.03 ns, SSE2 87.72 ns (2.52×), AVX2 46.87 ns (4.72×).](docs/lighting-simd.svg)
@@ -85,7 +84,7 @@ frame. See [Performance](#performance) for the full-game comparison plan.
 <details>
 <summary><b>Reproduce the lighting benchmark and inspect all 11 runs</b></summary>
 
-On 20 December 2026, the Linux host reported an AMD EPYC 9V74. GCC 14.2 built the branch's unchanged
+On 20 December 2026, the Linux host reported an AMD EPYC 9V74. GCC 14.2 built the tested revision's
 host test. Each run checks randomly generated volumes with varying alignments and row pitches, then times
 200,000 conversions of a fixed input per implementation in the order shown. One warm-up run was excluded.
 The chart uses the median of each column. Speedups divide the reference median by each SIMD median.
@@ -116,7 +115,7 @@ for run in $(seq 1 11); do taskset -c 0 /tmp/t6-lighting; done
 | 11 | 264.09 | 125.41 | 66.22 |
 | **Median** | **221.03** | **87.72** | **46.87** |
 
-The branch also has [comparisons against the Store executables](https://github.com/lizardpeter/black-ops-2-decomp/blob/ae439548aafeb8a199ba9b02fab21fb9b2f5be4f/docs/vulkan-renderer.md#shared-renderer-simd-store-mp-and-zombies).
+Enhanced also has [comparisons against the Store executables](docs/vulkan-renderer.md#shared-renderer-simd-store-mp-and-zombies).
 Those require the matching game files. Only the host lighting test was run for the measurements above.
 
 </details>
@@ -129,14 +128,14 @@ compiled and validated **3,923 Multiplayer shaders**. Of 227,495 output componen
 the reference interpreter. The tests also document skipped comparisons, including 24 shaders with at least one
 component they couldn't decide in any run. The Zombies test set covers **3,637 shaders**.
 
-The optimization branch adds three ways to reduce or measure CPU work per draw.
+Enhanced provides three ways to reduce or measure CPU work per draw.
 
-- **[State reuse](https://github.com/lizardpeter/black-ops-2-decomp/blob/ae439548aafeb8a199ba9b02fab21fb9b2f5be4f/enhanced/gfx_vk/vk_draw.cpp)** carries sampler indices forward and skips repeated pipeline
+- **[State reuse](enhanced/gfx_vk/vk_draw.cpp)** carries sampler indices forward and skips repeated pipeline
   lookups, sampler lookups and redundant state commands during command recording.
-- **[Static model instancing](https://github.com/lizardpeter/black-ops-2-decomp/blob/ae439548aafeb8a199ba9b02fab21fb9b2f5be4f/docs/vulkan-renderer.md#static-model-instancing-p0063)** groups up to 64 compatible
+- **[Static model instancing](docs/vulkan-renderer.md#static-model-instancing-p0071)** groups up to 64 compatible
   models into one draw. It preserves draw order and falls back to separate draws when shader inputs differ or a
-  required resource is missing. Set `r_vkModelInstancing 0` to compare with individual draws on that branch.
-- **[Frame diagnostics](https://github.com/lizardpeter/black-ops-2-decomp/blob/ae439548aafeb8a199ba9b02fab21fb9b2f5be4f/enhanced/qcommon/frame_timing.cpp)** add CPU time for Vulkan presentation and lighting,
+  required resource is missing. Set `r_vkModelInstancing 0` to compare with individual draws.
+- **[Frame diagnostics](enhanced/qcommon/frame_timing.cpp)** add CPU time for Vulkan presentation and lighting,
   lookup counts, state changes, model batches and batched models to `com_frameTiming 1`. Subtract model batches
   from batched models to count avoided draw submissions per present.
 
@@ -372,7 +371,7 @@ These are development goals. The [full roadmap](docs/roadmap.md) separates plann
 
 | Stage | Work | Next milestone |
 | --- | --- | --- |
-| **Integration** | [SIMD and draw submission](#simd-and-vulkan) | Reconcile the branch's overlapping patch IDs with `main`, check both game modes and measure representative scenes. Include early rejection cases where scalar culling can win. |
+| **Benchmarking** | [SIMD and draw submission](#simd-and-vulkan) | Measure representative scenes in both game modes. Include early rejection cases where scalar culling can win. |
 | **In progress** | [Vulkan](docs/vulkan-renderer.md#milestones) | Check image quality, fullscreen behavior and frame pacing on Windows GPUs against Direct3D 11. |
 | **In progress** | [Profiles](docs/roadmap.md#player-profile-in-progress) | Connect local storage to rank, XP, prestige, calling cards, emblems and clan tags. |
 | **Planned** | [Security](docs/security.md) | Add validation and regression tests for the remaining snapshot and Theater readers. |

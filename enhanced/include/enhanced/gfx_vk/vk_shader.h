@@ -40,6 +40,7 @@ bool ReadInputSignature(const void *dxbc, size_t size, SignatureElement *element
 struct Shader
 {
 	VkShaderModule module;
+	VkShaderModule modelModule;  // optional vertex variant, indexed by InstanceIndex
 	ShaderInterface info;
 	uint32_t inputCount;                       // vertex shaders: the input signature
 	SignatureElement inputs[SIGNATURE_MAX];

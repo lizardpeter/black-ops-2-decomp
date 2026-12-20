@@ -39,6 +39,40 @@ struct LocalLayout
 // D3D11_CLEAR_FLAG
 enum : uint32_t { CLEAR_DEPTH = 1, CLEAR_STENCIL = 2 };
 
+// Only the commands already emitted into this recording. Never copied by SaveBindings/RestoreBindings.
+struct DrawBindings
+{
+	const PipelineTable *table;
+	uint32_t epoch;
+	PipelineDesc pipeline;
+	VkViewport viewport;
+	VkRect2D scissor;
+	float bias, slope;
+	uint32_t reference, mask;
+	VkDescriptorSet set;
+	uint8_t samplers[PIPELINE_SAMPLERS];
+	VkBuffer vertices[PIPELINE_MAX_VERTEX_BINDINGS], index;
+	VkDeviceSize offsets[PIPELINE_MAX_VERTEX_BINDINGS], strides[PIPELINE_MAX_VERTEX_BINDINGS], indexOffset;
+};
+
+struct DrawStats
+{
+	uint32_t attempts, pipelineLookups, samplerLookups, dynamicWrites, vertexBinds, indexBinds;
+	uint32_t modelBatches, batchedModels;
+
+	void Add(const DrawStats &other)
+	{
+		attempts += other.attempts;
+		pipelineLookups += other.pipelineLookups;
+		samplerLookups += other.samplerLookups;
+		dynamicWrites += other.dynamicWrites;
+		vertexBinds += other.vertexBinds;
+		indexBinds += other.indexBinds;
+		modelBatches += other.modelBatches;
+		batchedModels += other.batchedModels;
+	}
+};
+
 struct PassState
 {
 	CommandContext *context;
@@ -62,7 +96,7 @@ struct PassState
 	const StateObject *blendState, *depthStencilState, *rasterState;  // the engine's, last bound (BindState)
 	float depthBiasConstant, depthBiasSlope;  // the rasterizer state's (used when the state bits ask for an offset)
 	VkRect2D scissor;
-	VkSampler samplers[PIPELINE_SAMPLERS];
+	uint8_t samplers[PIPELINE_SAMPLERS];  // indices in the renderer's immutable sampler table
 	struct
 	{
 		EngineBuffer *buffer;       // the copy drawn from is the buffer's current one when the draw is recorded
@@ -80,6 +114,8 @@ struct PassState
 	} constants[PIPELINE_CONSTANT_BUFFERS];
 	VkCommandBuffer boundCommands;  // the command buffer boundPipeline was bound in
 	VkPipeline boundPipeline;
+	DrawBindings bound;
+	DrawStats stats;
 	uint32_t draws;
 	uint32_t skippedDraws;          // draws with no pipeline (one that can't be made), no constants or no frame
 	uint32_t passes;                // passes begun (for tests and statistics)
@@ -130,7 +166,7 @@ void ResetStates(PassState *state);
 void SetStencil(PassState *state, uint32_t reference, uint32_t writeMask);
 void SetDepthBias(PassState *state, float constant, float slope);
 void SetScissor(PassState *state, int32_t left, int32_t top, int32_t right, int32_t bottom);
-void SetSampler(PassState *state, uint32_t slot, VkSampler sampler);
+void SetSampler(PassState *state, uint32_t slot, uint8_t sampler);
 void SetVertexStream(PassState *state, uint32_t stream, EngineBuffer *buffer, uint32_t offset, uint32_t stride);
 void SetIndexBuffer(PassState *state, EngineBuffer *buffer, uint32_t offset);
 // A constant buffer's contents for the next draws (R_DrawIndexedPrimitive's re-upload of a dirty one): copied into the
@@ -140,6 +176,11 @@ void SetIndexBuffer(PassState *state, EngineBuffer *buffer, uint32_t offset);
 bool SetConstants(PassState *state, uint32_t slot, const void *data, uint32_t size);
 // DrawIndexed: the pass opened, the pipeline found (made if new), the bindings recorded and the draw.
 void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex, int32_t baseVertex);
+// A batch varies the four placement rows and, on lit surfaces, four lighting rows. The pixel shader
+// sees the first record, so every row it uses must be shared by the whole batch.
+bool CanInstanceModels(const PassState *state, bool lit);
+bool DrawModelBatch(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex,
+                    int32_t baseVertex, const Constants &records, uint32_t count, bool lit);
 // Draw (non-indexed) with the topology IASetPrimitiveTopology set: the same binding as DrawIndexed, no index buffer.
 void Draw(PassState *state, PipelineTable *pipelines, VkPrimitiveTopology topology, uint32_t vertexCount, uint32_t firstVertex);
 
@@ -154,7 +195,7 @@ struct PassBindings
 	VkViewport viewport;
 	VkRect2D scissor;
 	Image *textures[PASS_SHADER_RESOURCES];
-	VkSampler samplers[PIPELINE_SAMPLERS];
+	uint8_t samplers[PIPELINE_SAMPLERS];  // indices in the renderer's immutable sampler table
 	const Shader *vertexShader, *pixelShader;
 	const VertexLayout *vertexLayout;
 	uint32_t stateBits0, stateBits1, stencilRef, stencilWriteMask;

@@ -176,6 +176,12 @@ VkDescriptorSet SamplerSet(PipelineLayout *layout, const VkSampler samplers[PIPE
 			}
 		}
 	}
+	return SamplerSetByIndex(layout, key);
+}
+
+VkDescriptorSet SamplerSetByIndex(PipelineLayout *layout, const uint8_t (&key)[PIPELINE_SAMPLERS])
+{
+	const SamplerTable *table = layout->samplers;
 	const Device *device = layout->device;
 	Lock lock(&layout->lock);
 	uint32_t slot = Hash(key) & (SAMPLER_SET_CACHE - 1);

@@ -15,6 +15,7 @@
 #include "universal/win_common.h"
 #include "win32/win_local.h"
 #include "enhanced/gfx_vk/engine_objects.h"
+#include "enhanced/frame_timing.h"
 #include "enhanced/gfx_vk/vk_win32.h"
 #include <string.h>
 
@@ -242,7 +243,11 @@ void RB_SwapBuffers()
 		gfxvk::StagingTexture *readback;
 		const uint32_t framesBefore = renderer->device.frameNumber;
 		gfxvk::Image *copy = BeginBackBufferRead(renderer, &readback);
+		const long long start = FrameTiming_Now();
 		gfxvk::RendererPresent(renderer, Dvar_GetBool(r_vsync) || Dvar_GetBool(r_loadingScreen));
+		FrameTiming_Add(FRAME_TIMING_VK_PRESENT, start);
+		FrameTiming_SubmitDrawStats(renderer->immediatePass.stats);
+		renderer->immediatePass.stats = {};
 		EndBackBufferRead(renderer, copy, readback, framesBefore);
 	}
 	WebM_FrameAllAutoFrames();
@@ -295,7 +300,7 @@ void R_HW_ForceSamplerState(ID3D11DeviceContext *device, unsigned int samplerInd
 {
 	gfxvk::Renderer *renderer = gfxvk::g_renderer;
 	if (gfxvk::PassState *pass = gfxvk::RendererPass(renderer, device))
-		gfxvk::SetSampler(pass, samplerIndex, gfxvk::GetSampler(&renderer->samplers, static_cast<uint32_t>(Dvar_GetInt(r_texFilterQuality)), samplerState));
+		gfxvk::SetSampler(pass, samplerIndex, gfxvk::GetSamplerIndex(&renderer->samplers, static_cast<uint32_t>(Dvar_GetInt(r_texFilterQuality)), samplerState));
 }
 
 // 14072B330 (MP; ZM 140728EE0, SP 1405CC400), Vulkan: each of the pass's three state objects (vk_state.h) bound when it
