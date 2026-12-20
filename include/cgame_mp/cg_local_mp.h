@@ -41,6 +41,15 @@ struct cg_t
 	vec3_t damageKickAngles;
 	unsigned char unknown64B60[0x6B554 - 0x64B60];
 	Weapon weaponSelect;
+	int weaponSelectTime;  // CL_ParseGamestate's inlined CG_LoadMigrationPers (1401BAD74)
+	bool weaponForcedSelect;
+	unsigned char unknown6B55D[3];
+	Weapon weaponLatestPrimary;  // 0x6B560
+	unsigned char unknown6B564[0x6B7AC - 0x6B564];  // lastWeaponForAlt .. weaponLaserOff
+	int holdBreathTime;  // 0x6B7AC
+	int holdBreathInTime;
+	int holdBreathDelay;
+	float holdBreathFrac;
 #else
 	unsigned char unknown4AAB0[0x64A74 - 0x4AAB0];
 	vec3_t damageKickAngles;
@@ -64,6 +73,14 @@ static_assert(__builtin_offsetof(cg_t, time) == 0x4808C, "cg_t.time");
 static_assert(__builtin_offsetof(snapshot_s, ps) == 0x10, "snapshot_s.ps");
 // CL_CreateCmd 140194E20 (CL_CopyDamageKickAngles inlined)
 static_assert(__builtin_offsetof(cg_t, damageKickAngles) == 0x64B54, "cg_t.damageKickAngles");
+// CL_ParseGamestate 1401BA390 (CG_LoadMigrationPers inlined)
+static_assert(__builtin_offsetof(cg_t, weaponSelectTime) == 0x6B558, "cg_t.weaponSelectTime");
+static_assert(__builtin_offsetof(cg_t, weaponForcedSelect) == 0x6B55C, "cg_t.weaponForcedSelect");
+static_assert(__builtin_offsetof(cg_t, weaponLatestPrimary) == 0x6B560, "cg_t.weaponLatestPrimary");
+static_assert(__builtin_offsetof(cg_t, holdBreathTime) == 0x6B7AC, "cg_t.holdBreathTime");
+static_assert(__builtin_offsetof(cg_t, holdBreathInTime) == 0x6B7B0, "cg_t.holdBreathInTime");
+static_assert(__builtin_offsetof(cg_t, holdBreathDelay) == 0x6B7B4, "cg_t.holdBreathDelay");
+static_assert(__builtin_offsetof(cg_t, holdBreathFrac) == 0x6B7B8, "cg_t.holdBreathFrac");
 #else
 static_assert(sizeof(cg_t) == 0x87F00, "cg_t");
 static_assert(__builtin_offsetof(cg_t, predictedPlayerState) == 0x480A8, "cg_t.predictedPlayerState");

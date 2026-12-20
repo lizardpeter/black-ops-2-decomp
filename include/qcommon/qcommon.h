@@ -151,6 +151,25 @@ int MSG_ReadLong(msg_t *msg);
 unsigned long long MSG_ReadInt64(msg_t *msg);
 float MSG_ReadFloat(msg_t *msg);
 
+// msg.cpp: MSG_ReadBitsCompress' Huffman tree node (left/right pointers, symbol at +0x1C; 0x101 is internal).
+// The Store build inlines the traversal; the server calls Huff_offsetReceive.
+#define MSG_DECOMPRESSED_MAX 0x10000
+#ifdef T6_STORE
+struct HuffNode
+{
+	HuffNode *left;
+	HuffNode *right;
+	unsigned char pad[12];
+	int symbol;
+};
+static_assert(__builtin_offsetof(HuffNode, symbol) == 0x1C, "HuffNode.symbol");
+extern "C" HuffNode *msgHuff_decompressorTree;  // Store: 142085878, msgHuff.compressDecompress.tree
+int MSG_ReadBitsCompress(const unsigned char *from, int size, unsigned char *to);  // 1403AC490
+#else
+int MSG_ReadBitsCompress(const unsigned char *from, int size, unsigned char *to, int toSizeBytes);  // 006CA2E0
+#endif
+int Com_DecompressWithZLib(const unsigned char *from, int inSizeBytes, unsigned char *to, int outSizeBytes);
+
 enum clientplatform_t
 {
 	CLIENT_PLATFORM_PC = 0,

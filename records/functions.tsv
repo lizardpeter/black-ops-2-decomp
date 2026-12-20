@@ -1151,3 +1151,15 @@ t6zm_msstore	140198C00	matches	src/client/cl_input.cpp	CL_SendCmd (as Store MP 1
 t6zm_msstore	140198B20	matches	src/client/cl_input.cpp	CL_CreateNewCommands; tests/differential/test_cl_input.py (Store cases in test_cl_new_commands_store.py)
 t6mp_msstore	1403D8010	matches	src/server_mp/sv_main_mp.cpp	SV_RunEventLoop (Sys_WaitAllowServerNetworkLoop and the completed-event pair inlined); tests/differential/test_sv_main_mp.py
 t6zm_msstore	1403D8220	matches	src/server_mp/sv_main_mp.cpp	SV_RunEventLoop (Sys_WaitAllowServerNetworkLoop and the completed-event pair inlined); tests/differential/test_sv_main_mp.py
+CoDMPServer_PC	0052FB30	matches	src/client_mp/partymigrate.cpp	PartyMigrate_ClientRead; tests/differential/test_partymigrate.py
+t6mp_msstore	1401EF000	matches	src/client_mp/partymigrate.cpp	PartyMigrate_ClientRead (local XUID load inlined; well-formed lists of 0..18 only); tests/differential/test_partymigrate.py
+t6mp_msstore	1403AC490	matches	src/qcommon/msg.cpp	MSG_ReadBitsCompress; tests/differential/test_msg_compress.py
+t6mp_msstore	1401BA390	matches	src/client/cl_parse.cpp	CL_ParseGamestate (checksums, config/baseline/visibility command loop and the 0x0e tail with Destructible_ReadGameState, Rope_ReadGameState, CL_CheckBSPCheckSum, CL_ServerIdChanged, CL_ParseConfigStrings_Internal callback, CL_LoadMigrationPers/CG_LoadMigrationPers and BG_FactionData_Init inlined; well-formed in-range lists only); tests/differential/test_cl_parse_gamestate.py
+CoDMPServer_PC	007C75D0	matches	src/physics/destructible.cpp	Destructible_ReadGameState; tests/differential/test_destructible.py
+t6mp_msstore	14049EFE0	matches	src/win32/win_voice.cpp	Voice_IncomingVoiceData_Platform (Store inline Decode/Update/Sys_Milliseconds path); tests/differential/test_win_voice.py
+t6zm_msstore	14049FC70	matches	src/win32/win_voice.cpp	Voice_IncomingVoiceData_Platform (as Store MP 14049EFE0); tests/differential/test_win_voice.py
+t6zm_msstore	1403AC7D0	matches	src/qcommon/msg.cpp	MSG_ReadBitsCompress (as Store MP 1403AC490); tests/differential/test_msg_compress.py
+t6zm_msstore	1401F0C90	matches	src/client_mp/partymigrate.cpp	PartyMigrate_ClientRead (as Store MP 1401EF000); tests/differential/test_partymigrate.py
+t6zm_msstore	1401BB7E0	matches	src/client/cl_parse.cpp	CL_ParseGamestate (as Store MP 1401BA390); tests/differential/test_cl_parse_gamestate.py
+t6mp_msstore	140233D40	matches	src/dynentity/dynentity_gamestate.cpp	DynEnt_ReadGameState (Store inline DynEnt_Get*/CL_LocalClient_IsFirstActive; in-range records); tests/differential/test_dynentity_gamestate.py
+t6zm_msstore	140232510	matches	src/dynentity/dynentity_gamestate.cpp	DynEnt_ReadGameState (as Store MP 140233D40); tests/differential/test_dynentity_gamestate.py

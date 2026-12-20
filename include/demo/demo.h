@@ -49,6 +49,29 @@ struct demoPlayback
 
 // The demo system's state (0xB0700 bytes in the server's PDB); only the fields reconstructed code reads. The Store's
 // revision has four more bytes before state (its demo is at 1425A3280: state at +0x88, playback at +0xB0680).
+struct demoGameSettings
+{
+	bool onlinegame;
+	bool xblive_privatematch;
+	bool xblive_wagermatch;
+	bool systemlink;
+	bool isClientConsole;
+	bool isDedicatedServer;
+};
+
+// The demo file header (0x18 bytes, no pointers). Its version is what CL_ParseGamestate 1401BA390 tests through
+// Demo_IsVersionAtLeast(8) before reading the BSP checksum.
+struct demoHeader
+{
+	int version;
+	int maxClients;
+	ClientNum_t defaultClient;
+	unsigned char unknownC[3];
+	demoGameSettings settings;
+	unsigned char unknown15[3];
+};
+static_assert(sizeof(demoHeader) == 0x18, "demoHeader");
+
 struct demoMain
 {
 	char demoName[128];
@@ -58,7 +81,9 @@ struct demoMain
 #endif
 	demoState state;
 #if defined(_WIN64)
-	unsigned char unknown8C[0xB0680 - 0x8C];
+	unsigned char unknown8C[0x200DC - 0x8C];
+	demoHeader header;  // Store: 1425A3280 + 0x200DC (version at 1425C335C)
+	unsigned char unknown200F4[0xB0680 - 0x200F4];
 #else
 	unsigned char unknown88[0xB0680 - 0x88];
 #endif
@@ -67,6 +92,8 @@ struct demoMain
 };
 #if defined(_WIN64)
 static_assert(__builtin_offsetof(demoMain, state) == 0x88, "demoMain.state (Store)");
+static_assert(__builtin_offsetof(demoMain, header) == 0x200DC, "demoMain.header (Store)");
+static_assert(__builtin_offsetof(demoHeader, version) == 0, "demoHeader.version");
 static_assert(__builtin_offsetof(demoMain, playbackInited) == 0xB0688, "demoMain.playbackInited (Store)");
 static_assert(__builtin_offsetof(demoPlayback, freeCameraLockedOnEntityActive) == 0xEBD38, "demoPlayback (Store)");
 // Demo_HiResScreenshotInternal 1405DF940: +0x14 cleared after the capture, +0x6357A and +0x63579 saved, set, restored

@@ -1,9 +1,10 @@
 # Security: remote-code-execution survey and fixes
 
-Scope: the Microsoft Store target (`t6mp_msstore`), the build people run. Findings are confirmed against the
-reconstruction and the reference server (`CoDMPServer_PC`, PDB + MAP). Each gets a row in `records/bugs.tsv`
-(`kind = security`); fixes land in `enhanced/` with a `records/patches.tsv` row and an enhanced test. This file is the
-public-facing summary (CVEs, what community clients fix, our status).
+Scope: the Microsoft Store targets (`t6mp_msstore` multiplayer and `t6zm_msstore` Zombies), the builds people run,
+and the reference server (`CoDMPServer_PC`, PDB + MAP). Findings are confirmed against the reconstruction and the
+reference server. Each gets a row in `records/bugs.tsv` (`kind = security`); fixes land in `enhanced/` with a
+`records/patches.tsv` row and an enhanced test. This file is the public-facing summary (CVEs, what community clients
+fix, our status).
 
 ## The recurring class: asserts compiled out
 
@@ -32,8 +33,10 @@ builds, for example, drop overflowed instant messages instead of handling them.
 
 ### Fixed in the enhanced build
 
-The fixes below are in both Store builds' enhanced DLLs (multiplayer and Zombies, whose code here is the same: the
-functions pair by identical bodies). The addresses given are Store MP's; `records/patches.tsv` has Zombies'.
+Most of the fixes below are in both Store builds' enhanced DLLs (multiplayer and Zombies, whose code here is the
+same: the functions pair by identical bodies or a masked body match). The addresses given are Store MP's;
+`records/names.tsv` and `records/patches.tsv` have the Zombies addresses and each patch's enhanced test runs against
+both Store builds (plus the reference server where the same function exists there).
 
 - **B0004 — info-string off-by-one (`Info_SetValueForKey`, `Info_SetValueForKey_Big`).** The append was refused only
   when `strlen(newi) + strlen(s) > buffer size`, so the result could reach exactly the buffer size and place its
@@ -52,7 +55,15 @@ decorated name, so the runtime never redirected them while their tests, which ca
 `tools/build_recon.py` now refuses an enhanced function whose plain name an identified original has but whose decorated
 name doesn't match, and each patch's enhanced test checks the runtime's redirect table.)
 
-- **B0120 — `PartyHost_HandleJoinPartyRequest` stack overflow (CVE-2019-20893 class).** The lobby host's handler for a
+- **B0106 - WebM URL download buffer overflow (`Url_Load_Work`).** A download is read whole into the loader's 1 MB
+  buffer with the URL's own content length as the size, and nothing here bounds it at the buffer: a picture over 1 MB
+  from the server runs into the decoder's memory pool and on through the loader state (the server's copy of the same
+  loader behaves the same). Store address 140482C20 (`Url_Load_Work`), with the read at 140483092 and the buffer at
+  140492160; B0105 is the Direct3D plane-map copy in the same loader. **Fixed by P0039** (MP and Zombies): a content
+  length over the buffer is refused unread, an unknown one is read only to the buffer's size and refused when it
+  fills, and decoded planes are copied/released only around a successful Map/Unmap.
+- **B0010 - voice decode/playback indexes its per-client arrays before the talker range check (`Voice_IncomingVoiceData_Platform`).** The original reads `s_clientSamples[talker]` and then writes `s_clientTalkTime[talker]` before its assert that `0 <= talker < 18`; retail and both Store builds compile the assert out, and the Store MP (14049EFE0) and Zombies (14049FC70) copies have the same unchecked index. An out-of-range talker therefore reads and writes past the 18-entry arrays. **Fixed by P0065**: the talker is bounds-checked before either array is touched (an invalid talker returns 0 without side effects); in-range talkers keep the original decode, `Sound_UpdateSample` and `voice.wav` save path. The server 0079DF90, Store MP and Zombies copies all match 40 differential cases and the enhanced test shows the original writing past the arrays for talkers -1/18/100 while the override returns 0 without a write.
+- **B0120 - `PartyHost_HandleJoinPartyRequest` stack overflow (CVE-2019-20893 class).** The lobby host's handler for a
   join request (Store 1401E7820, reached through the party message dispatch, so from any player who can reach the
   host) reads `newSubPartyCount` as a byte from the message and writes that many subparty entries into an 18-entry
   stack array (`MAX_PARTY_MEMBERS`, 0x1E0 bytes each in the Store). The server guards it only with
@@ -73,13 +84,76 @@ a deliberately wrong argument order or a single-sent accept fails it). The overr
 checks; `tests/enhanced/test_partyhost.py` shows the original overrunning, hanging or taking the bad requests and the
 override dropping them, and every well-formed request handled the same.
 
+- **B0143 - compressed-message reader size and output overflow (`MSG_ReadBitsCompress`, Store MP and Zombies).** The Store's
+  three-argument reader (1403AC490) takes a compressed length left in the message and uses `size - 1` before any check:
+  at size 0 or below, mode 0 hands `memcpy` a `(size_t)-1` or larger length, so a host can overwrite a client's
+  0x10000-byte `cl_serverMessageBuffer` through `CL_ParseServerMessage` (1401BAF00) or a client can do the same to a
+  host through `SV_ExecuteClientMessage` (1403D0110), neither of which checks the lower bound. Mode 1 (Huffman) also
+  writes one byte per decoded symbol with no 0x10000-byte cap on the output, so a large compressed block overruns the
+  caller's buffer. **Fixed by P0061**: size below 1 returns -1 without reading or writing; copy and Huffman input are
+  capped at 0x10000 and Huffman stops with -1 before writing past 0x10000; zlib keeps its existing output bound.
+  Reconstructed faithfully first (`src/qcommon/msg.cpp`, `records/functions.tsv`), with 33 differential cases and an
+  enhanced test showing the original's huge copy and 0x10008-byte Huffman write and the enhanced refusal.
+- **B0144 - migration nominee list overflow and truncation hang (`PartyMigrate_ClientRead`, Store MP and Zombies).** The
+  party-state/heartbeat handler (1401EF000, called from `PartyClient_ParsePartyStateHeaderData` 1401CC160 and
+  `PartyClient_HandleHeartbeat` 1401CEBB0) stores every set bit's 64-bit XUID into `nominees[count]` (0x90 bytes, 18
+  entries) with no compare on the count: a host or migrating peer sending 19 or more nominees writes past `nominees`
+  into `clientState` and following globals. A packet cut short makes `MSG_ReadBit` answer -1 forever, so the loop keeps
+  writing and freezes. The server's 0052FB30 has the same shape behind asserts. **Fixed by P0062**: the list is read
+  into a temporary 18-entry array; a 19th nominee, or an overrun before/during/after a nominee or its next bit, drops
+  the list without committing it; 0..18 nominees are committed byte-for-byte as the original (18 skips the local XUID
+  append). The Store and server reconstructions match 27 differential cases; the enhanced test shows the original
+  overrunning at 19/20/25 and hanging on cut packets while the override drops them.
+- **B0145 - gamestate destructible list overflow and truncation hang (`CL_ParseGamestate`, Store MP and Zombies).** The
+  `svc_destructiblestate` reader inlined into the Store's gamestate parser (1401BA390) resets
+  `s_num_destructible_gamestates[localClientNum]` to 0 and increments it for every non-terminator entity id, writing
+  `s_destructible_gamestates[localClientNum][count]` (32 entries per local client, 0x44 bytes each, `health[32]`): a
+  33rd entry writes past the table. The piece-count byte (0..255) indexes `health[0..255]`, so a count above 32
+  overruns the entry and the following entries/table. The loop never checks `msg->overflowed`, and a cut message makes
+  `MSG_ReadShort` answer -1 (not the 0x3ff terminator) forever, so it writes entries until the client crashes or the
+  main thread is stuck. The server's `Destructible_ReadGameState` (007C75D0) has the same unbounded write shape.
+  **Fixed by P0063**: the list is parsed into a temporary 32-entry array; a 33rd entry, a piece count above 32, an
+  invalid local client, or any overrun byte/short read drops the whole list (count stays 0, no table bytes written),
+  sets `msg->overflowed` and returns before the rope/glass/System Link/gametype/faction tail. A complete in-range list
+  is committed field by field exactly as the original writes it. `src/client/cl_parse.cpp` matches 95 differential
+  cases; `tests/enhanced/test_cl_parse_gamestate.py` shows the original writing entry [0][32], overrunning `health` at
+  33/255 pieces, and hanging/writing on five cut messages, while the enhanced build drops them.
+
+- **B0146 - server destructible list overflow and truncation hang (`Destructible_ReadGameState`, 007C75D0).** The
+  server-side reader that corresponds to the inlined destructible reader in B0145 resets
+  `s_num_destructible_gamestates[localClientNum]` and writes `s_destructible_gamestates[localClientNum][count]` (32
+  entries, 0x44 bytes each, `health[32]`) with no bound on the entry or piece count and no overflow check; a 33rd
+  entry or a piece count above 32 writes past the table, and a cut message loops on `MSG_ReadShort`'s -1 forever.
+  **Fixed by P0064**: the list is parsed into a temporary 32-entry array; a 33rd entry, a piece count above 32, an
+  invalid local client or any overrun drops the list (count 0, no table writes), sets `msg->overflowed` and returns.
+  The server reconstruction matches 11 differential cases, and the enhanced test shows the original writing past the
+  table/health or hanging while the override drops the malformed list.
+- **B0147 - dynamic-entity gamestate id overflow (`DynEnt_ReadGameState`, Store MP 140233D40, Zombies 140232510).**
+  The Store inlines the `DynEnt_Get*` helpers and removes their asserts. The short id read from the
+  `svc_dynent` gamestate record indexes `cm.dynEntPoseList`, `cm.dynEntClientList` and `cm.dynEntDefList` with no
+  check against `cm.dynEntCount[drawType]`, so a model id above `dynEntCount[0]` or a brush id above
+  `dynEntCount[1]` writes the decoded pose (quaternion and origin) and, when `inPhysics` is set, the velocity
+  fields outside the arrays. **Fixed by P0066**: the id is decoded and validated against `cm.dynEntCount` before any
+  pointer is formed; an out-of-range id drops the rest of the list and marks `msg->overflowed`. In-range records
+  match the faithful Store MP/Zombies reconstruction (13 differential cases), and the enhanced test covers both the
+  model and brush out-of-range cases.
+
 ## The wider audit
 
-The network readers in the Store build were enumerated from the reference server by walking every caller of
-`MSG_Read*` / `LobbyMsg_Read*` / `bdByteBuffer::read*` (≈80 functions across `cl_parse`, `party*`, `partymigrate`,
-`partyprober`, `sv_*`, `cl_voice`, `netchan`, the DemonWare lobby code, and the gamestate readers). The ones above are
-the confirmed, exploitable cases so far. The audit is not finished: the remaining readers (party state parsing, the
-connectionless/lobby dispatchers, voice, the DemonWare blobs) follow the same assert-only pattern and are being worked
-through; each confirmed case gets a `bugs.tsv` row and, once its handler is reconstructed, an `enhanced/` fix with a
-test. Until then, treat public P2P lobbies on the Store build as unsafe, exactly as the community guidance for these
-titles does.
+The network readers in the Store builds were enumerated from the reference server by walking every caller of
+`MSG_Read*` / `LobbyMsg_Read*` / `bdByteBuffer::read*` (about 80 functions across `cl_parse`, `party*`,
+`partymigrate`, `partyprober`, `sv_*`, `cl_voice`, `netchan`, the DemonWare lobby code, and the gamestate readers).
+The Store Zombies copies of the MP readers in this report are mapped and covered as well (see the addresses above and
+`records/names.tsv`). Confirmed exploitable cases fixed in this pass are B0146 (P0064), B0010 (P0065), B0147 (P0066),
+the Zombies copies of B0143/P0061, B0144/P0062 and B0145/P0063, plus the earlier B0106 (P0039), B0120/B0134/P0032,
+and B0004/B0005 (P0027).
+
+The audit also checked the Store `Netchan_Process` fragment path: the Store revision (MP and Zombies) has explicit
+checks for a negative or out-of-buffer fragment offset and `fragmentLength` against `fragmentBufferSize` before its
+`memcpy`, so the Store code reviewed here is not affected by the unbounded-fragment shape the older reference server
+carries; the Store `Com_GametypeSettings_Read` length check is an unsigned comparison that rejects an overflowed short
+before `MSG_ReadData`. Remaining readers not covered by a fix here (for example the party-state member/header readers
+behind the party packet dispatchers and the DemonWare lobby/blob readers) rely on fixed-size protocol limits or
+compiled-out asserts in the original source and need the same handler-by-handler reconstruction before a fix can be
+written; see `records/bugs.tsv` for planned entries. Until those are complete, treat public P2P lobbies on the Store
+build as unsafe, exactly as the community guidance for these titles does.

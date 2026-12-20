@@ -65,6 +65,35 @@ enum
 	KEYCATCH_MESSAGE = 0x20,  // the chat line
 };
 
+// client/cl_migration.cpp: the state a migrating client carries into the next host (0x43C bytes in both builds;
+// no pointers). client/client.h's migrationPers in CL_LoadMigrationPers 00509740 and its inlined Store copy in
+// CL_ParseGamestate 1401BA390.
+struct MigrationPers
+{
+	int time;
+	bool stanceHeld;
+	unsigned char unknown5[3];
+	StanceState stance;
+	StanceState stancePosition;
+	int stanceTime;
+	Weapon cgameUserCmdWeapon;
+	Weapon cgameUserCmdOffHandWeapon;
+	Weapon weaponSelect;
+	int weaponSelectTime;
+	int weaponForcedSelectTime;
+	Weapon weaponLatestPrimary;
+	Weapon primaryWeaponForAlt[256];
+	int holdBreathTime;
+	int holdBreathInTime;
+	int holdBreathDelay;
+	float holdBreathFrac;
+};
+static_assert(sizeof(MigrationPers) == 0x43C, "MigrationPers");
+static_assert(__builtin_offsetof(MigrationPers, stanceTime) == 0x10, "MigrationPers.stanceTime");
+static_assert(__builtin_offsetof(MigrationPers, primaryWeaponForAlt) == 0x2C, "MigrationPers.primaryWeaponForAlt");
+static_assert(__builtin_offsetof(MigrationPers, holdBreathTime) == 0x42C, "MigrationPers.holdBreathTime");
+static_assert(__builtin_offsetof(MigrationPers, holdBreathFrac) == 0x438, "MigrationPers.holdBreathFrac");
+
 struct clientUIActive_t
 {
 	int flags;
@@ -72,8 +101,11 @@ struct clientUIActive_t
 	connstate_t connectionState;
 	int unknownC;
 	clientMigState_t migrationState;
-	unsigned char unknown14[0x458 - 0x14];
+	MigrationPers migrationPers;
+	int numVoicePacketsSent;
+	int numVoicePacketsSentStart;
 };
+static_assert(__builtin_offsetof(clientUIActive_t, migrationPers) == 0x14, "clientUIActive_t.migrationPers");
 static_assert(sizeof(clientUIActive_t) == 0x458, "clientUIActive_t");
 
 extern clientUIActive_t clientUIActives[1];  // cl_main.cpp
@@ -84,25 +116,49 @@ extern clientUIActive_t clientUIActives[1];  // cl_main.cpp
 struct clientConnection_t
 {
 	int qport;
-	ClientNum_t clientNum;
+	ClientNum_t clientNum;  // CL_ParseGamestate 1401BA390 reads the gamestate's client number into it
 	int lastPacketSentTime;
 	int lastPacketTime;
+	netadr_t serverAddress;
+	int connectTime;
+	int connectPacketCount;  // CL_ParseGamestate sets it to 0
+	char serverMessage[256];
+	int challenge;
+	int checksumFeed;  // CL_ParseGamestate stores the gamestate's checksum feed
 #ifdef T6_STORE
-	unsigned char unknown10[0x24554 - 0x10];  // serverAddress .. serverCommands
+	unsigned char unknown134[0x4548 - 0x134];  // ReliableCommands (its pointer array widens)
+	int serverMessageSequence;
+	int serverCommandSequence;
+	int lastExecutedServerCommand;
+	char serverCommands[128][1024];
 #else
-	unsigned char unknown10[0x2434C - 0x10];  // serverAddress .. serverCommands
+	unsigned char unknown134[0x4340 - 0x134];  // ReliableCommands
+	int serverMessageSequence;
+	int serverCommandSequence;
+	int lastExecutedServerCommand;
+	char serverCommands[128][1024];
 #endif
 	bool isServerRestarting;
 	bool areTexturesLoaded;
 	bool hostCompromised;
+	bool serverIdSet;  // unnamed byte at +0x2434f / +0x24557: 0 until CG_Init finishes; gates the serverId update
 	netchan_t netchan;
 	// netchanOutgoingBuffer .. : not read yet
 };
 #ifdef T6_STORE
+static_assert(__builtin_offsetof(clientConnection_t, serverAddress) == 0x10, "clientConnection_t.serverAddress");
+static_assert(__builtin_offsetof(clientConnection_t, connectPacketCount) == 0x28, "clientConnection_t.serverAddress");
+static_assert(__builtin_offsetof(clientConnection_t, checksumFeed) == 0x130, "clientConnection_t.checksumFeed");
+static_assert(__builtin_offsetof(clientConnection_t, serverMessageSequence) == 0x4548, "clientConnection_t");
+static_assert(__builtin_offsetof(clientConnection_t, serverCommandSequence) == 0x454C, "clientConnection_t");
 static_assert(__builtin_offsetof(clientConnection_t, isServerRestarting) == 0x24554, "clientConnection_t");
+static_assert(__builtin_offsetof(clientConnection_t, serverIdSet) == 0x24557, "clientConnection_t.serverIdSet");
 static_assert(__builtin_offsetof(clientConnection_t, netchan) == 0x24558, "clientConnection_t.netchan");
 #else
+static_assert(__builtin_offsetof(clientConnection_t, serverMessageSequence) == 0x4340, "clientConnection_t");
+static_assert(__builtin_offsetof(clientConnection_t, serverCommandSequence) == 0x4344, "clientConnection_t");
 static_assert(__builtin_offsetof(clientConnection_t, isServerRestarting) == 0x2434C, "clientConnection_t");
+static_assert(__builtin_offsetof(clientConnection_t, serverIdSet) == 0x2434F, "clientConnection_t.serverIdSet");
 static_assert(__builtin_offsetof(clientConnection_t, netchan) == 0x24350, "clientConnection_t.netchan");
 #endif
 static_assert(__builtin_offsetof(clientConnection_t, lastPacketSentTime) == 0x8, "clientConnection_t");
@@ -161,7 +217,12 @@ struct alignas(8) clSnapshot_t  // playerState_s holds 8-byte members
 static_assert(sizeof(clSnapshot_t) == 0x2A48, "clSnapshot_t");
 
 struct MatchState;
-struct entityState_s;
+// Only its size is needed: MSG_ReadDeltaEntity writes it and CL_ParseGamestate stores the baselines.
+struct entityState_s
+{
+	unsigned char unknown[0xF8];
+};
+static_assert(sizeof(entityState_s) == 0xF8, "entityState_s");
 struct clientState_s;
 struct actorState_s;
 // cl_input.cpp: what each sent packet recorded (0xC bytes)
@@ -202,7 +263,13 @@ struct clientActive_t
 	int serverTime;
 	int oldServerTime;
 	int oldFrameServerTime;
+#ifdef T6_STORE
+	unsigned char unknown2AC8[0x2AD4 - 0x2AC8];  // serverTimeDelta .. newSnapshots
+	int serverId;  // CL_ParseGamestate 1401BA390's inlined CL_ServerIdChanged
+	unsigned char unknown2AD8[0x2BE4 - 0x2AD8];  // serverTimeError .. parseActorsIndex
+#else
 	unsigned char unknown2AB0[0x2BCC - 0x2AB0];  // serverTimeDelta .. parseActorsIndex
+#endif
 	bool stanceHeld;
 	StanceState stance;
 	StanceState stancePosition;
@@ -225,7 +292,13 @@ struct clientActive_t
 	bool allowedAllocSkel;
 	usercmd_s cmds[128];  // a ring: cmdNumber & 0x7F
 	int cmdNumber;
+#ifdef T6_STORE
+	unsigned char unknown44AC8[0x4C2CC - 0x44AC8];  // clientArchive, clientArchiveIndex
+	entityState_s entityBaselines[1024];  // MSG_ReadDeltaEntity's destination in CL_ParseGamestate
+	unsigned char unknown8A2CC[0x8A3D0 - 0x8A2CC];  // corruptedTranslationFile .. translationVersion
+#else
 	unsigned char unknown44EAC[0x8A7B4 - 0x44EAC];  // clientArchive .. translationVersion
+#endif
 	int lastFireTime;
 	bool useHeld;
 	int useTime;
@@ -250,8 +323,12 @@ static_assert(__builtin_offsetof(clientActive_t, cgameMaxYawSpeed) == 0x2C14, "c
 static_assert(__builtin_offsetof(clientActive_t, viewangles) == 0x2CA4, "clientActive_t.viewangles");
 static_assert(__builtin_offsetof(clientActive_t, cmds) == 0x42CC4, "clientActive_t.cmds");
 static_assert(__builtin_offsetof(clientActive_t, cmdNumber) == 0x44AC4, "clientActive_t.cmdNumber");
+static_assert(__builtin_offsetof(clientActive_t, serverId) == 0x2AD4, "clientActive_t.serverId");
+static_assert(__builtin_offsetof(clientActive_t, entityBaselines) == 0x4C2CC, "clientActive_t.entityBaselines");
+static_assert(__builtin_offsetof(clientActive_t, lastFireTime) == 0x8A3D0, "clientActive_t.lastFireTime");
 static_assert(__builtin_offsetof(clientActive_t, useTime) == 0x8A3D8, "clientActive_t.useTime");
 static_assert(__builtin_offsetof(clientActive_t, wasInVehicle) == 0x8A3E0, "clientActive_t.wasInVehicle");
+static_assert(sizeof(clientActive_t) == 0x8A400, "clientActive_t (Store)");
 #else
 static_assert(sizeof(clientActive_t) == 0x8A7E0, "clientActive_t");
 static_assert(__builtin_offsetof(clientActive_t, serverTime) == 0x2AA4, "clientActive_t.serverTime");
@@ -286,6 +363,34 @@ enum
 	BUTTON_SWITCH_TO_INVENTORY = 53,
 };
 
+#ifdef T6_STORE
+// The Store's game state (the server's gameState_t 2806 strings wide; here 2805): the offsets, checksums and
+// string pool CL_ParseGamestate and StoreConfigString fill, then the counts and the fields read at game state end
+// (dataCount +0x157A8, matchUIVisibilityFlags +0x157B0, scr_checksum +0x157B4, clientfield_hash +0x157C0,
+// server_highest_clientfield_version +0x157C4).
+struct gameState_t
+{
+	int stringOffsets[2805];
+	unsigned int stringChecksums[2805];
+	char stringData[0x10000];
+	int dataCount;
+	int stringUpdateFrameNumber;
+	int matchUIVisibilityFlags;
+	int scr_checksum[3];
+	unsigned int clientfield_hash;
+	unsigned int server_highest_clientfield_version;
+};
+static_assert(sizeof(gameState_t) == 0x157C8, "gameState_t (Store)");
+static_assert(__builtin_offsetof(gameState_t, stringChecksums) == 0x2BD4, "gameState_t.stringChecksums");
+static_assert(__builtin_offsetof(gameState_t, stringData) == 0x57A8, "gameState_t.stringData");
+static_assert(__builtin_offsetof(gameState_t, dataCount) == 0x157A8, "gameState_t.dataCount");
+static_assert(__builtin_offsetof(gameState_t, matchUIVisibilityFlags) == 0x157B0, "gameState_t.matchUIVisibilityFlags");
+static_assert(__builtin_offsetof(gameState_t, scr_checksum) == 0x157B4, "gameState_t.scr_checksum");
+static_assert(__builtin_offsetof(gameState_t, clientfield_hash) == 0x157C0, "gameState_t.clientfield_hash");
+static_assert(__builtin_offsetof(gameState_t, server_highest_clientfield_version) == 0x157C4,
+              "gameState_t.server_highest_clientfield_version");
+#endif
+
 // The Store revision has one int fewer before frametime, devGuiStarted: the Store has no developer GUI (its cls is at
 // 142CB7C80: hunkUsersStarted set to 1 at 1401A9E49, servername at +4; the field's key handler tests uiStarted at
 // +0x14C before adjusting the scroll, 1401A4BDE, as the server's does at 004FF1E6; CL_CreateCmd 140194E20 reads
@@ -303,7 +408,9 @@ struct clientStatic_t
 	int realFrametime;
 	bool inputUpdatedPrevFrame;
 #ifdef T6_STORE
-	unsigned char unknown161[0x89A8 - 0x161];
+	unsigned char unknown161[0x188 - 0x161];  // logo, widened pointers
+	vec3_t mapCenter;  // CL_ParseGamestate 1401BA390's mapcenter config string target (142CB7E08)
+	unsigned char unknown194[0x89A8 - 0x194];
 #else
 	unsigned char unknown165[0x89A0 - 0x165];
 #endif
@@ -314,16 +421,24 @@ struct clientStatic_t
 	Material *loaderMaterial;
 	Font_s *consoleFont;  // the Store's CL_InitRenderer (1401AEB00) registers it at 1401AED26
 	vidConfig_t vidConfig;  // the Store's ScrPlace_HiResApplyRect (in ScrPlace_ApplyRect 1401F65E0) reads +8 and +0xC
-#ifndef T6_STORE
+#ifdef T6_STORE
+	unsigned char unknown8A10[0x8DA8 - 0x8A10];  // clientDebug .. xnaddrs
+	int serverId;  // CL_ParseGamestate's inlined CL_ServerIdChanged (142CC0A28)
+	unsigned char unknown8DAC[0x49814 - 0x8DAC];
+	gameState_t gameState;  // 142D01494: CL_ParseGamestate's gamestate parsing state
+#else
 	unsigned char unknown89F4[0x5EF88 - 0x89F4];
 #endif
 };
 #ifdef T6_STORE
 static_assert(__builtin_offsetof(clientStatic_t, uiStarted) == 0x14C, "clientStatic_t (Store)");
 static_assert(__builtin_offsetof(clientStatic_t, inputUpdatedPrevFrame) == 0x160, "clientStatic_t (Store)");
+static_assert(__builtin_offsetof(clientStatic_t, mapCenter) == 0x188, "clientStatic_t.mapCenter (Store)");
 static_assert(__builtin_offsetof(clientStatic_t, whiteMaterial) == 0x89A8, "clientStatic_t (Store)");
 static_assert(__builtin_offsetof(clientStatic_t, consoleFont) == 0x89C8, "clientStatic_t (Store)");
 static_assert(__builtin_offsetof(clientStatic_t, vidConfig) == 0x89D0, "clientStatic_t (Store)");
+static_assert(__builtin_offsetof(clientStatic_t, serverId) == 0x8DA8, "clientStatic_t.serverId (Store)");
+static_assert(__builtin_offsetof(clientStatic_t, gameState) == 0x49814, "clientStatic_t.gameState (Store)");
 #else
 static_assert(sizeof(clientStatic_t) == 0x5EF88, "clientStatic_t");
 static_assert(__builtin_offsetof(clientStatic_t, uiStarted) == 0x14C, "clientStatic_t");

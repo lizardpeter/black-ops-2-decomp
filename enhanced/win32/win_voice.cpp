@@ -17,11 +17,23 @@
 
 #include "win32/win_voice.h"
 
+#include <stdio.h>
 #include <string.h>
 
+#include "groupvoice/groupvoice.h"
 #include "t6_static.h"
+#include "universal/dvar.h"
+#include "win32/win_shared.h"
+
+enum
+{
+	MAX_CLIENTS = 18,
+};
 
 T6_STATIC WaveInLineInfo s_waveInLineInfo[8] T6_AT("", "s_waveInLineInfo");
+T6_STATIC dsound_sample_t *s_clientSamples[MAX_CLIENTS] T6_AT("", "s_clientSamples");
+T6_STATIC int s_clientTalkTime[MAX_CLIENTS] T6_AT("", "s_clientTalkTime");
+T6_STATIC bool playing T6_AT("", "playing");
 
 // 14049F270: the original also finds every mixer's wave-in line and saves its level and mute, so that Voice_Init can
 // set them (winvoice_mic_reclevel, 100% by default; winvoice_mic_mute) and Voice_Shutdown restore them. Here the
@@ -30,6 +42,41 @@ void Mixer_InitWaveInLineInfo()
 {
 	memset(s_waveInLineInfo, 0, sizeof(s_waveInLineInfo));
 }
+
+// B0010 / P0065: the original indexes s_clientSamples and s_clientTalkTime before its (assert-only) talker range
+// check, so an out-of-range talker reads and writes past the 18-entry arrays. The bounds check runs before the
+// arrays are touched; an in-range talker behaves as the original.
+int Voice_IncomingVoiceData_Platform(SessionData *session, ClientNum_t talker, unsigned char *data, int packetDataSize)
+{
+	short decodedData[4096];
+	if (!g_voice_initialized || talker < 0 || talker >= MAX_CLIENTS || !s_clientSamples[talker])
+		return 0;
+	if (!playing)
+		playing = true;
+	int size = 0;
+	int offset = 0;
+	s_clientTalkTime[talker] = Sys_Milliseconds();
+	while (offset < packetDataSize)
+	{
+		int frameSize = g_decode_frame_size;
+		if (packetDataSize - offset < g_decode_frame_size)
+			frameSize = packetDataSize - offset;
+		size = Decode_Sample((char *)&data[offset], frameSize, decodedData, g_decode_frame_size);
+		if (size > 0)
+			Sound_UpdateSample(s_clientSamples[talker], (char *)decodedData, size);
+		offset += frameSize;
+	}
+	if (Dvar_GetBool(winvoice_save_voice))
+	{
+		FILE *file = fopen("voice.wav", "ab");
+		if (file)
+		{
+			fwrite(decodedData, size, 1, file);
+			fclose(file);
+		}
+	}
+	return packetDataSize;
+}
 #else
 #define T6_ASSERT_DIR "c:\\t6\\code\\src\\win32\\"
 #define T6_ASSERT_FILE T6_ASSERT_DIR "win_voice.cpp"
@@ -37,6 +84,7 @@ void Mixer_InitWaveInLineInfo()
 
 #include "win32/win_voice.h"
 
+#include <stdio.h>
 #include <string.h>
 #include <windows.h>
 
@@ -44,6 +92,7 @@ void Mixer_InitWaveInLineInfo()
 #include "groupvoice/groupvoice.h"
 #include "t6_static.h"
 #include "universal/dvar.h"
+#include "win32/win_shared.h"
 
 enum
 {
@@ -53,6 +102,7 @@ enum
 T6_STATIC dsound_sample_t *s_clientSamples[MAX_CLIENTS] T6_AT("", "s_clientSamples");
 T6_STATIC int s_clientTalkTime[MAX_CLIENTS] T6_AT("", "s_clientTalkTime");
 T6_STATIC bool recording T6_AT("", "recording");
+T6_STATIC bool playing T6_AT("", "playing");
 T6_STATIC dsound_sample_t *currentRecordingSample T6_AT("", "currentRecordingSample");
 
 bool Voice_Init()
@@ -118,5 +168,38 @@ void Voice_Playback()
 	for (int i = 0; i < MAX_CLIENTS; ++i)
 		Sound_SampleFrame(s_clientSamples[i]);
 	Sound_Frame();
+}
+
+// B0010 / P0065: bounds-check the talker before indexing s_clientSamples / s_clientTalkTime.
+int Voice_IncomingVoiceData_Platform(SessionData *session, ClientNum_t talker, unsigned char *data, int packetDataSize)
+{
+	short decodedData[4096];
+	if (!g_voice_initialized || talker < 0 || talker >= MAX_CLIENTS || !s_clientSamples[talker])
+		return 0;
+	if (!playing)
+		playing = true;
+	int size = 0;
+	int offset = 0;
+	s_clientTalkTime[talker] = Sys_Milliseconds();
+	while (offset < packetDataSize)
+	{
+		int frameSize = g_decode_frame_size;
+		if (packetDataSize - offset < g_decode_frame_size)
+			frameSize = packetDataSize - offset;
+		size = Decode_Sample((char *)&data[offset], frameSize, decodedData, g_decode_frame_size);
+		if (size > 0)
+			Sound_UpdateSample(s_clientSamples[talker], (char *)decodedData, size);
+		offset += frameSize;
+	}
+	if (Dvar_GetBool(winvoice_save_voice))
+	{
+		FILE *file = fopen("voice.wav", "ab");
+		if (file)
+		{
+			fwrite(decodedData, size, 1, file);
+			fclose(file);
+		}
+	}
+	return packetDataSize;
 }
 #endif

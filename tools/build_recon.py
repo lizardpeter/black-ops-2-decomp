@@ -98,7 +98,9 @@ def tls_references(objs):
     which only an original TLS variable placed by tls_asm can give; neither a trap nor an exe slot can), by the
     function (one section each) the relocation is in."""
     users = {}
-    hits = subprocess.run(["llvm-objdump", "-r", *map(str, objs)], capture_output=True, text=True, check=True).stdout
+    # per object: one command line with every object exceeds Windows' limit
+    hits = "".join(subprocess.run(["llvm-objdump", "-r", str(obj)], capture_output=True, text=True,
+                                  check=True).stdout for obj in objs)
     if "_SECREL" not in hits:
         return users
     for obj in objs:
@@ -568,10 +570,16 @@ def main():
     # exe first: hybrid.obj's thunks come before src/'s definitions (/force:multiple keeps the first)
     ordered = ([o for o in objs if o not in src_objs] + [BUILD / "hybrid.obj"] + src_objs if exe_first
                else objs + [BUILD / "hybrid.obj"])
-    run("lld-link", "/dll", "/nodefaultlib", *link, f"/out:{dll}", *[f"/export:{e}" for e in names],
+    link_args = ["/dll", "/nodefaultlib", *link, f"/out:{dll}", *[f"/export:{e}" for e in names],
         *(["/export:t6_redirects,DATA", "/export:t6_redirects_identity,DATA"] if exe_first else []),
         *(["/force:multiple"] if enhanced else []), f"/map:{BUILD / 'recon.map'}",
-        *ordered, *env_objs, *import_libs, quiet_duplicates=enhanced)
+        *ordered, *env_objs, *import_libs]
+    # Windows limits a command line to 32767 characters; the full export list exceeds it. A response file keeps the
+    # same arguments on every host.
+    rsp = BUILD / "link.rsp"
+    rsp.write_text("\n".join('"' + str(a).replace('"', '\\"') + '"' if (" " in str(a) or not str(a)) else str(a)
+                             for a in link_args) + "\n")
+    run("lld-link", f"@{rsp}", quiet_duplicates=enhanced)
     if arch == "x64":
         check_no_exe_addresses(dll, exe_base, exe_size)
         check_unwind_tables(dll, BUILD / "recon.map")

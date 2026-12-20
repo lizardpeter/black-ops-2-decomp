@@ -9,7 +9,7 @@ import struct
 
 from unicorn import x86_const as x86
 
-from harness import TLS_BLOCK
+from harness import OBJECTS, TLS_BLOCK
 
 rng = random.Random(2012)
 STATE = {}
@@ -25,6 +25,13 @@ G = {"winvoice_mic_mute": 0x07ACD71C, "winvoice_mic_reclevel": 0x07ACD614, "winv
      "currentRecordingSample": 0x07ACD87C}
 # t6mp_msstore: the saved line table (Mixer_InitWaveInLineInfo 14049F270 clears 0xA0 bytes there)
 STORE_G = {"s_waveInLineInfo": at(0x144211720)}
+# The Store voice globals indexed by Voice_IncomingVoiceData_Platform (MP 14049EFE0, ZM 14049FC70).
+STORE_VOICE = {
+    "g_voice_initialized": at(0x1421E44D4), "g_voice_record_initialized": at(0x1421E44F8),
+    "winvoice_save_voice": at(0x1421E4508), "g_decode_frame_size": at(0x141EF6FD8),
+    "s_clientSamples": at(0x144211690), "s_clientTalkTime": at(0x1442117C0),
+    "playing": at(0x144210FDD),
+}
 DVARS = {"winvoice_mic_mute": 0x7001, "winvoice_mic_reclevel": 0x7002, "winvoice_save_voice": 0x7003,
          "winvoice_mic_scaler": 0x7004, "winvoice_loopback": 0x7005, "winvoice_voice_level": 0x7006}
 
@@ -52,6 +59,10 @@ def arg(mu, i):
 def ptr(mu, va):
     """A pointer field: 4 bytes on x86, 8 on x64."""
     return struct.unpack("<Q", bytes(mu.mem_read(va, 8)))[0] if STATE.get("x64") else u32(mu, va)
+
+
+def import_result(m, mu, value):
+    mu.reg_write(x86.UC_X86_REG_RAX if m.x64 else x86.UC_X86_REG_EAX, value & 0xFFFFFFFF)
 
 
 def field(mixer, name):
@@ -231,6 +242,11 @@ def samples(present=None):
     return struct.pack("<18I", *(0x9000 + i if p else 0 for i, p in enumerate(present)))
 
 
+def store_samples(present=None):
+    present = present if present is not None else [rng.random() < 0.6 for _ in range(18)]
+    return struct.pack("<18Q", *(0x9000 + i if p else 0 for i, p in enumerate(present)))
+
+
 BACKEND_FAKES = {
     "_Dvar_RegisterBool": lambda mu: DVARS[bytes(mu.mem_read(arg(mu, 0), 32)).split(b"\0")[0].decode()],
     "_Dvar_RegisterInt": lambda mu: DVARS[bytes(mu.mem_read(arg(mu, 0), 32)).split(b"\0")[0].decode()],
@@ -324,6 +340,39 @@ def incoming_inputs():
     return out
 
 
+def store_incoming_setup(present, decoded, file, save, initialized, playing, frame_size, now):
+    def run(w):
+        STATE.clear()
+        STATE.update(x64=True, decoded=decoded, file=file, now=now)
+        dvar = OBJECTS + 0x1F0000
+        w.write(dvar, bytes(0x60))
+        w.u32(dvar + 0x18, 1)  # DVAR_TYPE_BOOL
+        w.u8(dvar + 0x20, save)
+        w.ptr(STORE_VOICE["winvoice_save_voice"], dvar)
+        w.u32(STORE_VOICE["g_voice_initialized"], initialized)
+        w.u32(STORE_VOICE["g_decode_frame_size"], frame_size)
+        w.u8(STORE_VOICE["playing"], playing)
+        w.write(STORE_VOICE["s_clientSamples"], store_samples(present))
+        w.write(STORE_VOICE["s_clientTalkTime"], struct.pack("<18I", *range(18)))
+        w.u32(at(0x1421E448C), 0)  # sys_timeBase
+        w.u8(at(0x14449E974), 1)   # Sys_Milliseconds' initialized
+    return run
+
+
+def store_incoming_inputs():
+    out = []
+    for _ in range(40):
+        talker = rng.choice([0, 3, 17, rng.randrange(18)])
+        present = [rng.random() < 0.7 for _ in range(18)]
+        size = rng.choice([0, 1, 20, 38, 100, 333])
+        out.append({"args": [0, talker, rng.randbytes(size + 1), size],
+                    "setup": store_incoming_setup(present, rng.choice([0, 160, 320, -1]),
+                                                  rng.choice([0, 0x5150]), rng.randrange(2),
+                                                  rng.choice([0, 1, 1, 1]), rng.randrange(2),
+                                                  rng.choice([20, 38, 50]), rng.randrange(1, 10**6))})
+    return out
+
+
 def talking_inputs():
     out = []
     for client in [0, 5, 17, 18, -1, 100]:
@@ -372,7 +421,18 @@ CASES = [
      "inputs": [{"args": [0, 0], "setup": setup(globals={"g_voice_initialized": v})} for v in (0, 1, 2)]},
     {"name": "Voice_Playback", "ret": "void", "builds": SERVER, "inputs": playback_inputs(), "imports": IMPORTS,
      "fakes": BACKEND_FAKES, "observe": BACKEND_SEEN},
-    {"name": "Voice_IncomingVoiceData_Platform", "ret": "int", "builds": SERVER, "inputs": incoming_inputs(),
+    {"name": "Voice_IncomingVoiceData_Platform", "ret": "int", "builds": SERVER + [store_build()],
+     "inputs": incoming_inputs(),
+     "by_build": {store_build(): {
+         "inputs": store_incoming_inputs(),
+         "fakes": {"Decode_Sample": decode_sample, "Sound_UpdateSample": lambda mu: 1},
+         "observe": {"Decode_Sample": "qix", "Sound_UpdateSample": "qxi"},
+         "imports": {
+             "winmm.dll!timeGetTime": (lambda m, mu: import_result(m, mu, STATE["now"]), 0),
+             "api-ms-win-crt-stdio-l1-1-0.dll!fopen": (lambda m, mu: import_result(m, mu, STATE["file"]), 2),
+             "api-ms-win-crt-stdio-l1-1-0.dll!fwrite": (lambda m, mu: import_result(m, mu, 1), 4),
+             "api-ms-win-crt-stdio-l1-1-0.dll!fclose": (lambda m, mu: import_result(m, mu, 0), 1),
+         }}},
      "fakes": {**BACKEND_FAKES, "Decode_Sample": decode_sample, "Sound_UpdateSample": lambda mu: 1,
                "fopen": lambda mu: STATE["file"], "fwrite": lambda mu: 1, "fclose": lambda mu: 0},
      "observe": {"Decode_Sample": "qixi", "Sound_UpdateSample": "qxi", "fopen": "ss", "fwrite": "xiiq",
