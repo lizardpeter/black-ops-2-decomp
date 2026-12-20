@@ -182,8 +182,15 @@ def frames(boxes):
     return out
 
 
-# What the generated publisher bundles hold (the bundle replies are checked against it as well)
+# What the generated publisher bundles hold (the bundle replies are checked against it as well): the multiplayer
+# playlists are enhanced/demonware/local_playlists.cpp's
+def _playlists_mp():
+    from pathlib import Path
+    text = (Path(__file__).resolve().parents[2] / "enhanced/demonware/local_playlists.cpp").read_text()
+    return text[text.index('R"(') + 3:text.index(')";')]
+
+
 BUNDLES = [{"name": f"online_tu17_{mode}_english.wad", "entries": [
-    {"name": f"playlists_{mode}.info", "text": "version 1\n"},
+    {"name": f"playlists_{mode}.info", "text": _playlists_mp() if mode == "mp" else "version 1\n"},
     {"name": "leagues.info", "text": '{"version":1,"leagues":[{"name":"Local"}],"divisions":[{"name":"Local"}]}'},
 ]} for mode in ("mp", "zm")]

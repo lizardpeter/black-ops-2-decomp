@@ -92,6 +92,7 @@ def build(tmp):
     so = Path(tmp) / "local_service.so"
     subprocess.run(["clang++", "-std=c++17", "-O1", "-fPIC", "-shared", "-DT6_HOST_TEST", "-Wall", "-Werror",
                     f"-I{ROOT / 'include'}", str(ROOT / "enhanced/demonware/local_service.cpp"),
+                    str(ROOT / "enhanced/demonware/local_playlists.cpp"),
                     str(HERE / "host_shim.cpp"), "-o", str(so)], check=True)
     return C.CDLL(str(so))
 

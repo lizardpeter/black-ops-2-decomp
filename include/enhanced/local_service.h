@@ -50,6 +50,9 @@ int ReadPublisherFile(const char *name, u8 *out, unsigned capacity);
 // when the platform doesn't know.
 bool LocalPlayerLocation(int &latitude, int &longitude);
 
+// The multiplayer playlists the generated online WAD carries (enhanced/demonware/local_playlists.cpp)
+extern const char playlistsMp[];
+
 // ---- the core ----
 
 // The Store auth reply for a sign-in (the JSON the game's parser reads, with the tickets the lobby will accept), or
