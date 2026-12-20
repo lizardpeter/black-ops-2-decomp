@@ -166,7 +166,7 @@ Continuing the audit from `net_readers.py` (the host-to-client party path and th
   size <= 0x4B0, offset+size <= totalSize <= 0x1C20 are all real `cmp` checks in the Store, 1401CF740), `HandleSaveDataMsg`
   (block >= 0, blockSize in [1, 0x4B0], end <= buffer size), and `SV_ReceiveStats` (packet size clamped to the
   `statPacket_t` body). These keep their checks in the Store even though the originals phrase some as asserts.
-- **B0148 (found, fix planned):** `LiveStats_SetStatChangedInternal` (Store MP 140591C60, ZM 140592E40) reads a one-byte
+- **B0148 (fixed, P0067):** `LiveStats_SetStatChangedInternal` (Store MP 140591C60, ZM 140592E40) reads a one-byte
   field size each iteration and copies that many bytes into a fixed 0x3D-byte stack buffer, checking the size only
   against the bytes left in the message, never against the buffer. A field size of 0x3E..0xFF overruns the stack. Same
   assert-free class as B0143-B0147; reachable from a peer's stat-sync message. The fix bounds the copy to the buffer
@@ -188,12 +188,14 @@ Store keeps the `cmp`/clamp):
   `PartyClient_ParsePartyStateHeaderData` slot counts (they reach `Dvar_SetInt(party_maxplayers)`, which clamps to the
   dvar domain, and `Com_SetPrivateClients`, not a fixed array) are bounded or non-indexing.
 
-The one confirmed network-reachable memory-safety bug this pass found that is not already fixed is B0148
-(`LiveStats_SetStatChangedInternal`). Its enhanced fix is a larger unit than the earlier ones: the Store inlines the entire anti-cheat tail
-(`LiveStats_CheckVsOriginalValues` and its `s_statDeltas`/`DDL_GetValue`/`CheckValidDelta`/`StoreOriginalValues`
-subsystem) into this function with no standalone copy to call, so a whole-function override has to reconstruct that
-subsystem faithfully before the one-line read-loop bound can be added. The read-loop overflow itself is fully
-understood (size byte not checked against `sizeof(tmpData)`); the blocker is the anti-cheat reconstruction, not the fix.
+The one confirmed network-reachable memory-safety bug this pass found that was not already fixed, B0148
+(`LiveStats_SetStatChangedInternal`), is now fixed (P0067, Store MP). The reader copied a one-byte field size into a
+0x3D-byte stack buffer, checking it only against the bytes left in the message; a peer's stat-sync field of size
+0x3E..0xFF overran the stack. The enhanced override rejects an over-long field as corruption before the copy, the way
+the original already treats a field longer than the remaining message. The whole handler was reconstructed first
+(`src/live/live_stats.cpp`, matching the Store across 60 differential cases) together with the DDL bit/byte writers it
+uses (`src/ddl/`); the anti-cheat tail calls `DDL_GetValue`, `LiveStats_SecurityErrorDetected` and
+`LiveStats_StoreOriginalValues` as the Store does. ZM to follow.
 
 Until the planned entries are fixed, treat public P2P lobbies on the Store
 build as unsafe, exactly as the community guidance for these titles does.

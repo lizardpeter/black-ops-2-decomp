@@ -1165,3 +1165,4 @@ t6mp_msstore	140233D40	matches	src/dynentity/dynentity_gamestate.cpp	DynEnt_Read
 t6zm_msstore	140232510	matches	src/dynentity/dynentity_gamestate.cpp	DynEnt_ReadGameState (as Store MP 140233D40); tests/differential/test_dynentity_gamestate.py
 CoDMPServer_PC	00859E90	matches	src/ddl/ddl_buffer.cpp	DDL_Buffer_WriteBits; tests/differential/test_ddl_buffer.py
 CoDMPServer_PC	00857990	matches	src/ddl/ddl_api.cpp	DDL_SetRawBytes; tests/differential/test_ddl_buffer.py
+t6mp_msstore	140591C60	matches	src/live/live_stats.cpp	LiveStats_SetStatChangedInternal; tests/differential/test_live_stats.py

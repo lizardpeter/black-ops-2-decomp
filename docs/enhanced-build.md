@@ -130,6 +130,12 @@ millisecond and packets hold one command a millisecond at any frame rate. A key 
 millisecond keeps its own command, as in the original. Prediction runs one command a millisecond too, so the view
 between snapshots is as in the original, and fresher when a snapshot arrives (`tests/enhanced/test_command_rate.py`).
 
+**P0067, stat-sync overflow (B0148).** The host-to-client stat-update reader (`LiveStats_SetStatChangedInternal`)
+copied a one-byte field size into a 61-byte stack buffer, bounding it only against the bytes left in the message. A
+peer's stat message with an over-long field overran the host's stack. The enhanced reader rejects a field larger than
+the buffer as corruption, as the original already does for a field larger than the message. Store MP so far
+(`docs/security.md`, `tests/enhanced/test_live_stats.py`).
+
 **P0060, snapshots up to 125 a second.** The host sent a snapshot once per 50 ms game frame, 20 a second, though
 players move on every command (B0142). With `sv_snapshotRate` raised (20 to 125, default 20; with
 `sv_network_fps 200` above 100) the host's network loop also sends snapshot rounds between frames, at their own server
