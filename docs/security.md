@@ -158,5 +158,19 @@ carries; the Store `Com_GametypeSettings_Read` length check is an unsigned compa
 before `MSG_ReadData`. Remaining readers not covered by a fix here (for example the party-state member/header readers
 behind the party packet dispatchers and the DemonWare lobby/blob readers) rely on fixed-size protocol limits or
 compiled-out asserts in the original source and need the same handler-by-handler reconstruction before a fix can be
-written; see `records/bugs.tsv` for planned entries. Until those are complete, treat public P2P lobbies on the Store
+written; see `records/bugs.tsv` for planned entries.
+
+Continuing the audit from `net_readers.py` (the host-to-client party path and the stat/migration/voice readers):
+
+- **Reviewed, bound in the Store:** `PartyClient_PreParsePartyState` / `PartyClient_ParsePartyStateMsg` (segment < 6,
+  size <= 0x4B0, offset+size <= totalSize <= 0x1C20 are all real `cmp` checks in the Store, 1401CF740), `HandleSaveDataMsg`
+  (block >= 0, blockSize in [1, 0x4B0], end <= buffer size), and `SV_ReceiveStats` (packet size clamped to the
+  `statPacket_t` body). These keep their checks in the Store even though the originals phrase some as asserts.
+- **B0148 (found, fix planned):** `LiveStats_SetStatChangedInternal` (Store MP 140591C60, ZM 140592E40) reads a one-byte
+  field size each iteration and copies that many bytes into a fixed 0x3D-byte stack buffer, checking the size only
+  against the bytes left in the message, never against the buffer. A field size of 0x3E..0xFF overruns the stack. Same
+  assert-free class as B0143-B0147; reachable from a peer's stat-sync message. The fix bounds the copy to the buffer
+  (drop or ignore an over-long field) once the reader is reconstructed.
+
+Until the planned entries are fixed, treat public P2P lobbies on the Store
 build as unsafe, exactly as the community guidance for these titles does.
