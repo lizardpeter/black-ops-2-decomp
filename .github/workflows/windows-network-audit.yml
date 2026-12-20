@@ -22,10 +22,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: services/demonware/go.mod
-          cache: false
       - run: |
           sudo apt-get update
           pip install -r tests/differential/requirements.txt
@@ -35,7 +31,6 @@ jobs:
             mkdir -p "audit-runtime/$mode"
             cp build/"t6${mode}_msstore"/runtime/*.dll "audit-runtime/$mode/"
           done
-          (cd services/demonware && GOOS=windows GOARCH=amd64 go build -o ../../audit-runtime/t6_demonware.exe .)
       - uses: actions/upload-artifact@v4
         with:
           name: audit-runtime

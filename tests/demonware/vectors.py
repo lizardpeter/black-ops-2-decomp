@@ -1,0 +1,165 @@
+"""The lobby traffic the local Demonware service's vectors (parity_vectors.json) are made of: the auth frames and a
+fixed sequence of task frames on one connection, as the Store client sends them. test_local_service.py --write runs
+the service's protocol core (enhanced/demonware/local_service.cpp) on them and records its replies; without it, it
+checks the core still gives the recorded ones. The file is the protocol's contract: any other implementation of the
+service (a future online server) replays it too. Everything here is deterministic: the key, the seeds, the tickets.
+"""
+import hashlib
+import hmac
+import struct
+
+from cryptography.hazmat.decrepit.ciphers.algorithms import TripleDES
+from cryptography.hazmat.primitives.ciphers import Cipher, modes
+
+import tiger
+
+LOCAL_USER = 0x2100000000000001
+KEY = bytes((0x31 + i * 13) & 0xFF for i in range(24))
+
+
+def lobby_auth(title, ticket):
+    """The client's lobby auth frame (after its length): 0, 7, then bits least significant first: a 1, the 5-bit
+    width 8, the 32-bit title, the width 8 again, and from bit 75 the 128-byte server ticket."""
+    bits = bytearray(138)
+
+    def put(start, count, value):
+        for b in range(count):
+            if value >> b & 1:
+                bits[(start + b) // 8] |= 1 << ((start + b) % 8)
+    put(0, 1, 1), put(1, 5, 8), put(6, 32, title), put(38, 5, 8)
+    for i, byte in enumerate(ticket):
+        put(75 + 8 * i, 8, byte)
+    return bytes([0, 7]) + bytes(bits)
+
+
+def decode_lobby_auth(payload):
+    """(title, ticket) from an auth frame, or None when it isn't one."""
+    if len(payload) != 140 or payload[0] != 0 or payload[1] != 7:
+        return None
+    bits = payload[2:]
+
+    def read(start, count):
+        return sum((bits[(start + i) // 8] >> ((start + i) % 8) & 1) << i for i in range(count))
+    if read(0, 1) != 1 or read(1, 5) != 8 or read(38, 5) != 8:
+        return None
+    return read(6, 32), bytes(read(75 + 8 * i, 8) for i in range(128))
+
+
+def auth_payloads():
+    good = bytes((i * 7 ^ 0x5A) & 0xFF for i in range(128))
+    valid = lobby_auth(2410, good)
+    out = [valid, valid[:139], valid + b"\0"]
+    for index, value in ((0, 1), (1, 6), (2, valid[2] ^ 1), (2, valid[2] ^ 2), (6, valid[6] ^ 0x40),
+                         (3, valid[3] ^ 0x10)):
+        p = bytearray(valid)
+        p[index] = value
+        out.append(bytes(p))
+    return out + [lobby_auth(2405, good), lobby_auth(0, bytes(128))]
+
+
+def client_frame(boxes, seed, task):
+    """A task frame as the client sends it: the task padded to the cipher block, a truncated HMAC-SHA1 of all but
+    the task's first byte, Triple DES CBC with the seed's Tiger IV."""
+    plain = bytes(4) + task
+    plain += bytes(-len(plain) % 8)
+    mac = hmac.new(KEY, plain[5:], hashlib.sha1).digest()[:4]
+    data = Cipher(TripleDES(KEY), modes.CBC(tiger.tiger(seed, boxes)[:8])).encryptor().update(mac + plain[4:])
+    return b"\x01" + seed + data
+
+
+def typed_task(service, task, payload=b""):
+    return bytes([service, 3, task]) + payload
+
+
+def frames(boxes):
+    """[(name, frame, seed)] in the order they go down one connection."""
+    out = [("keepalive", b"", bytes(4))]
+    n = 0
+
+    def seed_of(i):
+        return bytes([i & 0xFF, i >> 8 & 0xFF, 0x5C, 0xA3])
+
+    def task(name, data):
+        nonlocal n
+        n += 1
+        out.append((name, client_frame(boxes, seed_of(n), data), seed_of(n)))
+
+    def u64(prefix, value):
+        return bytes(prefix) + struct.pack("<Q", value)
+
+    def blob(*data):
+        return bytes([19, 8]) + struct.pack("<I", len(data)) + bytes(data)
+
+    def file(name):
+        return b"\x10" + name.encode() + b"\0"
+    owner = u64([10], LOCAL_USER)
+
+    task("console report", typed_task(0x26, 4, bytes([1, 2, 3])))
+    task("presence query before any", typed_task(0x44, 2, owner))
+    task("presence set", typed_task(0x44, 1, u64([10], 0) + blob(2, 6, 7)))
+    task("presence set too large", typed_task(0x44, 1, u64([10], 0) + blob(*bytes(33))))
+    task("presence set short", typed_task(0x44, 1, u64([10], 0) + bytes([19, 8, 3, 0, 0, 0, 2])))
+    task("presence set wrong user", typed_task(0x44, 1, u64([10], 5) + blob(1)))
+    task("presence query", typed_task(0x44, 2, owner))
+    task("presence query two", typed_task(0x44, 2, owner + u64([10], 123)))
+    task("presence query trailing", typed_task(0x44, 2, owner + bytes([1, 2, 3])))
+    task("presence query bad tag", typed_task(0x44, 2, owner + u64([9], 1)))
+    task("presence query eight over", typed_task(0x44, 2, owner + bytes(8)))
+    task("presence query empty", typed_task(0x44, 2))
+    task("presence query 65 users", typed_task(0x44, 2, u64([10], 7) * 65))
+    for id_ in (2, 6, 8, 3):
+        task("league", typed_task(0x51, id_, b"\x01"))
+    task("profile get missing", typed_task(0x0A, 3, file("mpdata") + owner))
+    task("profile upload", typed_task(0x0A, 1, file("mpdata") + bytes([1, 1]) + blob(7, 11, 13)))
+    task("profile get", typed_task(0x0A, 3, file("mpdata") + owner))
+    task("profile get foreign", typed_task(0x0A, 3, file("mpdata") + u64([10], 99)))
+    task("profile get no owner", typed_task(0x0A, 3, file("mpdata")))
+    task("profile get bad name", typed_task(0x0A, 3, bytes([15, ord("a"), 0]) + owner))
+    task("profile get unterminated", typed_task(0x0A, 3, b"\x10abc"))
+    # As the client ends an upload: its closing zero byte, then seven bytes of padding (the frame needs none more)
+    task("profile upload end and full padding",
+         typed_task(0x0A, 1, file("padded") + bytes([1, 0]) + blob(9) + bytes([0, 20, 20, 20, 20, 20, 20, 20])))
+    task("profile get padded", typed_task(0x0A, 3, file("padded") + owner))
+    task("profile upload too long a tail", typed_task(0x0A, 1, file("padded") + bytes([1, 0]) + blob() + bytes(9)))
+    task("profile upload with owner", typed_task(0x0A, 1, file("cmn") + bytes([1, 0]) + blob(1, 2) + owner))
+    task("profile upload foreign owner", typed_task(0x0A, 1, file("cmn") + bytes([1, 0]) + blob(1, 2) + u64([10], 3)))
+    task("profile upload bad visibility", typed_task(0x0A, 1, file("cmn") + bytes([1, 2]) + blob(1)))
+    task("profile upload short", typed_task(0x0A, 1, file("cmn") + bytes([1, 1, 19, 8, 9, 0, 0, 0, 1])))
+    task("profile upload empty", typed_task(0x0A, 1, file("empty") + bytes([1, 1]) + blob()))
+    task("profile get empty", typed_task(0x0A, 3, file("empty") + owner))
+    task("profile overwrite", typed_task(0x0A, 1, file("mpdata") + bytes([1, 1]) + blob(9)))
+    task("profile get overwritten", typed_task(0x0A, 3, file("mpdata") + owner))
+    task("profile name with symbols", typed_task(0x0A, 1, file("a b/../c:d") + bytes([1, 1]) + blob(4)))
+    task("profile get symbols", typed_task(0x0A, 3, file("a b/../c:d") + owner))
+    for i in range(126):
+        name = "f" + chr(ord("A") + i // 26) + chr(ord("a") + i % 26)
+        task("profile fill", typed_task(0x0A, 1, file(name) + bytes([1, 1]) + blob(i)))
+    task("profile upload one more", typed_task(0x0A, 1, file("toomany") + bytes([1, 1]) + blob(1)))
+    task("profile overwrite when full", typed_task(0x0A, 1, file("mpdata") + bytes([1, 1]) + blob(5)))
+    for name in ("ffotd_tu17_mp_147.ff.00", "largeheatmap.raw", "online_tu17_mp_french.wad", "../x"):
+        task("publisher " + name, typed_task(0x0A, 7, file(name)))
+    task("publisher bad name", typed_task(0x0A, 7, bytes([16, 0])))
+    task("region", typed_task(0x1B, 3))
+    task("unknown service", typed_task(0x33, 1, b"\x01"))
+    task("unknown task", typed_task(0x0A, 9))
+    task("bandwidth test", bytes([0x12, 1]) + bytes(16))
+    task("untyped", bytes([0x0A, 2, 3]))
+    task("too short", bytes([0x0A]))
+    task("time", typed_task(0x0C, 6))
+    for mode in ("mp", "zm"):
+        task("bundle " + mode, typed_task(0x0A, 7, file(f"online_tu17_{mode}_english.wad")))
+    # frames the service drops the connection for (each would end it: they're checked on their own)
+    bad = bytearray(client_frame(boxes, seed_of(1), typed_task(0x0C, 6)))
+    bad[-1] ^= 1
+    bad = bytes(bad)
+    for name, frame in (("bad mac", bad), ("short", bad[:12]), ("not encrypted", b"\0" + bad[1:]),
+                        ("unaligned", bad[:-1])):
+        out.append(("close: " + name, frame, seed_of(1)))
+    return out
+
+
+# What the generated publisher bundles hold (the bundle replies are checked against it as well)
+BUNDLES = [{"name": f"online_tu17_{mode}_english.wad", "entries": [
+    {"name": f"playlists_{mode}.info", "text": "version 1\n"},
+    {"name": "leagues.info", "text": '{"version":1,"leagues":[{"name":"Local"}],"divisions":[{"name":"Local"}]}'},
+]} for mode in ("mp", "zm")]

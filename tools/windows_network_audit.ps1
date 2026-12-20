@@ -241,7 +241,7 @@ $identityModules = @($sampledModules | Where-Object {
 })
 ConvertTo-Json -InputObject $identityModules | Set-Content (Join-Path $results 'identity-modules.json')
 
-$programs = '\\(t6mp|t6zm|t6_demonware|GamingServices\w*|GamePlatform\w*|Xbox\w*|GameBar\w*)\.exe$'
+$programs = '\\(t6mp|t6zm|GamingServices\w*|GamePlatform\w*|Xbox\w*|GameBar\w*)\.exe$'
 $wfp = @(try {
     Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 5156, 5157; StartTime = $begin; EndTime = $end } | ForEach-Object {
         $fields = Get-AuditFields $_

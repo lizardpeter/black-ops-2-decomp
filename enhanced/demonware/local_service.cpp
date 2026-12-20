@@ -1,7 +1,7 @@
 // enhanced/demonware/local_service.cpp: the local Demonware service's protocol (include/enhanced/local_service.h).
 //
-// What the Store client sees, and what tests/demonware checks against the standalone service it replaced
-// (services/demonware, kept as the base for a future online server):
+// What the Store client sees, and what tests/demonware checks (parity_vectors.json, the replies recorded from this
+// core to the traffic in tests/demonware/vectors.py: the protocol's contract for any other implementation):
 //
 // - Auth: a sign-in gets the Store auth reply {"auth_task":45,"code":700,...} with two 128-byte tickets: the client
 //   ticket the game's parser reads (magic DEADBDEF, title, user ID, "Local Player", a fresh 24-byte session key) and an
