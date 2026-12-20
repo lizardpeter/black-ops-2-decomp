@@ -376,6 +376,11 @@ void UploadProfileFile(const u8 *p, unsigned n, Reply &r)
 // zlib's stored (uncompressed) form, which any inflater reads (one block: under 64 KB)
 void Zlib(Out &out, const void *data, unsigned n)
 {
+	if (n > 0xFFFF)
+	{
+		out.ok = false;
+		return;
+	}
 	const u8 *bytes = static_cast<const u8 *>(data);
 	out.Byte(0x78);
 	out.Byte(0x01);
@@ -401,7 +406,8 @@ void Zlib(Out &out, const char *text) { Zlib(out, text, unsigned(strlen(text)));
 unsigned Bundle(u8 *buffer, unsigned capacity, const char *playlist)
 {
 	const char *const names[] = {playlist, "leagues.info"};
-	const char *const texts[] = {"version 1\n",
+	// the multiplayer playlists (local_playlists.cpp); Zombies' are empty yet
+	const char *const texts[] = {!strcmp(playlist, "playlists_mp.info") ? playlistsMp : "version 1\n",
 	                             "{\"version\":1,\"leagues\":[{\"name\":\"Local\"}],\"divisions\":[{\"name\":\"Local\"}]}"};
 	constexpr unsigned headerSize = 16, entrySize = 44, entries = 2;
 	if (capacity < headerSize + entries * entrySize)

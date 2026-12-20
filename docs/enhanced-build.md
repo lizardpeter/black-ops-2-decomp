@@ -536,7 +536,7 @@ launch option and no separate program. The first lookup of a Demonware host star
   (`mpClassSets`, 932 bytes, was one: the class sets were never saved, and the game logged `WRITE FAIL:mpClassSets`
   through the event log).
 - **Publisher files:** generated English bundles for multiplayer and Zombies (`online_tu17_mp_english.wad`,
-  `online_tu17_zm_english.wad`: local playlist versions and synthetic league data). A folder named `publisher` beside
+  `online_tu17_zm_english.wad`: the playlists and synthetic league data). A folder named `publisher` beside
   the exe replaces them: its files are served by name (plain file names only, each fitting one lobby frame). The
   English Store client asked for `ffotd_tu17_mp_147.ff.00`, `online_tu17_mp_english.wad` and `largeheatmap.raw`
   during startup.
@@ -545,7 +545,17 @@ launch option and no separate program. The first lookup of a Demonware host star
   and sends them with bdGroup setGroups (0x1C/1); the menus read getGroupCounts (0x1C/4), which the client only asks
   for after a setGroups has gone through, every `groupDownloadInterval`. Both are a typed uint32 array (tag 108,
   element type 8, size in bytes, count, the IDs). The service keeps the local player's groups and counts 1 for each
-  of them, 0 for the rest. The generated playlist file has no playlists yet, so the Public Match list is empty.
+  of them, 0 for the rest.
+- **Playlists** (Public Match's list): the multiplayer bundle carries `enhanced/demonware/local_playlists.cpp`, in
+  the grammar Playlist_ParsePlaylists reads (the Store's 14040B140, called only from LiveStorage_ProcessOnlineWAD):
+  nine Standard and five Hardcore playlists of the base modes (Hardcore is `rule scr_hardcore 1`) and four Party
+  ones (Gun Game, One in the Chamber, Sticks and Stones, Sharpshooter), each on the 14 launch maps. Two things the
+  parser doesn't check decide whether the menu shows them: ui_mp/t6/menus/playlistselectionpopup.lua lists only the
+  categories whose `filter` names the kind of match (`playermatch` for Public Match; the profile also keeps
+  `playlist_leaguematch`, `playlist_wagermatch` and `playlist_solomatch`), and names and descriptions are shown as
+  written (marked localized), so they are English text, not localize keys. Zombies' playlist file is still empty.
+  Choosing a playlist starts the session search, which the service doesn't answer yet: the game reports "An error
+  occurred while trying to find a session".
 - **The globe** in the Online menu (UI_DrawPlaylistPopulation) is drawn only once `largeheatmap.raw` has arrived; with
   no file the client asked again after 2, 4, 8, 16 then every 30 seconds and the globe never showed. The service
   generates it: a zlib stream of a point count and 5-byte points (latitude and longitude in hundredths of a degree, a
