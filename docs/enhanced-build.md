@@ -130,6 +130,12 @@ millisecond and packets hold one command a millisecond at any frame rate. A key 
 millisecond keeps its own command, as in the original. Prediction runs one command a millisecond too, so the view
 between snapshots is as in the original, and fresher when a snapshot arrives (`tests/enhanced/test_command_rate.py`).
 
+**P0083-P0086, theater films (B0167-B0171).** The rest of a film's loading path now checks what it reads: each
+block's sizes against the film and the 64 KB buffers (`Demo_Load`), the footer's size, block and counts, and the
+header's player count against the 18 player slots (`Demo_ReadFooter`), and the client and actor numbers in each
+frame (`Demo_ReadPacketClients`, `Demo_ReadPacketActors`). A film that breaks one is dropped as invalid, or the frame
+ends, as a message that runs out does. Store MP and ZM (`docs/security.md`, `tests/enhanced/test_demo_*.py`).
+
 **P0082, theater snapshots (B0149, B0165).** The theater snapshot reader (`Demo_ParseSnapshot`) copied a length
 from the film into its 16384-byte spawn debug buffer unchecked, and looped forever on a film cut short inside its
 network profile data. The enhanced reader drops a film with a bad length and ends those lists at the end of the

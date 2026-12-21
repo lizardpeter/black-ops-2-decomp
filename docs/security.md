@@ -292,6 +292,25 @@ keeps fewer of the bounds than the live-network readers do:
 - **B0165 (fixed, P0082):** in the same reader each list of the extra network profile data continues while
   `MSG_ReadBit` is non-zero, and past the end of the message it returns -1, so a film cut short there hangs the
   client. The enhanced reader ends a list when its bit is not 1.
+- **B0167 (fixed, P0083):** `Demo_Load` (Store MP 1405DF380, ZM 1405DE9F0), the loader for each block of a film,
+  copies the block's compressed size from the file into the 64 KB `demo.memBlock.compressedMsgBuf` (overwriting
+  `demo.playback` right after it), passes the expanded size as the decompressor's room in the 64 KB `msgBuf0`, and
+  reads past the end of the film in memory. The enhanced loader drops a film whose block doesn't fit.
+- **B0168 (fixed, P0084):** `Demo_ReadFooter` (MP 1405EE2A0, ZM 1405EE1B0) takes the footer's size from the end of
+  the film with no bound, has the same block problem as `Demo_Load`, and fills the tagged players (30), connected
+  players (50), bookmarks (2500) and helicopter patches (32, copied on into `heli_height_lock_patches`) for any
+  count. The enhanced reader treats such a footer as an invalid film.
+- **B0169 (fixed, P0084):** the film's header (read inline in `Demo_ProcessPlayback`, MP 1405E9510) gives a player
+  count of up to 255, which every snapshot then uses as the bound over the 18 player states (`Demo_ReadPlayerStates`
+  writes 0x2A08 bytes per player). The enhanced `Demo_ReadFooter`, which `Demo_ProcessPlayback` calls right after
+  the header and stops on, refuses a count over 18 or a default client outside the players.
+- **B0170, B0171 (fixed, P0085, P0086):** `Demo_ReadPacketClients` and `Demo_ReadPacketActors` (MP 1405EC1F0,
+  1405ECB80) take client and actor numbers from the film unchecked (five bits, or the last number plus one with no
+  end, or -1 past the end of the message) and copy states into `demo.snapshot.client[18]` and `actor[32]`. The
+  enhanced readers end the frame's list on a number outside the array.
+
+All six readers are reconstructed for both Store builds, with differential tests that reach every reachable branch
+(`tests/differential/test_demo_load.py`, `_read_footer.py`, `_read_packet_clients.py`, `_read_packet_actors.py`).
 - **B0150 (fixed, P0081):** `Demo_ReadPacketEntities` (Store MP 1405EB2A0, ZM 1405EB1B0) indexes
   `demo.snapshot.ent[1024]` (written with the decoded entity state), `demo.snapshot.entClientMask[1024]` (written with
   an 18-bit mask from the file) and `cl->entityBaselines[1024]` with an entity number that +1 and +4-bit steps carry

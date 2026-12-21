@@ -227,8 +227,7 @@ static_assert(__builtin_offsetof(clSnapshot_t, numEntities) == 0x2A28, "clSnapsh
 static_assert(__builtin_offsetof(clSnapshot_t, parseEntitiesIndex) == 0x2A38, "clSnapshot_t.parseEntitiesIndex");
 
 struct MatchState;
-struct clientState_s;
-struct actorState_s;
+// clientState_s, actorState_s: qcommon/qcommon.h
 // cl_input.cpp: what each sent packet recorded (0xC bytes)
 struct outPacket_t
 {

@@ -32,6 +32,21 @@ enum ClientNum_t
 	CLIENT_INDEX_COUNT = 18,
 };
 
+// q_shared.h: a client's and an actor's networked state (server PDB sizes); only the index each starts with is named.
+struct alignas(8) clientState_s  // 8-aligned: it holds 64-bit fields (demoSnapshotData.client at 0x6F598)
+{
+	int clientIndex;  // ClientNum_t (9999 ends a frame's list in the parse ring)
+	unsigned char unknown4[0x120 - 4];  // team .. (the rest of the client's state)
+};
+static_assert(sizeof(clientState_s) == 0x120, "clientState_s");
+
+struct actorState_s
+{
+	int actorIndex;
+	unsigned char unknown4[0x64 - 4];  // entityNum ..
+};
+static_assert(sizeof(actorState_s) == 0x64, "actorState_s");
+
 // com_clients.cpp
 #define MAX_LOCAL_CLIENTS 1  // a macro: the bounds asserts' text shows it expanded
 
@@ -149,6 +164,7 @@ int MSG_ReadByte(msg_t *msg);
 int MSG_ReadShort(msg_t *msg);
 int MSG_ReadLong(msg_t *msg);
 void MSG_ReadData(msg_t *msg, void *data, int len);
+char *MSG_ReadString(msg_t *msg, char *string, unsigned int maxChars);
 unsigned long long MSG_ReadInt64(msg_t *msg);
 float MSG_ReadFloat(msg_t *msg);
 
@@ -256,6 +272,13 @@ enum DeltaFlags
 };
 
 struct entityState_s;
+int MSG_ReadDeltaClient(msg_t *msg, int time, const clientState_s *from, clientState_s *to, int number);
+void MSG_WriteDeltaClient(SnapshotInfo_s *snapInfo, msg_t *msg, int time, const clientState_s *from, const clientState_s *to,
+                          int force);
+int MSG_ReadDeltaActor(msg_t *msg, int time, const actorState_s *from, actorState_s *to, int number);
+void MSG_WriteDeltaActor(SnapshotInfo_s *snapInfo, msg_t *msg, int time, const actorState_s *from, const actorState_s *to,
+                         int force);
+void MSG_WriteEntityRemoval(SnapshotInfo_s *snapInfo, msg_t *msg, unsigned char *from, int indexBits, bool changeBit);
 int MSG_WriteEntity(SnapshotInfo_s *snapInfo, msg_t *msg, int timeDeltaFrom, int timeDeltaTo, int time,
                     const entityState_s *from, const entityState_s *to, DeltaFlags flags);
 void MSG_WriteEntityIndex(const SnapshotInfo_s *snapInfo, msg_t *msg, int index, int indexBits);

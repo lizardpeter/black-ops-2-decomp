@@ -433,4 +433,444 @@ void Demo_ParseSnapshot(LocalClientNum_t localClientNum, msg_t *msg)
 	cl->newSnapshots = 1;
 	cl->snapServerTime = newSnap.serverTime;
 }
+
+extern int msgInit __asm__("t6s@qcommon/msg.cpp@@msgInit");
+extern "C" void MSG_InitHuffman();
+T6_STATIC demoFileBuffer_t s_demoFileBuffer T6_AT("", "s_demoFileBuffer");  // name made up
+
+// 006CB110  qcommon/msg.cpp (inlined in the Store build)
+static void MSG_InitInline(msg_t *buf, unsigned char *data, int length)
+{
+	if (!msgInit)
+		MSG_InitHuffman();
+	memset(buf, 0, sizeof(*buf));
+	buf->data = data;
+	buf->maxsize = length;
+}
+
+// 1405DF380  demo/demo_playback.cpp (Demo_Load, without its Demo_Printf). Reads the film's next compressed block,
+// from the clip being previewed or from the film in memory (the server's Demo_Read, inlined: no end-of-file check),
+// and expands it into demo.msg. Neither size from the file is checked: the compressed one goes straight to memcpy
+// into the 64 KB demo.memBlock.compressedMsgBuf and the expanded one is Com_DecompressWithZLib's output room in
+// the 64 KB msgBuf0, and the reads run past the end of the file (records/bugs.tsv B0167).
+void Demo_Load()
+{
+	int bytesRead = 0;
+	memset(demo.memBlock.compressedMsgBuf, 0, sizeof(demo.memBlock.compressedMsgBuf));
+	MSG_InitInline(&demo.msg, demo.msgBuf0, sizeof(demo.msgBuf0));
+	if (demo.playbackInited && demo.playback->clipState == DEMO_CLIP_PREVIEW)
+	{
+		demoPlayback *playback = demo.playback;
+		demo.memBlock.compressedSize = *(int *)&playback->mainClipRecordingBuf[playback->clipPreviewBufferIndex];
+		playback->clipPreviewBufferIndex += 4;
+		playback = demo.playback;
+		demo.memBlock.uncompressedSize = *(int *)&playback->mainClipRecordingBuf[playback->clipPreviewBufferIndex];
+		playback->clipPreviewBufferIndex += 4;
+		memcpy(demo.memBlock.compressedMsgBuf, &demo.playback->mainClipRecordingBuf[demo.playback->clipPreviewBufferIndex],
+			demo.memBlock.compressedSize);
+		demo.playback->clipPreviewBufferIndex += demo.memBlock.compressedSize;
+	}
+	else
+	{
+		unsigned char *buffer = s_demoFileBuffer.buffer;
+		int pos = s_demoFileBuffer.readPos;
+		do
+		{
+			bytesRead += 4;
+			demo.memBlock.compressedSize = *(int *)&buffer[pos];
+			pos += 4;
+			s_demoFileBuffer.readPos = pos;
+		} while (!demo.memBlock.compressedSize);
+		int compressedSize = demo.memBlock.compressedSize;
+		demo.memBlock.uncompressedSize = *(int *)&buffer[pos];
+		pos += 4;
+		s_demoFileBuffer.readPos = pos;
+		memcpy(demo.memBlock.compressedMsgBuf, &buffer[pos], compressedSize);
+		s_demoFileBuffer.readPos = pos + compressedSize;
+		__atomic_fetch_add(&demo.totalSize, compressedSize + 4 + bytesRead, __ATOMIC_SEQ_CST);
+	}
+	demo.msg.cursize = Com_DecompressWithZLib(demo.memBlock.compressedMsgBuf, demo.memBlock.compressedSize,
+		demo.msgBuf0, demo.memBlock.uncompressedSize);
+	demo.msg.data = demo.msgBuf0;
+}
+
+// 1405EE2A0  demo/demo_playback.cpp (Demo_ReadFooter, without its Demo_Printf). Reads the footer at the end of the
+// film in memory: its size and version, then a compressed block (as Demo_Load reads one) expanded into msgBuf1, and
+// from that the footer's times, tagged players, names, connected players, bookmarks and helicopter patches. The
+// Store has no footer file of its own: with no handle it builds the server's file name and reads the same buffer.
+// Nothing from the file is checked: the footer size picks where to read without a bound, the block's sizes go to
+// memcpy and the decompressor as Demo_Load's do, and the four counts fill arrays of 30, 50, 2500 and 32 (the last
+// also copied into heli_height_lock_patches) without a limit (records/bugs.tsv B0168).
+bool Demo_ReadFooter(char *name, int handle)
+{
+	if (!handle)
+		va("%s.demo", name);
+	unsigned char *buffer = s_demoFileBuffer.buffer;
+	int end = s_demoFileBuffer.size;
+	int pos = end - 8;
+	s_demoFileBuffer.readPos = pos;
+	int numBytesToRead = *(int *)&buffer[pos];
+	s_demoFileBuffer.readPos = pos + 4;
+	int versionEnd = *(int *)&buffer[pos + 4];
+	s_demoFileBuffer.readPos = pos + 8;
+	if (versionEnd != demo.header.version)
+	{
+		if (handle)
+		{
+			Com_Error(ERR_DROP, "EXE_ERR_INVALID_DEMO_FILE");
+			return false;
+		}
+		s_demoFileBuffer.readPos = 0;
+		return false;
+	}
+	int start = end - numBytesToRead;
+	s_demoFileBuffer.readPos = start - 8;
+	int compressedSize = *(int *)&buffer[start - 8];
+	s_demoFileBuffer.readPos = start - 4;
+	demo.memBlock.compressedSize = compressedSize;
+	demo.memBlock.uncompressedSize = *(int *)&buffer[start - 4];
+	s_demoFileBuffer.readPos = start;
+	memcpy(demo.memBlock.compressedMsgBuf, &buffer[start], compressedSize);
+	s_demoFileBuffer.readPos = start + compressedSize;
+	memset(demo.msgBuf1, 0, sizeof(demo.msgBuf1));
+	msg_t msg;
+	MSG_InitInline(&msg, demo.msgBuf1, sizeof(demo.msgBuf1));
+	msg.cursize = Com_DecompressWithZLib(demo.memBlock.compressedMsgBuf, demo.memBlock.compressedSize, demo.msgBuf1,
+		demo.memBlock.uncompressedSize);
+
+	demoFooter *footer = &demo.footer;
+	footer->version = MSG_ReadLong(&msg);
+	if (footer->version != demo.header.version)
+	{
+		if (handle)
+		{
+			Com_Error(ERR_DROP, "EXE_ERR_INVALID_DEMO_FILE");
+			return false;
+		}
+		s_demoFileBuffer.readPos = 0;
+		return false;
+	}
+	footer->startTime = MSG_ReadLong(&msg);
+	footer->endTime = MSG_ReadLong(&msg);
+	footer->info.taggedPlayers.count = MSG_ReadLong(&msg);
+	for (int i = 0; i < footer->info.taggedPlayers.count; ++i)
+		footer->info.taggedPlayers.playerIndex[i] = MSG_ReadLong(&msg);  // B0168: count is not checked against 30
+	MSG_ReadString(&msg, footer->info.gameType, sizeof(footer->info.gameType));
+	MSG_ReadString(&msg, footer->info.mapName, sizeof(footer->info.mapName));
+	MSG_ReadString(&msg, footer->info.zmGameModeGroup, sizeof(footer->info.zmGameModeGroup));
+	MSG_ReadString(&msg, footer->info.zmMapStartLoc, sizeof(footer->info.zmMapStartLoc));
+	MSG_ReadString(&msg, footer->info.authorName, sizeof(footer->info.authorName));
+	MSG_ReadString(&msg, footer->info.name, sizeof(footer->info.name));
+	footer->info.isModifiedName = MSG_ReadBit(&msg) != 0;
+	MSG_ReadString(&msg, footer->info.description, sizeof(footer->info.description));
+	footer->info.isModifiedDescription = MSG_ReadBit(&msg) != 0;
+	footer->info.createTime = MSG_ReadLong(&msg);
+	footer->numConnectedPlayers = MSG_ReadLong(&msg);
+	for (int i = 0; i < footer->numConnectedPlayers; ++i)  // B0168: not checked against 50
+	{
+		demoConnectedPlayers *player = &footer->connectedPlayers[i];
+		player->playerIndex = (unsigned char)MSG_ReadByte(&msg);
+		player->clientNum = (ClientNum_t)MSG_ReadByte(&msg);
+		player->xuid = MSG_ReadInt64(&msg);
+		player->connectTime = MSG_ReadLong(&msg);
+		player->disconnectTime = MSG_ReadLong(&msg);
+		player->assignedTeam = MSG_ReadByte(&msg);
+		player->assignedFFATeam = MSG_ReadByte(&msg);
+	}
+	footer->numDefaultBookmarks = MSG_ReadLong(&msg);
+	for (int i = 0; i < footer->numDefaultBookmarks; ++i)  // B0168: not checked against 2500
+	{
+		demoDefaultBookmark *bookmark = &footer->defaultBookmarks[i];
+		bookmark->type = MSG_ReadByte(&msg);
+		bookmark->time = MSG_ReadLong(&msg);
+		bookmark->clientNum1 = MSG_ReadByte(&msg);
+		bookmark->clientNum2 = MSG_ReadByte(&msg);
+		bookmark->entityNumber = MSG_ReadLong(&msg);
+		bookmark->eType = MSG_ReadShort(&msg);
+		bookmark->roundNumber = MSG_ReadByte(&msg);
+		bookmark->entBirthTime = MSG_ReadLong(&msg);
+		bookmark->overrideEntityCamera = MSG_ReadBit(&msg) != 0;
+		bookmark->scoreEventPriority = MSG_ReadByte(&msg);
+	}
+	footer->numHeliPatches = MSG_ReadLong(&msg);
+	for (int i = 0; i < footer->numHeliPatches; ++i)  // B0168: not checked against 32
+	{
+		demoHeliPatches *patch = &footer->heliPatches[i];
+		patch->brushmodel = MSG_ReadLong(&msg);
+		patch->origin.v[0] = MSG_ReadFloat(&msg);
+		patch->origin.v[1] = MSG_ReadFloat(&msg);
+		patch->origin.v[2] = MSG_ReadFloat(&msg);
+		patch->targetname = (unsigned short)MSG_ReadShort(&msg);
+		patch->enabled = MSG_ReadBit(&msg) != 0;
+	}
+	num_heli_height_lock_patches = footer->numHeliPatches;
+	if (footer->numHeliPatches > 0)
+		memcpy(heli_height_lock_patches, footer->heliPatches, (size_t)(unsigned)footer->numHeliPatches * sizeof(demoHeliPatches));
+	if (!handle)
+		s_demoFileBuffer.readPos = 0;
+	return true;
+}
+
+// 009107D0  demo/demo_playback.cpp:1296 Demo_SwitchPlayerInternal(localClientNum, false, -1, false), as the Store
+// inlines it into Demo_ReadPacketClients: follow the next player who is in the game. The loop runs over the film's
+// header.maxClients and reads demo.snapshot.client[] and ps[] for each (18 of them; records/bugs.tsv B0169).
+static void Demo_SwitchToNextPlayer(LocalClientNum_t localClientNum)
+{
+	int current = Dvar_GetInt(demo_client);
+	int next = current;
+	int maxClients = demo.header.maxClients;
+	if (maxClients <= 0)
+		return;
+	for (int i = 0; i < maxClients; ++i)
+	{
+		++next;
+		if (next >= maxClients)
+			next = 0;
+		else if (next < 0)
+			next = maxClients - 1;
+		if (demo.snapshot.client[next].clientIndex >= 0 && demo.snapshot.ps[next].commandTime &&
+		    demo.snapshot.ps[next].clientNum == next && current != next)
+		{
+			Demo_SetupForPlayerSwitch(localClientNum);
+			Dvar_SetIntFromSource(demo_client, next, DVAR_SOURCE_INTERNAL);
+			break;
+		}
+	}
+	if (current != next)
+	{
+		// Demo_SetWorldFogSnapTransition, inlined: cg_t.refdef.worldFogSnapTransition (refdef_t has no Store
+		// layout here yet)
+		*((unsigned char *)cgArray + 0x6472C) = 1;
+	}
+}
+
+// 1405EC1F0  demo/demo_playback.cpp:7043 (Demo_ReadPacketClients, without its Demo_Printf; it inlines
+// MSG_ReadEntityIndex(msg, 5), the clip writes, Dvar_GetInt(demo_client), Demo_GetClipState and the removal path's
+// MSG_WriteDeltaClient). Merges the recorded frame's client states into the parse-client ring like
+// CL_ParsePacketEntities does entities, keeping a copy of each in demo.snapshot.client[]; when the client being
+// followed leaves, it switches to a live one or the next. The client number from the file indexes
+// demo.snapshot.client[18] unchecked: five bits give up to 31, and the one-bit step adds one to the last number with
+// no end at all, so a crafted film writes client states past the array (records/bugs.tsv B0170).
+int Demo_ReadPacketClients(LocalClientNum_t localClientNum, msg_t *msg, int time, int deltaNum)
+{
+	int oldindex = 0;
+	const int numClients = MSG_ReadBits(msg, 5);
+	clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
+	const int followedClient = Dvar_GetInt(demo_client);
+	const int oldframeClientBase = demo.prevNumParsedClients;
+	const int oldframeClientCount = (cl->parseClientsIndex - oldframeClientBase) % cl->numParseClients;
+	demo.prevNumParsedClients = cl->parseClientsIndex;
+	demo.snapshot.prevNumClients = numClients;
+	int oldnum = deltaNum < 0 ? 9999 : cl->parseClientsBuf[oldframeClientBase % cl->numParseClients].clientIndex;
+	if (Demo_IsRecordingClip())
+	{
+		MSG_WriteBitsInline(&demo.playback->clipRecordingMsg, numClients, 5);
+		demo.playback->clipRecordingMsg.lastEntityRef = -1;
+	}
+	msg->lastEntityRef = -1;  // MSG_ClearLastReferencedEntity
+
+	while (!msg->overflowed && MSG_ReadBit(msg))
+	{
+		// MSG_ReadEntityIndex(msg, 5), inlined
+		int newnum;
+		if (MSG_ReadBit(msg))
+			newnum = ++msg->lastEntityRef;
+		else
+			newnum = msg->lastEntityRef = MSG_ReadBits(msg, 5);
+
+		if (oldnum < newnum)
+		{
+			// clients the file left out of this frame: unchanged
+			do
+			{
+				cl->parseClientsBuf[cl->parseClientsIndex % cl->numParseClients] =
+					cl->parseClientsBuf[(oldframeClientBase + oldindex) % cl->numParseClients];
+				++oldindex;
+				++cl->parseClientsIndex;
+				oldnum = oldindex < oldframeClientCount
+				             ? cl->parseClientsBuf[(oldframeClientBase + oldindex) % cl->numParseClients].clientIndex
+				             : 9999;
+			} while (oldnum < newnum);
+		}
+		const clientState_s *from =
+			oldnum == newnum ? &cl->parseClientsBuf[(oldframeClientBase + oldindex) % cl->numParseClients] : 0;
+		clientState_s *to = &cl->parseClientsBuf[cl->parseClientsIndex % cl->numParseClients];
+		const int removed = MSG_ReadDeltaClient(msg, time, from, to, newnum);
+		if (Demo_IsRecordingClip())
+		{
+			if (!removed)
+			{
+				MSG_WriteDeltaClient(&demo_defaultSnapInfo, &demo.playback->clipRecordingMsg, time, from, to, 1);
+			}
+			else
+			{
+				// MSG_WriteDeltaClient(.., from, NULL, 1), inlined: its field lists are looked up and not used
+				msg_t *clip = &demo.playback->clipRecordingMsg;
+				MSG_GetNetFieldList(NET_FIELD_TYPE_CLIENT_STATE, demo_defaultSnapInfo.demoSnapshot);
+				MSG_GetNetFieldList(NET_FIELD_TYPE_CLIENT_STATE, demo_defaultSnapInfo.demoSnapshot);
+				clientState_s none;
+				if (!from)
+				{
+					memset(&none, 0, sizeof(none));
+					from = &none;
+				}
+				MSG_WriteEntityRemoval(&demo_defaultSnapInfo, clip, (unsigned char *)from, 5, true);
+			}
+		}
+		if (!removed)
+		{
+			demo.snapshot.client[newnum] = *to;  // B0170: newnum is not checked against 18
+			++cl->parseClientsIndex;
+		}
+		else
+		{
+			if (!Demo_IsPlayingDemoClip() && !Demo_IsClipPreviewRunning() &&
+			    followedClient == demo.snapshot.client[newnum].clientIndex &&
+			    !Demo_SwitchPlayerInternal(localClientNum, false, -1, true))
+				Demo_SwitchToNextPlayer(localClientNum);
+			demo.snapshot.client[newnum] = demo_defaultClientState;
+		}
+		if (oldnum == newnum)
+		{
+			++oldindex;
+			oldnum = oldindex < oldframeClientCount
+			             ? cl->parseClientsBuf[(oldframeClientBase + oldindex) % cl->numParseClients].clientIndex
+			             : 9999;
+		}
+	}
+	if (Demo_IsRecordingClip())
+		MSG_WriteBitInline(&demo.playback->clipRecordingMsg, false);
+	if (oldnum != 9999)
+	{
+		// the old frame's clients after the last the file named: unchanged
+		int index = oldframeClientBase + oldindex;
+		do
+		{
+			cl->parseClientsBuf[cl->parseClientsIndex % cl->numParseClients] =
+				cl->parseClientsBuf[index % cl->numParseClients];
+			++index;
+			++cl->parseClientsIndex;
+		} while (index - oldframeClientBase < oldframeClientCount &&
+		         cl->parseClientsBuf[index % cl->numParseClients].clientIndex != 9999);
+	}
+	return numClients;
+}
+
+static void MSG_WriteLongInline(msg_t *msg, int c);
+
+// 1405ECB80  demo/demo_playback.cpp:7129 (Demo_ReadPacketActors, without its Demo_Printf; it inlines
+// MSG_ReadEntityIndex(msg, 5), the clip writes and the removal path's MSG_WriteDeltaActor). Merges the recorded
+// frame's actor states into the parse-actor ring, keeping a copy of each in demo.snapshot.actor[]. An actor the old
+// frame lacks is read against an all-zero state. The actor number from the file indexes demo.snapshot.actor[32]
+// unchecked: the one-bit step adds one to the last number with no end and a read past the end of the message gives
+// -1, so a crafted film writes actor states past (or before) the array (records/bugs.tsv B0171).
+int Demo_ReadPacketActors(LocalClientNum_t localClientNum, msg_t *msg, int time, int deltaNum)
+{
+	int oldindex = 0;
+	const int numActors = MSG_ReadLong(msg);
+	clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
+	const int oldframeActorBase = demo.prevNumParsedActors;
+	const int oldframeActorCount = (cl->parseActorsIndex - oldframeActorBase) % cl->numParseActors;
+	demo.prevNumParsedActors = cl->parseActorsIndex;
+	int oldnum;
+	if (deltaNum < 0 || oldframeActorCount <= 0)
+		oldnum = 9999;
+	else
+		oldnum = cl->parseActorsBuf[oldframeActorBase % cl->numParseActors].actorIndex;
+	demo.snapshot.prevNumActors = numActors;
+	msg->lastEntityRef = -1;  // MSG_ClearLastReferencedEntity
+	if (Demo_IsRecordingClip())
+	{
+		MSG_WriteLongInline(&demo.playback->clipRecordingMsg, numActors);
+		demo.playback->clipRecordingMsg.lastEntityRef = -1;
+	}
+
+	while (!msg->overflowed && MSG_ReadBit(msg))
+	{
+		// MSG_ReadEntityIndex(msg, 5), inlined
+		int newnum;
+		if (MSG_ReadBit(msg))
+			newnum = ++msg->lastEntityRef;
+		else
+			newnum = msg->lastEntityRef = MSG_ReadBits(msg, 5);
+
+		if (oldnum < newnum)
+		{
+			// actors the file left out of this frame: unchanged
+			do
+			{
+				cl->parseActorsBuf[cl->parseActorsIndex % cl->numParseActors] =
+					cl->parseActorsBuf[(oldframeActorBase + oldindex) % cl->numParseActors];
+				++oldindex;
+				++cl->parseActorsIndex;
+				oldnum = oldindex < oldframeActorCount
+				             ? cl->parseActorsBuf[(oldframeActorBase + oldindex) % cl->numParseActors].actorIndex
+				             : 9999;
+			} while (oldnum < newnum);
+		}
+		actorState_s none;
+		const actorState_s *from;
+		if (oldnum == newnum)
+		{
+			from = &cl->parseActorsBuf[(oldframeActorBase + oldindex) % cl->numParseActors];
+		}
+		else
+		{
+			memset(&none, 0, sizeof(none));
+			from = &none;
+			if (Demo_IsRecordingClip())
+				demo_defaultSnapInfo.fromBaseline = true;
+		}
+		actorState_s *to = &cl->parseActorsBuf[cl->parseActorsIndex % cl->numParseActors];
+		const int removed = MSG_ReadDeltaActor(msg, time, from, to, newnum);
+		if (Demo_IsRecordingClip())
+		{
+			msg_t *clip = &demo.playback->clipRecordingMsg;
+			if (!removed)
+			{
+				MSG_WriteDeltaActor(&demo_defaultSnapInfo, clip, time, from, to, 1);
+			}
+			else
+			{
+				// MSG_WriteDeltaActor(.., from, NULL, 1), inlined: its field lists are looked up and not used
+				MSG_GetNetFieldList(NET_FIELD_TYPE_ACTORSTATE, demo_defaultSnapInfo.demoSnapshot);
+				MSG_GetNetFieldList(NET_FIELD_TYPE_ACTORSTATE, demo_defaultSnapInfo.demoSnapshot);
+				MSG_WriteEntityRemoval(&demo_defaultSnapInfo, clip, (unsigned char *)from, 5, true);
+			}
+			demo_defaultSnapInfo.fromBaseline = false;
+		}
+		if (!removed)
+		{
+			demo.snapshot.actor[newnum] = *to;  // B0171: newnum is not checked against 32
+			++cl->parseActorsIndex;
+		}
+		else
+		{
+			demo.snapshot.actor[newnum] = demo_defaultActorState;
+		}
+		if (oldnum == newnum)
+		{
+			++oldindex;
+			oldnum = oldindex < oldframeActorCount
+			             ? cl->parseActorsBuf[(oldframeActorBase + oldindex) % cl->numParseActors].actorIndex
+			             : 9999;
+		}
+	}
+	if (Demo_IsRecordingClip())
+		MSG_WriteBitInline(&demo.playback->clipRecordingMsg, false);
+	if (oldnum != 9999)
+	{
+		// the old frame's actors after the last the file named: unchanged
+		int index = oldframeActorBase + oldindex;
+		do
+		{
+			cl->parseActorsBuf[cl->parseActorsIndex % cl->numParseActors] =
+				cl->parseActorsBuf[index % cl->numParseActors];
+			++index;
+			++cl->parseActorsIndex;
+		} while (index - oldframeActorBase < oldframeActorCount &&
+		         cl->parseActorsBuf[index % cl->numParseActors].actorIndex != 9999);
+	}
+	return numActors;
+}
 #endif

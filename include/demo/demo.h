@@ -39,14 +39,22 @@ struct demoSnapshotData
 	int serverTime;
 	int physicsTime;
 	int snapFlags;
-	unsigned char unknown18[0x2F590 - 0x18];  // matchState, ps[18]
+	unsigned char unknown18[0x100 - 0x18];  // matchState
+	playerState_s ps[18];
 	entityState_s ent[1024];
 	int entClientMask[1024][2];
 	int prevNumEntities;
-	unsigned char unknown6F594[0x71680 - 0x6F594];  // client[18], prevNumClients, actor[32], prevNumActors
+	clientState_s client[18];
+	int prevNumClients;
+	actorState_s actor[32];
+	int prevNumActors;
+	unsigned char unknown71660[0x71680 - 0x71660];  // to the PDB's size (the struct is 128-aligned there)
 };
 static_assert(sizeof(demoSnapshotData) == 0x71680, "demoSnapshotData");
 static_assert(__builtin_offsetof(demoSnapshotData, entClientMask) == 0x6D590, "demoSnapshotData.entClientMask");
+static_assert(__builtin_offsetof(demoSnapshotData, client) == 0x6F598, "demoSnapshotData.client");
+static_assert(__builtin_offsetof(demoSnapshotData, actor) == 0x709DC, "demoSnapshotData.actor");
+static_assert(__builtin_offsetof(demoSnapshotData, prevNumActors) == 0x7165C, "demoSnapshotData.prevNumActors");
 
 // Demo playback's state (0x26A980 bytes on the server); only the fields reconstructed code reads. The Store's
 // revision has the free camera's lock 0x80 bytes further on (its CL_CreateCmd 140194E20).
@@ -78,12 +86,20 @@ struct demoPlayback
 #if defined(_WIN64)
 	unsigned char unknownEBD39[0xEE828 - 0xEBD39];
 	msg_t clipRecordingMsg;  // Demo_ReadPacketEntities 1405EB2A0 writes the clip being recorded here
-	unsigned char unknownEE860[0x1017A4 - 0xEE860];
+	int prevClipRecordBufIndex;
+	int clipRecordBufIndex;
+	unsigned char *mainClipRecordingBuf;  // Demo_Load 1405DF421 reads a previewed clip from it
+	unsigned char *clipMergeBuf;
+	unsigned char unknownEE878[0x1017A4 - 0xEE878];  // subClipRecordingBuf .. forceWriteClipCommands
 	int clipState;           // demoClipState: 2 is DEMO_CLIP_RECORD_CONTINUOUS
 	int clipTime;
 	int clipServerTime;
 	int prevClipTime;
 	int originalFilmTime;    // Demo_ParseSnapshot 1405ED55A
+	unsigned char unknown1017B8[0x243FC0 - 0x1017B8];  // clipModified .. segments
+	int segmentCount;
+	int segmentGameStateSize;
+	int clipPreviewBufferIndex;  // Demo_Load 1405DF41A
 #endif
 };
 
@@ -114,6 +130,109 @@ struct demoHeader
 };
 static_assert(sizeof(demoHeader) == 0x18, "demoHeader");
 
+// demo/demo_playback.cpp: what a film's footer says about it (server PDB; the Store lays it out the same).
+struct demoTaggedPlayers
+{
+	int count;
+	int playerIndex[30];
+};
+static_assert(sizeof(demoTaggedPlayers) == 0x7C, "demoTaggedPlayers");
+
+struct demoDefaultMetaInfo
+{
+	demoTaggedPlayers taggedPlayers;
+	char gameType[256];
+	char mapName[256];
+	char zmGameModeGroup[256];
+	char zmMapStartLoc[256];
+	char authorName[32];
+	char name[22];
+	bool isModifiedName;
+	char description[64];
+	bool isModifiedDescription;
+	unsigned long long originalFileID;
+	unsigned int createTime;
+};
+static_assert(sizeof(demoDefaultMetaInfo) == 0x508, "demoDefaultMetaInfo");
+static_assert(__builtin_offsetof(demoDefaultMetaInfo, createTime) == 0x500, "demoDefaultMetaInfo");
+
+struct demoConnectedPlayers
+{
+	unsigned char playerIndex;
+	ClientNum_t clientNum;
+	unsigned long long xuid;
+	int connectTime;
+	int disconnectTime;
+	int assignedTeam;     // team_t
+	int assignedFFATeam;  // ffa_team_t
+	unsigned long long leagueTeamID;
+	unsigned long long leagueSubdivisionID;
+};
+static_assert(sizeof(demoConnectedPlayers) == 0x30, "demoConnectedPlayers");
+
+struct demoDefaultBookmark
+{
+	unsigned int type : 7;
+	unsigned int entityNumber : 10;
+	unsigned int clientNum1 : 5;
+	unsigned int clientNum2 : 5;
+	unsigned int actorNum : 5;
+	unsigned int eType : 5;
+	unsigned int roundNumber : 8;
+	unsigned int overrideEntityCamera : 1;
+	unsigned int scoreEventPriority : 7;
+	int time;
+	int entBirthTime;
+};
+static_assert(sizeof(demoDefaultBookmark) == 0x10, "demoDefaultBookmark");
+
+struct demoHeliPatches
+{
+	int brushmodel;
+	vec3_t origin;
+	unsigned short targetname;
+	int enabled;
+};
+static_assert(sizeof(demoHeliPatches) == 0x18, "demoHeliPatches");
+
+// qcommon/cm_load.cpp: the helicopter height-lock patches Demo_ReadFooter copies a film's into (32 on the server).
+struct heli_height_lock_patches_t
+{
+	int brushmodel;
+	vec3_t origin;
+	unsigned short targetname;
+	int enabled;
+};
+static_assert(sizeof(heli_height_lock_patches_t) == 0x18, "heli_height_lock_patches_t");
+extern heli_height_lock_patches_t heli_height_lock_patches[32];
+extern int num_heli_height_lock_patches;
+
+struct demoFooter
+{
+	int version;
+	int startTime;
+	int endTime;
+	demoDefaultMetaInfo info;
+	int numConnectedPlayers;
+	demoConnectedPlayers connectedPlayers[50];
+	int numDefaultBookmarks;
+	demoDefaultBookmark defaultBookmarks[2500];
+	int numHeliPatches;
+	demoHeliPatches heliPatches[32];
+};
+static_assert(sizeof(demoFooter) == 0xADC8, "demoFooter");
+static_assert(__builtin_offsetof(demoFooter, numDefaultBookmarks) == 0xE80, "demoFooter");
+static_assert(__builtin_offsetof(demoFooter, heliPatches) == 0xAAC8, "demoFooter");
+
+// A compressed block of a film as Demo_Load reads it.
+struct demoMemBlock
+{
+	int compressedSize;
+	int uncompressedSize;
+	unsigned char compressedMsgBuf[65536];
+};
+static_assert(sizeof(demoMemBlock) == 0x10008, "demoMemBlock");
+
 struct demoMain
 {
 	char demoName[128];
@@ -123,9 +242,16 @@ struct demoMain
 #endif
 	demoState state;
 #if defined(_WIN64)
-	unsigned char unknown8C[0x200DC - 0x8C];
+	unsigned char unknown8C[0x98 - 0x8C];  // playbackMode ..
+	msg_t msg;                       // Demo_Load 1405DF380 sets it up over msgBuf0
+	unsigned char msgBuf0[65536];
+	unsigned char msgBuf1[65536];    // Demo_ReadFooter 1405EE2A0 decompresses the footer here
+	bool msgBufFlag;
+	volatile int totalSize;          // Demo_Load adds the bytes it reads (lock xadd at 1405DF516)
+	int loadedTime;
 	demoHeader header;  // Store: 1425A3280 + 0x200DC (version at 1425C335C)
-	unsigned char unknown200F4[0x2AF80 - 0x200F4];
+	demoFooter footer;  // 1425C3378
+	unsigned char unknown2AEC0[0x2AF80 - 0x2AEC0];
 #else
 	unsigned char unknown88[0x200C8 - 0x88];
 	demoHeader header;
@@ -138,13 +264,23 @@ struct demoMain
 	unsigned char unknown9C60C[0x9C674 - 0x9C60C];  // playerSessionState .. svMaxBytesPerFrame
 	unsigned char spawnDebugBuffer[16384];
 	int spawnDebugBufferPos;
+#if defined(_WIN64)
+	demoMemBlock memBlock;  // 1426438F8
+#else
 	unsigned char unknownA0678[0xB0680 - 0xA0678];  // memBlock
+#endif
 	demoPlayback *playback;
 	bool playbackInited;
 };
 #if defined(_WIN64)
 static_assert(__builtin_offsetof(demoMain, state) == 0x88, "demoMain.state (Store)");
 static_assert(__builtin_offsetof(demoMain, header) == 0x200DC, "demoMain.header (Store)");
+static_assert(__builtin_offsetof(demoMain, msg) == 0x98, "demoMain.msg (Store)");
+static_assert(__builtin_offsetof(demoMain, msgBuf0) == 0xD0, "demoMain.msgBuf0 (Store)");
+static_assert(__builtin_offsetof(demoMain, msgBuf1) == 0x100D0, "demoMain.msgBuf1 (Store)");
+static_assert(__builtin_offsetof(demoMain, totalSize) == 0x200D4, "demoMain.totalSize (Store)");
+static_assert(__builtin_offsetof(demoMain, footer) == 0x200F8, "demoMain.footer (Store)");
+static_assert(__builtin_offsetof(demoMain, memBlock) == 0xA0678, "demoMain.memBlock (Store)");
 static_assert(__builtin_offsetof(demoHeader, version) == 0, "demoHeader.version");
 static_assert(__builtin_offsetof(demoMain, playbackInited) == 0xB0688, "demoMain.playbackInited (Store)");
 static_assert(__builtin_offsetof(demoMain, snapshot) == 0x2AF80, "demoMain.snapshot (Store)");  // ent at 1425FD790
@@ -155,6 +291,8 @@ static_assert(__builtin_offsetof(demoPlayback, clipState) == 0x1017A4, "demoPlay
 static_assert(__builtin_offsetof(demoPlayback, prevSnapshot) == 0x63580, "demoPlayback.prevSnapshot (Store)");
 static_assert(__builtin_offsetof(demoPlayback, cameraMode) == 0xD4C00, "demoPlayback.cameraMode (Store)");
 static_assert(__builtin_offsetof(demoPlayback, originalFilmTime) == 0x1017B4, "demoPlayback.originalFilmTime (Store)");
+static_assert(__builtin_offsetof(demoPlayback, mainClipRecordingBuf) == 0xEE868, "demoPlayback.mainClipRecordingBuf (Store)");
+static_assert(__builtin_offsetof(demoPlayback, clipPreviewBufferIndex) == 0x243FC8, "demoPlayback.clipPreviewBufferIndex (Store)");
 static_assert(__builtin_offsetof(demoPlayback, freeCameraLockedOnEntityActive) == 0xEBD38, "demoPlayback (Store)");
 // Demo_HiResScreenshotInternal 1405DF940: +0x14 cleared after the capture, +0x6357A and +0x63579 saved, set, restored
 static_assert(__builtin_offsetof(demoPlayback, hideGameHud) == 0x63579, "demoPlayback.hideGameHud (Store)");
@@ -181,6 +319,25 @@ bool Demo_ShouldGenerateKeyFrameSnapshot(LocalClientNum_t localClientNum, int ti
 void Demo_GenerateKeyFrameSnapshot(LocalClientNum_t localClientNum, demoSnapshotData *snapshot);
 void Demo_SetupPlaybackForClient(LocalClientNum_t localClientNum, playerState_s *ps);
 void Demo_ParseSnapshot(LocalClientNum_t localClientNum, msg_t *msg);
+void Demo_Load();
+bool Demo_IsClipPreviewRunning();
+bool Demo_SwitchPlayerInternal(LocalClientNum_t localClientNum, bool reverse, int clientNum, bool forceToLivePlayer);
+void Demo_SetupForPlayerSwitch(LocalClientNum_t localClientNum);
+extern clientState_s demo_defaultClientState;
+extern actorState_s demo_defaultActorState;
+bool Demo_ReadFooter(char *name, int handle);
+
+#if defined(_WIN64)
+// The Store reads a film from a copy of the whole file in memory (name made up, like its fields): Demo_Load and
+// Demo_ReadFooter take the server's Demo_Read and Demo_SeekFile calls inlined as reads at readPos. Only these three
+// fields are known. demo_playback.cpp declares it (s_demoFileBuffer, 14438BBC0).
+struct demoFileBuffer_t
+{
+	unsigned char *buffer;
+	int size;
+	int readPos;
+};
+#endif
 // glass/glass_client.cpp: the Store's copy takes an unused first argument, as GlassesClient_ParseSnapshot does
 void GlassCl_WriteDemoSnapshot(int unused, msg_t *msg);
 bool Demo_IsPlaybackInited();
