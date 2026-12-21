@@ -57,6 +57,8 @@ u64 LocalPlayerXuid();
 extern const char playlistsMp[];
 // The message of the day the generated online WADs carry (enhanced/demonware/local_motd.cpp)
 extern const char motd[];
+// The COD TV menu tree the generated online WADs carry (enhanced/demonware/local_codtv.cpp)
+extern const char codtv[];
 
 // ---- the core ----
 

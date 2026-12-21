@@ -211,15 +211,21 @@ def _playlists_mp():
     return text[text.index('R"(') + 3:text.index(')";')]
 
 
-def _motd():
+def _raw(source):
+    """The raw string literals of an enhanced/demonware source, joined: the text it serves."""
     import re
     from pathlib import Path
-    text = (Path(__file__).resolve().parents[2] / "enhanced/demonware/local_motd.cpp").read_text()
+    text = (Path(__file__).resolve().parents[2] / "enhanced/demonware" / source).read_text()
     return "".join(re.findall(r'R"\((.*?)\)"', text, re.S))
+
+
+def _motd():
+    return _raw("local_motd.cpp")
 
 
 BUNDLES = [{"name": f"online_tu17_{mode}_english.wad", "entries": [
     {"name": f"playlists_{mode}.info", "text": _playlists_mp() if mode == "mp" else "version 1\n"},
     {"name": "leagues.info", "text": '{"version":1,"leagues":[{"name":"Local"}],"divisions":[{"name":"Local"}]}'},
     {"name": f"motd-{mode}-english.json", "text": _motd()},
+    {"name": f"codtv-{mode}.json", "text": _raw("local_codtv.cpp")},
 ]} for mode in ("mp", "zm")]

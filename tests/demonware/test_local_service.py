@@ -95,6 +95,7 @@ def build(tmp):
                     f"-I{ROOT / 'include'}", str(ROOT / "enhanced/demonware/local_service.cpp"),
                     str(ROOT / "enhanced/demonware/local_playlists.cpp"),
                     str(ROOT / "enhanced/demonware/local_motd.cpp"),
+                    str(ROOT / "enhanced/demonware/local_codtv.cpp"),
                     str(HERE / "host_shim.cpp"), "-o", str(so)], check=True)
     return C.CDLL(str(so))
 
@@ -333,6 +334,49 @@ def check_motd():
     print("message of the day: the client parser's layout, keys and limits")
 
 
+def check_codtv():
+    """The generated COD TV tree against the Store client's parser (1403EDE00, 1403EC480): version 7, each item's
+    keys in the parser's order, known types and filters, each dwfolder with a place and a kind of file, the limits,
+    and a root for each ref the menus open."""
+    text = next(e["text"] for e in traffic.BUNDLES[0]["entries"] if e["name"] == "codtv-mp.json")
+    tree = json.loads(text, object_pairs_hook=list)
+    assert [k for k, _ in tree] == ["version", "menus"] and dict(tree)["version"] == 7
+    where, what = {"user", "pooled", "ingamestore"}, {"films", "clips", "screenshots", "customgames", "emblems"}
+    filters = where | what | {"all", "self", "otherplayer", "friends", "staffpick", "clan", "leagueteam",
+                              "bookmarked", "victories", "highestrated", "trending"}
+    count = {"items": 0, "dwfolders": 0}
+
+    def item(pairs):
+        count["items"] += 1
+        keys = [k for k, _ in pairs]
+        fields = dict(pairs)
+        if keys[0] == "ref":
+            assert len(fields["ref"]) <= 15, fields["ref"]
+            keys = keys[1:]
+        assert keys[:2] == ["name", "type"], keys
+        assert [k for k, _ in fields["name"]] in (["noloc"], ["en_"]), fields["name"]
+        kind = fields["type"]
+        rest = {"folder": ["content"], "videofolder": ["content"], "dwfolder": ["filters"],
+                "custombutton": ["action"]}[kind]
+        assert keys[2:] == rest, (kind, keys)
+        if kind == "dwfolder":
+            count["dwfolders"] += 1
+            assert set(fields["filters"]) <= filters, fields["filters"]
+            assert set(fields["filters"]) & where and set(fields["filters"]) & what, fields["filters"]
+        if kind == "folder":
+            assert sum(dict(c)["type"] == "dwfolder" for c in fields["content"]) <= 32
+            for child in fields["content"]:
+                item(child)
+    menus = dict(tree)["menus"]
+    for m in menus:
+        item(m)
+    assert count["items"] <= 70 and count["dwfolders"] <= 64, count
+    roots = {dict(m).get("ref") for m in menus}
+    assert {"recents", "community", "playerchannel", "customgames", "emblems", "combatrecord",
+            "leagueidentity"} <= roots, roots
+    print("COD TV: the client parser's order, types, filters and limits, and every root the menus open")
+
+
 def check_xuid_owner(svc, key):
     """The client names its own storage files by the XUID it signed in with: a profile file read by that owner gets
     the file, by any other owner none."""
@@ -398,6 +442,7 @@ def main(exe, write=False):
         check_publisher_folder(svc, traffic.KEY)
         check_heatmap(svc, traffic.KEY)
         check_motd()
+        check_codtv()
         check_xuid_owner(svc, traffic.KEY)
         assert svc.p.profile.get("a b/../c:d") == bytes([4]), "a profile file's name wasn't kept as given"
 
