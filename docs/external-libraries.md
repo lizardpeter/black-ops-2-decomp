@@ -19,8 +19,8 @@ the exes contain, so nobody has to decompile them.
 
 ## Status
 
-- **Not linked into the reconstruction yet.** `tools/build_recon.py` doesn't compile `external/`, and library functions
-  still resolve to the original exe. They don't count in `STATUS.md`.
+- **The original versions aren't linked into the reconstruction yet.** The faithful build's library functions still
+  resolve to the original exe. They don't count in `STATUS.md`.
 - **Not behaviour-tested yet.** The check below proves which version the exe has. It doesn't prove the exe's copy is
   unmodified: that takes a differential test per function.
 - **zlib is an edited copy in the game.** The server PDB lists `zlib/*.cpp` with the game's own allocator hooks and an
@@ -33,9 +33,24 @@ the exes contain, so nobody has to decompile them.
 
 Not here because they have no public source: DemonWare, Havok Script, NVAPI and TXAA, Bink, XAL.
 
+## Current releases in the enhanced build
+
+The faithful build keeps the versions above. The enhanced build replaces them, one library at a time, with the current
+release (`ENHANCED` in `tools/external/libraries.py`), compiled into the enhanced DLLs by `tools/build_recon.py`:
+
+| Library | Original | Enhanced | Patch |
+|---|---|---|---|
+| [zlib](../external/zlib-1.4) (inflate only) | 1.2.3 | 1.4 | P0088 |
+
+**zlib (P0088).** Every caller in the exe has `inflateInit2_` and `inflateEnd` inlined, so it allocates and frees zlib
+1.2.3's `inflate_state` itself. `enhanced/zlib/inflate.cpp` keeps the fields those callers use at the start of that
+0x2548-byte allocation and puts zlib 1.4's smaller state behind them. The exe's `deflate` and its zip reader's own code
+aren't replaced; the zip reader and libpng call the new inflate.
+
 ## Tools
 
-- `tools/external/libraries.py`: each library's upstream commit, the files copied and the compile flags.
+- `tools/external/libraries.py`: each library's upstream commit, the files copied and the compile flags; the original
+  versions (`LIBRARIES`) and the enhanced build's (`ENHANCED`).
 - `tools/external/vendor.py`: copies them. `--check` compares every file with upstream's git blob id
   (`external/manifest.tsv`). Never edit these files; build configuration goes in `external/config/`.
 - `tools/external/check.py`: builds the libraries with mingw-w64 and looks for their constant tables, strings and

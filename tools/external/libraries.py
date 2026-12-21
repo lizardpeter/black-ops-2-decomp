@@ -1,5 +1,6 @@
 """The open-source libraries linked into the Store exe: the pinned upstream revision of each, what is copied into
-external/, and how it is compiled for the check build. docs/external-libraries.md has the evidence for each version."""
+external/, and how it is compiled for the check build; and the current releases the enhanced build uses instead
+(ENHANCED). docs/external-libraries.md has the evidence for each version."""
 
 FLAC = ["-DFLAC__NO_DLL", '-DVERSION="1.2.0"', "-DFLAC__CPU_X86_64", "-DHAVE_STDINT_H", "-Dinline=__inline",
         "-DSIZE_T_MAX=18446744073709551615ULL"]
@@ -69,4 +70,15 @@ LIBRARIES = [
          url="https://github.com/jasonsandlin/rapidjson", commit="bc90fbc12e6ec4054571c9e5e2fd1c38588ffd49",
          files=["license.txt", "readme.md", "include"], compiled=False,
          note="header only; xbox-live-api's submodule at that revision"),
+]
+
+# Current releases, linked into the enhanced Store DLLs by tools/build_recon.py --enhanced (docs/external-libraries.md).
+# units are compiled as C with flags; every global name is prefixed, so none is taken for the exe's own function.
+ENHANCED = [
+    dict(name="zlib (enhanced)", version="1.4", dir="zlib-1.4", license="Zlib",
+         url="https://github.com/madler/zlib", commit="99623ef7097352da7993ba614161fd6a311e046e",
+         files=["LICENSE", "README", "ChangeLog", "*.c", "*.h"],
+         units=["adler32.c", "inffast.c", "inflate.c", "inftrees.c", "zutil.c"], includes=["zlib-1.4"],
+         flags=["-DZ_PREFIX", "-DNO_GZIP", "-DZ_SOLO"],
+         note="replaces the game's inflate (enhanced/zlib/inflate.cpp)"),
 ]
