@@ -130,6 +130,30 @@ millisecond and packets hold one command a millisecond at any frame rate. A key 
 millisecond keeps its own command, as in the original. Prediction runs one command a millisecond too, so the view
 between snapshots is as in the original, and fresher when a snapshot arrives (`tests/enhanced/test_command_rate.py`).
 
+**P0080, snapshot entity count (B0164).** A snapshot without a delta base could carry more entities than the
+client's 1024-entry buffer for them, or entity numbers past 0x3FF, writing past the buffer
+(`CL_ParsePacketEntities`). The enhanced merger rejects such a snapshot. Store MP and ZM (`docs/security.md`,
+`tests/enhanced/test_cl_parse_packet_entities.py`).
+
+**P0079, player-state delta indices (B0162).** The reader of the local player's state in each snapshot
+(`MSG_ReadDeltaPlayerstate`) let the host's field and ammo indices run past their arrays, flip bits on the client's
+stack, or hang the client with a truncated snapshot. The enhanced reader rejects them as a bad snapshot. Store MP and
+ZM (`docs/security.md`, `tests/enhanced/test_msg_read_delta_playerstate.py`).
+
+**P0078, HUD element delta indices (B0163).** The HUD element reader in each player state (`MSG_ReadDeltaHudElems`)
+let the host's field indices run past the HUD element field list. The enhanced reader rejects them as a bad
+snapshot. Store MP and ZM (`docs/security.md`, `tests/enhanced/test_msg_read_delta_hudelems.py`).
+
+**P0077, state-delta indices (B0161).** The reader for the match, client, actor and player states in each snapshot
+(`MSG_ReadDeltaFields`) let the host's field indices run past the end of the field list. The enhanced reader rejects
+them as a bad snapshot. Store MP and ZM (`docs/security.md`, `tests/enhanced/test_msg_read_delta_fields.py`).
+
+**P0076, entity-delta indices (B0160).** The client's entity-delta reader (`MSG_ReadDeltaEntity`) took the changed
+fields' indices and the baseline row from the host's snapshot unchecked, so a host could flip bits in the client's
+stack or hang it with a truncated snapshot. The enhanced reader rejects an out-of-range index, a negative entity type
+or a snapshot that runs out mid-entity as a bad snapshot, which the client already drops. Store MP and ZM
+(`docs/security.md`, `tests/enhanced/test_msg_read_delta_entity.py`).
+
 **P0067, stat-sync overflow (B0148).** The host-to-client stat-update reader (`LiveStats_SetStatChangedInternal`)
 copied a one-byte field size into a 61-byte stack buffer, bounding it only against the bytes left in the message. A
 peer's stat message with an over-long field overran the host's stack. The enhanced reader rejects a field larger than

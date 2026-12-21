@@ -15,6 +15,67 @@ enum pmtype_t
 	PM_INTERMISSION = 6,
 };
 
+// A HUD element as the snapshot carries it (0x7C bytes, no pointers: the same in every build).
+struct hudelem_s
+{
+	unsigned char unknown0[0x70];  // x, y, z .. fxRedactDecayDuration
+	unsigned char type;            // 0: not in use (MSG_ReadDeltaHudElems clears the elements after the last in use)
+	unsigned char unknown71[0x7C - 0x71];
+};
+static_assert(sizeof(hudelem_s) == 0x7C, "hudelem_s");
+static_assert(__builtin_offsetof(hudelem_s, type) == 0x70, "hudelem_s.type");
+
+struct PlayerVehicleState
+{
+	vec3_t origin;
+	vec3_t angles;
+	vec3_t velocity;
+	vec3_t angVelocity;
+	float tilt[2];
+	float tiltVelocity[2];
+	float targetHeightDelta;
+	float lastGroundHeight;
+	int entity;
+	int flags;
+	bool fullPhysics;
+};
+static_assert(sizeof(PlayerVehicleState) == 0x54, "PlayerVehicleState");
+static_assert(__builtin_offsetof(PlayerVehicleState, entity) == 0x48, "PlayerVehicleState.entity");
+
+struct PlayerHeldWeapon
+{
+	Weapon weapon;
+	unsigned int options;  // renderOptions_s
+	float heatPercent;
+	int fuelTankTime;
+	int adsZoomSelect;
+	bool overHeating;
+	bool needsRechamber;
+	bool heldBefore;
+	bool quickReload;
+	bool blockWeaponPickup;
+	unsigned char model;
+};
+static_assert(sizeof(PlayerHeldWeapon) == 0x1C, "PlayerHeldWeapon");
+static_assert(__builtin_offsetof(PlayerHeldWeapon, model) == 0x19, "PlayerHeldWeapon.model");
+
+struct AmmoPool
+{
+	int count;
+};
+
+struct AmmoClip
+{
+	int count;
+};
+
+struct objective_t
+{
+	int state;  // objectiveState_t
+	unsigned char unknown4[0x30 - 0x4];  // origin, entNum ..
+};
+static_assert(sizeof(objective_t) == 0x30, "objective_t");
+
 struct playerState_s
 {
 	int commandTime;
@@ -23,22 +84,40 @@ struct playerState_s
 	int pm_flags;
 	unsigned char unknown10[0x18 - 0x10];
 	int otherFlags;
-	unsigned char unknown1C[0x98 - 0x1C];
+	unsigned char unknown1C[0x28 - 0x1C];
+	vec3_t origin;
+	vec3_t velocity;
+	unsigned char unknown40[0x98 - 0x40];
 	vec3_t delta_angles;
-	unsigned char unknownA4[0xFC - 0xA4];
+	unsigned char unknownA4[0xF8 - 0xA4];
+	int movementDir;
 	int eFlags;
 	int eFlags2;
-	unsigned char unknown104[0x1B8 - 0x104];
+	PlayerVehicleState vehicleState;
+	unsigned char unknown158[0x1B8 - 0x158];
 	Weapon weapon;
 	unsigned char unknown1BC[0x1D0 - 0x1BC];
 	int weaponstate;
 	unsigned char unknown1D4[0x208 - 0x1D4];
 	float viewHeightCurrent;
-	unsigned char unknown20C[0x484 - 0x20C];
+	unsigned char unknown20C[0x238 - 0x20C];
+	int stats[4];
+	PlayerHeldWeapon heldWeapons[15];
+	AmmoPool ammoNotInClip[15];
+	AmmoClip ammoInClip[15];
+	unsigned char unknown464[0x484 - 0x464];
 	int linkFlags;
 	unsigned char unknown488[0x570 - 0x488];
 	Weapon inventoryWeapon;
-	unsigned char unknown574[0x2A08 - 0x574];
+	unsigned char unknown574[0x5EC - 0x574];
+	objective_t objective[32];
+	unsigned char unknownBEC[0xBFC - 0xBEC];  // deltaTime, killCamEntity, killCamTargetEntity, introShotsFired
+	struct
+	{
+		hudelem_s current[31];
+		hudelem_s archival[31];
+	} hud;
+	unsigned char unknown2A04[0x2A08 - 0x2A04];
 };
 static_assert(sizeof(playerState_s) == 0x2A08, "playerState_s");
 static_assert(__builtin_offsetof(playerState_s, eFlags) == 0xFC, "playerState_s.eFlags");
@@ -47,6 +126,16 @@ static_assert(__builtin_offsetof(playerState_s, viewHeightCurrent) == 0x208, "pl
 static_assert(__builtin_offsetof(playerState_s, inventoryWeapon) == 0x570, "playerState_s.inventoryWeapon");
 static_assert(__builtin_offsetof(playerState_s, weaponstate) == 0x1D0, "playerState_s.weaponstate");
 static_assert(__builtin_offsetof(playerState_s, linkFlags) == 0x484, "playerState_s.linkFlags");
+static_assert(__builtin_offsetof(playerState_s, origin) == 0x28, "playerState_s.origin");
+static_assert(__builtin_offsetof(playerState_s, movementDir) == 0xF8, "playerState_s.movementDir");
+static_assert(__builtin_offsetof(playerState_s, vehicleState) == 0x104, "playerState_s.vehicleState");
+static_assert(__builtin_offsetof(playerState_s, stats) == 0x238, "playerState_s.stats");
+static_assert(__builtin_offsetof(playerState_s, heldWeapons) == 0x248, "playerState_s.heldWeapons");
+static_assert(__builtin_offsetof(playerState_s, ammoNotInClip) == 0x3EC, "playerState_s.ammoNotInClip");
+static_assert(__builtin_offsetof(playerState_s, ammoInClip) == 0x428, "playerState_s.ammoInClip");
+static_assert(__builtin_offsetof(playerState_s, objective) == 0x5EC, "playerState_s.objective");
+static_assert(__builtin_offsetof(playerState_s, hud) == 0xBFC, "playerState_s.hud");
+static_assert(__builtin_offsetof(playerState_s, hud.archival) == 0x1B00, "playerState_s.hud.archival");
 
 enum
 {

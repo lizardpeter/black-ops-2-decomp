@@ -170,6 +170,73 @@ int MSG_ReadBitsCompress(const unsigned char *from, int size, unsigned char *to,
 #endif
 int Com_DecompressWithZLib(const unsigned char *from, int inSizeBytes, unsigned char *to, int outSizeBytes);
 
+// Entity state delta fields (the server PDB's NetField, NetFieldList and BitField). The Store's NetField is 0x18
+// bytes, without the server's two debug strings; only the fields MSG_ReadDeltaEntity reads are named.
+#ifdef T6_STORE
+struct NetField
+{
+	const char *name;
+	unsigned char unknown8[0x10 - 0x8];  // offset, size
+	int bits;
+	unsigned char changeHints;  // 2: read again after the changed fields (MSG_ReadDeltaFields 1403AE134)
+	unsigned char unknown15[0x18 - 0x15];
+};
+static_assert(sizeof(NetField) == 0x18, "NetField (Store)");                   // MSG_ReadDeltaEntity 1403B0DF7
+static_assert(__builtin_offsetof(NetField, bits) == 0x10, "NetField.bits (Store)");  // 1403B0E11
+static_assert(__builtin_offsetof(NetField, changeHints) == 0x14, "NetField.changeHints (Store)");  // 1403AE130
+
+// One row of rowSize words per baseline set of changed fields; MSG_ReadDeltaEntity picks a row by a Rice-Golomb
+// index with mbits low bits.
+struct BitField
+{
+	const unsigned int *array;
+	unsigned int rowSize;
+	unsigned int count;
+	unsigned int mbits;
+};
+
+struct NetFieldList
+{
+	const NetField *array;
+	unsigned int count;
+	unsigned char unknownC[0x18 - 0xC];  // bbPrintRandMax, bbPrintCount, bbChecksum
+	BitField bitFields;
+};
+static_assert(sizeof(NetFieldList) == 0x30, "NetFieldList (Store)");  // MSG_GetStateFieldListForEntityType 1403B8B44
+static_assert(__builtin_offsetof(NetFieldList, count) == 0x8, "NetFieldList.count (Store)");
+static_assert(__builtin_offsetof(NetFieldList, bitFields) == 0x18, "NetFieldList.bitFields (Store)");
+static_assert(__builtin_offsetof(NetFieldList, bitFields.mbits) == 0x28, "BitField.mbits (Store)");  // 1403B0CD4
+
+enum netFieldTypes_t
+{
+	NET_FIELD_TYPE_ARCHIVED_ENTITY = 0,
+	NET_FIELD_TYPE_ARCHIVED_ENTITY_STATE = 1,
+	NET_FIELD_TYPE_CLIENT_STATE = 2,
+	NET_FIELD_TYPE_ACTORSTATE = 3,
+	NET_FIELD_TYPE_PLAYERSTATE = 4,
+	NET_FIELD_TYPE_OBJECTIVE = 5,
+	NET_FIELD_TYPE_HUDELEMS = 6,
+	NET_FIELD_TYPE_MATCHSTATE = 7,
+	NET_FIELD_TYPE_COUNT = 8,
+};
+
+const NetFieldList *MSG_GetStateFieldListForEntityType(int eType, bool isPlayingDemo);
+const NetFieldList *MSG_GetNetFieldList(netFieldTypes_t type, bool isPlayingDemo);
+void MSG_ReadDeltaField(msg_t *msg, int time, const void *from, void *to, const NetField *field, int print,
+                        bool noXor);
+void MSG_CopyFieldOver(const NetField *stateFields, const void *from, void *to, int fieldNum);
+int MSG_ReadNumFieldsSkipped(msg_t *msg, int skippedFieldBits);  // Store: no maxVal (it was assert-only)
+void MSG_ReadDeltaFields(msg_t *msg, int time, const void *from, void *to, int numFields, const NetField *stateFields,
+                         int skippedFieldBits);
+int MSG_ReadBits(msg_t *msg, int bits);
+int MSG_ReadDeltaEntity(msg_t *msg, int time, const void *from, void *to, int number);
+struct hudelem_s;
+void MSG_ReadDeltaHudElems(msg_t *msg, int time, const hudelem_s *const from, hudelem_s *const to);  // 31 elements
+struct playerState_s;
+void MSG_ReadDeltaPlayerstate(LocalClientNum_t localClientNum, msg_t *msg, int time, const playerState_s *from,
+                              playerState_s *to, bool predictedFieldsIgnoreXor, ClientNum_t clientNum);
+#endif
+
 enum clientplatform_t
 {
 	CLIENT_PLATFORM_PC = 0,
