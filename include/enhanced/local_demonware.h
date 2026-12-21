@@ -9,6 +9,9 @@ constexpr unsigned demonwareLoopback = 0x0100007f;
 // The URL the native auth response is formed with (the request never leaves the process).
 constexpr char demonwareAuthUrl[] = "http://127.0.0.1/auth/";
 
+// The offline player's XUID, which is also the Demonware user ID its auth ticket carries: the client names its
+// profile and fileshare files by it, and lists a player's files only for a non-zero one.
+constexpr unsigned long long offlinePlayerXuid = 0x2100000000000001ull;
 // Starts the service (once; the first auth or lobby lookup does).
 void LocalDemonware_Start();
 // The service's lobby port in network order (0 when it couldn't listen).

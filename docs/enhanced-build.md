@@ -544,7 +544,8 @@ launch option and no separate program. The first lookup of a Demonware host star
   eight bytes in all); the service once took at most seven, and rejected every upload whose padding was seven bytes
   (`mpClassSets`, 932 bytes, was one: the class sets were never saved, and the game logged `WRITE FAIL:mpClassSets`
   through the event log). The client names its own files by the XUID it signed in with (`s_gdkUserXuid`, written
-  by GdkUserGetId at sign-in; 0 with no GDK user), not by the ticket's user ID, so the service takes either as the
+  by GdkUserGetId at sign-in, which with the GDK blocked never runs; the enhanced GdkLoadRuntime sets it to the
+  offline player's own, P0084), not by the ticket's user ID, so the service takes either as the
   local player. It once took only the ticket's ID, and answered every read `BD_NO_FILE`: the game saved its stats and
   classes but never got them back (all three startup reads failed).
 - **Fileshare** (Theater's films, screenshots, custom games, emblems): the client lists a player's files with content
@@ -577,10 +578,12 @@ launch option and no separate program. The first lookup of a Demonware host star
   bdHTTPRequest::start (`BdStartHttpRequest`, `enhanced/demonware/bd_http_request.cpp`): it builds the same response
   object and answers the service's URLs in process (a PUT of the size preUpload was told, 200; a GET, the file; a
   DELETE, the record and its files gone; anything else of ours 404), and fails the rest as a connection error, as
-  before. In the Wine run (with a test XUID set, since Wine has no GDK user) Custom Games' Save said "The custom
+  before. The client lists a player's files only for a non-zero XUID, which the Store has only from an Xbox sign-in;
+  with the GDK blocked it stayed 0 and every listing was skipped (B0167), so P0084 gives the offline player the
+  ticket's user ID as its XUID at startup. In the Wine run Custom Games' Save said "The custom
   game was saved successfully", its slots showed 1 / 5, the File Manager listed and deleted it, and Change Game
-  Mode > Saved loaded it back with its rules. The File Manager's Author line stays empty there; the metadata
-  carries the gamertag.
+  Mode > Saved loaded it back with its rules. The File Manager's Author line stays empty (not yet traced; the
+  metadata carries the gamertag).
 - **Publisher files:** generated English bundles for multiplayer and Zombies (`online_tu17_mp_english.wad`,
   `online_tu17_zm_english.wad`: the playlists and synthetic league data). A folder named `publisher` beside
   the exe replaces them: its files are served by name (plain file names only, each fitting one lobby frame). The

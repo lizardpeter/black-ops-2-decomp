@@ -391,11 +391,13 @@ bool LocalDemonware_AnswerHttp(void *request)
 	return status != 0;
 }
 
-// The XUID the client's sign-in stores through GdkUserGetId (MP 14034EB80, ZM 14034F330): 0 with no GDK user
+// The XUID the client's sign-in stores through GdkUserGetId (MP 14034EB80, ZM 14034F330); the enhanced
+// GdkLoadRuntime gives the offline player its own (P0084), since there is never an Xbox user
 extern "C" unsigned long long s_gdkUserXuid;
 
 namespace LocalService
 {
+static_assert(localUserID == offlinePlayerXuid, "the offline player's XUID is its Demonware user ID");
 u64 LocalPlayerXuid() { return s_gdkUserXuid; }
 bool TripleDesCbc(bool encrypt, const u8 key[keySize], const u8 iv[8], u8 *data, unsigned size)
 {

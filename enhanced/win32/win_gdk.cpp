@@ -17,6 +17,7 @@ WINBASEAPI BOOL WINAPI CreateDirectoryW(const wchar_t *, void *);
 WINBASEAPI int WINAPI WideCharToMultiByte(UINT, DWORD, const wchar_t *, int, char *, int, const char *, BOOL *);
 
 extern "C" HINSTANCE t6_gdk_module;
+extern "C" unsigned long long s_gdkUserXuid;
 extern "C" unsigned store_primaryDemonwareState;
 
 long GdkUserCheckPrivilege(void *user, unsigned options, unsigned privilege, bool *hasPrivilege, unsigned *reason)
@@ -63,6 +64,11 @@ extern "C" long GdkLoadRuntime()
 	if (!GetModuleHandleExA(fromAddress, reinterpret_cast<const char *>(&GdkLoadRuntime), &t6_gdk_module))
 		return static_cast<long>(0x89240101u);
 	CustomGames_ReadStartupOptions();
+	// P0084 (B0167): the offline player has an XUID. The Store stores it only in its sign-in completion (MP
+	// 14034EB80, ZM 14034F330), from GdkUserGetId once XUserAddResult succeeds; with no Xbox user that never happens
+	// and it stayed 0, so the client never listed the player's fileshare files (LiveFileshare_UpdateSlots skips XUID
+	// 0) and Custom Games' Save, the File Manager and Theater found nothing.
+	s_gdkUserXuid = offlinePlayerXuid;
 	IdentityAudit_Trace("XGameRuntime resolved to enhanced DLL\n");
 	return 0;
 }
