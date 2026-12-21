@@ -94,7 +94,9 @@ struct playerState_s
 	int eFlags;
 	int eFlags2;
 	PlayerVehicleState vehicleState;
-	unsigned char unknown158[0x1B8 - 0x158];
+	unsigned char unknown158[0x1A0 - 0x158];
+	int clientNum;  // ClientNum_t; Demo_ReadPacketClients 1405EC8E0 compares it with the client's number
+	unsigned char unknown1A4[0x1B8 - 0x1A4];
 	Weapon weapon;
 	unsigned char unknown1BC[0x1D0 - 0x1BC];
 	int weaponstate;
@@ -122,6 +124,7 @@ struct playerState_s
 static_assert(sizeof(playerState_s) == 0x2A08, "playerState_s");
 static_assert(__builtin_offsetof(playerState_s, eFlags) == 0xFC, "playerState_s.eFlags");
 static_assert(__builtin_offsetof(playerState_s, weapon) == 0x1B8, "playerState_s.weapon");
+static_assert(__builtin_offsetof(playerState_s, clientNum) == 0x1A0, "playerState_s.clientNum");
 static_assert(__builtin_offsetof(playerState_s, viewHeightCurrent) == 0x208, "playerState_s.viewHeightCurrent");
 static_assert(__builtin_offsetof(playerState_s, inventoryWeapon) == 0x570, "playerState_s.inventoryWeapon");
 static_assert(__builtin_offsetof(playerState_s, weaponstate) == 0x1D0, "playerState_s.weaponstate");

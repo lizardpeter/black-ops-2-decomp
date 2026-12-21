@@ -1181,3 +1181,11 @@ t6mp_msstore	1405EB2A0	matches	src/demo/demo_playback.cpp	Demo_ReadPacketEntitie
 t6zm_msstore	1405EB1B0	matches	src/demo/demo_playback.cpp	Demo_ReadPacketEntities; tests/differential/test_demo_read_packet_entities.py
 t6mp_msstore	1405ED3D0	matches	src/demo/demo_playback.cpp	Demo_ParseSnapshot; tests/differential/test_demo_parse_snapshot.py
 t6zm_msstore	1405ED2E0	matches	src/demo/demo_playback.cpp	Demo_ParseSnapshot; tests/differential/test_demo_parse_snapshot.py
+t6mp_msstore	1405DF380	matches	src/demo/demo_playback.cpp	Demo_Load; tests/differential/test_demo_load.py
+t6zm_msstore	1405DE9F0	matches	src/demo/demo_playback.cpp	Demo_Load; tests/differential/test_demo_load.py
+t6mp_msstore	1405EE2A0	matches	src/demo/demo_playback.cpp	Demo_ReadFooter; tests/differential/test_demo_read_footer.py
+t6zm_msstore	1405EE1B0	matches	src/demo/demo_playback.cpp	Demo_ReadFooter; tests/differential/test_demo_read_footer.py
+t6mp_msstore	1405EC1F0	matches	src/demo/demo_playback.cpp	Demo_ReadPacketClients; tests/differential/test_demo_read_packet_clients.py
+t6zm_msstore	1405EC100	matches	src/demo/demo_playback.cpp	Demo_ReadPacketClients; tests/differential/test_demo_read_packet_clients.py
+t6mp_msstore	1405ECB80	matches	src/demo/demo_playback.cpp	Demo_ReadPacketActors; tests/differential/test_demo_read_packet_actors.py
+t6zm_msstore	1405ECA90	matches	src/demo/demo_playback.cpp	Demo_ReadPacketActors; tests/differential/test_demo_read_packet_actors.py

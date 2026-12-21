@@ -130,6 +130,12 @@ millisecond and packets hold one command a millisecond at any frame rate. A key 
 millisecond keeps its own command, as in the original. Prediction runs one command a millisecond too, so the view
 between snapshots is as in the original, and fresher when a snapshot arrives (`tests/enhanced/test_command_rate.py`).
 
+**P0083-P0086, theater films (B0167-B0171).** The rest of a film's loading path now checks what it reads: each
+block's sizes against the film and the 64 KB buffers (`Demo_Load`), the footer's size, block and counts, and the
+header's player count against the 18 player slots (`Demo_ReadFooter`), and the client and actor numbers in each
+frame (`Demo_ReadPacketClients`, `Demo_ReadPacketActors`). A film that breaks one is dropped as invalid, or the frame
+ends, as a message that runs out does. Store MP and ZM (`docs/security.md`, `tests/enhanced/test_demo_*.py`).
+
 **P0082, theater snapshots (B0149, B0165).** The theater snapshot reader (`Demo_ParseSnapshot`) copied a length
 from the film into its 16384-byte spawn debug buffer unchecked, and looped forever on a film cut short inside its
 network profile data. The enhanced reader drops a film with a bad length and ends those lists at the end of the
@@ -533,7 +539,7 @@ launch option and no separate program. The first lookup of a Demonware host star
   the profile's folder where no file name the client gives can reach. The name is not part of it: it is the `name`
   setting (P0025), read from controller 0's live user record. There is never an Xbox user, so the enhanced runtime
   initialisation (InitializeApiImpl, once the save path is known) sets the client's XUID, `s_gdkUserXuid`, from the
-  account (P0084; the Store stores it only in its Xbox sign-in completion, B0167). The account loads before the game
+  account (P0088; the Store stores it only in its Xbox sign-in completion, B0172). The account loads before the game
   has started Winsock, so the service's setup (its lock, CNG, the folders) comes apart from the lobby, which still
   starts on the first lookup. An online server would make the account instead, and the local copy would say who
   the player is before it is reached.
@@ -586,12 +592,12 @@ launch option and no separate program. The first lookup of a Demonware host star
   The files themselves move over HTTPS to those URLs (`https://fileshare.demonware.local/put/<slot>`, `get/`,
   `delete/`, `summary-put/`, `summary-get/`, and `publisher/<n>` for the publisher's), and the Store client's HTTP never reached the network: its WinHTTP
   worker (140877550) first asks XNetworkingQuerySecurityInformationForUrlUtf16Async about the URL and only starts the
-  request (140874870) in that query's callback, which without GDK networking never comes. P0083 replaces
+  request (140874870) in that query's callback, which without GDK networking never comes. P0087 replaces
   bdHTTPRequest::start (`BdStartHttpRequest`, `enhanced/demonware/bd_http_request.cpp`): it builds the same response
   object and answers the service's URLs in process (a PUT of the size preUpload was told, 200; a GET, the file; a
   DELETE, the record and its files gone; anything else of ours 404), and fails the rest as a connection error, as
   before. The client lists a player's files only for a non-zero XUID, which the Store has only from an Xbox sign-in;
-  with the GDK blocked it stayed 0 and every listing was skipped (B0167); P0084 sets it from the account. In the Wine run Custom Games' Save said "The custom
+  with the GDK blocked it stayed 0 and every listing was skipped (B0172); P0088 sets it from the account. In the Wine run Custom Games' Save said "The custom
   game was saved successfully", its slots showed 1 / 5, the File Manager listed and deleted it, and Change Game
   Mode > Saved loaded it back with its rules. The File Manager's Author line stays empty (not yet traced; the
   metadata carries the gamertag).
