@@ -73,12 +73,20 @@ LIBRARIES = [
 ]
 
 # Current releases, linked into the enhanced Store DLLs by tools/build_recon.py --enhanced (docs/external-libraries.md).
-# units are compiled as C with flags; every global name is prefixed, so none is taken for the exe's own function.
+# units are compiled as C with flags. Their globals are private to the DLL (never matched to the exe's by name).
 ENHANCED = [
     dict(name="zlib (enhanced)", version="1.4", dir="zlib-1.4", license="Zlib",
          url="https://github.com/madler/zlib", commit="99623ef7097352da7993ba614161fd6a311e046e",
          files=["LICENSE", "README", "ChangeLog", "*.c", "*.h"],
-         units=["adler32.c", "inffast.c", "inflate.c", "inftrees.c", "zutil.c"], includes=["zlib-1.4"],
+         units=["adler32.c", "crc32.c", "inffast.c", "inflate.c", "inftrees.c", "zutil.c"], includes=["zlib-1.4"],
          flags=["-DZ_PREFIX", "-DNO_GZIP", "-DZ_SOLO"],
          note="replaces the game's inflate (enhanced/zlib/inflate.cpp)"),
+    dict(name="libpng (enhanced)", version="1.6.59", dir="libpng-1.6.59", license="libpng-2.0",
+         url="https://github.com/pnggroup/libpng", commit="cd952f49f95bb27154ae77dbb103032d95f6e580",
+         files=["LICENSE", "README", "CHANGES", "png*.c", "png*.h", ":!pngtest.c"],
+         units=["png.c", "pngerror.c", "pngget.c", "pngmem.c", "pngread.c", "pngrio.c", "pngrtran.c", "pngrutil.c",
+                "pngset.c", "pngtrans.c"],
+         includes=["config/libpng-1.6.59", "libpng-1.6.59", "zlib-1.4"], flags=["-DZ_PREFIX", "-DZ_SOLO"],
+         note="replaces the thumbnail reader's libpng (enhanced/ui/ui_png_reader.cpp); reading only, "
+              "config/libpng-1.6.59/t6.dfa"),
 ]
