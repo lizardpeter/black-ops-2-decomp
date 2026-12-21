@@ -148,6 +148,7 @@ int MSG_ReadBit(msg_t *msg);
 int MSG_ReadByte(msg_t *msg);
 int MSG_ReadShort(msg_t *msg);
 int MSG_ReadLong(msg_t *msg);
+void MSG_ReadData(msg_t *msg, void *data, int len);
 unsigned long long MSG_ReadInt64(msg_t *msg);
 float MSG_ReadFloat(msg_t *msg);
 
@@ -230,6 +231,34 @@ void MSG_ReadDeltaFields(msg_t *msg, int time, const void *from, void *to, int n
                          int skippedFieldBits);
 int MSG_ReadBits(msg_t *msg, int bits);
 int MSG_ReadDeltaEntity(msg_t *msg, int time, const void *from, void *to, int number);
+// What MSG_WriteEntity and the writers around it know of the snapshot being written (Store: 0x28 bytes).
+struct SnapshotInfo_s
+{
+	ClientNum_t clientNum;
+	const void *client;  // clientHeader_t
+	int snapshotDeltaTime;
+	bool fromBaseline;
+	bool archived;
+	bool packetIsDelta;
+	bool entJustUnlinked;
+	bool entNeverChanges;
+	bool demoSnapshot;
+	int packetEntityType;
+	bool packetEntityTypeArchived;
+};
+static_assert(sizeof(SnapshotInfo_s) == 0x28, "SnapshotInfo_s (Store)");
+static_assert(__builtin_offsetof(SnapshotInfo_s, fromBaseline) == 0x14, "SnapshotInfo_s.fromBaseline (Store)");  // 1405EB965
+
+enum DeltaFlags
+{
+	DELTA_FLAGS_NONE = 1,
+	DELTA_FLAGS_FORCE = 0,
+};
+
+struct entityState_s;
+int MSG_WriteEntity(SnapshotInfo_s *snapInfo, msg_t *msg, int timeDeltaFrom, int timeDeltaTo, int time,
+                    const entityState_s *from, const entityState_s *to, DeltaFlags flags);
+void MSG_WriteEntityIndex(const SnapshotInfo_s *snapInfo, msg_t *msg, int index, int indexBits);
 struct hudelem_s;
 void MSG_ReadDeltaHudElems(msg_t *msg, int time, const hudelem_s *const from, hudelem_s *const to);  // 31 elements
 struct playerState_s;

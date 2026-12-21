@@ -168,12 +168,55 @@ struct serverStatic_t
 	int oldestArchiveTime;
 	int snapFlagServerBit;
 	client_t *clients;
-	// numCachedSnapshotMatchStates ..: not read yet
+#ifdef T6_STORE
+	unsigned char unknownBA0[0xC04 - 0xBA0];  // actors .. cachedSnapshotMatchStates
+	int nextCachedSnapshotMatchStates;
+	int nextCachedSnapshotEntities;
+	int nextCachedSnapshotClients;
+	int nextCachedSnapshotActors;
+	int nextCachedSnapshotFrames;
+	unsigned char unknownC18[0xEFF0 - 0xC18];  // nextArchivedSnapshotFrames .. playerInfos
+	vec3_t mapCenter;
+	vec3_t mapCenterBoundsMin;
+	vec3_t mapCenterBoundsMax;
+	int dataSentLastSec;
+	int activeEntities;
+	int archivedEntityCount;
+#endif
+	// the rest: not read yet
 };
 #ifdef T6_STORE
 static_assert(__builtin_offsetof(serverStatic_t, serverSnapshotTimes) == 0xB38, "serverStatic_t.serverSnapshotTimes");
 static_assert(__builtin_offsetof(serverStatic_t, time) == 0xB84, "serverStatic_t.time");
 static_assert(__builtin_offsetof(serverStatic_t, clients) == 0xB98, "serverStatic_t.clients");
+// Demo_ParseSnapshot 1405ED3D0's inlined SV_GetServerStaticHeader and its mapCenter copy
+static_assert(__builtin_offsetof(serverStatic_t, nextCachedSnapshotMatchStates) == 0xC04, "serverStatic_t (Store)");
+static_assert(__builtin_offsetof(serverStatic_t, mapCenter) == 0xEFF0, "serverStatic_t.mapCenter (Store)");
+static_assert(__builtin_offsetof(serverStatic_t, archivedEntityCount) == 0xF01C, "serverStatic_t (Store)");
+
+// server/sv_snapshot.cpp: the copy of svs that SV_SetServerStaticHeader takes and SV_GetServerStaticHeader puts back
+// (0x100 bytes on the server); only the fields Demo_ParseSnapshot reads, at the Store's offsets (svsHeader 142121180).
+struct serverStaticHeader_t
+{
+	unsigned char unknown0[0x50];  // clients .. snapshotEntities
+	int nextCachedSnapshotEntities;
+	unsigned char unknown54[0x74 - 0x54];
+	int nextCachedSnapshotMatchStates;
+	unsigned char unknown78[0x94 - 0x78];
+	int nextCachedSnapshotClients;
+	unsigned char unknown98[0xB4 - 0x98];
+	int nextCachedSnapshotActors;
+	unsigned char unknownB8[0xF8 - 0xB8];
+	int nextCachedSnapshotFrames;
+	int nextArchivedSnapshotFrames;
+	int archivedEntityCount;
+	// num_entities ..: not read yet
+};
+static_assert(__builtin_offsetof(serverStaticHeader_t, nextCachedSnapshotMatchStates) == 0x74, "serverStaticHeader_t");
+static_assert(__builtin_offsetof(serverStaticHeader_t, archivedEntityCount) == 0x100, "serverStaticHeader_t");
+
+extern serverStaticHeader_t svsHeader;  // server/sv_snapshot.cpp
+void SV_SetServerStaticHeader();
 #else
 static_assert(__builtin_offsetof(serverStatic_t, serverSnapshotTimes) == 0x664, "serverStatic_t.serverSnapshotTimes");
 static_assert(__builtin_offsetof(serverStatic_t, time) == 0x6B0, "serverStatic_t.time");

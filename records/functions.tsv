@@ -1177,3 +1177,7 @@ t6mp_msstore	1403B1150	matches	src/qcommon/msg_mp.cpp	MSG_ReadDeltaPlayerstate; 
 t6zm_msstore	1403B1490	matches	src/qcommon/msg_mp.cpp	MSG_ReadDeltaPlayerstate; tests/differential/test_msg_read_delta_playerstate.py
 t6mp_msstore	1401BB1D0	matches	src/client_mp/cl_parse_mp.cpp	CL_ParsePacketEntities; tests/differential/test_cl_parse_packet_entities.py (the end-of-message Com_Error not run)
 t6zm_msstore	1401BC620	matches	src/client_mp/cl_parse_mp.cpp	CL_ParsePacketEntities; tests/differential/test_cl_parse_packet_entities.py
+t6mp_msstore	1405EB2A0	matches	src/demo/demo_playback.cpp	Demo_ReadPacketEntities; tests/differential/test_demo_read_packet_entities.py
+t6zm_msstore	1405EB1B0	matches	src/demo/demo_playback.cpp	Demo_ReadPacketEntities; tests/differential/test_demo_read_packet_entities.py
+t6mp_msstore	1405ED3D0	matches	src/demo/demo_playback.cpp	Demo_ParseSnapshot; tests/differential/test_demo_parse_snapshot.py
+t6zm_msstore	1405ED2E0	matches	src/demo/demo_playback.cpp	Demo_ParseSnapshot; tests/differential/test_demo_parse_snapshot.py
