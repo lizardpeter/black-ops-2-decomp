@@ -172,6 +172,16 @@ def frames(boxes):
     task("groups set 1025", typed_task(0x1C, 1, ids(*range(1025))))
     task("groups set none", typed_task(0x1C, 1, ids()))
     task("group counts after none", typed_task(0x1C, 4, ids(1, 31)))
+    # matchmaking (bdMatchMaking, 0x15): Find Match searches (findSessions, 5), finds none, hosts (createSession, 1:
+    # the reply is the session's 8-byte ID, a typed blob), then updates its session (2) and its players (12) and
+    # deletes it (3) when the lobby ends. The service reads none of their payloads (the client's search parameters and
+    # its bdMatchMakingInfo): these stand in for them.
+    task("find sessions", typed_task(0x15, 5, bytes.fromhex("0801000000" "0814000000")))
+    task("create session", typed_task(0x15, 1, bytes.fromhex("1308000000" "0102030405060708")))
+    task("update session", typed_task(0x15, 2, bytes.fromhex("1308000000" "0102030405060708")))
+    task("update session players", typed_task(0x15, 12, bytes.fromhex("1308000000" "0102030405060708")))
+    task("delete session", typed_task(0x15, 3, bytes.fromhex("1308000000" "0102030405060708")))
+    task("matchmaking, another task", typed_task(0x15, 7))
     # frames the service drops the connection for (each would end it: they're checked on their own)
     bad = bytearray(client_frame(boxes, seed_of(1), typed_task(0x0C, 6)))
     bad[-1] ^= 1

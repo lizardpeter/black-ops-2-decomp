@@ -563,8 +563,14 @@ launch option and no separate program. The first lookup of a Demonware host star
   categories whose `filter` names the kind of match (`playermatch` for Public Match; the profile also keeps
   `playlist_leaguematch`, `playlist_wagermatch` and `playlist_solomatch`), and names and descriptions are shown as
   written (marked localized), so they are English text, not localize keys. Zombies' playlist file is still empty.
-  Choosing a playlist starts the session search, which the service doesn't answer yet: the game reports "An error
-  occurred while trying to find a session".
+  Choosing a playlist starts matchmaking (below).
+- **Matchmaking** (bdMatchMaking, 0x15): Find Match searches with findSessions (5), twice; the service finds no
+  sessions, so the client hosts its own with createSession (1), whose reply is the session's 8-byte ID (a typed blob),
+  then keeps it current with updateSession (2) and updateSessionPlayers (12) and searches again every few seconds;
+  deleteSession (3) ends it. All but createSession are acknowledged. In the Wine run, Find Match opened a hosted
+  Standard / Team Deathmatch lobby with its map vote and countdown, which stopped at "Waiting for 1 more player": the
+  game's own minimum for the mode. Joining another player's session needs a server that knows the other sessions
+  (the planned Rust server).
 - **The globe** in the Online menu (UI_DrawPlaylistPopulation) is drawn only once `largeheatmap.raw` has arrived; with
   no file the client asked again after 2, 4, 8, 16 then every 30 seconds and the globe never showed. The service
   generates it: a zlib stream of a point count and 5-byte points (latitude and longitude in hundredths of a degree, a
@@ -600,6 +606,9 @@ A loopback Wine run of the multiplayer client at the main menu, the services nam
 | 21/02, 1F/03 | bdYouTube isRegistered, bdTwitch (every 10 to 20 s) | not available |
 | 43/05 | bdEventLog recordEventsMixed | not available |
 | 04/03 | bdStats (leaderboards) | not available |
+| 15/05 | bdMatchMaking findSessions (Find Match) | no sessions |
+| 15/01 | bdMatchMaking createSession (hosting) | a new session ID |
+| 15/02, 15/0C, 15/03 | bdMatchMaking updateSession, updateSessionPlayers, deleteSession | acknowledged |
 
 ### Startup timing
 

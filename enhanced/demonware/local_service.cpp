@@ -15,7 +15,9 @@
 //   league teams and members (0x51/2, 6, 8: none), the profile's files (0x0A/1 upload, 0x0A/3 get, kept by the
 //   platform), publisher files (0x0A/7: a folder of them when there is one, else generated playlist and league
 //   bundles and the globe's heatmap), server time (0x0C/6), region (0x1B/3: "Local"), groups (0x1C/1 set, 0x1C/4
-//   counts: the player counts). Everything else, the bandwidth test included, gets BD_SERVICE_NOT_AVAILABLE.
+//   counts: the player counts), matchmaking (0x15/5 findSessions: none, so the client hosts; 0x15/1 createSession: a
+//   new 8-byte session ID; 0x15/2, 3, 12 update, delete, update players: acknowledged).
+//   Everything else, the bandwidth test included, gets BD_SERVICE_NOT_AVAILABLE.
 // (the Store builds, and tests/demonware's host build)
 #if defined(T6_STORE) || defined(T6_HOST_TEST)
 #include "enhanced/local_service.h"
@@ -538,6 +540,21 @@ void GetPublisherFile(const u8 *p, unsigned n, Reply &r)
 	Free(data);
 }
 
+// createSession: a bdSessionID, the 8-byte ID the client advertises its session by (a typed blob)
+void CreateSession(Reply &r)
+{
+	u8 id[8];
+	if (!Random(id, sizeof(id)))
+	{
+		r.status = BD_HANDLE_TASK_FAILED;
+		return;
+	}
+	r.results.Byte(19);
+	r.results.U32(sizeof(id));
+	r.results.Bytes(id, sizeof(id));
+	r.count = 1;
+}
+
 void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 {
 	if (service == 0x26 && task == 4)
@@ -548,6 +565,12 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 		QueryPresence(p, n, r);
 	else if (service == 0x51 && (task == 2 || task == 6 || task == 8))
 		return;  // the local profile has no league teams or team members
+	else if (service == 0x15 && task == 5)
+		return;  // findSessions: there are no other sessions, so the client hosts its own
+	else if (service == 0x15 && task == 1)
+		CreateSession(r);
+	else if (service == 0x15 && (task == 2 || task == 3 || task == 12))
+		return;  // updateSession, deleteSession, updateSessionPlayers: no one else searches, nothing to keep
 	else if (service == 0x0A && task == 1)
 		UploadProfileFile(p, n, r);
 	else if (service == 0x0A && task == 3)
