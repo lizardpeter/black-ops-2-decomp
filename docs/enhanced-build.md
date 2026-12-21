@@ -535,9 +535,7 @@ launch option and no separate program. The first lookup of a Demonware host star
   initialisation (InitializeApiImpl, once the save path is known) sets the client's XUID, `s_gdkUserXuid`, from the
   account (P0084; the Store stores it only in its Xbox sign-in completion, B0167). The account loads before the game
   has started Winsock, so the service's setup (its lock, CNG, the folders) comes apart from the lobby, which still
-  starts on the first lookup. A profile saved under another XUID loads under the account's: in the Wine run the
-  game took the stats and classes saved under the earlier fixed user ID as they were and only wrote the new XUID
-  into the stats' `playerxuid`. An online server would make the account instead, and the local copy would say who
+  starts on the first lookup. An online server would make the account instead, and the local copy would say who
   the player is before it is reached.
 - **Auth** is answered in process. The native auth pump gets a WinHTTP response object as before, filled with the
   service's Store auth reply: a client ticket the original parser reads (title, the account's user ID, the player's
@@ -556,10 +554,10 @@ launch option and no separate program. The first lookup of a Demonware host star
   After an upload's blob the client writes either a typed owner or its closing zero byte and the cipher padding (up to
   eight bytes in all); the service once took at most seven, and rejected every upload whose padding was seven bytes
   (`mpClassSets`, 932 bytes, was one: the class sets were never saved, and the game logged `WRITE FAIL:mpClassSets`
-  through the event log). The client names its own files by its XUID (`s_gdkUserXuid`), which is the account's user
-  ID, so the service serves the player's files to that owner and to no other. When the XUID was 0 and the ticket
-  carried a different ID, the service took only the ticket's and answered every read `BD_NO_FILE`: the game saved its
-  stats and classes but never got them back (all three startup reads failed).
+  through the event log). The client reads its own files with owner 0 (its file
+  operations set `m_ownerID` to 0; only another player's files are read by user ID), so the service serves the
+  player's files to owner 0 and to the account's user ID, and to no other. While it refused 0, all the startup reads
+  answered `BD_NO_FILE`: the game made a fresh profile and wrote it over the saved one at every start.
 - **Fileshare** (Theater's films, screenshots, custom games, emblems): the client lists a player's files with content
   streaming (0x32/0E listFilesByOwners, through LiveFileshare_UpdateSlots, and only for a non-zero XUID), its votes
   with bdVoteRank getVoteHistory (0x37/03), and the MOTD's images with listAllPublisherFiles (0x32/03). The menus

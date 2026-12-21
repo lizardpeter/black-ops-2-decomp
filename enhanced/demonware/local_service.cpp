@@ -281,7 +281,10 @@ void GetProfileFile(const u8 *p, unsigned n, Reply &r)
 		r.status = BD_HANDLE_TASK_FAILED;
 		return;
 	}
-	if (!IsLocalUser(U64(owner + 1)))
+	// The owner is 0 when the client reads its own files (its file operations set m_ownerID to 0) and a user ID when it
+	// reads a player's by name
+	const u64 user = U64(owner + 1);
+	if (user && !IsLocalUser(user))
 	{
 		r.status = BD_NO_FILE;
 		return;

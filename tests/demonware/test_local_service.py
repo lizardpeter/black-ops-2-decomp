@@ -475,8 +475,9 @@ def check_codtv():
 
 
 def check_account_owner(svc, key):
-    """The client names its own storage files by its XUID, the account's user ID: a profile file read by that owner
-    gets the file, by any other owner (or none) nothing."""
+    """A profile file is served to the player: owner 0, which is how the client reads its own files (its file
+    operations set m_ownerID to 0), or the account's user ID; to any other owner there is none. Refusing 0 made every
+    start a fresh profile, written over the saved one."""
     svc.p.profile["mine"] = b"\x07"
     try:
         session = C.create_string_buffer(struct.pack("<Q", 1) + key)
@@ -489,11 +490,12 @@ def check_account_owner(svc, key):
             data = Cipher(TripleDES(key), modes.CBC(tiger.tiger(seed, BOXES)[:8])).encryptor().update(mac + plain[4:])
             reply = decrypt_reply(key, bytes.fromhex(svc.frame(session, b"\x01" + seed + data, seed)))
             return struct.unpack_from("<I", reply, 15)[0]
+        assert get(0) == 0, "the client's own read (owner 0) wasn't served"
         assert get(LOCAL_USER) == 0, "the account's file wasn't served"
-        assert get(0) == 1000 and get(LOCAL_USER + 1) == 1000, "another owner's file was served"
+        assert get(LOCAL_USER + 1) == 1000, "another owner's file was served"
     finally:
         del svc.p.profile["mine"]
-    print("profile owner: the account's user ID, nobody else")
+    print("profile owner: the client's own reads (owner 0) and the account's user ID, nobody else")
 
 
 def check_account(svc):
