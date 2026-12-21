@@ -33,6 +33,7 @@ def from_state(key):
 def state(**kw):
     def setup(w):
         STATE.update(kw)
+    setup.thread = kw.get("thread")
     return setup
 
 
@@ -109,6 +110,28 @@ def info_value_inputs():
     out.append({"args": [cstr("\\a\\b"), 0], "setup": state(thread="main")})
     long = "\\" + "k" * 3000 + "\\" + "v" * 5000 + "\\key\\found"
     out.append({"args": [cstr(long), cstr("key")], "setup": state(thread="server")})
+    return out
+
+
+# The Store builds inline the thread tests: the thread's id cached at TLS +0x3C against threadId[0] (main) and
+# threadId[10] (server) (MP 14406FBF0, ZM 14406DC70)
+STORE_THREAD_IDS = {"t6mp_msstore": 0x14406FBF0, "t6zm_msstore": 0x14406DC70}
+
+
+def store_info_value_inputs(build):
+    from harness import TLS_BLOCK
+    ids = STORE_THREAD_IDS[build]
+
+    def store_state(thread):
+        def setup(w):
+            w.write(TLS_BLOCK + 0x3C, struct.pack("<I", 0x77))
+            w.write(ids, struct.pack("<I", 0x77 if thread == "main" else 1))
+            w.write(ids + 0x28, struct.pack("<I", 0x77 if thread == "server" else 2))
+        return setup
+    out = []
+    for inp in info_value_inputs():
+        thread = inp["setup"].thread
+        out.append({"args": inp["args"], "setup": store_state(thread)})
     return out
 
 
@@ -390,7 +413,9 @@ CASES = [
      "fakes": {"Sys_SetValue": returns(None)}, "observe": {"Sys_SetValue": "iq"}},
     {"name": "Info_ValueForKey", "ret": "cstr", "inputs": info_value_inputs(),
      "fakes": {**ASSERT_FAKE, **THREAD_FAKES, "Com_Error": returns(None)},
-     "observe": {**ASSERT_SEEN, "Com_Error": "isi"}},
+     "observe": {**ASSERT_SEEN, "Com_Error": "isi"},
+     "by_build": {b: {"fakes": {"Com_Error": returns(None)}, "observe": {"Com_Error": "isi"},
+                      "inputs": store_info_value_inputs(b)} for b in STORE_THREAD_IDS}},
     {"name": "Info_NextPair", "ret": "void",
      "inputs": [{"args": [struct.pack("<I", LAYOUT), b"\xcc" * 64, b"\xcc" * 64],
                  "setup": (lambda w, s=s: w.write(LAYOUT, cstr(s)))} for s in INFO + ["k\\v", "\\only"]]},

@@ -48,6 +48,30 @@ both Store builds (plus the reference server where the same function exists ther
   longer than the buffer overruns the stack. Store address 1404723A0. **Fixed by P0027** (the key copy is bounded to
   the buffer; an over-long key can't match a real key, so the excess is skipped).
 
+- **B0174-B0177 — the server-command dispatcher (`CG_DeployServerCommand`, Store MP 140155C50, ZM 140158DB0).**
+  Every reliable command a server sends a client runs through this one-letter dispatcher, and the host's script
+  decides what it sends, so each of these indices is attacker-controlled. The Store inlines the handlers with the
+  server's range asserts gone:
+  - `7` (dynent destroyed, inlined `DynEntCl_DestroyEvent`) reads `cm.dynEntDefList[drawType][dynEntId]`,
+    `cm.dynEntClientList[drawType][dynEntId]` and `cm.dynEntPoseList[drawType][dynEntId]` with the id
+    (`(ushort)atoi(argv 1)`, up to 0xFFFF) and the draw type (`atoi(argv 2)`) from the command, neither checked:
+    an out-of-range value indexes the lists far out of bounds, reads the def and pose there and writes a 2-byte
+    flag clear (`clientList[id].flags &= ~2`) at an attacker-chosen offset (**B0174**, security). The override
+    bounds the draw type to {0, 1} and the id below `cm.dynEntCount[drawType]`, as the server's assert required.
+  - `0` (inlined `CG_ParseClientSystemStateChange`) passes `atoi(argv 1) + 1000` to the inlined `CL_GetConfigString`,
+    which in the Store has no `MAX_CONFIGSTRINGS` bound (B0172): a negative or large index reads
+    `cls.gameState.stringOffsets` out of bounds (**B0175**, security). The override rejects an index whose config
+    string is out of range.
+  - `\` (inlined `BG_GetWeaponDef` into the `CG_SetEquippedOffHand` path) reads
+    `bg_weaponVariantDefs[(u8)weapon]->weapDef->offhandClass` with no check the index names a loaded weapon: an
+    unloaded index gives a null variant def and dereferences it (**B0176**, crash). The 256-entry table is zeroed,
+    so a null check on the variant def and its `weapDef` rejects exactly the indices past the last loaded weapon.
+  - `i` (inlined `CG_SetTeamScore`) writes `cgArray->teamScores[atoi(argv 1)]` with no team range check
+    (**B0177**, security). The override bounds the team to [0, `TEAM_NUM_TEAMS` = 10).
+  **Fixed by P0087.** The whole dispatcher is reconstructed for both Store builds with a differential test that
+  reaches every reachable branch (`tests/differential/test_cg_servercmds_mp.py`, 209 commands), and the four bounds
+  are checked against both builds (`tests/enhanced/test_cg_servercmds_mp.py`).
+
 Info strings carry userinfo, server info, and party/lobby key-value blobs, all of which can originate from a remote
 peer, so these three functions are network-reachable. (Until the redirect fix in the same series, only
 `Info_RemoveKey_Big` actually replaced the game's copy: the other two overrides were identified under a mistyped

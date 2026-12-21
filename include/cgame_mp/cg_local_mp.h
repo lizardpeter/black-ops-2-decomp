@@ -8,6 +8,18 @@
 
 // Only the fields reconstructed code uses, at each build's offsets: the Store revision's cg_t is laid out
 // differently past predictedPlayerState (its offsets from the Store code named beside the static_asserts).
+#ifdef T6_STORE
+// The scene the cgame renders this frame (0x170E0 bytes in the server PDB's x64 layout); only its fog bank.
+struct refdef_t
+{
+	unsigned char unknown0[0x16E22];
+	unsigned short worldFogMode;
+	unsigned char unknown16E24[0x170E0 - 0x16E24];
+};
+static_assert(sizeof(refdef_t) == 0x170E0, "refdef_t (x64)");
+static_assert(__builtin_offsetof(refdef_t, worldFogMode) == 0x16E22, "refdef_t.worldFogMode (x64)");
+#endif
+
 // A snapshot from the server (0x24000 bytes on the server); only its head.
 struct snapshot_s
 {
@@ -37,15 +49,23 @@ struct cg_t
 	unsigned char unknown48090[0x480A8 - 0x48090];
 	playerState_s predictedPlayerState;
 #ifdef T6_STORE
-	unsigned char unknown4AAB0[0x64B54 - 0x4AAB0];
+	unsigned char unknown4AAB0[0x4D8F0 - 0x4AAB0];
+	refdef_t refdef;  // 0x4D8F0
+	unsigned char unknown649D0[0x64B54 - 0x649D0];
 	vec3_t damageKickAngles;
-	unsigned char unknown64B60[0x6B554 - 0x64B60];
+	unsigned char unknown64B60[0x6A53C - 0x64B60];
+	int teamScores[10];  // 0x6A53C
+	unsigned char unknown6A564[0x6B554 - 0x6A564];
 	Weapon weaponSelect;
 	int weaponSelectTime;  // CL_ParseGamestate's inlined CG_LoadMigrationPers (1401BAD74)
 	bool weaponForcedSelect;
 	unsigned char unknown6B55D[3];
 	Weapon weaponLatestPrimary;  // 0x6B560
-	unsigned char unknown6B564[0x6B7AC - 0x6B564];  // lastWeaponForAlt .. weaponLaserOff
+	unsigned char unknown6B564[0x6B664 - 0x6B564];  // lastWeaponForAlt ..
+	int waterDropCount;  // 0x6B664
+	int waterDropStartTime;
+	int waterDropStopTime;
+	unsigned char unknown6B670[0x6B7AC - 0x6B670];  // weaponIdleTime .. weaponLaserOff
 	int holdBreathTime;  // 0x6B7AC
 	int holdBreathInTime;
 	int holdBreathDelay;
@@ -81,6 +101,14 @@ static_assert(__builtin_offsetof(cg_t, holdBreathTime) == 0x6B7AC, "cg_t.holdBre
 static_assert(__builtin_offsetof(cg_t, holdBreathInTime) == 0x6B7B0, "cg_t.holdBreathInTime");
 static_assert(__builtin_offsetof(cg_t, holdBreathDelay) == 0x6B7B4, "cg_t.holdBreathDelay");
 static_assert(__builtin_offsetof(cg_t, holdBreathFrac) == 0x6B7B8, "cg_t.holdBreathFrac");
+// CG_DeployServerCommand 140155C50: the inlined CG_SetWorldFogActiveBank (refdef.worldFogMode at 0x64712),
+// CG_SetTeamScore (teamScores at 0x6A53C) and CG_WaterDropsServerCommand (waterDropCount .. waterDropStopTime at
+// 0x6B664): each the server PDB's x64 offset plus the 0x20 the Store's cg_t adds before refdef
+static_assert(__builtin_offsetof(cg_t, refdef) + __builtin_offsetof(refdef_t, worldFogMode) == 0x64712,
+              "cg_t.refdef.worldFogMode");
+static_assert(__builtin_offsetof(cg_t, teamScores) == 0x6A53C, "cg_t.teamScores");
+static_assert(__builtin_offsetof(cg_t, waterDropCount) == 0x6B664, "cg_t.waterDropCount");
+static_assert(__builtin_offsetof(cg_t, waterDropStopTime) == 0x6B66C, "cg_t.waterDropStopTime");
 #else
 static_assert(sizeof(cg_t) == 0x87F00, "cg_t");
 static_assert(__builtin_offsetof(cg_t, predictedPlayerState) == 0x480A8, "cg_t.predictedPlayerState");
