@@ -541,9 +541,17 @@ launch option and no separate program. The first lookup of a Demonware host star
 - **Fileshare** (Theater's films, screenshots, custom games, emblems): the client lists a player's files with content
   streaming (0x32/0E listFilesByOwners, through LiveFileshare_UpdateSlots, and only for a non-zero XUID), its votes
   with bdVoteRank getVoteHistory (0x37/03), and the MOTD's images with listAllPublisherFiles (0x32/03). The service
-  answers them with no files and no votes. Theater's Select Film then still reports "An error occured while
-  accessing the File Manager", after the slot list arrived (fileshare_slots_available with success): something the
-  menu asks for next isn't answered yet. Files themselves move over HTTP to each file's URL (bdURL from preUpload
+  answers them with no files and no votes. The menus built on them (Theater's Select Film, COD TV, a player's
+  channel, the emblem and custom game browsers) find their folders in the COD TV tree: `codtv-mp.json` /
+  `codtv-zm.json` in the online WAD (`enhanced/demonware/local_codtv.cpp`, parsed by 1403EDE00), and without it
+  `Engine.GetCodtvRoot` found nothing and every one closed with "An error occured while accessing the File Manager".
+  The tree is version 7, items of `ref`, `name`, `type` (folder, dwfolder, videofolder, custombutton) and by type
+  `content`, `filters` or `action`; a dwfolder's filters say where the files are (user, pooled), what they are
+  (films, clips, screenshots, customgames, emblems), whose (all, self, otherplayer, friends) and an order. The
+  generated tree has a root for each ref the menus open (recents, community, playerchannel, customgames, emblems,
+  combatrecord, leagueidentity), each a folder of user-storage dwfolders. In the Wine run Select Film opened Recent
+  Games (My Films, My Clips) and COD TV its four folders, each "There are no items available in this category".
+  Files themselves move over HTTP to each file's URL (bdURL from preUpload
   0x32/05 and preDownload 0x32/09), which needs a local HTTP endpoint.
 - **Publisher files:** generated English bundles for multiplayer and Zombies (`online_tu17_mp_english.wad`,
   `online_tu17_zm_english.wad`: the playlists and synthetic league data). A folder named `publisher` beside
