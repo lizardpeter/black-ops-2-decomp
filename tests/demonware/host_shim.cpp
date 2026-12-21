@@ -90,6 +90,8 @@ extern "C" unsigned TestFileshareHttp(const char *url, const u8 *body, unsigned 
 	return LocalService::FileshareHttp(url, body, size, out, capacity, *outSize);
 }
 
+extern "C" unsigned TestMotdImage(u8 *out, unsigned capacity) { return LocalService::MotdImage(out, capacity); }
+
 // a fileshare file's size (copied to out when it fits), or -1 when there is none
 extern "C" int TestFileshareFile(const char *name, u8 *out, unsigned capacity)
 {

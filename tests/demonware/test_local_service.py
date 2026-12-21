@@ -97,6 +97,7 @@ def build(tmp):
                     str(ROOT / "enhanced/demonware/local_motd.cpp"),
                     str(ROOT / "enhanced/demonware/local_codtv.cpp"),
                     str(ROOT / "enhanced/demonware/local_fileshare.cpp"),
+                    str(ROOT / "enhanced/demonware/local_motd_image.cpp"),
                     str(HERE / "host_shim.cpp"), "-o", str(so)], check=True)
     return C.CDLL(str(so))
 
@@ -330,9 +331,85 @@ def check_motd():
         assert entry[1][0] == "motd", entry[1][0]
         motd = dict(entry[1][1])
         assert set(motd) <= set(limits) and motd.get("message"), motd.keys()
+        # the image is a publisher file of that name, which the service lists (check_motd_image)
+        assert motd.get("image") == MOTD_IMAGE, motd.get("image")
         for k, v in motd.items():
             assert isinstance(v, str) and len(v) <= limits[k], (k, len(v))
     print("message of the day: the client parser's layout, keys and limits")
+
+
+MOTD_IMAGE = "motd_local"  # motdImageName
+
+
+def read_png(data):
+    """A PNG's size, colour type and rows (unfiltered), each chunk's CRC checked."""
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"
+    i, chunks = 8, []
+    while i < len(data):
+        length, kind = struct.unpack_from(">I4s", data, i)
+        body = data[i + 8:i + 8 + length]
+        assert struct.unpack_from(">I", data, i + 8 + length)[0] == zlib.crc32(kind + body), kind
+        chunks.append((kind, body))
+        i += 12 + length
+    assert [k for k, _ in chunks] == [b"IHDR", b"IDAT", b"IEND"], [k for k, _ in chunks]
+    width, height, depth, colour, method, filters, interlace = struct.unpack(">IIBBBBB", chunks[0][1])
+    assert (depth, method, filters, interlace) == (8, 0, 0, 0)
+    raw = zlib.decompress(chunks[1][1])
+    stride = 1 + width * 4
+    assert len(raw) == height * stride
+    rows = []
+    for y in range(height):
+        kind, line = raw[y * stride], bytearray(raw[y * stride + 1:(y + 1) * stride])
+        assert kind == 1, kind  # Sub
+        for x in range(4, len(line)):
+            line[x] = (line[x] + line[x - 4]) & 0xFF
+        rows.append(bytes(line))
+    return width, height, colour, rows
+
+
+def check_motd_image(svc, key):
+    """The message of the day's image: a 256 x 256 RGBA PNG (what the thumbnail viewer reads) within the client's
+    128 KB download, listed by listAllPublisherFiles under the MOTD's image name, its URL from
+    preDownloadPublisherFile (0x0A, as the client asks: file ID, its buffer size), and served over HTTP."""
+    lib = svc.lib
+    lib.TestMotdImage.restype = C.c_uint
+    lib.TestFileshareHttp.restype = C.c_uint
+    out = C.create_string_buffer(0x20000)
+    size = lib.TestMotdImage(out, len(out))
+    assert 0 < size <= 0x20000, size
+    image = out.raw[:size]
+    width, height, colour, rows = read_png(image)
+    assert (width, height, colour) == (256, 256, 6)
+    assert all(rows[y][x * 4 + 3] == 255 for y in range(0, 256, 17) for x in range(0, 256, 13)), "not opaque"
+    node, corner = rows[128][128 * 4:128 * 4 + 3], rows[0][:3]
+    assert min(node) > 230 and max(corner) < 40, (node, corner)
+    assert lib.TestMotdImage(out, size - 1) == 0, "an image that doesn't fit was cut"
+
+    def task(number, args):
+        return lobby_task(svc, key, bytes([0x32, 3, number]) + args + b"\0")
+
+    def u16(v): return b"\x06" + struct.pack("<H", v)
+    def u32(v): return b"\x08" + struct.pack("<I", v)
+    def u64(v): return b"\x0a" + struct.pack("<Q", v)
+
+    status, count, results = task(3, u32(0) + u16(10) + u16(0) + u16(0))  # as MOTD_GetImageDescriptors_f asks
+    assert (status, count) == (0, 1), (status, count)
+    meta = Typed(results).metadata()
+    assert meta["name"] == MOTD_IMAGE and meta["size"] == size and meta["category"] == 0, meta
+    assert meta["url"] == "https://fileshare.demonware.local/publisher/1" and meta["owner"] == 0, meta
+    for args in (u32(0) + u16(10) + u16(0) + u16(5), u32(0) + u16(10) + u16(1) + u16(0), u32(0) + u16(0) + u16(0) + u16(0)):
+        assert task(3, args)[:2] == (0, 0), "listed for another category, past the offset, or with max 0"
+    status, count, results = task(0x0A, u64(meta["id"]) + u32(0x20000))
+    assert (status, count) == (0, 1) and Typed(results).metadata() == meta, (status, count)
+    assert task(0x0A, u64(meta["id"] + 1) + u32(0x20000))[0] == 2000, "an unknown publisher file"
+
+    got = C.c_uint(0)
+    assert lib.TestFileshareHttp(meta["url"].encode(), None, 0, out, len(out), C.byref(got)) == 200
+    assert out.raw[:got.value] == image
+    assert lib.TestFileshareHttp(meta["url"].encode(), None, 0, out, size - 1, C.byref(got)) == 413
+    assert lib.TestFileshareHttp(b"https://fileshare.demonware.local/publisher/2", None, 0, out, len(out),
+                                 C.byref(got)) == 404
+    print(f"motd image: a 256 x 256 RGBA PNG of {size} bytes, listed, its URL, served")
 
 
 def check_codtv():
@@ -598,6 +675,7 @@ def main(exe, write=False):
         check_motd()
         check_codtv()
         check_fileshare(svc, traffic.KEY)
+        check_motd_image(svc, traffic.KEY)
         check_xuid_owner(svc, traffic.KEY)
         assert svc.p.profile.get("a b/../c:d") == bytes([4]), "a profile file's name wasn't kept as given"
 

@@ -550,7 +550,8 @@ launch option and no separate program. The first lookup of a Demonware host star
   classes but never got them back (all three startup reads failed).
 - **Fileshare** (Theater's films, screenshots, custom games, emblems): the client lists a player's files with content
   streaming (0x32/0E listFilesByOwners, through LiveFileshare_UpdateSlots, and only for a non-zero XUID), its votes
-  with bdVoteRank getVoteHistory (0x37/03), and the MOTD's images with listAllPublisherFiles (0x32/03). The menus built on them (Theater's Select Film, COD TV, a player's
+  with bdVoteRank getVoteHistory (0x37/03), and the MOTD's images with listAllPublisherFiles (0x32/03). The menus
+  built on them (Theater's Select Film, COD TV, a player's
   channel, the emblem and custom game browsers) find their folders in the COD TV tree: `codtv-mp.json` /
   `codtv-zm.json` in the online WAD (`enhanced/demonware/local_codtv.cpp`, parsed by 1403EDE00), and without it
   `Engine.GetCodtvRoot` found nothing and every one closed with "An error occured while accessing the File Manager".
@@ -570,9 +571,10 @@ launch option and no separate program. The first lookup of a Demonware host star
   getFileMetaDataByID, preDownload (0x32/09) and preDownloadSummary (0x32/13) answer a file's metadata and its URL;
   preDelete (0x32/08) the URL to delete it; preUploadSummary and postUploadSummary (0x32/11, 0x32/12) a film's
   summary. An unknown file is `BD_CONTENTSTREAMING_FILE_NOT_AVAILABLE` (2000), a full index
-  `BD_CONTENTSTREAMING_NUM_FILES_EXCEEDED` (2002); publisher files and votes are still none.
+  `BD_CONTENTSTREAMING_NUM_FILES_EXCEEDED` (2002). The publisher's files are the message of the day's image
+  (below); votes are still none.
   The files themselves move over HTTPS to those URLs (`https://fileshare.demonware.local/put/<slot>`, `get/`,
-  `delete/`, `summary-put/`, `summary-get/`), and the Store client's HTTP never reached the network: its WinHTTP
+  `delete/`, `summary-put/`, `summary-get/`, and `publisher/<n>` for the publisher's), and the Store client's HTTP never reached the network: its WinHTTP
   worker (140877550) first asks XNetworkingQuerySecurityInformationForUrlUtf16Async about the URL and only starts the
   request (140874870) in that query's callback, which without GDK networking never comes. P0083 replaces
   bdHTTPRequest::start (`BdStartHttpRequest`, `enhanced/demonware/bd_http_request.cpp`): it builds the same response
@@ -611,9 +613,18 @@ launch option and no separate program. The first lookup of a Demonware host star
   `MOTD_ShowDefaultMsg` or `MOTD_ShowTrialDLC1Msg`) and `motd` (title, message, image, action...), then optional
   `elite`. Numbers go through atoi, strings are taken as written, and an unknown key fails the file. ShouldShowMOTD
   shows it on entering Online while its motdVersion is above the profile's `motdVersionViewed` (single view) and
-  before expiration; Accept records the version, so raise motdVersion when the text changes. In the Wine run the
-  popup came up with the title and message; its image area keeps a loading spinner (B0166), since no image
-  descriptors are served (content streaming 0x32/03).
+  before expiration; Accept records the version, so raise motdVersion when the text changes (ShouldShowMOTD,
+  1406C91A0, compares the two; the popup opens as soon as the title screen is passed). The message's `image` is a
+  publisher file's name: the menu (ui_mp/t6/menus/motd.lua) runs `motdGetImageDescriptors`, which lists the
+  publisher files of the MOTD's imageCategory (listAllPublisherFiles, 0x32/03), looks the name up among them
+  (Engine.GetMOTDImageFileID, 1406C9EE0, over the 0xA28-byte bdFileMetaData records at 142FF6FD8) and runs
+  `addThumbnail <type> <file ID> 1`, whose download asks preDownloadPublisherFile (0x32/0A: the file ID and its
+  128 KB buffer) for the URL and fetches it over HTTP. The thumbnail viewer decodes it with libpng and reads the
+  rows as 8-bit RGBA without converting them (an RGB file came out sheared), into a square. The service's image,
+  `motd_local`, is made in code (`enhanced/demonware/local_motd_image.cpp`: a 256 x 256 RGBA PNG, about 37 KB, a
+  wireframe globe in the menus' orange), or read from `motd_local.png` in the publisher folder. In the Wine run the
+  popup showed it beside the message. A message with no image, or one the descriptors don't have, still keeps the
+  loading spinner (B0166).
 - **Matchmaking** (bdMatchMaking, 0x15): Find Match searches with findSessions (5), twice; the service finds no
   sessions, so the client hosts its own with createSession (1), whose reply is the session's 8-byte ID (a typed blob),
   then keeps it current with updateSession (2) and updateSessionPlayers (12) and searches again every few seconds;
@@ -660,7 +671,7 @@ A loopback Wine run of the multiplayer client at the main menu, the services nam
 | 32/0E, 32/01 | bdContentStreaming listFilesByOwners, getFileMetaDataByID | the local player's files |
 | 32/05, 32/06 | bdContentStreaming preUpload, postUpload (Custom Games' Save) | a URL, then the file's ID |
 | 32/09, 32/08 | bdContentStreaming preDownload, preDelete | the file and its URL |
-| 32/03 | bdContentStreaming listAllPublisherFiles | none |
+| 32/03, 32/0A | bdContentStreaming listAllPublisherFiles, preDownloadPublisherFile (the MOTD's image) | the image and its URL |
 | 37/03 | bdVoteRank getVoteHistory (fileshare votes) | none |
 | 15/01 | bdMatchMaking createSession (hosting) | a new session ID |
 | 15/02, 15/0C, 15/03 | bdMatchMaking updateSession, updateSessionPlayers, deleteSession | acknowledged |

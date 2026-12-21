@@ -207,6 +207,8 @@ def frames(boxes):
         "0000000000000001000000000000000f000000000000000100000000000021100000"))
     task("file metadata, an unknown ID", typed_task(0x32, 1, bytes.fromhex("6e0808000000010000000700000000000000")))
     task("publisher files", typed_task(0x32, 3, bytes.fromhex("0800000000" "060a00" "060000" "060000")))
+    # the MOTD image's download, as the thumbnail viewer asks: its file ID, then its 128 KB buffer's size
+    task("publisher file download", typed_task(0x32, 0x0a, bytes.fromhex("0a0100000000503654" "0800000200")))
     task("vote history", typed_task(0x37, 3, bytes.fromhex("060100" "0800000000" "0864000000")))
     # frames the service drops the connection for (each would end it: they're checked on their own)
     bad = bytearray(client_frame(boxes, seed_of(1), typed_task(0x0C, 6)))

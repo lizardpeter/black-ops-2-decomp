@@ -75,6 +75,13 @@ extern const char codtv[];
 
 // ---- the core ----
 
+// The message of the day's image (local_motd_image.cpp): the name the MOTD's "image" gives and its publisher-file
+// category (the MOTD's imageCategory)
+constexpr char motdImageName[] = "motd_local";
+constexpr unsigned short motdImageCategory = 0;
+// The image as a PNG (256 x 256 RGBA): its size, or 0 when it doesn't fit.
+unsigned MotdImage(u8 *buffer, unsigned capacity);
+
 // An HTTP request to one of the service's fileshare URLs (fileshareUrl): the HTTP status, with the reply's body in
 // out (outSize bytes); 0 when the URL isn't the service's.
 unsigned FileshareHttp(const char *url, const u8 *body, unsigned bodySize, u8 *out, unsigned capacity,

@@ -6,8 +6,8 @@
 // (fileshareUrl), and the Store hook answers them in process (FileshareHttp, through bdHTTPRequest::start).
 //
 // - preUpload (5): name, slot, size, category, a 32-byte hash, a string. A pending upload for the slot, and one
-//   bdURL: put/<slot>. The client PUTs the file there, then postUpload (6): name, slot, size, category, [metadata],
-//   tags, a string; the file is recorded and its bdFileID returned.
+//   bdURL: put/<slot>. The client PUTs the file there, then postUpload (6): name, slot, the bdURL's server type and
+//   index, size, category, [metadata], tags, a string; the file is recorded and its bdFileID returned.
 // - preUploadSummary (0x11): file ID, size, tags, hash, then a PUT to summary/<slot>; postUploadSummary (0x12): file
 //   ID, size. The summary is the file's thumbnail and description.
 // - listFilesByOwners (0x0E): owners, start date, max, offset, category (0: any); getFileMetaDataByID (1): file IDs.
@@ -15,7 +15,9 @@
 // - preDownload (9): file ID, size: its bdFileMetaData with get/<slot>. preDownloadSummary (0x13): file ID: one
 //   with summary-get/<slot> and the summary's size.
 // - preDelete (8): slot: a bdURL, delete/<slot>; the DELETE removes the file and its summary.
-// - listAllPublisherFiles (3): none (the message of the day's images).
+// - listAllPublisherFiles (3): start date, max, offset, category. The publisher's files, here the message of the
+//   day's image (local_motd_image.cpp, or motdImageName + ".png" from the publisher folder), each a bdFileMetaData
+//   with publisher/<n>. preDownloadPublisherFile (0x0A): file ID, the client's buffer size: the same, with its URL.
 //
 // Files are kept by the platform (ReadFileshareFile...): file<slot>, summary<slot>, and index, the records. One
 // owner: the local player (IsLocalUser); a file ID is fileIdPrefix | slot.
@@ -428,6 +430,95 @@ void PostUploadSummary(const u8 *p, unsigned n, Reply &r)
 }
 
 // "put/400" and the like: the kind (with its slash) and the slot
+// The publisher's files: one, the message of the day's image, made (or read) once
+constexpr u64 publisherIdPrefix = 0x5436465000000000ull;  // "T6FP"
+constexpr unsigned motdImageIndex = 1, maxPublisherFile = 128u << 10;  // the thumbnail viewer's download buffer
+u8 *s_motdImage;
+unsigned s_motdImageSize, s_motdImageTime;
+
+bool MotdImageReady()
+{
+	if (s_motdImage)
+		return s_motdImageSize != 0;
+	s_motdImage = static_cast<u8 *>(Allocate(maxPublisherFile));
+	if (!s_motdImage)
+		return false;
+	int size = -1;
+	if (HasPublisherFolder())
+	{
+		char name[64];
+		const unsigned n = unsigned(strlen(motdImageName));
+		memcpy(name, motdImageName, n);
+		memcpy(name + n, ".png", 5);
+		size = ReadPublisherFile(name, s_motdImage, maxPublisherFile);
+	}
+	s_motdImageSize = size > 0 && unsigned(size) <= maxPublisherFile ? unsigned(size)
+	                                                                  : MotdImage(s_motdImage, maxPublisherFile);
+	s_motdImageTime = unsigned(UnixTime());
+	return s_motdImageSize != 0;
+}
+
+void PutPublisherMetaData(Reply &r)
+{
+	char url[96];
+	const unsigned base = unsigned(sizeof(fileshareUrl)) - 1;
+	memcpy(url, fileshareUrl, base);
+	memcpy(url + base, "publisher/1", 12);
+	Out &o = r.results;
+	PutUInt64(o, publisherIdPrefix | motdImageIndex);
+	PutUInt32(o, s_motdImageTime);
+	PutUInt32(o, s_motdImageTime);
+	PutUInt32(o, s_motdImageSize);
+	PutUInt64(o, 0);  // the publisher owns it
+	PutString(o, "");
+	PutUInt16(o, 0);
+	PutString(o, motdImageName);
+	PutString(o, url);
+	PutUInt16(o, motdImageCategory);
+	static const u8 noMetadata = 0;
+	static const u64 noTags = 0;
+	PutBlob(o, &noMetadata, 0);
+	PutUInt32(o, 0);  // no summary
+	PutUInt64s(o, &noTags, 0);
+	PutUInt32(o, 0);  // copies made
+	PutUInt64(o, 0);  // origin
+	++r.count;
+}
+
+void ListAllPublisherFiles(const u8 *p, unsigned n, Reply &r)
+{
+	In in{p, n};
+	in.UInt32();  // the start date
+	const unsigned max = in.UInt16(), offset = in.UInt16(), category = in.UInt16();
+	if (!in.ok)
+	{
+		r.status = BD_HANDLE_TASK_FAILED;
+		return;
+	}
+	Lock();
+	if (max && !offset && (!category || category == motdImageCategory) && MotdImageReady())
+		PutPublisherMetaData(r);
+	Unlock();
+}
+
+void PreDownloadPublisherFile(const u8 *p, unsigned n, Reply &r)
+{
+	In in{p, n};
+	const u64 id = in.UInt64();
+	in.UInt32();  // the client's buffer size
+	if (!in.ok)
+	{
+		r.status = BD_HANDLE_TASK_FAILED;
+		return;
+	}
+	Lock();
+	if (id == (publisherIdPrefix | motdImageIndex) && MotdImageReady())
+		PutPublisherMetaData(r);
+	else
+		r.status = BD_CONTENTSTREAMING_FILE_NOT_AVAILABLE;
+	Unlock();
+}
+
 bool ParsePath(const char *path, const char *kind, unsigned &slot)
 {
 	if (!StartsWith(path, kind))
@@ -451,7 +542,8 @@ void FileshareTask(u8 task, const u8 *p, unsigned n, Reply &r)
 	switch (task)
 	{
 	case 1: GetFileMetaDataById(p, n, r); break;
-	case 3: break;  // listAllPublisherFiles: none
+	case 3: ListAllPublisherFiles(p, n, r); break;
+	case 0x0a: PreDownloadPublisherFile(p, n, r); break;
 	case 5: PreUpload(p, n, r); break;
 	case 6: PostUpload(p, n, r); break;
 	case 8: PreDelete(p, n, r); break;
@@ -515,6 +607,17 @@ unsigned FileshareHttp(const char *url, const u8 *body, unsigned bodySize, u8 *o
 			else
 				status = 500;
 		}
+	}
+	else if (ParsePath(path, "publisher/", slot))
+	{
+		if (slot == motdImageIndex && MotdImageReady() && s_motdImageSize <= capacity)
+		{
+			memcpy(out, s_motdImage, s_motdImageSize);
+			outSize = s_motdImageSize;
+			status = 200;
+		}
+		else if (slot == motdImageIndex && s_motdImageSize)
+			status = 413;
 	}
 	else if (ParsePath(path, "delete/", slot))
 	{
