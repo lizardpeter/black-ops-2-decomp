@@ -200,7 +200,15 @@ def _playlists_mp():
     return text[text.index('R"(') + 3:text.index(')";')]
 
 
+def _motd():
+    import re
+    from pathlib import Path
+    text = (Path(__file__).resolve().parents[2] / "enhanced/demonware/local_motd.cpp").read_text()
+    return "".join(re.findall(r'R"\((.*?)\)"', text, re.S))
+
+
 BUNDLES = [{"name": f"online_tu17_{mode}_english.wad", "entries": [
     {"name": f"playlists_{mode}.info", "text": _playlists_mp() if mode == "mp" else "version 1\n"},
     {"name": "leagues.info", "text": '{"version":1,"leagues":[{"name":"Local"}],"divisions":[{"name":"Local"}]}'},
+    {"name": f"motd-{mode}-english.json", "text": _motd()},
 ]} for mode in ("mp", "zm")]

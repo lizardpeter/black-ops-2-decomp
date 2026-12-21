@@ -52,6 +52,8 @@ bool LocalPlayerLocation(int &latitude, int &longitude);
 
 // The multiplayer playlists the generated online WAD carries (enhanced/demonware/local_playlists.cpp)
 extern const char playlistsMp[];
+// The message of the day the generated online WADs carry (enhanced/demonware/local_motd.cpp)
+extern const char motd[];
 
 // ---- the core ----
 

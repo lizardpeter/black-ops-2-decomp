@@ -93,6 +93,7 @@ def build(tmp):
     subprocess.run(["clang++", "-std=c++17", "-O1", "-fPIC", "-shared", "-DT6_HOST_TEST", "-Wall", "-Werror",
                     f"-I{ROOT / 'include'}", str(ROOT / "enhanced/demonware/local_service.cpp"),
                     str(ROOT / "enhanced/demonware/local_playlists.cpp"),
+                    str(ROOT / "enhanced/demonware/local_motd.cpp"),
                     str(HERE / "host_shim.cpp"), "-o", str(so)], check=True)
     return C.CDLL(str(so))
 
@@ -308,6 +309,28 @@ def check_heatmap(svc, key):
     print("heatmap: the local player's place on the globe, drawn as the client draws it", flush=True)
 
 
+def check_motd():
+    """The generated message of the day against the Store client's MOTD parser (14040A860): its five header pairs
+    first (version 3), then "data", each entry "vis" (a function the menus define) then "motd" of known keys within
+    their buffers, and an expiration still ahead; the parser takes strings as written, so no escapes."""
+    text = traffic.BUNDLES[0]["entries"][2]["text"]
+    assert "\\" not in text, "the message of the day has an escape the parser would keep as written"
+    pairs = json.loads(text, object_pairs_hook=list)
+    header = {"version", "motdVersion", "singleView", "expiration", "imageCategory"}
+    assert {k for k, _ in pairs[:5]} == header and pairs[5][0] == "data" and len(pairs) in (6, 7), [k for k, _ in pairs]
+    fields = dict(pairs[:5])
+    assert fields["version"] == 3 and fields["motdVersion"] >= 1 and fields["expiration"] > 2_000_000_000
+    limits = {"title": 64, "message": 1024, "image": 32, "action": 31, "actionContext": 32, "actionString": 32}
+    for entry in pairs[5][1]:
+        assert entry[0][0] == "vis" and entry[0][1] in ("MOTD_ShowDefaultMsg", "MOTD_ShowTrialDLC1Msg"), entry[0]
+        assert entry[1][0] == "motd", entry[1][0]
+        motd = dict(entry[1][1])
+        assert set(motd) <= set(limits) and motd.get("message"), motd.keys()
+        for k, v in motd.items():
+            assert isinstance(v, str) and len(v) <= limits[k], (k, len(v))
+    print("message of the day: the client parser's layout, keys and limits")
+
+
 def check_publisher_folder(svc, key):
     """A folder of publisher files in place of the generated ones."""
     svc.p.folder = True
@@ -347,6 +370,7 @@ def main(exe, write=False):
         check_auth(svc)
         check_publisher_folder(svc, traffic.KEY)
         check_heatmap(svc, traffic.KEY)
+        check_motd()
         assert svc.p.profile.get("a b/../c:d") == bytes([4]), "a profile file's name wasn't kept as given"
 
 
