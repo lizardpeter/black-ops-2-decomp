@@ -130,6 +130,17 @@ millisecond and packets hold one command a millisecond at any frame rate. A key 
 millisecond keeps its own command, as in the original. Prediction runs one command a millisecond too, so the view
 between snapshots is as in the original, and fresher when a snapshot arrives (`tests/enhanced/test_command_rate.py`).
 
+**P0087, the server-command dispatcher (B0174-B0177).** Every reliable command a server sends a client runs through
+`CG_DeployServerCommand`, and the host's script chooses what it sends, so the dynent id and draw type (`7`), the
+client-system index (`0`), the weapon index (`\`) and the team (`i`) each come from the network with the server's
+range asserts built out. The enhanced dispatcher bounds the draw type to {0, 1} and the dynent id below
+`cm.dynEntCount[drawType]`, the client-system index so its config string is in range, the weapon index to one that
+names a loaded weapon (so the inlined `BG_GetWeaponDef` never dereferences a null), and the team to [0, 10). A
+command that breaks a bound is dropped; the rest of the dispatcher is the faithful one. The whole function is
+reconstructed for both Store builds with a differential test over every command and branch
+(`tests/differential/test_cg_servercmds_mp.py`); Store MP and ZM (`docs/security.md`,
+`tests/enhanced/test_cg_servercmds_mp.py`).
+
 **P0083-P0086, theater films (B0167-B0171).** The rest of a film's loading path now checks what it reads: each
 block's sizes against the film and the 64 KB buffers (`Demo_Load`), the footer's size, block and counts, and the
 header's player count against the 18 player slots (`Demo_ReadFooter`), and the client and actor numbers in each

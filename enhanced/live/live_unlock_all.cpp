@@ -124,7 +124,6 @@ int DDL_SetInt(ddlState_t *state, int value, unsigned char *buffer);
 unsigned DDL_Buffer_ReadBits(unsigned char *buffer, int offset, int size);
 int BG_UnlockablesGetStatPathForChallenge(ddlState_t *state, const challengeTableRow_t *row, int index);
 int CL_GetMaxPrestige();
-void LiveStorage_WriteStatsIfNeeded(int controllerIndex);
 int LiveStats_CanPerformStatOperation(ControllerIndex_t controllerIndex);
 extern ddlState_t s_playerStatsRootState;
 extern challengeTableRow_t s_challengeRows[];
@@ -135,6 +134,7 @@ extern int s_rankTableLast;
 }
 extern bool LiveStorage_VerifyStatsPresent(ControllerIndex_t controllerIndex, statsLocation location,
                                            const char *file, const char *func, int line);
+extern void LiveStorage_WritePlayerStats(ControllerIndex_t controllerIndex);
 extern unsigned char *LiveStorage_GetStatsBufferWithCaller(ControllerIndex_t controllerIndex, statsLocation location,
                                                            bool create);
 
@@ -296,7 +296,7 @@ void UnlockAll_f()
 	changed += RaiseItems(stats);
 	changed += RaiseChallenges(stats);
 	changed += SpendTokens(stats);
-	LiveStorage_WriteStatsIfNeeded(controller);
+	LiveStorage_WritePlayerStats(controller);
 	Com_Printf(0, "unlockall: %d stats raised (prestige %d, level %d, %d challenges)\n", changed, prestige,
 	           s_rankTable.rank[s_rankTableLast] + 1, s_challengeRowCount);
 }

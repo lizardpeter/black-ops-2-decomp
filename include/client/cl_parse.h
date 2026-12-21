@@ -76,20 +76,46 @@ static_assert(__builtin_offsetof(PhysConstraint, target_index1) == 0xC, "PhysCon
 static_assert(__builtin_offsetof(PhysConstraint, attach_point_type2) == 0x20, "PhysConstraint.attach_point_type2");
 static_assert(__builtin_offsetof(PhysConstraint, target_index2) == 0x24, "PhysConstraint.target_index2");
 
-// DynEntity/DynEntity_read.h: the Store's x64 layouts the inlined DynEnt_ReadGameState helpers use. The 0x70-byte
-// DynEntityDef and 0x18-byte DynEntityClient are not read here (only passed to DynEntCl_CreatePhysObj); the pose is
-// written inline (quat at +0, origin at +0x10, radius at +0x1C).
+// DynEntity/DynEntity_read.h: the Store's x64 layouts the inlined DynEnt_ReadGameState helpers use (the pose is
+// written inline: quat at +0, origin at +0x10, radius at +0x1C), and the destroy event the server's "7" command
+// runs (CG_DeployServerCommand 140155C50 reads the def's destroyFx +0x38, destroySound +0x40, destroyPieces +0x48,
+// and clears bit 1 of the client's flags at +8): the server PDB's fields at their x64 offsets.
+struct FxEffectDef;
+struct XModel;
+struct XModelPiece
+{
+	XModel *model;
+	vec3_t offset;
+};
+static_assert(sizeof(XModelPiece) == 0x18 && __builtin_offsetof(XModelPiece, offset) == 8, "XModelPiece (x64)");
+struct XModelPieces
+{
+	const char *name;
+	int numpieces;
+	XModelPiece *pieces;
+};
+static_assert(__builtin_offsetof(XModelPieces, numpieces) == 8 && __builtin_offsetof(XModelPieces, pieces) == 0x10,
+              "XModelPieces (x64)");
 struct DynEntityDef
 {
-	unsigned char unknown[0x70];
+	unsigned char unknown0[0x38];  // type, pose, xModel, destroyedxModel, brushModel, physicsBrushModel
+	const FxEffectDef *destroyFx;
+	unsigned int destroySound;
+	XModelPieces *destroyPieces;
+	unsigned char unknown50[0x70 - 0x50];  // physPreset .. target
 };
 static_assert(sizeof(DynEntityDef) == 0x70, "DynEntityDef (Store)");
+static_assert(__builtin_offsetof(DynEntityDef, destroyFx) == 0x38, "DynEntityDef.destroyFx (Store)");
+static_assert(__builtin_offsetof(DynEntityDef, destroySound) == 0x40, "DynEntityDef.destroySound (Store)");
+static_assert(__builtin_offsetof(DynEntityDef, destroyPieces) == 0x48, "DynEntityDef.destroyPieces (Store)");
 struct DynEntityClient
 {
 	void *physObjId;
-	unsigned char unknown[0x18 - sizeof(void *)];
+	unsigned short flags;
+	unsigned char unknownA[0x18 - 0xA];  // lightingHandle .. physicsStartTime
 };
 static_assert(sizeof(DynEntityClient) == 0x18, "DynEntityClient (Store)");
+static_assert(__builtin_offsetof(DynEntityClient, flags) == 8, "DynEntityClient.flags (Store)");
 struct DynEntityPose
 {
 	float quat[4];

@@ -216,7 +216,9 @@ struct WeaponDef
 	weapFireType_t fireType;
 	unsigned char unknown34[T6_OFF(0x10, 0x14)];
 	int iJamFireTime;
-	unsigned char unknown48[T6_OFF(0x420, 0x5D0)];
+	unsigned char unknown48[T6_OFF(0x18, 0x18)];
+	int offhandClass;  // OFFHAND_CLASS_NONE (0) for a weapon that isn't an offhand
+	unsigned char unknown64[T6_OFF(0x404, 0x5B4)];
 	int iFireTime;
 	unsigned char unknown46C[T6_OFF(0x30, 0x30)];
 	int iReloadAddTime;
@@ -234,6 +236,7 @@ static_assert(__builtin_offsetof(WeaponDef, penetrateType) == T6_OFF(0x24, 0x3C)
 static_assert(__builtin_offsetof(WeaponDef, inventoryType) == T6_OFF(0x2C, 0x44), "WeaponDef.inventoryType");
 static_assert(__builtin_offsetof(WeaponDef, fireType) == T6_OFF(0x30, 0x48), "WeaponDef.fireType");
 static_assert(__builtin_offsetof(WeaponDef, iJamFireTime) == T6_OFF(0x44, 0x60), "WeaponDef.iJamFireTime");
+static_assert(__builtin_offsetof(WeaponDef, offhandClass) == T6_OFF(0x60, 0x7C), "WeaponDef.offhandClass");
 static_assert(__builtin_offsetof(WeaponDef, iFireTime) == T6_OFF(0x468, 0x634), "WeaponDef.iFireTime");
 static_assert(__builtin_offsetof(WeaponDef, iReloadAddTime) == T6_OFF(0x49C, 0x668), "WeaponDef.iReloadAddTime");
 static_assert(__builtin_offsetof(WeaponDef, stackFireAccuracyDecay) == T6_OFF(0x568, 0x734), "WeaponDef.stackFireAccuracyDecay");

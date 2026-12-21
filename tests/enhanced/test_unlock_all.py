@@ -95,7 +95,7 @@ def run(ctx, stats, loaded=True):
 
     fakes = ctx.hooks({
         "DDL_MoveTo": stats.move_to, "BG_UnlockablesGetStatPathForChallenge": stats.challenge,
-        "CL_GetMaxPrestige": lambda mu: TOP_PRESTIGE, "LiveStorage_WriteStatsIfNeeded": stats.save,
+        "CL_GetMaxPrestige": lambda mu: TOP_PRESTIGE, "LiveStorage_WritePlayerStats": stats.save,
         "LiveStats_CanPerformStatOperation": lambda mu: int(loaded),
         "LiveStorage_VerifyStatsPresent": lambda mu: 1, "Com_Printf": lambda mu: None,
         "LiveStorage_GetStatsBufferWithCaller":

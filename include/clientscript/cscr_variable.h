@@ -82,12 +82,15 @@ static_assert(__builtin_offsetof(scrVarGlob_t, childVariableValue) == 0x180, "sc
 // Only the save maps so far; the fields before them are at the x64 offsets layout_x64 predicts from the server PDB.
 struct scrVarPub_t
 {
-	unsigned char unknown0[0x68];
+	unsigned char unknown0[0x20];
+	unsigned int timeArrayId;  // 0 until the instance's scripts are loaded (CG_DeployServerCommand 140155C50 tests [1])
+	unsigned char unknown24[0x68 - 0x24];
 	unsigned short *saveIdMap;
 	unsigned short *saveIdMapRev;
 };
 static_assert(sizeof(scrVarPub_t) == 0x78, "scrVarPub_t");
 static_assert(__builtin_offsetof(scrVarPub_t, saveIdMap) == 0x68, "scrVarPub_t.saveIdMap");
+static_assert(__builtin_offsetof(scrVarPub_t, timeArrayId) == 0x20, "scrVarPub_t.timeArrayId");
 
 extern scrVarGlob_t gScrVarGlob[SCRIPT_INSTANCE_MAX];
 extern scrVarPub_t gScrVarPub[SCRIPT_INSTANCE_MAX];

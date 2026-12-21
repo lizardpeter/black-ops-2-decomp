@@ -1189,3 +1189,7 @@ t6mp_msstore	1405EC1F0	matches	src/demo/demo_playback.cpp	Demo_ReadPacketClients
 t6zm_msstore	1405EC100	matches	src/demo/demo_playback.cpp	Demo_ReadPacketClients; tests/differential/test_demo_read_packet_clients.py
 t6mp_msstore	1405ECB80	matches	src/demo/demo_playback.cpp	Demo_ReadPacketActors; tests/differential/test_demo_read_packet_actors.py
 t6zm_msstore	1405ECA90	matches	src/demo/demo_playback.cpp	Demo_ReadPacketActors; tests/differential/test_demo_read_packet_actors.py
+t6mp_msstore	140155C50	matches	src/cgame_mp/cg_servercmds_mp.cpp	CG_DeployServerCommand; tests/differential/test_cg_servercmds_mp.py
+t6zm_msstore	140158DB0	matches	src/cgame_mp/cg_servercmds_mp.cpp	CG_DeployServerCommand; tests/differential/test_cg_servercmds_mp.py
+t6mp_msstore	140472180	matches	src/universal/q_shared.cpp	Info_ValueForKey; tests/differential/test_q_shared.py
+t6zm_msstore	140472E70	matches	src/universal/q_shared.cpp	Info_ValueForKey; tests/differential/test_q_shared.py

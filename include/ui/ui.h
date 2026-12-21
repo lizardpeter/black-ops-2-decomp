@@ -171,6 +171,7 @@ struct UiContext
 enum uiMenuCommand_t
 {
 	UIMENU_NONE = 0,
+	UIMENU_SCRIPT_POPUP = 7,  // a script's popup menu (UI_ClosePopupScriptMenu closes only these)
 	UIMENU_INGAME = 8,  // the in-game menu: keys go to the game (UI_KeysBypassMenu)
 };
 
@@ -184,7 +185,8 @@ struct uiInfo_s
 	int previousTimes[4];
 	uiMenuCommand_t currentMenuType;
 #if defined(_WIN64)
-	unsigned char unknown4150[0x4468 - 0x4150];
+	bool allowScriptMenuResponse;
+	unsigned char unknown4151[0x4468 - 0x4151];
 #else
 	unsigned char unknown21D4[0x24E8 - 0x21D4];
 #endif
@@ -192,6 +194,8 @@ struct uiInfo_s
 #if defined(_WIN64)
 static_assert(__builtin_offsetof(uiInfo_s, uiDC.menuCount) == 0x27B8, "UiContext.menuCount (Store: IN_MouseMove 140499A10)");
 static_assert(__builtin_offsetof(uiInfo_s, currentMenuType) == 0x414C, "uiInfo_s.currentMenuType (Store: IN_MouseMove 140499A10)");
+// CG_DeployServerCommand 140155C50's inlined UI_ClosePopupScriptMenu sets it around UI_CloseFocusedMenu
+static_assert(__builtin_offsetof(uiInfo_s, allowScriptMenuResponse) == 0x4150, "uiInfo_s.allowScriptMenuResponse");
 #else
 static_assert(sizeof(UiContext) == 0x21B4, "UiContext");
 static_assert(sizeof(uiInfo_s) == 0x24E8, "uiInfo_s");
