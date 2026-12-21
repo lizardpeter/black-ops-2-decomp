@@ -283,12 +283,21 @@ file-parsing attack surface, distinct from live network input. A first look at t
 (`demo/demo_playback.cpp`) found the same compiled-out-assert pattern as the reference server, but here the Store
 keeps fewer of the bounds than the live-network readers do:
 
-- **B0149 (confirmed, MP 1405ED3D0 / ZM 1405ED2E0, fix planned):** `Demo_ParseSnapshot` reads `spawnDebugBufferPos`
+- **B0149 (fixed, P0082):** `Demo_ParseSnapshot` (Store MP 1405ED3D0, ZM 1405ED2E0) reads `spawnDebugBufferPos`
   as a 16-bit file value and copies that many bytes into the 16384-byte `demo.spawnDebugBuffer` with no bound, so a
-  field in 0x4001..0x7FFF overruns it by up to ~16 KB into the adjacent demo globals.
-- **B0150 (found, fix planned):** `Demo_ReadPacketEntities` writes `demo.snapshot.entClientMask[iVar3]` (a 1024-entry
-  array) with an entity number that `MSG_ReadEntityIndex` accumulates across reads, bounded only by a compiled-out
-  assert; a crafted stream can index past 1024.
+  field in 0x4001..0x7FFF overruns it by up to ~16 KB into the demo globals after it, and a file that ends inside the
+  field makes it -1, a copy of `(size_t)-1` bytes. Reconstructed (`src/demo/demo_playback.cpp`, with the inlined
+  snapshot commit, clip writes and profile data; 105 cases per build reaching every branch) and bounded: a length
+  outside [0, 16384] drops the film as corrupt (`tests/enhanced/test_demo_parse_snapshot.py`).
+- **B0165 (fixed, P0082):** in the same reader each list of the extra network profile data continues while
+  `MSG_ReadBit` is non-zero, and past the end of the message it returns -1, so a film cut short there hangs the
+  client. The enhanced reader ends a list when its bit is not 1.
+- **B0150 (fixed, P0081):** `Demo_ReadPacketEntities` (Store MP 1405EB2A0, ZM 1405EB1B0) indexes
+  `demo.snapshot.ent[1024]` (written with the decoded entity state), `demo.snapshot.entClientMask[1024]` (written with
+  an 18-bit mask from the file) and `cl->entityBaselines[1024]` with an entity number that +1 and +4-bit steps carry
+  past the 0x3FF terminator, and that a read past the end makes -1. Reconstructed (`src/demo/demo_playback.cpp`, with
+  the inlined clip-recording writes; 67 cases per build reaching every branch) and bounded: a number outside
+  [0, 0x3FF] stops the frame as a bad message (`tests/enhanced/test_demo_read_packet_entities.py`).
 
 The rest of the demo readers (`Demo_ReadFooter`, `Demo_ParseClipCommand`, `Demo_ParseServerCommands`,
 `Demo_ReadPlayerStates`) use fixed-size copies and masked (`& 0x7f`) or modulo indices and are bounded. The two

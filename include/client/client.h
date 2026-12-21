@@ -218,7 +218,9 @@ struct alignas(8) clSnapshot_t  // playerState_s holds 8-byte members
 	int numActors;
 	int parseMatchStateIndex;
 	int parseEntitiesIndex;
-	unsigned char unknown2A3C[0x2A48 - 0x2A3C];  // parseClientsIndex, parseActorsIndex, serverCommandNum
+	int parseClientsIndex;
+	int parseActorsIndex;
+	int serverCommandNum;
 };
 static_assert(sizeof(clSnapshot_t) == 0x2A48, "clSnapshot_t");
 static_assert(__builtin_offsetof(clSnapshot_t, numEntities) == 0x2A28, "clSnapshot_t.numEntities");
@@ -278,11 +280,15 @@ struct clientActive_t
 	int oldServerTime;
 	int oldFrameServerTime;
 #ifdef T6_STORE
-	unsigned char unknown2AC8[0x2AD4 - 0x2AC8];  // serverTimeDelta .. newSnapshots
+	int serverTimeDelta;
+	int extrapolatedSnapshot;
+	int newSnapshots;  // Demo_ParseSnapshot 1405EDEC8 sets it
 	int serverId;  // CL_ParseGamestate 1401BA390's inlined CL_ServerIdChanged
-	unsigned char unknown2AD8[0x2BD8 - 0x2AD8];  // serverTimeError .. parseMatchStatesIndex
+	unsigned char unknown2AD8[0x2BD4 - 0x2AD8];  // forceNewSnapshots .. mapname
+	int parseMatchStateIndex;
 	int parseEntitiesIndex;  // CL_ParsePacketEntities 1401BB1EC
-	unsigned char unknown2BDC[0x2BE4 - 0x2BDC];  // parseClientsIndex, parseActorsIndex
+	int parseClientsIndex;
+	int parseActorsIndex;    // Demo_ParseSnapshot 1405ED7C8
 #else
 	unsigned char unknown2AB0[0x2BC0 - 0x2AB0];  // serverTimeDelta .. parseMatchStatesIndex
 	int parseEntitiesIndex;
@@ -348,6 +354,10 @@ static_assert(__builtin_offsetof(clientActive_t, lastFireTime) == 0x8A3D0, "clie
 static_assert(__builtin_offsetof(clientActive_t, useTime) == 0x8A3D8, "clientActive_t.useTime");
 static_assert(__builtin_offsetof(clientActive_t, wasInVehicle) == 0x8A3E0, "clientActive_t.wasInVehicle");
 static_assert(__builtin_offsetof(clientActive_t, parseEntitiesIndex) == 0x2BD8, "clientActive_t.parseEntitiesIndex (Store)");
+static_assert(__builtin_offsetof(clientActive_t, newSnapshots) == 0x2AD0, "clientActive_t.newSnapshots (Store)");
+static_assert(__builtin_offsetof(clientActive_t, parseActorsIndex) == 0x2BE0, "clientActive_t.parseActorsIndex (Store)");
+static_assert(__builtin_offsetof(clientActive_t, snapshots) == 0x48, "clientActive_t.snapshots (Store)");
+static_assert(__builtin_offsetof(clientActive_t, snap) == 0x68, "clientActive_t.snap (Store)");
 static_assert(__builtin_offsetof(clientActive_t, clientArchive) == 0x44AC8, "clientActive_t.clientArchive (Store)");
 static_assert(__builtin_offsetof(clientActive_t, clientArchiveIndex) == 0x4C2C8, "clientActive_t.clientArchiveIndex (Store)");
 static_assert(sizeof(clientActive_t) == 0x8A400, "clientActive_t (Store)");
