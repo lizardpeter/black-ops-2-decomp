@@ -41,6 +41,7 @@ class Platform:
         self.unix, self.ms = 1_700_000_000, 0
         self.profile, self.publisher, self.folder = {}, {}, False
         self.location = None  # (latitude, longitude) in hundredths of a degree
+        self.xuid = 0  # the XUID the client signed in with (0: no GDK user)
         self.traces = []
 
     def des(self, encrypt, key, iv, data, size):
@@ -110,10 +111,11 @@ class Service:
                  C.CFUNCTYPE(C.c_int, C.c_int, C.c_char_p, U8P, C.c_uint),
                  C.CFUNCTYPE(C.c_int, C.c_char_p, U8P, C.c_uint),
                  C.CFUNCTYPE(C.c_int),
-                 C.CFUNCTYPE(C.c_int, C.POINTER(C.c_int), C.POINTER(C.c_int))]
+                 C.CFUNCTYPE(C.c_int, C.POINTER(C.c_int), C.POINTER(C.c_int)),
+                 C.CFUNCTYPE(C.c_ulonglong)]
         fns = [platform.des, platform.hmac, platform.iv, platform.rand, platform.clock,
                lambda e: platform.traces.append(e), platform.read, platform.write, lambda: platform.folder,
-               platform.where]
+               platform.where, lambda: platform.xuid]
         self.callbacks = [t(f) for t, f in zip(types, fns)]  # kept alive
         lib.Setup(*self.callbacks)
         lib.TestAnswerAuth.restype = C.c_uint
@@ -331,6 +333,31 @@ def check_motd():
     print("message of the day: the client parser's layout, keys and limits")
 
 
+def check_xuid_owner(svc, key):
+    """The client names its own storage files by the XUID it signed in with: a profile file read by that owner gets
+    the file, by any other owner none."""
+    svc.p.profile["mine"] = b"\x07"
+    svc.p.xuid = 0x0009000001234567
+    try:
+        session = C.create_string_buffer(struct.pack("<Q", 1) + key)
+
+        def get(owner):
+            plain = bytes([0x0A, 3, 3, 16]) + b"mine\0" + bytes([10]) + struct.pack("<Q", owner)
+            plain = bytes(4) + plain + bytes(-(4 + len(plain)) % 8)
+            mac = hmac.new(key, plain[5:], hashlib.sha1).digest()[:4]
+            seed = bytes([1, 2, 3, 4])
+            data = Cipher(TripleDES(key), modes.CBC(tiger.tiger(seed, BOXES)[:8])).encryptor().update(mac + plain[4:])
+            reply = decrypt_reply(key, bytes.fromhex(svc.frame(session, b"\x01" + seed + data, seed)))
+            return struct.unpack_from("<I", reply, 15)[0]
+        assert get(0x0009000001234567) == 0, "the signed-in XUID's file wasn't served"
+        assert get(0x2100000000000001) == 0, "the ticket's user's file wasn't served"
+        assert get(0) == 1000 and get(0x0009000001234568) == 1000, "another owner's file was served"
+    finally:
+        svc.p.xuid = 0
+        del svc.p.profile["mine"]
+    print("profile owner: the ticket's user ID and the signed-in XUID, nobody else")
+
+
 def check_publisher_folder(svc, key):
     """A folder of publisher files in place of the generated ones."""
     svc.p.folder = True
@@ -371,6 +398,7 @@ def main(exe, write=False):
         check_publisher_folder(svc, traffic.KEY)
         check_heatmap(svc, traffic.KEY)
         check_motd()
+        check_xuid_owner(svc, traffic.KEY)
         assert svc.p.profile.get("a b/../c:d") == bytes([4]), "a profile file's name wasn't kept as given"
 
 

@@ -355,8 +355,12 @@ bool LocalDemonware_AnswerAuth(void *request, unsigned titleId)
 	return true;
 }
 
+// The XUID the client's sign-in stores through GdkUserGetId (MP 14034EB80, ZM 14034F330): 0 with no GDK user
+extern "C" unsigned long long s_gdkUserXuid;
+
 namespace LocalService
 {
+u64 LocalPlayerXuid() { return s_gdkUserXuid; }
 bool TripleDesCbc(bool encrypt, const u8 key[keySize], const u8 iv[8], u8 *data, unsigned size)
 {
 	BCRYPT_HANDLE k = nullptr;

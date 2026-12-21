@@ -120,6 +120,10 @@ def frames(boxes):
     task("profile upload end and full padding",
          typed_task(0x0A, 1, file("padded") + bytes([1, 0]) + blob(9) + bytes([0, 20, 20, 20, 20, 20, 20, 20])))
     task("profile get padded", typed_task(0x0A, 3, file("padded") + owner))
+    # The Store client names its own files by its XUID (here 0: the platform signed in no GDK user), as it read
+    # mpdatabk0000 at startup: 10 6D70...0000 00 0A 0000000000000000, then the padding
+    task("profile get as the client sends it, by its XUID",
+         bytes.fromhex("0a0303" "106d7064617461626b30303030000a0000000000000000"))
     task("profile upload too long a tail", typed_task(0x0A, 1, file("padded") + bytes([1, 0]) + blob() + bytes(9)))
     task("profile upload with owner", typed_task(0x0A, 1, file("cmn") + bytes([1, 0]) + blob(1, 2) + owner))
     task("profile upload foreign owner", typed_task(0x0A, 1, file("cmn") + bytes([1, 0]) + blob(1, 2) + u64([10], 3)))
@@ -182,6 +186,13 @@ def frames(boxes):
     task("update session players", typed_task(0x15, 12, bytes.fromhex("1308000000" "0102030405060708")))
     task("delete session", typed_task(0x15, 3, bytes.fromhex("1308000000" "0102030405060708")))
     task("matchmaking, another task", typed_task(0x15, 7))
+    # fileshare listings: the MOTD's image descriptors (listAllPublisherFiles: start date, max results, offset,
+    # category), the player's slots (listFilesByOwners), file metadata by ID, and vote history (category, offset,
+    # count): none of each
+    task("publisher files", typed_task(0x32, 3, bytes.fromhex("0800000000" "030a00" "030000" "030000")))
+    task("files by owners", typed_task(0x32, 14, bytes.fromhex("6c0a0800000001000000" "0100000000000021")))
+    task("file metadata by ID", typed_task(0x32, 1, bytes.fromhex("6c0a0800000001000000" "0700000000000000")))
+    task("vote history", typed_task(0x37, 3, bytes.fromhex("030100" "0800000000" "0864000000")))
     # frames the service drops the connection for (each would end it: they're checked on their own)
     bad = bytearray(client_frame(boxes, seed_of(1), typed_task(0x0C, 6)))
     bad[-1] ^= 1

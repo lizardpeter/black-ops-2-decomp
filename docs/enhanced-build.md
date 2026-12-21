@@ -543,7 +543,17 @@ launch option and no separate program. The first lookup of a Demonware host star
   After an upload's blob the client writes either a typed owner or its closing zero byte and the cipher padding (up to
   eight bytes in all); the service once took at most seven, and rejected every upload whose padding was seven bytes
   (`mpClassSets`, 932 bytes, was one: the class sets were never saved, and the game logged `WRITE FAIL:mpClassSets`
-  through the event log).
+  through the event log). The client names its own files by the XUID it signed in with (`s_gdkUserXuid`, written
+  by GdkUserGetId at sign-in; 0 with no GDK user), not by the ticket's user ID, so the service takes either as the
+  local player. It once took only the ticket's ID, and answered every read `BD_NO_FILE`: the game saved its stats and
+  classes but never got them back (all three startup reads failed).
+- **Fileshare** (Theater's films, screenshots, custom games, emblems): the client lists a player's files with content
+  streaming (0x32/0E listFilesByOwners, through LiveFileshare_UpdateSlots, and only for a non-zero XUID), its votes
+  with bdVoteRank getVoteHistory (0x37/03), and the MOTD's images with listAllPublisherFiles (0x32/03). The service
+  answers them with no files and no votes. Theater's Select Film then still reports "An error occured while
+  accessing the File Manager", after the slot list arrived (fileshare_slots_available with success): something the
+  menu asks for next isn't answered yet. Files themselves move over HTTP to each file's URL (bdURL from preUpload
+  0x32/05 and preDownload 0x32/09), which needs a local HTTP endpoint.
 - **Publisher files:** generated English bundles for multiplayer and Zombies (`online_tu17_mp_english.wad`,
   `online_tu17_zm_english.wad`: the playlists and synthetic league data). A folder named `publisher` beside
   the exe replaces them: its files are served by name (plain file names only, each fitting one lobby frame). The
@@ -617,6 +627,8 @@ A loopback Wine run of the multiplayer client at the main menu, the services nam
 | 43/05 | bdEventLog recordEventsMixed | not available |
 | 04/03 | bdStats (leaderboards) | not available |
 | 15/05 | bdMatchMaking findSessions (Find Match) | no sessions |
+| 32/01, 32/03, 32/0E | bdContentStreaming getFileMetaDataByID, listAllPublisherFiles, listFilesByOwners | none |
+| 37/03 | bdVoteRank getVoteHistory (fileshare votes) | none |
 | 15/01 | bdMatchMaking createSession (hosting) | a new session ID |
 | 15/02, 15/0C, 15/03 | bdMatchMaking updateSession, updateSessionPlayers, deleteSession | acknowledged |
 
