@@ -17,6 +17,7 @@ typedef int (*ReadFn)(int publisher, const char *name, u8 *out, unsigned capacit
 typedef int (*WriteFn)(const char *name, const u8 *data, unsigned size);
 typedef int (*FolderFn)();
 typedef int (*LocationFn)(int *latitude, int *longitude);
+typedef unsigned long long (*XuidFn)();
 }
 
 static DesFn s_des;
@@ -29,12 +30,13 @@ static ReadFn s_read;
 static WriteFn s_write;
 static FolderFn s_folder;
 static LocationFn s_location;
+static XuidFn s_xuid;
 
 extern "C" void Setup(DesFn des, HmacFn hmac, IvFn iv, RandomFn random, ClockFn clock, TraceFn trace, ReadFn read,
-                      WriteFn write, FolderFn folder, LocationFn location)
+                      WriteFn write, FolderFn folder, LocationFn location, XuidFn xuid)
 {
 	s_des = des, s_hmac = hmac, s_iv = iv, s_random = random, s_clock = clock, s_trace = trace;
-	s_read = read, s_write = write, s_folder = folder, s_location = location;
+	s_read = read, s_write = write, s_folder = folder, s_location = location, s_xuid = xuid;
 }
 
 namespace LocalService
@@ -58,6 +60,7 @@ bool WriteProfileFile(const char *name, const u8 *data, unsigned size) { return 
 bool HasPublisherFolder() { return s_folder(); }
 int ReadPublisherFile(const char *name, u8 *out, unsigned capacity) { return s_read(1, name, out, capacity); }
 bool LocalPlayerLocation(int &latitude, int &longitude) { return s_location(&latitude, &longitude); }
+u64 LocalPlayerXuid() { return s_xuid(); }
 }  // namespace LocalService
 
 extern "C" unsigned TestAnswerAuth(unsigned title, unsigned seed, char *out, unsigned capacity)

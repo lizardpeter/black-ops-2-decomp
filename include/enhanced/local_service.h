@@ -49,6 +49,9 @@ int ReadPublisherFile(const char *name, u8 *out, unsigned capacity);
 // Where the local player is, for the Online menu's globe: latitude and longitude in hundredths of a degree, false
 // when the platform doesn't know.
 bool LocalPlayerLocation(int &latitude, int &longitude);
+// The XUID the client signed in with (its Live_GetXuid, the owner it names its storage files by): 0 when the platform
+// had no user to sign in
+u64 LocalPlayerXuid();
 
 // The multiplayer playlists the generated online WAD carries (enhanced/demonware/local_playlists.cpp)
 extern const char playlistsMp[];

@@ -14,9 +14,10 @@
 // - Tasks answered: the console report (0x26/4, acknowledged and dropped), rich presence (0x44/1 set, 0x44/2 query),
 //   league teams and members (0x51/2, 6, 8: none), the profile's files (0x0A/1 upload, 0x0A/3 get, kept by the
 //   platform), publisher files (0x0A/7: a folder of them when there is one, else generated playlist and league
-//   bundles (with the message of the day) and the globe's heatmap), server time (0x0C/6), region (0x1B/3: "Local"), groups (0x1C/1 set, 0x1C/4
-//   counts: the player counts), matchmaking (0x15/5 findSessions: none, so the client hosts; 0x15/1 createSession: a
-//   new 8-byte session ID; 0x15/2, 3, 12 update, delete, update players: acknowledged).
+//   bundles (with the message of the day) and the globe's heatmap), server time (0x0C/6), region (0x1B/3: "Local"),
+//   groups (0x1C/1 set, 0x1C/4 counts: the player counts), matchmaking (0x15/5 findSessions: none, so the client hosts; 0x15/1 createSession: a
+//   new 8-byte session ID; 0x15/2, 3, 12 update, delete, update players: acknowledged), content streaming listings
+//   and vote history (0x32/1, 3, 14 and 0x37/3: none).
 //   Everything else, the bandwidth test included, gets BD_SERVICE_NOT_AVAILABLE.
 // (the Store builds, and tests/demonware's host build)
 #if defined(T6_STORE) || defined(T6_HOST_TEST)
@@ -139,6 +140,10 @@ void Base64(Out &out, const u8 *data, unsigned size)
 }
 
 // ---- tasks ----
+// The local player is the ticket's user ID or the XUID the client signed in with: the client names its own storage
+// files by its XUID, not by the ticket's ID (on Demonware the two are the same)
+bool IsLocalUser(u64 id) { return id == localUserID || id == LocalPlayerXuid(); }
+
 u64 s_nextConnection, s_nextTransaction;  // under Lock()
 u8 s_presence[32];
 unsigned s_presenceSize;
@@ -182,7 +187,7 @@ void QueryPresence(const u8 *p, unsigned n, Reply &r)
 			break;
 		}
 		// bdRichPresenceInfo: a typed boolean (online) and a typed blob
-		const bool local = U64(p + 1) == localUserID;
+		const bool local = IsLocalUser(U64(p + 1));
 		r.results.Byte(1);
 		r.results.Byte(local);
 		r.results.Byte(19);
@@ -301,7 +306,7 @@ bool KnownProfileFile(const char *name)
 	return false;
 }
 
-bool OwnerIsLocal(const u8 *owner, unsigned n) { return n >= 9 && n <= 16 && owner[0] == 10 && U64(owner + 1) == localUserID; }
+bool OwnerIsLocal(const u8 *owner, unsigned n) { return n >= 9 && n <= 16 && owner[0] == 10 && IsLocalUser(U64(owner + 1)); }
 
 void GetProfileFile(const u8 *p, unsigned n, Reply &r)
 {
@@ -313,7 +318,7 @@ void GetProfileFile(const u8 *p, unsigned n, Reply &r)
 		r.status = BD_HANDLE_TASK_FAILED;
 		return;
 	}
-	if (U64(owner + 1) != localUserID)
+	if (!IsLocalUser(U64(owner + 1)))
 	{
 		r.status = BD_NO_FILE;
 		return;
@@ -568,6 +573,10 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 		QueryPresence(p, n, r);
 	else if (service == 0x51 && (task == 2 || task == 6 || task == 8))
 		return;  // the local profile has no league teams or team members
+	else if (service == 0x37 && task == 3)
+		return;  // bdVoteRank getVoteHistory: the local player hasn't voted on anything
+	else if (service == 0x32 && (task == 1 || task == 3 || task == 14))
+		return;  // content streaming: file metadata by ID, publisher files, files by owners: none yet
 	else if (service == 0x15 && task == 5)
 		return;  // findSessions: there are no other sessions, so the client hosts its own
 	else if (service == 0x15 && task == 1)
