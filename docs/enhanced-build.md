@@ -514,6 +514,16 @@ pinned executable using modeled system calls and interface objects.
 These functions are tracked as faithful reconstructions in `records/functions.tsv`. The standalone
 service uses the Store client's native auth response parser and lobby connection.
 
+## Unlock everything (P0089)
+
+`/unlockall` in the console (multiplayer, once Online has loaded your stats) unlocks everything that is earned: top
+prestige and level, every weapon, perk and scorestreak, all attachments with the weapons at their top level, every
+camo, reticle, emblem and calling card, and all ten classes. Nothing in the game is unlocked by a flag: each lock
+compares a stat with a table. So the command raises the stats to what the game's own rank, gun level and challenge
+tables ask, through the game's own DDL calls, spends prestige tokens 1 to 5 on the extra class slots, and has the game
+save the profile. It only raises stats, but it can't be undone: copy `save\demonware\mpstatsCompressed` first to keep
+the old profile. The Personalization Pack's camos, cards and class sets don't need it (Store items, below).
+
 ## DLC from the game folder
 
 **P0019.** The Store build enables a DLC pack only when the Store says the Season Pass is owned
@@ -612,6 +622,12 @@ launch option and no separate program. The first lookup of a Demonware host star
   for after a setGroups has gone through, every `groupDownloadInterval`. Both are a typed uint32 array (tag 108,
   element type 8, size in bytes, count, the IDs). The service keeps the local player's groups and counts 1 for each
   of them, 0 for the rest.
+- **Store items** (the Personalization Pack: 25 weapon packs with their camos and reticles, 5 calling card packs and
+  the extra class sets, `mtx_storage`; mp/mtxitems.csv): the game marks all 31 owned from the pack's flag (P0019), but
+  uses none while `tu8_mtx_enabled` is 0, its default. That dvar is one of the online settings (flag 0x20000), which
+  the game refuses to change outside the playlist file's parse, so the generated playlist files begin with a `settings`
+  block, `setdvar tu8_mtx_enabled 1`. In the Wine run Create a Class then had ten class sets of
+  ten and the second DLC camo tab. Other online settings can be set the same way.
 - **Playlists** (Public Match's list): the multiplayer bundle carries `enhanced/demonware/local_playlists.cpp`, in
   the grammar Playlist_ParsePlaylists reads (the Store's 14040B140, called only from LiveStorage_ProcessOnlineWAD):
   nine Standard and five Hardcore playlists of the base modes (Hardcore is `rule scr_hardcore 1`) and four Party

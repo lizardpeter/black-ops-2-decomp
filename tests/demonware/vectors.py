@@ -241,7 +241,8 @@ def _motd():
 
 
 BUNDLES = [{"name": f"online_tu17_{mode}_english.wad", "entries": [
-    {"name": f"playlists_{mode}.info", "text": _playlists_mp() if mode == "mp" else "version 1\n"},
+    {"name": f"playlists_{mode}.info", "text": _playlists_mp() if mode == "mp"
+     else "version 2\n\nsettings\nsetdvar tu8_mtx_enabled 1\n"},
     {"name": "leagues.info", "text": '{"version":1,"leagues":[{"name":"Local"}],"divisions":[{"name":"Local"}]}'},
     {"name": f"motd-{mode}-english.json", "text": _motd()},
     {"name": f"codtv-{mode}.json", "text": _raw("local_codtv.cpp")},

@@ -3,6 +3,10 @@
 // ui/ui_playlists.cpp):
 //
 // - version N: the playlists' version; every player in a lobby must have the same one (XBOXLIVE_PLAYLISTISNEW/OLD).
+// - settings: `setdvar <name> <value>` lines, the service's online settings. The game marks those dvars (flag 0x20000)
+//   and refuses to change them from its main thread but while it reads this file (LiveStorage_ProcessOnlineWAD,
+//   1405AF5FC, sets s_canSetConfigDvars around it). tu8_mtx_enabled, 0 by default, switches on the store items:
+//   without it none can be used, owned or not (1403A7400).
 // - gametype <id>: a mode, with `name english "<name>"` and `script <maps/mp/gametypes script>`; its `rule`
 //   lines are dvar settings run with it.
 // - maplist <id>: map names, one a line.
@@ -20,7 +24,10 @@
 
 namespace LocalService
 {
-extern const char playlistsMp[] = R"(version 1
+extern const char playlistsMp[] = R"(version 2
+
+settings
+setdvar tu8_mtx_enabled 1
 
 gametype tdm
 name english "Team Deathmatch"

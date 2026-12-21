@@ -383,7 +383,7 @@ unsigned Bundle(u8 *buffer, unsigned capacity, const char *playlist)
 	                             mp ? "codtv-mp.json" : "codtv-zm.json"};
 	// the multiplayer playlists (local_playlists.cpp; Zombies' are empty yet) and the message of the day
 	// (local_motd.cpp), and the COD TV menu tree (local_codtv.cpp)
-	const char *const texts[] = {mp ? playlistsMp : "version 1\n",
+	const char *const texts[] = {mp ? playlistsMp : "version 2\n\nsettings\nsetdvar tu8_mtx_enabled 1\n",
 	                             "{\"version\":1,\"leagues\":[{\"name\":\"Local\"}],\"divisions\":[{\"name\":\"Local\"}]}",
 	                             motd, codtv};
 	constexpr unsigned headerSize = 16, entrySize = 44, entries = 4;

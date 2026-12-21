@@ -333,6 +333,15 @@ def check_heatmap(svc, key):
     print("heatmap: the local player's place on the globe, drawn as the client draws it", flush=True)
 
 
+def check_store_items():
+    """Both playlist files switch the store items on, as the client reads it: a settings block, before anything else
+    but the version, with setdvar."""
+    for bundle in traffic.BUNDLES:
+        lines = [line for line in bundle["entries"][0]["text"].split("\n") if line]
+        assert lines[0].startswith("version ") and lines[1:3] == ["settings", "setdvar tu8_mtx_enabled 1"], lines[:4]
+    print("store items: switched on by both playlist files")
+
+
 def check_motd():
     """The generated message of the day against the Store client's MOTD parser (14040A860): its five header pairs
     first (version 3), then "data", each entry "vis" (a function the menus define) then "motd" of known keys within
@@ -719,6 +728,7 @@ def main(exe, write=False):
         check_auth(svc)
         check_publisher_folder(svc, traffic.KEY)
         check_heatmap(svc, traffic.KEY)
+        check_store_items()
         check_motd()
         check_codtv()
         check_fileshare(svc, traffic.KEY)
