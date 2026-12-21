@@ -602,7 +602,7 @@ launch option and no separate program. The first lookup of a Demonware host star
   The files themselves move over HTTPS to those URLs (`https://fileshare.demonware.local/put/<slot>`, `get/`,
   `delete/`, `summary-put/`, `summary-get/`, and `publisher/<n>` for the publisher's), and the Store client's HTTP never reached the network: its WinHTTP
   worker (140877550) first asks XNetworkingQuerySecurityInformationForUrlUtf16Async about the URL and only starts the
-  request (140874870) in that query's callback, which without GDK networking never comes. P0087 replaces
+  request (140874870) in that query's callback, which without GDK networking never comes. P0090 replaces
   bdHTTPRequest::start (`BdStartHttpRequest`, `enhanced/demonware/bd_http_request.cpp`): it builds the same response
   object and answers the service's URLs in process (a PUT of the size preUpload was told, 200; a GET, the file; a
   DELETE, the record and its files gone; anything else of ours 404), and fails the rest as a connection error, as
