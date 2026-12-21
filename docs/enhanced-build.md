@@ -130,6 +130,15 @@ millisecond and packets hold one command a millisecond at any frame rate. A key 
 millisecond keeps its own command, as in the original. Prediction runs one command a millisecond too, so the view
 between snapshots is as in the original, and fresher when a snapshot arrives (`tests/enhanced/test_command_rate.py`).
 
+**P0082, theater snapshots (B0149, B0165).** The theater snapshot reader (`Demo_ParseSnapshot`) copied a length
+from the film into its 16384-byte spawn debug buffer unchecked, and looped forever on a film cut short inside its
+network profile data. The enhanced reader drops a film with a bad length and ends those lists at the end of the
+message. Store MP and ZM (`docs/security.md`, `tests/enhanced/test_demo_parse_snapshot.py`).
+
+**P0081, theater entity numbers (B0150).** The theater entity reader (`Demo_ReadPacketEntities`) let a crafted
+film's entity numbers run past the 1024-entry arrays it fills. The enhanced reader stops such a frame. Store MP and
+ZM (`docs/security.md`, `tests/enhanced/test_demo_read_packet_entities.py`).
+
 **P0080, snapshot entity count (B0164).** A snapshot without a delta base could carry more entities than the
 client's 1024-entry buffer for them, or entity numbers past 0x3FF, writing past the buffer
 (`CL_ParsePacketEntities`). The enhanced merger rejects such a snapshot. Store MP and ZM (`docs/security.md`,
