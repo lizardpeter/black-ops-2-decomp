@@ -4,6 +4,8 @@
 
 #include <cstdlib>
 #include <cstring>
+#include <map>
+#include <string>
 
 extern "C"
 {
@@ -61,7 +63,38 @@ bool HasPublisherFolder() { return s_folder(); }
 int ReadPublisherFile(const char *name, u8 *out, unsigned capacity) { return s_read(1, name, out, capacity); }
 bool LocalPlayerLocation(int &latitude, int &longitude) { return s_location(&latitude, &longitude); }
 u64 LocalPlayerXuid() { return s_xuid(); }
+
+// the fileshare's files, kept here (TestFileshareFile reads them)
+static std::map<std::string, std::string> s_fileshare;
+int ReadFileshareFile(const char *name, u8 *out, unsigned capacity)
+{
+	const auto f = s_fileshare.find(name);
+	if (f == s_fileshare.end())
+		return -1;
+	if (f->second.size() > capacity)
+		return -2;
+	memcpy(out, f->second.data(), f->second.size());
+	return int(f->second.size());
+}
+bool WriteFileshareFile(const char *name, const u8 *data, unsigned size)
+{
+	s_fileshare[name] = std::string(reinterpret_cast<const char *>(data), size);
+	return true;
+}
+bool DeleteFileshareFile(const char *name) { return s_fileshare.erase(name) > 0; }
 }  // namespace LocalService
+
+extern "C" unsigned TestFileshareHttp(const char *url, const u8 *body, unsigned size, u8 *out, unsigned capacity,
+                                      unsigned *outSize)
+{
+	return LocalService::FileshareHttp(url, body, size, out, capacity, *outSize);
+}
+
+// a fileshare file's size (copied to out when it fits), or -1 when there is none
+extern "C" int TestFileshareFile(const char *name, u8 *out, unsigned capacity)
+{
+	return LocalService::ReadFileshareFile(name, out, capacity);
+}
 
 extern "C" unsigned TestAnswerAuth(unsigned title, unsigned seed, char *out, unsigned capacity)
 {

@@ -186,13 +186,28 @@ def frames(boxes):
     task("update session players", typed_task(0x15, 12, bytes.fromhex("1308000000" "0102030405060708")))
     task("delete session", typed_task(0x15, 3, bytes.fromhex("1308000000" "0102030405060708")))
     task("matchmaking, another task", typed_task(0x15, 7))
-    # fileshare listings: the MOTD's image descriptors (listAllPublisherFiles: start date, max results, offset,
-    # category), the player's slots (listFilesByOwners), file metadata by ID, and vote history (category, offset,
-    # count): none of each
-    task("publisher files", typed_task(0x32, 3, bytes.fromhex("0800000000" "030a00" "030000" "030000")))
-    task("files by owners", typed_task(0x32, 14, bytes.fromhex("6c0a0800000001000000" "0100000000000021")))
-    task("file metadata by ID", typed_task(0x32, 1, bytes.fromhex("6c0a0800000001000000" "0700000000000000")))
-    task("vote history", typed_task(0x37, 3, bytes.fromhex("030100" "0800000000" "0864000000")))
+    # the fileshare (content streaming, 0x32), with the Store client's own bytes where they were recorded: its slots
+    # as Custom Games' Save lists them (listFilesByOwners: its XUID, start date, max 100, offset, category 0: any),
+    # the save's preUpload (CustomGame_400, slot 400, 3072 bytes, category 5, its 32-byte hash, a string), a
+    # the save's postUpload, its own 377 bytes, with no PUT before it (BD_CONTENTSTREAMING_FILE_NOT_AVAILABLE), metadata for an unknown file ID,
+    # and the MOTD's image descriptors (listAllPublisherFiles: none); then vote history (category, offset, count)
+    task("files by owners", bytes.fromhex("32030e" "6e0808000000010000000100000000000021"
+                                          "0800000000" "066400" "060000" "060000" "00"))
+    task("preUpload as Custom Games' Save sends it",
+         bytes.fromhex("320305" "10437573746f6d47616d655f34303000" "069001" "08000c0000" "060500"
+                       "130820000000" "3761626435333933666436613935386432386666653536616162346564303062" "1000" "00"))
+    task("postUpload as Custom Games' Save sends it, with nothing put", bytes.fromhex("320306"
+        "10437573746f6d47616d655f34303000069001060000100008000c00000605001308ff00000000000000000000070100"
+        "0002beef00000000000000000000000000000000000000000000000000000000000000000000a0d8c2f2cae400000000"
+        "000000000000000000000000000000000000000000000200000000000042000000000000000000000000000000000000"
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        "000000000000000000000000000000000000000000000000000040544a59030000000000000000000000000000000000"
+        "00000000006e084000000008000000030000000000000005000000000000000d00000000000000000000000000000001"
+        "0000000000000001000000000000000f000000000000000100000000000021100000"))
+    task("file metadata, an unknown ID", typed_task(0x32, 1, bytes.fromhex("6e0808000000010000000700000000000000")))
+    task("publisher files", typed_task(0x32, 3, bytes.fromhex("0800000000" "060a00" "060000" "060000")))
+    task("vote history", typed_task(0x37, 3, bytes.fromhex("060100" "0800000000" "0864000000")))
     # frames the service drops the connection for (each would end it: they're checked on their own)
     bad = bytearray(client_frame(boxes, seed_of(1), typed_task(0x0C, 6)))
     bad[-1] ^= 1

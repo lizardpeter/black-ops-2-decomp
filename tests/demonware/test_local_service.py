@@ -96,6 +96,7 @@ def build(tmp):
                     str(ROOT / "enhanced/demonware/local_playlists.cpp"),
                     str(ROOT / "enhanced/demonware/local_motd.cpp"),
                     str(ROOT / "enhanced/demonware/local_codtv.cpp"),
+                    str(ROOT / "enhanced/demonware/local_fileshare.cpp"),
                     str(HERE / "host_shim.cpp"), "-o", str(so)], check=True)
     return C.CDLL(str(so))
 
@@ -402,6 +403,159 @@ def check_xuid_owner(svc, key):
     print("profile owner: the ticket's user ID and the signed-in XUID, nobody else")
 
 
+class Typed:
+    """Reads bdByteBuffer typed values (a reply's results) in order."""
+
+    def __init__(self, data):
+        self.d, self.i = data, 0
+
+    def take(self, kind, size):
+        assert self.d[self.i] == kind, (self.i, self.d[self.i], kind, self.d[self.i:self.i + 16].hex())
+        value = self.d[self.i + 1:self.i + 1 + size]
+        self.i += 1 + size
+        return value
+
+    def u16(self): return struct.unpack("<H", self.take(6, 2))[0]
+    def u32(self): return struct.unpack("<I", self.take(8, 4))[0]
+    def u64(self): return struct.unpack("<Q", self.take(10, 8))[0]
+
+    def string(self):
+        assert self.d[self.i] == 16
+        end = self.d.index(0, self.i + 1)
+        text = self.d[self.i + 1:end].decode()
+        self.i = end + 1
+        return text
+
+    def blob(self):
+        assert self.d[self.i] == 19
+        self.i += 1
+        size = self.u32()
+        data = self.d[self.i:self.i + size]
+        self.i += size
+        return data
+
+    def u64s(self):
+        assert self.d[self.i] == 110
+        self.i += 1
+        size = self.u32()
+        count = struct.unpack_from("<I", self.d, self.i)[0]
+        assert size == count * 8
+        values = list(struct.unpack_from(f"<{count}Q", self.d, self.i + 4))
+        self.i += 4 + size
+        return values
+
+    def url(self):
+        return {"url": self.string(), "type": self.u16(), "index": self.string(), "id": self.u64()}
+
+    def metadata(self):
+        keys = ("id", "created", "modified", "size", "owner", "owner_name", "slot", "name", "url", "category",
+                "metadata", "summary_size", "tags", "copies", "origin")
+        readers = (self.u64, self.u32, self.u32, self.u32, self.u64, self.string, self.u16, self.string,
+                   self.string, self.u16, self.blob, self.u32, self.u64s, self.u32, self.u64)
+        return {k: r() for k, r in zip(keys, readers)}
+
+
+def lobby_task(svc, key, plain):
+    """One task frame on a fresh connection: the reply's status and its results (decrypted, padding included)."""
+    session = C.create_string_buffer(struct.pack("<Q", 1) + key)
+    plain = bytes(4) + plain + bytes(-(4 + len(plain)) % 8)
+    mac = hmac.new(key, plain[5:], hashlib.sha1).digest()[:4]
+    seed = bytes([1, 2, 3, 4])
+    data = Cipher(TripleDES(key), modes.CBC(tiger.tiger(seed, BOXES)[:8])).encryptor().update(mac + plain[4:])
+    reply = decrypt_reply(key, bytes.fromhex(svc.frame(session, b"\x01" + seed + data, seed)))
+    status = struct.unpack_from("<I", reply, 15)[0]
+    if len(reply) < 31:
+        return status, 0, b""  # no results
+    return status, struct.unpack_from("<I", reply, 27)[0], reply[31:]
+
+
+def check_fileshare(svc, key):
+    """The fileshare end to end: a custom game saved (preUpload, the PUT, postUpload), listed, downloaded, its
+    summary put and fetched, then deleted, each as the client asks; and the HTTP side's paths."""
+    lib = svc.lib
+    lib.TestFileshareHttp.restype = C.c_uint
+    lib.TestFileshareFile.restype = C.c_int
+    out = C.create_string_buffer(1 << 16)
+
+    def http(url, body=b""):
+        size = C.c_uint(0)
+        status = lib.TestFileshareHttp(url.encode(), body, len(body), out, len(out), C.byref(size))
+        return status, out.raw[:size.value]
+
+    def task(service, number, args):
+        return lobby_task(svc, key, bytes([service, 3, number]) + args + b"\0")
+
+    def s(text): return b"\x10" + text.encode() + b"\0"
+    def u16(v): return b"\x06" + struct.pack("<H", v)
+    def u32(v): return b"\x08" + struct.pack("<I", v)
+    def u64(v): return b"\x0a" + struct.pack("<Q", v)
+    def blob(data): return b"\x13" + u32(len(data)) + data
+    def u64s(values): return b"\x6e" + u32(8 * len(values)) + struct.pack(f"<I{len(values)}Q", len(values), *values)
+    owner = 0x2100000000000001
+    game = bytes(range(256)) * 12  # 3072 bytes, as the save's preUpload says
+    pre = s("CustomGame_400") + u16(400) + u32(len(game)) + u16(5) + blob(b"7abd" * 8) + s("")
+
+    status, count, results = task(0x32, 5, pre)
+    assert (status, count) == (0, 1), (status, count)
+    put = Typed(results).url()
+    assert put["url"] == "https://fileshare.demonware.local/put/400" and put["id"] & 0xFFFF == 400, put
+    assert http(put["url"], game[:-1])[0] == 400, "a short PUT was taken"
+    assert http(put["url"], game)[0] == 200
+    tags = [1, 2, 3, 4]
+    # postUpload as the Store client sends it: name, slot, the bdURL's server type and index, size, category,
+    # metadata, tags (pairs), a string
+    post = s("CustomGame_400") + u16(400) + u16(0) + s("") + u32(len(game)) + u16(5) + blob(b"meta") + u64s(tags) + s("")
+    status, count, results = task(0x32, 6, post)
+    assert (status, count) == (0, 1) and Typed(results).u64() == put["id"], (status, count)
+    assert lib.TestFileshareFile(b"file400", out, len(out)) == len(game) and out.raw[:len(game)] == game
+
+    def listing(category=0, who=owner):
+        status, count, results = task(0x32, 14, u64s([who]) + u32(0) + u16(100) + u16(0) + u16(category))
+        assert status == 0, status
+        reader = Typed(results)
+        return [reader.metadata() for _ in range(count)]
+    files = listing()
+    assert len(files) == 1, files
+    f = files[0]
+    assert (f["id"], f["size"], f["slot"], f["name"], f["category"], f["metadata"], f["tags"], f["owner"]) == \
+        (put["id"], len(game), 400, "CustomGame_400", 5, b"meta", tags, owner), f
+    assert f["url"].endswith("/get/400") and f["summary_size"] == 0
+    assert listing(category=5) and not listing(category=3), "the category filter"
+    assert not listing(who=0x0009000000000001), "another player's files were listed"
+
+    status, count, results = task(0x32, 9, u64(put["id"]) + u32(len(game)))
+    assert (status, count) == (0, 1)
+    assert http(Typed(results).metadata()["url"]) == (200, game), "the download"
+    assert task(0x32, 9, u64(put["id"] + 1) + u32(1))[0] == 2000, "an unknown file was offered"
+    status, count, results = task(0x32, 1, u64s([put["id"], put["id"] + 1]))
+    assert (status, count) == (0, 1) and Typed(results).metadata()["slot"] == 400
+
+    summary = b"a thumbnail and a description"
+    status, count, results = task(0x32, 0x11, u64(put["id"]) + u32(len(summary)) + u64s(tags) + blob(b"h" * 32))
+    assert (status, count) == (0, 1)
+    summary_url = Typed(results).url()["url"]
+    assert summary_url.endswith("/summary-put/400") and http(summary_url, summary)[0] == 200
+    assert task(0x32, 0x12, u64(put["id"]) + u32(len(summary)))[0] == 0
+    assert listing()[0]["summary_size"] == len(summary)
+    status, count, results = task(0x32, 0x13, u64(put["id"]))
+    meta = Typed(results).metadata()
+    assert (status, meta["size"]) == (0, len(summary)) and http(meta["url"]) == (200, summary)
+
+    base = "https://fileshare.demonware.local/"
+    for path in ("get/401", "get/", "get/4x0", "get/../index", "put/400", "summary-put/401", "index", "delete/401"):
+        assert http(base + path)[0] in (404, 400), path
+    assert http("https://example.com/get/400")[0] == 0, "a URL that isn't the service's was answered"
+
+    status, count, results = task(0x32, 8, u16(400))
+    assert (status, count) == (0, 1)
+    delete_url = Typed(results).url()["url"]
+    assert delete_url.endswith("/delete/400") and http(delete_url)[0] == 200
+    assert not listing() and task(0x32, 8, u16(400))[0] == 2000
+    assert lib.TestFileshareFile(b"file400", out, len(out)) == -1 and lib.TestFileshareFile(b"summary400", out, 1) == -1
+    assert lib.TestFileshareFile(b"index", out, len(out)) > 0, "the index wasn't kept"
+    print("fileshare: a custom game saved, listed, downloaded, its summary, deleted; the HTTP paths", flush=True)
+
+
 def check_publisher_folder(svc, key):
     """A folder of publisher files in place of the generated ones."""
     svc.p.folder = True
@@ -443,6 +597,7 @@ def main(exe, write=False):
         check_heatmap(svc, traffic.KEY)
         check_motd()
         check_codtv()
+        check_fileshare(svc, traffic.KEY)
         check_xuid_owner(svc, traffic.KEY)
         assert svc.p.profile.get("a b/../c:d") == bytes([4]), "a profile file's name wasn't kept as given"
 

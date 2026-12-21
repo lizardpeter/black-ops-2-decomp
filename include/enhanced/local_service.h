@@ -5,6 +5,7 @@
 #pragma once
 
 typedef unsigned char u8;
+typedef unsigned short u16;
 typedef unsigned long long u64;
 
 namespace LocalService
@@ -18,6 +19,10 @@ constexpr u64 ticketLifetimeMs = 60 * 1000;
 constexpr unsigned maxProfileFiles = 128;
 // The largest file one reply carries: five bytes before the cipher blocks and 37 before the blob's data.
 constexpr unsigned maxStorageFile = (frameLimit - 5) / 8 * 8 - 37;
+// The fileshare (enhanced/demonware/local_fileshare.cpp): the URLs the service hands out for its HTTP transfers, and
+// the largest file it keeps
+constexpr char fileshareUrl[] = "https://fileshare.demonware.local/";
+constexpr unsigned maxFileshareFile = 64u << 20;
 
 // Demonware result codes
 enum : unsigned
@@ -26,6 +31,9 @@ enum : unsigned
 	BD_HANDLE_TASK_FAILED = 4,
 	BD_SERVICE_NOT_AVAILABLE = 108,
 	BD_NO_FILE = 1000,
+	BD_CONTENTSTREAMING_FILE_NOT_AVAILABLE = 2000,
+	BD_CONTENTSTREAMING_STORAGE_SPACE_EXCEEDED = 2001,
+	BD_CONTENTSTREAMING_NUM_FILES_EXCEEDED = 2002,
 };
 
 // ---- what the platform provides ----
@@ -52,6 +60,11 @@ bool LocalPlayerLocation(int &latitude, int &longitude);
 // The XUID the client signed in with (its Live_GetXuid, the owner it names its storage files by): 0 when the platform
 // had no user to sign in
 u64 LocalPlayerXuid();
+// The player's fileshare files (kept by the platform, under the names the core gives): as the profile's files, and
+// DeleteFileshareFile to remove one.
+int ReadFileshareFile(const char *name, u8 *out, unsigned capacity);
+bool WriteFileshareFile(const char *name, const u8 *data, unsigned size);
+bool DeleteFileshareFile(const char *name);
 
 // The multiplayer playlists the generated online WAD carries (enhanced/demonware/local_playlists.cpp)
 extern const char playlistsMp[];
@@ -61,6 +74,11 @@ extern const char motd[];
 extern const char codtv[];
 
 // ---- the core ----
+
+// An HTTP request to one of the service's fileshare URLs (fileshareUrl): the HTTP status, with the reply's body in
+// out (outSize bytes); 0 when the URL isn't the service's.
+unsigned FileshareHttp(const char *url, const u8 *body, unsigned bodySize, u8 *out, unsigned capacity,
+                       unsigned &outSize);
 
 // The Store auth reply for a sign-in (the JSON the game's parser reads, with the tickets the lobby will accept), or
 // 0 when it can't be issued (too many sign-ins pending, or no randomness).

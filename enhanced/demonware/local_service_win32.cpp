@@ -74,6 +74,7 @@ WINBASEAPI void WINAPI InitializeCriticalSection(LPCRITICAL_SECTION);
 WINBASEAPI unsigned long long WINAPI GetTickCount64();
 WINBASEAPI void WINAPI GetSystemTimeAsFileTime(FileTime *);
 WINBASEAPI DWORD WINAPI GetFileAttributesW(const wchar_t *);
+WINBASEAPI BOOL WINAPI DeleteFileW(const wchar_t *);
 WINBASEAPI BOOL WINAPI CreateDirectoryW(const wchar_t *, void *);
 WINBASEAPI DWORD WINAPI GetLastError();
 WINBASEAPI BOOL WINAPI MoveFileExW(const wchar_t *, const wchar_t *, DWORD);
@@ -97,7 +98,7 @@ volatile long s_state;  // 0 not started, 1 starting, 2 started
 BCRYPT_ALG_HANDLE s_des, s_hmac;
 SOCKET s_listener = invalidSocket;
 unsigned short s_lobbyPort;  // the listener's port (network order), 0 when it isn't listening
-wchar_t s_profileDir[300], s_publisherDir[300];
+wchar_t s_profileDir[300], s_fileshareDir[300], s_publisherDir[300];
 bool s_publisherFolder;
 
 bool Utf16(const char *in, wchar_t *out, int capacity)
@@ -165,7 +166,11 @@ void Directories()
 	// the profile's files: <save folder>\demonware\ (the folder is made on the first write)
 	wchar_t save[260];
 	if (t6_store_save_path[0] && Utf16(t6_store_save_path, save, 260))
+	{
 		FilePath(save, "", s_profileDir, 300, L"\\demonware\\");
+		// the fileshare's files: <save folder>\demonware\fileshare\ (enhanced/demonware/local_fileshare.cpp)
+		FilePath(save, "", s_fileshareDir, 300, L"\\demonware\\fileshare\\");
+	}
 	// publisher files: <exe folder>\publisher\, when it exists
 	wchar_t exe[260];
 	DWORD n = GetModuleFileNameW(nullptr, exe, 260);
@@ -319,7 +324,8 @@ unsigned short LocalDemonware_LobbyPort()
 
 namespace
 {
-// The native WinHTTP response object the auth pump reads (BdConstructWinHttpResponse)
+// The native WinHTTP response object (bdHTTPResponseWinHTTP, made by BdConstructWinHttpResponse) the auth pump and
+// the content streaming HTTP wrapper read
 struct AuthRequest
 {
 	unsigned char prefix[0x14];
@@ -333,8 +339,11 @@ struct AuthRequest
 	unsigned char beforeDownloadLength[0x60 - 0x3c];
 	DWORD downloadLength;
 	DWORD sentLength;
+	unsigned char beforeUrl[0x88 - 0x68];
+	wchar_t url[0x810];  // as WinHttpCrackUrl takes it (BdBeginWinHttpRequest)
 };
 static_assert(__builtin_offsetof(AuthRequest, download) == 0x20, "AuthRequest");
+static_assert(__builtin_offsetof(AuthRequest, url) == 0x88, "AuthRequest");
 static_assert(__builtin_offsetof(AuthRequest, upload) == 0x30, "AuthRequest");
 static_assert(__builtin_offsetof(AuthRequest, downloadLength) == 0x60, "AuthRequest");
 }  // namespace
@@ -353,6 +362,33 @@ bool LocalDemonware_AnswerAuth(void *request, unsigned titleId)
 	auth.sentLength = auth.uploadLength;
 	auth.downloadLength = length;
 	return true;
+}
+
+bool LocalDemonware_AnswerHttp(void *request)
+{
+	auto &http = *static_cast<AuthRequest *>(request);
+	char url[0x810];
+	unsigned i = 0;
+	for (; i + 1 < sizeof(url) && http.url[i]; ++i)
+	{
+		if (http.url[i] > 0x7E)
+			return false;  // not one of the service's (they are plain ASCII)
+		url[i] = char(http.url[i]);
+	}
+	url[i] = 0;
+	for (unsigned k = 0; k + 1 < sizeof(LocalService::fileshareUrl); ++k)
+		if (url[k] != LocalService::fileshareUrl[k])
+			return false;
+	LocalDemonware_Start();
+	unsigned length = 0;
+	const unsigned status =
+		LocalService::FileshareHttp(url, static_cast<const u8 *>(http.upload), http.upload ? http.uploadLength : 0,
+		                            reinterpret_cast<u8 *>(http.download), http.download ? http.downloadCapacity : 0,
+		                            length);
+	http.status = status;
+	http.sentLength = http.upload ? http.uploadLength : 0;
+	http.downloadLength = length;
+	return status != 0;
 }
 
 // The XUID the client's sign-in stores through GdkUserGetId (MP 14034EB80, ZM 14034F330): 0 with no GDK user
@@ -434,6 +470,37 @@ bool WriteProfileFile(const char *name, const u8 *data, unsigned size)
 	CloseHandle(file);
 	constexpr DWORD replaceExisting = 1, writeThrough = 8;
 	return ok && MoveFileExW(temporary, path, replaceExisting | writeThrough);
+}
+
+int ReadFileshareFile(const char *name, u8 *out, unsigned capacity)
+{
+	wchar_t path[600];
+	if (!s_fileshareDir[0] || !FilePath(s_fileshareDir, name, path, 600))
+		return -1;
+	const int size = ReadWholeFile(path, out, capacity);
+	return size < 0 ? -1 : size;
+}
+
+bool WriteFileshareFile(const char *name, const u8 *data, unsigned size)
+{
+	wchar_t path[600], temporary[600];
+	if (!s_fileshareDir[0] || !EnsureDirectory(s_profileDir) || !EnsureDirectory(s_fileshareDir) ||
+	    !FilePath(s_fileshareDir, name, path, 600) || !FilePath(s_fileshareDir, name, temporary, 600, L".tmp"))
+		return false;
+	const HANDLE file = CreateFileW(temporary, GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+	if (file == INVALID_HANDLE_VALUE)
+		return false;
+	DWORD written = 0;
+	const bool ok = (!size || WriteFile(file, data, size, &written, nullptr)) && written == size;
+	CloseHandle(file);
+	constexpr DWORD replaceExisting = 1, writeThrough = 8;
+	return ok && MoveFileExW(temporary, path, replaceExisting | writeThrough);
+}
+
+bool DeleteFileshareFile(const char *name)
+{
+	wchar_t path[600];
+	return s_fileshareDir[0] && FilePath(s_fileshareDir, name, path, 600) && DeleteFileW(path);
 }
 
 bool HasPublisherFolder() { return s_publisherFolder; }

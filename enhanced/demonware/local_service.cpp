@@ -16,57 +16,31 @@
 //   platform), publisher files (0x0A/7: a folder of them when there is one, else generated playlist and league
 //   bundles (with the message of the day) and the globe's heatmap), server time (0x0C/6), region (0x1B/3: "Local"),
 //   groups (0x1C/1 set, 0x1C/4 counts: the player counts), matchmaking (0x15/5 findSessions: none, so the client hosts; 0x15/1 createSession: a
-//   new 8-byte session ID; 0x15/2, 3, 12 update, delete, update players: acknowledged), content streaming listings
-//   and vote history (0x32/1, 3, 14 and 0x37/3: none).
+//   new 8-byte session ID; 0x15/2, 3, 12 update, delete, update players: acknowledged), content streaming (0x32:
+//   the fileshare, local_fileshare.cpp) and vote history (0x37/3: none).
 //   Everything else, the bandwidth test included, gets BD_SERVICE_NOT_AVAILABLE.
 // (the Store builds, and tests/demonware's host build)
 #if defined(T6_STORE) || defined(T6_HOST_TEST)
-#include "enhanced/local_service.h"
+#include "enhanced/local_service_core.h"
 
 #include <string.h>
 
 namespace LocalService
 {
+namespace core
+{
+// The local player is the ticket's user ID or the XUID the client signed in with: the client names its own storage
+// files by its XUID, not by the ticket's ID (on Demonware the two are the same)
+bool IsLocalUser(u64 id) { return id == localUserID || id == LocalPlayerXuid(); }
+}  // namespace core
+
 namespace
 {
-// ---- little helpers over a byte buffer ----
-struct Out
-{
-	u8 *data;
-	unsigned size, capacity;
-	bool ok = true;
-
-	void Bytes(const void *p, unsigned n)
-	{
-		if (size + n > capacity)
-		{
-			ok = false;
-			return;
-		}
-		memcpy(data + size, p, n);
-		size += n;
-	}
-	void Byte(u8 b) { Bytes(&b, 1); }
-	void U32(unsigned v)
-	{
-		const u8 b[4] = {u8(v), u8(v >> 8), u8(v >> 16), u8(v >> 24)};
-		Bytes(b, 4);
-	}
-	void U64(u64 v)
-	{
-		U32(unsigned(v));
-		U32(unsigned(v >> 32));
-	}
-	void U32BE(unsigned v)
-	{
-		const u8 b[4] = {u8(v >> 24), u8(v >> 16), u8(v >> 8), u8(v)};
-		Bytes(b, 4);
-	}
-	void Text(const char *s) { Bytes(s, unsigned(strlen(s))); }
-};
-
-unsigned U32(const u8 *p) { return p[0] | p[1] << 8 | p[2] << 16 | unsigned(p[3]) << 24; }
-u64 U64(const u8 *p) { return U32(p) | u64(U32(p + 4)) << 32; }
+using core::Out;
+using core::Reply;
+using core::U32;
+using core::U64;
+using core::IsLocalUser;
 
 // ---- tickets ----
 struct Pending
@@ -140,20 +114,10 @@ void Base64(Out &out, const u8 *data, unsigned size)
 }
 
 // ---- tasks ----
-// The local player is the ticket's user ID or the XUID the client signed in with: the client names its own storage
-// files by its XUID, not by the ticket's ID (on Demonware the two are the same)
-bool IsLocalUser(u64 id) { return id == localUserID || id == LocalPlayerXuid(); }
 
 u64 s_nextConnection, s_nextTransaction;  // under Lock()
 u8 s_presence[32];
 unsigned s_presenceSize;
-
-struct Reply
-{
-	unsigned status;
-	Out results;  // the results, back to back
-	unsigned count;
-};
 
 unsigned UpdatePresence(const u8 *p, unsigned n)
 {
@@ -576,8 +540,8 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 		return;  // the local profile has no league teams or team members
 	else if (service == 0x37 && task == 3)
 		return;  // bdVoteRank getVoteHistory: the local player hasn't voted on anything
-	else if (service == 0x32 && (task == 1 || task == 3 || task == 14))
-		return;  // content streaming: file metadata by ID, publisher files, files by owners: none yet
+	else if (service == 0x32)
+		core::FileshareTask(task, p, n, r);  // content streaming: the fileshare (local_fileshare.cpp)
 	else if (service == 0x15 && task == 5)
 		return;  // findSessions: there are no other sessions, so the client hosts its own
 	else if (service == 0x15 && task == 1)

@@ -549,8 +549,7 @@ launch option and no separate program. The first lookup of a Demonware host star
   classes but never got them back (all three startup reads failed).
 - **Fileshare** (Theater's films, screenshots, custom games, emblems): the client lists a player's files with content
   streaming (0x32/0E listFilesByOwners, through LiveFileshare_UpdateSlots, and only for a non-zero XUID), its votes
-  with bdVoteRank getVoteHistory (0x37/03), and the MOTD's images with listAllPublisherFiles (0x32/03). The service
-  answers them with no files and no votes. The menus built on them (Theater's Select Film, COD TV, a player's
+  with bdVoteRank getVoteHistory (0x37/03), and the MOTD's images with listAllPublisherFiles (0x32/03). The menus built on them (Theater's Select Film, COD TV, a player's
   channel, the emblem and custom game browsers) find their folders in the COD TV tree: `codtv-mp.json` /
   `codtv-zm.json` in the online WAD (`enhanced/demonware/local_codtv.cpp`, parsed by 1403EDE00), and without it
   `Engine.GetCodtvRoot` found nothing and every one closed with "An error occured while accessing the File Manager".
@@ -560,8 +559,28 @@ launch option and no separate program. The first lookup of a Demonware host star
   generated tree has a root for each ref the menus open (recents, community, playerchannel, customgames, emblems,
   combatrecord, leagueidentity), each a folder of user-storage dwfolders. In the Wine run Select Film opened Recent
   Games (My Films, My Clips) and COD TV its four folders, each "There are no items available in this category".
-  Files themselves move over HTTP to each file's URL (bdURL from preUpload
-  0x32/05 and preDownload 0x32/09), which needs a local HTTP endpoint.
+  The local player's own files are kept (`enhanced/demonware/local_fileshare.cpp`), under `save\demonware\fileshare\`:
+  an `index` of up to 128 records (slot, name, category, size, times, the client's metadata blob up to 512 bytes,
+  up to 16 tag pairs, the summary's size) and `file<slot>` / `summary<slot>`. A file's ID is `0x5436460000000000`
+  plus its slot. Saving goes preUpload (0x32/05: name, slot, size, category, a 32-byte hash, a string), which answers
+  the URL to put the file to; the PUT; then postUpload (0x32/06: name, slot, the URL's server type and index, size,
+  category, metadata, tags, a string), which records it and answers its ID. listFilesByOwners lists the local
+  player's files (anyone else has none), filtered by category (0 is any) with its offset and count;
+  getFileMetaDataByID, preDownload (0x32/09) and preDownloadSummary (0x32/13) answer a file's metadata and its URL;
+  preDelete (0x32/08) the URL to delete it; preUploadSummary and postUploadSummary (0x32/11, 0x32/12) a film's
+  summary. An unknown file is `BD_CONTENTSTREAMING_FILE_NOT_AVAILABLE` (2000), a full index
+  `BD_CONTENTSTREAMING_NUM_FILES_EXCEEDED` (2002); publisher files and votes are still none.
+  The files themselves move over HTTPS to those URLs (`https://fileshare.demonware.local/put/<slot>`, `get/`,
+  `delete/`, `summary-put/`, `summary-get/`), and the Store client's HTTP never reached the network: its WinHTTP
+  worker (140877550) first asks XNetworkingQuerySecurityInformationForUrlUtf16Async about the URL and only starts the
+  request (140874870) in that query's callback, which without GDK networking never comes. P0083 replaces
+  bdHTTPRequest::start (`BdStartHttpRequest`, `enhanced/demonware/bd_http_request.cpp`): it builds the same response
+  object and answers the service's URLs in process (a PUT of the size preUpload was told, 200; a GET, the file; a
+  DELETE, the record and its files gone; anything else of ours 404), and fails the rest as a connection error, as
+  before. In the Wine run (with a test XUID set, since Wine has no GDK user) Custom Games' Save said "The custom
+  game was saved successfully", its slots showed 1 / 5, the File Manager listed and deleted it, and Change Game
+  Mode > Saved loaded it back with its rules. The File Manager's Author line stays empty there; the metadata
+  carries the gamertag.
 - **Publisher files:** generated English bundles for multiplayer and Zombies (`online_tu17_mp_english.wad`,
   `online_tu17_zm_english.wad`: the playlists and synthetic league data). A folder named `publisher` beside
   the exe replaces them: its files are served by name (plain file names only, each fitting one lobby frame). The
@@ -635,7 +654,10 @@ A loopback Wine run of the multiplayer client at the main menu, the services nam
 | 43/05 | bdEventLog recordEventsMixed | not available |
 | 04/03 | bdStats (leaderboards) | not available |
 | 15/05 | bdMatchMaking findSessions (Find Match) | no sessions |
-| 32/01, 32/03, 32/0E | bdContentStreaming getFileMetaDataByID, listAllPublisherFiles, listFilesByOwners | none |
+| 32/0E, 32/01 | bdContentStreaming listFilesByOwners, getFileMetaDataByID | the local player's files |
+| 32/05, 32/06 | bdContentStreaming preUpload, postUpload (Custom Games' Save) | a URL, then the file's ID |
+| 32/09, 32/08 | bdContentStreaming preDownload, preDelete | the file and its URL |
+| 32/03 | bdContentStreaming listAllPublisherFiles | none |
 | 37/03 | bdVoteRank getVoteHistory (fileshare votes) | none |
 | 15/01 | bdMatchMaking createSession (hosting) | a new session ID |
 | 15/02, 15/0C, 15/03 | bdMatchMaking updateSession, updateSessionPlayers, deleteSession | acknowledged |

@@ -15,6 +15,9 @@ void LocalDemonware_Start();
 unsigned short LocalDemonware_LobbyPort();
 // Answers the auth request formed for the native response (the HTTP request object): true when it holds a reply.
 bool LocalDemonware_AnswerAuth(void *request, unsigned titleId);
+// Answers an HTTP request to one of the service's fileshare URLs (the native response object, as
+// bdHTTPRequest::start makes it): true when the URL is the service's, with the response's status and body filled.
+bool LocalDemonware_AnswerHttp(void *request);
 void LocalDemonware_Trace(const char *event);
 void IdentityAudit_Enable();
 bool IdentityAudit_IsEnabled();
