@@ -14,7 +14,7 @@
 // - Tasks answered: the console report (0x26/4, acknowledged and dropped), rich presence (0x44/1 set, 0x44/2 query),
 //   league teams and members (0x51/2, 6, 8: none), the profile's files (0x0A/1 upload, 0x0A/3 get, kept by the
 //   platform), publisher files (0x0A/7: a folder of them when there is one, else generated playlist and league
-//   bundles and the globe's heatmap), server time (0x0C/6), region (0x1B/3: "Local"), groups (0x1C/1 set, 0x1C/4
+//   bundles (with the message of the day) and the globe's heatmap), server time (0x0C/6), region (0x1B/3: "Local"), groups (0x1C/1 set, 0x1C/4
 //   counts: the player counts), matchmaking (0x15/5 findSessions: none, so the client hosts; 0x15/1 createSession: a
 //   new 8-byte session ID; 0x15/2, 3, 12 update, delete, update players: acknowledged).
 //   Everything else, the bandwidth test included, gets BD_SERVICE_NOT_AVAILABLE.
@@ -407,11 +407,14 @@ void Zlib(Out &out, const char *text) { Zlib(out, text, unsigned(strlen(text)));
 // compressed size, size and offset), then each entry's zlib data.
 unsigned Bundle(u8 *buffer, unsigned capacity, const char *playlist)
 {
-	const char *const names[] = {playlist, "leagues.info"};
-	// the multiplayer playlists (local_playlists.cpp); Zombies' are empty yet
-	const char *const texts[] = {!strcmp(playlist, "playlists_mp.info") ? playlistsMp : "version 1\n",
-	                             "{\"version\":1,\"leagues\":[{\"name\":\"Local\"}],\"divisions\":[{\"name\":\"Local\"}]}"};
-	constexpr unsigned headerSize = 16, entrySize = 44, entries = 2;
+	const bool mp = !strcmp(playlist, "playlists_mp.info");
+	const char *const names[] = {playlist, "leagues.info", mp ? "motd-mp-english.json" : "motd-zm-english.json"};
+	// the multiplayer playlists (local_playlists.cpp; Zombies' are empty yet) and the message of the day
+	// (local_motd.cpp)
+	const char *const texts[] = {mp ? playlistsMp : "version 1\n",
+	                             "{\"version\":1,\"leagues\":[{\"name\":\"Local\"}],\"divisions\":[{\"name\":\"Local\"}]}",
+	                             motd};
+	constexpr unsigned headerSize = 16, entrySize = 44, entries = 3;
 	if (capacity < headerSize + entries * entrySize)
 		return 0;
 	memset(buffer, 0, headerSize + entries * entrySize);

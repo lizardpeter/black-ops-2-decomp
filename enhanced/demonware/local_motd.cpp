@@ -1,0 +1,28 @@
+// enhanced/demonware/local_motd.cpp: the message of the day the local Demonware service puts in the online WADs it
+// generates (motd-mp-english.json, motd-zm-english.json), as the Store client's MOTD parser (14040A860, called from
+// LiveStorage_ProcessOnlineWAD) reads it:
+//
+// - An object whose first five pairs are, in any order: version (must be 3), motdVersion (the menu shows a message
+//   once per version: raise it when the text changes), singleView (true: once per version; false: again every
+//   motdDelay seconds), expiration (UTC seconds: shown only before it), imageCategory.
+// - Then "data": the messages, each an object of "vis", the name of a global Lua function the menus define, called
+//   with the controller (the entry applies when it returns more than 0: the main menu's MOTD_ShowDefaultMsg, or
+//   MOTD_ShowTrialDLC1Msg), then "motd": title (64 characters), message (1024), image (a material, 32), action,
+//   actionContext, actionString; then optionally "banner". A later entry that applies overwrites an earlier one.
+// - Then optionally "elite" (eliteImage, founderImage).
+//
+// Numbers are read with atoi; strings are taken as written, without escapes. A key the parser doesn't know fails
+// the whole file, and with no message the menu shows none.
+#if defined(T6_STORE) || defined(T6_HOST_TEST)
+#include "enhanced/local_service.h"
+
+namespace LocalService
+{
+extern const char motd[] =
+	R"({"version":3,"motdVersion":1,"singleView":true,"expiration":2147483647,"imageCategory":0,)"
+	R"("data":[{"vis":"MOTD_ShowDefaultMsg","motd":{"title":"Welcome to Black Ops II","message":)"
+	R"("You're connected to the local online service. Public Match hosts a lobby of your own, and your stats )"
+	R"(and classes are saved on this PC. Playing with other people needs an online server, which isn't here )"
+	R"(yet."}}]})";
+}  // namespace LocalService
+#endif

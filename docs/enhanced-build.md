@@ -531,6 +531,16 @@ launch option and no separate program. The first lookup of a Demonware host star
   `playlist_leaguematch`, `playlist_wagermatch` and `playlist_solomatch`), and names and descriptions are shown as
   written (marked localized), so they are English text, not localize keys. Zombies' playlist file is still empty.
   Choosing a playlist starts matchmaking (below).
+- **Message of the day**: the bundles also carry `motd-mp-english.json` / `motd-zm-english.json`
+  (`enhanced/demonware/local_motd.cpp`), which LiveStorage_ProcessOnlineWAD hands to MOTD_Parse (14040A860, the
+  server's ui/ui_motd.cpp handlers): five header pairs (version 3, motdVersion, singleView, expiration, imageCategory),
+  then `data`, each entry `vis` (a global Lua function the menus define, called with the controller:
+  `MOTD_ShowDefaultMsg` or `MOTD_ShowTrialDLC1Msg`) and `motd` (title, message, image, action...), then optional
+  `elite`. Numbers go through atoi, strings are taken as written, and an unknown key fails the file. ShouldShowMOTD
+  shows it on entering Online while its motdVersion is above the profile's `motdVersionViewed` (single view) and
+  before expiration; Accept records the version, so raise motdVersion when the text changes. In the Wine run the
+  popup came up with the title and message; its image area keeps a loading spinner (B0165), since no image
+  descriptors are served (content streaming 0x32/03).
 - **Matchmaking** (bdMatchMaking, 0x15): Find Match searches with findSessions (5), twice; the service finds no
   sessions, so the client hosts its own with createSession (1), whose reply is the session's 8-byte ID (a typed blob),
   then keeps it current with updateSession (2) and updateSessionPlayers (12) and searches again every few seconds;
