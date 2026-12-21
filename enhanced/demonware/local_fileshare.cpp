@@ -149,11 +149,7 @@ void PutUrl(Reply &r, const char *kind, unsigned slot)
 	++r.count;
 }
 
-u64 Owner()
-{
-	const u64 xuid = LocalPlayerXuid();
-	return xuid ? xuid : localUserID;
-}
+u64 Owner() { return AccountUserId(); }
 
 // bdFileMetaData, as bdFileMetaData::deserialize reads it; url names where the bytes are, size their size
 void PutMetaData(Reply &r, const Record &record, const char *kind, unsigned size)
@@ -166,7 +162,9 @@ void PutMetaData(Reply &r, const Record &record, const char *kind, unsigned size
 	PutUInt32(o, record.modified);
 	PutUInt32(o, size);
 	PutUInt64(o, Owner());
-	PutString(o, "Local Player");
+	char name[accountNameSize];
+	AccountName(name);
+	PutString(o, name);
 	PutUInt16(o, record.slot);
 	PutString(o, record.name);
 	PutString(o, url);

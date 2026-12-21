@@ -4,9 +4,9 @@
 // core to the traffic in tests/demonware/vectors.py: the protocol's contract for any other implementation):
 //
 // - Auth: a sign-in gets the Store auth reply {"auth_task":45,"code":700,...} with two 128-byte tickets: the client
-//   ticket the game's parser reads (magic DEADBDEF, title, user ID, "Local Player", a fresh 24-byte session key) and an
-//   opaque server ticket the game hands to the lobby. Each server ticket is accepted once, within a minute, for its
-//   title, and brings its session key with it.
+//   ticket the game's parser reads (magic DEADBDEF, title, the account's user ID, the player's name, a fresh 24-byte
+//   session key) and an opaque server ticket the game hands to the lobby. Each server ticket is accepted once, within
+//   a minute, for its title, and brings its session key with it.
 // - Lobby handshake: the client's hello (C8 00 00 00 FF FF 00 00), then a frame packing its title and server ticket
 //   least significant bit first; the reply is the connection ID.
 // - Lobby tasks: frames of a seed and Triple DES CBC data (the IV is the client's Tiger-based one for the seed),
@@ -29,9 +29,8 @@ namespace LocalService
 {
 namespace core
 {
-// The local player is the ticket's user ID or the XUID the client signed in with: the client names its own storage
-// files by its XUID, not by the ticket's ID (on Demonware the two are the same)
-bool IsLocalUser(u64 id) { return id == localUserID || id == LocalPlayerXuid(); }
+// The local player is the account's user ID: the ticket's, and the XUID the client names its own storage files by
+bool IsLocalUser(u64 id) { return id && id == AccountUserId(); }
 }  // namespace core
 
 namespace
@@ -595,10 +594,14 @@ unsigned AnswerAuth(unsigned titleId, unsigned ivSeed, char *out, unsigned capac
 	u8 client[ticketSize] = {0xDE, 0xAD, 0xBD, 0xEF}, server[ticketSize];
 	Out c{client + 5, 0, 4};
 	c.U32(titleId);
+	const u64 user = AccountUserId();
 	Out u{client + 25, 0, 8};
-	u.U64(localUserID);
-	memcpy(client + 33, "Local Player", 12);
-	if (!titleId || !Random(client + 97, keySize) || !Random(server, ticketSize))
+	u.U64(user);
+	// the name (it has room up to the session key, 64 bytes)
+	char name[accountNameSize];
+	AccountName(name);
+	memcpy(client + 33, name, strlen(name));
+	if (!titleId || !user || !Random(client + 97, keySize) || !Random(server, ticketSize))
 		return 0;
 	if (!AddTicket(server, titleId, client + 97, MonotonicMs()))
 		return 0;

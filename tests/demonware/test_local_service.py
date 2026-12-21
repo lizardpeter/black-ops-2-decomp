@@ -27,6 +27,7 @@ import vectors as traffic
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+# the account the test platform keeps (any user ID an account file holds; the recorded client traffic carries this one)
 LOCAL_USER = 0x2100000000000001
 U8P = C.POINTER(C.c_ubyte)
 
@@ -41,7 +42,8 @@ class Platform:
         self.unix, self.ms = 1_700_000_000, 0
         self.profile, self.publisher, self.folder = {}, {}, False
         self.location = None  # (latitude, longitude) in hundredths of a degree
-        self.xuid = 0  # the XUID the client signed in with (0: no GDK user)
+        self.account = account_file(LOCAL_USER)  # the account file (None: none yet)
+        self.name = b"Player"  # the name setting
         self.traces = []
 
     def des(self, encrypt, key, iv, data, size):
@@ -69,8 +71,11 @@ class Platform:
         return self.ms if monotonic else self.unix
 
     def read(self, publisher, name, out, capacity):
-        files = self.publisher if publisher else self.profile
-        data = files.get(C.string_at(name).decode("latin-1"))
+        if publisher == 2:
+            data = self.account
+        else:
+            files = self.publisher if publisher else self.profile
+            data = files.get(C.string_at(name).decode("latin-1"))
         if data is None:
             return -1
         if len(data) > capacity:
@@ -88,6 +93,18 @@ class Platform:
         self.profile[C.string_at(name).decode("latin-1")] = bytes(data[:size]) if size else b""
         return 1
 
+    def write_account(self, data, size):
+        self.account = bytes(data[:size])
+        return 1
+
+    def player_name(self, out, size):
+        C.memmove(out, self.name[:size - 1] + b"\0", min(len(self.name) + 1, size))
+
+
+def account_file(user):
+    """An account file as local_account.cpp keeps it: "T6AC", version 1, the user ID."""
+    return struct.pack("<4sIQ", b"T6AC", 1, user)
+
 
 def build(tmp):
     so = Path(tmp) / "local_service.so"
@@ -98,6 +115,7 @@ def build(tmp):
                     str(ROOT / "enhanced/demonware/local_codtv.cpp"),
                     str(ROOT / "enhanced/demonware/local_fileshare.cpp"),
                     str(ROOT / "enhanced/demonware/local_motd_image.cpp"),
+                    str(ROOT / "enhanced/demonware/local_account.cpp"),
                     str(HERE / "host_shim.cpp"), "-o", str(so)], check=True)
     return C.CDLL(str(so))
 
@@ -115,10 +133,11 @@ class Service:
                  C.CFUNCTYPE(C.c_int, C.c_char_p, U8P, C.c_uint),
                  C.CFUNCTYPE(C.c_int),
                  C.CFUNCTYPE(C.c_int, C.POINTER(C.c_int), C.POINTER(C.c_int)),
-                 C.CFUNCTYPE(C.c_ulonglong)]
+                 C.CFUNCTYPE(C.c_int, U8P, C.c_uint),
+                 C.CFUNCTYPE(None, U8P, C.c_uint)]
         fns = [platform.des, platform.hmac, platform.iv, platform.rand, platform.clock,
                lambda e: platform.traces.append(e), platform.read, platform.write, lambda: platform.folder,
-               platform.where, lambda: platform.xuid]
+               platform.where, platform.write_account, platform.player_name]
         self.callbacks = [t(f) for t, f in zip(types, fns)]  # kept alive
         lib.Setup(*self.callbacks)
         lib.TestAnswerAuth.restype = C.c_uint
@@ -214,7 +233,7 @@ def check_auth(svc):
     client, server = base64.b64decode(response["client_ticket"]), base64.b64decode(response["server_ticket"])
     assert len(client) == len(server) == 128
     assert client[:4] == bytes([0xDE, 0xAD, 0xBD, 0xEF]) and struct.unpack_from("<I", client, 5)[0] == 2410
-    assert struct.unpack_from("<Q", client, 25)[0] == LOCAL_USER and client[33:45] == b"Local Player"
+    assert struct.unpack_from("<Q", client, 25)[0] == LOCAL_USER and client[33:40] == b"Player\0", client[25:45]
     assert json.loads(response["extra_data"]) == {"sbx": "RETAIL", "dpi": "LOCAL"}
     assert svc.auth(0) is None, "a sign-in without a title was answered"
 
@@ -455,11 +474,10 @@ def check_codtv():
     print("COD TV: the client parser's order, types, filters and limits, and every root the menus open")
 
 
-def check_xuid_owner(svc, key):
-    """The client names its own storage files by the XUID it signed in with: a profile file read by that owner gets
-    the file, by any other owner none."""
+def check_account_owner(svc, key):
+    """The client names its own storage files by its XUID, the account's user ID: a profile file read by that owner
+    gets the file, by any other owner (or none) nothing."""
     svc.p.profile["mine"] = b"\x07"
-    svc.p.xuid = 0x0009000001234567
     try:
         session = C.create_string_buffer(struct.pack("<Q", 1) + key)
 
@@ -471,13 +489,40 @@ def check_xuid_owner(svc, key):
             data = Cipher(TripleDES(key), modes.CBC(tiger.tiger(seed, BOXES)[:8])).encryptor().update(mac + plain[4:])
             reply = decrypt_reply(key, bytes.fromhex(svc.frame(session, b"\x01" + seed + data, seed)))
             return struct.unpack_from("<I", reply, 15)[0]
-        assert get(0x0009000001234567) == 0, "the signed-in XUID's file wasn't served"
-        assert get(0x2100000000000001) == 0, "the ticket's user's file wasn't served"
-        assert get(0) == 1000 and get(0x0009000001234568) == 1000, "another owner's file was served"
+        assert get(LOCAL_USER) == 0, "the account's file wasn't served"
+        assert get(0) == 1000 and get(LOCAL_USER + 1) == 1000, "another owner's file was served"
     finally:
-        svc.p.xuid = 0
         del svc.p.profile["mine"]
-    print("profile owner: the ticket's user ID and the signed-in XUID, nobody else")
+    print("profile owner: the account's user ID, nobody else")
+
+
+def check_account(svc):
+    """The account: read from its file; made the first time (an online-shaped user ID, 0x0009 and 48 random bits,
+    saved); the same again from the file; a file that isn't an account replaced; the ticket carries it."""
+    lib, p = svc.lib, svc.p
+    lib.TestAccountUserId.restype = C.c_ulonglong
+    try:
+        assert lib.TestAccountUserId() == LOCAL_USER
+        p.account = None
+        lib.TestForgetAccount()
+        p.random += bytes([0xFF, 0xFF, 0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC])
+        made = lib.TestAccountUserId()
+        assert made == 0x0009123456789ABC, hex(made)
+        assert p.account == account_file(made), p.account
+        lib.TestForgetAccount()
+        assert lib.TestAccountUserId() == made, "the account wasn't read back"
+        p.name = b"Someone"
+        client = __import__("base64").b64decode(json.loads(svc.auth(2410, 21))["client_ticket"])
+        assert struct.unpack_from("<Q", client, 25)[0] == made and client[33:41] == b"Someone\0", client[25:45]
+        for bad in (b"T6AC" + bytes(12), b"XXXX" + account_file(1)[4:], account_file(5)[:15], struct.pack("<4sIQ", b"T6AC", 2, 5)):
+            p.account = bad
+            lib.TestForgetAccount()
+            p.random += bytes(8)  # all zero: the smallest ID
+            assert lib.TestAccountUserId() == 0x0009000000000001 and p.account == account_file(0x0009000000000001), bad
+    finally:
+        p.account, p.name = account_file(LOCAL_USER), b"Player"
+        lib.TestForgetAccount()
+    print("account: read, made (0x0009 and 48 random bits) and saved, read back, a bad file replaced, in the ticket")
 
 
 class Typed:
@@ -676,7 +721,8 @@ def main(exe, write=False):
         check_codtv()
         check_fileshare(svc, traffic.KEY)
         check_motd_image(svc, traffic.KEY)
-        check_xuid_owner(svc, traffic.KEY)
+        check_account_owner(svc, traffic.KEY)
+        check_account(svc)
         assert svc.p.profile.get("a b/../c:d") == bytes([4]), "a profile file's name wasn't kept as given"
 
 

@@ -7,6 +7,7 @@
 // whole through a temporary file. A folder named publisher beside the exe, when there is one, serves the publisher
 // files by name in place of the generated bundles.
 #ifdef T6_STORE
+#include "enhanced/live_offline_name.h"
 #include "enhanced/local_demonware.h"
 #include "enhanced/local_service.h"
 
@@ -94,11 +95,12 @@ extern "C" char t6_store_save_path[260];
 namespace
 {
 CRITICAL_SECTION s_lock;
-volatile long s_state;  // 0 not started, 1 starting, 2 started
+volatile long s_state;     // the lobby: 0 not started, 1 starting, 2 started
+volatile long s_prepared;  // the service's state (lock, crypto, folders): the same, so the account can load early
 BCRYPT_ALG_HANDLE s_des, s_hmac;
 SOCKET s_listener = invalidSocket;
 unsigned short s_lobbyPort;  // the listener's port (network order), 0 when it isn't listening
-wchar_t s_profileDir[300], s_fileshareDir[300], s_publisherDir[300];
+wchar_t s_profileDir[300], s_fileshareDir[300], s_publisherDir[300], s_accountPath[300];
 bool s_publisherFolder;
 
 bool Utf16(const char *in, wchar_t *out, int capacity)
@@ -170,6 +172,8 @@ void Directories()
 		FilePath(save, "", s_profileDir, 300, L"\\demonware\\");
 		// the fileshare's files: <save folder>\demonware\fileshare\ (enhanced/demonware/local_fileshare.cpp)
 		FilePath(save, "", s_fileshareDir, 300, L"\\demonware\\fileshare\\");
+		// the account: beside the profile's folder, where no name the client gives a file can reach
+		FilePath(save, "", s_accountPath, 300, L"\\demonware-account");
 	}
 	// publisher files: <exe folder>\publisher\, when it exists
 	wchar_t exe[260];
@@ -274,11 +278,13 @@ DWORD WINAPI Listener(void *)
 }
 }  // namespace
 
-void LocalDemonware_Start()
+// The service's own state: the lock, CNG's algorithms and the folders. The account needs it at the runtime's
+// initialisation, before the game has started Winsock, so it comes apart from the lobby.
+static void Prepare()
 {
-	if (s_state == 2 || _InterlockedCompareExchange(&s_state, 1, 0) != 0)
+	if (s_prepared == 2 || _InterlockedCompareExchange(&s_prepared, 1, 0) != 0)
 	{
-		while (s_state != 2)
+		while (s_prepared != 2)
 			Sleep(0);
 		return;
 	}
@@ -290,6 +296,18 @@ void LocalDemonware_Start()
 	constexpr unsigned long hmacFlag = 8;  // BCRYPT_ALG_HANDLE_HMAC_FLAG
 	BCryptOpenAlgorithmProvider(&s_hmac, L"SHA1", nullptr, hmacFlag);
 	Directories();
+	_InterlockedExchange(&s_prepared, 2);
+}
+
+void LocalDemonware_Start()
+{
+	if (s_state == 2 || _InterlockedCompareExchange(&s_state, 1, 0) != 0)
+	{
+		while (s_state != 2)
+			Sleep(0);
+		return;
+	}
+	Prepare();
 
 	// the lobby, on a loopback port of its own (the game still asks for 3074: BdConnectStream redirects it), so
 	// nothing else on the machine using 3074 gets in the way
@@ -391,14 +409,15 @@ bool LocalDemonware_AnswerHttp(void *request)
 	return status != 0;
 }
 
-// The XUID the client's sign-in stores through GdkUserGetId (MP 14034EB80, ZM 14034F330); the enhanced
-// GdkLoadRuntime gives the offline player its own (P0084), since there is never an Xbox user
-extern "C" unsigned long long s_gdkUserXuid;
+unsigned long long LocalDemonware_AccountUserId()
+{
+	Prepare();
+	return LocalService::AccountUserId();
+}
 
 namespace LocalService
 {
-static_assert(localUserID == offlinePlayerXuid, "the offline player's XUID is its Demonware user ID");
-u64 LocalPlayerXuid() { return s_gdkUserXuid; }
+void AccountName(char out[accountNameSize]) { OfflinePlayerName_Copy(out, accountNameSize); }
 bool TripleDesCbc(bool encrypt, const u8 key[keySize], const u8 iv[8], u8 *data, unsigned size)
 {
 	BCRYPT_HANDLE k = nullptr;
@@ -503,6 +522,29 @@ bool DeleteFileshareFile(const char *name)
 {
 	wchar_t path[600];
 	return s_fileshareDir[0] && FilePath(s_fileshareDir, name, path, 600) && DeleteFileW(path);
+}
+
+int ReadAccountFile(u8 *out, unsigned capacity)
+{
+	if (!s_accountPath[0])
+		return -1;
+	const int size = ReadWholeFile(s_accountPath, out, capacity);
+	return size < 0 ? -1 : size;
+}
+
+bool WriteAccountFile(const u8 *data, unsigned size)
+{
+	wchar_t temporary[310];
+	if (!s_accountPath[0] || !FilePath(s_accountPath, "", temporary, 310, L".tmp", false))
+		return false;
+	const HANDLE file = CreateFileW(temporary, GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+	if (file == INVALID_HANDLE_VALUE)
+		return false;
+	DWORD written = 0;
+	const bool ok = WriteFile(file, data, size, &written, nullptr) && written == size;
+	CloseHandle(file);
+	constexpr DWORD replaceExisting = 1, writeThrough = 8;
+	return ok && MoveFileExW(temporary, s_accountPath, replaceExisting | writeThrough);
 }
 
 bool HasPublisherFolder() { return s_publisherFolder; }

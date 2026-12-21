@@ -10,7 +10,6 @@ typedef unsigned long long u64;
 
 namespace LocalService
 {
-constexpr u64 localUserID = 0x2100000000000001ull;  // the one local profile's Demonware user ID
 constexpr unsigned frameLimit = 65535;              // the client's advertised lobby frame limit
 constexpr unsigned ticketSize = 128;
 constexpr unsigned keySize = 24;                    // Triple DES
@@ -57,9 +56,13 @@ int ReadPublisherFile(const char *name, u8 *out, unsigned capacity);
 // Where the local player is, for the Online menu's globe: latitude and longitude in hundredths of a degree, false
 // when the platform doesn't know.
 bool LocalPlayerLocation(int &latitude, int &longitude);
-// The XUID the client signed in with (its Live_GetXuid, the owner it names its storage files by): 0 when the platform
-// had no user to sign in
-u64 LocalPlayerXuid();
+// The player's account file (local_account.cpp: kept apart from the profile's files, whose names the client
+// chooses): its size, or -1 when there is none; and the player's name (the name setting, which the account
+// doesn't fix), copied into out, terminated
+int ReadAccountFile(u8 *out, unsigned capacity);
+bool WriteAccountFile(const u8 *data, unsigned size);
+constexpr unsigned accountNameSize = 32;
+void AccountName(char out[accountNameSize]);
 // The player's fileshare files (kept by the platform, under the names the core gives): as the profile's files, and
 // DeleteFileshareFile to remove one.
 int ReadFileshareFile(const char *name, u8 *out, unsigned capacity);
@@ -74,6 +77,10 @@ extern const char motd[];
 extern const char codtv[];
 
 // ---- the core ----
+
+// The player's account (local_account.cpp): its user ID, made and saved the first time; 0 only when it couldn't be
+// made (no randomness). It is the auth ticket's user ID and the XUID the client names its own files by.
+u64 AccountUserId();
 
 // The message of the day's image (local_motd_image.cpp): the name the MOTD's "image" gives and its publisher-file
 // category (the MOTD's imageCategory)

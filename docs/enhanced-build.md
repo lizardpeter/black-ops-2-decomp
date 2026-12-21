@@ -526,9 +526,22 @@ DLC folder first and fall back to the game's own folders, so the merged files ar
 The enhanced build runs Demonware itself, inside `t6_enhanced.dll` (`t6_enhanced_zm.dll` for Zombies): there is no
 launch option and no separate program. The first lookup of a Demonware host starts it.
 
+- **The account** (`enhanced/demonware/local_account.cpp`) is the player's identity on the service: its user ID is
+  the auth ticket's and the XUID the client names its files by. The service makes it the first time, with a user ID
+  shaped like an Xbox online XUID (`0x0009` and 48 random bits, so anything that checks a XUID's kind takes it for an
+  ordinary online user), and keeps it in `<save folder>\demonware-account` ("T6AC", version 1, the user ID), beside
+  the profile's folder where no file name the client gives can reach. The name is not part of it: it is the `name`
+  setting (P0025), read from controller 0's live user record. There is never an Xbox user, so the enhanced runtime
+  initialisation (InitializeApiImpl, once the save path is known) sets the client's XUID, `s_gdkUserXuid`, from the
+  account (P0084; the Store stores it only in its Xbox sign-in completion, B0167). The account loads before the game
+  has started Winsock, so the service's setup (its lock, CNG, the folders) comes apart from the lobby, which still
+  starts on the first lookup. A profile saved under another XUID loads under the account's: in the Wine run the
+  game took the stats and classes saved under the earlier fixed user ID as they were and only wrote the new XUID
+  into the stats' `playerxuid`. An online server would make the account instead, and the local copy would say who
+  the player is before it is reached.
 - **Auth** is answered in process. The native auth pump gets a WinHTTP response object as before, filled with the
-  service's Store auth reply: a client ticket the original parser reads (title, the local user ID, `Local Player`,
-  a fresh session key) and a server ticket the lobby accepts once, within a minute, for that title.
+  service's Store auth reply: a client ticket the original parser reads (title, the account's user ID, the player's
+  name, a fresh session key) and a server ticket the lobby accepts once, within a minute, for that title.
 - **The lobby** listens on a loopback TCP port the system picks (so nothing else using 3074, such as Xbox
   networking, can get in the way); the game still connects to 3074 and `BdConnectStream` sends it to the service. One
   thread per connection: the protocol's hello and
@@ -543,11 +556,10 @@ launch option and no separate program. The first lookup of a Demonware host star
   After an upload's blob the client writes either a typed owner or its closing zero byte and the cipher padding (up to
   eight bytes in all); the service once took at most seven, and rejected every upload whose padding was seven bytes
   (`mpClassSets`, 932 bytes, was one: the class sets were never saved, and the game logged `WRITE FAIL:mpClassSets`
-  through the event log). The client names its own files by the XUID it signed in with (`s_gdkUserXuid`, written
-  by GdkUserGetId at sign-in, which with the GDK blocked never runs; the enhanced GdkLoadRuntime sets it to the
-  offline player's own, P0084), not by the ticket's user ID, so the service takes either as the
-  local player. It once took only the ticket's ID, and answered every read `BD_NO_FILE`: the game saved its stats and
-  classes but never got them back (all three startup reads failed).
+  through the event log). The client names its own files by its XUID (`s_gdkUserXuid`), which is the account's user
+  ID, so the service serves the player's files to that owner and to no other. When the XUID was 0 and the ticket
+  carried a different ID, the service took only the ticket's and answered every read `BD_NO_FILE`: the game saved its
+  stats and classes but never got them back (all three startup reads failed).
 - **Fileshare** (Theater's films, screenshots, custom games, emblems): the client lists a player's files with content
   streaming (0x32/0E listFilesByOwners, through LiveFileshare_UpdateSlots, and only for a non-zero XUID), its votes
   with bdVoteRank getVoteHistory (0x37/03), and the MOTD's images with listAllPublisherFiles (0x32/03). The menus
@@ -581,8 +593,7 @@ launch option and no separate program. The first lookup of a Demonware host star
   object and answers the service's URLs in process (a PUT of the size preUpload was told, 200; a GET, the file; a
   DELETE, the record and its files gone; anything else of ours 404), and fails the rest as a connection error, as
   before. The client lists a player's files only for a non-zero XUID, which the Store has only from an Xbox sign-in;
-  with the GDK blocked it stayed 0 and every listing was skipped (B0167), so P0084 gives the offline player the
-  ticket's user ID as its XUID at startup. In the Wine run Custom Games' Save said "The custom
+  with the GDK blocked it stayed 0 and every listing was skipped (B0167); P0084 sets it from the account. In the Wine run Custom Games' Save said "The custom
   game was saved successfully", its slots showed 1 / 5, the File Manager listed and deleted it, and Change Game
   Mode > Saved loaded it back with its rules. The File Manager's Author line stays empty (not yet traced; the
   metadata carries the gamertag).
