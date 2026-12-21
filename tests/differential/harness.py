@@ -33,7 +33,7 @@ import tomllib
 from pathlib import Path
 
 import pefile
-from unicorn import UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_INSN, UC_HOOK_MEM_WRITE, UC_MODE_32, UC_MODE_64, Uc, UcError
+from unicorn import UC_ARCH_X86, UC_ERR_READ_UNMAPPED, UC_ERR_WRITE_UNMAPPED, UC_HOOK_CODE, UC_HOOK_INSN, UC_HOOK_MEM_WRITE, UC_MODE_32, UC_MODE_64, Uc, UcError
 from unicorn import x86_const as X
 from unicorn.unicorn_py3.arch.intel import HOOK_INSN_CPUID_CFUNC  # rdtsc hooks share the cpuid callback type
 from unicorn.unicorn_py3.unicorn import uccallback
@@ -191,14 +191,23 @@ def _crt_cstr(mu, va):
 
 # The models that write memory write as the program would (Machine._emulated_write): journaled and compared, like
 # the writes of the original's own inlined copies. They take the machine as well as the emulator.
+# A length no mapping can hold (a negative int widened to size_t) faults as the real copy would, at its first unmapped
+# byte; the emulator can't be asked for that much memory at once.
+_CRT_SPAN_LIMIT = 1 << 32
+
+
 def _crt_memset(m, mu):
     dst, c, n = _crt_args(mu, 3)
+    if n >= _CRT_SPAN_LIMIT:
+        raise UcError(UC_ERR_WRITE_UNMAPPED)
     m._emulated_write(dst, bytes([c & 0xFF]) * n)
     mu.reg_write(X.UC_X86_REG_RAX, dst)
 
 
 def _crt_memmove(m, mu):
     dst, src, n = _crt_args(mu, 3)
+    if n >= _CRT_SPAN_LIMIT:
+        raise UcError(UC_ERR_READ_UNMAPPED)
     m._emulated_write(dst, bytes(mu.mem_read(src, n)))
     mu.reg_write(X.UC_X86_REG_RAX, dst)
 
