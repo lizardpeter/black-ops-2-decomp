@@ -67,6 +67,8 @@ void AccountName(char out[accountNameSize]);
 // DeleteFileshareFile to remove one.
 int ReadFileshareFile(const char *name, u8 *out, unsigned capacity);
 bool WriteFileshareFile(const char *name, const u8 *data, unsigned size);
+// Adds to the end of a fileshare file, which first makes anew
+bool AppendFileshareFile(const char *name, const u8 *data, unsigned size, bool first);
 bool DeleteFileshareFile(const char *name);
 
 // The multiplayer playlists the generated online WAD carries (enhanced/demonware/local_playlists.cpp)
@@ -88,6 +90,10 @@ constexpr char motdImageName[] = "motd_local";
 constexpr unsigned short motdImageCategory = 0;
 // The image as a PNG (256 x 256 RGBA): its size, or 0 when it doesn't fit.
 unsigned MotdImage(u8 *buffer, unsigned capacity);
+
+// A piece of a film streamed to its preUpload's URL: size bytes, total with those before; last ends it (size may be 0).
+// False when the film can't be kept (anymore), which ends it too.
+bool FilmUpload(const char *url, const u8 *data, unsigned size, unsigned total, bool last);
 
 // An HTTP request to one of the service's fileshare URLs (fileshareUrl): the HTTP status, with the reply's body in
 // out (outSize bytes); 0 when the URL isn't the service's.

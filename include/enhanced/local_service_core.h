@@ -203,5 +203,6 @@ inline void PutUInt64s(Out &out, const u64 *values, unsigned count)
 
 // Content streaming (0x32: the fileshare): enhanced/demonware/local_fileshare.cpp
 void FileshareTask(u8 task, const u8 *p, unsigned n, Reply &r);
+void PooledStorageTask(u8 task, const u8 *p, unsigned n, Reply &r);  // the films of matches
 }  // namespace core
 }  // namespace LocalService

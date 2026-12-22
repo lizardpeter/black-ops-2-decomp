@@ -7,6 +7,7 @@
 // whole through a temporary file. A folder named publisher beside the exe, when there is one, serves the publisher
 // files by name in place of the generated bundles.
 #ifdef T6_STORE
+#include "demonware/bd_reference.h"
 #include "enhanced/live_offline_name.h"
 #include "enhanced/local_demonware.h"
 #include "enhanced/local_service.h"
@@ -344,25 +345,41 @@ namespace
 {
 // The native WinHTTP response object (bdHTTPResponseWinHTTP, made by BdConstructWinHttpResponse) the auth pump and
 // the content streaming HTTP wrapper read
+// bdUploadInterceptor: the next piece of a streamed upload, given the bytes sent so far. 0 ends it.
+struct UploadInterceptor
+{
+	virtual void destroy(unsigned) = 0;
+	virtual unsigned handleUpload(void *data, unsigned size, unsigned sent) = 0;
+};
+constexpr unsigned uploadPause = 0x10000001;  // nothing to send yet
+
 struct AuthRequest
 {
 	unsigned char prefix[0x14];
 	DWORD status;
-	unsigned char beforeDownload[8];
+	volatile unsigned char error;  // set when the client gives the request up
+	unsigned char beforeDownload[7];
 	char *download;
 	DWORD downloadCapacity;
 	unsigned char padding[4];
 	void *upload;
 	DWORD uploadLength;
-	unsigned char beforeDownloadLength[0x60 - 0x3c];
+	unsigned char beforeInterceptor[0x48 - 0x3c];
+	UploadInterceptor *interceptor;  // a streamed upload's
+	unsigned char beforeDownloadLength[0x60 - 0x50];
 	DWORD downloadLength;
 	DWORD sentLength;
-	unsigned char beforeUrl[0x88 - 0x68];
+	unsigned char beforeState[0x7c - 0x68];
+	volatile long state;  // 0 ready, 1 pending, 2 failed, 3 done
+	unsigned char beforeUrl[0x88 - 0x80];
 	wchar_t url[0x810];  // as WinHttpCrackUrl takes it (BdBeginWinHttpRequest)
 };
 static_assert(__builtin_offsetof(AuthRequest, download) == 0x20, "AuthRequest");
 static_assert(__builtin_offsetof(AuthRequest, url) == 0x88, "AuthRequest");
 static_assert(__builtin_offsetof(AuthRequest, upload) == 0x30, "AuthRequest");
+static_assert(__builtin_offsetof(AuthRequest, interceptor) == 0x48, "AuthRequest");
+static_assert(__builtin_offsetof(AuthRequest, sentLength) == 0x64, "AuthRequest");
+static_assert(__builtin_offsetof(AuthRequest, state) == 0x7c, "AuthRequest");
 static_assert(__builtin_offsetof(AuthRequest, downloadLength) == 0x60, "AuthRequest");
 }  // namespace
 
@@ -382,10 +399,11 @@ bool LocalDemonware_AnswerAuth(void *request, unsigned titleId)
 	return true;
 }
 
-bool LocalDemonware_AnswerHttp(void *request)
+namespace
 {
-	auto &http = *static_cast<AuthRequest *>(request);
-	char url[0x810];
+// The request's URL, when it is one of the service's
+bool ServiceUrl(const AuthRequest &http, char (&url)[0x810])
+{
 	unsigned i = 0;
 	for (; i + 1 < sizeof(url) && http.url[i]; ++i)
 	{
@@ -397,6 +415,78 @@ bool LocalDemonware_AnswerHttp(void *request)
 	for (unsigned k = 0; k + 1 < sizeof(LocalService::fileshareUrl); ++k)
 		if (url[k] != LocalService::fileshareUrl[k])
 			return false;
+	return true;
+}
+
+struct Stream
+{
+	AuthRequest *http;
+	void (*complete)(void *, unsigned);
+	char url[0x810];
+	u8 piece[0x1000];  // as the client's own worker asks for them
+};
+
+// Does what the client's HTTP worker does on each write (140877740), with the local service at the other end
+DWORD WINAPI StreamUpload(void *argument)
+{
+	Stream *stream = static_cast<Stream *>(argument);
+	AuthRequest &http = *stream->http;
+	bool ok = true, done = false;
+	while (ok && !done && !http.error && http.state == 1)
+	{
+		const unsigned size = http.interceptor->handleUpload(stream->piece, sizeof(stream->piece), http.sentLength);
+		if (size == uploadPause)
+		{
+			Sleep(10);
+			continue;
+		}
+		done = size == 0;
+		ok = size <= sizeof(stream->piece) &&
+		     LocalService::FilmUpload(stream->url, stream->piece, size, http.sentLength + size, done);
+		if (ok)
+			http.sentLength += size;
+	}
+	if (!done)
+		LocalService::FilmUpload(stream->url, stream->piece, 0, 0, true);  // given up: not kept
+	LocalDemonware_Trace(ok && done ? "T6 Demonware: a film was received\n" : "T6 Demonware: a film was given up\n");
+	http.status = ok && done ? 200 : 0;
+	stream->complete(&http, ok && done ? 0 : 0x80072efeu);  // ERROR_WINHTTP_CONNECTION_ERROR
+	reinterpret_cast<BdReferencable &>(http).release();
+	LocalService::Free(stream);
+	return 0;
+}
+}  // namespace
+
+bool LocalDemonware_StreamUpload(void *request, void (*complete)(void *, unsigned))
+{
+	auto &http = *static_cast<AuthRequest *>(request);
+	char url[0x810];
+	if (!http.interceptor || !ServiceUrl(http, url))
+		return false;
+	auto *stream = static_cast<Stream *>(LocalService::Allocate(sizeof(Stream)));
+	if (!stream)
+		return false;
+	stream->http = &http;
+	stream->complete = complete;
+	memcpy(stream->url, url, sizeof(url));
+	_InterlockedExchange(&http.state, 1);
+	const HANDLE thread = CreateThread(nullptr, 0, StreamUpload, stream, 0, nullptr);
+	if (!thread)
+	{
+		_InterlockedExchange(&http.state, 0);
+		LocalService::Free(stream);
+		return false;
+	}
+	CloseHandle(thread);
+	return true;
+}
+
+bool LocalDemonware_AnswerHttp(void *request)
+{
+	auto &http = *static_cast<AuthRequest *>(request);
+	char url[0x810];
+	if (!ServiceUrl(http, url))
+		return false;
 	LocalDemonware_Start();
 	unsigned length = 0;
 	const unsigned status =
@@ -516,6 +606,23 @@ bool WriteFileshareFile(const char *name, const u8 *data, unsigned size)
 	CloseHandle(file);
 	constexpr DWORD replaceExisting = 1, writeThrough = 8;
 	return ok && MoveFileExW(temporary, path, replaceExisting | writeThrough);
+}
+
+bool AppendFileshareFile(const char *name, const u8 *data, unsigned size, bool first)
+{
+	wchar_t path[600];
+	if (!s_fileshareDir[0] || !EnsureDirectory(s_profileDir) || !EnsureDirectory(s_fileshareDir) ||
+	    !FilePath(s_fileshareDir, name, path, 600))
+		return false;
+	constexpr DWORD appendData = 4, openAlways = 4;  // FILE_APPEND_DATA, OPEN_ALWAYS
+	const HANDLE file = CreateFileW(path, first ? GENERIC_WRITE : appendData, 0, nullptr,
+	                                first ? CREATE_ALWAYS : openAlways, FILE_ATTRIBUTE_NORMAL, nullptr);
+	if (file == INVALID_HANDLE_VALUE)
+		return false;
+	DWORD written = 0;
+	const bool ok = WriteFile(file, data, size, &written, nullptr) && written == size;
+	CloseHandle(file);
+	return ok;
 }
 
 bool DeleteFileshareFile(const char *name)

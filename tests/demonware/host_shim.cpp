@@ -92,8 +92,21 @@ bool WriteFileshareFile(const char *name, const u8 *data, unsigned size)
 	s_fileshare[name] = std::string(reinterpret_cast<const char *>(data), size);
 	return true;
 }
+bool AppendFileshareFile(const char *name, const u8 *data, unsigned size, bool first)
+{
+	std::string &file = s_fileshare[name];
+	if (first)
+		file.clear();
+	file.append(reinterpret_cast<const char *>(data), size);
+	return true;
+}
 bool DeleteFileshareFile(const char *name) { return s_fileshare.erase(name) > 0; }
 }  // namespace LocalService
+
+extern "C" bool TestFilmUpload(const char *url, const u8 *data, unsigned size, unsigned total, bool last)
+{
+	return LocalService::FilmUpload(url, data, size, total, last);
+}
 
 extern "C" unsigned TestFileshareHttp(const char *url, const u8 *body, unsigned size, u8 *out, unsigned capacity,
                                       unsigned *outSize)

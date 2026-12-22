@@ -7,6 +7,8 @@
 //   and refuses to change them from its main thread but while it reads this file (LiveStorage_ProcessOnlineWAD,
 //   1405AF5FC, sets s_canSetConfigDvars around it). tu8_mtx_enabled, 0 by default, switches on the store items:
 //   without it none can be used, owned or not (1403A7400).
+//   probation_*_enabled 0: no lockout from Public Match for leaving matches early (or a crash in one), since there
+//   are no other players here to leave.
 // - gametype <id>: a mode, with `name english "<name>"` and `script <maps/mp/gametypes script>`; its `rule`
 //   lines are dvar settings run with it.
 // - maplist <id>: map names, one a line.
@@ -28,6 +30,8 @@ extern const char playlistsMp[] = R"(version 2
 
 settings
 setdvar tu8_mtx_enabled 1
+setdvar probation_public_enabled 0
+setdvar probation_league_enabled 0
 
 gametype tdm
 name english "Team Deathmatch"

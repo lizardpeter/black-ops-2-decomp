@@ -689,6 +689,80 @@ def check_fileshare(svc, key):
     print("fileshare: a custom game saved, listed, downloaded, its summary, deleted; the HTTP paths", flush=True)
 
 
+def check_films(svc, key):
+    """A match's film, as the client's pooled storage tasks send it (0x3A): preUpload with no size, the film in pieces,
+    postUpload, its metadata and tags with its summary, then its download. Films given up aren't kept, and only the
+    newest 50 are."""
+    lib = svc.lib
+    lib.TestFileshareHttp.restype = C.c_uint
+    lib.TestFileshareFile.restype = C.c_int
+    lib.TestFilmUpload.restype = C.c_bool
+    out = C.create_string_buffer(1 << 16)
+
+    def task(number, args):
+        return lobby_task(svc, key, bytes([0x3A, 3, number]) + args + b"\0")
+
+    def s(text): return b"\x10" + text.encode() + b"\0"
+    def u16(v): return b"\x06" + struct.pack("<H", v)
+    def u32(v): return b"\x08" + struct.pack("<I", v)
+    def u64(v): return b"\x0a" + struct.pack("<Q", v)
+    def blob(data): return b"\x13" + u32(len(data)) + data
+    def u64s(values): return b"\x6e" + u32(8 * len(values)) + struct.pack(f"<I{len(values)}Q", len(values), *values)
+
+    def upload():
+        # as the Store client sends it (recorded in the Wine run): name, category 1, no tags yet, no cluster
+        status, count, results = task(5, s("tdm_mp_la_12_22_2026_2_0.dem") + u16(1) + u64s([]) + s(""))
+        assert (status, count) == (0, 1), (status, count)
+        return Typed(results).url()
+
+    def piece(url, data, total, last=False):
+        return lib.TestFilmUpload(url.encode(), data, len(data), total, last)
+
+    put = upload()
+    assert put["url"] == "https://fileshare.demonware.local/pool-put/1", put
+    pieces = [bytes([i]) * 4096 for i in range(3)] + [b"end"]
+    film = b"".join(pieces)
+    post = u64(put["id"]) + u16(0) + s("") + u32(len(film))
+    total = 0
+    for p in pieces:
+        total += len(p)
+        assert piece(put["url"], p, total)
+    assert task(6, post)[0] == 2000, "a film still being sent was recorded"
+    assert piece(put["url"], b"", total, True) and not piece(put["url"], b"x", total + 1)
+    status, count, results = task(6, post)
+    assert (status, count) == (0, 1) and Typed(results).u64() == put["id"], (status, count)
+
+    summary, metadata = b"the summary", bytes(range(255))
+    tags = [v for i in range(60) for v in (i, 0x0009000000000000 + i)]  # as many as bdFileMetaData holds
+    status, count, results = task(0x11, u64(put["id"]) + u32(len(summary)) + blob(metadata) + u64s(tags))
+    assert (status, count) == (0, 1), (status, count)
+    url = Typed(results).url()["url"]
+    assert url.endswith("/pool-summary-put/1")
+    size = C.c_uint(0)
+    assert lib.TestFileshareHttp(url.encode(), summary, len(summary), out, len(out), C.byref(size)) == 200
+    assert task(0x12, u64(put["id"]) + u32(len(summary)))[0] == 0
+    for number, args, bytes_ in ((9, b"", film), (0x13, b"", summary)):
+        status, count, results = task(number, u64(put["id"]) + args)
+        assert (status, count) == (0, 1), (number, status, count)
+        meta = Typed(results).metadata()
+        assert (meta["size"], meta["metadata"], meta["tags"]) == (len(bytes_), metadata, tags), meta
+        assert lib.TestFileshareHttp(meta["url"].encode(), None, 0, out, len(out), C.byref(size)) == 200
+        assert out.raw[:size.value] == bytes_
+    status, count, results = task(1, u64s([put["id"]]))
+    assert (status, count) == (0, 1) and Typed(results).metadata()["name"] == "tdm_mp_la_12_22_2026_2_0.dem"
+
+    given_up = upload()
+    assert piece(given_up["url"], b"part", 4) and not piece(given_up["url"], b"", 0, True)
+    assert lib.TestFileshareFile(b"film2", out, len(out)) == -1, "a film given up was kept"
+    for _ in range(50):
+        u = upload()
+        assert piece(u["url"], b"film", 4) and piece(u["url"], b"", 4, True)
+        assert task(6, u64(u["id"]) + u16(0) + s("") + u32(4))[0] == 0
+    assert lib.TestFileshareFile(b"film1", out, len(out)) == -1 and task(9, u64(put["id"]))[0] == 2000
+    assert lib.TestFileshareFile(b"film51", out, len(out)) == 4, "the newest film isn't there"
+    print("films: streamed, recorded, summary and tags, downloaded; given up; the newest 50 kept", flush=True)
+
+
 def check_publisher_folder(svc, key):
     """A folder of publisher files in place of the generated ones."""
     svc.p.folder = True
@@ -732,6 +806,7 @@ def main(exe, write=False):
         check_motd()
         check_codtv()
         check_fileshare(svc, traffic.KEY)
+        check_films(svc, traffic.KEY)
         check_motd_image(svc, traffic.KEY)
         check_account_owner(svc, traffic.KEY)
         check_account(svc)
