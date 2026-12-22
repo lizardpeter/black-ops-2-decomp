@@ -1207,3 +1207,7 @@ t6mp_msstore	140660010	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateW
 t6zm_msstore	14065D700	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement; tests/differential/test_bg_weapons_view.py
 t6mp_msstore	14016B050	matches	src/cgame_mp/cg_view_mp_store.cpp	CG_KickAngles; tests/differential/test_bg_weapons_view.py
 t6zm_msstore	14016E1D0	matches	src/cgame_mp/cg_view_mp_store.cpp	CG_KickAngles; tests/differential/test_bg_weapons_view.py
+t6mp_msstore	140585250	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
+t6mp_msstore	1407EBA20	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
+t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
+t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
