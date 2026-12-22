@@ -234,6 +234,9 @@ game sends to directly, headers included.
 of 229: frames are sent as they are made instead of ten at a time, and playback starts with 80 ms waiting instead of 187.
 The old sound the original repeated for a moment when a voice ran out is gone.
 
+**P0104, streamed sounds.** Music and other streamed sounds are decoded by FLAC 1.5.0 instead of 1.2.1 from 2007. They
+sound exactly the same: FLAC is lossless. [Details](external-libraries.md#current-releases-in-the-enhanced-build).
+
 **P0083-P0086, theater films (B0167-B0171).** The rest of a film's loading path now checks what it reads: each
 block's sizes against the film and the 64 KB buffers (`Demo_Load`), the footer's size, block and counts, and the
 header's player count against the 18 player slots (`Demo_ReadFooter`), and the client and actor numbers in each

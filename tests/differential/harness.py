@@ -151,6 +151,12 @@ class Writer:
     def write(self, va, data: bytes):
         self.m._setup_write(va, bytes(data))
 
+    def code(self, va, data: bytes):
+        """write() for instructions. The emulator goes on running what it translated at an address before, another
+        test's code there included, unless it is told to forget it."""
+        self.write(va, data)
+        self.m.mu.ctl_remove_cache(va, va + len(data))
+
     def u8(self, va, v):
         self.write(va, bytes([v & 0xFF]))
 

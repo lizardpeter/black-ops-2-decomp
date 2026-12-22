@@ -1,5 +1,5 @@
 """A small C function compiled for Windows x64 and run in the emulator, to act as the exe's own caller of several
-functions in one run (Machine.call clears memory between calls)."""
+functions in one run (Machine.call clears memory between calls). Put it in place with Writer.code."""
 import subprocess
 import tempfile
 from pathlib import Path

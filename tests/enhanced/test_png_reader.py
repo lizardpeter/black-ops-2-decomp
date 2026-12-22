@@ -130,7 +130,7 @@ class View:
                      "VCRUNTIME140.dll!__intrinsic_setjmp": (setjmp, 2), "VCRUNTIME140.dll!longjmp": (longjmp, 2)})
 
         def setup(w):
-            w.write(DRIVER, code)
+            w.code(DRIVER, code)
             w.write(source, data)
             # directly: what w writes is undone after the call
             mu.mem_write(JOB, struct.pack("<QQQQQi8i4xQI4xQ", reader, *(find(f) for f in FUNCTIONS), source, len(data),

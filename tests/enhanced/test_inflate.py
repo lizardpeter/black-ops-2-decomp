@@ -95,7 +95,7 @@ def drive(ctx, data, bits, steps, out_size, enhanced):
     guard = 64
 
     def setup(w):
-        w.write(DRIVER, code)
+        w.code(DRIVER, code)
         w.write(STEPS, b"".join(struct.pack("<IIii", *s) for s in steps))
         heap = w.alloc(bytes(0x18000))
         source = w.alloc(data + b"\xEE" * 16)
