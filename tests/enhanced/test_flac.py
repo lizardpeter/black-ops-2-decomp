@@ -1,4 +1,4 @@
-"""P0092: the streamed sounds' FLAC decoder is libFLAC 1.5.0.
+"""P0104: the streamed sounds' FLAC decoder is libFLAC 1.5.0.
 
 The exe's own stream code runs around both decoders: the function that makes the 100 decoders, the one that decides how
 much each stream still needs, the one that fills the streams' buffers (with its read and write callbacks) and the one
@@ -22,7 +22,7 @@ import x64_driver
 from harness import OBJECTS
 
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
-PATCH = "P0092"
+PATCH = "P0104"
 ROOT = Path(__file__).resolve().parents[2]
 
 ENCODER_SOURCE = r"""

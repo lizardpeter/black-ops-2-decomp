@@ -1,4 +1,4 @@
-"""P0089 (B0179 to B0181): downloaded thumbnails are decoded by libpng 1.6.59, and a bad one fails cleanly.
+"""P0101 (B0191 to B0193): downloaded thumbnails are decoded by libpng 1.6.59, and a bad one fails cleanly.
 
 A driver does what the exe's thumbnail viewer (Store MP 1404141E0) does around the three replaced functions: fills
 s_pngReader, opens, sets png_struct's fields, decodes, and, if there is still a picture, reads png_info's fields, calls
@@ -8,8 +8,8 @@ the done callback and closes.
 - a picture cut off at any byte, or damaged anywhere: done or failed is called, once, never both; nothing past the
   download is read, everything is freed and the state is cleared;
 - sizes over 4096 are refused before anything is allocated for them;
-- the original's faults, to show what this replaces: it reads past a cut-off download (B0180), and reports a damaged
-  picture by a longjmp to a setjmp in PngReader_Open after that has returned (B0179).
+- the original's faults, to show what this replaces: it reads past a cut-off download (B0192), and reports a damaged
+  picture by a longjmp to a setjmp in PngReader_Open after that has returned (B0191).
 """
 import random
 import struct
@@ -21,7 +21,7 @@ import x64_driver
 from harness import OBJECTS, SCRATCH, SCRATCH_SIZE
 
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
-PATCH = "P0089"
+PATCH = "P0101"
 
 DRIVER_SOURCE = r"""
 typedef unsigned char u8; typedef unsigned int u32; typedef unsigned long long u64;

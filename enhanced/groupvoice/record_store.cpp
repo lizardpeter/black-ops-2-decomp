@@ -3,7 +3,7 @@
 // The server's Record_QueueAudioDataForEncoding (0068BDA0) with, in the Store, a copy of every block fed to a
 // running WebM stream's audio first, and Voice_SendVoiceData, IN_IsTalkKeyHeld, CL_VoiceTransmit, Encode_GetFrameSize,
 // Encode_Sample and Client_SendVoiceData inlined (without their warnings). Here the samples are 48 kHz and the codec Opus
-// (P0090), and a frame is sent as soon as it is encoded (P0091).
+// (P0102), and a frame is sent as soon as it is encoded (P0103).
 #define T6_SOURCE "groupvoice/record.cpp"
 #ifdef T6_STORE
 #include "client/client.h"
@@ -162,7 +162,7 @@ void SendQueued()
 // Store build. Muted, a block is treated as silence the player isn't sending: its level reads 0, it isn't fed to a
 // WebM stream, and it is as if the talk key were up. P0056 (B0012): a scaled sample is clipped to the 16-bit range
 // instead of wrapping, so a gain above 1 (winvoice_mic_scaler allows up to 1.5 here) no longer turns loud samples into
-// their opposite sign. P0090: Opus. P0091 (B0183): the original held packets back for 200 ms or 10 of them; here they
+// their opposite sign. P0102: Opus. P0103 (B0195): the original held packets back for 200 ms or 10 of them; here they
 // go out with the block they were in. What was left over when the key came up isn't put before the next words.
 int Record_QueueAudioDataForEncoding(audioSample_t *sample)
 {

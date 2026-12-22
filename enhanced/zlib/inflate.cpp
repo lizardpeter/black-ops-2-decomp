@@ -1,4 +1,4 @@
-// zlib/inflate.cpp, enhanced (P0088, B0178): the game's inflate, zlib 1.2.3 with no gzip, is zlib 1.4's.
+// zlib/inflate.cpp, enhanced (P0100, B0190): the game's inflate, zlib 1.2.3 with no gzip, is zlib 1.4's.
 //
 // Every caller in the exe has inflateInit2_ and inflateEnd inlined: it allocates 1.2.3's inflate_state itself (0x2548
 // bytes), sets wrap, wbits and window in it, calls inflateReset, and at the end frees window (read from the state) and

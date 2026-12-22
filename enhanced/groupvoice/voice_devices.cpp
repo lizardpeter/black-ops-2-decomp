@@ -1,8 +1,8 @@
-// win32/win_voice.cpp, groupvoice/record_dsound.cpp and play_dsound.cpp, enhanced (P0091, B0183): voice chat records
+// win32/win_voice.cpp, groupvoice/record_dsound.cpp and play_dsound.cpp, enhanced (P0103, B0195): voice chat records
 // and plays at 48 kHz, and starts playing sooner.
 //
 // The original opens the microphone and every player's playback buffer at 16 kHz, and lets a player's sound build up to
-// 187 ms before it starts (B0183). These are the functions that name the format or those amounts: Voice_Init and
+// 187 ms before it starts (B0195). These are the functions that name the format or those amounts: Voice_Init and
 // Voice_GetLocalVoiceData, which the Store inlined the capture into, and Sound_SampleFrame. The rest of the back end
 // (Sound_UpdateSample, Voice_Shutdown) works in bytes and stays the exe's.
 #ifdef T6_STORE
@@ -205,7 +205,7 @@ bool Voice_Init()
 	for (dsound_sample_t *&sample : s_clientSamples)
 	{
 		sample = NewPlaybackSample();
-		if (sample)  // the original sets the volume of a buffer that couldn't be made too: a null pointer (B0184)
+		if (sample)  // the original sets the volume of a buffer that couldn't be made too: a null pointer (B0196)
 			Sound_SetVolume(sample, Dvar_GetInt(voice_level));
 	}
 	return true;
@@ -268,7 +268,7 @@ int Voice_GetLocalVoiceData(SessionData *, LocalClientNum_t, ClientVoicePacket_s
 }
 
 // The buffer loops, and the game looks at it once a frame: a player whose sound runs out was heard repeating what the
-// buffer held a second before, until that look (B0185). So silence always follows the newest sound.
+// buffer held a second before, until that look (B0197). So silence always follows the newest sound.
 void VoicePlayback_Write(dsound_sample_t *sample, short *samples, int count)
 {
 	const int bytes = count * SAMPLE_BYTES;

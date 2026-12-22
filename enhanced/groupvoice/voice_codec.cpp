@@ -1,8 +1,8 @@
-// groupvoice/encode.cpp and decode.cpp, enhanced (P0090, B0182): voice chat is Opus 1.6.1 instead of Speex 1.1.9.
+// groupvoice/encode.cpp and decode.cpp, enhanced (P0102, B0194): voice chat is Opus 1.6.1 instead of Speex 1.1.9.
 //
 // The original captures at 16 kHz and feeds it to Speex's narrowband mode, and decodes all 18 players with one decoder:
 // a decoder carries on from the last frame it saw, so two players talking at once spoiled each other's sound
-// (B0182). Here every player has a decoder, and the sound is 48 kHz from the microphone to the speakers
+// (B0194). Here every player has a decoder, and the sound is 48 kHz from the microphone to the speakers
 // (voice_devices.cpp).
 //
 // A packet is a sequence number (one byte, counting this player's frames) and one 20 ms Opus frame. The number shows

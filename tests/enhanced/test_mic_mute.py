@@ -1,7 +1,7 @@
 """P0055 (B0029) and P0056 (B0012) in Record_QueueAudioDataForEncoding (Store MP and ZM).
 
 P0055: winvoice_mic_mute mutes the microphone. P0056: a sample scaled out of the 16-bit range is clipped, not wrapped.
-The function's codec, its rate and when it sends are P0090's and P0091's (test_voice_path.py), so it is compared with
+The function's codec, its rate and when it sends are P0102's and P0103's (test_voice_path.py), so it is compared with
 the original in what they leave alone, on every input of tests/differential/test_record_store.py:
 - unmuted, the voice level is the original's (given the block already clipped), and packets still queued with the talk
   key up are sent as the original sends them;
