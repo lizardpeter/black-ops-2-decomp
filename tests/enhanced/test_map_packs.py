@@ -1,4 +1,4 @@
-"""P0116: the unreleased Zombies map pack registered when its load zone is in the game's folder. P0117: the menus'
+"""P0150: the unreleased Zombies map pack registered when its load zone is in the game's folder. P0151: the menus'
 start locations and game modes read from zm/gametypestable.csv itself, and the map list read again (B0203, B0204).
 
 Content_RegisterMapPack against the original, for every pack flag and some that aren't, with each combination of the
@@ -23,7 +23,7 @@ import test_lui_options as lui
 from unicorn import x86_const as x86
 
 BUILDS = ["t6zm_msstore"]
-PATCH = "P0116"
+PATCH = "P0150"
 EXE = test_dlc.EXE
 ROWS, ROW = 48, 0x11C
 FLAGS = (2, 4, 8, 0x10, 0x20, 0x40, 0x80, 0x100, 0x1000, 0x8000)

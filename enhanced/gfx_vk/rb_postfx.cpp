@@ -900,10 +900,10 @@ void RB_BloomLDR(const GfxViewInfo *viewInfo)
             const float nearRight=0.875f/width;
             const float nearDown=0.875f/height;
             gfxCmdBufSourceState.input.consts[107][2]=-2.625f/height;
-            gfxCmdBufSourceState.input.consts[108][2]=-2.875f/height;  // not -2.625: bugs.tsv B0078
+            gfxCmdBufSourceState.input.consts[108][2]=-2.625f/height;
             gfxCmdBufSourceState.input.consts[107][3]=nearUp;
             gfxCmdBufSourceState.input.consts[108][3]=nearUp;
-            gfxCmdBufSourceState.input.consts[110][2]=2.875f/height;   // and not 2.625
+            gfxCmdBufSourceState.input.consts[110][2]=2.625f/height;
             gfxCmdBufSourceState.input.consts[107][0]=farLeft;
             gfxCmdBufSourceState.input.consts[107][1]=nearLeft;
             gfxCmdBufSourceState.input.consts[108][0]=farRight;
@@ -925,22 +925,20 @@ void RB_BloomLDR(const GfxViewInfo *viewInfo)
         Store_BloomFilter(material);
     }
 
-    // two convolutions, each into a smaller target
+    // a convolution into a smaller target
     Store_SetPassTarget(40);
     Store_ClearTargetOnceForMultiGpu(40,&gfxCmdBufContext.state->prim.device);
     Store_BloomConvolutionTaps(38,hiQuality);
     Store_BloomFilter(hiQuality?rgp.bloomDownsampleConvolutionHQ:rgp.bloomDownsampleConvolution);
-    Store_SetPassTarget(42);
-    Store_ClearTargetOnceForMultiGpu(42,&gfxCmdBufContext.state->prim.device);
-    Store_BloomConvolutionTaps(40,hiQuality);
-    Store_BloomFilter(hiQuality?rgp.bloomDownsampleConvolutionHQ:rgp.bloomDownsampleConvolution);
+    // B0079: the original drew a second one from 40 into 42 here, which nothing read: the blur below starts from 40
 
     // the smallest one blurred, through target 43
     Store_SetPassTarget(43);
     Store_ClearTargetOnceForMultiGpu(43,&gfxCmdBufContext.state->prim.device);
-    Store_BloomBlurYTaps(43,40);  // not the convolution just drawn into 42: bugs.tsv B0079
+    Store_BloomBlurYTaps(43,40);
     Store_BloomFilter(rgp.bloomBlurY);
     Store_SetPassTarget(42);
+    Store_ClearTargetOnceForMultiGpu(42,&gfxCmdBufContext.state->prim.device);
     Store_BloomBlurXTaps(42,43);
     Store_BloomFilter(rgp.bloomBlurX);
 

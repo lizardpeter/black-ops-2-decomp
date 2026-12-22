@@ -148,6 +148,29 @@ it is made and released when it goes: a restart of the renderer used to leave be
 (B0123), and to reset the brightness (B0056). A Lua file name can't run past its buffer (B0052), nor a sampler's filter
 past its table (B0117).
 
+**P0120, sharp text (B0206).** The game ships its fonts for a 720-line screen only and stretches them. The enhanced build
+makes the font texture again when the fonts load and when the resolution changes:
+
+- **The letters** are drawn from outlines recovered from the game's own largest font. All its fonts but the console's are
+  that typeface, the italics slanted by 20 degrees (measured: each size matches the large one's shapes), so small text has
+  the large letters' detail.
+- **The size** is twice the screen's, with mips. The second mip is the screen's own size, one texel a pixel for text at its
+  normal size; larger text has the first to draw from.
+- **The layout** doesn't change: every letter keeps its place in the texture, its size and its spacing.
+- It takes about a second of processor time, on eight threads, once.
+
+**Registers the exe keeps across calls.** The Store exes are built with link-time code generation, which keeps values in
+volatile registers across a call when it knows the callee leaves them alone. The replacements for R_CullBoxLeaf (P0070)
+and the pose conversions (P0073) used those registers, and every match crashed as it started from 19 to 22 December
+2026. The loader now enters the three through a small function that saves the registers, and the runtime build stops if
+any other replaced function has such a caller (tools/recon/call_registers.py).
+
+**P0116 to P0119, bloom, console, HUD messages, window.** The bloom draws one full-screen pass a frame less for the
+same picture, and its high-quality sampling is even. In the console, a line starting with `rcon` is run while
+connected, Delete counts as an edit, and the match count after `set` leaves the commands out. A HUD message too long for
+its buffer is cut instead of showing leftover memory. The windowed game has a minimise button, and exclusive
+fullscreen moved to another monitor always gets new buffers.
+
 **P0097, kick and gun sway (B0199).** The original moves the view's kick and the gun in the hands by the frame's time, so
 at 1000 FPS a shot kicked the view 6 to 13% less than at 60 or 200, and the gun was up to a degree away.
 
@@ -253,6 +276,10 @@ The old sound the original repeated for a moment when a voice ran out is gone.
 
 **P0104, streamed sounds.** Music and other streamed sounds are decoded by FLAC 1.5.0 instead of 1.2.1 from 2007. They
 sound exactly the same: FLAC is lossless. [Details](external-libraries.md#current-releases-in-the-enhanced-build).
+
+**P0140, the key exchange between players.** Two games that connect agree on a key, starting from one the other player
+sends. That code is now libtomcrypt 1.18.2's, not 2007's, and it refuses a key that isn't written exactly right. It still
+works with players on the original game.
 
 **P0083-P0086, theater films (B0167-B0171).** The rest of a film's loading path now checks what it reads: each
 block's sizes against the film and the 64 KB buffers (`Demo_Load`), the footer's size, block and counts, and the
@@ -653,7 +680,7 @@ DLC folder first and fall back to the game's own folders, so the merged files ar
 
 ## The unreleased Zombies maps
 
-**P0116, P0117.** The enhanced Zombies build offers the nine maps of the never released fifth map pack when the player
+**P0150, P0151.** The enhanced Zombies build offers the nine maps of the never released fifth map pack when the player
 has put their files in the game's folder. The repo has no map files. *Not yet run in the game.*
 
 The files come from the community PC port ("Zombies Declassified", Beta 2), converted once:
@@ -661,12 +688,12 @@ The files come from the community PC port ("Zombies Declassified", Beta 2), conv
     python tools/assets/zombies_dlc5.py <game folder> <port folder> [zm_prototype ...]
 
 - **The pack.** The game's own start-up loads `<pack>_load_zm` for every pack the player owns. The exe still has DLC 5
-  in that list, with its flag (0x100) and name, but never registers it. P0116 registers it when
+  in that list, with its flag (0x100) and name, but never registers it. P0150 registers it when
   `zone\all\dlc5_load_zm.ff` is there. That file is the port's `mod_load.ff`: the map table with all nine maps, their
   start locations, names, loading screens and map pictures. A pack's zone outranks `patch_zm`, so its tables are the
   ones the menus see.
 - **Start locations.** The game has room for 16 and its own table fills them (B0203); with the nine maps there are 20.
-  It also reads the tables before the packs are loaded (B0204). P0117 has the menus read the table itself.
+  It also reads the tables before the packs are loaded (B0204). P0151 has the menus read the table itself.
 - **The maps.** A map the exe's built-in list (140911060) does not have counts as one of the base game's, so nothing
   refuses to start it (1401B5DC0). Zones a map does not come with (`so_zclassic_<map>`, `faction_<name>_zm`) are
   skipped, as the game does for any that is not there.
@@ -674,11 +701,11 @@ The files come from the community PC port ("Zombies Declassified", Beta 2), conv
   port. Here they are compiled beforehand (docs/assets/gsc.md) and put into each map's zone, with one more script that
   starts them, which the map's own script includes. The game finds, links and runs them as it does its own. Where they
   replace a function of `patch_zm` (`_zm_weapons`, on two maps), the map has a changed copy of that script: a map's zone
-  (rank 39) outranks `patch_zm` (34), so it is used while the map is loaded and at no other time. One difference: a
+  (rank 0x39) outranks `patch_zm` (0x34), so it is used while the map is loaded and at no other time. One difference: a
   script's `main` runs after the map's here, before it in the port. Theirs replace functions, which is already done by
   then, and set a dvar.
 - **Not used:** the port's two loose menu scripts (`mainlobby.lua`, `scoreboard.lua`). The port's own map
-  selection script is not used either: `patch_ui_zm`, where the original is, outranks a pack's zone, and P0117 does
+  selection script is not used either: `patch_ui_zm`, where the original is, outranks a pack's zone, and P0151 does
   what it changed.
 
 ## Local Demonware service

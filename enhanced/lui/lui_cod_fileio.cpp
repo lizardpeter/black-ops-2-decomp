@@ -15,7 +15,7 @@
 //   renderer's P0034, so only where the renderer registered r_displayRefreshRate: Highest or a rate the monitor lists at the resolution, labelled with the rate the
 //   display runs at; disabled outside exclusive fullscreen; a change asks for Apply and restarts the renderer like a
 //   resolution change).
-// Zombies also gets the menus' side of map packs with more start locations than the game has room for (P0117).
+// Zombies also gets the menus' side of map packs with more start locations than the game has room for (P0151).
 // Lua source is read by the reader below, which hands the text over once per load (the original's reader never ends a
 // chunk: B0124). The new rows set their dvars directly, which t6_enhanced.cfg keeps (P0023). Everything else is the original's.
 #if defined(T6_STORE)
@@ -242,7 +242,7 @@ end
 )lua"
 #ifdef T6_STORE_ZM
 R"lua(
--- P0117 (B0203, B0204): the game keeps the start locations of zm/gametypestable.csv in an array of 16, which its own table
+-- P0151 (B0203, B0204): the game keeps the start locations of zm/gametypestable.csv in an array of 16, which its own table
 -- fills, and reads the map and location tables only as the menus start, before the map packs load theirs. So the
 -- locations and their game modes are read from the table itself, whatever their number, and the list of maps is read
 -- again (the game's own loadMaps command) when a menu asks for it.

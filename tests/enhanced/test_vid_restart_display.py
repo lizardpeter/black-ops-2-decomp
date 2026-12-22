@@ -131,7 +131,11 @@ def check_changes_that_take_are_the_originals(ctx):
                {"aa": (1, 4)}, {}):
         want, got = run(ctx, original, kw), run(ctx, enhanced, kw)
         assert pick(got) == pick(want), (kw, pick(got), pick(want))
-        assert exe(got) == exe(want), kw
+        was, now = exe(want), exe(got)
+        if "monitor" in kw:  # P0119: the buffers are made again whatever else changed
+            assert now.pop(NEED_RESIZE) == b"\1"
+            was.pop(NEED_RESIZE)
+        assert now == was, kw
     del rs
 
 

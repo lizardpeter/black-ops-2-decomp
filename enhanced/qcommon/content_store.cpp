@@ -1,4 +1,4 @@
-// qcommon/content.cpp, enhanced (P0116; Store ZM): the unreleased Zombies map pack ("DLC 5") is registered when the
+// qcommon/content.cpp, enhanced (P0150; Store ZM): the unreleased Zombies map pack ("DLC 5") is registered when the
 // player has its files.
 //
 // Content_Init (Store ZM 1406F2EC2) makes a row for every map pack: its flag, its name, and whether the player owns it

@@ -159,7 +159,8 @@ def check_brightness_survives(ctx):
 
 def check_init_hardware(ctx):
     c = F.case(rs, "R_InitHardware")
-    skip = {ctx.canon.code(a) for a in ctx.hooks({"Dvar_SetFloatFromSource": None})}
+    skip = {ctx.canon.code(a) for a in ctx.hooks({"Dvar_SetFloatFromSource": None,
+                                                 "R_UpdateWindowStyle": None})}  # P0119: windowed mode too
     same = 0
     for inp in c["inputs"]:
         want, got = (F.run(ctx, fn("R_InitHardware"), c, inp["args"], inp["setup"])

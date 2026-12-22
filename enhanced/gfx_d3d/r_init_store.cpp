@@ -193,6 +193,8 @@ bool R_InitHardware(const GfxWindowParms *wndParms)
     if(r_fullscreen!=nullptr&&Dvar_GetInt(r_fullscreen)==2){
         R_SetDefaultModeDvar();
         R_UpdateWindowStyle(wndParms);
+    }else if(r_fullscreen==nullptr||Dvar_GetInt(r_fullscreen)==0){
+        R_UpdateWindowStyle(wndParms);  // P0119: the window's minimise button
     }
     Dvar_SetIntFromSource(store_r_resolution,wndParms->displayHeight,DVAR_SOURCE_INTERNAL);
     Dvar_SetIntFromSource(store_r_fontResolution,720,DVAR_SOURCE_INTERNAL);

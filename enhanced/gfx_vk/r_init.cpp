@@ -739,6 +739,10 @@ bool R_InitHardware(const GfxWindowParms *wndParms)
 		}
 		R_UpdateWindowStyle(&placed);
 	}
+	else if (r_fullscreen == nullptr || Dvar_GetInt(r_fullscreen) == 0)
+	{
+		R_UpdateWindowStyle(wndParms);  // P0119: the window's minimise button
+	}
 	Dvar_SetIntFromSource(store_r_resolution, wndParms->displayHeight, DVAR_SOURCE_INTERNAL);
 	Dvar_SetIntFromSource(store_r_fontResolution, 720, DVAR_SOURCE_INTERNAL);
 	store_140215300();
@@ -1093,9 +1097,9 @@ void R_CheckAndApplyVidRestart()
             // except the antialiasing flag (bugs.tsv B0062).
             LeaveFullscreen();
             Sleep(1000);
-            if(aaChanged){
-                DX(needResizeBuffers)=true;
-            }
+            // P0119 (B0062): whatever changed with it, the buffers are made again for the new monitor; the original left
+            // that to the window's size message unless the antialiasing changed
+            DX(needResizeBuffers) = true;
             R_UpdateWindowStyle(&wndParms);
             ResizeTarget(&swapChainDesc.BufferDesc);
             R_SetFullscreenOutput();
