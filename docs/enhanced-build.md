@@ -249,6 +249,10 @@ The old sound the original repeated for a moment when a voice ran out is gone.
 **P0104, streamed sounds.** Music and other streamed sounds are decoded by FLAC 1.5.0 instead of 1.2.1 from 2007. They
 sound exactly the same: FLAC is lossless. [Details](external-libraries.md#current-releases-in-the-enhanced-build).
 
+**P0140, the key exchange between players.** Two games that connect agree on a key, starting from one the other player
+sends. That code is now libtomcrypt 1.18.2's, not 2007's, and it refuses a key that isn't written exactly right. It still
+works with players on the original game.
+
 **P0083-P0086, theater films (B0167-B0171).** The rest of a film's loading path now checks what it reads: each
 block's sizes against the film and the 64 KB buffers (`Demo_Load`), the footer's size, block and counts, and the
 header's player count against the 18 player slots (`Demo_ReadFooter`), and the client and actor numbers in each
