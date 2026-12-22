@@ -42,7 +42,6 @@ an enhanced replacement that can reach it stops the link.
 This is the `compiles` gate. It is not byte matching: that needs the original compilers.
 """
 import csv
-import functools
 import os
 import re
 import subprocess
@@ -272,45 +271,6 @@ def import_slots(pe):
 BY_ORDINAL = {(dll, ordinal): name for dll in ("xinput1_3.dll", "xinput1_4.dll")
               for ordinal, name in ((2, "XInputGetState"), (3, "XInputSetState"), (4, "XInputGetCapabilities"))}
 BY_ORDINAL |= {("dsound.dll", 6): "DirectSoundCaptureCreate", ("dsound.dll", 11): "DirectSoundCreate8"}
-
-
-_NARROW = {"bool": "movzbl", "unsigned char": "movzbl", "char": "movsbl", "signed char": "movsbl",
-           "unsigned short": "movzwl", "short": "movswl"}
-_ARGUMENTS = {"movzbl": ("cl", "dl", "r8b", "r9b"), "movzwl": ("cx", "dx", "r8w", "r9w")}
-
-
-def widen(signature):
-    """The instructions that widen a demangled function's narrow register arguments to 32 bits.
-
-    The x64 convention leaves the rest of the register undefined, and clang passes on whatever is there. The exe's
-    functions rely on more: link-time code generation knows that all of their callers widen, so they use the whole
-    register (Scr_FreeThread, 14050D080, indexes with EDX for its unsigned short: records/bugs.tsv B0180)."""
-    head, _, rest = signature.partition("(")
-    result = head.split(" __cdecl ")[0].removeprefix("public: ").strip()
-    if " __cdecl " not in head or re.match(r"(struct|class|union) [^*&]*$", result):
-        return []  # returned through a hidden first argument, or not: the registers aren't known
-    depth, arguments = 0, [""]
-    for c in rest[:rest.rindex(")")]:
-        depth += (c in "(<") - (c in ")>")
-        if c == "," and not depth:
-            arguments.append("")
-        else:
-            arguments[-1] += c
-    first = 1 if head.startswith(("public:", "protected:", "private:")) and " static " not in f" {head}" else 0
-    asm = []
-    for i, argument in enumerate(arguments[:4 - first], first):
-        op = _NARROW.get(argument.strip())
-        if op:
-            asm.append(f"\t{op} %{_ARGUMENTS[op.replace('s', 'z')][i]}, %{('ecx', 'edx', 'r8d', 'r9d')[i]}")
-    return asm
-
-
-@functools.lru_cache(None)
-def widened(symbol):
-    if not symbol.startswith("?"):
-        return ()
-    out = subprocess.run(["llvm-undname", symbol], capture_output=True, text=True, check=True).stdout.splitlines()
-    return tuple(widen(out[1])) if len(out) > 1 and "(" in out[1] else ()
 
 
 def hybrid_entry(exe_base):
@@ -562,6 +522,11 @@ def main():
             exe_slots.append((label, va))
             return label
         ref_table = symbols.table(symbols.reference_build())
+        import runtime_link
+        narrow = runtime_link.narrow_arguments(sorted(set(undefined) | src_defs))
+
+        def exe_jump(u, va):  # a call into the exe's function: narrow arguments extended (runtime_link._NARROW)
+            return [f'\t.globl "{u}"', f'"{u}":', *runtime_link.widen_asm(narrow.get(u, {})), f"\tjmpq *{slot(va)}(%rip)"]
         for u in undefined:
             q = '"' + u + '"'
             if u in iat:  # an import of this build is authoritative over a matcher pair for a CRT name
@@ -591,7 +556,7 @@ def main():
             if kind == "data" and tls_var(u, va):
                 continue
             if kind == "function":
-                asm += [f"\t.globl {q}", f"{q}:", *widened(u), f"\tjmpq *{slot(va)}(%rip)"]
+                asm += exe_jump(u, va)
             else:
                 exe_data.add(u)
                 slot(va, f'"{SLOT_PREFIX}{u}"')
@@ -599,12 +564,10 @@ def main():
         runtime = enhanced  # the enhanced Store DLL is the one loaded into the game (tools/runtime_link.py)
         redirects = []
         if runtime:
-            import runtime_link
             for u in sorted(src_defs - enhanced_defs):
                 hit = where(u)
                 if hit and hit[1] == "function":  # exe first: the exe's own copy, ahead of src/'s
-                    q = '"' + u + '"'
-                    asm += [f"\t.globl {q}", f"{q}:", *widened(u), f"\tjmpq *{slot(hit[0])}(%rip)"]
+                    asm += exe_jump(u, hit[0])
                     hybrid.append(f"{u}\texe-first\t{hit[0]:08X}")
             redirects = [(where(u)[0], u) for u in sorted(enhanced_defs) if where(u) and where(u)[1] == "function"]
             runtime_link.check_targets(build, exe_path, pe, redirects)

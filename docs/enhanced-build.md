@@ -675,8 +675,7 @@ they know both sides of a call. The build covers the two cases that ended the ga
   doesn't touch it. `tools/recon/call_registers.py` finds each replacement with such a caller, and its redirect goes to
   an entry that saves those registers. The build stops when a new one appears.
 - **Narrow arguments.** The exe's functions use the whole 32-bit register of a bool, char or short. The DLL's thunks into
-  the exe widen them (`widen` in tools/build_recon.py). Functions returning a struct by value and arguments past the
-  fourth are not covered.
+  the exe widen them, on the stack too (`narrow_arguments` and `widen_asm` in tools/runtime_link.py).
 
 ## Unlock everything (P0134)
 
