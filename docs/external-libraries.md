@@ -1,0 +1,43 @@
+# External libraries
+
+The Store exes statically link a set of open-source libraries. Their published source is in `external/`, at the versions
+the exes contain, so nobody has to decompile them.
+
+| Library | Version | Compiled in CI | Licence | How the version is known |
+|---|---|---|---|---|
+| [libvpx](../external/libvpx-1.1.0) | 1.1.0 | yes | BSD-3-Clause (libvpx), ISC (nestegg) | Version strings `WebM Project VP8 Decoder/Encoder v1.1.0`; 148 assembly routines found byte for byte |
+| [libpng](../external/libpng-1.5.12) | 1.5.12 | yes | libpng | Version string `1.5.12` |
+| [zlib](../external/zlib-1.2.3) | 1.2.3 | yes | Zlib | `inftrees.c`'s `lext` table ends in 201, 196, which only 1.2.3 has |
+| [libjpeg](../external/libjpeg-6b) | 6b | yes | IJG | Version string `6b  27-Mar-1998`; all 123 messages |
+| [speex](../external/speex-1.1.9) | 1.1.9 | yes | BSD-3-Clause | Version string `speex-1.1.9`; every codebook |
+| [flac](../external/flac-1.2.1) | 1.2.1 | yes | BSD-3-Clause; include/share/alloc.h LGPL-2.1+ | Vendor string `reference libFLAC 1.2.1 20070917` |
+| [libtomcrypt](../external/libtomcrypt-1.17) | 1.17 | yes | public domain | Source paths (`libs/libtomcrypt-1.17/src/...`); AES, Blowfish and Tiger tables |
+| [libtommath](../external/libtommath-0.41) | 0.41 | yes | public domain | `libtommath-0.41` in the server PDB; prime table |
+| [libHttpClient](../external/libHttpClient) | e169f59 (2024-03-05) | no | MIT | Best fit of every 2022-2024 commit's string literals: has all 174 linked strings and the fewest the exe lacks; March 2024, like the GDK in `.xbld` |
+| [xbox-live-api](../external/xbox-live-api) | 8744d20 (GDK 2406) | no | MIT | **Nearest public revision, not exact.** The exe has build `2024.03.20240404.1`, never published; this one (GDK 2406) has all its strings, GDK 2310 lacks one |
+| [rapidjson](../external/rapidjson) | bc90fbc (2023-08-02) | no | MIT | xbox-live-api's submodule at that revision; not checked against the exe |
+
+## Status
+
+- **Not linked into the reconstruction yet.** `tools/build_recon.py` doesn't compile `external/`, and library functions
+  still resolve to the original exe. They don't count in `STATUS.md`.
+- **Not behaviour-tested yet.** The check below proves which version the exe has. It doesn't prove the exe's copy is
+  unmodified: that takes a differential test per function.
+- **zlib is an edited copy in the game.** The server PDB lists `zlib/*.cpp` with the game's own allocator hooks and an
+  `unzip.cpp`. `external/` has the original 1.2.3, with minizip in `contrib/`.
+- **libHttpClient and xbox-live-api are source only.** They need the GDK's headers, and xbox-live-api also needs XAL,
+  which isn't open source. The enhanced build blocks these services, so it doesn't need them.
+- **libvpx's `libmkv` and `nestegg`** come with 1.1.0. Whether the game's WebM code uses them hasn't been checked.
+- **FLAC's `include/share/alloc.h` is LGPL**, unlike the rest of libFLAC. Replace it before shipping a statically linked
+  build that has to avoid the LGPL.
+
+Not here because they have no public source: DemonWare, Havok Script, NVAPI and TXAA, Bink, XAL.
+
+## Tools
+
+- `tools/external/libraries.py`: each library's upstream commit, the files copied and the compile flags.
+- `tools/external/vendor.py`: copies them. `--check` compares every file with upstream's git blob id
+  (`external/manifest.tsv`). Never edit these files; build configuration goes in `external/config/`.
+- `tools/external/check.py`: builds the libraries with mingw-w64 and looks for their constant tables, strings and
+  assembly in the three exes. The result is `records/external.tsv`, and CI fails if it changes. The libvpx rows give the
+  address of each assembly routine.

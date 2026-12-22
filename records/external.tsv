@@ -1,0 +1,280 @@
+build	library	unit	kind	matched	of	matches
+t6mp_msstore	libvpx	vp8/common/blockd.c	data	2	2	vp8_block2above vp8_block2left
+t6mp_msstore	libvpx	vp8/common/entropy.c	data	10	12	default_coef_probs cat6 Pcat6 vp8_coef_encodings vp8_default_zig_zag_mask vp8_default_inv_zig_zag vp8_default_zig_zag1d vp8_coef_bands vp8_norm vp8_coef_update_probs
+t6mp_msstore	libvpx	vp8/common/entropymode.c	data	10	20	vp8_small_mvtree vp8_mbsplits vp8_sub_mv_ref_prob2 vp8_kf_bmode_prob vp8_bmode_prob vp8_small_mvencodings vp8_sub_mv_ref_encoding_array vp8_mbsplit_encodings vp8_uv_mode_encodings vp8_bmode_encodings
+t6mp_msstore	libvpx	vp8/common/findnearmv.c	data	1	1	vp8_mbsplit_offset
+t6mp_msstore	libvpx	vp8/common/modecont.c	data	1	1	vp8_mode_contexts
+t6mp_msstore	libvpx	vp8/common/postproc.c	data	1	1	vp8_rv
+t6mp_msstore	libvpx	vp8/common/quant_common.c	data	2	2	ac_qlookup dc_qlookup
+t6mp_msstore	libvpx	vp8/common/x86/dequantize_mmx.asm	code	2	2	vp8_dequantize_b_impl_mmx=14002EB90 vp8_dequant_idct_add_mmx=14002EBE2
+t6mp_msstore	libvpx	vp8/common/x86/filter_x86.c	data	2	2	vp8_bilinear_filters_x86_8 vp8_bilinear_filters_x86_4
+t6mp_msstore	libvpx	vp8/common/x86/idctllm_mmx.asm	code	2	2	vp8_short_idct4x4llm_mmx=14002E960 vp8_dc_only_idct_add_mmx=14002EAFE
+t6mp_msstore	libvpx	vp8/common/x86/idctllm_sse2.asm	code	4	4	vp8_idct_dequant_0_2x_sse2=14004C750 vp8_idct_dequant_full_2x_sse2=14004C811 vp8_idct_dequant_dc_0_2x_sse2=14004CAD6 vp8_idct_dequant_dc_full_2x_sse2=14004CB78
+t6mp_msstore	libvpx	vp8/common/x86/iwalsh_sse2.asm	code	1	1	vp8_short_inv_walsh4x4_sse2=14002D730
+t6mp_msstore	libvpx	vp8/common/x86/loopfilter_block_sse2.asm	code	2	2	vp8_loop_filter_bh_y_sse2=14004DDF0 vp8_loop_filter_bv_y_sse2=14004E464
+t6mp_msstore	libvpx	vp8/common/x86/loopfilter_mmx.asm	code	6	6	vp8_loop_filter_horizontal_edge_mmx=14004CE60 vp8_loop_filter_vertical_edge_mmx=14004D097 vp8_mbloop_filter_horizontal_edge_mmx=14004D3B1 vp8_mbloop_filter_vertical_edge_mmx=14004D6B0 vp8_loop_filter_simple_horizontal_edge_mmx=14004DAED vp8_loop_filter_simple_vertical_edge_mmx=14004DC0F
+t6mp_msstore	libvpx	vp8/common/x86/loopfilter_sse2.asm	code	8	8	vp8_loop_filter_horizontal_edge_uv_sse2=1400303B0 vp8_mbloop_filter_horizontal_edge_sse2=140030697 vp8_mbloop_filter_horizontal_edge_uv_sse2=1400309C3 vp8_loop_filter_vertical_edge_uv_sse2=140030D5D vp8_mbloop_filter_vertical_edge_sse2=1400311B6 vp8_mbloop_filter_vertical_edge_uv_sse2=140031715 vp8_loop_filter_simple_horizontal_edge_sse2=140031C7B vp8_loop_filter_simple_vertical_edge_sse2=140031DC3
+t6mp_msstore	libvpx	vp8/common/x86/mfqe_sse2.asm	code	3	3	vp8_filter_by_weight16x16_sse2=14004F1A0 vp8_filter_by_weight8x8_sse2=14004F269 vp8_variance_and_sad_16x16_sse2=14004F2F7
+t6mp_msstore	libvpx	vp8/common/x86/postproc_sse2.asm	code	4	4	vp8_post_proc_down_and_across_xmm=140033CB0 vp8_mbpost_proc_down_xmm=140033F39 vp8_mbpost_proc_across_ip_xmm=14003417F vp8_plane_add_noise_wmt=140034366
+t6mp_msstore	libvpx	vp8/common/x86/recon_mmx.asm	code	3	3	vp8_copy_mem8x8_mmx=14004C2F0 vp8_copy_mem8x4_mmx=14004C36F vp8_copy_mem16x16_mmx=14004C3C2
+t6mp_msstore	libvpx	vp8/common/x86/recon_sse2.asm	code	21	21	vp8_copy_mem16x16_sse2=14004A890 vp8_intra_pred_uv_dc_mmx2=14004A993 vp8_intra_pred_uv_dctop_mmx2=14004AA3D vp8_intra_pred_uv_dcleft_mmx2=14004AAA7 vp8_intra_pred_uv_dc128_mmx=14004AB3E vp8_intra_pred_uv_tm_sse2=14004AB8C vp8_intra_pred_uv_tm_ssse3=14004AC27 vp8_intra_pred_uv_ve_mmx=14004ACB2 vp8_intra_pred_uv_ho_mmx2=14004AD00 vp8_intra_pred_uv_ho_ssse3=14004AD5A vp8_intra_pred_y_dc_sse2=14004AE0D vp8_intra_pred_y_dctop_sse2=14004AF1C vp8_intra_pred_y_dcleft_sse2=14004AFB3 vp8_intra_pred_y_dc128_sse2=14004B09F vp8_intra_pred_y_tm_sse2=14004B108 vp8_intra_pred_y_tm_sse2_loop=14004B165 vp8_intra_pred_y_tm_ssse3=14004B1C4 vp8_intra_pred_y_tm_ssse3_loop=14004B221 vp8_intra_pred_y_ve_sse2=14004B270 vp8_intra_pred_y_ho_sse2=14004B2D9 vp8_intra_pred_y_ho_sse2_loop=14004B304
+t6mp_msstore	libvpx	vp8/common/x86/sad_sse2.asm	code	6	6	vp8_sad16x16_wmt=14002CE60 vp8_sad8x16_wmt=14002CF12 vp8_sad8x8_wmt=14002CF80 vp8_sad4x4_wmt=14002CFDB vp8_sad16x8_wmt=14002D045 vp8_copy32xn_sse2=14002D0CD
+t6mp_msstore	libvpx	vp8/common/x86/sad_sse3.asm	code	12	12	vp8_sad16x16x3_sse3=14003BF70 vp8_sad16x8x3_sse3=14003C2E5 vp8_sad8x16x3_sse3=14003C4C2 vp8_sad8x8x3_sse3=14003C76F vp8_sad4x4x3_sse3=14003C8D4 vp8_sad16x16_sse3=14003C989 vp8_copy32xn_sse3=14003CA23 vp8_sad16x16x4d_sse3=14003CAE4 vp8_sad16x8x4d_sse3=14003CF7C vp8_sad8x16x4d_sse3=14003D1F4 vp8_sad8x8x4d_sse3=14003D586 vp8_sad4x4x4d_sse3=14003D760
+t6mp_msstore	libvpx	vp8/common/x86/sad_sse4.asm	code	5	5	vp8_sad16x16x8_sse4=14003EA00 vp8_sad16x8x8_sse4=14003EF81 vp8_sad8x8x8_sse4=14003F25A vp8_sad8x16x8_sse4=14003F3FF vp8_sad4x4x8_sse4=14003F718
+t6mp_msstore	libvpx	vp8/common/x86/sad_ssse3.asm	code	2	2	vp8_sad16x16x3_ssse3=14003F7D0 vp8_sad16x8x3_ssse3=140043BBD
+t6mp_msstore	libvpx	vp8/common/x86/subpixel_mmx.asm	code	5	5	vp8_filter_block1d_h6_mmx=140032320 vp8_filter_block1dc_v6_mmx=1400323DB vp8_bilinear_predict8x8_mmx=140032484 vp8_bilinear_predict8x4_mmx=1400325BC vp8_bilinear_predict4x4_mmx=1400326F4
+t6mp_msstore	libvpx	vp8/common/x86/subpixel_sse2.asm	code	10	10	vp8_filter_block1d8_h6_sse2=140046070 vp8_filter_block1d16_h6_sse2=14004617A vp8_filter_block1d8_v6_sse2=140046322 vp8_filter_block1d16_v6_sse2=1400463F1 vp8_filter_block1d8_h6_only_sse2=140046521 vp8_filter_block1d16_h6_only_sse2=140046627 vp8_filter_block1d8_v6_only_sse2=1400467C7 vp8_unpack_block1d16_h6_sse2=1400468AC vp8_bilinear_predict16x16_sse2=140046907 vp8_bilinear_predict8x8_sse2=140046BCD
+t6mp_msstore	libvpx	vp8/common/x86/subpixel_ssse3.asm	code	9	9	vp8_filter_block1d8_h6_ssse3=140046D70 vp8_filter_block1d8_h4_ssse3=140046E58 vp8_filter_block1d16_h6_ssse3=140046EE9 vp8_filter_block1d4_h6_ssse3=14004701A vp8_filter_block1d16_v6_ssse3=14004717B vp8_filter_block1d8_v6_ssse3=14004739C vp8_filter_block1d4_v6_ssse3=14004750A vp8_bilinear_predict16x16_ssse3=140047621 vp8_bilinear_predict8x8_ssse3=140047915
+t6mp_msstore	libvpx	vp8/common/x86/variance_impl_mmx.asm	code	6	6	vp8_get_mb_ss_mmx=140035B80 vp8_get8x8var_mmx=140035BF3 vp8_get4x4var_mmx=140035E28 vp8_get4x4sse_cs_mmx=140035F1F vp8_filter_block2d_bil4x4_var_mmx=140035FC8 vp8_filter_block2d_bil_var_mmx=1400360D1
+t6mp_msstore	libvpx	vp8/common/x86/variance_impl_sse2.asm	code	20	22	vp8_get_mb_ss_sse2=140048790 vp8_get16x16var_sse2=140048813 vp8_get8x8var_sse2=14004897F vp8_filter_block2d_bil_var_sse2=140048B5D filter_block2d_bil_var_sse2_loop=140048C10 filter_block2d_bil_var_sse2_sp_only=140048C80 filter_block2d_bil_sp_only_loop=140048CB6 filter_block2d_bil_full_pixel_loop=140048D1F filter_block2d_bil_fp_only_loop=140048D67 filter_block2d_bil_variance=140048DB6 vp8_half_horiz_vert_variance8x_h_sse2=140048E22 vp8_half_horiz_vert_variance8x_h_1=140048E7B vp8_half_horiz_vert_variance16x_h_sse2=140048F23 vp8_half_horiz_vert_variance16x_h_1=140048F79 vp8_half_vert_variance8x_h_1=1400490A0 vp8_half_vert_variance16x_h_sse2=140049140 vp8_half_vert_variance16x_h_1=14004918D vp8_half_horiz_variance8x_h_sse2=140049262 vp8_half_horiz_variance8x_h_1=1400492A7 vp8_half_horiz_variance16x_h_1=14004938C
+t6mp_msstore	libvpx	vp8/common/x86/variance_impl_ssse3.asm	code	1	1	vp8_filter_block2d_bil_var_ssse3=14004FBF0
+t6mp_msstore	libvpx	vp8/decoder/decodemv.c	data	2	2	vp8_sub_mv_ref_prob3 mbsplit_fill_offset
+t6mp_msstore	libvpx	vp8/decoder/detokenize.c	data	2	4	kZigzag kCat6
+t6mp_msstore	libvpx	vp8/decoder/onyxd_if.c	data	2	6	strings:2
+t6mp_msstore	libvpx	vp8/encoder/bitstream.c	data	2	2	vp8cx_base_skip_false_prob default_coef_counts
+t6mp_msstore	libvpx	vp8/encoder/boolhuff.c	data	1	1	vp8_prob_cost
+t6mp_msstore	libvpx	vp8/encoder/encodemv.c	data	1	1	strings:1
+t6mp_msstore	libvpx	vp8/encoder/firstpass.c	data	2	2	weight_table cq_level
+t6mp_msstore	libvpx	vp8/encoder/onyx_if.c	data	11	22	q_trans mode_check_freq_map_new1 mode_check_freq_map_zn2 thresh_mult_map_split2 thresh_mult_map_split1 inter_minq gf_high_motion_minq gf_mid_motion_minq gf_low_motion_minq kf_high_motion_minq kf_low_motion_minq
+t6mp_msstore	libvpx	vp8/encoder/ratectrl.c	data	6	6	gf_interval_table gf_adjust_table kf_gf_boost_qlimits vp8_gf_boost_qadjustment kf_boost_qadjustment vp8_bits_per_mb
+t6mp_msstore	libvpx	vp8/encoder/rdopt.c	data	4	4	sad_per_bit4lut sad_per_bit16lut vp8_mode_order auto_speed_thresh
+t6mp_msstore	libvpx	vp8/encoder/tokenize.c	data	2	2	dct_value_cost dct_value_tokens
+t6mp_msstore	libvpx	vp8/encoder/x86/dct_sse2.asm	code	2	2	vp8_short_fdct4x4_sse2=14001DFB0 vp8_short_fdct8x4_sse2=14001E155
+t6mp_msstore	libvpx	vp8/encoder/x86/encodeopt.asm	code	6	6	vp8_block_error_xmm=14004F8F0 vp8_block_error_mmx=14004F959 vp8_mbblock_error_mmx_impl=14004F9D5 vp8_mbblock_error_xmm_impl=14004FA6E vp8_mbuverror_mmx_impl=14004FB1B vp8_mbuverror_xmm_impl=14004FB7D
+t6mp_msstore	libvpx	vp8/encoder/x86/fwalsh_sse2.asm	code	1	1	vp8_short_walsh4x4_sse2=14001DDC0
+t6mp_msstore	libvpx	vp8/encoder/x86/quantize_sse2.asm	code	2	2	vp8_regular_quantize_b_sse2=14003B6C0 vp8_fast_quantize_b_sse2=14003BAB7
+t6mp_msstore	libvpx	vp8/encoder/x86/quantize_sse4.asm	code	1	1	vp8_regular_quantize_b_sse4=14003BBB0
+t6mp_msstore	libvpx	vp8/encoder/x86/quantize_ssse3.asm	code	1	1	vp8_fast_quantize_b_ssse3=14003B5F0
+t6mp_msstore	libvpx	vp8/encoder/x86/subtract_sse2.asm	code	2	2	vp8_subtract_mby_sse2=14004F4FD vp8_subtract_mbuv_sse2=14004F5B5
+t6mp_msstore	libvpx	vp8/encoder/x86/temporal_filter_apply_sse2.asm	code	1	1	vp8_temporal_filter_apply_sse2=14004C540
+t6mp_msstore	libvpx	vp8/vp8_cx_iface.c	data	1	1	vp8e_usage_cfg_map
+t6mp_msstore	libpng	pngerror.c	data	3	3	strings:3
+t6mp_msstore	libpng	pngmem.c	data	1	1	strings:1
+t6mp_msstore	libpng	pngrio.c	data	2	2	strings:2
+t6mp_msstore	libpng	pngrutil.c	data	2	2	row_mask display_mask
+t6mp_msstore	libpng	pngtrans.c	data	3	3	fourbppswaptable twobppswaptable onebppswaptable
+t6mp_msstore	zlib	infback.c	data	2	3	distfix lenfix
+t6mp_msstore	zlib	inffast.c	data	3	3	strings:3
+t6mp_msstore	zlib	inflate.c	data	2	3	distfix lenfix
+t6mp_msstore	zlib	inftrees.c	data	4	5	dext dbase lext lbase
+t6mp_msstore	zlib	trees.c	data	8	9	base_dist base_length _length_code _dist_code static_dtree static_ltree extra_dbits extra_lbits
+t6mp_msstore	zlib	zutil.c	data	8	8	strings:8
+t6mp_msstore	libjpeg	jcdctmgr.c	data	2	2	aanscalefactor aanscales
+t6mp_msstore	libjpeg	jcparam.c	data	6	8	val_ac_chrominance val_dc_chrominance val_ac_luminance val_dc_luminance std_chrominance_quant_tbl std_luminance_quant_tbl
+t6mp_msstore	libjpeg	jddctmgr.c	data	2	2	aanscalefactor aanscales
+t6mp_msstore	libjpeg	jdhuff.c	data	2	2	extend_offset extend_test
+t6mp_msstore	libjpeg	jdphuff.c	data	2	2	extend_offset extend_test
+t6mp_msstore	libjpeg	jerror.c	data	123	123	strings:123
+t6mp_msstore	libjpeg	jquant1.c	data	1	1	base_dither_matrix
+t6mp_msstore	libjpeg	jutils.c	data	1	1	jpeg_natural_order
+t6mp_msstore	speex	libspeex/exc_10_16_table.c	data	1	1	exc_10_16_table
+t6mp_msstore	speex	libspeex/exc_10_32_table.c	data	1	1	exc_10_32_table
+t6mp_msstore	speex	libspeex/exc_20_32_table.c	data	1	1	exc_20_32_table
+t6mp_msstore	speex	libspeex/exc_5_256_table.c	data	1	1	exc_5_256_table
+t6mp_msstore	speex	libspeex/exc_5_64_table.c	data	1	1	exc_5_64_table
+t6mp_msstore	speex	libspeex/exc_8_128_table.c	data	1	1	exc_8_128_table
+t6mp_msstore	speex	libspeex/gain_table.c	data	1	1	gain_cdbk_nb
+t6mp_msstore	speex	libspeex/gain_table_lbr.c	data	1	1	gain_cdbk_lbr
+t6mp_msstore	speex	libspeex/hexc_10_32_table.c	data	1	1	hexc_10_32_table
+t6mp_msstore	speex	libspeex/hexc_table.c	data	1	1	hexc_table
+t6mp_msstore	speex	libspeex/high_lsp_tables.c	data	2	2	high_lsp_cdbk2 high_lsp_cdbk
+t6mp_msstore	speex	libspeex/lsp_tables_nb.c	data	5	5	cdbk_nb_high2 cdbk_nb_high1 cdbk_nb_low2 cdbk_nb_low1 cdbk_nb
+t6mp_msstore	speex	libspeex/modes.c	data	3	3	strings:3
+t6mp_msstore	speex	libspeex/nb_celp.c	data	1	3	exc_gain_quant_scal3
+t6mp_msstore	speex	libspeex/sb_celp.c	data	2	2	h1 h0
+t6mp_msstore	speex	libspeex/vbr.c	data	3	3	vbr_uhb_thresh vbr_hb_thresh vbr_nb_thresh
+t6mp_msstore	flac	src/libFLAC/bitreader.c	data	1	1	byte_to_unary_table
+t6mp_msstore	flac	src/libFLAC/crc.c	data	2	2	FLAC__crc16_table FLAC__crc8_table
+t6mp_msstore	libtomcrypt	src/ciphers/aes/aes.c	data	17	20	Tks3 Tks2 Tks1 Tks0 TD3 TD2 TD1 Te4_3 Te4_2 Te4_1 Te4_0 TE3 TE2 TE1 Td4 TD0 TE0
+t6mp_msstore	libtomcrypt	src/ciphers/blowfish.c	data	4	5	tests ORIG_S ORIG_P strings:1
+t6mp_msstore	libtomcrypt	src/hashes/tiger.c	data	1	1	table
+t6mp_msstore	libtomcrypt	src/mac/pelican/pelican.c	data	4	6	TE3 TE2 TE1 TE0
+t6mp_msstore	libtomcrypt	src/math/ltm_desc.c	data	1	7	strings:1
+t6mp_msstore	libtomcrypt	src/misc/base64/base64_decode.c	data	1	2	map
+t6mp_msstore	libtomcrypt	src/misc/base64/base64_encode.c	data	1	2	strings:1
+t6mp_msstore	libtomcrypt	src/misc/crypt/crypt_argchk.c	data	1	1	strings:1
+t6mp_msstore	libtomcrypt	src/misc/error_to_string.c	data	25	25	strings:25
+t6mp_msstore	libtomcrypt	src/pk/asn1/der/ia5/der_length_ia5_string.c	data	1	2	ia5_table
+t6mp_msstore	libtomcrypt	src/pk/asn1/der/utctime/der_encode_utctime.c	data	1	2	strings:1
+t6mp_msstore	libtommath	bn_error.c	data	1	4	strings:1
+t6mp_msstore	libtommath	bn_mp_radix_smap.c	data	1	1	strings:1
+t6mp_msstore	libtommath	bn_prime_tab.c	data	1	1	ltm_prime_tab
+t6zm_msstore	libvpx	vp8/common/blockd.c	data	2	2	vp8_block2above vp8_block2left
+t6zm_msstore	libvpx	vp8/common/entropy.c	data	10	12	default_coef_probs cat6 Pcat6 vp8_coef_encodings vp8_default_zig_zag_mask vp8_default_inv_zig_zag vp8_default_zig_zag1d vp8_coef_bands vp8_norm vp8_coef_update_probs
+t6zm_msstore	libvpx	vp8/common/entropymode.c	data	10	20	vp8_small_mvtree vp8_mbsplits vp8_sub_mv_ref_prob2 vp8_kf_bmode_prob vp8_bmode_prob vp8_small_mvencodings vp8_sub_mv_ref_encoding_array vp8_mbsplit_encodings vp8_uv_mode_encodings vp8_bmode_encodings
+t6zm_msstore	libvpx	vp8/common/findnearmv.c	data	1	1	vp8_mbsplit_offset
+t6zm_msstore	libvpx	vp8/common/modecont.c	data	1	1	vp8_mode_contexts
+t6zm_msstore	libvpx	vp8/common/postproc.c	data	1	1	vp8_rv
+t6zm_msstore	libvpx	vp8/common/quant_common.c	data	2	2	ac_qlookup dc_qlookup
+t6zm_msstore	libvpx	vp8/common/x86/dequantize_mmx.asm	code	2	2	vp8_dequantize_b_impl_mmx=14002EB90 vp8_dequant_idct_add_mmx=14002EBE2
+t6zm_msstore	libvpx	vp8/common/x86/filter_x86.c	data	2	2	vp8_bilinear_filters_x86_8 vp8_bilinear_filters_x86_4
+t6zm_msstore	libvpx	vp8/common/x86/idctllm_mmx.asm	code	2	2	vp8_short_idct4x4llm_mmx=14002E960 vp8_dc_only_idct_add_mmx=14002EAFE
+t6zm_msstore	libvpx	vp8/common/x86/idctllm_sse2.asm	code	4	4	vp8_idct_dequant_0_2x_sse2=14004C750 vp8_idct_dequant_full_2x_sse2=14004C811 vp8_idct_dequant_dc_0_2x_sse2=14004CAD6 vp8_idct_dequant_dc_full_2x_sse2=14004CB78
+t6zm_msstore	libvpx	vp8/common/x86/iwalsh_sse2.asm	code	1	1	vp8_short_inv_walsh4x4_sse2=14002D730
+t6zm_msstore	libvpx	vp8/common/x86/loopfilter_block_sse2.asm	code	2	2	vp8_loop_filter_bh_y_sse2=14004DDF0 vp8_loop_filter_bv_y_sse2=14004E464
+t6zm_msstore	libvpx	vp8/common/x86/loopfilter_mmx.asm	code	6	6	vp8_loop_filter_horizontal_edge_mmx=14004CE60 vp8_loop_filter_vertical_edge_mmx=14004D097 vp8_mbloop_filter_horizontal_edge_mmx=14004D3B1 vp8_mbloop_filter_vertical_edge_mmx=14004D6B0 vp8_loop_filter_simple_horizontal_edge_mmx=14004DAED vp8_loop_filter_simple_vertical_edge_mmx=14004DC0F
+t6zm_msstore	libvpx	vp8/common/x86/loopfilter_sse2.asm	code	8	8	vp8_loop_filter_horizontal_edge_uv_sse2=1400303B0 vp8_mbloop_filter_horizontal_edge_sse2=140030697 vp8_mbloop_filter_horizontal_edge_uv_sse2=1400309C3 vp8_loop_filter_vertical_edge_uv_sse2=140030D5D vp8_mbloop_filter_vertical_edge_sse2=1400311B6 vp8_mbloop_filter_vertical_edge_uv_sse2=140031715 vp8_loop_filter_simple_horizontal_edge_sse2=140031C7B vp8_loop_filter_simple_vertical_edge_sse2=140031DC3
+t6zm_msstore	libvpx	vp8/common/x86/mfqe_sse2.asm	code	3	3	vp8_filter_by_weight16x16_sse2=14004F1A0 vp8_filter_by_weight8x8_sse2=14004F269 vp8_variance_and_sad_16x16_sse2=14004F2F7
+t6zm_msstore	libvpx	vp8/common/x86/postproc_sse2.asm	code	4	4	vp8_post_proc_down_and_across_xmm=140033CB0 vp8_mbpost_proc_down_xmm=140033F39 vp8_mbpost_proc_across_ip_xmm=14003417F vp8_plane_add_noise_wmt=140034366
+t6zm_msstore	libvpx	vp8/common/x86/recon_mmx.asm	code	3	3	vp8_copy_mem8x8_mmx=14004C2F0 vp8_copy_mem8x4_mmx=14004C36F vp8_copy_mem16x16_mmx=14004C3C2
+t6zm_msstore	libvpx	vp8/common/x86/recon_sse2.asm	code	21	21	vp8_copy_mem16x16_sse2=14004A890 vp8_intra_pred_uv_dc_mmx2=14004A993 vp8_intra_pred_uv_dctop_mmx2=14004AA3D vp8_intra_pred_uv_dcleft_mmx2=14004AAA7 vp8_intra_pred_uv_dc128_mmx=14004AB3E vp8_intra_pred_uv_tm_sse2=14004AB8C vp8_intra_pred_uv_tm_ssse3=14004AC27 vp8_intra_pred_uv_ve_mmx=14004ACB2 vp8_intra_pred_uv_ho_mmx2=14004AD00 vp8_intra_pred_uv_ho_ssse3=14004AD5A vp8_intra_pred_y_dc_sse2=14004AE0D vp8_intra_pred_y_dctop_sse2=14004AF1C vp8_intra_pred_y_dcleft_sse2=14004AFB3 vp8_intra_pred_y_dc128_sse2=14004B09F vp8_intra_pred_y_tm_sse2=14004B108 vp8_intra_pred_y_tm_sse2_loop=14004B165 vp8_intra_pred_y_tm_ssse3=14004B1C4 vp8_intra_pred_y_tm_ssse3_loop=14004B221 vp8_intra_pred_y_ve_sse2=14004B270 vp8_intra_pred_y_ho_sse2=14004B2D9 vp8_intra_pred_y_ho_sse2_loop=14004B304
+t6zm_msstore	libvpx	vp8/common/x86/sad_sse2.asm	code	6	6	vp8_sad16x16_wmt=14002CE60 vp8_sad8x16_wmt=14002CF12 vp8_sad8x8_wmt=14002CF80 vp8_sad4x4_wmt=14002CFDB vp8_sad16x8_wmt=14002D045 vp8_copy32xn_sse2=14002D0CD
+t6zm_msstore	libvpx	vp8/common/x86/sad_sse3.asm	code	12	12	vp8_sad16x16x3_sse3=14003BF70 vp8_sad16x8x3_sse3=14003C2E5 vp8_sad8x16x3_sse3=14003C4C2 vp8_sad8x8x3_sse3=14003C76F vp8_sad4x4x3_sse3=14003C8D4 vp8_sad16x16_sse3=14003C989 vp8_copy32xn_sse3=14003CA23 vp8_sad16x16x4d_sse3=14003CAE4 vp8_sad16x8x4d_sse3=14003CF7C vp8_sad8x16x4d_sse3=14003D1F4 vp8_sad8x8x4d_sse3=14003D586 vp8_sad4x4x4d_sse3=14003D760
+t6zm_msstore	libvpx	vp8/common/x86/sad_sse4.asm	code	5	5	vp8_sad16x16x8_sse4=14003EA00 vp8_sad16x8x8_sse4=14003EF81 vp8_sad8x8x8_sse4=14003F25A vp8_sad8x16x8_sse4=14003F3FF vp8_sad4x4x8_sse4=14003F718
+t6zm_msstore	libvpx	vp8/common/x86/sad_ssse3.asm	code	2	2	vp8_sad16x16x3_ssse3=14003F7D0 vp8_sad16x8x3_ssse3=140043BBD
+t6zm_msstore	libvpx	vp8/common/x86/subpixel_mmx.asm	code	5	5	vp8_filter_block1d_h6_mmx=140032320 vp8_filter_block1dc_v6_mmx=1400323DB vp8_bilinear_predict8x8_mmx=140032484 vp8_bilinear_predict8x4_mmx=1400325BC vp8_bilinear_predict4x4_mmx=1400326F4
+t6zm_msstore	libvpx	vp8/common/x86/subpixel_sse2.asm	code	10	10	vp8_filter_block1d8_h6_sse2=140046070 vp8_filter_block1d16_h6_sse2=14004617A vp8_filter_block1d8_v6_sse2=140046322 vp8_filter_block1d16_v6_sse2=1400463F1 vp8_filter_block1d8_h6_only_sse2=140046521 vp8_filter_block1d16_h6_only_sse2=140046627 vp8_filter_block1d8_v6_only_sse2=1400467C7 vp8_unpack_block1d16_h6_sse2=1400468AC vp8_bilinear_predict16x16_sse2=140046907 vp8_bilinear_predict8x8_sse2=140046BCD
+t6zm_msstore	libvpx	vp8/common/x86/subpixel_ssse3.asm	code	9	9	vp8_filter_block1d8_h6_ssse3=140046D70 vp8_filter_block1d8_h4_ssse3=140046E58 vp8_filter_block1d16_h6_ssse3=140046EE9 vp8_filter_block1d4_h6_ssse3=14004701A vp8_filter_block1d16_v6_ssse3=14004717B vp8_filter_block1d8_v6_ssse3=14004739C vp8_filter_block1d4_v6_ssse3=14004750A vp8_bilinear_predict16x16_ssse3=140047621 vp8_bilinear_predict8x8_ssse3=140047915
+t6zm_msstore	libvpx	vp8/common/x86/variance_impl_mmx.asm	code	6	6	vp8_get_mb_ss_mmx=140035B80 vp8_get8x8var_mmx=140035BF3 vp8_get4x4var_mmx=140035E28 vp8_get4x4sse_cs_mmx=140035F1F vp8_filter_block2d_bil4x4_var_mmx=140035FC8 vp8_filter_block2d_bil_var_mmx=1400360D1
+t6zm_msstore	libvpx	vp8/common/x86/variance_impl_sse2.asm	code	20	22	vp8_get_mb_ss_sse2=140048790 vp8_get16x16var_sse2=140048813 vp8_get8x8var_sse2=14004897F vp8_filter_block2d_bil_var_sse2=140048B5D filter_block2d_bil_var_sse2_loop=140048C10 filter_block2d_bil_var_sse2_sp_only=140048C80 filter_block2d_bil_sp_only_loop=140048CB6 filter_block2d_bil_full_pixel_loop=140048D1F filter_block2d_bil_fp_only_loop=140048D67 filter_block2d_bil_variance=140048DB6 vp8_half_horiz_vert_variance8x_h_sse2=140048E22 vp8_half_horiz_vert_variance8x_h_1=140048E7B vp8_half_horiz_vert_variance16x_h_sse2=140048F23 vp8_half_horiz_vert_variance16x_h_1=140048F79 vp8_half_vert_variance8x_h_1=1400490A0 vp8_half_vert_variance16x_h_sse2=140049140 vp8_half_vert_variance16x_h_1=14004918D vp8_half_horiz_variance8x_h_sse2=140049262 vp8_half_horiz_variance8x_h_1=1400492A7 vp8_half_horiz_variance16x_h_1=14004938C
+t6zm_msstore	libvpx	vp8/common/x86/variance_impl_ssse3.asm	code	1	1	vp8_filter_block2d_bil_var_ssse3=14004FBF0
+t6zm_msstore	libvpx	vp8/decoder/decodemv.c	data	2	2	vp8_sub_mv_ref_prob3 mbsplit_fill_offset
+t6zm_msstore	libvpx	vp8/decoder/detokenize.c	data	2	4	kZigzag kCat6
+t6zm_msstore	libvpx	vp8/decoder/onyxd_if.c	data	2	6	strings:2
+t6zm_msstore	libvpx	vp8/encoder/bitstream.c	data	2	2	vp8cx_base_skip_false_prob default_coef_counts
+t6zm_msstore	libvpx	vp8/encoder/boolhuff.c	data	1	1	vp8_prob_cost
+t6zm_msstore	libvpx	vp8/encoder/encodemv.c	data	1	1	strings:1
+t6zm_msstore	libvpx	vp8/encoder/firstpass.c	data	2	2	weight_table cq_level
+t6zm_msstore	libvpx	vp8/encoder/onyx_if.c	data	11	22	q_trans mode_check_freq_map_new1 mode_check_freq_map_zn2 thresh_mult_map_split2 thresh_mult_map_split1 inter_minq gf_high_motion_minq gf_mid_motion_minq gf_low_motion_minq kf_high_motion_minq kf_low_motion_minq
+t6zm_msstore	libvpx	vp8/encoder/ratectrl.c	data	6	6	gf_interval_table gf_adjust_table kf_gf_boost_qlimits vp8_gf_boost_qadjustment kf_boost_qadjustment vp8_bits_per_mb
+t6zm_msstore	libvpx	vp8/encoder/rdopt.c	data	4	4	sad_per_bit4lut sad_per_bit16lut vp8_mode_order auto_speed_thresh
+t6zm_msstore	libvpx	vp8/encoder/tokenize.c	data	2	2	dct_value_cost dct_value_tokens
+t6zm_msstore	libvpx	vp8/encoder/x86/dct_sse2.asm	code	2	2	vp8_short_fdct4x4_sse2=14001DFB0 vp8_short_fdct8x4_sse2=14001E155
+t6zm_msstore	libvpx	vp8/encoder/x86/encodeopt.asm	code	6	6	vp8_block_error_xmm=14004F8F0 vp8_block_error_mmx=14004F959 vp8_mbblock_error_mmx_impl=14004F9D5 vp8_mbblock_error_xmm_impl=14004FA6E vp8_mbuverror_mmx_impl=14004FB1B vp8_mbuverror_xmm_impl=14004FB7D
+t6zm_msstore	libvpx	vp8/encoder/x86/fwalsh_sse2.asm	code	1	1	vp8_short_walsh4x4_sse2=14001DDC0
+t6zm_msstore	libvpx	vp8/encoder/x86/quantize_sse2.asm	code	2	2	vp8_regular_quantize_b_sse2=14003B6C0 vp8_fast_quantize_b_sse2=14003BAB7
+t6zm_msstore	libvpx	vp8/encoder/x86/quantize_sse4.asm	code	1	1	vp8_regular_quantize_b_sse4=14003BBB0
+t6zm_msstore	libvpx	vp8/encoder/x86/quantize_ssse3.asm	code	1	1	vp8_fast_quantize_b_ssse3=14003B5F0
+t6zm_msstore	libvpx	vp8/encoder/x86/subtract_sse2.asm	code	2	2	vp8_subtract_mby_sse2=14004F4FD vp8_subtract_mbuv_sse2=14004F5B5
+t6zm_msstore	libvpx	vp8/encoder/x86/temporal_filter_apply_sse2.asm	code	1	1	vp8_temporal_filter_apply_sse2=14004C540
+t6zm_msstore	libvpx	vp8/vp8_cx_iface.c	data	1	1	vp8e_usage_cfg_map
+t6zm_msstore	libpng	pngerror.c	data	3	3	strings:3
+t6zm_msstore	libpng	pngmem.c	data	1	1	strings:1
+t6zm_msstore	libpng	pngrio.c	data	2	2	strings:2
+t6zm_msstore	libpng	pngrutil.c	data	2	2	row_mask display_mask
+t6zm_msstore	libpng	pngtrans.c	data	3	3	fourbppswaptable twobppswaptable onebppswaptable
+t6zm_msstore	zlib	infback.c	data	2	3	distfix lenfix
+t6zm_msstore	zlib	inffast.c	data	3	3	strings:3
+t6zm_msstore	zlib	inflate.c	data	2	3	distfix lenfix
+t6zm_msstore	zlib	inftrees.c	data	4	5	dext dbase lext lbase
+t6zm_msstore	zlib	trees.c	data	8	9	base_dist base_length _length_code _dist_code static_dtree static_ltree extra_dbits extra_lbits
+t6zm_msstore	zlib	zutil.c	data	8	8	strings:8
+t6zm_msstore	libjpeg	jcdctmgr.c	data	2	2	aanscalefactor aanscales
+t6zm_msstore	libjpeg	jcparam.c	data	6	8	val_ac_chrominance val_dc_chrominance val_ac_luminance val_dc_luminance std_chrominance_quant_tbl std_luminance_quant_tbl
+t6zm_msstore	libjpeg	jddctmgr.c	data	2	2	aanscalefactor aanscales
+t6zm_msstore	libjpeg	jdhuff.c	data	2	2	extend_offset extend_test
+t6zm_msstore	libjpeg	jdphuff.c	data	2	2	extend_offset extend_test
+t6zm_msstore	libjpeg	jerror.c	data	123	123	strings:123
+t6zm_msstore	libjpeg	jquant1.c	data	1	1	base_dither_matrix
+t6zm_msstore	libjpeg	jutils.c	data	1	1	jpeg_natural_order
+t6zm_msstore	speex	libspeex/exc_10_16_table.c	data	1	1	exc_10_16_table
+t6zm_msstore	speex	libspeex/exc_10_32_table.c	data	1	1	exc_10_32_table
+t6zm_msstore	speex	libspeex/exc_20_32_table.c	data	1	1	exc_20_32_table
+t6zm_msstore	speex	libspeex/exc_5_256_table.c	data	1	1	exc_5_256_table
+t6zm_msstore	speex	libspeex/exc_5_64_table.c	data	1	1	exc_5_64_table
+t6zm_msstore	speex	libspeex/exc_8_128_table.c	data	1	1	exc_8_128_table
+t6zm_msstore	speex	libspeex/gain_table.c	data	1	1	gain_cdbk_nb
+t6zm_msstore	speex	libspeex/gain_table_lbr.c	data	1	1	gain_cdbk_lbr
+t6zm_msstore	speex	libspeex/hexc_10_32_table.c	data	1	1	hexc_10_32_table
+t6zm_msstore	speex	libspeex/hexc_table.c	data	1	1	hexc_table
+t6zm_msstore	speex	libspeex/high_lsp_tables.c	data	2	2	high_lsp_cdbk2 high_lsp_cdbk
+t6zm_msstore	speex	libspeex/lsp_tables_nb.c	data	5	5	cdbk_nb_high2 cdbk_nb_high1 cdbk_nb_low2 cdbk_nb_low1 cdbk_nb
+t6zm_msstore	speex	libspeex/modes.c	data	3	3	strings:3
+t6zm_msstore	speex	libspeex/nb_celp.c	data	1	3	exc_gain_quant_scal3
+t6zm_msstore	speex	libspeex/sb_celp.c	data	2	2	h1 h0
+t6zm_msstore	speex	libspeex/vbr.c	data	3	3	vbr_uhb_thresh vbr_hb_thresh vbr_nb_thresh
+t6zm_msstore	flac	src/libFLAC/bitreader.c	data	1	1	byte_to_unary_table
+t6zm_msstore	flac	src/libFLAC/crc.c	data	2	2	FLAC__crc16_table FLAC__crc8_table
+t6zm_msstore	libtomcrypt	src/ciphers/aes/aes.c	data	17	20	Tks3 Tks2 Tks1 Tks0 TD3 TD2 TD1 Te4_3 Te4_2 Te4_1 Te4_0 TE3 TE2 TE1 Td4 TD0 TE0
+t6zm_msstore	libtomcrypt	src/ciphers/blowfish.c	data	4	5	tests ORIG_S ORIG_P strings:1
+t6zm_msstore	libtomcrypt	src/hashes/tiger.c	data	1	1	table
+t6zm_msstore	libtomcrypt	src/mac/pelican/pelican.c	data	4	6	TE3 TE2 TE1 TE0
+t6zm_msstore	libtomcrypt	src/math/ltm_desc.c	data	1	7	strings:1
+t6zm_msstore	libtomcrypt	src/misc/base64/base64_decode.c	data	1	2	map
+t6zm_msstore	libtomcrypt	src/misc/base64/base64_encode.c	data	1	2	strings:1
+t6zm_msstore	libtomcrypt	src/misc/crypt/crypt_argchk.c	data	1	1	strings:1
+t6zm_msstore	libtomcrypt	src/misc/error_to_string.c	data	25	25	strings:25
+t6zm_msstore	libtomcrypt	src/pk/asn1/der/ia5/der_length_ia5_string.c	data	1	2	ia5_table
+t6zm_msstore	libtomcrypt	src/pk/asn1/der/utctime/der_encode_utctime.c	data	1	2	strings:1
+t6zm_msstore	libtommath	bn_error.c	data	1	4	strings:1
+t6zm_msstore	libtommath	bn_mp_radix_smap.c	data	1	1	strings:1
+t6zm_msstore	libtommath	bn_prime_tab.c	data	1	1	ltm_prime_tab
+t6sp_msstore	libvpx	vp8/common/entropy.c	data	10	12	default_coef_probs cat6 Pcat6 vp8_coef_encodings vp8_default_zig_zag_mask vp8_default_inv_zig_zag vp8_default_zig_zag1d vp8_coef_bands vp8_norm vp8_coef_update_probs
+t6sp_msstore	libvpx	vp8/common/entropymode.c	data	10	20	vp8_small_mvtree vp8_mbsplits vp8_sub_mv_ref_prob2 vp8_kf_bmode_prob vp8_bmode_prob vp8_small_mvencodings vp8_sub_mv_ref_encoding_array vp8_mbsplit_encodings vp8_uv_mode_encodings vp8_bmode_encodings
+t6sp_msstore	libvpx	vp8/common/findnearmv.c	data	1	1	vp8_mbsplit_offset
+t6sp_msstore	libvpx	vp8/common/modecont.c	data	1	1	vp8_mode_contexts
+t6sp_msstore	libvpx	vp8/common/postproc.c	data	1	1	vp8_rv
+t6sp_msstore	libvpx	vp8/common/quant_common.c	data	2	2	ac_qlookup dc_qlookup
+t6sp_msstore	libvpx	vp8/common/x86/dequantize_mmx.asm	code	2	2	vp8_dequantize_b_impl_mmx=14000CE70 vp8_dequant_idct_add_mmx=14000CEC2
+t6sp_msstore	libvpx	vp8/common/x86/filter_x86.c	data	2	2	vp8_bilinear_filters_x86_8 vp8_bilinear_filters_x86_4
+t6sp_msstore	libvpx	vp8/common/x86/idctllm_mmx.asm	code	2	2	vp8_short_idct4x4llm_mmx=14000CC40 vp8_dc_only_idct_add_mmx=14000CDDE
+t6sp_msstore	libvpx	vp8/common/x86/idctllm_sse2.asm	code	4	4	vp8_idct_dequant_0_2x_sse2=1400131D0 vp8_idct_dequant_full_2x_sse2=140013291 vp8_idct_dequant_dc_0_2x_sse2=140013556 vp8_idct_dequant_dc_full_2x_sse2=1400135F8
+t6sp_msstore	libvpx	vp8/common/x86/iwalsh_sse2.asm	code	1	1	vp8_short_inv_walsh4x4_sse2=14000BFA0
+t6sp_msstore	libvpx	vp8/common/x86/loopfilter_block_sse2.asm	code	2	2	vp8_loop_filter_bh_y_sse2=140024D00 vp8_loop_filter_bv_y_sse2=140025374
+t6sp_msstore	libvpx	vp8/common/x86/loopfilter_mmx.asm	code	6	6	vp8_loop_filter_horizontal_edge_mmx=140023D70 vp8_loop_filter_vertical_edge_mmx=140023FA7 vp8_mbloop_filter_horizontal_edge_mmx=1400242C1 vp8_mbloop_filter_vertical_edge_mmx=1400245C0 vp8_loop_filter_simple_horizontal_edge_mmx=1400249FD vp8_loop_filter_simple_vertical_edge_mmx=140024B1F
+t6sp_msstore	libvpx	vp8/common/x86/loopfilter_sse2.asm	code	8	8	vp8_loop_filter_horizontal_edge_uv_sse2=14000E530 vp8_mbloop_filter_horizontal_edge_sse2=14000E817 vp8_mbloop_filter_horizontal_edge_uv_sse2=14000EB43 vp8_loop_filter_vertical_edge_uv_sse2=14000EEDD vp8_mbloop_filter_vertical_edge_sse2=14000F336 vp8_mbloop_filter_vertical_edge_uv_sse2=14000F895 vp8_loop_filter_simple_horizontal_edge_sse2=14000FDFB vp8_loop_filter_simple_vertical_edge_sse2=14000FF43
+t6sp_msstore	libvpx	vp8/common/x86/mfqe_sse2.asm	code	3	3	vp8_filter_by_weight16x16_sse2=1400260B0 vp8_filter_by_weight8x8_sse2=140026179 vp8_variance_and_sad_16x16_sse2=140026207
+t6sp_msstore	libvpx	vp8/common/x86/postproc_sse2.asm	code	4	4	vp8_post_proc_down_and_across_xmm=140011E30 vp8_mbpost_proc_down_xmm=1400120B9 vp8_mbpost_proc_across_ip_xmm=1400122FF vp8_plane_add_noise_wmt=1400124E6
+t6sp_msstore	libvpx	vp8/common/x86/recon_mmx.asm	code	3	3	vp8_copy_mem8x8_mmx=1400138E0 vp8_copy_mem8x4_mmx=14001395F vp8_copy_mem16x16_mmx=1400139B2
+t6sp_msstore	libvpx	vp8/common/x86/recon_sse2.asm	code	21	21	vp8_copy_mem16x16_sse2=140013B30 vp8_intra_pred_uv_dc_mmx2=140013C33 vp8_intra_pred_uv_dctop_mmx2=140013CDD vp8_intra_pred_uv_dcleft_mmx2=140013D47 vp8_intra_pred_uv_dc128_mmx=140013DDE vp8_intra_pred_uv_tm_sse2=140013E2C vp8_intra_pred_uv_tm_ssse3=140013EC7 vp8_intra_pred_uv_ve_mmx=140013F52 vp8_intra_pred_uv_ho_mmx2=140013FA0 vp8_intra_pred_uv_ho_ssse3=140013FFA vp8_intra_pred_y_dc_sse2=1400140AD vp8_intra_pred_y_dctop_sse2=1400141BC vp8_intra_pred_y_dcleft_sse2=140014253 vp8_intra_pred_y_dc128_sse2=14001433F vp8_intra_pred_y_tm_sse2=1400143A8 vp8_intra_pred_y_tm_sse2_loop=140014405 vp8_intra_pred_y_tm_ssse3=140014464 vp8_intra_pred_y_tm_ssse3_loop=1400144C1 vp8_intra_pred_y_ve_sse2=140014510 vp8_intra_pred_y_ho_sse2=140014579 vp8_intra_pred_y_ho_sse2_loop=1400145A4
+t6sp_msstore	libvpx	vp8/common/x86/sad_sse2.asm	code	6	6	vp8_sad16x16_wmt=140016D80 vp8_sad8x16_wmt=140016E32 vp8_sad8x8_wmt=140016EA0 vp8_sad4x4_wmt=140016EFB vp8_sad16x8_wmt=140016F65 vp8_copy32xn_sse2=140016FED
+t6sp_msstore	libvpx	vp8/common/x86/sad_sse3.asm	code	12	12	vp8_sad16x16x3_sse3=1400170D0 vp8_sad16x8x3_sse3=140017445 vp8_sad8x16x3_sse3=140017622 vp8_sad8x8x3_sse3=1400178CF vp8_sad4x4x3_sse3=140017A34 vp8_sad16x16_sse3=140017AE9 vp8_copy32xn_sse3=140017B83 vp8_sad16x16x4d_sse3=140017C44 vp8_sad16x8x4d_sse3=1400180DC vp8_sad8x16x4d_sse3=140018354 vp8_sad8x8x4d_sse3=1400186E6 vp8_sad4x4x4d_sse3=1400188C0
+t6sp_msstore	libvpx	vp8/common/x86/sad_sse4.asm	code	5	5	vp8_sad16x16x8_sse4=140019B60 vp8_sad16x8x8_sse4=14001A0E1 vp8_sad8x8x8_sse4=14001A3BA vp8_sad8x16x8_sse4=14001A55F vp8_sad4x4x8_sse4=14001A878
+t6sp_msstore	libvpx	vp8/common/x86/sad_ssse3.asm	code	2	2	vp8_sad16x16x3_ssse3=14001A930 vp8_sad16x8x3_ssse3=14001ED1D
+t6sp_msstore	libvpx	vp8/common/x86/subpixel_mmx.asm	code	5	5	vp8_filter_block1d_h6_mmx=1400104A0 vp8_filter_block1dc_v6_mmx=14001055B vp8_bilinear_predict8x8_mmx=140010604 vp8_bilinear_predict8x4_mmx=14001073C vp8_bilinear_predict4x4_mmx=140010874
+t6sp_msstore	libvpx	vp8/common/x86/subpixel_sse2.asm	code	10	10	vp8_filter_block1d8_h6_sse2=140021650 vp8_filter_block1d16_h6_sse2=14002175A vp8_filter_block1d8_v6_sse2=140021902 vp8_filter_block1d16_v6_sse2=1400219D1 vp8_filter_block1d8_h6_only_sse2=140021B01 vp8_filter_block1d16_h6_only_sse2=140021C07 vp8_filter_block1d8_v6_only_sse2=140021DA7 vp8_unpack_block1d16_h6_sse2=140021E8C vp8_bilinear_predict16x16_sse2=140021EE7 vp8_bilinear_predict8x8_sse2=1400221AD
+t6sp_msstore	libvpx	vp8/common/x86/subpixel_ssse3.asm	code	9	9	vp8_filter_block1d8_h6_ssse3=140022350 vp8_filter_block1d8_h4_ssse3=140022438 vp8_filter_block1d16_h6_ssse3=1400224C9 vp8_filter_block1d4_h6_ssse3=1400225FA vp8_filter_block1d16_v6_ssse3=14002275B vp8_filter_block1d8_v6_ssse3=14002297C vp8_filter_block1d4_v6_ssse3=140022AEA vp8_bilinear_predict16x16_ssse3=140022C01 vp8_bilinear_predict8x8_ssse3=140022EF5
+t6sp_msstore	libvpx	vp8/common/x86/variance_impl_mmx.asm	code	6	6	vp8_get_mb_ss_mmx=140026310 vp8_get8x8var_mmx=140026383 vp8_get4x4var_mmx=1400265B8 vp8_get4x4sse_cs_mmx=1400266AF vp8_filter_block2d_bil4x4_var_mmx=140026758 vp8_filter_block2d_bil_var_mmx=140026861
+t6sp_msstore	libvpx	vp8/common/x86/variance_impl_sse2.asm	code	20	22	vp8_get_mb_ss_sse2=1400269F0 vp8_get16x16var_sse2=140026A73 vp8_get8x8var_sse2=140026BDF vp8_filter_block2d_bil_var_sse2=140026DBD filter_block2d_bil_var_sse2_loop=140026E70 filter_block2d_bil_var_sse2_sp_only=140026EE0 filter_block2d_bil_sp_only_loop=140026F16 filter_block2d_bil_full_pixel_loop=140026F7F filter_block2d_bil_fp_only_loop=140026FC7 filter_block2d_bil_variance=140027016 vp8_half_horiz_vert_variance8x_h_sse2=140027082 vp8_half_horiz_vert_variance8x_h_1=1400270DB vp8_half_horiz_vert_variance16x_h_sse2=140027183 vp8_half_horiz_vert_variance16x_h_1=1400271D9 vp8_half_vert_variance8x_h_1=140027300 vp8_half_vert_variance16x_h_sse2=1400273A0 vp8_half_vert_variance16x_h_1=1400273ED vp8_half_horiz_variance8x_h_sse2=1400274C2 vp8_half_horiz_variance8x_h_1=140027507 vp8_half_horiz_variance16x_h_1=1400275EC
+t6sp_msstore	libvpx	vp8/common/x86/variance_impl_ssse3.asm	code	1	1	vp8_filter_block2d_bil_var_ssse3=1400276D0
+t6sp_msstore	libvpx	vp8/decoder/decodemv.c	data	2	2	vp8_sub_mv_ref_prob3 mbsplit_fill_offset
+t6sp_msstore	libvpx	vp8/decoder/detokenize.c	data	2	4	kZigzag kCat6
+t6sp_msstore	libvpx	vp8/decoder/onyxd_if.c	data	2	6	strings:2
+t6sp_msstore	libvpx	vp8/encoder/x86/quantize_sse2.asm	code	2	2	vp8_regular_quantize_b_sse2=1400164D0 vp8_fast_quantize_b_sse2=1400168C7
+t6sp_msstore	libvpx	vp8/encoder/x86/quantize_sse4.asm	code	1	1	vp8_regular_quantize_b_sse4=1400169C0
+t6sp_msstore	libvpx	vp8/encoder/x86/quantize_ssse3.asm	code	1	1	vp8_fast_quantize_b_ssse3=140016400
+t6sp_msstore	libpng	pngerror.c	data	3	3	strings:3
+t6sp_msstore	zlib	infback.c	data	2	3	distfix lenfix
+t6sp_msstore	zlib	inffast.c	data	3	3	strings:3
+t6sp_msstore	zlib	inflate.c	data	2	3	distfix lenfix
+t6sp_msstore	zlib	inftrees.c	data	4	5	dext dbase lext lbase
+t6sp_msstore	zlib	trees.c	data	9	9	base_dist base_length _length_code _dist_code static_dtree static_ltree bl_order extra_dbits extra_lbits
+t6sp_msstore	zlib	zutil.c	data	8	8	strings:8
+t6sp_msstore	libjpeg	jcdctmgr.c	data	2	2	aanscalefactor aanscales
+t6sp_msstore	libjpeg	jcparam.c	data	6	8	val_ac_chrominance val_dc_chrominance val_ac_luminance val_dc_luminance std_chrominance_quant_tbl std_luminance_quant_tbl
+t6sp_msstore	libjpeg	jddctmgr.c	data	2	2	aanscalefactor aanscales
+t6sp_msstore	libjpeg	jdhuff.c	data	2	2	extend_offset extend_test
+t6sp_msstore	libjpeg	jdphuff.c	data	2	2	extend_offset extend_test
+t6sp_msstore	libjpeg	jerror.c	data	123	123	strings:123
+t6sp_msstore	libjpeg	jquant1.c	data	1	1	base_dither_matrix
+t6sp_msstore	libjpeg	jutils.c	data	1	1	jpeg_natural_order
+t6sp_msstore	speex	libspeex/exc_10_16_table.c	data	1	1	exc_10_16_table
+t6sp_msstore	speex	libspeex/exc_10_32_table.c	data	1	1	exc_10_32_table
+t6sp_msstore	speex	libspeex/exc_20_32_table.c	data	1	1	exc_20_32_table
+t6sp_msstore	speex	libspeex/exc_5_256_table.c	data	1	1	exc_5_256_table
+t6sp_msstore	speex	libspeex/exc_5_64_table.c	data	1	1	exc_5_64_table
+t6sp_msstore	speex	libspeex/exc_8_128_table.c	data	1	1	exc_8_128_table
+t6sp_msstore	speex	libspeex/gain_table.c	data	1	1	gain_cdbk_nb
+t6sp_msstore	speex	libspeex/gain_table_lbr.c	data	1	1	gain_cdbk_lbr
+t6sp_msstore	speex	libspeex/hexc_10_32_table.c	data	1	1	hexc_10_32_table
+t6sp_msstore	speex	libspeex/hexc_table.c	data	1	1	hexc_table
+t6sp_msstore	speex	libspeex/high_lsp_tables.c	data	2	2	high_lsp_cdbk2 high_lsp_cdbk
+t6sp_msstore	speex	libspeex/lsp_tables_nb.c	data	5	5	cdbk_nb_high2 cdbk_nb_high1 cdbk_nb_low2 cdbk_nb_low1 cdbk_nb
+t6sp_msstore	speex	libspeex/modes.c	data	3	3	strings:3
+t6sp_msstore	speex	libspeex/nb_celp.c	data	1	3	exc_gain_quant_scal3
+t6sp_msstore	speex	libspeex/sb_celp.c	data	2	2	h1 h0
+t6sp_msstore	speex	libspeex/vbr.c	data	3	3	vbr_uhb_thresh vbr_hb_thresh vbr_nb_thresh
+t6sp_msstore	flac	src/libFLAC/bitreader.c	data	1	1	byte_to_unary_table
+t6sp_msstore	flac	src/libFLAC/crc.c	data	2	2	FLAC__crc16_table FLAC__crc8_table
+t6sp_msstore	libtomcrypt	src/ciphers/aes/aes.c	data	17	20	Tks3 Tks2 Tks1 Tks0 TD3 TD2 TD1 Te4_3 Te4_2 Te4_1 Te4_0 TE3 TE2 TE1 Td4 TD0 TE0
+t6sp_msstore	libtomcrypt	src/ciphers/blowfish.c	data	4	5	tests ORIG_S ORIG_P strings:1
+t6sp_msstore	libtomcrypt	src/hashes/tiger.c	data	1	1	table
+t6sp_msstore	libtomcrypt	src/mac/pelican/pelican.c	data	4	6	TE3 TE2 TE1 TE0
+t6sp_msstore	libtomcrypt	src/math/ltm_desc.c	data	1	7	strings:1
+t6sp_msstore	libtomcrypt	src/misc/base64/base64_encode.c	data	1	2	strings:1
+t6sp_msstore	libtomcrypt	src/misc/crypt/crypt_argchk.c	data	1	1	strings:1
+t6sp_msstore	libtomcrypt	src/misc/error_to_string.c	data	25	25	strings:25
+t6sp_msstore	libtomcrypt	src/pk/asn1/der/ia5/der_length_ia5_string.c	data	1	2	ia5_table
+t6sp_msstore	libtomcrypt	src/pk/asn1/der/utctime/der_encode_utctime.c	data	1	2	strings:1
+t6sp_msstore	libtommath	bn_mp_radix_smap.c	data	1	1	strings:1
+t6sp_msstore	libtommath	bn_prime_tab.c	data	1	1	ltm_prime_tab
