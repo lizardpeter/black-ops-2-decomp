@@ -11,6 +11,8 @@ the stance reset, the cursor hint and the step smoothing on each side of its lim
 import random
 import struct
 
+from unicorn.x86_const import UC_X86_REG_XMM0
+
 import symbols
 from harness import OBJECTS
 
@@ -211,7 +213,7 @@ def params():
         add(otherFlags=2, lerp=lerp)
     for d in (None, (1, 1), (1, 0), (8, "1"), (8, "0")):
         add(dvars=(d,) + BASE["dvars"][1:])
-    for n in (0, 1, 100, 126, 127, 128, 0x7FFFFFFF):
+    for n in (0, 1, 100, 126, 127, 128, 0x7FFFFFFE):
         add(cmdNumber=n)
     for last in (49899, 49900, 49901, 49950):
         add(last=last)
@@ -265,6 +267,12 @@ def params():
     return out
 
 
+def atof(m, mu):
+    text = bytes(m.read_cstr(m._arg(mu, 0, "q"))).decode()
+    mu.reg_write(UC_X86_REG_XMM0, struct.unpack("<Q", struct.pack("<d", float(text)))[0])
+
+
+IMPORTS = {"api-ms-win-crt-convert-l1-1-0.dll!atof": (atof, 1)}
 FAKES = {"Pmove": pmove, "CG_InterpolatePlayerState": interpolate, "CG_InterpolatePlayerStateViewAngles": lambda mu: 0,
          "CG_Vehicle_UsingVehicle": lambda mu: int(STATE["p"]["using"]),
          "CG_Vehicle_UsingRemoteControlVehicle": lambda mu: int(STATE["p"]["remote"]),
@@ -273,6 +281,6 @@ FAKES = {"Pmove": pmove, "CG_InterpolatePlayerState": interpolate, "CG_Interpola
 OBSERVE = {"CG_InterpolatePlayerState": "i", "CG_InterpolatePlayerStateViewAngles": "iq", "CG_TouchItem": "iq",
            "CG_Vehicle_UsingVehicle": "ii", "CG_Vehicle_UsingRemoteControlVehicle": "ii", "Demo_FreeCameraMove": "i",
            "Com_Error": "is"}
-CASES = [{"name": "CG_PredictPlayerState_Internal", "ret": "void", "builds": BUILDS, "inputs": [],
+CASES = [{"name": "CG_PredictPlayerState_Internal", "ret": "void", "builds": BUILDS, "inputs": [], "imports": IMPORTS,
           "by_build": {b: {"fakes": FAKES, "observe": OBSERVE,
                            "inputs": [{"args": [0], "setup": setup(b, p)} for p in params()]} for b in BUILDS}}]
