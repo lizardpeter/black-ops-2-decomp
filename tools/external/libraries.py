@@ -170,7 +170,27 @@ ENHANCED = [
              *("vpx_scale/generic/" + n for n in ("gen_scalers.c", "vpx_scale.c", "yv12config.c", "yv12extend.c")),
              "vpx_scale/vpx_scale_rtcd.c",
              "../config/libvpx-1.17.0/vpx_t6.c"],
-         includes=["config/libvpx-1.17.0", "config/libvpx-1.17.0/windows", "libvpx-1.17.0"], flags=["-include", "options.h"],
+         includes=["config/libvpx-1.17.0", "config/libvpx-1.17.0/windows", "config/freestanding", "libvpx-1.17.0"],
+         flags=["-include", "options.h"],
          unit_flags=[("*_ssse3.c", ["-mssse3"]), ("*_sse4.c", ["-msse4.1"]), ("*_avx2.c", ["-mavx2"])],
          note="movies and the video stream (enhanced/webm/vpx_codec.cpp); its .asm files need nasm"),
+    dict(name="libjpeg-turbo (enhanced)", version="3.2.2", dir="libjpeg-turbo-3.2.2", license="IJG, BSD-3-Clause",
+         url="https://github.com/libjpeg-turbo/libjpeg-turbo", commit="1c00544ba99ec151c3f4aa3c93c099f9079950cc",
+         files=["ChangeLog.md", "LICENSE.md", "README.ijg", "README.md", "src/j*.c", "src/j*.h", "src/wrapper/j*.c",
+                "src/wrapper/template.c", "simd/*.h", ":!src/*icc.c", ":!src/j?trans.c", ":!src/jdatadst*.c", ":!src/jdatasrc-tj.c",
+                ":!src/jcstest.c", ":!src/jpegtran.c", ":!src/j?arith.c", ":!src/jaricom.c"],
+         units=[*(f"src/{n}.c" for n in (
+             "jcapimin", "jchuff", "jcinit", "jclhuff", "jcmarker", "jcmaster", "jcomapi", "jcparam", "jcphuff",
+             "jdapimin", "jdatasrc", "jdhuff", "jdinput", "jdlhuff", "jdmarker", "jdmaster", "jdphuff", "jerror",
+             "jfdctflt", "jmemmgr", "jmemnobs", "jpeg_nbits")),
+             *(f"src/wrapper/{n}-{bits}.c" for bits in (8, 12, 16) for n in (
+             "jcapistd", "jccolor", "jcdiffct", "jclossls", "jcmainct", "jcprepct", "jcsample", "jdapistd",
+             "jdcolor", "jddiffct", "jdlossls", "jdmainct", "jdpostct", "jdsample", "jutils")),
+             *(f"src/wrapper/{n}-{bits}.c" for bits in (8, 12) for n in (
+             "jccoefct", "jcdctmgr", "jdcoefct", "jddctmgr", "jdmerge", "jfdctfst", "jfdctint", "jidctflt",
+             "jidctfst", "jidctint", "jidctred", "jquant1", "jquant2")),
+             "../config/libjpeg-turbo-3.2.2/t6_jpeg.c"],
+         includes=["config/libjpeg-turbo-3.2.2", "config/freestanding", "libjpeg-turbo-3.2.2/src"],
+         flags=["-include", "options.h"], note="JPEG screenshots and downloaded pictures (enhanced/gfx_d3d/jpeg_buffer.cpp, "
+         "enhanced/webm/jpeg_picture.cpp)"),
 ]

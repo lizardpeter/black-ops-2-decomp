@@ -257,6 +257,11 @@ works with players on the original game.
 pictures are exactly the same. The encoder behind the game's video stream is the new one too, and takes 12 to
 32 percent less time per frame. [Details](external-libraries.md#current-releases-in-the-enhanced-build).
 
+**P0142, JPEG pictures.** The pictures the menus download, and the small screenshots, go through libjpeg-turbo 3.2.2
+instead of decoders from 1998 and about 2010. Screenshots are the same files, byte for byte. Downloaded pictures can now
+be progressive JPEGs, and one whose width isn't a multiple of 16 pixels is no longer slanted (B0204).
+[Details](external-libraries.md#current-releases-in-the-enhanced-build).
+
 **P0083-P0086, theater films (B0167-B0171).** The rest of a film's loading path now checks what it reads: each
 block's sizes against the film and the 64 KB buffers (`Demo_Load`), the footer's size, block and counts, and the
 header's player count against the 18 player slots (`Demo_ReadFooter`), and the client and actor numbers in each

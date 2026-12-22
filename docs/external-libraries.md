@@ -11,6 +11,7 @@ the exes contain, so nobody has to decompile them.
 | [libjpeg](../external/libjpeg-6b) | 6b | yes | IJG | Version string `6b  27-Mar-1998`; all 123 messages |
 | [speex](../external/speex-1.1.9) | 1.1.9 | yes | BSD-3-Clause | Version string `speex-1.1.9`; every codebook |
 | [flac](../external/flac-1.2.1) | 1.2.1 | yes | BSD-3-Clause; include/share/alloc.h LGPL-2.1+ | Vendor string `reference libFLAC 1.2.1 20070917` |
+| stb_image (not in `external/`) | 1.x | no | public domain | `load_jpeg_image_yuv` 1405FC0C0, a changed copy; the exact version isn't known |
 | [libtomcrypt](../external/libtomcrypt-1.17) | 1.17 | yes | public domain | Source paths (`libs/libtomcrypt-1.17/src/...`); AES, Blowfish and Tiger tables |
 | [libtommath](../external/libtommath-0.41) | 0.41 | yes | public domain | `libtommath-0.41` in the server PDB; prime table |
 | [libHttpClient](../external/libHttpClient) | e169f59 (2024-03-05) | no | MIT | Best fit of every 2022-2024 commit's string literals: has all 174 linked strings and the fewest the exe lacks; March 2024, like the GDK in `.xbld` |
@@ -27,7 +28,8 @@ the exes contain, so nobody has to decompile them.
   `unzip.cpp`. `external/` has the original 1.2.3, with minizip in `contrib/`.
 - **libHttpClient and xbox-live-api are source only.** They need the GDK's headers, and xbox-live-api also needs XAL,
   which isn't open source. The enhanced build blocks these services, so it doesn't need them.
-- **libvpx's `libmkv` and `nestegg`** come with 1.1.0. Whether the game's WebM code uses them hasn't been checked.
+- **libvpx's `nestegg`** comes with 1.1.0 but isn't in the exe: the game reads `.webm` files with a function of its own
+  (140483BD0). Its writer (14048B700, 14048BEF0) looks built on `libmkv`.
 - **FLAC 1.2.1's `include/share/alloc.h` is LGPL**, unlike the rest of libFLAC. The enhanced build's 1.5.0 has it under
   the BSD licence.
 
@@ -47,6 +49,8 @@ release (`ENHANCED` in `tools/external/libraries.py`), compiled into the enhance
 | [libtomcrypt](../external/libtomcrypt-1.18.2) (key exchange only) | 1.17 | 1.18.2 | P0140 |
 | [libtommath](../external/libtommath-1.3.0), under it | 0.41 | 1.3.0 | P0140 |
 | [libvpx](../external/libvpx-1.17.0) (VP8 only) | 1.1.0 | 1.17.0 | P0141 |
+| [libjpeg-turbo](../external/libjpeg-turbo-3.2.2), instead of libjpeg | 6b | 3.2.2 | P0142 |
+| libjpeg-turbo, instead of stb_image's JPEG reader | 1.x | 3.2.2 | P0142 |
 
 **zlib (P0100).** Every caller in the exe has `inflateInit2_` and `inflateEnd` inlined, so it allocates and frees zlib
 1.2.3's `inflate_state` itself. `enhanced/zlib/inflate.cpp` keeps the fields those callers use at the start of that
@@ -69,8 +73,8 @@ The packets are Opus's own, so voice works only between players on the enhanced 
 **libtomcrypt and libtommath (P0140).** Players' games agree on a session key through five libtomcrypt functions, which
 `enhanced/demonware/ecc.cpp` replaces together. `external/config/libtom/` holds the options (the P-224 curve and what it
 needs, nothing else), the random numbers from `bcrypt.dll`, and `ecc_t6.c`, which also checks a peer's key more strictly.
-The exe's other uses stay on 1.17: the Tiger hash, the Yarrow generator nothing draws from now, and the ciphers of the
-YouTube login.
+The exe's other uses stay: the Tiger hash and the AES and Blowfish ciphers of the YouTube login, whose code in 1.18.2 is
+1.17's (only their self-tests changed), and the Yarrow generator, which nothing draws from now.
 
 **libvpx (P0141).** The game calls nine libvpx functions, for its `.webm` movies and its video stream, and
 `enhanced/webm/vpx_codec.cpp` replaces them together. 1.17.0 lays out its settings and pictures differently, so
@@ -79,6 +83,23 @@ from which options) and the few Windows declarations the library needs. Its x86 
 DLLs needs `nasm`. Checked outside the game too, with the exe's own copy and this one running natively under Wine: 18 of
 the game's 1280x720 movies (up to their first 2,000 frames, 23,200 in all) come out the same bit for bit, in about the same
 time, and encoding takes 12 to 32 percent less time, with several threads as well.
+
+**libjpeg-turbo (P0142).** It keeps libjpeg 6b's interface and results, and is the one still maintained of its successors.
+The exe has libjpeg only to write screenshots, all of it inlined in one function, which
+`enhanced/gfx_d3d/jpeg_buffer.cpp` replaces. Downloaded pictures went through a copy of stb_image 1.x that the game had
+changed to give back brightness and color planes; `enhanced/webm/jpeg_picture.cpp` gets the same from libjpeg-turbo.
+`external/config/libjpeg-turbo-3.2.2/` has the options (plain C, no SIMD: the pictures are small) and `t6_jpeg.c`, which
+makes the library's calls and stops at the end of every buffer.
+
+### Not replaced
+
+- **zlib's `deflate` and the zip reader** are still 1.2.3's. Six places in the exe compress with it, each with the setup
+  inlined.
+- **libHttpClient, xbox-live-api and rapidjson** serve Xbox Live, which the enhanced build blocks, and need parts of
+  Microsoft's kit that aren't public.
+- **LZO-Professional 2.02** is a commercial library with no public source or newer public version.
+- **libmkv**, which came with libvpx 1.1.0, wrote the video stream's file headers; it was dropped from
+  libvpx later, and has no newer version.
 
 ## Tools
 
