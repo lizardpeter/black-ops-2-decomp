@@ -20,7 +20,9 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "groupvoice/dsound_voice.h"
 #include "groupvoice/groupvoice.h"
+#include "groupvoice/voice_codec.h"
 #include "t6_static.h"
 #include "universal/dvar.h"
 #include "win32/win_shared.h"
@@ -45,33 +47,25 @@ void Mixer_InitWaveInLineInfo()
 
 // B0010 / P0065: the original indexes s_clientSamples and s_clientTalkTime before its (assert-only) talker range
 // check, so an out-of-range talker reads and writes past the 18-entry arrays. The bounds check runs before the
-// arrays are touched; an in-range talker behaves as the original.
-int Voice_IncomingVoiceData_Platform(SessionData *session, ClientNum_t talker, unsigned char *data, int packetDataSize)
+// arrays are touched.
+// P0090: a packet is one Opus frame, decoded by the talker's own decoder with any frame lost before it made up for.
+int Voice_IncomingVoiceData_Platform(SessionData *, ClientNum_t talker, unsigned char *data, int packetDataSize)
 {
-	short decodedData[4096];
+	short decodedData[VOICE_FRAME_SAMPLES * (VOICE_MAX_CONCEALED + 1)];
 	if (!g_voice_initialized || talker < 0 || talker >= MAX_CLIENTS || !s_clientSamples[talker])
 		return 0;
-	if (!playing)
-		playing = true;
-	int size = 0;
-	int offset = 0;
-	s_clientTalkTime[talker] = Sys_Milliseconds();
-	while (offset < packetDataSize)
-	{
-		int frameSize = g_decode_frame_size;
-		if (packetDataSize - offset < g_decode_frame_size)
-			frameSize = packetDataSize - offset;
-		size = Decode_Sample((char *)&data[offset], frameSize, decodedData, g_decode_frame_size);
-		if (size > 0)
-			Sound_UpdateSample(s_clientSamples[talker], (char *)decodedData, size);
-		offset += frameSize;
-	}
-	if (Dvar_GetBool(winvoice_save_voice))
+	playing = true;
+	const int now = Sys_Milliseconds();
+	const int samples = VoiceCodec_Decode(talker, data, packetDataSize, now - s_clientTalkTime[talker], decodedData);
+	s_clientTalkTime[talker] = now;
+	if (samples > 0)
+		VoicePlayback_Write(s_clientSamples[talker], decodedData, samples);
+	if (samples > 0 && Dvar_GetBool(winvoice_save_voice))
 	{
 		FILE *file = fopen("voice.wav", "ab");
 		if (file)
 		{
-			fwrite(decodedData, size, 1, file);
+			fwrite(decodedData, samples * sizeof(short), 1, file);
 			fclose(file);
 		}
 	}

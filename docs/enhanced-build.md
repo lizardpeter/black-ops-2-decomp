@@ -101,7 +101,7 @@ the queue, and on the main thread that hung loading a Zombies match, while the r
 **P0055, the microphone mute works.** winvoice_mic_mute only ever muted the Windows recording devices, which P0001
 stopped the game from touching, so in the Store build it muted nothing (B0029). The Store records with DirectSound
 and hands each captured block to Record_QueueAudioDataForEncoding (now reconstructed, `src/groupvoice/record_store.cpp`),
-which scales it, feeds a running WebM stream, and Speex-encodes it into voice packets while the talk key is held.
+which scales it, feeds a running WebM stream, and encodes it into voice packets while the talk key is held.
 Muted, the enhanced version encodes and queues nothing (packets already queued still go), feeds no stream, and
 reports a level of 0 (`tests/enhanced/test_mic_mute.py`). The talking indicator still follows the talk key alone.
 
@@ -147,6 +147,16 @@ Nothing visible changes. [How it fits behind the exe's callers](external-librari
 **P0089, downloaded thumbnails (B0179 to B0181).** Thumbnails are decoded by libpng 1.6.59. A damaged one shows as a
 failed thumbnail, where the original jumped into a stack frame that had already returned, and one cut off no longer reads
 past the download. PNG formats the original drew wrongly (RGB, grey, palette, 16-bit) come out right.
+
+**P0090, voice chat is Opus (B0182).** 48 kHz from microphone to speaker at 64 kbit/s (`sv_voiceQuality` 3, the default;
+0 to 9 is 40 to 88), where the original recorded 16 kHz and ran Speex at about 15 kbit/s. Every player has a decoder of
+their own: the original shared one, so two players talking at once garbled each other. Lost packets are made up for.
+Everyone in the match needs this build to hear each other. Sending costs up to about 90 kbit/s for each listener the
+game sends to directly, headers included.
+
+**P0091, voice arrives sooner (B0183 to B0185).** 86 ms from microphone to speaker in the test, plus the network, instead
+of 229: frames are sent as they are made instead of ten at a time, and playback starts with 80 ms waiting instead of 187.
+The old sound the original repeated for a moment when a voice ran out is gone.
 
 **P0083-P0086, theater films (B0167-B0171).** The rest of a film's loading path now checks what it reads: each
 block's sizes against the film and the 64 KB buffers (`Demo_Load`), the footer's size, block and counts, and the

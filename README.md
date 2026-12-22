@@ -265,13 +265,15 @@ The [patch ledger](records/patches.tsv) lists the affected builds, functions and
 </details>
 
 <details>
-<summary><b>Voice, capture and scripting</b> · 5 patches</summary>
+<summary><b>Voice, capture and scripting</b> · 7 patches</summary>
 
 | Test | Area | What changed |
 | --- | --- | --- |
 | [P0001](tests/enhanced/test_voice.py) | **Windows microphone** | Leave system recording levels and mute settings untouched when voice chat starts or shuts down. |
 | [P0055](tests/enhanced/test_mic_mute.py) | **In-game mute** | `winvoice_mic_mute` stops new audio at capture before it enters the voice queue or a WebM stream. |
 | [P0056](tests/enhanced/test_mic_mute.py) | **Microphone gain** | Clamp amplified samples to the signed 16-bit range to prevent loud audio from wrapping into distortion. |
+| [P0090](tests/enhanced/test_voice_path.py) | **Voice codec** | Opus at 48 kHz and 64 kbit/s instead of Speex, with a decoder for each player and lost packets made up for. |
+| [P0091](tests/enhanced/test_voice_path.py) | **Voice delay** | Send each frame at once and buffer less: 86 ms from microphone to speaker in the test instead of 229, before the network. |
 | [P0053](tests/enhanced/test_camera_enable.py) | **Camera capture** | Report success to the Lua interface when the WebM camera and its image are ready. |
 | [P0048](tests/enhanced/test_script_variables.py) | **Script variables** | Make all 262,143 preallocated child variable slots usable in Multiplayer and Zombies. |
 
@@ -363,7 +365,7 @@ percentiles require individual frame captures.
 | [Bink video](docs/dll-reconstruction.md) | Reconstructed keyframes, dependent frames, registered output buffers and playback state. The project records a 704-frame smoke test across the Store clips. |
 | [XCurl](docs/dll-reconstruction.md) | The option dispatcher passed 1,088 comparisons across 68 selectors. Separate tests cover UTF-8 conversion, string ownership and handle lifetimes. Both original DLLs are still imported at startup. |
 | [Map and model readers](docs/assets.md#done-since-by-kind) | Decode world geometry, static model placements, collision brushes, material channels, streamed textures, bone hierarchies and skin weights. The project checks Python readers against their Rust counterparts for the Forge importer. |
-| [External libraries](docs/external-libraries.md) | Upstream source for the open-source libraries in the exes (libvpx, libpng, zlib, libjpeg, Speex, FLAC, LibTomCrypt, Xbox Live) at the versions the game links. The enhanced build runs current zlib and libpng instead. |
+| [External libraries](docs/external-libraries.md) | Upstream source for the open-source libraries in the exes (libvpx, libpng, zlib, libjpeg, Speex, FLAC, LibTomCrypt, Xbox Live) at the versions the game links. The enhanced build runs current zlib and libpng instead, and Opus in place of Speex. |
 | [Function verification](docs/verification.md) | Compare reconstructed behavior against original code in an emulator and through native Store replay. [Generated status](STATUS.md) tracks each build separately. |
 
 ## Roadmap
