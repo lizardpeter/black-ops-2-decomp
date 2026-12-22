@@ -38,6 +38,12 @@ The checksum also settles where a function's code ends, since the compiler leave
 padding. In the unreleased maps most checksums are those of the Xbox 360's big-endian code, and functions that were
 changed later have none that holds. There the end is the first `End` or `Return` in the last word that no jump passes.
 
+## Menu Lua
+
+The menus' scripts are raw files of Havok Script bytecode (docs/assets/lui.md), whose header says how wide a size_t
+is: 4 bytes on x86, 8 in the Store. `tools/assets/hks_to_store.py` widens the two values that are one, a function's
+instruction count and a string's length, and pads the instructions to 4 bytes again.
+
 ## How it is checked
 
 - **Positions.** The x86 position of every load is tracked; blocks 1 to 7 must end at exactly the sizes in the x86
@@ -51,6 +57,10 @@ changed later have none that holds. There the end is the first `End` or `Return`
 - **Scripts.** `tests/assets/test_script_to_store.py` (CI) converts the 606 scripts Steam and the Store both have in
   four zones. 603 come out as the Store's byte for byte, apart from the source checksum and the padding; the source of
   the other 3 changed. All 11,258 Steam functions end where their checksums say.
+- **Menu Lua.** `tests/assets/test_hks_to_store.py` (CI): of the 670 scripts both have in three zones, 650 come out
+  as the Store's byte for byte. The other 20 are menus the Store build has a newer version of.
+- **The unreleased maps' images.** The port's `.ipak` files are the version the Store reads. All of the pack's 58
+  streamed images and the 843 of Nacht der Untoten's that its own file has decode at their sizes.
 - **The unreleased maps' scripts.** All 585 convert, and convert back to what they were. 5,544 of their functions are
   proven by a checksum of either byte order. The rest were changed after they were compiled: every jump and
   table entry in them leads to an instruction, which is all that can be said without running them.

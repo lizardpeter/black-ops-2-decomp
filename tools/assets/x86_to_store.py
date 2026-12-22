@@ -15,7 +15,8 @@ References to earlier data are block offsets, and offsets change with the sizes.
 tracked beside the Store's, so an x86 offset maps to the element and field it means. The check on that tracking is
 the file's own header: each block must end at exactly the size the x86 XFile gives.
 
-Compiled scripts go through script_to_store.py, since their code holds addresses of its own.
+Compiled scripts go through script_to_store.py, since their code holds addresses of its own, and the menus' Lua
+through hks_to_store.py.
 
 docs/assets/x86-to-store.md has what differs between the two, and what this does not convert yet: menus (menufile
 stops the run).
@@ -34,13 +35,18 @@ import load  # noqa: E402
 import stand_ins as S  # noqa: E402
 import fastfile  # noqa: E402
 import fastfile_encrypted  # noqa: E402
+import hks_to_store  # noqa: E402
 import script_to_store  # noqa: E402
 from layout import Layouts  # noqa: E402
 from view import HEADER_STRUCTS  # noqa: E402
 from zone import ASSET_TYPES  # noqa: E402
 
 INLINE = (0xFFFFFFFF, 0xFFFFFFFE)
-SCRIPT = ('struct', 'ScriptParseTree')
+# Files inside a zone with a format of their own: struct -> (how such a file starts, what rewrites it)
+FILES = {
+    ('struct', 'ScriptParseTree'): (script_to_store.MAGIC, script_to_store.convert),
+    ('struct', 'RawFile'): (hks_to_store.MAGIC, hks_to_store.convert),
+}
 U8, VOID, STRING = ('int', 1, False), ('void',), ('ptr', ('int', 1, True))
 VOID_PTR = ('ptr', VOID)
 TEMP, INSERT_BLOCK = 0, 5
@@ -235,7 +241,7 @@ class Converter(load.ZoneLoad):
         self.waiting, self.stale = {}, []           # references whose target is not loaded yet
         self.align = self.forced = self.follows = self.current = None
         self.delayed = {}
-        self.script = None                          # the compiled script being loaded: (its x86 bytes, its Store form)
+        self.file = None                            # the file of FILES being loaded: (its x86 bytes, its Store form)
         self.assets_open = []                       # assets being loaded: [header address, its read, growth]
         self.block_sizes = [min(2 * n + 0x1000000, 0x1FFFFFF0) for n in self.xfile['blockSize']]
         self._bind()
@@ -420,8 +426,8 @@ class Converter(load.ZoneLoad):
             raise ConvertError(f'{size:#x} bytes is not whole elements of {t}')
         count = size // self.W.x64(t)
         x86_size = count * self.W.x86(t)
-        if self.script:
-            x86_size = len(self.script[0])
+        if self.file:
+            x86_size = len(self.file[0])
         x86, x64 = self._next(ptr)
         if self.block == TEMP and t in HEADERS:
             self.assets_open.append([ptr, len(self.out), 0])
@@ -460,8 +466,8 @@ class Converter(load.ZoneLoad):
             t, count = self.delayed[ptr]
         else:
             return self._read_inline(ptr, size)
-        if self.script:
-            return self._take_script(ptr, size)
+        if self.file:
+            return self._take_file(ptr, size)
         return self._take(ptr, size, t, count, count * self.W.x86(t))
 
     def _read_inline(self, ptr, size):
@@ -487,8 +493,8 @@ class Converter(load.ZoneLoad):
         for a in self._in(ptr, ptr + size):         # loaded over: the old references matter only to the output now
             self.stale.append(self.waiting.pop(a))
         self.base = ptr
-        if t == SCRIPT:
-            data = self._open_script(data)
+        if t in FILES and not part:
+            data = self._open_file(t, data)
         wide = self.W.widen(t, count, data.ljust(self.W.x86(t) * count, b'\0'))
         if not part and len(wide) != size:
             raise ConvertError(f'{count} of {t} is {len(wide):#x} bytes, the Store reads {size:#x}')
@@ -498,30 +504,31 @@ class Converter(load.ZoneLoad):
         self.out.append(bytearray(wide))
         return 0
 
-    def _open_script(self, header):
-        """A ScriptParseTree with the length of the script's Store form. Its name and the script follow it."""
+    def _open_file(self, t, header):
+        """A ScriptParseTree or RawFile with the length of its file's Store form. Its name and the file follow it."""
         name, length, buffer = struct.unpack('<3I', header)
         if buffer not in INLINE:
             return header
         start = self.pos + len(header)
         if name in INLINE:
             start = self.data.index(b'\0', start) + 1
-        script = self.data[start:start + length + 1]        # and the zero after it (14020B2C0)
-        if not script.startswith(script_to_store.MAGIC):
-            return header                                   # source text, the same in both
+        file = self.data[start:start + length + 1]          # and the zero after it (14020B2C0)
+        magic, rewrite = FILES[t]
+        if not file.startswith(magic):
+            return header                                   # text, the same in both
         try:
-            converted = script_to_store.convert(script[:-1]) + script[-1:]
-        except script_to_store.ScriptError as error:
+            converted = rewrite(file[:-1]) + file[-1:]
+        except (script_to_store.ScriptError, hks_to_store.LuaError) as error:
             raise ConvertError(str(error)) from error
-        self.script = script, converted
+        self.file = file, converted
         return struct.pack('<3I', name, len(converted) - 1, buffer)
 
-    def _take_script(self, ptr, size):
-        script, converted = self.script
-        self.script = None
-        if self.data[self.pos:self.pos + len(script)] != script or size != len(converted):
-            raise ConvertError(f'a script of {size:#x} bytes is not where its header says')
-        self.pos += len(script)
+    def _take_file(self, ptr, size):
+        file, converted = self.file
+        self.file = None
+        if self.data[self.pos:self.pos + len(file)] != file or size != len(converted):
+            raise ConvertError(f'a file of {size:#x} bytes is not where its header says')
+        self.pos += len(file)
         self.mem.write(ptr, converted)
         self.out.append(bytearray(converted))
         return 0
