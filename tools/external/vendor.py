@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 EXTERNAL = ROOT / "external"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from libraries import LIBRARIES  # noqa: E402
+from libraries import ENHANCED, LIBRARIES  # noqa: E402
 
 
 def git(repo, *args):
@@ -33,7 +33,7 @@ def blob_id(path):
 def vendor():
     rows = []
     with tempfile.TemporaryDirectory() as tmp:
-        for lib in LIBRARIES:
+        for lib in LIBRARIES + ENHANCED:
             repo = Path(tmp) / lib["name"]
             subprocess.run(["git", "init", "-q", str(repo)], check=True)
             git(repo, "fetch", "-q", "--depth", "1", lib["url"], lib["commit"])
@@ -67,7 +67,7 @@ def vendor():
 def check():
     with open(EXTERNAL / "manifest.tsv", newline="") as f:
         want = {r["path"]: r["blob"] for r in csv.DictReader(f, delimiter="\t")}
-    have = {p.relative_to(EXTERNAL).as_posix() for lib in LIBRARIES
+    have = {p.relative_to(EXTERNAL).as_posix() for lib in LIBRARIES + ENHANCED
             for p in (EXTERNAL / lib["dir"]).rglob("*") if p.is_file()}
     bad = [f"missing: {p}" for p in sorted(want.keys() - have)]
     bad += [f"not upstream's: {p}" for p in sorted(have - want.keys())]
