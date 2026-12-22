@@ -1,9 +1,9 @@
-"""P0116 (B0203): a saved file's author is the name in use when the file is the local player's, else the one saved in it."""
+"""P0136 (B0233): a saved file's author is the name in use when the file is the local player's, else the one saved in it."""
 import struct
 
 from harness import OBJECTS
 
-PATCH = "P0116"
+PATCH = "P0136"
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 AUTHOR, OUT, LOCAL = OBJECTS, OBJECTS + 0x100, 0x0009123456789ABC
 

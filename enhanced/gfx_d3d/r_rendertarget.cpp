@@ -21,7 +21,7 @@ static void R_TargetCheck(HRESULT hr, const void *made, const char *what)
     R_FatalInitError();
 }
 
-// src: Store MP 140752200, ZM 14074FD40 R_AllocateTempRenderTarget. Enhanced (P0117, B0201): a scratch image's texture is
+// src: Store MP 140752200, ZM 14074FD40 R_AllocateTempRenderTarget. Enhanced (P0137, B0231): a scratch image's texture is
 // released only when this made it. The images (streaming_temp_image_0 to 31) are in no zone, so each starts as a copy
 // of the default image, texture pointer included and without a reference of its own. The original released that
 // texture for the first thumbnail loaded, which freed it under the default image and everything else that shows it.

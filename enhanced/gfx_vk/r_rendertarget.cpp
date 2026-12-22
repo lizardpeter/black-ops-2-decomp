@@ -157,7 +157,7 @@ void R_InitSizedRenderTargetImage(int imageProgType, int fullscreen, int picmip,
 }
 
 // 140752200, Vulkan: one of the 32 streaming scratch images, remade at the size asked for with `initialData` (rows
-// of width * 4 bytes, R8G8B8A8_UNORM). Only a texture made here is released (P0117, B0201): the image starts with the
+// of width * 4 bytes, R8G8B8A8_UNORM). Only a texture made here is released (P0137, B0231): the image starts with the
 // default image's, which isn't its own.
 static gfxvk::Image *s_tempTargetTextures[32];
 

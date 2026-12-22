@@ -633,7 +633,7 @@ they know both sides of a call. The build covers the two cases that ended the ga
   the exe widen them (`widen` in tools/build_recon.py). Functions returning a struct by value and arguments past the
   fourth are not covered.
 
-## Unlock everything (P0114)
+## Unlock everything (P0134)
 
 `/unlockall` in the console (multiplayer, once Online has loaded your stats) unlocks everything that is earned: top
 prestige and level, every weapon, perk and scorestreak, all attachments with the weapons at their top level, every
@@ -668,7 +668,7 @@ launch option and no separate program. The first lookup of a Demonware host star
   the profile's folder where no file name the client gives can reach. The name is not part of it: it is the `name`
   setting (P0025), read from controller 0's live user record. There is never an Xbox user, so the enhanced runtime
   initialisation (InitializeApiImpl, once the save path is known) sets the client's XUID, `s_gdkUserXuid`, from the
-  account (P0115; the Store stores it only in its Xbox sign-in completion, B0172). The account loads before the game
+  account (P0135; the Store stores it only in its Xbox sign-in completion, B0172). The account loads before the game
   has started Winsock, so the service's setup (its lock, CNG, the folders) comes apart from the lobby, which still
   starts on the first lookup. An online server would make the account instead, and the local copy would say who
   the player is before it is reached.
@@ -721,16 +721,16 @@ launch option and no separate program. The first lookup of a Demonware host star
   The files themselves move over HTTPS to those URLs (`https://fileshare.demonware.local/put/<slot>`, `get/`,
   `delete/`, `summary-put/`, `summary-get/`, and `publisher/<n>` for the publisher's), and the Store client's HTTP never reached the network: its WinHTTP
   worker (140877550) first asks XNetworkingQuerySecurityInformationForUrlUtf16Async about the URL and only starts the
-  request (140874870) in that query's callback, which without GDK networking never comes. P0110 replaces
+  request (140874870) in that query's callback, which without GDK networking never comes. P0130 replaces
   bdHTTPRequest::start (`BdStartHttpRequest`, `enhanced/demonware/bd_http_request.cpp`): it builds the same response
   object and answers the service's URLs in process (a PUT of the size preUpload was told, 200; a GET, the file; a
   DELETE, the record and its files gone; anything else of ours 404), and fails the rest as a connection error, as
   before. The client lists a player's files only for a non-zero XUID, which the Store has only from an Xbox sign-in;
-  with the GDK blocked it stayed 0 and every listing was skipped (B0172); P0115 sets it from the account. In the Wine run Custom Games' Save said "The custom
+  with the GDK blocked it stayed 0 and every listing was skipped (B0172); P0135 sets it from the account. In the Wine run Custom Games' Save said "The custom
   game was saved successfully", its slots showed 1 / 5, the File Manager listed and deleted it, and Change Game
   Mode > Saved loaded it back with its rules. Author and Saved by
-  show the player's name: the game replaced the name saved in the file with an Xbox Live lookup's empty answer (B0203,
-  P0116).
+  show the player's name: the game replaced the name saved in the file with an Xbox Live lookup's empty answer (B0233,
+  P0136).
 - **Films of matches** (pooled storage, 0x3A bdPooledStorage; the same file): Theater's Recent Games. A ranked match
   is recorded as it is played. preUpload (0x3A/05: name, category, tags, a cluster) answers a URL (`pool-put/<n>`) as
   the match starts; the film goes to it through the client's upload callback, piece by piece, until the match ends;
@@ -750,7 +750,7 @@ launch option and no separate program. The first lookup of a Demonware host star
     the same way. The slot's file before stays until the new one is whole.
   - *Checked in the Wine run:* a Combat Training match was recorded and listed with its map, mode, date and length,
     played with every control, and saved to My Films; a clip of it was recorded, saved, listed in My Clips and played;
-    Create Highlight Reel found the match's kill and made a clip of it; a screenshot was taken (2560x1440, P0113) and
+    Create Highlight Reel found the match's kill and made a clip of it; a screenshot was taken (2560x1440, P0133) and
     saved. In Zombies the TranZit matches played were listed under Recent Games and one played to its end.
 - **Probation:** leaving matches early locks a player out of public and league matches for a time
   (`probation_public_enabled`, `probation_league_enabled`). The playlist files' `settings` block turns both off: every
@@ -818,8 +818,8 @@ launch option and no separate program. The first lookup of a Demonware host star
   wireframe globe in the menus' orange), or read from `motd_local.png` in the publisher folder. In the Wine run the
   popup showed it beside the message. A message with no image, or one the descriptors don't have, still keeps the
   loading spinner (B0166). In Zombies loading any such picture ended the game: the first one freed the default image's
-  texture (B0201, P0117). Until the first match of a session Zombies shows a checkerboard in its place: the material
-  it is drawn with is in a zone the menus don't load (B0202).
+  texture (B0231, P0137). Until the first match of a session Zombies shows a checkerboard in its place: the material
+  it is drawn with is in a zone the menus don't load (B0232).
 - **Matchmaking** (bdMatchMaking, 0x15): Find Match searches with findSessions (5), twice; the service finds no
   sessions, so the client hosts its own with createSession (1), whose reply is the session's 8-byte ID (a typed blob),
   then keeps it current with updateSession (2) and updateSessionPlayers (12) and searches again every few seconds;
@@ -861,7 +861,7 @@ A loopback Wine run of the multiplayer client at the main menu, the services nam
 | 08/01, 08/03 | bdProfiles getPublicInfos, setPublicInfo (the player card: rank, kills, wins, emblem, Combat Record background) | the local player's; `BD_NO_PROFILE_INFO_EXISTS` until it is set, which makes the client start one |
 | 21/02, 1F/03 | bdYouTube isRegistered, bdTwitch isLinked (every 10 to 20 s) | no |
 | 43/05 | bdEventLog recordEventsMixed | acknowledged |
-| 04/01, 04/03, 04/04 | bdStats writeStats, readStatsByEntityID, readStatsByRank (board 60000) | the rows, kept; the Store has no other leaderboards (B0204) |
+| 04/01, 04/03, 04/04 | bdStats writeStats, readStatsByEntityID, readStatsByRank (board 60000) | the rows, kept; the Store has no other leaderboards (B0234) |
 | 15/05 | bdMatchMaking findSessions (Find Match) | no sessions |
 | 32/0E, 32/01 | bdContentStreaming listFilesByOwners, getFileMetaDataByID | the local player's files |
 | 32/05, 32/06 | bdContentStreaming preUpload, postUpload (Custom Games' Save) | a URL, then the file's ID |

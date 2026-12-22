@@ -108,7 +108,7 @@ extern "C" long InitializeApiImpl(unsigned long long, unsigned long long)
 	if (result >= 0)
 	{
 		t6_store_save_ready = 1;
-		// P0115 (B0172): the player's XUID is its account's user ID, from the local Demonware service (which keeps
+		// P0135 (B0172): the player's XUID is its account's user ID, from the local Demonware service (which keeps
 		// the account in the save folder, hence after the save path). The Store stores the XUID only in its Xbox
 		// sign-in completion (MP 14034EB80, ZM 14034F330), from GdkUserGetId once XUserAddResult succeeds; with no
 		// Xbox user that never happens and it stayed 0, so the client never listed the player's fileshare files

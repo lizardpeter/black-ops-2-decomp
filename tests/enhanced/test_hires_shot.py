@@ -1,4 +1,4 @@
-"""P0113 (B0181): a high-resolution screenshot's tiles are the frames handed over for them (Store build).
+"""P0133 (B0181): a high-resolution screenshot's tiles are the frames handed over for them (Store build).
 
 - R_ToggleSmpFrameCmd notes whether the frame it hands over is a tile (s_hiResShot.active then), before it wakes the
   render thread; RB_RenderThreadDrawFrame takes the note as it starts the frame, and drops it after.
@@ -14,7 +14,7 @@ import test_threads as th
 from test_mouse import _map
 
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
-PATCH = "P0113"
+PATCH = "P0133"
 ACTIVE = rb.ADDR[rb.STORE]["capture"]
 PRESENT, RESOLVE = ("com", "IDXGISwapChain", 8 * 8), ("com", "ID3D11DeviceContext", 57 * 8)
 

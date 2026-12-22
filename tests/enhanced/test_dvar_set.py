@@ -1,4 +1,4 @@
-"""P0112: an enum dvar whose default isn't one of its values keeps its value when it's set to another that isn't (B0173).
+"""P0132: an enum dvar whose default isn't one of its values keeps its value when it's set to another that isn't (B0173).
 
 The original calls itself with that default until the stack runs out. A dvar with a valid default still goes back to it.
 """
@@ -6,7 +6,7 @@ import struct
 
 from harness import OBJECTS
 
-PATCH = "P0112"
+PATCH = "P0132"
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 DVAR, VALUE, NAME = OBJECTS, OBJECTS + 0x100, OBJECTS + 0x200
 

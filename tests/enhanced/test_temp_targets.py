@@ -1,11 +1,11 @@
-"""P0117 (B0201): a scratch image's texture is released only when R_AllocateTempRenderTarget made it for that slot."""
+"""P0137 (B0231): a scratch image's texture is released only when R_AllocateTempRenderTarget made it for that slot."""
 import struct
 
 from com import ComModel
 from harness import OBJECTS
 from test_mouse import _map
 
-PATCH = "P0117"
+PATCH = "P0137"
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 SLOTS = {"t6mp_msstore": 0x14444EB00, "t6zm_msstore": 0x14444CB80}  # 32 of image, pad, in use
 DEVICE = {"t6mp_msstore": 0x1427F1D88, "t6zm_msstore": 0x1427EFE08}  # dx.device
@@ -60,7 +60,7 @@ def written(writes, va):
 
 def check_another_images_texture_is_kept(ctx):
     original = ctx.original("R_AllocateTempRenderTarget")
-    assert allocate(ctx, original, False)[0] == ["ID3D11View", "ID3D11Resource"]  # B0201
+    assert allocate(ctx, original, False)[0] == ["ID3D11View", "ID3D11Resource"]  # B0231
     released, new, writes, made = allocate(ctx, ctx.enhanced("R_AllocateTempRenderTarget"), False)
     assert released == ["ID3D11Resource"], released
     assert written(writes, IMAGE) == new and written(writes, made) == new
