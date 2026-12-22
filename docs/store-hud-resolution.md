@@ -112,5 +112,5 @@ Read from the Store copy's fast files (`zone/`; Store fast files are `TAffu100`,
 
 So lifting the 720 doesn't help by itself: sharper text needs fonts rendered at the screen's size, either new
 higher-resolution atlases at a tier the code already supports (and beyond 1080, a wider `r_fontResolution` domain),
-or an enhanced text path that rasterizes glyphs at the output resolution. Other UI art (menu images, icons) hasn't
-been checked yet.
+or an enhanced text path that rasterizes glyphs at the output resolution. The enhanced build does the first without
+new files (P0120, docs/enhanced-build.md): it makes the texture again from the game's own letters.

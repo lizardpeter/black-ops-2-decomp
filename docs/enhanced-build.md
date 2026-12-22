@@ -148,6 +148,23 @@ it is made and released when it goes: a restart of the renderer used to leave be
 (B0123), and to reset the brightness (B0056). A Lua file name can't run past its buffer (B0052), nor a sampler's filter
 past its table (B0117).
 
+**P0120, sharp text (B0206).** The game ships its fonts for a 720-line screen only and stretches them. The enhanced build
+makes the font texture again when the fonts load and when the resolution changes:
+
+- **The letters** are drawn from outlines recovered from the game's own largest font. All its fonts but the console's are
+  that typeface, the italics slanted by 20 degrees (measured: each size matches the large one's shapes), so small text has
+  the large letters' detail.
+- **The size** is twice the screen's, with mips. The second mip is the screen's own size, one texel a pixel for text at its
+  normal size; larger text has the first to draw from.
+- **The layout** doesn't change: every letter keeps its place in the texture, its size and its spacing.
+- It takes about a second of processor time, on eight threads, once.
+
+**Registers the exe keeps across calls.** The Store exes are built with link-time code generation, which keeps values in
+volatile registers across a call when it knows the callee leaves them alone. The replacements for R_CullBoxLeaf (P0070)
+and the pose conversions (P0073) used those registers, and every match crashed as it started from 19 to 22 December
+2026. The loader now enters the three through a small function that saves the registers, and the runtime build stops if
+any other replaced function has such a caller (tools/recon/call_registers.py).
+
 **P0116 to P0119, bloom, console, HUD messages, window.** The bloom draws one full-screen pass a frame less for the
 same picture, and its high-quality sampling is even. In the console, a line starting with `rcon` is run while
 connected, Delete counts as an edit, and the match count after `set` leaves the commands out. A HUD message too long for

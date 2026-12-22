@@ -9,6 +9,8 @@ from store_globals import at  # Store MP globals at the build under test
 import random
 import struct
 
+from unicorn import x86_const as x86
+
 from harness import OBJECTS
 from test_mouse import _map
 
@@ -26,8 +28,9 @@ def field(text, cursor, scroll=0):
 
 
 CRT = "api-ms-win-crt-string-l1-1-0.dll!"
-IMPORTS = {CRT + "tolower": (lambda m, mu: low(m._arg(mu, 0, "i")), 1),
-           CRT + "isalnum": (lambda m, mu: int(chr(m._arg(mu, 0, "i") & 0xFF).isalnum()), 1)}
+IMPORTS = {CRT + "tolower": (lambda m, mu: mu.reg_write(x86.UC_X86_REG_RAX, low(m._arg(mu, 0, "i"))), 1),
+           CRT + "isalnum": (lambda m, mu: mu.reg_write(x86.UC_X86_REG_RAX,
+                                                        int(chr(m._arg(mu, 0, "i") & 0xFF).isalnum())), 1)}
 
 
 def low(c):
