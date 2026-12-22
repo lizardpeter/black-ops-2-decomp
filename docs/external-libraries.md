@@ -46,6 +46,7 @@ release (`ENHANCED` in `tools/external/libraries.py`), compiled into the enhance
 | [FLAC](../external/flac-1.5.0) (decoding only) | 1.2.1 | 1.5.0 | P0104 |
 | [libtomcrypt](../external/libtomcrypt-1.18.2) (key exchange only) | 1.17 | 1.18.2 | P0140 |
 | [libtommath](../external/libtommath-1.3.0), under it | 0.41 | 1.3.0 | P0140 |
+| [libvpx](../external/libvpx-1.17.0) (VP8 only) | 1.1.0 | 1.17.0 | P0141 |
 
 **zlib (P0100).** Every caller in the exe has `inflateInit2_` and `inflateEnd` inlined, so it allocates and frees zlib
 1.2.3's `inflate_state` itself. `enhanced/zlib/inflate.cpp` keeps the fields those callers use at the start of that
@@ -70,6 +71,14 @@ The packets are Opus's own, so voice works only between players on the enhanced 
 needs, nothing else), the random numbers from `bcrypt.dll`, and `ecc_t6.c`, which also checks a peer's key more strictly.
 The exe's other uses stay on 1.17: the Tiger hash, the Yarrow generator nothing draws from now, and the ciphers of the
 YouTube login.
+
+**libvpx (P0141).** The game calls nine libvpx functions, for its `.webm` movies and its video stream, and
+`enhanced/webm/vpx_codec.cpp` replaces them together. 1.17.0 lays out its settings and pictures differently, so
+`external/config/libvpx-1.17.0/vpx_t6.c` translates them; that folder also has the generated headers (its `options.h` says
+from which options) and the few Windows declarations the library needs. Its x86 assembly is kept, so building the enhanced
+DLLs needs `nasm`. Checked outside the game too, with the exe's own copy and this one running natively under Wine: 18 of
+the game's 1280x720 movies (up to their first 2,000 frames, 23,200 in all) come out the same bit for bit, in about the same
+time, and encoding takes 12 to 32 percent less time, with several threads as well.
 
 ## Tools
 

@@ -107,6 +107,7 @@ These apply to every agent and every patch. Work that skips them is merged only 
 
 The toolchain is LLVM/Clang 23 from apt.llvm.org (clang, lld, llvm tools), first on `PATH` in every workflow
 (`.github/actions/llvm`); build with the same locally (`/usr/lib/llvm-23/bin` first on `PATH`).
+The enhanced build also needs `nasm`, which that action installs too.
 
 `tools/build_recon.py --build <id>` compiles every `.cpp` under `src/` into one Windows DLL for the build's
 architecture, hybrid-linked against its original exe: anything not reconstructed yet resolves to the original

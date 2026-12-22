@@ -265,7 +265,7 @@ The [patch ledger](records/patches.tsv) lists the affected builds, functions and
 </details>
 
 <details>
-<summary><b>Voice, capture and scripting</b> · 9 patches</summary>
+<summary><b>Voice, capture and scripting</b> · 10 patches</summary>
 
 | Test | Area | What changed |
 | --- | --- | --- |
@@ -275,6 +275,7 @@ The [patch ledger](records/patches.tsv) lists the affected builds, functions and
 | [P0102](tests/enhanced/test_voice_path.py) | **Voice codec** | Opus at 48 kHz and 64 kbit/s instead of Speex, with a decoder for each player and lost packets made up for. |
 | [P0103](tests/enhanced/test_voice_path.py) | **Voice delay** | Send each frame at once and buffer less: 86 ms from microphone to speaker in the test instead of 229, before the network. |
 | [P0104](tests/enhanced/test_flac.py) | **Streamed sound** | Decode music and other streamed sounds with FLAC 1.5.0 instead of 1.2.1, sample for sample the same. |
+| [P0141](tests/enhanced/test_vpx.py) | **Movies and video stream** | Play and encode VP8 with libvpx 1.17.0 instead of 1.1.0: the same pictures, and faster encoding. |
 | [P0140](tests/enhanced/test_ecc.py) | **Connecting to players** | Agree on session keys with libtomcrypt 1.18.2 instead of 1.17, and check another player's key more strictly. |
 | [P0053](tests/enhanced/test_camera_enable.py) | **Camera capture** | Report success to the Lua interface when the WebM camera and its image are ready. |
 | [P0048](tests/enhanced/test_script_variables.py) | **Script variables** | Make all 262,143 preallocated child variable slots usable in Multiplayer and Zombies. |
@@ -367,7 +368,7 @@ percentiles require individual frame captures.
 | [Bink video](docs/dll-reconstruction.md) | Reconstructed keyframes, dependent frames, registered output buffers and playback state. The project records a 704-frame smoke test across the Store clips. |
 | [XCurl](docs/dll-reconstruction.md) | The option dispatcher passed 1,088 comparisons across 68 selectors. Separate tests cover UTF-8 conversion, string ownership and handle lifetimes. Both original DLLs are still imported at startup. |
 | [Map and model readers](docs/assets.md#done-since-by-kind) | Decode world geometry, static model placements, collision brushes, material channels, streamed textures, bone hierarchies and skin weights. The project checks Python readers against their Rust counterparts for the Forge importer. |
-| [External libraries](docs/external-libraries.md) | Upstream source for the open-source libraries in the exes (libvpx, libpng, zlib, libjpeg, Speex, FLAC, LibTomCrypt, Xbox Live) at the versions the game links. The enhanced build runs current zlib, libpng, FLAC and LibTomCrypt instead, and Opus in place of Speex. |
+| [External libraries](docs/external-libraries.md) | Upstream source for the open-source libraries in the exes (libvpx, libpng, zlib, libjpeg, Speex, FLAC, LibTomCrypt, Xbox Live) at the versions the game links. The enhanced build runs current zlib, libpng, FLAC, LibTomCrypt and libvpx instead, and Opus in place of Speex. |
 | [Function verification](docs/verification.md) | Compare reconstructed behavior against original code in an emulator and through native Store replay. [Generated status](STATUS.md) tracks each build separately. |
 
 ## Roadmap
