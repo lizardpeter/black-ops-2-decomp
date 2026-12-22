@@ -11,6 +11,8 @@
 // The maps and their shaders are the game's own files, so the vertices are put right when a world is set: vd1 is
 // copied, each transform rewritten, and the copy uploaded in place of the loader's buffer. The zone's own data stays
 // as loaded. The formats are only known here: the loader uploads vd1 before it reads the surfaces.
+//
+// Also here: the release of a world's buffers when its zone goes (P0094), called by DB_RemoveGfxWorld.
 #define T6_SOURCE "gfx_d3d/r_bsp.cpp"
 #ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
@@ -26,14 +28,18 @@ const unsigned TRANSFORM_SIZE=4;      // R8G8B8A8_UNORM
 // normal transforms per worldVertFormat (source table 1409182F0): always the vertex's last bytes
 const unsigned char s_transformCount[12]={0,0,1,0,1,2,0,1,2,0,1,2};
 
-void ReleaseVertexBuffer(ID3D11Buffer *buffer)
+void ReleaseBuffer(ID3D11Buffer *&buffer)
 {
+    if(buffer==nullptr)
+        return;
 #ifdef T6_VULKAN
-    gfxvk::ReleaseEngineBuffer(&gfxvk::g_renderer->buffers,reinterpret_cast<gfxvk::EngineBuffer *>(buffer),
-                               gfxvk::ReleaseFrame());
+    if(gfxvk::g_renderer!=nullptr)  // without one its buffers went with it
+        gfxvk::ReleaseEngineBuffer(&gfxvk::g_renderer->buffers,reinterpret_cast<gfxvk::EngineBuffer *>(buffer),
+                                   gfxvk::ReleaseFrame());
 #else
     IUnknown_Release(buffer);
 #endif
+    buffer=nullptr;
 }
 
 // (diagonal, off-diagonal) as stored to the matrix's rows; a byte b holds b / 255 * 2 - 1, so 255 - b negates it
@@ -96,14 +102,29 @@ void FixNormalTransforms(GfxWorld *world)
         ID3D11Buffer *converted=nullptr;
         Load_VertexBuffer(&converted,copy,static_cast<int>(draw.vertexDataSize1));
         if(converted!=nullptr){
-            ReleaseVertexBuffer(draw.vd1.vb);
-            draw.vd1.vb=converted;  // the unload releases it from here, as it would have the loader's (MP 1407218F8)
+            ReleaseBuffer(draw.vd1.vb);
+            draw.vd1.vb=converted;  // released like the loader's, at the unload
         }
     }
     VirtualFree(copy,0,MEM_RELEASE);
 }
 
 }  // namespace
+
+// Everything the loader (or the conversion above) created for a world, for its remove handler (P0094, bugs.tsv B0186):
+// both vertex streams, the indices and each static model's baked vertex colours, one buffer per level of detail.
+// On a normal unload R_ShutdownInternal has already released the two streams and cleared their pointers.
+void R_ReleaseWorldBuffers(GfxWorld *world)
+{
+    ReleaseBuffer(world->draw.vd0.vb);
+    ReleaseBuffer(world->draw.vd1.vb);
+    ReleaseBuffer(world->draw.indexBuffer);
+    if(world->dpvs.smodelDrawInsts==nullptr)
+        return;
+    for(unsigned i=0;i<world->dpvs.smodelCount;++i)
+        for(GfxStaticModelLmapVertexInfo &info:world->dpvs.smodelDrawInsts[i].lmapVertexInfo)
+            ReleaseBuffer(info.lmapVertexColorsVB);
+}
 
 // 140739790: as the faithful R_SetWorldPtr_FastFile, then the world's normal transforms. Unloading a world clears
 // rgp.world, so one that is set again without an unload (a map restart) is known by the pointer: its buffer is the

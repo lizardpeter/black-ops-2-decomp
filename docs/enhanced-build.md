@@ -130,6 +130,33 @@ millisecond and packets hold one command a millisecond at any frame rate. A key 
 millisecond keeps its own command, as in the original. Prediction runs one command a millisecond too, so the view
 between snapshots is as in the original, and fresher when a snapshot arrives (`tests/enhanced/test_command_rate.py`).
 
+**P0095, movement in fixed steps (B0027).** The original moves the player once a frame, by that frame's time (averaged
+over three frames), so jumps, strafing and fire rates come out differently at 60 and at 1000 FPS. With `cl_fixedMovement`
+1, the default, movement is always made of 5 ms steps, 200 a second:
+
+- **Steps** are commands at whole multiples of 5 ms of the server's time. Only they are sent, each with the frame that
+  made it. The host runs exactly the steps the client predicted; it needs no change, enhanced or not.
+- **What is drawn** adds a partial step from the last step to the frame's own time, with the keys and the view of that
+  frame. It is thrown away and made anew the next frame. Nothing is interpolated, so nothing is shown late.
+- **The mouse** turns the view every frame, also in frames less than a millisecond apart.
+- **Presses** between two steps count in the next one, however short. A shot looks where the view was when the trigger was
+  pulled, and is shown in that frame, its spread seeded as the host will seed it.
+- **Hitches** run the steps they missed, up to 24; past 120 ms the first covers the rest.
+
+Things to know: an action reaches the host at the end of its step, up to 5 ms after the press; automatic fire is aimed at
+each step's end. Every fire delay is a whole number of steps for everyone (B0189). An internet host gets up to 200 small
+packets a second instead of 125. `cl_fixedMovement 0` is the original's step a frame (with P0058 and P0059), to compare.
+tests/enhanced/test_fixed_movement.py plays stretches at 30 to 1000 FPS with a stand-in for the player's physics: the same
+keys give the very same path. The game's own Pmove gets the same steps, but was not run there, and this has not been
+played yet.
+
+**P0094, a map's memory is given back (B0186).** When a map unloads the original releases its two vertex streams but not
+its index buffer or its static models' baked colours, so those stay for every map played until the game is closed. The
+enhanced build releases them where the game already releases the models' (`DB_RemoveGfxWorld`), with the render thread
+idle and nothing bound. With the streams, a map's buffers are 6 MB in 450 for Hijacked, 10 MB in 1050 for Raid, 24 MB
+in 3 for TranZit (what the zones hold, not measured on a running game; tests/enhanced/test_world_release.py). The
+Vulkan build's shutdown releases the two streams too; it dropped them before.
+
 **P0093, bumps on layered surfaces (B0076).** Where a map blends several materials on one surface (dirt over concrete,
 snow over rock), each extra layer's normal map has to be turned into the base layer's frame. The map files hold that
 matrix in one order and the shaders read it in another, so the extra layers' bumps were lit from the wrong direction,

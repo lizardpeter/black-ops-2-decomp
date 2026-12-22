@@ -9,7 +9,8 @@ the matrix's rows, must then give the true matrix on every vertex a surface uses
 Also: nothing but transforms changes; the zone's own copy never does; the loader's buffer is released once, and no
 other; a world set again without an unload is left alone, and one loaded after an unload is converted, whatever
 address its buffer has (the unload releases the converted buffer, R_ShutdownInternal: releasing it here as well freed
-the next world's, made at the same address); no upload for a world without transforms or without a buffer; a surface naming vertices or indices outside the world's is skipped; and everything
+the next world's, made at the same address); no upload for a world without transforms or without a buffer; a surface
+naming vertices or indices outside the world's is skipped; and everything
 else the function does is the original's.
 """
 import math

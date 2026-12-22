@@ -658,6 +658,7 @@ int RB_GenerateGaussianFilterChain(float,float,int,int,int,int,int,GfxImageFilte
 void RB_DrawWaypoints_Client(int,const GfxViewInfo *) {}
 float XModelGetLodOutDist(const XModel *) { return 0.0f; }
 void *DB_FindXAssetHeader(int,const char *,bool,int) { return nullptr; }
+void Sys_Error(const char *,...) { __builtin_trap(); }
 void jqFreeBatchData(void *) {}
 
 GfxBackEndData *frontEndDataOut=nullptr;
