@@ -1,4 +1,5 @@
-"""P0058 (B0137) and P0059 (B0141): packets every 8 ms, and one command a millisecond (Store MP and ZM).
+"""P0058 (B0137) and P0059 (B0141): packets every 8 ms, and one command a millisecond (Store MP and ZM), with
+cl_fixedMovement 0 (P0095's fixed steps, the default, are in test_fixed_movement.py).
 
 P0058, CL_SendCmd on tests/differential/test_cl_send_cmd.py's inputs: the original's decision, except that to a host
 on the internet a packet goes once 8 ms have passed since the last one, not 33.
@@ -19,6 +20,7 @@ import test_cl_send_cmd as sc
 
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 PATCH = "P0058"  # and P0059
+DVAR = nc.CLIENTS - 0x2000        # cl_fixedMovement, 0 here: P0058 and P0059 are what is left without P0095
 CONNECTION = nc.CLIENTS + 0x8B000  # clientConnection_t, after the clientActive_t (netchan at 0x24558)
 OUT_PACKETS = nc.CLIENTS - 0x1000  # outPacket_t[32]
 STANCE = (0x80000000 >> 8) | (0x80000000 >> 9) | (0x80000000 >> 12)
@@ -42,6 +44,7 @@ def new_commands_setup(build, p, q):
     def run(w):
         base(w)
         STATE["machine"] = w.m
+        w.write(DVAR + 0x18, struct.pack("<i", 1))
         STATE["new"] = q["new"]
         w.write(last + 4, struct.pack("<II", *q["last"]))
         w.write(nc.va(build, "clientConnections"), struct.pack("<Q", CONNECTION))
@@ -71,7 +74,7 @@ def cases():
 
 def check_one_command_a_millisecond(ctx):
     replaced = 0
-    fakes = dict(nc.FAKES, CL_CreateCmd=create_cmd)
+    fakes = dict(nc.FAKES, CL_CreateCmd=create_cmd, _Dvar_RegisterBool=lambda mu: DVAR)
     for k, (p, q) in enumerate(cases()):
         setup = new_commands_setup(ctx.build, p, q)
         got = ctx.m.call(ctx.enhanced("CL_CreateNewCommands"), [0], "void", setup, ctx.hooks(fakes), ctx.hooks(nc.OBSERVE))
@@ -81,6 +84,7 @@ def check_one_command_a_millisecond(ctx):
         replace = (p["state"] == 10 and p["migration"] in (0, 3) and p["serverTime"] == p["lastTime"]
                    and q["sentBehind"] >= 1 and not lost)  # sentBehind: how far the last command is past the sent
         g, w = ctx.canon.writes(got[2]), ctx.canon.writes(want[2])
+        g = {a: v for a, v in g.items() if not 0x180000000 <= a < 0x190000000}  # the DLL's note of its dvar
         assert [c[1:] for c in got[3]] == [c[1:] for c in want[3]], k  # CL_CreateCmd (or the migration's) either way
         if not replace:
             assert g == w, (k, sorted(set(g) ^ set(w))[:6])
@@ -112,7 +116,11 @@ def check_packets_every_8_ms(ctx):
     sent = 0
     for k, p in enumerate(sc.params()):
         def call(fn):
-            got = ctx.m.call(fn, [0], "void", sc.setup(ctx.build, p), ctx.hooks(sc.FAKES), ctx.hooks(sc.OBSERVE))
+            def setup(w):
+                sc.setup(ctx.build, p)(w)
+                w.write(DVAR + 0x18, struct.pack("<i", 1))
+            got = ctx.m.call(fn, [0], "void", setup, ctx.hooks(dict(sc.FAKES, _Dvar_RegisterBool=lambda mu: DVAR)),
+                             ctx.hooks(sc.OBSERVE))
             assert not (isinstance(got[0], str) and got[0]), got[0]
             return len(got[3])
         want, got = call(ctx.original("CL_SendCmd")), call(ctx.enhanced("CL_SendCmd"))

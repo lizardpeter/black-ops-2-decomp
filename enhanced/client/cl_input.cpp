@@ -20,13 +20,15 @@
 //
 // IN_Stance_Up releases the KB_DOWN the stance key held while driving (P0057, B0014).
 //
-// Packets to an internet host every 8 ms (P0058, B0137): see CL_ReadyToSendPacket. One command a millisecond where
+// Movement in fixed 5 ms steps at any frame rate (P0095, B0027): see CL_CreateSteps and enhanced/fixed_movement.h.
+// With cl_fixedMovement 0: packets to an internet host every 8 ms (P0058, B0137): see CL_ReadyToSendPacket. One command a millisecond where
 // nothing is lost by it (P0059, B0141): see CL_CreateNewCommands.
 // Store build only.
 #ifdef T6_STORE
 #define T6_SOURCE "client/cl_input.cpp"
 
 #include "client/client.h"
+#include "enhanced/fixed_movement.h"
 
 #include "aim_assist/aim_assist.h"
 #include "bgame/bg_public.h"
@@ -286,7 +288,7 @@ static const unsigned int stanceButtons[2] = {(0x80000000u >> BUTTON_PRONE) | (0
 // the newest wins. The server then runs the latest input of each millisecond, and there is one command a
 // millisecond. Anything else (another millisecond, a sent command, a released tap, still connecting, a host
 // migration) is the original.
-void CL_CreateNewCommands(LocalClientNum_t localClientNum)
+static void CL_CreateFrameCommand(LocalClientNum_t localClientNum)
 {
 	if (CL_GetLocalClientConnectionState(localClientNum) < CA_PRIMED)
 		return;
@@ -323,6 +325,131 @@ void CL_CreateNewCommands(LocalClientNum_t localClientNum)
 }
 
 
+// ---- P0095: movement in fixed steps (enhanced/fixed_movement.h) ------------------------------------------------
+
+static const dvar_t *cl_fixedMovement;
+
+bool CL_FixedMovement()
+{
+	if (!cl_fixedMovement)
+		cl_fixedMovement = _Dvar_RegisterBool("cl_fixedMovement", true, 1,
+		                                      "Move the player in fixed 5 ms steps at any frame rate, drawn at the frame's "
+		                                      "own time; 0: a step a frame, as the original");
+	return Dvar_GetBool(cl_fixedMovement);
+}
+
+static struct
+{
+	bool partial;             // the newest command is a partial step
+	unsigned int held[2];     // the last frame's buttons
+	unsigned int pressed[2];  // every button down in a frame since the last step
+	bool fired;               // the trigger was pulled since the last step, looking at firedAngles
+	int firedAngles[3];
+	int angles[3];            // the newest frame's
+} s_steps;
+
+bool CL_HasPartialStep()
+{
+	return s_steps.partial;
+}
+
+const int *CL_NewestAngles()
+{
+	return s_steps.angles;
+}
+
+static void AddCommand(clientActive_t *cl, const usercmd_s *cmd, int serverTime)
+{
+	cl->cmdNumber = (int)((unsigned int)cl->cmdNumber + 1u);  // wrapping, as the original's add
+	usercmd_s *to = &cl->cmds[cl->cmdNumber & 0x7F];
+	*to = *cmd;
+	to->serverTime = serverTime;
+}
+
+// The partial step is only there until the next frame's.
+static void DropPartialStep(clientActive_t *cl)
+{
+	if (s_steps.partial)
+		cl->cmdNumber = (int)((unsigned int)cl->cmdNumber - 1u);
+	s_steps.partial = false;
+}
+
+// A frame's command, in a game: a step for every multiple of STEP_MSEC since the last one, all with this frame's
+// input, then the partial step up to now.
+// - A button down in any frame since the last step is down in the next step, however short the press was.
+// - The first step after the trigger is pulled looks where that frame looked, not where the step ends.
+static void CL_CreateSteps(LocalClientNum_t localClientNum)
+{
+	clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
+	DropPartialStep(cl);
+	usercmd_s cmd = CL_CreateCmd(localClientNum);
+	const int now = cmd.serverTime;
+	const unsigned int attack = 0x80000000u >> BUTTON_ATTACK;
+	if ((unsigned int)cmd.button_bits.array[0] & ~s_steps.held[0] & attack && !s_steps.fired)
+	{
+		s_steps.fired = true;
+		for (int i = 0; i < 3; ++i)
+			s_steps.firedAngles[i] = cmd.angles[i];
+	}
+	for (int i = 0; i < 3; ++i)
+		s_steps.angles[i] = cmd.angles[i];
+	usercmd_s first = cmd;
+	for (int i = 0; i < 2; ++i)
+	{
+		s_steps.held[i] = (unsigned int)cmd.button_bits.array[i];
+		s_steps.pressed[i] |= s_steps.held[i] & ~stanceButtons[i];
+		first.button_bits.array[i] = (int)((unsigned int)cmd.button_bits.array[i] | s_steps.pressed[i]);
+	}
+
+	int last = cl->cmds[cl->cmdNumber & 0x7F].serverTime;
+	// the server's clock was set back (a new round, a new map): start from it. A step back of a few milliseconds is only
+	// the clock being nudged, and nothing new is due until it has caught up
+	if (last > now + 1000)
+		last = now - STEP_MSEC;
+	const int newest = now >= 0 ? now / STEP_MSEC * STEP_MSEC : now;
+	int time = CL_StepTime(last + 1);
+	if (newest - time > (STEPS_PER_FRAME - 1) * STEP_MSEC)
+		time = newest - (STEPS_PER_FRAME - 1) * STEP_MSEC;
+	bool stepped = false;
+	for (; time <= newest; time += STEP_MSEC)
+	{
+		usercmd_s step = stepped ? cmd : first;
+		if (!stepped && s_steps.fired)
+			for (int i = 0; i < 3; ++i)
+				step.angles[i] = s_steps.firedAngles[i];
+		AddCommand(cl, &step, time);
+		stepped = true;
+	}
+	if (stepped)
+	{
+		s_steps.pressed[0] = s_steps.pressed[1] = 0;
+		s_steps.fired = false;
+	}
+	if (now > cl->cmds[cl->cmdNumber & 0x7F].serverTime)
+	{
+		AddCommand(cl, stepped ? &cmd : &first, now);
+		s_steps.partial = true;
+	}
+}
+
+// 004EF7A0  client/cl_input.cpp:2905 (Store MP 1401954D0, ZM 140198B20)
+void CL_CreateNewCommands(LocalClientNum_t localClientNum)
+{
+	if (CL_GetLocalClientConnectionState(localClientNum) < CA_PRIMED)
+		return;
+	const clientMigState_t migration = CL_GetLocalClientMigrationState(localClientNum);
+	if (CL_FixedMovement() && CL_GetLocalClientConnectionState(localClientNum) == CA_ACTIVE &&
+	    (migration == CMSTATE_INACTIVE || migration == CMSTATE_NEWHOSTCONNECT))
+	{
+		CL_CreateSteps(localClientNum);
+		return;
+	}
+	DropPartialStep(CL_GetLocalClientGlobals(localClientNum));
+	s_steps.pressed[0] = s_steps.pressed[1] = 0;
+	s_steps.fired = false;
+	CL_CreateFrameCommand(localClientNum);
+}
+
 // 004EBF80  client/cl_input.cpp:2942 (inlined in the Store's CL_SendCmd)
 // P0058 (B0137): a packet every 8 ms (125 a second) to a host on the internet, where the original waited 33 ms
 // (30 a second): an input waits 4 ms for its packet on average instead of 17, at any frame rate. A packet carries the
@@ -341,6 +468,15 @@ static inline int CL_ReadyToSendPacket(LocalClientNum_t localClientNum)
 		return 0;
 	if (state != CA_ACTIVE && state != CA_PRIMED && cls.realtime - clc->lastPacketSentTime < 1000)
 		return 0;
+	// P0095: a step goes out with the frame that made it, and nothing is sent between steps but an acknowledgement
+	// when the server's clock stands still
+	if (state == CA_ACTIVE && CL_FixedMovement())
+	{
+		clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
+		const outPacket_t *sent = &cl->outPackets[(clc->netchan.outgoingSequence - 1) & cl->packetBackupMask];
+		const int steps = (int)((unsigned int)cl->cmdNumber - (s_steps.partial ? 1u : 0u));
+		return steps != sent->p_cmdNumber || cls.realtime - sent->p_realtime >= 1000 / 30;
+	}
 	if (clc->netchan.remoteAddress.type == NA_LOOPBACK || Sys_IsLANAddress(clc->netchan.remoteAddress))
 		return 1;
 	clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
@@ -348,10 +484,33 @@ static inline int CL_ReadyToSendPacket(LocalClientNum_t localClientNum)
 	return cls.realtime - cl->outPackets[oldPacketNum].p_realtime >= 1000 / 125;
 }
 
+// The packet of a frame with a partial step: without it, and with the predicted state of the last step (its time names
+// it, so the server can compare its own), not of the partial one. A driver's packet keeps the vehicle's latest state,
+// and with it the latest time, which is no step's: the server then sends the origin.
+static void WriteStepPacket(LocalClientNum_t localClientNum)
+{
+	clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
+	const vec3_t origin = cl->cgameOrigin, velocity = cl->cgameVelocity;
+	const int time = cl->cgamePredictedDataServerTime;
+	if (cl->cgamePlayerVehState.entity == 0x3FF)
+		CG_PredictedStep(&cl->cgamePredictedDataServerTime, &cl->cgameOrigin, &cl->cgameVelocity);
+	cl->cmdNumber = (int)((unsigned int)cl->cmdNumber - 1u);
+	CL_WritePacket(localClientNum);
+	cl->cmdNumber = (int)((unsigned int)cl->cmdNumber + 1u);
+	cl->cgameOrigin = origin;
+	cl->cgameVelocity = velocity;
+	cl->cgamePredictedDataServerTime = time;
+}
+
 // 004EC0A0  client/cl_input.cpp:3060 (Store MP 1401955B0, ZM 140198C00)
 void CL_SendCmd(LocalClientNum_t localClientNum)
 {
 	if (CL_ReadyToSendPacket(localClientNum))
-		CL_WritePacket(localClientNum);
+	{
+		if (s_steps.partial)
+			WriteStepPacket(localClientNum);
+		else
+			CL_WritePacket(localClientNum);
+	}
 }
 #endif

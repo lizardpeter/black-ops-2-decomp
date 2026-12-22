@@ -47,4 +47,22 @@ void DB_UnbindRenderState()
 			R_BeginRemoteScreenUpdate();
 	}
 }
+
+// as in database/db_registry.h, which can't be included beside r_store_local.h (each declares DB_FindXAssetHeader)
+union XAssetHeader
+{
+	GfxWorld *gfxWorld;
+	void *data;
+};
+[[noreturn]] void Sys_Error(const char *error, ...);
+
+// MP 140211210, ZM 140212DB0 (CoDMPServer_PC 0054E580, database/db_registry.cpp:1373; the asset type's release handler,
+// 1408E8AA8), with R_UnloadWorld (gfx_d3d/r_init.cpp:4375) inlined. It releases nothing: every buffer the loader made
+// for the world stays allocated after its zone is gone (bugs.tsv B0186).
+void DB_RemoveGfxWorld(XAssetHeader)
+{
+	if (rgp.world)
+		Sys_Error("Cannot unload bsp while it is in use");
+	rgp.pad_9c01[0] = 0;  // MP 142838201: the server has no such byte; the client sets it at 14019CAAA
+}
 #endif

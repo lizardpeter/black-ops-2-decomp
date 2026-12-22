@@ -306,7 +306,14 @@ struct clientActive_t
 	float cgameFOVSensitivityScale;
 	float cgameMaxPitchSpeed;
 	float cgameMaxYawSpeed;
-	unsigned char unknown2C00[0x2C8C - 0x2C00];  // cgameKickAngles .. cgamePredictedDataServerTime
+	vec3_t cgameKickAngles;
+	vec3_t cgameOrigin;  // the predicted state a packet reports (CL_SetUserCmdOrigin)
+	vec3_t cgameVelocity;
+	PlayerVehicleState cgamePlayerVehState;
+	int cgameBobCycle;
+	int cgameMovementDir;
+	bitarray<64> cgameExtraButton_bits;
+	int cgamePredictedDataServerTime;
 	vec3_t viewangles;
 	int skelTimeStamp;
 	volatile int skelMemPos;
@@ -383,6 +390,7 @@ struct clientMouse_t
 // does with them.
 enum
 {
+	BUTTON_ATTACK = 0,                  // PM_Weapon tests the first word's sign
 	BUTTON_SPRINT = 1,
 	BUTTON_PRONE = 8,
 	BUTTON_CROUCH = 9,
