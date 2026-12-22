@@ -26,10 +26,11 @@ game's own file).
 """
 import struct
 import sys
-import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import download  # noqa: E402
 import lzo  # noqa: E402
 
 MAGIC = 0x4950414B
@@ -59,10 +60,7 @@ class Source:
             self.f.seek(offset)
             data = self.f.read(size)
         else:
-            req = urllib.request.Request(self.where, headers={'Range': f'bytes={offset}-{offset + size - 1}',
-                                                           'User-Agent': 'black-ops-2-decomp/ipak'})
-            with urllib.request.urlopen(req) as r:
-                data = r.read()
+            data = download.get(self.where, offset, size)
         if len(data) != size:
             raise IPakError(f'{self.where}: read {len(data)} of {size} bytes at {offset:#x}')
         return data
