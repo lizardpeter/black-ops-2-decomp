@@ -1,2 +1,7 @@
 # upstream's bytes, whatever the checkout's line-ending setting (tools/external/vendor.py --check)
 external/** -text linguist-vendored
+
+# one row a finding, added at the end by every branch: keep both sides' rows (tools/status.py refuses a repeated number)
+records/bugs.tsv merge=union
+records/patches.tsv merge=union
+records/names.tsv merge=union
