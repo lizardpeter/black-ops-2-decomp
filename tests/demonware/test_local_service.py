@@ -780,6 +780,57 @@ def check_films(svc, key):
         assert task(6, u64(u["id"]) + u16(0) + s("") + u32(4))[0] == 0
     assert lib.TestFileshareFile(b"film1", out, len(out)) == -1 and task(9, u64(put["id"]))[0] == 2000
     assert lib.TestFileshareFile(b"film51", out, len(out)) == 4, "the newest film isn't there"
+
+    # Save, on a film of Recent Games: copied to a slot of the player's (0x32/0F, an HTTP COPY for the film and one for
+    # its summary, 0x32/10), as the client's bdContentStreaming sends them
+    assert task(0x11, u64(u["id"]) + u32(len(summary)) + blob(b"") + u64s([]))[0] == 0
+    url = f"https://fileshare.demonware.local/pool-summary-put/{u['id'] & 0xFFFF}"
+    assert lib.TestFileshareHttp(url.encode(), summary, len(summary), out, len(out), C.byref(size)) == 200
+    assert task(0x12, u64(u["id"]) + u32(len(summary)))[0] == 0
+    pre = bytes([0x32, 3, 0x0F]) + u64(u["id"]) + u16(201) + b"\0"
+    post = bytes([0x32, 3, 0x10]) + s("film") + u16(201) + u16(0) + s("") + u32(4) + u16(1) + u32(len(summary)) + \
+        blob(b"copied") + u64s([1, 2]) + b"\x01\x01" + u64(u["id"]) + b"\0"
+    status, count, results = lobby_task(svc, key, pre)
+    assert (status, count) == (0, 2), (status, count)
+    assert lobby_task(svc, key, post)[0] == 2000, "a file not copied yet was recorded"
+    reader = Typed(results)
+    for _ in range(count):
+        source, target = reader.url()["url"], reader.string()
+        reader.u32()
+        assert lib.TestFileshareCopy(source.encode(), target.encode()) == 201, (source, target)
+        assert lib.TestFileshareCopy(source.encode(), target[:-1].encode() + b"9") == 404
+    status, count, results = lobby_task(svc, key, post)
+    assert (status, count) == (0, 1)
+    saved = Typed(results).u64()
+    for number, bytes_ in ((9, b"film"), (0x13, summary)):
+        status, count, results = lobby_task(svc, key, bytes([0x32, 3, number]) + u64(saved) + b"\0")
+        meta = Typed(results).metadata()
+        assert (status, meta["slot"], meta["metadata"], meta["tags"]) == (0, 201, b"copied", [1, 2]), meta
+        assert lib.TestFileshareHttp(meta["url"].encode(), None, 0, out, len(out), C.byref(size)) == 200
+        assert out.raw[:size.value] == bytes_
+    assert lobby_task(svc, key, pre.replace(u64(u["id"]), u64(u["id"] + 9)))[0] == 2000
+
+    # an edited film, saved to a slot of the player's (0x32) as Theater sends it: no size first, then streamed. The
+    # slot's film before stays until the new one is whole.
+    def edited(content, give_up=False):
+        args = s("Film_c.demo") + u16(200) + u32(0) + u16(2) + blob(b"") + s("")
+        status, count, results = lobby_task(svc, key, bytes([0x32, 3, 5]) + args + b"\0")
+        assert (status, count) == (0, 1), (status, count)
+        url = Typed(results).url()["url"]
+        assert url.endswith("/put/200") and piece(url, content[:5], 5)
+        if give_up:
+            return piece(url, b"", 0, True)
+        assert piece(url, content[5:], len(content)) and piece(url, b"", len(content), True)
+        args = s("Film_c.demo") + u16(200) + u16(0) + s("") + u32(len(content)) + u16(2) + blob(b"m") + u64s([]) + s("")
+        return lobby_task(svc, key, bytes([0x32, 3, 6]) + args + b"\0")[0] == 0
+
+    def kept():
+        size = lib.TestFileshareFile(b"file200", out, len(out))
+        return out.raw[:size]
+    assert edited(b"the first film") and not edited(b"another", give_up=True)
+    assert kept() == b"the first film"
+    assert edited(b"the second") and lib.TestFileshareFile(b"upload200", out, len(out)) == -1
+    assert kept() == b"the second"
     print("films: streamed, recorded, summary and tags, downloaded; given up; the newest 50 kept", flush=True)
 
 

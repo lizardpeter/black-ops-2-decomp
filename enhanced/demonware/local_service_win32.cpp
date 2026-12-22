@@ -431,6 +431,28 @@ bool ServiceUrl(const AuthRequest &http, char (&url)[0x810])
 	return true;
 }
 
+// The Destination header of an HTTP COPY ("Destination: <url>")
+bool Destination(const AuthRequest &http, char (&url)[0x810])
+{
+	static const char key[] = "Destination:";
+	for (unsigned i = 0; i < 0x4000 && http.headers[i]; ++i)
+	{
+		unsigned k = 0;
+		while (key[k] && i + k < 0x4000 && http.headers[i + k] == wchar_t(key[k]))
+			++k;
+		if (key[k])
+			continue;
+		for (i += k; i < 0x4000 && http.headers[i] == ' '; ++i)
+			;
+		unsigned n = 0;
+		for (; i < 0x4000 && n + 1 < sizeof(url) && http.headers[i] > ' ' && http.headers[i] < 0x7F; ++i)
+			url[n++] = char(http.headers[i]);
+		url[n] = 0;
+		return true;
+	}
+	return false;
+}
+
 struct Stream
 {
 	AuthRequest *http;
@@ -560,6 +582,12 @@ bool LocalDemonware_AnswerHttp(void *request)
 	if (!ServiceUrl(http, url))
 		return false;
 	LocalDemonware_Start();
+	char destination[0x810];
+	if (Destination(http, destination))
+	{
+		http.status = LocalService::FileshareCopy(url, destination);
+		return true;
+	}
 	unsigned length = 0, begin, end;
 	if (Range(http, begin, end) && http.download)
 	{
@@ -726,6 +754,14 @@ bool DeleteFileshareFile(const char *name)
 {
 	wchar_t path[600];
 	return s_fileshareDir[0] && FilePath(s_fileshareDir, name, path, 600) && DeleteFileW(path);
+}
+
+bool RenameFileshareFile(const char *name, const char *to)
+{
+	wchar_t path[600], target[600];
+	constexpr DWORD replaceExisting = 1, writeThrough = 8;
+	return s_fileshareDir[0] && FilePath(s_fileshareDir, name, path, 600) &&
+	       FilePath(s_fileshareDir, to, target, 600) && MoveFileExW(path, target, replaceExisting | writeThrough);
 }
 
 int ReadAccountFile(u8 *out, unsigned capacity)

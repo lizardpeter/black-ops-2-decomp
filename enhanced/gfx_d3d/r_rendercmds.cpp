@@ -9,6 +9,7 @@
 
 #include "gfx_d3d/r_rendercmds.h"
 #include "qcommon/threads.h"
+#include "ui/ui.h"
 #include "universal/com_workercmds.h"
 #include "universal/win_common.h"
 
@@ -76,6 +77,18 @@ static void R_WaitFrontendWorkerCmds()
 	}
 }
 
+// P0093: the frame that draws a high-resolution screenshot's tile. The render thread says a frame is done before it
+// swaps it, so while the screenshot starts (s_hiResShot.active, set by the main thread) the frame before may still be
+// about to swap: the original took that one for a tile, and copied it into textures that didn't exist yet (B0181).
+static volatile bool s_handedHiResTile;
+
+// Whether the frame handed over last is a screenshot's tile. The render thread asks as it starts a frame, before the
+// main thread can hand over the next.
+bool R_HandedHiResTile()
+{
+	return s_handedHiResTile;
+}
+
 // src: Store 14071B880 R_ToggleSmpFrameCmd. Enhanced: its waits timed (P0009); the jobs waited for by helping (P0054).
 void R_ToggleSmpFrameCmd(unsigned int type)
 {
@@ -88,6 +101,7 @@ void R_ToggleSmpFrameCmd(unsigned int type)
 	R_UpdateSkinCacheUsage();
 	Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
 	GfxBackEndData *data = frontEndDataOut;
+	s_handedHiResTile = s_hiResShot.active;
 	R_ToggleSmpFrame();
 	Sys_WakeRenderer(data);
 	Sys_LeaveCriticalSection(CRITSECT_DXCONTEXT);

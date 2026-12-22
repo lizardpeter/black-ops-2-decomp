@@ -108,6 +108,16 @@ bool AppendFileshareFile(const char *name, const u8 *data, unsigned size, bool f
 	return true;
 }
 bool DeleteFileshareFile(const char *name) { return s_fileshare.erase(name) > 0; }
+bool RenameFileshareFile(const char *name, const char *to)
+{
+	const auto file = s_fileshare.find(name);
+	if (file == s_fileshare.end())
+		return false;
+	const auto bytes = file->second;
+	s_fileshare.erase(file);
+	s_fileshare[to] = bytes;
+	return true;
+}
 }  // namespace LocalService
 
 extern "C" unsigned TestFileshareRead(const char *url, unsigned offset, u8 *out, unsigned capacity, unsigned *outSize,
@@ -116,6 +126,10 @@ extern "C" unsigned TestFileshareRead(const char *url, unsigned offset, u8 *out,
 	return LocalService::FileshareRead(url, offset, out, capacity, *outSize, *total);
 }
 
+extern "C" unsigned TestFileshareCopy(const char *url, const char *destination)
+{
+	return LocalService::FileshareCopy(url, destination);
+}
 extern "C" bool TestFilmUpload(const char *url, const u8 *data, unsigned size, unsigned total, bool last)
 {
 	return LocalService::FilmUpload(url, data, size, total, last);

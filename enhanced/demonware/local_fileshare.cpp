@@ -7,13 +7,16 @@
 //
 // - preUpload (5): name, slot, size, category, a 32-byte hash, a string. A pending upload for the slot, and one
 //   bdURL: put/<slot>. The client PUTs the file there, then postUpload (6): name, slot, the bdURL's server type and
-//   index, size, category, [metadata], tags, a string; the file is recorded and its bdFileID returned.
+//   index, size, category, [metadata], tags, a string; the file is recorded and its bdFileID returned. An edited film
+//   from Theater has no size at preUpload (0) and is streamed as a match's is (FilmUpload).
 // - preUploadSummary (0x11): file ID, size, tags, hash, then a PUT to summary/<slot>; postUploadSummary (0x12): file
 //   ID, size. The summary is the file's thumbnail and description.
 // - listFilesByOwners (0x0E): owners, start date, max, offset, category (0: any); getFileMetaDataByID (1): file IDs.
 //   Each file a bdFileMetaData.
 // - preDownload (9): file ID, size: its bdFileMetaData with get/<slot>. preDownloadSummary (0x13): file ID: one
 //   with summary-get/<slot> and the summary's size.
+// - preCopy (0x0F) and postCopy (0x10): a file to a slot, as Theater saves a match's film; between them an HTTP COPY
+//   from get/<n> or pool-get/<n> to copy/<slot>, and one for the summary (FileshareCopy).
 // - preDelete (8): slot: a bdURL, delete/<slot>; the DELETE removes the file and its summary.
 // - listAllPublisherFiles (3): start date, max, offset, category. The publisher's files, here the message of the
 //   day's image (local_motd_image.cpp, or motdImageName + ".png" from the publisher folder), each a bdFileMetaData
@@ -283,7 +286,7 @@ void PreUpload(const u8 *p, unsigned n, Reply &r)
 }
 
 // Records a received upload, in place of the slot's file before; the upload is done with
-bool RecordUpload(PendingUpload *u, const u8 *metadata, unsigned metadataSize)
+bool RecordUpload(PendingUpload *u, const u8 *metadata, unsigned metadataSize, unsigned summarySize = 0)
 {
 	Index &index = s_indexes[u->store];
 	Record *record = FindSlot(u->store, u->slot);
@@ -301,6 +304,7 @@ bool RecordUpload(PendingUpload *u, const u8 *metadata, unsigned metadataSize)
 	if (metadataSize)
 		memcpy(record->metadata, metadata, metadataSize);
 	record->metadataSize = u16(metadataSize);
+	record->summarySize = summarySize;
 	record->tagCount = u->tagCount;
 	memcpy(record->tags, u->tags, sizeof(record->tags));
 	const Store store = u->store;
@@ -424,6 +428,93 @@ void PostUploadFilm(const u8 *p, unsigned n, Reply &r)
 	if (r.status == BD_NO_ERROR)
 	{
 		PutUInt64(r.results, id);
+		r.count = 1;
+	}
+}
+
+// preCopy: a file ID and the slot it is to be copied to. For the file and for its summary: a bdURL to copy from, the
+// URL to copy to (the client sends an HTTP COPY for each, FileshareCopy) and the size.
+void PreCopy(const u8 *p, unsigned n, Reply &r)
+{
+	In in{p, n};
+	const u64 id = in.UInt64();
+	const unsigned slot = in.UInt16();
+	if (!in.ok)
+	{
+		r.status = BD_HANDLE_TASK_FAILED;
+		return;
+	}
+	Lock();
+	Load();
+	Store store;
+	const Record *record = FindId(id, store);
+	if (!record)
+		r.status = BD_CONTENTSTREAMING_FILE_NOT_AVAILABLE;
+	else if ((!FindSlot(slots, slot) && s_indexes[slots].count >= maxRecords) || !NewUpload(slots, slot))
+		r.status = BD_CONTENTSTREAMING_NUM_FILES_EXCEEDED;
+	else
+	{
+		char url[96];
+		PutUrl(r, store == films ? "pool-get/" : "get/", store, record->slot);
+		Url(url, "copy/", slot);
+		PutString(r.results, url);
+		PutUInt32(r.results, record->size);
+		if (record->summarySize)
+		{
+			PutUrl(r, store == films ? "pool-summary-get/" : "summary-get/", store, record->slot);
+			Url(url, "summary-copy/", slot);
+			PutString(r.results, url);
+			PutUInt32(r.results, record->summarySize);
+		}
+	}
+	Unlock();
+}
+
+// postCopy: name, slot, the first bdURL's server type and index, size, category, the summary's size, metadata, tags,
+// whether the file came from another (true) and its ID. The copies become the slot's file and summary.
+void PostCopy(const u8 *p, unsigned n, Reply &r)
+{
+	In in{p, n};
+	char name[maxName + 1], serverIndex[maxName + 1];
+	in.String(name, sizeof(name));
+	const unsigned slot = in.UInt16();
+	in.UInt16();
+	in.String(serverIndex, sizeof(serverIndex));
+	const unsigned size = in.UInt32(), category = in.UInt16(), summarySize = in.UInt32();
+	const u8 *metadata = nullptr;
+	unsigned metadataSize = 0, tagCount = 0;
+	in.Blob(metadata, metadataSize);
+	u64 tags[2 * maxTags];
+	in.UInt64s(tags, 2 * maxTags, tagCount);
+	if (!in.ok || !name[0] || metadataSize > maxMetadata || tagCount % 2)
+	{
+		r.status = BD_HANDLE_TASK_FAILED;
+		return;
+	}
+	char copy[32], file[32];
+	Lock();
+	Load();
+	PendingUpload *u = FindUpload(slots, slot);
+	FileName(copy, "upload", slot);
+	FileName(file, fileNames[slots], slot);
+	if (!u || !u->received || u->size != size || !RenameFileshareFile(copy, file))
+		r.status = BD_CONTENTSTREAMING_FILE_NOT_AVAILABLE;
+	else
+	{
+		FileName(copy, "summaryupload", slot);
+		FileName(file, summaryNames[slots], slot);
+		const bool summary = summarySize && RenameFileshareFile(copy, file);
+		memcpy(u->name, name, sizeof(name));
+		u->category = u16(category);
+		u->tagCount = u8(tagCount / 2);
+		memcpy(u->tags, tags, tagCount * sizeof(u64));
+		if (!RecordUpload(u, metadata, metadataSize, summary ? summarySize : 0))
+			r.status = BD_HANDLE_TASK_FAILED;
+	}
+	Unlock();
+	if (r.status == BD_NO_ERROR)
+	{
+		PutUInt64(r.results, idPrefix[slots] | slot);
 		r.count = 1;
 	}
 }
@@ -765,6 +856,8 @@ void FileshareTask(u8 task, const u8 *p, unsigned n, Reply &r)
 	case 8: PreDelete(p, n, r); break;
 	case 9: PreDownload(p, n, r, false); break;
 	case 14: ListFilesByOwners(p, n, r); break;
+	case 0x0f: PreCopy(p, n, r); break;
+	case 0x10: PostCopy(p, n, r); break;
 	case 0x11: PreUploadSummary(p, n, r); break;
 	case 0x12: PostUploadSummary(p, n, r); break;
 	case 0x13: PreDownload(p, n, r, true); break;
@@ -799,24 +892,31 @@ void PooledStorageTask(u8 task, const u8 *p, unsigned n, Reply &r)
 bool FilmUpload(const char *url, const u8 *data, unsigned size, unsigned total, bool last)
 {
 	using namespace core;
-	unsigned number;
-	if (!StartsWith(url, fileshareUrl) || !ParsePath(url + sizeof(fileshareUrl) - 1, "pool-put/", number))
+	if (!StartsWith(url, fileshareUrl))
 		return false;
-	char name[32];
-	FileName(name, fileNames[films], number);
+	const char *path = url + sizeof(fileshareUrl) - 1;
+	unsigned number;
+	const Store store = StartsWith(path, "pool-") ? films : slots;
+	if (!ParsePath(path, store == films ? "pool-put/" : "put/", number))
+		return false;
+	// a slot can hold a file already, which stays until the new one is whole
+	char name[32], file[32];
+	FileName(name, store == films ? fileNames[films] : "upload", number);
+	FileName(file, fileNames[store], number);
 	Lock();
-	PendingUpload *u = FindUpload(films, number);
+	PendingUpload *u = FindUpload(store, number);
 	const bool open = u && !u->received, ok = open && total <= maxFileshareFile;
 	Unlock();
 	if (!open)
 		return false;  // already ended
 	// (outside the lock: a film is written for as long as the match lasts)
-	const bool written = ok && (!size || AppendFileshareFile(name, data, size, total == size));
+	bool written = ok && (!size || AppendFileshareFile(name, data, size, total == size));
 	if (!last && written)
 		return true;
 	Lock();
-	u = FindUpload(films, number);
-	if (u && written && total)
+	u = FindUpload(store, number);
+	written = written && total && (store == films || (u && RenameFileshareFile(name, file)));
+	if (u && written)
 	{
 		u->received = true;
 		u->size = total;
@@ -827,7 +927,7 @@ bool FilmUpload(const char *url, const u8 *data, unsigned size, unsigned total, 
 		DeleteFileshareFile(name);
 	}
 	Unlock();
-	return written && total;
+	return written;
 }
 
 unsigned FileshareRead(const char *url, unsigned offset, u8 *out, unsigned capacity, unsigned &outSize,
@@ -860,6 +960,43 @@ unsigned FileshareRead(const char *url, unsigned offset, u8 *out, unsigned capac
 	const int read = ReadFileshareFilePart(name, offset, out, want);
 	outSize = read > 0 ? unsigned(read) : 0;
 	return outSize == want ? 200 : 404;
+}
+
+unsigned FileshareCopy(const char *url, const char *destination)
+{
+	using namespace core;
+	if (!StartsWith(destination, fileshareUrl))
+		return 404;
+	const char *path = destination + sizeof(fileshareUrl) - 1;
+	const bool summary = path[0] == 's';
+	unsigned slot;
+	if (!ParsePath(path, summary ? "summary-copy/" : "copy/", slot))
+		return 404;
+	Lock();
+	const bool asked = FindUpload(slots, slot) != nullptr;
+	Unlock();
+	if (!asked)
+		return 404;
+	char name[32];
+	FileName(name, summary ? "summaryupload" : "upload", slot);
+	u8 piece[0x1000];
+	unsigned offset = 0, size, total;
+	do
+	{
+		const unsigned status = FileshareRead(url, offset, piece, sizeof(piece), size, total);
+		if (status != 200 || !AppendFileshareFile(name, piece, size, offset == 0))
+			return status == 200 ? 500 : status;
+		offset += size;
+	} while (offset < total);
+	Lock();
+	PendingUpload *u = FindUpload(slots, slot);
+	if (u && !summary)
+	{
+		u->received = true;
+		u->size = total;
+	}
+	Unlock();
+	return u ? 201 : 404;
 }
 
 unsigned FileshareHttp(const char *url, const u8 *body, unsigned bodySize, u8 *out, unsigned capacity,

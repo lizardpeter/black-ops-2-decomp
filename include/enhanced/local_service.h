@@ -72,6 +72,7 @@ bool WriteFileshareFile(const char *name, const u8 *data, unsigned size);
 // Adds to the end of a fileshare file, which first makes anew
 bool AppendFileshareFile(const char *name, const u8 *data, unsigned size, bool first);
 bool DeleteFileshareFile(const char *name);
+bool RenameFileshareFile(const char *name, const char *to);  // in place of a file already there
 
 // The multiplayer playlists the generated online WAD carries (enhanced/demonware/local_playlists.cpp)
 extern const char playlistsMp[];
@@ -96,6 +97,9 @@ unsigned MotdImage(u8 *buffer, unsigned capacity);
 // A piece of a film streamed to its preUpload's URL: size bytes, total with those before; last ends it (size may be 0).
 // False when the film can't be kept (anymore), which ends it too.
 bool FilmUpload(const char *url, const u8 *data, unsigned size, unsigned total, bool last);
+
+// An HTTP COPY of one of the fileshare's URLs to another (preCopy's): the HTTP status.
+unsigned FileshareCopy(const char *url, const char *destination);
 
 // An HTTP request to one of the service's fileshare URLs (fileshareUrl): the HTTP status, with the reply's body in
 // out (outSize bytes); 0 when the URL isn't the service's.
