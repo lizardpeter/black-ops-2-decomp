@@ -624,11 +624,11 @@ launch option and no separate program. The first lookup of a Demonware host star
   `content`, `filters` or `action`; a dwfolder's filters say where the files are (user, pooled), what they are
   (films, clips, screenshots, customgames, emblems), whose (all, self, otherplayer, friends) and an order. The
   generated tree has a root for each ref the menus open (recents, community, playerchannel, customgames, emblems,
-  combatrecord, leagueidentity), each a folder of user-storage dwfolders. In the Wine run Select Film opened Recent
-  Games (My Films, My Clips) and COD TV its four folders, each "There are no items available in this category".
+  combatrecord, leagueidentity), each a folder of user-storage dwfolders. The recents tree starts with the pooled
+  films the local player was in (Recent Games), then My Films and My Clips.
   The local player's own files are kept (`enhanced/demonware/local_fileshare.cpp`), under `save\demonware\fileshare\`:
   an `index` of up to 128 records (slot, name, category, size, times, the client's metadata blob up to 512 bytes,
-  up to 16 tag pairs, the summary's size) and `file<slot>` / `summary<slot>`. A file's ID is `0x5436460000000000`
+  up to 60 tag pairs, the summary's size) and `file<slot>` / `summary<slot>`. A file's ID is `0x5436460000000000`
   plus its slot. Saving goes preUpload (0x32/05: name, slot, size, category, a 32-byte hash, a string), which answers
   the URL to put the file to; the PUT; then postUpload (0x32/06: name, slot, the URL's server type and index, size,
   category, metadata, tags, a string), which records it and answers its ID. listFilesByOwners lists the local
@@ -650,6 +650,30 @@ launch option and no separate program. The first lookup of a Demonware host star
   game was saved successfully", its slots showed 1 / 5, the File Manager listed and deleted it, and Change Game
   Mode > Saved loaded it back with its rules. The File Manager's Author line stays empty (not yet traced; the
   metadata carries the gamertag).
+- **Films of matches** (pooled storage, 0x3A bdPooledStorage; the same file): Theater's Recent Games. A ranked match
+  is recorded as it is played. preUpload (0x3A/05: name, category, tags, a cluster) answers a URL (`pool-put/<n>`) as
+  the match starts; the film goes to it through the client's upload callback, piece by piece, until the match ends;
+  then postUpload (0x3A/06: file ID, server type and index, size) and the summary with the film's metadata and tags
+  (0x3A/11, 0x3A/12). They are kept beside the player's files (`film<n>`, `filmsummary<n>`, `filmindex`; IDs
+  `0x5436464600000000` plus the number), the newest 50 of them. A film the client gives up is not kept. `StreamUpload`
+  and `StreamDownload` (`local_service_win32.cpp`) stand in for the client's HTTP worker on a thread of their own; the
+  downloads take the `Range` header, since Theater reads a film in parts as it plays it.
+  - *Finding them:* bdTags search (0x34/05: 1 for user storage or 2 for pooled, an offset, a count, newest first, tag
+    pairs) answers file IDs. A player's ID is asked for under three tags (winner 4, loser 8, player 9), of which one is
+    enough; every other tag has to match.
+  - *Save* (Recent Games to My Films) copies on the server: preCopy (0x32/0F: file ID, slot) answers, for the film and
+    for its summary, a bdURL to copy from, the URL to copy to and the size; the client sends an HTTP COPY with a
+    `Destination` header for each, then postCopy (0x32/10: name, slot, server type and index, size, category, the
+    summary's size, metadata, tags, whether it came from another file and which).
+  - *Upload Edited Film* (clips, a highlight reel) goes to a slot of the player's through 0x32/05 with size 0, streamed
+    the same way. The slot's file before stays until the new one is whole.
+  - *Checked in the Wine run:* a Combat Training match was recorded and listed with its map, mode, date and length,
+    played with every control, and saved to My Films; a clip of it was recorded, saved, listed in My Clips and played;
+    Create Highlight Reel found the match's kill and made a clip of it; a screenshot was taken (2560x1440, P0093) and
+    saved.
+- **Probation:** leaving matches early locks a player out of public and league matches for a time
+  (`probation_public_enabled`, `probation_league_enabled`). The playlist files' `settings` block turns both off: every
+  match is the player's own.
 - **Publisher files:** generated English bundles for multiplayer and Zombies (`online_tu17_mp_english.wad`,
   `online_tu17_zm_english.wad`: the playlists and synthetic league data). A folder named `publisher` beside
   the exe replaces them: its files are served by name (plain file names only, each fitting one lobby frame). The
@@ -745,6 +769,12 @@ A loopback Wine run of the multiplayer client at the main menu, the services nam
 | 32/0E, 32/01 | bdContentStreaming listFilesByOwners, getFileMetaDataByID | the local player's files |
 | 32/05, 32/06 | bdContentStreaming preUpload, postUpload (Custom Games' Save) | a URL, then the file's ID |
 | 32/09, 32/08 | bdContentStreaming preDownload, preDelete | the file and its URL |
+| 32/0F, 32/10 | bdContentStreaming preCopy, postCopy (Theater's Save) | the URLs to copy from and to, then the file's ID |
+| 3A/05, 3A/06 | bdPooledStorage preUpload, postUpload (a match's film) | a URL, then the film's ID |
+| 3A/11, 3A/12 | bdPooledStorage preUploadSummary, postUploadSummary | a URL, then acknowledged |
+| 3A/01, 3A/09, 3A/13 | bdPooledStorage getPooledMetaDataByID, preDownload, preDownloadSummary | the film or its summary, and its URL |
+| 34/05 | bdTags searchByTags (Recent Games) | the matching films' IDs |
+| 04/0B | bdStats (a file's likes and views) | not available |
 | 32/03, 32/0A | bdContentStreaming listAllPublisherFiles, preDownloadPublisherFile (the MOTD's image) | the image and its URL |
 | 37/03 | bdVoteRank getVoteHistory (fileshare votes) | none |
 | 15/01 | bdMatchMaking createSession (hosting) | a new session ID |
@@ -762,7 +792,7 @@ after start instead of 11.4 s, and the Online menu opened as soon as it was sele
 The game's own multiplayer networking uses a loopback public address (the native address override) with UPnP off.
 
 `tests/demonware/test_local_service.py` builds the service's protocol core (`enhanced/demonware/local_service.cpp`)
-for the host and replays `tests/demonware/parity_vectors.json`: 11 auth frames and 184 lobby frames on one
+for the host and replays `tests/demonware/parity_vectors.json`: 11 auth frames and 216 lobby frames on one
 connection (`tests/demonware/vectors.py` makes them, deterministically) and the core's replies, byte for byte; plus
 the checks of tickets, the publisher folder and the globe's heatmap. The core is the reference: after a deliberate
 change to the protocol, `--write` records its new replies (review the diff). The file is the protocol's contract, for

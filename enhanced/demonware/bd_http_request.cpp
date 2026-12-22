@@ -2,8 +2,9 @@
 // build. The original makes the request's WinHTTP response object and hands it to the WinHTTP worker, which asks
 // XNetworking for the URL's security information before it opens the request; with no GDK networking every request
 // fails there. The local service's fileshare URLs are answered here instead, in process, as the auth reply is
-// (bd_http_auth.cpp): the response is made the same way and completed at once; a film being streamed is moved by a thread of the service's. Every other request completes with
-// the result BdBeginWinHttpRequest gives in this build: it can't connect.
+// (bd_http_auth.cpp): the response is made the same way and completed at once; a film being streamed is moved by a
+// thread of the service's. Every other request completes with the result BdBeginWinHttpRequest gives in this build: it
+// can't connect.
 #ifdef T6_STORE
 #include "demonware/bd_reference.h"
 #include "enhanced/local_demonware.h"
