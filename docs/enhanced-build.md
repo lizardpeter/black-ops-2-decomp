@@ -525,6 +525,18 @@ pinned executable using modeled system calls and interface objects.
 These functions are tracked as faithful reconstructions in `records/functions.tsv`. The standalone
 service uses the Store client's native auth response parser and lobby connection.
 
+## Calls between the exe and the DLL (B0178, B0180)
+
+The exe is built with link-time code generation, so its functions rely on more than the x64 calling convention where
+they know both sides of a call. The build covers the two cases that ended the game in a match:
+
+- **Registers a caller keeps.** A caller may leave a value in a volatile register across a call to a function that
+  doesn't touch it. `tools/kept_registers.py` finds each replacement with such a caller, and its redirect goes to an
+  entry that saves those registers. The build stops when a new one appears that may take stack arguments.
+- **Narrow arguments.** The exe's functions use the whole 32-bit register of a bool, char or short. The DLL's thunks into
+  the exe widen them (`widen` in tools/build_recon.py). Functions returning a struct by value and arguments past the
+  fourth are not covered.
+
 ## Unlock everything (P0089)
 
 `/unlockall` in the console (multiplayer, once Online has loaded your stats) unlocks everything that is earned: top
@@ -646,7 +658,11 @@ launch option and no separate program. The first lookup of a Demonware host star
   parser doesn't check decide whether the menu shows them: ui_mp/t6/menus/playlistselectionpopup.lua lists only the
   categories whose `filter` names the kind of match (`playermatch` for Public Match; the profile also keeps
   `playlist_leaguematch`, `playlist_wagermatch` and `playlist_solomatch`), and names and descriptions are shown as
-  written (marked localized), so they are English text, not localize keys. Zombies' playlist file is still empty.
+  written (marked localized), so they are English text, not localize keys. The Combat Training category has five
+  playlists against bots (Team Deathmatch, Domination, Kill Confirmed, Hardpoint, Free-For-All) that one player can
+  start: `rule party_minplayers 1`, and `bot_friends`, `bot_enemies` and `bot_difficulty`, which the game's own scripts
+  read for a ranked bot match (is_bot_ranked_match). In the Wine run a Team Deathmatch started alone, filled with bots
+  and kept its stats. Zombies' playlist file is still empty.
   Choosing a playlist starts matchmaking (below).
 - **Message of the day**: the bundles also carry `motd-mp-english.json` / `motd-zm-english.json`
   (`enhanced/demonware/local_motd.cpp`), which LiveStorage_ProcessOnlineWAD hands to MOTD_Parse (14040A860, the

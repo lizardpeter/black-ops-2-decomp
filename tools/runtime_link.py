@@ -21,15 +21,48 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PATCH_SIZE = 14  # jmp qword ptr [rip+0]; dq target
 PROLOGUE = 16    # bytes the loader checks
+KEPT = "t6_kept$"  # the entry of a replacement that keeps registers: this and the replacement's name
+# the replacements known to need one, none with stack arguments
+REGISTER_ARGUMENTS = {"?R_CullBoxLeaf@@YAHPEBM0PEBUDpvsClipPlanes@@@Z", "Store_QuatToSkinMatrix",
+                      "Store_QuatToInverseSkinMatrix"}
 
 
-def redirect_asm(pe, redirects):
+def kept_registers(pe, redirects):
+    """{replacement: the volatile registers its callers in the exe count on it leaving alone} (kept_registers.py)"""
+    import kept_registers
+    names = dict(redirects)
+    return {names[va]: sorted(registers)
+            for va, registers in kept_registers.kept(pe, kept_registers.pdata(pe), set(names)).items()}
+
+
+def kept_asm(kept):
+    """An entry for each such replacement that saves those registers around it. It passes register arguments only."""
+    asm = []
+    for sym, registers in sorted(kept.items()):
+        if sym not in REGISTER_ARGUMENTS:
+            sys.exit(f"{sym}: its callers in the exe keep values in {', '.join(registers)} across the call, so it needs "
+                     "an entry that saves them (kept_asm). That passes no stack arguments: add the function to "
+                     "REGISTER_ARGUMENTS if it has four arguments or fewer")
+        frame = 0x20 + 16 * len(registers)
+        frame += 8 if frame % 16 == 0 else 0
+        moves = [("movups" if r.startswith("xmm") else "movq", r, 0x20 + 16 * i) for i, r in enumerate(registers)]
+        entry = f'"{KEPT}{sym}"'
+        asm += ["\t.text", f"\t.globl {entry}", f"\t.def {entry}; .scl 2; .type 32; .endef", "\t.p2align 4",
+                f"\t.seh_proc {entry}", f"{entry}:", f"\tsubq ${frame}, %rsp", f"\t.seh_stackalloc {frame}",
+                "\t.seh_endprologue"]
+        asm += [f"\t{op} %{r}, {at}(%rsp)" for op, r, at in moves] + [f'\tcallq "{sym}"']
+        asm += [f"\t{op} {at}(%rsp), %{r}" for op, r, at in moves]
+        asm += [f"\taddq ${frame}, %rsp", "\tretq", "\t.seh_endproc"]
+    return asm
+
+
+def redirect_asm(pe, redirects, kept=()):
     """The exported table: count, then per replacement RVA, address and the exe function's first bytes."""
     base = pe.OPTIONAL_HEADER.ImageBase
     asm = ["\t.data", "\t.p2align 3", "\t.globl t6_redirects", "t6_redirects:", f"\t.quad {len(redirects)}"]
     for va, sym in redirects:
         head = pe.get_data(va - base, PROLOGUE)
-        asm += [f"\t.quad {va - base:#x}", f'\t.quad "{sym}"', "\t.byte " + ", ".join(f"{b:#x}" for b in head)]
+        asm += [f"\t.quad {va - base:#x}", f'\t.quad "{KEPT if sym in kept else ""}{sym}"', "\t.byte " + ", ".join(f"{b:#x}" for b in head)]
     asm += ["\t.globl t6_redirects_identity", "t6_redirects_identity:",
             f"\t.long {pe.FILE_HEADER.TimeDateStamp:#x}, {pe.OPTIONAL_HEADER.SizeOfImage:#x}"]
     return asm

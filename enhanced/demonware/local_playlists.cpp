@@ -143,6 +143,12 @@ filter playermatch
 name english "Hardcore"
 description english "No HUD. Limited health. Friendly fire enabled."
 
+category bots
+supercategory public
+filter playermatch
+name english "Combat Training"
+description english "Play against bots. The match starts without other players."
+
 category party
 supercategory public
 filter playermatch
@@ -300,6 +306,66 @@ category party
 ranked
 maxparty 1
 base,shrp,1
+
+playlist 60
+name english "Team Deathmatch"
+description english "Gain points by eliminating enemy players."
+category bots
+ranked
+maxparty 6
+rule party_minplayers 1
+rule bot_friends 5
+rule bot_enemies 6
+rule bot_difficulty 1
+base,tdm,1
+
+playlist 61
+name english "Domination"
+description english "Capture and defend the flags."
+category bots
+ranked
+maxparty 6
+rule party_minplayers 1
+rule bot_friends 5
+rule bot_enemies 6
+rule bot_difficulty 1
+base,dom,1
+
+playlist 62
+name english "Kill Confirmed"
+description english "Recover Dog Tags to score for your team and deny enemy scores."
+category bots
+ranked
+maxparty 6
+rule party_minplayers 1
+rule bot_friends 5
+rule bot_enemies 6
+rule bot_difficulty 1
+base,conf,1
+
+playlist 63
+name english "Hardpoint"
+description english "Capture the Hardpoint and hold it to score points."
+category bots
+ranked
+maxparty 6
+rule party_minplayers 1
+rule bot_friends 5
+rule bot_enemies 6
+rule bot_difficulty 1
+base,koth,1
+
+playlist 64
+name english "Free-For-All"
+description english "Gain points by eliminating other players."
+category bots
+ranked
+maxparty 1
+rule party_minplayers 1
+rule bot_friends 0
+rule bot_enemies 7
+rule bot_difficulty 1
+base,dm,1
 
 )";
 }  // namespace LocalService
