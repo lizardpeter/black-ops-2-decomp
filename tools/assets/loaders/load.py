@@ -143,6 +143,10 @@ class ZoneLoad:
 
     def _load_stream(self, M, args):
         start, ptr, size = args[0] & 0xFF, args[1], args[2] & 0xFFFFFFFF
+        if start and 0 < size < 0x80000000 and self._r(S.STREAM_POS_INDEX, '<I')[0] == 7:
+            # the jump table's entry for block 7 (1402185EC) is `xor al, al; ret` (14021857C): nothing is read and the
+            # position stays. Ghidra took the entry for data, so the generated code cannot express it
+            return 0
         if start and size < 0x80000000:
             if size:
                 self.allocations[ptr] = (size, self._r(S.STREAM_POS_INDEX, '<I')[0])

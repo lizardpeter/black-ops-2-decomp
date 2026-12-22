@@ -87,6 +87,10 @@ impl Loader {
         if start != 0 && size < 0x8000_0000 {
             let mut m = r.mem.borrow_mut();
             let block = m.d(S::STREAM_POS_INDEX);
+            if block == 7 && size != 0 {
+                // the jump table's entry for block 7 returns 0 and reads nothing (14021857C; see load.py)
+                return Ok(0);
+            }
             let field = m.last_store.get(&ptr).copied();
             drop(m);
             let mut st = self.state.borrow_mut();

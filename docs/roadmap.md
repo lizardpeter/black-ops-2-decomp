@@ -375,8 +375,7 @@ What the Store Zombies exe (`t6zm_msstore`) has:
 
 Order:
 1. **Read the files: done** (docs/assets/zones.md, section 5).
-2. **Convert x86 zones to the Store's x64 layout** (pointers, larger structs, the block sizes), as code of its own that
-   needs neither exe. Checked on maps that exist in both forms, asset by asset, and by the Store's own loaders reading
-   the result to its end (`tools/assets/loaders/load.py`).
+2. **Convert x86 zones to the Store's x64 layout: done** (docs/assets/x86-to-store.md), compiled scripts included. All
+   nine maps convert and the Store's loaders read them. Still to do: a converter of its own that needs no exe.
 3. Register the pack and the maps in the enhanced Zombies DLL, only when the files are there.
 4. Loose GSC and CSC scripts, which the community port gets from Plutonium.
