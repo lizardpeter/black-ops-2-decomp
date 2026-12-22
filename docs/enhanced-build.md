@@ -755,6 +755,9 @@ launch option and no separate program. The first lookup of a Demonware host star
   - *Finding them:* bdTags search (0x34/05: 1 for user storage or 2 for pooled, an offset, a count, newest first, tag
     pairs) answers file IDs. A player's ID is asked for under three tags (winner 4, loser 8, player 9), of which one is
     enough; every other tag has to match.
+  - Emblems: *Create* in the emblem browser is the way into the editor (a `custombutton` of the COD TV tree, action
+    `newemblem`). *Save and Apply to Playercard* uploads the emblem as a file and into the public profile; *Apply*,
+    *Create a Copy* and *Delete* work on the saved ones.
   - *Save* (Recent Games to My Films) copies on the server: preCopy (0x32/0F: file ID, slot) answers, for the film and
     for its summary, a bdURL to copy from, the URL to copy to and the size; the client sends an HTTP COPY with a
     `Destination` header for each, then postCopy (0x32/10: name, slot, server type and index, size, category, the
@@ -879,7 +882,7 @@ A loopback Wine run of the multiplayer client at the main menu, the services nam
 | 32/0E, 32/01 | bdContentStreaming listFilesByOwners, getFileMetaDataByID | the local player's files |
 | 32/05, 32/06 | bdContentStreaming preUpload, postUpload (Custom Games' Save) | a URL, then the file's ID |
 | 32/09, 32/08 | bdContentStreaming preDownload, preDelete | the file and its URL |
-| 32/0F, 32/10 | bdContentStreaming preCopy, postCopy (Theater's Save) | the URLs to copy from and to, then the file's ID |
+| 32/0F, 32/14, 32/10 | bdContentStreaming preCopy (of a match's film, of one of the player's files), postCopy (Theater's Save, an emblem's Create a Copy) | the URLs to copy from and to, then the file's ID |
 | 3A/05, 3A/06 | bdPooledStorage preUpload, postUpload (a match's film) | a URL, then the film's ID |
 | 3A/11, 3A/12 | bdPooledStorage preUploadSummary, postUploadSummary | a URL, then acknowledged |
 | 3A/01, 3A/09, 3A/13 | bdPooledStorage getPooledMetaDataByID, preDownload, preDownloadSummary | the film or its summary, and its URL |

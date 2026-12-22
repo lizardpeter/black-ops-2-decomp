@@ -453,6 +453,7 @@ def check_codtv():
     filters = where | what | {"all", "self", "otherplayer", "friends", "staffpick", "clan", "leagueteam",
                               "bookmarked", "victories", "highestrated", "trending"}
     count = {"items": 0, "dwfolders": 0}
+    buttons = []
 
     def item(pairs):
         count["items"] += 1
@@ -466,7 +467,13 @@ def check_codtv():
         kind = fields["type"]
         rest = {"folder": ["content"], "videofolder": ["content"], "dwfolder": ["filters"],
                 "custombutton": ["action"]}[kind]
+        if keys[2:4] == ["imgCategory", "imgName"]:
+            keys[2:4] = []
         assert keys[2:] == rest, (kind, keys)
+        if kind == "custombutton":  # codtv.lua's; without an image the emblem button is a script error
+            assert fields["action"] in ("newemblem", "filemanager", "buystorage"), fields
+            assert fields["action"] != "newemblem" or (fields["imgCategory"], bool(fields["imgName"])) == ("material", True)
+            buttons.append(fields["action"])
         if kind == "dwfolder":
             count["dwfolders"] += 1
             assert set(fields["filters"]) <= filters, fields["filters"]
@@ -479,6 +486,7 @@ def check_codtv():
     for m in menus:
         item(m)
     assert count["items"] <= 70 and count["dwfolders"] <= 64, count
+    assert "newemblem" in buttons, "the only way to the emblem editor"
     roots = {dict(m).get("ref") for m in menus}
     assert {"recents", "community", "playerchannel", "customgames", "emblems", "combatrecord",
             "leagueidentity"} <= roots, roots
@@ -662,8 +670,9 @@ def check_fileshare(svc, key):
     assert (status, count) == (0, 1)
     assert http(Typed(results).metadata()["url"]) == (200, game), "the download"
     assert task(0x32, 9, u64(put["id"] + 1) + u32(1))[0] == 2000, "an unknown file was offered"
-    status, count, results = task(0x32, 1, u64s([put["id"], put["id"] + 1]))
+    status, count, results = task(0x32, 1, u32(2) + u64(put["id"]) + u64(put["id"] + 1))
     assert (status, count) == (0, 1) and Typed(results).metadata()["slot"] == 400
+    assert task(0x32, 1, u32(2) + u64(put["id"]))[0] != 0 and task(0x32, 1, u32(65) + u64(1) * 65)[0] != 0
 
     summary = b"a thumbnail and a description"
     status, count, results = task(0x32, 0x11, u64(put["id"]) + u32(len(summary)) + u64s(tags) + blob(b"h" * 32))
@@ -675,6 +684,25 @@ def check_fileshare(svc, key):
     status, count, results = task(0x32, 0x13, u64(put["id"]))
     meta = Typed(results).metadata()
     assert (status, meta["size"]) == (0, len(summary)) and http(meta["url"]) == (200, summary)
+
+    # Create a Copy of one of the player's own files, without a summary (an emblem has none), then its deletion
+    original = task(0x32, 9, u64(put["id"]) + u32(1 << 20))
+    status, count, results = task(0x32, 0x14, u64(put["id"]) + u16(409))
+    source = Typed(results).url()
+    target = "https://fileshare.demonware.local/copy/409"
+    assert status == 0 and source["url"].endswith("/get/400") and target.encode() in results
+    assert svc.lib.TestFileshareCopy(source["url"].encode(), target.encode()) == 201
+    got = http(Typed(original[2]).metadata()["url"])[1]
+    status, count, results = task(0x32, 0x10, s("copy") + u16(409) + u16(source["type"]) + s(source["index"]) +
+                                  u32(len(got)) + u16(5) + u32(0) + blob(b"") + u64s([]) + b"\x01\x01" + u64(put["id"]))
+    assert (status, count) == (0, 1), status
+    copy = Typed(task(0x32, 9, Typed(results).take(10, 8) and u64(0x5436460000000000 | 409) + u32(1 << 20))[2]).metadata()
+    assert http(copy["url"]) == (200, got) and len(listing()) == 2
+    status, count, results = task(0x32, 8, u16(409))
+    assert status == 0 and len(listing()) == 2, "deleted before the DELETE"
+    assert task(0x32, 0x14, u64(put["id"] + 1) + u16(409))[0] == 2000
+    gone = Typed(results).url()["url"]
+    assert gone.endswith("/delete/409") and http(gone)[0] == 200 and len(listing()) == 1
 
     base = "https://fileshare.demonware.local/"
     for path in ("get/401", "get/", "get/4x0", "get/../index", "put/400", "summary-put/401", "index", "delete/401"):

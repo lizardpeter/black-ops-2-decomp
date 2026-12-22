@@ -11,11 +11,12 @@
 //   from Theater has no size at preUpload (0) and is streamed as a match's is (FilmUpload).
 // - preUploadSummary (0x11): file ID, size, tags, hash, then a PUT to summary/<slot>; postUploadSummary (0x12): file
 //   ID, size. The summary is the file's thumbnail and description.
-// - listFilesByOwners (0x0E): owners, start date, max, offset, category (0: any); getFileMetaDataByID (1): file IDs.
-//   Each file a bdFileMetaData.
+// - listFilesByOwners (0x0E): owners, start date, max, offset, category (0: any); getFileMetaDataByID (1): how many, file
+//   IDs. Each file a bdFileMetaData.
 // - preDownload (9): file ID, size: its bdFileMetaData with get/<slot>. preDownloadSummary (0x13): file ID: one
 //   with summary-get/<slot> and the summary's size.
-// - preCopy (0x0F) and postCopy (0x10): a file to a slot, as Theater saves a match's film; between them an HTTP COPY
+// - preCopy (0x0F from pooled storage, 0x14 from the fileshare) and postCopy (0x10): a file to a slot, as Theater saves
+//   a match's film and the emblems' Create a Copy one of the player's own; between them an HTTP COPY
 //   from get/<n> or pool-get/<n> to copy/<slot>, and one for the summary (FileshareCopy).
 // - preDelete (8): slot: a bdURL, delete/<slot>; the DELETE removes the file and its summary.
 // - listAllPublisherFiles (3): start date, max, offset, category. The publisher's files, here the message of the
@@ -562,7 +563,16 @@ void GetFileMetaDataById(const u8 *p, unsigned n, Reply &r)
 	In in{p, n};
 	u64 ids[64];
 	unsigned count = 0;
-	in.UInt64s(ids, 64, count);
+	if (in.n && *in.p == typeUInt32)  // the fileshare's; pooled storage sends an array
+	{
+		count = in.UInt32();
+		if (count > 64)
+			in.ok = false;
+		for (unsigned i = 0; in.ok && i < count; ++i)
+			ids[i] = in.UInt64();
+	}
+	else
+		in.UInt64s(ids, 64, count);
 	if (!in.ok)
 	{
 		r.status = BD_HANDLE_TASK_FAILED;
@@ -867,7 +877,8 @@ void FileshareTask(u8 task, const u8 *p, unsigned n, Reply &r)
 	case 8: PreDelete(p, n, r); break;
 	case 9: PreDownload(p, n, r, false); break;
 	case 14: ListFilesByOwners(p, n, r); break;
-	case 0x0f: PreCopy(p, n, r); break;
+	case 0x0f:
+	case 0x14: PreCopy(p, n, r); break;
 	case 0x10: PostCopy(p, n, r); break;
 	case 0x11: PreUploadSummary(p, n, r); break;
 	case 0x12: PostUploadSummary(p, n, r); break;

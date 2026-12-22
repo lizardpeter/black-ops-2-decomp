@@ -14,6 +14,8 @@
 //   140A6ABA0): where the files are (user: user storage, the player's fileshare; pooled: pooled storage), what they
 //   are (films, clips, screenshots, customgames, emblems), whose (all, self, otherplayer, friends, staffpick, clan,
 //   leagueteam), and an order (bookmarked, victories, highestrated, trending). It needs a where and a what.
+// - A custombutton is a card in a folder of its own; codtv.lua's actions are newemblem (the emblem editor, in the
+//   first free slot: the only way to it), filemanager and buystorage.
 // - At most 70 items, 64 dwfolders, 32 dwfolders in one folder.
 //
 // The roots are the refs the menus open: recents (Theater's Select Film), community (COD TV), playerchannel,
@@ -47,6 +49,9 @@ extern const char codtv[] = R"({"version":7,"menus":[
   {"name":{"noloc":"All Custom Games"},"type":"dwfolder","filters":["user","customgames","all"]}
  ]},
  {"ref":"emblems","name":{"noloc":"Emblems"},"type":"folder","content":[
+  {"name":{"noloc":"Create"},"type":"folder","content":[
+   {"name":{"noloc":"New Emblem"},"type":"custombutton","imgCategory":"material","imgName":"codtv_add","action":"newemblem"}
+  ]},
   {"name":{"noloc":"My Emblems"},"type":"dwfolder","filters":["user","emblems","self"]},
   {"name":{"noloc":"All Emblems"},"type":"dwfolder","filters":["user","emblems","all"]}
  ]},
