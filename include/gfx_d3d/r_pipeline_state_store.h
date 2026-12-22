@@ -1043,6 +1043,19 @@ static_assert(offsetof(GfxWorldDpvsStatic,sortedSurfIndex)==0x70 && offsetof(Gfx
 static_assert(offsetof(GfxWorldDpvsStatic,surfaceMaterials)==0x90 && offsetof(GfxWorldDpvsStatic,surfaceCastsSunShadow)==0x98 && offsetof(GfxWorldDpvsStatic,surfaceCastsShadow)==0xa0 && offsetof(GfxWorldDpvsStatic,smodelCastsShadow)==0xa8,"Store GfxWorldDpvsStatic");
 static_assert(offsetof(GfxWorldDpvsStatic,usageCount)==0xb0,"Store GfxWorldDpvsStatic");
 static_assert(sizeof(GfxWorldDpvsStatic)==0xb8,"Store GfxWorldDpvsStatic");
+struct GfxBrushModelWritable {
+    float mins[3];
+    float padding1;
+    float maxs[3];
+    float padding2;
+};
+struct GfxBrushModel {
+    GfxBrushModelWritable writable;
+    float bounds[2][3];
+    unsigned int surfaceCount;
+    unsigned int startSurfIndex;
+};
+static_assert(offsetof(GfxBrushModel,surfaceCount)==0x38 && sizeof(GfxBrushModel)==0x40,"Store GfxBrushModel");
 struct GfxWorld {
     char *name;
     char *baseName;
@@ -1094,7 +1107,7 @@ struct GfxWorld {
     int cellBitsCount;
     unsigned char pad_214[0x4];
     GfxCell *cells;
-    unsigned char draw[0x80];  // GfxWorldDraw
+    GfxWorldDraw draw;
     unsigned char lightGrid[0x78];  // GfxLightGrid
     int modelCount;
     unsigned char pad_31c[0x4];

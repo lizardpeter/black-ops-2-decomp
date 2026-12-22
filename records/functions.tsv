@@ -1195,3 +1195,5 @@ t6mp_msstore	140472180	matches	src/universal/q_shared.cpp	Info_ValueForKey; test
 t6zm_msstore	140472E70	matches	src/universal/q_shared.cpp	Info_ValueForKey; tests/differential/test_q_shared.py
 t6mp_msstore	14046B300	matches	src/universal/dvar_set_store.cpp	Dvar_SetVariant (server 00775F40; Dvar_ValueInDomain and Sys_IsMainThread inlined); verified by tests/differential/test_dvar_set.py
 t6zm_msstore	14046BFF0	matches	src/universal/dvar_set_store.cpp	Dvar_SetVariant (server 00775F40; Dvar_ValueInDomain and Sys_IsMainThread inlined); verified by tests/differential/test_dvar_set.py
+t6mp_msstore	140739790	matches	src/gfx_d3d/r_bsp_store.cpp	R_SetWorldPtr_FastFile; tests/differential/test_r_bsp.py
+t6zm_msstore	140737340	matches	src/gfx_d3d/r_bsp_store.cpp	R_SetWorldPtr_FastFile; tests/differential/test_r_bsp.py
