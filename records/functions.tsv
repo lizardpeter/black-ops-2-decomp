@@ -1193,3 +1193,5 @@ t6mp_msstore	140155C50	matches	src/cgame_mp/cg_servercmds_mp.cpp	CG_DeployServer
 t6zm_msstore	140158DB0	matches	src/cgame_mp/cg_servercmds_mp.cpp	CG_DeployServerCommand; tests/differential/test_cg_servercmds_mp.py
 t6mp_msstore	140472180	matches	src/universal/q_shared.cpp	Info_ValueForKey; tests/differential/test_q_shared.py
 t6zm_msstore	140472E70	matches	src/universal/q_shared.cpp	Info_ValueForKey; tests/differential/test_q_shared.py
+t6mp_msstore	140739790	matches	src/gfx_d3d/r_bsp_store.cpp	R_SetWorldPtr_FastFile; tests/differential/test_r_bsp.py
+t6zm_msstore	140737340	matches	src/gfx_d3d/r_bsp_store.cpp	R_SetWorldPtr_FastFile; tests/differential/test_r_bsp.py
