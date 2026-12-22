@@ -67,3 +67,35 @@ Then, measured on all 229 zones:
 
 Each entry is loaded by `Load_XAsset` → `Load_XAssetHeader` (Store 14020FC10), which dispatches on the type to the
 loaders listed in docs/assets.md. Decoding the assets themselves in the x64 layout is the next step.
+
+## 5. Encrypted containers (Steam, community PC zones, Xbox 360)
+
+Reader: `tools/assets/fastfile_encrypted.py` (test: `tests/assets/test_fastfile_encrypted.py`, on made-up zones). The
+blocks are section 2's, with the ring rule, but each is Salsa20-encrypted first. The rules are from the Xbox 360 client:
+
+| what | rule | CoDMP_X360 |
+|---|---|---|
+| authentication header | in `TAff0100` files, 300 bytes after the 12-byte header: `PHEEBs71`, 4 bytes, the zone's name (32), an RSA signature (256) | DB_AuthLoad_Init 82418B78 |
+| IV table | 800 entries of 20 bytes, filled with the zone's name, each character four times, repeating | 82418B78 |
+| a block's IV | block k of stream s (four streams in turn): the first 8 bytes of entry (4k + s) % 800 | DB_AuthLoad_GetIV 82418900 |
+| table update | SHA-1 of the decrypted, still deflated block, XORed into entry (4(k + 1) + s) % 800 | DB_AuthLoad_AddChecksum 82418728 |
+
+Console files are big-endian and version 146 (ValidateFileHeader 8241C5D8). Their asset types are the PC's with
+`pixelshader` added after `material` and `texturelist` after `glasses` (the client's g_assetNames), so every later type
+is numbered differently. The x86 and the Xbox 360 XAssetList have the same 0x18-byte layout.
+
+`TAffu100` does not say whether a file is encrypted: the Store's are plain, community tools' x86 ones (OpenAssetTools)
+are encrypted, without the authentication header, and take the file's name as the zone's. The PC key is
+OpenAssetTools'; it was not located in the PC exes.
+
+## 6. Steam (x86) and Store (x64) copies of the same map
+
+Measured on `zm_transit` and `so_zclassic_zm_transit`, which are uploaded in both forms. They are separate builds of
+the same content, not a re-layout: `zm_transit` lists 3,254 assets in Steam's and 3,265 in the Store's, in a different
+order and with different script strings. A converter's output can therefore be compared asset by asset, by name, not
+byte by byte.
+
+Their shaders are compatible. Of `zm_transit`'s 3,218 Steam and 3,266 Store shaders, all are shader model 4.0 from the
+same compiler (HLSL 9.29.952.3111), and the shared constant buffers have the same names, variable counts and sizes
+(`PerSceneConsts` 113 / 2432 bytes, `dlights` 10 / 192, `PerObjectConsts` 54 / 1040). 3,139 names are in both, 739 of
+them with identical code. *Not checked*: each variable's offset, and drawing with a Steam shader in the Store build.

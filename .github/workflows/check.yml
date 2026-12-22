@@ -299,6 +299,8 @@ jobs:
         run: python tests/demonware/test_local_service.py originals/t6mp_msstore.exe
       - name: Asset readers (tests/assets)
         run: python tests/assets/test_readers.py
+      - name: Encrypted fastfiles, on made-up zones (tests/assets/test_fastfile_encrypted.py)
+        run: python tests/assets/test_fastfile_encrypted.py
       - name: EmblemSet layout against the Store loader (tests/assets/test_zone_variants.py)
         run: python tests/assets/test_zone_variants.py
       - name: Loader compiler runs switch as C does (tests/assets/compiler_switch.py)
