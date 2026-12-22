@@ -748,6 +748,12 @@ def check_films(svc, key):
         assert (meta["size"], meta["metadata"], meta["tags"]) == (len(bytes_), metadata, tags), meta
         assert lib.TestFileshareHttp(meta["url"].encode(), None, 0, out, len(out), C.byref(size)) == 200
         assert out.raw[:size.value] == bytes_
+    url, whole = b"https://fileshare.demonware.local/pool-get/1", C.c_uint(0)  # in parts, as Theater asks
+    for offset, count, part in ((0, 5000, film[:5000]), (5000, 5000, film[5000:10000]), (10000, 5000, film[10000:])):
+        assert lib.TestFileshareRead(url, offset, out, count, C.byref(size), C.byref(whole)) == 200
+        assert (out.raw[:size.value], whole.value) == (part, len(film))
+    assert lib.TestFileshareRead(url, len(film), out, 1, C.byref(size), C.byref(whole)) == 416
+    assert lib.TestFileshareRead(url[:-1] + b"9", 0, out, 1, C.byref(size), C.byref(whole)) == 404
     status, count, results = task(1, u64s([put["id"]]))
     assert (status, count) == (0, 1) and Typed(results).metadata()["name"] == "tdm_mp_la_12_22_2026_2_0.dem"
 

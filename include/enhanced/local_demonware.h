@@ -21,10 +21,10 @@ bool LocalDemonware_AnswerAuth(void *request, unsigned titleId);
 // Answers an HTTP request to one of the service's fileshare URLs (the native response object, as
 // bdHTTPRequest::start makes it): true when the URL is the service's, with the response's status and body filled.
 bool LocalDemonware_AnswerHttp(void *request);
-// Takes an upload the client streams piece by piece (a film, as its match is played) to one of the service's URLs: true
-// when it did. A thread then asks for the pieces until the end, calls complete(request, 0 or an HRESULT) and releases
+// Takes a transfer with one of the service's URLs that the client streams piece by piece (a film, as its match is played
+// or shown): true when it did. A thread then moves the pieces until the end, calls complete(request, 0 or an HRESULT) and releases
 // the reference to the response the caller added for it.
-bool LocalDemonware_StreamUpload(void *request, void (*complete)(void *, unsigned));
+bool LocalDemonware_Stream(void *request, void (*complete)(void *, unsigned));
 void LocalDemonware_Trace(const char *event);
 void IdentityAudit_Enable();
 bool IdentityAudit_IsEnabled();

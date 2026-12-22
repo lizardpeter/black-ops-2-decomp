@@ -70,6 +70,7 @@ constexpr DWORD memCommit = 0x1000, memReserve = 0x2000, memRelease = 0x8000, pa
 WINBASEAPI int WINAPI GetUserGeoID(int geoClass);
 WINBASEAPI int WINAPI GetGeoInfoW(int location, int geoType, wchar_t *data, int size, unsigned short language);
 WINBASEAPI BOOL WINAPI ReadFile(HANDLE, void *, DWORD, DWORD *, void *);
+WINBASEAPI DWORD WINAPI SetFilePointer(HANDLE, long, long *, DWORD);
 WINBASEAPI void *WINAPI VirtualAlloc(void *, __SIZE_TYPE__, DWORD, DWORD);
 WINBASEAPI BOOL WINAPI VirtualFree(void *, __SIZE_TYPE__, DWORD);
 WINBASEAPI void WINAPI InitializeCriticalSection(LPCRITICAL_SECTION);
@@ -353,6 +354,14 @@ struct UploadInterceptor
 };
 constexpr unsigned uploadPause = 0x10000001;  // nothing to send yet
 
+// bdDownloadInterceptor: takes the next piece of a streamed download; 0 gives it up
+struct DownloadInterceptor
+{
+	virtual void destroy(unsigned) = 0;
+	virtual unsigned unknown() = 0;
+	virtual unsigned handleDownload(void *data, unsigned size) = 0;
+};
+
 struct AuthRequest
 {
 	unsigned char prefix[0x14];
@@ -364,8 +373,9 @@ struct AuthRequest
 	unsigned char padding[4];
 	void *upload;
 	DWORD uploadLength;
-	unsigned char beforeInterceptor[0x48 - 0x3c];
-	UploadInterceptor *interceptor;  // a streamed upload's
+	unsigned char beforeInterceptor[4];
+	DownloadInterceptor *downloadInterceptor;  // a streamed download's
+	UploadInterceptor *interceptor;            // a streamed upload's
 	unsigned char beforeDownloadLength[0x60 - 0x50];
 	DWORD downloadLength;
 	DWORD sentLength;
@@ -373,11 +383,14 @@ struct AuthRequest
 	volatile long state;  // 0 ready, 1 pending, 2 failed, 3 done
 	unsigned char beforeUrl[0x88 - 0x80];
 	wchar_t url[0x810];  // as WinHttpCrackUrl takes it (BdBeginWinHttpRequest)
+	unsigned char beforeHeaders[0x20d0 - 0x10a8];
+	wchar_t headers[0x4000];  // as WinHttpAddRequestHeaders takes them
 };
 static_assert(__builtin_offsetof(AuthRequest, download) == 0x20, "AuthRequest");
 static_assert(__builtin_offsetof(AuthRequest, url) == 0x88, "AuthRequest");
 static_assert(__builtin_offsetof(AuthRequest, upload) == 0x30, "AuthRequest");
 static_assert(__builtin_offsetof(AuthRequest, interceptor) == 0x48, "AuthRequest");
+static_assert(__builtin_offsetof(AuthRequest, headers) == 0x20d0, "AuthRequest");
 static_assert(__builtin_offsetof(AuthRequest, sentLength) == 0x64, "AuthRequest");
 static_assert(__builtin_offsetof(AuthRequest, state) == 0x7c, "AuthRequest");
 static_assert(__builtin_offsetof(AuthRequest, downloadLength) == 0x60, "AuthRequest");
@@ -423,8 +436,39 @@ struct Stream
 	AuthRequest *http;
 	void (*complete)(void *, unsigned);
 	char url[0x810];
-	u8 piece[0x1000];  // as the client's own worker asks for them
+	unsigned begin, end;  // the range asked for, end included
+	u8 piece[0x1000];     // as the client's own worker moves them
 };
+
+// The Range header ("bytes=<first>-<last>" or "bytes=<first>-"), or the whole file
+bool Range(const AuthRequest &http, unsigned &begin, unsigned &end)
+{
+	begin = 0, end = ~0u;
+	static const char key[] = "bytes=";
+	for (unsigned i = 0; i < 0x4000 && http.headers[i]; ++i)
+	{
+		unsigned k = 0;
+		while (key[k] && i + k < 0x4000 && http.headers[i + k] == wchar_t(key[k]))
+			++k;
+		if (key[k])
+			continue;
+		unsigned *const out[2] = {&begin, &end};
+		const wchar_t *c = http.headers + i + k;
+		for (int part = 0; part < 2; ++part)
+		{
+			u64 value = 0;
+			const wchar_t *const first = c;
+			for (; *c >= '0' && *c <= '9' && value < 0x80000000u; ++c)
+				value = value * 10 + unsigned(*c - '0');
+			if (c != first)
+				*out[part] = unsigned(value);
+			if (*c++ != '-')
+				break;
+		}
+		return true;
+	}
+	return false;
+}
 
 // Does what the client's HTTP worker does on each write (140877740), with the local service at the other end
 DWORD WINAPI StreamUpload(void *argument)
@@ -455,13 +499,40 @@ DWORD WINAPI StreamUpload(void *argument)
 	LocalService::Free(stream);
 	return 0;
 }
+
+// Downloads to the client's callback, piece by piece, as its worker does on each read (140875AE6)
+DWORD WINAPI StreamDownload(void *argument)
+{
+	Stream *stream = static_cast<Stream *>(argument);
+	AuthRequest &http = *stream->http;
+	unsigned offset = stream->begin, size, total = 0, status = 200;
+	while (status == 200 && offset <= stream->end && !http.error && http.state == 1)
+	{
+		const unsigned left = stream->end - offset, most = sizeof(stream->piece);
+		status = LocalService::FileshareRead(stream->url, offset, stream->piece, left < most ? left + 1 : most, size, total);
+		if (status != 200)
+			break;
+		http.downloadLength += size;
+		if (!http.downloadInterceptor->handleDownload(stream->piece, size))
+			status = 500;
+		offset += size;
+		if (offset >= total)
+			break;
+	}
+	const bool ok = status == 200 && !http.error && http.state == 1;
+	http.status = ok && (stream->begin || offset < total) ? 206 : status;
+	stream->complete(&http, ok ? 0 : 0x80072efeu);  // ERROR_WINHTTP_CONNECTION_ERROR
+	reinterpret_cast<BdReferencable &>(http).release();
+	LocalService::Free(stream);
+	return 0;
+}
 }  // namespace
 
-bool LocalDemonware_StreamUpload(void *request, void (*complete)(void *, unsigned))
+bool LocalDemonware_Stream(void *request, void (*complete)(void *, unsigned))
 {
 	auto &http = *static_cast<AuthRequest *>(request);
 	char url[0x810];
-	if (!http.interceptor || !ServiceUrl(http, url))
+	if ((!http.interceptor && !http.downloadInterceptor) || !ServiceUrl(http, url))
 		return false;
 	auto *stream = static_cast<Stream *>(LocalService::Allocate(sizeof(Stream)));
 	if (!stream)
@@ -469,8 +540,9 @@ bool LocalDemonware_StreamUpload(void *request, void (*complete)(void *, unsigne
 	stream->http = &http;
 	stream->complete = complete;
 	memcpy(stream->url, url, sizeof(url));
+	Range(http, stream->begin, stream->end);
 	_InterlockedExchange(&http.state, 1);
-	const HANDLE thread = CreateThread(nullptr, 0, StreamUpload, stream, 0, nullptr);
+	const HANDLE thread = CreateThread(nullptr, 0, http.interceptor ? StreamUpload : StreamDownload, stream, 0, nullptr);
 	if (!thread)
 	{
 		_InterlockedExchange(&http.state, 0);
@@ -488,7 +560,17 @@ bool LocalDemonware_AnswerHttp(void *request)
 	if (!ServiceUrl(http, url))
 		return false;
 	LocalDemonware_Start();
-	unsigned length = 0;
+	unsigned length = 0, begin, end;
+	if (Range(http, begin, end) && http.download)
+	{
+		unsigned total;
+		const unsigned size = end - begin < http.downloadCapacity ? end - begin + 1 : http.downloadCapacity;
+		http.status = LocalService::FileshareRead(url, begin, reinterpret_cast<u8 *>(http.download), size, length, total);
+		if (http.status == 200)
+			http.status = 206;
+		http.downloadLength = length;
+		return true;
+	}
 	const unsigned status =
 		LocalService::FileshareHttp(url, static_cast<const u8 *>(http.upload), http.upload ? http.uploadLength : 0,
 		                            reinterpret_cast<u8 *>(http.download), http.download ? http.downloadCapacity : 0,
@@ -590,6 +672,21 @@ int ReadFileshareFile(const char *name, u8 *out, unsigned capacity)
 		return -1;
 	const int size = ReadWholeFile(path, out, capacity);
 	return size < 0 ? -1 : size;
+}
+
+int ReadFileshareFilePart(const char *name, unsigned offset, u8 *out, unsigned size)
+{
+	wchar_t path[600];
+	if (!s_fileshareDir[0] || !FilePath(s_fileshareDir, name, path, 600))
+		return -1;
+	const HANDLE file = CreateFileW(path, genericRead, FILE_SHARE_READ, nullptr, openExisting, FILE_ATTRIBUTE_NORMAL,
+	                                nullptr);
+	if (file == INVALID_HANDLE_VALUE)
+		return -1;
+	DWORD read = 0;
+	const bool ok = SetFilePointer(file, long(offset), nullptr, 0) == offset && ReadFile(file, out, size, &read, nullptr);
+	CloseHandle(file);
+	return ok ? int(read) : -1;
 }
 
 bool WriteFileshareFile(const char *name, const u8 *data, unsigned size)

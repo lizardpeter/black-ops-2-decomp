@@ -66,6 +66,8 @@ void AccountName(char out[accountNameSize]);
 // The player's fileshare files (kept by the platform, under the names the core gives): as the profile's files, and
 // DeleteFileshareFile to remove one.
 int ReadFileshareFile(const char *name, u8 *out, unsigned capacity);
+// Up to size bytes from offset: how many there were, or -1
+int ReadFileshareFilePart(const char *name, unsigned offset, u8 *out, unsigned size);
 bool WriteFileshareFile(const char *name, const u8 *data, unsigned size);
 // Adds to the end of a fileshare file, which first makes anew
 bool AppendFileshareFile(const char *name, const u8 *data, unsigned size, bool first);
@@ -99,6 +101,10 @@ bool FilmUpload(const char *url, const u8 *data, unsigned size, unsigned total, 
 // out (outSize bytes); 0 when the URL isn't the service's.
 unsigned FileshareHttp(const char *url, const u8 *body, unsigned bodySize, u8 *out, unsigned capacity,
                        unsigned &outSize);
+// Part of a file or summary one of those URLs downloads: up to capacity bytes from offset, and the whole's size.
+// 200, or 416 from the end on, or 404.
+unsigned FileshareRead(const char *url, unsigned offset, u8 *out, unsigned capacity, unsigned &outSize,
+                       unsigned &total);
 
 // The Store auth reply for a sign-in (the JSON the game's parser reads, with the tickets the lobby will accept), or
 // 0 when it can't be issued (too many sign-ins pending, or no randomness).

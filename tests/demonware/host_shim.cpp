@@ -87,6 +87,13 @@ int ReadFileshareFile(const char *name, u8 *out, unsigned capacity)
 	memcpy(out, f->second.data(), f->second.size());
 	return int(f->second.size());
 }
+int ReadFileshareFilePart(const char *name, unsigned offset, u8 *out, unsigned size)
+{
+	const auto f = s_fileshare.find(name);
+	if (f == s_fileshare.end())
+		return -1;
+	return int(f->second.copy(reinterpret_cast<char *>(out), size, offset));
+}
 bool WriteFileshareFile(const char *name, const u8 *data, unsigned size)
 {
 	s_fileshare[name] = std::string(reinterpret_cast<const char *>(data), size);
@@ -102,6 +109,12 @@ bool AppendFileshareFile(const char *name, const u8 *data, unsigned size, bool f
 }
 bool DeleteFileshareFile(const char *name) { return s_fileshare.erase(name) > 0; }
 }  // namespace LocalService
+
+extern "C" unsigned TestFileshareRead(const char *url, unsigned offset, u8 *out, unsigned capacity, unsigned *outSize,
+                                      unsigned *total)
+{
+	return LocalService::FileshareRead(url, offset, out, capacity, *outSize, *total);
+}
 
 extern "C" bool TestFilmUpload(const char *url, const u8 *data, unsigned size, unsigned total, bool last)
 {

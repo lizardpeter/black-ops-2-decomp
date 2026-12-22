@@ -830,6 +830,38 @@ bool FilmUpload(const char *url, const u8 *data, unsigned size, unsigned total, 
 	return written && total;
 }
 
+unsigned FileshareRead(const char *url, unsigned offset, u8 *out, unsigned capacity, unsigned &outSize,
+                       unsigned &total)
+{
+	using namespace core;
+	outSize = total = 0;
+	if (!StartsWith(url, fileshareUrl))
+		return 404;
+	const char *path = url + sizeof(fileshareUrl) - 1;
+	const Store store = StartsWith(path, "pool-") ? films : slots;
+	if (store == films)
+		path += 5;
+	const bool summary = path[0] == 's';
+	unsigned slot;
+	if (!ParsePath(path, summary ? "summary-get/" : "get/", slot))
+		return 404;
+	Lock();
+	Load();
+	const Record *record = FindSlot(store, slot);
+	total = record ? (summary ? record->summarySize : record->size) : 0;
+	Unlock();
+	if (!record)
+		return 404;
+	if (offset >= total)
+		return 416;
+	char name[32];
+	FileName(name, summary ? summaryNames[store] : fileNames[store], slot);
+	const unsigned want = total - offset < capacity ? total - offset : capacity;
+	const int read = ReadFileshareFilePart(name, offset, out, want);
+	outSize = read > 0 ? unsigned(read) : 0;
+	return outSize == want ? 200 : 404;
+}
+
 unsigned FileshareHttp(const char *url, const u8 *body, unsigned bodySize, u8 *out, unsigned capacity,
                        unsigned &outSize)
 {
