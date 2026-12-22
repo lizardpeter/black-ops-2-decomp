@@ -130,6 +130,12 @@ millisecond and packets hold one command a millisecond at any frame rate. A key 
 millisecond keeps its own command, as in the original. Prediction runs one command a millisecond too, so the view
 between snapshots is as in the original, and fresher when a snapshot arrives (`tests/enhanced/test_command_rate.py`).
 
+**P0094, a map's memory is given back (B0186).** The original never releases a map's geometry buffers when it unloads:
+6 MB in 450 buffers for Hijacked, 10 MB in 1050 for Raid, 24 MB for TranZit, again for every map played until the game
+is closed. The enhanced build releases them where the game already releases the models' (`DB_RemoveGfxWorld`), with the
+render thread idle and nothing bound. Sizes are what the zones hold, not measured on a running game
+(tests/enhanced/test_world_release.py).
+
 **P0093, bumps on layered surfaces (B0076).** Where a map blends several materials on one surface (dirt over concrete,
 snow over rock), each extra layer's normal map has to be turned into the base layer's frame. The map files hold that
 matrix in one order and the shaders read it in another, so the extra layers' bumps were lit from the wrong direction,

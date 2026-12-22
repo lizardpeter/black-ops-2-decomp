@@ -1,6 +1,7 @@
 """The asset release handlers that hold the renderer's objects (Store MP and ZM): XModelReleaseResources
 (xanim/xmodel.cpp) releases each surface's vertex and index buffers, Material_ReleaseMaterialResources
-(gfx_d3d/r_material.cpp) each state-bits entry's three state objects. The objects are com.py's, so each release is
+(gfx_d3d/r_material.cpp) each state-bits entry's three state objects. DB_RemoveGfxWorld releases
+nothing (B0186): it only refuses while a world is set and clears a byte of rgp. The objects are com.py's, so each release is
 compared by object and order, and the cleared pointers by the writes.
 """
 import random
@@ -10,6 +11,7 @@ import symbols
 from com import ComModel
 from harness import OBJECTS
 
+STATE = {}
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 SIGS = {("IUnknown", 2 * 8): ""}
 MODEL, SURFS = OBJECTS + 0x100, OBJECTS + 0x1000      # XModel; its surfaces (0x70 each)
@@ -84,7 +86,25 @@ def material_inputs(build, seed=0x211020):
     return out
 
 
+def world_setup(build, in_use):
+    def run(w):
+        STATE["m"] = w.m
+        rgp = va(build, "rgp")
+        w.write(rgp + 0x9C01, bytes([1]))
+        w.u64(rgp + 0x9DF8, MODEL if in_use else 0)
+    return run
+
+
+def sys_error(mu):
+    STATE["m"].end_call()  # it doesn't return
+    return 0
+
+
 CASES = [
+    {"name": "DB_RemoveGfxWorld", "ret": "void", "builds": BUILDS, "fakes": {"Sys_Error": sys_error},
+     "observe": {"Sys_Error": "s"},
+     "by_build": {b: {"inputs": [{"args": [MODEL], "setup": world_setup(b, used)} for used in (False, True)]}
+                  for b in BUILDS}},
     {"name": "XModelReleaseResources", "ret": "void", "builds": BUILDS,
      "by_build": {b: {"inputs": model_inputs(b)} for b in BUILDS}},
     {"name": "Material_ReleaseMaterialResources", "ret": "void", "builds": BUILDS,
