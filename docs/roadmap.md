@@ -73,7 +73,7 @@ Fix in two parts:
   (late latch). Then the 128-command buffer covers a fixed span of time, and the server doesn't receive one command
   per rendered frame.
 - **Movement: done (P0095)**, commands in fixed 5 ms steps with a partial step for the picture. The view kick and the
-  viewmodel's movement still run per frame.
+  viewmodel's movement no longer depend on the frame rate either (P0097), nor do the weapons' delays (P0096).
 - **Tick length: 5 ms (200 Hz), decided.** As in Ghosts (its docs/fps.md, 6.1): with gravity 800, 5 ms is a step at
   which gravity changes speed by a whole number per step, so jumps come out at the designed height; 128 commands cover
   640 ms. One constant (`CMD_MSEC`), used by everything stepped per tick (commands, prediction, view kick, the

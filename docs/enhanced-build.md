@@ -130,6 +130,29 @@ millisecond and packets hold one command a millisecond at any frame rate. A key 
 millisecond keeps its own command, as in the original. Prediction runs one command a millisecond too, so the view
 between snapshots is as in the original, and fresher when a snapshot arrives (`tests/enhanced/test_command_rate.py`).
 
+**P0097, kick and gun sway (B0199).** The original moves the view's kick and the gun in the hands by the frame's time, so
+at 1000 FPS a shot kicked the view 6 to 13% less than at 60 or 200, and the gun was up to a degree away.
+
+- **The view's kick** runs in steps of 1 ms, whatever the frames. They add up to the original's 5 ms steps, so the kick is
+  the one of a 60 or 200 FPS game, within 1%.
+- **The gun** (its lag behind the view, its kick, its shift with movement, the breathing) moves in the player's own 5 ms
+  steps, as the host moves it, plus one more up to the frame's time for the picture. Nothing is shown late.
+- **What is left** is what changes within a frame: at 50 FPS the gun takes the speed and the aim of the frame's end for all of
+  it, under a tenth of a degree.
+
+**P0096, the fire rate a weapon says it has (B0189, B0198).** The original counts a weapon's delay down by the step's
+time and drops what is left when it runs out, so a delay always ends with a step: 63 ms was 64 or 65 between shots. A perk's
+faster time was rounded every step too (Rapid Fire was 5% too fast in 5 ms steps, and did nothing in 1 ms ones). Now the
+rest of the step comes off the next delay and the perk's time is rounded once: a shot is still fired by a step, but always
+the step its exact time falls in, so the average is the weapon's own at any step length. The same goes for reloading,
+switching and melee.
+
+The host fires the shots and the client predicts them, so both must count alike. The host says it can in a spare bit of the
+player's state, the client answers with a spare button in its commands (enhanced/exact_weapon_time.h), and each command is
+counted as it says. It works alone, on your own host, and between two players with this build. On a stock host you get the
+original's timing, as that host does. tests/enhanced/test_exact_weapon_time.py holds the trigger with the exe's own movement
+and weapon code running.
+
 **P0095, movement in fixed steps (B0027).** The original moves the player once a frame, by that frame's time (averaged
 over three frames), so jumps, strafing and fire rates come out differently at 60 and at 1000 FPS. With `cl_fixedMovement`
 1, the default, movement is always made of 5 ms steps, 200 a second:
@@ -144,7 +167,7 @@ over three frames), so jumps, strafing and fire rates come out differently at 60
 - **Hitches** run the steps they missed, up to 24; past 120 ms the first covers the rest.
 
 Things to know: an action reaches the host at the end of its step, up to 5 ms after the press; automatic fire is aimed at
-each step's end. Every fire delay is a whole number of steps for everyone (B0189). An internet host gets up to 200 small
+each step's end. An internet host gets up to 200 small
 packets a second instead of 125. `cl_fixedMovement 0` is the original's step a frame (with P0058 and P0059), to compare.
 tests/enhanced/test_fixed_movement.py plays stretches at 30 to 1000 FPS with a stand-in for the player's physics: the same
 keys give the very same path. The game's own Pmove gets the same steps, but was not run there, and this has not been
