@@ -111,8 +111,13 @@ def check_gdk_initializes_local_save(ctx):
         "kernel32.dll!WideCharToMultiByte": (encode, 0),
     })
     init = ctx.enhanced("InitializeApiImplEx")
-    status, _, writes, _ = ctx.m.call(init, [0, 0, 0])
+    # the player's ID comes from the account the local service keeps in that folder (tests/demonware covers it)
+    user = 0x0009123456789ABC
+    account = ctx.hooks({"LocalDemonware_AccountUserId": lambda mu: user})
+    status, _, writes, _ = ctx.m.call(init, [0, 0, 0], fakes=account)
     assert status == 0, status
+    xuid = {"t6mp_msstore": 0x143ECFFB8, "t6zm_msstore": 0x143ECE038}[ctx.build]
+    assert read(writes, xuid, 8) == struct.pack("<Q", user)
     assert filesystem == [directory]
     assert read(writes, save_ready, 1) == b"\x01"
     assert read(writes, save_path, len(directory) + 1) == (directory + "\0").encode("utf-8")
@@ -120,7 +125,7 @@ def check_gdk_initializes_local_save(ctx):
     ctx.imports({"kernel32.dll!GetModuleFileNameW":
                  (lambda _, mu: mu.reg_write(x86.UC_X86_REG_RAX, 0), 0)})
     status, _, writes, _ = ctx.m.call(init, [0, 0, 0], "uint")
-    assert status == 0x80004005 and save_ready not in writes
+    assert status == 0x80004005 and save_ready not in writes and xuid not in writes
 
 
 CHECKS = [check_vendor_function_redirects, check_gdk_initializes_local_save]
