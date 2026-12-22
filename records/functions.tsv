@@ -1197,3 +1197,5 @@ t6mp_msstore	140739790	matches	src/gfx_d3d/r_bsp_store.cpp	R_SetWorldPtr_FastFil
 t6zm_msstore	140737340	matches	src/gfx_d3d/r_bsp_store.cpp	R_SetWorldPtr_FastFile; tests/differential/test_r_bsp.py
 t6mp_msstore	140211210	matches	src/database/db_registry_store.cpp	DB_RemoveGfxWorld (R_UnloadWorld inlined); tests/differential/test_asset_release_store.py
 t6zm_msstore	140212DB0	matches	src/database/db_registry_store.cpp	DB_RemoveGfxWorld (R_UnloadWorld inlined); tests/differential/test_asset_release_store.py
+t6mp_msstore	140123A90	matches	src/cgame_mp/cg_predict_mp.cpp	CG_PredictPlayerState_Internal; tests/differential/test_cg_predict_mp.py
+t6zm_msstore	1401260D0	matches	src/cgame_mp/cg_predict_mp.cpp	CG_PredictPlayerState_Internal; tests/differential/test_cg_predict_mp.py

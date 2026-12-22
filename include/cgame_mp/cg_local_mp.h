@@ -32,24 +32,34 @@ struct snapshot_s
 
 struct cg_t
 {
-	unsigned char unknown0[0x14];
+	unsigned char unknown0[0x8];
+	int demoType;  // DemoType: 0 is DEMO_TYPE_NONE
+	unsigned char unknownC[0x14 - 0xC];
 	int renderScreen;  // the server PDB's; Demo_HiResScreenshotInternal 1405DF940 sets it around the capture
 #ifdef T6_STORE
-	unsigned char unknown18[0x30 - 0x18];
+	unsigned char unknown18[0x28 - 0x18];
+	snapshot_s *snap;
 #else
 	unsigned char unknown18[0x24 - 0x18];
 #endif
 	snapshot_s *nextSnap;
 #ifdef T6_STORE
-	unsigned char unknown38[0x4808C - 0x38];
+	unsigned char unknown38[0x48084 - 0x38];
+	float frameInterpolation;
+	int frametime;
 #else
 	unsigned char unknown28[0x4808C - 0x28];
 #endif
 	int time;
-	unsigned char unknown48090[0x480A8 - 0x48090];
+	int oldTime;
+	unsigned char unknown48094[0x480A8 - 0x48094];
 	playerState_s predictedPlayerState;
 #ifdef T6_STORE
-	unsigned char unknown4AAB0[0x4D8F0 - 0x4AAB0];
+	int lastPlayerStateOverride;
+	unsigned char unknown4AAB4[0x4AEC0 - 0x4AAB4];
+	int predictedErrorTime;  // 0x4AEC0, CG_PredictPlayerState_Internal 140123A90
+	vec3_t predictedError;
+	unsigned char unknown4AED0[0x4D8F0 - 0x4AED0];
 	refdef_t refdef;  // 0x4D8F0
 	unsigned char unknown649D0[0x64B54 - 0x649D0];
 	vec3_t damageKickAngles;
@@ -70,6 +80,15 @@ struct cg_t
 	int holdBreathInTime;
 	int holdBreathDelay;
 	float holdBreathFrac;
+	unsigned char unknown6B7BC[0x83484 - 0x6B7BC];
+	bool playerTeleported;  // 0x83484, CG_PredictPlayerState_Internal 140123A90 (the server PDB's fields, 0x2138 on)
+	float flareRatioLastFrame;
+	int stepViewStart;
+	float stepViewChange;
+	int lastFrame;
+	int oldCommandTime;  // the last frame's predicted commandTime, origin and view angles
+	vec3_t oldOrigin;
+	vec3_t oldViewangles;
 #else
 	unsigned char unknown4AAB0[0x64A74 - 0x4AAB0];
 	vec3_t damageKickAngles;
@@ -90,6 +109,11 @@ static_assert(__builtin_offsetof(cg_t, renderScreen) == 0x14, "cg_t.renderScreen
 // CG_DrawDisconnect 1400DA680: nextSnap at 0x30 (its ps.commandTime at +0x10), time at 0x4808C
 static_assert(__builtin_offsetof(cg_t, nextSnap) == 0x30, "cg_t.nextSnap");
 static_assert(__builtin_offsetof(cg_t, time) == 0x4808C, "cg_t.time");
+// CG_PredictPlayerState_Internal 140123A90
+static_assert(__builtin_offsetof(cg_t, predictedErrorTime) == 0x4AEC0, "cg_t.predictedErrorTime");
+static_assert(__builtin_offsetof(cg_t, playerTeleported) == 0x83484, "cg_t.playerTeleported");
+static_assert(__builtin_offsetof(cg_t, oldCommandTime) == 0x83498, "cg_t.oldCommandTime");
+static_assert(__builtin_offsetof(cg_t, oldViewangles) == 0x834A8, "cg_t.oldViewangles");
 static_assert(__builtin_offsetof(snapshot_s, ps) == 0x10, "snapshot_s.ps");
 // CL_CreateCmd 140194E20 (CL_CopyDamageKickAngles inlined)
 static_assert(__builtin_offsetof(cg_t, damageKickAngles) == 0x64B54, "cg_t.damageKickAngles");
