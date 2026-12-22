@@ -44,6 +44,8 @@ release (`ENHANCED` in `tools/external/libraries.py`), compiled into the enhance
 | [libpng](../external/libpng-1.6.59) (reading only) | 1.5.12 | 1.6.59 | P0101 |
 | [Opus](../external/opus-1.6.1), instead of Speex | 1.1.9 | 1.6.1 | P0102 |
 | [FLAC](../external/flac-1.5.0) (decoding only) | 1.2.1 | 1.5.0 | P0104 |
+| [libtomcrypt](../external/libtomcrypt-1.18.2) (key exchange only) | 1.17 | 1.18.2 | P0140 |
+| [libtommath](../external/libtommath-1.3.0), under it | 0.41 | 1.3.0 | P0140 |
 
 **zlib (P0100).** Every caller in the exe has `inflateInit2_` and `inflateEnd` inlined, so it allocates and frees zlib
 1.2.3's `inflate_state` itself. `enhanced/zlib/inflate.cpp` keeps the fields those callers use at the start of that
@@ -62,6 +64,12 @@ The packets are Opus's own, so voice works only between players on the enhanced 
 `enhanced/sound/flac_decoder.cpp` replaces four, and the exe's fifth, which reads the state, still fits.
 `external/config/flac-1.5.0/` holds the options, a stand-in for `share/compat.h` without the Windows file headers, and
 `stream_decoder_t6.c`, which compiles upstream's decoder and turns off its filling in of missing frames.
+
+**libtomcrypt and libtommath (P0140).** Players' games agree on a session key through five libtomcrypt functions, which
+`enhanced/demonware/ecc.cpp` replaces together. `external/config/libtom/` holds the options (the P-224 curve and what it
+needs, nothing else), the random numbers from `bcrypt.dll`, and `ecc_t6.c`, which also checks a peer's key more strictly.
+The exe's other uses stay on 1.17: the Tiger hash, the Yarrow generator nothing draws from now, and the ciphers of the
+YouTube login.
 
 ## Tools
 
