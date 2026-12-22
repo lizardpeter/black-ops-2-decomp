@@ -658,8 +658,9 @@ launch option and no separate program. The first lookup of a Demonware host star
   before. The client lists a player's files only for a non-zero XUID, which the Store has only from an Xbox sign-in;
   with the GDK blocked it stayed 0 and every listing was skipped (B0172); P0115 sets it from the account. In the Wine run Custom Games' Save said "The custom
   game was saved successfully", its slots showed 1 / 5, the File Manager listed and deleted it, and Change Game
-  Mode > Saved loaded it back with its rules. The File Manager's Author line stays empty (not yet traced; the
-  metadata carries the gamertag).
+  Mode > Saved loaded it back with its rules. Author and Saved by
+  show the player's name: the game replaced the name saved in the file with an Xbox Live lookup's empty answer (B0200,
+  P0116).
 - **Films of matches** (pooled storage, 0x3A bdPooledStorage; the same file): Theater's Recent Games. A ranked match
   is recorded as it is played. preUpload (0x3A/05: name, category, tags, a cluster) answers a URL (`pool-put/<n>`) as
   the match starts; the film goes to it through the client's upload callback, piece by piece, until the match ends;
