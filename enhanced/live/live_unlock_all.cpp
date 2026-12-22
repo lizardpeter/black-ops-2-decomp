@@ -1,4 +1,4 @@
-// enhanced/live/live_unlock_all.cpp: the `unlockall` console command (P0089; Store MP).
+// enhanced/live/live_unlock_all.cpp: the `unlockall` console command (P0094; Store MP).
 //
 // Nothing in the game is unlocked by a flag: each lock compares the player's stats (ddl_mp/stats.ddl) with a table.
 //

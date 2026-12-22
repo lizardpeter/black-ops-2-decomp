@@ -127,6 +127,17 @@ def equivalent(base, sens):
     return run
 
 
+def mask_melee(buffers):
+    """The buffer list with usercmd.meleeChargeEnt/meleeChargeDist (0x2A..0x2D) zeroed, so the command comparison
+    ignores the melee-charge fields P0088 (B0016) defines separately."""
+    out = []
+    for b in buffers:
+        if len(b) >= 0x2D:
+            b = b[:0x2A] + b"\0\0\0" + b[0x2D:]
+        out.append(b)
+    return out
+
+
 def check_mouse_move_is_the_original_at_equivalent_settings(ctx):
     fk, ob = mouse_hooks(ctx)
     spec = {k: v for k, v in tc.STORE_MOUSE["observe"].items() if k != "GamerProfile_GetInt"}
@@ -141,7 +152,12 @@ def check_mouse_move_is_the_original_at_equivalent_settings(ctx):
                               fk, ob)
             got = ctx.m.call(ctx.enhanced("CL_MouseMove"), inp["args"], "void", inp["setup"], fk, ob)
             assert not isinstance(got[0], str), f"input {i}: {got[0]}"
-            assert got[1] == want[1], f"input {i}: the command differs\n  original {want[1]}\n  enhanced {got[1]}"
+            # usercmd.meleeChargeEnt (0x2A, ushort) and meleeChargeDist (0x2C) are excluded from the command
+            # comparison: P0088 (B0016) defines them when AimAssist_ApplyAutoMelee is skipped, where the original
+            # left uninitialised stack bytes. That fix is proven in tests/enhanced/test_aim_assist.py; here the rest
+            # of the command must still match the original exactly.
+            assert mask_melee(got[1]) == mask_melee(want[1]), \
+                f"input {i}: the command differs\n  original {want[1]}\n  enhanced {got[1]}"
             w3 = [c for c in canon(ctx, want[3], tc.STORE_MOUSE["observe"]) if c[0] != "GamerProfile_GetInt"]
             g3 = canon(ctx, got[3], spec)
             assert g3 == w3, f"input {i}: calls differ\n  original {w3}\n  enhanced {g3}"

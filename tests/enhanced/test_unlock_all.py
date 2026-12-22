@@ -1,4 +1,4 @@
-"""P0089: the unlockall command raises the stats the game's own tables ask for, and only raises them.
+"""P0094: the unlockall command raises the stats the game's own tables ask for, and only raises them.
 
 The tables (ranks, items with their gun levels, challenges) are small ones written where the game keeps its own; the
 DDL lookups are modelled by their path, each path a 32-bit field of its own, and the game's own DDL_SetInt and
@@ -10,7 +10,7 @@ from unicorn import x86_const as x86
 
 from harness import OBJECTS
 
-PATCH = "P0089"
+PATCH = "P0094"
 BUILDS = ["t6mp_msstore"]
 ROOT_STATE, ROWS, ROW_COUNT = 0x1425A1DF8, 0x143C26390, 0x143C3D520
 ITEMS, RANKS, RANK_LAST = 0x1443B2110, 0x143C470B0, 0x143C47CB0
