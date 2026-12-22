@@ -57,6 +57,13 @@ STORE_OFFSETS = {
     # PhysConstraint is 8 bytes longer in the Store (STORE_ELEMENT_SIZES), so the header's 16 inline constraints
     # take 0xC90 bytes, the size the Store's table gives
     'PhysConstraints': (0xC90, {}),
+    # animscriptfunc takes 8 bytes in the Store (the server's int32 at +0x14), so what follows it moves by 8 and
+    # pathnode_t is 0xB0. 1401FD840 loads the constant part as 0x50 bytes and reads totalLinkCount at +0x44 and Links
+    # at +0x48. Checked on values: TranZit's nodes converted from Steam's zone equal the Store's (test_x86_to_store.py)
+    'pathnode_constant_t': (0x50, {'animscriptfunc': 0x18, 'vOrigin': 0x20, 'fAngle': 0x2C, 'forward': 0x30,
+                                   'fRadius': 0x38, 'minUseDistSq': 0x3C, 'wOverlapNode': 0x40,
+                                   'totalLinkCount': 0x44, 'Links': 0x48}),
+    'pathnode_t': (0xB0, {'dynamic': 0x50, 'transient': 0x80}),
 }
 
 # Element structs the Store lays out larger than the prediction, with the same fields: the size each Store loader
@@ -67,7 +74,6 @@ STORE_ELEMENT_SIZES = {
                        'The Store aligns it to 16'),
     'GfxSurface': (0x60, '14020D3B0 loads surfaces as count * 0x60 and the material at +0x30 (predicted: the same, '
                          'size 0x58). Aligned to 16'),
-    'pathnode_t': (0xB0, '1401FDCB0 loads (nodeCount + 128) * 0xB0 (predicted 0xA8). Aligned to 16'),
     'PhysConstraint': (0xC8, '140200140 loads num_constraints * 200; the element loader 1401FC5E0 reads targetname, '
                              'target_ent1/2, target_bone1/2 and the material at the predicted offsets (predicted '
                              'size 0xC0): 8 more bytes at the end'),
