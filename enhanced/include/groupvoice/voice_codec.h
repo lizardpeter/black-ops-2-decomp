@@ -1,4 +1,4 @@
-// The enhanced build's voice codec (P0090): Opus, one decoder for each player.
+// The enhanced build's voice codec (P0102): Opus, one decoder for each player.
 #pragma once
 
 enum

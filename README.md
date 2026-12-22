@@ -272,8 +272,8 @@ The [patch ledger](records/patches.tsv) lists the affected builds, functions and
 | [P0001](tests/enhanced/test_voice.py) | **Windows microphone** | Leave system recording levels and mute settings untouched when voice chat starts or shuts down. |
 | [P0055](tests/enhanced/test_mic_mute.py) | **In-game mute** | `winvoice_mic_mute` stops new audio at capture before it enters the voice queue or a WebM stream. |
 | [P0056](tests/enhanced/test_mic_mute.py) | **Microphone gain** | Clamp amplified samples to the signed 16-bit range to prevent loud audio from wrapping into distortion. |
-| [P0090](tests/enhanced/test_voice_path.py) | **Voice codec** | Opus at 48 kHz and 64 kbit/s instead of Speex, with a decoder for each player and lost packets made up for. |
-| [P0091](tests/enhanced/test_voice_path.py) | **Voice delay** | Send each frame at once and buffer less: 86 ms from microphone to speaker in the test instead of 229, before the network. |
+| [P0102](tests/enhanced/test_voice_path.py) | **Voice codec** | Opus at 48 kHz and 64 kbit/s instead of Speex, with a decoder for each player and lost packets made up for. |
+| [P0103](tests/enhanced/test_voice_path.py) | **Voice delay** | Send each frame at once and buffer less: 86 ms from microphone to speaker in the test instead of 229, before the network. |
 | [P0053](tests/enhanced/test_camera_enable.py) | **Camera capture** | Report success to the Lua interface when the WebM camera and its image are ready. |
 | [P0048](tests/enhanced/test_script_variables.py) | **Script variables** | Make all 262,143 preallocated child variable slots usable in Multiplayer and Zombies. |
 

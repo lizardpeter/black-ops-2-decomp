@@ -1,4 +1,4 @@
-"""P0090 and P0091 (B0182 to B0185): voice chat is Opus at 48 kHz, with a decoder for each player and less delay.
+"""P0102 and P0103 (B0194 to B0197): voice chat is Opus at 48 kHz, with a decoder for each player and less delay.
 
 A driver plays the game's part around the whole voice path, frame by frame on one clock: Voice_Init, the microphone
 (a DirectSound capture buffer it fills), Voice_GetLocalVoiceData, and on the other side Voice_IncomingVoiceData_Platform
@@ -19,7 +19,7 @@ import x64_driver
 from harness import OBJECTS
 
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
-PATCH = "P0090"  # and P0091
+PATCH = "P0102"  # and P0103
 
 RATE, FRAME_MS = 48000, 16  # the test's sound; the game's frame
 MESSAGE_ROOM = 0x4EC - 8    # CL_WriteVoicePacket's buffer less its header
@@ -309,7 +309,7 @@ def check_heard_clearly_and_sooner(ctx):
 
 
 def check_silence_after_the_last_word(ctx):
-    """B0185: longer than the buffer, so the original's holds old sound where this one's ends."""
+    """B0197: longer than the buffer, so the original's holds old sound where this one's ends."""
     packets = sending(ctx, True).packets()
     again = packets + [(when + MS, who, bytes([p[0] + len(packets) & 255]) + p[1:]) for when, who, p in packets[:-3]]
     end = max(when for when, _, _ in again) - 1000
@@ -336,7 +336,7 @@ def check_lost_packets_are_made_up_for(ctx):
 
 
 def check_players_talking_at_once(ctx):
-    """B0182: the original's one decoder mixes them up."""
+    """B0194: the original's one decoder mixes them up."""
     for enhanced in (True, False):
         a, b = sending(ctx, enhanced, 1).packets(0), sending(ctx, enhanced, 2).packets(1)
         alone = Run(ctx, enhanced, schedule=a, ms=MS + 320).out[0]

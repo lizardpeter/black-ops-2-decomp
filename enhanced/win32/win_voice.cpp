@@ -48,7 +48,7 @@ void Mixer_InitWaveInLineInfo()
 // B0010 / P0065: the original indexes s_clientSamples and s_clientTalkTime before its (assert-only) talker range
 // check, so an out-of-range talker reads and writes past the 18-entry arrays. The bounds check runs before the
 // arrays are touched.
-// P0090: a packet is one Opus frame, decoded by the talker's own decoder with any frame lost before it made up for.
+// P0102: a packet is one Opus frame, decoded by the talker's own decoder with any frame lost before it made up for.
 int Voice_IncomingVoiceData_Platform(SessionData *, ClientNum_t talker, unsigned char *data, int packetDataSize)
 {
 	short decodedData[VOICE_FRAME_SAMPLES * (VOICE_MAX_CONCEALED + 1)];

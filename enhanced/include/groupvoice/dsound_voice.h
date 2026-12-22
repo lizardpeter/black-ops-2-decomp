@@ -1,4 +1,4 @@
-// The Store's voice buffers and as much of DirectSound's interfaces as the enhanced voice devices call (P0091).
+// The Store's voice buffers and as much of DirectSound's interfaces as the enhanced voice devices call (P0103).
 #pragma once
 #include <stddef.h>
 

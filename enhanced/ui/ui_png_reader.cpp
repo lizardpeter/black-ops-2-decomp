@@ -1,4 +1,4 @@
-// ui/ui_png_reader.cpp, enhanced (P0089, B0179 to B0181): the PNG reader behind the menus' downloaded thumbnails, on
+// ui/ui_png_reader.cpp, enhanced (P0101, B0191 to B0193): the PNG reader behind the menus' downloaded thumbnails, on
 // libpng 1.6.59. The file and the names are made up: no build has symbols for it.
 //
 // The Store's thumbnail viewer (UI_ScreenshotThumbnailViewerUpdate's counterpart, 1404141E0) downloads a picture, fills
@@ -13,10 +13,10 @@
 // callback, then PngReader_Close, whose cleared png tells the viewer there is no picture.
 //
 // What changes besides the version:
-// - B0179: the original's error handler longjmps to a setjmp in PngReader_Open, which has returned by the time
+// - B0191: the original's error handler longjmps to a setjmp in PngReader_Open, which has returned by the time
 //   png_read_png runs: any damaged picture jumped into a dead stack frame.
-// - B0180: its read function copied from the download without looking at its size.
-// - B0181: the done callback handles 8-bit RGB and RGBA only, and steps through its RGBA output by the source's row size,
+// - B0192: its read function copied from the download without looking at its size.
+// - B0193: the done callback handles 8-bit RGB and RGBA only, and steps through its RGBA output by the source's row size,
 //   so RGB rows overlapped and other formats were left unwritten. Every picture is given to it as 8-bit RGBA.
 #ifdef T6_STORE
 #include "t6_static.h"

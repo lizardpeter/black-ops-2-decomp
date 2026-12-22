@@ -141,20 +141,20 @@ reconstructed for both Store builds with a differential test over every command 
 (`tests/differential/test_cg_servercmds_mp.py`); Store MP and ZM (`docs/security.md`,
 `tests/enhanced/test_cg_servercmds_mp.py`).
 
-**P0088, zlib (B0178).** Decompression (zones, messages, downloads) runs zlib 1.4 instead of the exe's 1.2.3 from 2005.
+**P0100, zlib (B0190).** Decompression (zones, messages, downloads) runs zlib 1.4 instead of the exe's 1.2.3 from 2005.
 Nothing visible changes. [How it fits behind the exe's callers](external-libraries.md#current-releases-in-the-enhanced-build).
 
-**P0089, downloaded thumbnails (B0179 to B0181).** Thumbnails are decoded by libpng 1.6.59. A damaged one shows as a
+**P0101, downloaded thumbnails (B0191 to B0193).** Thumbnails are decoded by libpng 1.6.59. A damaged one shows as a
 failed thumbnail, where the original jumped into a stack frame that had already returned, and one cut off no longer reads
 past the download. PNG formats the original drew wrongly (RGB, grey, palette, 16-bit) come out right.
 
-**P0090, voice chat is Opus (B0182).** 48 kHz from microphone to speaker at 64 kbit/s (`sv_voiceQuality` 3, the default;
+**P0102, voice chat is Opus (B0194).** 48 kHz from microphone to speaker at 64 kbit/s (`sv_voiceQuality` 3, the default;
 0 to 9 is 40 to 88), where the original recorded 16 kHz and ran Speex at about 15 kbit/s. Every player has a decoder of
 their own: the original shared one, so two players talking at once garbled each other. Lost packets are made up for.
 Everyone in the match needs this build to hear each other. Sending costs up to about 90 kbit/s for each listener the
 game sends to directly, headers included.
 
-**P0091, voice arrives sooner (B0183 to B0185).** 86 ms from microphone to speaker in the test, plus the network, instead
+**P0103, voice arrives sooner (B0195 to B0197).** 86 ms from microphone to speaker in the test, plus the network, instead
 of 229: frames are sent as they are made instead of ten at a time, and playback starts with 80 ms waiting instead of 187.
 The old sound the original repeated for a moment when a voice ran out is gone.
 
