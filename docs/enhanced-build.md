@@ -553,7 +553,7 @@ they know both sides of a call. The build covers the two cases that ended the ga
   the exe widen them (`widen` in tools/build_recon.py). Functions returning a struct by value and arguments past the
   fourth are not covered.
 
-## Unlock everything (P0094)
+## Unlock everything (P0114)
 
 `/unlockall` in the console (multiplayer, once Online has loaded your stats) unlocks everything that is earned: top
 prestige and level, every weapon, perk and scorestreak, all attachments with the weapons at their top level, every
@@ -588,7 +588,7 @@ launch option and no separate program. The first lookup of a Demonware host star
   the profile's folder where no file name the client gives can reach. The name is not part of it: it is the `name`
   setting (P0025), read from controller 0's live user record. There is never an Xbox user, so the enhanced runtime
   initialisation (InitializeApiImpl, once the save path is known) sets the client's XUID, `s_gdkUserXuid`, from the
-  account (P0095; the Store stores it only in its Xbox sign-in completion, B0172). The account loads before the game
+  account (P0115; the Store stores it only in its Xbox sign-in completion, B0172). The account loads before the game
   has started Winsock, so the service's setup (its lock, CNG, the folders) comes apart from the lobby, which still
   starts on the first lookup. An online server would make the account instead, and the local copy would say who
   the player is before it is reached.
@@ -641,12 +641,12 @@ launch option and no separate program. The first lookup of a Demonware host star
   The files themselves move over HTTPS to those URLs (`https://fileshare.demonware.local/put/<slot>`, `get/`,
   `delete/`, `summary-put/`, `summary-get/`, and `publisher/<n>` for the publisher's), and the Store client's HTTP never reached the network: its WinHTTP
   worker (140877550) first asks XNetworkingQuerySecurityInformationForUrlUtf16Async about the URL and only starts the
-  request (140874870) in that query's callback, which without GDK networking never comes. P0090 replaces
+  request (140874870) in that query's callback, which without GDK networking never comes. P0110 replaces
   bdHTTPRequest::start (`BdStartHttpRequest`, `enhanced/demonware/bd_http_request.cpp`): it builds the same response
   object and answers the service's URLs in process (a PUT of the size preUpload was told, 200; a GET, the file; a
   DELETE, the record and its files gone; anything else of ours 404), and fails the rest as a connection error, as
   before. The client lists a player's files only for a non-zero XUID, which the Store has only from an Xbox sign-in;
-  with the GDK blocked it stayed 0 and every listing was skipped (B0172); P0095 sets it from the account. In the Wine run Custom Games' Save said "The custom
+  with the GDK blocked it stayed 0 and every listing was skipped (B0172); P0115 sets it from the account. In the Wine run Custom Games' Save said "The custom
   game was saved successfully", its slots showed 1 / 5, the File Manager listed and deleted it, and Change Game
   Mode > Saved loaded it back with its rules. The File Manager's Author line stays empty (not yet traced; the
   metadata carries the gamertag).
