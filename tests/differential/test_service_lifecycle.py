@@ -448,3 +448,53 @@ CASES.append({
                                          (1, True, False), (2, True, True), (3, True, False))
     ],
 })
+
+
+# bdRemoteTask::deserializeTaskReply: the results go to an array or a list, each read by its own method
+RESULTS, RESULT_VTABLE, RESULT_LIST = OBJECTS + 0x8000, OBJECTS + 0x9000, OBJECTS + 0x9100
+PROCESSOR, PROCESSOR_VTABLE = OBJECTS + 0x9400, OBJECTS + 0x9500
+READ_RESULT, RESULT_SIZE, PROCESS_RESULT = METHOD + 0x100, METHOD + 0x200, METHOD + 0x300
+
+
+def reply_state(count, most, where="array", processor=False, size=None, references=1, processed=1):
+    """A reply that says it has `count` results, for a task that has room for `most`."""
+    def setup(w):
+        payload = b"".join(struct.pack("<BI", 8, v) for v in (count, count + 5))
+        reply_buffer(w, len(payload) if size is None else size)
+        w.write(PAYLOAD, payload)
+        w.write(REPLY + 0x30, b"\1")  # each value has its type before it
+        w.u32(REPLY + 8, references)
+        w.u32(REPLY + 0xC, 0)
+        w.write(TASK, bytes(0x60))
+        if where == "array":
+            w.u64(TASK + 0x28, RESULTS)
+        elif where == "list":
+            w.u64(TASK + 0x30, RESULT_LIST)
+        w.u32(TASK + 0x3C, most)
+        w.u64(TASK + 0x48, 0x1122334455)
+        w.u64(TASK + 0x58, PROCESSOR if processor else 0)
+        for i in range(64):
+            w.u64(RESULTS + 0x20 * i, RESULT_VTABLE)
+            w.u64(RESULT_LIST + 8 * i, RESULTS + 0x20 * (63 - i))
+        w.u64(RESULT_VTABLE + 8, READ_RESULT)
+        w.u64(RESULT_VTABLE + 16, RESULT_SIZE)
+        w.u64(PROCESSOR, PROCESSOR_VTABLE)
+        w.u32(PROCESSOR + 8, processed)
+        w.u64(PROCESSOR_VTABLE + 8, PROCESS_RESULT)
+    return setup
+
+
+REPLY_FAKES = {**LOG_FAKE, RELEASE: lambda mu: 0, READ_RESULT: lambda mu: 1, RESULT_SIZE: lambda mu: 0x20,
+               PROCESS_RESULT: lambda mu: get32(mu, PROCESSOR + 8)}
+REPLY_OBSERVE = {**LOG_OBSERVE, RELEASE: "qi", READ_RESULT: "q", RESULT_SIZE: "q", PROCESS_RESULT: "qqi"}
+REPLY_STATES = [
+    (0, 4), (3, 4), (4, 4), (9, 4), (1, 0), (0, 4, "array", True), (3, 4, "array", True), (9, 4, "array", True),
+    (0, 4, "list"), (3, 4, "list"), (9, 4, "list"), (2, 4, "list", True), (0, 0, "none"), (2, 0, "none"),
+    (3, 4, "array", False, 0), (3, 4, "array", False, 5), (3, 4, "array", True, 7), (3, 4, "array", False, None, 2),
+    (0, 4, "array", True, None, 1, 0), (3, 4, "array", True, None, 1, 0)]
+
+CASES += [
+    {"name": "BdRemoteTaskDeserializeReply", "ret": "bool", "builds": ["t6mp_msstore", "t6zm_msstore"],
+     "fakes": REPLY_FAKES, "observe": REPLY_OBSERVE,
+     "inputs": [{"args": [TASK, INPUT], "setup": reply_state(*state)} for state in REPLY_STATES]},
+]

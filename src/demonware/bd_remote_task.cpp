@@ -1,30 +1,11 @@
 #ifdef T6_STORE
-#include "demonware/bd_reference.h"
+#include "demonware/bd_remote_task.h"
 #include <string.h>
 
-extern "C" void BdPlatformLog(int, const char *, const char *, const char *, const char *, int, const char *, ...);
 extern "C" void BdFree(void *);
 
 namespace
 {
-struct ByteBuffer
-{
-	BdReferencable reference;
-	const unsigned char *data;
-	unsigned size;
-	const unsigned char *cursor;
-};
-
-struct RemoteTask
-{
-	BdReferencable reference;
-	unsigned char beforeState[0x1c - sizeof(BdReferencable)];
-	unsigned state;
-	BdReferencable *reply;
-	unsigned char beforeTransaction[0x48 - 0x28];
-	unsigned long long transaction;
-};
-
 struct TaskNode
 {
 	RemoteTask *task;
@@ -45,16 +26,7 @@ struct TaskManager
 	unsigned long long connectionId;
 };
 
-static_assert(__builtin_offsetof(ByteBuffer, cursor) == 0x20);
-static_assert(__builtin_offsetof(RemoteTask, state) == 0x1c);
-static_assert(__builtin_offsetof(RemoteTask, transaction) == 0x48);
 static_assert(__builtin_offsetof(TaskManager, connectionId) == 0x70);
-
-void ReleaseOwned(BdReferencable *&reference)
-{
-	if (reference && reference->release())
-		reference = nullptr;
-}
 }
 
 extern "C" bool BdBytePackerRemoveBuffer(const unsigned char *source, unsigned sourceSize, unsigned offset,
@@ -106,6 +78,53 @@ extern "C" void BdRemoteTaskAcceptReply(RemoteTask *task, BdReferencable **reply
 	}
 	task->transaction = transaction;
 	ReleaseOwned(*reply);
+}
+
+// bdRemoteTask::deserializeTaskReply: how many results the server sent, how many it has in all, then the results. It
+// reads no more of them than were asked for, but numResults stays what the server said, and the game's callbacks loop
+// up to it: B0202.
+extern "C" bool BdRemoteTaskDeserializeReply(RemoteTask *task, BdReferencable **reply)
+{
+	constexpr char source[] =
+		R"(d:\workspace\outrun\t6\pc\dev\code\DemonWareGDK\bdLobby\bdRemoteTaskManager\bdRemoteTask.cpp)";
+	auto *buffer = reinterpret_cast<ByteBuffer *>(*reply);
+	bool ok = BdByteBufferReadUInt32(buffer, &task->numResults);
+	unsigned count = 0;
+	if (ok && task->numResults)
+	{
+		ok = BdByteBufferReadUInt32(buffer, &task->totalNumResults);
+		if (ok && task->result)
+		{
+			const unsigned size = task->result->vtable->sizeOf(task->result);
+			auto *result = reinterpret_cast<unsigned char *>(task->result);
+			count = task->numResults < task->maxNumResults ? task->numResults : task->maxNumResults;
+			for (unsigned i = 0; i < count; ++i, result += size)
+				ReadTaskResult(reinterpret_cast<TaskResult *>(result), *reply);
+		}
+		else if (ok && task->resultList)
+		{
+			count = task->numResults < task->maxNumResults ? task->numResults : task->maxNumResults;
+			for (unsigned i = 0; i < count; ++i)
+				ReadTaskResult(task->resultList[i], *reply);
+			ReleaseOwned(*reply);
+			return true;
+		}
+		else if (ok)
+		{
+			BdPlatformLog(1, "warn/", "remote task", source, "bdRemoteTask::deserializeTaskReply", 0x102,
+			              "Received task result but have nowhere to deserialize to (transaction ID: %I64u).",
+			              task->transaction);
+			ReleaseOwned(*reply);
+			return true;
+		}
+	}
+	if (ok && task->resultProcessor)
+		ok = task->resultProcessor->vtable->processResult(task->resultProcessor, task->result, count);
+	if (!ok)
+		BdPlatformLog(2, "err/", "remote task", source, "bdRemoteTask::deserializeTaskReply", 0x112,
+		              "Failed to deserialize task results (transaction ID: %I64u)!", task->transaction);
+	ReleaseOwned(*reply);
+	return ok;
 }
 
 extern "C" void BdPendingTaskPop(TaskQueue *queue)
