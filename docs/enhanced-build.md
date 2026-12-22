@@ -143,6 +143,11 @@ count itself, past their arrays (B0202). The count is now held to what was asked
 After these, every row of records/bugs.tsv marked `security`, `crash` or `hang` is fixed, except the console typewriter's
 (B0084), which no Store exe has, and the two marked `keep` (B0094, B0121).
 
+**P0113 to P0115, the renderer's device, Lua file names, samplers.** What the renderer makes with its device is checked when
+it is made and released when it goes: a restart of the renderer used to leave behind its lighting volumes and index buffers
+(B0123), and to reset the brightness (B0056). A Lua file name can't run past its buffer (B0052), nor a sampler's filter
+past its table (B0117).
+
 **P0097, kick and gun sway (B0199).** The original moves the view's kick and the gun in the hands by the frame's time, so
 at 1000 FPS a shot kicked the view 6 to 13% less than at 60 or 200, and the gun was up to a degree away.
 

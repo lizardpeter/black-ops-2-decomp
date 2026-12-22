@@ -249,11 +249,18 @@ bool s_enhancedFileRead;
 }  // namespace
 
 // src: Store MP 1406B1680 LUI_CoD_GetRawFile. Enhanced (P0024): the FFOTD script's name gives the enhanced build's Lua,
-// and the alias the real script. Otherwise the original's, its missing length check included (B0052).
+// and the alias the real script. P0114 (B0052): no file has a name that doesn't fit the buffer, so such a name finds
+// none; the original wrote it past the buffer. Otherwise the original's.
 XAssetHeader LUI_CoD_GetRawFile(const char *filename)
 {
 	char lowered[1024];
 	const size_t len = strlen(filename);
+	if (len >= sizeof(lowered))
+	{
+		XAssetHeader none;
+		none.rawfile = nullptr;
+		return none;
+	}
 	for (size_t i = 0; i < len; i++)
 		lowered[i] = (char)tolower(filename[i]);
 	lowered[len] = 0;

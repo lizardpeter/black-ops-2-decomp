@@ -768,12 +768,11 @@ bool R_InitHardware(const GfxWindowParms *wndParms)
 	StoreCmdBufContext context = gfxCmdBufContext;
 	R_SetRenderTarget(&context, 2);
 	LeaveCriticalSection(&s_criticalSectionDxDevice);
-	if (store_gammaBrightness != 0.9f)
-	{
-		Dvar_SetFloatFromSource(r_brightness, 0.9f, DVAR_SOURCE_INTERNAL);
+	// B0056: 0.9 only when no brightness was set yet; a restart keeps the player's
+	if (store_gammaBrightness == 0.0f)
 		store_gammaBrightness = 0.9f;
-		s_gammaNeedUpdate = true;
-	}
+	Dvar_SetFloatFromSource(r_brightness, store_gammaBrightness, DVAR_SOURCE_INTERNAL);
+	s_gammaNeedUpdate = true;
 	R_InitScene();
 	store_14071E6E0();
 	DX(windows)[DX(windowCount)].hwnd = wndParms->hwnd;
@@ -823,12 +822,17 @@ bool R_CreateForInitOrReset()
 	gfxvk::Renderer *const renderer = gfxvk::g_renderer;
 	R_InitRenderTargets();
 	RB_InitOcclusionQueries();
-	// RB_StreamInit: an image that doesn't register is dereferenced (bugs.tsv B0057)
+	// RB_StreamInit
 	for (int i = 0; i < 32; ++i)
 	{
 		char name[64];
 		Com_sprintf(name, sizeof(name), "%s%d", "streaming_temp_image_", i);
 		GfxImage *const image = Image_Register(name, 0);
+		if (image == nullptr)  // B0057
+		{
+			Com_Printf(8, "^1The image %s is missing\n", name);
+			R_FatalInitError();
+		}
 		s_tempRenderTargets[i].image = image;
 		image->streaming = 3;
 		s_tempRenderTargets[i].pad = -1;
@@ -908,8 +912,7 @@ void R_ReleaseDxResources()
 	DX(backBuffer) = nullptr;
 	for (int i = 0; i < DX(windowCount); ++i)
 	{
-		gfxvk::ReleaseTargetView(&renderer->targets, static_cast<gfxvk::TargetView *>(static_cast<void *>(DX(windows)[i].view)), renderer->device.frameNumber);
-		DX(windows)[i].view = nullptr;
+		DX(windows)[i].swapChain = nullptr;  // the original's one release of the swap chain; null here
 	}
 	R_ShutdownRenderTargets();
 	if (modelLightGlob.image != nullptr)
@@ -1221,7 +1224,7 @@ void R_ShutdownInternal()
     R_ResetModelLighting();
     store_world=nullptr;
     store_142C3E760=nullptr;
-    if(store_shutdownDestroyWindow!=0){  // (the freed buffers keep their pointers: bugs.tsv B0083)
+    if(store_shutdownDestroyWindow!=0){  // B0083: what is freed is forgotten
         if(store_streamThreadsStarted){
             store_streamThreadsStarted=false;
             store_140727FA0(0,true);
@@ -1247,22 +1250,31 @@ void R_ShutdownInternal()
         }
         for(int i=0;i<4;++i){
             VirtualFree(modelLightGlob.pixelFreeBits[i],0,0x8000u);
+            modelLightGlob.pixelFreeBits[i]=nullptr;
         }
         VirtualFree(modelLightGlob.lightingOrigins,0,0x8000u);
+        modelLightGlob.lightingOrigins=nullptr;
         VirtualFree(modelLightGlob.lightingInfo,0,0x8000u);
+        modelLightGlob.lightingInfo=nullptr;
         for(int i=0;i<2;++i){
             if(s_backEndData[i].commands!=nullptr){
                 VirtualFree(*reinterpret_cast<void **>(s_backEndData[i].commands),0,0x8000u);  // its first field
+                *reinterpret_cast<void **>(s_backEndData[i].commands)=nullptr;
             }
         }
         for(int i=0;i<7;++i){
             VirtualFree(store_1427E6A50[i],0,0x8000u);
+            store_1427E6A50[i]=nullptr;
         }
         VirtualFree(store_1427E6A88,0,0x8000u);
+        store_1427E6A88=nullptr;
         VirtualFree(store_1427E6A90,0,0x8000u);
+        store_1427E6A90=nullptr;
         for(unsigned int i=0;i<gfxCfg.maxClientViews;++i){
             VirtualFree(store_14266ADE0[i],0,0x8000u);
+            store_14266ADE0[i]=nullptr;
             VirtualFree(store_1427E6A98[i],0,0x8000u);
+            store_1427E6A98[i]=nullptr;
         }
     }
     LeaveCriticalSection(&s_criticalSectionDxDevice);

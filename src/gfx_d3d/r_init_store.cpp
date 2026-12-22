@@ -85,12 +85,12 @@ void R_ReleaseDxResources()
         IUnknown_Release(DX(backBuffer));
         DX(backBuffer)=nullptr;
     }
-    // the back buffer's view, which R_InitRenderTargets stored here without a reference (bugs.tsv B0122)
+    // the windows' swap chains: the only release of dx.swapChain, which R_InitRenderTargets stores in the first
     for(int i=0;i<DX(windowCount);++i){
         do{
-            IUnknown_Release(DX(windows)[i].view);
+            IUnknown_Release(DX(windows)[i].swapChain);
             bool retry=alwaysfails!=0;
-            DX(windows)[i].view=nullptr;
+            DX(windows)[i].swapChain=nullptr;
             if(!retry)break;
         }while(true);
     }
