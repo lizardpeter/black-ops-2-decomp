@@ -115,6 +115,8 @@ def build(tmp):
                     str(ROOT / "enhanced/demonware/local_codtv.cpp"),
                     str(ROOT / "enhanced/demonware/local_fileshare.cpp"),
                     str(ROOT / "enhanced/demonware/local_motd_image.cpp"),
+                    str(ROOT / "enhanced/demonware/local_leaderboards.cpp"),
+                    str(ROOT / "enhanced/demonware/local_profiles.cpp"),
                     str(ROOT / "enhanced/demonware/local_account.cpp"),
                     str(HERE / "host_shim.cpp"), "-o", str(so)], check=True)
     return C.CDLL(str(so))
@@ -834,6 +836,165 @@ def check_films(svc, key):
     print("films: streamed, recorded, summary and tags, downloaded; given up; the newest 50 kept", flush=True)
 
 
+def check_leaderboards(svc, key):
+    """bdStats: each way of merging a row, the three reads, ranks and names, and what is refused."""
+    me, file = 0x2100000000000001, 0x5436460000000190
+
+    def task(number, args):
+        return lobby_task(svc, key, bytes([4, 3, number]) + args + b"\0")
+
+    def u32(v): return b"\x08" + struct.pack("<I", v)
+    def u64(v): return b"\x0a" + struct.pack("<Q", v)
+
+    def row(board, entity, how, rating, columns):
+        return u32(board) + u64(entity) + bytes([3, how, 9]) + struct.pack("<q", rating) + \
+            b"".join(b"\x07" + struct.pack("<i", c) for c in columns)
+
+    def rows(results, count, columns):
+        out = []
+        for _ in range(count):
+            assert results[0] == 10 and results[9] == 9 and results[18] == 10 and results[27] == 16, results[:40]
+            entity, rating, rank = (struct.unpack_from("<Q", results, 1)[0], struct.unpack_from("<q", results, 10)[0],
+                                    struct.unpack_from("<Q", results, 19)[0])
+            end = results.index(b"\0", 28)
+            name = results[28:end]
+            assert results[end + 1] == 8
+            age = struct.unpack_from("<I", results, end + 2)[0]
+            results = results[end + 6:]
+            values = []
+            for _ in range(columns):
+                assert results[0] == 7
+                values.append(struct.unpack_from("<i", results, 1)[0])
+                results = results[5:]
+            out.append((entity, rating, rank, name, age, values))
+        return out, results
+
+    def read(board, columns=10):
+        status, count, results = task(3, u32(board) + u64(0x9000000000001) + u64(me))
+        assert status == 0, status
+        return rows(results, count, columns)[0]
+    a, b = [5, -3, 7, 0, 0, 0, 0, 0, 0, 9], [2, 4, 9, 0, 0, 0, 0, 0, 0, -1]
+    assert read(7) == [], "a row nobody wrote"
+    # one write of eight boards, as many as there are bdWriteType values, then another over them, 60 seconds later
+    assert task(1, b"".join(row(100 + how, me, how, 50, a) for how in range(8)))[0] == 0
+    svc.p.unix += 60
+    assert task(1, b"".join(row(100 + how, me, how, 40, b) for how in range(8)))[0] == 0
+    svc.p.unix += 5
+    merged = [(40, b), (90, [x + y for x, y in zip(a, b)]), (50, [max(x) for x in zip(a, b)]),
+              (40, [min(x) for x in zip(a, b)])]
+    for how, (rating, columns) in enumerate(merged):
+        assert read(100 + how) == [(me, rating, 1, b"Player", 5, columns)], (how, read(100 + how))
+        # ..._WHEN_RATING_INCREASE: 40 isn't over 50
+        assert read(104 + how) == [(me, 50, 1, b"Player", 65, a)], (how, read(104 + how))
+    assert task(1, row(105, me, 5, 60, b))[0] == 0
+    assert read(105) == [(me, 110, 1, b"Player", 0, merged[1][1])], read(105)
+
+    # ranks: by rating, on the board's own rows; a board with other columns
+    assert task(1, row(200, file, 0, 3, [1, 2]) + row(200, me, 0, 8, [3, 4]))[0] == 0
+    status, count, results = task(4, u32(200) + u64(1) + u32(301))
+    got, rest = rows(results, count, 2)
+    assert [(e, r, k, n, c) for e, r, k, n, _, c in got] == [(me, 8, 1, b"Player", [3, 4]), (file, 3, 2, b"", [1, 2])]
+    status, count, results = task(4, u32(200) + u64(2) + u32(1))
+    assert (status, count) == (0, 1) and rows(results, 1, 2)[0][0][0] == file
+
+    # the pairs read: a row, or an error and the entity's ID
+    status, count, results = task(11, u32(2) + u64(file) + u64(5) + u32(1) + u32(200))
+    assert (status, count) == (0, 2)
+    assert results[:10] == u32(200) + u32(0)
+    got, rest = rows(results[10:], 1, 2)
+    assert got[0][0] == file and rest[:5] == u32(200) and rest[5:10] != u32(0) and rest[10:19] == u64(5), rest
+
+    # refused, and nothing of it kept
+    for bad in (b"", row(300, me, 0, 1, a) + row(301, me, 8, 1, a), row(300, me, 0, 1, a) + u32(301),
+                row(300, me, 0, 1, a * 2)):
+        assert task(1, bad)[0] != 0, bad
+    assert read(300) == []
+    assert task(9, u32(1))[0] == 108
+
+    # votes: a like on a saved custom game, its likes, the history, and none left once it is deleted
+    def vote(number, args): return lobby_task(svc, key, bytes([0x37, 3, number]) + args + b"\0")
+    def u16(v): return b"\x06" + struct.pack("<H", v)
+    def s(text): return b"\x10" + text + b"\0"
+    def blob(data): return b"\x13" + u32(len(data)) + data
+    def fileshare(number, args): return lobby_task(svc, key, bytes([0x32, 3, number]) + args + b"\0")
+
+    def save(slot):
+        assert fileshare(5, s(b"g") + u16(slot) + u32(4) + u16(5) + blob(b"7abd" * 8) + s(b""))[0] == 0
+        out, size = C.create_string_buffer(64), C.c_uint(0)
+        url = f"https://fileshare.demonware.local/put/{slot}".encode()
+        assert svc.lib.TestFileshareHttp(url, b"game", 4, out, 64, C.byref(size)) == 200
+        assert fileshare(6, s(b"g") + u16(slot) + u16(0) + s(b"") + u32(4) + u16(5) + blob(b"") +
+                         b"\x6e" + u32(0) + bytes(4) + s(b""))[0] == 0
+        return 0x5436460000000000 | slot
+
+    def likes(entity):
+        status, count, results = task(11, u32(1) + u64(entity) + u32(1) + u32(4_000_000_005))
+        assert (status, count) == (0, 1) and results[:5] == u32(4_000_000_005)
+        if results[5:10] != u32(0):
+            return None
+        got, rest = rows(results[10:], 1, 0)
+        assert got[0][0] == entity and rest[:9] == u64(me) and rest[9:17] == s(b"Player"), rest[:40]
+        average, total = struct.unpack_from("<I", rest, 18)[0], struct.unpack_from("<I", rest, 23)[0]
+        up = int(total * average / 1000 + 0.5)  # 1407F94C0
+        return up, total - up
+
+    def history(category, offset=0, most=200):
+        status, count, results = vote(3, u16(category) + u32(offset) + u32(most))
+        assert status == 0, status
+        return [(struct.unpack_from("<Q", results, 14 * i + 1)[0], results[14 * i + 10],
+                 struct.unpack_from("<H", results, 14 * i + 12)[0]) for i in range(count)]
+    game = save(401)
+    assert history(0) == [] and likes(game) is None
+    assert vote(1, u64(game) + b"\x03\x0a")[0] == 0 and vote(2, u64(77) + b"\x03\x00" + u16(4))[0] == 0
+    assert likes(game) == (1, 0) and likes(77) == (0, 1)
+    assert history(0) == [(game, 10, 5), (77, 0, 4)] and history(5) == [(game, 10, 5)] and history(0, 1) == [(77, 0, 4)]
+    assert vote(1, u64(game) + b"\x03\x00")[0] == 0 and likes(game) == (0, 1), "a changed vote"
+    assert vote(1, u64(game) + b"\x03\x0b")[0] != 0 and vote(1, b"")[0] != 0
+    save(401)
+    assert likes(game) is None, "the file saved over it kept its vote"
+    print("leaderboards: rows merged each way, read by player, rank and pairs; votes: likes, history, gone with the file")
+
+
+def check_profiles(svc, key):
+    """bdProfiles and bdCounter: no profile until the player's is set, then as it was set; counters add up. And the
+    small ones: no linked YouTube or Twitch account, the event log acknowledged."""
+    me, other = LOCAL_USER, 0x9000000000001
+
+    def task(service, number, args): return lobby_task(svc, key, bytes([service, 3, number]) + args + b"\0")
+    def u32(v): return b"\x08" + struct.pack("<I", v)
+    def u64(v): return b"\x0a" + struct.pack("<Q", v)
+    def i64(v): return b"\x09" + struct.pack("<q", v)
+    def profile(data): return b"\x07" + struct.pack("<i", 2) + b"\x13" + u32(len(data)) + data
+    assert task(8, 1, u64(me))[:2] == (800, 0), "BD_NO_PROFILE_INFO_EXISTS makes the client start a profile"
+    card = bytes(i * 7 & 0xFF for i in range(1024))
+    assert task(8, 3, profile(card[:1000]))[0] != 0 and task(8, 3, b"")[0] != 0 and task(8, 1, b"")[0] == 4
+    assert task(8, 1, u64(me))[0] == 800
+    assert task(8, 3, profile(card))[0] == 0
+    status, count, results = task(8, 1, u64(other) + u64(me))
+    want = u64(me) + profile(card)
+    assert (status, count) == (0, 1) and results[:len(want)] == want
+    assert task(8, 1, u64(other))[:2] == (800, 0)
+    assert task(8, 9, b"")[0] == 108
+
+    def totals(ids):
+        status, count, results = task(0x17, 2, b"".join(map(u32, ids)))
+        assert (status, count) == (0, len(ids))
+        assert all(results[14 * i:14 * i + 5] == u32(c) and results[14 * i + 5] == 9 for i, c in enumerate(ids))
+        return [struct.unpack_from("<q", results, 14 * i + 6)[0] for i in range(count)]
+    assert totals([5, 6]) == [0, 0]
+    assert task(0x17, 1, u32(5) + i64(3) + u32(9) + i64(1 << 40))[0] == 0
+    assert task(0x17, 1, u32(5) + i64(-1))[0] == 0
+    assert task(0x17, 1, u32(5) + i64(100) + u32(6))[0] != 0 and task(0x17, 1, b"")[0] != 0
+    assert totals([9, 5, 6]) == [1 << 40, 2, 0]
+    assert len(totals(list(range(474)))) == 474, "all of the game's counters"
+
+    for service, number in ((0x21, 2), (0x1F, 3)):
+        status, count, results = task(service, number, b"")
+        assert (status, count) == (0, 1) and results[:2] == b"\x01\x00"
+    assert task(0x43, 5, u32(1))[:2] == (0, 0) and task(0x21, 1, b"")[0] == 108
+    print("profiles: started, kept and read; counters added up; no linked accounts", flush=True)
+
+
 def check_publisher_folder(svc, key):
     """A folder of publisher files in place of the generated ones."""
     svc.p.folder = True
@@ -878,6 +1039,8 @@ def main(exe, write=False):
         check_codtv()
         check_fileshare(svc, traffic.KEY)
         check_films(svc, traffic.KEY)
+        check_leaderboards(svc, traffic.KEY)
+        check_profiles(svc, traffic.KEY)
         check_motd_image(svc, traffic.KEY)
         check_account_owner(svc, traffic.KEY)
         check_account(svc)

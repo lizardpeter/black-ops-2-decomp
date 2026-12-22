@@ -164,6 +164,7 @@ bool Remove(Store store, Record *record)
 	FileName(name, summaryNames[store], record->slot);
 	DeleteFileshareFile(name);
 	Index &index = s_indexes[store];
+	ForgetVote(idPrefix[store] | record->slot);
 	const unsigned i = unsigned(record - index.records);
 	memmove(record, record + 1, (index.count - i - 1) * sizeof(Record));
 	--index.count;
@@ -290,6 +291,8 @@ bool RecordUpload(PendingUpload *u, const u8 *metadata, unsigned metadataSize, u
 {
 	Index &index = s_indexes[u->store];
 	Record *record = FindSlot(u->store, u->slot);
+	if (record)
+		ForgetVote(idPrefix[u->store] | u->slot);  // the votes were for the file that was here
 	const unsigned now = unsigned(UnixTime());
 	const unsigned created = record ? record->created : now;
 	if (!record)
@@ -843,6 +846,14 @@ bool ParsePath(const char *path, const char *kind, unsigned &slot)
 	return slot <= 0xFFFF;
 }
 }  // namespace
+
+unsigned FileCategory(u64 id)
+{
+	Load();
+	Store store;
+	const Record *record = FindId(id, store);
+	return record ? record->category : 0;
+}
 
 void FileshareTask(u8 task, const u8 *p, unsigned n, Reply &r)
 {

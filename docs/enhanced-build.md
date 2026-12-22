@@ -856,12 +856,12 @@ A loopback Wine run of the multiplayer client at the main menu, the services nam
 | 0C/06 | bdTitleUtilities getServerTime | the time |
 | 1B/03 | bdDML getUserHierarchicalData | "Local" |
 | 1C/01, 1C/04 | bdGroup setGroups, getGroupCounts (the player counts) | the local player's groups, counted |
-| 17/02 | bdCounter getCounterTotals | not available |
+| 17/02, 17/01 | bdCounter getCounterTotals, incrementCounters | the totals, kept |
 | 44/01 | bdRichPresence set | kept |
-| 08/01 | bdProfiles (public profile) | not available |
-| 21/02, 1F/03 | bdYouTube isRegistered, bdTwitch (every 10 to 20 s) | not available |
-| 43/05 | bdEventLog recordEventsMixed | not available |
-| 04/03 | bdStats (leaderboards) | not available |
+| 08/01, 08/03 | bdProfiles getPublicInfos, setPublicInfo (the player card: rank, kills, wins, emblem, Combat Record background) | the local player's; `BD_NO_PROFILE_INFO_EXISTS` until it is set, which makes the client start one |
+| 21/02, 1F/03 | bdYouTube isRegistered, bdTwitch isLinked (every 10 to 20 s) | no |
+| 43/05 | bdEventLog recordEventsMixed | acknowledged |
+| 04/01, 04/03, 04/04 | bdStats writeStats, readStatsByEntityID, readStatsByRank (board 60000) | the rows, kept; the Store has no other leaderboards (B0204) |
 | 15/05 | bdMatchMaking findSessions (Find Match) | no sessions |
 | 32/0E, 32/01 | bdContentStreaming listFilesByOwners, getFileMetaDataByID | the local player's files |
 | 32/05, 32/06 | bdContentStreaming preUpload, postUpload (Custom Games' Save) | a URL, then the file's ID |
@@ -871,11 +871,14 @@ A loopback Wine run of the multiplayer client at the main menu, the services nam
 | 3A/11, 3A/12 | bdPooledStorage preUploadSummary, postUploadSummary | a URL, then acknowledged |
 | 3A/01, 3A/09, 3A/13 | bdPooledStorage getPooledMetaDataByID, preDownload, preDownloadSummary | the film or its summary, and its URL |
 | 34/05 | bdTags searchByTags (Recent Games) | the matching films' IDs |
-| 04/0B | bdStats (a file's likes and views) | not available |
+| 04/0B | bdStats readStatsByLeaderboardIDsAndEntityIDs (a file's likes and views) | the file's votes; no views |
 | 32/03, 32/0A | bdContentStreaming listAllPublisherFiles, preDownloadPublisherFile (the MOTD's image) | the image and its URL |
-| 37/03 | bdVoteRank getVoteHistory (fileshare votes) | none |
+| 37/01, 37/02, 37/03 | bdVoteRank submitRating, submitCategorizedRating, getVoteHistory (likes and dislikes) | the votes, kept |
 | 15/01 | bdMatchMaking createSession (hosting) | a new session ID |
 | 15/02, 15/0C, 15/03 | bdMatchMaking updateSession, updateSessionPlayers, deleteSession | acknowledged |
+
+The public profile is what the player card in the Barracks' corner and the Combat Record show; multiplayer and Zombies
+share one, kept as `publicprofile` with the fileshare's files, beside `leaderboards`, `votes` and `counters`.
 
 ### Startup timing
 

@@ -17,7 +17,9 @@
 //   bundles (with the message of the day) and the globe's heatmap), server time (0x0C/6), region (0x1B/3: "Local"),
 //   groups (0x1C/1 set, 0x1C/4 counts: the player counts), matchmaking (0x15/5 findSessions: none, so the client hosts; 0x15/1 createSession: a
 //   new 8-byte session ID; 0x15/2, 3, 12 update, delete, update players: acknowledged), content streaming (0x32:
-//   the fileshare, local_fileshare.cpp) and vote history (0x37/3: none).
+//   the fileshare, local_fileshare.cpp), leaderboards and votes (4, 0x37: local_leaderboards.cpp), public profiles
+//   and counters (8, 0x17: local_profiles.cpp), linked YouTube and Twitch accounts (0x21/2, 0x1F/3: none) and the
+//   event log (0x43/5: acknowledged and dropped).
 //   Everything else, the bandwidth test included, gets BD_SERVICE_NOT_AVAILABLE.
 // (the Store builds, and tests/demonware's host build)
 #if defined(T6_STORE) || defined(T6_HOST_TEST)
@@ -534,20 +536,35 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 {
 	if (service == 0x26 && task == 4)
 		return;  // the console report: acknowledged, not kept
+	if (service == 0x43 && task == 5)
+		return;  // the event log (the publisher's telemetry): acknowledged, not kept
 	if (service == 0x44 && task == 1)
 		r.status = UpdatePresence(p, n);
 	else if (service == 0x44 && task == 2)
 		QueryPresence(p, n, r);
 	else if (service == 0x51 && (task == 2 || task == 6 || task == 8))
 		return;  // the local profile has no league teams or team members
-	else if (service == 0x37 && task == 3)
-		return;  // bdVoteRank getVoteHistory: the local player hasn't voted on anything
+	else if (service == 0x37)
+		core::VoteTask(task, p, n, r);  // votes on files (local_leaderboards.cpp)
 	else if (service == 0x32)
 		core::FileshareTask(task, p, n, r);  // content streaming: the fileshare (local_fileshare.cpp)
 	else if (service == 0x34)
 		core::TagsTask(task, p, n, r);  // tags: a search for files (local_fileshare.cpp)
 	else if (service == 0x3A)
 		core::PooledStorageTask(task, p, n, r);  // pooled storage: the films of matches (local_fileshare.cpp)
+	else if (service == 0x08)
+		core::ProfileTask(task, p, n, r);  // public profiles (local_profiles.cpp)
+	else if (service == 0x17)
+		core::CounterTask(task, p, n, r);  // counters (local_profiles.cpp)
+	else if ((service == 0x21 && task == 2) || (service == 0x1F && task == 3))
+	{
+		// bdYouTube isRegistered, bdTwitch isLinked: no account of either is linked
+		r.results.Byte(core::typeBool);
+		r.results.Byte(0);
+		r.count = 1;
+	}
+	else if (service == 0x04)
+		core::StatsTask(task, p, n, r);  // leaderboards (local_leaderboards.cpp)
 	else if (service == 0x15 && task == 5)
 		return;  // findSessions: there are no other sessions, so the client hosts its own
 	else if (service == 0x15 && task == 1)
