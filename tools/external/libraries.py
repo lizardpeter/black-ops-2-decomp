@@ -73,7 +73,7 @@ LIBRARIES = [
 ]
 
 # Current releases, linked into the enhanced Store DLLs by tools/build_recon.py --enhanced (docs/external-libraries.md).
-# units are compiled as C with flags. Their globals are private to the DLL (never matched to the exe's by name).
+# units (or the lists sources names in upstream's own .mk files) are compiled as C with flags. Their globals are private to the DLL (never matched to the exe's by name).
 ENHANCED = [
     dict(name="zlib (enhanced)", version="1.4", dir="zlib-1.4", license="Zlib",
          url="https://github.com/madler/zlib", commit="99623ef7097352da7993ba614161fd6a311e046e",
@@ -89,4 +89,15 @@ ENHANCED = [
          includes=["config/libpng-1.6.59", "libpng-1.6.59", "zlib-1.4"], flags=["-DZ_PREFIX", "-DZ_SOLO"],
          note="replaces the thumbnail reader's libpng (enhanced/ui/ui_png_reader.cpp); reading only, "
               "config/libpng-1.6.59/t6.dfa"),
+    dict(name="opus", version="1.6.1", dir="opus-1.6.1", license="BSD-3-Clause",
+         url="https://github.com/xiph/opus", commit="22244de5a79bd1d6d623c32e72bf1954b56235be",
+         files=["AUTHORS", "COPYING", "LICENSE_PLEASE_READ.txt", "README", "*_sources.mk", "*_headers.mk", "celt", "silk",
+                "src", "include", ":!celt/arm/*", ":!celt/mips/*", ":!celt/tests/*", ":!silk/arm/*", ":!silk/mips/*",
+                ":!silk/fixed/arm/*", ":!silk/fixed/mips/*", ":!silk/tests/*", ":!src/*_demo.c"],
+         sources=["celt_sources.mk:CELT_SOURCES", "celt_sources.mk:CELT_SOURCES_SSE", "celt_sources.mk:CELT_SOURCES_SSE2",
+                  "silk_sources.mk:SILK_SOURCES", "silk_sources.mk:SILK_SOURCES_FLOAT", "opus_sources.mk:OPUS_SOURCES",
+                  "opus_sources.mk:OPUS_SOURCES_FLOAT"],
+         includes=["config/opus", "opus-1.6.1/include", "opus-1.6.1/celt", "opus-1.6.1/silk", "opus-1.6.1/silk/float",
+                   "opus-1.6.1/src", "opus-1.6.1"], flags=["-DHAVE_CONFIG_H"],
+         note="voice chat, in place of Speex 1.1.9 (enhanced/groupvoice/voice_codec.cpp)"),
 ]

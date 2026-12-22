@@ -2,10 +2,13 @@
 //
 // The server's Record_QueueAudioDataForEncoding (0068BDA0) with, in the Store, a copy of every block fed to a
 // running WebM stream's audio first, and Voice_SendVoiceData, IN_IsTalkKeyHeld, CL_VoiceTransmit, Encode_GetFrameSize,
-// Encode_Sample and Client_SendVoiceData inlined (without their warnings).
+// Encode_Sample and Client_SendVoiceData inlined (without their warnings). Here the samples are 48 kHz and the codec Opus
+// (P0102), and a frame is sent as soon as it is encoded (P0103).
 #define T6_SOURCE "groupvoice/record.cpp"
 #ifdef T6_STORE
 #include "client/client.h"
+#include "groupvoice/dsound_voice.h"
+#include "groupvoice/voice_codec.h"
 #include "qcommon/qcommon.h"
 #include "t6_static.h"
 #include "universal/dvar.h"
@@ -15,21 +18,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
-
-// The capture callback's block (server audioSample_t, 0x20 bytes; the buffer pointer widens it here)
-struct audioSample_t
-{
-	unsigned char *buffer;
-	int lengthInBytes;
-	int lengthInSamples;
-	int bytesPerSample;
-	int frequency;
-	bool stereo;
-	int channels;
-	int sampleOffset;
-};
-static_assert(offsetof(audioSample_t, lengthInBytes) == 0x8 && offsetof(audioSample_t, bytesPerSample) == 0x10 &&
-              offsetof(audioSample_t, sampleOffset) == 0x20 && sizeof(audioSample_t) == 0x28, "audioSample_t");
 
 struct ClientVoicePacket_s
 {
@@ -58,19 +46,12 @@ struct WebMStream
 };
 static_assert(offsetof(WebMStream, writing) == 0x113FC8 && offsetof(WebMStream, readers) == 0x113FCC, "WebMStream");
 
-struct SpeexBits;
-
 T6_GLOBAL voiceCommunication_t cl_voiceCommunication[1];
 T6_GLOBAL const dvar_t *const cl_voice;
 T6_GLOBAL const dvar_t *const sv_voiceQuality;
 T6_GLOBAL float voice_current_voicelevel;  // the last block's average level, for the voice meter
 T6_GLOBAL float voice_current_scaler;      // winvoice_mic_scaler's value, kept by Voice_GetLocalVoiceData
-extern void *g_encoder __asm__("t6s@groupvoice/encode.cpp@@g_encoder");       // encode.cpp's statics
-extern SpeexBits encodeBits __asm__("t6s@groupvoice/encode.cpp@@encodeBits");
 T6_GLOBAL int g_encoder_quality;
-T6_GLOBAL int g_frame_size;
-T6_GLOBAL char enc_buffer[0x1000];
-T6_GLOBAL int enc_buffer_pos;
 T6_GLOBAL short partial_audio_buffer[0x1000];
 T6_GLOBAL int samples_in_partial_audio_buffer;
 extern kbutton_t playersKb[1][NUM_BUTTONS] __asm__("t6s@client/cl_input.cpp@@playersKb");
@@ -86,11 +67,6 @@ void CL_VoiceTransmit(LocalClientNum_t localClientNum);
 void CL_WriteVoicePacket(LocalClientNum_t localClientNum);
 // name made up: queues 16-bit mono samples on the stream's audio track
 void WebM_Stream_QueueVoiceAudio(unsigned char *audio, const short *samples, unsigned int count);
-int speex_encoder_ctl(void *state, int request, void *ptr);
-void speex_bits_reset(SpeexBits *bits);
-int speex_encode_int(void *state, short *in, SpeexBits *bits);
-int speex_bits_write(SpeexBits *bits, char *bytes, int maxLength);
-
 // Dvar_GetInt, inlined: an integer, a bool, a float truncated or a string read with atoi
 static int Record_DvarInt(const dvar_t *dvar)
 {
@@ -105,68 +81,128 @@ static int Record_DvarInt(const dvar_t *dvar)
 	return atoi(dvar->current.string);
 }
 
+namespace {
+
+enum
+{
+	// CL_WriteVoicePacket builds its message in 0x4EC bytes and cuts off what doesn't fit; its header takes 8, and
+	// each packet a byte more than its size
+	MESSAGE_BYTES = 1200,
+	MESSAGE_PACKETS = 10,
+
+	WEBM_RATIO = 3,  // the stream's audio track is 16 kHz
+	WEBM_BLOCK = 0x800,
+	FILTER_TAPS = 60,
+};
+
+// Low-pass at 7 kHz for the 3:1 step down to 16 kHz: 48 dB or more down from 9 kHz (a Kaiser-windowed sinc, summing to
+// 32768)
+const short s_filter[FILTER_TAPS] = {
+	12, 16, 2, -28, -49, -28, 36, 99, 93, -10, -149, -202, -81, 165, 347,
+	268, -92, -493, -572, -145, 571, 1014, 667, -462, -1660, -1829, -189, 3086, 6779, 9218,
+	9218, 6779, 3086, -189, -1829, -1660, -462, 667, 1014, 571, -145, -572, -493, -92, 268,
+	347, 165, -81, -202, -149, -10, 93, 99, 36, -28, -49, -28, 2, 16, 12,
+};
+
+short s_filterPast[FILTER_TAPS - 1];  // the last samples of the block before
+int s_filterPhase;                    // how many samples of the next block come before the next one kept
+
+void WebM_FeedVoice(const short *samples, int count)
+{
+	short out[WEBM_BLOCK];
+	int made = 0;
+	int at = s_filterPhase;
+	for (; at < count; at += WEBM_RATIO)
+	{
+		int sum = 1 << 14;
+		for (int tap = 0; tap < FILTER_TAPS; ++tap)
+		{
+			const int from = at - tap;
+			sum += s_filter[tap] * (from >= 0 ? samples[from] : s_filterPast[FILTER_TAPS - 1 + from]);
+		}
+		sum >>= 15;
+		out[made++] = static_cast<short>(sum > 32767 ? 32767 : sum < -32768 ? -32768 : sum);
+		if (made == WEBM_BLOCK)
+		{
+			WebM_Stream_QueueVoiceAudio(store_webmStream->audio, out, made);
+			made = 0;
+		}
+	}
+	s_filterPhase = at - count;
+	if (made)
+		WebM_Stream_QueueVoiceAudio(store_webmStream->audio, out, made);
+	short past[FILTER_TAPS - 1];
+	for (int i = 0; i < FILTER_TAPS - 1; ++i)
+	{
+		const int from = count - (FILTER_TAPS - 1) + i;
+		past[i] = from >= 0 ? samples[from] : s_filterPast[FILTER_TAPS - 1 + from];
+	}
+	memcpy(s_filterPast, past, sizeof(past));
+}
+
+void SendQueued()
+{
+	voiceCommunication_t &voiceOut = cl_voiceCommunication[0];
+	if (voiceOut.voicePacketCount <= 0)
+		return;
+	CL_WriteVoicePacket(LOCAL_CLIENT_0);
+	voiceOut.voicePacketCount = 0;
+	voiceOut.voicePacketLastTransmit = Sys_Milliseconds();
+}
+
+}  // namespace
+
 // 0068BDA0  groupvoice/record.cpp:52 (Store MP 14034C1B0, ZM 14034C960, the capture callback)
 // Scales the block by voice_current_scaler and takes its average level; hands it to a running WebM stream; then, with
-// cl_voice on and the talk key held, Speex-encodes it a frame at a time (a frame's worth of samples left over waits in
-// partial_audio_buffer for the next block) and queues each frame as a voice packet, sent every 200 ms or 10 packets.
-// Not held, the packets already queued are sent. Returns the bytes encoded.
-// src: Store MP 14034C1B0, ZM 14034C960. Enhanced: P0055 (B0029), winvoice_mic_mute mutes the microphone here, in the
-// game's own capture. The original mute set the Windows recording devices' mute state, which P0001 (no device changes)
-// leaves alone, so nothing muted the Store build. Muted, a block is treated as silence the player isn't sending: its
-// level reads 0, it isn't fed to a WebM stream, and it is encoded and queued as if the talk key were up (the packets
-// already queued, from before the mute, are still sent). P0056 (B0012): a scaled sample is clipped to the 16-bit range
+// cl_voice on and the talk key held, encodes it a frame at a time (a frame's worth of samples left over waits in
+// partial_audio_buffer for the next block) and sends the packets. Not held, any packets still queued are sent. Returns
+// the bytes encoded.
+// Enhanced: P0055 (B0029), winvoice_mic_mute mutes the microphone here, in the game's own capture. The original mute
+// set the Windows recording devices' mute state, which P0001 (no device changes) leaves alone, so nothing muted the
+// Store build. Muted, a block is treated as silence the player isn't sending: its level reads 0, it isn't fed to a
+// WebM stream, and it is as if the talk key were up. P0056 (B0012): a scaled sample is clipped to the 16-bit range
 // instead of wrapping, so a gain above 1 (winvoice_mic_scaler allows up to 1.5 here) no longer turns loud samples into
-// their opposite sign. Unmuted, and with no sample out of range, this is the original.
+// their opposite sign. P0102: Opus. P0103 (B0195): the original held packets back for 200 ms or 10 of them; here they
+// go out with the block they were in. What was left over when the key came up isn't put before the next words.
 int Record_QueueAudioDataForEncoding(audioSample_t *sample)
 {
 	const bool muted = winvoice_mic_mute != nullptr && Dvar_GetBool(winvoice_mic_mute);
-	short audio_buffer[4096];
+	const int length = sample->lengthInSamples;
+	short *const samples = reinterpret_cast<short *>(sample->buffer);
 	voice_current_voicelevel = 0.0f;
-	if (sample->bytesPerSample == 2 && sample->lengthInSamples > 0)
+	if (sample->bytesPerSample != 2 || length <= 0)
+		return 0;
+	float level = 0.0f;
+	for (int i = 0; i < length; ++i)
 	{
-		float level;
-		int i = 0;
-		do
-		{
-			short *samples = reinterpret_cast<short *>(sample->buffer);
-			int scaled = static_cast<int>(static_cast<float>(samples[i]) * voice_current_scaler);
-			if (scaled > 32767)
-				scaled = 32767;
-			else if (scaled < -32768)
-				scaled = -32768;
-			samples[i] = static_cast<short>(scaled);
-			const int value = reinterpret_cast<short *>(sample->buffer)[i];
-			level = static_cast<float>(value < 0 ? -value : value) + voice_current_voicelevel;
-			voice_current_voicelevel = level;
-			++i;
-		} while (i < sample->lengthInSamples);
-		voice_current_voicelevel = level / static_cast<float>(sample->lengthInSamples);
+		int scaled = static_cast<int>(static_cast<float>(samples[i]) * voice_current_scaler);
+		if (scaled > 32767)
+			scaled = 32767;
+		else if (scaled < -32768)
+			scaled = -32768;
+		samples[i] = static_cast<short>(scaled);
+		level += static_cast<float>(scaled < 0 ? -scaled : scaled);
 	}
-	if (muted)
-		voice_current_voicelevel = 0.0f;
+	if (!muted)
+		voice_current_voicelevel = level / static_cast<float>(length);
 
 	// the block, to a running WebM stream's audio
-	const unsigned int bytes = static_cast<unsigned int>(sample->lengthInBytes);
-	unsigned char *const buffer = sample->buffer;
-	if (bytes <= 0x1000)
+	WebMStream *const stream = store_webmStream;
+	webm_threadHeap = store_webmHeap;
+	if (stream != nullptr && store_webmStreamState == 2 && !muted)
 	{
-		WebMStream *const stream = store_webmStream;
-		webm_threadHeap = store_webmHeap;
-		if (stream != nullptr && store_webmStreamState == 2 && !muted)
+		for (;;)
 		{
-			for (;;)
+			if (stream->writing == 0)
 			{
-				if (stream->writing == 0)
-				{
-					if (InterlockedIncrement(&stream->readers) == 1 && stream->writing == 0)
-						break;
-					InterlockedDecrement(&stream->readers);
-				}
-				Sleep(0);
+				if (InterlockedIncrement(&stream->readers) == 1 && stream->writing == 0)
+					break;
+				InterlockedDecrement(&stream->readers);
 			}
-			WebM_Stream_QueueVoiceAudio(store_webmStream->audio, reinterpret_cast<const short *>(buffer), bytes >> 1);
-			InterlockedDecrement(&store_webmStream->readers);
+			Sleep(0);
 		}
+		WebM_FeedVoice(samples, length);
+		InterlockedDecrement(&store_webmStream->readers);
 	}
 
 	// Voice_SendVoiceData
@@ -178,78 +214,51 @@ int Record_QueueAudioDataForEncoding(audioSample_t *sample)
 	// IN_IsTalkKeyHeld
 	if (!playersKb[0][KB_TALK].active || muted)
 	{
+		samples_in_partial_audio_buffer = 0;
 		if (cl_voiceCommunication[0].voicePacketCount != 0)
 			CL_VoiceTransmit(LOCAL_CLIENT_0);
 		return 0;
 	}
 
-	const int frameSize = g_frame_size;  // Encode_GetFrameSize
+	const int quality = Record_DvarInt(sv_voiceQuality);
+	if (quality != g_encoder_quality)
+	{
+		g_encoder_quality = quality;
+		VoiceCodec_SetQuality(quality);
+	}
+
+	voiceCommunication_t &voiceOut = cl_voiceCommunication[0];
 	int total = 0;
-	sample->sampleOffset = 0;
-	if (frameSize <= 0 || sample->lengthInBytes <= 0)
-		return 0;
-	int offset = 0;
-	int length = sample->lengthInSamples;
+	int queued = 0;  // bytes of the message so far
 	int partial = samples_in_partial_audio_buffer;
-	if (frameSize <= length + partial)
+	for (int offset = 0; offset < length;)
 	{
-		do
+		int copied = VOICE_FRAME_SAMPLES - partial;
+		if (copied > length - offset)
+			copied = length - offset;
+		memcpy(partial_audio_buffer + partial, samples + offset, copied * sizeof(short));
+		offset += copied;
+		partial += copied;
+		if (partial < VOICE_FRAME_SAMPLES)
+			break;
+		partial = 0;
+		unsigned char packet[VOICE_MAX_PACKET];
+		const int encoded = VoiceCodec_Encode(partial_audio_buffer, packet, sizeof(packet));
+		if (encoded <= 0)
+			continue;
+		if (queued + encoded + 1 > MESSAGE_BYTES || voiceOut.voicePacketCount >= MESSAGE_PACKETS)
 		{
-			const int bytesPerSample = sample->bytesPerSample;
-			int copied = 0;
-			if (partial != 0)
-			{
-				// the samples left from the last block start the frame (at most a frame less 4)
-				copied = partial >= frameSize - 4 ? frameSize - 4 : partial;
-				memcpy(audio_buffer, partial_audio_buffer, bytesPerSample * copied);
-				samples_in_partial_audio_buffer = 0;
-			}
-			memcpy(audio_buffer + copied, sample->buffer + bytesPerSample * offset,
-			       (frameSize - copied) * bytesPerSample);
-			sample->sampleOffset = offset - copied + frameSize;
-
-			// Encode_Sample
-			const int pos = enc_buffer_pos;
-			const int quality = Record_DvarInt(sv_voiceQuality);
-			if (quality != g_encoder_quality)
-			{
-				g_encoder_quality = quality;
-				speex_encoder_ctl(g_encoder, 4, &g_encoder_quality);  // SPEEX_SET_QUALITY
-			}
-			speex_bits_reset(&encodeBits);
-			speex_encode_int(g_encoder, audio_buffer, &encodeBits);
-			const int encoded = speex_bits_write(&encodeBits, enc_buffer + pos, 0x1000 - pos);
-			total += encoded;
-
-			// Client_SendVoiceData
-			if (static_cast<unsigned int>(encoded - 1) <= 0xFE)
-			{
-				voiceCommunication_t &voiceOut = cl_voiceCommunication[0];
-				memcpy(voiceOut.voicePackets[voiceOut.voicePacketCount].data, enc_buffer + enc_buffer_pos, encoded);
-				voiceOut.voicePackets[voiceOut.voicePacketCount].dataSize = encoded;
-				++voiceOut.voicePacketCount;
-				if (Sys_Milliseconds() - voiceOut.voicePacketLastTransmit >= 200 || voiceOut.voicePacketCount >= 10)
-				{
-					if (voiceOut.voicePacketCount > 0)
-					{
-						CL_WriteVoicePacket(LOCAL_CLIENT_0);
-						voiceOut.voicePacketCount = 0;
-					}
-					voiceOut.voicePacketLastTransmit = Sys_Milliseconds();
-				}
-			}
-			length = sample->lengthInSamples;
-			offset = sample->sampleOffset;
-			partial = samples_in_partial_audio_buffer;
-		} while (frameSize <= length - offset + partial);
+			SendQueued();
+			queued = 0;
+		}
+		ClientVoicePacket_s &next = voiceOut.voicePackets[voiceOut.voicePacketCount++];
+		memcpy(next.data, packet, encoded);
+		next.dataSize = encoded;
+		queued += encoded + 1;
+		total += encoded;
 	}
-	// what is left of the block waits for the next one
-	if (offset < length)
-	{
-		memcpy(partial_audio_buffer + partial, sample->buffer + sample->bytesPerSample * offset,
-		       (length - offset) * sample->bytesPerSample);
-		samples_in_partial_audio_buffer = partial + sample->lengthInSamples - sample->sampleOffset;
-	}
+	samples_in_partial_audio_buffer = partial;
+	SendQueued();
 	return total;
 }
 #endif

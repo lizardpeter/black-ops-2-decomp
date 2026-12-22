@@ -187,7 +187,12 @@ def external_objects(build_dir, arch):
     objs = []
     for lib in ENHANCED:
         src = ROOT / "external" / lib["dir"]
-        for unit in lib["units"]:
+        units = list(lib.get("units", []))
+        for ref in lib.get("sources", []):  # "file.mk:VARIABLE", a make variable listing sources
+            mk, var = ref.split(":")
+            text = (src / mk).read_text().replace("\\\n", " ")
+            units += re.search(rf"^{var}\s*=(.*)$", text, re.M).group(1).split()
+        for unit in units:
             obj = build_dir / "obj" / "external" / lib["dir"] / Path(unit).with_suffix(".obj")
             obj.parent.mkdir(parents=True, exist_ok=True)
             run("clang", "-std=c11", ARCH[arch]["triple"], *ARCH[arch]["cflags"], *COMMON, "-O2", "-w",
@@ -261,9 +266,10 @@ def import_slots(pe):
     return out
 
 
-# imports by ordinal, named (the exes import XInput by ordinal only)
+# imports by ordinal, named (the exes import XInput and DirectSound by ordinal only)
 BY_ORDINAL = {(dll, ordinal): name for dll in ("xinput1_3.dll", "xinput1_4.dll")
               for ordinal, name in ((2, "XInputGetState"), (3, "XInputSetState"), (4, "XInputGetCapabilities"))}
+BY_ORDINAL |= {("dsound.dll", 6): "DirectSoundCaptureCreate", ("dsound.dll", 11): "DirectSoundCreate8"}
 
 
 def hybrid_entry(exe_base):
