@@ -327,6 +327,8 @@ jobs:
           python tests/assets/test_x86_to_store.py originals/t6mp_msstore.exe /tmp/zones-tranzit
       - name: Steam's compiled scripts converted to the Store's form, against the Store's (tests/assets/test_script_to_store.py)
         run: python tests/assets/test_script_to_store.py /tmp/zones-scripts
+      - name: The script compiler on the game's own scripts (tests/assets/test_gsc.py)
+        run: python tests/assets/test_gsc.py /tmp/zones-scripts
       - name: Steam's menu Lua converted to the Store's form, against the Store's (tests/assets/test_hks_to_store.py)
         run: python tests/assets/test_hks_to_store.py /tmp/zones-scripts
       - name: Map render geometry, and t6zone world against world.py (tests/assets/test_world.py)

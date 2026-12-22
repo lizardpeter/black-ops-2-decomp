@@ -228,8 +228,13 @@ ALIGNMENT = re.compile(r'_ld\(0x143dea2c0, 8, (False|True)\)(, 64\)|\))* ?\+ \((
 
 
 class Converter(load.ZoneLoad):
-    def __init__(self, data, backing):
+    """edits: {name of a script or raw file: function from its Store form to what to put there instead}.
+    added: {name: Store form} of compiled scripts to add to the zone, behind its own assets."""
+
+    def __init__(self, data, backing, edits=None, added=None):
         super().__init__(data, backing)
+        self.edits, self.added = dict(edits or {}), dict(added or {})
+        self.adding = False                         # the asset being loaded is one of `added`: x86 has no place for it
         self.W = Widener(self._pointer)
         self.xfile = fastfile.parse_xfile(data)
         self.out = []                               # the Store zone, read by read
@@ -304,6 +309,10 @@ class Converter(load.ZoneLoad):
 
     def _place(self, x86, x86_size, x64, x64_size, t):
         b = self.block
+        if self.adding:
+            self.x64_pos[b] = x64 + x64_size
+            self.x64_end[b] = max(self.x64_end[b], self.x64_pos[b])
+            return
         if b != TEMP and x86_size:
             self.loads[b].append((x86, x86_size, x64, t))
         self.x86_pos[b], self.x64_pos[b] = x86 + x86_size, x64 + x64_size
@@ -428,6 +437,8 @@ class Converter(load.ZoneLoad):
         x86_size = count * self.W.x86(t)
         if self.file:
             x86_size = len(self.file[0])
+        elif self.forced == st('XAsset'):
+            x86_size -= len(self.added) * self.W.x86(t)
         x86, x64 = self._next(ptr)
         if self.block == TEMP and t in HEADERS:
             self.assets_open.append([ptr, len(self.out), 0])
@@ -517,7 +528,13 @@ class Converter(load.ZoneLoad):
         if not file.startswith(magic):
             return header                                   # text, the same in both
         try:
-            converted = rewrite(file[:-1]) + file[-1:]
+            converted = file
+            if not self.adding:
+                converted = rewrite(file[:-1]) + file[-1:]
+                if name in INLINE:
+                    edit = self.edits.pop(self.data[self.pos + len(header):start - 1].decode('latin1'), None)
+                    if edit:
+                        converted = edit(converted[:-1]) + converted[-1:]
         except (script_to_store.ScriptError, hks_to_store.LuaError) as error:
             raise ConvertError(str(error)) from error
         self.file = file, converted
@@ -579,9 +596,21 @@ class Converter(load.ZoneLoad):
                 if field == listing + 8:            # script strings become their ids
                     text = self._r(a, '<Q')[0]
                     self._w(a, '<Q', self._sl(None, [text, 0, len(self._cstr(text)) + 1]) if text else 0)
-        ptr = self._array(listing + 0x28, st('XAsset'), assets)
-        for a in range(ptr, ptr + 16 * assets, 16):
+        if self.added:
+            count = struct.pack('<I', assets + len(self.added))
+            self.mem.write(listing + 0x20, count)
+            self.out[0][0x20:0x24] = count
+            self._insert(self.pos + 8 * assets, struct.pack('<2I', ASSET_TYPES.index('scriptparsetree'), INLINE[0])
+                         * len(self.added))
+        ptr = self._array(listing + 0x28, st('XAsset'), assets + len(self.added))
+        for a in range(ptr, ptr + 16 * (assets + len(self.added)), 16):
             kind = self._r(a, '<I')[0]
+            if a == ptr + 16 * assets:
+                self.adding = True
+                self._insert(self.pos, b''.join(
+                    struct.pack('<3I', INLINE[0], len(script), INLINE[0])
+                    + name.encode('latin1') + b'\0' + script + b'\0'
+                    for name, script in self.added.items()))
             self._w(S.VAR_XASSET, '<Q', a)
             self._w(S.VAR_XASSET_HEADER, '<Q', a + 8)
             self._region(a + 8, 8, ('ptr', st(HEADER_STRUCTS[ASSET_TYPES[kind]])))
@@ -592,12 +621,18 @@ class Converter(load.ZoneLoad):
             except (ConvertError, EOFError) as error:
                 raise ConvertError(f'asset {(a - ptr) // 16} ({ASSET_TYPES[kind]}): {error}') from error
             self.assets.append((kind, self._r(a + 8, '<Q')[0]))
+        self.adding = False
         for k in range(self._r(S.DELAY_COUNT, '<I')[0]):
             self._read(self.M, self._r(S.DELAY_ARRAY + 16 * k, '<QI'))
         self._check()
         return self
 
+    def _insert(self, at, data):
+        self.data = self.data[:at] + data + self.data[at:]
+
     def _check(self):
+        if self.edits:
+            raise ConvertError(f'the zone has no {", ".join(self.edits)}')
         left = 0
         for read, at, value in list(self.waiting.values()) + self.stale:
             alias = self._alias(value)
@@ -644,12 +679,12 @@ def write_fastfile(zone, level=6):
     return bytes(out + bytes(0x40 + -len(out) % 0x40))
 
 
-def convert(data, name, backing):
-    """An x86 fastfile's bytes to the Store's zone data."""
+def convert(data, name, backing, edits=None, added=None):
+    """An x86 fastfile's bytes to the Store's zone data; `edits` and `added` as Converter has them."""
     zone = fastfile_encrypted.read_zone(data, name)
     if zone['order'] != '<':
         raise ConvertError('a console zone: only x86 zones are converted')
-    return Converter(zone['data'], backing).run().zone()
+    return Converter(zone['data'], backing, edits, added).run().zone()
 
 
 def main(argv):

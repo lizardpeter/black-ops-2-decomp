@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
 """The unreleased Zombies maps, from the community PC port's files to files the enhanced Store build loads.
 
-    zombies_dlc5.py <t6mp_msstore exe> <port folder> <output folder> [map...]
+    zombies_dlc5.py <game folder> <port folder> [map...] [--out <folder>]
 
-The port's folder holds PLUTO_T6 and BO2 as its "Beta 2" installs them. The output folder is laid out as the game's:
-copy what is in it over the game's folder, or give the game's folder itself. Without map names every map in the port's
-folder is done. Needs pycryptodome. Files already there are written again.
+The game's folder is the Store build's, with t6mp.exe (whose loaders do the converting) and zone/all/patch_zm.ff. The
+port's folder holds PLUTO_T6 and BO2 as its "Beta 2" installs them. Without map names every map in the port's folder is
+done. The files go into the game's folder, or with --out into another one laid out the same. None of the game's own
+files is changed. Needs pycryptodome.
 
     PLUTO_T6/mods/dlc5/mod_load.ff            -> zone/all/dlc5_load_zm.ff     (converted, x86_to_store.py)
-    PLUTO_T6/usermaps/<map>/<map>.ff          -> zone/all/<map>.ff            (converted)
+    PLUTO_T6/usermaps/<map>/<map>.ff          -> zone/all/<map>.ff            (converted, with the scripts below)
+    PLUTO_T6/usermaps/<map>/scripts, raw      -> in it                        (compiled, zombies_dlc5_scripts.py)
     PLUTO_T6/usermaps/<map>/en_<map>.ff       -> zone/english/en_<map>.ff     (converted)
     BO2/zone/all/mod_load.ipak, <map>.ipak    -> zone/all/                    (copied)
     BO2/sound/*                               -> sound/                       (copied, all maps')
 
-The port's loose scripts (usermaps/<map>/scripts, raw) are left out: the game has nothing that loads them yet.
-docs/enhanced-build.md, "The unreleased Zombies maps", has the rest.
+The port's two loose menu scripts (raw/ui, raw/ui_mp) are left out. docs/enhanced-build.md, "The unreleased Zombies
+maps", has the rest.
 """
+import argparse
 import multiprocessing
 import shutil
 import sys
@@ -24,6 +27,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent / d) for d in ('.', 'loaders')]
 import load  # noqa: E402
 import x86_to_store  # noqa: E402
+import zombies_dlc5_scripts  # noqa: E402
 
 PACK, PACK_ZONE = 'mod_load', 'dlc5_load_zm'
 
@@ -41,26 +45,36 @@ def plan(port, maps):
     return zones, copies
 
 
-def convert(exe, source, target):
-    zone = x86_to_store.convert(source.read_bytes(), source.stem, load.image(exe))
+def convert(game, port, source, target):
+    edits = added = None
+    if source.stem.startswith('zm_'):
+        patch = game / 'zone' / 'all' / zombies_dlc5_scripts.PATCH
+        scripts = zombies_dlc5_scripts.MapScripts(port, source.stem, source, patch)
+        edits, added = scripts.edits, scripts.added
+        print(f'{source.stem}: {len(scripts.compiled)} scripts compiled', flush=True)
+    zone = x86_to_store.convert(source.read_bytes(), source.stem, load.image(game / 't6mp.exe'), edits, added)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(x86_to_store.write_fastfile(zone))
 
 
-def main(argv):
-    if len(argv) < 4:
-        print(__doc__, file=sys.stderr)
-        return 2
-    exe, port, out = argv[1], Path(argv[2]), Path(argv[3])
-    maps = argv[4:] or sorted(d.name for d in (port / 'PLUTO_T6' / 'usermaps').glob('zm_*'))
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('game', type=Path)
+    parser.add_argument('port', type=Path)
+    parser.add_argument('maps', nargs='*')
+    parser.add_argument('--out', type=Path)
+    args = parser.parse_args(argv)
+    game, port, out = args.game, args.port, args.out or args.game
+    maps = args.maps or sorted(d.name for d in (port / 'PLUTO_T6' / 'usermaps').glob('zm_*'))
     zones, copies = plan(port, maps)
-    missing = [str(f) for f, _ in zones + copies if not f.is_file()]
+    needed = [game / 't6mp.exe', game / 'zone' / 'all' / zombies_dlc5_scripts.PATCH]
+    missing = [str(f) for f in needed + [f for f, _ in zones + copies] if not f.is_file()]
     if missing or not maps:
         print('not found:', *(missing or [port / 'PLUTO_T6' / 'usermaps' / 'zm_*']), sep='\n  ', file=sys.stderr)
         return 1
     for source, target in zones:
         # a process for each, since a map takes a few GB that Python does not give back
-        job = multiprocessing.get_context('spawn').Process(target=convert, args=(exe, source, out / target))
+        job = multiprocessing.get_context('spawn').Process(target=convert, args=(game, port, source, out / target))
         job.start()
         job.join()
         if job.exitcode:
@@ -75,4 +89,4 @@ def main(argv):
 
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv))
+    sys.exit(main())

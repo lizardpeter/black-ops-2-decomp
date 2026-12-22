@@ -44,6 +44,11 @@ The menus' scripts are raw files of Havok Script bytecode (docs/assets/lui.md), 
 is: 4 bytes on x86, 8 in the Store. `tools/assets/hks_to_store.py` widens the two values that are one, a function's
 instruction count and a string's length, and pads the instructions to 4 bytes again.
 
+## Adding and changing scripts
+
+`convert` can also change scripts while it converts a zone, and add compiled ones behind the zone's own assets. The
+added ones go through the same loaders, and take no part in the x86 positions that the references are worked out from.
+
 ## How it is checked
 
 - **Positions.** The x86 position of every load is tracked; blocks 1 to 7 must end at exactly the sizes in the x86
@@ -54,6 +59,8 @@ instruction count and a string's length, and pads the instructions to 4 bytes ag
   assets of eight types whose data did not change (all 404 materials, the path nodes, lights, barriers...) are equal
   field for field. By hand, the world, collision, models, animations and effects differ only where the builds do:
   rounding in rebuilt collision trees, script string ids, and rebalanced weapons and effects.
+- **Added scripts.** The same test adds a script to TranZit and changes one. The Store's loaders read both, and the 435
+  assets are still equal.
 - **Scripts.** `tests/assets/test_script_to_store.py` (CI) converts the 606 scripts Steam and the Store both have in
   four zones. 603 come out as the Store's byte for byte, apart from the source checksum and the padding; the source of
   the other 3 changed. All 11,258 Steam functions end where their checksums say.

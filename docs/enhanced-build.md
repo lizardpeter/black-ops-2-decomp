@@ -658,7 +658,7 @@ has put their files in the game's folder. The repo has no map files. *Not yet ru
 
 The files come from the community PC port ("Zombies Declassified", Beta 2), converted once:
 
-    python tools/assets/zombies_dlc5.py <t6mp.exe> <port folder> <game folder> [zm_prototype ...]
+    python tools/assets/zombies_dlc5.py <game folder> <port folder> [zm_prototype ...]
 
 - **The pack.** The game's own start-up loads `<pack>_load_zm` for every pack the player owns. The exe still has DLC 5
   in that list, with its flag (0x100) and name, but never registers it. P0116 registers it when
@@ -670,9 +670,16 @@ The files come from the community PC port ("Zombies Declassified", Beta 2), conv
 - **The maps.** A map the exe's built-in list (140911060) does not have counts as one of the base game's, so nothing
   refuses to start it (1401B5DC0). Zones a map does not come with (`so_zclassic_<map>`, `faction_<name>_zm`) are
   skipped, as the game does for any that is not there.
-- **Not done yet:** the port's loose scripts, which fix and add to the maps and which Plutonium loads for it. The
-  port's own map selection script is not used: `patch_ui_zm`, where the original is, outranks a pack's zone, and P0117
-  does what it changed.
+- **The port's scripts.** 72 loose scripts fix and add to the maps, and Plutonium compiles and starts them for the
+  port. Here they are compiled beforehand (docs/assets/gsc.md) and put into each map's zone, with one more script that
+  starts them, which the map's own script includes. The game finds, links and runs them as it does its own. Where they
+  replace a function of `patch_zm` (`_zm_weapons`, on two maps), the map has a changed copy of that script: a map's zone
+  (rank 39) outranks `patch_zm` (34), so it is used while the map is loaded and at no other time. One difference: a
+  script's `main` runs after the map's here, before it in the port. Theirs replace functions, which is already done by
+  then, and set a dvar.
+- **Not used:** the port's two loose menu scripts (`mainlobby.lua`, `scoreboard.lua`). The port's own map
+  selection script is not used either: `patch_ui_zm`, where the original is, outranks a pack's zone, and P0117 does
+  what it changed.
 
 ## Local Demonware service
 

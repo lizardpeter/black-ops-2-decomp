@@ -379,4 +379,4 @@ Order:
    nine maps convert and the Store's loaders read them. Still to do: a converter of its own that needs no exe.
 3. **Register the pack: done** (docs/enhanced-build.md, "The unreleased Zombies maps"), only when the files are there.
    Still to do: run a map in the game.
-4. Loose GSC and CSC scripts, which the community port gets from Plutonium.
+4. **The port's loose GSC and CSC scripts: done** (docs/assets/gsc.md), compiled into the maps' zones.
