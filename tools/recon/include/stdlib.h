@@ -5,6 +5,8 @@
 
 #ifdef __cplusplus
 extern "C" {
+#else
+typedef __WCHAR_TYPE__ wchar_t;  // a keyword in C++
 #endif
 
 int atoi(const char *str);

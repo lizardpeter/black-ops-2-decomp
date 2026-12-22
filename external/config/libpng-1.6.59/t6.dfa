@@ -1,0 +1,20 @@
+# libpng 1.6.59 for the enhanced build: read one image from memory, whatever its format, as 8-bit RGBA.
+# No writing, files, gamma, text or colour profile chunks: those are parsed past, never kept.
+# pnglibconf.h beside this is upstream's own output: configure, then `make DFA_XTRA=<this file> pnglibconf.h` with
+# external/zlib-1.4 on the include path.
+everything = off
+option SEQUENTIAL_READ on
+option READ_16BIT on
+option READ_tRNS on
+option READ_EXPAND on
+option READ_STRIP_16_TO_8 on
+option READ_GRAY_TO_RGB on
+option READ_FILLER on
+option FIXED_POINT on
+option FLOATING_ARITHMETIC off
+option USER_LIMITS on
+option SET_USER_LIMITS on
+option BENIGN_ERRORS on
+option ERROR_TEXT on
+option WARNINGS on
+option EASY_ACCESS on
