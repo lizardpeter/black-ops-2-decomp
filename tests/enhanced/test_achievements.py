@@ -1,5 +1,5 @@
-"""P0091: awarding an achievement with no Xbox services context does nothing (B0179: the original faulted)."""
-PATCH = "P0091"
+"""P0111: awarding an achievement with no Xbox services context does nothing (B0179: the original faulted)."""
+PATCH = "P0111"
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 NAME = "store_Live_GiveAchievement"
 
