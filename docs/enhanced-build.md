@@ -143,6 +143,34 @@ count itself, past their arrays (B0202). The count is now held to what was asked
 After these, every row of records/bugs.tsv marked `security`, `crash` or `hang` is fixed, except the console typewriter's
 (B0084), which no Store exe has, and the two marked `keep` (B0094, B0121).
 
+**P0113 to P0115, the renderer's device, Lua file names, samplers.** What the renderer makes with its device is checked when
+it is made and released when it goes: a restart of the renderer used to leave behind its lighting volumes and index buffers
+(B0123), and to reset the brightness (B0056). A Lua file name can't run past its buffer (B0052), nor a sampler's filter
+past its table (B0117).
+
+**P0120, sharp text (B0206).** The game ships its fonts for a 720-line screen only and stretches them. The enhanced build
+makes the font texture again when the fonts load and when the resolution changes:
+
+- **The letters** are drawn from outlines recovered from the game's own largest font. All its fonts but the console's are
+  that typeface, the italics slanted by 20 degrees (measured: each size matches the large one's shapes), so small text has
+  the large letters' detail.
+- **The size** is twice the screen's, with mips. The second mip is the screen's own size, one texel a pixel for text at its
+  normal size; larger text has the first to draw from.
+- **The layout** doesn't change: every letter keeps its place in the texture, its size and its spacing.
+- It takes about a second of processor time, on eight threads, once.
+
+**Registers the exe keeps across calls.** The Store exes are built with link-time code generation, which keeps values in
+volatile registers across a call when it knows the callee leaves them alone. The replacements for R_CullBoxLeaf (P0070)
+and the pose conversions (P0073) used those registers, and every match crashed as it started from 19 to 22 December
+2026. The loader now enters the three through a small function that saves the registers, and the runtime build stops if
+any other replaced function has such a caller (tools/recon/call_registers.py).
+
+**P0116 to P0119, bloom, console, HUD messages, window.** The bloom draws one full-screen pass a frame less for the
+same picture, and its high-quality sampling is even. In the console, a line starting with `rcon` is run while
+connected, Delete counts as an edit, and the match count after `set` leaves the commands out. A HUD message too long for
+its buffer is cut instead of showing leftover memory. The windowed game has a minimise button, and exclusive
+fullscreen moved to another monitor always gets new buffers.
+
 **P0097, kick and gun sway (B0199).** The original moves the view's kick and the gun in the hands by the frame's time, so
 at 1000 FPS a shot kicked the view 6 to 13% less than at 60 or 200, and the gun was up to a degree away.
 
@@ -249,6 +277,10 @@ The old sound the original repeated for a moment when a voice ran out is gone.
 
 **P0104, streamed sounds.** Music and other streamed sounds are decoded by FLAC 1.5.0 instead of 1.2.1 from 2007. They
 sound exactly the same: FLAC is lossless. [Details](external-libraries.md#current-releases-in-the-enhanced-build).
+
+**P0140, the key exchange between players.** Two games that connect agree on a key, starting from one the other player
+sends. That code is now libtomcrypt 1.18.2's, not 2007's, and it refuses a key that isn't written exactly right. It still
+works with players on the original game.
 
 **P0083-P0086, theater films (B0167-B0171).** The rest of a film's loading path now checks what it reads: each
 block's sizes against the film and the 64 KB buffers (`Demo_Load`), the footer's size, block and counts, and the
@@ -640,8 +672,8 @@ The exe is built with link-time code generation, so its functions rely on more t
 they know both sides of a call. The build covers the two cases that ended the game in a match:
 
 - **Registers a caller keeps.** A caller may leave a value in a volatile register across a call to a function that
-  doesn't touch it. `tools/kept_registers.py` finds each replacement with such a caller, and its redirect goes to an
-  entry that saves those registers. The build stops when a new one appears that may take stack arguments.
+  doesn't touch it. `tools/recon/call_registers.py` finds each replacement with such a caller, and its redirect goes to
+  an entry that saves those registers. The build stops when a new one appears.
 - **Narrow arguments.** The exe's functions use the whole 32-bit register of a bool, char or short. The DLL's thunks into
   the exe widen them (`widen` in tools/build_recon.py). Functions returning a struct by value and arguments past the
   fourth are not covered.

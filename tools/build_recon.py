@@ -193,6 +193,7 @@ def external_objects(build_dir, arch):
             mk, var = ref.split(":")
             text = (src / mk).read_text().replace("\\\n", " ")
             units += re.search(rf"^{var}\s*=(.*)$", text, re.M).group(1).split()
+        units = [f for u in units for f in (sorted(str(p.relative_to(src)) for p in src.glob(u)) if "*" in u else [u])]
         for unit in units:
             obj = build_dir / "obj" / "external" / lib["dir"] / Path(unit).with_suffix(".obj")
             obj.parent.mkdir(parents=True, exist_ok=True)
@@ -596,7 +597,7 @@ def main():
                 slot(va, f'"{SLOT_PREFIX}{u}"')
             hybrid.append(f"{u}\t{kind}\t{va:08X}")
         runtime = enhanced  # the enhanced Store DLL is the one loaded into the game (tools/runtime_link.py)
-        redirects, kept = [], {}
+        redirects = []
         if runtime:
             import runtime_link
             for u in sorted(src_defs - enhanced_defs):
@@ -607,9 +608,7 @@ def main():
                     hybrid.append(f"{u}\texe-first\t{hit[0]:08X}")
             redirects = [(where(u)[0], u) for u in sorted(enhanced_defs) if where(u) and where(u)[1] == "function"]
             runtime_link.check_targets(build, exe_path, pe, redirects)
-            kept = runtime_link.kept_registers(pe, redirects)
-            asm += runtime_link.kept_asm(kept)
-            asm += runtime_link.redirect_asm(pe, redirects, kept)
+            asm += runtime_link.redirect_asm(pe, redirects)
             asm += ["\t.text"]
         asm += hybrid_entry(exe_base)
         asm += ["\t.data", "\t.p2align 3", "\t.globl t6_exe_slots_start", "t6_exe_slots_start:"]
@@ -643,8 +642,8 @@ def main():
     ordered = ([o for o in objs if o not in src_objs] + [BUILD / "hybrid.obj"] + src_objs if exe_first
                else objs + [BUILD / "hybrid.obj"])
     link_args = ["/dll", "/nodefaultlib", *link, f"/out:{dll}", *[f"/export:{e}" for e in names],
-        *(["/export:t6_redirects,DATA", "/export:t6_redirects_identity,DATA",
-           *(f"/export:{runtime_link.KEPT}{sym}" for sym in sorted(kept))] if exe_first else []),
+        *(["/export:t6_redirects,DATA", "/export:t6_redirects_identity,DATA"] if exe_first else []),
+        *([f"/export:{line[:-1]}" for line in asm if line.startswith("t6_keep_registers_")] if exe_first else []),
         *(["/force:multiple"] if enhanced else []), f"/map:{BUILD / 'recon.map'}",
         *ordered, *env_objs, *import_libs]
     # Windows limits a command line to 32767 characters; the full export list exceeds it. A response file keeps the

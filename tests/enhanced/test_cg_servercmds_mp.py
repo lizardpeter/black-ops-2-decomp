@@ -27,16 +27,20 @@ def with_imports(ctx):
 
 def check_valid_commands_unchanged(ctx):
     with_imports(ctx)
-    same = 0
+    same = cut = 0
     for inp in T.inputs(ctx.build):
         want = ctx.m.call(ctx.original(NAME), inp["args"], "void", inp["setup"], ctx.hooks(T.FAKES),
                           ctx.hooks(T.OBSERVE))
         got = ctx.m.call(ctx.enhanced(NAME), inp["args"], "void", inp["setup"], ctx.hooks(T.FAKES),
                          ctx.hooks(T.OBSERVE))
         assert ctx.canon.writes(want[2]) == ctx.canon.writes(got[2]), "valid command: writes differ"
-        assert [c[1:] for c in want[3]] == [c[1:] for c in got[3]], "valid command: calls differ"
+        was, now = [c[1:] for c in want[3]], [c[1:] for c in got[3]]
+        if was != now and any(b"<" + b"x" * 254 in c or "<" + "x" * 254 in c for c in now):
+            cut += 1  # P0118: the overlong HUD message, cut to fit (test_hud_message.py)
+            continue
+        assert was == now, "valid command: calls differ"
         same += 1
-    assert same >= 190
+    assert same >= 185 and cut <= 4, (same, cut)
 
 
 def check_dynent_id_past_count_rejected(ctx):

@@ -36,6 +36,7 @@ sysEvent_t Sys_GetEvent();
 extern int com_errorEntered;
 extern const dvar_t *long_blocking_call;
 void R_SyncRenderThread();
+void R_UpdateFontAtlas();  // gfx_d3d/r_font.cpp, enhanced (P0120)
 void CL_SetupViewport();
 void SND_PossiblyUpdate(int mask);
 void SCR_UpdateFrame();
@@ -122,6 +123,8 @@ void SCR_UpdateScreen()
 		CL_SetupViewport();
 		return;
 	}
+	if (Sys_IsMainThread())
+		R_UpdateFontAtlas();
 	Sys_SetRenderEvent();
 	if (((state == CA_CONNECTED || state == CA_SENDINGSTATS) && (clientUIActives[0].flags & 8)) || state == CA_LOADING)
 	{

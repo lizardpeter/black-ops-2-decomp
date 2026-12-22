@@ -21,48 +21,57 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PATCH_SIZE = 14  # jmp qword ptr [rip+0]; dq target
 PROLOGUE = 16    # bytes the loader checks
-KEPT = "t6_kept$"  # the entry of a replacement that keeps registers: this and the replacement's name
-# the replacements known to need one, none with stack arguments
-REGISTER_ARGUMENTS = {"?R_CullBoxLeaf@@YAHPEBM0PEBUDpvsClipPlanes@@@Z", "Store_QuatToSkinMatrix",
-                      "Store_QuatToInverseSkinMatrix"}
+
+
+# Replaced functions whose callers in the exe keep values in volatile registers across the call, as the exe's link-time
+# code generation lets them (tools/recon/call_registers.py). None takes an argument on the stack, so the replacement
+# can be called from a small function that saves the registers.
+_KEEPS_REGISTERS = {"R_CullBoxLeaf", "Store_QuatToSkinMatrix", "Store_QuatToInverseSkinMatrix"}
 
 
 def kept_registers(pe, redirects):
-    """{replacement: the volatile registers its callers in the exe count on it leaving alone} (kept_registers.py)"""
-    import kept_registers
-    names = dict(redirects)
-    return {names[va]: sorted(registers)
-            for va, registers in kept_registers.kept(pe, kept_registers.pdata(pe), set(names)).items()}
+    """{va: registers} for the replaced functions whose callers rely on volatile registers the original leaves alone."""
+    sys.path.insert(0, str(ROOT / "tools" / "recon"))
+    import call_registers
+    import symbols
+    image = call_registers.Image(pe)
+    found, unknown = {}, []
+    for va, sym in redirects:
+        kept = call_registers.kept(image, va)
+        if not kept:
+            continue
+        if symbols.scoped_name(sym) in _KEEPS_REGISTERS and not any(r.startswith("xmm") for r in kept):
+            found[va] = sorted(kept)
+        else:
+            unknown.append(f"{sym} {va:X}: " + "; ".join(f"{r} at {', '.join(f'{x:X}' for x in sites[:4])}"
+                                                         for r, sites in sorted(kept.items())))
+    if unknown:
+        sys.exit("callers in the exe keep values in volatile registers across these replaced functions; look at the "
+                 "call sites, then add the function to _KEEPS_REGISTERS:\n  " + "\n  ".join(unknown))
+    return found
 
 
-def kept_asm(kept):
-    """An entry for each such replacement that saves those registers around it. It passes register arguments only."""
-    asm = []
-    for sym, registers in sorted(kept.items()):
-        if sym not in REGISTER_ARGUMENTS:
-            sys.exit(f"{sym}: its callers in the exe keep values in {', '.join(registers)} across the call, so it needs "
-                     "an entry that saves them (kept_asm). That passes no stack arguments: add the function to "
-                     "REGISTER_ARGUMENTS if it has four arguments or fewer")
-        frame = 0x20 + 16 * len(registers)
-        frame += 8 if frame % 16 == 0 else 0
-        moves = [("movups" if r.startswith("xmm") else "movq", r, 0x20 + 16 * i) for i, r in enumerate(registers)]
-        entry = f'"{KEPT}{sym}"'
-        asm += ["\t.text", f"\t.globl {entry}", f"\t.def {entry}; .scl 2; .type 32; .endef", "\t.p2align 4",
-                f"\t.seh_proc {entry}", f"{entry}:", f"\tsubq ${frame}, %rsp", f"\t.seh_stackalloc {frame}",
-                "\t.seh_endprologue"]
-        asm += [f"\t{op} %{r}, {at}(%rsp)" for op, r, at in moves] + [f'\tcallq "{sym}"']
-        asm += [f"\t{op} {at}(%rsp), %{r}" for op, r, at in moves]
-        asm += [f"\taddq ${frame}, %rsp", "\tretq", "\t.seh_endproc"]
-    return asm
-
-
-def redirect_asm(pe, redirects, kept=()):
-    """The exported table: count, then per replacement RVA, address and the exe function's first bytes."""
+def redirect_asm(pe, redirects):
+    """The exported table: count, then per replacement RVA, address and the exe function's first bytes. A function
+    whose callers keep values in volatile registers is entered through one that saves them."""
     base = pe.OPTIONAL_HEADER.ImageBase
-    asm = ["\t.data", "\t.p2align 3", "\t.globl t6_redirects", "t6_redirects:", f"\t.quad {len(redirects)}"]
+    asm, entry = ["\t.text"], {}
+    for va, regs in kept_registers(pe, redirects).items():
+        sym = next(s for a, s in redirects if a == va)
+        entry[va] = name = f"t6_keep_registers_{va:X}"
+        size = 32 + 8 * len(regs)
+        size += 8 - size % 16 if size % 16 != 8 else 0
+        saved = [(32 + 8 * i, reg) for i, reg in enumerate(regs)]
+        asm += [f"\t.globl {name}", f"\t.def {name}; .scl 2; .type 32; .endef", "\t.p2align 4", f"{name}:", f"\t.seh_proc {name}",
+                f"\tsubq ${size}, %rsp", f"\t.seh_stackalloc {size}", "\t.seh_endprologue"]
+        asm += [f"\tmovq %{reg}, {at}(%rsp)" for at, reg in saved]
+        asm += [f'\tcallq "{sym}"']
+        asm += [f"\tmovq {at}(%rsp), %{reg}" for at, reg in saved]
+        asm += [f"\taddq ${size}, %rsp", "\tretq", "\t.seh_endproc"]
+    asm += ["\t.data", "\t.p2align 3", "\t.globl t6_redirects", "t6_redirects:", f"\t.quad {len(redirects)}"]
     for va, sym in redirects:
         head = pe.get_data(va - base, PROLOGUE)
-        asm += [f"\t.quad {va - base:#x}", f'\t.quad "{KEPT if sym in kept else ""}{sym}"', "\t.byte " + ", ".join(f"{b:#x}" for b in head)]
+        asm += [f"\t.quad {va - base:#x}", f'\t.quad "{entry.get(va, sym)}"', "\t.byte " + ", ".join(f"{b:#x}" for b in head)]
     asm += ["\t.globl t6_redirects_identity", "t6_redirects_identity:",
             f"\t.long {pe.FILE_HEADER.TimeDateStamp:#x}, {pe.OPTIONAL_HEADER.SizeOfImage:#x}"]
     return asm
@@ -80,6 +89,9 @@ _LEAVES = {
                            "5e4510339a9056a007b72189d6c9923f65906e7f8364db0835aea4a443abd1a6"),
     "inflateReset": ({"t6mp_msstore": 0x1404B3410, "t6zm_msstore": 0x1404B3FE0}, 95,
                      "24f13697f6ce0c173ce5f7732a29241ef9f5b5ccc6ff3b08a89d017034d5302f"),
+    # up to and including the opcode of its final jump (to DB_FindXAssetHeader); the jump's distance follows
+    "R_RegisterFont": ({"t6mp_msstore": 0x14071A780, "t6zm_msstore": 0x140718330}, 17,
+                       "59e30d50bdb3e68efc5d1818616674a1d1389dfc2e72817183279a840666a139"),
 }
 
 
