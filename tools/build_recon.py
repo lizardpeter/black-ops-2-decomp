@@ -179,6 +179,24 @@ def compile_unit(src, obj, arch, extra=()):
     run("clang", ARCH[arch]["triple"], "-c", asm, "-o", obj)
 
 
+def external_objects(build_dir, arch):
+    """The current library releases the enhanced Store build links (tools/external/libraries.py, ENHANCED), as C:
+    [object]. Always -O2: upstream's code, not a reconstruction. Their globals are not exported or matched by name."""
+    sys.path.insert(0, str(ROOT / "tools" / "external"))
+    from libraries import ENHANCED
+    objs = []
+    for lib in ENHANCED:
+        src = ROOT / "external" / lib["dir"]
+        for unit in lib["units"]:
+            obj = build_dir / "obj" / "external" / lib["dir"] / Path(unit).with_suffix(".obj")
+            obj.parent.mkdir(parents=True, exist_ok=True)
+            run("clang", "-std=c11", ARCH[arch]["triple"], *ARCH[arch]["cflags"], *COMMON, "-O2", "-w",
+                "-ffunction-sections", *lib["flags"], *[f"-I{ROOT / 'external' / i}" for i in lib["includes"]],
+                "-c", src / unit, "-o", obj)
+            objs.append(obj)
+    return objs
+
+
 # a symbol in a line of assembly: quoted (C++ names), or bare (C names), which can't start with `$` (an immediate's
 # prefix: `movabsq $__imp_X` names __imp_X)
 _TOKEN = re.compile(r'"([^"]+)"|([A-Za-z_.?@][\w.?$@]*)')
@@ -377,6 +395,9 @@ def main():
     env_asm = {"x86": "crt_sse2", "x64": "crt_x64"}[arch]
     run("clang", triple, "-c", ROOT / "tools" / "recon" / f"{env_asm}.s", "-o", BUILD / f"{env_asm}.obj")
     env_objs.append(BUILD / f"{env_asm}.obj")
+
+    if enhanced and symbols.build_spec(build).get("store"):
+        env_objs += external_objects(BUILD, arch)
 
     defined, exports, rows = set(), [], {}
     for obj in sources:
