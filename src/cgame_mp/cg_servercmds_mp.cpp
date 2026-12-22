@@ -258,7 +258,7 @@ static bool StoreDvarBool(const dvar_t *dvar)
 	return atoi(dvar->current.string) != 0;
 }
 
-// 004F0860  client_mp/cl_cgame_mp.cpp:998 (inlined, without its bound assert: B0172)
+// 004F0860  client_mp/cl_cgame_mp.cpp:998 (inlined, without its bound assert: B0187)
 static const char *CL_GetConfigString(int configStringIndex)
 {
 	return cls.gameState.stringData + cls.gameState.stringOffsets[configStringIndex];
@@ -344,7 +344,7 @@ static void Scr_AddStringInline(scriptInstance_t inst, const char *value)
 }
 
 // 00455480  cgame/cg_hudelem.cpp:426 (inlined): the message localized, then its directives replaced. Too long a
-// message leaves hudElemString as it was (the server's Com_Error is gone: B0173).
+// message leaves hudElemString as it was (the server's Com_Error is gone: B0188).
 static void CG_TranslateHudElemMessage(LocalClientNum_t localClientNum, const char *message, const char *messageType,
                                        char *hudElemString)
 {

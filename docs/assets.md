@@ -154,7 +154,8 @@ Types with no Store loader can't occur in a Store zone.
   as the world vertex shaders read it (both streams, all 12 layer formats), static model placements, lightmaps,
   reflection probes, brush models and the sun; `tools/assets/world.py` and `t6zone world`, identical in CI, with every
   vertex checked (unit normals, perpendicular tangents, inside its surface's bounds). Found on the way: the layered
-  shaders apply the layer normal transform with the wrong components (bugs.tsv B0076). Left: collision, entities,
+  shaders apply the layer normal transform with the wrong components (bugs.tsv B0076; the enhanced build fixes the
+  vertices at load, P0093). Left: collision, entities,
   lights, the light grid, the `*` images' pixels.
 
 - **Materials** ([materials](assets/materials.md)): textures by name (the 98 names behind the hashes, recovered from
