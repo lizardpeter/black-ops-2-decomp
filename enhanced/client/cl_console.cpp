@@ -9,9 +9,11 @@
 
 #include "client/cl_console.h"
 #include "client/client.h"
+#include "gfx_d3d/r_font.h"
 
 #include <stdarg.h>
 #include <stddef.h>
+#include <string.h>
 #include "universal/dvar.h"
 #include "universal/q_shared.h"
 #include "t6_static.h"
@@ -130,5 +132,154 @@ void Com_Printf(int channel, const char *fmt, ...)
 	va_end(args);
 	msg[sizeof(msg) - 1] = 0;
 	CL_ConsolePrint(LOCAL_CLIENT_0, channel, msg, 0, 0, 0);
+}
+
+// src: CoDMPServer_PC Con_DrawInput (not in the Store). Enhanced: P0117.
+T6_STATIC ConDrawInputGlob conDrawInputGlob T6_AT("", "conDrawInputGlob");
+const char *Com_GetBuildName();
+int Com_GetBuildNumber();
+void ConDrawInput_Box(int lines, const vec4_t &color);
+void ConDrawInput_CmdMatch(const char *str);
+void ConDrawInput_DetailedCmdMatch(LocalClientNum_t localClientNum, const char *str);
+void ConDrawInput_DetailedDvarMatch(LocalClientNum_t localClientNum, const char *str);
+void ConDrawInput_DvarMatch(const char *str);
+void ConDrawInput_IncrMatchCounter(const char *str);
+void ConDrawInput_Text(const char *str, const vec4_t &color);
+void ConDrawInput_TextAndOver(LocalClientNum_t localClientNum, const char *str, const vec4_t &color);
+bool Con_AnySpaceAfterCommand();
+void Con_DrawAutoCompleteChoice(LocalClientNum_t localClientNum, bool isDvarCommand, const char *originalCommand);
+void Con_DrawInputPrompt(LocalClientNum_t localClientNum);
+bool Con_IsDvarCommand(const char *cmd);
+const char *Con_TokenizeInput();
+void Field_Draw(LocalClientNum_t localClientNum, field_t *edit, int x, int y, int horzAlign, int vertAlign,
+                bool drawCursor);
+void Cmd_ForEach(LocalClientNum_t localClientNum, void (*callback)(LocalClientNum_t, const char *));
+void Dvar_ForEachName(LocalClientNum_t localClientNum, void (*callback)(LocalClientNum_t, const char *));
+
+void Con_DrawInput(LocalClientNum_t localClientNum)
+{
+	assert_at(2390, Sys_IsMainThread() || Sys_IsRenderThread());
+	if (!Key_IsCatcherActive(localClientNum, KEYCATCH_CONSOLE))
+		return;
+	const char *buildName = Com_GetBuildName();
+	const int buildNumber = Com_GetBuildNumber();
+	const char *promptString = va("%s.%s.%d: %s> ", "1", "0", buildNumber, buildName);
+	conDrawInputGlob.fontHeight = (float)R_TextHeight(cls.consoleFont);
+	conDrawInputGlob.x = con.screenMin.v[0] + 6.0f;
+	conDrawInputGlob.y = con.screenMin.v[1] + 6.0f;
+	conDrawInputGlob.leftX = conDrawInputGlob.x;
+	vec4_t inputBoxColor;
+	Dvar_GetVec4(con_inputBoxColor, inputBoxColor);
+	ConDrawInput_Box(1, inputBoxColor);
+	ConDrawInput_TextAndOver(localClientNum, promptString, con_versionColor);
+	conDrawInputGlob.leftX = conDrawInputGlob.x;
+	g_consoleField.widthInPixels = (int)(con.screenMax.v[0] - 6.0f - conDrawInputGlob.x);
+	const char *originalCommand = Con_TokenizeInput();
+	conDrawInputGlob.inputText = originalCommand;
+	conDrawInputGlob.inputTextLen = (int)strlen(originalCommand);
+	conDrawInputGlob.autoCompleteChoice[0] = 0;
+	if (!conDrawInputGlob.inputTextLen)
+	{
+		conDrawInputGlob.mayAutoComplete = false;
+		Field_Draw(localClientNum, &g_consoleField, (int)conDrawInputGlob.x, (int)conDrawInputGlob.y, 5, 5, false);
+		Cmd_EndTokenizedString();
+		return;
+	}
+	bool isDvarCommand = false;
+	if (Cmd_Argc() > 1 && Con_IsDvarCommand(conDrawInputGlob.inputText))
+	{
+		isDvarCommand = true;
+		conDrawInputGlob.inputText = Cmd_Argv(1);
+		conDrawInputGlob.inputTextLen = (int)strlen(conDrawInputGlob.inputText);
+		if (!conDrawInputGlob.inputTextLen)
+		{
+			conDrawInputGlob.mayAutoComplete = false;
+			Con_DrawInputPrompt(localClientNum);
+			Cmd_EndTokenizedString();
+			return;
+		}
+	}
+	const bool matchPrefixOnly = Dvar_GetBool(con_matchPrefixOnly);
+	conDrawInputGlob.hasExactMatch = false;
+	conDrawInputGlob.matchCount = 0;
+	bool countAll = true;
+	if (matchPrefixOnly)
+	{
+		con_ignoreMatchPrefixOnly = true;
+		Dvar_ForEachName(ConDrawInput_IncrMatchCounter);
+		if (!isDvarCommand)
+			Cmd_ForEach(ConDrawInput_IncrMatchCounter);
+		countAll = false;
+		if (conDrawInputGlob.matchCount > con_inputMaxMatchesShown)
+		{
+			conDrawInputGlob.hasExactMatch = false;
+			conDrawInputGlob.matchCount = 0;
+			con_ignoreMatchPrefixOnly = false;
+			Dvar_ForEachName(ConDrawInput_IncrMatchCounter);
+			if (!isDvarCommand)  // P0117 (B0080): as the other two counts
+				Cmd_ForEach(ConDrawInput_IncrMatchCounter);
+			if (!conDrawInputGlob.matchCount)
+			{
+				conDrawInputGlob.hasExactMatch = false;
+				conDrawInputGlob.matchCount = 0;
+				con_ignoreMatchPrefixOnly = true;
+				countAll = true;
+			}
+		}
+	}
+	else
+	{
+		con_ignoreMatchPrefixOnly = false;
+	}
+	if (countAll)
+	{
+		Dvar_ForEachName(ConDrawInput_IncrMatchCounter);
+		if (!isDvarCommand)
+			Cmd_ForEach(ConDrawInput_IncrMatchCounter);
+	}
+	const int matchCount = conDrawInputGlob.matchCount;
+	if (!matchCount)
+	{
+		Con_DrawInputPrompt(localClientNum);
+		Cmd_EndTokenizedString();
+		return;
+	}
+	if (conDrawInputGlob.matchIndex < matchCount && conDrawInputGlob.autoCompleteChoice[0])
+	{
+		if (conDrawInputGlob.matchIndex < 0)
+			Con_DrawInputPrompt(localClientNum);
+		else
+			Con_DrawAutoCompleteChoice(localClientNum, isDvarCommand, originalCommand);
+	}
+	else
+	{
+		conDrawInputGlob.matchIndex = -1;
+		Con_DrawInputPrompt(localClientNum);
+	}
+	conDrawInputGlob.y = conDrawInputGlob.y + conDrawInputGlob.fontHeight + conDrawInputGlob.fontHeight;
+	conDrawInputGlob.x = conDrawInputGlob.leftX;
+	vec4_t inputHintBoxColor;
+	Dvar_GetVec4(con_inputHintBoxColor, inputHintBoxColor);
+	if (matchCount > con_inputMaxMatchesShown)
+	{
+		const char *tooMany =
+			va("%i matches (too many to show here, press shift+tilde to open full console)", matchCount);
+		ConDrawInput_Box(1, inputHintBoxColor);
+		ConDrawInput_Text(tooMany, con_inputDvarMatchColor);
+	}
+	else if (matchCount == 1 || (conDrawInputGlob.hasExactMatch && Con_AnySpaceAfterCommand()))
+	{
+		Dvar_ForEachName(localClientNum, ConDrawInput_DetailedDvarMatch);
+		if (!isDvarCommand)
+			Cmd_ForEach(localClientNum, ConDrawInput_DetailedCmdMatch);
+	}
+	else
+	{
+		ConDrawInput_Box(matchCount, inputHintBoxColor);
+		Dvar_ForEachName(ConDrawInput_DvarMatch);
+		if (!isDvarCommand)
+			Cmd_ForEach(ConDrawInput_CmdMatch);
+	}
+	Cmd_EndTokenizedString();
 }
 #endif

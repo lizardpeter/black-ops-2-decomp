@@ -603,6 +603,7 @@ def main():
                else objs + [BUILD / "hybrid.obj"])
     link_args = ["/dll", "/nodefaultlib", *link, f"/out:{dll}", *[f"/export:{e}" for e in names],
         *(["/export:t6_redirects,DATA", "/export:t6_redirects_identity,DATA"] if exe_first else []),
+        *([f"/export:{line[:-1]}" for line in asm if line.startswith("t6_keep_registers_")] if exe_first else []),
         *(["/force:multiple"] if enhanced else []), f"/map:{BUILD / 'recon.map'}",
         *ordered, *env_objs, *import_libs]
     # Windows limits a command line to 32767 characters; the full export list exceeds it. A response file keeps the

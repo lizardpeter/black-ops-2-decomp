@@ -1068,12 +1068,12 @@ void R_CheckAndApplyVidRestart()
 		if (R_FullscreenMode() == 1)
 		{
 			// exclusive fullscreen moves to the other monitor: out, a second's wait (B0061), the window moved there, and
-			// in again on r_monitor's output. Nothing else that changed is applied this time except the antialiasing
-			// flag (B0062).
+			// in again on r_monitor's output.
 			R_LeaveFullscreen();
 			Sleep(1000);
-			if (aaChanged)
-				DX(needResizeBuffers) = true;
+			// P0119 (B0062): whatever changed with it, the buffers are made again for the new monitor; the original left
+			// that to the window's size message unless the antialiasing changed
+			DX(needResizeBuffers) = true;
 			R_UpdateWindowStyle(&wndParms);
 			IDXGISwapChain_ResizeTarget(DX(swapChain), &swapChainDesc.BufferDesc);
 			R_SetFullscreenOutput();
