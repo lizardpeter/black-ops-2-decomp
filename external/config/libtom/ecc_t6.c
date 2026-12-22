@@ -4,7 +4,38 @@
 
 int s_mp_rand_platform(void *out, size_t size);  /* random.c: 0 when it worked */
 
-_Static_assert(sizeof(ecc_key) == 0x30, "bdECCKey holds one");
+/* The game's key, as its older library has it: no pointer to the curve's numbers, which `index` tells. bdECCKey has room
+   for this and no more. Every call works on the library's own ecc_key, made from it. */
+typedef struct T6EccKey
+{
+	int type, index;
+	void *x, *y, *z, *k;
+} T6EccKey;
+_Static_assert(sizeof(T6EccKey) == 0x28, "bdECCKey holds one");
+
+static void Take(const T6EccKey *from, ecc_key *key)
+{
+	int curves = 0;
+	while (ltc_ecc_sets[curves].size)
+		++curves;
+	key->type = from->type;
+	key->idx = from->index;
+	key->dp = from->index >= 0 && from->index < curves ? &ltc_ecc_sets[from->index] : &ltc_ecc_sets[curves];
+	key->pubkey.x = from->x;
+	key->pubkey.y = from->y;
+	key->pubkey.z = from->z;
+	key->k = from->k;
+}
+
+static void Give(const ecc_key *key, T6EccKey *to)
+{
+	to->type = key->type;
+	to->index = (int)(key->dp - ltc_ecc_sets);  /* a key it makes has -1 here */
+	to->x = key->pubkey.x;
+	to->y = key->pubkey.y;
+	to->z = key->pubkey.z;
+	to->k = key->k;
+}
 
 static unsigned long SystemRandom(unsigned char *out, unsigned long size, prng_state *state)
 {
@@ -19,16 +50,22 @@ static void SetUp(void)
 	prng_descriptor[0].read = SystemRandom;
 }
 
-int t6_ecc_make_key(int size, ecc_key *key)
+int t6_ecc_make_key(int size, T6EccKey *to)
 {
+	ecc_key key;
+	int error;
 	SetUp();
-	return ecc_make_key(0, 0, size, key);
+	if ((error = ecc_make_key(0, 0, size, &key)) == CRYPT_OK)
+		Give(&key, to);
+	return error;
 }
 
-int t6_ecc_export(unsigned char *out, unsigned long *size, int type, ecc_key *key)
+int t6_ecc_export(unsigned char *out, unsigned long *size, int type, const T6EccKey *from)
 {
+	ecc_key key;
 	SetUp();
-	return ecc_export(out, size, type, key);
+	Take(from, &key);
+	return ecc_export(out, size, type, &key);
 }
 
 /* A peer's key. libtomcrypt checks that it is a point of the curve, its numbers taken modulo the prime; here they must
@@ -55,27 +92,34 @@ static int IsStrictPublicKey(const unsigned char *in, unsigned long size, ecc_ke
 	return right;
 }
 
-int t6_ecc_import(const unsigned char *in, unsigned long size, ecc_key *key)
+int t6_ecc_import(const unsigned char *in, unsigned long size, T6EccKey *to)
 {
+	ecc_key key;
 	int error;
 	SetUp();
-	if ((error = ecc_import(in, size, key)) != CRYPT_OK)
+	if ((error = ecc_import(in, size, &key)) != CRYPT_OK)
 		return error;
-	if (!IsStrictPublicKey(in, size, key)) {
-		ecc_free(key);
+	if (!IsStrictPublicKey(in, size, &key)) {
+		ecc_free(&key);
 		return CRYPT_INVALID_PACKET;
 	}
+	Give(&key, to);
 	return CRYPT_OK;
 }
 
-void t6_ecc_free(ecc_key *key)
+void t6_ecc_free(const T6EccKey *from)
 {
+	ecc_key key;
 	SetUp();
-	ecc_free(key);
+	Take(from, &key);
+	ecc_free(&key);
 }
 
-int t6_ecc_shared_secret(ecc_key *own, ecc_key *theirs, unsigned char *out, unsigned long *size)
+int t6_ecc_shared_secret(const T6EccKey *own, const T6EccKey *theirs, unsigned char *out, unsigned long *size)
 {
+	ecc_key ours, peers;
 	SetUp();
-	return ecc_shared_secret(own, theirs, out, size);
+	Take(own, &ours);
+	Take(theirs, &peers);
+	return ecc_shared_secret(&ours, &peers, out, size);
 }

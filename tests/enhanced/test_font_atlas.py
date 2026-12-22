@@ -1,10 +1,12 @@
-"""P0120 (B0206): text as sharp as the screen (Store MP and ZM).
+"""P0120, P0121 (B0206): text as sharp as the screen (Store MP and ZM).
 
 The outlines, built for the host (font_outlines_probe.cpp), on fonts made here from shapes whose true picture is known:
 - drawn at four times the size from the texels alone, the glyphs are close to the shapes themselves, several times
   closer than the texels stretched (what the screen showed), in the largest font, a smaller one and a slanted one;
 - the same texture coordinates: averaged down, the new texture is the old one's glyphs;
-- a font of another typeface is only enlarged, and texels outside the glyphs stay.
+- a font of another typeface is only enlarged, and texels outside the glyphs stay;
+- with the typeface's font file, made here too, they are closer still; a file whose letters are others', or one cut off
+  or damaged anywhere, is left alone, without a read outside it.
 
 The game's functions, emulated:
 - Store_ImageSetup makes every image as the original does, and only the font texture's pixels are kept;
@@ -14,6 +16,7 @@ The game's functions, emulated:
 """
 import ctypes as C
 import math
+import random
 import struct
 import subprocess
 import tempfile
@@ -22,6 +25,7 @@ from pathlib import Path
 from unicorn import x86_const as x86
 
 import faithful_cases as F
+import symbols
 import test_r_state as rs
 from harness import OBJECTS
 from store_globals import at
@@ -82,6 +86,60 @@ def rms(a, b):
     return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)) / len(a)) / 255
 
 
+SHAPES = {  # the letters' shapes as contours, clockwise with y up; a point off the curve has a third value
+    "H": [[(0, 0), (0, 1), (.3, 1), (.3, .58), (.7, .58), (.7, 1), (1, 1), (1, 0), (.7, 0), (.7, .42), (.3, .42), (.3, 0)]],
+    "L": [[(0, 0), (0, 1), (.3, 1), (.3, .2), (1, .2), (1, 0)]],
+    "Z": [[(0, 0), (0, .2), (.62, .82), (0, .82), (0, 1), (1, 1), (1, .8), (.38, .18), (1, .18), (1, 0)]],
+}
+
+
+def circle(radius, reverse):
+    """Eight quadratic curves with only their control points given: the points on them are halfway."""
+    r = radius / math.cos(math.pi / 8)
+    points = [(.5 + r * math.sin(math.pi * (2 * i + 1) / 8), .5 + r * math.cos(math.pi * (2 * i + 1) / 8), 1) for i in range(8)]
+    return points[::-1] if reverse else points
+
+
+SHAPES["O"] = [circle(.5, False), circle(.24, True)]
+
+
+def font_file(shapes):
+    """A TrueType file with these letters, 1000 units wide and 1600 high; "O" is placed by a glyph made of parts."""
+    glyphs, letters = [b""], {}
+    for letter, contours in sorted(shapes.items()):
+        points = [(round(p[0] * 1000), round(p[1] * 1600), len(p) == 2) for c in contours for p in c]
+        ends, n = [], -1
+        for c in contours:
+            n += len(c)
+            ends.append(n)
+        xs, ys = [p[0] for p in points], [p[1] for p in points]
+        data = struct.pack(">hhhhh", len(contours), min(xs), min(ys), max(xs), max(ys))
+        data += struct.pack(f">{len(ends)}HH", *ends, 0) + bytes(int(p[2]) for p in points)
+        for axis in (xs, ys):
+            data += struct.pack(f">{len(axis)}h", *[b - a for a, b in zip([0] + axis, axis)])
+        glyphs.append(data + bytes(-len(data) % 4))
+        letters[ord(letter)] = len(glyphs) - 1
+    if ord("O") in letters:
+        glyphs.append(struct.pack(">hhhhhHHbbxx", -1, 0, 0, 0, 0, 2, letters[ord("O")], 0, 0))
+        letters[ord("O")] = len(glyphs) - 1
+    offsets = [0]
+    for g in glyphs:
+        offsets.append(offsets[-1] + len(g))
+    codes = sorted(letters) + [0xFFFF]
+    n = len(codes)
+    deltas = [(letters[c] - c) & 0xFFFF for c in codes[:-1]] + [1]
+    table = struct.pack(f">HHHHHHH{n}HH{n}H{n}H{n}H", 4, 16 + 8 * n, 0, 2 * n, 0, 0, 0, *codes, 0, *codes, *deltas, *[0] * n)
+    head = bytearray(54)
+    head[50:52] = b"\0\1"  # 32-bit places
+    tables = {b"cmap": struct.pack(">HHHHI", 0, 1, 3, 1, 12) + table, b"glyf": b"".join(glyphs), b"head": bytes(head),
+              b"loca": struct.pack(f">{len(offsets)}I", *offsets)}
+    out, at_file, body = struct.pack(">IHHHH", 0x10000, len(tables), 0, 0, 0), 12 + 16 * len(tables), b""
+    for tag, data in tables.items():
+        out += struct.pack(">4sIII", tag, 0, at_file + len(body), len(data))
+        body += data + bytes(-len(data) % 4)
+    return out + body
+
+
 def check_outlines(ctx):
     letters = "HOZL"
     fonts_spec = [(48, 20, 32, 0.0, False), (24, 10, 16, 0.0, False), (25, 16, 16, SLANT, False), (12, 5, 9, 0.0, True)]
@@ -103,38 +161,74 @@ def check_outlines(ctx):
     texture[-1] = 99  # no glyph's
     source = bytes(texture)
     ow, oh = WIDTH * SCALE, HEIGHT * SCALE
-    out = (C.c_uint8 * (ow * oh))()
     with tempfile.TemporaryDirectory() as tmp:
         lib = Path(tmp) / "font_outlines.so"
         subprocess.run(["clang++", "-std=c++17", "-O2", "-shared", "-fPIC", "-DT6_STORE", f"-I{ROOT}", f"-I{ROOT}/include",
                         "-o", str(lib), str(ROOT / "tests/enhanced/font_outlines_probe.cpp")], check=True)
         probe = C.CDLL(str(lib)).Probe
-        assert probe(source, WIDTH, HEIGHT, (C.POINTER(Font) * len(fonts))(*map(C.pointer, fonts)), len(fonts), out, ow, oh)
-    out = bytes(out)
-    assert out[-1] == 99, out[-1]
-    for letter, x, y, w, h, slant, thin in places:
-        got = b"".join(out[(y * SCALE + r) * ow + x * SCALE:(y * SCALE + r) * ow + (x + w) * SCALE] for r in range(h * SCALE))
-        texel = [source[(y + r) * WIDTH + x:(y + r) * WIDTH + x + w] for r in range(h)]
-        coarse = bytes(sum(got[(r * SCALE + j) * w * SCALE + c * SCALE + i] for j in range(SCALE) for i in range(SCALE))
-                       // SCALE ** 2 for r in range(h) for c in range(w))
-        assert rms(coarse, b"".join(texel)) < (.03 if h == 32 else .11), (letter, h, "averaged", rms(coarse, b"".join(texel)))
-        if thin:
-            continue
-        true = picture(letter, w, h, SCALE, slant)
+    libc = C.CDLL(None)
+    libc.mmap.restype, libc.mmap.argtypes = C.c_void_p, [C.c_void_p, C.c_size_t, C.c_int, C.c_int, C.c_int, C.c_long]
+    room = 0x10000
+    edge = libc.mmap(None, room + 0x1000, 3, 0x22, -1, 0) + room  # the page past it can't be read
+    assert not libc.mprotect(C.c_void_p(edge), 0x1000, 0)
 
-        def stretched(px, py):
-            u, v = (px + .5) / SCALE - .5, (py + .5) / SCALE - .5
-            i, j = math.floor(u), math.floor(v)
-            value = lambda a, b: texel[b][a] if 0 <= a < w and 0 <= b < h else 0
-            top = value(i, j) * (1 - u + i) + value(i + 1, j) * (u - i)
-            low = value(i, j + 1) * (1 - u + i) + value(i + 1, j + 1) * (u - i)
-            return top * (1 - v + j) + low * (v - j)
-        before = rms([stretched(px, py) for py in range(h * SCALE) for px in range(w * SCALE)], true)
-        after = rms(got, true)
-        assert after < .1 and after < before * .6, (letter, h, slant, after, before)
+    def draw(file, scale=SCALE):
+        at_edge = None
+        if file is not None:
+            at_edge = C.c_void_p(edge - len(file))
+            C.memmove(at_edge, file, len(file))
+        out = (C.c_uint8 * (WIDTH * HEIGHT * scale * scale))()
+        assert probe(source, WIDTH, HEIGHT, (C.POINTER(Font) * len(fonts))(*map(C.pointer, fonts)), len(fonts), out,
+                     WIDTH * scale, HEIGHT * scale, at_edge, len(file or b""))
+        return bytes(out)
+
+    def differences(out):
+        assert out[-1] == 99, out[-1]
+        found = {}
+        for letter, x, y, w, h, slant, thin in places:
+            got = b"".join(out[(y * SCALE + r) * ow + x * SCALE:(y * SCALE + r) * ow + (x + w) * SCALE] for r in range(h * SCALE))
+            texel = [source[(y + r) * WIDTH + x:(y + r) * WIDTH + x + w] for r in range(h)]
+            coarse = bytes(sum(got[(r * SCALE + j) * w * SCALE + c * SCALE + i] for j in range(SCALE) for i in range(SCALE))
+                           // SCALE ** 2 for r in range(h) for c in range(w))
+            averaged = rms(coarse, b"".join(texel))
+            assert averaged < (.03 if h == 32 else .11), (letter, h, "averaged", averaged)
+            if thin:
+                continue
+            true = picture(letter, w, h, SCALE, slant)
+
+            def stretched(px, py):
+                u, v = (px + .5) / SCALE - .5, (py + .5) / SCALE - .5
+                i, j = math.floor(u), math.floor(v)
+                value = lambda a, b: texel[b][a] if 0 <= a < w and 0 <= b < h else 0
+                top = value(i, j) * (1 - u + i) + value(i + 1, j) * (u - i)
+                low = value(i, j + 1) * (1 - u + i) + value(i + 1, j + 1) * (u - i)
+                return top * (1 - v + j) + low * (v - j)
+            before = rms([stretched(px, py) for py in range(h * SCALE) for px in range(w * SCALE)], true)
+            found[letter, h, slant] = after = rms(got, true)
+            assert after < .1 and after < before * .6, (letter, h, slant, after, before)
+        return found
+    traced = draw(None)
+    own = differences(traced)
+    file = font_file(SHAPES)
+    with_file = differences(draw(file))
+    for key, value in with_file.items():
+        assert value < .04 or value < own[key] * .8, (key, value, own[key])
+    assert sum(with_file.values()) < sum(own.values()) * .6, (sum(with_file.values()), sum(own.values()))
+    other = {a: SHAPES[b] for a, b in zip("HOZL", "OZLH")}
+    assert draw(font_file(other)) == traced, "another typeface"
+    # cut off, or with bytes changed: nothing to compare with, only that it ends and reads nothing past the file
+    for size in range(0, len(file), 7):
+        draw(file[:size], 1)
+    rand = random.Random(121)
+    for _ in range(400):
+        bad = bytearray(file)
+        for _ in range(rand.choice((1, 3, 20))):
+            bad[rand.randrange(len(bad))] = rand.choice((0, 1, 0x7F, 0x80, 0xFF, rand.randrange(256)))
+        draw(bytes(bad), 1)
 
 
-IMAGE, OTHER, NAME, MATERIAL, TABLE, FONT, PIXELS, SCREEN = (OBJECTS + 0x1000 * i for i in range(1, 9))
+IMAGE, OTHER, NAME, MATERIAL, TABLE, FONT, PIXELS, FILE = (OBJECTS + 0x1000 * i for i in range(1, 9))
+THREAD = 0x111
 HEAP = 0x68000000  # one block: MakeAtlas makes one; clear of the other tests' areas (test_flac.py has 0x60000000)
 VID_CONFIG = at(0x14282E5C0)
 
@@ -186,11 +280,14 @@ def check_update(ctx):
     at_state = atlas(ctx)
     ctx.m.mu.mem_map(HEAP, 0x400000)
     heap = "api-ms-win-crt-heap-l1-1-0.dll!"
-    ctx.imports({heap + "malloc": (lambda m, mu: mu.reg_write(x86.UC_X86_REG_RAX, HEAP), 1), heap + "free": (lambda m, mu: None, 1)})
+    ctx.imports({heap + "malloc": (lambda m, mu: mu.reg_write(x86.UC_X86_REG_RAX, HEAP), 1), heap + "free": (lambda m, mu: None, 1),
+                 "kernel32.dll!GetCurrentThreadId": (lambda m, mu: mu.reg_write(x86.UC_X86_REG_RAX, THREAD), 0)})
     draw = next(a for n, a in _map(ctx).items() if n.startswith("?DrawFontAtlas@@"))
-    for fonts, drawn, lines, want in (([1, 2], (0, 0), 2160, 384 * 2), ([1, 2], (2, 2160), 2160, None),
+    read = next(a for n, a in _map(ctx).items() if n.startswith("?ReadTypefaceFile@@"))
+    for fonts, drawn, lines, want, *other in (([1, 2], (0, 0), 2160, 384 * 2), ([1, 2], (2, 2160), 2160, None),
                                       ([1, 2, 3], (2, 2160), 2160, 768), ([1, 2], (2, 1080), 1440, 512),
-                                      ([1, 2], (0, 0), 720, 256), ([], (0, 0), 2160, None), ([1], (0, 0), 0, None)):
+                                      ([1, 2], (0, 0), 720, 256), ([], (0, 0), 2160, None), ([1], (0, 0), 0, None),
+                                      ([1, 2], (0, 0), 2160, None, THREAD + 1)):  # only on the main thread
         calls = []
 
         def create(mu):
@@ -213,16 +310,24 @@ def check_update(ctx):
         def fill(mu):
             out, (w, h) = ctx.m._arg(mu, 5, "q"), (ctx.m._arg(mu, i, "i") & 0xFFFFFFFF for i in (6, 7))
             mu.mem_write(out, (bytes([10, 20, 30, 40]) * (w // 4 + 1))[:w] * h)
+            given = ctx.m._arg(mu, 9, "q"), ctx.m._arg(mu, 10, "i") & 0xFFFFFFFF
+            assert given == (FILE, 77), given
             calls.append(("draw", w, h))
             return 1
 
-        def setup(w):
+        def setup(w, main=(other or [THREAD])[0]):
+            w.write(symbols.resolve(ctx.build, "t6s@qcommon/threads.cpp@@threadId")[0], struct.pack("<I", main))
+            w.write(symbols.resolve(ctx.build, "?g_currentThreadId@@3KA")[0], bytes(4))
             w.write(VID_CONFIG + 0xC, struct.pack("<I", lines))
             w.write(IMAGE, struct.pack("<Q", 0x7777))
             w.write(at_state, state(IMAGE, fonts, *drawn))
+        def typeface(mu):
+            mu.mem_write(ctx.m._arg(mu, 0, "q"), struct.pack("<I", 77))
+            mu.reg_write(x86.UC_X86_REG_RAX, FILE)
+            return FILE
         note = lambda name: lambda mu: calls.append((name,)) or None
         got = ctx.m.call(next(a for n, a in _map(ctx).items() if n.startswith("?R_UpdateFontAtlas@@")), [], "void", setup,
-                         ctx.hooks({draw: fill, "R_SyncRenderThread": note("sync"), "Image_Release": note("release"),
+                         ctx.hooks({draw: fill, read: typeface, "R_SyncRenderThread": note("sync"), "Image_Release": note("release"),
                                     "Image_Create2DTexture_PC": create, "Store_ImageTrackMemory": note("track")}), {})
         assert got[0] is None, got[0]
         if want is None:

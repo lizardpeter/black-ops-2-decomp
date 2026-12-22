@@ -2,7 +2,8 @@
 //
 // All the fonts are in one texture made for a 720-line screen: the menus' letters are 19 texels high and were stretched
 // to the screen. The fonts are one typeface at several sizes (and slanted, for the italics), so every size is drawn
-// from the largest one's outlines:
+// from one set of outlines, those of the largest one's glyphs. They are the typeface's own if its file is at hand
+// (font_file.cpp, P0121) and its letters are the game's: the game's were drawn from Agency FB Bold. Without it:
 //
 // 1. An outline is recovered from a glyph's texels. Each texel holds how much of it the letter covers; the outline is
 //    the 0.5 level of a finer field, corrected until what it covers in each texel is what the texel says. A light
@@ -11,6 +12,7 @@
 //    layout does not change. A font whose shapes are different (the console's, whose strokes are thinner than a texel, so
 //    they have no outline) is only enlarged smoothly.
 #ifdef T6_STORE
+#include "enhanced/font_file.h"
 #include "enhanced/font_outlines.h"
 #include "gfx_d3d/r_font.h"
 
@@ -25,8 +27,9 @@ const int STEPS = 12;
 const int SPECK = 3;
 const float SMOOTHING = 0.1f;
 const float SLANT = 0.364f;  // the italics' (20 degrees), measured
-const float SAME_FONT = 0.12f;  // how far (root mean square) its glyphs may be from the large one's
-const int MAX_FONTS = 16;
+const float SAME_FONT = 0.12f;  // how far (root mean square) its glyphs may be from the outlines
+const float SAME_GLYPH = 0.25f;  // and how far one glyph the font file has
+const int PLACE_STEPS = 3;
 
 inline float Abs(float v) { return v < 0.0f ? -v : v; }
 inline float Min(float a, float b) { return a < b ? a : b; }
@@ -34,8 +37,10 @@ inline float Max(float a, float b) { return a > b ? a : b; }
 inline float Sqrt(float v) { return __builtin_sqrtf(v); }
 inline int Floor(float v) { const int i = (int)v; return (float)i > v ? i - 1 : i; }
 
-struct Outline  // one glyph's coverage at FINE times its size
+struct Outline  // one glyph's: lines from the font file, or its coverage at FINE times its size
 {
+	float *lines;        // x0 y0 x1 y1 each, in the file's units with y 0 the baseline; null: `cover`
+	int lineCount;
 	float *cover;        // wide x high, without the border
 	int wide, high;
 	float left[2], right[2];  // the extent, upright and slanted
@@ -300,42 +305,121 @@ struct Placement  // outline position = scale * texel position + offset
 	float scaleX, offsetX, scaleY, offsetY, slant;
 };
 
-// The outline's extent put on that of the glyph's own texels
+// The coverage of w x h squares by the outline's lines, a row of `cover` after another, each w + 2 long. The square
+// (0, 0) begins at (x, y) and each is sizeX x sizeY, in the glyph's texels. Every line adds to each square its height in
+// that row times the part of the square to its right, as a difference from the square before; the sum along the row then
+// is the coverage, exactly.
+void DrawLines(const Outline *o, const Placement *p, float x, float y, float sizeX, float sizeY, int w, int h, float *cover)
+{
+	const int stride = w + 2;
+	const float limit = (float)w;
+	memset(cover, 0, sizeof(float) * (__SIZE_TYPE__)(stride * h));
+	for (int i = 0; i < o->lineCount; ++i)
+	{
+		const float *const l = o->lines + 4 * i;
+		const float ax = (((l[0] - l[1] * p->slant) - p->offsetX) / p->scaleX - x) / sizeX, ay = ((l[1] - p->offsetY) / p->scaleY - y) / sizeY;
+		const float bx = (((l[2] - l[3] * p->slant) - p->offsetX) / p->scaleX - x) / sizeX, by = ((l[3] - p->offsetY) / p->scaleY - y) / sizeY;
+		if (ay == by)
+			continue;
+		const bool down = ay < by;
+		const float top = down ? ay : by, bottom = down ? by : ay, topX = down ? ax : bx;
+		const float slope = (bx - ax) / (by - ay);
+		for (int row = top < 0.0f ? 0 : (int)top; row < h && (float)row < bottom; ++row)
+		{
+			const float from = Max(top, (float)row), to = Min(bottom, (float)(row + 1));
+			if (to <= from)
+				continue;
+			const float x0 = Min(limit, Max(0.0f, topX + (from - top) * slope));
+			const float x1 = Min(limit, Max(0.0f, topX + (to - top) * slope));
+			const float left = Min(x0, x1), right = Max(x0, x1), height = down ? to - from : from - to;
+			float *const at = cover + row * stride;
+			float before = 0.0f, passed = 0.0f;  // the last square's coverage; the height of the line's part left of this one
+			int c = (int)left;
+			for (; (float)c < right || c == (int)left; ++c)
+			{
+				const float in0 = Max(left, (float)c), in1 = Min(right, (float)(c + 1));
+				const float part = right > left ? height * (in1 - in0) / (right - left) : height;
+				const float now = passed + part * ((float)(c + 1) - 0.5f * (in0 + in1));
+				at[c] += now - before;
+				before = now;
+				passed += part;
+			}
+			at[c] += height - before;
+		}
+	}
+	for (int row = 0; row < h; ++row)
+	{
+		float sum = 0.0f;
+		for (int c = 0; c < stride; ++c)
+		{
+			sum += cover[row * stride + c];
+			cover[row * stride + c] = Min(1.0f, Abs(sum));
+		}
+	}
+}
+
+struct Edges { float left, right, top, bottom; };
+
+// Where a picture's covered part begins and ends, from the most covered square of each column and row
+bool FindEdges(const float *cover, int stride, int w, int h, Edges *e)
+{
+	e->left = e->top = -1.0f;
+	for (int across = 0; across < 2; ++across)
+		for (int i = 0; i < (across ? h : w); ++i)
+		{
+			float most = 0.0f;
+			for (int k = 0; k < (across ? w : h); ++k)
+				most = Max(most, across ? cover[i * stride + k] : cover[k * stride + i]);
+			if (most < 1.0f / 16.0f)
+				continue;
+			float *const first = across ? &e->top : &e->left;
+			if (*first < 0.0f)
+				*first = (float)(i + 1) - most;
+			*(across ? &e->bottom : &e->right) = (float)i + most;
+		}
+	return e->left >= 0.0f && e->right - e->left >= 0.25f && e->bottom - e->top >= 0.25f;
+}
+
+// The outline's extent put on that of the glyph's own texels. A slanted or round edge seems to begin later than it
+// does; the font file's outline is drawn and put where its edges seem to be where the texels' do.
 bool Place(const unsigned char *pixels, int width, const Rect &r, const Outline *o, int slanted, Placement *p)
 {
-	float left = -1.0f, right = 0.0f, top = -1.0f, bottom = 0.0f;
-	for (int x = 0; x < r.w; ++x)
-	{
-		int most = 0;
-		for (int y = 0; y < r.h; ++y)
-			if (pixels[(r.y + y) * width + r.x + x] > most)
-				most = pixels[(r.y + y) * width + r.x + x];
-		if (most < 16)
-			continue;
-		if (left < 0.0f)
-			left = (float)(x + 1) - (float)most * (1.0f / 255.0f);
-		right = (float)x + (float)most * (1.0f / 255.0f);
-	}
-	for (int y = 0; y < r.h; ++y)
-	{
-		int most = 0;
-		for (int x = 0; x < r.w; ++x)
-			if (pixels[(r.y + y) * width + r.x + x] > most)
-				most = pixels[(r.y + y) * width + r.x + x];
-		if (most < 16)
-			continue;
-		if (top < 0.0f)
-			top = (float)(y + 1) - (float)most * (1.0f / 255.0f);
-		bottom = (float)y + (float)most * (1.0f / 255.0f);
-	}
-	if (left < 0.0f || right - left < 0.25f || bottom - top < 0.25f)
+	const int stride = r.w + 2;
+	float *const cover = (float *)malloc(sizeof(float) * (__SIZE_TYPE__)(stride * r.h));
+	if (!cover)
 		return false;
-	p->scaleX = (o->right[slanted] - o->left[slanted]) / (right - left);
-	p->offsetX = o->left[slanted] - left * p->scaleX;
-	p->scaleY = (o->bottom - o->top) / (bottom - top);
-	p->offsetY = o->top - top * p->scaleY;
-	p->slant = slanted ? SLANT : 0.0f;
-	return true;
+	for (int y = 0; y < r.h; ++y)
+		for (int x = 0; x < r.w; ++x)
+			cover[y * stride + x] = (float)pixels[(r.y + y) * width + r.x + x] * (1.0f / 255.0f);
+	Edges want, at;
+	const bool found = FindEdges(cover, stride, r.w, r.h, &want);
+	if (found)
+	{
+		at = want;
+		for (int step = 0;; ++step)
+		{
+			p->scaleX = (o->right[slanted] - o->left[slanted]) / (at.right - at.left);
+			p->offsetX = o->left[slanted] - at.left * p->scaleX;
+			p->scaleY = (o->bottom - o->top) / (at.bottom - at.top);
+			p->offsetY = o->top - at.top * p->scaleY;
+			p->slant = slanted ? SLANT : 0.0f;
+			Edges seen;
+			if (!o->lines || step == PLACE_STEPS)
+				break;
+			DrawLines(o, p, 0.0f, 0.0f, 1.0f, 1.0f, r.w, r.h, cover);
+			if (!FindEdges(cover, stride, r.w, r.h, &seen))
+				break;
+			const Edges next = {at.left + want.left - seen.left, at.right + want.right - seen.right,
+			                    at.top + want.top - seen.top, at.bottom + want.bottom - seen.bottom};
+			// never by more than the texel an edge is in
+			if (Abs(next.left - want.left) > 1.0f || Abs(next.right - want.right) > 1.0f || Abs(next.top - want.top) > 1.0f ||
+			    Abs(next.bottom - want.bottom) > 1.0f || next.right - next.left < 0.25f || next.bottom - next.top < 0.25f)
+				break;
+			at = next;
+		}
+	}
+	free(cover);
+	return found;
 }
 
 // The outline's coverage of one square: (x, y) its middle and size its sides, in the glyph's texels
@@ -355,16 +439,42 @@ float Draw(const Outline *o, const Placement *p, float x, float y, float sizeX, 
 	return sum / (float)(across * down);
 }
 
+// The extent of the font file's outline, as Extent's
+bool LinesExtent(Outline *o)
+{
+	o->left[0] = o->left[1] = o->top = 1e9f;
+	o->right[0] = o->right[1] = o->bottom = -1e9f;
+	for (int i = 0; i < 2 * o->lineCount; ++i)
+	{
+		const float x = o->lines[2 * i], y = o->lines[2 * i + 1], slanted = x - y * SLANT;
+		o->left[0] = Min(o->left[0], x);
+		o->right[0] = Max(o->right[0], x);
+		o->left[1] = Min(o->left[1], slanted);
+		o->right[1] = Max(o->right[1], slanted);
+		o->top = Min(o->top, y);
+		o->bottom = Max(o->bottom, y);
+	}
+	return o->right[0] > o->left[0] && o->bottom > o->top;
+}
+
 float Difference(const unsigned char *pixels, int width, const Rect &r, const Outline *o, const Placement *p)
 {
-	float sum = 0.0f;
+	float sum = 0.0f, *cover = nullptr;
+	if (o->lines)
+	{
+		cover = (float *)malloc(sizeof(float) * (__SIZE_TYPE__)((r.w + 2) * r.h));
+		if (!cover)
+			return 1.0f;
+		DrawLines(o, p, 0.0f, 0.0f, 1.0f, 1.0f, r.w, r.h, cover);
+	}
 	for (int y = 0; y < r.h; ++y)
 		for (int x = 0; x < r.w; ++x)
 		{
-			const float d = Draw(o, p, (float)x + 0.5f, (float)y + 0.5f, 1.0f, 1.0f) -
+			const float d = (cover ? cover[y * (r.w + 2) + x] : Draw(o, p, (float)x + 0.5f, (float)y + 0.5f, 1.0f, 1.0f)) -
 			                (float)pixels[(r.y + y) * width + r.x + x] * (1.0f / 255.0f);
 			sum += d * d;
 		}
+	free(cover);
 	return Sqrt(sum / (float)(r.w * r.h));
 }
 
@@ -374,8 +484,10 @@ struct Atlas
 	int width, height;
 	unsigned char *out;
 	int outWidth, outHeight;
-	const Font_s *large;       // the font every other is drawn from
-	Outline *outlines;         // its glyphs'
+	const unsigned char *file;  // the typeface's, or null
+	unsigned fileSize;
+	const Font_s *large;       // the font whose glyphs are the outlines'
+	Outline *outlines;
 	const Font_s *font;        // the font being drawn
 	int slanted;               // -1: not the large one's typeface
 };
@@ -384,15 +496,61 @@ void TraceGlyph(void *data, int index)
 {
 	Atlas *a = (Atlas *)data;
 	const Rect r = GlyphRect(&a->large->glyphs[index], a->width, a->height);
-	if (r.w)
+	if (r.w && !a->outlines[index].lines)
 		Trace(a->pixels, a->width, r, &a->outlines[index]);
+}
+
+bool IsLetter(unsigned c) { return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'); }
+
+void AddInOrder(float *seen, int count, float value)
+{
+	for (; count > 0 && seen[count - 1] > value; --count)
+		seen[count] = seen[count - 1];
+	seen[count] = value;
+}
+
+// The file's outlines for the glyphs they look like. If the letters and digits as a whole don't, it is another font.
+void ReadFile(Atlas *a)
+{
+	float seen[64];
+	int count = 0;
+	for (int i = 0; i < a->large->glyphCount; ++i)
+	{
+		Outline *const o = &a->outlines[i];
+		const Rect r = GlyphRect(&a->large->glyphs[i], a->width, a->height);
+		const unsigned letter = a->large->glyphs[i].letter;
+		Placement p;
+		float d = 1.0f;
+		if (!r.w)
+			continue;
+		o->lines = FontFileOutline(a->file, a->fileSize, letter, &o->lineCount);
+		if (o->lines && LinesExtent(o) && Place(a->pixels, a->width, r, o, 0, &p))
+			d = Difference(a->pixels, a->width, r, o, &p);
+		if (IsLetter(letter) && count < 64)
+			AddInOrder(seen, count++, d);
+		if (d > SAME_GLYPH)
+		{
+			free(o->lines);
+			o->lines = nullptr;
+		}
+	}
+	if (count && seen[count / 2] < SAME_FONT)
+		return;
+	for (int i = 0; i < a->large->glyphCount; ++i)
+	{
+		free(a->outlines[i].lines);
+		a->outlines[i].lines = nullptr;
+	}
 }
 
 const Outline *LargeOutline(const Atlas *a, unsigned short letter)
 {
 	for (int i = 0; i < a->large->glyphCount; ++i)
 		if (a->large->glyphs[i].letter == letter)
-			return a->outlines[i].cover && a->outlines[i].right[0] > a->outlines[i].left[0] ? &a->outlines[i] : nullptr;
+		{
+			const Outline *const o = &a->outlines[i];
+			return (o->lines || o->cover) && o->right[0] > o->left[0] ? o : nullptr;
+		}
 	return nullptr;
 }
 
@@ -406,7 +564,7 @@ void DrawGlyph(void *data, int index)
 	const Outline *o = a->slanted >= 0 ? LargeOutline(a, glyph->letter) : nullptr;
 	Placement p;
 	Outline own = {};
-	if (a->font == a->large && o)
+	if (a->font == a->large && o && !o->lines)
 	{
 		p.scaleX = p.scaleY = (float)FINE;
 		p.offsetX = p.offsetY = p.slant = 0.0f;
@@ -426,16 +584,25 @@ void DrawGlyph(void *data, int index)
 	for (int y = -Floor(-(float)r.y / stepY + 0.001f); y < Floor((float)(r.y + r.h) / stepY + 0.001f); ++y)
 		if (inside1 > inside0)
 			memset(&a->out[y * a->outWidth + inside0], 0, (__SIZE_TYPE__)(inside1 - inside0));
+	float *cover = nullptr;
+	if (o->lines)
+	{
+		cover = (float *)malloc(sizeof(float) * (__SIZE_TYPE__)((x1 - x0 + 2) * (y1 - y0)));
+		if (!cover)
+			return;
+		DrawLines(o, &p, (float)x0 * stepX - (float)r.x, (float)y0 * stepY - (float)r.y, stepX, stepY, x1 - x0, y1 - y0, cover);
+	}
 	for (int y = y0; y < y1 && y < a->outHeight; ++y)
 		for (int x = x0; x < x1 && x < a->outWidth; ++x)
 		{
-			const float v = Draw(o, &p, ((float)x + 0.5f) * stepX - (float)r.x, ((float)y + 0.5f) * stepY - (float)r.y, stepX, stepY);
+			const float v = cover ? cover[(y - y0) * (x1 - x0 + 2) + x - x0] : Draw(o, &p, ((float)x + 0.5f) * stepX - (float)r.x, ((float)y + 0.5f) * stepY - (float)r.y, stepX, stepY);
 			const int level = (int)(v * 255.0f + 0.5f);
 			unsigned char *at = &a->out[y * a->outWidth + x];
 			if (level > *at)
 				*at = (unsigned char)(level > 255 ? 255 : level);
 		}
 	free(own.cover);
+	free(cover);
 }
 
 // Upright (0), slanted (1) or neither (-1): the middle difference over the letters and digits
@@ -451,18 +618,14 @@ int MatchFont(const Atlas *a, const Font_s *font)
 		{
 			const Glyph *glyph = &font->glyphs[i];
 			const unsigned c = glyph->letter;
-			if (!((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')))
+			if (!IsLetter(c))
 				continue;
 			const Rect r = GlyphRect(glyph, a->width, a->height);
 			const Outline *o = LargeOutline(a, glyph->letter);
 			Placement p;
 			if (!r.w || !o || !Place(a->pixels, a->width, r, o, slanted, &p))
 				continue;
-			const float d = Difference(a->pixels, a->width, r, o, &p);
-			int k = count++;
-			for (; k > 0 && seen[k - 1] > d; --k)
-				seen[k] = seen[k - 1];
-			seen[k] = d;
+			AddInOrder(seen, count++, Difference(a->pixels, a->width, r, o, &p));
 		}
 		if (count > 0 && seen[count / 2] < least)
 		{
@@ -475,9 +638,10 @@ int MatchFont(const Atlas *a, const Font_s *font)
 }
 
 bool DrawFontAtlas(const unsigned char *pixels, int width, int height, const Font_s *const *fonts, int fontCount,
-                   unsigned char *out, int outWidth, int outHeight, FontParallelFor parallelFor)
+                   unsigned char *out, int outWidth, int outHeight, FontParallelFor parallelFor,
+                   const unsigned char *file, unsigned fileSize)
 {
-	Atlas a = {pixels, width, height, out, outWidth, outHeight, nullptr, nullptr, nullptr, 0};
+	Atlas a = {pixels, width, height, out, outWidth, outHeight, file, fileSize, nullptr, nullptr, nullptr, 0};
 	for (int i = 0; i < fontCount; ++i)
 		if (!a.large || fonts[i]->pixelHeight > a.large->pixelHeight)
 			a.large = fonts[i];
@@ -495,6 +659,8 @@ bool DrawFontAtlas(const unsigned char *pixels, int width, int height, const Fon
 		for (int x = 0; x < outWidth; ++x)
 			out[y * outWidth + x] = row[(int)((long long)(2 * x + 1) * width / (2 * outWidth))];
 	}
+	if (file)
+		ReadFile(&a);
 	parallelFor(TraceGlyph, &a, a.large->glyphCount);
 	for (int i = 0; i < fontCount; ++i)
 	{
@@ -503,7 +669,10 @@ bool DrawFontAtlas(const unsigned char *pixels, int width, int height, const Fon
 		parallelFor(DrawGlyph, &a, a.font->glyphCount);
 	}
 	for (int i = 0; i < a.large->glyphCount; ++i)
+	{
 		free(a.outlines[i].cover);
+		free(a.outlines[i].lines);
+	}
 	free(a.outlines);
 	return true;
 }

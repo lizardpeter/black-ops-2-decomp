@@ -2,11 +2,13 @@
 //
 // The game ships its fonts at one size, for 720 lines, in one texture. Its pixels are kept as it loads
 // (Store_ImageSetup), and before the next frame (SCR_UpdateScreen, R_UpdateFontAtlas) the texture is made again from the
-// glyphs' outlines (font_outlines.cpp) at twice the size the screen shows it at. The texture coordinates stay, so
+// typeface's outlines, from its own font file if this computer has it (typeface_win32.cpp, P0121) and from the glyphs
+// themselves if not (font_outlines.cpp), at twice the size the screen shows it at. The texture coordinates stay, so
 // nothing that measures or draws text changes. Its second mip is the screen's own size, which the sampler picks for text
 // at its normal size; text drawn larger has the first to draw from, and smaller text the smaller ones.
 #ifdef T6_STORE
 #define T6_SOURCE "gfx_d3d/r_font.cpp"
+#include "enhanced/font_file.h"
 #include "enhanced/font_outlines.h"
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_font.h"
@@ -14,6 +16,7 @@
 #include "gfx_d3d/r_image_memory.h"
 #include "gfx_d3d/r_image_release.h"
 #include "gfx_d3d/r_store_local.h"
+#include "qcommon/threads.h"
 #include "universal/dvar.h"
 #include "universal/q_shared.h"
 
@@ -133,7 +136,12 @@ void MakeAtlas(int lines)
 	unsigned char *const pixels = (unsigned char *)malloc(bytes);
 	if (!pixels)
 		return;
-	if (DrawFontAtlas(a->pixels, a->width, a->height, a->fonts, a->fontCount, pixels, width, height, ParallelFor))
+	unsigned fileSize;
+	unsigned char *const file = ReadTypefaceFile(&fileSize);
+	const bool drawn = DrawFontAtlas(a->pixels, a->width, a->height, a->fonts, a->fontCount, pixels, width, height, ParallelFor,
+	                                 file, fileSize);
+	free(file);
+	if (drawn)
 	{
 		SubresourceData data[MAX_LEVELS];
 		unsigned char *level = pixels;
@@ -214,7 +222,7 @@ void R_UpdateFontAtlas()
 {
 	const int lines = (int)vidConfig.displayHeight;
 	if (!s_atlas.image || !s_atlas.fontCount || lines <= 0 ||
-	    (s_atlas.drawnFonts == s_atlas.fontCount && s_atlas.drawnLines == lines))
+	    (s_atlas.drawnFonts == s_atlas.fontCount && s_atlas.drawnLines == lines) || !Sys_IsMainThread())
 		return;
 	s_atlas.drawnFonts = s_atlas.fontCount;
 	s_atlas.drawnLines = lines;
