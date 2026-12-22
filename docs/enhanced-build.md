@@ -262,6 +262,10 @@ instead of decoders from 1998 and about 2010. Screenshots are the same files, by
 be progressive JPEGs, and one whose width isn't a multiple of 16 pixels is no longer slanted (B0204).
 [Details](external-libraries.md#current-releases-in-the-enhanced-build).
 
+**P0143, compression.** What the game compresses, it now compresses with zlib 1.4 instead of 1.2.3 from 2005. The result
+is the same size or smaller, and players on the original game can read it.
+[Details](external-libraries.md#current-releases-in-the-enhanced-build).
+
 **P0083-P0086, theater films (B0167-B0171).** The rest of a film's loading path now checks what it reads: each
 block's sizes against the film and the 64 KB buffers (`Demo_Load`), the footer's size, block and counts, and the
 header's player count against the 18 player slots (`Demo_ReadFooter`), and the client and actor numbers in each

@@ -42,7 +42,7 @@ release (`ENHANCED` in `tools/external/libraries.py`), compiled into the enhance
 
 | Library | Original | Enhanced | Patch |
 |---|---|---|---|
-| [zlib](../external/zlib-1.4) (inflate only) | 1.2.3 | 1.4 | P0100 |
+| [zlib](../external/zlib-1.4) | 1.2.3 | 1.4 | P0100, P0143 |
 | [libpng](../external/libpng-1.6.59) (reading only) | 1.5.12 | 1.6.59 | P0101 |
 | [Opus](../external/opus-1.6.1), instead of Speex | 1.1.9 | 1.6.1 | P0102 |
 | [FLAC](../external/flac-1.5.0) (decoding only) | 1.2.1 | 1.5.0 | P0104 |
@@ -54,8 +54,10 @@ release (`ENHANCED` in `tools/external/libraries.py`), compiled into the enhance
 
 **zlib (P0100).** Every caller in the exe has `inflateInit2_` and `inflateEnd` inlined, so it allocates and frees zlib
 1.2.3's `inflate_state` itself. `enhanced/zlib/inflate.cpp` keeps the fields those callers use at the start of that
-0x2548-byte allocation and puts zlib 1.4's smaller state behind them. The exe's `deflate` and its zip reader's own code
-aren't replaced; the zip reader and libpng call the new inflate.
+0x2548-byte allocation and puts zlib 1.4's smaller state behind them. The exe's zip reader and libpng call the new inflate.
+
+**zlib's deflate (P0143).** Six places compress, through three functions with the settings built in (level 1, raw, 8 KB
+window, least memory). `enhanced/zlib/deflate.cpp` replaces the three and keeps the settings.
 
 **libpng (P0101).** The exe uses libpng for one thing, the menus' downloaded thumbnails. `enhanced/ui/ui_png_reader.cpp`
 replaces the three functions around it and keeps the few libpng 1.5.12 structure fields the exe's thumbnail viewer
@@ -93,8 +95,9 @@ makes the library's calls and stops at the end of every buffer.
 
 ### Not replaced
 
-- **zlib's `deflate` and the zip reader** are still 1.2.3's. Six places in the exe compress with it, each with the setup
-  inlined.
+- **The zip reader** (minizip's `unzip.c`, from 1404B6960) is the game's own changed copy, and its file system code copies
+  and reads the reader's structures directly, so a new version can't take its place. It opens `.iwd` files; what it unpacks
+  goes through zlib 1.4's inflate.
 - **libHttpClient, xbox-live-api and rapidjson** serve Xbox Live, which the enhanced build blocks, and need parts of
   Microsoft's kit that aren't public.
 - **LZO-Professional 2.02** is a commercial library with no public source or newer public version.

@@ -4122,3 +4122,9 @@ t6mp_msstore	14045DD60	function	FS_Delete	?FS_Delete@@YAHPEBD@Z	universal/com_fi
 t6zm_msstore	14045EA50	function	FS_Delete	?FS_Delete@@YAHPEBD@Z	universal/com_files.cpp	behaviour	Store MP 14045DD60: unique masked body.	high
 t6mp_msstore	142C3F690	data	r_screenshotDir	?r_screenshotDir@@3PADA	gfx_d3d/r_screenshot.cpp	structure	name made up: the folder R_SaveJpeg opens its file in when it isn't empty	high
 t6zm_msstore	142C3D710	data	r_screenshotDir	?r_screenshotDir@@3PADA	gfx_d3d/r_screenshot.cpp	structure	name made up: the folder R_SaveJpeg opens its file in when it isn't empty	high
+t6mp_msstore	1404B1E80	function	deflateInit_	deflateInit_	zlib/deflate.cpp	semantic	zlib 1.2.3's, the settings built in: level 1, raw, 13 window bits, memLevel 1, a 0x1718-byte deflate_state from zalloc or zcalloc; "insufficient memory" and deflateEnd when one of the four buffers is missing	high
+t6zm_msstore	1404B2A50	function	deflateInit_	deflateInit_	zlib/deflate.cpp	behaviour	Store MP 1404B1E80: unique masked body.	high
+t6mp_msstore	1404B2250	function	deflate	deflate	zlib/deflate.cpp	semantic	zlib 1.2.3's, flush built in as Z_FINISH: "stream error"/"buffer error", the zlib header when wrap is set, the level's function from configuration_table, the adler32 trailer	high
+t6zm_msstore	1404B2E20	function	deflate	deflate	zlib/deflate.cpp	behaviour	Store MP 1404B2250: unique masked body.	high
+t6mp_msstore	1404B2530	function	deflateEnd	deflateEnd	zlib/deflate.cpp	semantic	zlib 1.2.3's, checks status, frees pending_buf, head, prev, window and the state; Z_DATA_ERROR when it was busy	high
+t6zm_msstore	1404B3100	function	deflateEnd	deflateEnd	zlib/deflate.cpp	behaviour	Store MP 1404B2530: unique masked body.	high

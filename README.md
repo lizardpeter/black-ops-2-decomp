@@ -265,7 +265,7 @@ The [patch ledger](records/patches.tsv) lists the affected builds, functions and
 </details>
 
 <details>
-<summary><b>Voice, capture and scripting</b> · 11 patches</summary>
+<summary><b>Voice, capture and scripting</b> · 12 patches</summary>
 
 | Test | Area | What changed |
 | --- | --- | --- |
@@ -277,6 +277,7 @@ The [patch ledger](records/patches.tsv) lists the affected builds, functions and
 | [P0104](tests/enhanced/test_flac.py) | **Streamed sound** | Decode music and other streamed sounds with FLAC 1.5.0 instead of 1.2.1, sample for sample the same. |
 | [P0141](tests/enhanced/test_vpx.py) | **Movies and video stream** | Play and encode VP8 with libvpx 1.17.0 instead of 1.1.0: the same pictures, and faster encoding. |
 | [P0142](tests/enhanced/test_jpeg.py) | **JPEG pictures** | Read and write JPEG with libjpeg-turbo 3.2.2: progressive pictures load, and odd widths are no longer slanted. |
+| [P0143](tests/enhanced/test_deflate.py) | **Compression** | Compress with zlib 1.4 instead of 1.2.3: the same format, the same size or smaller. |
 | [P0140](tests/enhanced/test_ecc.py) | **Connecting to players** | Agree on session keys with libtomcrypt 1.18.2 instead of 1.17, and check another player's key more strictly. |
 | [P0053](tests/enhanced/test_camera_enable.py) | **Camera capture** | Report success to the Lua interface when the WebM camera and its image are ready. |
 | [P0048](tests/enhanced/test_script_variables.py) | **Script variables** | Make all 262,143 preallocated child variable slots usable in Multiplayer and Zombies. |
