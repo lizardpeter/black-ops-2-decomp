@@ -63,7 +63,8 @@ struct r_global_permap_assets_t {
 };
 struct r_global_permanent_t {
     Material *sortedMaterials[4992];  // the server has 4352; 4992 is the distance to needSortMaterials, not a checked bound
-    int needSortMaterials;
+    bool needSortMaterials;  // an int in the server; the Store writes one byte (R_SetWorldPtr_FastFile)
+    unsigned char pad_9c01[3];  // the byte at 9c01 is cleared by the world's remove handler (MP 140211210)
     int materialCount;
     GfxImage *whiteImage;
     GfxImage *blackImage;
@@ -190,6 +191,24 @@ extern ID3D11Buffer *store_particleCloudVertexBuffer;
 extern ID3D11Buffer *store_particleCloudIndexBuffer;
 extern Material *store_sortedMaterials[4352];
 }
+
+// The server PDB's AddonMapEnts (a map pack's extra entities and brush models; g_addonMapEnts, qcommon/cm_load.cpp)
+// in the Store's x64 layout.
+struct AddonMapEnts {
+    const char *name;
+    char *entityString;
+    int numEntityChars;
+    unsigned char pad_14[0x4];
+    unsigned char trigger[0x30];  // MapTriggers
+    void *info;  // ClipInfo
+    unsigned int numSubModels;
+    unsigned char pad_54[0x4];
+    void *cmodels;  // cmodel_t
+    GfxBrushModel *models;
+};
+static_assert(offsetof(AddonMapEnts,trigger)==0x18&&offsetof(AddonMapEnts,numSubModels)==0x50&&offsetof(AddonMapEnts,models)==0x60&&sizeof(AddonMapEnts)==0x68,"Store AddonMapEnts");
+extern AddonMapEnts *g_addonMapEnts;  // 141EF8620
+
 extern const dvar_t *r_swrk_override_characterDissolveColor;
 extern GfxCmdBufSourceState gfxCmdBufSourceState;
 extern GfxCmdBufState gfxCmdBufState;

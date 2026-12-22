@@ -263,7 +263,7 @@ static bool StoreDvarBool(const dvar_t *dvar)
 	return atoi(dvar->current.string) != 0;
 }
 
-// 004F0860  client_mp/cl_cgame_mp.cpp:998 (inlined, without its bound assert: B0172)
+// 004F0860  client_mp/cl_cgame_mp.cpp:998 (inlined, without its bound assert: B0187)
 static const char *CL_GetConfigString(int configStringIndex)
 {
 	return cls.gameState.stringData + cls.gameState.stringOffsets[configStringIndex];
@@ -349,7 +349,7 @@ static void Scr_AddStringInline(scriptInstance_t inst, const char *value)
 }
 
 // 00455480  cgame/cg_hudelem.cpp:426 (inlined): the message localized, then its directives replaced. Too long a
-// message leaves hudElemString as it was (the server's Com_Error is gone: B0173).
+// message leaves hudElemString as it was (the server's Com_Error is gone: B0188).
 static void CG_TranslateHudElemMessage(LocalClientNum_t localClientNum, const char *message, const char *messageType,
                                        char *hudElemString)
 {
@@ -481,7 +481,7 @@ static void CG_ParseClientSystemStateChange(LocalClientNum_t localClientNum, int
 	if (!cg_scr_data.clientsysstatechange || !gScrVarPub[SCRIPTINSTANCE_CLIENT].timeArrayId)
 		return;
 	// P0087 (B0175): sysIndex comes from the server command and reaches CL_GetConfigString as sysIndex + 1000,
-	// which the Store inlines without its MAX_CONFIGSTRINGS assert (B0172). Reject an index that wouldn't name a
+	// which the Store inlines without its MAX_CONFIGSTRINGS assert (B0187). Reject an index that wouldn't name a
 	// valid config string (0 .. MAX_CONFIGSTRINGS), as the server's assert required.
 	if (sysIndex < 0 || sysIndex + 1000 >= 0xAF5)
 		return;
