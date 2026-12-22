@@ -7,7 +7,7 @@ map compiler stores them, (cos, cos, sin, -sin) or for a mirrored layer (-a, a, 
 the matrix's rows, must then give the true matrix on every vertex a surface uses, where it doesn't in the stored data.
 
 Also: nothing but transforms changes; the zone's own copy never does; the loader's buffer is released once; the same
-world set again is left alone and the next world releases the last one's buffer; no upload for a world without
+world set again is left alone; no upload for a world without
 transforms or without a buffer; a surface naming vertices or indices outside the world's is skipped; and everything
 else the function does is the original's.
 """
@@ -171,9 +171,10 @@ def check_a_world_is_converted_once(ctx):
     # the world set again (a map restart): its buffer is the converted one
     uploads, released, vb, _ = run(ctx, world, converted=static, last=RAW["vb"])
     assert (uploads, released, vb) == ([], [], RAW["vb"])
-    # the next map's world: its loader's buffer and the last world's converted one both go
+    # another world: only its own loader's buffer goes. The converted one is the other world's, which may still be
+    # loaded, and is released with it (P0094, test_world_release.py)
     uploads, released, vb, _ = run(ctx, world, converted=static)
-    assert len(uploads) == 1 and released == [1, 3] and vb == RAW["new"]
+    assert len(uploads) == 1 and released == [1] and vb == RAW["new"]
 
 
 def check_nothing_to_convert(ctx):
