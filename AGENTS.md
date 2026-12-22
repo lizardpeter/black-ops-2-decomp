@@ -11,6 +11,7 @@ PDBs) are the references; the 2015 Steam `t6mp.exe` (x86) is a `related` helper.
 |---|---|---|
 | **Generated** | `analysis/<build>/`, `STATUS.md` | Only the scripts in `tools/` (and the Ghidra workflow). Never hand-edit. |
 | **Authored** | `src/`, `include/`, `enhanced/`, `reconstructed_dlls/`, `tests/`, `docs/`, `records/` | People and agents. |
+| **Upstream** | `external/` (except `external/config/`) | Copied by `tools/external/vendor.py`. Never edit; CI compares every file with upstream's. |
 
 If a generated file is wrong, fix the script that wrote it and re-run. Don't patch the output.
 
@@ -27,6 +28,7 @@ If a generated file is wrong, fix the script that wrote it and re-run. Don't pat
 | `tools/assets/`, `tests/assets/`, `docs/assets*` | Asset formats for the Forge importer: reference readers, their tests, and the per-kind docs (`docs/assets.md` has the rules and the inventory) |
 | `tools/` | Fetching, inventory, PDB extraction, Ghidra scripts, matching, the hybrid-link build (`build_recon.py`, `symbols.py`, `recon/`), status and graph generation |
 | `enhanced/gfx_vk/`, `tools/shaders/`, `tests/vulkan/` | The Vulkan renderer (docs/vulkan-renderer.md): its code (built only with `tools/build_recon.py --vulkan`), the shader tools (extraction from zones, census, the reference interpreter `sm4.py`) and the host tests that run on a Vulkan device. `analysis/<build>/d3d/` (every Direct3D call in the exe, `tools/inventory/store_d3d_calls.py`) and `analysis/<build>/shaders/` are generated |
+| `external/`, `tools/external/` | The open-source libraries linked into the Store exes, at the versions the exes contain (docs/external-libraries.md). Don't reconstruct a library function in `src/`: link the library's |
 | `reconstructed_dlls/`, `tools/dlls/` | Authored, evidence-based source reconstructions of the original XCurl/Bink code, with hash-pinned fetch/inventory utilities; no vendor binary blobs or unverified drop-in replacements (see `docs/dll-reconstruction.md`) |
 
 ## Addresses
