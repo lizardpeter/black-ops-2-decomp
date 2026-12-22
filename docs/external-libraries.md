@@ -40,9 +40,9 @@ release (`ENHANCED` in `tools/external/libraries.py`), compiled into the enhance
 
 | Library | Original | Enhanced | Patch |
 |---|---|---|---|
-| [zlib](../external/zlib-1.4) (inflate only) | 1.2.3 | 1.4 | P0088 |
+| [zlib](../external/zlib-1.4) (inflate only) | 1.2.3 | 1.4 | P0100 |
 
-**zlib (P0088).** Every caller in the exe has `inflateInit2_` and `inflateEnd` inlined, so it allocates and frees zlib
+**zlib (P0100).** Every caller in the exe has `inflateInit2_` and `inflateEnd` inlined, so it allocates and frees zlib
 1.2.3's `inflate_state` itself. `enhanced/zlib/inflate.cpp` keeps the fields those callers use at the start of that
 0x2548-byte allocation and puts zlib 1.4's smaller state behind them. The exe's `deflate` and its zip reader's own code
 aren't replaced; the zip reader and libpng call the new inflate.

@@ -141,7 +141,7 @@ reconstructed for both Store builds with a differential test over every command 
 (`tests/differential/test_cg_servercmds_mp.py`); Store MP and ZM (`docs/security.md`,
 `tests/enhanced/test_cg_servercmds_mp.py`).
 
-**P0088, zlib (B0178).** Decompression (zones, messages, downloads) runs zlib 1.4 instead of the exe's 1.2.3 from 2005.
+**P0100, zlib (B0190).** Decompression (zones, messages, downloads) runs zlib 1.4 instead of the exe's 1.2.3 from 2005.
 Nothing visible changes. [How it fits behind the exe's callers](external-libraries.md#current-releases-in-the-enhanced-build).
 
 **P0083-P0086, theater films (B0167-B0171).** The rest of a film's loading path now checks what it reads: each

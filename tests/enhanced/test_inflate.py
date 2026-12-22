@@ -1,4 +1,4 @@
-"""P0088 (B0178): the game's inflate is zlib 1.4's, behind the callers' inlined inflateInit2_ and inflateEnd.
+"""P0100 (B0190): the game's inflate is zlib 1.4's, behind the callers' inlined inflateInit2_ and inflateEnd.
 
 The exe is patched the way the loader does it (a jump at the entry of inflateReset and inflate into the enhanced DLL),
 so the exe's own callers run with the replacement inside:
@@ -21,7 +21,7 @@ import x64_driver
 from harness import OBJECTS, SCRATCH
 
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
-PATCH = "P0088"
+PATCH = "P0100"
 
 # compiled once for Windows x64: position-independent code at DRIVER, told everything through its arguments
 DRIVER_SOURCE = r"""
