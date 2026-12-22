@@ -159,7 +159,7 @@ class Play:
         code, entry = x64_driver.build(DRIVER_SOURCE, "Play")
 
         def setup(w):
-            w.write(OBJECTS, code)
+            w.code(OBJECTS, code)
             for name in DECODER if enhanced else ():  # the loader's jump
                 w.write(ctx.original(name), b"\xFF\x25\0\0\0\0" + struct.pack("<Q", ctx.enhanced(name)))
             mu.mem_write(DATA, bytes(0x300000))

@@ -196,7 +196,7 @@ class Run:
                  REGISTER[ctx.build]: register, FIND[ctx.build]: lambda mu: 0}
 
         def setup(w):
-            w.write(OBJECTS, code)
+            w.code(OBJECTS, code)
             for name, (kind, value) in DVARS.items():
                 value = quality if name == "sv_voiceQuality" else value
                 w.write(dvars[name] + 0x18, struct.pack("<i", kind))
