@@ -28,6 +28,7 @@
 #define T6_SOURCE "client/cl_input.cpp"
 
 #include "client/client.h"
+#include "enhanced/exact_weapon_time.h"
 #include "enhanced/fixed_movement.h"
 
 #include "aim_assist/aim_assist.h"
@@ -277,6 +278,14 @@ static const unsigned int stanceButtons[2] = {(0x80000000u >> BUTTON_PRONE) | (0
                                                   (0x80000000u >> BUTTON_STANCE_KEY),
                                               0};
 
+// P0096: tells a host that counts weapon delays exactly to do so for this command (enhanced/exact_weapon_time.h). The
+// prediction runs the same command, so it counts the same way.
+static void MarkExactWeaponTime(const clientActive_t *cl, usercmd_s *cmd)
+{
+	if (cl->snap.ps.otherFlags & POF_EXACT_WEAPON_TIME)
+		cmd->button_bits.setBit(BUTTON_EXACT_WEAPON_TIME);
+}
+
 // 004EF7A0  client/cl_input.cpp:2905 (Store MP 1401954D0, ZM 140198B20)
 // P0059 (B0141): a frame in the same millisecond as the last command replaces it instead of adding another, when
 // nothing is lost by that. Above 1000 FPS the original made several commands with the same serverTime; the server
@@ -303,6 +312,7 @@ static void CL_CreateFrameCommand(LocalClientNum_t localClientNum)
 		return;
 	}
 	usercmd_s cmd = CL_CreateCmd(localClientNum);
+	MarkExactWeaponTime(cl, &cmd);
 	usercmd_s *last = &cl->cmds[((unsigned int)cl->cmdNumber - 1u) & 0x7F];
 	if (CL_GetLocalClientConnectionState(localClientNum) == CA_ACTIVE && cmd.serverTime == last->serverTime)
 	{
@@ -383,6 +393,7 @@ static void CL_CreateSteps(LocalClientNum_t localClientNum)
 	clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
 	DropPartialStep(cl);
 	usercmd_s cmd = CL_CreateCmd(localClientNum);
+	MarkExactWeaponTime(cl, &cmd);
 	const int now = cmd.serverTime;
 	const unsigned int attack = 0x80000000u >> BUTTON_ATTACK;
 	if ((unsigned int)cmd.button_bits.array[0] & ~s_steps.held[0] & attack && !s_steps.fired)
