@@ -732,7 +732,8 @@ launch option and no separate program. The first lookup of a Demonware host star
 - **Playlists** (Public Match's list): the multiplayer bundle carries `enhanced/demonware/local_playlists.cpp`, in
   the grammar Playlist_ParsePlaylists reads (the Store's 14040B140, called only from LiveStorage_ProcessOnlineWAD):
   nine Standard and five Hardcore playlists of the base modes (Hardcore is `rule scr_hardcore 1`) and four Party
-  ones (Gun Game, One in the Chamber, Sticks and Stones, Sharpshooter), each on the 14 launch maps. Two things the
+  ones (Gun Game, One in the Chamber, Sticks and Stones, Sharpshooter), each on the 14 launch maps and the 17 of the
+  Season Pass and Nuketown 2025 (below). Two things the
   parser doesn't check decide whether the menu shows them: ui_mp/t6/menus/playlistselectionpopup.lua lists only the
   categories whose `filter` names the kind of match (`playermatch` for Public Match; the profile also keeps
   `playlist_leaguematch`, `playlist_wagermatch` and `playlist_solomatch`), and names and descriptions are shown as
@@ -747,6 +748,13 @@ launch option and no separate program. The first lookup of a Demonware host star
   playlists set `rule party_minplayers 1`, without which their lobby waits at "Creating lobby..." for a second player.
   The menus show nothing usable without the file: Solo Play stopped at "UI Error 26466". In the Wine run Solo
   TranZit started, was played and ended with its scoreboard; Public Match searched, then waited for more players.
+  **The Season Pass's maps** need the packs in the game folder (DLC from the game folder, above). In multiplayer they
+  are in the same map list: the game passes over a map whose pack any player in the lobby lacks. In Zombies, Nuketown,
+  Die Rise, Mob of the Dead, Buried and Origins (Solo too), Grief at the Cell Block and the Borough and Turned at the
+  Diner and the Borough are on the globe when their pack is there and left out when it isn't (`dlc N`, N as in the last
+  rows of zm/gametypestable.csv, and `hideifmissingdlc`). In the Wine run a Combat Training match was played on
+  Nuketown 2025, and with no pack a list of Aftermath and Nuketown offered Aftermath only; the Zombies maps were tried as far as Mob of the
+  Dead's lobby counting down (its files aren't in the test install).
   Choosing a playlist starts matchmaking (below).
 - **Message of the day**: the bundles also carry `motd-mp-english.json` / `motd-zm-english.json`
   (`enhanced/demonware/local_motd.cpp`), which LiveStorage_ProcessOnlineWAD hands to MOTD_Parse (14040A860, the
