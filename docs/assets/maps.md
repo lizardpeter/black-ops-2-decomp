@@ -70,12 +70,29 @@ Stream 1 (`vd1`) carries the extra layers, by `worldVertFormat`:
 | 10 | 20 | `uv12`, `uv34`, `normal_transform1` |
 | 11 | 24 | `uv12`, `uv34`, `normal_transform1`, `normal_transform2` |
 
-A normal transform turns a layer's normal-map slopes into the base layer's tangent frame. Measured against the
-UVs (each triangle's base-to-layer UV rotation θ), the four bytes T (each `b / 255 × 2 − 1`) hold
-(cos θ, cos θ, sin θ, −sin θ) for unreflected triangles, so the slope rotation is x' = T.x·n.x + T.z·n.y,
-y' = T.w·n.x + T.y·n.y. The layered pixel shaders apply it as x' = dot(n, T.xy), y' = dot(n, T.zw) instead, which
+A normal transform turns a layer's normal-map slopes into the base layer's tangent frame: the matrix whose columns are
+the layer's u and v directions in the base's tangent and binormal. The four bytes T (each `b / 255 × 2 − 1`) hold its
+diagonal and then its off-diagonal, in one of two forms, told apart by the determinant T.x·T.y − T.z·T.w:
+
+- **+1, a plain layer** turned by θ: (cos θ, cos θ, sin θ, −sin θ). x' = T.x·n.x + T.z·n.y, y' = T.w·n.x + T.y·n.y.
+- **−1, a layer mirrored** against the base, matrix ((a, b), (b, −a)): (−a, a, b, b), the diagonal negated.
+  x' = −T.x·n.x + T.z·n.y, y' = T.w·n.x − T.y·n.y.
+
+The layered pixel shaders read the bytes as the matrix's rows instead, x' = dot(n, T.xy), y' = dot(n, T.zw), which
 turns an unrotated layer's slope (n.x, n.y) into (n.x + n.y, 0): records/bugs.tsv B0076. A faithful renderer reproduces
-the shaders; a remake applies the rotation.
+that; a remake applies the matrix, and the enhanced build rewrites the bytes to rows when a map loads (P0093).
+
+Measured by tests/assets/test_normal_transforms.py against each triangle's UV directions (an error is the largest
+difference of a matrix element; right means below 0.1):
+
+| map | shader passes, all reading rows | triangle layers | right as stored | right converted | median error |
+|---|---|---|---|---|---|
+| mp_hijacked | 726 | 7188 | 0 | 88.9% | 1.016 → 0.004 |
+| mp_raid | 704 | 9781 | 0 | 89.9% | 1.001 → 0.004 |
+| zm_transit | 1562 | 53878 | 0 | 80.9% | 1.004 → 0.010 |
+
+The determinant is never nearer 0 than ±0.989. The triangles left are the ones four bytes a vertex can't describe:
+sheared layer UVs, and surfaces whose turn changes from vertex to vertex. That is the map data's limit, not the order.
 
 Checked on every vertex (tests/assets/test_world.py on mp_hijacked; also run on mp_raid, mp_carrier and
 mp_dockside): normals decode to unit length within 0.02 and tangents are perpendicular to them, binormal signs are
