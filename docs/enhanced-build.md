@@ -130,6 +130,13 @@ millisecond and packets hold one command a millisecond at any frame rate. A key 
 millisecond keeps its own command, as in the original. Prediction runs one command a millisecond too, so the view
 between snapshots is as in the original, and fresher when a snapshot arrives (`tests/enhanced/test_command_rate.py`).
 
+**P0105 to P0110, what is left of the crashes and hangs.** Mostly things that can't be made: a texture, its mapping, an
+allocation. The original goes on with what it doesn't have; now the movie leaves that frame out, the Atari emulator doesn't
+start, the screenshot gives no picture. One was open to whoever answers for the online service: the playlist population's
+points ran past their buffer (B0201). And the movie player no longer stands still for four seconds after falling behind.
+After these, every row of records/bugs.tsv marked `security`, `crash` or `hang` is fixed, except the console typewriter's
+(B0084), which no Store exe has.
+
 **P0097, kick and gun sway (B0199).** The original moves the view's kick and the gun in the hands by the frame's time, so
 at 1000 FPS a shot kicked the view 6 to 13% less than at 60 or 200, and the gun was up to a degree away.
 

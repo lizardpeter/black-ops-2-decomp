@@ -1,6 +1,6 @@
 // enhanced/gfx_vk/vcs_hooks.cpp: vcs/vcs_hooks.cpp's framebuffer texture for the Vulkan renderer: the faithful file
 // (src/vcs/vcs_hooks_store.cpp) with the texture the renderer's CPU-writable one (vk_texture.h) and its Map and Unmap
-// the renderer's. Its original functions that need no change are declared, not repeated.
+// the renderer's, and with P0106's fixes (enhanced/vcs/vcs_hooks.cpp has them for Direct3D). Its original functions that need no change are declared, not repeated.
 #define T6_SOURCE "vcs/vcs_hooks.cpp"
 #if defined(T6_STORE) && defined(T6_VULKAN)
 #include "gfx_d3d/r_store_local.h"
@@ -235,7 +235,7 @@ void VCS_Start(LocalClientNum_t localClientNum,const char *rom,int target3D)
     GfxImage *image;
     if(target3D==0){
         Material *material=Material_RegisterHandle("vcs_1",3,true,-1);
-        image=material->textureTable->image;
+        image=material->textureTable!=nullptr?material->textureTable->image:nullptr;
         s_framebuffer=image;
     }else{
         Material *material=Material_RegisterHandle("mc/vcs_3d",3,true,-1);
@@ -250,10 +250,20 @@ void VCS_Start(LocalClientNum_t localClientNum,const char *rom,int target3D)
             }
         }
     }
+    if(image==nullptr || image->texture.basemap==nullptr){
+        s_machine=nullptr;  // B0102: no picture to show the game in, so it doesn't start; one that ran is stopped
+        Sys_LeaveCriticalSection(CRITSECT_VCS);
+        return;
+    }
     // Vulkan: GetDesc's test on the material's image, and the framebuffer's texture made again as the renderer's
     // CPU-writable R8G8B8A8_UNORM one at its size (the old one released first, as the faithful code releases its view)
     if(!Vk_IsCpuWritable(image))
         Vk_MakeCpuWritable(s_framebuffer,s_framebuffer->width,s_framebuffer->height,0x1c);
+    if(s_framebuffer->texture.basemap==nullptr){
+        s_machine=nullptr;
+        Sys_LeaveCriticalSection(CRITSECT_VCS);
+        return;
+    }
     if(s_pixels==nullptr || s_framebuffer->width!=s_width || s_framebuffer->height!=s_height){
         operator delete(s_pixels,0);  // B0103: new[] freed with the sized delete, no size set
         s_pixels=static_cast<unsigned char *>(operator new[](s_framebuffer->height*s_framebuffer->width*4));
@@ -310,7 +320,9 @@ void VCS_Frame()
         unsigned char *mappedData;
         int mappedPitch;
         if(Vk_MapImage(s_framebuffer,&mappedData,&mappedPitch)){
-            memcpy(mappedData,s_pixels,s_framebuffer->height*s_framebuffer->width*4);
+            const int rowBytes=s_framebuffer->width*4;
+            for(int row=0;row<s_framebuffer->height;++row)  // B0104: by the texture's row pitch
+                memcpy(mappedData+row*static_cast<int>(mappedPitch),s_pixels+row*rowBytes,rowBytes);
             Vk_UnmapImage(s_framebuffer);
         }
         LeaveCriticalSection(&s_criticalSectionDxDevice);

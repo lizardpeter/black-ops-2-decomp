@@ -678,7 +678,8 @@ void R_DrawSurfsDepthOnly(const StoreCmdBufContext *context,const GfxDrawSurfLis
             }
             break;
         }
-        default:  // the index is not advanced: bugs.tsv B0085
+        default:  // P0108 (B0085): no such surface type; the original never got past it
+            ++index;
             break;
         }
     }

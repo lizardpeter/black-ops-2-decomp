@@ -1,6 +1,7 @@
 // enhanced/gfx_vk/ui_main_mp.cpp: ui_mp/ui_main_mp.cpp's playlist population texture for the Vulkan renderer: the
 // faithful file (src/ui_mp/ui_main_mp_store.cpp) with the texture the renderer's CPU-writable one (vk_texture.h) and
-// its Map and Unmap the renderer's. Its original functions that need no change are declared, not repeated.
+// its Map and Unmap the renderer's, and with P0107's fixes (enhanced/ui_mp/ui_main_mp.cpp has them for Direct3D).
+// Its original functions that need no change are declared, not repeated.
 #define T6_SOURCE "ui_mp/ui_main_mp.cpp"
 #if defined(T6_STORE) && defined(T6_VULKAN)
 #include "gfx_d3d/r_store_local.h"
@@ -118,12 +119,15 @@ static inline int inflateEnd(z_stream_s *strm)
     return 0;
 }
 
+static const unsigned int MAX_POINTS=0x60000/sizeof(GeoPoint);  // the buffer they are put in
+
 // EditPlaylistPopulationTexture (ui_mp/ui_main_mp.cpp:856-930), inlined: maps the image's texture, made an RGBA8
 // dynamic texture first, for the CPU, and unmaps it when it goes out of scope
 class EditPlaylistPopulationTexture {
 public:
     void *resource;
     GfxImage *image;
+    int pitch;  // of the mapped rows
 
     // Vulkan: GetDesc's test, and the texture made again as the renderer's CPU-writable R8G8B8A8_UNORM one at the
     // image's size (the old one released first, as the faithful code releases its view)
@@ -139,10 +143,11 @@ public:
     {
         resource=nullptr;
         image=img;
+        pitch=0;
+        img->pixels=nullptr;  // B0107: nothing to draw in unless the Map gives it
         ReplaceTextureWithCpuWriteAccessTexture(img);
         Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
         unsigned char *data;
-        int pitch;
         if(Vk_MapImage(image,&data,&pitch)){
             resource=image;
             img->pixels=data;
@@ -169,24 +174,26 @@ static inline float UI_Sqrt(float f)
 // 140405380 (ui_mp/ui_main_mp.cpp:951): draws the playlist population into img, a 1024 x 1024 texture: the zlib
 // data is a point count and then 5-byte points (latitude and longitude in hundredths of a degree, a player count),
 // which are put on the grid, sorted, merged where they share a cell, and drawn as greys by how many standard
-// deviations their count is from the mean. As the server: the 4 MB clear assumes the image is 1024 x 1024, and
-// clears through the image's old pixel pointer when the Map failed (bugs.tsv B0107); a point that comes with the
-// end of the stream is put on the grid but not counted, and the mean leaves out the last cell (B0108); a failed
-// state allocation in inflateInit2_ goes unnoticed and inflate reads an uninitialised state (B0109).
+// deviations their count is from the mean.
 void UI_GeneratePlaylistPopulationTextureInternal(GfxImage *img,unsigned char *data)
 {
     LargeLocal playlistPopulation_large_local(0x60000);
     GeoPoint *playlistPopulation=static_cast<GeoPoint *>(playlistPopulation_large_local.GetBuf());
     EditPlaylistPopulationTexture editPlaylistPopulateTexture(img);
     unsigned char *imgBytes=img->pixels;
-    memset(imgBytes,0,0x400000);
+    if(imgBytes==nullptr)
+        return;
+    const int pitch=editPlaylistPopulateTexture.pitch;
+    for(int row=0;row<img->height;++row)  // B0107: the image's own size
+        memset(imgBytes+row*pitch,0,img->width*4);
     z_stream_s stream;
     stream.next_in=data;
     stream.avail_in=0x10000;
     stream.zalloc=nullptr;
     stream.zfree=nullptr;
     stream.opaque=nullptr;
-    inflateInit2_(&stream,15);
+    if(inflateInit2_(&stream,15)!=0)  // B0109
+        return;
     unsigned char readBuf[5];
     stream.next_out=readBuf;
     stream.avail_out=4;
@@ -196,6 +203,8 @@ void UI_GeneratePlaylistPopulationTextureInternal(GfxImage *img,unsigned char *d
     }
     unsigned int count;
     memcpy(&count,readBuf,4);
+    if(count>MAX_POINTS)  // B0201: the count comes with the data
+        count=MAX_POINTS;
     memset(playlistPopulation,0,0x60000);
     for(unsigned int p=0;p<count;++p){
         stream.next_out=readBuf;
@@ -212,53 +221,51 @@ void UI_GeneratePlaylistPopulationTextureInternal(GfxImage *img,unsigned char *d
         playlistPopulation[p].x=static_cast<unsigned short>(static_cast<int>(longitude*0.028444445f+512.0f)&0x3ff);
         playlistPopulation[p].y=static_cast<unsigned short>(static_cast<int>(latitude*0.056888889f+512.0f)&0x3ff);
         playlistPopulation[p].count=readBuf[4];
-        if(result==1){  // Z_STREAM_END
-            count=p;
+        if(result==1){  // Z_STREAM_END: the last point counts too, if it came whole (B0108)
+            count=stream.avail_out==0?p+1:p;
             break;
         }
     }
     inflateEnd(&stream);
     qsort(playlistPopulation,count,sizeof(GeoPoint),CompareGeoPoint);
+    if(count==0)
+        return;
+    // B0108: every cell counts, the first and the last too
     float mean=0.0f;
-    unsigned int cells=0;
-    if(count>1){
-        GeoPoint *cell=playlistPopulation;
-        for(unsigned int p=1;p<count;++p){
-            if(playlistPopulation[p].x==cell->x && playlistPopulation[p].y==cell->y){
-                cell->count=static_cast<unsigned short>(cell->count+playlistPopulation[p].count);
-                playlistPopulation[p].count=0;
-            }else{
-                mean+=static_cast<float>(cell->count);
-                ++cells;
-                cell=&playlistPopulation[p];
-            }
+    unsigned int cells=1;
+    GeoPoint *cell=playlistPopulation;
+    for(unsigned int p=1;p<count;++p){
+        if(playlistPopulation[p].x==cell->x && playlistPopulation[p].y==cell->y){
+            const unsigned int sum=cell->count+playlistPopulation[p].count;
+            cell->count=static_cast<unsigned short>(sum<0xffff?sum:0xffff);
+            playlistPopulation[p].count=0;
+        }else{
+            mean+=static_cast<float>(cell->count);
+            ++cells;
+            cell=&playlistPopulation[p];
         }
     }
-    if(cells<2)
-        cells=2;
-    mean/=static_cast<float>(cells);
-    if(count<=1)
-        return;
+    mean=(mean+static_cast<float>(cell->count))/static_cast<float>(cells);
     float stddev=0.0f;
-    for(unsigned int p=1;p<count;++p){
+    for(unsigned int p=0;p<count;++p){
         if(playlistPopulation[p].count!=0){
             const float delta=static_cast<float>(playlistPopulation[p].count)-mean;
             stddev+=delta*delta;
         }
     }
-    stddev=UI_Sqrt(stddev/static_cast<float>(cells-1));
-    for(unsigned int p=1;p<count;++p){
+    stddev=UI_Sqrt(stddev/static_cast<float>(cells>1?cells-1:1));
+    for(unsigned int p=0;p<count;++p){
         const GeoPoint *point=&playlistPopulation[p];
-        if(point->count==0)
+        const int row=0x3ff-point->y;
+        if(point->count==0 || row>=img->height || point->x>=img->width)
             continue;
-        float z=(static_cast<float>(point->count)-mean)/stddev;
+        float z=stddev>0.0f?(static_cast<float>(point->count)-mean)/stddev:0.0f;
         if(z>=1.0f)
             z=1.0f;
         else if(!(z>-1.0f))
             z=-1.0f;
         const unsigned int grey=static_cast<unsigned char>(static_cast<int>(z*63.0f+128.0f));
-        *reinterpret_cast<unsigned int *>(imgBytes+static_cast<unsigned int>(((0x3ff-point->y)*img->width+point->x)*4))=
-            grey*0x1010101;
+        *reinterpret_cast<unsigned int *>(imgBytes+row*pitch+point->x*4)=grey*0x1010101;
     }
 }
 #endif

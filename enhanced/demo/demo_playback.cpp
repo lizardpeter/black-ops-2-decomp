@@ -3,6 +3,8 @@
 // - Both: the JPEG never runs past the caller's buffer (P0040, B0115): the encoder writes each piece (the header,
 //   each 16-row stripe, the end) into scratch memory sized past its worst case, and a piece is copied in only when it
 //   fits; one that doesn't is a retry at lower quality, as the original's overrun was.
+// - Both: no picture, and no crash, when a tile texture, its event or its frame can't be made, or the size is 0
+//   (P0109, B0116).
 // - Vulkan: the tile image and its staging copy made and released by the renderer.
 #define T6_SOURCE "demo/demo_playback.cpp"
 #ifdef T6_STORE
@@ -110,7 +112,7 @@ bool AppendPiece(unsigned char *&out,const unsigned char *scratch,const unsigned
 // not fit. Effects that would differ between tiles are turned off for the capture and restored after it. Returns
 // whether a picture was written; *size is its length. Encoding only starts once the whole frame is rendered, so a
 // failed attempt renders every tile again; the overrun is only detected after the encoder has written past the
-// buffer (bugs.tsv B0115). The tile textures are released without a check (B0116).
+// buffer (bugs.tsv B0115).
 bool Demo_HiResScreenshotInternal(LocalClientNum_t localClientNum,int height,int *size,unsigned char *buffer,
     int bufferSize,bool hideGameHud)
 {
@@ -170,7 +172,7 @@ bool Demo_HiResScreenshotInternal(LocalClientNum_t localClientNum,int height,int
     const long long scratchSize=JpegScratchSize(width);
     unsigned char *const scratch=static_cast<unsigned char *>(
         VirtualAlloc(nullptr,static_cast<SIZE_T>(scratchSize),MEM_COMMIT|MEM_RESERVE,PAGE_READWRITE));
-    if(scratch==nullptr)
+    if(scratch==nullptr || tileWidth<=0 || tileHeight<=0 || width<=0 || height<=0)
         attempt=3;  // no picture, everything restored below
     while(attempt<3){
         if(quality>0x800 || done)
@@ -184,7 +186,8 @@ bool Demo_HiResScreenshotInternal(LocalClientNum_t localClientNum,int height,int
         const int tileCount=((tileWidth-1+width)/tileWidth)*(height/ENCODE_ROWS);
         int tileIndex=0;
         bool failed=false;
-        for(int tileY=0;tileY<height;tileY+=tileHeight){
+        bool broken=false;  // P0109 (B0116): something the capture needs couldn't be made; no attempt will do better
+        for(int tileY=0;tileY<height && !broken;tileY+=tileHeight){
             if(width<=0)
                 continue;
             const float invTileCount=1.0f/static_cast<float>(tileCount);
@@ -195,8 +198,7 @@ bool Demo_HiResScreenshotInternal(LocalClientNum_t localClientNum,int height,int
                 if(store_143063C78==nullptr){
 #ifdef T6_VULKAN
                     // Vulkan: the tile the frame is copied into (R8G8B8A8_UNORM, render target 2's size) and the
-                    // staging texture it is read back through; neither result is checked, as in the faithful code
-                    // (B0116)
+                    // staging texture it is read back through
                     gfxvk::TextureStore *const textures=&gfxvk::g_renderer->textures;
                     const gfxvk::ImageDesc desc={gfxvk::IMAGE_2D,store_renderTargets[2].width,store_renderTargets[2].height,
                         1,1,0x1C,1,gfxvk::IMAGE_SAMPLED};
@@ -216,20 +218,28 @@ bool Demo_HiResScreenshotInternal(LocalClientNum_t localClientNum,int height,int
                     desc.BindFlags=0;
                     desc.CPUAccessFlags=0;
                     desc.MiscFlags=0;
-                    do{  // ID3D11Device::CreateTexture2D (slot 5); the result is not checked (B0116)
-                        T6_COM_CALL(DX(device),5,long(WINAPI *)(void *,const D3D11_TEXTURE2D_DESC *,const void *,
-                            ID3D11Resource **),&desc,nullptr,&store_143063C70);
-                    }while(alwaysfails);
+                    // ID3D11Device::CreateTexture2D (slot 5)
+                    if(T6_COM_CALL(DX(device),5,long(WINAPI *)(void *,const D3D11_TEXTURE2D_DESC *,const void *,
+                           ID3D11Resource **),&desc,nullptr,&store_143063C70)<0)
+                        store_143063C70=nullptr;
                     desc.Usage=D3D11_USAGE_STAGING;
                     desc.CPUAccessFlags=D3D11_CPU_ACCESS_READ;
-                    do{
-                        T6_COM_CALL(DX(device),5,long(WINAPI *)(void *,const D3D11_TEXTURE2D_DESC *,const void *,
-                            ID3D11Resource **),&desc,nullptr,&store_143063C78);
-                    }while(alwaysfails);
+                    if(T6_COM_CALL(DX(device),5,long(WINAPI *)(void *,const D3D11_TEXTURE2D_DESC *,const void *,
+                           ID3D11Resource **),&desc,nullptr,&store_143063C78)<0)
+                        store_143063C78=nullptr;
 #endif
                 }
                 if(store_143063C80==nullptr)
                     store_143063C80=CreateEventA(nullptr,FALSE,FALSE,nullptr);
+                if(s_jpegYuv==nullptr){
+                    // (the frame's bytes, 1.5 a pixel, have to fit an int)
+                    if((static_cast<long long>(width)+16)*(static_cast<long long>(height)+16)>0x50000000LL)
+                        broken=true;
+                }
+                if(store_143063C70==nullptr || store_143063C78==nullptr || store_143063C80==nullptr)
+                    broken=true;
+                if(broken)
+                    break;
                 if(s_jpegYuv==nullptr){
                     const int chroma=((width+16)/2)*(height+16);
                     void *yuv=Store_SkinVirtualAlloc((height+16)*(width+16)+(chroma/2)*2);
@@ -258,7 +268,10 @@ bool Demo_HiResScreenshotInternal(LocalClientNum_t localClientNum,int height,int
                 tileX+=tileWidth;
             }while(tileX<width);
         }
-        for(int row=0;row<height && !failed;row+=ENCODE_ROWS){
+        // no tile drawn: there is no frame to encode (a width or height of 0)
+        if(s_jpegYuv==nullptr)
+            broken=true;
+        for(int row=0;row<height && !failed && !broken;row+=ENCODE_ROWS){
             if(!AppendPiece(out,scratch,jpeg_screenshot_chunk(scratch,row,&encoder),buffer,bufferSize)){
                 failed=true;
                 quality*=2;
@@ -267,22 +280,30 @@ bool Demo_HiResScreenshotInternal(LocalClientNum_t localClientNum,int height,int
         // jpeg_screenshot_done
 #ifdef T6_VULKAN
         // Vulkan: both given back once the frame that last copied into them has finished
-        gfxvk::ReleaseEngineTexture(&gfxvk::g_renderer->textures,reinterpret_cast<gfxvk::Image *>(store_143063C70),
-            gfxvk::ReleaseFrame());
+        if(store_143063C70!=nullptr)
+            gfxvk::ReleaseEngineTexture(&gfxvk::g_renderer->textures,
+                reinterpret_cast<gfxvk::Image *>(store_143063C70),gfxvk::ReleaseFrame());
         store_143063C70=nullptr;
-        gfxvk::ReleaseStagingTexture(&gfxvk::g_renderer->textures,reinterpret_cast<gfxvk::StagingTexture *>(store_143063C78),
-            gfxvk::ReleaseFrame());
+        if(store_143063C78!=nullptr)
+            gfxvk::ReleaseStagingTexture(&gfxvk::g_renderer->textures,
+                reinterpret_cast<gfxvk::StagingTexture *>(store_143063C78),gfxvk::ReleaseFrame());
         store_143063C78=nullptr;
 #else
-        T6_COM_CALL(store_143063C70,2,unsigned long(WINAPI *)(void *));  // Release (B0116: unchecked)
+        if(store_143063C70!=nullptr)
+            T6_COM_CALL(store_143063C70,2,unsigned long(WINAPI *)(void *));  // Release
         store_143063C70=nullptr;
-        T6_COM_CALL(store_143063C78,2,unsigned long(WINAPI *)(void *));
+        if(store_143063C78!=nullptr)
+            T6_COM_CALL(store_143063C78,2,unsigned long(WINAPI *)(void *));
         store_143063C78=nullptr;
 #endif
-        CloseHandle(store_143063C80);
+        if(store_143063C80!=nullptr)
+            CloseHandle(store_143063C80);
         store_143063C80=nullptr;
-        VirtualFree(s_jpegYuv,0,MEM_RELEASE);
+        if(s_jpegYuv!=nullptr)
+            VirtualFree(s_jpegYuv,0,MEM_RELEASE);
         s_jpegYuv=nullptr;
+        if(broken)
+            break;
         if(failed){
             ++attempt;
             continue;

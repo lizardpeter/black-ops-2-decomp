@@ -1,6 +1,7 @@
 // enhanced/gfx_vk/vp8dec_webm.cpp: WebM/vp8dec_webm.cpp's video textures for the Vulkan renderer: the faithful file
 // (src/webm/vp8dec_webm_store.cpp) with each texture the renderer's CPU-writable one (vk_texture.h) and its Map and
-// Unmap the renderer's. Its original functions that need no change are declared, not repeated.
+// Unmap the renderer's, and with P0105's fixes (enhanced/webm/vp8dec_webm.cpp has them for Direct3D). Its original
+// functions that need no change are declared, not repeated.
 #define T6_SOURCE "WebM/vp8dec_webm.cpp"
 #if defined(T6_STORE) && defined(T6_VULKAN)
 #include "gfx_d3d/r_store_local.h"
@@ -163,6 +164,8 @@ void WebM_UpdateImageTexture(GfxImage *image)
 // reads the playback's flags when it is null (B0088), and doesn't check the texture's Map (B0089).
 bool WebM_Frame(webmPlayback *playback)
 {
+    if(playback==nullptr)  // B0088
+        return false;
     bool kept=false;  // the shown list's second frame has been dropped for the frames shown in this call
     if(playback!=nullptr){
         while(!playback->stopped){
@@ -279,11 +282,11 @@ bool WebM_Frame(webmPlayback *playback)
             if(playback->startTime==0)
                 playback->startTime=now;
             else if(time-frameTime>4000 && freeRunning)
-                playback->startTime=playback->startTime+4000+(time-frameTime);
+                playback->startTime+=time-frameTime;  // B0090: to the frame just shown, not four seconds past it
             }
         }
     }
-    if(playback->playing)  // B0088: also when playback is null
+    if(playback->playing)
         return false;
 paused:
     if(playback->startTime!=0)
@@ -308,7 +311,7 @@ void WebM_FrameAllAutoFrames()
             const unsigned char *pixels=webm_cameraPixels;
             for(int row=0;row<image->height;++row){
                 const unsigned char *from=pixels+static_cast<int>(image->width*row*3);
-                unsigned char *to=mapped.data+static_cast<int>((image->height-row-1)*image->width*4);
+                unsigned char *to=mapped.data+(image->height-row-1)*mappedPitch;  // B0092
                 for(int x=0;x<image->width;++x){
                     to[0]=from[2];
                     to[1]=from[1];
@@ -336,14 +339,19 @@ void WebM_FrameAllAutoFrames()
 // 1404879E0: fills the image with one colour (red, green and blue from 0 to 1) as YUV (BT.601, full range). The
 // chroma values are clamped to 0..255 before 128 is added, so a negative U or V comes out as 128 and one above 127
 // wraps (bugs.tsv B0093; the console does the same).
+static unsigned char ChromaByte(int value)  // B0093: clamped around the middle, 128
+{
+    value+=0x80;
+    return static_cast<unsigned char>(value<0?0:(value>0xff?0xff:value));
+}
 void WebM_Clear(GfxImage *image,float red,float green,float blue)
 {
     int value=static_cast<int>(red*0x1.30faep+6f+green*0x1.2b5eb8p+7f+blue*0x1.d11eb8p+4f);
     const unsigned char yValue=value<0?0:(value>0xff?0xff:static_cast<unsigned char>(value));
     value=static_cast<int>(blue*127.5f-(red*0x1.5838bp+5f+green*0x1.51e3a8p+6f));
-    const unsigned char uValue=static_cast<unsigned char>((value<0?0:(value>0xff?0xff:value))+0x80);
+    const unsigned char uValue=ChromaByte(value);
     value=static_cast<int>(red*127.5f-green*0x1.ab0fdp+6f-blue*0x1.4bc0c2p+4f);
-    const unsigned char vValue=static_cast<unsigned char>((value<0?0:(value>0xff?0xff:value))+0x80);
+    const unsigned char vValue=ChromaByte(value);
     if(image==nullptr || image->texture.basemap==nullptr)
         return;
     WebM_UpdateImageTexture(image);
