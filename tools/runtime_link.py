@@ -26,7 +26,7 @@ PROLOGUE = 16    # bytes the loader checks
 # Replaced functions whose callers in the exe keep values in volatile registers across the call, as the exe's link-time
 # code generation lets them (tools/recon/call_registers.py). None takes an argument on the stack, so the replacement
 # can be called from a small function that saves the registers.
-_KEEPS_REGISTERS = {"R_CullBoxLeaf", "Store_QuatToSkinMatrix", "Store_QuatToInverseSkinMatrix"}
+_KEEPS_REGISTERS = {"R_CullBoxLeaf", "Store_QuatToSkinMatrix", "Store_QuatToInverseSkinMatrix", "DB_GetZonePriority"}
 
 
 def kept_registers(pe, redirects):
@@ -153,6 +153,9 @@ _LEAVES = {
     # up to and including the opcode of its final jump (to DB_FindXAssetHeader); the jump's distance follows
     "R_RegisterFont": ({"t6mp_msstore": 0x14071A780, "t6zm_msstore": 0x140718330}, 17,
                        "59e30d50bdb3e68efc5d1818616674a1d1389dfc2e72817183279a840666a139"),
+    # up to its jump table; Zombies only (P0152)
+    "DB_GetZonePriority": ({"t6zm_msstore": 0x140214510}, 383,
+                           "da972895189e109b0a4257e879d0ed4530487ef48779afd52ba6efa05b6ba0ce"),
 }
 
 
