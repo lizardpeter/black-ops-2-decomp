@@ -141,10 +141,10 @@ reconstructed for both Store builds with a differential test over every command 
 (`tests/differential/test_cg_servercmds_mp.py`); Store MP and ZM (`docs/security.md`,
 `tests/enhanced/test_cg_servercmds_mp.py`).
 
-**P0088, zlib (B0178).** Decompression (zones, messages, downloads) runs zlib 1.4 instead of the exe's 1.2.3 from 2005.
+**P0100, zlib (B0190).** Decompression (zones, messages, downloads) runs zlib 1.4 instead of the exe's 1.2.3 from 2005.
 Nothing visible changes. [How it fits behind the exe's callers](external-libraries.md#current-releases-in-the-enhanced-build).
 
-**P0089, downloaded thumbnails (B0179 to B0181).** Thumbnails are decoded by libpng 1.6.59. A damaged one shows as a
+**P0101, downloaded thumbnails (B0191 to B0193).** Thumbnails are decoded by libpng 1.6.59. A damaged one shows as a
 failed thumbnail, where the original jumped into a stack frame that had already returned, and one cut off no longer reads
 past the download. PNG formats the original drew wrongly (RGB, grey, palette, 16-bit) come out right.
 

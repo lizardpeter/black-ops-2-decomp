@@ -40,15 +40,15 @@ release (`ENHANCED` in `tools/external/libraries.py`), compiled into the enhance
 
 | Library | Original | Enhanced | Patch |
 |---|---|---|---|
-| [zlib](../external/zlib-1.4) (inflate only) | 1.2.3 | 1.4 | P0088 |
-| [libpng](../external/libpng-1.6.59) (reading only) | 1.5.12 | 1.6.59 | P0089 |
+| [zlib](../external/zlib-1.4) (inflate only) | 1.2.3 | 1.4 | P0100 |
+| [libpng](../external/libpng-1.6.59) (reading only) | 1.5.12 | 1.6.59 | P0101 |
 
-**zlib (P0088).** Every caller in the exe has `inflateInit2_` and `inflateEnd` inlined, so it allocates and frees zlib
+**zlib (P0100).** Every caller in the exe has `inflateInit2_` and `inflateEnd` inlined, so it allocates and frees zlib
 1.2.3's `inflate_state` itself. `enhanced/zlib/inflate.cpp` keeps the fields those callers use at the start of that
 0x2548-byte allocation and puts zlib 1.4's smaller state behind them. The exe's `deflate` and its zip reader's own code
 aren't replaced; the zip reader and libpng call the new inflate.
 
-**libpng (P0089).** The exe uses libpng for one thing, the menus' downloaded thumbnails. `enhanced/ui/ui_png_reader.cpp`
+**libpng (P0101).** The exe uses libpng for one thing, the menus' downloaded thumbnails. `enhanced/ui/ui_png_reader.cpp`
 replaces the three functions around it and keeps the few libpng 1.5.12 structure fields the exe's thumbnail viewer
 touches itself. The build reads only; its options are `external/config/libpng-1.6.59/t6.dfa`.
 
