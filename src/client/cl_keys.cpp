@@ -7,6 +7,7 @@
 #define T6_SOURCE "client/cl_keys.cpp"
 
 #include "client/client.h"
+#include "client/keycodes.h"
 #include "gfx_d3d/r_font.h"
 #include "ui/ui.h"
 #include "universal/q_shared.h"
@@ -57,34 +58,6 @@ const char **Cmd_GetAutoCompleteFileList(const char *cmdName, int *fileCount, in
 
 void Sys_FreeFileList(char **list);  // universal/com_files.cpp (FS_FreeFileList)
 
-enum keyNum_t
-{
-	K_TAB = 9,
-	K_ENTER = 13,
-	K_ESCAPE = 27,
-	K_BACKSPACE = 127,
-	K_UPARROW = 0x9A,
-	K_DOWNARROW = 0x9B,
-	K_LEFTARROW = 0x9C,
-	K_RIGHTARROW = 0x9D,
-	K_ALT = 0x9E,
-	K_CTRL = 0x9F,
-	K_SHIFT = 0xA0,
-	K_INS = 0xA1,
-	K_DEL = 0xA2,
-	K_PGDN = 0xA3,
-	K_PGUP = 0xA4,
-	K_HOME = 0xA5,
-	K_END = 0xA6,
-	K_KP_UPARROW = 0xB7,
-	K_KP_LEFTARROW = 0xB9,
-	K_KP_RIGHTARROW = 0xBB,
-	K_KP_DOWNARROW = 0xBD,
-	K_KP_ENTER = 0xBF,
-	K_KP_INS = 0xC0,
-	K_MWHEELDOWN = 0xCD,
-	K_MWHEELUP = 0xCE,
-};
 
 void CL_DrawTextWithCursor(const ScreenPlacement *scrPlace, const char *text, int maxChars, Font_s *font, float x,
                            float y, int horzAlign, int vertAlign, float xScale, float yScale, const vec4_t &color,

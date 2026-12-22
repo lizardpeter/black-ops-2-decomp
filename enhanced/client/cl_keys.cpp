@@ -6,6 +6,7 @@
 // Store build only.
 #ifdef T6_STORE
 #include "client/client.h"
+#include "client/keycodes.h"
 #include "gfx_d3d/r_font.h"
 #include "ui/ui.h"
 #include "universal/q_shared.h"
@@ -113,5 +114,227 @@ void Field_AdjustScroll(LocalClientNum_t localClientNum, const ScreenPlacement *
 		           widthInPixels)
 			++edit->drawWidth;
 	}
+}
+
+bool Field_Paste(LocalClientNum_t localClientNum, const ScreenPlacement *scrPlace, field_t *edit);
+void CompleteCommand(LocalClientNum_t localClientNum);
+bool Console_IsScrollUpKey(int key, int isShiftDown, int isCtrlDown);
+bool Console_IsScrollDownKey(int key, int isShiftDown, int isCtrlDown);
+
+void SCR_UpdateScreen();
+
+// src: Store MP 1401A4A10, ZM 1401A78B0. Enhanced: P0117.
+bool Field_KeyDownEvent(LocalClientNum_t localClientNum, const ScreenPlacement *scrPlace, field_t *edit, int key)
+{
+	const int isCtrlDown = playerKeys[localClientNum].keys[K_CTRL].down;
+	bool isModified = false;
+	const int len = (int)strlen(edit->buffer);
+	if ((key == K_INS || key == K_KP_INS) && playerKeys[localClientNum].keys[K_SHIFT].down)
+	{
+		isModified = Field_Paste(localClientNum, scrPlace, edit);
+	}
+	else if (key == K_DEL)
+	{
+		if (edit->cursor < len)
+		{
+			memmove(&edit->buffer[edit->cursor], &edit->buffer[edit->cursor + 1], len - edit->cursor);
+			isModified = true;  // P0117 (B0070): as Backspace says
+		}
+	}
+	else if (key == K_RIGHTARROW)
+	{
+		if (edit->cursor < len)
+			++edit->cursor;
+		if (isCtrlDown)
+		{
+			while (edit->cursor < len && isalnum(edit->buffer[edit->cursor]))
+				++edit->cursor;
+			while (edit->cursor < len && !isalnum(edit->buffer[edit->cursor]))
+				++edit->cursor;
+		}
+	}
+	else if (key == K_LEFTARROW)
+	{
+		if (edit->cursor > 0)
+			--edit->cursor;
+		if (isCtrlDown)
+		{
+			while (edit->cursor > 0 && isalnum(edit->buffer[edit->cursor - 1]))
+				--edit->cursor;
+		}
+		if (edit->cursor < edit->scroll)
+			edit->scroll = edit->cursor;
+	}
+	else if (key == K_HOME || (tolower(key) == 'a' && isCtrlDown))
+	{
+		edit->cursor = 0;
+	}
+	else if (key == K_END || (tolower(key) == 'e' && isCtrlDown))
+	{
+		edit->cursor = len;
+	}
+	else if (key == K_INS)
+	{
+		playerKeys[localClientNum].overstrikeMode = !playerKeys[localClientNum].overstrikeMode;
+	}
+	if (cls.uiStarted)
+		Field_AdjustScroll(localClientNum, scrPlace, edit);
+	return isModified;
+}
+
+// src: CoDMPServer_PC 004FF740 (not in the Store). Enhanced: P0117.
+void Console_Key(LocalClientNum_t localClientNum, int key)
+{
+	const bool shouldCompleteCmd = s_shouldCompleteCmd;
+	const int isShiftDown = playerKeys[localClientNum].keys[K_SHIFT].down;
+	const int isCtrlDown = playerKeys[localClientNum].keys[K_CTRL].down;
+	const int isAltDown = playerKeys[localClientNum].keys[K_ALT].down;
+	s_shouldCompleteCmd = true;
+	if (key == 'l')
+	{
+		if (isCtrlDown)
+		{
+			Cbuf_AddText(localClientNum, "clear\n");
+			return;
+		}
+	}
+	else if (key == K_ENTER || key == K_KP_ENTER)
+	{
+		if (Con_CommitToAutoComplete())
+			return;
+		Com_Printf(0, "]%s\n", g_consoleField.buffer);
+		if (g_consoleField.buffer[0] == '\\' || g_consoleField.buffer[0] == '/')
+		{
+			Cbuf_AddText(localClientNum, &g_consoleField.buffer[1]);
+			Cbuf_AddText(localClientNum, "\n");
+		}
+		else if (CL_AllLocalClientsDisconnected() && I_strnicmp(g_consoleField.buffer, "quit", 4) &&
+		         I_strnicmp(g_consoleField.buffer, "kill", 4))
+		{
+			Cbuf_AddText(localClientNum, g_consoleField.buffer);
+			Cbuf_AddText(localClientNum, "\n");
+		}
+		else
+		{
+			if (!g_consoleField.buffer[0])
+				return;
+			// P0117 (B0072): an rcon line is not said to everyone, and is run; the original dropped it
+			if (I_strncmp(g_consoleField.buffer, "rcon", 4))
+				Cbuf_AddText(localClientNum, "cmd say ");
+			Cbuf_AddText(localClientNum, g_consoleField.buffer);
+			Cbuf_AddText(localClientNum, "\n");
+		}
+		if (g_consoleField.buffer[0])
+		{
+			historyEditLines[nextHistoryLine % COMMAND_HISTORY] = g_consoleField;
+			++nextHistoryLine;
+			historyLine = nextHistoryLine;
+		}
+		Field_Clear(&g_consoleField);
+		g_consoleField.widthInPixels = g_console_field_width;
+		g_consoleField.charHeight = g_console_char_height;
+		g_consoleField.fixedSize = 1;
+		if (CL_AllLocalClientsDisconnected())
+			SCR_UpdateScreen();
+		return;
+	}
+	else if (key == K_TAB)
+	{
+		if (shouldCompleteCmd)
+			CompleteCommand(localClientNum);
+		else
+			Con_CycleAutoComplete(isShiftDown ? -1 : 1);
+		s_shouldCompleteCmd = false;
+		return;
+	}
+	else if (key == K_UPARROW)
+	{
+		if (isCtrlDown)
+		{
+			Con_CycleAutoComplete(-1);
+			return;
+		}
+	}
+	else if (key == K_DOWNARROW && isCtrlDown)
+	{
+		Con_CycleAutoComplete(1);
+		return;
+	}
+	if (Console_IsScrollUpKey(key, isShiftDown, isCtrlDown))
+	{
+		if (nextHistoryLine - historyLine < COMMAND_HISTORY && historyLine > 0)
+			--historyLine;
+		g_consoleField = historyEditLines[historyLine % COMMAND_HISTORY];
+		Field_AdjustScroll(localClientNum, &scrPlaceFull, &g_consoleField);
+		Con_AllowAutoCompleteCycling(false);
+		return;
+	}
+	if (Console_IsScrollDownKey(key, isShiftDown, isCtrlDown))
+	{
+		if (Con_CycleAutoComplete(1) || historyLine == nextHistoryLine)
+			return;
+		++historyLine;
+		g_consoleField = historyEditLines[historyLine % COMMAND_HISTORY];
+		Field_AdjustScroll(localClientNum, &scrPlaceFull, &g_consoleField);
+		return;
+	}
+	if (key == K_PGUP)
+	{
+		Con_PageUp();
+		return;
+	}
+	if (key == K_PGDN)
+	{
+		Con_PageDown();
+		return;
+	}
+	if (key == K_MWHEELUP)
+	{
+		Con_PageUp();
+		if (isCtrlDown)
+		{
+			Con_PageUp();
+			Con_PageUp();
+		}
+		return;
+	}
+	if (key == K_MWHEELDOWN)
+	{
+		Con_PageDown();
+		if (isCtrlDown)
+		{
+			Con_PageDown();
+			Con_PageDown();
+		}
+		return;
+	}
+	if (key == K_HOME || key == K_END)
+	{
+		if (isCtrlDown)
+		{
+			if (key == K_HOME)
+				Con_Top();
+			else
+				Con_Bottom();
+			return;
+		}
+		if (!isAltDown && !isShiftDown)
+			Con_CommitToAutoComplete();
+	}
+	else if (key == K_DEL || key == K_ESCAPE)
+	{
+		if (Con_CancelAutoComplete())
+			return;
+	}
+	else if (key == K_RIGHTARROW || key == K_KP_RIGHTARROW || key == K_LEFTARROW || key == K_KP_LEFTARROW)
+	{
+		Con_CommitToAutoComplete();
+	}
+	else if (key != K_BACKSPACE && !isCtrlDown && !isAltDown && !isShiftDown)
+	{
+		Con_CommitToAutoComplete();
+	}
+	if (Field_KeyDownEvent(localClientNum, &scrPlaceFull, &g_consoleField, key))
+		Con_AllowAutoCompleteCycling(true);
 }
 #endif

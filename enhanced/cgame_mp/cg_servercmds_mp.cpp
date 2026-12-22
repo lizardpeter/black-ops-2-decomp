@@ -348,15 +348,28 @@ static void Scr_AddStringInline(scriptInstance_t inst, const char *value)
 	gScrVmPub[inst].top->u.stringValue = SL_GetStringOfSize(value, 0, (unsigned int)strlen(value) + 1);
 }
 
-// 00455480  cgame/cg_hudelem.cpp:426 (inlined): the message localized, then its directives replaced. Too long a
-// message leaves hudElemString as it was (the server's Com_Error is gone: B0188).
+// 00455480  cgame/cg_hudelem.cpp:426 (inlined): the message localized, then its directives replaced. P0118 (B0188): too
+// long a message is cut to the string's size, before a directive that wouldn't fit whole. The original left
+// hudElemString as it was, whatever that held.
 static void CG_TranslateHudElemMessage(LocalClientNum_t localClientNum, const char *message, const char *messageType,
                                        char *hudElemString)
 {
 	const char *translated = SEH_LocalizeTextMessage(message, messageType, LOCMSG_SAFE);
 	unsigned int dstLen = (unsigned int)strlen(translated);
 	if (dstLen + 1 > 0x100)
-		return;
+	{
+		dstLen = 0xFF;
+		for (unsigned int i = dstLen; i-- > 0;)
+		{
+			if (i + 1 < dstLen && translated[i] == '}' && translated[i + 1] == ']')
+				break;
+			if (translated[i] == '[' && translated[i + 1] == '{')
+			{
+				dstLen = i;
+				break;
+			}
+		}
+	}
 	memcpy(hudElemString, translated, dstLen);
 	hudElemString[dstLen] = 0;
 	unsigned int searchPos = 0;

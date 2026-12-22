@@ -148,6 +148,12 @@ it is made and released when it goes: a restart of the renderer used to leave be
 (B0123), and to reset the brightness (B0056). A Lua file name can't run past its buffer (B0052), nor a sampler's filter
 past its table (B0117).
 
+**P0116 to P0119, bloom, console, HUD messages, window.** The bloom draws one full-screen pass a frame less for the
+same picture, and its high-quality sampling is even. In the console, a line starting with `rcon` is run while
+connected, Delete counts as an edit, and the match count after `set` leaves the commands out. A HUD message too long for
+its buffer is cut instead of showing leftover memory. The windowed game has a minimise button, and exclusive
+fullscreen moved to another monitor always gets new buffers.
+
 **P0097, kick and gun sway (B0199).** The original moves the view's kick and the gun in the hands by the frame's time, so
 at 1000 FPS a shot kicked the view 6 to 13% less than at 60 or 200, and the gun was up to a degree away.
 
