@@ -1,5 +1,5 @@
 // gfx_d3d/rb_backend.cpp, Store build, enhanced (both renderers): debug triangles' normals, UI quads with a replacement
-// image; for Direct3D, the depth prepass that gets past a surface of no known type.
+// image; for Direct3D, the depth prepass that gets past a surface of no known type, and samplers from inside their table.
 #define T6_SOURCE "gfx_d3d/rb_backend.cpp"
 #ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
@@ -475,6 +475,37 @@ void R_DrawSurfsDepthOnly(const StoreCmdBufContext *context,const GfxDrawSurfLis
             break;
         }
     }
+}
+
+// 14072AF10, ZM 140728AC0  gfx_d3d/rb_backend.cpp. Enhanced: P0115.
+void R_HW_ForceSamplerState(ID3D11DeviceContext *device,unsigned int samplerIndex,unsigned int samplerState) {
+    ID3D11SamplerState **slot=&s_samplerStates[samplerState];
+    if(*slot==nullptr) {
+        // P0115 (B0117): the table has a row of 6 filters for each of the 3 qualities. The sampler state's filter has 8
+        // values: past the last row there is only the stack, so the last entry stands for those, as in the Vulkan renderer
+        int quality=Dvar_GetInt(r_texFilterQuality);
+        if(quality<0||quality>2){
+            quality=2;
+        }
+        unsigned int filter=((samplerState>>4)&1u)+((samplerState&7u)+static_cast<unsigned>(quality)*6u)*2u;
+        if(filter>35u){
+            filter=35u;
+        }
+        D3D11_SAMPLER_DESC desc={};
+        desc.Filter=s_samplerFilterTable[filter];
+        desc.AddressU=s_samplerAddressTable[(samplerState>>5)&1u];
+        desc.AddressV=s_samplerAddressTable[(samplerState>>6)&1u];
+        desc.AddressW=s_samplerAddressTable[(samplerState>>7)&1u];
+        desc.MipLODBias=0.0f;
+        desc.MaxAnisotropy=1u<<(static_cast<unsigned>(quality)&0x1fu);
+        desc.ComparisonFunc=5;   // D3D11_COMPARISON_GREATER (unused without a comparison filter)
+        desc.MinLOD=-3.402823466e+38f;
+        desc.MaxLOD=3.402823466e+38f;
+        do {  // ID3D11Device::CreateSamplerState (slot 23)
+            T6_COM_CALL(DX(device),23,HRESULT(WINAPI *)(ID3D11Device *,const D3D11_SAMPLER_DESC *,ID3D11SamplerState **),&desc,slot);
+        } while(alwaysfails);
+    }
+    T6_COM_CALL(device,10,void(WINAPI *)(ID3D11DeviceContext *,unsigned,unsigned,ID3D11SamplerState *const *),samplerIndex,1u,slot);
 }
 #endif  // !T6_VULKAN
 #endif

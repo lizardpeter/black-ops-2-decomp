@@ -44,7 +44,6 @@ def build_loader(work, out):
 
 def check(exe, out, dll_name):
     import pefile
-    from runtime_link import KEPT
     from symbols import scoped_name
     loader = pefile.PE(str(out / "XINPUT1_4.dll"))
     ordinals = {e.ordinal: (e.name or b"").decode() for e in loader.DIRECTORY_ENTRY_EXPORT.symbols}
@@ -79,7 +78,7 @@ def check(exe, out, dll_name):
         names = by_address.get(target)
         assert names, f"redirect {i}: target {target:#x} is not an export"
         lines.append(f"{base + rva:X} -> {names[0]}")
-        redirects.update(scoped_name(name.removeprefix(KEPT)) for name in names)
+        redirects.update(scoped_name(name) for name in names)
     for name in ("GdkSavePath", "GdkLoadRuntime", "Sys_ReportUnhandledException", "BdGetHostByName",
                  "BdSendTo", "Sys_ProbeTimeServer", "BdConnectStream", "WinInetOpenConnection",
                  "BdBeginWinHttpRequest", "XCurlCreateProvider", "XCurlAddRequest", "WinHttpInitializeRequest",

@@ -406,9 +406,7 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      texture. Images and views are counted as COM objects are: the engine's AddRef and Release become Retain and
      Release one for one, a view holds its image as a Direct3D view holds its resource, and an object goes once its
      last reference is released and that frame has finished. A release with no reference left is counted and frees
-     nothing; the faithful code does that with the back buffer's view (dx.windows[0].view is stored without a
-     reference and released once too often, bugs.tsv B0122), which the Vulkan R_InitRenderTargets gives its own
-     reference. Format rules follow Direct3D's: another format only of a typeless (mutable) image, depth views only of
+     nothing. Format rules follow Direct3D's: another format only of a typeless (mutable) image, depth views only of
      depth images, targets only of images made as targets. The test (8 more checks) clears two mips through their own
      views and reads both back, checks the sRGB and depth views, the refusals, the back buffer's count, and that an
      image outlives its own reference while views hold it.

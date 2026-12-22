@@ -82,7 +82,7 @@ def check_vid_restart(ctx):
     fakes, observe = ctx.hooks(case["fakes"]), ctx.hooks(case["observe"])
     canon = lambda obs: [(ctx.canon.code(c[0]),) + tuple(c[1:]) for c in obs]
     resized = ("com", "IDXGISwapChain", 14 * 8)
-    kept = 0
+    kept = moved = 0
     import test_vid_restart_display as vd
     for i, inp in enumerate(case["inputs"]):
         # a swap chain that does what it is asked (P0042 asks it afterwards whether it did): its question left out
@@ -106,7 +106,14 @@ def check_vid_restart(ctx):
             kept += 1
         g, w = ctx.canon.writes(got[2]), ctx.canon.writes(want[2])
         exe = lambda d: {k: v2 for k, v2 in d.items() if 0x140000000 <= k < 0x180000000}
-        assert exe(g) == exe(w), (i, "globals")
+        eg, ew = exe(g), exe(w)
+        if eg.get(vd.NEED_RESIZE) != ew.get(vd.NEED_RESIZE):
+            # P0119: exclusive fullscreen moved to another monitor makes the buffers again
+            assert eg.pop(vd.NEED_RESIZE) == b"\1", i
+            ew.pop(vd.NEED_RESIZE, None)
+            moved += 1
+        assert eg == ew, (i, "globals")
+    assert moved < len(case["inputs"]) / 2, moved
     assert kept, "no switch into exclusive fullscreen among the machines"
 
 

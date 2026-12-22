@@ -221,9 +221,8 @@ GfxImage *R_CreateDepthReadImage(int imageProgType, StoreRenderTarget *target)
 }
 
 // 140752AA0, Vulkan. The back buffer's view is whichever swapchain image the frame acquired; dx.backBuffer and
-// dx.windows[0].swapChain stay null (the device has no Direct3D swap chain). dx.windows[0].view takes a reference of
-// its own: the faithful function stores the view there without one, and R_ReleaseDxResources then releases it once
-// more than it was referenced (bugs.tsv B0122).
+// dx.windows[0].swapChain stay null (the device has no Direct3D swap chain). dx.windows[0].view has no reference of its
+// own, as in the faithful function: nothing releases it there.
 void R_InitRenderTargets()
 {
 	store_renderTargets[2].width = static_cast<unsigned short>(vidConfig.displayWidth);
@@ -233,7 +232,6 @@ void R_InitRenderTargets()
 	store_renderTargets[2].colorView = gfxvk::CreateBackBufferView(&renderer->targets, vidConfig.displayWidth,
 		vidConfig.displayHeight, renderer->device.swapchain.format);
 	DX(windows)[0].view = static_cast<ID3D11View *>(store_renderTargets[2].colorView);
-	Retain(DX(windows)[0].view);
 	if (g_allocateMinimalResources)
 	{
 		store_renderTargets[2].depthView = nullptr;
