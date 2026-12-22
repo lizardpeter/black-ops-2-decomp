@@ -290,7 +290,13 @@ jobs:
           for b in CoDMPServer_PC t6mp t6mp_msstore t6zm_msstore; do python tools/fetch_originals.py $b originals --only exe; done
       - name: Compile reconstruction
         run: |
-          for b in CoDMPServer_PC t6mp t6mp_msstore t6zm_msstore; do python tools/build_recon.py --build $b; done
+          python tools/fetch_originals.py t6sp_msstore originals --only exe
+          for b in CoDMPServer_PC t6mp t6mp_msstore t6zm_msstore t6sp_msstore; do python tools/build_recon.py --build $b; done
+      - name: Store MP's functions in Zombies and Campaign (tools/match/twins.py)
+        run: |
+          python tests/test_twins.py originals
+          python tools/match/twins.py --build t6zm_msstore originals --check-records
+          python tools/match/twins.py --build t6sp_msstore originals --check-records
       - name: Native replay tests (Store reconstruction against the original, tests/replay)
         run: |
           python tests/replay/run.py --build t6mp_msstore originals

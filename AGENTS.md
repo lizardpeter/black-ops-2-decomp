@@ -56,7 +56,9 @@ x64 builds at 0x140000000 read `1407B51D0`. Every tool uses that form. Server ad
 - `decompiled` / `compiles`: authored source exists / builds in CI
 - `matches`: passes `tests/differential/run.py --build <build>` against that build's original code, or, for the Store
   build, the native replay tests (`tests/replay/run.py`, see `tests/replay/replay.py`), which run the same `src/` file
-  beside the original in one process. Optimised builds
+  beside the original in one process. For Store Zombies and Campaign, a function that is the same code as a Store MP
+  one that `matches` is carried over by `tools/match/twins.py`, which proves it from the two exes and the two builds'
+  object files (`docs/matching.md`). Optimised builds
   won't byte-match; the test compares behaviour. CI fails if `records/functions.tsv` claims `matches` for a function
   that doesn't pass.
 - `integrated`: linked into the runnable reconstruction

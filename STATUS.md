@@ -52,15 +52,15 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 
 | status | functions | reached |
 |---|---:|---|
-| located | 15,979 | ████████████████████ 100.00% |
-| named | 854 | █░░░░░░░░░░░░░░░░░░░ 5.72% |
-| typed | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.68% |
-| decompiled | 59 | ░░░░░░░░░░░░░░░░░░░░ 0.68% |
-| compiles | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.33% |
-| matches | 56 | ░░░░░░░░░░░░░░░░░░░░ 0.33% |
+| located | 15,871 | ████████████████████ 100.00% |
+| named | 573 | █░░░░░░░░░░░░░░░░░░░ 6.45% |
+| typed | 0 | █░░░░░░░░░░░░░░░░░░░ 3.07% |
+| decompiled | 3 | █░░░░░░░░░░░░░░░░░░░ 3.07% |
+| compiles | 0 | █░░░░░░░░░░░░░░░░░░░ 3.05% |
+| matches | 518 | █░░░░░░░░░░░░░░░░░░░ 3.05% |
 | integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
 
-16,948 functions known. Reconstructed (decompiled or better): 115.
+16,965 functions known. Reconstructed (decompiled or better): 521.
 
 ## t6sp_msstore
 
@@ -68,15 +68,15 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 
 | status | functions | reached |
 |---|---:|---|
-| located | 13,796 | ████████████████████ 100.00% |
-| named | 291 | ░░░░░░░░░░░░░░░░░░░░ 2.47% |
-| typed | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.42% |
-| decompiled | 59 | ░░░░░░░░░░░░░░░░░░░░ 0.42% |
-| compiles | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
-| matches | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
+| located | 13,435 | ████████████████████ 100.00% |
+| named | 407 | █░░░░░░░░░░░░░░░░░░░ 5.48% |
+| typed | 0 | █░░░░░░░░░░░░░░░░░░░ 2.62% |
+| decompiled | 6 | █░░░░░░░░░░░░░░░░░░░ 2.62% |
+| compiles | 0 | █░░░░░░░░░░░░░░░░░░░ 2.57% |
+| matches | 366 | █░░░░░░░░░░░░░░░░░░░ 2.57% |
 | integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
 
-14,146 functions known. Reconstructed (decompiled or better): 59.
+14,214 functions known. Reconstructed (decompiled or better): 372.
 
 ## CoDMPServer_PC
 

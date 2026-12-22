@@ -340,6 +340,10 @@ def main():
     replay = ROOT / "build" / build / "replay-results.tsv"
     if not enhanced and replay.exists():
         passed |= {r["va"] for r in symbols.read_tsv(replay) if r["result"] == "pass"}
+    # and tools/match/twins.py (run first too) carries over what Store MP's tests established for the same code
+    twins = ROOT / "build" / build / "twin-results.tsv"
+    if not enhanced and twins.exists():
+        passed |= {r["va"] for r in symbols.read_tsv(twins) if r["result"] == "pass"}
     if "--check-records" in sys.argv:
         for rec in symbols.read_tsv(ROOT / "records" / "functions.tsv"):
             ran = {x[1] for x in results} | passed  # with -k, only the functions that ran
