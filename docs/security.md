@@ -59,7 +59,7 @@ both Store builds (plus the reference server where the same function exists ther
     flag clear (`clientList[id].flags &= ~2`) at an attacker-chosen offset (**B0174**, security). The override
     bounds the draw type to {0, 1} and the id below `cm.dynEntCount[drawType]`, as the server's assert required.
   - `0` (inlined `CG_ParseClientSystemStateChange`) passes `atoi(argv 1) + 1000` to the inlined `CL_GetConfigString`,
-    which in the Store has no `MAX_CONFIGSTRINGS` bound (B0172): a negative or large index reads
+    which in the Store has no `MAX_CONFIGSTRINGS` bound (B0187): a negative or large index reads
     `cls.gameState.stringOffsets` out of bounds (**B0175**, security). The override rejects an index whose config
     string is out of range.
   - `\` (inlined `BG_GetWeaponDef` into the `CG_SetEquippedOffHand` path) reads

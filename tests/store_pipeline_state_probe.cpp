@@ -279,6 +279,7 @@ static void *WINAPI mockMemcpy(void *dst,const void *src,__SIZE_TYPE__ n){return
 
 // Globals and mocks for the second renderer batch
 GfxWorldDraw *g_worldDraw;
+struct AddonMapEnts; AddonMapEnts *g_addonMapEnts;
 extern "C" {
 const char *store_codeImageNames[55];
 GfxImage *store_grayImage;
