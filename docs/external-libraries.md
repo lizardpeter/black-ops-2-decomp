@@ -28,8 +28,8 @@ the exes contain, so nobody has to decompile them.
 - **libHttpClient and xbox-live-api are source only.** They need the GDK's headers, and xbox-live-api also needs XAL,
   which isn't open source. The enhanced build blocks these services, so it doesn't need them.
 - **libvpx's `libmkv` and `nestegg`** come with 1.1.0. Whether the game's WebM code uses them hasn't been checked.
-- **FLAC's `include/share/alloc.h` is LGPL**, unlike the rest of libFLAC. Replace it before shipping a statically linked
-  build that has to avoid the LGPL.
+- **FLAC 1.2.1's `include/share/alloc.h` is LGPL**, unlike the rest of libFLAC. The enhanced build's 1.5.0 has it under
+  the BSD licence.
 
 Not here because they have no public source: DemonWare, Havok Script, NVAPI and TXAA, Bink, XAL.
 
@@ -43,6 +43,7 @@ release (`ENHANCED` in `tools/external/libraries.py`), compiled into the enhance
 | [zlib](../external/zlib-1.4) (inflate only) | 1.2.3 | 1.4 | P0088 |
 | [libpng](../external/libpng-1.6.59) (reading only) | 1.5.12 | 1.6.59 | P0089 |
 | [Opus](../external/opus-1.6.1), instead of Speex | 1.1.9 | 1.6.1 | P0090 |
+| [FLAC](../external/flac-1.5.0) (decoding only) | 1.2.1 | 1.5.0 | P0092 |
 
 **zlib (P0088).** Every caller in the exe has `inflateInit2_` and `inflateEnd` inlined, so it allocates and frees zlib
 1.2.3's `inflate_state` itself. `enhanced/zlib/inflate.cpp` keeps the fields those callers use at the start of that
@@ -56,6 +57,11 @@ touches itself. The build reads only; its options are `external/config/libpng-1.
 **Opus (P0090).** Speex's own authors replaced it with Opus. The build is the float one for SSE2, without the neural
 `dnn/` parts; its options are `external/config/opus/config.h`. `enhanced/groupvoice/voice_codec.cpp` is all that calls it.
 The packets are Opus's own, so voice works only between players on the enhanced build.
+
+**FLAC (P0092).** The exe's stream code calls five libFLAC functions and nothing inside the library;
+`enhanced/sound/flac_decoder.cpp` replaces four, and the exe's fifth, which reads the state, still fits.
+`external/config/flac-1.5.0/` holds the options, a stand-in for `share/compat.h` without the Windows file headers, and
+`stream_decoder_t6.c`, which compiles upstream's decoder and turns off its filling in of missing frames.
 
 ## Tools
 
