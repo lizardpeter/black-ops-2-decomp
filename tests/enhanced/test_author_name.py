@@ -1,4 +1,4 @@
-"""P0116 (B0200): a saved file's author is the name in use when the file is the local player's, else the one saved in it."""
+"""P0116 (B0203): a saved file's author is the name in use when the file is the local player's, else the one saved in it."""
 import struct
 
 from harness import OBJECTS

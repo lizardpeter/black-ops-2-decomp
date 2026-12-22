@@ -75,7 +75,10 @@ struct cg_t
 	int waterDropCount;  // 0x6B664
 	int waterDropStartTime;
 	int waterDropStopTime;
-	unsigned char unknown6B670[0x6B7AC - 0x6B670];  // weaponIdleTime .. weaponLaserOff
+	unsigned char unknown6B670[0x6B69C - 0x6B670];  // weaponIdleTime ..
+	vec3_t kickAVel;    // 0x6B69C, CG_KickAngles 14016B0A2: degrees a second
+	vec3_t kickAngles;  // 0x6B6A8, 14016B189: the view's kick, part of the commands' angles
+	unsigned char unknown6B6B4[0x6B7AC - 0x6B6B4];  // offsetAngles .. weaponLaserOff
 	int holdBreathTime;  // 0x6B7AC
 	int holdBreathInTime;
 	int holdBreathDelay;

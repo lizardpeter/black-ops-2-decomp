@@ -101,7 +101,7 @@ the queue, and on the main thread that hung loading a Zombies match, while the r
 **P0055, the microphone mute works.** winvoice_mic_mute only ever muted the Windows recording devices, which P0001
 stopped the game from touching, so in the Store build it muted nothing (B0029). The Store records with DirectSound
 and hands each captured block to Record_QueueAudioDataForEncoding (now reconstructed, `src/groupvoice/record_store.cpp`),
-which scales it, feeds a running WebM stream, and Speex-encodes it into voice packets while the talk key is held.
+which scales it, feeds a running WebM stream, and encodes it into voice packets while the talk key is held.
 Muted, the enhanced version encodes and queues nothing (packets already queued still go), feeds no stream, and
 reports a level of 0 (`tests/enhanced/test_mic_mute.py`). The talking indicator still follows the talk key alone.
 
@@ -130,6 +130,29 @@ millisecond and packets hold one command a millisecond at any frame rate. A key 
 millisecond keeps its own command, as in the original. Prediction runs one command a millisecond too, so the view
 between snapshots is as in the original, and fresher when a snapshot arrives (`tests/enhanced/test_command_rate.py`).
 
+**P0097, kick and gun sway (B0199).** The original moves the view's kick and the gun in the hands by the frame's time, so
+at 1000 FPS a shot kicked the view 6 to 13% less than at 60 or 200, and the gun was up to a degree away.
+
+- **The view's kick** runs in steps of 1 ms, whatever the frames. They add up to the original's 5 ms steps, so the kick is
+  the one of a 60 or 200 FPS game, within 1%.
+- **The gun** (its lag behind the view, its kick, its shift with movement, the breathing) moves in the player's own 5 ms
+  steps, as the host moves it, plus one more up to the frame's time for the picture. Nothing is shown late.
+- **What is left** is what changes within a frame: at 50 FPS the gun takes the speed and the aim of the frame's end for all of
+  it, under a tenth of a degree.
+
+**P0096, the fire rate a weapon says it has (B0189, B0198).** The original counts a weapon's delay down by the step's
+time and drops what is left when it runs out, so a delay always ends with a step: 63 ms was 64 or 65 between shots. A perk's
+faster time was rounded every step too (Rapid Fire was 5% too fast in 5 ms steps, and did nothing in 1 ms ones). Now the
+rest of the step comes off the next delay and the perk's time is rounded once: a shot is still fired by a step, but always
+the step its exact time falls in, so the average is the weapon's own at any step length. The same goes for reloading,
+switching and melee.
+
+The host fires the shots and the client predicts them, so both must count alike. The host says it can in a spare bit of the
+player's state, the client answers with a spare button in its commands (enhanced/exact_weapon_time.h), and each command is
+counted as it says. It works alone, on your own host, and between two players with this build. On a stock host you get the
+original's timing, as that host does. tests/enhanced/test_exact_weapon_time.py holds the trigger with the exe's own movement
+and weapon code running.
+
 **P0095, movement in fixed steps (B0027).** The original moves the player once a frame, by that frame's time (averaged
 over three frames), so jumps, strafing and fire rates come out differently at 60 and at 1000 FPS. With `cl_fixedMovement`
 1, the default, movement is always made of 5 ms steps, 200 a second:
@@ -144,7 +167,7 @@ over three frames), so jumps, strafing and fire rates come out differently at 60
 - **Hitches** run the steps they missed, up to 24; past 120 ms the first covers the rest.
 
 Things to know: an action reaches the host at the end of its step, up to 5 ms after the press; automatic fire is aimed at
-each step's end. Every fire delay is a whole number of steps for everyone (B0189). An internet host gets up to 200 small
+each step's end. An internet host gets up to 200 small
 packets a second instead of 125. `cl_fixedMovement 0` is the original's step a frame (with P0058 and P0059), to compare.
 tests/enhanced/test_fixed_movement.py plays stretches at 30 to 1000 FPS with a stand-in for the player's physics: the same
 keys give the very same path. The game's own Pmove gets the same steps, but was not run there, and this has not been
@@ -193,6 +216,23 @@ command that breaks a bound is dropped; the rest of the dispatcher is the faithf
 reconstructed for both Store builds with a differential test over every command and branch
 (`tests/differential/test_cg_servercmds_mp.py`); Store MP and ZM (`docs/security.md`,
 `tests/enhanced/test_cg_servercmds_mp.py`).
+
+**P0100, zlib (B0190).** Decompression (zones, messages, downloads) runs zlib 1.4 instead of the exe's 1.2.3 from 2005.
+Nothing visible changes. [How it fits behind the exe's callers](external-libraries.md#current-releases-in-the-enhanced-build).
+
+**P0101, downloaded thumbnails (B0191 to B0193).** Thumbnails are decoded by libpng 1.6.59. A damaged one shows as a
+failed thumbnail, where the original jumped into a stack frame that had already returned, and one cut off no longer reads
+past the download. PNG formats the original drew wrongly (RGB, grey, palette, 16-bit) come out right.
+
+**P0102, voice chat is Opus (B0194).** 48 kHz from microphone to speaker at 64 kbit/s (`sv_voiceQuality` 3, the default;
+0 to 9 is 40 to 88), where the original recorded 16 kHz and ran Speex at about 15 kbit/s. Every player has a decoder of
+their own: the original shared one, so two players talking at once garbled each other. Lost packets are made up for.
+Everyone in the match needs this build to hear each other. Sending costs up to about 90 kbit/s for each listener the
+game sends to directly, headers included.
+
+**P0103, voice arrives sooner (B0195 to B0197).** 86 ms from microphone to speaker in the test, plus the network, instead
+of 229: frames are sent as they are made instead of ten at a time, and playback starts with 80 ms waiting instead of 187.
+The old sound the original repeated for a moment when a voice ran out is gone.
 
 **P0083-P0086, theater films (B0167-B0171).** The rest of a film's loading path now checks what it reads: each
 block's sizes against the film and the 64 KB buffers (`Demo_Load`), the footer's size, block and counts, and the
@@ -686,7 +726,7 @@ launch option and no separate program. The first lookup of a Demonware host star
   with the GDK blocked it stayed 0 and every listing was skipped (B0172); P0115 sets it from the account. In the Wine run Custom Games' Save said "The custom
   game was saved successfully", its slots showed 1 / 5, the File Manager listed and deleted it, and Change Game
   Mode > Saved loaded it back with its rules. Author and Saved by
-  show the player's name: the game replaced the name saved in the file with an Xbox Live lookup's empty answer (B0200,
+  show the player's name: the game replaced the name saved in the file with an Xbox Live lookup's empty answer (B0203,
   P0116).
 - **Films of matches** (pooled storage, 0x3A bdPooledStorage; the same file): Theater's Recent Games. A ranked match
   is recorded as it is played. preUpload (0x3A/05: name, category, tags, a cluster) answers a URL (`pool-put/<n>`) as

@@ -25,6 +25,7 @@ double sin(double);
 double tan(double);
 double exp(double);
 double log(double);
+double log10(double);
 double pow(double, double);
 double sqrt(double);
 double floor(double);

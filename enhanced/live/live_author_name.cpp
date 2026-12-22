@@ -1,4 +1,4 @@
-// enhanced/live/live_author_name.cpp: a saved file's author (P0116, B0200; Store MP 14034FBC0, ZM 140350370).
+// enhanced/live/live_author_name.cpp: a saved file's author (P0116, B0203; Store MP 14034FBC0, ZM 140350370).
 //
 // A film's, screenshot's or custom game's metadata carries its author's player ID and name. After reading both, the
 // Store asks this function for the ID's current gamertag and puts the answer over the saved name. The original looks it

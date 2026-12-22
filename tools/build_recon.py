@@ -180,6 +180,29 @@ def compile_unit(src, obj, arch, extra=()):
     run("clang", ARCH[arch]["triple"], "-c", asm, "-o", obj)
 
 
+def external_objects(build_dir, arch):
+    """The current library releases the enhanced Store build links (tools/external/libraries.py, ENHANCED), as C:
+    [object]. Always -O2: upstream's code, not a reconstruction. Their globals are not exported or matched by name."""
+    sys.path.insert(0, str(ROOT / "tools" / "external"))
+    from libraries import ENHANCED
+    objs = []
+    for lib in ENHANCED:
+        src = ROOT / "external" / lib["dir"]
+        units = list(lib.get("units", []))
+        for ref in lib.get("sources", []):  # "file.mk:VARIABLE", a make variable listing sources
+            mk, var = ref.split(":")
+            text = (src / mk).read_text().replace("\\\n", " ")
+            units += re.search(rf"^{var}\s*=(.*)$", text, re.M).group(1).split()
+        for unit in units:
+            obj = build_dir / "obj" / "external" / lib["dir"] / Path(unit).with_suffix(".obj")
+            obj.parent.mkdir(parents=True, exist_ok=True)
+            run("clang", "-std=c11", ARCH[arch]["triple"], *ARCH[arch]["cflags"], *COMMON, "-O2", "-w",
+                "-ffunction-sections", *lib["flags"], *[f"-I{ROOT / 'external' / i}" for i in lib["includes"]],
+                "-c", src / unit, "-o", obj)
+            objs.append(obj)
+    return objs
+
+
 # a symbol in a line of assembly: quoted (C++ names), or bare (C names), which can't start with `$` (an immediate's
 # prefix: `movabsq $__imp_X` names __imp_X)
 _TOKEN = re.compile(r'"([^"]+)"|([A-Za-z_.?@][\w.?$@]*)')
@@ -244,9 +267,10 @@ def import_slots(pe):
     return out
 
 
-# imports by ordinal, named (the exes import XInput by ordinal only)
+# imports by ordinal, named (the exes import XInput and DirectSound by ordinal only)
 BY_ORDINAL = {(dll, ordinal): name for dll in ("xinput1_3.dll", "xinput1_4.dll")
               for ordinal, name in ((2, "XInputGetState"), (3, "XInputSetState"), (4, "XInputGetCapabilities"))}
+BY_ORDINAL |= {("dsound.dll", 6): "DirectSoundCaptureCreate", ("dsound.dll", 11): "DirectSoundCreate8"}
 
 
 _NARROW = {"bool": "movzbl", "unsigned char": "movzbl", "char": "movsbl", "signed char": "movsbl",
@@ -417,6 +441,9 @@ def main():
     env_asm = {"x86": "crt_sse2", "x64": "crt_x64"}[arch]
     run("clang", triple, "-c", ROOT / "tools" / "recon" / f"{env_asm}.s", "-o", BUILD / f"{env_asm}.obj")
     env_objs.append(BUILD / f"{env_asm}.obj")
+
+    if enhanced and symbols.build_spec(build).get("store"):
+        env_objs += external_objects(BUILD, arch)
 
     defined, exports, rows = set(), [], {}
     for obj in sources:

@@ -68,16 +68,18 @@ def redirect_asm(pe, redirects, kept=()):
     return asm
 
 
-# Renderer leaf functions with no stack frame and hence no .pdata entry. The two builds share the instruction
+# Leaf functions with no stack frame and hence no .pdata entry. The two builds share the instruction
 # streams. Check the entire bodies through their final RET, normalising only the four RIP displacements
 # for the SH constants, whose values are checked separately. Keep the branch-interior scan for every entry.
-_RENDER_LEAVES = {
+_LEAVES = {
     "Store_ComposeSkinMatrix": ({"t6mp_msstore": 0x140778D90, "t6zm_msstore": 0x1407768D0}, 536,
                                 "55d33e999fe1084dd58099d299228df6f591a0cb79f23ccdda0a205cb4fc78be"),
     "R_CullBoxLeaf": ({"t6mp_msstore": 0x140756090, "t6zm_msstore": 0x140753BD0}, 149,
                       "33b199127e539ff76377e6267525cb7d76c235bf18f330c1ff389d167133f616"),
     "R_EncodeLightingSH": ({"t6mp_msstore": 0x140755480, "t6zm_msstore": 0x140752FC0}, 545,
                            "5e4510339a9056a007b72189d6c9923f65906e7f8364db0835aea4a443abd1a6"),
+    "inflateReset": ({"t6mp_msstore": 0x1404B3410, "t6zm_msstore": 0x1404B3FE0}, 95,
+                     "24f13697f6ce0c173ce5f7732a29241ef9f5b5ccc6ff3b08a89d017034d5302f"),
 }
 
 
@@ -105,8 +107,8 @@ def verified_render_body(build, pe, sizes, va, sym):
         addresses, length, digest = _POSE_CONVERSIONS[name]
         if sizes.get(va) != length:
             return False
-    elif name in _RENDER_LEAVES:
-        addresses, length, digest = _RENDER_LEAVES[name]
+    elif name in _LEAVES:
+        addresses, length, digest = _LEAVES[name]
         if any(start < va + length and start + size > va for start, size in sizes.items()):
             return False
     else:
