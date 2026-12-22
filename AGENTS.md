@@ -22,7 +22,7 @@ If a generated file is wrong, fix the script that wrote it and re-run. Don't pat
 | `src/`, `include/` | Faithful behaviour, including original quirks |
 | `enhanced/` | Overrides for intentional improvements, same layout as `src/`; a function defined there replaces the faithful one in the enhanced build |
 | `runtime/` | What puts the enhanced build into the game: the loader (`runtime/loader`, `XINPUT1_4.dll`); built with `tools/build_runtime.py` (docs/enhanced-build.md) |
-| `records/` | `functions.tsv` (status), `names.tsv` (identifications in builds without symbols), `bugs.tsv`, `patches.tsv` |
+| `records/` | `functions.tsv` (status), `names.tsv` (identifications in builds without symbols), `bugs.tsv`, `patches.tsv`, `library.tsv` (functions from `external/`'s libraries) |
 | `tests/differential/` | Reconstructions against the original code under Unicorn, x86 or x64 (`harness.py`, `run.py`, cases in `test_*.py`) |
 | `tests/replay/` | Store reconstructions against the original natively: the mapped exe and the `src/` files built for the host, side by side (`replay.py`, `run.py`, `verify_*.py` with their `*_probe.cpp`) |
 | `tools/assets/`, `tests/assets/`, `docs/assets*` | Asset formats for the Forge importer: reference readers, their tests, and the per-kind docs (`docs/assets.md` has the rules and the inventory) |
