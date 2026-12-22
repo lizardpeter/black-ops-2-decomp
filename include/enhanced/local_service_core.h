@@ -71,6 +71,7 @@ inline bool StartsWith(const char *text, const char *prefix)
 // The bdByteBuffer types a task's arguments and results are written with (bdByteBuffer::writeDataType)
 enum : u8
 {
+	typeBool = 1,
 	typeUInt16 = 6,
 	typeUInt32 = 8,
 	typeUInt64 = 10,
@@ -103,6 +104,11 @@ struct In
 		const u8 *at = p;
 		p += size, n -= size;
 		return at;
+	}
+	bool Bool()
+	{
+		const u8 *b = Type(typeBool) ? Take(1) : nullptr;
+		return b && *b;
 	}
 	unsigned UInt16()
 	{
@@ -204,5 +210,6 @@ inline void PutUInt64s(Out &out, const u64 *values, unsigned count)
 // Content streaming (0x32: the fileshare): enhanced/demonware/local_fileshare.cpp
 void FileshareTask(u8 task, const u8 *p, unsigned n, Reply &r);
 void PooledStorageTask(u8 task, const u8 *p, unsigned n, Reply &r);  // the films of matches
+void TagsTask(u8 task, const u8 *p, unsigned n, Reply &r);           // finding files by their tags
 }  // namespace core
 }  // namespace LocalService

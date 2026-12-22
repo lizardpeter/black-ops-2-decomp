@@ -25,10 +25,12 @@ namespace LocalService
 {
 extern const char codtv[] = R"({"version":7,"menus":[
  {"ref":"recents","name":{"noloc":"Recent Games"},"type":"folder","content":[
+  {"name":{"noloc":"Recent Games"},"type":"dwfolder","filters":["pooled","films","self"]},
   {"name":{"noloc":"My Films"},"type":"dwfolder","filters":["user","films","self"]},
   {"name":{"noloc":"My Clips"},"type":"dwfolder","filters":["user","clips","self"]}
  ]},
  {"ref":"community","name":{"noloc":"COD TV"},"type":"folder","content":[
+  {"name":{"noloc":"Recent Games"},"type":"dwfolder","filters":["pooled","films","all"]},
   {"name":{"noloc":"Films"},"type":"dwfolder","filters":["user","films","all"]},
   {"name":{"noloc":"Clips"},"type":"dwfolder","filters":["user","clips","all"]},
   {"name":{"noloc":"Screenshots"},"type":"dwfolder","filters":["user","screenshots","all"]},

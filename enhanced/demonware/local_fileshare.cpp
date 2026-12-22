@@ -51,6 +51,7 @@ const char *const indexNames[storeCount] = {"index", "filmindex"};
 const char *const fileNames[storeCount] = {"file", "film"};
 const char *const summaryNames[storeCount] = {"summary", "filmsummary"};
 constexpr unsigned maxFilms = 50;
+constexpr u64 tagWinner = 4, tagLoser = 8, tagPlayer = 9;  // a film's tags whose values are its players' IDs
 constexpr unsigned maxRecords = 128, maxPending = 8, maxTags = 60, maxMetadata = 512, maxName = 128;
 
 // A recorded file, as kept in index (as many tags as bdFileMetaData holds: a film has one for each player)
@@ -602,6 +603,48 @@ void PostUploadSummary(const u8 *p, unsigned n, Reply &r)
 	Unlock();
 }
 
+// bdTags' search: the store, an offset, the most to return, newest first (or not), and tags as pairs of a kind and a
+// value. A player's ID is asked for under each kind a player has in a film (the winners, the losers and the others),
+// so one of those is enough; every other tag has to match.
+void SearchByTags(const u8 *p, unsigned n, Reply &r)
+{
+	In in{p, n};
+	const unsigned where = in.UInt32(), offset = in.UInt32(), max = in.UInt32();
+	in.Bool();
+	u64 tags[2 * maxTags];
+	unsigned count = 0;
+	in.UInt64s(tags, 2 * maxTags, count);
+	if (!in.ok || count % 2 || where < 1 || where > storeCount)
+	{
+		r.status = BD_HANDLE_TASK_FAILED;
+		return;
+	}
+	Lock();
+	Load();
+	const Index &index = s_indexes[where - 1];  // 1: user storage, 2: pooled storage
+	unsigned skipped = 0;
+	for (unsigned i = index.count; i-- > 0 && r.count < max && r.results.capacity - r.results.size > 16;)
+	{
+		const Record &record = index.records[i];
+		bool others = true, player = false, asked = false;
+		for (unsigned k = 0; k < count; k += 2)
+		{
+			bool has = false;
+			for (unsigned t = 0; t < 2u * record.tagCount; t += 2)
+				has |= record.tags[t] == tags[k] && record.tags[t + 1] == tags[k + 1];
+			const bool role = tags[k] == tagWinner || tags[k] == tagLoser || tags[k] == tagPlayer;
+			asked |= role;
+			player |= role && has;
+			others &= role || has;
+		}
+		if (!others || (asked && !player) || skipped++ < offset)
+			continue;
+		PutUInt64(r.results, idPrefix[where - 1] | record.slot);
+		++r.count;
+	}
+	Unlock();
+}
+
 // "put/400" and the like: the kind (with its slash) and the slot
 // The publisher's files: one, the message of the day's image, made (or read) once
 constexpr u64 publisherIdPrefix = 0x5436465000000000ull;  // "T6FP"
@@ -727,6 +770,14 @@ void FileshareTask(u8 task, const u8 *p, unsigned n, Reply &r)
 	case 0x13: PreDownload(p, n, r, true); break;
 	default: r.status = BD_SERVICE_NOT_AVAILABLE; break;
 	}
+}
+
+void TagsTask(u8 task, const u8 *p, unsigned n, Reply &r)
+{
+	if (task == 5)
+		SearchByTags(p, n, r);
+	else
+		r.status = BD_SERVICE_NOT_AVAILABLE;
 }
 
 void PooledStorageTask(u8 task, const u8 *p, unsigned n, Reply &r)

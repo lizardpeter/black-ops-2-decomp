@@ -751,6 +751,20 @@ def check_films(svc, key):
     status, count, results = task(1, u64s([put["id"]]))
     assert (status, count) == (0, 1) and Typed(results).metadata()["name"] == "tdm_mp_la_12_22_2026_2_0.dem"
 
+    def search(tags, where=2, offset=0, count=10):
+        # as Theater's Recent Games asks: pooled storage (2), offset, count, newest first
+        status, found, results = lobby_task(svc, key, bytes([0x34, 3, 5]) + u32(where) + u32(offset) + u32(count) +
+                                            b"\x01\x01" + u64s(tags) + b"\0")
+        assert status == 0, status
+        reader = Typed(results)
+        return [reader.u64() for _ in range(found)]
+
+    me = 0x0009000000000004  # the film's tags have it under 4, a winner; Theater asks for 8, 9 and 4, and 13 as it is
+    assert search([8, me, 9, me, 4, me, 13, 0x000900000000000D]) == [put["id"]]
+    assert not search([8, me, 9, me, 4, me, 13, 0]), "a tag that isn't the film's"
+    assert not search([8, me + 1, 9, me + 1, 4, me + 1]), "a player who wasn't in it"
+    assert not search([4, me], where=1) and not search([4, me], offset=1) and not search([4, me], count=0)
+
     given_up = upload()
     assert piece(given_up["url"], b"part", 4) and not piece(given_up["url"], b"", 0, True)
     assert lib.TestFileshareFile(b"film2", out, len(out)) == -1, "a film given up was kept"

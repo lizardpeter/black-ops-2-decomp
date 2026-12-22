@@ -544,6 +544,8 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 		return;  // bdVoteRank getVoteHistory: the local player hasn't voted on anything
 	else if (service == 0x32)
 		core::FileshareTask(task, p, n, r);  // content streaming: the fileshare (local_fileshare.cpp)
+	else if (service == 0x34)
+		core::TagsTask(task, p, n, r);  // tags: a search for files (local_fileshare.cpp)
 	else if (service == 0x3A)
 		core::PooledStorageTask(task, p, n, r);  // pooled storage: the films of matches (local_fileshare.cpp)
 	else if (service == 0x15 && task == 5)
