@@ -100,6 +100,8 @@ struct demoPlayback
 	int segmentCount;
 	int segmentGameStateSize;
 	int clipPreviewBufferIndex;  // Demo_Load 1405DF41A
+	unsigned char unknown243FCC[0x26A998 - 0x243FCC];
+	bool creatingHighlightReelKillcam;  // CG_PredictPlayerState_Internal 140123B22
 #endif
 };
 
@@ -242,7 +244,8 @@ struct demoMain
 #endif
 	demoState state;
 #if defined(_WIN64)
-	unsigned char unknown8C[0x98 - 0x8C];  // playbackMode ..
+	int playbackMode;  // demoPlaybackMode bits; 2: a highlight reel is being made (Demo_IsCreatingHighlightReelKillcam)
+	unsigned char unknown90[0x98 - 0x90];
 	msg_t msg;                       // Demo_Load 1405DF380 sets it up over msgBuf0
 	unsigned char msgBuf0[65536];
 	unsigned char msgBuf1[65536];    // Demo_ReadFooter 1405EE2A0 decompresses the footer here
