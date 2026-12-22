@@ -189,7 +189,7 @@ void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configF
 	OfflinePlayerName_Register();  // P0025, so the file can set it
 	SV_SnapshotRate_Register();  // P0060, likewise
 #ifndef T6_STORE_ZM
-	UnlockAll_Register();  // P0089, the unlockall command
+	UnlockAll_Register();  // P0094, the unlockall command
 #endif
 	EnhancedConfig_AddToBuffer(localClientNum);
 	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));

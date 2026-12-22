@@ -130,6 +130,22 @@ millisecond and packets hold one command a millisecond at any frame rate. A key 
 millisecond keeps its own command, as in the original. Prediction runs one command a millisecond too, so the view
 between snapshots is as in the original, and fresher when a snapshot arrives (`tests/enhanced/test_command_rate.py`).
 
+**P0089, entity-overflow diagnostic (B0139).** On long Zombies games (the Origins and Buried complaint) a leaking
+map script fills the 1022-entity table and G_Spawn ends the game with ERR_DROP "no free entities". The dedicated
+server lists every entity first so the leak can be found; the Store builds print nothing. The enhanced G_Spawn
+prints a per-entityState-type tally of the live entities before the error. It does not raise the cap — the entity
+number is 10 bits wide across snapshots, cgame and the client's tables, so a larger table waits until that code is
+reconstructed (B0139) — it only restores the diagnostic. Verified on both Store builds
+(tests/enhanced/test_g_utils_mp.py).
+
+**P0088, stale melee-charge entity (B0016).** CL_MouseMove builds an AimOutput and sends its meleeChargeEnt/
+meleeChargeDist to the server, but AimAssist_UpdateMouseInput fills those only via AimAssist_ApplyAutoMelee, which it
+skips when aim assist isn't initialised or the weapon is low-ready/crawling (weaponstate 0x38-0x3A) — so a skipped
+update sends whatever was on the stack as the melee-charge entity, which the server accepts once its charge check
+passes. The enhanced AimAssist_UpdateMouseInput writes the "no charge" default (meleeChargeEnt 0x3FF, meleeChargeDist
+0) before the skip, exactly what ApplyAutoMelee writes when it runs, so the client never sends a stale charge.
+Verified on both Store builds (tests/enhanced/test_aim_assist.py).
+
 **P0087, the server-command dispatcher (B0174-B0177).** Every reliable command a server sends a client runs through
 `CG_DeployServerCommand`, and the host's script chooses what it sends, so the dynent id and draw type (`7`), the
 client-system index (`0`), the weapon index (`\`) and the team (`i`) each come from the network with the server's
@@ -537,7 +553,7 @@ they know both sides of a call. The build covers the two cases that ended the ga
   the exe widen them (`widen` in tools/build_recon.py). Functions returning a struct by value and arguments past the
   fourth are not covered.
 
-## Unlock everything (P0089)
+## Unlock everything (P0094)
 
 `/unlockall` in the console (multiplayer, once Online has loaded your stats) unlocks everything that is earned: top
 prestige and level, every weapon, perk and scorestreak, all attachments with the weapons at their top level, every
@@ -572,7 +588,7 @@ launch option and no separate program. The first lookup of a Demonware host star
   the profile's folder where no file name the client gives can reach. The name is not part of it: it is the `name`
   setting (P0025), read from controller 0's live user record. There is never an Xbox user, so the enhanced runtime
   initialisation (InitializeApiImpl, once the save path is known) sets the client's XUID, `s_gdkUserXuid`, from the
-  account (P0088; the Store stores it only in its Xbox sign-in completion, B0172). The account loads before the game
+  account (P0095; the Store stores it only in its Xbox sign-in completion, B0172). The account loads before the game
   has started Winsock, so the service's setup (its lock, CNG, the folders) comes apart from the lobby, which still
   starts on the first lookup. An online server would make the account instead, and the local copy would say who
   the player is before it is reached.
@@ -630,7 +646,7 @@ launch option and no separate program. The first lookup of a Demonware host star
   object and answers the service's URLs in process (a PUT of the size preUpload was told, 200; a GET, the file; a
   DELETE, the record and its files gone; anything else of ours 404), and fails the rest as a connection error, as
   before. The client lists a player's files only for a non-zero XUID, which the Store has only from an Xbox sign-in;
-  with the GDK blocked it stayed 0 and every listing was skipped (B0172); P0088 sets it from the account. In the Wine run Custom Games' Save said "The custom
+  with the GDK blocked it stayed 0 and every listing was skipped (B0172); P0095 sets it from the account. In the Wine run Custom Games' Save said "The custom
   game was saved successfully", its slots showed 1 / 5, the File Manager listed and deleted it, and Change Game
   Mode > Saved loaded it back with its rules. The File Manager's Author line stays empty (not yet traced; the
   metadata carries the gamertag).
