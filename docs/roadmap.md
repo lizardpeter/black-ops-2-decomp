@@ -375,8 +375,7 @@ What the Store Zombies exe (`t6zm_msstore`) has:
 
 Order:
 1. **Read the files: done** (docs/assets/zones.md, section 5).
-2. **Convert x86 zones to the Store's x64 layout: done but for scripts** (docs/assets/x86-to-store.md). All nine maps
-   convert and the Store's loaders read them. Still to do: the compiled scripts' bytecode, whose call and string slots
-   are 8 bytes in the Store; then a converter of its own that needs no exe.
+2. **Convert x86 zones to the Store's x64 layout: done** (docs/assets/x86-to-store.md), compiled scripts included. All
+   nine maps convert and the Store's loaders read them. Still to do: a converter of its own that needs no exe.
 3. Register the pack and the maps in the enhanced Zombies DLL, only when the files are there.
 4. Loose GSC and CSC scripts, which the community port gets from Plutonium.

@@ -14,11 +14,29 @@ each is taken from the x86 stream and widened.
 | `FxEffectDef.totalSize` | the effect's own data in the x86 layout | in the x64 layout (0 when the zone only names it) | measured: right for every effect of TranZit's whose data the Store kept |
 | `DB_InsertPointer`'s slot | 4 bytes, aligned to 4 | 8, aligned to 8 | 1401FD3B0 |
 | other alignments | the constants in the loaders | the same constants | the block sizes below |
-| compiled scripts | 4-byte slots in the bytecode | 8-byte, aligned to 8 | *not converted yet* |
+| compiled scripts | 4-byte addresses in the code | 8 bytes, still aligned to 4 | 140506A80, 140507090; see below |
 
 Block 7 (`MemoryBlock` with `streamMem`) is read by neither: Load_Stream returns at once (14021857C).
 
 `XModel.memUsage` differs too (it counts the model's memory) and is left as it was.
+
+## Compiled scripts
+
+`tools/assets/script_to_store.py` rewrites a GSC or CSC. The instructions and their numbers are the same in both. What
+differs is every place that holds an address once the script is linked: the operand of a call (`CallBuiltin`,
+`ScriptFunctionCall`...), of `GetFunction` and `GetAnimation`, and the empty word in front of each function. Each is 8
+bytes in the Store, on a 4-byte boundary, and everything after it moves. So these are worked out again:
+
+- jumps (16 bits, counted from the end of the operand; `JumpBack` is subtracted), `Switch`, and the case tables;
+- the code addresses in the export, import, string and animation tree tables, and the tables' own places;
+- the names those tables give, where they are stored behind the code (only scripts changed by the community do that);
+- each function's checksum, which is the CRC-32 of its code.
+
+String cases are fixed up in the upper half of their word, and both games shift it down before comparing (140514050).
+
+The checksum also settles where a function's code ends, since the compiler leaves whatever was in its memory in the
+padding. In the unreleased maps most checksums are those of the Xbox 360's big-endian code, and functions that were
+changed later have none that holds. There the end is the first `End` or `Return` in the last word that no jump passes.
 
 ## How it is checked
 
@@ -30,9 +48,14 @@ Block 7 (`MemoryBlock` with `streamMem`) is read by neither: Load_Stream returns
   assets of eight types whose data did not change (all 404 materials, the path nodes, lights, barriers...) are equal
   field for field. By hand, the world, collision, models, animations and effects differ only where the builds do:
   rounding in rebuilt collision trees, script string ids, and rebalanced weapons and effects.
+- **Scripts.** `tests/assets/test_script_to_store.py` (CI) converts the 606 scripts Steam and the Store both have in
+  four zones. 603 come out as the Store's byte for byte, apart from the source checksum and the padding; the source of
+  the other 3 changed. All 11,258 Steam functions end where their checksums say.
+- **The unreleased maps' scripts.** All 585 convert, and convert back to what they were. 5,544 of their functions are
+  proven by a checksum of either byte order. The rest were changed after they were compiled: every jump and
+  table entry in them leads to an instruction, which is all that can be said without running them.
 
 ## Not converted yet
 
-- **The bytecode of compiled scripts** (`scriptparsetree`). A converted map's scripts would not run.
 - **Menus** (`menufile`): the run stops at one. None of the nine maps has any.
 - *Not checked*: a converted map running in the game.
