@@ -1,6 +1,6 @@
 // universal/dvar.cpp, enhanced: Dvar_SetVariant (Store MP 14046B300, ZM 14046BFF0; src/universal/dvar_set_store.cpp).
 //
-// P0092: an enum dvar set to a value outside its domain goes back to its default only when the default is one of its
+// P0112: an enum dvar set to a value outside its domain goes back to its default only when the default is one of its
 // values. The original didn't check, and called itself until the stack ran out (B0173): sd_xa2_device_name has no
 // values at all on a PC with no audio device. Such a dvar keeps the value it has, as the other types do.
 #define T6_SOURCE "universal/dvar.cpp"
@@ -79,7 +79,7 @@ void Dvar_SetVariant(dvar_t *dvar, DvarValue value, DvarSetSource source)
 	}
 	if (!ValueInDomain(dvar->type, value, dvar->domain))
 	{
-		if (dvar->type == DVAR_TYPE_ENUM && ValueInDomain(dvar->type, dvar->reset, dvar->domain))  // P0092
+		if (dvar->type == DVAR_TYPE_ENUM && ValueInDomain(dvar->type, dvar->reset, dvar->domain))  // P0112
 			Dvar_SetVariant(dvar, dvar->reset, source);
 		return;
 	}

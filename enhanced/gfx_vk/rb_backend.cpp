@@ -38,7 +38,7 @@ extern ID3D11Resource *store_143063C70;
 extern ID3D11Resource *store_143063C78;
 extern HANDLE store_143063C80;
 
-static bool s_frameIsHiResTile;  // P0093 (B0181): the render thread's frame draws a high-resolution screenshot's tile
+static bool s_frameIsHiResTile;  // P0113 (B0181): the render thread's frame draws a high-resolution screenshot's tile
 void R_ShutdownRenderTargets();
 void R_InitRenderTargets();
 void RB_InitCodeImages();
@@ -228,7 +228,7 @@ void RB_SwapBuffers()
 	WebM_Capture_Frame();
 	if (store_1421E2467 && store_14421181E)
 		store_1407362F0();
-	if (s_frameIsHiResTile)  // P0093
+	if (s_frameIsHiResTile)  // P0113
 	{
 		Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
 		if (gfxvk::PassState *pass = gfxvk::RendererPass(renderer, DX(context)))

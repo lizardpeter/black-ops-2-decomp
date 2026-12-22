@@ -19,5 +19,5 @@ extern GfxBackEndData *frontEndDataOut;
 void R_ToggleSmpFrame();
 void R_UpdateSkinCacheUsage();
 void R_ToggleSmpFrameCmd(unsigned int type);
-bool R_HandedHiResTile();  // enhanced/gfx_d3d/r_rendercmds.cpp (P0093)
+bool R_HandedHiResTile();  // enhanced/gfx_d3d/r_rendercmds.cpp (P0113)
 #endif

@@ -77,7 +77,7 @@ static void R_WaitFrontendWorkerCmds()
 	}
 }
 
-// P0093: the frame that draws a high-resolution screenshot's tile. The render thread says a frame is done before it
+// P0113: the frame that draws a high-resolution screenshot's tile. The render thread says a frame is done before it
 // swaps it, so while the screenshot starts (s_hiResShot.active, set by the main thread) the frame before may still be
 // about to swap: the original took that one for a tile, and copied it into textures that didn't exist yet (B0181).
 static volatile bool s_handedHiResTile;
