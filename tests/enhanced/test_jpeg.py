@@ -49,7 +49,7 @@ int main(int argc, char **argv) {
 """
 
 # mapped on first use, not rolled back after a call; nothing is mapped after the pool
-AREA, AREA_SIZE = 0x70000000, 0x500000
+AREA, AREA_SIZE = 0x71000000, 0x500000
 POOL, HEAP, HEAP_SIZE = AREA + 0x100000, 0x72000000, 0x3000000
 EXE = {"t6mp_msstore": {"dir": 0x142C3F690}, "t6zm_msstore": {"dir": 0x142C3D710}}
 KEPT = [getattr(X, f"UC_X86_REG_{n}") for n in ("RBX", "RBP", "RSI", "RDI", "R12", "R13", "R14", "R15",
