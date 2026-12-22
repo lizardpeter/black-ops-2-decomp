@@ -6,9 +6,10 @@ map compiler stores them, (cos, cos, sin, -sin) or for a mirrored layer (-a, a, 
 (tests/assets/test_normal_transforms.py measures that on a real map). The pixel shaders' reading of the four bytes,
 the matrix's rows, must then give the true matrix on every vertex a surface uses, where it doesn't in the stored data.
 
-Also: nothing but transforms changes; the zone's own copy never does; the loader's buffer is released once; the same
-world set again is left alone and the next world releases the last one's buffer; no upload for a world without
-transforms or without a buffer; a surface naming vertices or indices outside the world's is skipped; and everything
+Also: nothing but transforms changes; the zone's own copy never does; the loader's buffer is released once, and no
+other; a world set again without an unload is left alone, and one loaded after an unload is converted, whatever
+address its buffer has (the unload releases the converted buffer, R_ShutdownInternal: releasing it here as well freed
+the next world's, made at the same address); no upload for a world without transforms or without a buffer; a surface naming vertices or indices outside the world's is skipped; and everything
 else the function does is the original's.
 """
 import math
@@ -91,7 +92,10 @@ class World:
 RAW = {}
 
 
-def run(ctx, world, vb=True, converted=None, last=0, create=True):
+WORLD_SET = {"t6mp_msstore": 0x1428383F8, "t6zm_msstore": 0x142836478}  # rgp.world
+
+
+def run(ctx, world, vb=True, current=0, create=True):
     """One call of the enhanced function: (uploads, released object ids in order, world's buffer after, writes)."""
     uploads = []
     model = ComModel({RELEASE: ""})
@@ -100,10 +104,8 @@ def run(ctx, world, vb=True, converted=None, last=0, create=True):
         model.install(w.m)
         RAW["vb"] = model.new("IUnknown")     # id 1: the loader's buffer
         RAW["new"] = model.new("IUnknown")    # id 2: the one Load_VertexBuffer makes here
-        RAW["last"] = model.new("IUnknown")   # id 3: one made for an earlier world
         world.write(w, vb)
-        if converted is not None:             # s_convertedVb1 as an earlier call left it
-            w.write(converted, struct.pack("<Q", last or RAW["last"]))
+        w.write(WORLD_SET[ctx.build], struct.pack("<Q", current))  # 0 after an unload
 
     def load(mu):
         out, data, size = (ctx.m._arg(mu, i, "q") for i in range(3))
@@ -137,16 +139,6 @@ def run(ctx, world, vb=True, converted=None, last=0, create=True):
     return uploads, released, struct.unpack("<Q", vb_after)[0], writes
 
 
-def static_address(ctx):
-    """s_convertedVb1's address: where, outside the world, a first call leaves the new buffer's pointer."""
-    *_, writes = run(ctx, World(1, [2]))
-    want = struct.pack("<Q", RAW["new"])
-    hits = [a for a in writes if not B.OBJECTS <= a < B.OBJECTS + 0x200000 and a % 8 == 0
-            and all(writes.get(a + i, b"\0") == want[i:i + 1] for i in range(8))]
-    assert len(hits) == 1, [hex(a) for a in hits]
-    return hits[0]
-
-
 def check_shaders_get_the_true_matrix(ctx):
     checked = wrong_before = 0
     for seed in range(14):
@@ -166,14 +158,18 @@ def check_shaders_get_the_true_matrix(ctx):
 
 
 def check_a_world_is_converted_once(ctx):
-    static = static_address(ctx)
     world = World(3, [2, 5, 11])
     # the world set again (a map restart): its buffer is the converted one
-    uploads, released, vb, _ = run(ctx, world, converted=static, last=RAW["vb"])
+    uploads, released, vb, _ = run(ctx, world, current=B.WORLD)
     assert (uploads, released, vb) == ([], [], RAW["vb"])
-    # the next map's world: its loader's buffer and the last world's converted one both go
-    uploads, released, vb, _ = run(ctx, world, converted=static)
-    assert len(uploads) == 1 and released == [1, 3] and vb == RAW["new"]
+    # the next map's world, after an unload: converted, and only its loader's buffer released
+    uploads, released, vb, writes = run(ctx, world)
+    assert len(uploads) == 1 and released == [1] and vb == RAW["new"]
+    # its pointer is kept nowhere but in the world, so nothing here can release it after the unload has
+    new = struct.pack("<Q", RAW["new"])
+    kept = [a for a in writes if a % 8 == 0 and not B.OBJECTS <= a < B.OBJECTS + 0x200000
+            and all(writes.get(a + i, b"") == new[i:i + 1] for i in range(8))]
+    assert not kept, [hex(a) for a in kept]
 
 
 def check_nothing_to_convert(ctx):

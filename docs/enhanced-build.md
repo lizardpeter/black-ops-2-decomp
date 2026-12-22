@@ -713,7 +713,13 @@ launch option and no separate program. The first lookup of a Demonware host star
   playlists against bots (Team Deathmatch, Domination, Kill Confirmed, Hardpoint, Free-For-All) that one player can
   start: `rule party_minplayers 1`, and `bot_friends`, `bot_enemies` and `bot_difficulty`, which the game's own scripts
   read for a ranked bot match (is_bot_ranked_match). In the Wine run a Team Deathmatch started alone, filled with bots
-  and kept its stats. Zombies' playlist file is still empty.
+  and kept its stats.
+  **Zombies** (`playlistsZm` in the same file) has Green Run, the launch map: TranZit at the Bus Depot, Survival at the
+  Bus Depot, Farm and Town, Grief at the Farm and Town, and TranZit and Survival again for Solo. Here a
+  supercategory is a map, a category a start location on it, and an entry has the location as a fourth column; the solo
+  playlists set `rule party_minplayers 1`, without which their lobby waits at "Creating lobby..." for a second player.
+  The menus show nothing usable without the file: Solo Play stopped at "UI Error 26466". In the Wine run Solo
+  TranZit started, was played and ended with its scoreboard; Public Match searched, then waited for more players.
   Choosing a playlist starts matchmaking (below).
 - **Message of the day**: the bundles also carry `motd-mp-english.json` / `motd-zm-english.json`
   (`enhanced/demonware/local_motd.cpp`), which LiveStorage_ProcessOnlineWAD hands to MOTD_Parse (14040A860, the
@@ -733,7 +739,8 @@ launch option and no separate program. The first lookup of a Demonware host star
   `motd_local`, is made in code (`enhanced/demonware/local_motd_image.cpp`: a 256 x 256 RGBA PNG, about 37 KB, a
   wireframe globe in the menus' orange), or read from `motd_local.png` in the publisher folder. In the Wine run the
   popup showed it beside the message. A message with no image, or one the descriptors don't have, still keeps the
-  loading spinner (B0166).
+  loading spinner (B0166). In Zombies loading any such picture ended the game: the first one freed the default image's
+  texture (B0201, P0117).
 - **Matchmaking** (bdMatchMaking, 0x15): Find Match searches with findSessions (5), twice; the service finds no
   sessions, so the client hosts its own with createSession (1), whose reply is the session's 8-byte ID (a typed blob),
   then keeps it current with updateSession (2) and updateSessionPlayers (12) and searches again every few seconds;

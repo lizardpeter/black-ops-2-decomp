@@ -26,9 +26,6 @@ const unsigned TRANSFORM_SIZE=4;      // R8G8B8A8_UNORM
 // normal transforms per worldVertFormat (source table 1409182F0): always the vertex's last bytes
 const unsigned char s_transformCount[12]={0,0,1,0,1,2,0,1,2,0,1,2};
 
-// the converted buffer made last. Nothing else releases it, so no other world's buffer can have its address
-ID3D11Buffer *s_convertedVb1;
-
 void ReleaseVertexBuffer(ID3D11Buffer *buffer)
 {
 #ifdef T6_VULKAN
@@ -87,9 +84,8 @@ bool ConvertNormalTransforms(const GfxWorld *world,unsigned char *copy)
 void FixNormalTransforms(GfxWorld *world)
 {
     GfxWorldDraw &draw=world->draw;
-    // no buffer: nothing is drawn (the image-creation dvar is off); the last one made: this world is already done
-    if(draw.vd1.vb==nullptr || draw.vd1.vb==s_convertedVb1 || draw.vd1.data==nullptr || draw.indices==nullptr
-        || draw.vertexDataSize1==0)
+    // no buffer: nothing is drawn (the image-creation dvar is off)
+    if(draw.vd1.vb==nullptr || draw.vd1.data==nullptr || draw.indices==nullptr || draw.vertexDataSize1==0)
         return;
     unsigned char *copy=static_cast<unsigned char *>(
         VirtualAlloc(nullptr,draw.vertexDataSize1,MEM_COMMIT|MEM_RESERVE,PAGE_READWRITE));
@@ -101,10 +97,7 @@ void FixNormalTransforms(GfxWorld *world)
         Load_VertexBuffer(&converted,copy,static_cast<int>(draw.vertexDataSize1));
         if(converted!=nullptr){
             ReleaseVertexBuffer(draw.vd1.vb);
-            // the last world's, whose zone is gone (its remove handler releases no buffer, bugs.tsv B0186)
-            if(s_convertedVb1!=nullptr)
-                ReleaseVertexBuffer(s_convertedVb1);
-            draw.vd1.vb=s_convertedVb1=converted;
+            draw.vd1.vb=converted;  // the unload releases it from here, as it would have the loader's (MP 1407218F8)
         }
     }
     VirtualFree(copy,0,MEM_RELEASE);
@@ -112,9 +105,12 @@ void FixNormalTransforms(GfxWorld *world)
 
 }  // namespace
 
-// 140739790: as the faithful R_SetWorldPtr_FastFile, then the world's normal transforms
+// 140739790: as the faithful R_SetWorldPtr_FastFile, then the world's normal transforms. Unloading a world clears
+// rgp.world, so one that is set again without an unload (a map restart) is known by the pointer: its buffer is the
+// converted one already.
 void R_SetWorldPtr_FastFile(const char *name)
 {
+    const GfxWorld *previous=rgp.world;
     rgp.world=static_cast<GfxWorld *>(DB_FindXAssetHeader(17,name,true,-1));  // ASSET_TYPE_GFXWORLD
     const AddonMapEnts *addon=g_addonMapEnts;
     if(addon!=nullptr && addon->numSubModels!=0){
@@ -123,6 +119,7 @@ void R_SetWorldPtr_FastFile(const char *name)
         rgp.world->modelCount=static_cast<int>(addon->numSubModels);
     }
     rgp.needSortMaterials=true;
-    FixNormalTransforms(rgp.world);
+    if(rgp.world!=previous)
+        FixNormalTransforms(rgp.world);
 }
 #endif

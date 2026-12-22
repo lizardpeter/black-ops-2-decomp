@@ -1,5 +1,5 @@
-// enhanced/demonware/local_playlists.cpp: the multiplayer playlists the local Demonware service puts in the online
-// WAD it generates (playlists_mp.info), in the grammar Playlist_ParsePlaylists reads (the server's 0071AF00,
+// enhanced/demonware/local_playlists.cpp: the playlists the local Demonware service puts in the online WADs it
+// generates (playlists_mp.info, playlists_zm.info), in the grammar Playlist_ParsePlaylists reads (the server's 0071AF00,
 // ui/ui_playlists.cpp):
 //
 // - version N: the playlists' version; every player in a lobby must have the same one (XBOXLIVE_PLAYLISTISNEW/OLD).
@@ -16,6 +16,14 @@
 //   for (playermatch: Public Match; the Lua also knows leaguematch, wagermatch and solomatch).
 // - playlist <n>: name, description, `category <id>`, its rules and flags (ranked, maxparty, minparty), then its
 //   entries: CSV lines of map or maplist, gametype and weight.
+//
+// Zombies (playlistsZm) reads the same grammar its own way: a supercategory is a map (its id is the map's name) and a
+// category a start location on it (its id the location's, as in zm/gametypestable.csv); Solo and Public Match list those
+// whose filter is solomatch or playermatch, the solo ones with ids ending in _solo, which the menus take off. The
+// playlist's entries have one more column, the start location: map, gametype, location, weight. All supercategories
+// come before the first category: after one, the word names the category's own. TranZit's name is known to the lobby
+// (publicgamelobby.lua compares it). The solo ones have `rule party_minplayers 1`: the default is two players, and
+// a solo lobby waiting for the second stays at "Creating lobby..." (1401CC8E0).
 //
 // Names and descriptions are shown as written (the menus mark them localized already), so they are English text,
 // quoted: the game's own English strings for these modes. The maps are the base game's 14 (the Season Pass's
@@ -371,6 +379,164 @@ rule bot_enemies 7
 rule bot_difficulty 1
 base,dm,1
 
+)";
+
+extern const char playlistsZm[] = R"(version 1
+
+settings
+setdvar tu8_mtx_enabled 1
+
+gametype zclassic
+name english "TranZit"
+script zclassic
+
+gametype zstandard
+name english "Survival"
+script zstandard
+
+gametype zgrief
+name english "Grief"
+script zgrief
+
+supercategory zm_transit
+filter playermatch
+name english "Green Run"
+description english "Green Run"
+
+supercategory zm_transit_solo
+filter solomatch
+name english "Green Run"
+description english "Green Run"
+
+category transit
+supercategory zm_transit
+filter playermatch
+name english "Bus Depot"
+description english "Survive with limited weapons and without the Pack-a-Punch or any perks."
+
+category town
+supercategory zm_transit
+filter playermatch
+name english "Town"
+description english "Survive in Town with various perks, wall weapons, and the Pack-a-Punch."
+
+category farm
+supercategory zm_transit
+filter playermatch
+name english "Farm"
+description english "Survive in the Farm with limited wall weapons, perks, and the Mystery Box."
+
+category transit_solo
+supercategory zm_transit_solo
+filter solomatch
+name english "Bus Depot"
+description english "Survive with limited weapons and without the Pack-a-Punch or any perks."
+
+category town_solo
+supercategory zm_transit_solo
+filter solomatch
+name english "Town"
+description english "Survive in Town with various perks, wall weapons, and the Pack-a-Punch."
+
+category farm_solo
+supercategory zm_transit_solo
+filter solomatch
+name english "Farm"
+description english "Survive in the Farm with limited wall weapons, perks, and the Mystery Box."
+
+playlist 1
+name english "TranZit"
+description english "Continue the fight against the undead and search for clues to the truth of what lies ahead..."
+category transit
+ranked
+maxparty 4
+rule party_maxplayers 4
+zm_transit,zclassic,transit,1
+
+playlist 2
+name english "Survival"
+description english "Survive with limited weapons and without the Pack-a-Punch or any perks."
+category transit
+ranked
+maxparty 4
+rule party_maxplayers 4
+zm_transit,zstandard,transit,1
+
+playlist 3
+name english "Survival"
+description english "Survive in Town with various perks, wall weapons, and the Pack-a-Punch."
+category town
+ranked
+maxparty 4
+rule party_maxplayers 4
+zm_transit,zstandard,town,1
+
+playlist 4
+name english "Survival"
+description english "Survive in the Farm with limited wall weapons, perks, and the Mystery Box."
+category farm
+ranked
+maxparty 4
+rule party_maxplayers 4
+zm_transit,zstandard,farm,1
+
+playlist 5
+name english "Grief"
+description english "Fight the undead WITH or AGAINST the other team. But in the end, only one team survives..."
+category town
+ranked
+maxparty 4
+rule party_maxplayers 8
+zm_transit,zgrief,town,1
+
+playlist 6
+name english "Grief"
+description english "Fight the undead WITH or AGAINST the other team. But in the end, only one team survives..."
+category farm
+ranked
+maxparty 4
+rule party_maxplayers 8
+zm_transit,zgrief,farm,1
+
+playlist 20
+name english "TranZit"
+description english "Continue the fight against the undead and search for clues to the truth of what lies ahead..."
+category transit_solo
+ranked
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_transit,zclassic,transit,1
+
+playlist 21
+name english "Survival"
+description english "Survive with limited weapons and without the Pack-a-Punch or any perks."
+category transit_solo
+ranked
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_transit,zstandard,transit,1
+
+playlist 22
+name english "Survival"
+description english "Survive in Town with various perks, wall weapons, and the Pack-a-Punch."
+category town_solo
+ranked
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_transit,zstandard,town,1
+
+playlist 23
+name english "Survival"
+description english "Survive in the Farm with limited wall weapons, perks, and the Mystery Box."
+category farm_solo
+ranked
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_transit,zstandard,farm,1
 )";
 }  // namespace LocalService
 #endif

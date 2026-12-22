@@ -74,8 +74,8 @@ bool AppendFileshareFile(const char *name, const u8 *data, unsigned size, bool f
 bool DeleteFileshareFile(const char *name);
 bool RenameFileshareFile(const char *name, const char *to);  // in place of a file already there
 
-// The multiplayer playlists the generated online WAD carries (enhanced/demonware/local_playlists.cpp)
-extern const char playlistsMp[];
+// The playlists the generated online WADs carry (enhanced/demonware/local_playlists.cpp)
+extern const char playlistsMp[], playlistsZm[];
 // The message of the day the generated online WADs carry (enhanced/demonware/local_motd.cpp)
 extern const char motd[];
 // The COD TV menu tree the generated online WADs carry (enhanced/demonware/local_codtv.cpp)

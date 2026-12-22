@@ -220,11 +220,12 @@ def frames(boxes):
     return out
 
 
-# What the generated publisher bundles hold (the bundle replies are checked against it as well): the multiplayer
+# What the generated publisher bundles hold (the bundle replies are checked against it as well): the
 # playlists are enhanced/demonware/local_playlists.cpp's
-def _playlists_mp():
+def _playlists(mode):
     from pathlib import Path
     text = (Path(__file__).resolve().parents[2] / "enhanced/demonware/local_playlists.cpp").read_text()
+    text = text[text.index(f"playlists{mode}[] = "):]
     return text[text.index('R"(') + 3:text.index(')";')]
 
 
@@ -241,8 +242,7 @@ def _motd():
 
 
 BUNDLES = [{"name": f"online_tu17_{mode}_english.wad", "entries": [
-    {"name": f"playlists_{mode}.info", "text": _playlists_mp() if mode == "mp"
-     else "version 2\n\nsettings\nsetdvar tu8_mtx_enabled 1\n"},
+    {"name": f"playlists_{mode}.info", "text": _playlists(mode.capitalize())},
     {"name": "leagues.info", "text": '{"version":1,"leagues":[{"name":"Local"}],"divisions":[{"name":"Local"}]}'},
     {"name": f"motd-{mode}-english.json", "text": _motd()},
     {"name": f"codtv-{mode}.json", "text": _raw("local_codtv.cpp")},

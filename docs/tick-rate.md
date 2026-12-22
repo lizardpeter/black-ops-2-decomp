@@ -131,5 +131,5 @@ round is checked against the original's send (`tests/enhanced/test_snapshot_roun
 rule above (`tests/enhanced/test_snapshot_rate.py`). In a custom match at 125 the host sent 6 rounds every frame (the
 8 ms slots of the 50 ms frame) and played normally. Still to measure on a real connection: the client's snapshot
 interval and interpolation delay, killcams, and the upload per client. ZM has the same functions (paired by body, so the same
-layout) and the same tests; it isn't tried in game yet (in the Wine test setup its Solo Play stops at "UI Error
-26466" and Custom Games at an empty screen, with or without P0060). An enhanced client can then lower its 40 ms interpolation margin.
+layout) and the same tests; it isn't measured in game yet (Solo Play, which stopped at "UI Error 26466", works in the Wine test
+setup now that the local service has Zombies playlists). An enhanced client can then lower its 40 ms interpolation margin.

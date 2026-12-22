@@ -1152,10 +1152,12 @@ extern HANDLE store_144070008;
 extern bool store_rendererInitialized;             // 1427E7511 (name made up): set at the end of R_Init's device set-up
 extern int store_shutdownDestroyWindow;            // 1443C97DC (name made up): R_Shutdown's argument (1401AEDA0)
 extern int store_rendererRegistered;               // 1443E5E90 (name made up)
-extern int store_142C3EA08;                        // (names made up) two objects released here, the first while
-extern void *store_142C3EA18;                     // 142C3EA08 is non-zero
-extern int store_142C3EA20;
-extern void *store_142C3EA30;
+// (names made up) the loaded world's vertex buffers and their sizes: the one GfxWorld's draw.vd0 and vd1, in the
+// asset pool, addressed directly. A null buffer with a size faults here: bugs.tsv B0082
+extern int store_worldVertexDataSize0;
+extern void *store_worldVb0;
+extern int store_worldVertexDataSize1;
+extern void *store_worldVb1;
 extern void *store_142C402E0;
 extern void *store_142C3E760;
 extern bool store_streamThreadsStarted;            // 1443C552D (name made up)
@@ -1205,18 +1207,18 @@ void R_ShutdownInternal()
     if(store_world!=nullptr){
         R_ResetModelLighting();
     }
-    // Two Direct3D objects of unknown kind (names.tsv: store_142C3EA18, store_142C3EA30), made by code not ported to
-    // the Vulkan renderer yet: in this build nothing makes them, so they are dropped, and said so if ever set.
-    if(store_142C3EA18!=nullptr||store_142C3EA30!=nullptr){
-        Com_Printf(8,"^1Vulkan: R_ShutdownInternal found Direct3D objects it can't release\n");
+    // the world's vertex buffers (Load_VertexBuffer); without a renderer they went with it
+    if(gfxvk::g_renderer!=nullptr){
+        ReleaseBuffer(static_cast<ID3D11Buffer *>(store_worldVb0));
+        ReleaseBuffer(static_cast<ID3D11Buffer *>(store_worldVb1));
     }
-    store_142C3EA18=nullptr;
-    store_142C3EA30=nullptr;
+    store_worldVb0=nullptr;
+    store_worldVb1=nullptr;
     store_world=nullptr;
     __builtin_memset(gfxDrawConsts.outdoorLookupMatrix,0,sizeof(gfxDrawConsts.outdoorLookupMatrix));
     g_worldDraw=nullptr;
-    store_142C3EA08=0;
-    store_142C3EA20=0;
+    store_worldVertexDataSize0=0;
+    store_worldVertexDataSize1=0;
     store_142C402E0=nullptr;
     R_ResetModelLighting();
     store_world=nullptr;

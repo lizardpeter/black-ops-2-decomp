@@ -157,7 +157,10 @@ void R_InitSizedRenderTargetImage(int imageProgType, int fullscreen, int picmip,
 }
 
 // 140752200, Vulkan: one of the 32 streaming scratch images, remade at the size asked for with `initialData` (rows
-// of width * 4 bytes, R8G8B8A8_UNORM).
+// of width * 4 bytes, R8G8B8A8_UNORM). Only a texture made here is released (P0117, B0201): the image starts with the
+// default image's, which isn't its own.
+static gfxvk::Image *s_tempTargetTextures[32];
+
 GfxImage *R_AllocateTempRenderTarget(unsigned short width, unsigned short height, const void *initialData)
 {
 	int slot = -1;
@@ -175,11 +178,12 @@ GfxImage *R_AllocateTempRenderTarget(unsigned short width, unsigned short height
 	GfxImage *image = s_tempRenderTargets[slot].image;
 	image->width = width;
 	image->height = height;
-	if (gfxvk::TextureOf(image) != nullptr)
+	if (gfxvk::TextureOf(image) != nullptr && gfxvk::TextureOf(image) == s_tempTargetTextures[slot])
 		ReleaseTexture(gfxvk::TextureOf(image));
 	const gfxvk::EngineTextureDesc desc = {gfxvk::ENGINE_MAP_2D, image->width, image->height, 1, 1, 0, 28};
 	const gfxvk::SubresourceData data = {initialData, static_cast<uint32_t>(width) * 4u, 0};
 	gfxvk::SetTexture(image, gfxvk::CreateEngineTexture(&R()->textures, &desc, initialData != nullptr ? &data : nullptr));
+	s_tempTargetTextures[slot] = gfxvk::TextureOf(image);
 	return image;
 }
 
