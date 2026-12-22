@@ -4,7 +4,37 @@
 
 int s_mp_rand_platform(void *out, size_t size);  /* random.c: 0 when it worked */
 
-_Static_assert(sizeof(ecc_key) == 0x30, "bdECCKey holds one");
+/* The key as the game keeps it, in a bdECCKey with other fields right behind: the library's, less the pointer to the
+   curve. Only the functions below see it; the library gets its own. */
+typedef struct {
+	int type;
+	int index;
+	void *x, *y, *z, *k;
+} GameKey;
+_Static_assert(sizeof(GameKey) == 0x28, "bdECCKey holds one");
+
+static ecc_key FromGame(const GameKey *game)
+{
+	ecc_key key;
+	key.type = game->type;
+	key.idx = game->index;
+	key.dp = &ltc_ecc_sets[game->index];
+	key.pubkey.x = game->x;
+	key.pubkey.y = game->y;
+	key.pubkey.z = game->z;
+	key.k = game->k;
+	return key;
+}
+
+static void ToGame(GameKey *game, const ecc_key *key)
+{
+	game->type = key->type;
+	game->index = (int)(key->dp - ltc_ecc_sets);
+	game->x = key->pubkey.x;
+	game->y = key->pubkey.y;
+	game->z = key->pubkey.z;
+	game->k = key->k;
+}
 
 static unsigned long SystemRandom(unsigned char *out, unsigned long size, prng_state *state)
 {
@@ -19,16 +49,21 @@ static void SetUp(void)
 	prng_descriptor[0].read = SystemRandom;
 }
 
-int t6_ecc_make_key(int size, ecc_key *key)
+int t6_ecc_make_key(int size, GameKey *game)
 {
+	ecc_key key;
+	int error;
 	SetUp();
-	return ecc_make_key(0, 0, size, key);
+	if ((error = ecc_make_key(0, 0, size, &key)) == CRYPT_OK)
+		ToGame(game, &key);
+	return error;
 }
 
-int t6_ecc_export(unsigned char *out, unsigned long *size, int type, ecc_key *key)
+int t6_ecc_export(unsigned char *out, unsigned long *size, int type, const GameKey *game)
 {
+	ecc_key key = FromGame(game);
 	SetUp();
-	return ecc_export(out, size, type, key);
+	return ecc_export(out, size, type, &key);
 }
 
 /* A peer's key. libtomcrypt checks that it is a point of the curve, its numbers taken modulo the prime; here they must
@@ -55,27 +90,31 @@ static int IsStrictPublicKey(const unsigned char *in, unsigned long size, ecc_ke
 	return right;
 }
 
-int t6_ecc_import(const unsigned char *in, unsigned long size, ecc_key *key)
+int t6_ecc_import(const unsigned char *in, unsigned long size, GameKey *game)
 {
+	ecc_key key;
 	int error;
 	SetUp();
-	if ((error = ecc_import(in, size, key)) != CRYPT_OK)
+	if ((error = ecc_import(in, size, &key)) != CRYPT_OK)
 		return error;
-	if (!IsStrictPublicKey(in, size, key)) {
-		ecc_free(key);
+	if (!IsStrictPublicKey(in, size, &key)) {
+		ecc_free(&key);
 		return CRYPT_INVALID_PACKET;
 	}
+	ToGame(game, &key);
 	return CRYPT_OK;
 }
 
-void t6_ecc_free(ecc_key *key)
+void t6_ecc_free(GameKey *game)
 {
+	ecc_key key = FromGame(game);
 	SetUp();
-	ecc_free(key);
+	ecc_free(&key);
 }
 
-int t6_ecc_shared_secret(ecc_key *own, ecc_key *theirs, unsigned char *out, unsigned long *size)
+int t6_ecc_shared_secret(const GameKey *own, const GameKey *theirs, unsigned char *out, unsigned long *size)
 {
+	ecc_key private_key = FromGame(own), public_key = FromGame(theirs);
 	SetUp();
-	return ecc_shared_secret(own, theirs, out, size);
+	return ecc_shared_secret(&private_key, &public_key, out, size);
 }
