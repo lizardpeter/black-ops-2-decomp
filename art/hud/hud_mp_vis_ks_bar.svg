@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 128">
+	<title>The scorestreak progress bar</title>
+	<defs>
+		<filter id="halo" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.2"/></filter>
+		<filter id="air" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="7"/></filter>
+	</defs>
+	<rect width="64" height="128" fill="#000000"/>
+	<path fill="none" stroke="#08001e" stroke-width="24" stroke-opacity="0.8" filter="url(#air)" d="M42.1 11.2Q37.44 62.95 26.76 114.7"/>
+	<path fill="none" stroke="#7a1a50" stroke-width="6" stroke-opacity="0.85" filter="url(#halo)" d="M42.1 11.2Q37.44 62.95 26.76 114.7"/>
+	<path fill="#e9fffa" d="M39.2 11.15L45 11.15Q40.2 62.9 29.7 114.7L23.9 114.7Q34.45 62.9 39.2 11.15Z"/>
+</svg>

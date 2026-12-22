@@ -163,6 +163,19 @@ makes the font texture again when the fonts load and when the resolution changes
 - **The layout** doesn't change: every letter keeps its place in the texture, its size and its spacing.
 - It takes about a second of processor time, on eight threads, once.
 
+**P0122, HUD pictures from shapes (B0207).** The HUD's art was made for 720 lines too. `art/hud/` holds our own drawings
+of the plain shapes, one SVG for each of the game's images, named after it and with its size as the viewBox:
+
+- **So far:** the ammo and score digits, the line and slash between them, the frames in the bottom corners and what is
+  behind them, and the scorestreak display (24 images). Emblems, medals, camouflage and weapon pictures aren't redrawn.
+- **To change one:** edit the SVG in any editor and run `python3 tools/art/pack.py`, which says what of SVG it understands
+  and refuses the rest. It writes `enhanced/gfx_d3d/hud_art_data.cpp`; the test fails if that is out of date.
+- **In the game:** when one of these images loads it is drawn at about twice the size it has on the screen, with mips.
+  The texture coordinates stay, so nothing that places it changes. A change of resolution counts from the next start.
+- **How close:** drawn at the original's size, digits and boxes differ from the game's by 1 to 3% of full brightness (root mean
+  square). The honeycomb's fade is by eye.
+- The eleven `hud_mp_num_big_*_white` pictures of digits and the slash are empty in the game's files, and stay so.
+
 **Keys between players (P0140).** The exe's `ecc_key` is 0x28 bytes; libtomcrypt 1.18.2's has a pointer to the curve more.
 The first version of P0140 (22 December 2026) wrote the longer one over the game's, 8 bytes past its end, and the game
 crashed as it started. `ecc_t6.c` now turns one form into the other, and the test watches the bytes after the key.

@@ -12,6 +12,7 @@
 //    layout does not change. A font whose shapes are different (the console's, whose strokes are thinner than a texel, so
 //    they have no outline) is only enlarged smoothly.
 #ifdef T6_STORE
+#include "enhanced/coverage.h"
 #include "enhanced/font_file.h"
 #include "enhanced/font_outlines.h"
 #include "gfx_d3d/r_font.h"
@@ -306,56 +307,12 @@ struct Placement  // outline position = scale * texel position + offset
 };
 
 // The coverage of w x h squares by the outline's lines, a row of `cover` after another, each w + 2 long. The square
-// (0, 0) begins at (x, y) and each is sizeX x sizeY, in the glyph's texels. Every line adds to each square its height in
-// that row times the part of the square to its right, as a difference from the square before; the sum along the row then
-// is the coverage, exactly.
+// (0, 0) begins at (x, y) and each is sizeX x sizeY, in the glyph's texels.
 void DrawLines(const Outline *o, const Placement *p, float x, float y, float sizeX, float sizeY, int w, int h, float *cover)
 {
-	const int stride = w + 2;
-	const float limit = (float)w;
-	memset(cover, 0, sizeof(float) * (__SIZE_TYPE__)(stride * h));
-	for (int i = 0; i < o->lineCount; ++i)
-	{
-		const float *const l = o->lines + 4 * i;
-		const float ax = (((l[0] - l[1] * p->slant) - p->offsetX) / p->scaleX - x) / sizeX, ay = ((l[1] - p->offsetY) / p->scaleY - y) / sizeY;
-		const float bx = (((l[2] - l[3] * p->slant) - p->offsetX) / p->scaleX - x) / sizeX, by = ((l[3] - p->offsetY) / p->scaleY - y) / sizeY;
-		if (ay == by)
-			continue;
-		const bool down = ay < by;
-		const float top = down ? ay : by, bottom = down ? by : ay, topX = down ? ax : bx;
-		const float slope = (bx - ax) / (by - ay);
-		for (int row = top < 0.0f ? 0 : (int)top; row < h && (float)row < bottom; ++row)
-		{
-			const float from = Max(top, (float)row), to = Min(bottom, (float)(row + 1));
-			if (to <= from)
-				continue;
-			const float x0 = Min(limit, Max(0.0f, topX + (from - top) * slope));
-			const float x1 = Min(limit, Max(0.0f, topX + (to - top) * slope));
-			const float left = Min(x0, x1), right = Max(x0, x1), height = down ? to - from : from - to;
-			float *const at = cover + row * stride;
-			float before = 0.0f, passed = 0.0f;  // the last square's coverage; the height of the line's part left of this one
-			int c = (int)left;
-			for (; (float)c < right || c == (int)left; ++c)
-			{
-				const float in0 = Max(left, (float)c), in1 = Min(right, (float)(c + 1));
-				const float part = right > left ? height * (in1 - in0) / (right - left) : height;
-				const float now = passed + part * ((float)(c + 1) - 0.5f * (in0 + in1));
-				at[c] += now - before;
-				before = now;
-				passed += part;
-			}
-			at[c] += height - before;
-		}
-	}
-	for (int row = 0; row < h; ++row)
-	{
-		float sum = 0.0f;
-		for (int c = 0; c < stride; ++c)
-		{
-			sum += cover[row * stride + c];
-			cover[row * stride + c] = Min(1.0f, Abs(sum));
-		}
-	}
+	const float perX = 1.0f / (p->scaleX * sizeX), perY = 1.0f / (p->scaleY * sizeY);
+	const CoverMove move = {perX, -p->slant * perX, -p->offsetX * perX - x / sizeX, perY, -p->offsetY * perY - y / sizeY};
+	CoverLines(o->lines, o->lineCount, move, w, h, cover);
 }
 
 struct Edges { float left, right, top, bottom; };
