@@ -66,7 +66,7 @@ def check_dynent_draw_type_rejected(ctx):
 def check_client_system_index_rejected(ctx):
     with_imports(ctx)
     # a client-system index whose +1000 config string is out of range (CL_GetConfigString is inlined without its
-    # bound, B0172): the faithful handler reads cls.gameState.stringOffsets[index+1000]; the override drops it.
+    # bound, B0187): the faithful handler reads cls.gameState.stringOffsets[index+1000]; the override drops it.
     for sysIndex in ("2000", "-1001"):
         args = ["0", sysIndex, "s\\x"]
         cfg = dict(seed=702, statechange=0x5C, time_array=1)

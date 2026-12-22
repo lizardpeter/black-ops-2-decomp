@@ -130,6 +130,16 @@ millisecond and packets hold one command a millisecond at any frame rate. A key 
 millisecond keeps its own command, as in the original. Prediction runs one command a millisecond too, so the view
 between snapshots is as in the original, and fresher when a snapshot arrives (`tests/enhanced/test_command_rate.py`).
 
+**P0093, bumps on layered surfaces (B0076).** Where a map blends several materials on one surface (dirt over concrete,
+snow over rock), each extra layer's normal map has to be turned into the base layer's frame. The map files hold that
+matrix in one order and the shaders read it in another, so the extra layers' bumps were lit from the wrong direction,
+flattened to one axis on an unrotated layer. When a map loads, the enhanced build rewrites those four bytes per vertex
+to what the shaders expect (`R_SetWorldPtr_FastFile`, `enhanced/gfx_d3d/r_bsp.cpp`) and uploads the result in place of
+the original buffer: no shader changes and no cost per frame, in the Direct3D and the Vulkan build. Mirrored layers,
+which the map compiler also gave a wrong sign, are put right too. Measured on three maps in
+[maps](assets/maps.md); tests/enhanced/test_r_bsp.py, tests/assets/test_normal_transforms.py. Not yet looked at in the
+running game.
+
 **P0089, entity-overflow diagnostic (B0139).** On long Zombies games (the Origins and Buried complaint) a leaking
 map script fills the 1022-entity table and G_Spawn ends the game with ERR_DROP "no free entities". The dedicated
 server lists every entity first so the leak can be found; the Store builds print nothing. The enhanced G_Spawn
