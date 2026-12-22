@@ -708,7 +708,7 @@ launch option and no separate program. The first lookup of a Demonware host star
   - *Checked in the Wine run:* a Combat Training match was recorded and listed with its map, mode, date and length,
     played with every control, and saved to My Films; a clip of it was recorded, saved, listed in My Clips and played;
     Create Highlight Reel found the match's kill and made a clip of it; a screenshot was taken (2560x1440, P0113) and
-    saved.
+    saved. In Zombies the TranZit matches played were listed under Recent Games and one played to its end.
 - **Probation:** leaving matches early locks a player out of public and league matches for a time
   (`probation_public_enabled`, `probation_league_enabled`). The playlist files' `settings` block turns both off: every
   match is the player's own.
@@ -775,7 +775,8 @@ launch option and no separate program. The first lookup of a Demonware host star
   wireframe globe in the menus' orange), or read from `motd_local.png` in the publisher folder. In the Wine run the
   popup showed it beside the message. A message with no image, or one the descriptors don't have, still keeps the
   loading spinner (B0166). In Zombies loading any such picture ended the game: the first one freed the default image's
-  texture (B0201, P0117).
+  texture (B0201, P0117). Until the first match of a session Zombies shows a checkerboard in its place: the material
+  it is drawn with is in a zone the menus don't load (B0202).
 - **Matchmaking** (bdMatchMaking, 0x15): Find Match searches with findSessions (5), twice; the service finds no
   sessions, so the client hosts its own with createSession (1), whose reply is the session's 8-byte ID (a typed blob),
   then keeps it current with updateSession (2) and updateSessionPlayers (12) and searches again every few seconds;
