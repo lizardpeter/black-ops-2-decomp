@@ -6843,6 +6843,15 @@ def webm_thread_setup(width=8, height=4, frames=2, stop=0, unpaced=0, seen=0, fp
     return setup
 
 
+def webm_job_setup(result, size):
+    batch = b10_depth_cb_setup(32, size)
+
+    def setup(w):
+        batch(w)
+        _webm["result"] = result
+    return setup
+
+
 CASES.extend([
     {"name": "WebM_Capture_Thread", "ret": "int", "builds": STORE,
      "imports": {"kernel32.dll!Sleep": (_webm_import(b"SLEP"), 1),
@@ -6860,6 +6869,12 @@ CASES.extend([
          {"width": -4, "height": 4}, {"width": 8, "height": 0}, {"width": 8, "height": -2}, {"width": 16, "height": 6},
          {"width": 9, "height": 3}, {"frame": 0}, {"frame": -1}, {"pixels": bytes([0xFF] * 0x2000)},
      )]},
+    {"name": "yuv420_captureCallback", "ret": "int", "builds": STORE,
+     "fakes": {"WebM_Capture_Thread": lambda mu: mu.reg_write(X.UC_X86_REG_RAX, _webm["result"]),
+               "jqFreeBatchData": lambda mu: None},
+     "observe": {"WebM_Capture_Thread": "", "jqFreeBatchData": "q"},
+     "inputs": [{"args": [B10_JQ_BATCH_OBJ], "setup": webm_job_setup(result, size)}
+                for result in (0, 1) for size in (4, 0xD0, 0xD1, 0x200)]},
     {"name": "Sys_SetWebMStreamingEvent", "ret": "void", "builds": STORE,
      "imports": {"kernel32.dll!SetEvent": (_webm_import(b"SETE", 1), 1)},
      "inputs": [{"args": [], "setup": webm_thread_setup()}]},

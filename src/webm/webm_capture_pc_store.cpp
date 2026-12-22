@@ -9,6 +9,7 @@
 #define T6_SOURCE "WebM/WebM_capture_pc.cpp"
 #ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
+#include "gfx_d3d/r_pipeline_state_store.h"
 #include <string.h>
 
 extern int store_webmCaptureWidth;              // 144261AF0 (names made up): the stream's frame size
@@ -261,6 +262,21 @@ int WebM_Capture_Thread(void *unused0,void *unused1)
     store_1421E2467=false;
     store_webmCaptureStop=false;
     return 0;
+}
+
+// 1404B11A0: the job that runs the capture thread (the module's name, 140979CC0, is yuv420_capture; callbacks are named
+// after their module, as in r_workercmds.cpp). It returns only when the capture ends, so it holds one of the job
+// queue's workers all that time (bugs.tsv B0235).
+int yuv420_captureCallback(jqBatch *batch)
+{
+    const int result=WebM_Capture_Thread(batch,nullptr);
+    if(result==0){
+        const jqWorkerCmd *workerCmd=nullptr;
+        memcpy(&workerCmd,&batch->ParamData[0],sizeof(workerCmd));
+        if(workerCmd->dataSize>0xd0u)
+            jqFreeBatchData(batch->Input);
+    }
+    return result;
 }
 
 // 1404B15A0  threads.cpp (Xbox 360 client MAP: Sys_SetWebMStreamingEvent)

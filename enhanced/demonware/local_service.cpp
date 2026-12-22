@@ -556,9 +556,11 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 		core::ProfileTask(task, p, n, r);  // public profiles (local_profiles.cpp)
 	else if (service == 0x17)
 		core::CounterTask(task, p, n, r);  // counters (local_profiles.cpp)
-	else if ((service == 0x21 && task == 2) || (service == 0x1F && task == 3))
+	else if (service == 0x21)
+		core::YouTubeTask(task, p, n, r);  // rendered videos (local_fileshare.cpp)
+	else if (service == 0x1F && task == 3)
 	{
-		// bdYouTube isRegistered, bdTwitch isLinked: no account of either is linked
+		// bdTwitch isLinked: no account is
 		r.results.Byte(core::typeBool);
 		r.results.Byte(0);
 		r.count = 1;

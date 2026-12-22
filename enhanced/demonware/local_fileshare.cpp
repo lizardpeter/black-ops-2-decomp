@@ -55,6 +55,7 @@ const char *const indexNames[storeCount] = {"index", "filmindex"};
 const char *const fileNames[storeCount] = {"file", "film"};
 const char *const summaryNames[storeCount] = {"summary", "filmsummary"};
 constexpr unsigned maxFilms = 50;
+constexpr unsigned categoryVideo = 0x8000;  // and 0x8001 in Zombies
 constexpr u64 tagWinner = 4, tagLoser = 8, tagPlayer = 9;  // a film's tags whose values are its players' IDs
 constexpr unsigned maxRecords = 128, maxPending = 8, maxTags = 60, maxMetadata = 512, maxName = 128;
 
@@ -358,6 +359,30 @@ void PostUpload(const u8 *p, unsigned n, Reply &r)
 		PutUInt64(r.results, idPrefix[slots] | slot);
 		r.count = 1;
 	}
+}
+
+// A video's title, as the menu saved it: ddl_mp/file_share.ddl's fields are packed by the bit, the name's 64
+// characters from bit 769 of the metadata. Only what a file name can hold; "Video" when there is nothing of it.
+void VideoTitle(const Record &record, char (&title)[65])
+{
+	constexpr unsigned firstBit = 769;
+	unsigned n = 0;
+	for (unsigned i = 0; i < 64 && (firstBit + 8 * i) / 8 + 1 < record.metadataSize; ++i)
+	{
+		const u8 *at = record.metadata + (firstBit + 8 * i) / 8;
+		const char c = char((at[0] | at[1] << 8) >> firstBit % 8);
+		if (!c)
+			break;
+		const bool allowed = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' ||
+		                     c == '_' || c == '\'' || c == '!' || c == ',' || c == '(' || c == ')';
+		if (allowed || (c == ' ' && n))
+			title[n++] = c;
+	}
+	while (n && title[n - 1] == ' ')
+		--n;
+	title[n] = 0;
+	if (!n)
+		memcpy(title, "Video", 6);
 }
 
 // Pooled storage's preUpload: the next film number, after making room for it
@@ -863,6 +888,139 @@ unsigned FileCategory(u64 id)
 	Store store;
 	const Record *record = FindId(id, store);
 	return record ? record->category : 0;
+}
+
+// An EBML element's ID (its marker bits kept) or size at `at`, which moves past it; false when there is none. A size
+// of all ones is an unknown one: ~0.
+bool EbmlNumber(const u8 *data, unsigned size, unsigned &at, bool id, u64 &value)
+{
+	if (at >= size || !data[at])
+		return false;
+	unsigned length = 1;
+	while (!(data[at] & 0x80 >> (length - 1)))
+		++length;
+	if (size - at < length)
+		return false;
+	const u64 mask = (u64(1) << 7 * length) - 1;
+	value = 0;
+	for (unsigned i = 0; i < length; ++i)
+		value = value << 8 | data[at++];
+	if (!id)
+		value = (value & mask) == mask ? ~u64(0) : value & mask;
+	return true;
+}
+
+// The game writes its video as a stream: nothing in the file says how long it is, so players show no length or a
+// wrong one. This adds the missing Duration to the segment's Info, from the last block's time and the step to it.
+// Anything unexpected leaves the file as it is.
+void AddVideoDuration(const char *name, unsigned size)
+{
+	constexpr unsigned added = 7;
+	constexpr u64 segment = 0x18538067, info = 0x1549A966, duration = 0x4489, timecodeScale = 0x2AD7B1,
+	              cluster = 0x1F43B675, timecode = 0xE7, simpleBlock = 0xA3, blockGroup = 0xA0, block = 0xA1;
+	u8 *const buffer = static_cast<u8 *>(Allocate(size + added));
+	if (!buffer)
+		return;
+	u8 *const data = buffer + added;
+	unsigned at = 0, infoSizeAt = 0, infoAt = 0, clusterTime = 0, last = 0, previous = 0;
+	u64 infoSize = 0;
+	bool known = ReadFileshareFile(name, data, size) == int(size);
+	while (known && at < size)
+	{
+		u64 id, length;
+		if (!EbmlNumber(data, size, at, true, id))
+			break;
+		const unsigned sizeAt = at;
+		if (!EbmlNumber(data, size, at, false, length))
+			break;
+		if (id == info)
+			infoSizeAt = sizeAt, infoAt = at, infoSize = length;
+		if (id == segment || id == info || id == cluster || id == blockGroup)
+			continue;  // what is in it comes next
+		if (length > size - at)
+			break;  // cut off
+		if (id == duration || id == timecodeScale)
+			known = false;  // it has one, or doesn't count in milliseconds
+		else if (id == timecode)
+		{
+			clusterTime = 0;
+			for (unsigned i = 0; i < length; ++i)
+				clusterTime = clusterTime << 8 | data[at + i];
+		}
+		else if ((id == simpleBlock || id == block) && length > 4)
+		{
+			const unsigned time = clusterTime + (data[at + 1] << 8 | data[at + 2]);
+			if (time > last)
+				previous = last, last = time;
+		}
+		at += unsigned(length);
+	}
+	// the Info's size keeps its width (4 bytes in the game's files), so it must have room
+	const unsigned width = infoAt - infoSizeAt;
+	if (known && last && width && infoSize < 0x10000 && infoSize + added < (u64(1) << 7 * width) - 1)
+	{
+		const float length = float(last + (last - previous));
+		u8 element[added] = {0x44, 0x89, 0x84};
+		for (unsigned i = 0; i < 4; ++i)
+			element[3 + i] = reinterpret_cast<const u8 *>(&length)[3 - i];
+		u64 encoded = u64(1) << 7 * width | (infoSize + added);
+		for (unsigned i = width; i--; encoded >>= 8)
+			data[infoSizeAt + i] = u8(encoded);
+		memmove(buffer, data, infoAt);
+		memcpy(buffer + infoAt, element, added);
+		WriteFileshareFile(name, buffer, size + added);
+	}
+	Free(buffer);
+}
+
+// bdYouTube (P0139). Theater's Render Video saves its film in one of the fileshare's three video slots, then has it
+// published (uploadVideo: file ID, bool, a count, strings). Here a video is published to the player's own videos
+// folder, as a .webm file with its title, and its slot is free again. An account counts as registered, and its token
+// is only text: nothing is sent anywhere.
+void YouTubeTask(u8 task, const u8 *p, unsigned n, Reply &r)
+{
+	if (task == 2)  // isRegistered
+	{
+		r.results.Byte(typeBool);
+		r.results.Byte(1);
+		r.count = 1;
+	}
+	else if (task == 6)  // getUserToken: four strings, two times
+	{
+		for (unsigned i = 0; i < 4; ++i)
+			PutString(r.results, "local");
+		PutUInt32(r.results, 3600);
+		PutUInt32(r.results, 3600);
+		r.count = 1;
+	}
+	else if (task == 4)  // uploadVideo
+	{
+		In in{p, n};
+		const u64 id = in.UInt64();
+		if (!in.ok)
+		{
+			r.status = BD_HANDLE_TASK_FAILED;
+			return;
+		}
+		Lock();
+		Load();
+		Store store;
+		Record *record = FindId(id, store);
+		unsigned status = BD_CONTENTSTREAMING_FILE_NOT_AVAILABLE;
+		if (record && store == slots && (record->category & ~1u) == categoryVideo)
+		{
+			char name[32], title[65];
+			FileName(name, fileNames[slots], record->slot);
+			VideoTitle(*record, title);
+			AddVideoDuration(name, record->size);
+			// not kept: it stays in its slot
+			status = KeepVideo(name, title) && Remove(slots, record) ? BD_NO_ERROR : BD_HANDLE_TASK_FAILED;
+		}
+		Unlock();
+		r.status = status;
+	}
+	else
+		r.status = BD_SERVICE_NOT_AVAILABLE;
 }
 
 void FileshareTask(u8 task, const u8 *p, unsigned n, Reply &r)

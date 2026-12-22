@@ -744,6 +744,17 @@ launch option and no separate program. The first lookup of a Demonware host star
   Mode > Saved loaded it back with its rules. Author and Saved by
   show the player's name: the game replaced the name saved in the file with an Xbox Live lookup's empty answer (B0233,
   P0136).
+- **Rendered videos** (Theater's Render Video, P0138 and P0139). The client plays the film once as it loads, then again
+  at a fixed step of 1/30 s a frame while its own encoder makes a 1280 x 720 VP8 WebM (`webm_render_*`, 3 Mbit/s) with
+  16 kHz mono sound. It streams that to one of the fileshare's three video slots (category 0x8000, 0x8001 in Zombies),
+  then has bdYouTube publish it (0x21/04 uploadVideo). Here publishing moves it to `save\videos\` as
+  `<title> <date> <time>.webm` and frees the slot, and the message at the end names the folder (`t6_videosFolder`). The
+  game's file says nowhere how long it is, so a Duration is added. The menu offers Render Video when the player's
+  `uploadBandWidth` stat is high enough; that stat came from a test against Demonware's servers, so the menu script
+  offers it always. The longest video is `demoRenderDuration` (121 s, about 50 MB). While it renders the screen keeps
+  the loading picture: the frames go to the encoder only. The capture runs on its own thread (P0138, B0235); as a job
+  it hung the game on a PC with one or two processors. A stretch of a clip that was recorded with the film paused plays
+  one recorded frame for each rendered one, so its length follows the frame rate it was recorded at, as in the original.
 - **Films of matches** (pooled storage, 0x3A bdPooledStorage; the same file): Theater's Recent Games. A ranked match
   is recorded as it is played. preUpload (0x3A/05: name, category, tags, a cluster) answers a URL (`pool-put/<n>`) as
   the match starts; the film goes to it through the client's upload callback, piece by piece, until the match ends;
@@ -875,7 +886,9 @@ A loopback Wine run of the multiplayer client at the main menu, the services nam
 | 17/02, 17/01 | bdCounter getCounterTotals, incrementCounters | the totals, kept |
 | 44/01 | bdRichPresence set | kept |
 | 08/01, 08/03 | bdProfiles getPublicInfos, setPublicInfo (the player card: rank, kills, wins, emblem, Combat Record background) | the local player's; `BD_NO_PROFILE_INFO_EXISTS` until it is set, which makes the client start one |
-| 21/02, 1F/03 | bdYouTube isRegistered, bdTwitch isLinked (every 10 to 20 s) | no |
+| 21/02, 21/06 | bdYouTube isRegistered (every 10 to 20 s), getUserToken | yes, and a token that is only text |
+| 21/04 | bdYouTube uploadVideo (Theater's Render Video, once the film is in its slot) | the video moves to `save\videos` |
+| 1F/03 | bdTwitch isLinked (every 10 to 20 s) | no |
 | 43/05 | bdEventLog recordEventsMixed | acknowledged |
 | 04/01, 04/03, 04/04 | bdStats writeStats, readStatsByEntityID, readStatsByRank (board 60000) | the rows, kept; the Store has no other leaderboards (B0234) |
 | 15/05 | bdMatchMaking findSessions (Find Match) | no sessions |

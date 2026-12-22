@@ -118,6 +118,11 @@ bool RenameFileshareFile(const char *name, const char *to)
 	s_fileshare[to] = bytes;
 	return true;
 }
+// the videos folder: "video:<title>" among the fileshare's files
+bool KeepVideo(const char *name, const char *title)
+{
+	return RenameFileshareFile(name, (std::string("video:") + title).c_str());
+}
 }  // namespace LocalService
 
 extern "C" unsigned TestFileshareRead(const char *url, unsigned offset, u8 *out, unsigned capacity, unsigned *outSize,

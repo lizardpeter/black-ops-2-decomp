@@ -73,6 +73,8 @@ bool WriteFileshareFile(const char *name, const u8 *data, unsigned size);
 bool AppendFileshareFile(const char *name, const u8 *data, unsigned size, bool first);
 bool DeleteFileshareFile(const char *name);
 bool RenameFileshareFile(const char *name, const char *to);  // in place of a file already there
+// Moves a fileshare file, a rendered video, to the player's videos folder, named by its title and the time
+bool KeepVideo(const char *name, const char *title);
 
 // The playlists the generated online WADs carry (enhanced/demonware/local_playlists.cpp)
 extern const char playlistsMp[], playlistsZm[];

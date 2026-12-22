@@ -16,6 +16,8 @@ void LocalDemonware_Start();
 unsigned long long LocalDemonware_AccountUserId();
 // The service's lobby port in network order (0 when it couldn't listen).
 unsigned short LocalDemonware_LobbyPort();
+// Where rendered videos are kept (UTF-8, with a \ at the end; empty when there is no save folder)
+const char *LocalDemonware_VideosFolder();
 // Answers the auth request formed for the native response (the HTTP request object): true when it holds a reply.
 bool LocalDemonware_AnswerAuth(void *request, unsigned titleId);
 // Answers an HTTP request to one of the service's fileshare URLs (the native response object, as

@@ -76,6 +76,8 @@ WINBASEAPI BOOL WINAPI VirtualFree(void *, __SIZE_TYPE__, DWORD);
 WINBASEAPI void WINAPI InitializeCriticalSection(LPCRITICAL_SECTION);
 WINBASEAPI unsigned long long WINAPI GetTickCount64();
 WINBASEAPI void WINAPI GetSystemTimeAsFileTime(FileTime *);
+WINBASEAPI void WINAPI GetLocalTime(void *);
+WINBASEAPI int WINAPI WideCharToMultiByte(UINT, DWORD, const wchar_t *, int, char *, int, const char *, BOOL *);
 WINBASEAPI DWORD WINAPI GetFileAttributesW(const wchar_t *);
 WINBASEAPI BOOL WINAPI DeleteFileW(const wchar_t *);
 WINBASEAPI BOOL WINAPI CreateDirectoryW(const wchar_t *, void *);
@@ -102,7 +104,7 @@ volatile long s_prepared;  // the service's state (lock, crypto, folders): the s
 BCRYPT_ALG_HANDLE s_des, s_hmac;
 SOCKET s_listener = invalidSocket;
 unsigned short s_lobbyPort;  // the listener's port (network order), 0 when it isn't listening
-wchar_t s_profileDir[300], s_fileshareDir[300], s_publisherDir[300], s_accountPath[300];
+wchar_t s_profileDir[300], s_fileshareDir[300], s_publisherDir[300], s_accountPath[300], s_videosDir[300];
 bool s_publisherFolder;
 
 bool Utf16(const char *in, wchar_t *out, int capacity)
@@ -176,6 +178,8 @@ void Directories()
 		FilePath(save, "", s_fileshareDir, 300, L"\\demonware\\fileshare\\");
 		// the account: beside the profile's folder, where no name the client gives a file can reach
 		FilePath(save, "", s_accountPath, 300, L"\\demonware-account");
+		// the videos Theater renders, for the player
+		FilePath(save, "", s_videosDir, 300, L"\\videos\\");
 	}
 	// publisher files: <exe folder>\publisher\, when it exists
 	wchar_t exe[260];
@@ -334,6 +338,14 @@ void LocalDemonware_Start()
 		OutputDebugStringA("T6 Demonware: the lobby could not listen on loopback\n");
 	}
 	_InterlockedExchange(&s_state, 2);
+}
+
+const char *LocalDemonware_VideosFolder()
+{
+	static char folder[3 * 300];  // (the account has had the folders made up since the runtime's initialisation)
+	if (!folder[0] && s_videosDir[0])
+		WideCharToMultiByte(65001, 0, s_videosDir, -1, folder, sizeof(folder), nullptr, nullptr);
+	return folder;
 }
 
 unsigned short LocalDemonware_LobbyPort()
@@ -762,6 +774,35 @@ bool RenameFileshareFile(const char *name, const char *to)
 	constexpr DWORD replaceExisting = 1, writeThrough = 8;
 	return s_fileshareDir[0] && FilePath(s_fileshareDir, name, path, 600) &&
 	       FilePath(s_fileshareDir, to, target, 600) && MoveFileExW(path, target, replaceExisting | writeThrough);
+}
+
+bool KeepVideo(const char *name, const char *title)
+{
+	struct SystemTime
+	{
+		unsigned short year, month, dayOfWeek, day, hour, minute, second, milliseconds;
+	} now;
+	GetLocalTime(&now);
+	wchar_t path[600];
+	if (!s_videosDir[0] || !EnsureDirectory(s_videosDir) || !FilePath(s_fileshareDir, name, path, 600))
+		return false;
+	// "<title> 2026-12-22 14.28.05.webm"
+	char file[100];
+	unsigned n = 0;
+	for (; title[n] && n < 64; ++n)
+		file[n] = title[n];
+	const auto number = [&](char before, unsigned value, unsigned digits) {
+		file[n++] = before;
+		for (unsigned i = digits; i--; value /= 10)
+			file[n + i] = char('0' + value % 10);
+		n += digits;
+	};
+	number(' ', now.year, 4), number('-', now.month, 2), number('-', now.day, 2);
+	number(' ', now.hour, 2), number('.', now.minute, 2), number('.', now.second, 2);
+	file[n] = 0;
+	wchar_t target[600];
+	constexpr DWORD copyAllowed = 2, writeThrough = 8;
+	return FilePath(s_videosDir, file, target, 600, L".webm", false) && MoveFileExW(path, target, copyAllowed | writeThrough);
 }
 
 int ReadAccountFile(u8 *out, unsigned capacity)

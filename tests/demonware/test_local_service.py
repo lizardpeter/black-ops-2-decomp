@@ -1016,11 +1016,79 @@ def check_profiles(svc, key):
     assert totals([9, 5, 6]) == [1 << 40, 2, 0]
     assert len(totals(list(range(474)))) == 474, "all of the game's counters"
 
-    for service, number in ((0x21, 2), (0x1F, 3)):
-        status, count, results = task(service, number, b"")
-        assert (status, count) == (0, 1) and results[:2] == b"\x01\x00"
-    assert task(0x43, 5, u32(1))[:2] == (0, 0) and task(0x21, 1, b"")[0] == 108
-    print("profiles: started, kept and read; counters added up; no linked accounts", flush=True)
+    status, count, results = task(0x1F, 3, b"")
+    assert (status, count) == (0, 1) and results[:2] == b"\x01\x00"
+    assert task(0x43, 5, u32(1))[:2] == (0, 0)
+    print("profiles: started, kept and read; counters added up; no linked Twitch account", flush=True)
+
+
+def check_videos(svc, key):
+    """Theater's rendered videos (P0139): streamed to a slot of the fileshare, then published to the videos folder."""
+    def task(service, number, args): return lobby_task(svc, key, bytes([service, 3, number]) + args + b"\0")
+    def s(text): return b"\x10" + text + b"\0"
+    def u16(v): return b"\x06" + struct.pack("<H", v)
+    def u32(v): return b"\x08" + struct.pack("<I", v)
+    def u64(v): return b"\x0a" + struct.pack("<Q", v)
+
+    def blob(data): return b"\x13" + u32(len(data)) + data
+    lib, out = svc.lib, C.create_string_buffer(1 << 20)
+    lib.TestFileshareFile.restype = C.c_int
+    lib.TestFilmUpload.restype = C.c_bool
+
+    def files(name):
+        size = lib.TestFileshareFile(name, out, len(out))
+        return None if size == -1 else out.raw[:size]
+
+    def metadata(title):
+        return (int.from_bytes(title, "little") << 769).to_bytes(400, "little")
+
+    def save(slot, category, title, content):
+        status, count, results = task(0x32, 5, s(b"render.webm") + u16(slot) + u32(0) + u16(category) + blob(b"") + s(b""))
+        assert (status, count) == (0, 1), (status, count)
+        url = results[1:results.index(b"\0")]
+        assert lib.TestFilmUpload(url, content, len(content), len(content), False)
+        assert lib.TestFilmUpload(url, b"", 0, len(content), True)
+        data = metadata(title)
+        status, count, results = task(0x32, 6, s(b"render.webm") + u16(slot) + u16(0) + s(b"") + u32(len(content)) +
+                                      u16(category) + blob(data) + b"\x6e" + u32(0) + bytes(4) + s(b""))
+        assert (status, count) == (0, 1), (status, count)
+        return struct.unpack_from("<Q", results, 1)[0]
+
+    def publish(file): return task(0x21, 4, u64(file) + b"\x01\x01" + u32(0))
+    assert task(0x21, 2, b"")[:2] == (0, 1) and task(0x21, 2, b"")[2][:2] == b"\x01\x01", "an account"
+    status, count, results = task(0x21, 6, b"")
+    assert (status, count) == (0, 1) and results.count(b"local") == 4
+    for slot, category, title, name in ((100, 0x8000, b"My: best/film?..\\", b"video:My bestfilm"),
+                                        (101, 0x8001, b"", b"video:Video"), (102, 0x8000, b" " * 64, b"video:Video")):
+        file = save(slot, category, title, b"\x1aE\xdf\xa3" + name)
+        assert files(b"file%d" % slot)
+        assert publish(file)[:2] == (0, 0)
+        assert files(name) == b"\x1aE\xdf\xa3" + name and files(b"file%d" % slot) is None, "moved"
+        assert publish(file)[0] != 0, "its slot is free again"
+    # the length the game leaves out: the last block's time and the step to it
+    def element(id_, data, size=None): return bytes.fromhex(id_) + bytes([0x80 | len(data)] if size is None else size) + data
+    unknown = [1] + [0xFF] * 7
+
+    def film(info, blocks, width=4):  # the game's Info has a 4-byte size
+        clusters = b"".join(element("1f43b675", b"", unknown) + element("e7", struct.pack(">H", time)) +
+                            b"".join(element("a3", b"\x81" + struct.pack(">H", at) + b"\x80data") for at in steps)
+                            for time, steps in blocks)
+        return (element("1a45dfa3", b"\x42\x82\x84webm") + element("18538067", b"", unknown) +
+                element("1549a966", info, (len(info) | 1 << 7 * width).to_bytes(width, "big")) + element("1654ae6b", b"tracks") + clusters)
+    app, blocks = element("4d80", b"Call of duty"), [(0, [0, 0, 33, 66]), (1000, [0, 33, 33])]
+    long = element("4489", struct.pack(">f", 1066.0))
+    for given, want in ((film(app, blocks), film(long + app, blocks)), (film(app, blocks) + b"\xa3\x90cut", None),
+                        (film(app + long, blocks), film(app + long, blocks)), (film(app, []), film(app, [])),
+                        (film(app, blocks, 1), film(long + app, blocks, 1)),
+                        (film(app * 7 + app, blocks, 1), film(app * 7 + app, blocks, 1)),  # no room in the size
+                        (film(app + element("2ad7b1", b"\1"), blocks), film(app + element("2ad7b1", b"\1"), blocks))):
+        assert publish(save(100, 0x8000, b"Long", given))[0] == 0
+        want = want or film(long + app, blocks) + b"\xa3\x90cut"
+        assert files(b"video:Long") == want, (files(b"video:Long").hex(), want.hex())
+    screenshot = save(300, 3, b"shot", b"jpeg")
+    assert publish(screenshot)[0] != 0 and files(b"file300") == b"jpeg", "only videos"
+    assert publish(0)[0] != 0 and task(0x21, 4, b"")[0] != 0 and task(0x21, 1, b"")[0] == 108
+    print("videos: published to the player's folder under their titles, their slots free again", flush=True)
 
 
 def check_publisher_folder(svc, key):
@@ -1069,6 +1137,7 @@ def main(exe, write=False):
         check_films(svc, traffic.KEY)
         check_leaderboards(svc, traffic.KEY)
         check_profiles(svc, traffic.KEY)
+        check_videos(svc, traffic.KEY)
         check_motd_image(svc, traffic.KEY)
         check_account_owner(svc, traffic.KEY)
         check_account(svc)
