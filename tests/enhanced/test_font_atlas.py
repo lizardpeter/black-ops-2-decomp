@@ -135,7 +135,7 @@ def check_outlines(ctx):
 
 
 IMAGE, OTHER, NAME, MATERIAL, TABLE, FONT, PIXELS, SCREEN = (OBJECTS + 0x1000 * i for i in range(1, 9))
-HEAP = 0x60000000  # one block: MakeAtlas makes one
+HEAP = 0x68000000  # one block: MakeAtlas makes one; clear of the other tests' areas (test_flac.py has 0x60000000)
 VID_CONFIG = at(0x14282E5C0)
 
 
