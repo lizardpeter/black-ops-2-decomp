@@ -651,6 +651,29 @@ layout puts them). Leave the top of its `Content\` (`MicrosoftGame.config`, `app
 logos, `gamelaunchhelper.exe`) alone: those are the DLC package's own identity. The game's loaders look in a mounted
 DLC folder first and fall back to the game's own folders, so the merged files are found without a mount.
 
+## The unreleased Zombies maps
+
+**P0116, P0117.** The enhanced Zombies build offers the nine maps of the never released fifth map pack when the player
+has put their files in the game's folder. The repo has no map files. *Not yet run in the game.*
+
+The files come from the community PC port ("Zombies Declassified", Beta 2), converted once:
+
+    python tools/assets/zombies_dlc5.py <t6mp.exe> <port folder> <game folder> [zm_prototype ...]
+
+- **The pack.** The game's own start-up loads `<pack>_load_zm` for every pack the player owns. The exe still has DLC 5
+  in that list, with its flag (0x100) and name, but never registers it. P0116 registers it when
+  `zone\all\dlc5_load_zm.ff` is there. That file is the port's `mod_load.ff`: the map table with all nine maps, their
+  start locations, names, loading screens and map pictures. A pack's zone outranks `patch_zm`, so its tables are the
+  ones the menus see.
+- **Start locations.** The game has room for 16 and its own table fills them (B0203); with the nine maps there are 20.
+  It also reads the tables before the packs are loaded (B0204). P0117 has the menus read the table itself.
+- **The maps.** A map the exe's built-in list (140911060) does not have counts as one of the base game's, so nothing
+  refuses to start it (1401B5DC0). Zones a map does not come with (`so_zclassic_<map>`, `faction_<name>_zm`) are
+  skipped, as the game does for any that is not there.
+- **Not done yet:** the port's loose scripts, which fix and add to the maps and which Plutonium loads for it. The
+  port's own map selection script is not used: `patch_ui_zm`, where the original is, outranks a pack's zone, and P0117
+  does what it changed.
+
 ## Local Demonware service
 
 The enhanced build runs Demonware itself, inside `t6_enhanced.dll` (`t6_enhanced_zm.dll` for Zombies): there is no

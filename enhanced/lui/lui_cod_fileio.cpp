@@ -15,6 +15,7 @@
 //   renderer's P0034, so only where the renderer registered r_displayRefreshRate: Highest or a rate the monitor lists at the resolution, labelled with the rate the
 //   display runs at; disabled outside exclusive fullscreen; a change asks for Apply and restarts the renderer like a
 //   resolution change).
+// Zombies also gets the menus' side of map packs with more start locations than the game has room for (P0117).
 // Lua source is read by the reader below, which hands the text over once per load (the original's reader never ends a
 // chunk: B0124). The new rows set their dvars directly, which t6_enhanced.cfg keeps (P0023). Everything else is the original's.
 #if defined(T6_STORE)
@@ -238,7 +239,82 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 		return tab
 	end
 end
-)lua";
+)lua"
+#ifdef T6_STORE_ZM
+R"lua(
+-- P0117 (B0203, B0204): the game keeps the start locations of zm/gametypestable.csv in an array of 16, which its own table
+-- fills, and reads the map and location tables only as the menus start, before the map packs load theirs. So the
+-- locations and their game modes are read from the table itself, whatever their number, and the list of maps is read
+-- again (the game's own loadMaps command) when a menu asks for it.
+if Engine.GetStartLocsZombie and Engine.GetGamemodesZombie and not Engine.T6EnhancedStartLocs then
+	Engine.T6EnhancedStartLocs = true
+
+	-- the first row of the table whose columns hold these values: its cell in the last column named, "" for none
+	local function cell(...)
+		return UIExpression.TableLookup(nil, CoD.gametypesTable, ...) or ""
+	end
+
+	-- f(row number, start location) for each start location of the map (rows "5, number, map, location, name...")
+	local function eachStartLoc(map, f)
+		local row = 0
+		while true do
+			local rowMap = cell(0, 5, 1, row, 2)
+			if rowMap == "" then
+				return
+			end
+			if rowMap == map and f(row, cell(0, 5, 1, row, 3)) then
+				return
+			end
+			row = row + 1
+		end
+	end
+
+	Engine.GetStartLocsZombie = function(map)
+		if map == nil or map == "" then
+			return
+		end
+		local found = {}
+		eachStartLoc(map, function(row, location)
+			found[row + 1] = { ref = location, name = cell(0, 5, 1, row, 4) }
+		end)
+		return found
+	end
+
+	-- the location's game modes (rows "6, number, map, location, mode..."), as many as its own row says
+	Engine.GetGamemodesZombie = function(map, location)
+		if map == nil or map == "" or location == nil or location == "" then
+			return
+		end
+		local found = nil
+		eachStartLoc(map, function(row, rowLocation)
+			if rowLocation ~= location then
+				return false
+			end
+			found = {}
+			local modes = tonumber(cell(0, 5, 1, row, 7)) or 0
+			for modeRow = 0, (tonumber(cell(0, "startloc_gamemode_map", 1)) or 0) - 1 do
+				if #found >= modes then
+					break
+				end
+				if cell(0, 6, 1, modeRow, 2) == map and cell(0, 6, 1, modeRow, 3) == location then
+					local mode = cell(0, 6, 1, modeRow, 4)
+					found[#found + 1] = { ref = mode, name = cell(0, 0, 1, mode, 2) }
+				end
+			end
+			return true
+		end)
+		return found
+	end
+
+	local getMaps = Engine.GetMaps
+	Engine.GetMaps = function(...)
+		Engine.ExecNow(0, "loadMaps")
+		return getMaps(...)
+	end
+end
+)lua"
+#endif
+;
 
 // what the game's own require("T6.ffotdmp") gets, and the name the script requires the original under
 const char s_ffotdName[] = T6_FFOTD_FILE;
