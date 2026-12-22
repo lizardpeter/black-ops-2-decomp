@@ -130,6 +130,22 @@ millisecond and packets hold one command a millisecond at any frame rate. A key 
 millisecond keeps its own command, as in the original. Prediction runs one command a millisecond too, so the view
 between snapshots is as in the original, and fresher when a snapshot arrives (`tests/enhanced/test_command_rate.py`).
 
+**P0089, entity-overflow diagnostic (B0139).** On long Zombies games (the Origins and Buried complaint) a leaking
+map script fills the 1022-entity table and G_Spawn ends the game with ERR_DROP "no free entities". The dedicated
+server lists every entity first so the leak can be found; the Store builds print nothing. The enhanced G_Spawn
+prints a per-entityState-type tally of the live entities before the error. It does not raise the cap — the entity
+number is 10 bits wide across snapshots, cgame and the client's tables, so a larger table waits until that code is
+reconstructed (B0139) — it only restores the diagnostic. Verified on both Store builds
+(tests/enhanced/test_g_utils_mp.py).
+
+**P0088, stale melee-charge entity (B0016).** CL_MouseMove builds an AimOutput and sends its meleeChargeEnt/
+meleeChargeDist to the server, but AimAssist_UpdateMouseInput fills those only via AimAssist_ApplyAutoMelee, which it
+skips when aim assist isn't initialised or the weapon is low-ready/crawling (weaponstate 0x38-0x3A) — so a skipped
+update sends whatever was on the stack as the melee-charge entity, which the server accepts once its charge check
+passes. The enhanced AimAssist_UpdateMouseInput writes the "no charge" default (meleeChargeEnt 0x3FF, meleeChargeDist
+0) before the skip, exactly what ApplyAutoMelee writes when it runs, so the client never sends a stale charge.
+Verified on both Store builds (tests/enhanced/test_aim_assist.py).
+
 **P0087, the server-command dispatcher (B0174-B0177).** Every reliable command a server sends a client runs through
 `CG_DeployServerCommand`, and the host's script chooses what it sends, so the dynent id and draw type (`7`), the
 client-system index (`0`), the weapon index (`\`) and the team (`i`) each come from the network with the server's
