@@ -2,6 +2,7 @@
 #define T6_SOURCE "gfx_d3d/r_scene.cpp"
 #ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
+#include "gfx_d3d/r_dpvs_store.h"
 
 // 14070C5A0  gfx_d3d/r_scene.cpp (Xbox 360 client MAP: R_InitScene 82C55D00)
 // Each of the 50 draw surface stages gets its list in the scene and the list's size; the stages and lists are the
@@ -64,4 +65,38 @@ void R_InitScene()
     scene.invalidateShadowableLightCache=true;
 }
 #undef T6_SCENE_STAGE
+
+extern "C" void qsort(void *base,size_t num,size_t width,int (*compare)(const void *,const void *));
+
+// 140707E50  gfx_d3d/r_scene.cpp:6877 (CoDMPServer_PC 00A1F1C0)
+// What a view can see: the cells its portals show, cached and sorted for the surface jobs that then start, and with
+// recalculateShadows the sun shadow's two partitions around the view. The Store inlines R_DpvsGetVisibleCells and
+// R_SunShadowMaps. dpvsGlob keeps pointing at the view's matrices.
+void R_SetupVisibilityEarly(const GfxViewParms *viewParmsDpvs,unsigned int renderCullFlags,int recalculateShadows)
+{
+    R_SetupWorldSurfacesDpvs(viewParmsDpvs,renderCullFlags);
+    // R_DpvsGetVisibleCells
+    const unsigned int base=dpvsGlob.numCachedCells;
+    dpvsGlob.cacheCells=true;
+    dpvsGlob.cachedCellBase[0]=base;
+    R_AddWorldSurfacesPortalWalk(viewParmsDpvs->bspCellIndex);
+    const unsigned int count=dpvsGlob.numCachedCells-dpvsGlob.cachedCellBase[0];
+    dpvsGlob.cacheCells=false;
+    dpvsGlob.cachedCellCount[0]=count;
+    for(unsigned int i=0;i<count;++i){
+        const DpvsCachedCell *cell=&dpvsGlob.cachedCells[base+i];
+        dpvsGlob.cellToCachedCellMap[cell->cellIndex]=cell;
+    }
+    qsort(&dpvsGlob.cachedCells[dpvsGlob.cachedCellBase[0]],dpvsGlob.cachedCellCount[0],sizeof(DpvsCachedCell),DpvsCachedCell::Compare);
+    dpvsGlob.cellsCached=true;
+    R_StartCachedDpvsBatches(0,1);
+    if(recalculateShadows!=0){
+        if(store_rg_sunShadowmapScale==0.0f||store_rg_sunShadowmapScale!=store_rg_sunShadowmapScale)
+            R_SetupSunShadowGlobals();
+        R_SetupSunShadowMaps(viewParmsDpvs,&frontEndDataOut->sunShadow);
+        for(unsigned int partition=1;partition<=2;++partition)  // R_SunShadowMaps
+            R_AddSunShadowSurfacesFrustumOnly(partition);
+        R_FinishSunShadowMaps(1);
+    }
+}
 #endif

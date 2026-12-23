@@ -122,36 +122,27 @@ streaming budgets.
 - **Hardware independent flip:** done in P0005 (`FLIP_DISCARD`, tearing allowed, at most one frame queued) and P0007
   (the frame-latency waitable object, waited on before the frame's input is read). P0008 stops the render
   thread's busy wait (B0024). Still to do: the main thread's job-queue spin before the hand-off (B0028, docs/frame.md step 8).
-- **Full late latch (decided):** rotation first, done fully: every view the frame draws (world, gun, the camera data
-  post-processing reads) turned by the mouse movement since the game frame, as Forge (Rust-test, `peek_motion()`:
-  read without consuming, so the next game frame still applies it) and BO3's P0021 do. Position later, only if it
+- **Late latch of the view's rotation:** done in P0165 for the Vulkan build, by the CPU at the submission or by the GPU as it
+  reaches the scene (docs/late-latch.md). The Direct3D build doesn't have it. Still to do: names over heads and
+  objective markers, which the main thread places as 2D pictures and so come a frame later. Position only if it
   turns out very easy: a key pressed ~2 ms before submit has moved the camera ~0.003 units by then (acceleration
   ~1700 units/s²), while latching it means re-running movement prediction and its traces on the render thread every
-  frame (added frame time with one frame on the CPU), a copy of the prediction state, and a visibility re-check when
-  the camera crosses into another area. If tried, behind a switch with the stage timing measuring benefit and cost.
-  CPU late latch first, under D3D11: on the render thread, just before submit, read the newest mouse input,
-  recompute the view angles and rewrite the frame's camera constants. GPU late latch later, with the native Vulkan renderer: the CPU keeps writing the newest camera into a
-  persistently mapped buffer the GPU reads when it starts the frame (D3D11 can't do that reliably: dynamic buffers
-  are renamed at submit, and writing one the GPU is using is undefined). Details to get right: widen the main
-  thread's culling slightly so a late turn can't reveal culled edges; the shot fires on the command's angles, so
-  what's drawn and what's sent differ by at most the movement within one frame (the next command carries it).
-  Activision's published latency work ("Controller to Display Latency in Call of Duty", 2020) lists late input
-  sampling only as future work; its shipped techniques are a predictive throttle before the input sample, and
-  client/render overlap with the GPU wait moved after the input sample.
-- **NVIDIA Reflex:** latency markers plus the Reflex sleep, as a menu option.
+  frame, a copy of the prediction state, and a visibility re-check when the camera crosses into another area.
+- **NVIDIA Reflex, AMD Anti-Lag 2, and a built-in mode for any GPU:** done in P0166 for the Vulkan build
+  (docs/low-latency.md). To try on real NVIDIA and AMD drivers. Intel's XeLL has no Vulkan interface.
 - **Frames in flight (open):** BO2 pipelines frames across threads. The main thread builds frame N+1 while the render
   thread submits frame N (`R_ToggleSmpFrame`, `Sys_WakeRenderer` / `Sys_WaitRenderer`), and the GPU may queue
   more. Options:
   1. Keep the two-thread pipeline and cap the GPU queue at 1 (waitable swap chain, maximum frame latency 1).
      Late latch removes most of the pipeline's input delay, because the newest angles reach the frame at submit.
-  2. Reflex: it sleeps the CPU so the queue stays empty without losing GPU throughput.
+  2. Reflex: it sleeps the CPU so the queue stays empty without losing GPU throughput (P0166).
   3. Run the back end on the main thread: lowest latency, highest frame time.
 
   Decided direction: one frame on the CPU at a time, as in Forge (Rust-test). Done in P0009: the main thread
   waits for the render thread before reading input (the hand-off wait moved to the frame's start; on by default,
   the original overlap as an option), with stage timing (main frame, render submit, hand-off waits) printed by a
   dvar to measure it. The threads stay (the window, the loading screen and the device context belong to the render
-  thread); taking turns costs a wake-up per hand-off, not a frame. Then full late latch (above), then Reflex.
+  thread); taking turns costs a wake-up per hand-off, not a frame. The late latch and Reflex (above) followed.
   Earlier recommendation, superseded: 1 + 2 by default, with 3 as an option to measure. Pace the pipeline like Forge (Rust-test
   `docs/PERFORMANCE_TELEMETRY.md`, "Frame overlap"): start the main thread's frame just in time to be ready when
   the render thread and GPU free up (their expected finish less the main thread's recent frame time), instead of

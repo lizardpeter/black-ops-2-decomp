@@ -11,6 +11,7 @@
 #define VK_NO_PROTOTYPES
 #endif
 #include <vulkan/vulkan_core.h>
+#include "enhanced/gfx_vk/vk_latency.h"
 
 namespace gfxvk {
 
@@ -96,6 +97,7 @@ namespace gfxvk {
 	X(DestroyPipelineCache) \
 	X(GetPipelineCacheData) \
 	X(CreateGraphicsPipelines) \
+	X(CreateComputePipelines) \
 	X(DestroyPipeline) \
 	X(CmdBindPipeline) \
 	X(CmdBindDescriptorSets) \
@@ -105,6 +107,9 @@ namespace gfxvk {
 	X(CmdBindIndexBuffer) \
 	X(CmdDraw) \
 	X(CmdDrawIndexed) \
+	X(CmdDispatch) \
+	X(WaitSemaphores) \
+	X(GetSemaphoreCounterValue) \
 	X(CmdSetViewport) \
 	X(CmdSetScissor) \
 	X(CmdSetDepthBias) \
@@ -199,12 +204,14 @@ struct Device
 	VkSurfaceKHR surface;
 	uint32_t queueFamily;
 	VkQueue queue;
+	bool compute;              // the queue runs compute shaders too (the GPU late latch)
 	VkPhysicalDeviceProperties properties;
 	VkPhysicalDeviceMemoryProperties memory;
 	bool fullScreenExclusive;  // VK_EXT_full_screen_exclusive is enabled (docs/vulkan-renderer.md, "Decided")
 	bool samplerAnisotropy;    // enabled where the device has it (r_texFilterQuality's anisotropic filters)
 	bool fillModeNonSolid;     // enabled where the device has it (state bit 31's wireframe)
 	bool occlusionQueryPrecise;  // enabled where the device has it: occlusion queries count samples exactly
+	Latency latency;           // the vendors' low latency modes and what the built-in one is told (P0166)
 	Swapchain swapchain;
 	FrameSlot frames[FRAME_SLOTS];
 	uint32_t frameNumber;      // frames begun
@@ -260,7 +267,7 @@ void DestroySwapchain(Device *device);
 // starts the slot's command buffer with the image ready to be a colour attachment. After a frame that was not
 // presented the image is the one that frame drew, kept as it is.
 FrameStatus BeginFrame(Device *device, VkCommandBuffer *commands);
-// Ends it: the frame's command buffer, then `commands` (the renderer's own primaries, at most
+// Ends it (the frame on its way is Latency::drawn): the frame's command buffer, then `commands` (the renderer's own primaries, at most
 // FRAME_MAX_COMMAND_BUFFERS) are submitted, the image is handed to presentation and the frame presented. With
 // `present` false the commands are submitted and the image kept for the next frame.
 FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands = nullptr, uint32_t commandCount = 0, bool present = true);

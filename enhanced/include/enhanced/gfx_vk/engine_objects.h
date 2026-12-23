@@ -34,6 +34,11 @@ inline uint32_t ReleaseFrame()
 
 }  // namespace gfxvk
 
+// The late latch (P0165, enhanced/gfx_vk/r_state.cpp): before a draw, whether its camera is the scene's, which may still
+// turn; and whether sprites placed on the CPU are the scene's too (the render thread's, for the time it is set).
+void R_VkSetDrawCamera(gfxvk::PassState *pass);
+void R_VkLatchIdentity(bool on);
+
 // The back buffer as the render thread's next frame leaves it, for a thread other than the render thread
 // (enhanced/gfx_vk/rb_backend.cpp): an RGBA readback staging texture of the swapchain's size, or null when no frame
 // came within two seconds. The caller gives it back (ReleaseStagingTexture).

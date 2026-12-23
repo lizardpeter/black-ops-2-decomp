@@ -381,6 +381,12 @@ bool CreateDevice(Device *device, const Host *host)
 		DestroyDevice(device);
 		return false;
 	}
+	{
+		VkQueueFamilyProperties families[MAX_QUEUE_FAMILIES];
+		uint32_t count = MAX_QUEUE_FAMILIES;
+		device->vki.GetPhysicalDeviceQueueFamilyProperties(device->physical, &count, families);
+		device->compute = device->queueFamily < count && (families[device->queueFamily].queueFlags & VK_QUEUE_COMPUTE_BIT) != 0;
+	}
 	device->vki.GetPhysicalDeviceProperties(device->physical, &device->properties);
 	device->vki.GetPhysicalDeviceMemoryProperties(device->physical, &device->memory);
 	{
@@ -423,6 +429,12 @@ bool CreateDevice(Device *device, const Host *host)
 	robustness2.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_EXT;
 	robustness2.nullDescriptor = VK_TRUE;
 	features13.pNext = &robustness2;
+	features12.timelineSemaphore = VK_TRUE;  // (every Vulkan 1.2 device has it) finished frames are counted with one
+	// the low latency extensions this device has (vk_latency.h), and their features at the end of the chain
+	LatencyFeatures latencyFeatures;
+	const uint32_t offered = ReadDeviceExtensions(device, device->physical);
+	robustness2.pNext = LatencyRequest(device, [](const void *context, const char *name) { return HasExtension(*static_cast<const uint32_t *>(context), name); },
+	                                   &offered, &latencyFeatures, extensions, &extensionCount, nullptr);
 	VkPhysicalDeviceFeatures2 query = {};
 	query.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
 	device->vki.GetPhysicalDeviceFeatures2(device->physical, &query);
@@ -458,6 +470,16 @@ bool CreateDevice(Device *device, const Host *host)
 		return false;
 	}
 	device->vk.GetDeviceQueue(device->handle, device->queueFamily, 0, &device->queue);
+	if (!CreateLatency(device))
+	{
+		Message(device, "Vulkan: the finished frames' semaphore could not be created");
+		DestroyDevice(device);
+		return false;
+	}
+	Message(device, device->latency.reflex && device->latency.antiLag ? "Vulkan: VK_NV_low_latency2 (NVIDIA Reflex) and VK_AMD_anti_lag (AMD Radeon Anti-Lag 2) present"
+	                : device->latency.reflex ? "Vulkan: VK_NV_low_latency2 (NVIDIA Reflex) present"
+	                : device->latency.antiLag ? "Vulkan: VK_AMD_anti_lag (AMD Radeon Anti-Lag 2) present"
+	                : "Vulkan: no vendor low latency extension (VK_NV_low_latency2, VK_AMD_anti_lag)");
 	if (!CreateFrameSlots(device))
 	{
 		Message(device, "Vulkan: the frame's command pools and fences could not be created");
@@ -472,6 +494,7 @@ void DestroySwapchain(Device *device)
 	if (device->handle == VK_NULL_HANDLE || device->vk.DeviceWaitIdle == nullptr)
 		return;
 	WaitDeviceIdle(device);
+	LatencySwapchainGone(device);
 	ReleaseFullScreenExclusive(device);
 	DestroySwapchainImages(device);
 	if (device->swapchain.handle != VK_NULL_HANDLE)
@@ -503,6 +526,7 @@ void DestroyDevice(Device *device)
 	if (device->handle != VK_NULL_HANDLE && device->vk.DeviceWaitIdle != nullptr)
 	{
 		DestroySwapchain(device);
+		DestroyLatency(device);
 		for (uint32_t i = 0; i < FRAME_SLOTS; ++i)
 		{
 			FrameSlot *const slot = &device->frames[i];
@@ -637,6 +661,12 @@ bool CreateSwapchain(Device *device, const SwapchainDesc *desc)
 	VkSwapchainCreateInfoKHR info = {};
 	info.sType = VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR;
 	info.pNext = request;
+	VkSwapchainLatencyCreateInfoNV latencyInfo = {};
+	latencyInfo.sType = VK_STRUCTURE_TYPE_SWAPCHAIN_LATENCY_CREATE_INFO_NV;
+	latencyInfo.pNext = request;
+	latencyInfo.latencyModeEnable = VK_TRUE;  // may be put in a low latency mode, not that it is
+	if (device->latency.reflex)
+		info.pNext = &latencyInfo;
 	info.surface = device->surface;
 	info.minImageCount = imageCount;
 	info.imageFormat = chosen->format;
@@ -655,6 +685,7 @@ bool CreateSwapchain(Device *device, const SwapchainDesc *desc)
 	info.clipped = VK_TRUE;
 	info.oldSwapchain = device->swapchain.handle;
 	VkSwapchainKHR handle = VK_NULL_HANDLE;
+	LatencySwapchainGone(device);
 	result = device->vk.CreateSwapchainKHR(device->handle, &info, nullptr, &handle);
 
 	// the old one is retired whether or not the new one was made, and the display with it
@@ -735,12 +766,14 @@ bool CreateSwapchain(Device *device, const SwapchainDesc *desc)
 			return false;
 		}
 	}
+	LatencySwapchainMade(device);
 	return true;
 }
 
 FrameStatus BeginFrame(Device *device, VkCommandBuffer *commands)
 {
 	FrameSlot *const slot = &device->frames[device->frameNumber % FRAME_SLOTS];
+	const double arrived = device->latency.now != nullptr ? device->latency.now() : 0;
 	if (slot->submitted)
 	{
 		// the frame this slot last held has to be off the GPU before its commands are recorded over
@@ -766,6 +799,8 @@ FrameStatus BeginFrame(Device *device, VkCommandBuffer *commands)
 	}
 	device->imageHeld = false;
 	device->imageAcquired = !held;
+	if (device->latency.now != nullptr)
+		device->latency.waited += device->latency.now() - arrived;
 	if (device->vk.ResetCommandPool(device->handle, slot->pool, 0) != VK_SUCCESS)
 		return FRAME_FAILED;
 	VkCommandBufferBeginInfo beginInfo = {};
@@ -802,11 +837,16 @@ FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands, uint32_t c
 	submit.pWaitSemaphores = &slot->acquired;
 	submit.pWaitDstStageMask = &waitStage;
 	submit.pCommandBuffers = submitted;
+	LatencySubmission submission;
 	if (!present)
 	{
 		// the image stays a colour attachment, still ours, for the next frame
 		submit.commandBufferCount = count;
-		if (SubmitToQueue(device, 1, &submit, slot->finished) != VK_SUCCESS)
+		LatencyPrepareSubmit(device, &submission, &submit);
+		const bool accepted = SubmitToQueue(device, 1, &submit, slot->finished) == VK_SUCCESS;
+		LatencySubmitted(device, accepted);
+		device->latency.drawn = 0;  // it is the frame that is presented that has a number
+		if (!accepted)
 			return FRAME_FAILED;
 		slot->submitted = true;
 		++device->frameNumber;
@@ -826,7 +866,10 @@ FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands, uint32_t c
 	submit.commandBufferCount = count;
 	submit.signalSemaphoreCount = 1;
 	submit.pSignalSemaphores = &device->swapchain.rendered[image];
-	if (SubmitToQueue(device, 1, &submit, slot->finished) != VK_SUCCESS)
+	LatencyPrepareSubmit(device, &submission, &submit);
+	const bool accepted = SubmitToQueue(device, 1, &submit, slot->finished) == VK_SUCCESS;
+	LatencySubmitted(device, accepted);
+	if (!accepted)
 		return FRAME_FAILED;
 	slot->submitted = true;
 	++device->frameNumber;
@@ -837,7 +880,10 @@ FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands, uint32_t c
 	presentInfo.swapchainCount = 1;
 	presentInfo.pSwapchains = &device->swapchain.handle;
 	presentInfo.pImageIndices = &image;
+	LatencyPresent presentId;
+	LatencyBeforePresent(device, &presentId, &presentInfo);
 	const VkResult presented = PresentToQueue(device, &presentInfo);
+	LatencyAfterPresent(device);
 	if (presented == VK_ERROR_OUT_OF_DATE_KHR || presented == VK_SUBOPTIMAL_KHR)
 		return FRAME_OUT_OF_DATE;
 	if (presented == VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT)

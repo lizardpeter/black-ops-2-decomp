@@ -240,7 +240,7 @@ VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitive
 	// set 0 in one push: the constant buffers and the textures (an unbound one reads zeros: null descriptors)
 	VkDescriptorBufferInfo buffers[PIPELINE_CONSTANT_BUFFERS];
 	VkDescriptorImageInfo images[PIPELINE_TEXTURES];
-	VkWriteDescriptorSet writes[2] = {};
+	VkWriteDescriptorSet writes[3] = {};
 	for (uint32_t i = 0; i < PIPELINE_CONSTANT_BUFFERS; ++i)
 	{
 		// Only this draw sees the batch. Keep the normal constant bindings free of temporary ring pointers.
@@ -276,7 +276,13 @@ VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitive
 	writes[1].descriptorCount = PIPELINE_TEXTURES;
 	writes[1].descriptorType = VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE;
 	writes[1].pImageInfo = images;
-	device->vk.CmdPushDescriptorSetKHR(commands, VK_PIPELINE_BIND_POINT_GRAPHICS, layout->handle, 0, 2, writes);
+	const VkDescriptorBufferInfo camera = LatchBinding(layout->latch, state->context->slot, state->cameraMode);
+	writes[2].sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
+	writes[2].dstBinding = PIPELINE_CAMERA_BINDING;
+	writes[2].descriptorCount = 1;
+	writes[2].descriptorType = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
+	writes[2].pBufferInfo = &camera;
+	device->vk.CmdPushDescriptorSetKHR(commands, VK_PIPELINE_BIND_POINT_GRAPHICS, layout->handle, 0, 3, writes);
 	// Every pipeline in this table shares a layout. Pushing set 0 leaves compatible set 1 bound.
 	if (bound.set == VK_NULL_HANDLE || __builtin_memcmp(bound.samplers, state->samplers, sizeof(bound.samplers)) != 0)
 	{

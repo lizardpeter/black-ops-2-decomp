@@ -15,7 +15,7 @@ int main(int argc, char **argv)
 	if (argc < 3)
 		return 2;
 	std::vector<uint8_t> memory(16u << 20);
-	const gfxvk::ShaderBindings bindings = {0, 0, 1, 0, 1, 32};
+	const gfxvk::ShaderBindings bindings = {0, 0, 1, 0, 1, 32, 20};  // with the camera block, as the game compiles them
 	int failures = 0;
 	for (int i = 2; i < argc; ++i)
 	{

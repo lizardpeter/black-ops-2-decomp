@@ -19,8 +19,13 @@ void IN_RawInputAdd(const RAWMOUSE *mouse);
 // IN_RawInputAdd.
 LRESULT WINAPI IN_RawInputWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
-// The movement since the last call, in device counts; the counters restart at zero.
+// The movement since the last call, in device counts.
 void IN_TakeRawMouse(int *dx, int *dy);
+
+// Everything the mouse ever moved, in device counts, as wrapping 32-bit totals (two are compared by their difference):
+// now, from any thread; and as of the last IN_TakeRawMouse, on the main thread.
+void IN_RawMouseTotals(int *x, int *y);
+void IN_TakenMouseTotals(int *x, int *y);
 
 // The game's clock (Sys_Milliseconds, without starting it): false until the game has set it up.
 bool IN_GameMilliseconds(int *ms);
