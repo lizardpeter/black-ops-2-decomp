@@ -15,6 +15,7 @@
 #include "qcommon/threads.h"
 #include "t6_static.h"
 #include "universal/dvar.h"
+#include "universal/mem_userhunk.h"
 #include "universal/q_shared.h"
 
 extern "C" size_t fread(void *buffer, size_t size, size_t count, FILE *stream);
@@ -60,6 +61,7 @@ int FS_FOpenFileWriteToDirForThread(const char *filename, const char *dir, const
 void FS_BuildOSPathForThread(const char *base, const char *game, const char *qpath, char *ospath, FsThread thread);
 long long FS_GetHandleAndOpenFile(const char *filename, const char *ospath, FsThread thread);
 int FS_PureIgnoreFiles(const char *filename);
+int FS_AddFileToList(HunkUser *user, const char *name, const char **list, int nfiles);
 
 namespace
 {
@@ -266,5 +268,19 @@ int FS_WriteFile(const char *qpath, const void *buffer, int size)
 		return 1;
 	FS_Delete(qpath);
 	return 0;
+}
+
+// 0075E580  universal/com_files.cpp:4290 (14045E2A0): the count after it, the same for a name that is there already
+int FS_AddFileToList(HunkUser *user, const char *name, const char **list, int nfiles)
+{
+	if (nfiles == 0xFFFF)
+		return nfiles;
+	for (int i = 0; i < nfiles; ++i)
+		if (!I_stricmp(name, list[i]))
+			return nfiles;
+	char *copy = (char *)Hunk_UserAlloc(user, (int)strlen(name) + 1, 1, nullptr);  // Hunk_CopyString
+	strcpy(copy, name);
+	list[nfiles] = copy;
+	return nfiles + 1;
 }
 #endif

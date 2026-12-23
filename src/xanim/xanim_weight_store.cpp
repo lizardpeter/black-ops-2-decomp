@@ -9,6 +9,6 @@ T6_STATIC XAnimInfo g_xAnimInfo[] T6_AT("", "g_xAnimInfo");
 float XAnimGetWeight(const XAnimTree_s *tree, unsigned int animIndex)
 {
 	const unsigned int infoIndex = XAnimGetInfoIndex(tree, animIndex);
-	return infoIndex ? g_xAnimInfo[infoIndex].weight : 0.0f;
+	return infoIndex ? g_xAnimInfo[infoIndex].state.weight : 0.0f;
 }
 #endif

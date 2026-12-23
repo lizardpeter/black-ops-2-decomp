@@ -2181,6 +2181,16 @@ t6mp_msstore	14051D980	matches	src/clientscript/cscr_vm_internal_store.cpp	Scr_A
 t6mp_msstore	14051DA40	matches	src/clientscript/cscr_vm_internal_store.cpp	Scr_AddVector; tests/differential/test_cscr_internal_store.py
 t6mp_msstore	14051E3A0	matches	src/clientscript/cscr_vm_internal_store.cpp	Scr_SetStructField; tests/differential/test_cscr_internal_store.py
 t6mp_msstore	14051E460	matches	src/clientscript/cscr_vm_internal_store.cpp	VM_SetTime; tests/differential/test_cscr_internal_store.py
+t6mp_msstore	1404A4C50	matches	src/xanim/xanim_tree_store.cpp	XAnimFindData_FastFile; tests/differential/test_xanim_store.py
+t6mp_msstore	1404A4C70	matches	src/xanim/xanim_tree_store.cpp	XAnimCreate; tests/differential/test_xanim_store.py
+t6mp_msstore	1404A4D20	matches	src/xanim/xanim_tree_store.cpp	XAnimBlend; tests/differential/test_xanim_store.py
+t6mp_msstore	1404A54E0	matches	src/xanim/xanim_tree_store.cpp	XAnimCalcAbsDeltaParts; tests/differential/test_xanim_store.py
+t6mp_msstore	1404A7530	matches	src/xanim/xanim_tree_store.cpp	XAnimGetInfoIndex; tests/differential/test_xanim_store.py
+t6mp_msstore	1404A7D00	matches	src/xanim/xanim_tree_store.cpp	DObjDisplayAnimToBuffer; tests/differential/test_xanim_store.py
+t6mp_msstore	1404A7FD0	matches	src/xanim/xanim_tree_store.cpp	XAnimGetAbsDelta; tests/differential/test_xanim_store.py
+t6mp_msstore	1404A85F0	matches	src/xanim/xanim_tree_store.cpp	XAnimClearTreeGoalWeightsInternal; tests/differential/test_xanim_store.py
+t6mp_msstore	1404A9600	matches	src/xanim/xanim_tree_store.cpp	XAnimSetCompleteGoalWeight; tests/differential/test_xanim_store.py
+t6mp_msstore	14045E2A0	matches	src/universal/com_files_store.cpp	FS_AddFileToList; tests/differential/test_com_files_store.py
 t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
 t6zm_msstore	1400A9AB0	matches	src/aim_assist/aim_assist.cpp	AimAssist_VirtualToScreenX (name made up; the same code as Store MP 1400A9AB0 (tools/match/twins.py)

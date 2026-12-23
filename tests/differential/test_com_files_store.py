@@ -107,6 +107,18 @@ def write_text(mu):
     return 1
 
 
+def listing(w, rnd):
+    files(w, rnd)
+    w.write(IWD, struct.pack("<i", 2))  # the hunk user's scheme
+    w.u64(at(0x140A55FA0) + 0x28 * 2 + 0x18, at(0x1404656E0))  # any function will do: it is replaced
+    w.write(UNZ, b"".join(struct.pack("<Q", PATHS + 0x40 * rnd.randrange(len(NAMES))) for _ in range(9)))
+
+
+def copied(mu):
+    record(b"alloc", argument(mu, 0), argument(mu, 1) & 0xFFFFFFFF, argument(mu, 2) & 0xFFFFFFFF, argument(mu, 3))
+    return BUFFER + 0x100
+
+
 handle = lambda rnd: rnd.choice((0, 1, 7, 49, 50, 60, 61, 69))
 path = lambda rnd: ("q", PATHS + 0x40 * rnd.randrange(len(NAMES)))
 length = lambda rnd: rnd.choice((0, 1, 2, 9, 40))
@@ -128,4 +140,6 @@ CASES = [
     one("FS_PureIgnoreFiles", 120, files, lambda rnd: [path(rnd)], "int"),
     one("FS_Printf", 40, files, lambda rnd: [handle(rnd), path(rnd), ("q", rnd.getrandbits(64)), ("q", rnd.getrandbits(64))],
         fakes={"FS_Write": write_text}, imports={STDIO + "__stdio_common_vsprintf": (printed, 6)}),
+    one("FS_AddFileToList", 100, listing, lambda rnd: [("q", IWD), path(rnd), ("q", UNZ), rnd.choice((0, 1, 3, 8, 0xFFFF))], "int",
+        {"Hunk_AllocAlign": copied}, imports=IMPORTS),
 ]
