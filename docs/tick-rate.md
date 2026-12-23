@@ -173,8 +173,9 @@ ran from its first round to its game over screen. No access violations.
 
 Still to do before 100 can be the default:
 
-- **A long Multiplayer match.** Its first seconds were played at 100: the class menu, the spawn and the countdown, with
-  the script clock at 800 ticks at 8.00 s. A whole match, with scorestreaks and dogs, wasn't.
+- **A whole Multiplayer match.** The first 40 s of Team Deathmatch against bots was played under Wine at 100: they joined,
+  fought and scored, with the script clock at 4,005 ticks at 40.05 s and no access violations. Scorestreaks and dogs
+  weren't reached.
 - **Vehicles and helicopters driving.** Converted and checked instruction by instruction, not yet compared with the
   original on the road.
 - **The host's cost** in a late round: up to five times the game's own work.
