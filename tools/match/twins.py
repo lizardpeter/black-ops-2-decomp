@@ -415,7 +415,13 @@ class Reconstruction:
 
     def check(self, record, a, b, used):
         """None when the function's source does the same in both builds, else why that isn't shown."""
-        obj = Path(record["src"]).relative_to("src").with_suffix(".obj")
+        if record["src"].startswith("include/"):
+            # an inline function of a header: any object file that has a copy of it
+            obj = next((o for n, o in self.defined.items() if resolve(REFERENCE, n) == a), None)
+            if obj is None:
+                return "no object file has a copy of it"
+        else:
+            obj = Path(record["src"]).relative_to("src").with_suffix(".obj")
         if not all((d / obj).exists() for d in self.dirs):
             return f"{obj} is not built"
         mine = [f for f in self.load(obj)[0] if resolve(REFERENCE, f) == a]

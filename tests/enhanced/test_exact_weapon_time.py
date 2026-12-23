@@ -86,7 +86,7 @@ class Player:
         def look(mu):
             out["ps"] = bytes(mu.mem_read(PS, size))
             return 0
-        self.fakes[self.ctx.original("RestoreMovers")] = look
+        self.fakes.update(self.ctx.hooks({"RestoreMovers": look}))
         ret = self.m.call(self.fn, [PM], "void", self.setup(to, buttons), self.fakes)[0]
         assert ret is None, f"the step to {to} failed: {ret}"
         self.kept, self.time, self.old = out["ps"], to, buttons

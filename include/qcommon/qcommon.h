@@ -176,7 +176,8 @@ struct HuffNode
 {
 	HuffNode *left;
 	HuffNode *right;
-	unsigned char pad[12];
+	HuffNode *parent;
+	int weight;
 	int symbol;
 };
 static_assert(__builtin_offsetof(HuffNode, symbol) == 0x1C, "HuffNode.symbol");
@@ -188,17 +189,19 @@ int MSG_ReadBitsCompress(const unsigned char *from, int size, unsigned char *to,
 int Com_DecompressWithZLib(const unsigned char *from, int inSizeBytes, unsigned char *to, int outSizeBytes);
 
 // Entity state delta fields (the server PDB's NetField, NetFieldList and BitField). The Store's NetField is 0x18
-// bytes, without the server's two debug strings; only the fields MSG_ReadDeltaEntity reads are named.
+// bytes, without the server's two debug strings; named from the server's.
 #ifdef T6_STORE
 struct NetField
 {
 	const char *name;
-	unsigned char unknown8[0x10 - 0x8];  // offset, size
+	int offset;  // of the field in its structure (BG_GetFieldOffset 1400B1380)
+	int size;
 	int bits;
 	unsigned char changeHints;  // 2: read again after the changed fields (MSG_ReadDeltaFields 1403AE134)
 	unsigned char unknown15[0x18 - 0x15];
 };
 static_assert(sizeof(NetField) == 0x18, "NetField (Store)");                   // MSG_ReadDeltaEntity 1403B0DF7
+static_assert(__builtin_offsetof(NetField, offset) == 8, "NetField.offset (Store)");
 static_assert(__builtin_offsetof(NetField, bits) == 0x10, "NetField.bits (Store)");  // 1403B0E11
 static_assert(__builtin_offsetof(NetField, changeHints) == 0x14, "NetField.changeHints (Store)");  // 1403AE130
 
