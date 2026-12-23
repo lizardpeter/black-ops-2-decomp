@@ -15,7 +15,10 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[2] / 'tools' / 'assets' / d) for d in ('.', 'loaders')]
 import fastfile  # noqa: E402
+import fastfile_encrypted  # noqa: E402
+import gsc  # noqa: E402
 import load  # noqa: E402
+import script_to_store  # noqa: E402
 import x86_to_store  # noqa: E402
 from view import View  # noqa: E402
 
@@ -62,7 +65,15 @@ def main(exe, folder):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     backing = load.image(exe)
-    zone = x86_to_store.convert(fetch('steam', folder), 'zm_transit', backing)
+    steam = fetch('steam', folder)
+    scripts = script_to_store.in_zone(fastfile_encrypted.read_zone(steam, 'zm_transit')['data'], 4)
+    changed = next(iter(scripts))
+    added = gsc.compile_script('added()\n{\n\twait 1;\n}\n', 'scripts/zm/added.gsc').bytes({'added'})
+    zone = x86_to_store.convert(steam, 'zm_transit', backing, added={'scripts/zm/added.gsc': added},
+                                edits={changed: lambda data: gsc.edit(data, ['scripts/zm/added'])})
+    expected = {name: script_to_store.convert(data) for name, data in scripts.items()}
+    expected[changed] = gsc.edit(expected[changed], ['scripts/zm/added'])
+    assert script_to_store.in_zone(zone, 8) == {**expected, 'scripts/zm/added.gsc': added}
     gc.collect()
     ours = load.ZoneLoad(zone, backing).run()
     assert ours.pos == len(zone), 'the Store loaders did not read the converted zone to its end'

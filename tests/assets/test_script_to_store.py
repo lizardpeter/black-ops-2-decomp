@@ -9,7 +9,6 @@ Function checksums cover the padding inside a function, so the Store's script is
 first, and that must change nothing else. The scripts counted as changed are ones whose source changed."""
 import hashlib
 import io
-import struct
 import sys
 import urllib.request
 import zlib
@@ -48,18 +47,6 @@ def fetch(key, sha, path):
     return data
 
 
-def scripts(zone, pointer):
-    """name -> compiled script. In a zone each follows its name, and that its ScriptParseTree."""
-    out, at = {}, zone.find(S.MAGIC)
-    while at >= 0:
-        name = zone.rindex(b'\xff', 0, at) + pointer - 3     # the pointer before it is FFFFFFFF, "in place"
-        length = struct.unpack_from('<I', zone, name - 2 * pointer)[0]
-        assert length >= S.HEADER.size, f'no ScriptParseTree in front of the script at {at:X}'
-        out[zone[name:at - 1].decode('ascii')] = zone[at:at + length]
-        at = zone.find(S.MAGIC, at + length)
-    return out
-
-
 def without_padding(data):
     """A Store script with empty padding, and proof that only padding and checksums differ from what it was."""
     clean = S.convert(data, 'store', 'store')
@@ -91,8 +78,8 @@ def main(folder):
     for name, (steam_sha, store_sha, expected, changed) in ZONES.items():
         steam = fetch(f'zone/all/{name}.ff', steam_sha, folder / f'steam_{name}.ff')
         store = fetch(f'DUMP/zone/all/{name}.ff', store_sha, folder / f'store_{name}.ff')
-        ours = scripts(fastfile_encrypted.read_zone(steam, name)['data'], 4)
-        theirs = scripts(fastfile.read_zone(io.BytesIO(store))[1], 8)
+        ours = S.in_zone(fastfile_encrypted.read_zone(steam, name)['data'], 4)
+        theirs = S.in_zone(fastfile.read_zone(io.BytesIO(store))[1], 8)
         equal, different = 0, []
         for path, data in ours.items():
             checksums = {address: checksum for checksum, address, *_ in S.Script(data).exports}
