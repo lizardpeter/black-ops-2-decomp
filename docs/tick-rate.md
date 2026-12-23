@@ -134,23 +134,43 @@ interval and interpolation delay, killcams, and the upload per client. ZM has th
 layout) and the same tests; it isn't measured in game yet (Solo Play, which stopped at "UI Error 26466", works in the Wine test
 setup now that the local service has Zombies playlists). An enhanced client can then lower its 40 ms interpolation margin.
 
-## Zombies' AI between game frames (P0163)
+## One 10 ms tick for the whole game (P0163)
 
 A client shows everything but itself between its last two snapshots. With faster snapshots alone (way A), what moves
 only in game frames stands still for most snapshots and makes its whole way in one: smooth at 20 a second, jerky at
-100 (B0247). So whatever should look smooth has to move between frames too. `enhanced/server_mp/ai_steps.cpp` does it
-for Zombies' AI while `sv_snapshotRate` is above 20:
+100 (B0247). So this is way B: `G_RunFrame`, all of it, every 10 ms. `enhanced/server_mp/game_tick.cpp` calls it at frame
++ 10, 20, 30 and 40 ms from the network loop, just before the snapshot round, and then in the frame. A frame first runs
+the ticks the network loop didn't get to. Zombies, vehicles, missiles, movers, triggers, scripts and players' end of
+frame are all on that tick; players' own movement still goes with each of their commands.
 
-- at frame + 10, 20, 30 and 40 ms, just before the snapshot round, each actor takes one 10 ms step of what
-  `G_RunFrame` does for it (animation, then thinking and movement), and the frame itself does the fifth. A frame first
-  runs the steps the network loop didn't get to, so there are always five;
-- 10 ms because 50 divides by it, which keeps the scripts' `wait 0.05` exact. That makes **100 the rate to use**: at
-  125 snapshots come every 8 ms and some carry the same step as the one before;
-- the AI's 50 ms numbers are in its instructions. A list of 26 says what each is and what it becomes: a fifth for
-  times and shares, the fifth root for factors applied every think. They are checked first and changed only while the
-  steps are on;
-- scripts, the archive for killcams and everything that isn't an actor keep the 50 ms frame.
+What counted frames now counts time:
 
-Measured in a Zombies match under Wine: zombies moved 0.43 to 0.45 units a step, evenly, at the walking speeds of the
-original (22.4 units a second against 22.4 for the slowest). Not done yet: vehicles, and Multiplayer's dogs, which
-have a momentum of their own per think. Until they are, the default rate stays 20.
+- **Numbers in the code.** It never asks how long a frame is; it has 0.05, 20 or 50 in its instructions, or a product of
+  them (0.015 for 0.3 a second). `records/tick-sites.tsv` lists every one in both Store builds with a rule for what it
+  becomes, and `tools/recon/tick_edits.py` makes the edits from it. Left alone on purpose: limits that aren't the frame
+  (the 400 ms of antilag), forecasts that step through a path or a throw at once, and a hurt trigger's own 50 ms.
+- **A script's `wait`.** 20 frames a second in the original, rounded, at least one. Now five times that many ticks: the
+  same time, but it can start and end on any tick, so a script answers up to 40 ms sooner.
+- **Triggers and touches.** The original tells a script about them on every frame, and scripts are written for that pace.
+  Now the first is told on the next tick, and the same two again every 50 ms.
+
+Why 10 ms: 50 divides by it, so a `wait 0.05` is exact. That makes **100 the rate to use**: at 125, snapshots come every
+8 ms and some carry the same tick as the one before.
+
+Whether a map runs this way is settled when its game starts (`SV_InitGameVM`'s call of `G_InitGame`), by
+`sv_snapshotRate`, before any script has asked for a wait. Changing the rate during a match changes the snapshots only.
+
+What stays outside the tick, after each 50 ms frame: bots' thinking, the archives behind killcams and antilag's rewind
+(which works between its entries), and the client's own scripts, 60 a second.
+
+In Zombies matches under Wine at 100: the script clock was at 4,599 ticks when the game's time was at 46.00 s, zombies
+walked at 20 to 42 units a second in moves of 0.2 to 0.5, an idle player was hit once for 60 and healed, and a match
+ran from its first round to its game over screen. No access violations.
+
+Still to do before 100 can be the default:
+
+- **Multiplayer.** Its numbers are listed, but its dogs turn with a momentum that is mixed in on every think
+  (`ai_pathMomentum`), which needs its own change.
+- **Vehicles and helicopters driving.** Converted and checked instruction by instruction, not yet compared with the
+  original on the road.
+- **The host's cost** in a late round: up to five times the game's own work.
