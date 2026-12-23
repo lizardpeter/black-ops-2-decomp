@@ -123,8 +123,7 @@ void SCR_UpdateScreen()
 		CL_SetupViewport();
 		return;
 	}
-	if (Sys_IsMainThread())
-		R_UpdateFontAtlas();
+	R_UpdateFontAtlas();
 	Sys_SetRenderEvent();
 	if (((state == CA_CONNECTED || state == CA_SENDINGSTATS) && (clientUIActives[0].flags & 8)) || state == CA_LOADING)
 	{

@@ -2,12 +2,15 @@
 // is a glow, is painted with its colour over the shapes before it.
 #ifdef T6_STORE
 #include "enhanced/coverage.h"
+#include "enhanced/font_file.h"
 #include "enhanced/vector_art.h"
 
 #include <stdlib.h>
 #include <string.h>
 
 namespace {
+const float SAME_TYPEFACE = 0.25f;
+
 inline float Clamp(float v) { return v < 0.0f ? 0.0f : v > 1.0f ? 1.0f : v; }
 
 void PaintAt(const ArtPaint &p, float x, float y, float *rgba)
@@ -65,8 +68,88 @@ const ArtPicture *FindArt(const char *imageName)
 	return nullptr;
 }
 
-bool DrawArt(const ArtPicture *art, int scale, unsigned char *out)
+bool ArtHasLetters(const ArtPicture *art)
 {
+	for (int i = 0; i < art->shapeCount; ++i)
+		if (g_artShapes[art->firstShape + i].letterCount)
+			return true;
+	return false;
+}
+
+namespace {
+// The shape's letters from the font file, as lines in the picture's units; the caller frees them. Null if one is missing.
+float *LetterLines(const ArtShape &shape, const unsigned char *file, unsigned fileSize, int *lineCount)
+{
+	float *all = nullptr;
+	int count = 0;
+	for (int i = 0; i < shape.letterCount; ++i)
+	{
+		const ArtLetter &l = g_artLetters[shape.firstLetter + i];
+		int more;
+		float *const own = FontFileOutline(file, fileSize, l.letter, &more);
+		float *const grown = own ? (float *)realloc(all, sizeof(float) * 4 * (__SIZE_TYPE__)(count + more)) : nullptr;
+		if (!grown)
+		{
+			free(own);
+			free(all);
+			return nullptr;
+		}
+		all = grown;
+		for (int k = 0; k < 2 * more; ++k)
+		{
+			all[4 * count + 2 * k] = l.xx * own[2 * k] + l.xy * own[2 * k + 1] + l.x;
+			all[4 * count + 2 * k + 1] = l.yy * own[2 * k + 1] + l.y;
+		}
+		count += more;
+		free(own);
+	}
+	*lineCount = count;
+	return all;
+}
+
+// Whether the file's letters are the ones drawn here too, the digits: how far their coverages differ, against how much
+// there is of them
+bool IsTypeface(const unsigned char *file, unsigned fileSize)
+{
+	float off = 0.0f, whole = 0.0f;
+	for (int i = 0; i < g_artPictureCount; ++i)
+		for (int k = 0; k < g_artPictures[i].shapeCount; ++k)
+		{
+			const ArtPicture &art = g_artPictures[i];
+			const ArtShape &shape = g_artShapes[art.firstShape + k];
+			if (!shape.letterCount || !shape.lineCount)
+				continue;
+			int count;
+			float *const lines = LetterLines(shape, file, fileSize, &count);
+			const int texels = (art.width + 2) * art.height;
+			float *const cover = lines ? (float *)malloc(sizeof(float) * 2 * (__SIZE_TYPE__)texels) : nullptr;
+			if (cover)
+			{
+				const CoverMove same = {1.0f, 0.0f, 0.0f, 1.0f, 0.0f};
+				CoverLines(lines, count, same, art.width, art.height, cover);
+				CoverLines(g_artLines + 4 * shape.firstLine, shape.lineCount, same, art.width, art.height, cover + texels);
+				for (int t = 0; t < texels; ++t)
+				{
+					const float drawn = cover[texels + t], d = cover[t] - drawn;
+					off += d * d;
+					whole += drawn * drawn;
+				}
+			}
+			free(cover);
+			free(lines);
+			if (!cover)
+				return false;
+		}
+	return off < SAME_TYPEFACE * SAME_TYPEFACE * whole;
+}
+}
+
+bool DrawArt(const ArtPicture *art, int scale, unsigned char *out, const unsigned char *file, unsigned fileSize)
+{
+	const bool letters = file && ArtHasLetters(art) && IsTypeface(file, fileSize);
+	for (int i = 0; i < art->shapeCount && !letters; ++i)
+		if (g_artShapes[art->firstShape + i].letterCount && !g_artShapes[art->firstShape + i].lineCount)
+			return false;
 	float widest = 0.0f;
 	for (int i = 0; i < art->shapeCount; ++i)
 		if (g_artShapes[art->firstShape + i].blur > widest)
@@ -86,7 +169,15 @@ bool DrawArt(const ArtPicture *art, int scale, unsigned char *out)
 		const ArtShape &shape = g_artShapes[art->firstShape + i];
 		const int edge = shape.blur > 0.0f ? most : 0, wide = w + 2 * edge, high = h + 2 * edge, stride = wide + 2;
 		const CoverMove move = {(float)scale, 0.0f, (float)edge, (float)scale, (float)edge};
-		CoverLines(g_artLines + 4 * shape.firstLine, shape.lineCount, move, wide, high, cover);
+		int lineCount = shape.lineCount;
+		float *const own = letters && shape.letterCount ? LetterLines(shape, file, fileSize, &lineCount) : nullptr;
+		if (letters && shape.letterCount && !own)
+		{
+			free(work);
+			return false;
+		}
+		CoverLines(own ? own : g_artLines + 4 * shape.firstLine, lineCount, move, wide, high, cover);
+		free(own);
 		if (shape.blur > 0.0f)
 			Blur(cover, wide, high, stride, shape.blur * (float)scale, line);
 		for (int y = 0; y < h; ++y)

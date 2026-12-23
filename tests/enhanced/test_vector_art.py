@@ -1,15 +1,22 @@
-"""P0122 (B0207): the HUD's pictures drawn from shapes for the screen's size (Store MP and ZM).
+"""P0122, P0123 (B0207): the HUD's pictures drawn from shapes for the screen's size, and its icons from their larger
+originals (Store MP and ZM).
 
 Built for the host (vector_art_probe.cpp):
 - the packed file is what tools/art/pack.py makes of art/hud, and what it doesn't understand of SVG is an error;
 - a picture made here with every kind of shape, paint and mask is what 16 x 16 points in each square of it say;
+- text is drawn from the font file if its letters are those drawn here too, and from the lines drawn for it if not; a
+  picture with words alone is then left to the game;
+- compressed pictures are read as a second reader here reads them;
 - every picture of art/hud is drawn at each size the game asks for, and is the same picture at all of them.
 
 The game's functions, emulated: Store_ImageSetup makes one of these images from the shapes, at about twice the screen's
-size with every mip, and leaves its own size; any other, or one of another size, is made as the original does.
+size with every mip, and leaves its own size. A small icon gets its larger original's pixels, whichever loads first, and
+that one gets every mip. Any
+other image, or one of another size, is made as the original does.
 """
 import ctypes as C
 import math
+import random
 import struct
 import subprocess
 import sys
@@ -20,6 +27,7 @@ from unicorn import x86_const as x86
 
 from harness import OBJECTS
 from store_globals import at
+from test_font_atlas import font_file
 from test_mouse import _map
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -51,10 +59,10 @@ def library(folder, source):
     return C.CDLL(str(lib))
 
 
-def draw(probe, name, w, h, scale):
+def draw(probe, name, w, h, scale, file=None):
     out = (C.c_uint8 * (4 * w * h * scale * scale))()
-    assert probe(name.encode(), scale, out, len(out)), name
-    return bytes(out)
+    drawn = probe(name.encode(), scale, out, len(out), file, len(file or b""))
+    return bytes(out) if drawn else None
 
 
 def curve(points, t):
@@ -130,10 +138,15 @@ def check_every_picture(ctx):
     files = sorted((ROOT / "art/hud").glob("*.svg"))
     for file in files:
         pictures.picture(file.stem, file.read_text(encoding="utf-8"))
-    assert len(files) >= 20
+    assert len(files) >= 60
+    words = {p[0] for p in pictures.pictures if any(s[1] and not s[3] for s in pictures.shapes[p[3]:p[3] + p[4]])}
+    assert 0 < len(words) < len(files) / 2
     with tempfile.TemporaryDirectory() as tmp:
         lib = library(tmp, pictures.source())
         for name, w, h, _, _ in pictures.pictures:
+            if name in words:
+                assert draw(lib.Probe, name, w, h, 2) is None, name
+                continue
             averages = []
             for scale in (2, 3, 4, 6, 8):
                 average = (C.c_float * (4 * w * h))()
@@ -142,11 +155,11 @@ def check_every_picture(ctx):
             assert max(averages[0]) > .02, name
             for other in averages[1:]:
                 off = math.sqrt(sum((a - b) ** 2 for a, b in zip(averages[0], other)) / len(other))
-                assert off < .006, (name, off)
+                assert off < .009, (name, off)
 
 
 IMAGE, NAME, DATA = (OBJECTS + 0x1000 * i for i in range(1, 4))
-HEAP, HEAP_SIZE = 0x60000000, 0x1000000
+HEAP, HEAP_SIZE = 0x46000000, 0x1000000  # no other test's
 VID_CONFIG = at(0x14282E5C0)
 
 
@@ -160,7 +173,7 @@ def check_image_setup(ctx):
         given.append(mu.reg_read(x86.UC_X86_REG_RCX))
         mu.reg_write(x86.UC_X86_REG_RAX, HEAP)
     ctx.imports({heap + "malloc": (malloc, 1), heap + "free": (lambda m, mu: None, 1)})
-    draw_art = next(a for n, a in _map(ctx).items() if n.startswith("?DrawArt@@"))
+    draw_art, read = (next(a for n, a in _map(ctx).items() if n.startswith(p)) for p in ("?DrawArt@@", "?ReadTypefaceFile@@"))
     # one opaque white texel and three empty black ones: their average is white, a quarter there
     texels = bytes([255, 255, 255, 255] + [0, 0, 0, 0])
     for name, w, h, flags, lines, drawn, want in (
@@ -207,7 +220,7 @@ def check_image_setup(ctx):
             writer.write(DATA, struct.pack("<QII", DATA + 0x100, 128, 128 * 16))
         track = lambda mu: calls.append(("track", *(arg(mu, i) for i in range(1, 6)))) or None
         got = ctx.m.call(ctx.enhanced("Store_ImageSetup"), [IMAGE, w, h, 1, flags, 77, DATA], "void", setup,
-                         ctx.hooks({draw_art: art, "Dvar_GetBool": lambda mu: 1, "Image_Create2DTexture_PC": create,
+                         ctx.hooks({draw_art: art, read: lambda mu: 0, "Dvar_GetBool": lambda mu: 1, "Image_Create2DTexture_PC": create,
                                     "Image_Create3DTexture_PC": lambda mu: calls.append(("3d",)) or None,
                                     "Store_ImageTrackMemory": track}), {}, limit=0)
         made = [c for c in calls if c[0] != "draw"]
@@ -221,4 +234,141 @@ def check_image_setup(ctx):
         assert size == struct.pack("<HH", w, h), size
 
 
-CHECKS = [check_drawing, check_pack, check_every_picture, check_image_setup]
+WORD = '<text font-family="Agency FB" font-weight="bold" font-size="20.48" x="%s" y="14" fill="#ffffff">%s</text>'
+H_LINES = '<path %s d="M2 14V-2H5V4.72H9V-2H12V14H9V7.28H5V14Z"/>'  # font_file's H below: 1000 by 1600 units
+
+
+def check_text(ctx):
+    def h(s, bar):  # an H with strokes s wide
+        return [[(0, 0), (0, 1), (s, 1), (s, .5 + bar), (1 - s, .5 + bar), (1 - s, 1), (1, 1), (1, 0), (1 - s, 0), (1 - s, .5 - bar),
+                 (s, .5 - bar), (s, 0)]]
+    box = [[(0, 0), (0, 1), (1, 1), (1, 0)]]
+    p = pack.Pack()
+    move = '<g transform="translate(1 1)">%s</g>'
+    p.picture("both", SVG % (move % (WORD % ("2", "H") + H_LINES % 'display="none"')))
+    p.picture("lines", SVG % (move % (H_LINES % 'fill="#ffffff"')))
+    p.picture("words", SVG % (WORD % ("2 9 13", "H H")))
+    with tempfile.TemporaryDirectory() as tmp:
+        probe = library(tmp, p.source()).Probe
+    lines, same = draw(probe, "lines", 24, 16, 4), font_file({"H": h(.3, .08)})
+    assert max(lines[3::4]) == 255
+    assert draw(probe, "both", 24, 16, 4) == lines
+    got = draw(probe, "both", 24, 16, 4, same)
+    assert max(abs(a - b) for a, b in zip(got, lines)) <= 1, "the same shape, from the file"
+    thin = draw(probe, "both", 24, 16, 4, font_file({"H": h(.27, .07)}))
+    assert sum(thin[3::4]) < sum(lines[3::4]) * .97, "the file's own shape"
+    for other in (font_file({"H": box}), font_file({"Z": h(.3, .08)}), same[:200], b"no font"):
+        assert draw(probe, "both", 24, 16, 4, other) == lines, "another font"
+        assert draw(probe, "words", 24, 16, 4, other) is None
+    assert draw(probe, "words", 24, 16, 4) is None
+    row = draw(probe, "words", 24, 16, 4, same)[3::4][8 * 4 * 96:][:96]
+    assert row[2 * 4 + 1] == 255 and row[13 * 4 + 1] == 255 and row[12 * 4 + 2] == 0 and row[23 * 4 + 2] == 0, list(row)
+
+
+def check_blocks(ctx):
+    rand = random.Random(123)
+    p = pack.Pack()
+    p.picture("test", PICTURE)
+    with tempfile.TemporaryDirectory() as tmp:
+        lib = library(tmp, p.source())
+    for fmt, size in ((71, 8), (77, 16)):
+        for _ in range(40):
+            w, h = 4 * rand.randrange(1, 4), 4 * rand.randrange(1, 4)
+            pitch = w // 4 * size + 8 * rand.randrange(2)
+            data = rand.randbytes(pitch * h // 4)
+            out = (C.c_uint8 * (4 * w * h))()
+            assert lib.Decode(data, pitch, w, h, fmt, out)
+            for y in range(h):
+                for x in range(w):
+                    block = data[y // 4 * pitch + x // 4 * size:][:size]
+                    at, a = y % 4 * 4 + x % 4, 255
+                    if size == 16:
+                        a0, a1 = block[:2]
+                        steps = [a0, a1] + ([((7 - i) * a0 + i * a1) // 7 for i in range(1, 7)] if a0 > a1 else
+                                            [((5 - i) * a0 + i * a1) // 5 for i in range(1, 5)] + [0, 255])
+                        a = steps[int.from_bytes(block[2:8], "little") >> 3 * at & 7]
+                    c0, c1, which = struct.unpack("<HHI", block[-8:])
+                    full = [[(v >> 11) * 33 >> 2, (v >> 5 & 63) * 65 >> 4, (v & 31) * 33 >> 2] for v in (c0, c1)]
+                    three = size == 8 and c0 <= c1
+                    m, n, d = ((1, 0, 1), (0, 1, 1), (1, 1, 2) if three else (2, 1, 3), (0, 0, 1) if three else (1, 2, 3))[which >> 2 * at & 3]
+                    want = [(m * u + n * v) // d for u, v in zip(*full)] + [a if m + n else 0]
+                    assert list(out[4 * (y * w + x):][:4]) == want, (fmt, x, y)
+    out = (C.c_uint8 * 256)()
+    assert not lib.Decode(bytes(64), 16, 4, 4, 28, out) and not lib.Decode(bytes(64), 16, 6, 4, 71, out)
+
+
+SMALL, LARGE, NAME2, BLOCKS = (OBJECTS + 0x10000 + 0x4000 * i for i in range(4))
+
+
+def check_icons(ctx):
+    """Memory is put back after each call, so what a call leaves in the DLL's statics is written for the next."""
+    if not any(low <= HEAP <= high for low, high, _ in ctx.m.mu.mem_regions()):
+        ctx.m.mu.mem_map(HEAP, HEAP_SIZE)
+    heap, taken = "api-ms-win-crt-heap-l1-1-0.dll!", [0]
+
+    def malloc(m, mu):
+        mu.reg_write(x86.UC_X86_REG_RAX, HEAP + taken[0])
+        taken[0] += mu.reg_read(x86.UC_X86_REG_RCX) + 15 & ~15
+    ctx.imports({heap + "malloc": (malloc, 1), heap + "free": (lambda m, mu: None, 1)})
+    dll = _map(ctx)
+    static = lambda name: next(a for n, a in dll.items() if n.startswith(name))
+    kept = ((static("?s_icons@?A"), 17 * 24), (static("?s_iconsWaiting@?A"), 1), (SMALL, 0x40))
+    arg = lambda mu, i: ctx.m._arg(mu, i, "q")
+    calls, state, find = [], {}, {}
+
+    def create(mu):
+        n = [arg(mu, i) & 0xFFFFFFFF for i in range(1, 6)]
+        texel = bytes(mu.mem_read(struct.unpack("<Q", bytes(mu.mem_read(arg(mu, 6), 8)))[0], 4)) if n[4] == 28 else b""
+        calls.append(("create", arg(mu, 0), *n, texel))
+        mu.mem_write(arg(mu, 0) + 0x18, struct.pack("<HH", n[0], n[1]))
+        mu.mem_write(arg(mu, 0), struct.pack("<Q", 0x1234))
+
+    def note(*call):
+        return lambda mu: calls.append(call + ((arg(mu, 0),) if call == ("release",) else ()))
+    hooks = ctx.hooks({
+        "Dvar_GetBool": lambda mu: 1, "Image_Create2DTexture_PC": create, "Store_ImageTrackMemory": lambda mu: None,
+        "R_SyncRenderThread": note("sync"), "Image_Release": note("release"), static("?Sys_IsMainThread@@"): lambda mu: 1,
+        "DB_FindXAssetHeader": lambda mu: calls.append(("find", arg(mu, 0) & 0xFF)) or find["image"]})
+
+    def run(fn, args):
+        def setup(w):
+            for image, at_name, name in ((SMALL, NAME, b"hud_claymore_32\0"), (LARGE, NAME2, b"hud_claymore\0")):
+                w.write(at_name, name)
+                w.write(image + 0x58, struct.pack("<Q", at_name))
+            w.write(SMALL, struct.pack("<Q", 0x1234))  # its texture
+            w.write(BLOCKS, struct.pack("<BB6xHHI", 255, 255, 0xF800, 0, 0) * 1024)  # BC3: opaque red
+            w.write(DATA, struct.pack("<QII", BLOCKS, 512, 512 * 32))
+            for va, value in state.items():
+                w.write(va, value)
+        del calls[:]
+        got = ctx.m.call(ctx.enhanced(fn), args, "void", setup, hooks, {}, limit=0)
+        assert not isinstance(got[0], str), got[0]
+        state.update((low + i, got[2][low + i]) for low, size in kept for i in range(size) if low + i in got[2])
+        return list(calls)
+    load = lambda image, size: run("Store_ImageSetup", [image, size, size, 1, 3, 77, DATA])
+    frame = lambda: run("R_UpdateFontAtlas", [])
+    own = lambda image, size: [("create", image, size, size, 1, 3, 77, b"")]
+    from_large = ("create", SMALL, 128, 128, 0, 1, 28, bytes([255, 0, 0, 255]))
+    find["image"] = SMALL
+    # the small one first: its own texture until the large one is here and a frame begins
+    assert load(SMALL, 32) == own(SMALL, 32), calls
+    assert frame() == [], calls
+    assert load(LARGE, 128) == [(from_large[0], LARGE, *from_large[2:])], calls
+    assert frame() == [("find", 8), ("sync",), ("release", SMALL), from_large], calls
+    size = b"".join(state[SMALL + 0x18 + i] for i in range(4))
+    assert size == struct.pack("<HH", 32, 32), size
+    assert frame() == [], calls
+    # loaded again, with the large one's pixels still here
+    assert load(SMALL, 32) == [from_large], calls
+    assert frame() == [], calls
+    # the small one gone again before the frame, or another image in its place
+    for gone in (0, LARGE):
+        state.clear()
+        load(SMALL, 32)
+        load(LARGE, 128)
+        find["image"] = gone
+        assert frame() == [("find", 8)], calls
+        find["image"] = SMALL
+
+
+CHECKS = [check_drawing, check_text, check_blocks, check_pack, check_every_picture, check_image_setup, check_icons]

@@ -11,5 +11,8 @@
 		</linearGradient>
 		<mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="64"><rect width="32" height="64" fill="url(#fall)"/></mask>
 	</defs>
-	<path mask="url(#fade)" fill="#ffffff" d="M23.46 15.36L27.83 15.36L9.15 47.43L5.03 47.43Z"/>
+	<g mask="url(#fade)">
+		<text font-family="Agency FB" font-weight="bold" font-size="41.30" x="0" y="0" fill="#ffffff" transform="matrix(0.9585 0 -0.1969 1 4.62 46.91)">/</text>
+		<path display="none" d="M23.46 15.36L27.83 15.36L9.15 47.43L5.03 47.43Z"/>
+	</g>
 </svg>

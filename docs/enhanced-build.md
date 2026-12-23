@@ -166,15 +166,27 @@ makes the font texture again when the fonts load and when the resolution changes
 **P0122, HUD pictures from shapes (B0207).** The HUD's art was made for 720 lines too. `art/hud/` holds our own drawings
 of the plain shapes, one SVG for each of the game's images, named after it and with its size as the viewBox:
 
-- **So far:** the ammo and score digits, the line and slash between them, the frames in the bottom corners and what is
-  behind them, and the scorestreak display (24 images). Emblems, medals, camouflage and weapon pictures aren't redrawn.
+- **So far (61 images):** the ammo and score digits, the line and slash between them, the frames in the bottom corners and what
+  is behind them, the scorestreak display, the weapon name's plate, the fire mode labels, the objective markers and
+  arrows. Emblems, medals, camouflage and weapon pictures aren't redrawn.
+- **What is written in the game's typeface** is `<text>` in Agency FB and is drawn from the player's own `AGENCYB.TTF`, as
+  the text is (P0121): the digits, the slash, the fire modes, and A, B and C in the round markers. For the digits and the slash a
+  hidden path after the text is drawn where there is no such file, and tells whether the file is the right one. The
+  labels and round markers then stay the game's pictures.
+- **The words over the triangles** (CAPTURE, DEFEND, TARGET...) are another, rounder face, which we haven't identified.
+  Their letters are our own.
 - **To change one:** edit the SVG in any editor and run `python3 tools/art/pack.py`, which says what of SVG it understands
   and refuses the rest. It writes `enhanced/gfx_d3d/hud_art_data.cpp`; the test fails if that is out of date.
 - **In the game:** when one of these images loads it is drawn at about twice the size it has on the screen, with mips.
   The texture coordinates stay, so nothing that places it changes. A change of resolution counts from the next start.
-- **How close:** drawn at the original's size, digits and boxes differ from the game's by 1 to 3% of full brightness (root mean
-  square). The honeycomb's fade is by eye.
+- **How close:** the typeface's digits differ from the game's pictures by 1.5 to 2.6% of full brightness (root mean square, at
+  the original's size), another face's by 14% or more. The honeycomb's fade is by eye.
 - The eleven `hud_mp_num_big_*_white` pictures of digits and the slash are empty in the game's files, and stay so.
+
+**P0123, equipment icons (B0207).** Thirteen grenades and pieces of equipment have a 32x32 picture and the same one at
+128x128. The small images now use the large pictures. The large ones came without mips and are shown at a third of
+their size, which made them jagged, so they get mips. The scorestreaks' `ks_menu_*_64` and `_256` are different
+pictures (grey and coloured) and stay as they are.
 
 **Keys between players (P0140).** The exe's `ecc_key` is 0x28 bytes; libtomcrypt 1.18.2's has a pointer to the curve more.
 The first version of P0140 (22 December 2026) wrote the longer one over the game's, 8 bytes past its end, and the game
