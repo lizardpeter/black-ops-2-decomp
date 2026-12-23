@@ -125,6 +125,15 @@ request really came from: nobody can have it send packets to others.
 namespaces joined by a bridge, with the server on a third address) met in Public Match on Shi No Numa: the second found
 the first's lobby, both saw both names, the match started and both were in it.
 
-The same with each client behind a router of its own (Linux address translation that drops everything but answers): both
-found NAT type Moderate, the direct packets were dropped, one introduction from the server connected them, and both were
-in the match and saw each other move.
+The same with each client behind a router of its own (Linux address translation that drops everything but answers): NAT
+type Moderate, the direct packets were dropped, and one introduction from the server connected each client.
+
+- **Zombies, three players** on Shi No Numa in Public Match: a third joined the lobby between two matches; all three
+  fought to round 4 with the same scores on every screen. One player was downed and revived by another. After Game Over
+  the lobby stays together and starts the next match.
+- **Multiplayer, two players:** both searched for Team Deathmatch and met in one lobby, or their two lobbies merged; in
+  the match they were on opposing sides, the client killed the host and the score, kill feed and respawn followed.
+  Multiplayer's search leaves out hosts with a high ping: with both games drawn in software, at a frame a second, they
+  saw each other's lobbies and stayed apart.
+
+Not tested: four players, real routers, players far apart, and a match over HTTPS.
