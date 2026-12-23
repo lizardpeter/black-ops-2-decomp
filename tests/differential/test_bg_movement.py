@@ -343,6 +343,6 @@ CASES = [
     case("BG_VehicleGroundTrace", "void", [PM, VS, GT, ("f", 0.05)], ground_trace_setup, 400,
          {TRACE[0]: trace, TRACE[1]: trace, "BG_VehicleCorrectAllSolid": correct, **CACHE_UPDATE}),
     case("BG_PlayerStateToVehicleState", "void", lambda r: [0, PS, ES, r.randrange(3), r.randrange(2)], vehicle_state_setup, 200,
-         {**HANDLERS, "BG_CalculateRotorArms": noted("rotors", ["q", 3, 3, 3, "q", "x"])}),
+         {**HANDLERS, "BG_CalculateRotorArms": noted("rotors", ["q", 3, 3, 3, "q", "i"])}),
     case("?update@?$colgeom_visitor_inlined_t@$0BCM@@@QEAAXAEBTvec3_t@@000H@Z", "void", update_args, update_setup, 200, CACHE_UPDATE),
 ]
