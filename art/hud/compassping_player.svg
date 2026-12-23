@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<title>You</title>
+	<defs>
+		<filter id="glow" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.02637"/></filter>
+	</defs>
+	<path fill="none" stroke="#d5b838" stroke-width="2.63" stroke-opacity="0.9" filter="url(#glow)" d="M16.28 5.73L22.85 20.55L22.85 21.76L18.62 21.76L16.09 19.57L13.57 21.76L9.34 21.76L9.34 20.55L15.91 5.73Z"/>
+	<path fill="none" stroke="#d5b838" stroke-width="2.63" stroke-opacity="0.98" filter="url(#glow)" d="M16.28 5.73L22.85 20.55L22.85 21.76L18.62 21.76L16.09 19.57L13.57 21.76L9.34 21.76L9.34 20.55L15.91 5.73Z"/>
+	<path fill="#d6ba42" fill-opacity="0.1" d="M16.28 5.73L22.85 20.55L22.85 21.76L18.62 21.76L16.09 19.57L13.57 21.76L9.34 21.76L9.34 20.55L15.91 5.73Z"/>
+	<path fill="none" stroke="#fffcf5" stroke-width="2.52" d="M16.28 5.73L22.85 20.55L22.85 21.76L18.62 21.76L16.09 19.57L13.57 21.76L9.34 21.76L9.34 20.55L15.91 5.73Z"/>
+</svg>

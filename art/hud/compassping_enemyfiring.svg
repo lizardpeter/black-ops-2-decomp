@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+	<title>An enemy firing</title>
+	<defs>
+		<filter id="glow" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.25"/></filter>
+	</defs>
+	<path fill="#ff5921" filter="url(#glow)" d="M4.6 7.5C4.6 5.9 5.9 4.6 7.5 4.6C9.1 4.6 10.4 5.9 10.4 7.5C10.4 9.1 9.1 10.4 7.5 10.4C5.9 10.4 4.6 9.1 4.6 7.5Z"/>
+	<path fill="#ff5921" d="M4.85 7.5C4.85 6.04 6.04 4.85 7.5 4.85C8.96 4.85 10.15 6.04 10.15 7.5C10.15 8.96 8.96 10.15 7.5 10.15C6.04 10.15 4.85 8.96 4.85 7.5Z"/>
+	<path fill="#fff7f5" d="M5.75 7.5C5.75 6.53 6.53 5.75 7.5 5.75C8.47 5.75 9.25 6.53 9.25 7.5C9.25 8.47 8.47 9.25 7.5 9.25C6.53 9.25 5.75 8.47 5.75 7.5Z"/>
+</svg>

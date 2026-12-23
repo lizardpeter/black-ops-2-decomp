@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>The gun of an A.G.R.</title>
+	<path fill="#ffffff" fill-opacity="0.38" d="M28.2 13L36 13L39.2 24.5L40.3 30L41.3 38L44.5 40.5L44.5 53L42.8 55.1L21 55.1L19.4 53L19.4 40.5L22.3 38L22.6 30.5L24.8 24.5Z"/>
+	<path fill="none" stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.87" d="M28.2 13L36 13L39.2 24.5L40.3 30L41.3 38L44.5 40.5L44.5 53L42.8 55.1L21 55.1L19.4 53L19.4 40.5L22.3 38L22.6 30.5L24.8 24.5Z"/>
+	<path fill="#ffffff" fill-opacity="0.38" d="M17 16.6L20.4 16.6L20.5 24.5L21.4 27L22.4 30.5L22.2 37.5L20.6 39.6L17 39.6L15.4 36.5L15.4 27L16.5 24Z"/>
+	<path fill="none" stroke="#ffffff" stroke-width="1.1" stroke-opacity="0.87" d="M17 16.6L20.4 16.6L20.5 24.5L21.4 27L22.4 30.5L22.2 37.5L20.6 39.6L17 39.6L15.4 36.5L15.4 27L16.5 24Z"/>
+	<path fill="#ffffff" fill-opacity="0.38" d="M42.2 24.2L43.4 24.2L44.4 26.6L45.6 24.4L47.5 24.4L47.5 36.5L46.2 39.4L43 39.4L41.4 37L40.8 31L41.4 27.5Z"/>
+	<path fill="none" stroke="#ffffff" stroke-width="1.1" stroke-opacity="0.87" d="M42.2 24.2L43.4 24.2L44.4 26.6L45.6 24.4L47.5 24.4L47.5 36.5L46.2 39.4L43 39.4L41.4 37L40.8 31L41.4 27.5Z"/>
+	<path fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.75" d="M42.5 13.2V24M46 13.2V24"/>
+	<path fill="#ffffff" fill-opacity="0.88" d="M31.2 21.8H33L35.2 26.4V45.6H29V26.4Z"/>
+</svg>

@@ -5,6 +5,7 @@
 #define T6_SOURCE "gfx_d3d/rb_postfx.cpp"
 #if defined(T6_STORE) && defined(T6_VULKAN)
 #include "gfx_d3d/r_store_local.h"
+#include "enhanced/render_targets.h"
 #define T6_GFX_ENGINE_HELPERS
 #include "enhanced/gfx_vk/engine_objects.h"
 #include <math.h>
@@ -879,14 +880,33 @@ void RB_BloomLDR(const GfxViewInfo *viewInfo)
     RB_SetBloomRemapConstants(&bloom);
     const bool hiQuality=store_r_bloomHiQuality!=nullptr?Dvar_GetBool(store_r_bloomHiQuality):false;
 
+    // P0124 (B0205): the scene on 720 lines first, the size the taps below are for. Four taps a quarter of a line of the
+    // new size out read every pixel of a scene of up to 2880 lines. The material is the one that averages and no more;
+    // the next pass's shader also squares and remaps the average, so it can't be the one that shrinks.
+    unsigned char source=7;
+    if(store_renderTargets[BLOOM_SOURCE_TARGET].image!=nullptr){
+        Store_SetPassTarget(BLOOM_SOURCE_TARGET);
+        Store_ClearTargetOnceForMultiGpu(BLOOM_SOURCE_TARGET,&gfxCmdBufContext.state->prim.device);
+        ++gfxCmdBufSourceState.constVersions[107];
+        gfxCmdBufSourceState.input.codeImages[28]=*sceneImage;
+        const float x=0.25f/Store_TargetWidth(BLOOM_SOURCE_TARGET);
+        const float y=0.25f/Store_TargetHeight(BLOOM_SOURCE_TARGET);
+        gfxCmdBufSourceState.input.consts[107][0]=-x;
+        gfxCmdBufSourceState.input.consts[107][1]=-y;
+        gfxCmdBufSourceState.input.consts[107][2]=x;
+        gfxCmdBufSourceState.input.consts[107][3]=y;
+        Store_BloomFilter(rgp.bloomDownsampleConvolution);
+        source=BLOOM_SOURCE_TARGET;
+    }
+
     // the scene into target 38: sixteen taps with r_bloomHiQuality, four without
     Store_SetPassTarget(38);
     Store_ClearTargetOnceForMultiGpu(38,&gfxCmdBufContext.state->prim.device);
     ++gfxCmdBufSourceState.constVersions[107];
-    gfxCmdBufSourceState.input.codeImages[28]=*sceneImage;
+    gfxCmdBufSourceState.input.codeImages[28]=source==7?*sceneImage:store_renderTargets[source].image;
     {
-        const float width=Store_TargetWidth(7);
-        const float height=Store_TargetHeight(7);
+        const float width=Store_TargetWidth(source);
+        const float height=Store_TargetHeight(source);
         const Material *material;
         if(hiQuality){
             ++gfxCmdBufSourceState.constVersions[108];
