@@ -20,6 +20,15 @@ struct clientsPositionArchive_t
 static_assert(sizeof(clientsPositionArchive_t) == 0x1D8, "clientsPositionArchive_t");
 static_assert(__builtin_offsetof(clientsPositionArchive_t, angles) == 0x100, "clientsPositionArchive_t.angles");
 
+// An entity in the collision world, by its number (CoDMPServer_PC's, 0x20 bytes there too)
+struct svEntity_s
+{
+	unsigned short worldSector;
+	unsigned short nextEntityInWorldSector;
+	unsigned char unknown4[0x20 - 0x4];
+};
+static_assert(sizeof(svEntity_s) == 0x20, "svEntity_s");
+
 struct server_t
 {
 	int state;  // serverState_t
@@ -32,7 +41,8 @@ struct server_t
 	int start_frameTime;
 	int checksumFeed;
 #ifdef T6_STORE
-	unsigned char unknown20[0xA610 - 0x20];  // models ..
+	unsigned char unknown20[0x2610 - 0x20];  // models ..
+	svEntity_s svEntities[MAX_GENTITIES];
 #else
 	unsigned char unknown20[0x9E10 - 0x20];  // models ..
 #endif
@@ -65,6 +75,7 @@ struct server_t
 #ifdef T6_STORE
 static_assert(sizeof(server_t) == 0x16090, "server_t");
 static_assert(__builtin_offsetof(server_t, allowNetPackets) == 0x11, "server_t.allowNetPackets");  // SV_RunEventLoop 1403D8010
+static_assert(__builtin_offsetof(server_t, svEntities) == 0x2610, "server_t.svEntities");  // SpectatorThink 140259FBB
 static_assert(__builtin_offsetof(server_t, gentities) == 0xA610, "server_t.gentities");
 static_assert(__builtin_offsetof(server_t, gameActorSize) == 0xA638, "server_t.gameActorSize");
 static_assert(__builtin_offsetof(server_t, bpsTotalBytes) == 0xA69C, "server_t.bpsTotalBytes");  // 1403E0DB0

@@ -141,7 +141,8 @@ struct playerState_s
 	unsigned int weaponShotCount;
 	unsigned int weaponShotCountLeft;
 	float fWeaponPosFrac;  // 0 at the hip, 1 aimed down the sights
-	unsigned char unknown1E4[0x1F8 - 0x1E4];
+	unsigned char unknown1E4[0x1F4 - 0x1E4];
+	int viewmodelIndex;
 	vec3_t viewangles;
 	int viewHeightTarget;
 	float viewHeightCurrent;

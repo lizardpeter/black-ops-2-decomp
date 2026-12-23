@@ -1945,6 +1945,7 @@ t6mp_msstore	140631190	matches	src/bgame/bg_slidemove_store.cpp	gjkcc_info_find;
 t6mp_msstore	140631230	matches	src/bgame/bg_slidemove_store.cpp	gjkcc_prolog; tests/differential/test_bg_movement_world.py
 t6mp_msstore	1406314C0	matches	src/bgame/bg_slidemove_store.cpp	gjkcc_epilog; tests/differential/test_bg_movement_world.py
 t6mp_msstore	1406F5110	matches	src/bgame/bg_mover_store.cpp	RestoreMovers; tests/differential/test_bg_movement_world.py
+t6mp_msstore	140259DB0	matches	src/game/g_active_store.cpp	SpectatorThink; tests/differential/test_g_active.py
 t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
 t6zm_msstore	1400A9AB0	matches	src/aim_assist/aim_assist.cpp	AimAssist_VirtualToScreenX (name made up; the same code as Store MP 1400A9AB0 (tools/match/twins.py)

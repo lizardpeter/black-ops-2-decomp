@@ -254,13 +254,22 @@ struct gclient_t
 	int forceSpectatorClient;    // sess
 	unsigned char unknown5418[0x5428 - 0x5418];
 	int connected;
-	unsigned char unknown542C[0x54E0 - 0x542C];
+	usercmd_s cmd;               // sess.cmd: the last command
+	unsigned char unknown5468[0x54E0 - 0x5468];
 	float moveSpeedScaleMultiplier;
-	unsigned char unknown54E4[0x54F4 - 0x54E4];
+	unsigned char unknown54E4[0x54E8 - 0x54E4];
+	int noSpectate;              // sess
+	unsigned char unknown54EC[0x54F4 - 0x54EC];
 	int team;                    // sess.cs.team
-	unsigned char unknown54F8[0x5684 - 0x54F8];
+	unsigned char unknown54F8[0x5680 - 0x54F8];
+	int spectatorClient;
 	int flags;
-	unsigned char unknown5688[0x56FC - 0x5688];
+	unsigned char unknown5688[0x568C - 0x5688];
+	bitarray<64> button_bits;
+	bitarray<64> oldbutton_bits;
+	bitarray<64> latched_button_bits;
+	bitarray<64> button_bitsSinceLastFrame;
+	unsigned char unknown56AC[0x56FC - 0x56AC];
 	float linkAnglesFrac;
 	unsigned char unknown5700[0x57F8 - 0x5700];
 #else
@@ -269,6 +278,11 @@ struct gclient_t
 };
 #ifdef T6_STORE
 static_assert(sizeof(gclient_t) == 0x57F8, "gclient_t");
+// SpectatorThink 140259DB0
+static_assert(__builtin_offsetof(gclient_t, cmd) == 0x542C, "gclient_t.sess.cmd");
+static_assert(__builtin_offsetof(gclient_t, noSpectate) == 0x54E8, "gclient_t.sess.noSpectate");
+static_assert(__builtin_offsetof(gclient_t, button_bits) == 0x568C, "gclient_t.button_bits");
+static_assert(__builtin_offsetof(gclient_t, button_bitsSinceLastFrame) == 0x56A4, "gclient_t.button_bitsSinceLastFrame");
 #else
 static_assert(sizeof(gclient_t) == 0x5808, "gclient_t");
 #endif
