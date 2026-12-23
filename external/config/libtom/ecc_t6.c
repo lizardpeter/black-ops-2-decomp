@@ -4,36 +4,37 @@
 
 int s_mp_rand_platform(void *out, size_t size);  /* random.c: 0 when it worked */
 
-/* The key as the game keeps it, in a bdECCKey with other fields right behind: the library's, less the pointer to the
-   curve. Only the functions below see it; the library gets its own. */
-typedef struct {
-	int type;
-	int index;
-	void *x, *y, *z, *k;
-} GameKey;
-_Static_assert(sizeof(GameKey) == 0x28, "bdECCKey holds one");
-
-static ecc_key FromGame(const GameKey *game)
+/* The game's key, as its older library has it: no pointer to the curve's numbers, which `index` tells. bdECCKey has room
+   for this and no more. Every call works on the library's own ecc_key, made from it. */
+typedef struct T6EccKey
 {
-	ecc_key key;
-	key.type = game->type;
-	key.idx = game->index;
-	key.dp = &ltc_ecc_sets[game->index];
-	key.pubkey.x = game->x;
-	key.pubkey.y = game->y;
-	key.pubkey.z = game->z;
-	key.k = game->k;
-	return key;
+	int type, index;
+	void *x, *y, *z, *k;
+} T6EccKey;
+_Static_assert(sizeof(T6EccKey) == 0x28, "bdECCKey holds one");
+
+static void Take(const T6EccKey *from, ecc_key *key)
+{
+	int curves = 0;
+	while (ltc_ecc_sets[curves].size)
+		++curves;
+	key->type = from->type;
+	key->idx = from->index;
+	key->dp = from->index >= 0 && from->index < curves ? &ltc_ecc_sets[from->index] : &ltc_ecc_sets[curves];
+	key->pubkey.x = from->x;
+	key->pubkey.y = from->y;
+	key->pubkey.z = from->z;
+	key->k = from->k;
 }
 
-static void ToGame(GameKey *game, const ecc_key *key)
+static void Give(const ecc_key *key, T6EccKey *to)
 {
-	game->type = key->type;
-	game->index = (int)(key->dp - ltc_ecc_sets);
-	game->x = key->pubkey.x;
-	game->y = key->pubkey.y;
-	game->z = key->pubkey.z;
-	game->k = key->k;
+	to->type = key->type;
+	to->index = (int)(key->dp - ltc_ecc_sets);  /* a key it makes has -1 here */
+	to->x = key->pubkey.x;
+	to->y = key->pubkey.y;
+	to->z = key->pubkey.z;
+	to->k = key->k;
 }
 
 static unsigned long SystemRandom(unsigned char *out, unsigned long size, prng_state *state)
@@ -49,20 +50,21 @@ static void SetUp(void)
 	prng_descriptor[0].read = SystemRandom;
 }
 
-int t6_ecc_make_key(int size, GameKey *game)
+int t6_ecc_make_key(int size, T6EccKey *to)
 {
 	ecc_key key;
 	int error;
 	SetUp();
 	if ((error = ecc_make_key(0, 0, size, &key)) == CRYPT_OK)
-		ToGame(game, &key);
+		Give(&key, to);
 	return error;
 }
 
-int t6_ecc_export(unsigned char *out, unsigned long *size, int type, const GameKey *game)
+int t6_ecc_export(unsigned char *out, unsigned long *size, int type, const T6EccKey *from)
 {
-	ecc_key key = FromGame(game);
+	ecc_key key;
 	SetUp();
+	Take(from, &key);
 	return ecc_export(out, size, type, &key);
 }
 
@@ -90,7 +92,7 @@ static int IsStrictPublicKey(const unsigned char *in, unsigned long size, ecc_ke
 	return right;
 }
 
-int t6_ecc_import(const unsigned char *in, unsigned long size, GameKey *game)
+int t6_ecc_import(const unsigned char *in, unsigned long size, T6EccKey *to)
 {
 	ecc_key key;
 	int error;
@@ -101,20 +103,23 @@ int t6_ecc_import(const unsigned char *in, unsigned long size, GameKey *game)
 		ecc_free(&key);
 		return CRYPT_INVALID_PACKET;
 	}
-	ToGame(game, &key);
+	Give(&key, to);
 	return CRYPT_OK;
 }
 
-void t6_ecc_free(GameKey *game)
+void t6_ecc_free(const T6EccKey *from)
 {
-	ecc_key key = FromGame(game);
+	ecc_key key;
 	SetUp();
+	Take(from, &key);
 	ecc_free(&key);
 }
 
-int t6_ecc_shared_secret(const GameKey *own, const GameKey *theirs, unsigned char *out, unsigned long *size)
+int t6_ecc_shared_secret(const T6EccKey *own, const T6EccKey *theirs, unsigned char *out, unsigned long *size)
 {
-	ecc_key private_key = FromGame(own), public_key = FromGame(theirs);
+	ecc_key ours, peers;
 	SetUp();
-	return ecc_shared_secret(&private_key, &public_key, out, size);
+	Take(own, &ours);
+	Take(theirs, &peers);
+	return ecc_shared_secret(&ours, &peers, out, size);
 }

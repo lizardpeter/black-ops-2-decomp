@@ -151,13 +151,34 @@ past its table (B0117).
 **P0120, sharp text (B0206).** The game ships its fonts for a 720-line screen only and stretches them. The enhanced build
 makes the font texture again when the fonts load and when the resolution changes:
 
-- **The letters** are drawn from outlines recovered from the game's own largest font. All its fonts but the console's are
+- **The letters** are drawn from the typeface's own outlines if the computer has it (P0121). It is Agency FB Bold: with
+  each letter put where the game's is, the median difference is 6% of full coverage, and 40% or more for another face.
+  `AGENCYB.TTF`, which Microsoft Office installs, is looked for next to the enhanced DLL, in Windows' fonts and in the
+  user's own. It is used only if its letters match the game's. It isn't ours to give out: never commit or package it.
+- **Without that file** they are drawn from outlines recovered from the game's own largest font. All its fonts but the console's are
   that typeface, the italics slanted by 20 degrees (measured: each size matches the large one's shapes), so small text has
   the large letters' detail.
 - **The size** is twice the screen's, with mips. The second mip is the screen's own size, one texel a pixel for text at its
   normal size; larger text has the first to draw from.
 - **The layout** doesn't change: every letter keeps its place in the texture, its size and its spacing.
 - It takes about a second of processor time, on eight threads, once.
+
+**P0122, HUD pictures from shapes (B0207).** The HUD's art was made for 720 lines too. `art/hud/` holds our own drawings
+of the plain shapes, one SVG for each of the game's images, named after it and with its size as the viewBox:
+
+- **So far:** the ammo and score digits, the line and slash between them, the frames in the bottom corners and what is
+  behind them, and the scorestreak display (24 images). Emblems, medals, camouflage and weapon pictures aren't redrawn.
+- **To change one:** edit the SVG in any editor and run `python3 tools/art/pack.py`, which says what of SVG it understands
+  and refuses the rest. It writes `enhanced/gfx_d3d/hud_art_data.cpp`; the test fails if that is out of date.
+- **In the game:** when one of these images loads it is drawn at about twice the size it has on the screen, with mips.
+  The texture coordinates stay, so nothing that places it changes. A change of resolution counts from the next start.
+- **How close:** drawn at the original's size, digits and boxes differ from the game's by 1 to 3% of full brightness (root mean
+  square). The honeycomb's fade is by eye.
+- The eleven `hud_mp_num_big_*_white` pictures of digits and the slash are empty in the game's files, and stay so.
+
+**Keys between players (P0140).** The exe's `ecc_key` is 0x28 bytes; libtomcrypt 1.18.2's has a pointer to the curve more.
+The first version of P0140 (22 December 2026) wrote the longer one over the game's, 8 bytes past its end, and the game
+crashed as it started. `ecc_t6.c` now turns one form into the other, and the test watches the bytes after the key.
 
 **Registers the exe keeps across calls.** The Store exes are built with link-time code generation, which keeps values in
 volatile registers across a call when it knows the callee leaves them alone. The replacements for R_CullBoxLeaf (P0070)

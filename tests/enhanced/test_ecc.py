@@ -4,6 +4,7 @@ DemonWare's own class (bdECCKey::init, exportKey, generateSharedSecret, the exe'
 enhanced run the exe's five libtomcrypt functions jump to the DLL's, as the loader makes them. The random bytes are the
 test's, so a run can be repeated and its private key is known. A P-224 of the test's own checks the results.
 - a key and a secret are the right ones, and the original and the enhanced agree on a secret in both directions;
+- a key takes the room the game has for one, 0x28 bytes, and what follows it stays;
 - keys that are damaged, off the curve, out of range or private are refused, and nothing is leaked.
 """
 import hashlib
@@ -28,11 +29,12 @@ ALLOCATOR = {"t6mp_msstore": 0x140D55E88, "t6zm_msstore": 0x140D53F08}
 
 DRIVER_SOURCE = r"""
 typedef unsigned char u8; typedef unsigned int u32;
-typedef struct { int ready, pad; u8 key[0x28]; } Key;
+typedef struct { int ready, pad; u8 key[0x28], after[16]; } Key;
 typedef struct { u8 (*init)(Key *); u8 (*export)(Key *, u8 *, u32 *); u8 (*secret)(Key *, u8 *, u32, u8 *, u32);
-                 u8 *theirs; u32 count, made, exported, size; Key key; u8 after[16], ours[100]; } Job;
+                 u8 *theirs; u32 count, made, exported, size; Key key; u8 ours[100]; } Job;
 /* `theirs` is `count` keys of 100 bytes, each answered with a byte and 24 or more of secret in its place */
 int Exchange(Job *j) {
+    for (int k = 0; k < 16; k++) j->key.after[k] = 0x5A;
     j->made = j->init(&j->key); if (!j->made) return 1;
     j->size = 100; j->exported = j->export(&j->key, j->ours, &j->size);
     for (u32 i = 0; i < j->count; i++) {
@@ -45,8 +47,7 @@ int Exchange(Job *j) {
 """
 AREA, AREA_SIZE = 0x70000000, 0x400000  # mapped on first use, and not rolled back after a call: results, then the heap
 JOB, KEYS, HEAP = AREA, AREA + 0x1000, AREA + 0x10000
-AFTER = 8 * 4 + 16 + 0x30                 # what the game keeps behind a key
-JOB_SIZE = AFTER + 16 + 100
+JOB_SIZE = 8 * 4 + 16 + 0x40 + 100
 
 P = 2 ** 224 - 2 ** 96 + 1
 N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFF16A2E0B8F03E13DD29455C5C2A3D
@@ -168,8 +169,7 @@ def exchange(ctx, enhanced, seed, theirs):
         numbers, descriptor = NUMBERS[ctx.build]
         w.write(numbers, bytes(mu.mem_read(descriptor, 0x1D0)))
         mu.mem_write(KEYS, b"".join(theirs))
-        mu.mem_write(JOB, struct.pack("<4QI", *functions, KEYS, len(theirs)).ljust(AFTER, b"\0")
-                     + bytes([0x5A] * 16 + [0] * 100))
+        mu.mem_write(JOB, struct.pack("<4QI", *functions, KEYS, len(theirs)).ljust(JOB_SIZE, b"\0"))
     forget()
     result = ctx.m.call(OBJECTS + entry, [JOB], "int", setup, {log: lambda mu: 0}, limit=0,
                         at={ctx.enhanced("ecc_make_key"): lambda mu: (entered.append(1), seen.update(live))})
@@ -178,7 +178,7 @@ def exchange(ctx, enhanced, seed, theirs):
     assert bool(entered) == enhanced, "the wrong library ran"
     job = bytes(mu.mem_read(JOB, JOB_SIZE))
     assert struct.unpack_from("<4I", job, 32)[1:] == (1, 1, 100), struct.unpack_from("<4I", job, 32)
-    assert job[AFTER:AFTER + 16] == b"\x5A" * 16, "written past the end of the game's key"
+    assert job[96:112] == b"\x5A" * 16, "written past the key: " + job[96:112].hex()
     answers = [bytes(mu.mem_read(KEYS + 100 * i, 29)) for i in range(len(theirs))]
     if enhanced:  # what is left is the key's own four numbers, a structure and its digits each
         assert len(live) - len(seen) == 8, len(live) - len(seen)

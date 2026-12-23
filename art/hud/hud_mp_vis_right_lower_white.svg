@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 128">
+	<title>The shade behind the ammo</title>
+	<defs>
+		<linearGradient id="shade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="212" y2="0">
+			<stop offset="0" stop-color="#000000" stop-opacity="0.112"/>
+			<stop offset="0.113" stop-color="#000000" stop-opacity="0.112"/>
+			<stop offset="0.189" stop-color="#000000" stop-opacity="0.102"/>
+			<stop offset="0.302" stop-color="#000000" stop-opacity="0.082"/>
+			<stop offset="0.415" stop-color="#000000" stop-opacity="0.053"/>
+			<stop offset="0.491" stop-color="#000000" stop-opacity="0.035"/>
+			<stop offset="0.604" stop-color="#000000" stop-opacity="0.025"/>
+			<stop offset="0.717" stop-color="#000000" stop-opacity="0.02"/>
+			<stop offset="0.755" stop-color="#000000" stop-opacity="0.016"/>
+			<stop offset="0.83" stop-color="#000000" stop-opacity="0.004"/>
+			<stop offset="0.943" stop-color="#000000" stop-opacity="0.003"/>
+			<stop offset="1" stop-color="#000000" stop-opacity="0"/>
+		</linearGradient>
+	</defs>
+	<path fill="url(#shade)" d="M24.2 47L212 47L212 105.5L52 105.5Q32.8 89 24.2 47Z"/>
+</svg>

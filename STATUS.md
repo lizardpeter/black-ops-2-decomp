@@ -52,15 +52,15 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 
 | status | functions | reached |
 |---|---:|---|
-| located | 15,978 | ████████████████████ 100.00% |
-| named | 855 | █░░░░░░░░░░░░░░░░░░░ 5.72% |
+| located | 15,974 | ████████████████████ 100.00% |
+| named | 860 | █░░░░░░░░░░░░░░░░░░░ 5.75% |
 | typed | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.68% |
 | decompiled | 59 | ░░░░░░░░░░░░░░░░░░░░ 0.68% |
 | compiles | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.33% |
 | matches | 56 | ░░░░░░░░░░░░░░░░░░░░ 0.33% |
 | integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
 
-16,948 functions known. Reconstructed (decompiled or better): 115.
+16,949 functions known. Reconstructed (decompiled or better): 115.
 
 ## t6sp_msstore
 

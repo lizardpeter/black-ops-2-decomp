@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>The brackets around the chosen scorestreak</title>
+	<defs>
+		<filter id="halo" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.2"/></filter>
+	</defs>
+	<rect width="64" height="64" fill="#000000"/>
+	<path fill="#103030" filter="url(#halo)" d="M8.98 17L58.5 17L58.03 22.2L56.5 22.2L56.5 18.43L10.06 18.43L9.06 22.2L7.53 22.2Z"/>
+	<path fill="#f2ffff" d="M8.98 17L58.5 17L58.03 22.2L56.5 22.2L56.5 18.43L10.06 18.43L9.06 22.2L7.53 22.2Z"/>
+	<path fill="#103030" filter="url(#halo)" d="M5.85 42.39L7.61 42.39L7.61 45.73L54.59 45.73L54.59 42.39L56.35 42.39L55.48 47.27L5.37 47.27Z"/>
+	<path fill="#f2ffff" d="M5.85 42.39L7.61 42.39L7.61 45.73L54.59 45.73L54.59 42.39L56.35 42.39L55.48 47.27L5.37 47.27Z"/>
+</svg>

@@ -8,8 +8,8 @@
 //
 // Here DLC 5 is registered right after DLC 4 when zone\all\dlc5_load_zm.ff is in the game's folder. It was never sold,
 // so the files are what decides, not the Season Pass. The rest is the game's own code: it loads dlc5_load_zm, whose map
-// and start location tables, names and pictures take the place of patch_zm's (P0152$
-// in Store MP). docs/enhanced-build.md, "The unreleased Zombies maps", has the files.
+// and start location tables, names and pictures take the place of patch_zm's (P0152). docs/enhanced-build.md, "The
+// unreleased Zombies maps", has the files.
 #if defined(T6_STORE) && defined(T6_STORE_ZM)
 #include "client/client.h"
 
