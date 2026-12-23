@@ -37,6 +37,17 @@ def warnings(w, rnd):
     w.u64(at(RGP) + 0x9CC8, 0x7777000)
 
 
+def activity(w, rnd):
+    begin(w, rnd)
+    for address in (0x142D72DE0, 0x142D66F70):  # g_lobbyData's and g_partyData's inParty
+        w.write(at(address) + 0xA094, struct.pack("<i", rnd.choice((0, 0, 1, 0x100))))
+    noise = lambda used: rnd.getrandbits(32) & ~used
+    flag = lambda *bits: sum(b for b in bits if rnd.random() < 0.3)
+    w.write(at(0x143ED9A14), struct.pack("<I", noise(3) | flag(1, 2)))
+    w.write(at(0x143ED8224), struct.pack("<I", rnd.choice((0, noise(0x6E))) | flag(2, 4, 8, 0x20, 0x40)))
+    w.write(at(0x141EF91E0), struct.pack("<I", noise(1) | rnd.randrange(2)))
+
+
 def clock(m, mu):
     """Each call is 7 ms later, so how often and when it is read shows."""
     record(b"time")
@@ -61,4 +72,5 @@ CASES = [
     one("sub_1403B6FA0", 300, warnings, lambda rnd: [rnd.randrange(14), rnd.choice((0, 3000, 3000, -50)), ("q", STRINGS + 0x600)],
         fakes={"G_ExitAfterConnectPaths": called(b"exit", result=some(0, 0, 0, 0, 1)),
                "Material_RegisterHandle": called(b"load", *"siii", result=some(0, 0x55550000))}, imports=IMPORTS),
+    one("sub_140430860", 400, activity, lambda rnd: [], "int"),
 ]
