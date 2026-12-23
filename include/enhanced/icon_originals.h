@@ -1,7 +1,7 @@
-// enhanced/gfx_d3d/icon_originals.cpp: the HUD's small icons and the larger pictures of the same things (P0123).
+// enhanced/gfx_d3d/icon_originals.cpp: the HUD's and menus' small icons and the larger pictures of the same things (P0123).
 #pragma once
 
-const int ICON_COUNT = 17;
+const int ICON_COUNT = 19;
 int IconNamed(const char *imageName, bool large);  // which icon's small or large picture this image is, or -1
 const char *SmallIconName(int icon);
 

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>The bracket at the side of what is chosen</title>
+	<defs>
+		<linearGradient id="fall" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="9" y2="0">
+			<stop offset="0" stop-color="#3c1606"/>
+			<stop offset="1" stop-color="#0c0401"/>
+		</linearGradient>
+	</defs>
+	<rect width="64" height="64" fill="#000000"/>
+	<path fill="url(#fall)" d="M0 8.8L8.9 1.4V62.4L0 55.2Z"/>
+	<path fill="none" stroke="#8b3a12" stroke-width="1" d="M9 1.4L0.5 8.8V55.2L9 62.4"/>
+</svg>

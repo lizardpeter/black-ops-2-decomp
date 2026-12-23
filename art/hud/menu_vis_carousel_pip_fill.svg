@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<title>The page shown</title>
+	<defs>
+		<filter id="soft" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.2"/></filter>
+		<radialGradient id="light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(17 18) scale(12 12)">
+			<stop offset="0" stop-color="#f28a20"/>
+			<stop offset="0.6" stop-color="#ec7a14"/>
+			<stop offset="1" stop-color="#d8560a"/>
+		</radialGradient>
+	</defs>
+	<rect width="32" height="32" fill="#000000"/>
+	<path fill="#421504" filter="url(#soft)" d="M16.5 3.4L29.5 16.4L16.5 29.4L3.5 16.4Z"/>
+	<path fill="url(#light)" d="M16.5 4.5L28.4 16.4L16.5 28.3L4.6 16.4Z"/>
+</svg>
