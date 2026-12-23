@@ -15,6 +15,7 @@
 //   renderer's P0034, so only where the renderer registered r_displayRefreshRate: Highest or a rate the monitor lists at the resolution, labelled with the rate the
 //   display runs at; disabled outside exclusive fullscreen; a change asks for Apply and restarts the renderer like a
 //   resolution change).
+// The message of the day's menu shows no spinner for a picture there isn't (P0162).
 // Zombies also gets the menus' side of map packs with more start locations than the game has room for (P0151).
 // Lua source is read by the reader below, which hands the text over once per load (the original's reader never ends a
 // chunk: B0124). The new rows set their dvars directly, which t6_enhanced.cfg keeps (P0023). Everything else is the original's.
@@ -258,6 +259,25 @@ if TheaterLobby and TheaterLobby.RenderComplete and not TheaterLobby.T6EnhancedR
 		lobby:openPopup("popup_render_complete", event.controller, {
 			message = "Your video has been saved in " .. UIExpression.DvarString(nil, "t6_videosFolder")
 		})
+	end
+end
+
+-- The message of the day's pictures (P0162, B0166): once the list of them is here, the original shows each picture's
+-- place and starts its download even when the message has no picture or names one that isn't listed (both give the file
+-- ID "0"), and the loading spinner there never ends. Without its name the original leaves a picture hidden, as it is
+-- made.
+pcall(require, "T6.Menus.MOTD")
+local MOTD = CoD.MOTD
+if MOTD and MOTD.DescriptorsDone and MOTD.GetImageFileID and not MOTD.T6EnhancedPictures then
+	MOTD.T6EnhancedPictures = true
+	local descriptorsDone = MOTD.DescriptorsDone
+	MOTD.DescriptorsDone = function(menu, event)
+		for _, name in ipairs({ "imageID", "bannerImageID" }) do
+			if menu[name] ~= nil and (MOTD.GetImageFileID(menu[name]) or "0") == "0" then
+				menu[name] = nil
+			end
+		end
+		return descriptorsDone(menu, event)
 	end
 end
 )lua"
