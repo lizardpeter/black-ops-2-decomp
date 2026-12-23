@@ -1052,9 +1052,9 @@ t6sp_msstore	1402AD340	matches	src/game/g_scr_main_store.cpp	GScr_IsEMPJammed; t
 t6sp_msstore	1402AF7D0	matches	src/game/g_scr_main_store.cpp	ScrCmd_SendAIScriptVals; the same code as Store MP 1402C9AD0 (tools/match/twins.py)
 t6sp_msstore	1402E3C90	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetSeatFiringOrigin; the same code as Store MP 14032E130 (tools/match/twins.py)
 t6sp_msstore	1402E3D10	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetSeatFiringAngles; the same code as Store MP 14032E1B0 (tools/match/twins.py)
-t6sp_msstore	1402F1520	matches	src/game/actor_script_cmd_store.cpp	Scr_UnsetTurretNode; the same code as Store MP 14054E690 (tools/match/twins.py)
-t6sp_msstore	1402F4980	matches	src/game/actor_script_cmd_store.cpp	Scr_SetEnableNode; the same code as Store MP 140551D90 (tools/match/twins.py)
-t6sp_msstore	1402F5080	matches	src/game/actor_script_cmd_store.cpp	Scr_GetPathnode; the same code as Store MP 140552600 (tools/match/twins.py)
+t6sp_msstore	1402F1520	matches	src/game/pathnode_store.cpp	Scr_UnsetTurretNode; the same code as Store MP 14054E690 (tools/match/twins.py)
+t6sp_msstore	1402F4980	matches	src/game/pathnode_store.cpp	Scr_SetEnableNode; the same code as Store MP 140551D90 (tools/match/twins.py)
+t6sp_msstore	1402F5080	matches	src/game/pathnode_store.cpp	Scr_GetPathnode; the same code as Store MP 140552600 (tools/match/twins.py)
 t6sp_msstore	1404D91E0	matches	src/clientscript/cscr_vm_store.cpp	Scr_ClearOutParams; the same code as Store MP 140513100 (tools/match/twins.py)
 t6sp_msstore	1404E29A0	matches	src/clientscript/cscr_vm_store.cpp	Scr_IsSystemActive; the same code as Store MP 14051C970 (tools/match/twins.py)
 t6sp_msstore	1404E29D0	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetInt; the same code as Store MP 14051C9A0 (tools/match/twins.py)
@@ -1768,9 +1768,9 @@ t6mp_msstore	140546290	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_Clea
 t6mp_msstore	140546390	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_SetFlashBanged; tests/differential/test_script_commands.py
 t6mp_msstore	140546760	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_AllowPitchAngle; tests/differential/test_script_commands.py
 t6mp_msstore	1405468B0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_StartScriptedAnim; tests/differential/test_script_commands.py
-t6mp_msstore	14054E690	matches	src/game/actor_script_cmd_store.cpp	Scr_UnsetTurretNode; tests/differential/test_script_commands.py
-t6mp_msstore	140551D90	matches	src/game/actor_script_cmd_store.cpp	Scr_SetEnableNode; tests/differential/test_script_commands.py
-t6mp_msstore	140552600	matches	src/game/actor_script_cmd_store.cpp	Scr_GetPathnode; tests/differential/test_script_commands.py
+t6mp_msstore	14054E690	matches	src/game/pathnode_store.cpp	Scr_UnsetTurretNode; tests/differential/test_script_commands.py
+t6mp_msstore	140551D90	matches	src/game/pathnode_store.cpp	Scr_SetEnableNode; tests/differential/test_script_commands.py
+t6mp_msstore	140552600	matches	src/game/pathnode_store.cpp	Scr_GetPathnode; tests/differential/test_script_commands.py
 t6mp_msstore	140559F50	matches	src/game/g_scr_main_store.cpp	SentientScr_ReadOnly; tests/differential/test_script_commands.py
 t6mp_msstore	1404188F0	matches	src/ui/ui_shared_store.cpp	Script_SetBackground; tests/differential/test_ui_shared.py
 t6mp_msstore	14041A420	matches	src/ui/ui_shared_store.cpp	Script_Show; tests/differential/test_ui_shared.py
@@ -2100,6 +2100,26 @@ t6mp_msstore	140307C40	matches	src/game_mp/g_utils_mp_store.cpp	G_MaterialIndex;
 t6mp_msstore	140307D70	matches	src/game_mp/g_utils_mp_store.cpp	G_ModelIndex; tests/differential/test_hudelem_commands.py
 t6mp_msstore	1403084E0	matches	src/game_mp/g_utils_mp_store.cpp	G_RumbleIndex; tests/differential/test_hudelem_commands.py
 t6mp_msstore	140309E20	matches	src/game_mp/g_utils_mp_store.cpp	G_InitGentity; tests/differential/test_hudelem_commands.py
+t6mp_msstore	140541720	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_UseReacquireNode; tests/differential/test_actor_commands.py
+t6mp_msstore	1405419F0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_ReacquireMove; tests/differential/test_actor_commands.py
+t6mp_msstore	140541BB0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_SetLookAtAnimNodes; tests/differential/test_actor_commands.py
+t6mp_msstore	140541C30	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_SetLookAt; tests/differential/test_actor_commands.py
+t6mp_msstore	140542130	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_LastKnownTime; tests/differential/test_actor_commands.py
+t6mp_msstore	140543150	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_AllowedStances; tests/differential/test_actor_commands.py
+t6mp_msstore	140544220	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_LerpPosition; tests/differential/test_actor_commands.py
+t6mp_msstore	1405445A0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_GetHitYaw; tests/differential/test_actor_commands.py
+t6mp_msstore	140544FF0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_SetGoalVolume; tests/differential/test_actor_commands.py
+t6mp_msstore	1405462E0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_GetPerfectInfo; tests/differential/test_actor_commands.py
+t6mp_msstore	1405466A0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_SetTalkToSpecies; tests/differential/test_actor_commands.py
+t6mp_msstore	140546820	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_SetAnimState; tests/differential/test_actor_commands.py
+t6mp_msstore	140547BF0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_GetAnimSubStateCountFromASD; tests/differential/test_actor_commands.py
+t6mp_msstore	14054E230	matches	src/game/pathnode_store.cpp	Scr_SetNodePriority; tests/differential/test_actor_commands.py
+t6mp_msstore	14054E5C0	matches	src/game/pathnode_store.cpp	Scr_SetTurretNode; tests/differential/test_actor_commands.py
+t6mp_msstore	140550460	matches	src/game/pathnode_store.cpp	Scr_GetNode; tests/differential/test_actor_commands.py
+t6mp_msstore	140551B00	matches	src/game/pathnode_store.cpp	ScrCmd_SetDangerousNode; tests/differential/test_actor_commands.py
+t6mp_msstore	140551BE0	matches	src/game/pathnode_store.cpp	ScrCmd_IsDangerousNode; tests/differential/test_actor_commands.py
+t6mp_msstore	140551DE0	matches	src/game/pathnode_store.cpp	Scr_LinkNodes; tests/differential/test_actor_commands.py
+t6mp_msstore	140555640	matches	src/game/pathnode_store.cpp	Path_ConnectPathsForEntity; tests/differential/test_actor_commands.py
 t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
 t6zm_msstore	1400A9AB0	matches	src/aim_assist/aim_assist.cpp	AimAssist_VirtualToScreenX (name made up; the same code as Store MP 1400A9AB0 (tools/match/twins.py)
@@ -2607,9 +2627,9 @@ t6zm_msstore	140547420	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_Clea
 t6zm_msstore	140547520	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_SetFlashBanged; the same code as Store MP 140546390 (tools/match/twins.py)
 t6zm_msstore	1405478F0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_AllowPitchAngle; the same code as Store MP 140546760 (tools/match/twins.py)
 t6zm_msstore	1405479B0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_StartScriptedAnim; the same code as Store MP 1405468B0 (tools/match/twins.py)
-t6zm_msstore	14054F5D0	matches	src/game/actor_script_cmd_store.cpp	Scr_UnsetTurretNode; the same code as Store MP 14054E690 (tools/match/twins.py)
-t6zm_msstore	140552CD0	matches	src/game/actor_script_cmd_store.cpp	Scr_SetEnableNode; the same code as Store MP 140551D90 (tools/match/twins.py)
-t6zm_msstore	140553580	matches	src/game/actor_script_cmd_store.cpp	Scr_GetPathnode; the same code as Store MP 140552600 (tools/match/twins.py)
+t6zm_msstore	14054F5D0	matches	src/game/pathnode_store.cpp	Scr_UnsetTurretNode; the same code as Store MP 14054E690 (tools/match/twins.py)
+t6zm_msstore	140552CD0	matches	src/game/pathnode_store.cpp	Scr_SetEnableNode; the same code as Store MP 140551D90 (tools/match/twins.py)
+t6zm_msstore	140553580	matches	src/game/pathnode_store.cpp	Scr_GetPathnode; the same code as Store MP 140552600 (tools/match/twins.py)
 t6zm_msstore	140419C10	matches	src/ui/ui_shared_store.cpp	Script_SetBackground; the same code as Store MP 1404188F0 (tools/match/twins.py)
 t6zm_msstore	14041B740	matches	src/ui/ui_shared_store.cpp	Script_Show; the same code as Store MP 14041A420 (tools/match/twins.py)
 t6zm_msstore	14041B7E0	matches	src/ui/ui_shared_store.cpp	Script_Hide; the same code as Store MP 14041A4C0 (tools/match/twins.py)

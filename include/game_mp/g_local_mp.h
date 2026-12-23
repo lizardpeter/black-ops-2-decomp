@@ -92,6 +92,11 @@ struct entityState_s
 		short animState;                   // un2.animState.state: a player's vehicle's flags
 		struct
 		{
+			unsigned short state;
+			unsigned char subState;
+		} actorAnimState;                  // un2.animState
+		struct
+		{
 			int legsAnim;
 			int torsoAnim;
 		} anim;                            // un2.anim
@@ -146,7 +151,15 @@ struct sentient_t
 {
 	gentity_t *ent;
 	int eTeam;
+#ifdef T6_STORE
+	unsigned char unknownC[0x40 - 0xC];
+	EntHandle targetEnt;
+	unsigned char unknown44[0xA0 - 0x44];
+#endif
 };
+#ifdef T6_STORE
+static_assert(sizeof(sentient_t) == 0xA0, "sentient_t");
+#endif
 #ifdef T6_STORE
 // game/g_vehicle.cpp: a vehicle's physics, as far as reconstructed code reads it (offsets from the Store's accesses)
 struct VehicleParameter
@@ -380,7 +393,8 @@ struct gentity_t
 	void *tagInfo;
 	unsigned char unknown2D8[0x330 - 0x2D8];
 	XAnimTree_s *pAnimTree;
-	unsigned char unknown338[0x350 - 0x338];
+	unsigned short disconnectedLinks;
+	unsigned char unknown33A[0x350 - 0x33A];
 	gentity_t *nextFree;
 	int birthTime;
 	unsigned char unknown35C[0x368 - 0x35C];
@@ -547,7 +561,8 @@ struct level_locals_t
 	gentity_t *firstFreeEnt;
 	gentity_t *lastFreeEnt;
 #ifdef T6_STORE
-	unsigned char unknown28[0x50 - 0x28];
+	unsigned char unknown28[0x48 - 0x28];
+	sentient_t *sentients;
 	actor_t *actors;
 	unsigned char unknown58[0x60 - 0x58];
 	bot_t *bots;
