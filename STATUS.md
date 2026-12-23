@@ -54,15 +54,15 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 
 | status | functions | reached |
 |---|---:|---|
-| located | 15,424 | ████████████████████ 100.00% |
-| named | 766 | ██░░░░░░░░░░░░░░░░░░ 9.29% |
-| typed | 0 | █░░░░░░░░░░░░░░░░░░░ 4.79% |
-| decompiled | 3 | █░░░░░░░░░░░░░░░░░░░ 4.79% |
-| compiles | 0 | █░░░░░░░░░░░░░░░░░░░ 4.77% |
-| matches | 811 | █░░░░░░░░░░░░░░░░░░░ 4.77% |
+| located | 14,799 | ████████████████████ 100.00% |
+| named | 1,437 | ███░░░░░░░░░░░░░░░░░ 13.20% |
+| typed | 0 | █░░░░░░░░░░░░░░░░░░░ 4.77% |
+| decompiled | 3 | █░░░░░░░░░░░░░░░░░░░ 4.77% |
+| compiles | 0 | █░░░░░░░░░░░░░░░░░░░ 4.76% |
+| matches | 811 | █░░░░░░░░░░░░░░░░░░░ 4.76% |
 | integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
 
-17,004 functions known. Reconstructed (decompiled or better): 814.
+17,050 functions known. Reconstructed (decompiled or better): 814.
 
 **Source known: 2,435 functions, 14.3% (12.8% of the code).** That adds the 1,621 functions shown to be from the open-source libraries in `external/` ([how](docs/external-libraries.md#how-much-of-the-exes-is-theirs)). Nobody has to decompile those, but the exe's copies aren't tested against that source yet, so they aren't in the table.
 
@@ -72,15 +72,15 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 
 | status | functions | reached |
 |---|---:|---|
-| located | 13,213 | ████████████████████ 100.00% |
-| named | 523 | █░░░░░░░░░░░░░░░░░░░ 7.23% |
+| located | 12,911 | ████████████████████ 100.00% |
+| named | 837 | ██░░░░░░░░░░░░░░░░░░ 9.42% |
 | typed | 0 | █░░░░░░░░░░░░░░░░░░░ 3.55% |
 | decompiled | 6 | █░░░░░░░░░░░░░░░░░░░ 3.55% |
 | compiles | 0 | █░░░░░░░░░░░░░░░░░░░ 3.51% |
 | matches | 500 | █░░░░░░░░░░░░░░░░░░░ 3.51% |
 | integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
 
-14,242 functions known. Reconstructed (decompiled or better): 506.
+14,254 functions known. Reconstructed (decompiled or better): 506.
 
 **Source known: 1,733 functions, 12.2% (10.4% of the code).** That adds the 1,227 functions shown to be from the open-source libraries in `external/` ([how](docs/external-libraries.md#how-much-of-the-exes-is-theirs)). Nobody has to decompile those, but the exe's copies aren't tested against that source yet, so they aren't in the table.
 
