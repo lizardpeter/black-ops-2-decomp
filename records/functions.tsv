@@ -2176,3 +2176,7 @@ t6zm_msstore	1405479B0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_Star
 t6zm_msstore	14054F5D0	matches	src/game/actor_script_cmd_store.cpp	Scr_UnsetTurretNode; the same code as Store MP 14054E690 (tools/match/twins.py)
 t6zm_msstore	140552CD0	matches	src/game/actor_script_cmd_store.cpp	Scr_SetEnableNode; the same code as Store MP 140551D90 (tools/match/twins.py)
 t6zm_msstore	140553580	matches	src/game/actor_script_cmd_store.cpp	Scr_GetPathnode; the same code as Store MP 140552600 (tools/match/twins.py)
+t6mp_msstore	14071D4D0	matches	src/gfx_d3d/r_front_end_dvars_store.cpp	R_UpdateFrontEndDvarOptions; tests/differential/test_r_front_end_dvars.py
+t6zm_msstore	14071B080	matches	src/gfx_d3d/r_front_end_dvars_store.cpp	R_UpdateFrontEndDvarOptions; the same code as Store MP 14071D4D0 (tools/match/twins.py)
+t6mp_msstore	14048FD20	matches	src/webm/webm_stream_store.cpp	WebMRTEnc_DisableAsync; tests/differential/test_r_front_end_dvars.py
+t6zm_msstore	140490A10	matches	src/webm/webm_stream_store.cpp	WebMRTEnc_DisableAsync; the same code as Store MP 14048FD20 (tools/match/twins.py)

@@ -10,6 +10,7 @@
 #ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
 #include "gfx_d3d/r_pipeline_state_store.h"
+#include "webm/webm_capture_store.h"
 #include <string.h>
 
 extern int store_webmCaptureWidth;              // 144261AF0 (names made up): the stream's frame size
@@ -87,6 +88,27 @@ void WebM_Capture_CreateTargets()
             store_webmCaptureTexture,&viewDesc,&store_webmCaptureView);  // CreateRenderTargetView
     }
     store_webmCaptureFrameCount=0;
+}
+
+// Inlined in WebMRTEnc_DisableAsync (14048FD20): what WebM_Capture_CreateTargets made. The next capture makes it again.
+void WebM_Capture_ReleaseTargets()
+{
+    if(store_webmCaptureTexture!=nullptr){
+        T6_COM_CALL(store_webmCaptureTexture,2,unsigned long(WINAPI *)(void *));  // Release
+        store_webmCaptureTexture=nullptr;
+    }
+    if(store_webmCaptureStaging[0]!=nullptr){
+        T6_COM_CALL(store_webmCaptureStaging[0],2,unsigned long(WINAPI *)(void *));  // Release
+        store_webmCaptureStaging[0]=nullptr;
+    }
+    if(store_webmCaptureStaging[1]!=nullptr){
+        T6_COM_CALL(store_webmCaptureStaging[1],2,unsigned long(WINAPI *)(void *));  // Release
+        store_webmCaptureStaging[1]=nullptr;
+    }
+    if(store_webmCaptureView!=nullptr){
+        T6_COM_CALL(store_webmCaptureView,2,unsigned long(WINAPI *)(void *));  // Release
+        store_webmCaptureView=nullptr;
+    }
 }
 
 // 1404B0F70 (name made up): the capture draw's shaders, full-screen quad, input layout and states, and the event
