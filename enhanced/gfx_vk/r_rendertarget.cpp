@@ -6,6 +6,7 @@
 // r_extra_cam_targets.cpp and r_image_release.cpp.
 #define T6_SOURCE "gfx_d3d/r_rendertarget.cpp"
 #if defined(T6_STORE) && defined(T6_VULKAN)
+#include "enhanced/render_targets.h"
 #include "gfx_d3d/r_store_local.h"
 #include "gfx_d3d/r_extra_cam_targets.h"
 #include "gfx_d3d/r_image_release.h"
@@ -102,6 +103,27 @@ extern "C" void Store_ImageSetupRenderTarget(int index, unsigned width, unsigned
 		target->colorView = texture != nullptr ? View(texture, format == 27 ? 28u : format, 0) : nullptr;
 	target->height = static_cast<unsigned short>(height);
 	target->width = static_cast<unsigned short>(width);
+}
+
+// P0124 (B0205): the bloom's source, `width` by 720, as enhanced/gfx_d3d/r_rendertarget.cpp's. The bloom does without it.
+static void MakeBloomSource(unsigned short width)
+{
+	static GfxImage image;  // the game's own program images are all in use
+	StoreRenderTarget &target = store_renderTargets[BLOOM_SOURCE_TARGET];
+	memset(&target, 0, sizeof(target));
+	if (vidConfig.sceneHeight <= BLOOM_SOURCE_LINES || width == 0)
+		return;
+	memset(&image, 0, sizeof(image));
+	image.name = "$bloom_mip0";
+	image.category = 5;  // as Image_AllocProg gives the other targets
+	Store_ImageSetup(&image, width, BLOOM_SOURCE_LINES, 1, 0x20003, 0xa, nullptr);
+	gfxvk::Image *const texture = gfxvk::TextureOf(&image);
+	if (texture == nullptr)
+		return;
+	target.colorView = View(texture, 0xa, 0);
+	target.image = &image;
+	target.width = width;
+	target.height = BLOOM_SOURCE_LINES;
 }
 
 // Store only (MP 140752660), Vulkan: the colour target and a depth buffer of the same size.
@@ -313,6 +335,7 @@ void R_InitRenderTargets()
 			Store_ImageSetupRenderTarget(50 + level * 2, levelWidth, height, 0xa, 1, &store_renderTargets[37 + level * 2]);
 			height >>= 1;
 		}
+		MakeBloomSource(width);
 	}
 	R_InitSizedRenderTargetImage(57, 0, 3, 0x1c, 0, &store_renderTargets[44], false);
 	Store_ImageSetupRenderTarget(58, 0x400, 0x20, 0x18, 1, &store_renderTargets[45]);  // the colour lookup table

@@ -436,6 +436,7 @@ void R_DrawSurfsDepthOnly(const StoreCmdBufContext *context,const GfxDrawSurfLis
     Store_ResetDepthHackNearClip(source);
     GfxCmdBufState *const state=context->state;
     R_ChangeDepthRange(state,depthRange);
+    source->materialTime=0.0f;  // P0125 (B0036): the time set next is the scene's, not the last entity's
     Store_SetGameTimeConst(source,source->sceneDef.floatTime);
     const unsigned long long *const drawSurfs=info->drawSurfs;
     unsigned int index=0;

@@ -207,6 +207,20 @@ and the pose conversions (P0073) used those registers, and every match crashed a
 2026. The loader now enters the three through a small function that saves the registers, and the runtime build stops if
 any other replaced function has such a caller (tools/recon/call_registers.py).
 
+**P0124, steady bloom (B0205).** The glow round bright things starts by shrinking the frame to 360 lines with taps made for
+720. At 1080 and 2160 lines 56% of the pixels were never read, so a small light's glow flickered as it moved.
+
+- Above 720 lines the frame is averaged down to 720 first, in one more pass, and the bloom goes on from there exactly as it
+  does at 720.
+- The averaging has to come first: the game's own first pass also squares and remaps what it averages.
+- Every pixel counts up to 2880 lines. Above that some are missed again, fewer than before.
+
+**P0125, draw lists (B0036, B0043).** Two small faults in how a frame is put together:
+
+- Drawing static models left the shader clock on the scene's time but the record of it on the last entity's. The next entity
+  with that same time then animated its materials on the wrong clock.
+- An effect that found its draw list full still used up one of the frame's 2048 mesh slots, which other effects then missed.
+
 **P0116 to P0119, bloom, console, HUD messages, window.** The bloom draws one full-screen pass a frame less for the
 same picture, and its high-quality sampling is even. In the console, a line starting with `rcon` is run while
 connected, Delete counts as an edit, and the match count after `set` leaves the commands out. A HUD message too long for

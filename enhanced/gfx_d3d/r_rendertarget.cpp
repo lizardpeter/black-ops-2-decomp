@@ -2,10 +2,13 @@
 // R_InitRenderTargets stops at a device call that fails, with what failed and its HRESULT, where the original went on
 // with a null or stale pointer and faulted later somewhere else (P0047, B0073). The frame can't be drawn without
 // these targets, so the stop is the renderer's fatal start-up error (R_FatalInitError).
+// It also makes a target of its own for the bloom (P0124, B0205; include/enhanced/render_targets.h).
 #define T6_SOURCE "gfx_d3d/r_rendertarget.cpp"
 #if defined(T6_STORE) && !defined(T6_VULKAN)
 #include "gfx_d3d/r_store_local.h"
 #include "gfx_d3d/r_extra_cam_targets.h"
+#include "gfx_d3d/r_image_create.h"
+#include "enhanced/render_targets.h"
 
 [[noreturn]] void R_FatalInitError();  // 14071E350
 void Com_Printf(int channel, const char *fmt, ...);
@@ -19,6 +22,38 @@ static void R_TargetCheck(HRESULT hr, const void *made, const char *what)
         return;
     Com_Printf(8, "^1Couldn't create %s (HRESULT %08X)\n", what, static_cast<unsigned int>(hr>=0 ? 0x80004002u : hr));
     R_FatalInitError();
+}
+
+// P0124: the bloom's source, `width` by 720. The bloom does without it (RB_BloomLDR), so a failure here stops nothing.
+static void MakeBloomSource(unsigned short width)
+{
+    static GfxImage image;  // the game's own program images are all in use
+    StoreRenderTarget &target=store_renderTargets[BLOOM_SOURCE_TARGET];
+    memset(&target,0,sizeof(target));
+    if(vidConfig.sceneHeight<=BLOOM_SOURCE_LINES||width==0){
+        return;
+    }
+    memset(&image,0,sizeof(image));
+    image.name="$bloom_mip0";
+    image.category=5;  // as Image_AllocProg gives the other targets
+    Store_ImageSetup(&image,width,BLOOM_SOURCE_LINES,1,0x20003,0xa,nullptr);
+    if(image.texture.basemap==nullptr){
+        return;
+    }
+    ID3D11Resource *resource;
+    ID3D11View_GetResource(static_cast<ID3D11View *>(static_cast<void *>(image.texture.basemap)),&resource);
+    const unsigned int rtvDesc[5]={0xau,4u,0u,0u,0u};  // D3D11_RENDER_TARGET_VIEW_DESC: R16G16B16A16_FLOAT, TEXTURE2D
+    const HRESULT hr=T6_COM_CALL(DX(device),9,HRESULT(WINAPI *)(ID3D11Device *,ID3D11Resource *,const unsigned int *,void **),
+        resource,rtvDesc,&target.colorView);
+    IUnknown_Release(resource);
+    if(hr<0||target.colorView==nullptr){
+        target.colorView=nullptr;
+        Image_Release(&image);
+        return;
+    }
+    target.image=&image;
+    target.width=width;
+    target.height=BLOOM_SOURCE_LINES;
 }
 
 // src: Store MP 140752AA0, ZM 1407505E0 R_InitRenderTargets: the faithful function with its device calls checked
@@ -175,6 +210,7 @@ void R_InitRenderTargets()
             Store_ImageSetupRenderTarget(50+level*2,levelWidth,height,0xa,1,&store_renderTargets[37+level*2]);
             height>>=1;
         }
+        MakeBloomSource(width);
     }
     R_InitSizedRenderTargetImage(57,0,3,0x1c,0,&store_renderTargets[44],false);
     if(DX(nvStereoHandle)!=nullptr){

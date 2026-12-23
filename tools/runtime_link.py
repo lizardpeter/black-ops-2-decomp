@@ -26,7 +26,8 @@ PROLOGUE = 16    # bytes the loader checks
 # Replaced functions whose callers in the exe keep values in volatile registers across the call, as the exe's link-time
 # code generation lets them (tools/recon/call_registers.py). None takes an argument on the stack, so the replacement
 # can be called from a small function that saves the registers.
-_KEEPS_REGISTERS = {"R_CullBoxLeaf", "Store_QuatToSkinMatrix", "Store_QuatToInverseSkinMatrix"}
+_KEEPS_REGISTERS = {"R_CullBoxLeaf", "Store_QuatToSkinMatrix", "Store_QuatToInverseSkinMatrix",
+                    "R_AddGlassDrawSurf"}
 
 
 def kept_registers(pe, redirects):
