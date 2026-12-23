@@ -48,13 +48,14 @@ static_assert(sizeof(MantleResults) == 0x3C, "MantleResults (Store)");  // 14061
 
 enum
 {
-	SURF_MANTLE_ON = 0x4000000,    // trace_t.sflags, as CoD4's: a surface to climb onto
-	SURF_MANTLE_OVER = 0x8000000,  // and one to climb over
-	SURF_MANTLE_UNKNOWN = 0x10000000,
+	// trace_t.sflags and the MantleResults.flags they become; names made up, since what each asks for isn't known yet
+	SURF_MANTLE_1 = 0x8000000,
+	SURF_MANTLE_2 = 0x4000000,
+	SURF_MANTLE_20 = 0x10000000,
 
-	MANTLE_FLAG_OVER = 0x1,        // MantleResults.flags; the names are descriptive
-	MANTLE_FLAG_ON = 0x2,
-	MANTLE_FLAG_UNKNOWN = 0x20,
+	MANTLE_FLAG_1 = 0x1,
+	MANTLE_FLAG_2 = 0x2,
+	MANTLE_FLAG_20 = 0x20,
 };
 
 bool Hatch_Check(pmove_t *pm, pml_t *pml);
@@ -124,12 +125,12 @@ void Mantle_Check(pmove_t *pm, pml_t *pml)
 	MantleResults results = {};
 	results.dir = mantleDir;
 	results.startPos = ps->origin;
-	if (trace.sflags & SURF_MANTLE_OVER)
-		results.flags |= MANTLE_FLAG_OVER;
-	else if (trace.sflags & SURF_MANTLE_ON)
-		results.flags |= MANTLE_FLAG_ON;
-	if (trace.sflags & SURF_MANTLE_UNKNOWN)
-		results.flags |= MANTLE_FLAG_UNKNOWN;
+	if (trace.sflags & SURF_MANTLE_1)
+		results.flags |= MANTLE_FLAG_1;
+	else if (trace.sflags & SURF_MANTLE_2)
+		results.flags |= MANTLE_FLAG_2;
+	if (trace.sflags & SURF_MANTLE_20)
+		results.flags |= MANTLE_FLAG_20;
 	if (!Mantle_CheckLedge(pm, pml, &results, 60.0f) && !Mantle_CheckLedge(pm, pml, &results, 40.0f))
 		Mantle_CheckLedge(pm, pml, &results, 20.0f);
 }

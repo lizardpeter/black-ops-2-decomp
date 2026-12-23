@@ -128,7 +128,7 @@ void BG_ComputeAndApplyWeaponMovement_IdleAngles(weaponState_t *ws, vec3_t &angl
 }
 
 // 0097C3B0  bg_weapons_view.cpp:239 (14065E530): the jolt of being hit: in within a tenth of a second and out within
-// four, half as long at the hip
+// four tenths, half that at the hip
 void BG_ComputeAndApplyWeaponMovement_DamageKickAngles(weaponState_t *ws, vec3_t &angles)
 {
 	if (Dvar_GetBool(bg_useClientDamageKick) && ws->useDamageKickAngles)

@@ -114,7 +114,8 @@ void Pmove(pmove_t *pm)
 	RestoreMovers(pm->handler, (LocalClientNum_t)pm->localClientNum, false);
 }
 
-// 009419D0  bg_pmove.cpp:578 (140624410): 0 standing, 1 crouched, 2 prone; wading and swimming count as lower
+// 009419D0  bg_pmove.cpp:578 (140624410): 0 standing, 1 lying down, 2 crouching. At
+// the view height 0x16 the water decides: lying on dry ground, crouching in shallow water, standing in deep
 int PM_GetEffectiveStance(const playerState_s *ps)
 {
 	if (ps->viewHeightTarget == 0x16)
