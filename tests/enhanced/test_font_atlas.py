@@ -25,6 +25,7 @@ from pathlib import Path
 from unicorn import x86_const as x86
 
 import faithful_cases as F
+import symbols
 import test_r_state as rs
 from harness import OBJECTS
 from store_globals import at
@@ -227,6 +228,7 @@ def check_outlines(ctx):
 
 
 IMAGE, OTHER, NAME, MATERIAL, TABLE, FONT, PIXELS, FILE = (OBJECTS + 0x1000 * i for i in range(1, 9))
+THREAD = 0x111
 HEAP = 0x68000000  # one block: MakeAtlas makes one; clear of the other tests' areas (test_flac.py has 0x60000000)
 VID_CONFIG = at(0x14282E5C0)
 
@@ -278,12 +280,14 @@ def check_update(ctx):
     at_state = atlas(ctx)
     ctx.m.mu.mem_map(HEAP, 0x400000)
     heap = "api-ms-win-crt-heap-l1-1-0.dll!"
-    ctx.imports({heap + "malloc": (lambda m, mu: mu.reg_write(x86.UC_X86_REG_RAX, HEAP), 1), heap + "free": (lambda m, mu: None, 1)})
+    ctx.imports({heap + "malloc": (lambda m, mu: mu.reg_write(x86.UC_X86_REG_RAX, HEAP), 1), heap + "free": (lambda m, mu: None, 1),
+                 "kernel32.dll!GetCurrentThreadId": (lambda m, mu: mu.reg_write(x86.UC_X86_REG_RAX, THREAD), 0)})
     draw = next(a for n, a in _map(ctx).items() if n.startswith("?DrawFontAtlas@@"))
     read = next(a for n, a in _map(ctx).items() if n.startswith("?ReadTypefaceFile@@"))
-    for fonts, drawn, lines, want in (([1, 2], (0, 0), 2160, 384 * 2), ([1, 2], (2, 2160), 2160, None),
+    for fonts, drawn, lines, want, *other in (([1, 2], (0, 0), 2160, 384 * 2), ([1, 2], (2, 2160), 2160, None),
                                       ([1, 2, 3], (2, 2160), 2160, 768), ([1, 2], (2, 1080), 1440, 512),
-                                      ([1, 2], (0, 0), 720, 256), ([], (0, 0), 2160, None), ([1], (0, 0), 0, None)):
+                                      ([1, 2], (0, 0), 720, 256), ([], (0, 0), 2160, None), ([1], (0, 0), 0, None),
+                                      ([1, 2], (0, 0), 2160, None, THREAD + 1)):  # only on the main thread
         calls = []
 
         def create(mu):
@@ -311,7 +315,9 @@ def check_update(ctx):
             calls.append(("draw", w, h))
             return 1
 
-        def setup(w):
+        def setup(w, main=(other or [THREAD])[0]):
+            w.write(symbols.resolve(ctx.build, "t6s@qcommon/threads.cpp@@threadId")[0], struct.pack("<I", main))
+            w.write(symbols.resolve(ctx.build, "?g_currentThreadId@@3KA")[0], bytes(4))
             w.write(VID_CONFIG + 0xC, struct.pack("<I", lines))
             w.write(IMAGE, struct.pack("<Q", 0x7777))
             w.write(at_state, state(IMAGE, fonts, *drawn))

@@ -4,9 +4,9 @@
 // core to the traffic in tests/demonware/vectors.py: the protocol's contract for any other implementation):
 //
 // - Auth: a sign-in gets the Store auth reply {"auth_task":45,"code":700,...} with two 128-byte tickets: the client
-//   ticket the game's parser reads (magic DEADBDEF, title, user ID, "Local Player", a fresh 24-byte session key) and an
-//   opaque server ticket the game hands to the lobby. Each server ticket is accepted once, within a minute, for its
-//   title, and brings its session key with it.
+//   ticket the game's parser reads (magic DEADBDEF, title, the account's user ID, the player's name, a fresh 24-byte
+//   session key) and an opaque server ticket the game hands to the lobby. Each server ticket is accepted once, within
+//   a minute, for its title, and brings its session key with it.
 // - Lobby handshake: the client's hello (C8 00 00 00 FF FF 00 00), then a frame packing its title and server ticket
 //   least significant bit first; the reply is the connection ID.
 // - Lobby tasks: frames of a seed and Triple DES CBC data (the IV is the client's Tiger-based one for the seed),
@@ -16,57 +16,32 @@
 //   platform), publisher files (0x0A/7: a folder of them when there is one, else generated playlist and league
 //   bundles (with the message of the day) and the globe's heatmap), server time (0x0C/6), region (0x1B/3: "Local"),
 //   groups (0x1C/1 set, 0x1C/4 counts: the player counts), matchmaking (0x15/5 findSessions: none, so the client hosts; 0x15/1 createSession: a
-//   new 8-byte session ID; 0x15/2, 3, 12 update, delete, update players: acknowledged), content streaming listings
-//   and vote history (0x32/1, 3, 14 and 0x37/3: none).
+//   new 8-byte session ID; 0x15/2, 3, 12 update, delete, update players: acknowledged), content streaming (0x32:
+//   the fileshare, local_fileshare.cpp), leaderboards and votes (4, 0x37: local_leaderboards.cpp), public profiles
+//   and counters (8, 0x17: local_profiles.cpp), linked YouTube and Twitch accounts (0x21/2, 0x1F/3: none) and the
+//   event log (0x43/5: acknowledged and dropped).
 //   Everything else, the bandwidth test included, gets BD_SERVICE_NOT_AVAILABLE.
 // (the Store builds, and tests/demonware's host build)
 #if defined(T6_STORE) || defined(T6_HOST_TEST)
-#include "enhanced/local_service.h"
+#include "enhanced/local_service_core.h"
 
 #include <string.h>
 
 namespace LocalService
 {
+namespace core
+{
+// The local player is the account's user ID: the ticket's, and the XUID the client names its own storage files by
+bool IsLocalUser(u64 id) { return id && id == AccountUserId(); }
+}  // namespace core
+
 namespace
 {
-// ---- little helpers over a byte buffer ----
-struct Out
-{
-	u8 *data;
-	unsigned size, capacity;
-	bool ok = true;
-
-	void Bytes(const void *p, unsigned n)
-	{
-		if (size + n > capacity)
-		{
-			ok = false;
-			return;
-		}
-		memcpy(data + size, p, n);
-		size += n;
-	}
-	void Byte(u8 b) { Bytes(&b, 1); }
-	void U32(unsigned v)
-	{
-		const u8 b[4] = {u8(v), u8(v >> 8), u8(v >> 16), u8(v >> 24)};
-		Bytes(b, 4);
-	}
-	void U64(u64 v)
-	{
-		U32(unsigned(v));
-		U32(unsigned(v >> 32));
-	}
-	void U32BE(unsigned v)
-	{
-		const u8 b[4] = {u8(v >> 24), u8(v >> 16), u8(v >> 8), u8(v)};
-		Bytes(b, 4);
-	}
-	void Text(const char *s) { Bytes(s, unsigned(strlen(s))); }
-};
-
-unsigned U32(const u8 *p) { return p[0] | p[1] << 8 | p[2] << 16 | unsigned(p[3]) << 24; }
-u64 U64(const u8 *p) { return U32(p) | u64(U32(p + 4)) << 32; }
+using core::Out;
+using core::Reply;
+using core::U32;
+using core::U64;
+using core::IsLocalUser;
 
 // ---- tickets ----
 struct Pending
@@ -140,20 +115,10 @@ void Base64(Out &out, const u8 *data, unsigned size)
 }
 
 // ---- tasks ----
-// The local player is the ticket's user ID or the XUID the client signed in with: the client names its own storage
-// files by its XUID, not by the ticket's ID (on Demonware the two are the same)
-bool IsLocalUser(u64 id) { return id == localUserID || id == LocalPlayerXuid(); }
 
 u64 s_nextConnection, s_nextTransaction;  // under Lock()
 u8 s_presence[32];
 unsigned s_presenceSize;
-
-struct Reply
-{
-	unsigned status;
-	Out results;  // the results, back to back
-	unsigned count;
-};
 
 unsigned UpdatePresence(const u8 *p, unsigned n)
 {
@@ -318,7 +283,10 @@ void GetProfileFile(const u8 *p, unsigned n, Reply &r)
 		r.status = BD_HANDLE_TASK_FAILED;
 		return;
 	}
-	if (!IsLocalUser(U64(owner + 1)))
+	// The owner is 0 when the client reads its own files (its file operations set m_ownerID to 0) and a user ID when it
+	// reads a player's by name
+	const u64 user = U64(owner + 1);
+	if (user && !IsLocalUser(user))
 	{
 		r.status = BD_NO_FILE;
 		return;
@@ -415,9 +383,9 @@ unsigned Bundle(u8 *buffer, unsigned capacity, const char *playlist)
 	const bool mp = !strcmp(playlist, "playlists_mp.info");
 	const char *const names[] = {playlist, "leagues.info", mp ? "motd-mp-english.json" : "motd-zm-english.json",
 	                             mp ? "codtv-mp.json" : "codtv-zm.json"};
-	// the multiplayer playlists (local_playlists.cpp; Zombies' are empty yet) and the message of the day
+	// the playlists (local_playlists.cpp) and the message of the day
 	// (local_motd.cpp), and the COD TV menu tree (local_codtv.cpp)
-	const char *const texts[] = {mp ? playlistsMp : "version 1\n",
+	const char *const texts[] = {mp ? playlistsMp : playlistsZm,
 	                             "{\"version\":1,\"leagues\":[{\"name\":\"Local\"}],\"divisions\":[{\"name\":\"Local\"}]}",
 	                             motd, codtv};
 	constexpr unsigned headerSize = 16, entrySize = 44, entries = 4;
@@ -568,16 +536,37 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 {
 	if (service == 0x26 && task == 4)
 		return;  // the console report: acknowledged, not kept
+	if (service == 0x43 && task == 5)
+		return;  // the event log (the publisher's telemetry): acknowledged, not kept
 	if (service == 0x44 && task == 1)
 		r.status = UpdatePresence(p, n);
 	else if (service == 0x44 && task == 2)
 		QueryPresence(p, n, r);
 	else if (service == 0x51 && (task == 2 || task == 6 || task == 8))
 		return;  // the local profile has no league teams or team members
-	else if (service == 0x37 && task == 3)
-		return;  // bdVoteRank getVoteHistory: the local player hasn't voted on anything
-	else if (service == 0x32 && (task == 1 || task == 3 || task == 14))
-		return;  // content streaming: file metadata by ID, publisher files, files by owners: none yet
+	else if (service == 0x37)
+		core::VoteTask(task, p, n, r);  // votes on files (local_leaderboards.cpp)
+	else if (service == 0x32)
+		core::FileshareTask(task, p, n, r);  // content streaming: the fileshare (local_fileshare.cpp)
+	else if (service == 0x34)
+		core::TagsTask(task, p, n, r);  // tags: a search for files (local_fileshare.cpp)
+	else if (service == 0x3A)
+		core::PooledStorageTask(task, p, n, r);  // pooled storage: the films of matches (local_fileshare.cpp)
+	else if (service == 0x08)
+		core::ProfileTask(task, p, n, r);  // public profiles (local_profiles.cpp)
+	else if (service == 0x17)
+		core::CounterTask(task, p, n, r);  // counters (local_profiles.cpp)
+	else if (service == 0x21)
+		core::YouTubeTask(task, p, n, r);  // rendered videos (local_fileshare.cpp)
+	else if (service == 0x1F && task == 3)
+	{
+		// bdTwitch isLinked: no account is
+		r.results.Byte(core::typeBool);
+		r.results.Byte(0);
+		r.count = 1;
+	}
+	else if (service == 0x04)
+		core::StatsTask(task, p, n, r);  // leaderboards (local_leaderboards.cpp)
 	else if (service == 0x15 && task == 5)
 		return;  // findSessions: there are no other sessions, so the client hosts its own
 	else if (service == 0x15 && task == 1)
@@ -631,10 +620,14 @@ unsigned AnswerAuth(unsigned titleId, unsigned ivSeed, char *out, unsigned capac
 	u8 client[ticketSize] = {0xDE, 0xAD, 0xBD, 0xEF}, server[ticketSize];
 	Out c{client + 5, 0, 4};
 	c.U32(titleId);
+	const u64 user = AccountUserId();
 	Out u{client + 25, 0, 8};
-	u.U64(localUserID);
-	memcpy(client + 33, "Local Player", 12);
-	if (!titleId || !Random(client + 97, keySize) || !Random(server, ticketSize))
+	u.U64(user);
+	// the name (it has room up to the session key, 64 bytes)
+	char name[accountNameSize];
+	AccountName(name);
+	memcpy(client + 33, name, strlen(name));
+	if (!titleId || !user || !Random(client + 97, keySize) || !Random(server, ticketSize))
 		return 0;
 	if (!AddTicket(server, titleId, client + 97, MonotonicMs()))
 		return 0;

@@ -83,6 +83,7 @@ def check_startup_registers_then_copies(ctx):
     got = ctx.m.call(ctx.enhanced("Com_ExecStartupConfigs"), inp["args"], "void", setup, ctx.hooks(fakes),
                      ctx.hooks(cs.SEEN))
     assert not isinstance(got[0], str), got[0]
+    registered = [r for r in registered if r[0] != "t6_videosFolder"]  # P0139's
     assert [r[:3] for r in registered] == [("name", "Player", 1)], registered
     # registered before the file is opened, so its seta finds the dvar
     assert registered[0][3] == 0 and any(c[0] == "CreateFileW" for c in ec.S["calls"]), (registered, ec.S["calls"])

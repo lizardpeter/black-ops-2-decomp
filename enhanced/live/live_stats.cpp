@@ -41,8 +41,7 @@ struct statsDeltaRow_t
 extern "C" int LiveStats_CanPerformStatOperation(ControllerIndex_t controllerIndex);
 extern bool LiveStorage_VerifyStatsPresent(ControllerIndex_t controllerIndex, statsLocation location,
                                            const char *file, const char *func, int line);
-extern unsigned char *LiveStorage_GetStatsBufferWithCaller(ControllerIndex_t controllerIndex, const char *file,
-                                                           const char *func, int line, statsLocation location,
+extern unsigned char *LiveStorage_GetStatsBufferWithCaller(ControllerIndex_t controllerIndex, statsLocation location,
                                                            bool create);
 extern int DDL_GetValue(ddlState_t *searchState, ddlValue_t *result, unsigned char *buffer);
 extern void LiveStats_SecurityErrorDetected(ControllerIndex_t controllerIndex);
@@ -91,8 +90,7 @@ void LiveStats_SetStatChangedInternal(ControllerIndex_t controllerIndex, unsigne
 	if (!StatsGateOpen(controllerIndex, "LiveStats_SetStatChangedInternal", 0x563))
 		return;
 
-	unsigned char *buffer = LiveStorage_GetStatsBufferWithCaller(
-		controllerIndex, T6_ASSERT_FILE, "LiveStats_SetStatChangedInternal", 0x556, STATS_LOCATION_NORMAL, true);
+	unsigned char *buffer = LiveStorage_GetStatsBufferWithCaller(controllerIndex, STATS_LOCATION_NORMAL, true);
 	if (!buffer)
 		return;
 	if (!msgInit)
@@ -129,9 +127,7 @@ void LiveStats_SetStatChangedInternal(ControllerIndex_t controllerIndex, unsigne
 				return;
 			if (!StatsGateOpen(controllerIndex, "LiveStats_CheckVsOriginalValues", 0x12d2))
 				return;
-			unsigned char *check = LiveStorage_GetStatsBufferWithCaller(
-				controllerIndex, T6_ASSERT_FILE, "LiveStats_CheckVsOriginalValues", 0x12b5, STATS_LOCATION_NORMAL,
-				true);
+			unsigned char *check = LiveStorage_GetStatsBufferWithCaller(controllerIndex, STATS_LOCATION_NORMAL, true);
 			if (!check)
 				return;
 			for (int i = 0; i < 64; ++i)

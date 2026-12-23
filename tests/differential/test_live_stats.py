@@ -90,10 +90,17 @@ def inputs(build):
     return out
 
 
+def stats_buffer(mu):
+    """1405A42E0 (ecx controller, edx location, r8b create): the buffer of location 0 or 1, none for one it doesn't
+    know. Answering whatever the arguments hid a call with the server's five."""
+    location = mu.reg_read(x86.UC_X86_REG_EDX)
+    return BUFFER if location in (0, 1) and mu.reg_read(x86.UC_X86_REG_R8B) == 1 else 0
+
+
 FAKES = {
     "LiveStats_CanPerformStatOperation": lambda mu: 1,
     "LiveStorage_VerifyStatsPresent": lambda mu: 1,
-    "LiveStorage_GetStatsBufferWithCaller": lambda mu: BUFFER,
+    "LiveStorage_GetStatsBufferWithCaller": stats_buffer,
     "DDL_GetValue": lambda mu: 0,
     "LiveStats_SecurityErrorDetected": lambda mu: None,
     "LiveStats_StoreOriginalValues": lambda mu: None,

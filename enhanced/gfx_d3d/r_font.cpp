@@ -17,6 +17,7 @@
 #include "gfx_d3d/r_image_memory.h"
 #include "gfx_d3d/r_image_release.h"
 #include "gfx_d3d/r_store_local.h"
+#include "qcommon/threads.h"
 #include "universal/dvar.h"
 #include "universal/q_shared.h"
 
@@ -270,7 +271,7 @@ void R_UpdateFontAtlas()
 {
 	const int lines = (int)vidConfig.displayHeight;
 	if (!s_atlas.image || !s_atlas.fontCount || lines <= 0 ||
-	    (s_atlas.drawnFonts == s_atlas.fontCount && s_atlas.drawnLines == lines))
+	    (s_atlas.drawnFonts == s_atlas.fontCount && s_atlas.drawnLines == lines) || !Sys_IsMainThread())
 		return;
 	s_atlas.drawnFonts = s_atlas.fontCount;
 	s_atlas.drawnLines = lines;

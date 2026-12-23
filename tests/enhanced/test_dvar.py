@@ -60,7 +60,9 @@ def tolower(m, mu):
 def run(ctx, a, va, args, setup):
     STATE["calls"] = []
     ctx.imports({"api-ms-win-crt-string-l1-1-0.dll!tolower": (tolower, 0)})
-    got = ctx.m.call(va, args, "uint64", setup=setup, fakes=fakes(a))
+    seen = fakes(a)
+    seen[ctx.enhanced("Dvar_SetVariant")] = seen[a["Dvar_SetVariant"]]  # the DLL calls its own (P0132)
+    got = ctx.m.call(va, args, "uint64", setup=setup, fakes=seen)
     assert not isinstance(got[0], str), got[0]
     return got[0], got[2], STATE["calls"]
 

@@ -5,11 +5,11 @@
 #pragma once
 
 typedef unsigned char u8;
+typedef unsigned short u16;
 typedef unsigned long long u64;
 
 namespace LocalService
 {
-constexpr u64 localUserID = 0x2100000000000001ull;  // the one local profile's Demonware user ID
 constexpr unsigned frameLimit = 65535;              // the client's advertised lobby frame limit
 constexpr unsigned ticketSize = 128;
 constexpr unsigned keySize = 24;                    // Triple DES
@@ -18,6 +18,10 @@ constexpr u64 ticketLifetimeMs = 60 * 1000;
 constexpr unsigned maxProfileFiles = 128;
 // The largest file one reply carries: five bytes before the cipher blocks and 37 before the blob's data.
 constexpr unsigned maxStorageFile = (frameLimit - 5) / 8 * 8 - 37;
+// The fileshare (enhanced/demonware/local_fileshare.cpp): the URLs the service hands out for its HTTP transfers, and
+// the largest file it keeps
+constexpr char fileshareUrl[] = "https://fileshare.demonware.local/";
+constexpr unsigned maxFileshareFile = 64u << 20;
 
 // Demonware result codes
 enum : unsigned
@@ -26,6 +30,9 @@ enum : unsigned
 	BD_HANDLE_TASK_FAILED = 4,
 	BD_SERVICE_NOT_AVAILABLE = 108,
 	BD_NO_FILE = 1000,
+	BD_CONTENTSTREAMING_FILE_NOT_AVAILABLE = 2000,
+	BD_CONTENTSTREAMING_STORAGE_SPACE_EXCEEDED = 2001,
+	BD_CONTENTSTREAMING_NUM_FILES_EXCEEDED = 2002,
 };
 
 // ---- what the platform provides ----
@@ -49,18 +56,61 @@ int ReadPublisherFile(const char *name, u8 *out, unsigned capacity);
 // Where the local player is, for the Online menu's globe: latitude and longitude in hundredths of a degree, false
 // when the platform doesn't know.
 bool LocalPlayerLocation(int &latitude, int &longitude);
-// The XUID the client signed in with (its Live_GetXuid, the owner it names its storage files by): 0 when the platform
-// had no user to sign in
-u64 LocalPlayerXuid();
+// The player's account file (local_account.cpp: kept apart from the profile's files, whose names the client
+// chooses): its size, or -1 when there is none; and the player's name (the name setting, which the account
+// doesn't fix), copied into out, terminated
+int ReadAccountFile(u8 *out, unsigned capacity);
+bool WriteAccountFile(const u8 *data, unsigned size);
+constexpr unsigned accountNameSize = 32;
+void AccountName(char out[accountNameSize]);
+// The player's fileshare files (kept by the platform, under the names the core gives): as the profile's files, and
+// DeleteFileshareFile to remove one.
+int ReadFileshareFile(const char *name, u8 *out, unsigned capacity);
+// Up to size bytes from offset: how many there were, or -1
+int ReadFileshareFilePart(const char *name, unsigned offset, u8 *out, unsigned size);
+bool WriteFileshareFile(const char *name, const u8 *data, unsigned size);
+// Adds to the end of a fileshare file, which first makes anew
+bool AppendFileshareFile(const char *name, const u8 *data, unsigned size, bool first);
+bool DeleteFileshareFile(const char *name);
+bool RenameFileshareFile(const char *name, const char *to);  // in place of a file already there
+// Moves a fileshare file, a rendered video, to the player's videos folder, named by its title and the time
+bool KeepVideo(const char *name, const char *title);
 
-// The multiplayer playlists the generated online WAD carries (enhanced/demonware/local_playlists.cpp)
-extern const char playlistsMp[];
+// The playlists the generated online WADs carry (enhanced/demonware/local_playlists.cpp)
+extern const char playlistsMp[], playlistsZm[];
 // The message of the day the generated online WADs carry (enhanced/demonware/local_motd.cpp)
 extern const char motd[];
 // The COD TV menu tree the generated online WADs carry (enhanced/demonware/local_codtv.cpp)
 extern const char codtv[];
 
 // ---- the core ----
+
+// The player's account (local_account.cpp): its user ID, made and saved the first time; 0 only when it couldn't be
+// made (no randomness). It is the auth ticket's user ID and the XUID the client names its own files by.
+u64 AccountUserId();
+
+// The message of the day's image (local_motd_image.cpp): the name the MOTD's "image" gives and its publisher-file
+// category (the MOTD's imageCategory)
+constexpr char motdImageName[] = "motd_local";
+constexpr unsigned short motdImageCategory = 0;
+// The image as a PNG (256 x 256 RGBA): its size, or 0 when it doesn't fit.
+unsigned MotdImage(u8 *buffer, unsigned capacity);
+
+// A piece of a film streamed to its preUpload's URL: size bytes, total with those before; last ends it (size may be 0).
+// False when the film can't be kept (anymore), which ends it too.
+bool FilmUpload(const char *url, const u8 *data, unsigned size, unsigned total, bool last);
+
+// An HTTP COPY of one of the fileshare's URLs to another (preCopy's): the HTTP status.
+unsigned FileshareCopy(const char *url, const char *destination);
+
+// An HTTP request to one of the service's fileshare URLs (fileshareUrl): the HTTP status, with the reply's body in
+// out (outSize bytes); 0 when the URL isn't the service's.
+unsigned FileshareHttp(const char *url, const u8 *body, unsigned bodySize, u8 *out, unsigned capacity,
+                       unsigned &outSize);
+// Part of a file or summary one of those URLs downloads: up to capacity bytes from offset, and the whole's size.
+// 200, or 416 from the end on, or 404.
+unsigned FileshareRead(const char *url, unsigned offset, u8 *out, unsigned capacity, unsigned &outSize,
+                       unsigned &total);
 
 // The Store auth reply for a sign-in (the JSON the game's parser reads, with the tickets the lobby will accept), or
 // 0 when it can't be issued (too many sign-ins pending, or no randomness).

@@ -4,6 +4,8 @@
 
 #include <cstdlib>
 #include <cstring>
+#include <map>
+#include <string>
 
 extern "C"
 {
@@ -17,7 +19,8 @@ typedef int (*ReadFn)(int publisher, const char *name, u8 *out, unsigned capacit
 typedef int (*WriteFn)(const char *name, const u8 *data, unsigned size);
 typedef int (*FolderFn)();
 typedef int (*LocationFn)(int *latitude, int *longitude);
-typedef unsigned long long (*XuidFn)();
+typedef int (*AccountWriteFn)(const u8 *data, unsigned size);
+typedef void (*NameFn)(u8 *out, unsigned size);
 }
 
 static DesFn s_des;
@@ -30,13 +33,15 @@ static ReadFn s_read;
 static WriteFn s_write;
 static FolderFn s_folder;
 static LocationFn s_location;
-static XuidFn s_xuid;
+static AccountWriteFn s_writeAccount;
+static NameFn s_name;
 
 extern "C" void Setup(DesFn des, HmacFn hmac, IvFn iv, RandomFn random, ClockFn clock, TraceFn trace, ReadFn read,
-                      WriteFn write, FolderFn folder, LocationFn location, XuidFn xuid)
+                      WriteFn write, FolderFn folder, LocationFn location, AccountWriteFn writeAccount, NameFn name)
 {
 	s_des = des, s_hmac = hmac, s_iv = iv, s_random = random, s_clock = clock, s_trace = trace;
-	s_read = read, s_write = write, s_folder = folder, s_location = location, s_xuid = xuid;
+	s_read = read, s_write = write, s_folder = folder, s_location = location, s_writeAccount = writeAccount;
+	s_name = name;
 }
 
 namespace LocalService
@@ -60,8 +65,98 @@ bool WriteProfileFile(const char *name, const u8 *data, unsigned size) { return 
 bool HasPublisherFolder() { return s_folder(); }
 int ReadPublisherFile(const char *name, u8 *out, unsigned capacity) { return s_read(1, name, out, capacity); }
 bool LocalPlayerLocation(int &latitude, int &longitude) { return s_location(&latitude, &longitude); }
-u64 LocalPlayerXuid() { return s_xuid(); }
+// the account file (read with kind 2) and the player's name
+int ReadAccountFile(u8 *out, unsigned capacity) { return s_read(2, "", out, capacity); }
+bool WriteAccountFile(const u8 *data, unsigned size) { return s_writeAccount(data, size); }
+void AccountName(char out[accountNameSize])
+{
+	s_name(reinterpret_cast<u8 *>(out), accountNameSize);
+	out[accountNameSize - 1] = 0;
+}
+void ForgetAccount();
+
+// the fileshare's files, kept here (TestFileshareFile reads them)
+static std::map<std::string, std::string> s_fileshare;
+int ReadFileshareFile(const char *name, u8 *out, unsigned capacity)
+{
+	const auto f = s_fileshare.find(name);
+	if (f == s_fileshare.end())
+		return -1;
+	if (f->second.size() > capacity)
+		return -2;
+	memcpy(out, f->second.data(), f->second.size());
+	return int(f->second.size());
+}
+int ReadFileshareFilePart(const char *name, unsigned offset, u8 *out, unsigned size)
+{
+	const auto f = s_fileshare.find(name);
+	if (f == s_fileshare.end())
+		return -1;
+	return int(f->second.copy(reinterpret_cast<char *>(out), size, offset));
+}
+bool WriteFileshareFile(const char *name, const u8 *data, unsigned size)
+{
+	s_fileshare[name] = std::string(reinterpret_cast<const char *>(data), size);
+	return true;
+}
+bool AppendFileshareFile(const char *name, const u8 *data, unsigned size, bool first)
+{
+	std::string &file = s_fileshare[name];
+	if (first)
+		file.clear();
+	file.append(reinterpret_cast<const char *>(data), size);
+	return true;
+}
+bool DeleteFileshareFile(const char *name) { return s_fileshare.erase(name) > 0; }
+bool RenameFileshareFile(const char *name, const char *to)
+{
+	const auto file = s_fileshare.find(name);
+	if (file == s_fileshare.end())
+		return false;
+	const auto bytes = file->second;
+	s_fileshare.erase(file);
+	s_fileshare[to] = bytes;
+	return true;
+}
+// the videos folder: "video:<title>" among the fileshare's files
+bool KeepVideo(const char *name, const char *title)
+{
+	return RenameFileshareFile(name, (std::string("video:") + title).c_str());
+}
 }  // namespace LocalService
+
+extern "C" unsigned TestFileshareRead(const char *url, unsigned offset, u8 *out, unsigned capacity, unsigned *outSize,
+                                      unsigned *total)
+{
+	return LocalService::FileshareRead(url, offset, out, capacity, *outSize, *total);
+}
+
+extern "C" unsigned TestFileshareCopy(const char *url, const char *destination)
+{
+	return LocalService::FileshareCopy(url, destination);
+}
+extern "C" bool TestFilmUpload(const char *url, const u8 *data, unsigned size, unsigned total, bool last)
+{
+	return LocalService::FilmUpload(url, data, size, total, last);
+}
+
+extern "C" unsigned TestFileshareHttp(const char *url, const u8 *body, unsigned size, u8 *out, unsigned capacity,
+                                      unsigned *outSize)
+{
+	return LocalService::FileshareHttp(url, body, size, out, capacity, *outSize);
+}
+
+// the account as the service holds it, and forgetting it (the next use loads the account file again, or makes one)
+extern "C" unsigned long long TestAccountUserId() { return LocalService::AccountUserId(); }
+extern "C" void TestForgetAccount() { LocalService::ForgetAccount(); }
+
+extern "C" unsigned TestMotdImage(u8 *out, unsigned capacity) { return LocalService::MotdImage(out, capacity); }
+
+// a fileshare file's size (copied to out when it fits), or -1 when there is none
+extern "C" int TestFileshareFile(const char *name, u8 *out, unsigned capacity)
+{
+	return LocalService::ReadFileshareFile(name, out, capacity);
+}
 
 extern "C" unsigned TestAnswerAuth(unsigned title, unsigned seed, char *out, unsigned capacity)
 {

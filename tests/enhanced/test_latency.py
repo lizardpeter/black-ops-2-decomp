@@ -30,7 +30,7 @@ W = {}
 def dll_vars(ctx):
     d = _map(ctx)
     return {k: d[k] for k in ("s_frameLatencyWaitable", "s_presentCount", "s_waitedPresentCount",
-                              "s_resyncFrameLatency")}
+                              "s_resyncFrameLatency", "s_frameIsHiResTile")}
 
 
 def wait_model(m, mu):
@@ -166,6 +166,7 @@ def check_presents_counted(ctx):
                     w.m._com.results[("IDXGISwapChain", 8 * 8)] = lambda call: hr
                     w.write(v["s_frameLatencyWaitable"], struct.pack("<Q", waitable))
                     w.write(v["s_presentCount"], struct.pack("<i", 41))
+                    w.write(v["s_frameIsHiResTile"], bytes([bool(p["capture"])]))  # P0133: the frame's own mark
                 got = ctx.m.call(ctx.enhanced("RB_SwapBuffers"), [], "void", setup, fk, ob)
                 assert not isinstance(got[0], str), got[0]
                 count = struct.unpack("<i", read(got[2], v["s_presentCount"], 4, struct.pack("<i", 41)))[0]
