@@ -403,6 +403,12 @@ times, so others' positions reach clients up to 42 ms sooner and antilag rewinds
 frames, scripts and killcams stay on the 50 ms frame. Clients need no change (they measure the snapshot interval).
 Store MP and ZM (`docs/tick-rate.md`, `tests/enhanced/test_snapshot_round.py`, `test_snapshot_rate.py`).
 
+**P0165, faster snapshots for online players** (`enhanced/server_mp/sv_snapshot_send.cpp`). P0060's extra snapshots
+reached only the host and LAN players: the original keeps everyone else in an online lobby to 10 or 20 a second
+(B0248). With `sv_snapshotRate` above 20 they get them too, except while the host's frames run late or most players'
+pings are bad. The host's upload grows with the rate. Store MP and ZM (`docs/tick-rate.md`,
+`tests/enhanced/test_snapshot_send.py`).
+
 **P0163, zombies that move in every snapshot.** With P0060's faster snapshots, zombies still moved only in the 50 ms
 game frames, so on clients they stood still and jumped (B0247). While `sv_snapshotRate` is above 20 their animation,
 thinking and movement run in 10 ms steps; 100 is the rate that fits. Speeds, scripts and the default rate are

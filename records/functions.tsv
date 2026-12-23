@@ -2180,3 +2180,7 @@ t6mp_msstore	14071D4D0	matches	src/gfx_d3d/r_front_end_dvars_store.cpp	R_UpdateF
 t6zm_msstore	14071B080	matches	src/gfx_d3d/r_front_end_dvars_store.cpp	R_UpdateFrontEndDvarOptions; the same code as Store MP 14071D4D0 (tools/match/twins.py)
 t6mp_msstore	14048FD20	matches	src/webm/webm_stream_store.cpp	WebMRTEnc_DisableAsync; tests/differential/test_r_front_end_dvars.py
 t6zm_msstore	140490A10	matches	src/webm/webm_stream_store.cpp	WebMRTEnc_DisableAsync; the same code as Store MP 14048FD20 (tools/match/twins.py)
+t6mp_msstore	1403DBE50	matches	src/server/sv_snapshot_send_store.cpp	SV_SendMessageToClient; tests/differential/test_sv_snapshot_send.py
+t6zm_msstore	1403DBFD0	matches	src/server/sv_snapshot_send_store.cpp	SV_SendMessageToClient; the same code as Store MP 1403DBE50 (tools/match/twins.py)
+t6mp_msstore	1403E0CA0	matches	src/server/sv_snapshot_send_store.cpp	SV_RateMsec; tests/differential/test_sv_snapshot_send.py
+t6zm_msstore	1403E0E10	matches	src/server/sv_snapshot_send_store.cpp	SV_RateMsec; the same code as Store MP 1403E0CA0 (tools/match/twins.py)

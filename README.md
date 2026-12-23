@@ -177,6 +177,7 @@ The [patch ledger](records/patches.tsv) lists the affected builds, functions and
 | [P0058](tests/enhanced/test_command_rate.py) | **Packet cadence** | Reduce the minimum command send interval for internet hosts from 33 ms to 8 ms. Local and LAN sends already run each frame. |
 | [P0059](tests/enhanced/test_command_rate.py) | **Short taps** | Keep sampling every frame. Replace a same-millisecond unsent command only when doing so preserves the earlier press. |
 | [P0060](tests/enhanced/test_snapshot_round.py) | **Host updates** | Schedule additional snapshots and lag compensation samples between game frames without speeding up scripts or killcams. |
+| [P0165](tests/enhanced/test_snapshot_send.py) | **Updates for online players** | Let the faster host updates reach the other players of an online lobby, not only the host and LAN players. Falls back to the original rate while the host struggles. |
 | [P0163](tests/enhanced/test_ai_steps.py) | **Zombie movement** | Above 20 updates a second, move zombies in 10 ms steps so every update shows them moving. Use `sv_snapshotRate 100`. |
 | [P0036](tests/enhanced/test_connection_interrupted.py) | **Disconnect warning** | Keep the acknowledgement window at 2,116 ms across frame rates. |
 
