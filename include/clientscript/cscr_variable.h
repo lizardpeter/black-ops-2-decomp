@@ -83,7 +83,10 @@ static_assert(__builtin_offsetof(scrVarGlob_t, childVariableValue) == 0x180, "sc
 // The fields are at the x64 offsets layout_x64 predicts from the server PDB.
 struct scrVarPub_t
 {
-	unsigned char unknown0[0x10];
+	const char *fieldBuffer;
+	bool developer;
+	bool developer_script;
+	bool evaluate;
 	const char *error_message;
 	int error_index;
 	unsigned int time;
@@ -94,12 +97,19 @@ struct scrVarPub_t
 	unsigned char unknown30[0x38 - 0x30];
 	unsigned int tempVariable;
 	bool bInited;
-	unsigned char unknown3D[0x68 - 0x3D];
+	unsigned short savecount;
+	unsigned int checksum;
+	unsigned int entId;         // what Scr_GetVariableFieldIndex found no variable for: an entity
+	unsigned int entFieldName;  // and the field's name
+	unsigned char unknown50[0x68 - 0x50];
 	unsigned short *saveIdMap;
 	unsigned short *saveIdMapRev;
 };
 static_assert(sizeof(scrVarPub_t) == 0x78, "scrVarPub_t");
 static_assert(__builtin_offsetof(scrVarPub_t, saveIdMap) == 0x68, "scrVarPub_t.saveIdMap");
+static_assert(__builtin_offsetof(scrVarPub_t, error_message) == 0x10, "scrVarPub_t.error_message");
+static_assert(__builtin_offsetof(scrVarPub_t, entId) == 0x44, "scrVarPub_t.entId");  // 14050D236
+static_assert(__builtin_offsetof(scrVarPub_t, bInited) == 0x3C, "scrVarPub_t.bInited");
 static_assert(__builtin_offsetof(scrVarPub_t, timeArrayId) == 0x20, "scrVarPub_t.timeArrayId");
 
 extern scrVarGlob_t gScrVarGlob[SCRIPT_INSTANCE_MAX];
