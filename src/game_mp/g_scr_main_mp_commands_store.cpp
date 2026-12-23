@@ -77,7 +77,7 @@ void Scr_SetFog(const char *cmd, float start, float density, float heightDensity
 const char *BG_UnlockablesGetColStringForItemIndex(int itemIndex, int column);
 int BG_UnlockablesGetItemIndexFromRef(const char *itemName);
 bool IsBonusCardItemActive(int clientNum, int itemIndex, int loadoutClass, int bonusCard);
-CACRoot GetCACRootForPlayer(gentity_t *ent, int loadoutClass);
+CACRoot Scr_GetCACRoot(gentity_t *ent, loadoutClass_t customClass);
 void GScr_GetFieldSetForEntityType(gentity_t *ent, int *fieldSet, void **data);
 void Scr_ConstructMessageString(int firstParmIndex, int lastParmIndex, const char *errorContext, char *string,
                                 unsigned int stringLimit);
@@ -1284,7 +1284,7 @@ void GScr_GetLoadoutPerks(scr_entref_t entref)
 	Scr_MakeArray(SCRIPTINSTANCE_SERVER);
 	for (int slot = LOADOUTSLOT_SPECIALTY1; slot < LOADOUTSLOT_SPECIALTY1 + 2 * NUM_SPECIALTIES; ++slot)
 	{
-		CACRoot cacRoot = GetCACRootForPlayer(ent, loadoutClass);
+		CACRoot cacRoot = Scr_GetCACRoot(ent, static_cast<loadoutClass_t>(loadoutClass));
 		int clientNum = ent->s.number;
 		int itemIndex = BG_UnlockablesGetLoadoutItem(cacRoot, loadoutClass, slot);
 		if (loadoutClass < 10 && ItemRestricted(clientNum, itemIndex))

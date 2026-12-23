@@ -2,6 +2,7 @@
 // inlined at every use there.
 #pragma once
 #ifdef T6_STORE
+#include "game/g_script_args_store.h"
 #include "game/g_script.h"
 #include "server/server.h"
 #include "universal/dvar.h"
@@ -54,45 +55,8 @@ inline bool LiveStats_ShouldSetStats()
 	return Com_SessionMode_IsMode(SESSIONMODE_ONLINE) && !Com_SessionMode_IsMode(SESSIONMODE_PRIVATE);
 }
 
-// 006343C0  game_mp/g_spawn_mp.cpp:1177 (inlined): argument `index`, nullptr when it isn't an entity
-inline gentity_t *Scr_GetEntity(unsigned int index)
-{
-	scr_entref_t entref = Scr_GetEntityRef(SCRIPTINSTANCE_SERVER, index);
-	if (entref.classnum)
-	{
-		Scr_ParamError(SCRIPTINSTANCE_SERVER, index, "not an entity");
-		return nullptr;
-	}
-	return &g_entities[entref.entnum];
-}
-
-// game_mp/g_spawn_mp.cpp's Scr_AddEntity (inlined)
-inline void Scr_AddEntity(const gentity_t *ent)
-{
-	Scr_AddObject(SCRIPTINSTANCE_SERVER,
-	              Scr_GetEntityId(SCRIPTINSTANCE_SERVER, ent->s.number, 0, Com_LocalClients_GetPrimary()));
-}
-
 // 00847450  clientscript/cscr_vm.cpp (inlined, without its asserts): room for one more returned value
 void Sys_Error(const char *error, ...);
-inline VariableValue *IncInParam(scriptInstance_t inst)
-{
-	Scr_ClearOutParams(inst);
-	if (gScrVmPub[inst].top == gScrVmPub[inst].maxstack)
-		Sys_Error("Internal script stack overflow");
-	++gScrVmPub[inst].inparamcount;
-	return ++gScrVmPub[inst].top;
-}
-
-// clientscript/cscr_vm.cpp's Scr_GetType (inlined)
-inline int Scr_GetType(scriptInstance_t inst, unsigned int index)
-{
-	if (index < gScrVmPub[inst].outparamcount)
-		return (gScrVmPub[inst].top - index)->type;
-	Scr_Error(inst, va("parameter %d does not exist", index + 1));
-	return VAR_UNDEFINED;
-}
-
 // universal/dvar.cpp's Dvar_GetString (inlined): "" for a dvar that isn't there, and for an enumeration without names
 inline const char *Store_DvarGetString(const dvar_t *dvar)
 {
@@ -153,19 +117,11 @@ inline int G_FindLowercaseConfigstringIndex(const char *name, int start, int max
 	SV_SetConfigstring(start + i, name);
 	return i;
 }
-// 006ED3A0  server_mp/sv_init_mp.cpp:285 (inlined)
-inline void SV_GetConfigstring(int index, char *buffer, int bufferSize)
-{
-	if (static_cast<unsigned int>(index) >= 2805)
-		Com_Error(ERR_DROP, "\x15SV_GetConfigstring: bad index %i\n", index);
-	I_strncpyz(buffer, SL_ConvertToString(sv.configstrings[index]), bufferSize);
-}
 enum
 {
 	CS_SHELLSHOCKS = 0x7FA,
 	CS_SCRIPT_MENUS = 0x80A,
 	MAX_SHELLSHOCKS = 16,
-	MAX_CONFIGSTRINGS = 2805,
 };
 
 // game_mp/g_scr_main_mp.cpp: what the game type scripts and the animation trees leave behind

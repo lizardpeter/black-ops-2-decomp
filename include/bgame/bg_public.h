@@ -30,15 +30,52 @@ union hudelem_color_t
 // A HUD element as the snapshot carries it (0x7C bytes, no pointers: the same in every build).
 struct hudelem_s
 {
-	unsigned char unknown0[0x18];  // x, y, z .. fontScaleStartTime
+	float x;
+	float y;
+	float z;
+	float fontScale;
+	float fromFontScale;
+	int fontScaleStartTime;
 	hudelem_color_t color;
 	hudelem_color_t fromColor;     // what a fade starts from
 	int fadeStartTime;
-	unsigned char unknown24[0x54 - 0x24];
+	int scaleStartTime;
+	float fromX;
+	float fromY;
+	int moveStartTime;
+	int time;
+	int duration;
+	float value;
+	float sort;
+	hudelem_color_t glowColor;
+	int fxBirthTime;
+	unsigned int flags;
+	short targetEntNum;
+	short fontScaleTime;
 	short fadeTime;                // milliseconds
-	unsigned char unknown56[0x70 - 0x56];  // label .. fxRedactDecayDuration
+	short label;
+	short width;
+	short height;
+	short fromWidth;
+	short fromHeight;
+	short scaleTime;
+	short moveTime;
+	short text;
+	unsigned short fxLetterTime;
+	unsigned short fxDecayStartTime;
+	unsigned short fxDecayDuration;
+	unsigned short fxRedactDecayStartTime;
+	unsigned short fxRedactDecayDuration;
 	unsigned char type;            // 0: not in use (MSG_ReadDeltaHudElems clears the elements after the last in use)
-	unsigned char unknown71[0x7C - 0x71];
+	unsigned char font;
+	unsigned char alignOrg;
+	unsigned char alignScreen;
+	unsigned char materialIndex;
+	unsigned char offscreenMaterialIdx;
+	unsigned char fromAlignOrg;
+	unsigned char fromAlignScreen;
+	unsigned char soundID;
+	char ui3dWindow;
 };
 static_assert(sizeof(hudelem_s) == 0x7C, "hudelem_s");
 static_assert(__builtin_offsetof(hudelem_s, type) == 0x70, "hudelem_s.type");
@@ -146,7 +183,9 @@ struct playerState_s
 	unsigned int unpredictableEventParms[4];
 	int clientNum;  // ClientNum_t; Demo_ReadPacketClients 1405EC8E0 compares it with the client's number
 	Weapon offHandWeapon;
-	unsigned char unknown1A8[0x1B8 - 0x1A8];
+	int offhandSecondary;
+	int offhandPrimary;
+	unsigned char unknown1B0[0x1B8 - 0x1B0];
 	Weapon weapon;
 	unsigned char unknown1BC[0x1C0 - 0x1BC];
 	Weapon lastWeaponAltModeSwitch;
@@ -157,7 +196,10 @@ struct playerState_s
 	unsigned int weaponShotCount;
 	unsigned int weaponShotCountLeft;
 	float fWeaponPosFrac;  // 0 at the hip, 1 aimed down the sights
-	unsigned char unknown1E4[0x1F4 - 0x1E4];
+	unsigned char unknown1E4[0x1E8 - 0x1E4];
+	int spreadOverride;
+	int spreadOverrideState;
+	unsigned char unknown1F0[0x1F4 - 0x1F0];
 	int viewmodelIndex;
 	vec3_t viewangles;
 	int viewHeightTarget;
@@ -167,7 +209,9 @@ struct playerState_s
 	PlayerHeldWeapon heldWeapons[15];
 	AmmoPool ammoNotInClip[15];
 	AmmoClip ammoInClip[15];
-	unsigned char unknown464[0x478 - 0x464];
+	unsigned char unknown464[0x474 - 0x464];
+	short viewlocked_entNum;
+	unsigned char unknown476[0x478 - 0x476];
 	int vehiclePos;
 	unsigned char unknown47C[0x484 - 0x47C];
 	int linkFlags;
@@ -180,7 +224,9 @@ struct playerState_s
 	unsigned char unknown4BC[0x4C0 - 0x4BC];
 	int lastSprintStart;
 	int lastSprintEnd;
-	unsigned char unknown4C8[0x4D4 - 0x4C8];
+	unsigned char unknown4C8[0x4CC - 0x4C8];
+	int sprintDuration;  // sprintState: what the setsprintduration and setsprintcooldown commands set, milliseconds
+	int sprintCooldown;
 	int lastDtpEnd;  // when the last dive to prone ended
 	unsigned char unknown4D8[0x4E8 - 0x4D8];
 	int chargeShotTimer;
@@ -206,7 +252,8 @@ struct playerState_s
 	float dofViewmodelEnd;
 	int waterlevel;
 	int smokeColorIndex;
-	unsigned char unknown5C0[0x5EC - 0x5C0];
+	int hudElemLastAssignedSoundID;
+	unsigned char unknown5C4[0x5EC - 0x5C4];
 	objective_t objective[32];
 	int deltaTime;
 	unsigned char unknownBF0[0xBFC - 0xBF0];  // killCamEntity, killCamTargetEntity, introShotsFired
@@ -351,7 +398,9 @@ enum eAttachment
 
 struct WeaponDef
 {
-	unsigned char unknown0[T6_OFF(0x18, 0x30)];
+	const char *szOverlayName;
+	struct XModel **gunXModel;  // one a model variant
+	unsigned char unknown8[T6_OFF(0x10, 0x20)];
 	int playerAnimType;
 	weapType_t weapType;
 	unsigned char unknown20[T6_OFF(0x4, 0x4)];

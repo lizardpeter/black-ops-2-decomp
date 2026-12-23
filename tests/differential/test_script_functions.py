@@ -629,7 +629,7 @@ GScr_AddRankXPValue GScr_SetLocalProfileVar GScr_SetLocalProfileArrayVar GScr_Se
 ScrCmd_EnableLinkTo CheckTimes Scr_NetworkOriginError GScr_HasSeasonPass
 Scr_PlaySoundAtPosition Scr_GetSpawnerTeamArray
 Scr_SetWeapon GScr_DisconnectPaths GScr_TriggerIgnoreTeam
-Scr_PrecacheItem Scr_CreateStreamerHint GScr_GetPartName
+Scr_PrecacheItem Scr_CreateStreamerHint
 GScr_SetViewModelDepthOfField GScr_ViewKick GScr_LoadMap GScr_GetBaseWeaponItemIndex GScr_GetGameTypeEnumFromName
 GScr_ReleaseClaimedTrigger GScr_GiveAchievement InfluencerTypeValidation GScr_GetEntAnimTree
 GScr_GetItemAttachmentAllocationCost
@@ -782,8 +782,9 @@ CASES += [
     case("GScr_CodeSetPlayerStateClientField", setup=client_field, seeds=300, fakes={"BG_GetClientField": lambda mu: FIELD}),
     case("GScr_CodeGetPlayerStateClientField", setup=client_field, fakes={"BG_GetClientField": lambda mu: FIELD}),
     case("GScr_SetZombieName", seeds=400, setup=lambda w, rnd: zombie_names(w, rnd), observe={"SV_ZombieNameRandomFriend": "ix"}),
-    case("GScr_GetLoadoutPerks", setup=items, seeds=100, observe={"GetCACRootForPlayer": "xqi", "BG_UnlockablesGetLoadoutItem": "xii"}, fakes={
-        "GetCACRootForPlayer": root, "BG_UnlockablesGetLoadoutItem": loadout_item, "BG_UnlockablesGetItemIndexFromRef": item_index,
+    case("GScr_GetPartName", calls={"SV_XModelGet": "q:s"}),
+    case("GScr_GetLoadoutPerks", setup=items, seeds=100, observe={"Scr_GetCACRoot": "xqi", "BG_UnlockablesGetLoadoutItem": "xii"}, fakes={
+        "Scr_GetCACRoot": root, "BG_UnlockablesGetLoadoutItem": loadout_item, "BG_UnlockablesGetItemIndexFromRef": item_index,
         "BG_UnlockablesGetColStringForItemIndex": item_text, "Scr_GetInt": lambda mu: made["rnd"].choice((0, 9, 10, 14))}),
     case("GScr_GetWeaponOptic", setup=lambda w, rnd: optics(w, rnd), fakes={"BG_GetWeaponForFullName": weapon}, seeds=300),
 ]
