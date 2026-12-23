@@ -1,4 +1,4 @@
-"""P0161: the online server. Without one (online_server empty, not an address, or a server that doesn't answer) the
+"""P0167: the online server. Without one (online_server empty, not an address, or a server that doesn't answer) the
 game starts its networking with a loopback public address and sends nothing to anyone, as P0010 and P0015 have it. Once
 one has answered, its answer is the public address, and the game's datagrams go out as the original's do. It is asked
 once, and not before the setting is there."""
@@ -8,7 +8,7 @@ import test_demonware_net_start as faithful
 
 from unicorn import x86_const as x86
 
-PATCH = "P0161"
+PATCH = "P0167"
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 RCX, RDX, R8, R9, RAX, RSP = (getattr(x86, "UC_X86_REG_" + r) for r in ("RCX", "RDX", "R8", "R9", "RAX", "RSP"))
 PUBLIC_ADDRESS = 56

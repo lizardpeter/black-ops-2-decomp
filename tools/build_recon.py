@@ -177,7 +177,7 @@ _ARGUMENT_COPY = re.compile(r"^(\s+%(?:agg\.tmp|byval-temp|indirect-arg-temp)[\w
 def align_argument_copies(ir):
     """x64: a structure that doesn't fit a register is passed as a pointer to a copy the caller makes, which the
     calling convention wants at a multiple of 16. MSVC does that and the exe counts on it (PartyHost's join request
-    copies its netadr_t with movaps, 1401E9414 in Store ZM: B0236); clang gives the copy the type's own alignment."""
+    copies its netadr_t with movaps, 1401E9414 in Store ZM: B0254); clang gives the copy the type's own alignment."""
     return _ARGUMENT_COPY.sub(r"\g<1>16", ir)
 
 

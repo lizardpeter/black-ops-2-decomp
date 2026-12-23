@@ -5,7 +5,7 @@ The enhanced build's Demonware service runs inside the game and knows one player
 needs others. So far that is matchmaking: which lobbies are open, and how to reach them. The players' games then
 connect to each other, with the game's own peer-to-peer code.
 
-It is off unless the setting `online_server` names a server (P0161). Without one, or when it doesn't answer as the
+It is off unless the setting `online_server` names a server (P0167). Without one, or when it doesn't answer as the
 game starts its networking, the game is as it is without a server: it sends nothing to anyone.
 
 ## Running it

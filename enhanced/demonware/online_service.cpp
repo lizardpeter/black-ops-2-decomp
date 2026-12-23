@@ -1,4 +1,4 @@
-// enhanced/demonware/online_service.cpp (P0161; Store MP and ZM): the online server.
+// enhanced/demonware/online_service.cpp (P0167; Store MP and ZM): the online server.
 //
 // The game's Demonware service runs inside the game and knows one player. What needs others goes on from it to a server
 // of ours (server/, in Rust; docs/online-server.md), one HTTP request a task: the lobbies players have open, so far.

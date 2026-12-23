@@ -120,7 +120,7 @@ def check_well_formed_requests_unchanged(ctx):
     inputs = [{"args": [T.PARTY, 0, *T.netadr_args(T.STORE, adr), T.MSG], "setup": T.setup(data, **options)}
               for data, options, adr in T.request_inputs() if data[HEADER - 1] < 18]
     assert len(inputs) >= 15
-    # the game's own function copies the address it is passed with movaps, so the copy has to be aligned (B0236)
+    # the game's own function copies the address it is passed with movaps, so the copy has to be aligned (B0254)
     attempt = ctx.original("PartyHost_AttemptJoinParty")
     accept, addresses = fakes[attempt], []
 
