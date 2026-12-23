@@ -139,7 +139,9 @@ struct playerState_s
 	unsigned char unknown17C[0x1A0 - 0x17C];
 	int clientNum;  // ClientNum_t; Demo_ReadPacketClients 1405EC8E0 compares it with the client's number
 	Weapon offHandWeapon;
-	unsigned char unknown1A8[0x1B8 - 0x1A8];
+	int offhandSecondary;
+	int offhandPrimary;
+	unsigned char unknown1B0[0x1B8 - 0x1B0];
 	Weapon weapon;
 	unsigned char unknown1BC[0x1C0 - 0x1BC];
 	Weapon lastWeaponAltModeSwitch;
@@ -150,7 +152,10 @@ struct playerState_s
 	unsigned int weaponShotCount;
 	unsigned int weaponShotCountLeft;
 	float fWeaponPosFrac;  // 0 at the hip, 1 aimed down the sights
-	unsigned char unknown1E4[0x1F4 - 0x1E4];
+	unsigned char unknown1E4[0x1E8 - 0x1E4];
+	int spreadOverride;
+	int spreadOverrideState;
+	unsigned char unknown1F0[0x1F4 - 0x1F0];
 	int viewmodelIndex;
 	vec3_t viewangles;
 	int viewHeightTarget;
@@ -160,7 +165,9 @@ struct playerState_s
 	PlayerHeldWeapon heldWeapons[15];
 	AmmoPool ammoNotInClip[15];
 	AmmoClip ammoInClip[15];
-	unsigned char unknown464[0x478 - 0x464];
+	unsigned char unknown464[0x474 - 0x464];
+	short viewlocked_entNum;
+	unsigned char unknown476[0x478 - 0x476];
 	int vehiclePos;
 	unsigned char unknown47C[0x484 - 0x47C];
 	int linkFlags;
@@ -173,7 +180,9 @@ struct playerState_s
 	unsigned char unknown4BC[0x4C0 - 0x4BC];
 	int lastSprintStart;
 	int lastSprintEnd;
-	unsigned char unknown4C8[0x4D4 - 0x4C8];
+	unsigned char unknown4C8[0x4CC - 0x4C8];
+	int sprintDuration;  // sprintState: what the setsprintduration and setsprintcooldown commands set, milliseconds
+	int sprintCooldown;
 	int lastDtpEnd;  // when the last dive to prone ended
 	unsigned char unknown4D8[0x4E8 - 0x4D8];
 	int chargeShotTimer;
@@ -194,7 +203,9 @@ struct playerState_s
 	unsigned char unknown574[0x580 - 0x574];
 	int weapAnim;
 	int weapAnimLeft;
-	unsigned char unknown588[0x5B8 - 0x588];
+	unsigned char unknown588[0x5B0 - 0x588];
+	float dofViewmodelStart;
+	float dofViewmodelEnd;
 	int waterlevel;
 	int smokeColorIndex;
 	unsigned char unknown5C0[0x5EC - 0x5C0];
@@ -342,7 +353,9 @@ enum eAttachment
 
 struct WeaponDef
 {
-	unsigned char unknown0[T6_OFF(0x18, 0x30)];
+	const char *szOverlayName;
+	struct XModel **gunXModel;  // one a model variant
+	unsigned char unknown8[T6_OFF(0x10, 0x20)];
 	int playerAnimType;
 	weapType_t weapType;
 	unsigned char unknown20[T6_OFF(0x4, 0x4)];
@@ -422,7 +435,9 @@ struct WeaponDef
 	bool bUseAsMelee;
 	unsigned char unknown751[T6_OFF(0x3, 0x3)];
 	bool isHoldUseGrenade;
-	unsigned char unknown755[T6_OFF(0x53, 0x6B)];
+	unsigned char unknown755[T6_OFF(0x17, 0x2B)];
+	int guidedMissileType;  // guidedMissileType_t
+	unsigned char unknown770[T6_OFF(0x38, 0x3C)];
 	float fAdsGunKickAccel;
 	float fAdsGunKickSpeedMax;
 	float fAdsGunKickSpeedDecay;
@@ -462,6 +477,7 @@ static_assert(__builtin_offsetof(WeaponDef, fAdsGunKickAccel) == T6_OFF(0x7A8, 0
 static_assert(__builtin_offsetof(WeaponDef, fHipGunKickAccel) == T6_OFF(0x7FC, 0xA38), "WeaponDef.fHipGunKickAccel");
 static_assert(__builtin_offsetof(WeaponDef, fAdsViewKickCenterDuckedScale) == T6_OFF(0x828, 0xA64), "WeaponDef.fAdsViewKickCenterDuckedScale");
 static_assert(__builtin_offsetof(WeaponDef, playerAnimType) == T6_OFF(0x18, 0x30), "WeaponDef.playerAnimType");
+static_assert(__builtin_offsetof(WeaponDef, guidedMissileType) == T6_OFF(0x76C, 0x9A4), "WeaponDef.guidedMissileType");
 static_assert(__builtin_offsetof(WeaponDef, weapType) == T6_OFF(0x1C, 0x34), "WeaponDef.weapType");
 static_assert(__builtin_offsetof(WeaponDef, unlimitedAmmo) == T6_OFF(0x3E0, 0x590), "WeaponDef.unlimitedAmmo");
 static_assert(__builtin_offsetof(WeaponDef, damageRange) == T6_OFF(0x3FC, 0x5AC), "WeaponDef.damageRange");

@@ -118,7 +118,10 @@ struct client_t
 	char lastClientCommandString[1024];
 	gentity_t *gentity;
 #ifdef T6_STORE
-	unsigned char unknown57B0[0x580C - 0x57B0];  // name ..
+	unsigned char unknown57B0[0x57F0 - 0x57B0];  // name ..
+	unsigned int doubleXPGroupMask;
+	unsigned int dlcMask;  // name made up: the map packs the player has, bits ItemRestricted tests
+	unsigned char unknown57F8[0x580C - 0x57F8];
 #else
 	unsigned char unknown5598[0x55F0 - 0x5598];  // name ..
 #endif
@@ -141,6 +144,7 @@ static_assert(sizeof(client_t) == 0x4E380, "client_t");
 static_assert(__builtin_offsetof(client_t, header.netchan) == 0x18, "client_t.header.netchan");
 static_assert(__builtin_offsetof(client_t, header.netchan.remoteAddress.type) == 0x30, "client_t netchan type");
 static_assert(__builtin_offsetof(client_t, gentity) == 0x57A8, "client_t.gentity");
+static_assert(__builtin_offsetof(client_t, doubleXPGroupMask) == 0x57F0, "client_t.doubleXPGroupMask");
 static_assert(__builtin_offsetof(client_t, nextSnapshotTime) == 0x580C, "client_t.nextSnapshotTime");
 #else
 static_assert(sizeof(client_t) == 0x4E100, "client_t");
