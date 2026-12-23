@@ -3,9 +3,9 @@
 
     zombies_dlc5.py <game folder> <port folder> [map...] [--out <folder>]
 
-The game's folder is the Store build's, with t6mp.exe (whose loaders do the converting) and zone/all/patch_zm.ff. The
-port's folder holds PLUTO_T6 and BO2 as its "Beta 2" installs them. Without map names every map in the port's folder is
-done. The files go into the game's folder, or with --out into another one laid out the same. None of the game's own
+The game's folder is the Store build's, with t6mp.exe (whose loaders do the converting) and, in zone/all, patch_zm.ff,
+zm_transit.ff and so_zclassic_zm_transit.ff. The port's folder holds PLUTO_T6 and BO2 as its "Beta 2" installs them.
+Without map names every map in the port's folder is done. The files go into the game's folder, or with --out into another one laid out the same. None of the game's own
 files is changed. Needs pycryptodome.
 
     PLUTO_T6/mods/dlc5/mod_load.ff            -> zone/all/dlc5_load_zm.ff     (converted, x86_to_store.py)

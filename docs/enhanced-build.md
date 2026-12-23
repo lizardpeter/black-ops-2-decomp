@@ -723,10 +723,13 @@ DLC folder first and fall back to the game's own folders, so the merged files ar
 
 ## The unreleased Zombies maps
 
-**P0150 to P0154.** The enhanced Zombies build offers the nine maps of the never released fifth map pack when the player
-has put their files in the game's folder. The repo has no map files. All nine have been run in the real
-game under Wine: they start, zombies come and kill, the round ends with its scoreboard, and Five was started from the
-menus. Town, an official map, plays as before with the pack there.
+**P0150 to P0157.** The enhanced Zombies build offers the nine maps of the never released fifth map pack when the player
+has put their files in the game's folder. The repo has no map files. All nine have been played in the real
+game under Wine, by a test script compiled into scratch copies of the maps: every door opened, the power on, each perk
+machine used, three draws from the box, a weapon through the Pack-a-Punch where there is one, every weapon of the map
+and its upgrade given, then the rounds (to between 6 and 18), with each map's own enemies: hellhounds, nova crawlers,
+the Pentagon thief, space monkeys, the shrieker and napalm zombies, the astronaut. Moon's teleporter was taken. Five from
+Custom Games and Shangri-La from Solo Play were started in the menus. Town, an official map, plays as before.
 
 The files come from the community PC port ("Zombies Declassified", Beta 2), converted once:
 
@@ -738,6 +741,10 @@ The files come from the community PC port ("Zombies Declassified", Beta 2), conv
   start locations, names, loading screens and map pictures. The converter gives its list of image files the zone's
   new name, since the game looks the list up by that. The game loads the packs only once the map menu has been opened,
   after it has made its list of maps, so P0150 has this one loaded and the maps listed as soon as the menus are there.
+- **What Steam has elsewhere.** The maps expect a few assets in the zones that are always loaded. On Steam `common_zm`
+  has them; the Store's has them in TranZit's zones. Without them every light ray, flare and zombie's eye was plain
+  white. The converter copies them from the player's `zm_transit.ff` and `so_zclassic_zm_transit.ff` into the pack
+  (tools/assets/store_assets.py): one set of effect shaders, two images, three materials and an effect.
 - **Which file counts.** `patch_zm` (rank 0x41) is above a pack's zone (0x36) and a map (0x39) when both have something
   of the same name (B0208), so the menus would go on showing its tables. P0152 puts this pack's zone, and a map of the
   nine while it is loaded, above it. Where the pack has a script that `patch_zm` has too, the converter keeps
@@ -748,6 +755,13 @@ The files come from the community PC port ("Zombies Declassified", Beta 2), conv
   P0154 makes it 1 GB.
 - **Start locations.** The game has room for 16 and its own table fills them (B0212); with the nine maps there are 20.
   It also reads the tables before the packs are loaded (B0213). P0151 has the menus read the table itself.
+- **Solo Play.** The local service's playlists have the nine maps, shown only with the pack (`dlc 7`), and P0156 tells
+  the game which pack they need (B0216). They are not in Public Match: the game has room for 32 start locations over
+  both lists (B0215).
+- **The scoreboard** shows each map's own picture, from the pack (P0155, B0214).
+- **A hang.** Starting a map in the second between the menus' start and the pack's could stop the game for good, with
+  the render thread waiting for an asset that was never coming and the main thread for the render thread (B0211).
+  P0157 ends that wait.
 - **The maps.** A map the exe's built-in list (140911060) does not have counts as one of the base game's, so nothing
   refuses to start it (1401B5DC0). Zones a map does not come with (`so_zclassic_<map>`, `faction_<name>_zm`) are
   skipped, as the game does for any that is not there.
@@ -758,10 +772,11 @@ The files come from the community PC port ("Zombies Declassified", Beta 2), conv
   which with P0152 is used while the map is loaded and at no other time. One difference: a
   script's `main` runs after the map's here, before it in the port. Theirs replace functions, which is already done by
   then, and set a dvar.
-- **Still open:** in Ascension's first room two panels are plain white. The maps' images are all there apart from
-  weapon camouflage and one puff of smoke, so it is not a missing file. Some pictures on Der Riese's scoreboard are
-  white. The maps' sound has not been listened to. Solo Play and Public Match list the maps only with playlists that
-  have them.
+- **Sound.** The banks' checksums are those the zones ask for. Recordings of all nine were matched against the banks:
+  each loading screen's song plays, and the maps' own music, ambience and voices.
+- **Known gaps, the port's own:** the scope of the Colt on Nacht der Untoten and Five, and effects a few scripts ask for
+  that no zone has.
+- **Not tested:** the maps' Easter eggs, most traps, and more than one player.
 - **Not used:** the port's two loose menu scripts (`mainlobby.lua`, `scoreboard.lua`). The port's own map
   selection script is not used either: `patch_ui_zm`, where the original is, outranks a pack's zone, and P0151 does
   what it changed.

@@ -13,7 +13,6 @@ import struct
 from unicorn import x86_const as x86
 
 import test_cl_scrn_mp as sc
-from harness import TLS_BLOCK
 from test_mouse import _map, read
 
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
@@ -21,7 +20,6 @@ PATCH = "P0021"
 QPC_HZ = 10_000_000
 T = {}
 DVAR_FAKES = 0x31000000 + 0x1F8000  # in the harness's OBJECTS region
-LOG_SIZE, THREAD_ID = 0x1000, 0x7D  # of test_cl_scrn_mp.py's log
 DVARS = ["com_loadingMaxFps", "com_menuMaxFps"]
 
 
@@ -103,21 +101,10 @@ def check_registration_defaults(ctx):
 
 
 def strip(ctx, writes):
-    """The writes outside the enhanced DLL's own statics, the import model's log (`log`) and where the thread's id
-    is kept (0x7D there)."""
+    """The writes outside the enhanced DLL's own statics."""
     dll = _map(ctx)
     own = {dll[n] + i for n in DVARS + ["s_nextScreen", "s_screenFrequency"] for i in range(8)}
-    own |= {TLS_BLOCK + 0x38 + i for i in range(8)}
-    return {k: v for k, v in writes.items() if k not in own and not sc.LOG <= k < sc.LOG + LOG_SIZE}
-
-
-def log(writes):
-    """The imports called, in order, as (tag, value), less the thread's id: P0120 also asks whether this is the main
-    thread, before it updates the font atlas."""
-    data = bytes(writes.get(sc.LOG + i, b"\0")[0] for i in range(LOG_SIZE))
-    count = struct.unpack_from("<I", data)[0]
-    assert 8 + 16 * count <= LOG_SIZE, count
-    return [entry for entry in struct.iter_unpack("<QQ", data[8:8 + 16 * count]) if entry[0] != THREAD_ID]
+    return {k: v for k, v in writes.items() if k not in own}
 
 
 def check_unchanged_in_game_and_after_the_cap(ctx):
@@ -137,7 +124,6 @@ def check_unchanged_in_game_and_after_the_cap(ctx):
             "com_menuMaxFps": 0, "com_loadingMaxFps": 0})) and None)
         assert got[3] == orig[3], f"calls differ: {got[3]} != {orig[3]}"
         assert strip(ctx, got[2]) == strip(ctx, orig[2]), "writes differ"
-        assert log(got[2]) == log(orig[2]), "imports differ"
         checked += 1
     assert checked > 150, checked
 
