@@ -36,6 +36,9 @@ def tolower(m, mu):
 
 from unicorn.x86_const import UC_X86_REG_RAX  # noqa: E402
 
+# the addresses below are Store MP's; Zombies' and Campaign's are shown to be the same code (tools/match/twins.py)
+BUILDS = ["t6mp_msstore"]
+
 state["RAX"] = UC_X86_REG_RAX
 IMPORTS = {"api-ms-win-crt-string-l1-1-0.dll!tolower": (tolower, 1)}
 

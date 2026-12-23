@@ -10,6 +10,9 @@ from test_bg_movement import ES, PM, PS, STATE, case, f32, floats, i32, noted, v
 from test_bg_pmove import IMPORTS
 from test_lui_cod_fileio import IMPORTS as TOLOWER
 
+# the addresses below are Store MP's; Zombies' and Campaign's are shown to be the same code (tools/match/twins.py)
+BUILDS = ["t6mp_msstore"]
+
 IMPORTS = dict(IMPORTS, **TOLOWER)
 BGS, ANIMS = OBJECTS + 0x1D000, OBJECTS + 0x30000       # bgs_t with 18 clients, its animations
 LOADING, LOADED = OBJECTS + 0x60000, OBJECTS + 0x60800  # loadAnim_t's, their number
