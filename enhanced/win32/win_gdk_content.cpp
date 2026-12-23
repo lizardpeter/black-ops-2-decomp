@@ -12,8 +12,9 @@
 // A Season Pass pack is enabled when the Season Pass is owned and installed. The enhanced build has no Store, so
 // these two calls report the packages whose files are in the game's folder, through the game's own callbacks:
 // the Season Pass when zone\all\seasonpass.ipak is there (its files merged into the game's zone and sound folders, as
-// its package layout installs them), and the Personalization Pack always (it has no files: its camos, reticles and
-// cards are in the base game; the game reads its flags nowhere). The mount of the Season Pass fails (no Store), so
+// its package layout installs them), and the Personalization Pack always (it has no files: it stands for the 31 store
+// items of mp/mtxitems.csv, whose camos, reticles, cards and extra class sets are in the base game; 1406F54BF marks
+// them owned from its flag, and the service's playlists switch them on, local_playlists.cpp). The mount of the Season Pass fails (no Store), so
 // the game reads the merged files from the game's own folders, its fallback for an unmounted pack.
 //
 // P0075 (B0158): the content enumeration is also where discovery ends. The 360 client's platform content code calls

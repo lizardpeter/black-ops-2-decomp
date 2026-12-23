@@ -7,7 +7,8 @@
 //   motdDelay seconds), expiration (UTC seconds: shown only before it), imageCategory.
 // - Then "data": the messages, each an object of "vis", the name of a global Lua function the menus define, called
 //   with the controller (the entry applies when it returns more than 0: the main menu's MOTD_ShowDefaultMsg, or
-//   MOTD_ShowTrialDLC1Msg), then "motd": title (64 characters), message (1024), image (a material, 32), action,
+//   MOTD_ShowTrialDLC1Msg), then "motd": title (64 characters), message (1024), image (32: a publisher file's
+//   name, its file ID found among listAllPublisherFiles' answer and shown by the thumbnail viewer), action,
 //   actionContext, actionString; then optionally "banner". A later entry that applies overwrites an earlier one.
 // - Then optionally "elite" (eliteImage, founderImage).
 //
@@ -19,10 +20,10 @@
 namespace LocalService
 {
 extern const char motd[] =
-	R"({"version":3,"motdVersion":1,"singleView":true,"expiration":2147483647,"imageCategory":0,)"
+	R"({"version":3,"motdVersion":2,"singleView":true,"expiration":2147483647,"imageCategory":0,)"
 	R"("data":[{"vis":"MOTD_ShowDefaultMsg","motd":{"title":"Welcome to Black Ops II","message":)"
 	R"("You're connected to the local online service. Public Match hosts a lobby of your own, and your stats )"
 	R"(and classes are saved on this PC. Playing with other people needs an online server, which isn't here )"
-	R"(yet."}}]})";
+	R"(yet.","image":"motd_local"}}]})";
 }  // namespace LocalService
 #endif

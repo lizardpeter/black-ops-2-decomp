@@ -21,6 +21,63 @@ static void R_TargetCheck(HRESULT hr, const void *made, const char *what)
     R_FatalInitError();
 }
 
+// src: Store MP 140752200, ZM 14074FD40 R_AllocateTempRenderTarget. Enhanced (P0137, B0231): a scratch image's texture is
+// released only when this made it. The images (streaming_temp_image_0 to 31) are in no zone, so each starts as a copy
+// of the default image, texture pointer included and without a reference of its own. The original released that
+// texture for the first thumbnail loaded, which freed it under the default image and everything else that shows it.
+static ID3D11ShaderResourceView *s_tempTargetTextures[32];  // what each slot's image was given here
+
+GfxImage *R_AllocateTempRenderTarget(unsigned short width,unsigned short height,const void *initialData)
+{
+    int slot=-1;
+    for(int i=0;i<32;++i){
+        if(s_tempRenderTargets[i].inUse==0){
+            slot=i;
+            break;
+        }
+    }
+    if(slot<0){
+        return nullptr;
+    }
+    s_tempRenderTargets[slot].inUse=2;
+    GfxImage *image=s_tempRenderTargets[slot].image;
+    image->width=width;
+    image->height=height;
+    if(image->texture.basemap!=nullptr && image->texture.basemap==s_tempTargetTextures[slot]){
+        IUnknown_Release(image->texture.basemap);
+    }
+    unsigned int texDesc[11]={
+        static_cast<unsigned int>(image->width),
+        static_cast<unsigned int>(image->height),
+        1u,
+        1u,
+        28u,
+        1u,
+        0u,
+        0u,
+        8u,
+        0u,
+        0u
+    };
+    struct SubresourceData {
+        const void *pSysMem;
+        unsigned int SysMemPitch;
+        unsigned int SysMemSlicePitch;
+    };
+    SubresourceData subData{initialData,static_cast<unsigned int>(width)*4u,0u};
+    ID3D11Resource *tex=nullptr;
+    do{
+        T6_COM_CALL(DX(device),5,HRESULT(WINAPI *)(ID3D11Device *,const unsigned int *,const SubresourceData *,ID3D11Resource **),texDesc,&subData,&tex);
+    }while(alwaysfails!=0);
+    unsigned int srvDesc[6]={texDesc[4],4u,0u,0xFFFFFFFFu,0u,0u};
+    do{
+        T6_COM_CALL(DX(device),7,HRESULT(WINAPI *)(ID3D11Device *,ID3D11Resource *,const unsigned int *,ID3D11ShaderResourceView **),tex,srvDesc,&image->texture.basemap);
+    }while(alwaysfails!=0);
+    IUnknown_Release(tex);
+    s_tempTargetTextures[slot]=image->texture.basemap;
+    return image;
+}
+
 // src: Store MP 140752AA0, ZM 1407505E0 R_InitRenderTargets: the faithful function with its device calls checked
 // Every render target the frame uses, in the order the device needs them: the back buffer's view and its depth
 // buffer (target 2), the scene and its depth (4, 7, 8 and the entries that share them), the shadow maps (15, 16),

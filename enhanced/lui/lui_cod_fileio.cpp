@@ -238,6 +238,27 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 		return tab
 	end
 end
+
+-- Theater's Render Video (P0139): offered always (the original asks for a measured upload speed), and the message at
+-- the end says where the film is (the original: on YouTube)
+pcall(require, "T6.Menus.TheaterLobby")
+local TheaterLobby = CoD.TheaterLobby
+if TheaterLobby and TheaterLobby.RenderComplete and not TheaterLobby.T6EnhancedRender then
+	TheaterLobby.T6EnhancedRender = true
+	TheaterLobby.CanRenderVideo = function()
+		return true
+	end
+	local renderComplete = TheaterLobby.RenderComplete
+	TheaterLobby.RenderComplete = function(lobby, event)
+		if event.success ~= true or event.cancelled == true then
+			return renderComplete(lobby, event)
+		end
+		Engine.ExecNow(event.controller, "demo_clearrenderflag")
+		lobby:openPopup("popup_render_complete", event.controller, {
+			message = "Your video has been saved in " .. UIExpression.DvarString(nil, "t6_videosFolder")
+		})
+	end
+end
 )lua";
 
 // what the game's own require("T6.ffotdmp") gets, and the name the script requires the original under

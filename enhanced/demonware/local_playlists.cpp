@@ -1,8 +1,14 @@
-// enhanced/demonware/local_playlists.cpp: the multiplayer playlists the local Demonware service puts in the online
-// WAD it generates (playlists_mp.info), in the grammar Playlist_ParsePlaylists reads (the server's 0071AF00,
+// enhanced/demonware/local_playlists.cpp: the playlists the local Demonware service puts in the online WADs it
+// generates (playlists_mp.info, playlists_zm.info), in the grammar Playlist_ParsePlaylists reads (the server's 0071AF00,
 // ui/ui_playlists.cpp):
 //
 // - version N: the playlists' version; every player in a lobby must have the same one (XBOXLIVE_PLAYLISTISNEW/OLD).
+// - settings: `setdvar <name> <value>` lines, the service's online settings. The game marks those dvars (flag 0x20000)
+//   and refuses to change them from its main thread but while it reads this file (LiveStorage_ProcessOnlineWAD,
+//   1405AF5FC, sets s_canSetConfigDvars around it). tu8_mtx_enabled, 0 by default, switches on the store items:
+//   without it none can be used, owned or not (1403A7400).
+//   probation_*_enabled 0: no lockout from Public Match for leaving matches early (or a crash in one), since there
+//   are no other players here to leave.
 // - gametype <id>: a mode, with `name english "<name>"` and `script <maps/mp/gametypes script>`; its `rule`
 //   lines are dvar settings run with it.
 // - maplist <id>: map names, one a line.
@@ -11,16 +17,34 @@
 // - playlist <n>: name, description, `category <id>`, its rules and flags (ranked, maxparty, minparty), then its
 //   entries: CSV lines of map or maplist, gametype and weight.
 //
+// Zombies (playlistsZm) reads the same grammar its own way: a supercategory is a map (its id is the map's name) and a
+// category a start location on it (its id the location's, as in zm/gametypestable.csv); Solo and Public Match list those
+// whose filter is solomatch or playermatch, the solo ones with ids ending in _solo, which the menus take off. The
+// playlist's entries have one more column, the start location: map, gametype, location, weight. All supercategories
+// come before the first category: after one, the word names the category's own. TranZit's name is known to the lobby
+// (publicgamelobby.lua compares it). The solo ones have `rule party_minplayers 1`: the default is two players, and
+// a solo lobby waiting for the second stays at "Creating lobby..." (1401CC8E0).
+//
 // Names and descriptions are shown as written (the menus mark them localized already), so they are English text,
-// quoted: the game's own English strings for these modes. The maps are the base game's 14 (the Season Pass's
-// maps need its `dlc` entries: not yet). The file is a contract with every player's client: change `version`
-// whenever the playlists change.
+// quoted: the game's own English strings where it has one. The file is a contract with every player's client: change
+// `version` whenever the playlists change.
+//
+// The Season Pass's maps: the exe has its own table of maps with each one's pack (140913060; 4 Nuketown 2025, 8
+// Nuketown Zombies, 16 Revolution, 32 Uprising, 64 Vengeance, 128 Apocalypse). When a lobby picks its map the packs
+// some member lacks are passed over (1404115C0, 1404116E0), so in multiplayer they are in the one map list, and a
+// lobby without them plays the 14 launch maps. In Zombies a map is a menu item: `dlc N` asks for the pack 2 << N, and
+// `hideifmissingdlc` leaves out what the player doesn't have.
 #if defined(T6_STORE) || defined(T6_HOST_TEST)
 #include "enhanced/local_service.h"
 
 namespace LocalService
 {
-extern const char playlistsMp[] = R"(version 1
+extern const char playlistsMp[] = R"(version 3
+
+settings
+setdvar tu8_mtx_enabled 1
+setdvar probation_public_enabled 0
+setdvar probation_league_enabled 0
 
 gametype tdm
 name english "Team Deathmatch"
@@ -119,6 +143,23 @@ mp_slums
 mp_village
 mp_turbine
 mp_socotra
+mp_nuketown_2020
+mp_downhill
+mp_hydro
+mp_mirage
+mp_skate
+mp_concert
+mp_magma
+mp_studio
+mp_vertigo
+mp_bridge
+mp_castaway
+mp_paintball
+mp_uplink
+mp_dig
+mp_frostbite
+mp_pod
+mp_takeoff
 
 supercategory public
 name english "Public Playlists"
@@ -135,6 +176,12 @@ supercategory public
 filter playermatch
 name english "Hardcore"
 description english "No HUD. Limited health. Friendly fire enabled."
+
+category bots
+supercategory public
+filter playermatch
+name english "Combat Training"
+description english "Play against bots. The match starts without other players."
 
 category party
 supercategory public
@@ -294,6 +341,561 @@ ranked
 maxparty 1
 base,shrp,1
 
+playlist 60
+name english "Team Deathmatch"
+description english "Gain points by eliminating enemy players."
+category bots
+ranked
+maxparty 6
+rule party_minplayers 1
+rule bot_friends 5
+rule bot_enemies 6
+rule bot_difficulty 1
+base,tdm,1
+
+playlist 61
+name english "Domination"
+description english "Capture and defend the flags."
+category bots
+ranked
+maxparty 6
+rule party_minplayers 1
+rule bot_friends 5
+rule bot_enemies 6
+rule bot_difficulty 1
+base,dom,1
+
+playlist 62
+name english "Kill Confirmed"
+description english "Recover Dog Tags to score for your team and deny enemy scores."
+category bots
+ranked
+maxparty 6
+rule party_minplayers 1
+rule bot_friends 5
+rule bot_enemies 6
+rule bot_difficulty 1
+base,conf,1
+
+playlist 63
+name english "Hardpoint"
+description english "Capture the Hardpoint and hold it to score points."
+category bots
+ranked
+maxparty 6
+rule party_minplayers 1
+rule bot_friends 5
+rule bot_enemies 6
+rule bot_difficulty 1
+base,koth,1
+
+playlist 64
+name english "Free-For-All"
+description english "Gain points by eliminating other players."
+category bots
+ranked
+maxparty 1
+rule party_minplayers 1
+rule bot_friends 0
+rule bot_enemies 7
+rule bot_difficulty 1
+base,dm,1
+
+)";
+
+extern const char playlistsZm[] = R"(version 2
+
+settings
+setdvar tu8_mtx_enabled 1
+
+gametype zclassic
+name english "TranZit"
+script zclassic
+
+gametype zstandard
+name english "Survival"
+script zstandard
+
+gametype zgrief
+name english "Grief"
+script zgrief
+
+gametype zcleansed
+name english "Turned"
+script zcleansed
+
+supercategory zm_transit
+filter playermatch
+name english "Green Run"
+description english "Green Run"
+
+supercategory zm_transit_solo
+filter solomatch
+name english "Green Run"
+description english "Green Run"
+
+supercategory zm_nuked
+filter playermatch
+dlc 2
+hideifmissingdlc
+name english "Nevada, U.S.A."
+description english "Nevada, U.S.A."
+
+supercategory zm_nuked_solo
+filter solomatch
+dlc 2
+hideifmissingdlc
+name english "Nevada, U.S.A."
+description english "Nevada, U.S.A."
+
+supercategory zm_highrise
+filter playermatch
+dlc 3
+hideifmissingdlc
+name english "Great Leap Forward"
+description english "Great Leap Forward"
+
+supercategory zm_highrise_solo
+filter solomatch
+dlc 3
+hideifmissingdlc
+name english "Great Leap Forward"
+description english "Great Leap Forward"
+
+supercategory zm_prison
+filter playermatch
+dlc 4
+hideifmissingdlc
+name english "Alcatraz Island"
+description english "Alcatraz Island"
+
+supercategory zm_prison_solo
+filter solomatch
+dlc 4
+hideifmissingdlc
+name english "Alcatraz Island"
+description english "Alcatraz Island"
+
+supercategory zm_buried
+filter playermatch
+dlc 5
+hideifmissingdlc
+name english "Resolution 1295"
+description english "Resolution 1295"
+
+supercategory zm_buried_solo
+filter solomatch
+dlc 5
+hideifmissingdlc
+name english "Resolution 1295"
+description english "Resolution 1295"
+
+supercategory zm_tomb
+filter playermatch
+dlc 6
+hideifmissingdlc
+name english "Excavation Site 64"
+description english "Excavation Site 64"
+
+supercategory zm_tomb_solo
+filter solomatch
+dlc 6
+hideifmissingdlc
+name english "Excavation Site 64"
+description english "Excavation Site 64"
+
+category transit
+supercategory zm_transit
+filter playermatch
+name english "Bus Depot"
+description english "Survive with limited weapons and without the Pack-a-Punch or any perks."
+
+category town
+supercategory zm_transit
+filter playermatch
+name english "Town"
+description english "Survive in Town with various perks, wall weapons, and the Pack-a-Punch."
+
+category farm
+supercategory zm_transit
+filter playermatch
+name english "Farm"
+description english "Survive in the Farm with limited wall weapons, perks, and the Mystery Box."
+
+category transit_solo
+supercategory zm_transit_solo
+filter solomatch
+name english "Bus Depot"
+description english "Survive with limited weapons and without the Pack-a-Punch or any perks."
+
+category town_solo
+supercategory zm_transit_solo
+filter solomatch
+name english "Town"
+description english "Survive in Town with various perks, wall weapons, and the Pack-a-Punch."
+
+category farm_solo
+supercategory zm_transit_solo
+filter solomatch
+name english "Farm"
+description english "Survive in the Farm with limited wall weapons, perks, and the Mystery Box."
+
+category diner
+supercategory zm_transit
+filter playermatch
+dlc 3
+hideifmissingdlc
+name english "Diner"
+description english "Play as a human or a zombie at the Diner."
+
+category nuked
+supercategory zm_nuked
+filter playermatch
+dlc 2
+hideifmissingdlc
+name english "Nuketown"
+description english "Survive in Nuketown as perks and the Pack-a-Punch fall from the sky."
+
+category nuked_solo
+supercategory zm_nuked_solo
+filter solomatch
+dlc 2
+hideifmissingdlc
+name english "Nuketown"
+description english "Survive in Nuketown as perks and the Pack-a-Punch fall from the sky."
+
+category rooftop
+supercategory zm_highrise
+filter playermatch
+dlc 3
+hideifmissingdlc
+name english "Die Rise"
+description english "Survive the crumbling skyscrapers of Shanghai."
+
+category rooftop_solo
+supercategory zm_highrise_solo
+filter solomatch
+dlc 3
+hideifmissingdlc
+name english "Die Rise"
+description english "Survive the crumbling skyscrapers of Shanghai."
+
+category prison
+supercategory zm_prison
+filter playermatch
+dlc 4
+hideifmissingdlc
+name english "Mob of the Dead"
+description english "Four mobsters try to escape Alcatraz, and the undead in it."
+
+category prison_solo
+supercategory zm_prison_solo
+filter solomatch
+dlc 4
+hideifmissingdlc
+name english "Mob of the Dead"
+description english "Four mobsters try to escape Alcatraz, and the undead in it."
+
+category cellblock
+supercategory zm_prison
+filter playermatch
+dlc 4
+hideifmissingdlc
+name english "Cell Block"
+description english "Fight the undead in the cell block."
+
+category processing
+supercategory zm_buried
+filter playermatch
+dlc 5
+hideifmissingdlc
+name english "Buried"
+description english "Survive in a frontier town under the ground."
+
+category processing_solo
+supercategory zm_buried_solo
+filter solomatch
+dlc 5
+hideifmissingdlc
+name english "Buried"
+description english "Survive in a frontier town under the ground."
+
+category street
+supercategory zm_buried
+filter playermatch
+dlc 5
+hideifmissingdlc
+name english "Borough"
+description english "Fight the undead in the streets of the buried town."
+
+category tomb
+supercategory zm_tomb
+filter playermatch
+dlc 6
+hideifmissingdlc
+name english "Origins"
+description english "Four soldiers meet the undead at the Excavation Site in 1918."
+
+category tomb_solo
+supercategory zm_tomb_solo
+filter solomatch
+dlc 6
+hideifmissingdlc
+name english "Origins"
+description english "Four soldiers meet the undead at the Excavation Site in 1918."
+
+playlist 1
+name english "TranZit"
+description english "Continue the fight against the undead and search for clues to the truth of what lies ahead..."
+category transit
+ranked
+maxparty 4
+rule party_maxplayers 4
+zm_transit,zclassic,transit,1
+
+playlist 2
+name english "Survival"
+description english "Survive with limited weapons and without the Pack-a-Punch or any perks."
+category transit
+ranked
+maxparty 4
+rule party_maxplayers 4
+zm_transit,zstandard,transit,1
+
+playlist 3
+name english "Survival"
+description english "Survive in Town with various perks, wall weapons, and the Pack-a-Punch."
+category town
+ranked
+maxparty 4
+rule party_maxplayers 4
+zm_transit,zstandard,town,1
+
+playlist 4
+name english "Survival"
+description english "Survive in the Farm with limited wall weapons, perks, and the Mystery Box."
+category farm
+ranked
+maxparty 4
+rule party_maxplayers 4
+zm_transit,zstandard,farm,1
+
+playlist 5
+name english "Grief"
+description english "Fight the undead WITH or AGAINST the other team. But in the end, only one team survives..."
+category town
+ranked
+maxparty 4
+rule party_maxplayers 8
+zm_transit,zgrief,town,1
+
+playlist 6
+name english "Grief"
+description english "Fight the undead WITH or AGAINST the other team. But in the end, only one team survives..."
+category farm
+ranked
+maxparty 4
+rule party_maxplayers 8
+zm_transit,zgrief,farm,1
+
+playlist 7
+name english "Survival"
+description english "Survive in Nuketown as perks and the Pack-a-Punch fall from the sky."
+category nuked
+ranked
+dlc 2
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+zm_nuked,zstandard,nuked,1
+
+playlist 8
+name english "Die Rise"
+description english "Survive the crumbling skyscrapers of Shanghai."
+category rooftop
+ranked
+dlc 3
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+zm_highrise,zclassic,rooftop,1
+
+playlist 9
+name english "Mob of the Dead"
+description english "Four mobsters try to escape Alcatraz, and the undead in it."
+category prison
+ranked
+dlc 4
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+zm_prison,zclassic,prison,1
+
+playlist 10
+name english "Buried"
+description english "Survive in a frontier town under the ground."
+category processing
+ranked
+dlc 5
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+zm_buried,zclassic,processing,1
+
+playlist 11
+name english "Origins"
+description english "Four soldiers meet the undead at the Excavation Site in 1918."
+category tomb
+ranked
+dlc 6
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+zm_tomb,zclassic,tomb,1
+
+playlist 12
+name english "Grief"
+description english "Fight the undead WITH or AGAINST the other team. But in the end, only one team survives..."
+category cellblock
+ranked
+dlc 4
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 8
+zm_prison,zgrief,cellblock,1
+
+playlist 13
+name english "Grief"
+description english "Fight the undead WITH or AGAINST the other team. But in the end, only one team survives..."
+category street
+ranked
+dlc 5
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 8
+zm_buried,zgrief,street,1
+
+playlist 14
+name english "Turned"
+description english "One player is human, the others are zombies. Kill the human to take their place."
+category diner
+ranked
+dlc 3
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+zm_transit_dr,zcleansed,diner,1
+
+playlist 15
+name english "Turned"
+description english "One player is human, the others are zombies. Kill the human to take their place."
+category street
+ranked
+dlc 5
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+zm_buried,zcleansed,street,1
+
+playlist 20
+name english "TranZit"
+description english "Continue the fight against the undead and search for clues to the truth of what lies ahead..."
+category transit_solo
+ranked
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_transit,zclassic,transit,1
+
+playlist 21
+name english "Survival"
+description english "Survive with limited weapons and without the Pack-a-Punch or any perks."
+category transit_solo
+ranked
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_transit,zstandard,transit,1
+
+playlist 22
+name english "Survival"
+description english "Survive in Town with various perks, wall weapons, and the Pack-a-Punch."
+category town_solo
+ranked
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_transit,zstandard,town,1
+
+playlist 23
+name english "Survival"
+description english "Survive in the Farm with limited wall weapons, perks, and the Mystery Box."
+category farm_solo
+ranked
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_transit,zstandard,farm,1
+
+playlist 24
+name english "Survival"
+description english "Survive in Nuketown as perks and the Pack-a-Punch fall from the sky."
+category nuked_solo
+ranked
+dlc 2
+hideifmissingdlc
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_nuked,zstandard,nuked,1
+
+playlist 25
+name english "Die Rise"
+description english "Survive the crumbling skyscrapers of Shanghai."
+category rooftop_solo
+ranked
+dlc 3
+hideifmissingdlc
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_highrise,zclassic,rooftop,1
+
+playlist 26
+name english "Mob of the Dead"
+description english "Four mobsters try to escape Alcatraz, and the undead in it."
+category prison_solo
+ranked
+dlc 4
+hideifmissingdlc
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_prison,zclassic,prison,1
+
+playlist 27
+name english "Buried"
+description english "Survive in a frontier town under the ground."
+category processing_solo
+ranked
+dlc 5
+hideifmissingdlc
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_buried,zclassic,processing,1
+
+playlist 28
+name english "Origins"
+description english "Four soldiers meet the undead at the Excavation Site in 1918."
+category tomb_solo
+ranked
+dlc 6
+hideifmissingdlc
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_tomb,zclassic,tomb,1
 )";
 }  // namespace LocalService
 #endif

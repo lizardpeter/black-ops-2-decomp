@@ -247,11 +247,12 @@ tests/enhanced/test_fixed_movement.py plays stretches at 30 to 1000 FPS with a s
 keys give the very same path. The game's own Pmove gets the same steps, but was not run there, and this has not been
 played yet.
 
-**P0094, a map's memory is given back (B0186).** The original never releases a map's geometry buffers when it unloads:
-6 MB in 450 buffers for Hijacked, 10 MB in 1050 for Raid, 24 MB for TranZit, again for every map played until the game
-is closed. The enhanced build releases them where the game already releases the models' (`DB_RemoveGfxWorld`), with the
-render thread idle and nothing bound. Sizes are what the zones hold, not measured on a running game
-(tests/enhanced/test_world_release.py).
+**P0094, a map's memory is given back (B0186).** When a map unloads the original releases its two vertex streams but not
+its index buffer or its static models' baked colours, so those stay for every map played until the game is closed. The
+enhanced build releases them where the game already releases the models' (`DB_RemoveGfxWorld`), with the render thread
+idle and nothing bound. With the streams, a map's buffers are 6 MB in 450 for Hijacked, 10 MB in 1050 for Raid, 24 MB
+in 3 for TranZit (what the zones hold, not measured on a running game; tests/enhanced/test_world_release.py). The
+Vulkan build's shutdown releases the two streams too; it dropped them before.
 
 **P0093, bumps on layered surfaces (B0076).** Where a map blends several materials on one surface (dirt over concrete,
 snow over rock), each extra layer's normal map has to be turned into the base layer's frame. The map files hold that
@@ -711,6 +712,27 @@ pinned executable using modeled system calls and interface objects.
 These functions are tracked as faithful reconstructions in `records/functions.tsv`. The standalone
 service uses the Store client's native auth response parser and lobby connection.
 
+## Calls between the exe and the DLL (B0178, B0180)
+
+The exe is built with link-time code generation, so its functions rely on more than the x64 calling convention where
+they know both sides of a call. The build covers the two cases that ended the game in a match:
+
+- **Registers a caller keeps.** A caller may leave a value in a volatile register across a call to a function that
+  doesn't touch it. `tools/recon/call_registers.py` finds each replacement with such a caller, and its redirect goes to
+  an entry that saves those registers. The build stops when a new one appears.
+- **Narrow arguments.** The exe's functions use the whole 32-bit register of a bool, char or short. The DLL's thunks into
+  the exe widen them, on the stack too (`narrow_arguments` and `widen_asm` in tools/runtime_link.py).
+
+## Unlock everything (P0134)
+
+`/unlockall` in the console (multiplayer, once Online has loaded your stats) unlocks everything that is earned: top
+prestige and level, every weapon, perk and scorestreak, all attachments with the weapons at their top level, every
+camo, reticle, emblem and calling card, and all ten classes. Nothing in the game is unlocked by a flag: each lock
+compares a stat with a table. So the command raises the stats to what the game's own rank, gun level and challenge
+tables ask, through the game's own DDL calls, spends prestige tokens 1 to 5 on the extra class slots, and has the game
+save the profile. It only raises stats, but it can't be undone: copy `save\demonware\mpstatsCompressed` first to keep
+the old profile. The Personalization Pack's camos, cards and class sets don't need it (Store items, below).
+
 ## DLC from the game folder
 
 **P0019.** The Store build enables a DLC pack only when the Store says the Season Pass is owned
@@ -729,9 +751,20 @@ DLC folder first and fall back to the game's own folders, so the merged files ar
 The enhanced build runs Demonware itself, inside `t6_enhanced.dll` (`t6_enhanced_zm.dll` for Zombies): there is no
 launch option and no separate program. The first lookup of a Demonware host starts it.
 
+- **The account** (`enhanced/demonware/local_account.cpp`) is the player's identity on the service: its user ID is
+  the auth ticket's and the XUID the client names its files by. The service makes it the first time, with a user ID
+  shaped like an Xbox online XUID (`0x0009` and 48 random bits, so anything that checks a XUID's kind takes it for an
+  ordinary online user), and keeps it in `<save folder>\demonware-account` ("T6AC", version 1, the user ID), beside
+  the profile's folder where no file name the client gives can reach. The name is not part of it: it is the `name`
+  setting (P0025), read from controller 0's live user record. There is never an Xbox user, so the enhanced runtime
+  initialisation (InitializeApiImpl, once the save path is known) sets the client's XUID, `s_gdkUserXuid`, from the
+  account (P0135; the Store stores it only in its Xbox sign-in completion, B0172). The account loads before the game
+  has started Winsock, so the service's setup (its lock, CNG, the folders) comes apart from the lobby, which still
+  starts on the first lookup. An online server would make the account instead, and the local copy would say who
+  the player is before it is reached.
 - **Auth** is answered in process. The native auth pump gets a WinHTTP response object as before, filled with the
-  service's Store auth reply: a client ticket the original parser reads (title, the local user ID, `Local Player`,
-  a fresh session key) and a server ticket the lobby accepts once, within a minute, for that title.
+  service's Store auth reply: a client ticket the original parser reads (title, the account's user ID, the player's
+  name, a fresh session key) and a server ticket the lobby accepts once, within a minute, for that title.
 - **The lobby** listens on a loopback TCP port the system picks (so nothing else using 3074, such as Xbox
   networking, can get in the way); the game still connects to 3074 and `BdConnectStream` sends it to the service. One
   thread per connection: the protocol's hello and
@@ -746,14 +779,14 @@ launch option and no separate program. The first lookup of a Demonware host star
   After an upload's blob the client writes either a typed owner or its closing zero byte and the cipher padding (up to
   eight bytes in all); the service once took at most seven, and rejected every upload whose padding was seven bytes
   (`mpClassSets`, 932 bytes, was one: the class sets were never saved, and the game logged `WRITE FAIL:mpClassSets`
-  through the event log). The client names its own files by the XUID it signed in with (`s_gdkUserXuid`, written
-  by GdkUserGetId at sign-in; 0 with no GDK user), not by the ticket's user ID, so the service takes either as the
-  local player. It once took only the ticket's ID, and answered every read `BD_NO_FILE`: the game saved its stats and
-  classes but never got them back (all three startup reads failed).
+  through the event log). The client reads its own files with owner 0 (its file
+  operations set `m_ownerID` to 0; only another player's files are read by user ID), so the service serves the
+  player's files to owner 0 and to the account's user ID, and to no other. While it refused 0, all the startup reads
+  answered `BD_NO_FILE`: the game made a fresh profile and wrote it over the saved one at every start.
 - **Fileshare** (Theater's films, screenshots, custom games, emblems): the client lists a player's files with content
   streaming (0x32/0E listFilesByOwners, through LiveFileshare_UpdateSlots, and only for a non-zero XUID), its votes
-  with bdVoteRank getVoteHistory (0x37/03), and the MOTD's images with listAllPublisherFiles (0x32/03). The service
-  answers them with no files and no votes. The menus built on them (Theater's Select Film, COD TV, a player's
+  with bdVoteRank getVoteHistory (0x37/03), and the MOTD's images with listAllPublisherFiles (0x32/03). The menus
+  built on them (Theater's Select Film, COD TV, a player's
   channel, the emblem and custom game browsers) find their folders in the COD TV tree: `codtv-mp.json` /
   `codtv-zm.json` in the online WAD (`enhanced/demonware/local_codtv.cpp`, parsed by 1403EDE00), and without it
   `Engine.GetCodtvRoot` found nothing and every one closed with "An error occured while accessing the File Manager".
@@ -761,10 +794,71 @@ launch option and no separate program. The first lookup of a Demonware host star
   `content`, `filters` or `action`; a dwfolder's filters say where the files are (user, pooled), what they are
   (films, clips, screenshots, customgames, emblems), whose (all, self, otherplayer, friends) and an order. The
   generated tree has a root for each ref the menus open (recents, community, playerchannel, customgames, emblems,
-  combatrecord, leagueidentity), each a folder of user-storage dwfolders. In the Wine run Select Film opened Recent
-  Games (My Films, My Clips) and COD TV its four folders, each "There are no items available in this category".
-  Files themselves move over HTTP to each file's URL (bdURL from preUpload
-  0x32/05 and preDownload 0x32/09), which needs a local HTTP endpoint.
+  combatrecord, leagueidentity), each a folder of user-storage dwfolders. The recents tree starts with the pooled
+  films the local player was in (Recent Games), then My Films and My Clips.
+  The local player's own files are kept (`enhanced/demonware/local_fileshare.cpp`), under `save\demonware\fileshare\`:
+  an `index` of up to 128 records (slot, name, category, size, times, the client's metadata blob up to 512 bytes,
+  up to 60 tag pairs, the summary's size) and `file<slot>` / `summary<slot>`. A file's ID is `0x5436460000000000`
+  plus its slot. Saving goes preUpload (0x32/05: name, slot, size, category, a 32-byte hash, a string), which answers
+  the URL to put the file to; the PUT; then postUpload (0x32/06: name, slot, the URL's server type and index, size,
+  category, metadata, tags, a string), which records it and answers its ID. listFilesByOwners lists the local
+  player's files (anyone else has none), filtered by category (0 is any) with its offset and count;
+  getFileMetaDataByID, preDownload (0x32/09) and preDownloadSummary (0x32/13) answer a file's metadata and its URL;
+  preDelete (0x32/08) the URL to delete it; preUploadSummary and postUploadSummary (0x32/11, 0x32/12) a film's
+  summary. An unknown file is `BD_CONTENTSTREAMING_FILE_NOT_AVAILABLE` (2000), a full index
+  `BD_CONTENTSTREAMING_NUM_FILES_EXCEEDED` (2002). The publisher's files are the message of the day's image
+  (below); votes are still none.
+  The files themselves move over HTTPS to those URLs (`https://fileshare.demonware.local/put/<slot>`, `get/`,
+  `delete/`, `summary-put/`, `summary-get/`, and `publisher/<n>` for the publisher's), and the Store client's HTTP never reached the network: its WinHTTP
+  worker (140877550) first asks XNetworkingQuerySecurityInformationForUrlUtf16Async about the URL and only starts the
+  request (140874870) in that query's callback, which without GDK networking never comes. P0130 replaces
+  bdHTTPRequest::start (`BdStartHttpRequest`, `enhanced/demonware/bd_http_request.cpp`): it builds the same response
+  object and answers the service's URLs in process (a PUT of the size preUpload was told, 200; a GET, the file; a
+  DELETE, the record and its files gone; anything else of ours 404), and fails the rest as a connection error, as
+  before. The client lists a player's files only for a non-zero XUID, which the Store has only from an Xbox sign-in;
+  with the GDK blocked it stayed 0 and every listing was skipped (B0172); P0135 sets it from the account. In the Wine run Custom Games' Save said "The custom
+  game was saved successfully", its slots showed 1 / 5, the File Manager listed and deleted it, and Change Game
+  Mode > Saved loaded it back with its rules. Author and Saved by
+  show the player's name: the game replaced the name saved in the file with an Xbox Live lookup's empty answer (B0233,
+  P0136).
+- **Rendered videos** (Theater's Render Video, P0138 and P0139). The client plays the film once as it loads, then again
+  at a fixed step of 1/30 s a frame while its own encoder makes a 1280 x 720 VP8 WebM (`webm_render_*`, 3 Mbit/s) with
+  16 kHz mono sound. It streams that to one of the fileshare's three video slots (category 0x8000, 0x8001 in Zombies),
+  then has bdYouTube publish it (0x21/04 uploadVideo). Here publishing moves it to `save\videos\` as
+  `<title> <date> <time>.webm` and frees the slot, and the message at the end names the folder (`t6_videosFolder`). The
+  game's file says nowhere how long it is, so a Duration is added. The menu offers Render Video when the player's
+  `uploadBandWidth` stat is high enough; that stat came from a test against Demonware's servers, so the menu script
+  offers it always. The longest video is `demoRenderDuration` (121 s, about 50 MB). While it renders the screen keeps
+  the loading picture: the frames go to the encoder only. The capture runs on its own thread (P0138, B0235); as a job
+  it hung the game on a PC with one or two processors. A stretch of a clip that was recorded with the film paused plays
+  one recorded frame for each rendered one, so its length follows the frame rate it was recorded at, as in the original.
+- **Films of matches** (pooled storage, 0x3A bdPooledStorage; the same file): Theater's Recent Games. A ranked match
+  is recorded as it is played. preUpload (0x3A/05: name, category, tags, a cluster) answers a URL (`pool-put/<n>`) as
+  the match starts; the film goes to it through the client's upload callback, piece by piece, until the match ends;
+  then postUpload (0x3A/06: file ID, server type and index, size) and the summary with the film's metadata and tags
+  (0x3A/11, 0x3A/12). They are kept beside the player's files (`film<n>`, `filmsummary<n>`, `filmindex`; IDs
+  `0x5436464600000000` plus the number), the newest 50 of them. A film the client gives up is not kept. `StreamUpload`
+  and `StreamDownload` (`local_service_win32.cpp`) stand in for the client's HTTP worker on a thread of their own; the
+  downloads take the `Range` header, since Theater reads a film in parts as it plays it.
+  - *Finding them:* bdTags search (0x34/05: 1 for user storage or 2 for pooled, an offset, a count, newest first, tag
+    pairs) answers file IDs. A player's ID is asked for under three tags (winner 4, loser 8, player 9), of which one is
+    enough; every other tag has to match.
+  - Emblems: *Create* in the emblem browser is the way into the editor (a `custombutton` of the COD TV tree, action
+    `newemblem`). *Save and Apply to Playercard* uploads the emblem as a file and into the public profile; *Apply*,
+    *Create a Copy* and *Delete* work on the saved ones.
+  - *Save* (Recent Games to My Films) copies on the server: preCopy (0x32/0F: file ID, slot) answers, for the film and
+    for its summary, a bdURL to copy from, the URL to copy to and the size; the client sends an HTTP COPY with a
+    `Destination` header for each, then postCopy (0x32/10: name, slot, server type and index, size, category, the
+    summary's size, metadata, tags, whether it came from another file and which).
+  - *Upload Edited Film* (clips, a highlight reel) goes to a slot of the player's through 0x32/05 with size 0, streamed
+    the same way. The slot's file before stays until the new one is whole.
+  - *Checked in the Wine run:* a Combat Training match was recorded and listed with its map, mode, date and length,
+    played with every control, and saved to My Films; a clip of it was recorded, saved, listed in My Clips and played;
+    Create Highlight Reel found the match's kill and made a clip of it; a screenshot was taken (2560x1440, P0133) and
+    saved. In Zombies the TranZit matches played were listed under Recent Games and one played to its end.
+- **Probation:** leaving matches early locks a player out of public and league matches for a time
+  (`probation_public_enabled`, `probation_league_enabled`). The playlist files' `settings` block turns both off: every
+  match is the player's own.
 - **Publisher files:** generated English bundles for multiplayer and Zombies (`online_tu17_mp_english.wad`,
   `online_tu17_zm_english.wad`: the playlists and synthetic league data). A folder named `publisher` beside
   the exe replaces them: its files are served by name (plain file names only, each fitting one lobby frame). The
@@ -776,14 +870,38 @@ launch option and no separate program. The first lookup of a Demonware host star
   for after a setGroups has gone through, every `groupDownloadInterval`. Both are a typed uint32 array (tag 108,
   element type 8, size in bytes, count, the IDs). The service keeps the local player's groups and counts 1 for each
   of them, 0 for the rest.
+- **Store items** (the Personalization Pack: 25 weapon packs with their camos and reticles, 5 calling card packs and
+  the extra class sets, `mtx_storage`; mp/mtxitems.csv): the game marks all 31 owned from the pack's flag (P0019), but
+  uses none while `tu8_mtx_enabled` is 0, its default. That dvar is one of the online settings (flag 0x20000), which
+  the game refuses to change outside the playlist file's parse, so the generated playlist files begin with a `settings`
+  block, `setdvar tu8_mtx_enabled 1`. In the Wine run Create a Class then had ten class sets of
+  ten and the second DLC camo tab. Other online settings can be set the same way.
 - **Playlists** (Public Match's list): the multiplayer bundle carries `enhanced/demonware/local_playlists.cpp`, in
   the grammar Playlist_ParsePlaylists reads (the Store's 14040B140, called only from LiveStorage_ProcessOnlineWAD):
   nine Standard and five Hardcore playlists of the base modes (Hardcore is `rule scr_hardcore 1`) and four Party
-  ones (Gun Game, One in the Chamber, Sticks and Stones, Sharpshooter), each on the 14 launch maps. Two things the
+  ones (Gun Game, One in the Chamber, Sticks and Stones, Sharpshooter), each on the 14 launch maps and the 17 of the
+  Season Pass and Nuketown 2025 (below). Two things the
   parser doesn't check decide whether the menu shows them: ui_mp/t6/menus/playlistselectionpopup.lua lists only the
   categories whose `filter` names the kind of match (`playermatch` for Public Match; the profile also keeps
   `playlist_leaguematch`, `playlist_wagermatch` and `playlist_solomatch`), and names and descriptions are shown as
-  written (marked localized), so they are English text, not localize keys. Zombies' playlist file is still empty.
+  written (marked localized), so they are English text, not localize keys. The Combat Training category has five
+  playlists against bots (Team Deathmatch, Domination, Kill Confirmed, Hardpoint, Free-For-All) that one player can
+  start: `rule party_minplayers 1`, and `bot_friends`, `bot_enemies` and `bot_difficulty`, which the game's own scripts
+  read for a ranked bot match (is_bot_ranked_match). In the Wine run a Team Deathmatch started alone, filled with bots
+  and kept its stats.
+  **Zombies** (`playlistsZm` in the same file) has Green Run, the launch map: TranZit at the Bus Depot, Survival at the
+  Bus Depot, Farm and Town, Grief at the Farm and Town, and TranZit and Survival again for Solo. Here a
+  supercategory is a map, a category a start location on it, and an entry has the location as a fourth column; the solo
+  playlists set `rule party_minplayers 1`, without which their lobby waits at "Creating lobby..." for a second player.
+  The menus show nothing usable without the file: Solo Play stopped at "UI Error 26466". In the Wine run Solo
+  TranZit started, was played and ended with its scoreboard; Public Match searched, then waited for more players.
+  **The Season Pass's maps** need the packs in the game folder (DLC from the game folder, above). In multiplayer they
+  are in the same map list: the game passes over a map whose pack any player in the lobby lacks. In Zombies, Nuketown,
+  Die Rise, Mob of the Dead, Buried and Origins (Solo too), Grief at the Cell Block and the Borough and Turned at the
+  Diner and the Borough are on the globe when their pack is there and left out when it isn't (`dlc N`, N as in the last
+  rows of zm/gametypestable.csv, and `hideifmissingdlc`). In the Wine run a Combat Training match was played on
+  Nuketown 2025, and with no pack a list of Aftermath and Nuketown offered Aftermath only; the Zombies maps were tried as far as Mob of the
+  Dead's lobby counting down (its files aren't in the test install).
   Choosing a playlist starts matchmaking (below).
 - **Message of the day**: the bundles also carry `motd-mp-english.json` / `motd-zm-english.json`
   (`enhanced/demonware/local_motd.cpp`), which LiveStorage_ProcessOnlineWAD hands to MOTD_Parse (14040A860, the
@@ -792,9 +910,20 @@ launch option and no separate program. The first lookup of a Demonware host star
   `MOTD_ShowDefaultMsg` or `MOTD_ShowTrialDLC1Msg`) and `motd` (title, message, image, action...), then optional
   `elite`. Numbers go through atoi, strings are taken as written, and an unknown key fails the file. ShouldShowMOTD
   shows it on entering Online while its motdVersion is above the profile's `motdVersionViewed` (single view) and
-  before expiration; Accept records the version, so raise motdVersion when the text changes. In the Wine run the
-  popup came up with the title and message; its image area keeps a loading spinner (B0166), since no image
-  descriptors are served (content streaming 0x32/03).
+  before expiration; Accept records the version, so raise motdVersion when the text changes (ShouldShowMOTD,
+  1406C91A0, compares the two; the popup opens as soon as the title screen is passed). The message's `image` is a
+  publisher file's name: the menu (ui_mp/t6/menus/motd.lua) runs `motdGetImageDescriptors`, which lists the
+  publisher files of the MOTD's imageCategory (listAllPublisherFiles, 0x32/03), looks the name up among them
+  (Engine.GetMOTDImageFileID, 1406C9EE0, over the 0xA28-byte bdFileMetaData records at 142FF6FD8) and runs
+  `addThumbnail <type> <file ID> 1`, whose download asks preDownloadPublisherFile (0x32/0A: the file ID and its
+  128 KB buffer) for the URL and fetches it over HTTP. The thumbnail viewer decodes it with libpng and reads the
+  rows as 8-bit RGBA without converting them (an RGB file came out sheared), into a square. The service's image,
+  `motd_local`, is made in code (`enhanced/demonware/local_motd_image.cpp`: a 256 x 256 RGBA PNG, about 37 KB, a
+  wireframe globe in the menus' orange), or read from `motd_local.png` in the publisher folder. In the Wine run the
+  popup showed it beside the message. A message with no image, or one the descriptors don't have, still keeps the
+  loading spinner (B0166). In Zombies loading any such picture ended the game: the first one freed the default image's
+  texture (B0231, P0137). Until the first match of a session Zombies shows a checkerboard in its place: the material
+  it is drawn with is in a zone the menus don't load (B0232).
 - **Matchmaking** (bdMatchMaking, 0x15): Find Match searches with findSessions (5), twice; the service finds no
   sessions, so the client hosts its own with createSession (1), whose reply is the session's 8-byte ID (a typed blob),
   then keeps it current with updateSession (2) and updateSessionPlayers (12) and searches again every few seconds;
@@ -831,17 +960,31 @@ A loopback Wine run of the multiplayer client at the main menu, the services nam
 | 0C/06 | bdTitleUtilities getServerTime | the time |
 | 1B/03 | bdDML getUserHierarchicalData | "Local" |
 | 1C/01, 1C/04 | bdGroup setGroups, getGroupCounts (the player counts) | the local player's groups, counted |
-| 17/02 | bdCounter getCounterTotals | not available |
+| 17/02, 17/01 | bdCounter getCounterTotals, incrementCounters | the totals, kept |
 | 44/01 | bdRichPresence set | kept |
-| 08/01 | bdProfiles (public profile) | not available |
-| 21/02, 1F/03 | bdYouTube isRegistered, bdTwitch (every 10 to 20 s) | not available |
-| 43/05 | bdEventLog recordEventsMixed | not available |
-| 04/03 | bdStats (leaderboards) | not available |
+| 08/01, 08/03 | bdProfiles getPublicInfos, setPublicInfo (the player card: rank, kills, wins, emblem, Combat Record background) | the local player's; `BD_NO_PROFILE_INFO_EXISTS` until it is set, which makes the client start one |
+| 21/02, 21/06 | bdYouTube isRegistered (every 10 to 20 s), getUserToken | yes, and a token that is only text |
+| 21/04 | bdYouTube uploadVideo (Theater's Render Video, once the film is in its slot) | the video moves to `save\videos` |
+| 1F/03 | bdTwitch isLinked (every 10 to 20 s) | no |
+| 43/05 | bdEventLog recordEventsMixed | acknowledged |
+| 04/01, 04/03, 04/04 | bdStats writeStats, readStatsByEntityID, readStatsByRank (board 60000) | the rows, kept; the Store has no other leaderboards (B0234) |
 | 15/05 | bdMatchMaking findSessions (Find Match) | no sessions |
-| 32/01, 32/03, 32/0E | bdContentStreaming getFileMetaDataByID, listAllPublisherFiles, listFilesByOwners | none |
-| 37/03 | bdVoteRank getVoteHistory (fileshare votes) | none |
+| 32/0E, 32/01 | bdContentStreaming listFilesByOwners, getFileMetaDataByID | the local player's files |
+| 32/05, 32/06 | bdContentStreaming preUpload, postUpload (Custom Games' Save) | a URL, then the file's ID |
+| 32/09, 32/08 | bdContentStreaming preDownload, preDelete | the file and its URL |
+| 32/0F, 32/14, 32/10 | bdContentStreaming preCopy (of a match's film, of one of the player's files), postCopy (Theater's Save, an emblem's Create a Copy) | the URLs to copy from and to, then the file's ID |
+| 3A/05, 3A/06 | bdPooledStorage preUpload, postUpload (a match's film) | a URL, then the film's ID |
+| 3A/11, 3A/12 | bdPooledStorage preUploadSummary, postUploadSummary | a URL, then acknowledged |
+| 3A/01, 3A/09, 3A/13 | bdPooledStorage getPooledMetaDataByID, preDownload, preDownloadSummary | the film or its summary, and its URL |
+| 34/05 | bdTags searchByTags (Recent Games) | the matching films' IDs |
+| 04/0B | bdStats readStatsByLeaderboardIDsAndEntityIDs (a file's likes and views) | the file's votes; no views |
+| 32/03, 32/0A | bdContentStreaming listAllPublisherFiles, preDownloadPublisherFile (the MOTD's image) | the image and its URL |
+| 37/01, 37/02, 37/03 | bdVoteRank submitRating, submitCategorizedRating, getVoteHistory (likes and dislikes) | the votes, kept |
 | 15/01 | bdMatchMaking createSession (hosting) | a new session ID |
 | 15/02, 15/0C, 15/03 | bdMatchMaking updateSession, updateSessionPlayers, deleteSession | acknowledged |
+
+The public profile is what the player card in the Barracks' corner and the Combat Record show; multiplayer and Zombies
+share one, kept as `publicprofile` with the fileshare's files, beside `leaderboards`, `votes` and `counters`.
 
 ### Startup timing
 
@@ -855,7 +998,7 @@ after start instead of 11.4 s, and the Online menu opened as soon as it was sele
 The game's own multiplayer networking uses a loopback public address (the native address override) with UPnP off.
 
 `tests/demonware/test_local_service.py` builds the service's protocol core (`enhanced/demonware/local_service.cpp`)
-for the host and replays `tests/demonware/parity_vectors.json`: 11 auth frames and 184 lobby frames on one
+for the host and replays `tests/demonware/parity_vectors.json`: 11 auth frames and 216 lobby frames on one
 connection (`tests/demonware/vectors.py` makes them, deterministically) and the core's replies, byte for byte; plus
 the checks of tickets, the publisher folder and the globe's heatmap. The core is the reference: after a deliberate
 change to the protocol, `--write` records its new replies (review the diff). The file is the protocol's contract, for

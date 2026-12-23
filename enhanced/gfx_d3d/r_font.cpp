@@ -18,6 +18,7 @@
 #include "gfx_d3d/r_image_memory.h"
 #include "gfx_d3d/r_image_release.h"
 #include "gfx_d3d/r_store_local.h"
+#include "qcommon/threads.h"
 #include "universal/dvar.h"
 #include "universal/q_shared.h"
 
