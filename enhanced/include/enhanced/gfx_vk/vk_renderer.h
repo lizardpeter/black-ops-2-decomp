@@ -27,6 +27,7 @@ struct Renderer
 	Allocator allocator;
 	Resources resources;
 	SamplerTable samplers;
+	CameraLatch latch;        // the frame view's latest turn (P0165)
 	PipelineLayout layout;
 	PipelineCache cache;
 	PipelineTable pipelines;  // every pipeline made, shared by the threads that draw

@@ -64,12 +64,15 @@ def main():
                     ROOT / "enhanced" / "gfx_vk" / "vk_query.cpp",
                     ROOT / "enhanced" / "gfx_vk" / "vk_pass.cpp",
                     ROOT / "enhanced" / "gfx_vk" / "vk_draw.cpp",
-                    ROOT / "enhanced" / "gfx_vk" / "vk_state.cpp", "-lvulkan",
+                    ROOT / "enhanced" / "gfx_vk" / "vk_state.cpp",
+                    ROOT / "enhanced" / "gfx_vk" / "vk_latch.cpp",
+                    ROOT / "enhanced" / "gfx_vk" / "vk_latency.cpp", "-lvulkan",
                     "-pthread", "-o", runner], check=True)
     # the pipeline test's shaders, bound as the game's are (vk_pipeline.h)
     for stage in ("vert", "frag"):
-        subprocess.run(["glslangValidator", "-V", ROOT / "tests" / "vulkan" / f"pipeline_test.{stage}", "-o",
-                        work / f"pipeline_test.{stage}.spv"], check=True, capture_output=True)
+        for name in ("pipeline_test", "latch_test"):
+            subprocess.run(["glslangValidator", "-V", ROOT / "tests" / "vulkan" / f"{name}.{stage}", "-o",
+                            work / f"{name}.{stage}.spv"], check=True, capture_output=True)
     environment = dict(os.environ, GFXVK_TEST_SHADERS=str(work))
     failed = False
     agree = tables_agree()

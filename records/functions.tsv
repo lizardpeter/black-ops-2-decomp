@@ -4157,3 +4157,5 @@ t6zm_msstore	140552C10	matches	src/game/pathnode_store.cpp	Scr_CanClaimNode; the
 t6zm_msstore	1405568F0	matches	src/game/pathnode_store.cpp	Path_ConnectPathsForEntity; the same code as Store MP 140555640 (tools/match/twins.py)
 t6zm_msstore	140615120	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsClearDefaults; the same code as Store MP 1406158D0 (tools/match/twins.py)
 t6zm_msstore	140615230	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsGenerateDefault; the same code as Store MP 1406159E0 (tools/match/twins.py)
+t6mp_msstore	140707E50	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py
+t6zm_msstore	140705A00	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py

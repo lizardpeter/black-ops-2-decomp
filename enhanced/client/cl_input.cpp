@@ -28,6 +28,7 @@
 #define T6_SOURCE "client/cl_input.cpp"
 
 #include "client/client.h"
+#include "enhanced/camera_latch.h"
 #include "enhanced/exact_weapon_time.h"
 #include "enhanced/fixed_movement.h"
 
@@ -40,6 +41,7 @@
 #include "universal/com_math.h"
 #include "universal/dvar.h"
 #include "win32/win_gamepad.h"
+#include "win32/win_local.h"
 
 #include <math.h>
 
@@ -123,17 +125,45 @@ static void CL_WrapViewYaw(clientActive_t *cl)
 #define MOUSE_CAP_OUT_OF_RANGE(cap) (!((cap) > 0.0f && (cap) <= 360.0f))
 #define MOUSE_MIN_127(v) ((v) > 127.0f ? 127.0f : (v))
 
+// P0165: what counts arriving after this frame's will do to the view, for the late latch (enhanced/camera_latch.h).
+// It turns the camera only where the view follows the mouse freely by the counts alone: not where the game holds the
+// view, limits its speed or moves it itself, nor while a menu or the console has the mouse.
+static void CL_PublishMouseView(const clientActive_t *cl, LocalClientNum_t localClientNum, float countsX, float countsY,
+                                float sensitivity)
+{
+#ifdef T6_VULKAN
+	const playerState_s &ps = cl->snap.ps;
+	const kbutton_t *kb = playersKb[localClientNum];
+	const bool follows = g_wv.recenterMouse && !(ps.pm_flags & PMF_FROZEN) && ps.weaponstate != WEAPON_DEPLOYED &&
+		!(ps.otherFlags & POF_NO_MOVE_INPUT) && !(ps.eFlags2 & EF2_VIEW_LOCKED) && !Demo_IsPlaying() &&
+		ps.pm_type != PM_NORMAL_LINKED && ps.pm_type < PM_INTERMISSION && !kb[KB_STRAFE].active &&
+		(kb[KB_MLOOK].active || Dvar_GetBool(cl_freelook)) && !(cl->cgameMaxYawSpeed > 0.0f) && !(cl->cgameMaxPitchSpeed > 0.0f);
+	const float pitchScale = Dvar_GetFloat(m_pitch);
+	const float perCount = (float)(sensitivity * MOUSE_DEGREES_PER_COUNT * 0.017453292519943295);
+	const float yaw = fabsf(countsX) * perCount, pitch = fabsf(countsY) * perCount;
+	CameraLatch_MouseTurned(follows, -perCount, pitchScale > 0.0f ? perCount : pitchScale < 0.0f ? -perCount : 0.0f,
+	                        yaw > pitch ? yaw : pitch);
+#endif
+	(void)cl, (void)localClientNum, (void)countsX, (void)countsY, (void)sensitivity;
+}
+
 void CL_MouseMove(LocalClientNum_t localClientNum, usercmd_s *cmd, float frametime_base)
 {
 	clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
 	float oldYaw = cl->viewangles.y;
 	float oldPitch = cl->viewangles.x;
 	if (!frame_msec)
+	{
+#ifdef T6_VULKAN
+		CameraLatch_MouseHeld();
+#endif
 		return;  // the movement waits for the next frame (B0017)
+	}
 	float countsX;
 	float countsY;
 	CL_GetMouseMovement(cl, &countsX, &countsY);
 	float sensitivity = CL_MouseSensitivity();
+	CL_PublishMouseView(cl, localClientNum, countsX, countsY, sensitivity);
 	if (cl->snap.ps.pm_flags & PMF_FROZEN)
 		return;
 	if (cl->snap.ps.weaponstate == WEAPON_DEPLOYED)

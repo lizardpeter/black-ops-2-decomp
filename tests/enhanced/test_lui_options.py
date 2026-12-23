@@ -87,7 +87,8 @@ HARNESS = r"""
 local log = {}
 local function note(...) local t = {...} for i = 1, select("#", ...) do t[i] = tostring(t[i]) end log[#log + 1] = table.concat(t, " ") end
 local dvars = { com_menuMaxFps = "%MENU%", com_loadingMaxFps = "240", r_refreshRate = "%REFRESH%",
-  r_refreshRates = "%RATES%", r_displayRefreshRate = "%DISPLAY%" }
+  r_refreshRates = "%RATES%", r_displayRefreshRate = "%DISPLAY%", r_lowLatencyModes = %MODES%, r_lowLatency = "%LATENCY%",
+  r_lateLatch = "2" }
 Engine = {
   Localize = function(k) return "loc:" .. k end,
   GetHardwareProfileValueAsString = function(k)
@@ -126,14 +127,22 @@ local function newList()
   end
   return list
 end
-CoD = { OptionsSettings = {} }
+CoD = { OptionsSettings = {}, Options = {} }
+local spacers = {}
+CoD.Options.CreateButtonList = function()
+  local list = newList()
+  function list:addSpacer(height) spacers[#spacers + 1] = height end
+  return list
+end
+local originalCreateButtonList = CoD.Options.CreateButtonList
 local tabs = {}
 CoD.OptionsSettings.CreateAdvancedTab = function(menu, controller)
   menu.buttonList = newList() menu.buttonList.rows[1] = { "original advanced" } tabs.advanced = { tag = "advanced" } return tabs.advanced
 end
 CoD.OptionsSettings.CreateGraphicsTab = function(menu, controller)
   -- Resolution, its choices, then Display Mode (the original's order)
-  menu.buttonList = newList() menu.buttonList.rows[1] = { "original resolution" }
+  menu.buttonList = CoD.Options.CreateButtonList() menu.buttonList.rows[1] = { "original resolution" }
+  menu.buttonList:addSpacer(15)
   CoD.OptionsSettings.Button_AddChoices_Resolution({})
   menu.buttonList.rows[#menu.buttonList.rows + 1] = { "original display mode" }
   tabs.graphics = { tag = "graphics" } return tabs.graphics
@@ -163,7 +172,7 @@ report.graphics = {}
 local refresh = nil
 for i, row in ipairs(menu2.buttonList.rows) do
   if row[1] == "slider" then report.graphics[i] = { row[1], row[2], row[3], row[4], row[5], row[6], row[7], row[8].format, row[8].step }
-  elseif row[1] == "selector" then report.graphics[i] = { row[1], row[2], row[3], row[4], row[5], row[6].choices, row[6].disabled == true } refresh = row[6]
+  elseif row[1] == "selector" then report.graphics[i] = { row[1], row[2], row[3], row[4], row[5], row[6].choices, row[6].disabled == true } if row[4] == "r_refreshRate" then refresh = row[6] end
   else report.graphics[i] = { row[1] } end
 end
 -- a monitor change calls the choices again: no second row
@@ -183,6 +192,9 @@ if refresh then
   CoD.OptionsSettings.ApplyPopup_DeclineApply()
   report.declined = dvars.r_refreshRate
 end
+report.spacers = spacers
+report.listRestored = CoD.Options.CreateButtonList == originalCreateButtonList
+report.latency = dvars.r_lowLatency
 report.log = log
 local function enc(v)
   local t = type(v)
@@ -202,14 +214,15 @@ print(enc(report))
 
 
 def run_lua(script, maxfps="144", menu="0", ffotd_fails=False, fullscreen="1", refresh="0", rates="500 240 144 60",
-            display="500"):
+            display="500", modes=None, latency="-1"):
     lua = shutil.which("lua5.1") or shutil.which("lua")
     assert lua, "lua5.1 is needed (apt install lua5.1)"
     code = (HARNESS.replace("%SCRIPT%", "[==[" + script + "]==]").replace("%MAXFPS%", maxfps)
             .replace("%MENU%", menu).replace("%FFOTD_FAILS%", "true" if ffotd_fails else "false")
             .replace("%FFOTD_ORIGINAL%", store_file("ffotd_original_module"))
             .replace("%FULLSCREEN%", fullscreen).replace("%REFRESH%", refresh).replace("%RATES%", rates)
-            .replace("%DISPLAY%", display))
+            .replace("%DISPLAY%", display).replace("%LATENCY%", latency)
+            .replace("%MODES%", "nil" if modes is None else f'"{modes}"'))
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "harness.lua"
         path.write_text(code)
@@ -335,5 +348,26 @@ def check_lua_refresh_rate_row(ctx):
         assert r["graphics"][1][5] == ["3:165 HZ (DESKTOP)=240"] and r["graphics"][1][6], (mode, r["graphics"][1])
 
 
+def check_lua_latency_rows(ctx):
+    """Late Latch and Low Latency Mode (P0165, P0166) at the end of Graphics: only the modes the renderer lists, the
+    automatic one named; a mode the GPU doesn't have goes back to automatic; the tab's gaps halved to make room, and
+    only its; none of it without the renderer's dvars (the Direct3D build)."""
+    ctx.imports(lf.IMPORTS)
+    _, script = served(ctx)
+    r = run_lua(script)
+    assert len(r["graphics"]) == 4 and r["spacers"] == [15] and r["listRestored"], r
+    latch = ["selector", 3, "LATE LATCH", "r_lateLatch", True, ["3:OFF=0", "3:CPU=1", "3:GPU=2"], False]
+    for modes, latency, automatic, listed, left in (
+            ("0 1 ", "-1", "BUILT-IN", ["OFF=0", "BUILT-IN=1"], "-1"),
+            ("0 1 2 3 ", "3", "NVIDIA REFLEX", ["OFF=0", "BUILT-IN=1", "NVIDIA REFLEX=2", "NVIDIA REFLEX + BOOST=3"], "3"),
+            ("0 1 4 ", "2", "AMD ANTI-LAG 2", ["OFF=0", "BUILT-IN=1", "AMD ANTI-LAG 2=4"], "-1")):
+        r = run_lua(script, modes=modes, latency=latency)
+        gfx = r["graphics"]
+        assert len(gfx) == 6 and gfx[3][0] == "slider" and gfx[4] == latch, gfx
+        assert gfx[5] == ["selector", 3, "LOW LATENCY MODE", "r_lowLatency", True,
+                          [f"3:AUTO ({automatic})=-1"] + ["3:" + c for c in listed], False], gfx[5]
+        assert r["latency"] == left and r["spacers"] == [8] and r["listRestored"] and r["graphicsReturn"], r
+
+
 CHECKS = [check_other_names_unchanged, check_reader_unchanged_for_other_files, check_reader_ends_the_served_script, check_ffotd_name_serves_the_lua, check_alias_gives_the_real_script,
-          check_lua_menu_rows, check_lua_keeps_other_values, check_lua_refresh_rate_row]
+          check_lua_menu_rows, check_lua_keeps_other_values, check_lua_refresh_rate_row, check_lua_latency_rows]

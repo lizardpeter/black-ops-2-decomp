@@ -34,7 +34,9 @@ bool CreateRenderer(Renderer *renderer, const RendererDesc *desc)
 		return Fail(renderer, "Vulkan: the upload context could not be created");
 	if (!CreateSamplers(&renderer->samplers, &renderer->device))
 		return Fail(renderer, "Vulkan: the samplers could not be created");
-	if (!CreatePipelineLayout(&renderer->layout, &renderer->device, &renderer->samplers))
+	if (!CreateLatch(&renderer->latch, &renderer->resources))
+		return Fail(renderer, "Vulkan: the camera latch's buffers could not be created");
+	if (!CreatePipelineLayout(&renderer->layout, &renderer->device, &renderer->samplers, &renderer->latch))
 		return Fail(renderer, "Vulkan: the pipeline layout could not be created");
 	if (!CreatePipelineCache(&renderer->cache, &renderer->device, desc->pipelineCacheData, desc->pipelineCacheSize))
 		return Fail(renderer, "Vulkan: the pipeline cache could not be created");
@@ -78,6 +80,7 @@ void DestroyRenderer(Renderer *renderer)
 	DestroyPipelineTable(&renderer->pipelines);
 	DestroyPipelineCache(&renderer->cache);
 	DestroyPipelineLayout(&renderer->layout);
+	DestroyLatch(&renderer->latch);
 	DestroySamplers(&renderer->samplers);
 	DestroyResources(&renderer->resources);
 	if (renderer->allocator.device != nullptr)
@@ -211,6 +214,7 @@ FrameStatus EndRendererFrame(Renderer *renderer, bool present)
 	if (EndContext(&renderer->immediate))
 	{
 		const VkCommandBuffer commands = renderer->immediate.commands[renderer->immediate.slot];
+		FinishLatch(&renderer->latch, renderer->immediate.slot);  // the last thing before the frame is submitted
 		status = EndFrame(&renderer->device, &commands, 1, present);
 	}
 	return status;
