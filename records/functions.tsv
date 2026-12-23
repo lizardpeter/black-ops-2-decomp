@@ -2261,6 +2261,23 @@ t6mp_msstore	140423AA0	matches	src/ui/ui_shared_store.cpp	Item_TextField_BeginEd
 t6mp_msstore	140425D90	matches	src/ui/ui_shared_store.cpp	Menus_OpenByName; tests/differential/test_ui_shared_store.py
 t6mp_msstore	1404262E0	matches	src/ui/ui_shared_store.cpp	Item_CorrectedTextRect; tests/differential/test_ui_shared_store.py
 t6mp_msstore	1404304A0	matches	src/ui/ui_shared_store.cpp	Display_MouseMove; tests/differential/test_ui_shared_store.py
+t6mp_msstore	140417170	matches	src/ui/ui_shared_store.cpp	String_Parse; tests/differential/test_ui_shared_script_store.py
+t6mp_msstore	140417330	matches	src/ui/ui_shared_store.cpp	Command_Parse; tests/differential/test_ui_shared_script_store.py
+t6mp_msstore	1404186D0	matches	src/ui/ui_shared_store.cpp	Script_SetColor; tests/differential/test_ui_shared_script_store.py
+t6mp_msstore	14041B040	matches	src/ui/ui_shared_store.cpp	Script_DeactivateBlur; tests/differential/test_ui_shared_script_store.py
+t6mp_msstore	14041D040	matches	src/ui/ui_shared_store.cpp	Script_ExecCommand; tests/differential/test_ui_shared_script_store.py
+t6mp_msstore	14041D1F0	matches	src/ui/ui_shared_store.cpp	Script_Exec; tests/differential/test_ui_shared_script_store.py
+t6mp_msstore	14041D240	matches	src/ui/ui_shared_store.cpp	Script_ExecNow; tests/differential/test_ui_shared_script_store.py
+t6mp_msstore	14041E590	matches	src/ui/ui_shared_store.cpp	Item_RunSingleEventScript; tests/differential/test_ui_shared_script_store.py
+t6mp_msstore	14041EFA0	matches	src/ui/ui_shared_store.cpp	UI_ShowItem_f; tests/differential/test_ui_shared_script_store.py
+t6mp_msstore	14041F040	matches	src/ui/ui_shared_store.cpp	UI_HideItem_f; tests/differential/test_ui_shared_script_store.py
+t6mp_msstore	14041F1A0	matches	src/ui/ui_shared_store.cpp	UI_OpenMenu_f; tests/differential/test_ui_shared_script_store.py
+t6mp_msstore	14041F200	matches	src/ui/ui_shared_store.cpp	UI_CloseMenu_f; tests/differential/test_ui_shared_script_store.py
+t6mp_msstore	14041F280	matches	src/ui/ui_shared_store.cpp	UI_OpenMenuImmediate_f; tests/differential/test_ui_shared_script_store.py
+t6mp_msstore	14041F360	matches	src/ui/ui_shared_store.cpp	UI_ChangeMenuOpenSlideDirection_f; tests/differential/test_ui_shared_script_store.py
+t6mp_msstore	14041F410	matches	src/ui/ui_shared_store.cpp	UI_ChangeMenuCloseSlideDirection_f; tests/differential/test_ui_shared_script_store.py
+t6mp_msstore	140425E40	matches	src/ui/ui_shared_store.cpp	Menus_OpenImmediateByName; tests/differential/test_ui_shared_script_store.py
+t6mp_msstore	1404263D0	matches	src/ui/ui_shared_store.cpp	Menu_CheckOnKey; tests/differential/test_ui_shared_script_store.py
 t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
 t6zm_msstore	1400A9AB0	matches	src/aim_assist/aim_assist.cpp	AimAssist_VirtualToScreenX (name made up; the same code as Store MP 1400A9AB0 (tools/match/twins.py)

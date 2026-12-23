@@ -2,7 +2,7 @@
 show, hide, open and close (ui_shared.cpp), Store build. The made-up menus are test_ui_shared_store.py's.
 
 The original's branches no input takes: Script_ExecCommand's command that fills its buffer, which Command_Parse doesn't
-give, and the empty destination String_Parse is never given (its callers pass their own buffers).
+give, and the missing third argument of the slide direction commands, whose number was tested before.
 """
 import random
 import struct
