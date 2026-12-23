@@ -8,5 +8,7 @@ typedef void (*FontParallelFor)(void (*job)(void *data, int index), void *data, 
 
 // Draws every glyph of `fonts` (all in the one-channel texture `pixels`, width x height) into `out`, outWidth x
 // outHeight, at the same texture coordinates. The rest of the texture is copied as it is. False (out untouched) without memory or fonts.
+// `file` is the typeface's own font file (TrueType) or null; it is used if its letters are the fonts'.
 bool DrawFontAtlas(const unsigned char *pixels, int width, int height, const Font_s *const *fonts, int fontCount,
-                   unsigned char *out, int outWidth, int outHeight, FontParallelFor parallelFor);
+                   unsigned char *out, int outWidth, int outHeight, FontParallelFor parallelFor,
+                   const unsigned char *file, unsigned fileSize);

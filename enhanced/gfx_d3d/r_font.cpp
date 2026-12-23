@@ -2,12 +2,15 @@
 //
 // The game ships its fonts at one size, for 720 lines, in one texture. Its pixels are kept as it loads
 // (Store_ImageSetup), and before the next frame (SCR_UpdateScreen, R_UpdateFontAtlas) the texture is made again from the
-// glyphs' outlines (font_outlines.cpp) at twice the size the screen shows it at. The texture coordinates stay, so
+// typeface's outlines, from its own font file if this computer has it (typeface_win32.cpp, P0121) and from the glyphs
+// themselves if not (font_outlines.cpp), at twice the size the screen shows it at. The texture coordinates stay, so
 // nothing that measures or draws text changes. Its second mip is the screen's own size, which the sampler picks for text
 // at its normal size; text drawn larger has the first to draw from, and smaller text the smaller ones.
 #ifdef T6_STORE
 #define T6_SOURCE "gfx_d3d/r_font.cpp"
+#include "enhanced/font_file.h"
 #include "enhanced/font_outlines.h"
+#include "enhanced/vector_art.h"
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_font.h"
 #include "gfx_d3d/r_image_create.h"
@@ -25,8 +28,9 @@ extern const dvar_t *store_imageCreateDvar;
 void R_SyncRenderThread();
 
 namespace {
-const int MAX_ATLAS_FONTS = 16, MAX_LEVELS = 16, HELPERS = 7, MAX_SIDE = 8192;
+const int MAX_ATLAS_FONTS = 16, MAX_LEVELS = 16, HELPERS = 7, MAX_SIDE = 8192, MOST_ART_SCALE = 8;
 const unsigned FORMAT_A8 = 65;       // DXGI_FORMAT_A8_UNORM
+const unsigned FORMAT_RGBA8 = 28;    // DXGI_FORMAT_R8G8B8A8_UNORM
 const unsigned IMAGE_ONE_LEVEL = 2, IMAGE_CUBE = 4, IMAGE_3D = 8;  // Store_ImageSetup's flags
 const int ASSET_FONT = 20;
 
@@ -98,8 +102,9 @@ GfxImage *FontImage(const Font_s *font)
 	return font->material && font->material->textureCount ? font->material->textureTable[0].image : nullptr;
 }
 
-// Half of a level (w x h), each texel the average of the two, or at an odd side's end three, it stands for
-void HalveLevel(const unsigned char *from, int w, int h, unsigned char *to)
+// Half of a level (w x h, `channels` bytes a texel), each texel the average of the four it stands for. Colours count by
+// their alpha, so the colour under an empty texel doesn't show at an edge.
+void HalveLevel(const unsigned char *from, int w, int h, int channels, unsigned char *to)
 {
 	const int hw = w > 1 ? w / 2 : 1, hh = h > 1 ? h / 2 : 1;
 	for (int y = 0; y < hh; ++y)
@@ -108,9 +113,73 @@ void HalveLevel(const unsigned char *from, int w, int h, unsigned char *to)
 		for (int x = 0; x < hw; ++x)
 		{
 			const int x0 = w > 1 ? 2 * x : 0, x1 = w > 1 ? 2 * x + 1 : 0;
-			to[y * hw + x] = (unsigned char)((from[y0 * w + x0] + from[y0 * w + x1] + from[y1 * w + x0] + from[y1 * w + x1] + 2) >> 2);
+			const unsigned char *const t[4] = {from + (y0 * w + x0) * channels, from + (y0 * w + x1) * channels,
+			                                   from + (y1 * w + x0) * channels, from + (y1 * w + x1) * channels};
+			unsigned char *const out = to + (y * hw + x) * channels;
+			const int last = channels - 1, alpha = t[0][last] + t[1][last] + t[2][last] + t[3][last];
+			out[last] = (unsigned char)((alpha + 2) >> 2);
+			for (int c = 0; c < last; ++c)
+				out[c] = (unsigned char)(alpha ? (t[0][c] * t[0][last] + t[1][c] * t[1][last] + t[2][c] * t[2][last] +
+				                                  t[3][c] * t[3][last] + alpha / 2) / alpha
+				                               : (t[0][c] + t[1][c] + t[2][c] + t[3][c] + 2) >> 2);
 		}
 	}
+}
+
+// The mips of `pixels` (w x h, `channels` bytes a texel) after it in the same memory, and each one's place in `data`
+int FillLevels(unsigned char *pixels, int w, int h, int channels, SubresourceData *data)
+{
+	unsigned char *level = pixels;
+	for (int levels = 1;; ++levels)
+	{
+		data[levels - 1].pixels = level;
+		data[levels - 1].rowPitch = (unsigned)(w * channels);
+		data[levels - 1].slicePitch = (unsigned)(w * h * channels);
+		if (w == 1 && h == 1)
+			return levels;
+		unsigned char *const next = level + (__SIZE_TYPE__)w * (__SIZE_TYPE__)h * (__SIZE_TYPE__)channels;
+		HalveLevel(level, w, h, channels, next);
+		level = next;
+		w = w > 1 ? w / 2 : 1;
+		h = h > 1 ? h / 2 : 1;
+	}
+}
+
+// A level's texels and those of all below it
+__SIZE_TYPE__ LevelTexels(int w, int h)
+{
+	__SIZE_TYPE__ texels = 0;
+	for (;; w = w > 1 ? w / 2 : 1, h = h > 1 ? h / 2 : 1)
+	{
+		texels += (__SIZE_TYPE__)w * (__SIZE_TYPE__)h;
+		if (w == 1 && h == 1)
+			return texels;
+	}
+}
+
+// A HUD picture (art/hud, P0122) drawn from its shapes for the screen, in place of the game's: about twice as large as
+// on the screen, as the letters are. The game was drawn for 720 lines, so that is twice the lines over 720.
+bool MakeArt(GfxImage *image, int w, int h, unsigned flags)
+{
+	const ArtPicture *const art = FindArt(image->name);
+	if (!art || art->width != w || art->height != h)
+		return false;
+	int scale = (2 * (int)vidConfig.displayHeight + 719) / 720;
+	scale = scale < 2 ? 2 : scale > MOST_ART_SCALE ? MOST_ART_SCALE : scale;
+	unsigned char *const pixels = (unsigned char *)malloc(4 * LevelTexels(w * scale, h * scale));
+	bool made = pixels && DrawArt(art, scale, pixels);
+	if (made)
+	{
+		SubresourceData data[MAX_LEVELS];
+		FillLevels(pixels, w * scale, h * scale, 4, data);
+		const unsigned all = flags & ~IMAGE_ONE_LEVEL;
+		Image_Create2DTexture_PC(image, (unsigned)(w * scale), (unsigned)(h * scale), 0, all, FORMAT_RGBA8, data);
+		Store_ImageTrackMemory(image, all, FORMAT_RGBA8, w * scale, h * scale, 1);
+		image->width = (unsigned short)w;
+		image->height = (unsigned short)h;
+	}
+	free(pixels);
+	return made;
 }
 
 // The atlas for a screen of `lines` lines, in place of the image's texture. The render thread is idle.
@@ -121,34 +190,18 @@ void MakeAtlas(int lines)
 	if (height > MAX_SIDE)
 		height = MAX_SIDE;
 	const int width = 2 * ((a->width * height / a->height + 1) / 2);
-	__SIZE_TYPE__ bytes = 0;
-	int levels = 0;
-	for (int w = width, h = height;; w = w > 1 ? w / 2 : 1, h = h > 1 ? h / 2 : 1)
-	{
-		bytes += (__SIZE_TYPE__)w * (__SIZE_TYPE__)h;
-		++levels;
-		if (w == 1 && h == 1)
-			break;
-	}
-	unsigned char *const pixels = (unsigned char *)malloc(bytes);
+	unsigned char *const pixels = (unsigned char *)malloc(LevelTexels(width, height));
 	if (!pixels)
 		return;
-	if (DrawFontAtlas(a->pixels, a->width, a->height, a->fonts, a->fontCount, pixels, width, height, ParallelFor))
+	unsigned fileSize;
+	unsigned char *const file = ReadTypefaceFile(&fileSize);
+	const bool drawn = DrawFontAtlas(a->pixels, a->width, a->height, a->fonts, a->fontCount, pixels, width, height, ParallelFor,
+	                                 file, fileSize);
+	free(file);
+	if (drawn)
 	{
 		SubresourceData data[MAX_LEVELS];
-		unsigned char *level = pixels;
-		for (int i = 0, w = width, h = height; i < levels; ++i)
-		{
-			data[i].pixels = level;
-			data[i].rowPitch = (unsigned)w;
-			data[i].slicePitch = (unsigned)(w * h);
-			unsigned char *const next = level + (__SIZE_TYPE__)w * (__SIZE_TYPE__)h;
-			if (i + 1 < levels)
-				HalveLevel(level, w, h, next);
-			level = next;
-			w = w > 1 ? w / 2 : 1;
-			h = h > 1 ? h / 2 : 1;
-		}
+		FillLevels(pixels, width, height, 1, data);
 		Image_Release(a->image);
 		const unsigned flags = a->flags & ~IMAGE_ONE_LEVEL;
 		Image_Create2DTexture_PC(a->image, (unsigned)width, (unsigned)height, 0, flags, FORMAT_A8, data);
@@ -161,13 +214,16 @@ void MakeAtlas(int lines)
 }
 }
 
-// src: Store MP 1407776A0, ZM 1407751E0 Store_ImageSetup: the same, and the font texture's pixels are kept.
+// src: Store MP 1407776A0, ZM 1407751E0 Store_ImageSetup: the same, but a HUD picture is drawn
+// from its shapes (P0122), and the font texture's pixels are kept.
 extern "C" void Store_ImageSetup(GfxImage *image, int w, int h, int d, unsigned flags, unsigned fmt, void *data)
 {
 	image->width = (unsigned short)w;
 	image->height = (unsigned short)h;
 	image->depth = (unsigned short)d;
 	if (!Dvar_GetBool(store_imageCreateDvar))
+		return;
+	if (data && !(flags & (IMAGE_CUBE | IMAGE_3D)) && MakeArt(image, w, h, flags))
 		return;
 	const unsigned levels = (flags >> 1) & 1;
 	if (flags & 4)

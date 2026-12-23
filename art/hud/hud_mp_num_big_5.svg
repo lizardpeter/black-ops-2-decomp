@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 64">
+	<title>The ammo and score digit 5</title>
+	<defs>
+		<linearGradient id="fall" gradientUnits="userSpaceOnUse" x1="0" y1="16" x2="0" y2="48">
+			<stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+			<stop offset="0.156" stop-color="#ffffff" stop-opacity="1"/>
+			<stop offset="0.266" stop-color="#ffffff" stop-opacity="0.935"/>
+			<stop offset="0.516" stop-color="#ffffff" stop-opacity="0.8"/>
+			<stop offset="0.766" stop-color="#ffffff" stop-opacity="0.667"/>
+			<stop offset="0.922" stop-color="#ffffff" stop-opacity="0.6"/>
+			<stop offset="1" stop-color="#ffffff" stop-opacity="0.6"/>
+		</linearGradient>
+		<mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="64"><rect width="32" height="64" fill="url(#fall)"/></mask>
+	</defs>
+	<g mask="url(#fade)">
+		<path fill="#ffffff" transform="matrix(1 0 -0.1763 1 11.87 15.32)" d="M0 0L14.54 0L14.54 3.87L4.37 3.87L4.37 11.25L12.18 11.25Q14.54 11.25 14.54 13.61L14.54 28.76Q14.54 31.12 12.18 31.12L2.36 31.12Q0 31.12 0 28.76L0 21.28L4.37 21.28L4.37 27.25L10.17 27.25L10.17 15.12L0 15.12Z"/>
+	</g>
+</svg>

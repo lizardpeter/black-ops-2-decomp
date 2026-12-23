@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 64">
+	<title>The upright line between numbers</title>
+	<defs>
+		<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="15" x2="0" y2="47">
+			<stop offset="0" stop-color="#ffffff" stop-opacity="0.19"/>
+			<stop offset="0.062" stop-color="#ffffff" stop-opacity="0.2"/>
+			<stop offset="0.125" stop-color="#ffffff" stop-opacity="0.27"/>
+			<stop offset="0.219" stop-color="#ffffff" stop-opacity="0.45"/>
+			<stop offset="0.297" stop-color="#ffffff" stop-opacity="0.515"/>
+			<stop offset="0.422" stop-color="#ffffff" stop-opacity="0.5"/>
+			<stop offset="0.531" stop-color="#ffffff" stop-opacity="0.42"/>
+			<stop offset="0.656" stop-color="#ffffff" stop-opacity="0.31"/>
+			<stop offset="0.781" stop-color="#ffffff" stop-opacity="0.2"/>
+			<stop offset="0.906" stop-color="#ffffff" stop-opacity="0.09"/>
+			<stop offset="1" stop-color="#ffffff" stop-opacity="0.04"/>
+		</linearGradient>
+	</defs>
+	<rect x="16" y="15.1" width="2" height="31.9" fill="url(#fade)"/>
+</svg>
