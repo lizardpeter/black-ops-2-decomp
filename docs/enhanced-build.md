@@ -1011,6 +1011,16 @@ launch option and no separate program. The first lookup of a Demonware host star
   and the exe's own function, run on it in the emulator, lights the one cell. A `largeheatmap.raw` in the `publisher`
   folder replaces it, like the other publisher files.
 
+- **The upload speed** (P0161). The client runs Demonware's bandwidth test at sign-in (bdBandwidthTestClient) and, when
+  it fails, takes its speed as -1. That is room to host two players, and ten updates a second to the others in a match
+  it hosts. The service used to refuse the test (B0236). Packets sent to it would only time the loopback, so its answer
+  asks for none and states 1.46 Mbit/s: enough to send 18 players twenty updates a second, and just under what turns on
+  livestreaming, which has no service to stream to. The playlist files' settings switch the twenty updates on
+  (`sv_rateBoostingEnabled`, off by default). The game goes back to ten while its frames run late or the players' data
+  nears the speed. The host's own player gets every update either way. In a Wine match, with the host's player held to
+  the others' rate (`sv_onlineHostSnapshotRateThrottled`) and the late-frame limit raised, the faster rate ran with
+  this speed and stopped with -1.
+
 If the lobby can't listen, the debugger output says so and the game's lobby connection fails as it would offline.
 
 ### What the client asks for
@@ -1021,11 +1031,13 @@ A loopback Wine run of the multiplayer client at the main menu, the services nam
 | Task | Function | Answer |
 |---|---|---|
 | 26/04 | anti-cheat console report | acknowledged |
-| 12/01 | bandwidth test | `BD_SERVICE_NOT_AVAILABLE` |
+| 12/01 | bandwidth test | no packets to send, then a stated speed, 1.46 Mbit/s |
 | 0A/07 | bdStorage getPublisherFile (FFOTD, online WAD, heatmap) | the generated files; no FFOTD |
-| 0A/06 | bdStorage listAllPublisherFiles (the online WAD's timestamp) | not available |
+| 0A/06 | bdStorage listAllPublisherFiles (the online WAD's timestamp) | the file's entry, its time a checksum of its contents |
+| 0F/02 | bdKeyArchive read (the player's best league) | none |
 | 0A/03, 0A/01 | bdStorage getFile, uploadFile (`mpstatsCompressed`, `mpClassSets`, `mpdatabk0000`) | the profile's files |
 | 51/02, 51/06, 51/08 | bdLeague team IDs, infos, members | none |
+| 51/01 | bdLeague getTeamID (the player's solo team) | not available: the client keeps 0, no team |
 | 0C/06 | bdTitleUtilities getServerTime | the time |
 | 1B/03 | bdDML getUserHierarchicalData | "Local" |
 | 1C/01, 1C/04 | bdGroup setGroups, getGroupCounts (the player counts) | the local player's groups, counted |
