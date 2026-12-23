@@ -16,6 +16,12 @@ with the last bits of a logarithm (see FUNCTION_ERROR below), the component is s
 output component a shader writes must be compared in at least one run, or the shader is "undecided". The runs use
 different input ranges (signed, then two positive ranges) so that few results are undefined in all of them.
 
+Every shader is compiled as the game compiles it, with the late latch's camera block (docs/late-latch.md). The first run
+of each gives it the identity, the others a random turn of clip space; the reference runs the bytecode on constants whose camera matrices
+have the turn already in them, which is what the compiled shader must amount to. Before that, every vertex shader's
+reflection data is checked: the camera matrices are where CameraRow (dxbc_spirv.h) says, no other constant is there, and
+every vertex shader makes its position with one of them.
+
 Fails if any shader doesn't compile, validate or agree, or is undecided (also a loop that doesn't end on random inputs)
 without being listed in tests/vulkan/undecided.txt.
 """
@@ -67,6 +73,70 @@ def make_inputs(rng, seed):
     inputs = (low + rng.random((16, 4), dtype=np.float32) * (high - low)).astype(np.float32)
     textures = (low + textures * (high - low)).astype(np.float32)
     return constants, inputs, textures
+
+
+# dxbc_spirv.h's CameraRow: (cb register, first row) of each matrix that ends (or starts) in clip space
+TO_CLIP = {"projectionMatrix": (0, 32), "viewProjectionMatrix": (0, 36), "worldViewProjectionMatrix": (1, 4)}
+FROM_CLIP = {"inverseViewProjectionMatrix": (0, 44)}
+
+
+def make_camera(rng, seed):
+    """The camera block: clip' = clip @ turn (columns), its inverse (rows). Clip z is never moved."""
+    turn = np.eye(4)
+    if seed:
+        keep = np.array([0, 1, 3])
+        turn[np.ix_(keep, keep)] += rng.random((3, 3)) * 0.4 - 0.2
+    return np.concatenate([turn.T, np.linalg.inv(turn)]).astype(np.float32)
+
+
+def turned_constants(constants, camera):
+    out = constants.copy()
+    to_clip, from_clip = camera[:4].astype(np.float64), camera[4:].astype(np.float64)
+    for cb, row in TO_CLIP.values():
+        out[cb, row:row + 4] = to_clip @ constants[cb, row:row + 4]        # row j holds column j of the matrix
+    for cb, row in FROM_CLIP.values():
+        out[cb, row:row + 4] = constants[cb, row:row + 4] @ from_clip.T
+    return out
+
+
+def constant_names(dxbc):
+    """{name: (cb register, byte offset, size)} of the constants the shader uses, from its RDEF chunk."""
+    r = sm4.chunks(dxbc)[b"RDEF"]
+    text = lambda at: r[at:r.index(b"\0", at)].decode()
+    buffers, buffers_at, bindings, bindings_at = struct.unpack_from("<4I", r, 0)
+    registers, out = {}, {}
+    for i in range(bindings):
+        name, kind, _, _, _, register, _, _ = struct.unpack_from("<8I", r, bindings_at + 32 * i)
+        if kind == 0:
+            registers[text(name)] = register
+    for i in range(buffers):
+        name, count, variables_at, _, _, _ = struct.unpack_from("<6I", r, buffers_at + 24 * i)
+        for j in range(count):
+            variable, offset, size, flags = struct.unpack_from("<4I", r, variables_at + 24 * j)
+            if flags & 2:
+                out[text(variable)] = (registers.get(text(name)), offset, size)
+    return out
+
+
+def check_camera_places(files):
+    """Every vertex shader's camera matrices where the compiler turns them, and nothing else there."""
+    places = {**TO_CLIP, **FROM_CLIP}
+    wrong, shaders = [], 0
+    for f in files:
+        if not f.stem.startswith("vs_"):
+            continue
+        shaders += 1
+        names = constant_names(f.read_bytes())
+        for name, (cb, offset, size) in names.items():
+            at = next((n for n, (c, row) in places.items() if c == cb and offset < (row + 4) * 16 and offset + size > row * 16), None)
+            if at != name and (at is not None or name in places):
+                wrong.append(f"{f.stem}: {name} at cb{cb} byte {offset}")
+        if not names.keys() & TO_CLIP.keys():
+            wrong.append(f"{f.stem}: no matrix to clip space")
+    print(f"{shaders} vertex shaders: {len(wrong)} with a camera matrix out of place")
+    for line in wrong[:20]:
+        print(line)
+    return wrong
 
 
 def expected(shader, constants, inputs, textures, function_error=0.0, arithmetic_error=0.0):
@@ -137,6 +207,8 @@ def main():
     if not files:
         sys.exit("no shaders")
 
+    misplaced = check_camera_places(files)
+
     # 1. compile and validate
     spv = args.work / "spv"
     spv.mkdir(exist_ok=True)
@@ -181,7 +253,11 @@ def main():
                 rng = np.random.default_rng([seed, int(f.stem.split("_")[1], 16)])
                 constants, inputs, textures = make_inputs(rng, seed)
                 path = str(f.resolve()).encode()
-                out.write(struct.pack("<I", len(path)) + path + constants.tobytes() + inputs.tobytes() + textures.tobytes())
+                camera = make_camera(rng, seed)
+                out.write(struct.pack("<I", len(path)) + path + constants.tobytes() + inputs.tobytes() + textures.tobytes()
+                          + camera.tobytes())
+                if shaders[f].stage == "vs":
+                    constants = turned_constants(constants, camera)
                 cases.append((f, constants, inputs, textures))
     r = subprocess.run([args.work / "shader_runner", args.work / "cases.bin", args.work / "results.bin", args.work / "passthrough.spv"],
                        capture_output=True, text=True)
@@ -259,7 +335,7 @@ def main():
         print(f"undecided {name}: {why}")
     print(f"{len(cases)} runs ({args.seeds} per shader): {not_run} not run, {len(mismatched)} shaders disagree, "
           f"{len({n for n, _ in undecided})} undecided ({len({n for n, _ in expected_undecided})} more listed in undecided.txt), {compared} components compared, {skipped} skipped (reference undefined or ill-conditioned on those inputs)")
-    sys.exit(1 if failures or invalid or not_run or mismatched or undecided else 0)
+    sys.exit(1 if misplaced or failures or invalid or not_run or mismatched or undecided else 0)
 
 
 if __name__ == "__main__":

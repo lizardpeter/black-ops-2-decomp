@@ -14,7 +14,9 @@
 // - Graphics gains Refresh Rate right below Resolution (r_refreshRate: the Vulkan renderer's P0028 and the Direct3D
 //   renderer's P0034, so only where the renderer registered r_displayRefreshRate: Highest or a rate the monitor lists at the resolution, labelled with the rate the
 //   display runs at; disabled outside exclusive fullscreen; a change asks for Apply and restarts the renderer like a
-//   resolution change).
+//   resolution change);
+// - Graphics gains Late Latch (r_lateLatch, P0165) and Low Latency Mode (r_lowLatency, P0166: the modes this GPU has),
+//   where the renderer registered them (the Vulkan build).
 // Zombies also gets the menus' side of map packs with more start locations than the game has room for (P0151).
 // Lua source is read by the reader below, which hands the text over once per load (the original's reader never ends a
 // chunk: B0124). The new rows set their dvars directly, which t6_enhanced.cfg keeps (P0023). Everything else is the original's.
@@ -222,11 +224,76 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 		end
 	end
 
+	-- Late Latch and Low Latency Mode (P0165, P0166), at the end of the tab: the Vulkan renderer registers their dvars and
+	-- says which modes this GPU has (r_lowLatencyModes: their numbers); without them there are no rows.
+	local function latencyModes()
+		local ok, listed = pcall(UIExpression.DvarString, nil, "r_lowLatencyModes")
+		if not ok or type(listed) ~= "string" or listed == "" then
+			return nil
+		end
+		local modes = {}
+		for number in string.gmatch(listed, "%d+") do
+			modes[tonumber(number)] = true
+		end
+		return modes
+	end
+
+	local function addLatencyRows(list, controller)
+		local modes = latencyModes()
+		if not (modes and list and list.addDvarLeftRightSelector) then
+			return
+		end
+		local latch = list:addDvarLeftRightSelector(controller, "LATE LATCH", "r_lateLatch",
+			"Turns the camera by the newest mouse movement after a frame is built. GPU does it latest.")
+		if latch then
+			latch:addChoice(controller, "OFF", 0)
+			latch:addChoice(controller, "CPU", 1)
+			latch:addChoice(controller, "GPU", 2)
+		end
+		local names = { [0] = "OFF", "BUILT-IN", "NVIDIA REFLEX", "NVIDIA REFLEX + BOOST", "AMD ANTI-LAG 2" }
+		local automatic = modes[2] and 2 or modes[4] and 4 or 1
+		local current = tonumber(UIExpression.DvarString(nil, "r_lowLatency")) or -1
+		if current ~= -1 and not modes[current] then
+			Engine.SetDvar("r_lowLatency", -1)  -- another GPU's: the renderer uses the automatic one already
+		end
+		local latency = list:addDvarLeftRightSelector(controller, "LOW LATENCY MODE", "r_lowLatency",
+			"Keeps frames from queuing for the GPU. Lists what this GPU offers; Built-in works on any, Intel's included.")
+		if latency then
+			latency:addChoice(controller, "AUTO (" .. names[automatic] .. ")", -1)
+			for mode = 0, 4 do
+				if modes[mode] then
+					latency:addChoice(controller, names[mode], mode)
+				end
+			end
+		end
+	end
+
 	local createGraphicsTab = OptionsSettings.CreateGraphicsTab
 	OptionsSettings.CreateGraphicsTab = function(menu, controller)
 		pendingGraphicsTab = { menu = menu, controller = controller }
-		local tab = createGraphicsTab(menu, controller)
+		-- room for the latency rows: the gaps between the tab's groups halved
+		local options, createButtonList = CoD.Options, nil
+		if latencyModes() and options and options.CreateButtonList then
+			createButtonList = options.CreateButtonList
+			options.CreateButtonList = function(...)
+				local list = createButtonList(...)
+				local addSpacer = list and list.addSpacer
+				if addSpacer then
+					list.addSpacer = function(self, height, ...)
+						return addSpacer(self, 8, ...)
+					end
+				end
+				return list
+			end
+		end
+		local ok, tab = pcall(createGraphicsTab, menu, controller)
+		if createButtonList then
+			options.CreateButtonList = createButtonList
+		end
 		pendingGraphicsTab = nil
+		if not ok then
+			error(tab, 0)
+		end
 		local list = menu and menu.buttonList
 		if list and list.addDvarLeftRightSlider then
 			local slider = list:addDvarLeftRightSlider(controller, "FIELD OF VIEW SCALE", "cg_fovScale", 0.2, 2,
@@ -236,6 +303,7 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 				slider:setStepValue(0.05)
 			end
 		end
+		addLatencyRows(list, controller)
 		return tab
 	end
 end

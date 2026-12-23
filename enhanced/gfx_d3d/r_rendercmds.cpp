@@ -6,6 +6,7 @@
 // wait for the front end's jobs. Store build only.
 #ifdef T6_STORE
 #include "enhanced/frame_timing.h"
+#include "enhanced/gfx_vk/r_latency.h"
 
 #include "gfx_d3d/r_rendercmds.h"
 #include "qcommon/threads.h"
@@ -93,16 +94,34 @@ bool R_HandedHiResTile()
 void R_ToggleSmpFrameCmd(unsigned int type)
 {
 	long long start = FrameTiming_Now();
+#ifdef T6_VULKAN
+	R_VkHandOffWaits(false);
+#endif
 	Sys_WaitRenderer();
+#ifdef T6_VULKAN
+	R_VkHandOffWaits(true);
+#endif
 	FrameTiming_Add(FRAME_TIMING_WAIT_RENDERER, start);
 	start = FrameTiming_Now();
 	R_WaitFrontendWorkerCmds();
 	FrameTiming_Add(FRAME_TIMING_WAIT_JOBS, start);
 	R_UpdateSkinCacheUsage();
+	// the render thread holds this through its present call
+#ifdef T6_VULKAN
+	start = FrameTiming_Now();
+	R_VkHandOffWaits(false);
+#endif
 	Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
+#ifdef T6_VULKAN
+	R_VkHandOffWaits(true);
+	FrameTiming_Add(FRAME_TIMING_WAIT_RENDERER, start);
+#endif
 	GfxBackEndData *data = frontEndDataOut;
 	s_handedHiResTile = s_hiResShot.active;
 	R_ToggleSmpFrame();
+#ifdef T6_VULKAN
+	R_VkFrameHandedOver();  // P0166
+#endif
 	Sys_WakeRenderer(data);
 	Sys_LeaveCriticalSection(CRITSECT_DXCONTEXT);
 }
