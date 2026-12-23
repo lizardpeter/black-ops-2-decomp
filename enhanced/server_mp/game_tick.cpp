@@ -1,19 +1,23 @@
-// enhanced/server_mp/game_tick.cpp: the game world in 10 ms ticks (P0163, B0247). Store ZM so far.
+// enhanced/server_mp/game_tick.cpp: the whole game on one 10 ms tick (P0163, B0247). Store ZM so far.
 //
 // The host runs the game in 50 ms frames, and with sv_snapshotRate above 20 it also sends snapshots between them
 // (P0060). A client shows everything but itself between its last two snapshots, so what moves only in game frames would
-// stand still for four snapshots of five and make its whole 50 ms of way in the fifth. So the two halves of G_RunFrame
-// are uncoupled here. The moving half (animation, then every entity's own run: actors, vehicles, missiles, movers,
-// items) goes in ticks of 10 ms, at frame + 10, 20, 30 and 40 ms and then in the frame itself. The script half
-// (triggers, notifies, the script clock, players' end of frame, votes, killcams) stays in the 50 ms frame, so a script's
-// wait, a trigger's damage and everything else that happens once a frame keeps its pace. Players aren't in either: they
-// move with every command of theirs. 10 ms because 50 divides by it.
+// stand still for four snapshots of five and make its whole 50 ms of way in the fifth. So G_RunFrame itself runs every
+// 10 ms here, all of it: triggers, scripts, animation, every entity, players' end of frame. At frame + 10, 20, 30 and
+// 40 ms from the network loop, just before a snapshot round, then in the frame.
 //
-// The game's code has its 50 ms written into its instructions, some folded with other numbers (300 degrees a second as
-// 15 a think). records/tick-sites.tsv lists every one and what it becomes; tools/recon/tick_edits.py turns the list into
-// enhanced/tick_edits.h. They are all checked first, written when the ticks start and put back when sv_snapshotRate goes
-// back to 20, on the server thread, the only one that runs this code. If one byte differs from the list (another
-// build), nothing is changed.
+// What counted frames now counts time:
+// - The code has its 50 ms written into its instructions, some folded with other numbers (300 degrees a second as 15 a
+//   think). records/tick-sites.tsv lists every one and what it becomes; tools/recon/tick_edits.py turns the list into
+//   enhanced/tick_edits.h.
+// - A script's wait is a number of frames, 20 a second. The script clock goes up every tick, so a wait is five times as
+//   many: the same time to the millisecond, from whatever tick it starts on.
+// - A trigger tells its script on every frame someone is in it, and so does a touch. The first is on the next tick; then
+//   the same two are told again every 50 ms, the pace scripts are written for. (A hurt trigger already keeps its own.)
+//
+// 10 ms because 50 divides by it. Whether a map runs so is settled when its game starts, by sv_snapshotRate, before any
+// script has asked for a wait. Every instruction is checked first; if one byte differs from the list (another build),
+// nothing is changed.
 #include "enhanced/game_tick.h"
 
 #ifdef T6_STORE_ZM
@@ -29,7 +33,6 @@
 #include <windows.h>
 
 #define SV_FRAME_MSEC 50
-#define STEPS (SV_FRAME_MSEC / GAME_TICK_MSEC)
 #define PAGE_EXECUTE_READWRITE 0x40
 #define EXE_BASE 0x140000000ull  // the addresses below; the exe itself can load anywhere
 
@@ -46,25 +49,40 @@ struct TickEdit
 #include "enhanced/tick_edits.h"
 #define G_RUN_FRAME_CALL 0x1403D8915ull   // SV_ServerThread's
 #define G_RUN_FRAME 0x14029E990ull
-#define ANIM_INIT_CALL 0x14029EEDEull     // G_RunFrame's, for every entity: rbx the entity, xmm3 the frame's seconds
-#define ANIM_INIT 0x1404A7720ull
-#define ANIM_UPDATE_LOAD 0x14030959Eull   // G_DObjUpdateServerTime's movss xmm2, 0.05: rbx the entity
-#define RUN_ENTITY_CALL 0x14029F19Dull    // G_RunFrame's call of G_RunFrameForEntity
-#define G_RUN_FRAME_FOR_ENTITY 0x14029DF50ull
-#define ACTOR_MSEC 0x1E38                 // actor_t: the physics' frame, milliseconds
+#define G_INIT_GAME_CALL 0x1403D1E1Bull    // SV_InitGameVM's
+#define G_INIT_GAME 0x14029A450ull
+#define TRIGGER_CALL 0x1403063D9ull        // a touched trigger's call of G_Trigger (name made up for both)
+#define G_TRIGGER 0x1403061D0ull
+#define TOUCH_TEST 0x140258703ull          // cmp dword ptr [scripts running], 0 before a touch is told to scripts
+#define SCRIPTS_RUNNING 0x142481EA0ull
+#define WAIT_ADD 0x140517652ull            // VM_Execute's wait: the script clock + the frames to wait
+#define LEAN_AVERAGE 0x14031719Cull        // a ground vehicle's mean speed: three numbers times the 0.5 of its lean's smoothing
+#define TRIGGER_AGAIN_MSEC 50
+#define LEAN_AVERAGE_BYTES "\xF3\x0F\x59\xDC\xF3\x0F\x59\xCC\xF3\x0F\x59\xD4"
+#define TOUCH_TEST_BYTES "\x83\x3D\x96\x97\x22\x02\x00"
+#define WAIT_ADD_BYTES "\x03\x7D\x8C\x48\x89\x44\x24\x28\x81\xE7\xFF\xFF\xFF\x00"
 
 struct GameTick
 {
 	unsigned char *exe;     // null: not available
 	unsigned char *nearby;  // memory the exe's instructions reach: the numbers and the small functions below
-	int animInit;           // where these are in it
-	int animUpdate;
-	int runEntity;          // a jump to SV_GameTick_RunEntity
+	int trigger;            // where these are in it
+	int touch;
+	int wait;
+	int average;
 	bool on;                // the edits are written
-	int frame;              // the game frame the steps belong to
-	int done;               // and how many of them have run
 };
-static GameTick steps = {nullptr, nullptr, 0, 0, 0, false, -1, 0};
+static GameTick steps = {nullptr, nullptr, 0, 0, 0, 0, false};
+
+// Who was told of whom, and when: entity numbers, open addressing. What is older than TRIGGER_AGAIN_MSEC is free.
+struct Told
+{
+	unsigned int key;  // 0: never used
+	int time;
+};
+#define TOLD_COUNT 4096
+#define TOLD_TRIES 32  // in a row that a pair can be in: more at once in one place than any map has
+static Told told[TOLD_COUNT];
 
 // Where the state is kept: a function, so the tests can reach it (the DLL exports functions only)
 GameTick *SV_GameTickState()
@@ -119,151 +137,106 @@ static void SwitchSteps(bool on)
 	}
 	if (on)
 	{
-		WriteCall(ANIM_INIT_CALL, steps.nearby + steps.animInit, 5);
-		WriteCall(ANIM_UPDATE_LOAD, steps.nearby + steps.animUpdate, 8);
-		WriteCall(RUN_ENTITY_CALL, steps.nearby + steps.runEntity, 5);
+		WriteCall(TRIGGER_CALL, steps.nearby + steps.trigger, 5);
+		WriteCall(TOUCH_TEST, steps.nearby + steps.touch, 5);
+		Write(Exe(TOUCH_TEST) + 5, "\x85\xC0", 2);                    // test eax, eax
+		Write(Exe(WAIT_ADD), "\x48\x89\x44\x24\x28", 5);              // mov [rsp + 28h], rax, from between the two
+		WriteCall(WAIT_ADD + 5, steps.nearby + steps.wait, 8);
+		Write(Exe(WAIT_ADD) + 13, "\x90", 1);
+		WriteCall(LEAN_AVERAGE, steps.nearby + steps.average, 8);
+		Write(Exe(LEAN_AVERAGE) + 8, "\x90\x90\x90\x90", 4);
 	}
 	else
 	{
-		WriteCall(ANIM_INIT_CALL, Exe(ANIM_INIT), 5);
-		Write(Exe(ANIM_UPDATE_LOAD), "\xF3\x0F\x10\x15\xBA\x7C\x6A\x00", 8);
-		WriteCall(RUN_ENTITY_CALL, Exe(G_RUN_FRAME_FOR_ENTITY), 5);
-	}
-	for (int i = 0; i < level.num_entities; ++i)
-	{
-		actor_t *const actor = g_entities[i].actor;
-		if (g_entities[i].r.inuse && actor)
-			*(int *)((unsigned char *)actor + ACTOR_MSEC) = on ? GAME_TICK_MSEC : SV_FRAME_MSEC;
+		WriteCall(TRIGGER_CALL, Exe(G_TRIGGER), 5);
+		Write(Exe(TOUCH_TEST), TOUCH_TEST_BYTES, 7);
+		Write(Exe(WAIT_ADD), WAIT_ADD_BYTES, 14);
+		Write(Exe(LEAN_AVERAGE), LEAN_AVERAGE_BYTES, 12);
 	}
 	steps.on = on;
 }
 
-struct XAnimState
+// Whether to tell scripts that `ent` and `other` touch: at once, then every TRIGGER_AGAIN_MSEC. `kind` keeps triggers and
+// touches apart.
+static bool TellAgain(int ent, int other, int kind)
 {
-	float currentAnimTime;
-	float oldTime;
-	short cycleCount;
-	short oldCycleCount;
-};
-struct DObj  // what this file reads
-{
-	struct Tree
+	const unsigned int key = 0x80000000u | kind << 20 | (ent & 0x3FF) << 10 | (other & 0x3FF);
+	Told *spare = nullptr;
+	for (unsigned int i = 0, at = key * 2654435761u >> 20; i < TOLD_TRIES; ++i, at = (at + 1) % TOLD_COUNT)
 	{
-		unsigned char unknown0[8];
-		unsigned short children;
-	} *localTree;
-	unsigned char unknown8[0x90 - 8];
-};
-struct bgs_clock_t  // bgs_t's start, name made up
-{
-	unsigned char unknown0[0x20];
-	int time;
-	int latestSnapshotTime;
-	int frametime;
-};
-void XAnimUpdateOldTime(DObj *obj, unsigned int infoIndex, XAnimState *syncState, float dtime, bool parentHasTime, bool *childHasTimeForParent);
-void G_DObjUpdateServerTime(gentity_t *ent, int bNotify, void (*callback)());
-void G_RunFrameForEntity(gentity_t *ent);
-void ScriptPump();
-extern "C" short serverObjMap[];
-extern "C" unsigned char level_bgs[];
-
-// What goes in ticks: everything but the players
-static bool Ticks(const gentity_t *ent)
-{
-	return ent->r.inuse && !ent->client;
+		Told *const entry = &told[at];
+		const int age = level.time - entry->time;
+		const bool old = age < 0 || age >= TRIGGER_AGAIN_MSEC;  // below 0: from another map
+		if (entry->key == key)
+		{
+			if (!old)
+				return false;
+			entry->time = level.time;
+			return true;
+		}
+		if (!spare && (!entry->key || old))
+			spare = entry;
+		if (!entry->key)
+			break;
+	}
+	if (spare)
+	{
+		spare->key = key;
+		spare->time = level.time;
+	}
+	return true;
 }
 
-// In place of G_RunFrame's own call: the frame does the last tick, so what runs in ticks has a tick behind it, not a
-// frame. Missiles and guns work with the time since level.previousTime.
-void SV_GameTick_RunEntity(gentity_t *ent)
+// In place of a touched trigger's G_Trigger. Names made up.
+void SV_GameTick_Trigger(gentity_t *trigger, gentity_t *other)
 {
-	const int previousTime = level.previousTime;
-	if (steps.on && !ent->client)
-		level.previousTime = level.time - GAME_TICK_MSEC;
-	G_RunFrameForEntity(ent);
-	level.previousTime = previousTime;
+	if (TellAgain(trigger->s.number, other->s.number, 0))
+		reinterpret_cast<void (*)(gentity_t *, gentity_t *)>(Exe(G_TRIGGER))(trigger, other);
 }
 
-// The moving half of G_RunFrame, in its order, at frame + `msec`
-static void Step(int msec)
+// In place of the test before a touch is told to scripts: whether to go on
+int SV_GameTick_Touch(gentity_t *ent, gentity_t *other)
 {
-	const int time = level.time, previousTime = level.previousTime, frametime = level.frametime;
-	bgs_clock_t *const clock = (bgs_clock_t *)level_bgs;
-	const bgs_clock_t oldClock = *clock;
-	unsigned char *thread;
-	__asm__("movq %%gs:0x58, %0; movq (%0), %0" : "=r"(thread));
-	void **const bgs = (void **)(thread + 0x28);  // bg_public.h: the thread's bgs, set for the length of a frame
-	void *const oldBgs = *bgs;
-	*bgs = level_bgs;
-	level.time = steps.frame + msec;
-	level.previousTime = level.time - GAME_TICK_MSEC;
-	level.frametime = GAME_TICK_MSEC;
-	clock->time = clock->latestSnapshotTime = level.time;
-	clock->frametime = GAME_TICK_MSEC;
+	return *(int *)Exe(SCRIPTS_RUNNING) && TellAgain(ent->s.number, other->s.number, 1);
+}
 
-	bool any = false;
-	for (int i = 0; i < level.num_entities; ++i)
-	{
-		if (!Ticks(&g_entities[i]))
-			continue;
-		any = true;
-		const short handle = serverObjMap[g_entities[i].s.number];
-		DObj *const obj = (DObj *)objBuf + handle;
-		if (!handle || !obj->localTree || !obj->localTree->children)
-			continue;
-		XAnimState sync = {};
-		bool childHasTime;
-		XAnimUpdateOldTime(obj, obj->localTree->children, &sync, GAME_TICK_MSEC * 0.001f, true, &childHasTime);
-	}
-	if (any)
-	{
-		for (int i = 0; i < level.num_entities; ++i)
-		{
-			if (Ticks(&g_entities[i]) && !(g_entities[i].flags & 0x2000))
-				G_DObjUpdateServerTime(&g_entities[i], 1, ScriptPump);
-		}
-		if (!++sv.skelTimeStamp)  // SV_ResetSkeletonCache: the poses worked out so far are old
-			sv.skelTimeStamp = 1;
-		sv.skelMemPos = 0;
-		for (int i = 0; i < level.num_entities; ++i)
-		{
-			if (!Ticks(&g_entities[i]))
-				continue;
-			g_entities[i].processedFrame = level.framenum - 1;  // each frame runs an entity once
-			level.currentEntityThink = i;
-			G_RunFrameForEntity(&g_entities[i]);
-		}
-		level.currentEntityThink = -1;
-	}
-
-	*bgs = oldBgs;
-	level.time = time;
-	level.previousTime = previousTime;
-	level.frametime = frametime;
-	*clock = oldClock;
+static void RunFrame(int time)
+{
+	const int frameTime = svs.time;
+	svs.time = time;
+	reinterpret_cast<void (*)(int)>(Exe(G_RUN_FRAME))(time);
+	svs.time = frameTime;
 }
 
 void SV_GameTick_Run(int msec)
 {
-	if (!steps.on || level.time != steps.frame)
+	if (!steps.on || level.time < svs.time)
 		return;
-	while (steps.done < STEPS - 1 && (steps.done + 1) * GAME_TICK_MSEC <= msec)
-		Step(++steps.done * GAME_TICK_MSEC);
+	const int until = svs.time + (msec < SV_FRAME_MSEC ? msec : SV_FRAME_MSEC - 1);
+	while (level.time + GAME_TICK_MSEC <= until)
+		RunFrame(level.time + GAME_TICK_MSEC);
 }
 
-// In place of SV_ServerThread's call of G_RunFrame: the steps the network loop hasn't got to, then the frame
+// In place of SV_ServerThread's call of G_RunFrame: the ticks the network loop hasn't got to, then the frame's own
 void SV_GameTick_RunFrame(int levelTime)
 {
-	if (levelTime == steps.frame + SV_FRAME_MSEC)
-		SV_GameTick_Run(SV_FRAME_MSEC);
+	if (steps.on && levelTime - level.time <= SV_FRAME_MSEC)
+	{
+		while (level.time + GAME_TICK_MSEC < levelTime)
+			RunFrame(level.time + GAME_TICK_MSEC);
+	}
+	RunFrame(levelTime);
+}
+
+// In place of SV_InitGameVM's call of G_InitGame: how this map's game runs is settled before its first script
+void SV_GameTick_InitGame(int levelTime, int randomSeed, int restart, int registerDvars, int savegame)
+{
 	const dvar_t *const rate = Dvar_FindVar("sv_snapshotRate");
 	const bool want = rate && Dvar_GetInt(rate) > 1000 / SV_FRAME_MSEC;
 	if (want != steps.on)
 		SwitchSteps(want);
-	reinterpret_cast<void (*)(int)>(Exe(G_RUN_FRAME))(levelTime);
-	steps.frame = levelTime;
-	steps.done = 0;
+	memset(told, 0, sizeof(told));
+	reinterpret_cast<void (*)(int, int, int, int, int)>(Exe(G_INIT_GAME))(levelTime, randomSeed, restart, registerDvars, savegame);
 }
 
 static bool Matches(unsigned long long va, const char *bytes, int length)
@@ -271,14 +244,22 @@ static bool Matches(unsigned long long va, const char *bytes, int length)
 	return memcmp(Exe(va), bytes, length) == 0;
 }
 
+// jmp [rip], in 16 bytes; the DLL can be out of a call's reach
+static void Jump(unsigned char **at, void *target)
+{
+	memcpy(*at, "\xFF\x25\x00\x00\x00\x00", 6);
+	memcpy(*at + 6, &target, 8);
+	*at += 16;
+}
+
 void SV_GameTick_Install()
 {
 	if (steps.exe)
 		return;
 	steps.exe = (unsigned char *)GetModuleHandleW(nullptr);
-	bool known = Matches(G_RUN_FRAME_CALL, "\xE8\x76\x60\xEC\xFF", 5) && Matches(ANIM_INIT_CALL, "\xE8\x3D\x88\x20\x00", 5) &&
-	             Matches(ANIM_UPDATE_LOAD, "\xF3\x0F\x10\x15\xBA\x7C\x6A\x00", 8) &&
-	             Matches(RUN_ENTITY_CALL, "\xE8\xAE\xED\xFF\xFF", 5);
+	bool known = Matches(G_RUN_FRAME_CALL, "\xE8\x76\x60\xEC\xFF", 5) && Matches(G_INIT_GAME_CALL, "\xE8\x30\x86\xEC\xFF", 5) &&
+	             Matches(TRIGGER_CALL, "\xE8\xF2\xFD\xFF\xFF", 5) && Matches(TOUCH_TEST, TOUCH_TEST_BYTES, 7) &&
+	             Matches(WAIT_ADD, WAIT_ADD_BYTES, 14) && Matches(LEAN_AVERAGE, LEAN_AVERAGE_BYTES, 12);
 	for (const TickEdit &edit : TICK_EDITS)
 		known = known && Matches(edit.va, edit.original, edit.length);
 	// within reach of every instruction above: after the exe, whose image is under 0x5000000 long
@@ -295,42 +276,31 @@ void SV_GameTick_Install()
 		for (int k = 0; k < 4; ++k)  // four times: one of the instructions takes a vector
 			memcpy(at + k * 4, &TICK_VALUES[i], 4);
 	}
-	const float tickSeconds = GAME_TICK_MSEC * 0.001f, frameSeconds = 0.05f;
-	unsigned char *const seconds = at;
-	memcpy(seconds, &tickSeconds, 4);
-	at += 16;
-	unsigned char *const frame = at;
-	memcpy(frame, &frameSeconds, 4);
-	at += 16;
+	Jump(&at, (void *)SV_GameTick_RunFrame);
+	WriteCall(G_RUN_FRAME_CALL, at - 16, 5);
+	Jump(&at, (void *)SV_GameTick_InitGame);
+	WriteCall(G_INIT_GAME_CALL, at - 16, 5);
+	steps.trigger = (int)(at - steps.nearby);
+	Jump(&at, (void *)SV_GameTick_Trigger);
 
-	// cmp qword ptr [rbx + 158h], 0 (gentity_t.client: players keep the frame); jne +8; movss xmm3, [seconds]; jmp XAnimUpdateOldTime
-	steps.animInit = (int)(at - steps.nearby);
-	memcpy(at, "\x48\x83\xBB\x58\x01\x00\x00\x00\x75\x08\xF3\x0F\x10\x1D\x00\x00\x00\x00\xE9\x00\x00\x00\x00", 23);
-	int distance = Distance(seconds, at + 18);
-	memcpy(at + 14, &distance, 4);
-	distance = Distance(Exe(ANIM_INIT), at + 23);
-	memcpy(at + 19, &distance, 4);
+	steps.touch = (int)(at - steps.nearby);
+	memcpy(at, "\x48\x89\xF9\x48\x89\xF2", 6);  // mov rcx, rdi; mov rdx, rsi: the two entities
+	at += 6;
+	Jump(&at, (void *)SV_GameTick_Touch);
+	at += 10;
+
+	// mov eax, [rbp - 74h]; test r15d, r15d; jne +3; lea eax, [rax + rax * 4]; add edi, eax; and edi, 0FFFFFFh; ret
+	// The frames to wait, five times as many on the server (r15d 0); the client's scripts have their own 60 a second.
+	steps.wait = (int)(at - steps.nearby);
+	memcpy(at, "\x8B\x45\x8C\x45\x85\xFF\x75\x03\x8D\x04\x80\x01\xC7\x81\xE7\xFF\xFF\xFF\x00\xC3", 20);
 	at += 32;
 
-	// the same test; movss xmm2, [seconds]; ret, or movss xmm2, [frame]; ret
-	steps.animUpdate = (int)(at - steps.nearby);
-	memcpy(at, "\x48\x83\xBB\x58\x01\x00\x00\x00\x75\x09\xF3\x0F\x10\x15\x00\x00\x00\x00\xC3\xF3\x0F\x10\x15\x00\x00\x00\x00\xC3", 28);
-	distance = Distance(seconds, at + 18);
-	memcpy(at + 14, &distance, 4);
-	distance = Distance(frame, at + 27);
-	memcpy(at + 23, &distance, 4);
-	at += 32;
-
-	// jmp [rip]; the DLL can be out of a call's reach
-	memcpy(at, "\xFF\x25\x00\x00\x00\x00", 6);
-	void (*const runFrame)(int) = SV_GameTick_RunFrame;
-	memcpy(at + 6, &runFrame, 8);
-	WriteCall(G_RUN_FRAME_CALL, at, 5);
+	// movss xmm4, [half]; the three multiplications by it; ret. Its flags are the caller's, and none of these changes them.
+	const float half = 0.5f;
+	memcpy(at, &half, 4);
 	at += 16;
-	steps.runEntity = (int)(at - steps.nearby);
-	memcpy(at, "\xFF\x25\x00\x00\x00\x00", 6);
-	void (*const runEntity)(gentity_t *) = SV_GameTick_RunEntity;
-	memcpy(at + 6, &runEntity, 8);
+	steps.average = (int)(at - steps.nearby);
+	memcpy(at, "\xF3\x0F\x10\x25\xE8\xFF\xFF\xFF" LEAN_AVERAGE_BYTES "\xC3", 21);
 }
 #else  // Multiplayer: not yet (docs/tick-rate.md)
 void SV_GameTick_Install()

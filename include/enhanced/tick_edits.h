@@ -82,6 +82,7 @@ static const TickEdit TICK_EDITS[] = {
 	{0x1402BA684, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // 50 ms
 	{0x1402BAA14, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // Helicopter_Think: 50 ms
 	{0x1402F9D37, 3, "\x83\xC1\x32", "\x83\xC1\x0A", -1},  // G_CallSpawn: 50 ms
+	{0x14030922E, 8, "\xF3\x0F\x10\x15\x4E\xA2\x6A\x00", nullptr, 7},  // 0.05 s
 	{0x14030BBAF, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // 50 ms
 	{0x14030CB7D, 9, "\xF3\x44\x0F\x10\x0D\xFE\x68\x6A\x00", nullptr, 7},  // 0.05 s
 	{0x14030CC3D, 9, "\xF3\x44\x0F\x10\x15\xF6\x70\x6A\x00", nullptr, 17},  // 20 a second
@@ -114,6 +115,7 @@ static const TickEdit TICK_EDITS[] = {
 	{0x140315EF5, 8, "\xF3\x0F\x59\x05\x87\xD5\x69\x00", nullptr, 7},  // 0.05 s
 	{0x140316058, 8, "\xF3\x0F\x59\x05\x70\xD2\x69\x00", nullptr, 5},  // 0.05 s squared
 	{0x14031651B, 9, "\xF3\x44\x0F\x10\x25\x60\xCF\x69\x00", nullptr, 7},  // 0.05 s
+	{0x1403169E5, 8, "\xF3\x0F\x10\x25\x8B\xCC\x69\x00", nullptr, 10},  // the change of speed the body leans by, smoothed by half a frame
 	{0x140316CC2, 7, "\x0F\x2F\x05\x07\xC6\x69\x00", nullptr, 5},  // 0.05 s squared
 	{0x140316CF6, 8, "\xF3\x0F\x59\x15\x86\xC7\x69\x00", nullptr, 7},  // 0.05 s
 	{0x140316D2E, 8, "\xF3\x0F\x59\x2D\x06\xD0\x69\x00", nullptr, 17},  // 20 a second
@@ -143,6 +145,16 @@ static const TickEdit TICK_EDITS[] = {
 	{0x140327079, 8, "\xF3\x0F\x59\x35\xA7\xD0\x68\x00", nullptr, 19},  // 360 * 20
 	{0x1403270B8, 8, "\xF3\x0F\x59\x15\x7C\xCC\x68\x00", nullptr, 17},  // 20 a second
 	{0x14033B23E, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // 50 ms
+	{0x140344099, 8, "\xF3\x0F\x10\x05\xE3\xF3\x66\x00", nullptr, 7},  // 0.05 s
+	{0x14034442E, 4, "\x83\x43\x74\xCE", "\x83\x43\x74\xF6", -1},  // 50 ms
+	{0x1403448ED, 9, "\xF3\x44\x0F\x10\x05\x8E\xEB\x66\x00", nullptr, 7},  // 0.05 s
+	{0x140344901, 8, "\xF3\x0F\x10\x35\x83\xF9\x66\x00", nullptr, 3},  // 0.05 s
+	{0x140344DA0, 8, "\xF3\x0F\x59\x0D\xDC\xE6\x66\x00", nullptr, 7},  // 0.05 s
+	{0x140344E0C, 8, "\xF3\x0F\x59\x15\x70\xE6\x66\x00", nullptr, 7},  // 0.05 s
+	{0x1403474A6, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // 50 ms
+	{0x140347A2F, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // 50 ms
+	{0x140347B77, 3, "\x83\xC0\xCE", "\x83\xC0\xF6", -1},  // 50 ms
+	{0x140349B9F, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // G_SpawnTurret: 50 ms
 	{0x1405215E3, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // a new actor's first think: time + 50
 	{0x140521854, 10, "\xC7\x86\x38\x1E\x00\x00\x32\x00\x00\x00", "\xC7\x86\x38\x1E\x00\x00\x0A\x00\x00\x00", -1},  // the physics' frame of a new actor: 50 ms
 	{0x1405248D4, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // Actor_Think: the next think at time + 50
@@ -253,6 +265,7 @@ static const TickEdit TICK_EDITS[] = {
 	{0x1402B8CC4, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // 50 ms
 	{0x1402B9054, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // Helicopter_Think: 50 ms
 	{0x1402F9F17, 3, "\x83\xC1\x32", "\x83\xC1\x0A", -1},  // G_CallSpawn: 50 ms
+	{0x14030959E, 8, "\xF3\x0F\x10\x15\xBA\x7C\x6A\x00", nullptr, 7},  // 0.05 s
 	{0x14030C1AF, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // 50 ms
 	{0x14030D17D, 9, "\xF3\x44\x0F\x10\x0D\xDA\x40\x6A\x00", nullptr, 7},  // 0.05 s
 	{0x14030D23D, 9, "\xF3\x44\x0F\x10\x15\xF6\x48\x6A\x00", nullptr, 17},  // 20 a second
@@ -285,6 +298,7 @@ static const TickEdit TICK_EDITS[] = {
 	{0x1403165C5, 8, "\xF3\x0F\x59\x05\x93\xAC\x69\x00", nullptr, 7},  // 0.05 s
 	{0x140316728, 8, "\xF3\x0F\x59\x05\x80\xA9\x69\x00", nullptr, 5},  // 0.05 s squared
 	{0x140316BEB, 9, "\xF3\x44\x0F\x10\x25\x6C\xA6\x69\x00", nullptr, 7},  // 0.05 s
+	{0x1403170B5, 8, "\xF3\x0F\x10\x25\xAB\xA3\x69\x00", nullptr, 10},  // the change of speed the body leans by, smoothed by half a frame
 	{0x140317392, 7, "\x0F\x2F\x05\x17\x9D\x69\x00", nullptr, 5},  // 0.05 s squared
 	{0x1403173C6, 8, "\xF3\x0F\x59\x15\x92\x9E\x69\x00", nullptr, 7},  // 0.05 s
 	{0x1403173FE, 8, "\xF3\x0F\x59\x2D\x36\xA7\x69\x00", nullptr, 17},  // 20 a second
@@ -314,6 +328,16 @@ static const TickEdit TICK_EDITS[] = {
 	{0x140327749, 8, "\xF3\x0F\x59\x35\xCB\xA7\x68\x00", nullptr, 19},  // 360 * 20
 	{0x140327788, 8, "\xF3\x0F\x59\x15\xAC\xA3\x68\x00", nullptr, 17},  // 20 a second
 	{0x14033B7BE, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // 50 ms
+	{0x140344BA9, 8, "\xF3\x0F\x10\x05\xAF\xC6\x66\x00", nullptr, 7},  // 0.05 s
+	{0x140344F0D, 4, "\x83\x43\x74\xCE", "\x83\x43\x74\xF6", -1},  // 50 ms
+	{0x14034535D, 9, "\xF3\x44\x0F\x10\x05\xFA\xBE\x66\x00", nullptr, 7},  // 0.05 s
+	{0x140345371, 8, "\xF3\x0F\x10\x35\x07\xCD\x66\x00", nullptr, 3},  // 0.05 s
+	{0x140345810, 8, "\xF3\x0F\x59\x0D\x48\xBA\x66\x00", nullptr, 7},  // 0.05 s
+	{0x14034587C, 8, "\xF3\x0F\x59\x15\xDC\xB9\x66\x00", nullptr, 7},  // 0.05 s
+	{0x140347C56, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // 50 ms
+	{0x1403481DF, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // 50 ms
+	{0x140348327, 3, "\x83\xC0\xCE", "\x83\xC0\xF6", -1},  // 50 ms
+	{0x14034A34F, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // G_SpawnTurret: 50 ms
 	{0x140522773, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // a new actor's first think: time + 50
 	{0x1405229E4, 10, "\xC7\x86\x38\x1E\x00\x00\x32\x00\x00\x00", "\xC7\x86\x38\x1E\x00\x00\x0A\x00\x00\x00", -1},  // the physics' frame of a new actor: 50 ms
 	{0x140525E84, 3, "\x83\xC0\x32", "\x83\xC0\x0A", -1},  // Actor_Think: the next think at time + 50

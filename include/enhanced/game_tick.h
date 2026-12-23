@@ -1,4 +1,4 @@
-// The game world in 10 ms ticks (P0163, enhanced/server_mp/game_tick.cpp).
+// The whole game on one 10 ms tick (P0163, enhanced/server_mp/game_tick.cpp).
 #pragma once
 
 #define GAME_TICK_MSEC 10
