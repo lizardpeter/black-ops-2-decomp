@@ -909,8 +909,9 @@ launch option and no separate program. The first lookup of a Demonware host star
   wireframe globe in the menus' orange), or read from `motd_local.png` in the publisher folder. In the Wine run the
   popup showed it beside the message. A message with no image, or one the descriptors don't have, still keeps the
   loading spinner (B0166). In Zombies loading any such picture ended the game: the first one freed the default image's
-  texture (B0231, P0137). Until the first match of a session Zombies shows a checkerboard in its place: the material
-  it is drawn with is in a zone the menus don't load (B0232).
+  texture (B0231, P0137). The original's Zombies also showed a checkerboard in its place until the first match of a
+  session: the material it is drawn with is in a zone the menus don't load (B0232). A copy of `ui_cursor`, the same
+  material but for its picture, stands in now (P0160).
 - **Matchmaking** (bdMatchMaking, 0x15): Find Match searches with findSessions (5), twice; the service finds no
   sessions, so the client hosts its own with createSession (1), whose reply is the session's 8-byte ID (a typed blob),
   then keeps it current with updateSession (2) and updateSessionPlayers (12) and searches again every few seconds;
