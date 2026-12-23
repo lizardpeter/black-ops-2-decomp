@@ -2,6 +2,7 @@
 """Differential tests: every exported reconstructed function against the original, on the same inputs.
 
     python3 tests/differential/run.py [--build <id>] [--enhanced] [--check-records] [--coverage] [-k <name>]
+                                      [--cases <file pattern>]
 
 Builds the comparison for one build (default: the reference build, CoDMPServer_PC): its original exe and
 build/<build>/recon.dll (tools/build_recon.py), mapped into one emulator (harness.py). Cases live in
@@ -24,6 +25,8 @@ no usable input is untestable.
 
 --enhanced tests build/<build>/enhanced/recon.dll instead: every function must still match the original except the
 ones enhanced/ overrides, which tests/enhanced/ checks against their patches (records/patches.tsv).
+
+--cases test_cscr_vm.py loads only those cases (the other functions are then listed as untested).
 
 --coverage records which of each function's branch targets the inputs reach in the original (both sides of every
 conditional jump, found by following its code from the entry) and writes build/<build>/coverage.tsv: a function whose
@@ -56,9 +59,9 @@ def same(a, b):
     return a == b
 
 
-def load_cases():
+def load_cases(files="test_*.py"):
     cases = {}
-    for path in sorted(Path(__file__).parent.glob("test_*.py")):
+    for path in sorted(Path(__file__).parent.glob(files)):
         spec = importlib.util.spec_from_file_location(path.stem, path)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
@@ -239,7 +242,7 @@ def main():
         m.crt_thread_data([crt[0][0], crt[1][0]], crt[2][0], crt[3][0])
     canon = Canon(m, recon, recon_to_orig)
     conventions = symbols.conventions(build)
-    cases = load_cases()
+    cases = load_cases(sys.argv[sys.argv.index("--cases") + 1]) if "--cases" in sys.argv else load_cases()
 
     results, failed = [], 0
     for r in sorted(rows, key=lambda r: r["va"]):
