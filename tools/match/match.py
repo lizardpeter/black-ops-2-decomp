@@ -203,8 +203,8 @@ class Build:
                     if fv in self.fn:
                         self.named[st].add(fv)
                         break
-                    if strs.get(fv) is not None:
-                        break  # next entry's name: no function in this entry
+                    if strs.get(fv) is not None or tva <= fv < tva + len(tdata):
+                        break  # the next entry's name, or a function the analysis doesn't know: not the next entry's
 
 
 def main():

@@ -61,7 +61,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1400B7F60	CoDMPServer_PC	004143D0	PC_DollarDirective_evalint	botlib/l_precomp.cpp	named	0.89	registered/tabled under 1 name(s): 'evalint'
 1400B8060	CoDMPServer_PC	004144A0	PC_DollarDirective_evalfloat	botlib/l_precomp.cpp	caller	0.75	only unmatched caller of PC_DollarEvaluate
 1400B8170	CoDMPServer_PC	00414A80	PC_ReadToken	botlib/l_precomp.cpp	string	0.80	1 unique string(s) of its own and 4 of 2 callee(s) it inlined: 'string longer than MAX_TOKEN %d\n'
-1400B85E0	CoDMPServer_PC	00414D40	PC_ReadTokenHandle	botlib/l_precomp.cpp	votes	0.95	paired with it at the same place among matched calls in 9 callers
+1400B85E0	CoDMPServer_PC	00414D40	PC_ReadTokenHandle	botlib/l_precomp.cpp	callee	0.75	only unmatched callee of MenuParse_soundLoop
 1400B8910	CoDMPServer_PC	00415670	ScriptError	botlib/l_script.cpp	callee	0.85	callee of PS_ReadEscapeCharacter with the same 0 matched callees and 4 matched callers
 1400B8980	CoDMPServer_PC	004156D0	ScriptWarning	botlib/l_script.cpp	callee	0.75	only unmatched callee of PS_ReadEscapeCharacter
 1400B8B40	CoDMPServer_PC	00415730	PS_ReadWhiteSpace	botlib/l_script.cpp	callee	0.75	only unmatched callee of PS_ReadString
@@ -1323,7 +1323,6 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14035D4A0	CoDMPServer_PC	00694920	League_RecordEvent	live/live_leagues.cpp	string	0.85	1 unique string(s): '%d,%llu,%llu,%llu,%llu,%s,%lld'
 14035E1F0	CoDMPServer_PC	00697960	League_Init	live/live_leagues.cpp	string-or-caller	0.99	7 unique string(s): 'league_leaderboardRefetchTime'; or its only caller Live_Init with it inlined
 1403614B0	CoDMPServer_PC	00697DE0	LiveMetPlayer_Init	live/live_metplayer.cpp	string-or-caller	0.99	6 unique string(s): 'removeFriendsFromRecentPlayerList'; or its only caller LiveStorage_Init with it inlined
-140362D00	CoDMPServer_PC	00698F80	LiveTwitch_IsRegisteredSuccess	live/live_twitch.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveTwitchIsRegistered'
 140362FD0	CoDMPServer_PC	005642A0	dwTwitchRegisterAccount	DW/dwTwitch.cpp	caller	0.75	only unmatched caller of bdTwitch::linkAccount
 1403634B0	CoDMPServer_PC	00699430	LiveTwitch_PrintError	live/live_twitch.cpp	string-or-caller	0.90	2 unique string(s): 'MENU_TWITCH_DW_ERROR_SERVICE_UNAVAILABLE'; or its only caller LiveTwitch_RegisterAccountFailure with it inlined
 140363810	CoDMPServer_PC	00699480	LiveTwitch_UnregisterAccountSuccess	live/live_twitch.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveTwitchUnregisterAccount'
@@ -1331,7 +1330,6 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 140364AA0	CoDMPServer_PC	0069A320	LiveVote_Task_DownloadHistorySuccess	live/live_vote.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveVoteDownloadHistory'
 140365170	CoDMPServer_PC	0069A260	LiveVote_Init	live/live_vote.cpp	string-or-caller	0.99	5 unique string(s): 'liveVoteTaskDelay'; or its only caller Live_Init with it inlined
 140365470	CoDMPServer_PC	005651C0	dwYouTubeIsRegistered	DW/dwYouTube.cpp	caller	0.75	only unmatched caller of bdYouTube::isRegistered
-140365690	CoDMPServer_PC	0069A570	LiveYouTube_GetAccountSuccess	live/live_youtube.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveYouTubeGetAccount'
 140365940	CoDMPServer_PC	00565070	dwYouTubeRegisterAccount	DW/dwYouTube.cpp	caller	0.75	only unmatched caller of bdYouTube::startAccountRegistration
 140365D90	CoDMPServer_PC	00565140	dwYouTubeUnregisterAccount	DW/dwYouTube.cpp	caller	0.75	only unmatched caller of bdYouTube::unregister
 140366120	CoDMPServer_PC	0069AA80	LiveYouTube_UnregisterAccountSuccess	live/live_youtube.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveYouTubeUnregisterAccount'
@@ -1659,7 +1657,6 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 140431D20	CoDMPServer_PC	00734B90	PC_EventScript_Parse	ui/ui_shared_obj.cpp	order	0.80	called by ItemParse_focusSound between the same matched calls
 140432880	CoDMPServer_PC	0073AC00	Item_Parse	ui/ui_shared_obj.cpp	string	0.90	2 unique string(s): 'unknown menu item keyword %s'
 140432A00	CoDMPServer_PC	007385F0	WindowParse_frame	ui/ui_shared_obj.cpp	string-or-caller	0.85	1 unique string(s): "frame side value our of range '%d'\n"; or its only caller MenuParse_frame with it inlined
-140432B60	CoDMPServer_PC	007386C0	MenuParse_fullscreen	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'fullscreen'
 140433190	CoDMPServer_PC	00735A10	MenuParse_onOpen	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'onOpen'
 1404331F0	CoDMPServer_PC	00735A50	MenuParse_onClose	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'onClose'
 140433250	CoDMPServer_PC	00735A90	MenuParse_onESC	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'onESC'
@@ -1676,7 +1673,6 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1404343E0	CoDMPServer_PC	00738BD0	MenuParse_closeSlideDirection	ui/ui_shared_obj.cpp	string	0.85	1 unique string(s): 'closeSlideDirection must be between 0 and 3. %i is invalid'
 1404344D0	CoDMPServer_PC	00738C20	MenuParse_openFadingTime	ui/ui_shared_obj.cpp	string	0.85	1 unique string(s): 'openFadingTime cannot be negative or zero; %i is invalid'
 1404345B0	CoDMPServer_PC	00738C70	MenuParse_closeFadingTime	ui/ui_shared_obj.cpp	string	0.85	1 unique string(s): 'closeFadingTime cannot be negative or zero; %i is invalid'
-1404346B0	CoDMPServer_PC	0073A230	MenuParse_frame	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'frame'
 140434700	CoDMPServer_PC	007364D0	ItemParse_focusSound	ui/ui_shared_obj.cpp	string	0.85	1 unique string(s): 'focusSound'
 140434800	CoDMPServer_PC	00736580	ItemParse_textfile	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'textfile'
 140434A50	CoDMPServer_PC	00736660	ItemParse_group	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'group'
@@ -1684,7 +1680,6 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 140434C60	CoDMPServer_PC	00736730	ItemParse_noScrollBars	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'noscrollbars'
 140434CC0	CoDMPServer_PC	00736770	ItemParse_noBlinkingHighlight	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'noBlinkingHighlight'
 140434D20	CoDMPServer_PC	007367B0	ItemParse_usePaging	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'usepaging'
-140434DA0	CoDMPServer_PC	00736810	ItemParse_horizontalscroll	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'horizontalscroll'
 140434DF0	CoDMPServer_PC	00738DB0	ItemParse_elementwidth	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'elementwidth'
 140434E50	CoDMPServer_PC	00738DF0	ItemParse_elementheight	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'elementheight'
 140434EB0	CoDMPServer_PC	0073A270	ItemParse_special	ui/ui_shared_obj.cpp	named	0.93	registered/tabled under 2 name(s): 'feeder'
@@ -1739,7 +1734,6 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 140439560	CoDMPServer_PC	0073A8F0	ItemParse_selectBorder	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'selectBorder'
 1404395C0	CoDMPServer_PC	0073A930	ItemParse_elementHighlightColor	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'elementHighlightColor'
 140439620	CoDMPServer_PC	0073A970	ItemParse_elementBackgroundColor	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'elementBackgroundColor'
-140439680	CoDMPServer_PC	0073A9B0	ItemParse_disableColor	ui/ui_shared_obj.cpp	caller	0.85	caller of Item_ValidateTypeData with the same 1 matched callees and 0 matched callers
 1404396E0	CoDMPServer_PC	0073A9F0	ItemParse_focusColor	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'focusColor'
 140439740	CoDMPServer_PC	00737CD0	ItemParse_selectIcon	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'selectIcon'
 1404397C0	CoDMPServer_PC	00737D70	ItemParse_backgroundItemListbox	ui/ui_shared_obj.cpp	named	0.89	registered/tabled under 1 name(s): 'backgroundItemListbox'
@@ -1748,7 +1742,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 140439AA0	CoDMPServer_PC	0073AF60	ItemParse_state	ui/ui_shared_obj.cpp	string	0.90	2 unique string(s): 'Default'
 140439D80	CoDMPServer_PC	0073CD60	Item_IsVisible	ui/ui_utils.cpp	callee	0.75	only unmatched callee of Menu_FindFirstFocusableItemByName
 140439E60	CoDMPServer_PC	0073BBC0	Item_EnableShowViaDvar	ui/ui_utils.cpp	order	0.80	called by Script_SetFocusByDvar between the same matched calls
-14043A560	CoDMPServer_PC	0073C510	String_Alloc	ui/ui_utils.cpp	votes	0.82	paired with it at the same place among matched calls in 4 callers
+14043A560	CoDMPServer_PC	0073C510	String_Alloc	ui/ui_utils.cpp	callee	0.85	callee of MenuParse_allowedBinding with the same 0 matched callees and 29 matched callers
 14043A770	CoDMPServer_PC	0073C8C0	UI_GetGameTypesList_FastFile	ui/ui_utils.cpp	string-or-caller	0.90	2 unique string(s): '%sgametypes/_gametypes.txt'; or its only caller UI_GetGameTypesList with it inlined
 14043AD40	CoDMPServer_PC	0073CB00	UI_GetGameTypesList	ui/ui_utils.cpp	caller	0.75	only unmatched caller of UI_GetGameTypesList_FastFile
 14043B320	CoDMPServer_PC	00740C10	CCS_LoadConstantConfigStrings	universal/com_constantconfigstrings.cpp	string	0.85	1 unique string(s): '%s/configStrings/configStrings_%s.csv'
@@ -2168,9 +2162,6 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14057A990	CoDMPServer_PC	008CBEF0	LiveElite_GetClanXPAndLevelSuccess	live/live_elite.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveEliteGetclanXPAndLevel'
 14057AAD0	CoDMPServer_PC	008CCE70	LiveElite_GetMembershipSuccess	live/live_elite.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveEliteGetMembership'
 14057AC20	CoDMPServer_PC	008CCF50	LiveElite_GetTeamPublicProfileSuccess	live/live_elite.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveEliteGetTeamPublicProfile'
-14057AD80	CoDMPServer_PC	008CC2A0	LiveElite_GetTeamPrivateProfileSuccess	live/live_elite.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveEliteGetTeamPrivateProfile'
-14057AE90	CoDMPServer_PC	008CC550	LiveElite_GetSubscriberInfoFromDWSuccess	live/live_elite.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveEliteGetSubscriberInfoFromDW'
-14057AF80	CoDMPServer_PC	008CC6C0	LiveElite_RefreshDWSubscriberInfoSuccess	live/live_elite.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveEliteRefreshDWSubscriberInfo'
 14057B030	CoDMPServer_PC	008CD8D0	LiveElite_Init	live/live_elite.cpp	string	0.99	5 unique string(s): 'disableAllTheEliteThings'
 14057B570	CoDMPServer_PC	00B0B770	FUN_00b0b770	_lib/libcurl/inet_pton	string	0.85	1 unique string(s): '0123456789'
 14057C760	CoDMPServer_PC	008CDD90	LiveFileShare_GetIndexFromGameType	live/live_fileshare.cpp	caller	0.85	caller of va with the same 1 matched callees and 2 matched callers
@@ -2313,7 +2304,6 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1405AFEC0	CoDMPServer_PC	008EBAD0	LiveStorage_FetchFFOTDChunk	live/live_storage_pub.cpp	string	0.85	1 unique string(s): '%s.%02d'
 1405B0050	CoDMPServer_PC	008EBDF0	LiveStorage_HandleFFOTDTasks	live/live_storage_pub.cpp	string-via-callee	0.75	1 unique string(s): 'exec mp/ffotd_settings.cfg', which belong(s) to LiveStorage_ExecFFOTDSettings, inlined into its only caller: 469 bytes against 64 alone and 421 with it
 1405B0BE0	CoDMPServer_PC	008ED1C0	LiveTracker_Init	live/live_tracker.cpp	string	0.95	3 unique string(s): 'reportUserInterval'
-1405B13B0	CoDMPServer_PC	008ED2B0	LiveTwitter_GetAccountSuccess	live/live_twitter.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveTwitterGetAccount'
 1405B1610	CoDMPServer_PC	008ED500	LiveTwitter_PrintError	live/live_twitter.cpp	string	0.99	5 unique string(s): 'MENU_TWITTER_DW_ERROR_INVALID_ACCOUNT_OR_PASSWORD'
 1405B19F0	CoDMPServer_PC	008ED670	LiveTwitter_UnregisterAccountSuccess	live/live_twitter.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveTwitterUnregisterAccount'
 1405B1EE0	CoDMPServer_PC	008EDA00	LiveTwitter_SearchSuccess	live/live_twitter.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveTwitterSearch'

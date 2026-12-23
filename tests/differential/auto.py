@@ -164,6 +164,13 @@ class Code:
                             self.calls.append(t)
                     else:
                         todo.append(t)
+                if ins.mnemonic == "mov" and ins.operands[1].type == X.X86_OP_MEM and ins.operands[1].mem.scale == 4 \
+                        and _section(img, img.base + ins.operands[1].mem.disp) == ".text":
+                    # a switch's table of targets, from the image base; it ends where they stop being in the function
+                    t = ins.operands[1].mem.disp
+                    while va <= img.base + (to := struct.unpack_from("<I", img.mapped, t)[0]) < end:
+                        todo.append(img.base + to)
+                        t += 4
                 if ins.mnemonic in ("jmp", "int3", "ud2") or capstone.CS_GRP_RET in groups:
                     break
                 a = nxt
