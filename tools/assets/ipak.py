@@ -110,7 +110,8 @@ class IPak:
 
 def decode_part(raw):
     """A part's output: each chunk's commands, LZO1X or stored, in order. Checks that each chunk's output offset
-    (header bits 0-23) is where the output stands and that the chunks end exactly at the part's end."""
+    (header bits 0-23) is where the output stands and that the chunks end exactly at the part's end, where the last
+    chunk's padding may be missing (OpenAssetTools leaves it out)."""
     out = bytearray()
     p = 0
     while p < len(raw):
@@ -135,7 +136,7 @@ def decode_part(raw):
             first = False
             out += lzo.decompress(data) if kind == CMD_LZO else data
         p = (q + CHUNK_HEADER - 1) & ~(CHUNK_HEADER - 1)
-    if p != len(raw):
+    if (p + CHUNK_HEADER - 1) & ~(CHUNK_HEADER - 1) != (len(raw) + CHUNK_HEADER - 1) & ~(CHUNK_HEADER - 1):
         raise IPakError(f'chunks end at {p:#x}, the part at {len(raw):#x}')
     return bytes(out)
 

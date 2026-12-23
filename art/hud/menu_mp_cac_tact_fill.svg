@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>A small card, filled</title>
+	<rect width="64" height="64" fill="#000000"/>
+	<path fill="#101a1d" d="M8.9 9.5L55.2 9.5L55.2 50.5L8.9 50.5Z"/>
+	<path fill="none" stroke="#33474c" stroke-width="1.5" d="M8.9 9.5L55.2 9.5L55.2 50.5L8.9 50.5Z"/>
+</svg>

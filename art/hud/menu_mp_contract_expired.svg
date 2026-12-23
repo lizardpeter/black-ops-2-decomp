@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<title>A contract that has run out</title>
+	<defs>
+		<filter id="soft" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.7"/></filter>
+	</defs>
+	<path fill="#9c0c10" fill-opacity="0.33" filter="url(#soft)" d="M5 5L28 5L28 28L5 28Z"/>
+	<path fill="none" stroke="#9c0c10" stroke-width="3.6" d="M6.3 6.5L27 27.3M27 6.5L6.3 27.3"/>
+	<path fill="#9c0c10" d="M4.5 6.5C4.5 5.51 5.31 4.7 6.3 4.7C7.29 4.7 8.1 5.51 8.1 6.5C8.1 7.49 7.29 8.3 6.3 8.3C5.31 8.3 4.5 7.49 4.5 6.5ZM25.2 27.3C25.2 26.31 26.01 25.5 27 25.5C27.99 25.5 28.8 26.31 28.8 27.3C28.8 28.29 27.99 29.1 27 29.1C26.01 29.1 25.2 28.29 25.2 27.3ZM25.2 6.5C25.2 5.51 26.01 4.7 27 4.7C27.99 4.7 28.8 5.51 28.8 6.5C28.8 7.49 27.99 8.3 27 8.3C26.01 8.3 25.2 7.49 25.2 6.5ZM4.5 27.3C4.5 26.31 5.31 25.5 6.3 25.5C7.29 25.5 8.1 26.31 8.1 27.3C8.1 28.29 7.29 29.1 6.3 29.1C5.31 29.1 4.5 28.29 4.5 27.3Z"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+	<title>A grenade's card, taken by a wildcard</title>
+	<rect width="128" height="128" fill="#000000"/>
+	<path fill="#0d0400" d="M11.75 28.5L116.6 28.5L116.6 98.5L11.75 98.5Z"/>
+	<path fill="none" stroke="#63605f" stroke-width="1" d="M11.75 28.5L116.6 28.5L116.6 98.5L11.75 98.5Z"/>
+</svg>

@@ -166,9 +166,16 @@ makes the font texture again when the fonts load and when the resolution changes
 **P0122, HUD pictures from shapes (B0207).** The HUD's art was made for 720 lines too. `art/hud/` holds our own drawings
 of the plain shapes, one SVG for each of the game's images, named after it and with its size as the viewBox:
 
-- **So far (61 images):** the ammo and score digits, the line and slash between them, the frames in the bottom corners and what
-  is behind them, the scorestreak display, the weapon name's plate, the fire mode labels, the objective markers and
-  arrows. Emblems, medals, camouflage and weapon pictures aren't redrawn.
+- **So far (120 images):**
+  - Multiplayer HUD: the ammo and score digits, the line and slash between them, the frames in the bottom corners and what is
+    behind them, the scorestreak display, the weapon name's plate, the fire mode labels, the objective markers and
+    arrows, and the hit marker.
+  - Menus: arrows, rating and host stars, connection bars, page and step pips, Create a Class's cards and brackets,
+    playback buttons, warning, like, views and join signs.
+  - Zombies: the chalk round marks, the revive marker, the host's cross, the flamethrower's sight and arrows.
+- **Not redrawn:** painted art: emblems, medals, camouflage, weapons, perks, Zombies' ranks, buildable parts and the blood behind
+  the ammo. The hit markers with a vest or a mask (`damage_feedback_flak`, `_tac`) have such art in them and stay too.
+- **The chalk marks'** places and leans are measured from the game's; their rough edges and grain are our own.
 - **What is written in the game's typeface** is `<text>` in Agency FB and is drawn from the player's own `AGENCYB.TTF`, as
   the text is (P0121): the digits, the slash, the fire modes, and A, B and C in the round markers. For the digits and the slash a
   hidden path after the text is drawn where there is no such file, and tells whether the file is the right one. The
@@ -183,8 +190,8 @@ of the plain shapes, one SVG for each of the game's images, named after it and w
   the original's size), another face's by 14% or more. The honeycomb's fade is by eye.
 - The eleven `hud_mp_num_big_*_white` pictures of digits and the slash are empty in the game's files, and stay so.
 
-**P0123, equipment icons (B0207).** Thirteen grenades and pieces of equipment have a 32x32 picture and the same one at
-128x128. The small images now use the large pictures. The large ones came without mips and are shown at a third of
+**P0123, equipment icons (B0207).** Thirteen grenades and pieces of equipment, the menus' padlock and the purchase
+token have a small picture and the same one at 128x128. The small images now use the large pictures. The large ones came without mips and are shown at a third of
 their size, which made them jagged, so they get mips. The scorestreaks' `ks_menu_*_64` and `_256` are different
 pictures (grey and coloured) and stay as they are.
 
@@ -745,6 +752,51 @@ To install the Season Pass, copy its `Content\zone\` and `Content\sound\` into t
 layout puts them). Leave the top of its `Content\` (`MicrosoftGame.config`, `appxmanifest.xml`, `resources.pri`, the
 logos, `gamelaunchhelper.exe`) alone: those are the DLC package's own identity. The game's loaders look in a mounted
 DLC folder first and fall back to the game's own folders, so the merged files are found without a mount.
+
+## The unreleased Zombies maps
+
+**P0150 to P0154.** The enhanced Zombies build offers the nine maps of the never released fifth map pack when the player
+has put their files in the game's folder. The repo has no map files. All nine have been run in the real
+game under Wine: they start, zombies come and kill, the round ends with its scoreboard, and Five was started from the
+menus. Town, an official map, plays as before with the pack there.
+
+The files come from the community PC port ("Zombies Declassified", Beta 2), converted once:
+
+    python tools/assets/zombies_dlc5.py <game folder> <port folder> [zm_prototype ...]
+
+- **The pack.** The game's own start-up loads `<pack>_load_zm` for every pack the player owns. The exe still has DLC 5
+  in that list, with its flag (0x100) and name, but never registers it. P0150 registers it when
+  `zone\all\dlc5_load_zm.ff` is there. That file is the port's `mod_load.ff`: the map table with all nine maps, their
+  start locations, names, loading screens and map pictures. The converter gives its list of image files the zone's
+  new name, since the game looks the list up by that. The game loads the packs only once the map menu has been opened,
+  after it has made its list of maps, so P0150 has this one loaded and the maps listed as soon as the menus are there.
+- **Which file counts.** `patch_zm` (rank 0x41) is above a pack's zone (0x36) and a map (0x39) when both have something
+  of the same name (B0208), so the menus would go on showing its tables. P0152 puts this pack's zone, and a map of the
+  nine while it is loaded, above it. Where the pack has a script that `patch_zm` has too, the converter keeps
+  `patch_zm`'s in the pack, so official maps run on their own scripts, and puts the port's in the nine maps.
+- **Missing weapons.** Each map lacks one to four of the second weapons its attachments name, and the original ends
+  the game over one (B0209). P0153 leaves such an attachment without its second weapon.
+- **Memory.** The game has 512 MB for all of a map's data (B0210), and Shi No Numa, Shangri-La and Moon need more.
+  P0154 makes it 1 GB.
+- **Start locations.** The game has room for 16 and its own table fills them (B0212); with the nine maps there are 20.
+  It also reads the tables before the packs are loaded (B0213). P0151 has the menus read the table itself.
+- **The maps.** A map the exe's built-in list (140911060) does not have counts as one of the base game's, so nothing
+  refuses to start it (1401B5DC0). Zones a map does not come with (`so_zclassic_<map>`, `faction_<name>_zm`) are
+  skipped, as the game does for any that is not there.
+- **The port's scripts.** 72 loose scripts fix and add to the maps, and Plutonium compiles and starts them for the
+  port. Here they are compiled beforehand (docs/assets/gsc.md) and put into each map's zone, with one more script that
+  starts them, which the map's own script includes. The game finds, links and runs them as it does its own. Where they
+  replace a function of `patch_zm` (`_zm_weapons`, on two maps), the map has a changed copy of that script,
+  which with P0152 is used while the map is loaded and at no other time. One difference: a
+  script's `main` runs after the map's here, before it in the port. Theirs replace functions, which is already done by
+  then, and set a dvar.
+- **Still open:** in Ascension's first room two panels are plain white. The maps' images are all there apart from
+  weapon camouflage and one puff of smoke, so it is not a missing file. Some pictures on Der Riese's scoreboard are
+  white. The maps' sound has not been listened to. Solo Play and Public Match list the maps only with playlists that
+  have them.
+- **Not used:** the port's two loose menu scripts (`mainlobby.lua`, `scoreboard.lua`). The port's own map
+  selection script is not used either: `patch_ui_zm`, where the original is, outranks a pack's zone, and P0151 does
+  what it changed.
 
 ## Local Demonware service
 
