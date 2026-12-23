@@ -136,7 +136,7 @@ patches and Tranzit) are 3637, 1825 of them not in multiplayer's test zones; the
 `--custom-games`, a Green Run (Tranzit) match: the bus depot, zombies, the HUD, no fault; the Direct3D build's frame
 of the same match shows the same scene.
 
-**A function the census missed stops the game** (B0237, P0163). An exe function that uses a graphics object and has no
+**A function the census missed stops the game** (B0237, P0164). An exe function that uses a graphics object and has no
 Vulkan version calls the renderer's object as a Direct3D one. Two did: R_UpdateFrontEndDvarOptions `14071D4D0`, which
 makes the shadow maps again when the shadow quality changes, and WebMRTEnc_DisableAsync `14048FD20`, which ends a
 rendered film's capture. The census didn't know the globals they release from; it now takes the render targets and the

@@ -77,7 +77,7 @@ void WebM_Capture_CreateTargets()
     store_webmCaptureFrameCount=0;
 }
 
-// Vulkan (P0163, B0237): the target, its view and the three copies are the renderer's own and go through it, once the
+// Vulkan (P0164, B0237): the target, its view and the three copies are the renderer's own and go through it, once the
 // frames that use them have finished. The original's end of a capture releases the exe's four pointers as Direct3D
 // objects, so a rendered film's end stopped the game.
 void WebM_Capture_ReleaseTargets()

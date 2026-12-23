@@ -132,7 +132,7 @@ def check_rate_registered_once(ctx):
     for before in (0, RATE_DVAR):
         calls.clear()
         got = ctx.m.call(ctx.enhanced("SV_SnapshotRate_Register"), [], "void",
-                         lambda w: w.write(state, struct.pack("<Q", before)), ctx.hooks({"_Dvar_RegisterInt": register}))
+                         lambda w: w.write(state, struct.pack("<Q", before)), ctx.hooks({"_Dvar_RegisterInt": register, "SV_AiSteps_Install": lambda mu: 0}))
         assert not (isinstance(got[0], str) and got[0]), got[0]
         assert calls == ([] if before else [("sv_snapshotRate", 20, 20, 125, 1)]), calls
         assert struct.unpack("<Q", b"".join(got[2].get(state + i, struct.pack("<Q", before)[i:i + 1])
