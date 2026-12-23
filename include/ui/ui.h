@@ -107,11 +107,31 @@ static_assert(__builtin_offsetof(CachedAssets_t, bigFont) == 0x68, "CachedAssets
 static_assert(sizeof(CachedAssets_t) == 0x60, "CachedAssets_t");
 #endif
 
-// The menus' shared state; only its first member so far.
+// The menus' shared state; only what reconstructed code uses so far.
+struct gameTypeInfo
+{
+	char gameType[12];
+	char gameTypeName[32];
+	char gameTypeShortName[32];
+	char gameTypeNameCaps[32];
+	int splitscreen;
+};
 struct sharedUiInfo_t
 {
 	CachedAssets_t assets;
+#ifdef T6_STORE
+	unsigned char unknownB0[0x3184 - 0xB0];
+	int numCustomMatchGameTypes;
+	gameTypeInfo customMatchGameTypes[32];
+	unsigned char unknown3F88[0x2F738 - 0x3F88];
+	unsigned long long localVisibilityBits[1];  // by LocalClientNum_t
+#endif
 };
+#ifdef T6_STORE
+// 1421296F4, 1421296F8 (UI_ValidatePrivateMatchGametype_f 1404201E0) and 142155CA8 (Script_SetUIVisibilityBit 14041E4F0)
+static_assert(__builtin_offsetof(sharedUiInfo_t, numCustomMatchGameTypes) == 0x3184, "sharedUiInfo_t (Store)");
+static_assert(__builtin_offsetof(sharedUiInfo_t, localVisibilityBits) == 0x2F738, "sharedUiInfo_t (Store)");
+#endif
 extern sharedUiInfo_t sharedUiInfo;  // ui/ui_main.cpp
 
 enum
@@ -141,6 +161,47 @@ const char *UI_SafeTranslateString(const char *reference);
 void UI_DrawHandlePic(const ScreenPlacement *scrPlace, float x, float y, float w, float h, int horzAlign,
                       int vertAlign, const vec4_t &color, Material *material);
 
+#ifdef T6_STORE
+struct menuDef_t;
+struct BlurStackEntry
+{
+	char menuName[64];
+};
+struct UiMenuMap_t
+{
+	unsigned int hash;
+	menuDef_t *menu;
+};
+struct menuClientNum_t
+{
+	menuDef_t *menu;
+	LocalClientNum_t localClientNum;
+};
+// ui/ui_localvars.h
+enum UILocalVarType : int
+{
+	UILOCALVAR_INT = 0,
+	UILOCALVAR_FLOAT = 1,
+	UILOCALVAR_STRING = 2,
+};
+struct UILocalVar
+{
+	UILocalVarType type;
+	const char *name;
+	union
+	{
+		int integer;
+		float value;
+		const char *string;
+	} u;
+};
+struct UILocalVarContext
+{
+	UILocalVar table[256];
+};
+static_assert(sizeof(UILocalVarContext) == 0x1800, "UILocalVarContext");
+#endif
+
 // One UI context (0x21B4 bytes on the server); only the fields reconstructed code uses. Pointers in the menu table
 // before menuCount make the x64 offsets larger (tools/pdb/layout64.py; the Store's IN_MouseMove agrees).
 struct UiContext
@@ -155,16 +216,27 @@ struct UiContext
 		float y;
 	} cursor;  // in the 640x480 virtual screen
 	int isCursorVisible;
-#if defined(_WIN64)
-	unsigned char unknown1C[0x27B8 - 0x1C];
+#ifdef T6_STORE
+	unsigned char unknown1C[0x30 - 0x1C];
+	BlurStackEntry blurMenuStack[8];
+	int blurMenuStackIndex;  // the last one, -1 for none
+	UiMenuMap_t Menus[600];  // by hash
 #else
 	unsigned char unknown1C[0x14F4 - 0x1C];
 #endif
 	int menuCount;
-#if defined(_WIN64)
-	unsigned char unknown27BC[0x28C4 - 0x27BC];
+#ifdef T6_STORE
+	menuClientNum_t menuStack[16];
+	int openMenuCount;
 	bool enableSlideAndFadeEffectForMenu;
-	unsigned char unknown28C5[0x4130 - 0x28C5];
+	UILocalVarContext localVars;
+	menuDef_t *uiBlurMenu;
+	menuDef_t *menuToastPopupMenu;
+	menuDef_t *subtitlesMenu;
+	menuDef_t *cinematicSubtitlesMenu;
+	UiMenuMap_t history[4];  // the last ones found by name
+	unsigned char historyPos;
+	unsigned char historyCount;
 #else
 	unsigned char unknown14F8[0x21B4 - 0x14F8];
 #endif
@@ -194,6 +266,10 @@ struct uiInfo_s
 #endif
 };
 #if defined(_WIN64)
+static_assert(sizeof(UiContext) == 0x4130 && __builtin_offsetof(UiContext, blurMenuStackIndex) == 0x230 &&
+                  __builtin_offsetof(UiContext, openMenuCount) == 0x28C0 && __builtin_offsetof(UiContext, localVars) == 0x28C8 &&
+                  __builtin_offsetof(UiContext, uiBlurMenu) == 0x40C8 && __builtin_offsetof(UiContext, historyCount) == 0x4129,
+              "UiContext (Store)");
 static_assert(__builtin_offsetof(uiInfo_s, uiDC.menuCount) == 0x27B8, "UiContext.menuCount (Store: IN_MouseMove 140499A10)");
 static_assert(__builtin_offsetof(uiInfo_s, currentMenuType) == 0x414C, "uiInfo_s.currentMenuType (Store: IN_MouseMove 140499A10)");
 // CG_DeployServerCommand 140155C50's inlined UI_ClosePopupScriptMenu sets it around UI_CloseFocusedMenu

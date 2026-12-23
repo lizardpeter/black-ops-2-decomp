@@ -13,7 +13,6 @@ struct MenuRow;
 struct menuDef_t;
 struct multiDef_s;
 struct profileMultiDef_s;
-struct enumDvarDef_s;
 struct GenericEventScript;
 struct animParamsDef_t;
 
@@ -24,6 +23,27 @@ struct ExpressionStatement
 	int numRpn;
 	void *rpn;
 };
+
+// the tree of an event's script
+struct ScriptCondition
+{
+	bool fireOnTrue;
+	int constructID;
+	int blockID;
+	ScriptCondition *next;
+};
+struct GenericEventScript
+{
+	ScriptCondition *prerequisites;
+	ExpressionStatement condition;
+	int type;  // 3: an else
+	bool fireOnTrue;
+	const char *action;
+	int blockID;
+	int constructID;
+	GenericEventScript *next;
+};
+static_assert(sizeof(GenericEventScript) == 0x40 && offsetof(GenericEventScript, blockID) == 0x30, "GenericEventScript");
 
 struct GenericEventHandler
 {
@@ -89,6 +109,7 @@ enum
 	WINDOW_VISIBLE = 0x4,
 	WINDOW_FADING_OUT = 0x10,
 	WINDOW_FADING_IN = 0x20,
+	WINDOW_BACKCOLOR_SET = 0x8000,
 	WINDOW_FORECOLOR_SET = 0x10000,
 };
 
@@ -144,6 +165,10 @@ struct gameMsgDef_s
 {
 	int gameMsgWindowIndex;
 	int gameMsgWindowMode;
+};
+struct enumDvarDef_s
+{
+	const char *enumDvarName;
 };
 union focusDefData_t
 {
@@ -338,6 +363,32 @@ menuDef_t *Menus_FindByName(const UiContext *dc, const char *p);
 void Menus_Close(LocalClientNum_t localClientNum, UiContext *dc, menuDef_t *menu);
 int Menus_OpenByName(LocalClientNum_t localClientNum, UiContext *dc, const char *p);
 int Menu_ItemsMatchingGroup(menuDef_t *menu, const char *name);
+int Command_Parse(const char **p, char *out, int len);
+int Menus_FindIndexByHash(const UiContext *dc, unsigned int hash);
+int Menus_OpenImmediateByName(LocalClientNum_t localClientNum, UiContext *dc, const char *p);
+void Item_RunScript(LocalClientNum_t localClientNum, UiContext *dc, itemDef_s *item, const char *s);
+void Menus_Open(LocalClientNum_t localClientNum, UiContext *dc, menuDef_t *menu);
+itemDef_s *Menu_FindItemByName(menuDef_t *menu, const char *p);
+itemDef_s *Menu_FindFirstFocusableItemByName(LocalClientNum_t localClientNum, UiContext *dc, menuDef_t *menu,
+                                             const char *p);
+int Menu_HandleMouseMove(LocalClientNum_t localClientNum, UiContext *dc, menuDef_t *menu);
+animParamsDef_t *Item_FindStateByName(itemDef_s *item, const char *p);
+void Item_AnimateToState(LocalClientNum_t localClientNum, UiContext *dc, itemDef_s *item, animParamsDef_t *state,
+                         int milliseconds, bool reverse);
+void UI_AnimateItemInternal(LocalClientNum_t localClientNum, UiContext *dc, menuDef_t *menu, const char *itemName,
+                            const char *newStateName, int milliseconds, bool reverse);
+int Item_SetFocus(LocalClientNum_t localClientNum, UiContext *dc, itemDef_s *item, float x, float y);
+void Item_SetColor(UIContextIndex_t contextIndex, itemDef_s *item, const char *name, const vec4_t &color);
+int Item_ListBox_Viewmax(LocalClientNum_t localClientNum, UIContextIndex_t contextIndex, itemDef_s *item);
+void Item_ListBox_SetCursorPos(LocalClientNum_t localClientNum, UIContextIndex_t contextIndex, itemDef_s *item,
+                               int startPos, int viewmax, int cursorPos);
+// ui_utils.cpp
+int Item_IsVisible(LocalClientNum_t localClientNum, UIContextIndex_t contextIndex, itemDef_s *item);
+int Item_EnableShowViaDvar(const itemDef_s *item, int flag);
+// ui_localvars.cpp
+bool UILocalVar_FindLocation(UILocalVarContext *context, const char *name, unsigned int *hash);
+const UILocalVar *UILocalVar_FindOrCreate(UILocalVarContext *context, const char *name);
+void UILocalVar_SetString(const UILocalVar *var, const char *s);
 itemDef_s *Menu_GetMatchingItemByNumber(menuDef_t *menu, int index, const char *name);
 void Menu_HandleKey(LocalClientNum_t localClientNum, UiContext *dc, menuDef_t *menu, int key, int down);
 int Menu_CheckOnKey(LocalClientNum_t localClientNum, UiContext *dc, menuDef_t *menu, int key);
@@ -347,6 +398,7 @@ void Item_RunSingleEventScript(LocalClientNum_t localClientNum, UiContext *dc, i
                                GenericEventScript *script);
 bool RemoveMenuFromBlurStack(LocalClientNum_t localClientNum, UiContext *dc, const char *menuName);
 // ui_feeders.cpp
+int UI_FeederCount(LocalClientNum_t localClientNum, UIContextIndex_t contextIndex, float feederID, listBoxDef_s *listPtr);
 void UI_FeederSelection(LocalClientNum_t localClientNum, UIContextIndex_t contextIndex, float feederID, int index);
 // universal/com_memory.cpp: the server's also takes a name and a type for its memory report
 void *Hunk_AllocAlign(int size, int alignment);
