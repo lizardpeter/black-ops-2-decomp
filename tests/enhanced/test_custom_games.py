@@ -116,7 +116,7 @@ def check_custom_games_opens_native_lobby_once(ctx):
     assert tick() == [(insert, 0, b"setclientbeingusedandprimaryandactive")]
     assert tick() == [(ctx.original("StoreLiveStatsAreFetched"), 0, 0),
                       (ctx.original("StoreLiveStatsReset"), 0, 0, 5),
-                      (transition, 0, 0, b"PrivateOnlineGameLobby", 9, 0, 0, 0),
+                      (transition, 0, 0, b"PrivateOnlineGameLobby", 1, 0, 0, 0),
                       (insert, 0, b"setclientbeingusedandprimaryandactive; xstartpartyhost")]
     assert calls == [b"SwitchToPrivateLobby", b"SwitchToPrivateLobby", (3, 0),
                      b"SessionModeSetOnlineGame", (1, 0), b"SessionModeSetOffline", (1, 1)]

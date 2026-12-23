@@ -110,10 +110,11 @@ def main():
     work = out / "obj"
     work.mkdir(exist_ok=True)
     shutil.copyfile(ROOT / "build" / build / ("enhanced-vulkan" if args.vulkan else "enhanced") / "recon.dll", out / dll_name)
+    shutil.copyfile(ROOT / "assets/fonts/AGENCYB.TTF", out / "AGENCYB.TTF")  # the text's typeface (P0121)
     build_loader(work, out)
     for line in check(exe, out, dll_name):
         print("redirect", line)
-    print(f"{out}: XINPUT1_4.dll, {dll_name}")
+    print(f"{out}: XINPUT1_4.dll, {dll_name}, AGENCYB.TTF")
 
 
 if __name__ == "__main__":

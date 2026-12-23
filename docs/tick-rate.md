@@ -160,6 +160,10 @@ Why 10 ms: 50 divides by it, so a `wait 0.05` is exact. That makes **100 the rat
 Whether a map runs this way is settled when its game starts (`SV_InitGameVM`'s call of `G_InitGame`), by
 `sv_snapshotRate`, before any script has asked for a wait. Changing the rate during a match changes the snapshots only.
 
+- **Dogs' momentum (Multiplayer).** On every think a dog keeps a share of the way it was going
+  (`Path_UpdateMovementDelta`). Thinking five times as often, it keeps the fifth root of that share, so it turns as
+  slowly as before.
+
 What stays outside the tick, after each 50 ms frame: bots' thinking, the archives behind killcams and antilag's rewind
 (which works between its entries), and the client's own scripts, 60 a second.
 
@@ -169,8 +173,8 @@ ran from its first round to its game over screen. No access violations.
 
 Still to do before 100 can be the default:
 
-- **Multiplayer.** Its numbers are listed, but its dogs turn with a momentum that is mixed in on every think
-  (`ai_pathMomentum`), which needs its own change.
+- **A long Multiplayer match.** Its first seconds were played at 100: the class menu, the spawn and the countdown, with
+  the script clock at 800 ticks at 8.00 s. A whole match, with scorestreaks and dogs, wasn't.
 - **Vehicles and helicopters driving.** Converted and checked instruction by instruction, not yet compared with the
   original on the road.
 - **The host's cost** in a late round: up to five times the game's own work.
