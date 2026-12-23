@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 64">
+	<title>The line between the rounds loaded and carried</title>
+	<defs>
+		<linearGradient id="fall" gradientUnits="userSpaceOnUse" x1="0" y1="16" x2="0" y2="48">
+			<stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+			<stop offset="0.125" stop-color="#ffffff" stop-opacity="0.88"/>
+			<stop offset="0.312" stop-color="#ffffff" stop-opacity="0.8"/>
+			<stop offset="0.5" stop-color="#ffffff" stop-opacity="0.68"/>
+			<stop offset="0.688" stop-color="#ffffff" stop-opacity="0.59"/>
+			<stop offset="1" stop-color="#ffffff" stop-opacity="0.57"/>
+		</linearGradient>
+		<mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="64"><rect width="32" height="64" fill="url(#fall)"/></mask>
+	</defs>
+	<g mask="url(#fade)">
+		<text font-family="Agency FB" font-weight="bold" font-size="41.30" x="0" y="0" fill="#ffffff" transform="matrix(0.9585 0 -0.1969 1 4.62 46.91)">/</text>
+		<path display="none" d="M23.46 15.36L27.83 15.36L9.15 47.43L5.03 47.43Z"/>
+	</g>
+</svg>

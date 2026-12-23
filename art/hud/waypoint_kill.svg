@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>The objective marker KILL</title>
+	<defs>
+		<radialGradient id="under" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(32 25) scale(30 14)">
+			<stop offset="0" stop-color="#150904" stop-opacity="1"/>
+			<stop offset="1" stop-color="#150904" stop-opacity="0"/>
+		</radialGradient>
+		<linearGradient id="across" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="60" y2="0">
+			<stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+			<stop offset="0.25" stop-color="#ffffff" stop-opacity="0.5"/>
+			<stop offset="0.5" stop-color="#ffffff" stop-opacity="1"/>
+			<stop offset="0.75" stop-color="#ffffff" stop-opacity="0.5"/>
+			<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+		</linearGradient>
+		<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="url(#across)"/></mask>
+		<linearGradient id="side0" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="57">
+			<stop offset="0.062" stop-color="#000000"/>
+			<stop offset="0.188" stop-color="#a02a18"/>
+			<stop offset="0.312" stop-color="#a02713"/>
+			<stop offset="0.438" stop-color="#982010"/>
+			<stop offset="0.562" stop-color="#731408"/>
+			<stop offset="0.688" stop-color="#5a0c08"/>
+		</linearGradient>
+		<linearGradient id="middle0" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="57">
+			<stop offset="0.062" stop-color="#000000"/>
+			<stop offset="0.188" stop-color="#de4121"/>
+			<stop offset="0.312" stop-color="#c63016"/>
+			<stop offset="0.438" stop-color="#ac2412"/>
+			<stop offset="0.562" stop-color="#7b1408"/>
+			<stop offset="0.688" stop-color="#5a0e08"/>
+		</linearGradient>
+		<linearGradient id="side1" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="57">
+			<stop offset="0.125" stop-color="#501009"/>
+			<stop offset="0.25" stop-color="#ce4b26"/>
+			<stop offset="0.375" stop-color="#d34e2a"/>
+			<stop offset="0.5" stop-color="#d14b29"/>
+			<stop offset="0.625" stop-color="#df4e2e"/>
+			<stop offset="0.75" stop-color="#e34930"/>
+			<stop offset="0.875" stop-color="#e74939"/>
+		</linearGradient>
+		<linearGradient id="middle1" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="57">
+			<stop offset="0.125" stop-color="#6a150b"/>
+			<stop offset="0.25" stop-color="#e66630"/>
+			<stop offset="0.375" stop-color="#de6131"/>
+			<stop offset="0.5" stop-color="#d65531"/>
+			<stop offset="0.625" stop-color="#e75531"/>
+			<stop offset="0.75" stop-color="#e74b31"/>
+			<stop offset="0.875" stop-color="#e74939"/>
+		</linearGradient>
+	</defs>
+	<path fill="#000000" d="M0 0L64 0L64 31.2L32 63.3L0 31.2Z"/>
+	<rect width="64" height="26" fill="url(#under)"/>
+	<path fill="#ef5929" d="M4.87 5.11L7.47 5.11L7.47 22.7L4.87 22.7ZM10.9 5.11L13.99 5.11L8.75 16.02L5.66 16.02ZM7.96 11.44L11.04 11.44L14.13 22.7L11.04 22.7ZM22.15 5.11L24.75 5.11L24.75 22.7L22.15 22.7ZM33.93 5.11L36.53 5.11L36.53 22.7L33.93 22.7ZM35.23 20.1L41.53 20.1L41.53 22.7L35.23 22.7ZM49.85 5.11L52.45 5.11L52.45 22.7L49.85 22.7ZM51.15 20.1L57.45 20.1L57.45 22.7L51.15 22.7Z"/>
+	<path fill="url(#side0)" d="M4.1 28.1L5 25L59 25L59.9 28.1L32 56.2Z"/>
+	<path mask="url(#m)" fill="url(#middle0)" d="M4.1 28.1L5 25L59 25L59.9 28.1L32 56.2Z"/>
+	<path fill="url(#side1)" d="M4.1 28L59.9 28L58.1 30L5.9 30ZM7.9 32L56.1 32L54.1 34L9.9 34ZM11.9 36L52.1 36L50.1 38L13.9 38ZM15.9 40L48.1 40L46.1 42L17.9 42ZM19.9 44L44.1 44L42.1 46L21.9 46ZM23.9 48L40.1 48L38.1 50L25.9 50ZM27.9 52L36.1 52L34.1 54L29.9 54Z"/>
+	<path mask="url(#m)" fill="url(#middle1)" d="M4.1 28L59.9 28L58.1 30L5.9 30ZM7.9 32L56.1 32L54.1 34L9.9 34ZM11.9 36L52.1 36L50.1 38L13.9 38ZM15.9 40L48.1 40L46.1 42L17.9 42ZM19.9 44L44.1 44L42.1 46L21.9 46ZM23.9 48L40.1 48L38.1 50L25.9 50ZM27.9 52L36.1 52L34.1 54L29.9 54Z"/>
+</svg>

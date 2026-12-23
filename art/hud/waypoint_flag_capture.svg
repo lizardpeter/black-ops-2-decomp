@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>The objective marker CAPTURE</title>
+	<defs>
+		<radialGradient id="under" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(32 25) scale(30 14)">
+			<stop offset="0" stop-color="#171717" stop-opacity="1"/>
+			<stop offset="1" stop-color="#171717" stop-opacity="0"/>
+		</radialGradient>
+		<linearGradient id="word" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="0">
+			<stop offset="0.039" stop-color="#ffffff"/>
+			<stop offset="0.125" stop-color="#ffffff"/>
+			<stop offset="0.227" stop-color="#ffffff"/>
+			<stop offset="0.336" stop-color="#ffffff"/>
+			<stop offset="0.445" stop-color="#fffbff"/>
+			<stop offset="0.555" stop-color="#fffbff"/>
+			<stop offset="0.664" stop-color="#ffffff"/>
+			<stop offset="0.773" stop-color="#ffffff"/>
+			<stop offset="0.875" stop-color="#ffffff"/>
+			<stop offset="0.961" stop-color="#ffffff"/>
+		</linearGradient>
+	</defs>
+	<path fill="#000000" d="M0 0L64 0L64 31.2L32 63.3L0 31.2Z"/>
+	<rect width="64" height="26" fill="url(#under)"/>
+	<path fill="url(#word)" d="M12.54 4.07L15.12 4.07L12.77 22.91L10.18 22.91ZM13.26 4.07L15.84 4.07L18.2 22.91L15.61 22.91ZM12.11 16.44L16.27 16.44L16.27 18.83L12.11 18.83ZM20.04 4.07L22.44 4.07L22.44 22.91L20.04 22.91ZM27.48 4.07L34.78 4.07L34.78 6.47L27.48 6.47ZM29.93 5.27L32.32 5.27L32.32 22.91L29.93 22.91ZM45.83 4.07L48.22 4.07L48.22 22.91L45.83 22.91ZM48.39 13.49L50.98 13.49L52.71 22.91L50.13 22.91ZM54.99 4.07L57.39 4.07L57.39 22.91L54.99 22.91ZM56.19 4.07L61.06 4.07L61.06 6.47L56.19 6.47ZM56.19 12.29L60.45 12.29L60.45 14.69L56.19 14.69ZM56.19 20.52L61.06 20.52L61.06 22.91L56.19 22.91Z"/>
+	<path fill="none" stroke="url(#word)" stroke-width="2.39" d="M8.5 10.29L8.5 9.72C8.5 7.23 7.43 5.27 6.08 5.27C4.72 5.27 3.66 7.23 3.66 9.72L3.66 17.26C3.66 19.75 4.72 21.71 6.08 21.71C7.43 21.71 8.5 19.75 8.5 17.26L8.5 16.69M21.24 5.27L22.2 5.27C24.28 5.27 25.92 7.33 25.92 9.94C25.92 12.56 24.28 14.62 22.2 14.62L21.24 14.62M42.32 4.07L42.32 17.26C42.32 19.75 41.22 21.71 39.82 21.71C38.42 21.71 37.32 19.75 37.32 17.26L37.32 4.07M47.03 5.27L47.99 5.27C50.04 5.27 51.65 7.28 51.65 9.85C51.65 12.42 50.04 14.43 47.99 14.43L47.03 14.43"/>
+	<path fill="#ffffff" d="M4.1 28.2L59.9 28.2L32 56.2Z"/>
+</svg>

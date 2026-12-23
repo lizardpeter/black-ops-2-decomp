@@ -14,7 +14,7 @@ docs/assets/zones.md has the format and the code each rule comes from. In short:
 
 Concatenated in file order, the blocks' output is the zone: an XFile header (0x28 bytes, the size of what follows,
 the external size and the eight block sizes), then the XAssetList and the assets. Only the unsigned containers are
-read here; signed ones need the Salsa20 stage first.
+read here; fastfile_encrypted.py reads the encrypted ones.
 
 Usage:  fastfile.py ZONE.ff [OUT.bin]    prints the header and XFile, and writes the zone data to OUT.bin if given
 """

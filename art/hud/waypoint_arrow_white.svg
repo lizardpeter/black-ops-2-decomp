@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<title>Points down at an objective (white)</title>
+	<defs>
+		<linearGradient id="fall" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="26">
+			<stop offset="0.179" stop-color="#bdd3ef"/>
+			<stop offset="0.25" stop-color="#bdd3ef"/>
+			<stop offset="0.393" stop-color="#a5bede"/>
+			<stop offset="0.536" stop-color="#8498b5"/>
+			<stop offset="0.679" stop-color="#7386a5"/>
+		</linearGradient>
+	</defs>
+	<path fill="#000000" d="M0.9 3.3C6 8 10 10.55 16 10.55C22 10.55 26 8 31.1 3.3L16.7 28.9L15.3 28.9Z"/>
+	<path fill="url(#fall)" d="M7.7 9.2C10.5 11.6 13 12.6 16 12.6C19 12.6 21.5 11.6 24.3 9.2L16 24.9Z"/>
+</svg>

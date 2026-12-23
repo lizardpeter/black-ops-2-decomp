@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>The right end of the plate behind the weapon's name</title>
+	<defs>
+		<filter id="halo" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.5"/></filter>
+		<linearGradient id="shade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="16" y2="0">
+			<stop offset="0" stop-color="#4d4d4d"/>
+			<stop offset="1" stop-color="#474747"/>
+		</linearGradient>
+	</defs>
+	<rect width="64" height="64" fill="#000000"/>
+	<path fill="#101010" filter="url(#halo)" d="M-136 23L17.6 23L11.6 40.45L-136 40.45Z"/>
+	<path fill="url(#shade)" d="M-136 23L17.6 23L11.6 40.45L-136 40.45Z"/>
+</svg>

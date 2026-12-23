@@ -1,4 +1,5 @@
 // Builds enhanced/gfx_d3d/font_outlines.cpp for the host (test_font_atlas.py).
+#include "enhanced/gfx_d3d/coverage.cpp"
 #include "enhanced/gfx_d3d/font_file.cpp"
 #include "enhanced/gfx_d3d/font_outlines.cpp"
 

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>The objective marker FLAG</title>
+	<defs>
+		<radialGradient id="under" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(32 25) scale(30 14)">
+			<stop offset="0" stop-color="#292908" stop-opacity="1"/>
+			<stop offset="1" stop-color="#292908" stop-opacity="0"/>
+		</radialGradient>
+		<linearGradient id="word" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="0">
+			<stop offset="0.039" stop-color="#ffeb31"/>
+			<stop offset="0.125" stop-color="#ffeb31"/>
+			<stop offset="0.227" stop-color="#ffef31"/>
+			<stop offset="0.336" stop-color="#ffef31"/>
+			<stop offset="0.445" stop-color="#ffef31"/>
+			<stop offset="0.555" stop-color="#ffef31"/>
+			<stop offset="0.664" stop-color="#ffef31"/>
+			<stop offset="0.773" stop-color="#ffef31"/>
+			<stop offset="0.875" stop-color="#ffeb31"/>
+			<stop offset="0.961" stop-color="#ffeb31"/>
+		</linearGradient>
+		<linearGradient id="across" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="60" y2="0">
+			<stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+			<stop offset="0.25" stop-color="#ffffff" stop-opacity="0.5"/>
+			<stop offset="0.5" stop-color="#ffffff" stop-opacity="1"/>
+			<stop offset="0.75" stop-color="#ffffff" stop-opacity="0.5"/>
+			<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+		</linearGradient>
+		<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="url(#across)"/></mask>
+		<linearGradient id="side0" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="57">
+			<stop offset="0.156" stop-color="#ffef31"/>
+			<stop offset="0.281" stop-color="#ffed31"/>
+			<stop offset="0.438" stop-color="#ffed31"/>
+			<stop offset="0.594" stop-color="#ffed31"/>
+			<stop offset="0.75" stop-color="#fcec31"/>
+			<stop offset="0.875" stop-color="#f7e731"/>
+		</linearGradient>
+		<linearGradient id="middle0" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="57">
+			<stop offset="0.156" stop-color="#ffef31"/>
+			<stop offset="0.281" stop-color="#ffed31"/>
+			<stop offset="0.438" stop-color="#ffed31"/>
+			<stop offset="0.594" stop-color="#ffed31"/>
+			<stop offset="0.75" stop-color="#ffed31"/>
+			<stop offset="0.875" stop-color="#f7e731"/>
+		</linearGradient>
+	</defs>
+	<path fill="#000000" d="M0 0L64 0L64 31.2L32 63.3L0 31.2Z"/>
+	<rect width="64" height="26" fill="url(#under)"/>
+	<path fill="url(#word)" d="M9.35 4.32L12.77 4.32L12.77 22.9L9.35 22.9ZM11.06 4.32L17.56 4.32L17.56 7.74L11.06 7.74ZM11.06 12.27L16.73 12.27L16.73 15.69L11.06 15.69ZM20.94 4.32L24.36 4.32L24.36 22.9L20.94 22.9ZM22.65 19.48L29 19.48L29 22.9L22.65 22.9ZM34.32 4.32L38.02 4.32L35.19 22.9L31.49 22.9ZM35.35 4.32L39.04 4.32L41.87 22.9L38.18 22.9ZM33.98 15.99L39.38 15.99L39.38 19.41L33.98 19.41Z"/>
+	<path fill="none" stroke="url(#word)" stroke-width="3.42" d="M52.95 10.45L52.95 9.89C52.95 7.73 51.45 6.03 49.56 6.03C47.66 6.03 46.16 7.73 46.16 9.89L46.16 17.32C46.16 19.49 47.66 21.19 49.56 21.19C51.45 21.19 52.95 19.49 52.95 17.32L52.95 15.32L49.56 15.32"/>
+	<path fill="url(#side0)" d="M4.1 28.2L59.9 28.2L32 56.2Z"/>
+	<path mask="url(#m)" fill="url(#middle0)" d="M4.1 28.2L59.9 28.2L32 56.2Z"/>
+</svg>

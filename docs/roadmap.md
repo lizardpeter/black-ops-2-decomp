@@ -362,3 +362,20 @@ differentially against the C++ version. Same approach as Ghosts.
 - **Theater and demos** recorded and played back at any frame rate.
 - **Offline progression:** stats and unlocks kept locally (or on our server) without Demonware.
 - **Stutter fixes:** shader and asset streaming hitches measured and fixed.
+
+## The unreleased Zombies maps ("DLC 5")
+
+Goal: load the nine maps when the player has put their files in the game folder. The repo holds only code: no map
+files, and nothing extracted from them.
+
+What the Store Zombies exe (`t6zm_msstore`) has:
+- 1406F2B90 registers a map pack by flag and still handles `MENU_DLC5_MAPS` (0x100). The start-up code registers DLC 4
+  (0x80, 1406F3233) and goes on to 0x1000, so 0x100 is never registered.
+- The map table (140911378) ends at `zm_tomb`; the maps need entries, and the menus and playlists too.
+
+Order:
+1. **Read the files: done** (docs/assets/zones.md, section 5).
+2. **Convert x86 zones to the Store's x64 layout: done** (docs/assets/x86-to-store.md), compiled scripts included. All
+   nine maps convert and the Store's loaders read them. Still to do: a converter of its own that needs no exe.
+3. Register the pack and the maps in the enhanced Zombies DLL, only when the files are there.
+4. Loose GSC and CSC scripts, which the community port gets from Plutonium.

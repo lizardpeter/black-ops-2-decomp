@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 128">
+	<title>The light behind the score</title>
+	<defs>
+		<linearGradient id="base" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="0">
+			<stop offset="0" stop-color="#ffffff" stop-opacity="0.047"/>
+			<stop offset="0.45" stop-color="#ffffff" stop-opacity="0.047"/>
+			<stop offset="0.62" stop-color="#ffffff" stop-opacity="0.031"/>
+			<stop offset="0.72" stop-color="#ffffff" stop-opacity="0.018"/>
+			<stop offset="0.76" stop-color="#ffffff" stop-opacity="0.012"/>
+			<stop offset="0.82" stop-color="#ffffff" stop-opacity="0"/>
+		</linearGradient>
+		<radialGradient id="light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(60 95) scale(48 36)">
+			<stop offset="0" stop-color="#ffffff" stop-opacity="0.192"/>
+			<stop offset="0.25" stop-color="#ffffff" stop-opacity="0.165"/>
+			<stop offset="0.5" stop-color="#ffffff" stop-opacity="0.11"/>
+			<stop offset="0.75" stop-color="#ffffff" stop-opacity="0.047"/>
+			<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+		</radialGradient>
+		<radialGradient id="left" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(18 84) scale(22 18)">
+			<stop offset="0" stop-color="#ffffff" stop-opacity="0.043"/>
+			<stop offset="0.5" stop-color="#ffffff" stop-opacity="0.031"/>
+			<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+		</radialGradient>
+	</defs>
+	<path fill="url(#base)" d="M2.3 64L200 64L200 123.5L31.6 123.5Q12 106 2.3 64Z"/>
+	<path fill="url(#light)" d="M2.3 64L200 64L200 123.5L31.6 123.5Q12 106 2.3 64Z"/>
+	<path fill="url(#left)" d="M2.3 64L200 64L200 123.5L31.6 123.5Q12 106 2.3 64Z"/>
+</svg>
