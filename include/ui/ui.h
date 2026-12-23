@@ -258,14 +258,14 @@ struct uiInfo_s
 	int timeIndex;
 	int previousTimes[4];
 	uiMenuCommand_t currentMenuType;
-#if defined(_WIN64)
+#ifdef T6_STORE
 	bool allowScriptMenuResponse;
 	unsigned char unknown4151[0x4468 - 0x4151];
 #else
 	unsigned char unknown21D4[0x24E8 - 0x21D4];
 #endif
 };
-#if defined(_WIN64)
+#ifdef T6_STORE
 static_assert(sizeof(UiContext) == 0x4130 && __builtin_offsetof(UiContext, blurMenuStackIndex) == 0x230 &&
                   __builtin_offsetof(UiContext, openMenuCount) == 0x28C0 && __builtin_offsetof(UiContext, localVars) == 0x28C8 &&
                   __builtin_offsetof(UiContext, uiBlurMenu) == 0x40C8 && __builtin_offsetof(UiContext, historyCount) == 0x4129,
