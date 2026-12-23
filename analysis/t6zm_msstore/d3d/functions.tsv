@@ -3,151 +3,258 @@ function	name	source	status	sites	unclassified	methods
 140212B10	XModelReleaseResources	xanim/xmodel.cpp	matches	2	0	IUnknown::Releasex2
 140212BC0	Material_ReleaseMaterialResources	gfx_d3d/r_material.cpp	matches	3	0	IUnknown::Releasex3
 140217F60	DB_UnbindRenderState	database/db_registry.cpp	matches	3	0	DeviceContext::IASetInputLayout DeviceContext::PSSetShader DeviceContext::VSSetShader
-140406080	UI_GeneratePlaylistPopulationTextureInternal	ui_mp/ui_main_mp.cpp	located	12	3	Device::CreateShaderResourceView Device::CreateTexture2D DeviceContext::Map DeviceContext::Unmap IUnknown::Releasex5
-140479E30	VCS_Start	vcs/vcs_hooks.cpp	located	7	2	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex3
-14047A4B0	VCS_Frame	vcs/vcs_hooks.cpp	located	4	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Release
-1404835A0	Url_Load_Jpeg	WebM/url_load.cpp	located	7	2	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex3
-140483910	Url_Load_Work	WebM/url_load.cpp	located	11	3	Device::CreateShaderResourceView Device::CreateTexture2D DeviceContext::Map DeviceContext::Unmap IUnknown::Releasex4
-1404876D0	WebM_UpdateImageTexture	WebM/vp8dec_webm.cpp	located	7	2	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex3
-1404879F0	WebM_Frame	WebM/vp8dec_webm.cpp	located	4	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Release
-140488080	WebM_FrameAllAutoFrames	WebM/vp8dec_webm.cpp	located	4	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Release
-1404886D0	WebM_Clear	WebM/vp8dec_webm.cpp	located	5	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Releasex2
-140491720	WebM_camera_Enable	WebM/WebM_camera_pc.cpp	located	16	11	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex3
-1404A05F0	MainWndProc	win32/win_wndproc.cpp	located	2	0	SwapChain::GetFullscreenState SwapChain::SetFullscreenState
-1404B1A30	WebM_Capture_CreateTargets	WebM/WebM_capture_pc.cpp	located	4	0	Device::CreateRenderTargetView Device::CreateTexture2Dx3
-1404B1B40	WebM_Capture_Init	WebM/WebM_capture_pc.cpp	located	7	0	Device::CreateBlendState Device::CreateBuffer Device::CreateDepthStencilState Device::CreateInputLayout Device::CreatePixelShader Device::CreateRasterizerState Device::CreateVertexShader
-1404B1DB0	WebM_Capture_Thread	WebM/WebM_capture_pc.cpp	located	2	0	DeviceContext::Map DeviceContext::Unmap
-1404B2180	WebM_Capture_Frame	WebM/WebM_capture_pc.cpp	located	49	2	DeviceContext::CopyResourcex2 DeviceContext::Draw DeviceContext::IAGetInputLayout DeviceContext::IASetInputLayoutx2 DeviceContext::IASetPrimitiveTopologyx2 DeviceContext::IASetVertexBuffers DeviceContext::OMGetBlendState DeviceContext::OMGetDepthStencilState DeviceContext::OMGetRenderTargets DeviceContext::OMSetBlendStatex2 DeviceContext::OMSetDepthStencilStatex2 DeviceContext::OMSetRenderTargetsx2 DeviceContext::PSGetSamplers DeviceContext::PSGetShader DeviceContext::PSGetShaderResources DeviceContext::PSSetSamplers DeviceContext::PSSetShaderx2 DeviceContext::PSSetShaderResourcesx2 DeviceContext::RSGetState DeviceContext::RSGetViewports DeviceContext::RSSetStatex2 DeviceContext::RSSetViewportsx2 DeviceContext::VSGetShader DeviceContext::VSSetShaderx2 IUnknown::Releasex12
-1405CC070	HiResScreenshot_draw	gfx_d3d/jpeg_screenshot.cpp	located	2	0	DeviceContext::Map DeviceContext::Unmap
-1405DF0A0	Demo_HiResScreenshotInternal	demo/demo_playback.cpp	located	4	0	Device::CreateTexture2Dx2 IUnknown::Releasex2
-140715200	R_ShutdownCmdBufState	gfx_d3d/r_state_utils.cpp	located	2	0	DeviceContext::IASetIndexBuffer DeviceContext::PSSetShaderResources
-1407158E0	RB_SonarRenderToTexture	gfx_d3d/rb_draw3d.cpp	located	4	0	DeviceContext::ClearDepthStencilView DeviceContext::ClearRenderTargetView DeviceContext::ExecuteCommandList IUnknown::Release
-140715B30	RB_DrawLitCommandBuffer	gfx_d3d/rb_draw3d.cpp	located	2	0	DeviceContext::ExecuteCommandList IUnknown::Release
-140715CC0	RB_DrawMiscCommandBuffer	gfx_d3d/rb_draw3d.cpp	located	2	0	DeviceContext::ExecuteCommandList IUnknown::Release
-140715F20	RB_StandardDrawCommands	gfx_d3d/rb_draw3d.cpp	located	15	0	DeviceContext::End DeviceContext::ExecuteCommandListx7 IUnknown::Releasex7
-140716F40	R_SetAndClearSceneTarget	gfx_d3d/rb_draw3d.cpp	located	2	0	DeviceContext::ClearDepthStencilView DeviceContext::ClearRenderTargetView
-140717190	RB_CompositeSceneGroup	gfx_d3d/rb_draw3d.cpp	located	1	0	DeviceContext::ClearRenderTargetView
-140717660	Load_CreateStateBits	gfx_d3d/r_material.cpp	located	1	0	Device::CreateRasterizerState
-140717820	Load_CreateMaterialPixelShader	gfx_d3d/r_material.cpp	located	1	0	Device::CreatePixelShader
-1407178C0	Load_CreateMaterialVertexShader	gfx_d3d/r_material.cpp	located	1	0	Device::CreateVertexShader
-140717950	Material_BuildVertexDecl	gfx_d3d/r_material.cpp	located	1	0	Device::CreateInputLayout
-140717BB0	Material_ReleaseTechniqueSetResources	gfx_d3d/r_material.cpp	located	3	0	IUnknown::Releasex3
-140717CF0	Material_WarmAllShaders	gfx_d3d/r_material.cpp	located	3	0	DeviceContext::DrawIndexed DeviceContext::PSSetShaderx2
-140718DB0	R_InitDynamicMesh	gfx_d3d/r_buffers.cpp	located	1	0	Device::CreateBuffer
-1407191C0	R_FreeRenderBuffers	gfx_d3d/r_rendercmds.cpp	located	4	0	IUnknown::Releasex4
+140406080	UI_GeneratePlaylistPopulationTextureInternal	ui_mp/ui_main_mp.cpp	matches	12	3	Device::CreateShaderResourceView Device::CreateTexture2D DeviceContext::Map DeviceContext::Unmap IUnknown::Releasex5
+140479E30	VCS_Start	vcs/vcs_hooks.cpp	matches	7	2	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex3
+14047A4B0	VCS_Frame	vcs/vcs_hooks.cpp	matches	4	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Release
+1404835A0	Url_Load_Jpeg	WebM/url_load.cpp	matches	7	2	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex3
+140483910	Url_Load_Work	WebM/url_load.cpp	matches	11	3	Device::CreateShaderResourceView Device::CreateTexture2D DeviceContext::Map DeviceContext::Unmap IUnknown::Releasex4
+1404876D0	WebM_UpdateImageTexture	WebM/vp8dec_webm.cpp	matches	7	2	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex3
+1404879F0	WebM_Frame	WebM/vp8dec_webm.cpp	matches	4	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Release
+140488080	WebM_FrameAllAutoFrames	WebM/vp8dec_webm.cpp	matches	4	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Release
+1404886D0	WebM_Clear	WebM/vp8dec_webm.cpp	matches	5	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Releasex2
+140491720	WebM_camera_Enable	WebM/WebM_camera_pc.cpp	matches	16	11	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex3
+1404A05F0	MainWndProc	win32/win_wndproc.cpp	matches	2	0	SwapChain::GetFullscreenState SwapChain::SetFullscreenState
+1404B1A30	WebM_Capture_CreateTargets	WebM/WebM_capture_pc.cpp	matches	4	0	Device::CreateRenderTargetView Device::CreateTexture2Dx3
+1404B1B40	WebM_Capture_Init	WebM/WebM_capture_pc.cpp	matches	7	0	Device::CreateBlendState Device::CreateBuffer Device::CreateDepthStencilState Device::CreateInputLayout Device::CreatePixelShader Device::CreateRasterizerState Device::CreateVertexShader
+1404B1DB0	WebM_Capture_Thread	WebM/WebM_capture_pc.cpp	matches	2	0	DeviceContext::Map DeviceContext::Unmap
+1404B2180	WebM_Capture_Frame	WebM/WebM_capture_pc.cpp	matches	49	2	DeviceContext::CopyResourcex2 DeviceContext::Draw DeviceContext::IAGetInputLayout DeviceContext::IASetInputLayoutx2 DeviceContext::IASetPrimitiveTopologyx2 DeviceContext::IASetVertexBuffers DeviceContext::OMGetBlendState DeviceContext::OMGetDepthStencilState DeviceContext::OMGetRenderTargets DeviceContext::OMSetBlendStatex2 DeviceContext::OMSetDepthStencilStatex2 DeviceContext::OMSetRenderTargetsx2 DeviceContext::PSGetSamplers DeviceContext::PSGetShader DeviceContext::PSGetShaderResources DeviceContext::PSSetSamplers DeviceContext::PSSetShaderx2 DeviceContext::PSSetShaderResourcesx2 DeviceContext::RSGetState DeviceContext::RSGetViewports DeviceContext::RSSetStatex2 DeviceContext::RSSetViewportsx2 DeviceContext::VSGetShader DeviceContext::VSSetShaderx2 IUnknown::Releasex12
+1405CC070	HiResScreenshot_draw	gfx_d3d/jpeg_screenshot.cpp	matches	2	0	DeviceContext::Map DeviceContext::Unmap
+1405DF0A0	Demo_HiResScreenshotInternal	demo/demo_playback.cpp	matches	4	0	Device::CreateTexture2Dx2 IUnknown::Releasex2
+1406686F0			located	4	3	DeviceContext::RSSetState
+140668780			located	4	3	DeviceContext::RSSetViewports
+140668810			located	4	3	DeviceContext::RSSetScissorRects
+1406688A0			located	4	3	DeviceContext::CopySubresourceRegion
+140668930			located	4	3	DeviceContext::CopyResource
+1406689C0			located	4	3	DeviceContext::UpdateSubresource
+140668A60			located	4	3	DeviceContext::CopyStructureCount
+140668B00			located	4	3	DeviceContext::ClearRenderTargetView
+140668BA0			located	4	3	DeviceContext::ClearUnorderedAccessViewUint
+140668C40			located	4	3	DeviceContext::ClearUnorderedAccessViewFloat
+140668CD0			located	4	3	DeviceContext::ClearDepthStencilView
+140668D60			located	4	3	DeviceContext::GenerateMips
+140668E00			located	4	3	DeviceContext::SetResourceMinLOD
+140668E90			located	4	3	DeviceContext::GetResourceMinLOD
+140668F20			located	4	3	DeviceContext::ResolveSubresource
+140668FB0			located	4	3	DeviceContext::ExecuteCommandList
+140669040			located	4	3	DeviceContext::HSSetShaderResources
+1406690D0			located	4	3	DeviceContext::HSSetShader
+140669160			located	4	3	DeviceContext::HSSetSamplers
+140669200			located	4	3	DeviceContext::HSSetConstantBuffers
+140669290			located	4	3	DeviceContext::DSSetShaderResources
+140669320			located	4	3	DeviceContext::DSSetShader
+1406693B0			located	4	3	DeviceContext::DSSetSamplers
+140669450			located	4	3	DeviceContext::DSSetConstantBuffers
+1406694E0			located	4	3	DeviceContext::CSSetShaderResources
+140669580			located	4	3	DeviceContext::CSSetUnorderedAccessViews
+140669610			located	4	3	DeviceContext::CSSetShader
+1406696A0			located	4	3	DeviceContext::CSSetSamplers
+140669730			located	4	3	DeviceContext::CSSetConstantBuffers
+1406697D0			located	4	3	DeviceContext::VSGetConstantBuffers
+140669860			located	4	3	DeviceContext::PSGetShaderResources
+1406698F0			located	4	3	DeviceContext::PSGetShader
+140669980			located	4	3	DeviceContext::PSGetSamplers
+140669A20			located	4	3	DeviceContext::VSGetShader
+140669AB0			located	4	3	DeviceContext::PSGetConstantBuffers
+140669B50			located	4	3	DeviceContext::IAGetInputLayout
+140669BE0			located	4	3	DeviceContext::IAGetVertexBuffers
+140669C70			located	4	3	DeviceContext::IAGetIndexBuffer
+140669D00			located	4	3	DeviceContext::GSGetConstantBuffers
+140669DA0			located	4	3	DeviceContext::GSGetShader
+140669E30			located	4	3	DeviceContext::IAGetPrimitiveTopology
+140669EC0			located	4	3	DeviceContext::VSGetShaderResources
+140669F60			located	4	3	DeviceContext::VSGetSamplers
+140669FF0			located	4	3	DeviceContext::GetPredication
+14066A080			located	4	3	DeviceContext::GSGetShaderResources
+14066A130			located	4	3	DeviceContext::GSGetSamplers
+14066A1C0			located	4	3	DeviceContext::OMGetRenderTargets
+14066A250			located	4	3	DeviceContext::OMGetRenderTargetsAndUnorderedAccessViews
+14066A2E0			located	4	3	DeviceContext::OMGetBlendState
+14066A370			located	4	3	DeviceContext::OMGetDepthStencilState
+14066A400			located	4	3	DeviceContext::SOGetTargets
+14066A490			located	4	3	DeviceContext::RSGetState
+14066A520			located	4	3	DeviceContext::RSGetViewports
+14066A5B0			located	4	3	DeviceContext::RSGetScissorRects
+14066A640			located	4	3	DeviceContext::HSGetShaderResources
+14066A6E0			located	4	3	DeviceContext::HSGetShader
+14066A770			located	4	3	DeviceContext::HSGetSamplers
+14066A800			located	4	3	DeviceContext::HSGetConstantBuffers
+14066A890			located	4	3	DeviceContext::DSGetShaderResources
+14066A940			located	4	3	DeviceContext::DSGetShader
+14066A9E0			located	4	3	DeviceContext::DSGetSamplers
+14066AAA0			located	4	3	DeviceContext::DSGetConstantBuffers
+14066AB30			located	4	3	DeviceContext::CSGetShaderResources
+14066ABC0			located	4	3	DeviceContext::CSGetUnorderedAccessViews
+14066AC50			located	4	3	DeviceContext::CSGetShader
+14066ACE0			located	4	3	DeviceContext::CSGetSamplers
+14066AD70			located	4	3	DeviceContext::CSGetConstantBuffers
+14066AE00			located	4	3	DeviceContext::ClearState
+14066AE90			located	4	3	DeviceContext::Flush
+14066AF20			located	4	3	DeviceContext::GetType
+14066AFC0			located	4	3	DeviceContext::GetContextFlags
+14066B060			located	4	3	DeviceContext::FinishCommandList
+14066E340			located	6	0	DeviceContext::GetDevice DeviceContext::GetPrivateData DeviceContext::HSGetConstantBuffers DeviceContext::HSGetSamplers DeviceContext::SetPrivateData DeviceContext::SetPrivateDataInterface
+14066E4A0			located	21	0	DeviceContext::Begin DeviceContext::CSGetConstantBuffersx3 DeviceContext::ClearStatex3 DeviceContext::End DeviceContext::GSSetSamplers DeviceContext::GSSetShaderResources DeviceContext::GetData DeviceContext::HSGetConstantBuffersx3 DeviceContext::HSGetSamplersx3 DeviceContext::IASetPrimitiveTopology DeviceContext::OMSetRenderTargets DeviceContext::SetPredication DeviceContext::VSSetSamplers
+14066EA80			located	3	0	DeviceContext::ClearRenderTargetView DeviceContext::ClearUnorderedAccessViewUint DeviceContext::CopyStructureCount
+14066ECC0			located	9	0	DeviceContext::ClearDepthStencilView DeviceContext::ClearUnorderedAccessViewFloat DeviceContext::ExecuteCommandList DeviceContext::GSGetShaderResources DeviceContext::GenerateMips DeviceContext::ResolveSubresource DeviceContext::SetResourceMinLOD IUnknown::AddRefx2
+14066EF40			located	1	0	DeviceContext::CSGetSamplers
+14066EFF0			located	7	0	DeviceContext::CSSetShaderResources DeviceContext::CSSetUnorderedAccessViews DeviceContext::DSSetConstantBuffers DeviceContext::DSSetSamplers DeviceContext::DSSetShaderResources IUnknown::AddRefx2
+14066F1F0			located	2	0	DeviceContext::IAGetInputLayout DeviceContext::IAGetVertexBuffers
+14066F290			located	3	0	DeviceContext::HSGetShader DeviceContext::HSGetShaderResources DeviceContext::RSGetViewports
+14066F350			located	4	0	DeviceContext::OMGetDepthStencilState DeviceContext::OMGetRenderTargetsAndUnorderedAccessViews DeviceContext::RSGetState DeviceContext::SOGetTargets
+14066F490			located	7	0	DeviceContext::GSGetShader DeviceContext::GetPredication DeviceContext::IAGetIndexBuffer DeviceContext::IAGetPrimitiveTopology DeviceContext::VSGetShaderResources IUnknown::AddRefx2
+14066F740			located	11	4	DeviceContext::HSSetShaderResources DeviceContext::PSGetConstantBuffers DeviceContext::PSGetSamplers DeviceContext::PSGetShader DeviceContext::PSGetShaderResources DeviceContext::VSGetShader IUnknown::AddRef
+14066FAC0			located	14	2	DeviceContext::CSGetShader DeviceContext::CSGetShaderResources DeviceContext::CSGetUnorderedAccessViews DeviceContext::DSGetConstantBuffers DeviceContext::DSGetSamplers DeviceContext::DSGetShader DeviceContext::DSGetShaderResources DeviceContext::FinishCommandList DeviceContext::Flush DeviceContext::GetContextFlags DeviceContext::GetType IUnknown::AddRef
+14066FF70			located	1	0	DeviceContext::HSGetSamplers
+14066FFB0			located	36	0	DeviceContext::CSSetConstantBuffers DeviceContext::CSSetSamplers DeviceContext::CSSetShader DeviceContext::CopyResource DeviceContext::CopySubresourceRegion DeviceContext::Dispatch DeviceContext::DispatchIndirect DeviceContext::Draw DeviceContext::GetDevicex3 DeviceContext::GetPrivateDatax3 DeviceContext::HSGetConstantBuffersx2 DeviceContext::HSGetSamplersx2 DeviceContext::HSSetConstantBuffers DeviceContext::HSSetSamplers DeviceContext::HSSetShader DeviceContext::IASetInputLayout DeviceContext::IASetVertexBuffers DeviceContext::Map DeviceContext::OMGetRenderTargets DeviceContext::PSSetConstantBuffers DeviceContext::PSSetSamplers DeviceContext::PSSetShader DeviceContext::PSSetShaderResources DeviceContext::RSSetScissorRects DeviceContext::RSSetState DeviceContext::RSSetViewports DeviceContext::Unmap DeviceContext::UpdateSubresource DeviceContext::VSGetConstantBuffers DeviceContext::VSSetShader
+140696030			located	13	1	DeviceContext::Begin DeviceContext::ClearUnorderedAccessViewUint DeviceContext::DSSetShaderResources DeviceContext::GSGetShaderResources DeviceContext::GSSetShader DeviceContext::HSGetSamplers DeviceContext::HSSetShader DeviceContext::HSSetShaderResources DeviceContext::IASetPrimitiveTopology DeviceContext::RSGetScissorRects DeviceContext::RSGetViewports DeviceContext::Unmap
+1406961C0			located	3	0	DeviceContext::GSSetShader DeviceContext::HSSetShaderResources DeviceContext::RSGetViewports
+140696220			located	12	0	DeviceContext::GSSetShaderx4 DeviceContext::HSSetShaderResourcesx4 DeviceContext::RSGetViewportsx4
+140696510			located	4	1	DeviceContext::DrawIndexedInstanced DeviceContext::GetResourceMinLOD DeviceContext::OMGetDepthStencilState
+1406965D0			located	16	3	DeviceContext::ClearDepthStencilView DeviceContext::ClearUnorderedAccessViewFloat DeviceContext::DispatchIndirect DeviceContext::FinishCommandList DeviceContext::GSGetSamplers DeviceContext::GenerateMips DeviceContext::IAGetInputLayout DeviceContext::IASetInputLayout DeviceContext::IASetVertexBuffers DeviceContext::OMGetRenderTargets DeviceContext::OMGetRenderTargetsAndUnorderedAccessViews DeviceContext::PSSetConstantBuffers DeviceContext::SetPrivateDataInterface
+140696810			located	15	0	DeviceContext::DrawInstanced DeviceContext::ExecuteCommandList DeviceContext::GSSetConstantBuffers DeviceContext::GSSetShader DeviceContext::HSGetShader DeviceContext::HSGetShaderResources DeviceContext::HSSetConstantBuffers DeviceContext::HSSetSamplers DeviceContext::HSSetShaderResources DeviceContext::RSGetState DeviceContext::RSGetViewports DeviceContext::ResolveSubresource DeviceContext::SOGetTargets DeviceContext::VSSetSamplers DeviceContext::VSSetShaderResources
+1406969B0			located	13	1	DeviceContext::CopyStructureCount DeviceContext::DSSetShader DeviceContext::Draw DeviceContext::End DeviceContext::GSSetShaderx2 DeviceContext::HSGetConstantBuffers DeviceContext::HSSetShaderResourcesx2 DeviceContext::RSGetViewportsx2 DeviceContext::VSGetSamplers
+140696B20			located	3	0	DeviceContext::GSSetShader DeviceContext::HSSetShaderResources DeviceContext::RSGetViewports
+140696C90			located	25	1	DeviceContext::GSSetShaderx7 DeviceContext::HSSetShaderResourcesx7 DeviceContext::IASetIndexBuffer DeviceContext::OMGetBlendState DeviceContext::RSGetViewportsx7 DeviceContext::SetResourceMinLOD
+140696FB0			located	4	1	DeviceContext::ClearRenderTargetView DeviceContext::GetPredication DeviceContext::Map
+1406970C0			located	16	13	DeviceContext::IAGetIndexBuffer DeviceContext::PSSetShaderResources DeviceContext::RSSetViewports
+1406972D0			located	11	0	DeviceContext::Dispatch DeviceContext::DrawIndexedInstancedIndirect DeviceContext::DrawInstancedIndirect DeviceContext::GetContextFlags DeviceContext::GetDevice DeviceContext::GetPrivateData DeviceContext::GetType DeviceContext::PSGetConstantBuffers DeviceContext::PSGetSamplers DeviceContext::SetPrivateData DeviceContext::VSGetShader
+14069DA50			located	3	0	DeviceContext::CSGetUnorderedAccessViews DeviceContext::CSSetSamplers DeviceContext::OMSetRenderTargetsAndUnorderedAccessViews
+14069DAF0			located	3	0	DeviceContext::CSGetConstantBuffers DeviceContext::PSGetShaderResources DeviceContext::SOSetTargets
+14069DB90			located	3	0	DeviceContext::CSGetSamplers DeviceContext::OMSetDepthStencilState DeviceContext::VSGetConstantBuffers
+14069DC30			located	3	0	DeviceContext::CSGetShader DeviceContext::CSSetConstantBuffers DeviceContext::OMSetBlendState
+14069DCD0			located	3	0	DeviceContext::CSGetShaderResources DeviceContext::CSSetShader DeviceContext::OMSetRenderTargets
+14069DD70			located	3	0	DeviceContext::DSGetShader DeviceContext::DSSetConstantBuffers DeviceContext::SetPredication
+14069DE10			located	3	0	DeviceContext::DSGetShaderResources DeviceContext::DSSetSamplers DeviceContext::GetData
+14069DEB0			located	3	0	DeviceContext::CSSetShaderResources DeviceContext::DSGetSamplers DeviceContext::GSSetShaderResources
+14069DF50			located	3	0	DeviceContext::CSSetUnorderedAccessViews DeviceContext::DSGetConstantBuffers DeviceContext::GSSetSamplers
+140715200	R_ShutdownCmdBufState	gfx_d3d/r_state_utils.cpp	matches	2	0	DeviceContext::IASetIndexBuffer DeviceContext::PSSetShaderResources
+1407158E0	RB_SonarRenderToTexture	gfx_d3d/rb_draw3d.cpp	matches	4	0	DeviceContext::ClearDepthStencilView DeviceContext::ClearRenderTargetView DeviceContext::ExecuteCommandList IUnknown::Release
+140715B30	RB_DrawLitCommandBuffer	gfx_d3d/rb_draw3d.cpp	matches	2	0	DeviceContext::ExecuteCommandList IUnknown::Release
+140715CC0	RB_DrawMiscCommandBuffer	gfx_d3d/rb_draw3d.cpp	matches	2	0	DeviceContext::ExecuteCommandList IUnknown::Release
+140715F20	RB_StandardDrawCommands	gfx_d3d/rb_draw3d.cpp	matches	15	0	DeviceContext::End DeviceContext::ExecuteCommandListx7 IUnknown::Releasex7
+140716F40	R_SetAndClearSceneTarget	gfx_d3d/rb_draw3d.cpp	matches	2	0	DeviceContext::ClearDepthStencilView DeviceContext::ClearRenderTargetView
+140717190	RB_CompositeSceneGroup	gfx_d3d/rb_draw3d.cpp	matches	1	0	DeviceContext::ClearRenderTargetView
+140717660	Load_CreateStateBits	gfx_d3d/r_material.cpp	matches	1	0	Device::CreateRasterizerState
+140717820	Load_CreateMaterialPixelShader	gfx_d3d/r_material.cpp	matches	1	0	Device::CreatePixelShader
+1407178C0	Load_CreateMaterialVertexShader	gfx_d3d/r_material.cpp	matches	1	0	Device::CreateVertexShader
+140717950	Material_BuildVertexDecl	gfx_d3d/r_material.cpp	matches	1	0	Device::CreateInputLayout
+140717BB0	Material_ReleaseTechniqueSetResources	gfx_d3d/r_material.cpp	matches	3	0	IUnknown::Releasex3
+140717CF0	Material_WarmAllShaders	gfx_d3d/r_material.cpp	matches	3	0	DeviceContext::DrawIndexed DeviceContext::PSSetShaderx2
+140718DB0	R_InitDynamicMesh	gfx_d3d/r_buffers.cpp	matches	1	0	Device::CreateBuffer
+1407191C0	R_FreeRenderBuffers	gfx_d3d/r_rendercmds.cpp	matches	4	0	IUnknown::Releasex4
 14071C5E0	R_CreateForInitOrReset	gfx_d3d/r_init.cpp	located	5	0	Device::CreateBuffer Device::CreateQueryx3 Device::CreateTexture3D
-14071CA40	R_ReleaseDxResources	gfx_d3d/r_init.cpp	located	9	0	IUnknown::Releasex5 Query::Releasex2 SwapChain::Release Texture2D::Release
-14071CD40	R_GetMonitorDimensions	gfx_d3d/r_init.cpp	located	7	3	IUnknown::QueryInterface IUnknown::Releasex3
+14071CA40	R_ReleaseDxResources	gfx_d3d/r_init.cpp	matches	9	0	IUnknown::Releasex5 Query::Releasex2 SwapChain::Release Texture2D::Release
+14071CD40	R_GetMonitorDimensions	gfx_d3d/r_init.cpp	matches	7	3	IUnknown::QueryInterface IUnknown::Releasex3
 14071D150	R_PreCreateWindow	gfx_d3d/r_init.cpp	matches	17	7	IUnknown::Releasex10
-14071DA50	R_CreateDeviceInternal	gfx_d3d/r_init.cpp	located	19	5	Device::CheckMultisampleQualityLevels Device::CreateBuffer Device::Release DeviceContext::PSSetConstantBuffers DeviceContext::Release DeviceContext::VSSetConstantBuffers IUnknown::QueryInterface IUnknown::Releasex5 SwapChain::GetContainingOutput SwapChain::GetFullscreenState
-14071DF60	R_InitHardware	gfx_d3d/r_init.cpp	located	2	0	Device::CreateDeferredContext DeviceContext::IASetPrimitiveTopology
-14071E9B0	R_SetFullscreenOutput	gfx_d3d/r_init.cpp	located	12	4	Device::QueryInterface IUnknown::Releasex5 SwapChain::GetContainingOutput SwapChain::SetFullscreenState
-14071EC10	R_CheckAndApplyVidRestart	gfx_d3d/r_init.cpp	located	6	0	SwapChain::ResizeTargetx3 SwapChain::SetFullscreenStatex3
-14071F410	R_ShutdownInternal	gfx_d3d/r_init.cpp	located	3	0	Device::Release IUnknown::Releasex2
-140721290	R_UI3D_Shutdown	gfx_d3d/r_ui3d.cpp	located	4	0	IUnknown::Releasex4
-140721910	RB_UI3D_RenderToTexture	gfx_d3d/r_ui3d.cpp	located	3	0	DeviceContext::ClearRenderTargetView DeviceContext::RSSetScissorRectsx2
-140721E20	RB_HW_ReadOcclusionQuery	gfx_d3d/rb_corona.cpp	located	2	0	DeviceContext::GetDatax2
-140722440	RB_SampleSunFlareQueries	gfx_d3d/rb_corona.cpp	located	4	0	DeviceContext::Beginx2 DeviceContext::Endx2
-140722B90	RB_AllocSunFlareQueries	gfx_d3d/rb_corona.cpp	located	2	0	Device::CreateQueryx2
-140722C20	RB_FreeSunFlareQueries	gfx_d3d/rb_corona.cpp	located	2	0	IUnknown::Releasex2
-140728AC0	R_HW_ForceSamplerState	gfx_d3d/rb_backend.cpp	located	2	1	Device::CreateSamplerState
-140728CC0	R_ChangeDepthRange	gfx_d3d/r_state.cpp	located	1	0	DeviceContext::RSSetViewports
-140728EE0	R_SetState	gfx_d3d/rb_backend.cpp	located	3	0	DeviceContext::OMSetBlendState DeviceContext::OMSetDepthStencilState DeviceContext::RSSetState
-14072A230	R_Resolve	gfx_d3d/rb_backend.cpp	located	7	4	DeviceContext::ResolveSubresource IUnknown::Releasex2
-14072A310	R_ResolveFloatZ	gfx_d3d/rb_backend.cpp	located	1	0	DeviceContext::PSSetShaderResources
-14072B120	RB_SetUIStencilState	gfx_d3d/rb_backend.cpp	located	1	0	DeviceContext::OMSetBlendState
+14071DA50	R_CreateDeviceInternal	gfx_d3d/r_init.cpp	matches	19	5	Device::CheckMultisampleQualityLevels Device::CreateBuffer Device::Release DeviceContext::PSSetConstantBuffers DeviceContext::Release DeviceContext::VSSetConstantBuffers IUnknown::QueryInterface IUnknown::Releasex5 SwapChain::GetContainingOutput SwapChain::GetFullscreenState
+14071DF60	R_InitHardware	gfx_d3d/r_init.cpp	matches	2	0	Device::CreateDeferredContext DeviceContext::IASetPrimitiveTopology
+14071E9B0	R_SetFullscreenOutput	gfx_d3d/r_init.cpp	matches	12	4	Device::QueryInterface IUnknown::Releasex5 SwapChain::GetContainingOutput SwapChain::SetFullscreenState
+14071EC10	R_CheckAndApplyVidRestart	gfx_d3d/r_init.cpp	matches	6	0	SwapChain::ResizeTargetx3 SwapChain::SetFullscreenStatex3
+14071F410	R_ShutdownInternal	gfx_d3d/r_init.cpp	matches	3	0	Device::Release IUnknown::Releasex2
+140721290	R_UI3D_Shutdown	gfx_d3d/r_ui3d.cpp	matches	4	0	IUnknown::Releasex4
+140721910	RB_UI3D_RenderToTexture	gfx_d3d/r_ui3d.cpp	matches	3	0	DeviceContext::ClearRenderTargetView DeviceContext::RSSetScissorRectsx2
+140721E20	RB_HW_ReadOcclusionQuery	gfx_d3d/rb_corona.cpp	matches	2	0	DeviceContext::GetDatax2
+140722440	RB_SampleSunFlareQueries	gfx_d3d/rb_corona.cpp	matches	4	0	DeviceContext::Beginx2 DeviceContext::Endx2
+140722B90	RB_AllocSunFlareQueries	gfx_d3d/rb_corona.cpp	matches	2	0	Device::CreateQueryx2
+140722C20	RB_FreeSunFlareQueries	gfx_d3d/rb_corona.cpp	matches	2	0	IUnknown::Releasex2
+140728AC0	R_HW_ForceSamplerState	gfx_d3d/rb_backend.cpp	matches	2	1	Device::CreateSamplerState
+140728CC0	R_ChangeDepthRange	gfx_d3d/r_state.cpp	matches	1	0	DeviceContext::RSSetViewports
+140728EE0	R_SetState	gfx_d3d/rb_backend.cpp	matches	3	0	DeviceContext::OMSetBlendState DeviceContext::OMSetDepthStencilState DeviceContext::RSSetState
+14072A230	R_Resolve	gfx_d3d/rb_backend.cpp	matches	7	4	DeviceContext::ResolveSubresource IUnknown::Releasex2
+14072A310	R_ResolveFloatZ	gfx_d3d/rb_backend.cpp	matches	1	0	DeviceContext::PSSetShaderResources
+14072B120	RB_SetUIStencilState	gfx_d3d/rb_backend.cpp	matches	1	0	DeviceContext::OMSetBlendState
 14072C5A0	R_DrawSurfs	gfx_d3d/rb_backend.cpp	decompiled	1	0	DeviceContext::RSSetViewports
 14072C8C0	R_DrawSurfsBsp	gfx_d3d/rb_backend.cpp	decompiled	2	0	DeviceContext::IASetIndexBuffer DeviceContext::RSSetViewports
 14072CC20	R_DrawSurfsStaticModel	gfx_d3d/rb_backend.cpp	decompiled	1	0	DeviceContext::RSSetViewports
-14072D120	RB_SetGammaRamp	gfx_d3d/rb_backend.cpp	located	5	2	IUnknown::Releasex2 SwapChain::GetContainingOutput
-14072F7F0	RB_PCCopyImageGenMIPCmd	gfx_d3d/rb_backend.cpp	located	13	4	Device::CreateShaderResourceView Device::CreateTexture2D DeviceContext::CopySubresourceRegion DeviceContext::GenerateMips IUnknown::Releasex5
-140733770	RB_SwapBuffers	gfx_d3d/rb_backend.cpp	located	6	1	DeviceContext::CopyResource DeviceContext::ResolveSubresource IUnknown::Releasex2 SwapChain::GetFullscreenState
-1407342A0	RB_CallExecuteRenderCommands	gfx_d3d/rb_backend.cpp	located	2	0	DeviceContext::End DeviceContext::IASetIndexBuffer
-140734750	RB_UploadDynamicBuffers	gfx_d3d/rb_backend.cpp	located	4	0	DeviceContext::Mapx2 DeviceContext::Unmapx2
-140734880	RB_RenderThread	gfx_d3d/rb_backend.cpp	located	4	0	DeviceContext::Map DeviceContext::Unmap SwapChain::ResizeBuffers Texture2D::Release
+14072D120	RB_SetGammaRamp	gfx_d3d/rb_backend.cpp	matches	5	2	IUnknown::Releasex2 SwapChain::GetContainingOutput
+14072F7F0	RB_PCCopyImageGenMIPCmd	gfx_d3d/rb_backend.cpp	matches	13	4	Device::CreateShaderResourceView Device::CreateTexture2D DeviceContext::CopySubresourceRegion DeviceContext::GenerateMips IUnknown::Releasex5
+140733770	RB_SwapBuffers	gfx_d3d/rb_backend.cpp	matches	6	1	DeviceContext::CopyResource DeviceContext::ResolveSubresource IUnknown::Releasex2 SwapChain::GetFullscreenState
+1407342A0	RB_CallExecuteRenderCommands	gfx_d3d/rb_backend.cpp	matches	2	0	DeviceContext::End DeviceContext::IASetIndexBuffer
+140734750	RB_UploadDynamicBuffers	gfx_d3d/rb_backend.cpp	matches	4	0	DeviceContext::Mapx2 DeviceContext::Unmapx2
+140734880	RB_RenderThread	gfx_d3d/rb_backend.cpp	matches	4	0	DeviceContext::Map DeviceContext::Unmap SwapChain::ResizeBuffers Texture2D::Release
 1407350D0	R_DrawSurfsDepthOnly	gfx_d3d/r_drawsurf.cpp	located	4	1	DeviceContext::IASetIndexBuffer DeviceContext::PSSetShader DeviceContext::RSSetViewports
-140736630	Load_IndexBuffer	gfx_d3d/r_buffers.cpp	located	1	0	Device::CreateBuffer
-1407366E0	Load_VertexBuffer	gfx_d3d/r_buffers.cpp	located	1	0	Device::CreateBuffer
-1407367B0	R_InitDynamicVertexBufferState	gfx_d3d/r_buffers.cpp	located	1	0	Device::CreateBuffer
-1407368E0	R_ShutdownSkinnedVertexBuffers	gfx_d3d/r_buffers.cpp	located	1	0	IUnknown::Release
-140736950	R_CreateParticleCloudBuffer	gfx_d3d/r_buffers.cpp	located	2	0	Device::CreateBufferx2
-1407391E0	Image_Release	gfx_d3d/r_image.cpp	located	1	0	IUnknown::Release
-140739300	Image_Create2DTexture_PC	gfx_d3d/r_image.cpp	located	3	0	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Release
-1407394C0	Image_Create3DTexture_PC	gfx_d3d/r_image.cpp	located	3	0	Device::CreateShaderResourceView Device::CreateTexture3D IUnknown::Release
-1407395D0	Image_CreateCubeTexture_PC	gfx_d3d/r_image.cpp	located	3	0	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Release
-1407396D0	Image_ReleaseStreamed	gfx_d3d/r_image.cpp	located	1	0	IUnknown::AddRef
-14073A730	R_GetBackBufferData	gfx_d3d/r_screenshot.cpp	located	15	3	Device::CreateTexture2Dx2 DeviceContext::CopyResource DeviceContext::Map DeviceContext::ResolveSubresource DeviceContext::Unmap IUnknown::Releasex5 SwapChain::GetBuffer
-14073B070	R_SetStreamSource	gfx_d3d/rb_shade.cpp	located	1	1	
-14073B1B0	RB_EndTessSurface	gfx_d3d/rb_shade.cpp	decompiled	3	0	DeviceContext::RSSetScissorRectsx2 DeviceContext::RSSetViewports
-14073C530	r_draw_lit_static_modelCallback	gfx_d3d/r_workercmds.cpp	located	4	4	
+140736630	Load_IndexBuffer	gfx_d3d/r_buffers.cpp	matches	1	0	Device::CreateBuffer
+1407366E0	Load_VertexBuffer	gfx_d3d/r_buffers.cpp	matches	1	0	Device::CreateBuffer
+1407367B0	R_InitDynamicVertexBufferState	gfx_d3d/r_buffers.cpp	matches	1	0	Device::CreateBuffer
+1407368E0	R_ShutdownSkinnedVertexBuffers	gfx_d3d/r_buffers.cpp	matches	1	0	IUnknown::Release
+140736950	R_CreateParticleCloudBuffer	gfx_d3d/r_buffers.cpp	matches	2	0	Device::CreateBufferx2
+1407391E0	Image_Release	gfx_d3d/r_image.cpp	matches	1	0	IUnknown::Release
+140739300	Image_Create2DTexture_PC	gfx_d3d/r_image.cpp	matches	3	0	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Release
+1407394C0	Image_Create3DTexture_PC	gfx_d3d/r_image.cpp	matches	3	0	Device::CreateShaderResourceView Device::CreateTexture3D IUnknown::Release
+1407395D0	Image_CreateCubeTexture_PC	gfx_d3d/r_image.cpp	matches	3	0	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Release
+1407396D0	Image_ReleaseStreamed	gfx_d3d/r_image.cpp	matches	1	0	IUnknown::AddRef
+14073A730	R_GetBackBufferData	gfx_d3d/r_screenshot.cpp	matches	15	3	Device::CreateTexture2Dx2 DeviceContext::CopyResource DeviceContext::Map DeviceContext::ResolveSubresource DeviceContext::Unmap IUnknown::Releasex5 SwapChain::GetBuffer
+14073B070	R_SetStreamSource	gfx_d3d/rb_shade.cpp	matches	1	1	
+14073B1B0	RB_EndTessSurface	gfx_d3d/rb_shade.cpp	matches	3	0	DeviceContext::RSSetScissorRectsx2 DeviceContext::RSSetViewports
+14073C530	r_draw_lit_static_modelCallback	gfx_d3d/r_workercmds.cpp	matches	4	4	
 14073C710	r_draw_depthCallback	gfx_d3d/r_workercmds.cpp	located	4	4	
-14073DDB0	RB_DrawOcclusionQuerySprite	gfx_d3d/rb_query.cpp	located	2	0	DeviceContext::Begin DeviceContext::End
-14074FD40	R_AllocateTempRenderTarget	gfx_d3d/r_rendertarget.cpp	located	4	0	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex2
-14074FEA0	R_ShareRenderTargetMip	gfx_d3d/r_rendertarget.cpp	located	4	1	Device::CreateRenderTargetView Device::CreateShaderResourceView IUnknown::Release
-14074FFB0	Store_ImageSetupRenderTarget	gfx_d3d/r_image.cpp	located	5	2	Device::CreateDepthStencilView Device::CreateRenderTargetView IUnknown::Release
-1407501A0	Store_InitSizedTargetWithDepth	gfx_d3d/r_rendertarget.cpp	located	3	0	Device::CreateDepthStencilView Device::CreateTexture2D IUnknown::Release
-1407502C0	R_InitSizedRenderTargetImage	gfx_d3d/r_rendertarget.cpp	located	3	0	Device::CreateDepthStencilView Device::CreateTexture2D IUnknown::Release
-1407504E0	R_CreateDepthReadImage	gfx_d3d/r_rendertarget.cpp	located	4	2	Device::CreateShaderResourceView IUnknown::Release
-1407505E0	R_InitRenderTargets	gfx_d3d/r_rendertarget.cpp	located	14	2	Device::CreateDepthStencilView Device::CreateRenderTargetView Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::AddRefx5 IUnknown::Releasex2 SwapChain::GetBuffer
-1407511A0	R_ShutdownRenderTargets	gfx_d3d/r_rendertarget.cpp	located	2	0	IUnknown::Releasex2
-140751380	R_ShutdownExtraCamRenderTargets	gfx_d3d/r_rendertarget.cpp	located	12	0	IUnknown::Releasex12
-1407536B0	R_UploadModelLighting	gfx_d3d/r_model_lighting.cpp	located	5	1	DeviceContext::CopyResource DeviceContext::Map DeviceContext::Unmap IUnknown::Release
-140758510	R_SetQuadMeshData	gfx_d3d/r_meshdata.cpp	located	2	0	DeviceContext::Map DeviceContext::Unmap
-1407599C0	RB_CreateVisionLut	gfx_d3d/rb_postfx.cpp	located	1	0	DeviceContext::ClearRenderTargetView
-140759D80	RB_AdditionalPostFX	gfx_d3d/rb_postfx.cpp	located	3	1	DeviceContext::ClearDepthStencilView IUnknown::Release
-14075AB40	RB_SSAO	gfx_d3d/rb_postfx.cpp	located	4	0	DeviceContext::ClearRenderTargetViewx4
-14075B380	RB_ResolveTXAA	gfx_d3d/rb_postfx.cpp	located	44	4	DeviceContext::CopyResource DeviceContext::IAGetInputLayout DeviceContext::IASetInputLayout DeviceContext::OMGetBlendState DeviceContext::OMGetDepthStencilState DeviceContext::OMGetRenderTargets DeviceContext::OMSetBlendState DeviceContext::OMSetDepthStencilState DeviceContext::OMSetRenderTargets DeviceContext::PSGetSamplers DeviceContext::PSGetShader DeviceContext::PSGetShaderResources DeviceContext::PSSetConstantBuffers DeviceContext::PSSetSamplers DeviceContext::PSSetShader DeviceContext::PSSetShaderResources DeviceContext::RSGetState DeviceContext::RSGetViewports DeviceContext::RSSetState DeviceContext::RSSetViewports DeviceContext::ResolveSubresource DeviceContext::VSGetConstantBuffers DeviceContext::VSGetShader DeviceContext::VSSetConstantBuffers DeviceContext::VSSetShader IUnknown::Releasex15
-14075BAA0	RB_BloomLDR	gfx_d3d/rb_postfx.cpp	located	6	0	DeviceContext::ClearRenderTargetViewx6
-14075E490	RB_DepthOfFieldFX	gfx_d3d/rb_postfx.cpp	located	2	0	DeviceContext::ClearRenderTargetViewx2
-14075EAE0	RB_DepthOfFieldHQ	gfx_d3d/rb_postfx.cpp	located	2	0	DeviceContext::ClearRenderTargetViewx2
-14075F520	R_ForceDefaultSamplers	gfx_d3d/r_state.cpp	located	1	0	DeviceContext::PSSetShaderResources
-140762600	R_InitCmdBufState	gfx_d3d/r_state_utils.cpp	located	4	0	DeviceContext::OMSetBlendState DeviceContext::OMSetDepthStencilState DeviceContext::RSSetScissorRects DeviceContext::RSSetState
-140763E60	R_SetReflectionProbe	gfx_d3d/r_state.cpp	located	1	0	DeviceContext::PSSetShaderResources
-140763F40	R_ClearAllStreamSources	gfx_d3d/r_state.cpp	located	1	1	
-140764010	R_DrawIndexedPrimitive	gfx_d3d/r_state.cpp	located	2	2	
-140764100	R_HW_CreateBlendState	gfx_d3d/r_state.cpp	located	1	0	Device::CreateBlendState
-140764210	R_HW_CreateDepthStencilState	gfx_d3d/r_state.cpp	located	1	0	Device::CreateDepthStencilState
-1407643A0	R_HW_SetDepthStencilState	gfx_d3d/r_state.cpp	located	1	0	DeviceContext::OMSetDepthStencilState
-140764520	Store_ReleaseStateObjects	gfx_d3d/r_state.cpp	located	3	0	IUnknown::Releasex3
-140764700	R_TextureOverride	gfx_d3d/r_state.cpp	located	1	0	DeviceContext::PSSetShaderResources
-140764A40	R_SetRenderTarget	gfx_d3d/r_state.cpp	located	3	2	DeviceContext::PSSetShaderResources
-140764C30	Store_ClearScreen	gfx_d3d/r_state.cpp	located	2	0	DeviceContext::ClearDepthStencilView DeviceContext::ClearRenderTargetView
+14073DDB0	RB_DrawOcclusionQuerySprite	gfx_d3d/rb_query.cpp	matches	2	0	DeviceContext::Begin DeviceContext::End
+14074FD40	R_AllocateTempRenderTarget	gfx_d3d/r_rendertarget.cpp	matches	4	0	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex2
+14074FEA0	R_ShareRenderTargetMip	gfx_d3d/r_rendertarget.cpp	matches	4	1	Device::CreateRenderTargetView Device::CreateShaderResourceView IUnknown::Release
+14074FFB0	Store_ImageSetupRenderTarget	gfx_d3d/r_image.cpp	matches	5	2	Device::CreateDepthStencilView Device::CreateRenderTargetView IUnknown::Release
+1407501A0	Store_InitSizedTargetWithDepth	gfx_d3d/r_rendertarget.cpp	matches	3	0	Device::CreateDepthStencilView Device::CreateTexture2D IUnknown::Release
+1407502C0	R_InitSizedRenderTargetImage	gfx_d3d/r_rendertarget.cpp	matches	3	0	Device::CreateDepthStencilView Device::CreateTexture2D IUnknown::Release
+1407504E0	R_CreateDepthReadImage	gfx_d3d/r_rendertarget.cpp	matches	4	2	Device::CreateShaderResourceView IUnknown::Release
+1407505E0	R_InitRenderTargets	gfx_d3d/r_rendertarget.cpp	matches	14	2	Device::CreateDepthStencilView Device::CreateRenderTargetView Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::AddRefx5 IUnknown::Releasex2 SwapChain::GetBuffer
+1407511A0	R_ShutdownRenderTargets	gfx_d3d/r_rendertarget.cpp	matches	2	0	IUnknown::Releasex2
+140751380	R_ShutdownExtraCamRenderTargets	gfx_d3d/r_rendertarget.cpp	matches	12	0	IUnknown::Releasex12
+1407536B0	R_UploadModelLighting	gfx_d3d/r_model_lighting.cpp	matches	5	1	DeviceContext::CopyResource DeviceContext::Map DeviceContext::Unmap IUnknown::Release
+140758510	R_SetQuadMeshData	gfx_d3d/r_meshdata.cpp	matches	2	0	DeviceContext::Map DeviceContext::Unmap
+1407599C0	RB_CreateVisionLut	gfx_d3d/rb_postfx.cpp	matches	1	0	DeviceContext::ClearRenderTargetView
+140759D80	RB_AdditionalPostFX	gfx_d3d/rb_postfx.cpp	matches	3	1	DeviceContext::ClearDepthStencilView IUnknown::Release
+14075AB40	RB_SSAO	gfx_d3d/rb_postfx.cpp	matches	4	0	DeviceContext::ClearRenderTargetViewx4
+14075B380	RB_ResolveTXAA	gfx_d3d/rb_postfx.cpp	matches	44	4	DeviceContext::CopyResource DeviceContext::IAGetInputLayout DeviceContext::IASetInputLayout DeviceContext::OMGetBlendState DeviceContext::OMGetDepthStencilState DeviceContext::OMGetRenderTargets DeviceContext::OMSetBlendState DeviceContext::OMSetDepthStencilState DeviceContext::OMSetRenderTargets DeviceContext::PSGetSamplers DeviceContext::PSGetShader DeviceContext::PSGetShaderResources DeviceContext::PSSetConstantBuffers DeviceContext::PSSetSamplers DeviceContext::PSSetShader DeviceContext::PSSetShaderResources DeviceContext::RSGetState DeviceContext::RSGetViewports DeviceContext::RSSetState DeviceContext::RSSetViewports DeviceContext::ResolveSubresource DeviceContext::VSGetConstantBuffers DeviceContext::VSGetShader DeviceContext::VSSetConstantBuffers DeviceContext::VSSetShader IUnknown::Releasex15
+14075BAA0	RB_BloomLDR	gfx_d3d/rb_postfx.cpp	matches	6	0	DeviceContext::ClearRenderTargetViewx6
+14075E490	RB_DepthOfFieldFX	gfx_d3d/rb_postfx.cpp	matches	2	0	DeviceContext::ClearRenderTargetViewx2
+14075EAE0	RB_DepthOfFieldHQ	gfx_d3d/rb_postfx.cpp	matches	2	0	DeviceContext::ClearRenderTargetViewx2
+14075F520	R_ForceDefaultSamplers	gfx_d3d/r_state.cpp	matches	1	0	DeviceContext::PSSetShaderResources
+140762600	R_InitCmdBufState	gfx_d3d/r_state_utils.cpp	matches	4	0	DeviceContext::OMSetBlendState DeviceContext::OMSetDepthStencilState DeviceContext::RSSetScissorRects DeviceContext::RSSetState
+140763E60	R_SetReflectionProbe	gfx_d3d/r_state.cpp	matches	1	0	DeviceContext::PSSetShaderResources
+140763F40	R_ClearAllStreamSources	gfx_d3d/r_state.cpp	matches	1	1	
+140764010	R_DrawIndexedPrimitive	gfx_d3d/r_state.cpp	matches	2	2	
+140764100	R_HW_CreateBlendState	gfx_d3d/r_state.cpp	matches	1	0	Device::CreateBlendState
+140764210	R_HW_CreateDepthStencilState	gfx_d3d/r_state.cpp	matches	1	0	Device::CreateDepthStencilState
+1407643A0	R_HW_SetDepthStencilState	gfx_d3d/r_state.cpp	matches	1	0	DeviceContext::OMSetDepthStencilState
+140764520	Store_ReleaseStateObjects	gfx_d3d/r_state.cpp	matches	3	0	IUnknown::Releasex3
+140764700	R_TextureOverride	gfx_d3d/r_state.cpp	matches	1	0	DeviceContext::PSSetShaderResources
+140764A40	R_SetRenderTarget	gfx_d3d/r_state.cpp	matches	3	2	DeviceContext::PSSetShaderResources
+140764C30	Store_ClearScreen	gfx_d3d/r_state.cpp	matches	2	0	DeviceContext::ClearDepthStencilView DeviceContext::ClearRenderTargetView
 140765840	R_DrawLitCmd	gfx_d3d/r_draw_lit.cpp	located	4	4	
-140765AE0	R_DrawLitBspCmd	gfx_d3d/r_draw_lit.cpp	located	4	4	
-140766320	R_DrawSpotShadowMapCallback	gfx_d3d/rb_spotshadow.cpp	located	2	0	DeviceContext::ClearDepthStencilView DeviceContext::ClearRenderTargetView
-1407678B0	RB_FilterImage	gfx_d3d/rb_imagefilter.cpp	located	1	0	DeviceContext::ClearRenderTargetView
-14076ABF0	BinkMoviePlayer::R_Cinematic_ReleaseImages	gfx_d3d/r_cinematic_bink.cpp	located	4	0	IUnknown::Releasex4
-14076AC90	BinkMoviePlayer::MakeBinkTexturePC	gfx_d3d/r_cinematic_bink.cpp	located	4	0	Device::CreateTexture2D DeviceContext::Map DeviceContext::Unmap IUnknown::Release
-14076ADF0	BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures	gfx_d3d/r_cinematic_bink.cpp	located	12	0	Device::CreateShaderResourceViewx4 Device::CreateTexture2Dx4 IUnknown::Releasex4
-14076B3D0	BinkMoviePlayer::R_Cinematic_Unlock_textures	gfx_d3d/r_cinematic_bink.cpp	located	8	0	DeviceContext::CopyResourcex4 DeviceContext::Unmapx4
-14076B900	BinkMoviePlayer::R_Cinematic_Lock_textures	gfx_d3d/r_cinematic_bink.cpp	located	4	0	DeviceContext::Mapx4
-14076E080	R_TessCodeMeshList	gfx_d3d/rb_tess.cpp	decompiled	2	0	DeviceContext::IASetIndexBuffer DeviceContext::RSSetViewports
-14076E4C0	R_TessRopeMeshList	gfx_d3d/rb_tess.cpp	decompiled	1	1	
-14076E7F0	R_TessGlassMeshList	gfx_d3d/rb_tess.cpp	decompiled	1	0	DeviceContext::IASetIndexBuffer
-14076EB40	R_TessMarkMeshList	gfx_d3d/rb_tess.cpp	decompiled	2	2	
-14076F480	R_TessParticleCloudList	gfx_d3d/rb_tess.cpp	decompiled	1	0	DeviceContext::IASetIndexBuffer
-14076F6A0	R_DrawXModelSkinnedUncached	gfx_d3d/rb_tess.cpp	decompiled	1	1	
-14076F7A0	R_DrawXModelSkinnedModelSurf	gfx_d3d/rb_tess.cpp	decompiled	1	0	DeviceContext::IASetIndexBuffer
-14076F8A0	R_TessXModelSkinnedDrawSurfList	gfx_d3d/rb_tess.cpp	decompiled	1	0	DeviceContext::RSSetViewports
-14076FE80	R_TessXModelRigidDrawSurfList	gfx_d3d/rb_tess.cpp	decompiled	1	0	DeviceContext::RSSetViewports
-1407702D0	R_TessXModelRigidSkinnedDrawSurfList	gfx_d3d/rb_tess.cpp	decompiled	1	0	DeviceContext::RSSetViewports
-140770BC0	R_TessTrianglesList	gfx_d3d/rb_tess.cpp	decompiled	1	0	DeviceContext::IASetIndexBuffer
-140771000	R_TessBModel	gfx_d3d/rb_tess.cpp	decompiled	2	2	
-140771830	R_SetupPassPerObjectArgs	gfx_d3d/r_shade.cpp	located	1	0	DeviceContext::PSSetShaderResources
-140771BD0	R_SetPassShaderStableArguments	gfx_d3d/r_shade.cpp	located	2	0	DeviceContext::PSSetShaderResourcesx2
-140771F20	R_SetIndexDataIndexCount	gfx_d3d/r_shade.cpp	located	3	0	DeviceContext::IASetIndexBuffer DeviceContext::Map DeviceContext::Unmap
-140772070	R_UpdateVertexDecl	gfx_d3d/r_shade.cpp	located	2	0	DeviceContext::IASetInputLayout DeviceContext::VSSetShader
-140772160	R_SetupPass	gfx_d3d/r_shade.cpp	located	1	0	DeviceContext::PSSetShader
-140772240	R_SetVertexData	gfx_d3d/r_shade.cpp	located	2	0	DeviceContext::Map DeviceContext::Unmap
-140772330	R_DrawXModelSurfLitInternal	gfx_d3d/r_draw_xmodel.cpp	decompiled	1	0	DeviceContext::IASetIndexBuffer
-140772CF0	R_DrawTriangles	gfx_d3d/r_draw_bsp.cpp	located	1	1	
-1407731E0	R_DrawStaticModelSurf	gfx_d3d/r_draw_staticmodel.cpp	located	1	0	DeviceContext::IASetIndexBuffer
-140773360	R_DrawStaticModelLitNoPrepass	gfx_d3d/r_draw_staticmodel.cpp	located	2	1	DeviceContext::IASetIndexBuffer
-140773660	R_DrawStaticModelLitLightmapVCNoPrepass	gfx_d3d/r_draw_staticmodel.cpp	located	4	4	
-1407743D0	R_SetStreamsForBspSurface	gfx_d3d/r_draw_bsp.cpp	located	1	1	
-140774500	R_DrawBspDrawSurfsLit	gfx_d3d/r_draw_bsp.cpp	located	2	2	
+140765AE0	R_DrawLitBspCmd	gfx_d3d/r_draw_lit.cpp	matches	4	4	
+140766320	R_DrawSpotShadowMapCallback	gfx_d3d/rb_spotshadow.cpp	matches	2	0	DeviceContext::ClearDepthStencilView DeviceContext::ClearRenderTargetView
+1407678B0	RB_FilterImage	gfx_d3d/rb_imagefilter.cpp	matches	1	0	DeviceContext::ClearRenderTargetView
+14076ABF0	BinkMoviePlayer::R_Cinematic_ReleaseImages	gfx_d3d/r_cinematic_bink.cpp	matches	4	0	IUnknown::Releasex4
+14076AC90	BinkMoviePlayer::MakeBinkTexturePC	gfx_d3d/r_cinematic_bink.cpp	matches	4	0	Device::CreateTexture2D DeviceContext::Map DeviceContext::Unmap IUnknown::Release
+14076ADF0	BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures	gfx_d3d/r_cinematic_bink.cpp	matches	12	0	Device::CreateShaderResourceViewx4 Device::CreateTexture2Dx4 IUnknown::Releasex4
+14076B3D0	BinkMoviePlayer::R_Cinematic_Unlock_textures	gfx_d3d/r_cinematic_bink.cpp	matches	8	0	DeviceContext::CopyResourcex4 DeviceContext::Unmapx4
+14076B900	BinkMoviePlayer::R_Cinematic_Lock_textures	gfx_d3d/r_cinematic_bink.cpp	matches	4	0	DeviceContext::Mapx4
+14076E080	R_TessCodeMeshList	gfx_d3d/rb_tess.cpp	matches	2	0	DeviceContext::IASetIndexBuffer DeviceContext::RSSetViewports
+14076E4C0	R_TessRopeMeshList	gfx_d3d/rb_tess.cpp	matches	1	1	
+14076E7F0	R_TessGlassMeshList	gfx_d3d/rb_tess.cpp	matches	1	0	DeviceContext::IASetIndexBuffer
+14076EB40	R_TessMarkMeshList	gfx_d3d/rb_tess.cpp	matches	2	2	
+14076F480	R_TessParticleCloudList	gfx_d3d/rb_tess.cpp	matches	1	0	DeviceContext::IASetIndexBuffer
+14076F6A0	R_DrawXModelSkinnedUncached	gfx_d3d/rb_tess.cpp	matches	1	1	
+14076F7A0	R_DrawXModelSkinnedModelSurf	gfx_d3d/rb_tess.cpp	matches	1	0	DeviceContext::IASetIndexBuffer
+14076F8A0	R_TessXModelSkinnedDrawSurfList	gfx_d3d/rb_tess.cpp	matches	1	0	DeviceContext::RSSetViewports
+14076FE80	R_TessXModelRigidDrawSurfList	gfx_d3d/rb_tess.cpp	matches	1	0	DeviceContext::RSSetViewports
+1407702D0	R_TessXModelRigidSkinnedDrawSurfList	gfx_d3d/rb_tess.cpp	matches	1	0	DeviceContext::RSSetViewports
+140770BC0	R_TessTrianglesList	gfx_d3d/rb_tess.cpp	matches	1	0	DeviceContext::IASetIndexBuffer
+140771000	R_TessBModel	gfx_d3d/rb_tess.cpp	matches	2	2	
+140771830	R_SetupPassPerObjectArgs	gfx_d3d/r_shade.cpp	matches	1	0	DeviceContext::PSSetShaderResources
+140771BD0	R_SetPassShaderStableArguments	gfx_d3d/r_shade.cpp	matches	2	0	DeviceContext::PSSetShaderResourcesx2
+140771F20	R_SetIndexDataIndexCount	gfx_d3d/r_shade.cpp	matches	3	0	DeviceContext::IASetIndexBuffer DeviceContext::Map DeviceContext::Unmap
+140772070	R_UpdateVertexDecl	gfx_d3d/r_shade.cpp	matches	2	0	DeviceContext::IASetInputLayout DeviceContext::VSSetShader
+140772160	R_SetupPass	gfx_d3d/r_shade.cpp	matches	1	0	DeviceContext::PSSetShader
+140772240	R_SetVertexData	gfx_d3d/r_shade.cpp	matches	2	0	DeviceContext::Map DeviceContext::Unmap
+140772330	R_DrawXModelSurfLitInternal	gfx_d3d/r_draw_xmodel.cpp	matches	1	0	DeviceContext::IASetIndexBuffer
+140772CF0	R_DrawTriangles	gfx_d3d/r_draw_bsp.cpp	matches	1	1	
+1407731E0	R_DrawStaticModelSurf	gfx_d3d/r_draw_staticmodel.cpp	matches	1	0	DeviceContext::IASetIndexBuffer
+140773360	R_DrawStaticModelLitNoPrepass	gfx_d3d/r_draw_staticmodel.cpp	matches	2	1	DeviceContext::IASetIndexBuffer
+140773660	R_DrawStaticModelLitLightmapVCNoPrepass	gfx_d3d/r_draw_staticmodel.cpp	matches	4	4	
+1407743D0	R_SetStreamsForBspSurface	gfx_d3d/r_draw_bsp.cpp	matches	1	1	
+140774500	R_DrawBspDrawSurfsLit	gfx_d3d/r_draw_bsp.cpp	matches	2	2	
 140774C30	Store_ImageUploadVolume	gfx_d3d/r_image.cpp	located	4	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Release
 140774F80	Store_ImageUploadData	gfx_d3d/r_image.cpp	located	4	2	DeviceContext::UpdateSubresource IUnknown::Release
-140775300	R_GetDirectDrawAvailableVidMem	gfx_d3d/r_image_load_common.cpp	located	2	1	IUnknown::Release
-1407753B0	R_GetDirectDrawTotalVidMem	gfx_d3d/r_image_load_common.cpp	located	4	2	IUnknown::Releasex2
-14077AAD0	R_DrawSunShadowMapCallback	gfx_d3d/r_draw_sunshadow.cpp	located	4	0	DeviceContext::ClearDepthStencilView DeviceContext::ClearRenderTargetView DeviceContext::RSSetScissorRectsx2
+140775300	R_GetDirectDrawAvailableVidMem	gfx_d3d/r_image_load_common.cpp	matches	2	1	IUnknown::Release
+1407753B0	R_GetDirectDrawTotalVidMem	gfx_d3d/r_image_load_common.cpp	matches	4	2	IUnknown::Releasex2
+14077AAD0	R_DrawSunShadowMapCallback	gfx_d3d/r_draw_sunshadow.cpp	matches	4	0	DeviceContext::ClearDepthStencilView DeviceContext::ClearRenderTargetView DeviceContext::RSSetScissorRectsx2

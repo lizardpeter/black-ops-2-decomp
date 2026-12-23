@@ -13,6 +13,7 @@ import struct
 from unicorn import x86_const as x86
 
 import test_cl_scrn_mp as sc
+from harness import TLS_BLOCK
 from test_mouse import _map, read
 
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
@@ -109,10 +110,20 @@ def strip(ctx, writes):
 
 def check_unchanged_in_game_and_after_the_cap(ctx):
     """CA_ACTIVE (no cap), and every input of the differential test whose original isn't held back by its own
-    throttle: the same calls and writes as the original."""
+    throttle: the same calls and writes as the original. The enhanced one also asks once a frame which thread it is on
+    (P0120, R_UpdateFontAtlas on the main thread only), which looks the thread id up and keeps it when nothing has yet:
+    here something has, on another thread than the main one, in both runs."""
     ctx.imports(IMPORTS)
     checked = 0
+
+    def known_thread(setup):
+        def run(w):
+            setup(w)
+            if not struct.unpack("<I", bytes(w.m.mu.mem_read(TLS_BLOCK + 0x3C, 4)))[0]:
+                w.u32(TLS_BLOCK + 0x3C, 0x222)
+        return run
     for inp in sc.inputs(ctx.build):
+        inp = {"setup": known_thread(inp["setup"])}
         orig = ctx.m.call(ctx.original("SCR_UpdateScreen"), [], "void", inp["setup"], ctx.hooks(FAKES),
                           ctx.hooks(sc.OBSERVE))
         if isinstance(orig[0], str):
