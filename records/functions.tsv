@@ -2176,3 +2176,5 @@ t6zm_msstore	1405479B0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_Star
 t6zm_msstore	14054F5D0	matches	src/game/actor_script_cmd_store.cpp	Scr_UnsetTurretNode; the same code as Store MP 14054E690 (tools/match/twins.py)
 t6zm_msstore	140552CD0	matches	src/game/actor_script_cmd_store.cpp	Scr_SetEnableNode; the same code as Store MP 140551D90 (tools/match/twins.py)
 t6zm_msstore	140553580	matches	src/game/actor_script_cmd_store.cpp	Scr_GetPathnode; the same code as Store MP 140552600 (tools/match/twins.py)
+t6mp_msstore	140707E50	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py
+t6zm_msstore	140705A00	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py
