@@ -1,4 +1,4 @@
-"""P0165: snapshots above 20 a second reach the players of an online session (B0248, Store MP and ZM).
+"""P0170: snapshots above 20 a second reach the players of an online session (B0248, Store MP and ZM).
 
 SV_SendMessageToClient and SV_RateMsec on tests/differential/test_sv_snapshot_send.py's clients:
 - with sv_snapshotRate unset or 20 they are the original's, writes and calls;
@@ -17,7 +17,7 @@ import test_sv_snapshot_send as send
 from harness import OBJECTS
 
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
-PATCH = "P0165"
+PATCH = "P0170"
 RATE, FRAMES, RECOVER = OBJECTS + 0x54000, OBJECTS + 0x54100, OBJECTS + 0x54200
 TIME = 50000
 host = {"bad pings": 0}

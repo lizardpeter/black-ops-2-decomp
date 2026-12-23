@@ -1,4 +1,4 @@
-// enhanced/server_mp/sv_snapshot_send.cpp: faster snapshots reach the other players of an online session (P0165, B0248;
+// enhanced/server_mp/sv_snapshot_send.cpp: faster snapshots reach the other players of an online session (P0170, B0248;
 // Store MP and ZM).
 //
 // sv_snapshotRate above 20 (P0060) adds snapshot rounds between game frames, but a round skips a player whose

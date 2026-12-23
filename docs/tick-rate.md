@@ -19,7 +19,7 @@ players a modern update rate. The counts come from `tools/inventory/tick_constan
   string do nothing: `SV_RateMsec` (006FD7F0) returns -1. The only limit is a total byte budget a frame,
   `Live_GetNecessaryBandwidth(com_maxclients) / 160` (bits a second over 8 bits and 20 frames).
   (That is a dedicated server's code, the PDB build's. The Store's `SV_RateMsec`, 1403E0CA0, does limit the players of
-  an online session who aren't the host: see P0165 below.)
+  an online session who aren't the host: see P0170 below.)
 - **The client adapts to the snapshot interval.** `CL_AdjustTimeDelta` (client_mp/cl_cgame_mp.cpp) renders other
   players behind the newest snapshot by the measured interval between the last two snapshots plus
   `unpausedTimeBehind` (40 ms in MP; Zombies lowers it to 5). Faster snapshots shorten that delay with no client
@@ -136,7 +136,48 @@ interval and interpolation delay, killcams, and the upload per client. ZM has th
 layout) and the same tests; it isn't measured in game yet (Solo Play, which stopped at "UI Error 26466", works in the Wine test
 setup now that the local service has Zombies playlists). An enhanced client can then lower its 40 ms interpolation margin.
 
-## The other players of an online session (P0165)
+## One 10 ms tick for the whole game (P0163)
+
+A client shows everything but itself between its last two snapshots. With faster snapshots alone (way A), what moves
+only in game frames stands still for most snapshots and makes its whole way in one: smooth at 20 a second, jerky at
+100 (B0247). So this is way B: `G_RunFrame`, all of it, every 10 ms. `enhanced/server_mp/game_tick.cpp` calls it at frame
++ 10, 20, 30 and 40 ms from the network loop, just before the snapshot round, and then in the frame. A frame first runs
+the ticks the network loop didn't get to. Zombies, vehicles, missiles, movers, triggers, scripts and players' end of
+frame are all on that tick; players' own movement still goes with each of their commands.
+
+What counted frames now counts time:
+
+- **Numbers in the code.** It never asks how long a frame is; it has 0.05, 20 or 50 in its instructions, or a product of
+  them (0.015 for 0.3 a second). `records/tick-sites.tsv` lists every one in both Store builds with a rule for what it
+  becomes, and `tools/recon/tick_edits.py` makes the edits from it. Left alone on purpose: limits that aren't the frame
+  (the 400 ms of antilag), forecasts that step through a path or a throw at once, and a hurt trigger's own 50 ms.
+- **A script's `wait`.** 20 frames a second in the original, rounded, at least one. Now five times that many ticks: the
+  same time, but it can start and end on any tick, so a script answers up to 40 ms sooner.
+- **Triggers and touches.** The original tells a script about them on every frame, and scripts are written for that pace.
+  Now the first is told on the next tick, and the same two again every 50 ms.
+
+Why 10 ms: 50 divides by it, so a `wait 0.05` is exact. That makes **100 the rate to use**: at 125, snapshots come every
+8 ms and some carry the same tick as the one before.
+
+Whether a map runs this way is settled when its game starts (`SV_InitGameVM`'s call of `G_InitGame`), by
+`sv_snapshotRate`, before any script has asked for a wait. Changing the rate during a match changes the snapshots only.
+
+What stays outside the tick, after each 50 ms frame: bots' thinking, the archives behind killcams and antilag's rewind
+(which works between its entries), and the client's own scripts, 60 a second.
+
+In Zombies matches under Wine at 100: the script clock was at 4,599 ticks when the game's time was at 46.00 s, zombies
+walked at 20 to 42 units a second in moves of 0.2 to 0.5, an idle player was hit once for 60 and healed, and a match
+ran from its first round to its game over screen. No access violations.
+
+Still to do before 100 can be the default:
+
+- **Multiplayer.** Its numbers are listed, but its dogs turn with a momentum that is mixed in on every think
+  (`ai_pathMomentum`), which needs its own change.
+- **Vehicles and helicopters driving.** Converted and checked instruction by instruction, not yet compared with the
+  original on the road.
+- **The host's cost** in a late round: up to five times the game's own work.
+
+## The other players of an online session (P0170)
 
 P0060's rounds skip a player whose `nextSnapshotTime` hasn't come. For anyone but the host of an online session, three
 limits put that at least 50 ms away (B0248); LAN sessions have none of them:
@@ -155,39 +196,3 @@ Measured in a hosted match under Wine at 100, on the host's own player with a re
 software renderer's few frames a second leave no time for more), and 10 while the host counted as struggling. Not
 measured with a second machine. A client keeps 32 snapshots to base the next on, 320 ms of them at 100 a second: a
 player with a longer round trip gets full snapshots instead of changes.
-
-## The game world in 10 ms ticks (P0163)
-
-A client shows everything but itself between its last two snapshots. With faster snapshots alone (way A), what moves
-only in game frames stands still for most snapshots and makes its whole way in one: smooth at 20 a second, jerky at
-100 (B0247). This is way B, without its cost to scripts: `G_RunFrame` has two halves, and they don't need the same rate.
-
-| Half | What it does | Rate |
-|---|---|---|
-| Moving | Animation, then every entity's own run: zombies, vehicles, missiles, movers, items | A tick: 10 ms |
-| Script | Triggers and touches, notifies, the script clock, players' end of frame, votes | The frame: 50 ms |
-
-Players are in neither: they move with each of their own commands. `enhanced/server_mp/game_tick.cpp` runs the moving half
-at frame + 10, 20, 30 and 40 ms, just before the snapshot round, and the frame does the fifth. A frame first runs the
-ticks the network loop didn't get to, so there are always five. While `sv_snapshotRate` is 20 nothing is changed.
-
-- **Why the script half stays:** a trigger tells its script on every frame someone is in it, and a hurt trigger does its
-  damage then. Five times as often would be five times the damage. Script time counts frames too.
-- **Why 10 ms:** 50 divides by it. That makes **100 the rate to use**: at 125, snapshots come every 8 ms and some carry the
-  same tick as the one before.
-- **The numbers:** the code never asks how long a frame is; it has 0.05, 20 or 50 in its instructions, or a product of
-  them (0.015 for 0.3 a second). `records/tick-sites.tsv` lists every one in both Store builds with a rule for what it
-  becomes, and `tools/recon/tick_edits.py` makes the edits from it. Left alone on purpose: limits that aren't the frame
-  (the 400 ms of antilag), forecasts that step through a path or a throw at once, and damage once a frame.
-
-In a Zombies match under Wine at 100: rounds start and zombies come as at 20, and one moves 0.376 units a tick, 37.6 a
-second, as the original's fast ones do.
-
-Still to do before 100 can be the default:
-
-- **Multiplayer.** Its numbers are listed, but its dogs turn with a momentum that is mixed in on every think
-  (`ai_pathMomentum`), which needs its own change.
-- **Vehicles and helicopters driving.** Converted and checked instruction by instruction, not yet compared with the
-  original on the road. Ground vehicles lean with their acceleration through a half-and-half smoothing per frame
-  (Store MP 1403169E5) that shares its 0.5 with another sum; until it is split, the body leans five times as quickly.
-- **The host's cost** in a late round: up to five times the moving half.

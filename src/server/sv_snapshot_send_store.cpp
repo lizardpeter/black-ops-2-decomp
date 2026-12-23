@@ -1,6 +1,6 @@
 // server/sv_snapshot.cpp and server_mp/sv_snapshot_mp.cpp, Store build (t6mp_msstore, t6zm_msstore): a message sent to
 // a client, and when their next one is due. The enhanced build compiles it too (enhanced/server_mp/sv_snapshot_send.cpp,
-// P0165), with its own answer to when.
+// P0170), with its own answer to when.
 #ifdef T6_STORE
 #define T6_SOURCE "server/sv_snapshot.cpp"
 

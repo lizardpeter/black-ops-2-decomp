@@ -403,17 +403,11 @@ times, so others' positions reach clients up to 42 ms sooner and antilag rewinds
 frames, scripts and killcams stay on the 50 ms frame. Clients need no change (they measure the snapshot interval).
 Store MP and ZM (`docs/tick-rate.md`, `tests/enhanced/test_snapshot_round.py`, `test_snapshot_rate.py`).
 
-**P0165, faster snapshots for online players** (`enhanced/server_mp/sv_snapshot_send.cpp`). P0060's extra snapshots
-reached only the host and LAN players: the original keeps everyone else in an online lobby to 10 or 20 a second
-(B0248). With `sv_snapshotRate` above 20 they get them too, except while the host's frames run late or most players'
-pings are bad. The host's upload grows with the rate. Store MP and ZM (`docs/tick-rate.md`,
-`tests/enhanced/test_snapshot_send.py`).
-
-**P0163, a world that moves in every snapshot.** With P0060's faster snapshots, everything but players still moved only
-in the 50 ms game frames, so on clients it stood still and jumped (B0247). While `sv_snapshotRate` is above 20, the
-moving half of the game frame (zombies, vehicles, missiles, movers, items) runs in 10 ms ticks and the script half
-keeps its 50 ms; 100 is the rate that fits. Speeds, scripts and the default rate are unchanged. Store ZM
-(`docs/tick-rate.md`, `tests/enhanced/test_game_tick.py`).
+**P0163, one tick for the whole game.** With P0060's faster snapshots, everything but players still moved only in the
+50 ms game frames, so on clients it stood still and jumped (B0247). On a map started with `sv_snapshotRate` above 20, the
+whole frame runs every 10 ms: zombies, vehicles, missiles, triggers and scripts. Speeds and script times are the same;
+100 is the rate that fits. The default rate is unchanged. Store ZM (`docs/tick-rate.md`,
+`tests/enhanced/test_game_tick.py`).
 
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
@@ -421,6 +415,12 @@ game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS 
 round trip, so the warning flickered on good connections (B0001). The enhanced build asks the same question of time:
 nothing acknowledged from the last 2116 ms (127 frames at 60 FPS). At 60 FPS it is unchanged; at any other frame rate
 it shows only after the same 2.1 s. Everything else (when it is never shown, what it draws) is the original's.
+
+**P0170, faster snapshots for online players** (`enhanced/server_mp/sv_snapshot_send.cpp`). P0060's extra snapshots
+reached only the host and LAN players: the original keeps everyone else in an online lobby to 10 or 20 a second
+(B0248). With `sv_snapshotRate` above 20 they get them too, except while the host's frames run late or most players'
+pings are bad. The host's upload grows with the rate. Store MP and ZM (`docs/tick-rate.md`,
+`tests/enhanced/test_snapshot_send.py`).
 
 **P0024, the enhanced build's options in the settings menu** (`enhanced/lui/lui_cod_fileio.cpp`). LUI's menus are
 compiled Lua in the fastfiles, loaded through `LUI_CoD_GetRawFile`. After the menus, `LUI_CoD_Init` requires
