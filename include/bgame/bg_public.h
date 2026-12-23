@@ -15,15 +15,34 @@ enum pmtype_t
 	PM_INTERMISSION = 6,
 };
 
+union hudelem_color_t
+{
+	struct
+	{
+		unsigned char r;
+		unsigned char g;
+		unsigned char b;
+		unsigned char a;
+	};
+	int rgba;
+};
+
 // A HUD element as the snapshot carries it (0x7C bytes, no pointers: the same in every build).
 struct hudelem_s
 {
-	unsigned char unknown0[0x70];  // x, y, z .. fxRedactDecayDuration
+	unsigned char unknown0[0x18];  // x, y, z .. fontScaleStartTime
+	hudelem_color_t color;
+	hudelem_color_t fromColor;     // what a fade starts from
+	int fadeStartTime;
+	unsigned char unknown24[0x54 - 0x24];
+	short fadeTime;                // milliseconds
+	unsigned char unknown56[0x70 - 0x56];  // label .. fxRedactDecayDuration
 	unsigned char type;            // 0: not in use (MSG_ReadDeltaHudElems clears the elements after the last in use)
 	unsigned char unknown71[0x7C - 0x71];
 };
 static_assert(sizeof(hudelem_s) == 0x7C, "hudelem_s");
 static_assert(__builtin_offsetof(hudelem_s, type) == 0x70, "hudelem_s.type");
+static_assert(__builtin_offsetof(hudelem_s, fadeTime) == 0x54, "hudelem_s.fadeTime");
 
 struct PlayerVehicleState
 {
@@ -94,7 +113,7 @@ struct playerState_s
 	int weaponDelayLeft;
 	unsigned char unknown5C[0x6C - 0x5C];
 	int weaponRestrictKickTime;
-	unsigned char unknown70;
+	bool mountAvailable;
 	bool bRunLeftGun;     // PM_Weapon is running for the left gun
 	unsigned char unknown72[0x90 - 0x72];
 	float leanf;
@@ -103,7 +122,9 @@ struct playerState_s
 	int groundEntityNum;
 	int moverEntityNum;
 	int moverTimestamp;
-	unsigned char unknownB0[0xF8 - 0xB0];
+	unsigned char unknownB0[0xC0 - 0xB0];  // groundType, vLadderVec
+	int jumpTime;
+	unsigned char unknownC4[0xF8 - 0xC4];
 	int movementDir;
 	int eFlags;
 	int eFlags2;
@@ -136,17 +157,31 @@ struct playerState_s
 	int cursorHint;
 	int cursorHintString;
 	int cursorHintEntIndex;
-	unsigned char unknown4A0[0x4C0 - 0x4A0];
-	int lastSprintStart;  // sprintState
+	unsigned char unknown4A0[0x4B8 - 0x4A0];
+	int sprintButtonUpRequired;  // sprintState, to lastSprintEnd
+	unsigned char unknown4BC[0x4C0 - 0x4BC];
+	int lastSprintStart;
 	int lastSprintEnd;
-	unsigned char unknown4C8[0x548 - 0x4C8];
+	unsigned char unknown4C8[0x4D4 - 0x4C8];
+	int lastDtpEnd;  // when the last dive to prone ended
+	unsigned char unknown4D8[0x50C - 0x4D8];
+	float moveSpeedScaleMultiplier;
+	unsigned char unknown510[0x51C - 0x510];  // mantleState: yaw, timer, transIndex
+	int mantleFlags;                          // mantleState.flags
+	unsigned char unknown520[0x530 - 0x520];
+	int meleeChargeEnt;
+	int meleeChargeDist;
+	int meleeChargeTime;
+	unsigned char unknown53C[0x548 - 0x53C];
 	unsigned int perks[2];
 	unsigned char unknown550[0x570 - 0x550];
 	Weapon inventoryWeapon;
 	unsigned char unknown574[0x580 - 0x574];
 	int weapAnim;
 	int weapAnimLeft;
-	unsigned char unknown588[0x5EC - 0x588];
+	unsigned char unknown588[0x5B8 - 0x588];
+	int waterlevel;
+	unsigned char unknown5BC[0x5EC - 0x5BC];
 	objective_t objective[32];
 	int deltaTime;
 	unsigned char unknownBF0[0xBFC - 0xBF0];  // killCamEntity, killCamTargetEntity, introShotsFired
@@ -170,6 +205,12 @@ static_assert(__builtin_offsetof(playerState_s, fWeaponPosFrac) == 0x1E0, "playe
 static_assert(__builtin_offsetof(playerState_s, perks) == 0x548, "playerState_s.perks");
 static_assert(__builtin_offsetof(playerState_s, weapAnim) == 0x580, "playerState_s.weapAnim");
 static_assert(__builtin_offsetof(playerState_s, deltaTime) == 0xBEC, "playerState_s.deltaTime");
+static_assert(__builtin_offsetof(playerState_s, jumpTime) == 0xC0, "playerState_s.jumpTime");
+static_assert(__builtin_offsetof(playerState_s, lastDtpEnd) == 0x4D4, "playerState_s.lastDtpEnd");
+static_assert(__builtin_offsetof(playerState_s, moveSpeedScaleMultiplier) == 0x50C, "playerState_s.moveSpeedScaleMultiplier");
+static_assert(__builtin_offsetof(playerState_s, mantleFlags) == 0x51C, "playerState_s.mantleFlags");
+static_assert(__builtin_offsetof(playerState_s, meleeChargeEnt) == 0x530, "playerState_s.meleeChargeEnt");
+static_assert(__builtin_offsetof(playerState_s, waterlevel) == 0x5B8, "playerState_s.waterlevel");
 static_assert(__builtin_offsetof(playerState_s, delta_angles) == 0x98, "playerState_s.delta_angles");
 static_assert(__builtin_offsetof(playerState_s, viewangles) == 0x1F8, "playerState_s.viewangles");
 static_assert(__builtin_offsetof(playerState_s, vehiclePos) == 0x478, "playerState_s.vehiclePos");
@@ -270,7 +311,13 @@ struct WeaponDef
 	unsigned char unknown48[T6_OFF(0x18, 0x18)];
 	int offhandClass;  // OFFHAND_CLASS_NONE (0) for a weapon that isn't an offhand
 	int offhandSlot;   // OffhandSlot: 3 equipment, 4 a specific use
-	unsigned char unknown68[T6_OFF(0x400, 0x5B0)];
+	unsigned char unknown68[T6_OFF(0x210, 0x36C)];
+	float fDuckedSprintCycleScale;
+	unsigned char unknown27C[T6_OFF(0x20, 0x20)];
+	float fSprintCycleScale;
+	unsigned char unknown2A0[T6_OFF(0x50, 0x50)];
+	float fDtpCycleScale;
+	unsigned char unknown2F4[T6_OFF(0x174, 0x1C8)];
 	int iFireTime;
 	unsigned char unknown46C[T6_OFF(0x18, 0x18)];
 	int iBurstDelayTime;
@@ -278,9 +325,12 @@ struct WeaponDef
 	int iReloadAddTime;
 	unsigned char unknown4A0[T6_OFF(0xC8, 0xC8)];
 	float stackFireAccuracyDecay;
-	unsigned char unknown56C[T6_OFF(0x20, 0x24)];
+	unsigned char unknown56C[T6_OFF(0x1C, 0x20)];
+	float moveSpeedScale;
 	float adsMoveSpeedScale;
-	unsigned char unknown590[T6_OFF(0x54, 0x54)];
+	unsigned char unknown590[T6_OFF(0x14, 0x14)];
+	float fAdsBobFactor;
+	unsigned char unknown5A8[T6_OFF(0x3C, 0x3C)];
 	float fAdsIdleAmount;
 	float fHipIdleAmount;
 	unsigned char unknown5EC[T6_OFF(0x10, 0x10)];
@@ -309,6 +359,11 @@ static_assert(__builtin_offsetof(WeaponDef, inventoryType) == T6_OFF(0x2C, 0x44)
 static_assert(__builtin_offsetof(WeaponDef, fireType) == T6_OFF(0x30, 0x48), "WeaponDef.fireType");
 static_assert(__builtin_offsetof(WeaponDef, iJamFireTime) == T6_OFF(0x44, 0x60), "WeaponDef.iJamFireTime");
 static_assert(__builtin_offsetof(WeaponDef, offhandClass) == T6_OFF(0x60, 0x7C), "WeaponDef.offhandClass");
+static_assert(__builtin_offsetof(WeaponDef, fDuckedSprintCycleScale) == T6_OFF(0x278, 0x3F0), "WeaponDef.fDuckedSprintCycleScale");
+static_assert(__builtin_offsetof(WeaponDef, fSprintCycleScale) == T6_OFF(0x29C, 0x414), "WeaponDef.fSprintCycleScale");
+static_assert(__builtin_offsetof(WeaponDef, fDtpCycleScale) == T6_OFF(0x2F0, 0x468), "WeaponDef.fDtpCycleScale");
+static_assert(__builtin_offsetof(WeaponDef, moveSpeedScale) == T6_OFF(0x588, 0x758), "WeaponDef.moveSpeedScale");
+static_assert(__builtin_offsetof(WeaponDef, fAdsBobFactor) == T6_OFF(0x5A4, 0x774), "WeaponDef.fAdsBobFactor");
 static_assert(__builtin_offsetof(WeaponDef, iFireTime) == T6_OFF(0x468, 0x634), "WeaponDef.iFireTime");
 static_assert(__builtin_offsetof(WeaponDef, offhandSlot) == T6_OFF(0x64, 0x80), "WeaponDef.offhandSlot");
 static_assert(__builtin_offsetof(WeaponDef, iBurstDelayTime) == T6_OFF(0x484, 0x650), "WeaponDef.iBurstDelayTime");

@@ -20,9 +20,10 @@ enum
 struct trajectory_t
 {
 	unsigned char trType;
-	unsigned char unknown1[0xC - 0x1];  // trTime, trDuration
+	int trTime;
+	int trDuration;
 	vec3_t trBase;
-	unsigned char unknown18[0x24 - 0x18];  // trDelta
+	vec3_t trDelta;
 };
 static_assert(sizeof(trajectory_t) == 0x24, "trajectory_t");
 
@@ -49,6 +50,13 @@ struct LerpEntityState
 			unsigned char unknown50[0x6E - 0x50];
 			unsigned short aiType;
 		} scriptMover;
+		struct
+		{
+			float steerYaw;
+			float bodyRoll;
+			unsigned char unknown58[0x68 - 0x58];  // gunnerAngles, or a quad rotor's arms
+			short bodyPitch;
+		} vehicle;
 		unsigned char unknown50[0x76 - 0x50];
 	} u;
 	short teamAndOwnerIndex;               // faction: the team in the low 4 bits
@@ -68,8 +76,12 @@ struct entityState_s
 	int number;
 	LerpEntityState lerp;
 	unsigned char unknown80[0x90 - 0x80];  // staticState ..
-	unsigned char hardlineTeam;            // un2.hardline.team; a script mover's killcam field of view
-	unsigned char unknown91[0xB8 - 0x91];
+	union
+	{
+		unsigned char hardlineTeam;        // un2.hardline.team; a script mover's killcam field of view
+		short animState;                   // un2.animState.state: a player's vehicle's flags
+	};
+	unsigned char unknown92[0xB8 - 0x92];
 	clientLinkInfo_t clientLinkInfo;
 	unsigned char unknownBC[0xD8 - 0xBC];
 	short eType;  // MSG_ReadDeltaEntity (Store 1403B0CA5) writes it and picks the entity's field list by it

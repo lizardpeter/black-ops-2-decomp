@@ -1910,6 +1910,21 @@ t6mp_msstore	1404397C0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_backgrou
 t6mp_msstore	1404398E0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_highlightTexture; tests/differential/test_ui_shared.py
 t6mp_msstore	140439A00	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_onListboxSelectionChange; tests/differential/test_ui_shared.py
 t6mp_msstore	140439A90	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_ui3dWindowId; tests/differential/test_ui_shared.py
+t6mp_msstore	14018C860	matches	src/cgame/cg_weapons_shield_store.cpp	CG_ViewmodelShieldHitPosition; tests/differential/test_bg_movement.py
+t6mp_msstore	140541020	matches	src/physics/phys_colgeom_visitor_store.cpp	update@?$colgeom_visitor_inlined_t@$0BCM; tests/differential/test_bg_movement.py
+t6mp_msstore	1406108E0	matches	src/bgame/bg_dtp_store.cpp	Dtp_Interrupt; tests/differential/test_bg_movement.py
+t6mp_msstore	140610C50	matches	src/bgame/bg_dtp_store.cpp	Dtp_CanMove; tests/differential/test_bg_movement.py
+t6mp_msstore	140621E40	matches	src/bgame/bg_misc_store.cpp	BG_LerpHudColors; tests/differential/test_bg_movement.py
+t6mp_msstore	140621F30	matches	src/bgame/bg_misc_store.cpp	BG_LoadShellShockDvars; tests/differential/test_bg_movement.py
+t6mp_msstore	140624410	matches	src/bgame/bg_pmove_store.cpp	PM_GetEffectiveStance; tests/differential/test_bg_movement.py
+t6mp_msstore	14062A100	matches	src/bgame/bg_pmove_store.cpp	PM_GetMaxSpeed; tests/differential/test_bg_movement.py
+t6mp_msstore	14062A2D0	matches	src/bgame/bg_pmove_store.cpp	BG_CalcBob; tests/differential/test_bg_movement.py
+t6mp_msstore	14062DFE0	matches	src/bgame/bg_pmove_store.cpp	PM_MeleeChargeClear; tests/differential/test_bg_movement.py
+t6mp_msstore	14062E150	matches	src/bgame/bg_pmove_store.cpp	PM_IsValidCharge; tests/differential/test_bg_movement.py
+t6mp_msstore	140640200	matches	src/bgame/bg_vehicle_store.cpp	BG_VehicleGroundTrace; tests/differential/test_bg_movement.py
+t6mp_msstore	1406404B0	matches	src/bgame/bg_vehicle_store.cpp	BG_VehicleClipVelocity; tests/differential/test_bg_movement.py
+t6mp_msstore	140641FA0	matches	src/bgame/bg_vehicle_store.cpp	BG_VehicleGroundMove; tests/differential/test_bg_movement.py
+t6mp_msstore	140643E30	matches	src/bgame/bg_vehicle_store.cpp	BG_PlayerStateToVehicleState; tests/differential/test_bg_movement.py
 t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
 t6zm_msstore	1400A9AB0	matches	src/aim_assist/aim_assist.cpp	AimAssist_VirtualToScreenX (name made up; the same code as Store MP 1400A9AB0 (tools/match/twins.py)

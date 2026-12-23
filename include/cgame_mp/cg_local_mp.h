@@ -12,7 +12,11 @@
 // The scene the cgame renders this frame (0x170E0 bytes in the server PDB's x64 layout); only its fog bank.
 struct refdef_t
 {
-	unsigned char unknown0[0x16E22];
+	unsigned char unknown0[0x34];
+	vec3_t vieworg;
+	unsigned char unknown40[0x44 - 0x40];
+	vec3_t viewaxis[3];
+	unsigned char unknown68[0x16E22 - 0x68];
 	unsigned short worldFogMode;
 	unsigned char unknown16E24[0x170E0 - 0x16E24];
 };
