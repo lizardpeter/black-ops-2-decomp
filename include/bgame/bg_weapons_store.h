@@ -64,7 +64,6 @@ enum
 	EV_CANNOTPLANT = 0xD5,            // entity_event_t
 	PMF_PRONE = 0x1,                  // playerState_s.pm_flags
 	PMF_THROWING = 0x200,             // descriptive: PM_Weapon_OffHandEnd clears it
-	PMF_DTP = 0x200000,               // diving to prone (Dtp_CanMove)
 
 	WEAPON_FILE_BUFFER_SIZE = 0x5000,
 
