@@ -21,7 +21,7 @@ FIELDS = ("magic source_crc include_offset animtree_offset cseg_offset stringtab
 # What follows each opcode, by the numbers of clientscript/cscr_vm.cpp's enum (analysis/CoDMPServer_PC/pdb/types.h).
 OPERANDS = {}
 for _kind, _opcodes in {
-    "byte": (0x04, 0x05, 0x18, 0x19, 0x1B, 0x23, 0x24, 0x27, 0x2F, 0x31, 0x33, 0x35, 0x5E),
+    "byte": (0x04, 0x05, 0x18, 0x19, 0x1B, 0x23, 0x24, 0x27, 0x2F, 0x31, 0x33, 0x35, 0x54, 0x5E),
     "short": (0x06, 0x07, 0x0A, 0x0B, 0x20, 0x21, 0x22),
     "word": (0x08, 0x09, 0x5C),
     "vector": (0x0C,),
@@ -83,6 +83,21 @@ class Script:
 
     def words(self, at, count):
         return list(struct.unpack_from(f"<{count}I", self.data, at))
+
+    def parts(self):
+        """(start, rank, size, header field) of everything the header points at, in the order they are stored. What
+        is between them is text."""
+        return sorted([
+            (self.include_offset, 0, 4 * self.include_count, "include_offset"),
+            (self.cseg_offset, 1, self.cseg_size, "cseg_offset"),
+            (self.exports_offset, 2, 12 * self.exports_count, "exports_offset"),
+            (self.imports_offset, 3, self.imports_end - self.imports_offset, "imports_offset"),
+            (self.animtree_offset, 4, self.animtrees_end - self.animtree_offset, "animtree_offset"),
+            (self.stringtablefixup_offset, 5, self.strings_end - self.stringtablefixup_offset,
+             "stringtablefixup_offset"),
+            (self.fixup_offset, 6, 0, "fixup_offset"),
+            (self.profile_offset, 7, 0, "profile_offset"),
+        ])
 
     def text(self, offset):
         return self.data[offset:self.data.index(b"\0", offset)].decode("latin1")
@@ -251,18 +266,7 @@ def rewrite(data, source, target):
             raise ScriptError(f"a table names {position:X}, which is not an instruction or operand")
         return moved[position]
 
-    # Every part that is written again, in the order they are stored; what is between them, all text, is copied.
-    parts = sorted([
-        (script.include_offset, 0, 4 * script.include_count, "include_offset"),
-        (script.cseg_offset, 1, script.cseg_size, "cseg_offset"),
-        (script.exports_offset, 2, 12 * script.exports_count, "exports_offset"),
-        (script.imports_offset, 3, script.imports_end - script.imports_offset, "imports_offset"),
-        (script.animtree_offset, 4, script.animtrees_end - script.animtree_offset, "animtree_offset"),
-        (script.stringtablefixup_offset, 5, script.strings_end - script.stringtablefixup_offset,
-         "stringtablefixup_offset"),
-        (script.fixup_offset, 6, 0, "fixup_offset"),
-        (script.profile_offset, 7, 0, "profile_offset"),
-    ])
+    parts = script.parts()
     grown = len(output) - script.cseg_size
 
     def text(offset):
@@ -302,6 +306,20 @@ def rewrite(data, source, target):
     result += data[at:]
     HEADER.pack_into(result, 0, *(header[name] for name in FIELDS))
     return bytes(result)
+
+
+def in_zone(zone, pointer):
+    """name -> compiled script, for every one in a zone's data. Each follows its name, and that its ScriptParseTree;
+    `pointer` is the size of a pointer there."""
+    out, at = {}, zone.find(MAGIC)
+    while at >= 0:
+        name = zone.rindex(b"\xff", 0, at) + pointer - 3        # the pointer before it is FFFFFFFF, "in place"
+        length = struct.unpack_from("<I", zone, name - 2 * pointer)[0]
+        if length < HEADER.size:
+            raise ScriptError(f"no ScriptParseTree in front of the script at {at:X}")
+        out[zone[name:at - 1].decode("ascii")] = bytes(zone[at:at + length])
+        at = zone.find(MAGIC, at + length)
+    return out
 
 
 def words(values):

@@ -45,13 +45,22 @@ def check_static_models(ctx):
 
 
 def check_depth_pass(ctx):
+    """Whatever time was left standing, the pass draws as from none (the original, from none: P0108's test)."""
     c = F.case(rs, "R_DrawSurfsDepthOnly")
-    n = 0
-    for inp in c["inputs"]:
-        got = F.run(ctx, ctx.enhanced(c["name"]), c, inp["args"], inp["setup"])
-        want = F.run(ctx, ctx.original(c["name"]), c, inp["args"], inp["setup"]) if not isinstance(got[0], str) else got
-        n += got[0] == want[0] and got[3] == want[3]
-    assert n >= len(c["inputs"]) // 2, (n, len(c["inputs"]))
+    fn = ctx.enhanced(c["name"])
+    surfaces, = rs._depth_inputs(([(6, 1, 1, 65), (8, 1, 1, 81)], {}))
+
+    def run(function, stale):
+        def setup(w):
+            surfaces["setup"](w)
+            w.write(rs.SOURCE_STATE + MATERIAL_TIME, struct.pack("<f", stale))
+        got = F.run(ctx, function, c, surfaces["args"], setup)
+        assert not isinstance(got[0], str), got[0]
+        return [got[2].get(rs.SOURCE_STATE + 0x800 + 16 * 25 + i) for i in range(16)], got[3]
+    clean = run(fn, 0.0)
+    for stale in (0.5, 0.25, -3.0):
+        assert run(fn, stale) == clean, stale
+    assert run(ctx.original(c["name"]), 0.0) == clean
 
 
 def check_mesh_slots(ctx):
