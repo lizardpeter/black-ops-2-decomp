@@ -18,7 +18,7 @@
 #include "client/client.h"
 #include "client/cl_parse.h"
 #include "clientscript/cscr_stringlist.h"
-#include "clientscript/cscr_variable.h"
+#include "clientscript/cscr_vm.h"
 #include "live/live.h"
 #include "qcommon/qcommon.h"
 #include "ui/ui.h"
@@ -154,45 +154,7 @@ void FX_PlayOrientedEffect(LocalClientNum_t localClientNum, const FxEffectDef *d
                            const vec3_t *origin, const vec3_t *axis);
 void UnitQuatToAxis(const float *quat, float (*axis)[3]);
 bool CL_LocalClient_IsActive(LocalClientNum_t localClientNum);  // client/splitscreen.cpp
-// clientscript/cscr_vm.cpp: the Store's VM state per instance (0x4440 bytes; a value is 8 bytes there)
-struct VariableValue
-{
-	int type;
-	union
-	{
-		int intValue;
-		float floatValue;
-		unsigned int stringValue;
-	} u;
-};
-static_assert(sizeof(VariableValue) == 8, "VariableValue (Store)");
-enum
-{
-	VAR_STRING = 2,
-	VAR_FLOAT = 6,
-	VAR_INTEGER = 7,
-};
-struct scrVmPub_t
-{
-	unsigned int *localVars;
-	VariableValue *maxstack;
-	int function_count;
-	void *function_frame;
-	VariableValue *top;
-	bool debugCode;
-	bool abort_on_error;
-	bool terminal_error;
-	bool block_execution;
-	unsigned int inparamcount;
-	unsigned int outparamcount;
-	unsigned char unknown34[0x4440 - 0x34];
-};
-static_assert(sizeof(scrVmPub_t) == 0x4440, "scrVmPub_t (Store)");
-static_assert(__builtin_offsetof(scrVmPub_t, top) == 0x20, "scrVmPub_t.top");
-static_assert(__builtin_offsetof(scrVmPub_t, inparamcount) == 0x2C, "scrVmPub_t.inparamcount");
-extern scrVmPub_t gScrVmPub[SCRIPT_INSTANCE_MAX];
-void Scr_ClearOutParams(scriptInstance_t inst);
-void Scr_AddString(scriptInstance_t inst, const char *value);
+// clientscript/cscr_vm.cpp
 unsigned short Scr_ExecThread(scriptInstance_t inst, unsigned __int64 handle, unsigned int paramcount);
 void Scr_FreeThread(scriptInstance_t inst, unsigned short handle);
 void Sys_Error(const char *error, ...);
@@ -320,7 +282,7 @@ static VariableValue *IncInParam(scriptInstance_t inst)
 }
 
 // 008478E0  clientscript/cscr_vm.cpp (inlined)
-static void Scr_AddInt(scriptInstance_t inst, int value)
+static void Scr_PushInt(scriptInstance_t inst, int value)
 {
 	VariableValue *top = IncInParam(inst);
 	top->type = VAR_INTEGER;
@@ -328,7 +290,7 @@ static void Scr_AddInt(scriptInstance_t inst, int value)
 }
 
 // 00847920  clientscript/cscr_vm.cpp (inlined)
-static void Scr_AddFloat(scriptInstance_t inst, float value)
+static void Scr_PushFloat(scriptInstance_t inst, float value)
 {
 	VariableValue *top = IncInParam(inst);
 	top->type = VAR_FLOAT;
@@ -437,7 +399,7 @@ static void CG_ParseExploderCommand(LocalClientNum_t localClientNum, int explode
 	unsigned __int64 handle = cg_scr_mp_data.deactivateexploder;
 	if (!CL_LocalClient_IsFirstActive(localClientNum) || !activate || !handle)
 		return;
-	Scr_AddInt(SCRIPTINSTANCE_CLIENT, exploderId < 0 ? -exploderId : exploderId);
+	Scr_PushInt(SCRIPTINSTANCE_CLIENT, exploderId < 0 ? -exploderId : exploderId);
 	if (exploderId > 0)
 		handle = activate;
 	Scr_FreeThread(SCRIPTINSTANCE_CLIENT, Scr_ExecThread(SCRIPTINSTANCE_CLIENT, handle, 1));
@@ -450,18 +412,18 @@ static void CG_ParseAirsupport(LocalClientNum_t localClientNum, float x, float y
 {
 	if (!cg_scr_mp_data.airsupport)
 		return;
-	Scr_AddInt(SCRIPTINSTANCE_CLIENT, height);
-	Scr_AddInt(SCRIPTINSTANCE_CLIENT, serverTime);
+	Scr_PushInt(SCRIPTINSTANCE_CLIENT, height);
+	Scr_PushInt(SCRIPTINSTANCE_CLIENT, serverTime);
 	Scr_AddString(SCRIPTINSTANCE_CLIENT, exitType);
-	Scr_AddInt(SCRIPTINSTANCE_CLIENT, owner);
+	Scr_PushInt(SCRIPTINSTANCE_CLIENT, owner);
 	Scr_AddString(SCRIPTINSTANCE_CLIENT, teamFaction);
 	Scr_AddString(SCRIPTINSTANCE_CLIENT, team);
-	Scr_AddInt(SCRIPTINSTANCE_CLIENT, yaw);
+	Scr_PushInt(SCRIPTINSTANCE_CLIENT, yaw);
 	Scr_AddString(SCRIPTINSTANCE_CLIENT, type);
-	Scr_AddFloat(SCRIPTINSTANCE_CLIENT, z);
-	Scr_AddFloat(SCRIPTINSTANCE_CLIENT, y);
-	Scr_AddFloat(SCRIPTINSTANCE_CLIENT, x);
-	Scr_AddInt(SCRIPTINSTANCE_CLIENT, localClientNum);
+	Scr_PushFloat(SCRIPTINSTANCE_CLIENT, z);
+	Scr_PushFloat(SCRIPTINSTANCE_CLIENT, y);
+	Scr_PushFloat(SCRIPTINSTANCE_CLIENT, x);
+	Scr_PushInt(SCRIPTINSTANCE_CLIENT, localClientNum);
 	Scr_FreeThread(SCRIPTINSTANCE_CLIENT, Scr_ExecThread(SCRIPTINSTANCE_CLIENT, cg_scr_mp_data.airsupport, 12));
 }
 
@@ -484,7 +446,7 @@ static void CG_ParseClientSystemStateChange(LocalClientNum_t localClientNum, int
 	}
 	Scr_AddStringInline(SCRIPTINSTANCE_CLIENT, str);
 	Scr_AddString(SCRIPTINSTANCE_CLIENT, Info_ValueForKey(CL_GetConfigString(sysIndex + 1000), "n"));
-	Scr_AddInt(SCRIPTINSTANCE_CLIENT, localClientNum);
+	Scr_PushInt(SCRIPTINSTANCE_CLIENT, localClientNum);
 	Scr_FreeThread(SCRIPTINSTANCE_CLIENT,
 	               Scr_ExecThread(SCRIPTINSTANCE_CLIENT, cg_scr_data.clientsysstatechange, 3));
 }

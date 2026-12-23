@@ -1042,6 +1042,34 @@ t6sp_msstore	14070B530	matches	src/demonware/bd_http_response.cpp	BdHttpStatusNa
 t6sp_msstore	14071CE80	matches	src/win32/win_http_client.cpp	XCurlAddRequest; the same code as Store MP 14088A0D0 (tools/match/twins.py)
 t6sp_msstore	14071D760	matches	src/win32/win_http_client.cpp	XCurlProcessQueue; the same code as Store MP 14088A9B0 (tools/match/twins.py)
 t6sp_msstore	14071F3B0	matches	src/win32/win_http_client.cpp	WinHttpInitializeRequest; the same code as Store MP 14088C600 (tools/match/twins.py)
+t6sp_msstore	140275810	matches	src/game/g_scr_main_store.cpp	HECmd_GetHudElem; the same code as Store MP 1402918B0 (tools/match/twins.py)
+t6sp_msstore	14028F000	matches	src/game/g_scr_main_store.cpp	Missile_GetFreeAttractor; the same code as Store MP 1402A94D0 (tools/match/twins.py)
+t6sp_msstore	14028F4D0	matches	src/game/g_scr_main_store.cpp	Scr_MissileDeleteAttractor; the same code as Store MP 1402A99A0 (tools/match/twins.py)
+t6sp_msstore	1402A47E0	matches	src/game/g_scr_main_store.cpp	GScr_CreatePrintChannel; the same code as Store MP 1402BABB0 (tools/match/twins.py)
+t6sp_msstore	1402A67B0	matches	src/game/g_scr_main_store.cpp	GScr_SendAIScriptKeys; the same code as Store MP 1402BCBC0 (tools/match/twins.py)
+t6sp_msstore	1402ABFA0	matches	src/game/g_scr_main_store.cpp	Scr_SoundFade; the same code as Store MP 1402C6180 (tools/match/twins.py)
+t6sp_msstore	1402AD340	matches	src/game/g_scr_main_store.cpp	GScr_IsEMPJammed; the same code as Store MP 1402C75B0 (tools/match/twins.py)
+t6sp_msstore	1402AF7D0	matches	src/game/g_scr_main_store.cpp	ScrCmd_SendAIScriptVals; the same code as Store MP 1402C9AD0 (tools/match/twins.py)
+t6sp_msstore	1402E3C90	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetSeatFiringOrigin; the same code as Store MP 14032E130 (tools/match/twins.py)
+t6sp_msstore	1402E3D10	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetSeatFiringAngles; the same code as Store MP 14032E1B0 (tools/match/twins.py)
+t6sp_msstore	1402F1520	matches	src/game/actor_script_cmd_store.cpp	Scr_UnsetTurretNode; the same code as Store MP 14054E690 (tools/match/twins.py)
+t6sp_msstore	1402F4980	matches	src/game/actor_script_cmd_store.cpp	Scr_SetEnableNode; the same code as Store MP 140551D90 (tools/match/twins.py)
+t6sp_msstore	1402F5080	matches	src/game/actor_script_cmd_store.cpp	Scr_GetPathnode; the same code as Store MP 140552600 (tools/match/twins.py)
+t6sp_msstore	1404D91E0	matches	src/clientscript/cscr_vm_store.cpp	Scr_ClearOutParams; the same code as Store MP 140513100 (tools/match/twins.py)
+t6sp_msstore	1404E29A0	matches	src/clientscript/cscr_vm_store.cpp	Scr_IsSystemActive; the same code as Store MP 14051C970 (tools/match/twins.py)
+t6sp_msstore	1404E29D0	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetInt; the same code as Store MP 14051C9A0 (tools/match/twins.py)
+t6sp_msstore	1404E2D10	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetFloat; the same code as Store MP 14051CCE0 (tools/match/twins.py)
+t6sp_msstore	1404E2E00	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetConstString; the same code as Store MP 14051CDD0 (tools/match/twins.py)
+t6sp_msstore	1404E34D0	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetObject; the same code as Store MP 14051D490 (tools/match/twins.py)
+t6sp_msstore	1404E35B0	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetTypeName; the same code as Store MP 14051D570 (tools/match/twins.py)
+t6sp_msstore	1404E3640	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetPointerType; the same code as Store MP 14051D600 (tools/match/twins.py)
+t6sp_msstore	1404E3720	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddInt; the same code as Store MP 14051D6E0 (tools/match/twins.py)
+t6sp_msstore	1404E3800	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddObject; the same code as Store MP 14051D750 (tools/match/twins.py)
+t6sp_msstore	1404E3890	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddString; the same code as Store MP 14051D7E0 (tools/match/twins.py)
+t6sp_msstore	1404E3920	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddIString; the same code as Store MP 14051D870 (tools/match/twins.py)
+t6sp_msstore	1404E39B0	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddConstString; the same code as Store MP 14051D900 (tools/match/twins.py)
+t6sp_msstore	1404E3AF0	matches	src/clientscript/cscr_vm_store.cpp	Scr_MakeArray; the same code as Store MP 14051DB20 (tools/match/twins.py)
+t6sp_msstore	1404E3CF0	matches	src/clientscript/cscr_vm_store.cpp	Scr_SetErrorMessage; the same code as Store MP 14051DD10 (tools/match/twins.py)
 t6mp_msstore	140766860	matches	src/gfx_d3d/r_state_store.cpp	R_HW_SetDepthStencilState; tests/differential/test_r_state.py
 t6mp_msstore	14072B540	matches	src/gfx_d3d/rb_backend_store.cpp	RB_DrawFullSceneTri; tests/differential/test_r_state.py
 t6mp_msstore	14072B6D0	matches	src/gfx_d3d/rb_backend_store.cpp	RB_DrawSW4Quads; tests/differential/test_r_state.py
@@ -1522,6 +1550,117 @@ t6mp_msstore	14016B050	matches	src/cgame_mp/cg_view_mp_store.cpp	CG_KickAngles; 
 t6zm_msstore	14016E1D0	matches	src/cgame_mp/cg_view_mp_store.cpp	CG_KickAngles; tests/differential/test_bg_weapons_view.py
 t6mp_msstore	140585250	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6mp_msstore	1407EBA20	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
+t6mp_msstore	14025D100	matches	src/game/g_scr_main_store.cpp	VehicleScr_ReadOnly; tests/differential/test_script_commands.py
+t6mp_msstore	14026A4F0	matches	src/game/g_scr_main_store.cpp	ClientScr_ReadOnly; tests/differential/test_script_commands.py
+t6mp_msstore	14026B490	matches	src/game/g_scr_main_store.cpp	ClientScr_SetForceSpectatorClient; tests/differential/test_script_commands.py
+t6mp_msstore	1402918B0	matches	src/game/g_scr_main_store.cpp	HECmd_GetHudElem; tests/differential/test_script_commands.py
+t6mp_msstore	1402A1CF0	matches	src/game_mp/g_trigger_mp_store.cpp	SP_info_volume; tests/differential/test_script_commands.py
+t6mp_msstore	1402A94D0	matches	src/game/g_scr_main_store.cpp	Missile_GetFreeAttractor; tests/differential/test_script_commands.py
+t6mp_msstore	140512F60	matches	src/clientscript/cscr_vm_store.cpp	Scr_Shutdown; tests/differential/test_cscr_vm.py
+t6mp_msstore	140513100	matches	src/clientscript/cscr_vm_store.cpp	Scr_ClearOutParams; tests/differential/test_cscr_vm.py
+t6mp_msstore	140513230	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetTeam; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051C970	matches	src/clientscript/cscr_vm_store.cpp	Scr_IsSystemActive; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051C9A0	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetInt; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051CCE0	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetFloat; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051CDD0	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetConstString; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051D030	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetConstIString; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051D490	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetObject; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051D570	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetTypeName; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051D600	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetPointerType; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051D6E0	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddInt; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051D750	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddObject; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051D7E0	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddString; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051D870	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddIString; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051D900	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddConstString; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051DB20	matches	src/clientscript/cscr_vm_store.cpp	Scr_MakeArray; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051DBA0	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddArray; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051DC60	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddArrayStringIndexed; tests/differential/test_cscr_vm.py
+t6mp_msstore	14051DD10	matches	src/clientscript/cscr_vm_store.cpp	Scr_SetErrorMessage; tests/differential/test_cscr_vm.py
+t6mp_msstore	1402A99A0	matches	src/game/g_scr_main_store.cpp	Scr_MissileDeleteAttractor; tests/differential/test_script_commands.py
+t6mp_msstore	1402BAA00	matches	src/game_mp/g_scr_main_mp_store.cpp	Helicopter_Think; tests/differential/test_script_commands.py
+t6mp_msstore	1402BAB80	matches	src/game/g_scr_main_store.cpp	GScr_Throw; tests/differential/test_script_commands.py
+t6mp_msstore	1402BABB0	matches	src/game/g_scr_main_store.cpp	GScr_CreatePrintChannel; tests/differential/test_script_commands.py
+t6mp_msstore	1402BB5F0	matches	src/game/g_scr_main_store.cpp	GScr_BBPostDemoStreamStatsForRound; tests/differential/test_script_commands.py
+t6mp_msstore	1402BCBC0	matches	src/game/g_scr_main_store.cpp	GScr_SendAIScriptKeys; tests/differential/test_script_commands.py
+t6mp_msstore	1402C6180	matches	src/game/g_scr_main_store.cpp	Scr_SoundFade; tests/differential/test_script_commands.py
+t6mp_msstore	1402C75B0	matches	src/game/g_scr_main_store.cpp	GScr_IsEMPJammed; tests/differential/test_script_commands.py
+t6mp_msstore	1402C7700	matches	src/game/g_scr_main_store.cpp	Scr_GetTeamFlags; tests/differential/test_script_commands.py
+t6mp_msstore	1402C9460	matches	src/game/g_scr_main_store.cpp	GetEntity; tests/differential/test_script_commands.py
+t6mp_msstore	1402C9AD0	matches	src/game/g_scr_main_store.cpp	ScrCmd_SendAIScriptVals; tests/differential/test_script_commands.py
+t6mp_msstore	1402C9B40	matches	src/game/g_scr_main_store.cpp	GScr_SetupLightEntity; tests/differential/test_script_commands.py
+t6mp_msstore	1402CA3C0	matches	src/game/g_scr_main_store.cpp	GScr_SetSpawnerTeam; tests/differential/test_script_commands.py
+t6mp_msstore	1402CA690	matches	src/game/g_scr_main_store.cpp	ScrCmd_Unlink; tests/differential/test_script_commands.py
+t6mp_msstore	1402CC7C0	matches	src/game/g_scr_main_store.cpp	GScr_SetTurretSpinning; tests/differential/test_script_commands.py
+t6mp_msstore	1402CCB90	matches	src/game/g_scr_main_store.cpp	GScr_SetCharacterIndex; tests/differential/test_script_commands.py
+t6mp_msstore	1402CCC10	matches	src/game/g_scr_main_store.cpp	GScr_UsePlayerFootstepTable; tests/differential/test_script_commands.py
+t6mp_msstore	1402D1D40	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_PrecacheTurret; tests/differential/test_script_commands.py
+t6mp_msstore	1402D2170	matches	src/game_mp/g_scr_main_mp_store.cpp	ScrCmd_ReportUser; tests/differential/test_script_commands.py
+t6mp_msstore	1402D21E0	matches	src/game_mp/g_scr_main_mp_store.cpp	ScrCmd_SetMoveSpeedScale; tests/differential/test_script_commands.py
+t6mp_msstore	1402D2C50	matches	src/game_mp/g_scr_main_mp_store.cpp	ScrCmd_GetEye; tests/differential/test_script_commands.py
+t6mp_msstore	1402D63D0	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_ConnectPaths; tests/differential/test_script_commands.py
+t6mp_msstore	1402D67C0	matches	src/game_mp/g_scr_main_mp_store.cpp	Scr_SetStableMissile; tests/differential/test_script_commands.py
+t6mp_msstore	1402D7040	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_SetFOVForKillcam; tests/differential/test_script_commands.py
+t6mp_msstore	1402D7300	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_UseTriggerRequireLookAt; tests/differential/test_script_commands.py
+t6mp_msstore	1402DDCE0	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_SetWorldFogActiveBank; tests/differential/test_script_commands.py
+t6mp_msstore	1402DEB90	matches	src/game_mp/g_scr_main_mp_store.cpp	Scr_PrecacheModel; tests/differential/test_script_commands.py
+t6mp_msstore	1402DEDE0	matches	src/game_mp/g_scr_main_mp_store.cpp	Scr_PrecacheShader; tests/differential/test_script_commands.py
+t6mp_msstore	1402DEE70	matches	src/game_mp/g_scr_main_mp_store.cpp	Scr_PrecacheString; tests/differential/test_script_commands.py
+t6mp_msstore	1402DEED0	matches	src/game_mp/g_scr_main_mp_store.cpp	Scr_PrecacheRumble; tests/differential/test_script_commands.py
+t6mp_msstore	1402E19E0	matches	src/game_mp/g_scr_main_mp_store.cpp	Scr_PredictSpawnPoint; tests/differential/test_script_commands.py
+t6mp_msstore	1402E3190	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_SetTeamScore; tests/differential/test_script_commands.py
+t6mp_msstore	1402E3230	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_SetClientNameMode; tests/differential/test_script_commands.py
+t6mp_msstore	1402E3F60	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_GetTagOrigin; tests/differential/test_script_commands.py
+t6mp_msstore	1402E3FA0	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_GetTagAngles; tests/differential/test_script_commands.py
+t6mp_msstore	1402E50C0	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_MapRestart; tests/differential/test_script_commands.py
+t6mp_msstore	1402E5140	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_MissionFailed; tests/differential/test_script_commands.py
+t6mp_msstore	1402E5390	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_AddTestClient; tests/differential/test_script_commands.py
+t6mp_msstore	1402E6780	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_BanPlayer; tests/differential/test_script_commands.py
+t6mp_msstore	1402E9D60	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_isTestClient; tests/differential/test_script_commands.py
+t6mp_msstore	1402EAFB0	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_MakeGrenadeDud; tests/differential/test_script_commands.py
+t6mp_msstore	1402EBF70	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_SetTeam; tests/differential/test_script_commands.py
+t6mp_msstore	1402EBFD0	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_GetTeam; tests/differential/test_script_commands.py
+t6mp_msstore	1402EDF80	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_RemoveInfluencer; tests/differential/test_script_commands.py
+t6mp_msstore	1402EDFE0	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_EnableInfluencer; tests/differential/test_script_commands.py
+t6mp_msstore	1402EE050	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_SetInfluencerTeamMask; tests/differential/test_script_commands.py
+t6mp_msstore	1402F2280	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_ClearClientFlag; tests/differential/test_script_commands.py
+t6mp_msstore	1402F2830	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_IsSprinting; tests/differential/test_script_commands.py
+t6mp_msstore	1402F7850	matches	src/game_mp/g_trigger_mp_store.cpp	SP_script_origin; tests/differential/test_script_commands.py
+t6mp_msstore	1402F8EF0	matches	src/game/g_scr_main_store.cpp	Scr_ReadOnlyField; tests/differential/test_script_commands.py
+t6mp_msstore	140306240	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_multiple; tests/differential/test_script_commands.py
+t6mp_msstore	140306CB0	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_hurt; tests/differential/test_script_commands.py
+t6mp_msstore	140306D30	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_once; tests/differential/test_script_commands.py
+t6mp_msstore	140307850	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_lookat; tests/differential/test_script_commands.py
+t6mp_msstore	1403078E0	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_ik_playerclip_terrain; tests/differential/test_script_commands.py
+t6mp_msstore	14031CCC0	matches	src/game/g_vehicle_script_cmd_store.cpp	VEH_GetOccupantsTeam; tests/differential/test_script_commands.py
+t6mp_msstore	140327E80	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetModel; tests/differential/test_script_commands.py
+t6mp_msstore	140329150	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_SetBrake; tests/differential/test_script_commands.py
+t6mp_msstore	1403291D0	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetBrake; tests/differential/test_script_commands.py
+t6mp_msstore	140329270	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetHandBrake; tests/differential/test_script_commands.py
+t6mp_msstore	140329310	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetScriptBrake; tests/differential/test_script_commands.py
+t6mp_msstore	14032A3C0	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_SetVehicleLookatText; tests/differential/test_script_commands.py
+t6mp_msstore	14032A420	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_NearGoalNotifyDist; tests/differential/test_script_commands.py
+t6mp_msstore	14032BAA0	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetGunnerTargetVec; tests/differential/test_script_commands.py
+t6mp_msstore	14032BCF0	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_ClearGunnerTarget; tests/differential/test_script_commands.py
+t6mp_msstore	14032BD90	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_SetGunnerTurretOnTargetRange; tests/differential/test_script_commands.py
+t6mp_msstore	14032E130	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetSeatFiringOrigin; tests/differential/test_script_commands.py
+t6mp_msstore	14032E1B0	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetSeatFiringAngles; tests/differential/test_script_commands.py
+t6mp_msstore	140335EB0	matches	src/game/g_scr_main_store.cpp	G_SelectWeapon; tests/differential/test_script_commands.py
+t6mp_msstore	140534F20	matches	src/game/g_scr_main_store.cpp	ActorScr_ReadOnly; tests/differential/test_script_commands.py
+t6mp_msstore	1405350D0	matches	src/game/actor_script_cmd_store.cpp	ActorScr_SetAlertLevel; tests/differential/test_script_commands.py
+t6mp_msstore	1405411D0	matches	src/game/actor_script_cmd_store.cpp	Actor_Get; tests/differential/test_script_commands.py
+t6mp_msstore	140541950	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_TrimPathToAttack; tests/differential/test_script_commands.py
+t6mp_msstore	1405435C0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_TraverseMode; tests/differential/test_script_commands.py
+t6mp_msstore	1405441E0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_GetAnglesToLikelyEnemyPath; tests/differential/test_script_commands.py
+t6mp_msstore	140544770	matches	src/game/actor_script_cmd_store.cpp	ScrCmd_animcustom; tests/differential/test_script_commands.py
+t6mp_msstore	140546210	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_SetPotentialThreat; tests/differential/test_script_commands.py
+t6mp_msstore	140546290	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_ClearPotentialThreat; tests/differential/test_script_commands.py
+t6mp_msstore	140546390	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_SetFlashBanged; tests/differential/test_script_commands.py
+t6mp_msstore	140546760	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_AllowPitchAngle; tests/differential/test_script_commands.py
+t6mp_msstore	1405468B0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_StartScriptedAnim; tests/differential/test_script_commands.py
+t6mp_msstore	14054E690	matches	src/game/actor_script_cmd_store.cpp	Scr_UnsetTurretNode; tests/differential/test_script_commands.py
+t6mp_msstore	140551D90	matches	src/game/actor_script_cmd_store.cpp	Scr_SetEnableNode; tests/differential/test_script_commands.py
+t6mp_msstore	140552600	matches	src/game/actor_script_cmd_store.cpp	Scr_GetPathnode; tests/differential/test_script_commands.py
+t6mp_msstore	140559F50	matches	src/game/g_scr_main_store.cpp	SentientScr_ReadOnly; tests/differential/test_script_commands.py
 t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
 t6zm_msstore	1400A9AB0	matches	src/aim_assist/aim_assist.cpp	AimAssist_VirtualToScreenX (name made up; the same code as Store MP 1400A9AB0 (tools/match/twins.py)
@@ -1930,3 +2069,105 @@ t6zm_msstore	1408762D0	matches	src/demonware/bd_http_response.cpp	BdHttpStatusNa
 t6zm_msstore	140887BC0	matches	src/win32/win_http_client.cpp	XCurlAddRequest; the same code as Store MP 14088A0D0 (tools/match/twins.py)
 t6zm_msstore	1408884A0	matches	src/win32/win_http_client.cpp	XCurlProcessQueue; the same code as Store MP 14088A9B0 (tools/match/twins.py)
 t6zm_msstore	14088A0F0	matches	src/win32/win_http_client.cpp	WinHttpInitializeRequest; the same code as Store MP 14088C600 (tools/match/twins.py)
+t6zm_msstore	140269ED0	matches	src/game/g_scr_main_store.cpp	ClientScr_SetForceSpectatorClient; the same code as Store MP 14026B490 (tools/match/twins.py)
+t6zm_msstore	14028FDC0	matches	src/game/g_scr_main_store.cpp	HECmd_GetHudElem; the same code as Store MP 1402918B0 (tools/match/twins.py)
+t6zm_msstore	1402A0170	matches	src/game_mp/g_trigger_mp_store.cpp	SP_info_volume; the same code as Store MP 1402A1CF0 (tools/match/twins.py)
+t6zm_msstore	1402A7A40	matches	src/game/g_scr_main_store.cpp	Missile_GetFreeAttractor; the same code as Store MP 1402A94D0 (tools/match/twins.py)
+t6zm_msstore	1402A7F10	matches	src/game/g_scr_main_store.cpp	Scr_MissileDeleteAttractor; the same code as Store MP 1402A99A0 (tools/match/twins.py)
+t6zm_msstore	1402B9040	matches	src/game_mp/g_scr_main_mp_store.cpp	Helicopter_Think; the same code as Store MP 1402BAA00 (tools/match/twins.py)
+t6zm_msstore	1402B91F0	matches	src/game/g_scr_main_store.cpp	GScr_CreatePrintChannel; the same code as Store MP 1402BABB0 (tools/match/twins.py)
+t6zm_msstore	1402B9C30	matches	src/game/g_scr_main_store.cpp	GScr_BBPostDemoStreamStatsForRound; the same code as Store MP 1402BB5F0 (tools/match/twins.py)
+t6zm_msstore	1402BB260	matches	src/game/g_scr_main_store.cpp	GScr_SendAIScriptKeys; the same code as Store MP 1402BCBC0 (tools/match/twins.py)
+t6zm_msstore	1402C4430	matches	src/game/g_scr_main_store.cpp	Scr_SoundFade; the same code as Store MP 1402C6180 (tools/match/twins.py)
+t6zm_msstore	1402C5830	matches	src/game/g_scr_main_store.cpp	GScr_IsEMPJammed; the same code as Store MP 1402C75B0 (tools/match/twins.py)
+t6zm_msstore	1402C5980	matches	src/game/g_scr_main_store.cpp	Scr_GetTeamFlags; the same code as Store MP 1402C7700 (tools/match/twins.py)
+t6zm_msstore	1402C7690	matches	src/game/g_scr_main_store.cpp	GetEntity; the same code as Store MP 1402C9460 (tools/match/twins.py)
+t6zm_msstore	1402C7D00	matches	src/game/g_scr_main_store.cpp	ScrCmd_SendAIScriptVals; the same code as Store MP 1402C9AD0 (tools/match/twins.py)
+t6zm_msstore	1402C7D70	matches	src/game/g_scr_main_store.cpp	GScr_SetupLightEntity; the same code as Store MP 1402C9B40 (tools/match/twins.py)
+t6zm_msstore	1402C85D0	matches	src/game/g_scr_main_store.cpp	GScr_SetSpawnerTeam; the same code as Store MP 1402CA3C0 (tools/match/twins.py)
+t6zm_msstore	1402C88A0	matches	src/game/g_scr_main_store.cpp	ScrCmd_Unlink; the same code as Store MP 1402CA690 (tools/match/twins.py)
+t6zm_msstore	1402CA970	matches	src/game/g_scr_main_store.cpp	GScr_SetTurretSpinning; the same code as Store MP 1402CC7C0 (tools/match/twins.py)
+t6zm_msstore	1402CAD40	matches	src/game/g_scr_main_store.cpp	GScr_SetCharacterIndex; the same code as Store MP 1402CCB90 (tools/match/twins.py)
+t6zm_msstore	1402CADC0	matches	src/game/g_scr_main_store.cpp	GScr_UsePlayerFootstepTable; the same code as Store MP 1402CCC10 (tools/match/twins.py)
+t6zm_msstore	1402D13E0	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_PrecacheTurret; the same code as Store MP 1402D1D40 (tools/match/twins.py)
+t6zm_msstore	1402D1990	matches	src/game_mp/g_scr_main_mp_store.cpp	ScrCmd_ReportUser; the same code as Store MP 1402D2170 (tools/match/twins.py)
+t6zm_msstore	1402D1A00	matches	src/game_mp/g_scr_main_mp_store.cpp	ScrCmd_SetMoveSpeedScale; the same code as Store MP 1402D21E0 (tools/match/twins.py)
+t6zm_msstore	1402D2470	matches	src/game_mp/g_scr_main_mp_store.cpp	ScrCmd_GetEye; the same code as Store MP 1402D2C50 (tools/match/twins.py)
+t6zm_msstore	1402D5C30	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_ConnectPaths; the same code as Store MP 1402D63D0 (tools/match/twins.py)
+t6zm_msstore	1402D6020	matches	src/game_mp/g_scr_main_mp_store.cpp	Scr_SetStableMissile; the same code as Store MP 1402D67C0 (tools/match/twins.py)
+t6zm_msstore	1402D68A0	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_SetFOVForKillcam; the same code as Store MP 1402D7040 (tools/match/twins.py)
+t6zm_msstore	1402D6B60	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_UseTriggerRequireLookAt; the same code as Store MP 1402D7300 (tools/match/twins.py)
+t6zm_msstore	1402DD5A0	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_SetWorldFogActiveBank; the same code as Store MP 1402DDCE0 (tools/match/twins.py)
+t6zm_msstore	1402DE730	matches	src/game_mp/g_scr_main_mp_store.cpp	Scr_PrecacheString; the same code as Store MP 1402DEE70 (tools/match/twins.py)
+t6zm_msstore	1402DE790	matches	src/game_mp/g_scr_main_mp_store.cpp	Scr_PrecacheRumble; the same code as Store MP 1402DEED0 (tools/match/twins.py)
+t6zm_msstore	1402E12A0	matches	src/game_mp/g_scr_main_mp_store.cpp	Scr_PredictSpawnPoint; the same code as Store MP 1402E19E0 (tools/match/twins.py)
+t6zm_msstore	1402E2B90	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_SetTeamScore; the same code as Store MP 1402E3190 (tools/match/twins.py)
+t6zm_msstore	1402E2C30	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_SetClientNameMode; the same code as Store MP 1402E3230 (tools/match/twins.py)
+t6zm_msstore	1402E3960	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_GetTagOrigin; the same code as Store MP 1402E3F60 (tools/match/twins.py)
+t6zm_msstore	1402E39A0	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_GetTagAngles; the same code as Store MP 1402E3FA0 (tools/match/twins.py)
+t6zm_msstore	1402E4AC0	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_MapRestart; the same code as Store MP 1402E50C0 (tools/match/twins.py)
+t6zm_msstore	1402E4B40	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_MissionFailed; the same code as Store MP 1402E5140 (tools/match/twins.py)
+t6zm_msstore	1402E4D90	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_AddTestClient; the same code as Store MP 1402E5390 (tools/match/twins.py)
+t6zm_msstore	1402E9830	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_isTestClient; the same code as Store MP 1402E9D60 (tools/match/twins.py)
+t6zm_msstore	1402EAD60	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_MakeGrenadeDud; the same code as Store MP 1402EAFB0 (tools/match/twins.py)
+t6zm_msstore	1402EBE10	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_SetTeam; the same code as Store MP 1402EBF70 (tools/match/twins.py)
+t6zm_msstore	1402EBE70	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_GetTeam; the same code as Store MP 1402EBFD0 (tools/match/twins.py)
+t6zm_msstore	1402EDE20	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_RemoveInfluencer; the same code as Store MP 1402EDF80 (tools/match/twins.py)
+t6zm_msstore	1402EDE80	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_EnableInfluencer; the same code as Store MP 1402EDFE0 (tools/match/twins.py)
+t6zm_msstore	1402EDEF0	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_SetInfluencerTeamMask; the same code as Store MP 1402EE050 (tools/match/twins.py)
+t6zm_msstore	1402F2130	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_ClearClientFlag; the same code as Store MP 1402F2280 (tools/match/twins.py)
+t6zm_msstore	1402F2810	matches	src/game_mp/g_scr_main_mp_store.cpp	GScr_IsSprinting; the same code as Store MP 1402F2830 (tools/match/twins.py)
+t6zm_msstore	1402F7A30	matches	src/game_mp/g_trigger_mp_store.cpp	SP_script_origin; the same code as Store MP 1402F7850 (tools/match/twins.py)
+t6zm_msstore	140306420	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_multiple; the same code as Store MP 140306240 (tools/match/twins.py)
+t6zm_msstore	140307020	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_hurt; the same code as Store MP 140306CB0 (tools/match/twins.py)
+t6zm_msstore	1403070A0	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_once; the same code as Store MP 140306D30 (tools/match/twins.py)
+t6zm_msstore	140307BC0	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_lookat; the same code as Store MP 140307850 (tools/match/twins.py)
+t6zm_msstore	140307C50	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_ik_playerclip_terrain; the same code as Store MP 1403078E0 (tools/match/twins.py)
+t6zm_msstore	14031D390	matches	src/game/g_vehicle_script_cmd_store.cpp	VEH_GetOccupantsTeam; the same code as Store MP 14031CCC0 (tools/match/twins.py)
+t6zm_msstore	140328550	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetModel; the same code as Store MP 140327E80 (tools/match/twins.py)
+t6zm_msstore	140329820	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_SetBrake; the same code as Store MP 140329150 (tools/match/twins.py)
+t6zm_msstore	1403298A0	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetBrake; the same code as Store MP 1403291D0 (tools/match/twins.py)
+t6zm_msstore	140329940	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetHandBrake; the same code as Store MP 140329270 (tools/match/twins.py)
+t6zm_msstore	1403299E0	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetScriptBrake; the same code as Store MP 140329310 (tools/match/twins.py)
+t6zm_msstore	14032AA90	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_SetVehicleLookatText; the same code as Store MP 14032A3C0 (tools/match/twins.py)
+t6zm_msstore	14032AAF0	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_NearGoalNotifyDist; the same code as Store MP 14032A420 (tools/match/twins.py)
+t6zm_msstore	14032C170	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetGunnerTargetVec; the same code as Store MP 14032BAA0 (tools/match/twins.py)
+t6zm_msstore	14032C3C0	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_ClearGunnerTarget; the same code as Store MP 14032BCF0 (tools/match/twins.py)
+t6zm_msstore	14032C460	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_SetGunnerTurretOnTargetRange; the same code as Store MP 14032BD90 (tools/match/twins.py)
+t6zm_msstore	14032E800	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetSeatFiringOrigin; the same code as Store MP 14032E130 (tools/match/twins.py)
+t6zm_msstore	14032E880	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetSeatFiringAngles; the same code as Store MP 14032E1B0 (tools/match/twins.py)
+t6zm_msstore	140336720	matches	src/game/g_scr_main_store.cpp	G_SelectWeapon; the same code as Store MP 140335EB0 (tools/match/twins.py)
+t6zm_msstore	1405140F0	matches	src/clientscript/cscr_vm_store.cpp	Scr_Shutdown; the same code as Store MP 140512F60 (tools/match/twins.py)
+t6zm_msstore	140514290	matches	src/clientscript/cscr_vm_store.cpp	Scr_ClearOutParams; the same code as Store MP 140513100 (tools/match/twins.py)
+t6zm_msstore	1405143C0	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetTeam; the same code as Store MP 140513230 (tools/match/twins.py)
+t6zm_msstore	14051DB00	matches	src/clientscript/cscr_vm_store.cpp	Scr_IsSystemActive; the same code as Store MP 14051C970 (tools/match/twins.py)
+t6zm_msstore	14051DB30	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetInt; the same code as Store MP 14051C9A0 (tools/match/twins.py)
+t6zm_msstore	14051DE70	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetFloat; the same code as Store MP 14051CCE0 (tools/match/twins.py)
+t6zm_msstore	14051DF60	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetConstString; the same code as Store MP 14051CDD0 (tools/match/twins.py)
+t6zm_msstore	14051E1C0	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetConstIString; the same code as Store MP 14051D030 (tools/match/twins.py)
+t6zm_msstore	14051E620	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetObject; the same code as Store MP 14051D490 (tools/match/twins.py)
+t6zm_msstore	14051E700	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetTypeName; the same code as Store MP 14051D570 (tools/match/twins.py)
+t6zm_msstore	14051E790	matches	src/clientscript/cscr_vm_store.cpp	Scr_GetPointerType; the same code as Store MP 14051D600 (tools/match/twins.py)
+t6zm_msstore	14051E870	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddInt; the same code as Store MP 14051D6E0 (tools/match/twins.py)
+t6zm_msstore	14051E8E0	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddObject; the same code as Store MP 14051D750 (tools/match/twins.py)
+t6zm_msstore	14051E970	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddString; the same code as Store MP 14051D7E0 (tools/match/twins.py)
+t6zm_msstore	14051EA00	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddIString; the same code as Store MP 14051D870 (tools/match/twins.py)
+t6zm_msstore	14051EA90	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddConstString; the same code as Store MP 14051D900 (tools/match/twins.py)
+t6zm_msstore	14051ECB0	matches	src/clientscript/cscr_vm_store.cpp	Scr_MakeArray; the same code as Store MP 14051DB20 (tools/match/twins.py)
+t6zm_msstore	14051ED30	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddArray; the same code as Store MP 14051DBA0 (tools/match/twins.py)
+t6zm_msstore	14051EDF0	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddArrayStringIndexed; the same code as Store MP 14051DC60 (tools/match/twins.py)
+t6zm_msstore	14051EEA0	matches	src/clientscript/cscr_vm_store.cpp	Scr_SetErrorMessage; the same code as Store MP 14051DD10 (tools/match/twins.py)
+t6zm_msstore	1405366B0	matches	src/game/actor_script_cmd_store.cpp	ActorScr_SetAlertLevel; the same code as Store MP 1405350D0 (tools/match/twins.py)
+t6zm_msstore	140542350	matches	src/game/actor_script_cmd_store.cpp	Actor_Get; the same code as Store MP 1405411D0 (tools/match/twins.py)
+t6zm_msstore	140542AD0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_TrimPathToAttack; the same code as Store MP 140541950 (tools/match/twins.py)
+t6zm_msstore	140544740	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_TraverseMode; the same code as Store MP 1405435C0 (tools/match/twins.py)
+t6zm_msstore	140545360	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_GetAnglesToLikelyEnemyPath; the same code as Store MP 1405441E0 (tools/match/twins.py)
+t6zm_msstore	1405458F0	matches	src/game/actor_script_cmd_store.cpp	ScrCmd_animcustom; the same code as Store MP 140544770 (tools/match/twins.py)
+t6zm_msstore	1405473A0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_SetPotentialThreat; the same code as Store MP 140546210 (tools/match/twins.py)
+t6zm_msstore	140547420	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_ClearPotentialThreat; the same code as Store MP 140546290 (tools/match/twins.py)
+t6zm_msstore	140547520	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_SetFlashBanged; the same code as Store MP 140546390 (tools/match/twins.py)
+t6zm_msstore	1405478F0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_AllowPitchAngle; the same code as Store MP 140546760 (tools/match/twins.py)
+t6zm_msstore	1405479B0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_StartScriptedAnim; the same code as Store MP 1405468B0 (tools/match/twins.py)
+t6zm_msstore	14054F5D0	matches	src/game/actor_script_cmd_store.cpp	Scr_UnsetTurretNode; the same code as Store MP 14054E690 (tools/match/twins.py)
+t6zm_msstore	140552CD0	matches	src/game/actor_script_cmd_store.cpp	Scr_SetEnableNode; the same code as Store MP 140551D90 (tools/match/twins.py)
+t6zm_msstore	140553580	matches	src/game/actor_script_cmd_store.cpp	Scr_GetPathnode; the same code as Store MP 140552600 (tools/match/twins.py)
