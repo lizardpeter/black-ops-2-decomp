@@ -178,7 +178,9 @@ struct gentity_t
 	int spawnflags;
 	int flags;
 	int eventTime;
-	unsigned char unknown1AC[0x1C0 - 0x1AC];
+	unsigned char unknown1AC[0x1B8 - 0x1AC];
+	int processedFrame;          // the level.framenum it last ran in (G_RunFrameForEntity)
+	unsigned char unknown1BC[0x1C0 - 0x1BC];
 	int nextthink;
 	int health;
 	int maxHealth;
@@ -220,6 +222,8 @@ static_assert(__builtin_offsetof(gentity_t, contents) == 0x118, "gentity_t.r.con
 static_assert(__builtin_offsetof(gentity_t, vehicle) == 0x180, "gentity_t.vehicle");
 static_assert(__builtin_offsetof(gentity_t, classname) == 0x192, "gentity_t.classname");
 static_assert(__builtin_offsetof(gentity_t, eventTime) == 0x1A8, "gentity_t.eventTime");
+static_assert(__builtin_offsetof(gentity_t, actor) == 0x160, "gentity_t.actor");
+static_assert(__builtin_offsetof(gentity_t, processedFrame) == 0x1B8, "gentity_t.processedFrame");
 static_assert(__builtin_offsetof(gentity_t, nextthink) == 0x1C0, "gentity_t.nextthink");
 static_assert(__builtin_offsetof(gentity_t, tagInfo) == 0x2D0, "gentity_t.tagInfo");
 static_assert(__builtin_offsetof(gentity_t, nextFree) == 0x350, "gentity_t.nextFree");
@@ -298,11 +302,16 @@ struct level_locals_t
 	bot_t *bots;
 	unsigned char unknown68[0x78 - 0x68];
 	int initializing;
-	unsigned char unknown7C[0x7D0 - 0x7C];
+	unsigned char unknown7C[0x7CC - 0x7C];
+	int framenum;
 	int time;
-	unsigned char unknown7D4[0x1470 - 0x7D4];
+	int previousTime;
+	int frametime;
+	unsigned char unknown7DC[0x1470 - 0x7DC];
 	int savepersist;
-	unsigned char unknown1474[0x1494 - 0x1474];
+	unsigned char unknown1474[0x1484 - 0x1474];
+	int currentEntityThink;      // the entity number G_RunFrame is at, -1 outside its loop
+	unsigned char unknown1488[0x1494 - 0x1488];
 	cached_tag_mat_t cachedTagMat;
 	unsigned char unknown14D0[0x2D64 - 0x14D0];
 	int finished;                // 1: exitLevel was called, 2: map_restart (GScr_MapRestart)
