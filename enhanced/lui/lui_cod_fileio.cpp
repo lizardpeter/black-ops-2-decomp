@@ -242,7 +242,7 @@ end
 )lua"
 #ifdef T6_STORE_ZM
 R"lua(
--- P0151 (B0203, B0204): the game keeps the start locations of zm/gametypestable.csv in an array of 16, which its own table
+-- P0151 (B0212, B0213): the game keeps the start locations of zm/gametypestable.csv in an array of 16, which its own table
 -- fills, and reads the map and location tables only as the menus start, before the map packs load theirs. So the
 -- locations and their game modes are read from the table itself, whatever their number, and the list of maps is read
 -- again (the game's own loadMaps command) when a menu asks for it.

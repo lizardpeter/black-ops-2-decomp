@@ -724,8 +724,8 @@ The files come from the community PC port ("Zombies Declassified", Beta 2), conv
   the game over one (B0209). P0153 leaves such an attachment without its second weapon.
 - **Memory.** The game has 512 MB for all of a map's data (B0210), and Shi No Numa, Shangri-La and Moon need more.
   P0154 makes it 1 GB.
-- **Start locations.** The game has room for 16 and its own table fills them (B0203); with the nine maps there are 20.
-  It also reads the tables before the packs are loaded (B0204). P0151 has the menus read the table itself.
+- **Start locations.** The game has room for 16 and its own table fills them (B0212); with the nine maps there are 20.
+  It also reads the tables before the packs are loaded (B0213). P0151 has the menus read the table itself.
 - **The maps.** A map the exe's built-in list (140911060) does not have counts as one of the base game's, so nothing
   refuses to start it (1401B5DC0). Zones a map does not come with (`so_zclassic_<map>`, `faction_<name>_zm`) are
   skipped, as the game does for any that is not there.

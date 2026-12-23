@@ -102,7 +102,7 @@ void Content_RegisterMapPack(unsigned int flag)
 
 // Every frame (enhanced/qcommon/common.cpp). The game loads the packs' zones once common_zm is loaded, and the map menu
 // has that loaded after it has made its list of maps. For the packs that were released this is no matter, since patch_zm
-// lists their maps; this one's would only be there from the menu's second time on (B0204). So common_zm is asked for as
+// lists their maps; this one's would only be there from the menu's second time on (B0213). So common_zm is asked for as
 // soon as the menus are there, with the map menu's own command, and the maps are listed again when the pack is in.
 void Content_UpdateUnreleasedPack()
 {

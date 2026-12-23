@@ -1,5 +1,5 @@
 """P0150: the unreleased Zombies map pack registered when its load zone is in the game's folder. P0151: the menus'
-start locations and game modes read from zm/gametypestable.csv itself, and the map list read again (B0203, B0204).
+start locations and game modes read from zm/gametypestable.csv itself, and the map list read again (B0212, B0213).
 
 Content_RegisterMapPack against the original, for every pack flag and some that aren't, with each combination of the
 Season Pass owned and installed, on the dedicated server or not, with free rows or none: the same rows. With
