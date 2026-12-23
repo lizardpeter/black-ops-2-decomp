@@ -27,6 +27,7 @@ CLIENTS = OBJECTS + 0x60000  # level.clients, three of them; the entity has the 
 CLIENT, CLIENT_SIZE = CLIENTS, 0x57F8
 LEVEL = at(0x141D05980)
 SERVER_CLIENT = OBJECTS + 0x100000  # svs.clients
+VA_TEXTS = OBJECTS + 0x80000
 SPAWNED, LOG = POOL + 0x14000, POOL + 0x15000  # what G_Spawn and G_TempEntity give; see log()
 G_ENTITIES = at(0x141DEB320)
 SCR_CONST = at(0x141EF6A00)
@@ -193,6 +194,26 @@ def origin_error(mu):
     log(mu.mem_read(mu.reg_read(X.UC_X86_REG_RDX), 12))
 
 
+def va(mu):
+    """The text itself, with the arguments its format names, so that they are compared with it."""
+    m, stack = made["machine"], mu.reg_read(X.UC_X86_REG_RSP)
+    registers = [mu.reg_read(r) for r in (X.UC_X86_REG_RDX, X.UC_X86_REG_R8, X.UC_X86_REG_R9)]
+    arguments = iter(registers + list(struct.unpack("<16Q", bytes(mu.mem_read(stack + 0x28, 128)))))
+
+    def one(found):
+        kind, value = found[0][-1], next(arguments)
+        if kind == "s":
+            return text(m, value)
+        if kind in "fg":
+            return repr(struct.unpack("<d", struct.pack("<Q", value))[0])
+        return str(value if found[0] == "%llu" else chr(value & 0xFF) if kind == "c" else value & 0xFFFFFFFF)
+
+    made["va"] = made.get("va", 0) + 1
+    out = VA_TEXTS + 0x800 * (made["va"] % 8)
+    m.program_write(out, re.sub(r"%[.0-9]*(?:llu|[csidfg])", one, text(m, mu.reg_read(X.UC_X86_REG_RCX))).encode("latin1")[:0x7FF] + b"\0")
+    return out
+
+
 def vector(mu, more=()):
     values = [made["rnd"].choice((0.0, 1.0, -1.0, made["rnd"].uniform(-40000, 40000), 1e30, *more)) for _ in "xyz"]
     if made["rnd"].random() < 0.1:
@@ -218,7 +239,7 @@ def entity_ref(mu):
     return made["rnd"].choice((0, 0, 0, 0, 0, 0, 0, 1)) << 16 | made["rnd"].randrange(4)
 
 
-FAKES = {"Scr_GetVector": vector, "SV_GetClientStat": client_stat, "GetEntity": lambda mu: ENT,
+FAKES = {"va": va, "Scr_GetVector": vector, "SV_GetClientStat": client_stat, "GetEntity": lambda mu: ENT,
          "GetPlayerEntity": lambda mu: ENT, "Scr_GetConstString": const_string, "Scr_GetEntityRef": entity_ref,
          "G_TempEntity": temp_entity, "Scr_NetworkOriginError": origin_error, "G_Spawn": lambda mu: SPAWNED}
 OBSERVE = {"G_TempEntity": "xi", "Scr_NetworkOriginError": "sx", "Scr_GetVector": "iix", "SV_GetClientStat": "iqx", "Scr_GetArrayValues_Vector": "iixis"}
@@ -244,10 +265,11 @@ def case(name, setup=None, seeds=150, fakes=None, observe=None, imports=None, as
     return auto(name, setup=both, seeds=seeds, fakes=fakes, observe=observe, imports={**IMPORTS, **(imports or {})}, **more)
 
 
-def not_an_entity():
-    """fakes: Scr_GetEntity's error ends the run, since what follows reads the entity it doesn't have."""
+def not_an_entity(last):
+    """fakes: the error about an argument that isn't an entity ends the run, since what follows reads the entity it
+    doesn't have. `last`: how the last such error ends."""
     def message(mu):
-        made["stop"] = bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_RDX), 14)) == b"not an entity\0"
+        made["stop"] = text(made["machine"], mu.reg_read(X.UC_X86_REG_RDX)).endswith(last)
 
     def internal(mu):
         if made.pop("stop", False):
@@ -256,9 +278,13 @@ def not_an_entity():
     return {"Scr_SetErrorMessage": message, "Scr_ErrorInternal": internal}
 
 
-def with_entity(name, fakes=None, **more):
+def with_entity(name, fakes=None, last="not an entity", **more):
     """A function that takes an entity from the script and goes on with it."""
-    return case(name, fakes={**not_an_entity(), **(fakes or {})}, **more)
+    return case(name, fakes={**not_an_entity(last), **(fakes or {})}, **more)
+
+
+def maybe_va(mu):
+    return va(mu) if made["rnd"].random() < 0.9 else 0
 
 
 def maybe_none(mu):
@@ -604,7 +630,7 @@ ScrCmd_stopanimscripted GScr_RecordLeaguePreLoser GScr_GetMoverEnt GScr_UpdateCl
 Scr_GetGameTypeNameForScript
 """.split()
 ENTITY_ARGUMENTS = """
-ScrCmd_ShowToPlayer GScr_SetPlayerFinalForMatchRecording GScr_SetIgnoreEntForTrigger
+ScrCmd_ShowToPlayer GScr_SetIgnoreEntForTrigger
 ScrCmd_PlayerLinkedSetUseBaseAngleForViewClamp
 """.split()
 CASES = [case(name) for name in COMMANDS]
@@ -623,7 +649,8 @@ CASES += [
     # client Scr_NotifyId doesn't read, the tree Scr_GetAnim doesn't, the party Party_GetAssignedTeam doesn't
     case("ScrCmd_Delete", observe={"Scr_NotifyId": "ixiii"}),
     case("GScr_ClearAnim", observe={"Scr_GetAnim": "iix"}),
-    with_entity("GScr_GetAssignedTeam", setup=lambda w, rnd: session(w, rnd), observe={"Party_GetAssignedTeam": "xq"}),
+    with_entity("GScr_SetPlayerFinalForMatchRecording", last="is not an entity."),
+    with_entity("GScr_GetAssignedTeam", last="is not an entity.", setup=lambda w, rnd: session(w, rnd), observe={"Party_GetAssignedTeam": "xq"}),
     case("GetPlayerStatValue", calls=MOVE_TO, observe={"GetStatFromState": "ix"}),
     case("GScr_SetNemesisXuid", calls=MOVE_TO, observe={"SV_SetClientStat": "ixq"}),
     with_entity("GScr_SetMissileOwner", calls={"setEnt@EntHandle": "v:qq"}),
@@ -660,11 +687,11 @@ CASES += [
          observe={**STATE_SEEN, "SV_GetClientStat": "ixx"}, seeds=300),
     case("GScr_GetDStatArrayCount", setup=stats, fakes=STATE, observe=STATE_SEEN),
     case("GetGameTypeStatValue", setup=switches(more=game_type), calls={"DDL_MoveTo": "i:qxisss"},
-         fakes={**STATE, "GetStatFromState": log_state(RDX, lambda: 7.5)}, observe={"GetStatFromState": "ix"}),
+         fakes={**STATE, "va": maybe_va, "GetStatFromState": log_state(RDX, lambda: 7.5)}, observe={"GetStatFromState": "ix"}),
     case("SetPlayerStatValue", setup=stats, calls={"DDL_MoveTo": "i:qxiss"},
          fakes={**STATE, "SV_SetClientStat": log_state(RDX)}, observe={"SV_SetClientStat": "ixi"}),
     case("SetGameTypeStatValue", setup=switches(more=game_type), calls={"DDL_MoveTo": "i:qxisss"},
-         fakes={**STATE, "SV_SetClientStat": log_state(RDX)}, observe={"SV_SetClientStat": "ixi"}),
+         fakes={**STATE, "va": maybe_va, "SV_SetClientStat": log_state(RDX)}, observe={"SV_SetClientStat": "ixi"}),
     case("UpdateStatRatio_GetStatName"),
     case("GetStatValueFromParams"),
     case("GScr_UpdateStatRatio", setup=switches(NO_TRACK), strings=(None, "KILLS", "DEATHS"), seeds=300),
@@ -683,7 +710,7 @@ CASES += [
     with_entity("GScr_UploadStats", setup=lambda w, rnd: players(w, rnd)),
     case("ItemRestricted", setup=switches(0x141F049B0, more=items), calls={"DDL_MoveTo": "i:qxis", "DDL_Buffer_ReadBits": "i:qii"},
          fakes=STATE, ranges={0: (0, 2), 1: (-1, 5)}, seeds=300),
-    with_entity("GScr_SetPlayerStatsForMatchRecording", setup=stats, seeds=300,
+    with_entity("GScr_SetPlayerStatsForMatchRecording", last="is not an entity.", setup=stats, seeds=300,
                 fakes={"MatchRecord_SearchCreateForPlayer": lambda mu: 5 if move(mu, RDX) else 0xFFFFFFFF, "DDL_Lookup_MoveTo": lookup},
                 observe={"MatchRecord_SearchCreateForPlayer": "qx", "DDL_Lookup_MoveTo": "xsx"}),
     # entities, grenades, turrets and triggers
