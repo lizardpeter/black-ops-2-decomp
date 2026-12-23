@@ -2,6 +2,7 @@
 // first). Each comment gives the server's address and the Store MP's.
 #define T6_SOURCE "game_mp/g_scr_main_mp.cpp"
 #ifdef T6_STORE
+#include "clientscript/cscr_internal_store.h"
 #include "game/g_scr_main_store.h"
 
 #include <stdlib.h>
@@ -505,25 +506,12 @@ void GScr_SetMissileOwner(scr_entref_t entref)
 	ent->ownerNum.setEnt(owner);
 }
 
-// clientscript/cscr_animtree.cpp: the animation trees the scripts use
-struct scrAnimPub_t
-{
-	unsigned int animtrees;
-	unsigned int animtree_node;
-	unsigned int animTreeNames;
-	const void *xanim_lookup[2][128];  // XAnim_s
-	unsigned int xanim_num[2];
-	unsigned int animTreeIndex;
-	bool animtree_loading;
-};
-static_assert(__builtin_offsetof(scrAnimPub_t, xanim_num) == 0x810, "scrAnimPub_t.xanim_num");
-extern scrAnimPub_t gScrAnimPub;
-
 // 0081D490  clientscript/cscr_animtree.cpp:1047 (inlined): 0 for a tree it doesn't know
 static int Scr_GetAnimsIndex(const void *anims)
 {
 	unsigned int i;
-	for (i = gScrAnimPub.xanim_num[1]; i && gScrAnimPub.xanim_lookup[1][i] != anims; --i)
+	const scrAnimPub_t &pub = gScrAnimPub[SCRIPTINSTANCE_SERVER];
+	for (i = pub.xanim_num[1]; i && pub.xanim_lookup[1][i].anims != anims; --i)
 		;
 	return i;
 }
@@ -698,7 +686,6 @@ struct animscripted_t
 	unsigned char unknown62[0x80 - 0x62];
 };
 static_assert(sizeof(animscripted_t) == 0x80, "animscripted_t");
-extern unsigned char *store_memoryTreeNodes;  // name made up: gScrMemTreeGlob.nodes, 24 bytes each
 
 // 006309F0  game_mp/g_scr_main_mp.cpp:19244 (1402F38F0), with game_mp/g_scr_main_mp.cpp:19105 G_StopAnimScripted,
 // Actor_PopState and MT_Free inlined
@@ -726,7 +713,7 @@ void ScrCmd_stopanimscripted(scr_entref_t entref)
 			Scr_GetFloat(SCRIPTINSTANCE_SERVER, 0);  // the blend time: only the server's debug print uses it
 		GScr_GetEntAnimTree(ent);
 	}
-	MT_FreeIndex(static_cast<unsigned int>((reinterpret_cast<unsigned char *>(scripted) - store_memoryTreeNodes) / 24),
+	MT_FreeIndex(static_cast<unsigned int>(reinterpret_cast<RefVector *>(scripted) - store_memTreeNodes),
 	             sizeof(animscripted_t));
 	ent->actorInfo.scripted = nullptr;
 }

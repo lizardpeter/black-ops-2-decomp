@@ -176,7 +176,8 @@ struct HuffNode
 {
 	HuffNode *left;
 	HuffNode *right;
-	unsigned char pad[12];
+	HuffNode *parent;
+	int weight;
 	int symbol;
 };
 static_assert(__builtin_offsetof(HuffNode, symbol) == 0x1C, "HuffNode.symbol");

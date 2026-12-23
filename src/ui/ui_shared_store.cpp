@@ -35,8 +35,7 @@ extern int g_editingField;
 extern itemDef_s *g_editItem;
 
 const char *SE_GetString_FastFile(const char *psPackageAndStringReference);
-bool EvaluateExpression(LocalClientNum_t localClientNum, itemDef_s *item, ExpressionStatement *statement, Operand *result,
-                        int maxStack);
+bool EvaluateExpression(LocalClientNum_t localClientNum, itemDef_s *item, ExpressionStatement *statement, Operand *result);
 void Com_SessionMode_ResetModes();
 void Com_GametypeSettings_SetGametype(const char *gametype, bool loadDefaultSettings, bool force);
 void sub_1404071C0(LocalClientNum_t localClientNum, int menu);  // ui_mp/ui_main_mp.cpp's UI_SetActiveMenu
@@ -1354,7 +1353,7 @@ static inline bool Item_IsConditionSatisfied(LocalClientNum_t localClientNum, it
 		return false;
 	Operand result;
 	bool value = false;
-	if (EvaluateExpression(localClientNum, item, &script->condition, &result, 60))
+	if (EvaluateExpression(localClientNum, item, &script->condition, &result))
 	{
 		if (result.dataType == VAL_FLOAT)
 			value = static_cast<int>(result.internals.floatVal) != 0;

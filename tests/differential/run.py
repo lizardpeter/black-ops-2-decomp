@@ -161,7 +161,7 @@ def trap_at(fault):
 
 def recon_convention(symbol, nargs):
     """The reconstruction's own convention: standard, except a __thiscall member (this in ECX)."""
-    if re.search(r"@@[QAIEMU][AB]E", symbol):
+    if not MACHINE.x64 and re.search(r"@@[QAIEMU][AB]E", symbol):  # x64 has one convention, and its references are AE
         return ["ecx"] + ["stack"] * (nargs - 1)
     return None
 

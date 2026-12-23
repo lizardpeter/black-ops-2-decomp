@@ -2,6 +2,7 @@
 // the first). Each comment gives the server's address and the Store MP's.
 #define T6_SOURCE "game/g_scr_main.cpp"
 #ifdef T6_STORE
+#include "clientscript/cscr_internal_store.h"
 #include "game/g_scr_main_store.h"
 
 #include <stdlib.h>
@@ -61,14 +62,6 @@ void Scr_NetworkOriginError(const char *what, const vec3_t &origin)
 }
 
 // 0060F4A0  game/g_scr_main.cpp:549 (1402BB050)
-extern "C" int _Mtx_lock(void *mutex);  // std::mutex's
-extern "C" int _Mtx_unlock(void *mutex);
-namespace std
-{
-void _Throw_C_error(int code);
-}
-extern unsigned char store_scriptVectorMutex[];  // name made up: a std::mutex around the vectors' table
-extern const vec3_t **store_scriptVectors;       // name made up: a vector by its 32-bit handle, only in the Store
 long Scr_GetArrayValues_Vector(long paramnum, long array, vec3_t *vectors, long maxVectors, const char *context)
 {
 	int size = GetArraySize(SCRIPTINSTANCE_SERVER, array);
@@ -87,12 +80,7 @@ long Scr_GetArrayValues_Vector(long paramnum, long array, vec3_t *vectors, long 
 			Scr_ParamError(SCRIPTINSTANCE_SERVER, paramnum, va("contents of array must be vectors (%s)", context));
 			return 0;
 		}
-		unsigned int handle = value->u.value;
-		if (int error = _Mtx_lock(store_scriptVectorMutex))
-			std::_Throw_C_error(error);
-		const vec3_t *vector = store_scriptVectors[handle];
-		_Mtx_unlock(store_scriptVectorMutex);
-		vectors[i] = *vector;
+		vectors[i] = *static_cast<const vec3_t *>(Store_ScriptPointer(value->u.value));
 	}
 	return size;
 }

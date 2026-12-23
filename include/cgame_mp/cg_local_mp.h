@@ -69,7 +69,9 @@ struct cg_t
 	vec3_t damageKickAngles;
 	unsigned char unknown64B60[0x6A53C - 0x64B60];
 	int teamScores[10];  // 0x6A53C
-	unsigned char unknown6A564[0x6B554 - 0x6A564];
+	unsigned char unknown6A564[0x6B440 - 0x6A564];
+	int bombTimer[2];  // 0x6B440, GetBombTime 1404489C0
+	unsigned char unknown6B448[0x6B554 - 0x6B448];
 	Weapon weaponSelect;
 	int weaponSelectTime;  // CL_ParseGamestate's inlined CG_LoadMigrationPers (1401BAD74)
 	bool weaponForcedSelect;
@@ -142,6 +144,7 @@ static_assert(__builtin_offsetof(cg_t, holdBreathFrac) == 0x6B7B8, "cg_t.holdBre
 static_assert(__builtin_offsetof(cg_t, refdef) + __builtin_offsetof(refdef_t, worldFogMode) == 0x64712,
               "cg_t.refdef.worldFogMode");
 static_assert(__builtin_offsetof(cg_t, teamScores) == 0x6A53C, "cg_t.teamScores");
+static_assert(__builtin_offsetof(cg_t, bombTimer) == 0x6B440, "cg_t.bombTimer");
 static_assert(__builtin_offsetof(cg_t, waterDropCount) == 0x6B664, "cg_t.waterDropCount");
 static_assert(__builtin_offsetof(cg_t, waterDropStopTime) == 0x6B66C, "cg_t.waterDropStopTime");
 #else
