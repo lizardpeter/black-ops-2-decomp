@@ -4,6 +4,7 @@ deltas around the field readers and writers.
 A message is 0x38 bytes over two buffers: its data, and the split data after it. The numbers' byte order functions are
 the exe's no-swap ones, here made to swap, so what they are given and what is done with their result both show.
 """
+import functools
 import random
 import struct
 
@@ -12,6 +13,7 @@ from harness import OBJECTS, STACK, STACK_SIZE
 from store_globals import at
 from unicorn import x86_const as X
 
+auto = functools.partial(auto, builds=["t6mp_msstore"])  # the other builds' callees have no names yet
 MSG = OBJECTS + 0x80000
 DATA, SPLIT, OUT, STATE = MSG + 0x1000, MSG + 0x2000, MSG + 0x3000, MSG + 0x4000
 
