@@ -2161,6 +2161,9 @@ t6mp_msstore	1402F1630	matches	src/game_mp/g_scr_main_mp_commands_store.cpp	GScr
 t6mp_msstore	1402F1810	matches	src/game_mp/g_scr_main_mp_commands_store.cpp	GScr_CodeSetPlayerStateClientField; tests/differential/test_script_functions.py
 t6mp_msstore	1402F1C60	matches	src/game_mp/g_scr_main_mp_commands_store.cpp	GScr_CodeGetPlayerStateClientField; tests/differential/test_script_functions.py
 t6mp_msstore	1402F2310	matches	src/game_mp/g_scr_main_mp_commands_store.cpp	GScr_SetZombieName; tests/differential/test_script_functions.py
+t6mp_msstore	1402BB050	matches	src/game/g_scr_main_commands_store.cpp	Scr_GetArrayValues_Vector; tests/differential/test_script_functions.py
+t6mp_msstore	1402EFED0	matches	src/game_mp/g_scr_main_mp_commands_store.cpp	sort_scored_spawn_point_vectors_ascending; tests/differential/test_script_functions.py
+t6mp_msstore	1402EFEF0	matches	src/game_mp/g_scr_main_mp_commands_store.cpp	GScr_QSortScoredSpawnPointArrayAscending; tests/differential/test_script_functions.py
 t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
 t6zm_msstore	1400A9AB0	matches	src/aim_assist/aim_assist.cpp	AimAssist_VirtualToScreenX (name made up; the same code as Store MP 1400A9AB0 (tools/match/twins.py)

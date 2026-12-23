@@ -12,6 +12,7 @@ equal to a name already found to be "animscript" (Com_DevhostSystemForName), "fx
 (Scr_LoadFX), the parameter count tested again (GScr_Detonate), and I_strncat overflowing a text whose length was just
 checked or given null after its strlen (GScr_LogPrint).
 """
+import functools
 import random
 import re
 import struct
@@ -20,7 +21,13 @@ from unicorn import x86_const as X
 
 from auto import POOL, auto
 from harness import OBJECTS
-from store_globals import at
+
+# the addresses here are Store MP's; Zombies' functions are shown to be the same code (tools/match/twins.py)
+auto = functools.partial(auto, builds=["t6mp_msstore"])
+
+
+def at(va):
+    return va
 
 ENT = POOL + 0x2000     # an entity whose pointers are all valid
 CLIENTS = OBJECTS + 0x60000  # level.clients, three of them; the entity has the first
@@ -210,7 +217,7 @@ def va(mu):
 
     made["va"] = made.get("va", 0) + 1
     out = VA_TEXTS + 0x800 * (made["va"] % 8)
-    m.program_write(out, re.sub(r"%[.0-9]*(?:llu|[csidfg])", one, text(m, mu.reg_read(X.UC_X86_REG_RCX))).encode("latin1")[:0x7FF] + b"\0")
+    m.program_write(out, re.sub(r"%[.0-9]*(?:llu|ld|[csidfg])", one, text(m, mu.reg_read(X.UC_X86_REG_RCX))).encode("latin1")[:0x7FF] + b"\0")
     return out
 
 
@@ -391,7 +398,7 @@ def weapons(w, rnd):
     w.write(WEAPON, numbers(rnd, 0x300))
     w.u64(WEAPON + 0x10, WEAPON_DEF if rnd.random() < 0.9 or not made.get("no weapon") else 0)
     w.u64(WEAPON + 0x30, ATTACHMENTS)
-    w.write(WEAPON + 0x20C, struct.pack("<I", rnd.choice((0, 2, 1 << 5, 1 << 29))))
+    w.write(WEAPON + 0x20C, struct.pack("<I", rnd.choice((0, 2, 2, 1 << 5, 1 << 29))))
     w.u64(ATTACHMENTS, rnd.choice((0, ATTACHMENTS + 0x40)))
     w.write(WEAPON_DEF, numbers(rnd, 0xC40))
     w.write(WEAPON_DEF + 0x34, struct.pack("<I", rnd.choice((0, 1, 1, 1, 2, 3))))
@@ -399,7 +406,7 @@ def weapons(w, rnd):
 
 
 def weapon(mu):
-    return made["rnd"].choice((0, 0x100, 0x1005, 5, 0x105, 0x1E07, 5 << 14 | 0x207, 9 << 20 | 0x307))
+    return made["rnd"].choice((0, 0x100, 0x105, 0x1005, 5, 0x105, 0x1E07, 5 << 14 | 0x207, 9 << 20 | 0x307))
 
 
 def client_field(w, rnd):
@@ -611,13 +618,13 @@ def optics(w, rnd):
     weapons(w, rnd)
     w.write(CLIENT + 0x1E0, struct.pack("<f", rnd.choice((1.0, 1.0, 1.0, 0.5))))
     for i in range(6):
-        w.write(at(0x1443C19C0) + 0x48 * i, struct.pack("<ii56xB7x", rnd.choice((2, 5, 5, 8, 9, 0x1E)), rnd.choice((0, 1, 1, 2)), rnd.random() < 0.8))
+        w.write(at(0x1443C19C0) + 0x48 * i, struct.pack("<ii56xB7x", rnd.choice((1, 2, 5, 5, 8, 9, 0x1E)), rnd.choice((0, 1, 1, 2)), rnd.random() < 0.8))
     w.write(at(0x1443C2230), struct.pack("<i", rnd.choice((0, 3, 6))))
 
 
 # ---- the cases -----------------------------------------------------------------------------------------------------
 COMMANDS = """
-GScr_linelist Scr_RandomIntRange Scr_RandomFloatRange GetStatFromState
+GScr_linelist Scr_RandomIntRange Scr_RandomFloatRange
 GScr_AddRankXPValue GScr_SetLocalProfileVar GScr_SetLocalProfileArrayVar GScr_SetEMPJammed GetPlayerEntity
 ScrCmd_EnableLinkTo CheckTimes Scr_NetworkOriginError GScr_HasSeasonPass
 Scr_PlaySoundAtPosition Scr_GetSpawnerTeamArray
@@ -675,11 +682,20 @@ def on(made_case, pointers):
     return made_case
 
 
+def one_stat(w, rnd):
+    stats(w, rnd)
+    w.write(STAT, struct.pack("<iiQQQ", 8, -1, MEMBERS + 0x30 * rnd.randrange(len(KINDS)), DDL, 0))
+
+
+STAT = POOL + 0x18900
+
+
 def spawned():
     return SPAWNED
 
 
 CASES += [
+    on(case("GetStatFromState", setup=lambda w, rnd: one_stat(w, rnd), seeds=300), {1: STAT}),
     # stats. The new value given to SV_SetClientStat is 32 bits: the upper half is never set
     case("GScr_MoveToStatPath", args="pi", setup=stats, fakes={"DDL_Lookup_MoveTo": lookup}, observe={"DDL_Lookup_MoveTo": "xsx"},
          ranges={1: (0, 9)}, seeds=300),
@@ -773,3 +789,63 @@ CASES += [
 GRENADE = {"G_FireGrenade": log_vectors(RDX, R8, result=spawned), "BG_GetWeaponForFullName": weapon}
 CASES += [case(name, setup=weapons, fakes=GRENADE, observe={"G_FireGrenade": "qxxibii"}) for name in
           ("ScrCmd_MagicGrenadeType", "GScr_MagicGrenade")]
+
+
+# ---- arrays of vectors -----------------------------------------------------------------------------------------------
+def vector_values(w, rnd):
+    """script_arrays' values as vectors, by handles into the table of them."""
+    script_arrays(w, rnd, (4,) * 20 + (6,), range(32))
+    w.u64(at(0x142EFEE08), POOL + 0x1C400)
+    for i in range(32):
+        w.u64(POOL + 0x1C400 + 8 * i, POOL + 0x1C600 + 12 * i)
+        w.write(POOL + 0x1C600 + 12 * i, struct.pack("<3f", *(rnd.uniform(-500, 500) for _ in "xyz")))
+
+
+def lock(m, mu):
+    """_Mtx_lock and _Mtx_unlock: which, on what; now and then it can't be locked."""
+    log(struct.pack("<Q", mu.reg_read(RCX)))
+    return 5 if made["rnd"].random() < 0.01 else 0
+
+
+def throw(m, mu):
+    log(struct.pack("<Q", mu.reg_read(RCX) & 0xFFFFFFFF))
+    m.end_call()
+    return 0
+
+
+def vector_array(mu):
+    count = made["rnd"].choice((0, 1, 3, 7))
+    for i in range(count):
+        mu.mem_write(mu.reg_read(R8) + 12 * i, struct.pack("<3f", *(made["rnd"].choice((0.0, 1.0, -7.5, 100.0)) for _ in "xyz")))
+    return count
+
+
+def sort(m, mu):
+    """qsort of scored points by their second number, as the comparison both runs hand over does (tested on its own)."""
+    base, count, size = (mu.reg_read(r) for r in (RCX, RDX, R8))
+    data = bytes(mu.mem_read(base, count * size))
+    points = sorted((data[i:i + size] for i in range(0, len(data), size)), key=lambda p: struct.unpack("<3f", p)[1])
+    mu.mem_write(base, b"".join(points))
+    return 0
+
+
+CPP = "MSVCP140.dll!"
+SCORES = (0.0, 1.0, -1.0, 2.5, 1e30)
+
+
+def scores(w, rnd):
+    w.write(POOL + 0x40, struct.pack("<3f", 1.0, rnd.choice(SCORES), 2.0))
+    w.write(POOL + 0x80, struct.pack("<3f", 2.0, rnd.choice(SCORES), 1.0))
+
+
+CASES += [
+    case("Scr_GetArrayValues_Vector", args="iipis", setup=vector_values, ranges={0: (0, 2), 1: (0, 31), 3: (2, 5)}, seeds=400,
+         fakes={"GetVariable": lambda mu: made["rnd"].randrange(32)},
+         imports={CPP + "_Mtx_lock": (result(lock), 1), CPP + "_Mtx_unlock": (result(lock), 1),
+                  CPP + "?_Throw_C_error@std@@YAXH@Z": (result(throw), 1)}),
+    on(case("sort_scored_spawn_point_vectors_ascending", args="pp", setup=scores, seeds=60), {0: POOL + 0x40, 1: POOL + 0x80}),
+    case("GScr_QSortScoredSpawnPointArrayAscending", seeds=100, observe={"Scr_AddVector": "ix"},
+         imports={"api-ms-win-crt-utility-l1-1-0.dll!qsort": (result(sort), 4)},
+         fakes={"Scr_GetPointerType": lambda mu: made["rnd"].choice((0x15, 0x15, 0x15, 0x14)),
+                "Scr_GetArrayValues_Vector": vector_array, "Scr_AddVector": log_vectors(RDX)}),
+]

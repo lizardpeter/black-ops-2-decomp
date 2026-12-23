@@ -84,7 +84,7 @@ void Scr_ConstructMessageString(int firstParmIndex, int lastParmIndex, const cha
 int G_GetHintStringIndex(int *index, const char *string);
 extern unsigned char bg_shellshockParms[][0x204];  // shellshock_parms_t
 
-// 00852CD0  game_mp/g_scr_main_mp.cpp (1402CFEF0)
+// 006150B0  game_mp/g_scr_main_mp.cpp:1064 (1402CFEF0)
 void Scr_VerifyWeaponIndex(Weapon weapon, const char *weaponName)
 {
 	if (weapon.weaponIdx)
@@ -99,7 +99,7 @@ void Scr_VerifyWeaponIndex(Weapon weapon, const char *weaponName)
 	                  weaponName, weaponName));
 }
 
-// (1402D1990)
+// 00615F60  game_mp/g_scr_main_mp.cpp:1755 (1402D1990)
 void Scr_SetWeapon(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -115,7 +115,7 @@ void Scr_SetWeapon(scr_entref_t entref)
 	ent->s.weapon = weapon;
 }
 
-// (1402D4520)
+// 00618500  game_mp/g_scr_main_mp.cpp:3512 (1402D4520)
 void ScrCmd_Delete(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -131,7 +131,7 @@ void ScrCmd_Delete(scr_entref_t entref)
 	G_FreeEntity(ent);
 }
 
-// (1402D54C0)
+// 00619150  game_mp/g_scr_main_mp.cpp:4110 (1402D54C0)
 void ScrCmd_ShowToPlayer(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -145,7 +145,7 @@ void ScrCmd_ShowToPlayer(scr_entref_t entref)
 	ent->s.clientMask[clientNum >> 5] &= ~(1 << (clientNum & 31));
 }
 
-// (1402D6320)
+// 00619D80  game_mp/g_scr_main_mp.cpp:4672 (1402D6320)
 void GScr_DisconnectPaths(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -159,7 +159,7 @@ void GScr_DisconnectPaths(scr_entref_t entref)
 	Bot_InvalidatePaths();
 }
 
-// (1402D7370)
+// 0061A610  game_mp/g_scr_main_mp.cpp:5089 (1402D7370)
 void GScr_TriggerIgnoreTeam(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -173,7 +173,7 @@ void GScr_TriggerIgnoreTeam(scr_entref_t entref)
 	ent->trigger.ignoreTeam = true;
 }
 
-// (1402D7740)
+// 0061A880  game_mp/g_scr_main_mp.cpp:5169 (1402D7740)
 void GScr_MissileDroneSetVisible(scr_entref_t entref)
 {
 	enum { MISSILE_GUIDANCE_DRONE = 7, EF_DRONE_VISIBLE = 0x400000 };
@@ -189,7 +189,7 @@ void GScr_MissileDroneSetVisible(scr_entref_t entref)
 		ent->s.lerp.eFlags &= ~EF_DRONE_VISIBLE;
 }
 
-// (1402DDC00)
+// 0061E1A0  game_mp/g_scr_main_mp.cpp:7996 (1402DDC00)
 void GScr_SetBurn(scr_entref_t entref)
 {
 	float time = Scr_GetFloat(SCRIPTINSTANCE_SERVER, 0);
@@ -199,7 +199,7 @@ void GScr_SetBurn(scr_entref_t entref)
 	SV_GameSendServerCommand(clientNum, SV_CMD_RELIABLE, va("%c %i", 'W', static_cast<int>(time * 1000.0f)));
 }
 
-// (1402DDD80)
+// 0061E2B0  game_mp/g_scr_main_mp.cpp:8052 (1402DDD80)
 void GScr_SetElectrified(scr_entref_t entref)
 {
 	float time = Scr_GetFloat(SCRIPTINSTANCE_SERVER, 0);
@@ -209,7 +209,7 @@ void GScr_SetElectrified(scr_entref_t entref)
 	SV_GameSendServerCommand(clientNum, SV_CMD_RELIABLE, va("%c %i", 'Y', static_cast<int>(time * 1000.0f)));
 }
 
-// (1402DE390)
+// 0061E4A0  game_mp/g_scr_main_mp.cpp:8221 (1402DE390)
 void GScr_SetWaterDrops(scr_entref_t entref)
 {
 	int count = Scr_GetInt(SCRIPTINSTANCE_SERVER, 0);
@@ -219,7 +219,7 @@ void GScr_SetWaterDrops(scr_entref_t entref)
 	SV_GameSendServerCommand(clientNum, SV_CMD_RELIABLE, va("%c %i", 'p', count));
 }
 
-// (1402DEC20)
+// 0061EAA0  game_mp/g_scr_main_mp.cpp:8489 (1402DEC20)
 void Scr_PrecacheShellShock()
 {
 	if (!level.initializing)
@@ -231,7 +231,7 @@ void Scr_PrecacheShellShock()
 	BG_SetShellShockParmsFromDvars(reinterpret_cast<shellshock_parms_t *>(bg_shellshockParms[index]));
 }
 
-// (1402DED30)
+// 0061EB00  game_mp/g_scr_main_mp.cpp:8505 (1402DED30)
 void Scr_PrecacheItem()
 {
 	if (!level.initializing)
@@ -263,7 +263,7 @@ static void SV_FX_SetVisBlocker(const gentity_t *ent, float radius)
 	}
 }
 
-// (1402E17A0)
+// 00620C90  game_mp/g_scr_main_mp.cpp:9514 (1402E17A0)
 void Scr_FXBlockSight()
 {
 	gentity_t *ent = Scr_GetEntity(0);
@@ -272,7 +272,7 @@ void Scr_FXBlockSight()
 	SV_FX_SetVisBlocker(ent, Scr_GetFloat(SCRIPTINSTANCE_SERVER, 1));
 }
 
-// (1402E1D40)
+// 006210F0  game_mp/g_scr_main_mp.cpp:9719 (1402E1D40)
 void Scr_CreateStreamerHint()
 {
 	vec3_t origin;
@@ -289,7 +289,8 @@ void Scr_CreateStreamerHint()
 	Scr_AddEntity(ent);
 }
 
-// (1402E3290): the names players asked for since the last call become the ones shown
+// 006221A0  game_mp/g_scr_main_mp.cpp:10286 (1402E3290): the names players asked for since the last call become the
+// ones shown
 void GScr_UpdateClientNames()
 {
 	if (!level.manualNameChange)
@@ -305,7 +306,7 @@ void GScr_UpdateClientNames()
 	}
 }
 
-// (1402E35B0)
+// 00622380  game_mp/g_scr_main_mp.cpp:10381 (1402E35B0)
 void GScr_GetPartName()
 {
 	const XModel *model = SV_XModelGet(Scr_GetString(SCRIPTINSTANCE_SERVER, 0));
@@ -318,7 +319,7 @@ void GScr_GetPartName()
 	Scr_AddConstString(SCRIPTINSTANCE_SERVER, name);
 }
 
-// (1402E4310)
+// 00622CB0  game_mp/g_scr_main_mp.cpp:10673 (1402E4310)
 void GScr_SetViewModelDepthOfField(scr_entref_t entref)
 {
 	gentity_t *ent = GetPlayerEntity(entref);
@@ -337,7 +338,7 @@ void GScr_SetViewModelDepthOfField(scr_entref_t entref)
 	ent->client->ps.dofViewmodelEnd = end;
 }
 
-// (1402E43F0)
+// 00622D60  game_mp/g_scr_main_mp.cpp:10701 (1402E43F0)
 void GScr_ViewKick(scr_entref_t entref)
 {
 	gentity_t *ent = GetPlayerEntity(entref);
@@ -353,7 +354,7 @@ void GScr_ViewKick(scr_entref_t entref)
 	client->damage_from.z = client->ps.origin.z - origin.z;
 }
 
-// (1402E51A0)
+// 00623600  game_mp/g_scr_main_mp.cpp:10995 (1402E51A0)
 void GScr_LoadMap()
 {
 	const char *mapname = Scr_GetString(SCRIPTINSTANCE_SERVER, 0);
@@ -369,7 +370,7 @@ void GScr_LoadMap()
 	Cbuf_AddText(Com_LocalClients_GetPrimary(), command);
 }
 
-// (1402E71B0)
+// 006246F0  game_mp/g_scr_main_mp.cpp:12024 (1402E71B0)
 void GScr_SetPlayerFinalForMatchRecording()
 {
 	gentity_t *ent = Scr_GetEntity(0);
@@ -391,7 +392,7 @@ static int SV_GetAssignedTeam(int clientNum)
 	return Party_GetAssignedTeam(&g_lobbyData, user.xuid);
 }
 
-// (1402E7290)
+// 00624750  game_mp/g_scr_main_mp.cpp:12060 (1402E7290)
 void GScr_GetAssignedTeam()
 {
 	gentity_t *ent = Scr_GetEntity(0);
@@ -400,7 +401,7 @@ void GScr_GetAssignedTeam()
 	Scr_AddTeam(SCRIPTINSTANCE_SERVER, SV_GetAssignedTeam(ent->s.number));
 }
 
-// (1402E76A0)
+// 00624960  game_mp/g_scr_main_mp.cpp:12264 (1402E76A0)
 void GScr_GetBaseWeaponItemIndex()
 {
 	int itemIndex = G_GetBaseWeaponItemIndex(Scr_GetString(SCRIPTINSTANCE_SERVER, 0), nullptr, nullptr);
@@ -412,7 +413,7 @@ void GScr_GetBaseWeaponItemIndex()
 	Scr_AddInt(SCRIPTINSTANCE_SERVER, itemIndex);
 }
 
-// (1402E7780)
+// 006249B0  game_mp/g_scr_main_mp.cpp:12289 (1402E7780)
 void GScr_GetGameTypeEnumFromName()
 {
 	const char *name = Scr_GetString(SCRIPTINSTANCE_SERVER, 0);
@@ -445,7 +446,7 @@ static int BG_UnlockablesGetItemAttachmentAllocationCost(int itemIndex, int atta
 	return itemInfo && attachmentNum <= itemInfo->numAttachments[0];
 }
 
-// (1402E8F70)
+// 00625900  game_mp/g_scr_main_mp.cpp:13332 (1402E8F70)
 void GScr_GetItemAttachmentAllocationCost()
 {
 	int itemIndex = Scr_GetInt(SCRIPTINSTANCE_SERVER, 0);
@@ -455,7 +456,7 @@ void GScr_GetItemAttachmentAllocationCost()
 	Scr_AddInt(SCRIPTINSTANCE_SERVER, BG_UnlockablesGetItemAttachmentAllocationCost(itemIndex, attachmentNum));
 }
 
-// (1402E9620)
+// 00625A90  game_mp/g_scr_main_mp.cpp:13487 (1402E9620)
 void GScr_SetIgnoreEntForTrigger(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -467,7 +468,7 @@ void GScr_SetIgnoreEntForTrigger(scr_entref_t entref)
 	ent->s.otherEntityNum = static_cast<short>(Scr_GetEntity(0)->s.number);
 }
 
-// (1402E9AD0)
+// 00625D20  game_mp/g_scr_main_mp.cpp:13576 (1402E9AD0)
 void GScr_ReleaseClaimedTrigger(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -479,7 +480,7 @@ void GScr_ReleaseClaimedTrigger(scr_entref_t entref)
 	ent->trigger.singleUserEntIndex = ENTITYNUM_NONE;
 }
 
-// (1402EB900)
+// 006271F0  game_mp/g_scr_main_mp.cpp:14602 (1402EB900)
 void GScr_GiveAchievement(scr_entref_t entref)
 {
 	const char *name = Scr_GetString(SCRIPTINSTANCE_SERVER, 0);
@@ -491,7 +492,7 @@ void GScr_GiveAchievement(scr_entref_t entref)
 	SV_GameSendServerCommand(static_cast<ClientNum_t>(ent->s.number), SV_CMD_RELIABLE, va("%c %s", '#', name));
 }
 
-// (1402EBB40)
+// 00630520  game_mp/g_scr_main_mp.cpp:14692 (1402EBB40)
 void GScr_SetMissileOwner(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -538,7 +539,7 @@ static int G_GetPlayerCorpseIndex(const gentity_t *ent)
 	return 0;
 }
 
-// (1402EC060)
+// 006274A0  game_mp/g_scr_main_mp.cpp:14869 (1402EC060)
 void GScr_GetCorpseAnim(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -555,7 +556,7 @@ void GScr_GetCorpseAnim(scr_entref_t entref)
 	value->u.intValue = animIndex | animTree << 16;
 }
 
-// (1402ED550): what a spawn influencer's type is attached to
+// 006281B0  game_mp/g_scr_main_mp.cpp:15601 (1402ED550): what a spawn influencer's type is attached to
 void InfluencerTypeValidation(int type, gentity_t *ent, const char *functionName)
 {
 	const char *usage;
@@ -604,7 +605,7 @@ struct SpawnClientData
 static_assert(sizeof(SpawnClientData) == 0x2C, "SpawnClientData");
 extern SpawnClientData store_spawnClientData[MAX_CLIENTS];  // name made up: spawnSystem.clientData
 
-// (1402ED620)
+// 00628260  game_mp/g_scr_main_mp.cpp:15636 (1402ED620)
 void GScr_SetSpawnClientFlag(scr_entref_t entref)
 {
 	enum { SCDFL_DISABLE_LOGGING = 4 };
@@ -613,7 +614,8 @@ void GScr_SetSpawnClientFlag(scr_entref_t entref)
 		store_spawnClientData[ent->client->ps.clientNum].flags |= SCDFL_DISABLE_LOGGING;
 }
 
-// (1402F0E10): the game only tells the client; the server also hashes the values it kept
+// 0062A9A0  game_mp/g_scr_main_mp.cpp:17053 (1402F0E10): the game only tells the client; the server also hashes the
+// values it kept
 void GScr_RecordLeaguePreLoser(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -627,7 +629,7 @@ void GScr_RecordLeaguePreLoser(scr_entref_t entref)
 	}
 }
 
-// (1402F11A0)
+// 0062AC00  game_mp/g_scr_main_mp.cpp:17301 (1402F11A0)
 void GScr_SetNemesisXuid(scr_entref_t entref)
 {
 	const char *xuid = Scr_GetString(SCRIPTINSTANCE_SERVER, 0);
@@ -646,7 +648,7 @@ void GScr_SetNemesisXuid(scr_entref_t entref)
 	SV_SetClientStat(static_cast<ClientNum_t>(ent->s.number), &state, value);
 }
 
-// (1402F2770)
+// 0062BB60  game_mp/g_scr_main_mp.cpp:18680 (1402F2770)
 void GScr_GetMoverEnt(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -664,7 +666,7 @@ void GScr_GetMoverEnt(scr_entref_t entref)
 		IncInParam(SCRIPTINSTANCE_SERVER)->type = VAR_UNDEFINED;  // Scr_AddUndefined
 }
 
-// (1402F2940)
+// 0062BCB0  game_mp/g_scr_main_mp.cpp:18752 (1402F2940)
 XAnimTree_s *GScr_GetEntAnimTree(gentity_t *ent)
 {
 	XAnimTree_s *tree = ent->pAnimTree;
@@ -677,7 +679,7 @@ XAnimTree_s *GScr_GetEntAnimTree(gentity_t *ent)
 	return tree;
 }
 
-// (1402F29F0)
+// 006307C0  game_mp/g_scr_main_mp.cpp:18782 (1402F29F0)
 void GScr_ClearAnim(scr_entref_t entref)
 {
 	XAnimTree_s *tree = GScr_GetEntAnimTree(GetEntity(entref));
@@ -698,7 +700,8 @@ struct animscripted_t
 static_assert(sizeof(animscripted_t) == 0x80, "animscripted_t");
 extern unsigned char *store_memoryTreeNodes;  // name made up: gScrMemTreeGlob.nodes, 24 bytes each
 
-// (1402F38F0), with game_mp/g_scr_main_mp.cpp:19105 G_StopAnimScripted, Actor_PopState and MT_Free inlined
+// 006309F0  game_mp/g_scr_main_mp.cpp:19244 (1402F38F0), with game_mp/g_scr_main_mp.cpp:19105 G_StopAnimScripted,
+// Actor_PopState and MT_Free inlined
 void ScrCmd_stopanimscripted(scr_entref_t entref)
 {
 	enum { AIS_SCRIPTEDANIM = 9, AIS_TRANSITION_POP = 3 };
@@ -728,7 +731,7 @@ void ScrCmd_stopanimscripted(scr_entref_t entref)
 	ent->actorInfo.scripted = nullptr;
 }
 
-// (1402F5BD0)
+// 0062E820  game_mp/g_scr_main_mp.cpp:20886 (1402F5BD0)
 const char *Scr_GetGameTypeNameForScript(const char *gameTypeScript)
 {
 	for (int i = 0; i < g_scr_data.gametype.iNumGameTypes; ++i)
@@ -741,7 +744,7 @@ const char *Scr_GetGameTypeNameForScript(const char *gameTypeScript)
 
 // ---- more of them, by server address ----
 
-// (1402D0A60)
+// 00615780  game_mp/g_scr_main_mp.cpp:1410 (1402D0A60)
 void GScr_SpawnCollision()
 {
 	enum { EF_COLLISION = 0x200 };  // descriptive
@@ -765,7 +768,7 @@ void GScr_SpawnCollision()
 	Scr_AddEntity(ent);
 }
 
-// (1402D1FC0)
+// 006164C0  game_mp/g_scr_main_mp.cpp:2085 (1402D1FC0)
 void ScrCmd_SetPhysParams(scr_entref_t entref)
 {
 	if (!Com_SessionMode_IsMode(SESSIONMODE_ZOMBIES))
@@ -789,7 +792,7 @@ void ScrCmd_SetPhysParams(scr_entref_t entref)
 	ent->actor->Physics.vMaxs = ent->maxs;
 }
 
-// (1402D5840)
+// 006193B0  game_mp/g_scr_main_mp.cpp:4250 (1402D5840)
 void GScr_SetMode(scr_entref_t entref)
 {
 	enum { TURRET_MODE_MASK = 3 };
@@ -810,7 +813,7 @@ void GScr_SetMode(scr_entref_t entref)
 		SCR_ERROR("Error setting the mode of a turret.\n");
 }
 
-// (1402D5DE0)
+// 00619850  game_mp/g_scr_main_mp.cpp:4433 (1402D5DE0)
 void GScr_SetConvergenceTime(scr_entref_t entref)
 {
 	enum { CONVERGENCE_PITCH = 0, CONVERGENCE_YAW = 1 };
@@ -863,7 +866,7 @@ static unsigned char HintStringIndex(int firstParam, int lastParam)
 	return static_cast<unsigned char>(index);
 }
 
-// (1402D6C60)
+// 0061A310  game_mp/g_scr_main_mp.cpp:4891 (1402D6C60)
 void GScr_SetHintString(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -880,7 +883,7 @@ void GScr_SetHintString(scr_entref_t entref)
 	ent->s.scale = HintStringIndex(0, Scr_GetNumParam(SCRIPTINSTANCE_SERVER) - 1);
 }
 
-// (1402D6E50)
+// 0061A440  game_mp/g_scr_main_mp.cpp:4935 (1402D6E50)
 void GScr_SetHintStringForPerk(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -893,7 +896,7 @@ void GScr_SetHintStringForPerk(scr_entref_t entref)
 	ent->s.hardline.perk = static_cast<unsigned char>(perk > 63 ? 0 : perk);
 }
 
-// (1402D8B20): as wide and as long as an entity, or the two numbers given
+// 0061B3B0  game_mp/g_scr_main_mp.cpp:5776 (1402D8B20): as wide and as long as an entity, or the two numbers given
 void Scr_Objective_SetSize()
 {
 	int index = Scr_GetInt(SCRIPTINSTANCE_SERVER, 0);
@@ -921,7 +924,7 @@ void Scr_Objective_SetSize()
 	objective->size.y = y;
 }
 
-// (1402D8FD0): the arguments one after the other, as many as fit
+// 0061B740  game_mp/g_scr_main_mp.cpp:5997 (1402D8FD0): the arguments one after the other, as many as fit
 void GScr_LogPrint()
 {
 	char string[1024];
@@ -939,7 +942,7 @@ void GScr_LogPrint()
 	G_LogPrintf(string);
 }
 
-// (1402D9370)
+// 0061B920  game_mp/g_scr_main_mp.cpp:6116 (1402D9370)
 void GScr_ReviveObituary()
 {
 	enum { EV_REVIVE_OBITUARY = 0x77 };  // descriptive
@@ -960,7 +963,7 @@ void GScr_ReviveObituary()
 	}
 }
 
-// (1402D9B80): a menu GScr_PrecacheMenu made a configstring of
+// 0061BE10  game_mp/g_scr_main_mp.cpp:6364 (1402D9B80): a menu GScr_PrecacheMenu made a configstring of
 int GScr_GetScriptMenuIndex(const char *menu)
 {
 	for (int i = 0; i < 32; ++i)
@@ -999,7 +1002,7 @@ static int BG_GetAttachmentPointIndexFromAttachment(int attachment)
 	return 0;
 }
 
-// (1402DAC90): the weapon's sight, "" when he isn't looking through it
+// 0061C610  game_mp/g_scr_main_mp.cpp:6740 (1402DAC90): the weapon's sight, "" when he isn't looking through it
 void GScr_GetWeaponOptic(scr_entref_t entref)
 {
 	enum { ATTACHMENT_POINT_TOP = 1 };
@@ -1026,7 +1029,7 @@ void GScr_GetWeaponOptic(scr_entref_t entref)
 
 extern const dvar_t *tu_deferScriptMissileDetonation;
 
-// (1402DF410)
+// 0061EF90  game_mp/g_scr_main_mp.cpp:8661 (1402DF410)
 void GScr_Detonate(scr_entref_t entref)
 {
 	enum { MISSILE_DETONATE = 0x10 };  // descriptive: missile.flags, for its next think
@@ -1079,7 +1082,7 @@ static int G_EffectIndex(const char *name)
 	return 0;
 }
 
-// (1402E09F0)
+// 00620070  game_mp/g_scr_main_mp.cpp:9281 (1402E09F0)
 void Scr_LoadFX()
 {
 	const char *name = Scr_GetString(SCRIPTINSTANCE_SERVER, 0);
@@ -1094,7 +1097,7 @@ void Scr_LoadFX()
 	Scr_AddInt(SCRIPTINSTANCE_SERVER, index);
 }
 
-// (1402E14F0): the forward direction is axis 0, the up direction axis 2
+// 00620910  game_mp/g_scr_main_mp.cpp:9445 (1402E14F0): the forward direction is axis 0, the up direction axis 2
 void Scr_SpawnFX()
 {
 	vec3_t axis[3] = {};
@@ -1131,7 +1134,7 @@ void Scr_SpawnFX()
 	Scr_AddEntity(ent);
 }
 
-// (1402E1890)
+// 00620D10  game_mp/g_scr_main_mp.cpp:9547 (1402E1890)
 void ScrCmd_SpawnActor(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -1159,7 +1162,7 @@ extern const dvar_t *g_fogColorReadOnly;
 extern const dvar_t *g_fogStartDistReadOnly;
 extern const dvar_t *g_fogHalfDistReadOnly;
 
-// (1402E2510)
+// 006215C0  game_mp/g_scr_main_mp.cpp:9826 (1402E2510)
 void Scr_SetExponentialFog()
 {
 	float startDist = Scr_GetFloat(SCRIPTINSTANCE_SERVER, 0);
@@ -1197,7 +1200,7 @@ static void MatchRecordSetPlayerStat(gclient_t *client, const char *statName, in
 	DDL_SetUInt(&statState, statValue, s_matchRecorderBuffer);
 }
 
-// (1402E7000)
+// 00624650  game_mp/g_scr_main_mp.cpp:11991 (1402E7000)
 void GScr_SetPlayerStatsForMatchRecording()
 {
 	gentity_t *ent = Scr_GetEntity(0);
@@ -1223,7 +1226,8 @@ struct ContentPackInfo
 };
 extern ContentPackInfo store_contentPacks[];
 
-// (1402E79F0): switched off by the game type's settings, or from a map pack the player doesn't have
+// 00624C20  game_mp/g_scr_main_mp.cpp:12362 (1402E79F0): switched off by the game type's settings, or from a map pack
+// the player doesn't have
 bool ItemRestricted(int clientNum, int itemIndex)
 {
 	// Com_GametypeSettings_IsItemIndexRestricted
@@ -1242,7 +1246,7 @@ bool ItemRestricted(int clientNum, int itemIndex)
 	       !(svs.clients[clientNum].doubleXPGroupMask & 0x8000);
 }
 
-// (1402E7FA0): only the player's own classes have bonus cards
+// 00624E60  game_mp/g_scr_main_mp.cpp:12450 (1402E7FA0): only the player's own classes have bonus cards
 void GScr_IsBonusCardActive(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -1268,7 +1272,8 @@ void GScr_IsBonusCardActive(scr_entref_t entref)
 	           loadoutClass < 10 && (svs.clients[clientNum].bonusCardsActive[loadoutClass] & 1 << bonusCard) != 0);
 }
 
-// (1402E8A70): the perks in the three perk slots, then those a "greed" bonus card gives a second of
+// 006254D0  game_mp/g_scr_main_mp.cpp:12727 (1402E8A70): the perks in the three perk slots, then those a "greed" bonus
+// card gives a second of
 void GScr_GetLoadoutPerks(scr_entref_t entref)
 {
 	enum { LOADOUTSLOT_SPECIALTY1 = 21, NUM_SPECIALTIES = 3, BONUSCARD_PERK_1_GREED = 3 };
@@ -1309,7 +1314,7 @@ void GScr_GetLoadoutPerks(scr_entref_t entref)
 	}
 }
 
-// (1402E9480)
+// 00625980  game_mp/g_scr_main_mp.cpp:13454 (1402E9480)
 void GScr_SetPerkForTrigger(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -1324,7 +1329,7 @@ void GScr_SetPerkForTrigger(scr_entref_t entref)
 	ent->trigger.perk = static_cast<unsigned char>(perkIndex);
 }
 
-// (1402E9700)
+// 00625AF0  game_mp/g_scr_main_mp.cpp:13514 (1402E9700)
 void GScr_ClientClaimTrigger(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -1340,7 +1345,7 @@ void GScr_ClientClaimTrigger(scr_entref_t entref)
 	}
 }
 
-// (1402E98F0)
+// 00625C10  game_mp/g_scr_main_mp.cpp:13546 (1402E98F0)
 void GScr_ClientReleaseTrigger(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -1353,7 +1358,7 @@ void GScr_ClientReleaseTrigger(scr_entref_t entref)
 		trigger->trigger.singleUserEntIndex = ENTITYNUM_NONE;
 }
 
-// (1402E9E20)
+// 00625EB0  game_mp/g_scr_main_mp.cpp:13679 (1402E9E20)
 void ScrCmd_SetSlowMotion()
 {
 	enum { CS_SLOWMOTION = 14, SLOWMOTION_LEAD = 150 };  // names made up
@@ -1378,7 +1383,7 @@ void ScrCmd_SetSlowMotion()
 		svs.clients[i].nextSnapshotTime = svs.time - 1;
 }
 
-// (1402EAC30)
+// 006268F0  game_mp/g_scr_main_mp.cpp:14126 (1402EAC30)
 void GScr_MagicGrenade(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -1398,7 +1403,7 @@ void GScr_MagicGrenade(scr_entref_t entref)
 	Scr_AddEntity(G_FireGrenade(ent, origin, velocity, weapon, 0, 1, weapDef->fuseTime));
 }
 
-// (1402EB6D0)
+// 00627020  game_mp/g_scr_main_mp.cpp:14518 (1402EB6D0)
 void GScr_SetBlur(scr_entref_t entref)
 {
 	float blur = Scr_GetFloat(SCRIPTINSTANCE_SERVER, 0);
@@ -1412,7 +1417,7 @@ void GScr_SetBlur(scr_entref_t entref)
 	SV_GameSendServerCommand(clientNum, SV_CMD_RELIABLE, va("%c %i %f %i %i", '(', milliseconds, blur, 0, 1));
 }
 
-// (1402EC170)
+// 00627530  game_mp/g_scr_main_mp.cpp:14896 (1402EC170)
 void ScrCmd_ItemWeaponSetAmmo(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -1462,7 +1467,7 @@ static_assert(__builtin_offsetof(SpawnSystem_t, spawnPoints) == 0x1C68, "SpawnSy
 static_assert(sizeof(SpawnPoint) == 0xC0, "SpawnPoint");
 extern SpawnSystem_t spawnSystem;
 
-// (1402ED260): the point chosen, in an array
+// 00627FD0  game_mp/g_scr_main_mp.cpp:15513 (1402ED260): the point chosen, in an array
 void GScr_GetSortedSpawnPoints()
 {
 	int pointTeam = Scr_GetTeam(SCRIPTINSTANCE_SERVER, 0);
@@ -1504,8 +1509,8 @@ clientField_s *BG_GetClientField(int system, const char *fieldName);
 float BG_GetClientFieldFloatVal(int system, const char *fieldName, void *data);
 enum { CLIENTFIELD_SET_PLAYERSTATE = 5 };  // name made up
 
-// 0040F490  bgame/bg_clientfields.cpp:784 (inlined): the highest value it lets through is one too many for the field and
-// sets the bit after it, as in the server
+// 0040F490  bgame/bg_clientfields.cpp:784 (inlined): the highest value it lets through is one too many for the field
+// and sets the bit after it, as in the server
 static void BG_SetClientFieldIntVal(clientField_s *field, void *data, int value)
 {
 	int limit = 1 << (field->numBits & 31);
@@ -1531,7 +1536,7 @@ static void BG_SetClientFieldFloatVal(clientField_s *field, void *data, float va
 	*bits = (*bits & ~field->accessMask) | static_cast<unsigned int>(step) << (field->bitOffset & 31);
 }
 
-// (1402F1630)
+// 0062AFA0  game_mp/g_scr_main_mp.cpp:17560 (1402F1630)
 void GScr_CodeSetClientField()
 {
 	int fieldSet = -1;
@@ -1562,7 +1567,7 @@ void GScr_CodeSetClientField()
 		BG_SetClientFieldFloatVal(field, data, Scr_GetFloat(SCRIPTINSTANCE_SERVER, 2));
 }
 
-// (1402F1810)
+// 0062B0A0  game_mp/g_scr_main_mp.cpp:17617 (1402F1810)
 void GScr_CodeSetPlayerStateClientField()
 {
 	gentity_t *ent = GetEntity(Scr_GetEntityRef(SCRIPTINSTANCE_SERVER, 0));
@@ -1575,7 +1580,7 @@ void GScr_CodeSetPlayerStateClientField()
 		BG_SetClientFieldFloatVal(field, ent->client, Scr_GetFloat(SCRIPTINSTANCE_SERVER, 2));
 }
 
-// (1402F1C60)
+// 0062B2A0  game_mp/g_scr_main_mp.cpp:17727 (1402F1C60)
 void GScr_CodeGetPlayerStateClientField()
 {
 	gentity_t *ent = GetEntity(Scr_GetEntityRef(SCRIPTINSTANCE_SERVER, 0));
@@ -1613,7 +1618,7 @@ static void SV_ZombieNameRandom()
 		store_zombieNameIndex = 0;
 }
 
-// (1402F2310): the name chosen isn't used here
+// 0062B6F0  game_mp/g_scr_main_mp.cpp:18442 (1402F2310): the name chosen isn't used here
 void GScr_SetZombieName(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -1654,7 +1659,7 @@ static void G_AddEvent(gentity_t *ent, int event, unsigned int eventParm)
 	ent->sharedEventTime = level.time;
 }
 
-// (1402D1DE0): the pieces to blow off, each 0 to 7, and how, in one event
+// 00616250  game_mp/g_scr_main_mp.cpp:1917 (1402D1DE0): the pieces to blow off, each 0 to 7, and how, in one event
 void GScr_GibEnt(scr_entref_t entref)
 {
 	enum { EV_GIB = 0xE9, GIB_UP = 0x100, GIB_LIVEUPDATE = 0x200 };  // descriptive
@@ -1694,18 +1699,7 @@ void GScr_GibEnt(scr_entref_t entref)
 	G_AddEvent(ent, EV_GIB, params);
 }
 
-// clientscript/cscr_variable.cpp's array access (inlined): keys are biased by MAX_ARRAYINDEX
-unsigned int GetVariable(scriptInstance_t inst, unsigned int parentId, unsigned int name);
-static unsigned int GetArrayVariable(scriptInstance_t inst, unsigned int parentId, unsigned int index)
-{
-	return GetVariable(inst, parentId, (index - MAX_ARRAYINDEX) & 0xFFFFFF);
-}
-static unsigned int GetArraySize(scriptInstance_t inst, unsigned int id)
-{
-	return gScrVarGlob[inst].objectVariableValue[id].u.f.next;
-}
-
-// (1402ED120)
+// 00627E20  game_mp/g_scr_main_mp.cpp:15462 (1402ED120)
 void GScr_AddSpawnPoints()
 {
 	enum { MAX_SPAWN_POINTS = 200, VAR_ENTITY_NUMBER_MASK = 0x3FFF };
@@ -1728,8 +1722,8 @@ void GScr_AddSpawnPoints()
 	SpawnSystem_SortPoints();
 }
 
-// (1402ED3F0). What the check at the crouched height finds is lost: only a point visible standing gives true (the same
-// in the server's SpawnSystem_IsSpawnPointVisible 00639650)
+// 00628120  game_mp/g_scr_main_mp.cpp:15587 (1402ED3F0). What the check at the crouched height finds is lost: only a
+// point visible standing gives true (the same in the server's SpawnSystem_IsSpawnPointVisible 00639650)
 void GScr_IsSpawnPointVisible()
 {
 	vec3_t point;
@@ -1783,7 +1777,8 @@ int GScr_UpdateTagInternal(gentity_t *ent, unsigned int tagName, cached_tag_mat_
 extern "C" double atof(const char *string);
 extern "C" void __libm_sse2_sincosf_();  // the C runtime's: the angle in xmm0; the sine in its lane 0, the cosine in 1
 
-// (1402E9FF0): the map's image, with its corners and their distances along the level's north
+// 00626070  game_mp/g_scr_main_mp.cpp:13755 (1402E9FF0): the map's image, with its corners and their distances along
+// the level's north
 void GScr_SetMiniMap()
 {
 	enum { CS_NORTHYAW = 0x422, CS_MINIMAP = 0x423 };
@@ -1818,5 +1813,40 @@ void GScr_SetMiniMap()
 	}
 	level.compassMapUpperLeft = upperLeft;
 	SV_SetConfigstring(CS_MINIMAP, va("\"%s\" %f %f %f %f", material, upperLeft.x, upperLeft.y, lowerRight.x, lowerRight.y));
+}
+
+long Scr_GetArrayValues_Vector(long paramnum, long array, vec3_t *vectors, long maxVectors, const char *context);
+extern "C" void qsort(void *base, unsigned __int64 count, unsigned __int64 size, int (*compare)(const void *, const void *));
+
+// 007EB260  physics/phys_main.cpp (1402EFED0): a scored spawn point is a vector whose y is the score
+int sort_scored_spawn_point_vectors_ascending(const void *a, const void *b)
+{
+	float score = static_cast<const vec3_t *>(a)->y;
+	float otherScore = static_cast<const vec3_t *>(b)->y;
+	if (score > otherScore)
+		return 1;
+	return score >= otherScore ? 0 : -1;
+}
+
+// 0062A0B0  game_mp/g_scr_main_mp.cpp:16470 (1402EFEF0)
+void GScr_QSortScoredSpawnPointArrayAscending()
+{
+	vec3_t points[256];
+	if (Scr_GetPointerType(SCRIPTINSTANCE_SERVER, 0) != VAR_ARRAY)
+	{
+		Scr_ParamError(SCRIPTINSTANCE_SERVER, 0,
+		               va("Parameter '%s' must be an array", Scr_GetTypeName(SCRIPTINSTANCE_SERVER, 0)));
+		return;
+	}
+	long count = Scr_GetArrayValues_Vector(0, Scr_GetObject(SCRIPTINSTANCE_SERVER, 0), points, 256, "scored spawn points");
+	Scr_MakeArray(SCRIPTINSTANCE_SERVER);
+	if (count <= 0)
+		return;
+	qsort(points, count, sizeof(points[0]), sort_scored_spawn_point_vectors_ascending);
+	for (long i = 0; i < count; ++i)
+	{
+		Scr_AddVector(SCRIPTINSTANCE_SERVER, points[i]);
+		Scr_AddArray(SCRIPTINSTANCE_SERVER);
+	}
 }
 #endif

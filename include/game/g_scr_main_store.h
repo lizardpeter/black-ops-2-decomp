@@ -54,7 +54,7 @@ inline bool LiveStats_ShouldSetStats()
 	return Com_SessionMode_IsMode(SESSIONMODE_ONLINE) && !Com_SessionMode_IsMode(SESSIONMODE_PRIVATE);
 }
 
-// 0084AAE0  clientscript/cscr_vm.cpp's Scr_GetEntity (inlined): argument `index`, nullptr when it isn't an entity
+// 006343C0  game_mp/g_spawn_mp.cpp:1177 (inlined): argument `index`, nullptr when it isn't an entity
 inline gentity_t *Scr_GetEntity(unsigned int index)
 {
 	scr_entref_t entref = Scr_GetEntityRef(SCRIPTINSTANCE_SERVER, index);
@@ -153,7 +153,7 @@ inline int G_FindLowercaseConfigstringIndex(const char *name, int start, int max
 	SV_SetConfigstring(start + i, name);
 	return i;
 }
-// 006EE2A0  server_mp/sv_init_mp.cpp (inlined)
+// 006ED3A0  server_mp/sv_init_mp.cpp:285 (inlined)
 inline void SV_GetConfigstring(int index, char *buffer, int bufferSize)
 {
 	if (static_cast<unsigned int>(index) >= 2805)
@@ -264,5 +264,15 @@ inline int Com_HashString(const char *name)
 	for (; name && *name; ++name)
 		hash = 33 * hash + tolower(*name);
 	return name ? hash : 0;
+}
+// clientscript/cscr_variable.cpp's array access (inlined): keys are biased by MAX_ARRAYINDEX
+unsigned int GetVariable(scriptInstance_t inst, unsigned int parentId, unsigned int name);
+inline unsigned int GetArrayVariable(scriptInstance_t inst, unsigned int parentId, unsigned int index)
+{
+	return GetVariable(inst, parentId, (index - MAX_ARRAYINDEX) & 0xFFFFFF);
+}
+inline unsigned int GetArraySize(scriptInstance_t inst, unsigned int id)
+{
+	return gScrVarGlob[inst].objectVariableValue[id].u.f.next;
 }
 #endif

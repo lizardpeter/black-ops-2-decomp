@@ -61,9 +61,43 @@ void Scr_NetworkOriginError(const char *what, const vec3_t &origin)
 }
 
 // 0060F4A0  game/g_scr_main.cpp:549 (1402BB050)
-long Scr_GetArrayValues_Vector(long paramnum, long array, vec3_t *vectors, long maxVectors, const char *context);
+extern "C" int _Mtx_lock(void *mutex);  // std::mutex's
+extern "C" int _Mtx_unlock(void *mutex);
+namespace std
+{
+void _Throw_C_error(int code);
+}
+extern unsigned char store_scriptVectorMutex[];  // name made up: a std::mutex around the vectors' table
+extern const vec3_t **store_scriptVectors;       // name made up: a vector by its 32-bit handle, only in the Store
+long Scr_GetArrayValues_Vector(long paramnum, long array, vec3_t *vectors, long maxVectors, const char *context)
+{
+	int size = GetArraySize(SCRIPTINSTANCE_SERVER, array);
+	if (size > maxVectors)
+	{
+		Scr_ParamError(SCRIPTINSTANCE_SERVER, paramnum,
+		               va("contents of vector array are too large (must be <= %ld) (%s)", maxVectors, context));
+		return 0;
+	}
+	for (int i = 0; i < size; ++i)
+	{
+		unsigned int id = GetArrayVariable(SCRIPTINSTANCE_SERVER, array, i);
+		const ChildVariableValue *value = &gScrVarGlob[SCRIPTINSTANCE_SERVER].childVariableValue[id];
+		if (value->type != VAR_VECTOR)
+		{
+			Scr_ParamError(SCRIPTINSTANCE_SERVER, paramnum, va("contents of array must be vectors (%s)", context));
+			return 0;
+		}
+		unsigned int handle = value->u.value;
+		if (int error = _Mtx_lock(store_scriptVectorMutex))
+			std::_Throw_C_error(error);
+		const vec3_t *vector = store_scriptVectors[handle];
+		_Mtx_unlock(store_scriptVectorMutex);
+		vectors[i] = *vector;
+	}
+	return size;
+}
 
-// 006056F0  game/g_scr_main.cpp (1402BB1C0): the game reads the arguments and draws nothing
+// 0060F650  game/g_scr_main.cpp:604 (1402BB1C0): the game reads the arguments and draws nothing
 void GScr_linelist()
 {
 	vec3_t color;
@@ -143,8 +177,8 @@ float GetPlayerStatValue(ClientNum_t clientNum, const char *statName)
 	return GetStatFromState(clientNum, &state);
 }
 
-// live/live_stats.cpp's LiveStats_MoveToCurrentGameTypeStatPath and LiveStats_GetGameTypeString (inlined), for one value
-// of a stat: the game type's group, "hc" before its name in hardcore
+// live/live_stats.cpp's LiveStats_MoveToCurrentGameTypeStatPath and LiveStats_GetGameTypeString (inlined), for one
+// value of a stat: the game type's group, "hc" before its name in hardcore
 static int LiveStats_MoveToCurrentGameTypeStatPath(ddlState_t *resultState, const char *statName, const char *statType)
 {
 	char gameTypeString[1024];
@@ -591,7 +625,7 @@ void GScr_AddRankXPValue(scr_entref_t entref)
 	}
 }
 
-// 00610780  game/g_scr_main.cpp (1402C2180)
+// 00610760  game/g_scr_main.cpp:5044 (1402C2180)
 void GScr_HasSeasonPass(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -646,7 +680,7 @@ void GScr_SetLocalProfileVar()
 	    settingName, Com_LocalClient_GetControllerIndex(Com_LocalClients_GetPrimary()), -1, value);
 }
 
-// 0060A1E0  game/g_scr_main.cpp (1402C6730)
+// 0060A1E0  game/g_scr_main.cpp:7102 (1402C6730)
 void GScr_SetLocalProfileArrayVar()
 {
 	const char *settingName = Scr_GetString(SCRIPTINSTANCE_SERVER, 0);
@@ -701,7 +735,7 @@ void Scr_GetSpawnerTeamArray()
 	}
 }
 
-// 0060C000  game/g_scr_main.cpp:9446 (1402C94C0)
+// 0060BFF0  game/g_scr_main.cpp:9446 (1402C94C0)
 gentity_t *GetPlayerEntity(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -715,7 +749,7 @@ gentity_t *GetPlayerEntity(scr_entref_t entref)
 	return ent;
 }
 
-// 0060D5C0  game/g_scr_main.cpp (1402CAB20)
+// 0060D460  game/g_scr_main.cpp:10343 (1402CAB20)
 void ScrCmd_EnableLinkTo(scr_entref_t entref)
 {
 	gentity_t *ent = GetEntity(entref);
@@ -763,7 +797,7 @@ static gentity_t *GetPlayerEntityNoWorld(scr_entref_t entref)
 	return ent;
 }
 
-// 0060E7C0  game/g_scr_main.cpp (1402CC230)
+// 0060E850  game/g_scr_main.cpp:11153 (1402CC230)
 void ScrCmd_PlayerLinkedSetUseBaseAngleForViewClamp(scr_entref_t entref)
 {
 	gentity_t *ent = GetPlayerEntityNoWorld(entref);
@@ -820,7 +854,7 @@ void ScrCmd_MagicGrenadeType(scr_entref_t entref)
 	Scr_AddEntity(G_FireGrenade(ent, origin, velocity, weapon, 0, 1, time));
 }
 
-// 0060EAF0  game/g_scr_main.cpp (1402CC4A0)
+// 0060EA70  game/g_scr_main.cpp:11247 (1402CC4A0)
 void GScr_StartFadingBlur(scr_entref_t entref)
 {
 	float blur = Scr_GetFloat(SCRIPTINSTANCE_SERVER, 0);
@@ -834,7 +868,7 @@ void GScr_StartFadingBlur(scr_entref_t entref)
 	SV_GameSendServerCommand(clientNum, SV_CMD_RELIABLE, va("%c %i %f", 'd', milliseconds, blur));
 }
 
-// 0060EC90  game/g_scr_main.cpp (1402CC8D0)
+// 0060ECF0  game/g_scr_main.cpp:11394 (1402CC8D0)
 void ScrCmd_SetVisionSetForPlayer(scr_entref_t entref)
 {
 	gentity_t *ent = GetPlayerEntityNoWorld(entref);
@@ -850,7 +884,7 @@ void ScrCmd_SetVisionSetForPlayer(scr_entref_t entref)
 	                         va("%c %s %d", 'o', name, duration));
 }
 
-// 00606200  game/g_scr_main.cpp (1402BCA30). The last two tests are the wrong way round in the original: "animscript"
+// (1402BCA30). The last two tests are the wrong way round in the original: "animscript"
 // gives the code state's number, "codestate" and any other name the animation scripts', and no name is refused
 int Com_DevhostSystemForName(const char *name)
 {
