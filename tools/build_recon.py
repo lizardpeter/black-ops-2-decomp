@@ -216,6 +216,9 @@ def exe_relative_asm(asm_path, exe_data):
     an exe symbol stops the build. Returns the number of references rewritten."""
     out, n = [], 0
     for line in asm_path.read_text().splitlines():
+        if line.lstrip().startswith((".ascii", ".asciz")):
+            out.append(line)  # text, which may read like a symbol's name
+            continue
         names = {a or b for a, b in _TOKEN.findall(line.split("#", 1)[0])} & exe_data
         if not names:
             out.append(line)

@@ -35,8 +35,10 @@
 // lobby without them plays the 14 launch maps. In Zombies a map is a menu item: `dlc N` asks for the pack 2 << N, and
 // `hideifmissingdlc` leaves out what the player doesn't have.
 //
-// The unreleased Zombies maps (docs/enhanced-build.md) are pack 256, `dlc 7`, and only in Solo: the game has room for
-// 32 categories (B0215), and nine more for Public Match would make 37.
+// The unreleased Zombies maps (docs/enhanced-build.md) are pack 256, `dlc 7`. With them there are 37 categories, more
+// than the original has room for (32, B0215): enhanced/ui/ui_playlists.cpp makes it 64, and 32 supercategories. Their
+// Public Match playlists start with one player too (`rule party_minplayers 1`): this service knows no other sessions,
+// so a lobby that needs a second player never starts.
 #if defined(T6_STORE) || defined(T6_HOST_TEST)
 #include "enhanced/local_service.h"
 
@@ -406,7 +408,7 @@ base,dm,1
 
 )";
 
-extern const char playlistsZm[] = R"(version 3
+extern const char playlistsZm[] = R"(version 4
 
 settings
 setdvar tu8_mtx_enabled 1
@@ -507,8 +509,22 @@ hideifmissingdlc
 name english "Excavation Site 64"
 description english "Excavation Site 64"
 
+supercategory zm_prototype
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Berlin, Germany"
+description english "Berlin, Germany"
+
 supercategory zm_prototype_solo
 filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Berlin, Germany"
+description english "Berlin, Germany"
+
+supercategory zm_asylum
+filter playermatch
 dlc 7
 hideifmissingdlc
 name english "Berlin, Germany"
@@ -521,12 +537,26 @@ hideifmissingdlc
 name english "Berlin, Germany"
 description english "Berlin, Germany"
 
+supercategory zm_sumpf
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Pacific"
+description english "Pacific"
+
 supercategory zm_sumpf_solo
 filter solomatch
 dlc 7
 hideifmissingdlc
 name english "Pacific"
 description english "Pacific"
+
+supercategory zm_factory
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Breslau"
+description english "Breslau"
 
 supercategory zm_factory_solo
 filter solomatch
@@ -535,12 +565,26 @@ hideifmissingdlc
 name english "Breslau"
 description english "Breslau"
 
+supercategory zm_theater
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Berlin, Germany"
+description english "Berlin, Germany"
+
 supercategory zm_theater_solo
 filter solomatch
 dlc 7
 hideifmissingdlc
 name english "Berlin, Germany"
 description english "Berlin, Germany"
+
+supercategory zm_pentagon
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Washington, D.C."
+description english "Washington, D.C."
 
 supercategory zm_pentagon_solo
 filter solomatch
@@ -549,6 +593,13 @@ hideifmissingdlc
 name english "Washington, D.C."
 description english "Washington, D.C."
 
+supercategory zm_cosmodrome
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Kazakhstan"
+description english "Kazakhstan"
+
 supercategory zm_cosmodrome_solo
 filter solomatch
 dlc 7
@@ -556,12 +607,26 @@ hideifmissingdlc
 name english "Kazakhstan"
 description english "Kazakhstan"
 
+supercategory zm_temple
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Himalayas"
+description english "Himalayas"
+
 supercategory zm_temple_solo
 filter solomatch
 dlc 7
 hideifmissingdlc
 name english "Himalayas"
 description english "Himalayas"
+
+supercategory zm_moon
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Area 51 and the Moon"
+description english "Area 51 and the Moon"
 
 supercategory zm_moon_solo
 filter solomatch
@@ -710,6 +775,14 @@ hideifmissingdlc
 name english "Origins"
 description english "Four soldiers meet the undead at the Excavation Site in 1918."
 
+category default
+supercategory zm_prototype
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Nacht der Untoten"
+description english "A lone bunker, four windows and no way out."
+
 category default_solo
 supercategory zm_prototype_solo
 filter solomatch
@@ -717,6 +790,14 @@ dlc 7
 hideifmissingdlc
 name english "Nacht der Untoten"
 description english "A lone bunker, four windows and no way out."
+
+category asylum
+supercategory zm_asylum
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Verruckt"
+description english "Two halves of an asylum, and the power to join them."
 
 category asylum_solo
 supercategory zm_asylum_solo
@@ -726,6 +807,14 @@ hideifmissingdlc
 name english "Verruckt"
 description english "Two halves of an asylum, and the power to join them."
 
+category sumpf
+supercategory zm_sumpf
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Shi No Numa"
+description english "Four huts in a Japanese swamp, and the hounds that hunt in it."
+
 category sumpf_solo
 supercategory zm_sumpf_solo
 filter solomatch
@@ -733,6 +822,14 @@ dlc 7
 hideifmissingdlc
 name english "Shi No Numa"
 description english "Four huts in a Japanese swamp, and the hounds that hunt in it."
+
+category factory
+supercategory zm_factory
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Der Riese"
+description english "The factory where the teleporters and the Pack-a-Punch were built."
 
 category factory_solo
 supercategory zm_factory_solo
@@ -742,6 +839,14 @@ hideifmissingdlc
 name english "Der Riese"
 description english "The factory where the teleporters and the Pack-a-Punch were built."
 
+category theater
+supercategory zm_theater
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Kino der Toten"
+description english "An abandoned theater with a teleporter behind the screen."
+
 category theater_solo
 supercategory zm_theater_solo
 filter solomatch
@@ -749,6 +854,14 @@ dlc 7
 hideifmissingdlc
 name english "Kino der Toten"
 description english "An abandoned theater with a teleporter behind the screen."
+
+category pentagon
+supercategory zm_pentagon
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Five"
+description english "The undead reach the war room under the Pentagon."
 
 category pentagon_solo
 supercategory zm_pentagon_solo
@@ -758,6 +871,14 @@ hideifmissingdlc
 name english "Five"
 description english "The undead reach the war room under the Pentagon."
 
+category cosmodrome
+supercategory zm_cosmodrome
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Ascension"
+description english "A Soviet launch site, its landers and its gravity."
+
 category cosmodrome_solo
 supercategory zm_cosmodrome_solo
 filter solomatch
@@ -766,6 +887,14 @@ hideifmissingdlc
 name english "Ascension"
 description english "A Soviet launch site, its landers and its gravity."
 
+category temple
+supercategory zm_temple
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Shangri-La"
+description english "A shrine in the jungle, full of traps, and not only for the undead."
+
 category temple_solo
 supercategory zm_temple_solo
 filter solomatch
@@ -773,6 +902,14 @@ dlc 7
 hideifmissingdlc
 name english "Shangri-La"
 description english "A shrine in the jungle, full of traps, and not only for the undead."
+
+category moon
+supercategory zm_moon
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Moon"
+description english "From Area 51 to a base without air."
 
 category moon_solo
 supercategory zm_moon_solo
@@ -1140,6 +1277,114 @@ dlc 7
 hideifmissingdlc
 maxparty 1
 rule party_maxplayers 1
+rule party_minplayers 1
+zm_moon,zclassic,moon,1
+
+playlist 40
+name english "Nacht der Untoten"
+description english "A lone bunker, four windows and no way out."
+category default
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_prototype,zclassic,default,1
+
+playlist 41
+name english "Verruckt"
+description english "Two halves of an asylum, and the power to join them."
+category asylum
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_asylum,zclassic,asylum,1
+
+playlist 42
+name english "Shi No Numa"
+description english "Four huts in a Japanese swamp, and the hounds that hunt in it."
+category sumpf
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_sumpf,zclassic,sumpf,1
+
+playlist 43
+name english "Der Riese"
+description english "The factory where the teleporters and the Pack-a-Punch were built."
+category factory
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_factory,zclassic,factory,1
+
+playlist 44
+name english "Kino der Toten"
+description english "An abandoned theater with a teleporter behind the screen."
+category theater
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_theater,zclassic,theater,1
+
+playlist 45
+name english "Five"
+description english "The undead reach the war room under the Pentagon."
+category pentagon
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_pentagon,zclassic,pentagon,1
+
+playlist 46
+name english "Ascension"
+description english "A Soviet launch site, its landers and its gravity."
+category cosmodrome
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_cosmodrome,zclassic,cosmodrome,1
+
+playlist 47
+name english "Shangri-La"
+description english "A shrine in the jungle, full of traps, and not only for the undead."
+category temple
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_temple,zclassic,temple,1
+
+playlist 48
+name english "Moon"
+description english "From Area 51 to a base without air."
+category moon
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
 rule party_minplayers 1
 zm_moon,zclassic,moon,1
 )";

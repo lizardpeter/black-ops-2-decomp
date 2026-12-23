@@ -758,7 +758,7 @@ DLC folder first and fall back to the game's own folders, so the merged files ar
 
 ## The unreleased Zombies maps
 
-**P0150 to P0157.** The enhanced Zombies build offers the nine maps of the never released fifth map pack when the player
+**P0150 to P0158.** The enhanced Zombies build offers the nine maps of the never released fifth map pack when the player
 has put their files in the game's folder. The repo has no map files. All nine have been played in the real
 game under Wine, by a test script compiled into scratch copies of the maps: every door opened, the power on, each perk
 machine used, three draws from the box, a weapon through the Pack-a-Punch where there is one, every weapon of the map
@@ -790,9 +790,12 @@ The files come from the community PC port ("Zombies Declassified", Beta 2), conv
   P0154 makes it 1 GB.
 - **Start locations.** The game has room for 16 and its own table fills them (B0212); with the nine maps there are 20.
   It also reads the tables before the packs are loaded (B0213). P0151 has the menus read the table itself.
-- **Solo Play.** The local service's playlists have the nine maps, shown only with the pack (`dlc 7`), and P0156 tells
-  the game which pack they need (B0216). They are not in Public Match: the game has room for 32 start locations over
-  both lists (B0215).
+- **Solo Play and Public Match.** The local service's playlists have the nine maps in both, shown only with the pack
+  (`dlc 7`), and P0156 tells the game which pack they need (B0216). Each list has its own entry for a start location,
+  37 in all, and the original has room for 32 (B0215). P0158 makes it 64: when the game opens the playlist file, the
+  maps' array moves into the start of the rules' text behind it, and the start locations go on where it was. A Public Match on
+  one of the nine looks for others for 45 seconds and then starts, with one player too: the local service knows no
+  other sessions (Matchmaking, below). In the Wine run one on Shi No Numa searched, started and was played.
 - **The scoreboard** shows each map's own picture, from the pack (P0155, B0214).
 - **A hang.** Starting a map in the second between the menus' start and the pack's could stop the game for good, with
   the render thread waiting for an asset that was never coming and the main thread for the render thread (B0211).

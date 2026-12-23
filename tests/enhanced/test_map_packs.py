@@ -259,7 +259,7 @@ def check_listed_when_loaded(ctx):
 def check_packs_of_a_playlist(ctx):
     """P0156: Playlist_GetMapPacksUsedByPlaylist for playlists of random official and unknown maps: the original's
     packs; for the unreleased ones the pack 0x100. And in the service's Zombies playlists no list is too long for the
-    game, and each unreleased map is in one."""
+    game, and each unreleased map is in two, for Solo Play and for Public Match."""
     original = ctx.original("Playlist_GetMapPacksUsedByPlaylist")
     enhanced = ctx.enhanced("Playlist_GetMapPacksUsedByPlaylist")
     va = {n: symbols.resolve(ctx.build, n)[0] for n in ("playlists", "playlistEntries")}
@@ -285,12 +285,13 @@ def check_packs_of_a_playlist(ctx):
     text = (symbols.ROOT / "enhanced/demonware/local_playlists.cpp").read_text()
     text = text[text.index("playlistsZm[]"):]
     blocks = [b.split("\n") for b in text.split("\n\n")]
-    for word in ("supercategory", "category"):
+    for word, room in (("supercategory", 32), ("category", 64)):        # P0158
         names = [b[0].split()[1] for b in blocks if b[0].startswith(word + " ")]
-        assert len(names) == len(set(names)) <= 32, (word, len(names))
-    for m in UNRELEASED:
-        assert any(b[0].startswith("playlist ") and "dlc 7" in b and
-                   any(line.startswith(m + ",zclassic,") for line in b) for b in blocks), m
+        assert len(names) == len(set(names)) <= room, (word, len(names))
+    for m in UNRELEASED:        # one in Solo Play, one in Public Match, both for one player or more
+        own = [b for b in blocks if b[0].startswith("playlist ") and "dlc 7" in b and
+               "rule party_minplayers 1" in b and any(line.startswith(m + ",zclassic,") for line in b)]
+        assert sorted("rule party_maxplayers 4" in b for b in own) == [False, True], m
 
 
 CHECKS = [check_rows_as_the_original, check_dlc5_with_its_file, check_start_locations_from_the_table,
