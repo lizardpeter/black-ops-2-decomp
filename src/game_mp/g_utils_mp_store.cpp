@@ -179,4 +179,35 @@ void G_InitGentity(gentity_t *e)
 	if (Dvar_GetBool(tu14_initialize_groundEntityNum))
 		e->s.groundEntityNum = MAX_GENTITIES - 1;
 }
+
+// 00645830  game_mp/g_utils_mp.cpp:2146 (inlined): the entity that has the clients play it
+gentity_t *G_TempEntity(const vec3_t &origin, int event);
+void G_RegisterSoundWait(gentity_t *ent, unsigned int alias, unsigned int notifyString);
+unsigned int SND_FindAliasId(const char *name);
+static gentity_t *G_PlaySoundAliasWithNotify(gentity_t *ent, unsigned int alias, unsigned int notifyString,
+                                             unsigned int tag)
+{
+	enum { EV_SOUND_ALIAS = 4, EV_SOUND_ALIAS_NOTIFY = 5 };  // descriptive
+	gentity_t *sound = G_TempEntity(ent->currentOrigin, notifyString ? EV_SOUND_ALIAS_NOTIFY : EV_SOUND_ALIAS);
+	sound->s.loopSoundId = alias;
+	sound->s.otherEntityNum = static_cast<short>(ent->s.number);
+	sound->s.secondBcAlias = tag;
+	if (notifyString)
+		G_RegisterSoundWait(ent, alias, notifyString);
+	return sound;
+}
+
+// 00617DA0  game_mp/g_scr_main_mp.cpp:3153 (1402D39F0)
+void ScrCmd_PlaySoundWithNotify(scr_entref_t entref)
+{
+	gentity_t *ent = GetEntity(entref);
+	unsigned int alias = 0;
+	unsigned int notifyString = 0;
+	if (Scr_GetNumParam(SCRIPTINSTANCE_SERVER))
+		alias = SND_FindAliasId(Scr_GetString(SCRIPTINSTANCE_SERVER, 0));
+	if (Scr_GetNumParam(SCRIPTINSTANCE_SERVER) > 1)
+		notifyString = Scr_GetConstString(SCRIPTINSTANCE_SERVER, 1);
+	if (ent && alias)
+		G_PlaySoundAliasWithNotify(ent, alias, notifyString, 0);
+}
 #endif

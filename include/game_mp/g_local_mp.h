@@ -62,7 +62,11 @@ struct LerpEntityState
 		{
 			float steerYaw;
 			float bodyRoll;
-			unsigned char unknown58[0x68 - 0x58];  // gunnerAngles, or a quad rotor's arms
+			struct
+			{
+				short pitch;
+				short yaw;
+			} gunnerAngles[4];                     // or a quad rotor's arms
 			short bodyPitch;
 		} vehicle;
 		unsigned char unknown50[0x76 - 0x50];
@@ -101,7 +105,9 @@ struct entityState_s
 			int torsoAnim;
 		} anim;                            // un2.anim
 	};
-	unsigned char unknown98[0xB8 - 0x98];
+	unsigned char unknown98[0xA0 - 0x98];
+	unsigned int secondBcAlias;            // un3
+	unsigned char unknownA4[0xB8 - 0xA4];
 	clientLinkInfo_t clientLinkInfo;
 	int clientMask[1];  // a bit a client the entity isn't sent to
 	unsigned char unknownC0[0xC4 - 0xC0];
@@ -189,6 +195,7 @@ struct NitrousVehicle
 	float m_drivepath_scale;
 	unsigned char unknown408[0x430 - 0x408];
 	int refcount;
+	void start_path(int unknown);  // name of the parameter not known
 };
 static_assert(__builtin_offsetof(NitrousVehicle, m_parameter) == 0x220, "NitrousVehicle.m_parameter");
 static_assert(__builtin_offsetof(NitrousVehicle, m_flags) == 0x298, "NitrousVehicle.m_flags");
@@ -281,7 +288,9 @@ struct vehicle_t
 	float maxSpeedOverride;
 	unsigned char unknown508[0x528 - 0x508];
 	EntHandle lookAtEnt;
-	unsigned char unknown52C[0x55C - 0x52C];
+	vec3_t targetOrigin;
+	vec3_t targetOffset;
+	unsigned char unknown544[0x55C - 0x544];
 	float yawOverShoot;
 	int yawSlowDown;
 	float pathTransitionTime;
@@ -462,7 +471,9 @@ struct gclient_t
 	unsigned char unknown56AC[0x56B4 - 0x56AC];
 	int damage_blood;
 	vec3_t damage_from;
-	unsigned char unknown56C4[0x56FB - 0x56C4];
+	unsigned char unknown56C4[0x56D8 - 0x56C4];
+	int switchSeatTime;
+	unsigned char unknown56DC[0x56FB - 0x56DC];
 	bool link_useBaseAnglesForViewClamp;
 	float linkAnglesFrac;
 	unsigned char unknown5700[0x57F8 - 0x5700];

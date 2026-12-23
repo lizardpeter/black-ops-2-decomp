@@ -21,7 +21,7 @@ void Scr_NotifyId(scriptInstance_t inst, LocalClientNum_t localClientNum, unsign
                   unsigned int paramcount);
 // 0083CC70  clientscript/cscr_variable.cpp: the object an entity has in the script VM, 0 when it has none
 unsigned int FindEntityId(scriptInstance_t inst, int entnum, unsigned int classnum, LocalClientNum_t clientNum);
-void AnglesToAxis(const vec3_t &angles, vec3_t *axis);
+void AnglesToAxis(const vec3_t &angles, vec3_t *const axis);
 void G_EntityCentroid(const gentity_t *ent, vec3_t &centroid);
 void VEH_UnlinkPlayer(gentity_t *ent, int useExitTag, const char *reason);
 void Sentient_GetEyePosition(const sentient_t *self, vec3_t &eyePosition);
