@@ -63,14 +63,14 @@ int BG_GetClipSize(Weapon weapon);
 float Vec3Normalize(vec3_t &v);
 extern "C" char *strtok(char *string, const char *delimiters);
 int G_CallSpawnEntity(gentity_t *ent);
-int G_DObjGetWorldTagMatrix(const gentity_t *ent, unsigned int tagName, vec3_t *tagMat);
+int G_DObjGetWorldTagMatrix(const gentity_t *ent, unsigned int tagName, vec3_t *const tagMat);
 void Scr_FxParamError(int paramIndex, const char *errorString, int fxId);
-void Scr_SetFxAngles(int givenAxisCount, vec3_t *axis, vec3_t &angles);
+void Scr_SetFxAngles(int givenAxisCount, vec3_t *const axis, vec3_t &angles);
 void G_ExplodeMissile(gentity_t *ent);
 unsigned int BG_GetPerkIndexForName(const char *perkName);
 int MatchRecord_SearchCreateForPlayer(gclient_t *client, ddlState_t *playerState);
 int DDL_Lookup_MoveTo(const ddlState_t *searchState, const char *name, ddlState_t *resultState);
-void Dvar_SetColor(const dvar_t *dvar, float r, float g, float b, float a);
+void Dvar_SetColor(const dvar_t *dvar, float r, float g, float b);  // opaque: the server passes an alpha of 1
 void Scr_SetFog(const char *cmd, float start, float density, float heightDensity, float baseHeight, float r, float g, float b,
                 float colorScale, float sunColR, float sunColG, float sunColB, float sunDirX, float sunDirY, float sunDirZ,
                 float sunStartAng, float sunStopAng, float time, float maxOpacity);
@@ -769,7 +769,10 @@ void GScr_SpawnCollision()
 void ScrCmd_SetPhysParams(scr_entref_t entref)
 {
 	if (!Com_SessionMode_IsMode(SESSIONMODE_ZOMBIES))
+	{
 		SCR_ERROR("Invalid call to SetPhysParams()\n");
+		return;
+	}
 	gentity_t *ent = GetEntity(entref);
 	if (!ent->actor)
 		SCR_ERROR("setphysparams must be called on an AI only.");
@@ -825,11 +828,9 @@ void GScr_SetConvergenceTime(scr_entref_t entref)
 		if (strcmp(name, "yaw"))
 		{
 			if (strcmp(name, "pitch"))
-			{
 				SCR_ERROR("Convergence type should be either 'pitch' or 'yaw'");
-				return;
-			}
-			type = CONVERGENCE_PITCH;
+			else
+				type = CONVERGENCE_PITCH;
 		}
 	}
 	float time = Scr_GetFloat(SCRIPTINSTANCE_SERVER, 0);
@@ -1171,14 +1172,14 @@ void Scr_SetExponentialFog()
 	float g = Scr_GetFloat(SCRIPTINSTANCE_SERVER, 3);
 	float b = Scr_GetFloat(SCRIPTINSTANCE_SERVER, 4);
 	float time = Scr_GetFloat(SCRIPTINSTANCE_SERVER, 5);
-	Dvar_SetColor(g_fogColorReadOnly, r, g, b, 1.0f);
+	Dvar_SetColor(g_fogColorReadOnly, r, g, b);
 	Dvar_SetFloatFromSource(g_fogStartDistReadOnly, startDist, DVAR_SOURCE_INTERNAL);
 	Dvar_SetFloatFromSource(g_fogHalfDistReadOnly, halfwayDist, DVAR_SOURCE_INTERNAL);
 	Scr_SetFog("setExpFog", startDist, 1.0f / halfwayDist, 0.0f, 0.0f, r, g, b, time, 1.0f, 0.5f, 0.5f, 0.5f, 1.0f, 0.0f,
 	           0.0f, 0.0f, 0.0f, 1.0f);
 }
 
-extern bool store_matchRecordActive;               // name made up: s_matchRecorder's, tested before anything is recorded
+extern int store_matchRecordActive;                // name made up: s_matchRecorder's, tested before anything is recorded
 extern unsigned char s_matchRecorderBuffer[];
 
 // DW/MatchRecorder.cpp's MatchRecordSetPlayerStat (inlined)
@@ -1428,7 +1429,7 @@ void ScrCmd_ItemWeaponSetAmmo(scr_entref_t entref)
 	{
 		altIndex = Scr_GetInt(SCRIPTINSTANCE_SERVER, 2);
 		if (altIndex < 0 || altIndex > 1)
-			Scr_ParamError(SCRIPTINSTANCE_SERVER, 2, va("Value out of range. Allowed values: 0 to %i", 2));
+			Scr_ParamError(SCRIPTINSTANCE_SERVER, 2, va("Value out of range.  Allowed values: 0 to %i", 2));
 	}
 	auto &item = ent->item[altIndex];
 	if (!item.weapon.weaponData || !item.weapon.weaponIdx)
@@ -1504,7 +1505,7 @@ float BG_GetClientFieldFloatVal(int system, const char *fieldName, void *data);
 enum { CLIENTFIELD_SET_PLAYERSTATE = 5 };  // name made up
 
 // 0040F490  bgame/bg_clientfields.cpp:784 (inlined): the highest value it lets through is one too many for the field and
-// sets the bit after it (records/bugs.tsv)
+// sets the bit after it, as in the server
 static void BG_SetClientFieldIntVal(clientField_s *field, void *data, int value)
 {
 	int limit = 1 << (field->numBits & 31);
@@ -1722,12 +1723,13 @@ void GScr_AddSpawnPoints()
 			break;
 		}
 		if (!SpawnSystem_AddPoint(team, &g_entities[object->u.f.next & VAR_ENTITY_NUMBER_MASK]))
-			SCR_ERROR(va("Adding to many spawn points to spawnpoint system. Max: %i\n", MAX_SPAWN_POINTS));
+			SCR_ERROR(va("Adding to many spawn points to spawnpoint system.  Max: %i\n", MAX_SPAWN_POINTS));
 	}
 	SpawnSystem_SortPoints();
 }
 
-// (1402ED3F0): standing or crouched
+// (1402ED3F0). What the check at the crouched height finds is lost: only a point visible standing gives true (the same
+// in the server's SpawnSystem_IsSpawnPointVisible 00639650)
 void GScr_IsSpawnPointVisible()
 {
 	vec3_t point;
@@ -1739,8 +1741,9 @@ void GScr_IsSpawnPointVisible()
 	if (!ignoreEntity)
 		SCR_ERROR("USAGE: isspawnpointvisible() ignore player is not a valid entity\n");
 	int teamsMask = 1 << (team & 31);
-	bool visible = SpawnSystem_IsSpawnPointVisible(point, angles, teamsMask, ignoreEntity, false, nullptr, nullptr) ||
-	               SpawnSystem_IsSpawnPointVisible(point, angles, teamsMask, ignoreEntity, true, nullptr, nullptr);
+	bool visible = SpawnSystem_IsSpawnPointVisible(point, angles, teamsMask, ignoreEntity, false, nullptr, nullptr);
+	if (!visible)
+		SpawnSystem_IsSpawnPointVisible(point, angles, teamsMask, ignoreEntity, true, nullptr, nullptr);
 	Scr_AddBool(SCRIPTINSTANCE_SERVER, visible);
 }
 

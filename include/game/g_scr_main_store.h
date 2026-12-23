@@ -93,6 +93,18 @@ inline int Scr_GetType(scriptInstance_t inst, unsigned int index)
 	return VAR_UNDEFINED;
 }
 
+// universal/dvar.cpp's Dvar_GetString (inlined): "" for a dvar that isn't there, and for an enumeration without names
+inline const char *Store_DvarGetString(const dvar_t *dvar)
+{
+	if (!dvar)
+		return "";
+	if (dvar->type != DVAR_TYPE_ENUM)
+		return dvar->current.string;
+	if (!dvar->domain.enumeration.stringCount)
+		return "";
+	return dvar->domain.enumeration.strings[dvar->current.integer];
+}
+
 // universal/com_math.cpp's irand and flrand (inlined)
 extern unsigned int holdrand;
 inline int irand(int min, int max)

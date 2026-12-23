@@ -148,7 +148,7 @@ float GetPlayerStatValue(ClientNum_t clientNum, const char *statName)
 static int LiveStats_MoveToCurrentGameTypeStatPath(ddlState_t *resultState, const char *statName, const char *statType)
 {
 	char gameTypeString[1024];
-	const char *gameType = Dvar_GetString(g_gametype);
+	const char *gameType = Store_DvarGetString(g_gametype);
 	const char *prefix = Com_GametypeSettings_GetUInt(GAMETYPE_SETTINGS_HARDCORE_MODE) ? "hc" : "";
 	I_strncpyz(gameTypeString, va("%s%s", prefix, gameType), sizeof(gameTypeString));
 	return DDL_MoveTo(&g_statsGametypeState, resultState, 3, gameTypeString, statName, statType);
@@ -334,7 +334,6 @@ void GScr_GetDStatArrayCount(scr_entref_t entref)
 	if (!ent->client)
 	{
 		SCR_ERROR("getdstat: entity must be a player entity");
-		return;
 	}
 	ddlState_t state;
 	int count = 0;
@@ -423,7 +422,7 @@ static void AddGameTypeStatForIndex(gentity_t *playerEnt, ClientNum_t clientNum,
 // 006081D0  game/g_scr_main.cpp:5307 (1402C2AB0)
 void GScr_AddGameTypeStatInternal(gentity_t *playerEnt, ClientNum_t clientNum, const char *statName, statValue_t addValue)
 {
-	const char *gameType = Dvar_GetString(g_gametype);
+	const char *gameType = Store_DvarGetString(g_gametype);
 	int gameTypeIndex = LiveStats_GetGameTypeIndex(gameType, false);
 	if (gameTypeIndex == -1)
 		return;
@@ -851,17 +850,18 @@ void ScrCmd_SetVisionSetForPlayer(scr_entref_t entref)
 	                         va("%c %s %d", 'o', name, duration));
 }
 
-// 00606200  game/g_scr_main.cpp (1402BCA30)
+// 00606200  game/g_scr_main.cpp (1402BCA30). The last two tests are the wrong way round in the original: "animscript"
+// gives the code state's number, "codestate" and any other name the animation scripts', and no name is refused
 int Com_DevhostSystemForName(const char *name)
 {
 	enum { DEVHOST_ENTINFO = 10, DEVHOST_ANIMSCRIPT = 11, DEVHOST_CODESTATE = 12 };  // names made up
 	if (!I_stricmp(name, "entinfo"))
 		return DEVHOST_ENTINFO;
-	if (!I_stricmp(name, "animscript"))
+	if (I_stricmp(name, "animscript"))
 		return DEVHOST_ANIMSCRIPT;
-	if (!I_stricmp(name, "codestate"))
+	if (I_stricmp(name, "codestate"))
 		return DEVHOST_CODESTATE;
-	return -1;
+	return -1;  // never
 }
 
 // client/con_channels.cpp: the consoles' channels
