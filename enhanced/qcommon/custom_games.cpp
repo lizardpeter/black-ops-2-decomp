@@ -29,7 +29,7 @@ extern "C" void StoreLiveStatsReset(ControllerIndex_t controller, bool versionCh
 extern lua_State *LUI_luaVM;                  // ui/ui_motd.cpp
 extern CRITICAL_SECTION g_luiCriticalSection;
 extern "C" void StoreLuiTransitionToMenu(int controller, bool leaveGameLobby, const char *menu,
-                                        int frontendState, const void *maxPlayers,
+                                        int gameMode, const void *maxPlayers,
                                         const void *maxLocalPlayers, bool resetUi);
 void Cbuf_InsertText(LocalClientNum_t, const char *);
 
@@ -137,8 +137,11 @@ void CustomGames_UpdateStartup()
 		StoreLiveStatsReset(CONTROLLER_INDEX_0, false, newOfflineUser);
 
 	localHostEnabled = true;
-	constexpr int mainLobbyFrontendState = 9;
-	StoreLuiTransitionToMenu(0, false, "PrivateOnlineGameLobby", mainLobbyFrontendState, nullptr, nullptr, false);
+	// The transition clears the game mode SwitchToPrivateLobby set and sets this one (9, the main lobby's, is none).
+	// The game's own way to this lobby (Store MP 140407FCF) passes the private match too. Without it the
+	// match has no class sets, and Choose Class draws the set's name, nil, for anyone who owns several (B0252).
+	constexpr int GAMEMODE_PRIVATE_MATCH = 1;
+	StoreLuiTransitionToMenu(0, false, "PrivateOnlineGameLobby", GAMEMODE_PRIVATE_MATCH, nullptr, nullptr, false);
 	// Session-mode changes can release the local client established while the frontend was loading.
 	Cbuf_InsertText(LOCAL_CLIENT_0, "setclientbeingusedandprimaryandactive; xstartpartyhost");
 }
