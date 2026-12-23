@@ -1933,6 +1933,12 @@ t6mp_msstore	14065F1F0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateW
 t6mp_msstore	14065F960	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Bob; tests/differential/test_bg_weapons_view_parts.py
 t6mp_msstore	14065FBC0	matches	src/bgame/bg_weapons_view_store.cpp	BG_SetWeaponMovementAngles; tests/differential/test_bg_weapons_view_parts.py
 t6mp_msstore	14065FE00	matches	src/bgame/bg_weapons_view_store.cpp	BG_SetWeaponMovementOrigin; tests/differential/test_bg_weapons_view_parts.py
+t6mp_msstore	1406046A0	matches	src/bgame/bg_animation_store.cpp	BG_AnimationIndexForString; tests/differential/test_bg_animation.py
+t6mp_msstore	140604A50	matches	src/bgame/bg_animation_store.cpp	BG_AddVehicleName; tests/differential/test_bg_animation.py
+t6mp_msstore	14060AD50	matches	src/bgame/bg_animation_store.cpp	BG_AnimScriptEvent; tests/differential/test_bg_animation.py
+t6mp_msstore	14060D1D0	matches	src/bgame/bg_animation_store.cpp	BG_PlayerAnimation; tests/differential/test_bg_animation.py
+t6mp_msstore	14060F230	matches	src/bgame/bg_animation_store.cpp	BG_LocalEvalMoveStatus; tests/differential/test_bg_animation.py
+t6mp_msstore	140644280	matches	src/bgame/bg_vehicleinfo_load_obj_store.cpp	VehicleDef_PostLoadFixUp; tests/differential/test_bg_animation.py
 t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
 t6zm_msstore	1400A9AB0	matches	src/aim_assist/aim_assist.cpp	AimAssist_VirtualToScreenX (name made up; the same code as Store MP 1400A9AB0 (tools/match/twins.py)

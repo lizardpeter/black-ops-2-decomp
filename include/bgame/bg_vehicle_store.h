@@ -4,7 +4,67 @@
 #include "bgame/bg_pmove_store.h"
 
 struct entityState_s;
-struct VehicleDef;
+
+struct GraphFloat;
+
+// A vehicle type's settings (vehicles/<name>, 0xDD8 bytes): the parts reconstructed code uses
+struct VehicleButton  // name made up: one of a vehicle's keys, by its name in the file and its number
+{
+	const char *name;
+	int keynum;
+};
+
+struct VehicleDriveBySound
+{
+	int apex;
+	const char *name;
+	unsigned int alias;
+};
+
+struct VehicleEngineSound
+{
+	const char *name;
+	unsigned int alias;
+	float params[5];
+};
+
+struct VehicleDef
+{
+	unsigned char unknown0[0x2B8];
+	const char *sndNames[2];
+	unsigned int sndIndices[2];
+	unsigned char unknown2D0[0x590 - 0x2D0];
+	VehicleButton gasButton;
+	VehicleButton reverseBrakeButton;
+	VehicleButton handBrakeButton;
+	VehicleButton attackButton;
+	VehicleButton attackSecondaryButton;
+	VehicleButton boostButton;
+	VehicleButton moveUpButton;
+	VehicleButton moveDownButton;
+	VehicleButton switchSeatButton;
+	const char *steerGraphName;
+	GraphFloat *steerGraph;
+	const char *accelGraphName;
+	GraphFloat *accelGraph;
+	unsigned char unknown640[0x664 - 0x640];
+	int fakeBodyStabilizer;
+	unsigned char unknown668[0x688 - 0x668];
+	int vehHelicopterQuadRotor;
+	unsigned char unknown68C[0x7E0 - 0x68C];
+	VehicleDriveBySound driveBySounds[40];
+	unsigned char unknownBA0[0xBD8 - 0xBA0];  // doFootSteps, isSentient, engine from its idleRpms
+	VehicleEngineSound engineOnload[5];       // engine.onload, engine.offload
+	VehicleEngineSound engineOffload[5];
+	unsigned char unknownD18[0xDD8 - 0xD18];
+};
+static_assert(sizeof(VehicleDef) == 0xDD8, "VehicleDef (the server PDB's, x64)");
+static_assert(__builtin_offsetof(VehicleDef, gasButton) == 0x590, "VehicleDef.gasButton");              // 1406442D6
+static_assert(__builtin_offsetof(VehicleDef, steerGraphName) == 0x620, "VehicleDef.steerGraphName");    // 140644372
+static_assert(__builtin_offsetof(VehicleDef, fakeBodyStabilizer) == 0x664, "VehicleDef.fakeBodyStabilizer");          // 140643ECB
+static_assert(__builtin_offsetof(VehicleDef, vehHelicopterQuadRotor) == 0x688, "VehicleDef.vehHelicopterQuadRotor");  // 140643F04
+static_assert(__builtin_offsetof(VehicleDef, driveBySounds) == 0x7E0, "VehicleDef.driveBySounds");      // 1406443D0
+static_assert(__builtin_offsetof(VehicleDef, engineOffload) == 0xC78, "VehicleDef.engine.offload");     // 140644443
 
 // What a frame of a vehicle's movement works on (the server PDB's; no pointers)
 struct VehicleState

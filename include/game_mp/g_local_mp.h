@@ -80,8 +80,13 @@ struct entityState_s
 	{
 		unsigned char hardlineTeam;        // un2.hardline.team; a script mover's killcam field of view
 		short animState;                   // un2.animState.state: a player's vehicle's flags
+		struct
+		{
+			int legsAnim;
+			int torsoAnim;
+		} anim;                            // un2.anim
 	};
-	unsigned char unknown92[0xB8 - 0x92];
+	unsigned char unknown98[0xB8 - 0x98];
 	clientLinkInfo_t clientLinkInfo;
 	unsigned char unknownBC[0xD8 - 0xBC];
 	short eType;  // MSG_ReadDeltaEntity (Store 1403B0CA5) writes it and picks the entity's field list by it

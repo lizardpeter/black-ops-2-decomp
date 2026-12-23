@@ -13,17 +13,6 @@ extern const dvar_t *bg_vehicle_ground_min_normal;
 extern int g_num_server_trace_calls;
 extern int g_num_client_trace_calls;
 
-// The fields of a vehicle's definition used here (0xDD8 bytes; VehicleDef in the server's PDB)
-struct VehicleDef
-{
-	unsigned char unknown0[0x664];
-	int fakeBodyStabilizer;
-	unsigned char unknown668[0x688 - 0x668];
-	int vehHelicopterQuadRotor;
-};
-static_assert(__builtin_offsetof(VehicleDef, fakeBodyStabilizer) == 0x664, "VehicleDef.fakeBodyStabilizer");          // 140643ECB
-static_assert(__builtin_offsetof(VehicleDef, vehHelicopterQuadRotor) == 0x688, "VehicleDef.vehHelicopterQuadRotor");  // 140643F04
-
 enum
 {
 	ET_HELICOPTER = 0xC,  // entityState_s.eType (name descriptive)
