@@ -1,17 +1,22 @@
-"""P0163: Zombies' AI in 10 ms steps between game frames while sv_snapshotRate is above 20 (Store ZM; enhanced/server_mp/ai_steps.cpp).
+"""P0163: the game world in 10 ms ticks while sv_snapshotRate is above 20 (Store ZM; enhanced/server_mp/game_tick.cpp).
 
-- Installing it changes one instruction of the exe, SV_ServerThread's call of G_RunFrame, and nothing at 20. In MP,
-  whose code differs, it changes nothing at all.
-- Above 20, each instruction in the list reads the number it should: decoded again from the exe, it is the same
-  instruction with the same registers, and its number is the 50 ms one's step: a fifth, or the fifth root of a factor.
-  Back at 20 every byte of the exe is the original's.
+- include/enhanced/tick_edits.h is what records/tick-sites.tsv gives, for both builds, and every address in it is an
+  instruction of the exe holding the number its rule expects.
+- Installing changes one instruction of the exe, SV_ServerThread's call of G_RunFrame, and nothing at 20. In MP it
+  changes nothing at all.
+- Above 20, each listed instruction, decoded again from the exe, is the same instruction with the same registers and
+  its number is the tick's. Back at 20 every byte of the exe is the original's.
 - "A new half second" is found once every 500 ms, at the same times, by the original's 50 ms thinks and by 10 ms ones.
-- The steps run at frame + 10, 20, 30 and 40 ms, each once however the network loop's calls fall; the frame first runs
-  those it has missed; they run for actors only; and the clocks they set are put back.
+- The ticks run at frame + 10, 20, 30 and 40 ms, each once however the network loop's calls fall; the frame first runs
+  those it has missed; they run for everything but players; and the clocks they set are put back. In the frame, what
+  ticks sees a tick behind it and a player the frame.
 """
 import math
 import random
 import struct
+import subprocess
+import sys
+from pathlib import Path
 
 import capstone
 import unicorn
@@ -33,20 +38,11 @@ HALF_SECOND, HALF_SECOND_END = 0x14052CD41, 0x14052CD70
 CS = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 CS.detail = True
 
-# address: what a 10 ms step's number is, from the 50 ms number the original reads
-FIFTH, SQUARE, TIMES5, ROOT = "fifth", "square", "times 5", "root"
-NUMBERS = {
-    0x1405283AF: FIFTH, 0x1405283B8: SQUARE, 0x14052CD7A: FIFTH, 0x14052CDA3: FIFTH, 0x14052CDCF: FIFTH,
-    0x14052CDEF: FIFTH, 0x14052D90C: "blend", 0x14052D92A: ROOT, 0x14052E813: TIMES5, 0x14053707D: FIFTH,
-    0x140537094: ROOT, 0x1405370D3: FIFTH, 0x1405370ED: "brake", 0x14053E657: FIFTH, 0x14053EA6D: FIFTH,
-    0x14053EA9B: FIFTH, 0x14054BCAE: TIMES5,
-}
-WANT = {FIFTH: lambda x: x / 5, SQUARE: lambda x: x / 25, TIMES5: lambda x: x * 5, ROOT: lambda x: x ** 0.2,
-        "blend": lambda x: 1 - (1 - x) ** 0.2,   # five blends leave what one did
-        "brake": lambda x: (1 + x) ** 0.2 - 1}   # speed += speed * x, five times
-WAITS = [0x140522773, 0x140525E84, 0x140525F8A]  # add eax, 50
-FRAME_MSEC = 0x1405229E4                         # mov dword ptr [actor's frame], 50
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/recon"))
+import tick_edits  # noqa: E402
 
+RUN_ENTITY_CALL = 0x14029F19D
 
 def arg(mu, i):
     return mu.reg_read((x86.UC_X86_REG_RCX, x86.UC_X86_REG_RDX, x86.UC_X86_REG_R8, x86.UC_X86_REG_R9)[i])
@@ -99,7 +95,7 @@ def changed(ctx, memory):
 
 def install(ctx):
     setup_imports(ctx)
-    return call(ctx, "SV_AiSteps_Install", [], {})
+    return call(ctx, "SV_GameTick_Install", [], {})
 
 
 def frame(ctx, before, time, rate, runs=None, extra=None, setup=None):
@@ -111,7 +107,7 @@ def frame(ctx, before, time, rate, runs=None, extra=None, setup=None):
         apply(w, before)
         if setup:
             setup(w)
-    got = ctx.m.call(ctx.enhanced("SV_AiSteps_RunFrame"), [time], "void", run, hooks)
+    got = ctx.m.call(ctx.enhanced("SV_GameTick_RunFrame"), [time], "void", run, hooks)
     assert not (isinstance(got[0], str) and got[0]), got[0]
     return {**before, **got[2]}
 
@@ -135,7 +131,7 @@ def check_installed(ctx):
     ins = decode(exe_bytes(ctx, memory, FRAME_CALL, 5), FRAME_CALL)
     to = decode(bytes(ctx.m.mu.mem_read(ins.operands[0].imm, 6)), ins.operands[0].imm)  # jmp [rip]
     target, = struct.unpack("<Q", bytes(ctx.m.mu.mem_read(to.address + 6, 8)))
-    assert ins.mnemonic == "call" and target == ctx.enhanced("SV_AiSteps_RunFrame"), (str(ins), hex(target))
+    assert ins.mnemonic == "call" and target == ctx.enhanced("SV_GameTick_RunFrame"), (str(ins), hex(target))
     assert changed(ctx, frame(ctx, memory, 1000, 20)) == got  # at 20, nothing more
 
 
@@ -150,32 +146,41 @@ def check_numbers(ctx):
         old = decode(bytes(ctx.m.mu.mem_read(va, 16)), va)
         left.difference_update(range(va, va + old.size))
         return old, decode(exe_bytes(ctx, on, va, 16), va)
-    for va, how in NUMBERS.items():
+    for row in tick_edits.sites(ctx.build):
+        va, rule = int(row["va"], 16), row["rule"]
+        if HALF_SECOND <= va < HALF_SECOND_END:
+            continue  # check_half_second
         old, new = pair(va)
-        assert (old.mnemonic, old.size, old.op_str.split(",")[0]) == (new.mnemonic, new.size, new.op_str.split(",")[0]), str(new)
-        (_, was), (at, now) = number(ctx, old), number(ctx, new)
-        assert NEARBY <= at < NEARBY + 0x1000 and at % 16 == 0
-        assert math.isclose(now, WANT[how](was), rel_tol=2e-6), (hex(va), was, now, how)
-    for va in WAITS:
-        old, new = pair(va)
-        assert (old.mnemonic, old.op_str, new.mnemonic, new.op_str) == ("add", "eax, 0x32", "add", "eax, 0xa"), str(new)
-    old, new = pair(FRAME_MSEC)
-    assert (old.op_str, new.op_str) == ("dword ptr [rsi + 0x1e38], 0x32", "dword ptr [rsi + 0x1e38], 0xa"), str(new)
-    left.difference_update(range(HALF_SECOND, HALF_SECOND_END))  # check_half_second
+        assert (old.mnemonic, old.size, old.op_str.split(",")[0]) == (new.mnemonic, new.size, new.op_str.split(",")[0]) or \
+            rule == "ms", str(new)
+        if rule == "ms":
+            assert old.mnemonic == new.mnemonic and new.op_str == old.op_str.replace("0x32", "0xa") != old.op_str, str(new)
+        elif "rip" in old.op_str:
+            (_, was), (at, now) = number(ctx, old), number(ctx, new)
+            assert NEARBY <= at < NEARBY + 0x1000 and at % 16 == 0
+            assert math.isclose(now, tick_edits.RULES[rule](was), rel_tol=2e-6), (hex(va), was, now, rule)
+        else:
+            was, now = (struct.unpack("<f", bytes(i.bytes)[-4:])[0] for i in (old, new))
+            assert math.isclose(now, tick_edits.RULES[rule](was), rel_tol=2e-6), (hex(va), was, now, rule)
+    left.difference_update(range(HALF_SECOND, HALF_SECOND_END))
 
-    # the animation's two: an actor (rbx's gentity_t.actor, 160h) takes 0.01 s, everything else keeps the frame's
+    # the animation's two: a player (rbx's gentity_t.client, 158h) keeps the frame's 0.05 s, everything else takes 0.01
     ins = decode(exe_bytes(ctx, on, ANIM_INIT_CALL, 5), ANIM_INIT_CALL)
     load = decode(exe_bytes(ctx, on, ANIM_LOAD, 5), ANIM_LOAD)
     left.difference_update(range(ANIM_INIT_CALL, ANIM_INIT_CALL + 5))
     left.difference_update(range(ANIM_LOAD, ANIM_LOAD + 8))
+    left.difference_update(range(RUN_ENTITY_CALL, RUN_ENTITY_CALL + 5))
+    ins2 = decode(exe_bytes(ctx, on, RUN_ENTITY_CALL, 5), RUN_ENTITY_CALL)
+    target, = struct.unpack("<Q", bytes(ctx.m.mu.mem_read(ins2.operands[0].imm + 6, 8)))
+    assert ins2.mnemonic == "call" and target == ctx.enhanced("SV_GameTick_RunEntity")
     assert exe_bytes(ctx, on, ANIM_LOAD + 5, 3) == b"\x90" * 3 and ins.mnemonic == load.mnemonic == "call"
-    for actor, want in ((0, 0.05), (0x1234, 0.01)):
+    for client, want in ((0, 0.01), (0x1234, 0.05)):
         for va, register in ((ins.operands[0].imm, x86.UC_X86_REG_XMM3), (load.operands[0].imm, x86.UC_X86_REG_XMM2)):
             mu = unicorn.Uc(unicorn.UC_ARCH_X86, unicorn.UC_MODE_64)
             mu.mem_map(NEARBY, 0x10000)
             mu.mem_write(NEARBY, bytes(ctx.m.mu.mem_read(NEARBY, 0x1000)))
             mu.mem_map(ANIM_INIT & ~0xFFF, 0x1000)
-            mu.mem_write(NEARBY + 0x9000 + 0x160, struct.pack("<Q", actor))
+            mu.mem_write(NEARBY + 0x9000 + 0x158, struct.pack("<Q", client))
             stop = NEARBY + 0xA000
             mu.mem_write(NEARBY + 0xB000, struct.pack("<Q", stop))
             mu.reg_write(x86.UC_X86_REG_RSP, NEARBY + 0xB000)
@@ -185,7 +190,7 @@ def check_numbers(ctx):
             mu.emu_start(va, ANIM_INIT if init else stop, count=20)
             assert mu.reg_read(x86.UC_X86_REG_RIP) == (ANIM_INIT if init else stop)
             got, = struct.unpack("<f", struct.pack("<I", mu.reg_read(register) & 0xFFFFFFFF))
-            assert math.isclose(got, want, rel_tol=1e-6), (actor, got)
+            assert math.isclose(got, want, rel_tol=1e-6), (client, got)
     assert not left, sorted(map(hex, left))  # nothing changed that isn't checked here
 
     off = frame(ctx, on, 1050, 20)
@@ -228,8 +233,9 @@ def check_steps(ctx):
     installed = install(ctx)
     size = 0x368
     for _ in range(12):
-        actors = sorted(rng.sample(range(20), rng.choice([0, 1, 5])))
-        used = set(actors) | set(rng.sample(range(20), 6))
+        players = set(rng.sample(range(20), 3))
+        used = players | set(rng.sample(range(20), rng.choice([0, 1, 6])))
+        actors = sorted(used - players)  # what ticks, actors or not
         time = 50 * rng.randrange(20, 4000)
         log = []
 
@@ -240,7 +246,8 @@ def check_steps(ctx):
             w.write(level + 0x14, struct.pack("<i", 20))
             for i in range(20):
                 w.write(entities + i * size, struct.pack("<i", i))
-                w.write(entities + i * size + 0x160, struct.pack("<Q", OBJECTS + 0x10000 + i * 0x4000 if i in actors else 0))
+                w.write(entities + i * size + 0x158, struct.pack("<Q", OBJECTS + 0x10000 if i in players else 0))
+                w.write(entities + i * size + 0x160, struct.pack("<Q", OBJECTS + 0x10000 + i * 0x4000 if i in actors[::2] else 0))
                 w.write(entities + i * size + 0xFB, bytes([i in used]))
 
         def clocks(mu):
@@ -260,7 +267,7 @@ def check_steps(ctx):
         expect, at = [], 0
         for msec in sorted(rng.choices(range(1, 50), k=rng.randrange(0, 7))):
             log.clear()
-            memory = call(ctx, "SV_AiSteps_Run", [msec], memory, fakes, world)
+            memory = call(ctx, "SV_GameTick_Run", [msec], memory, fakes, world)
             due = [s for s in range(10, 50, 10) if at < s <= msec]
             at = max([at] + due)
             expect = [e for s in due for e in [(s, "anim", i) for i in actors] + [(s, i) for i in actors]]
@@ -276,4 +283,31 @@ def check_steps(ctx):
         assert sorted({e[0] for e in log}) == ([s for s in range(10, 50, 10) if s > at] if actors else []), (at, log)
 
 
-CHECKS = [check_installed, check_numbers, check_half_second, check_steps]
+
+def check_run_entity(ctx):
+    if ctx.build == "t6mp_msstore":
+        return
+    level, = (symbols.resolve(ctx.build, "level")[0],)
+    installed = install(ctx)
+    for rate in (20, 100):
+        memory = frame(ctx, installed, 1000, rate)
+        for client in (0, OBJECTS + 0x10000):
+            seen = []
+
+            def world(w):
+                w.write(level + 0x7D0, struct.pack("<iii", 1000, 950, 50))
+                w.write(OBJECTS + 0x158, struct.pack("<Q", client))
+
+            def ran(mu):
+                seen.append(struct.unpack("<i", bytes(mu.mem_read(level + 0x7D4, 4)))[0])
+            after = call(ctx, "SV_GameTick_RunEntity", [OBJECTS], memory, {"G_RunFrameForEntity": ran}, world)
+            assert seen == [990 if rate > 20 and not client else 950], (rate, client, seen)
+            assert struct.unpack("<i", exe_bytes(ctx, after, level + 0x7D4, 4))[0] == 950 or level + 0x7D4 not in after
+
+
+def check_header(ctx):
+    run = subprocess.run([sys.executable, str(ROOT / "tools/recon/tick_edits.py"), "--check"], capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr
+
+
+CHECKS = [check_header, check_installed, check_numbers, check_half_second, check_steps, check_run_entity]
