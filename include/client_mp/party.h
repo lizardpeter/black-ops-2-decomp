@@ -46,11 +46,13 @@ struct PartyMember
 	char unknown1[0x30 - 1];  // 0x01..0x2F
 #endif
 	unsigned long long player;
-	char unknown2[0x108];  // the rest of the 0x140 / 0x148-byte member
+	char gamertag[32];
+	char unknown2[0x108 - 32];  // the rest of the 0x140 / 0x148-byte member
 };
 #ifdef T6_STORE
 static_assert(sizeof(PartyMember) == 0x148, "PartyMember (Store)");
 static_assert(__builtin_offsetof(PartyMember, player) == 0x38, "PartyMember.player (Store)");
+static_assert(__builtin_offsetof(PartyMember, gamertag) == 0x40, "PartyMember.gamertag (Store)");  // 14044DA7F
 #else
 static_assert(sizeof(PartyMember) == 0x140, "PartyMember");
 static_assert(__builtin_offsetof(PartyMember, player) == 0x30, "PartyMember.player");

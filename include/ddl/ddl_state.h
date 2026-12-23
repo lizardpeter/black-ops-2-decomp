@@ -7,6 +7,14 @@
 
 enum ddlPrimitiveTypes_e
 {
+	DDL_BYTE_TYPE = 0,
+	DDL_SHORT_TYPE = 1,
+	DDL_UINT_TYPE = 2,
+	DDL_INT_TYPE = 3,
+	DDL_INT64_TYPE = 4,
+	DDL_FLOAT_TYPE = 5,
+	DDL_FIXEDPOINT_TYPE = 6,
+	DDL_STRING_TYPE = 7,
 	DDL_STRUCT_TYPE = 8,
 	DDL_ENUM_TYPE = 9,
 };
@@ -94,8 +102,8 @@ static inline int DDL_IsStateReadyForIO(ddlState_t *state)
 	return 1;
 }
 
-// 00858850  ddl/ddl_api.cpp:1856 (inlined): the value at searchState, 0 when it can't be read
-static inline unsigned int DDL_GetUInt(ddlState_t *searchState, unsigned char *buffer)
+// 00858850  ddl/ddl_api.cpp:1856 (14051FC80, and inlined at most uses): the value at searchState, 0 when it can't be read
+inline unsigned int DDL_GetUInt(ddlState_t *searchState, unsigned char *buffer)
 {
 	if (!buffer || !DDL_IsStateReadyForIO(searchState))
 		return 0;

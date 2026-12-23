@@ -2,6 +2,7 @@
 // Each comment gives the server's address and the Store MP's.
 #define T6_SOURCE "game/g_scr_main.cpp"
 #ifdef T6_STORE
+#include "game/g_hudelem_store.h"
 #include "game/g_script.h"
 
 bool Con_OpenChannel(const char *name, bool allowScript);
@@ -238,11 +239,6 @@ void ClientScr_SetForceSpectatorClient(gclient_t *client, const client_fields_s 
 }
 
 // game/g_hudelem.cpp: hud elements scripts create
-struct game_hudelem_s
-{
-	unsigned char unknown0[0x88];
-};
-extern game_hudelem_s g_hudelems[];
 // (1402918B0)
 game_hudelem_s *HECmd_GetHudElem(scr_entref_t entref)
 {

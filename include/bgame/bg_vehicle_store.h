@@ -30,10 +30,33 @@ struct VehicleEngineSound
 
 struct VehicleDef
 {
-	unsigned char unknown0[0x2B8];
+	const char *name;
+	short type;
+	int remoteControl;
+	unsigned char unknown10[0xB8 - 0x10];
+	int isDrivable;
+	int numberOfSeats;
+	int numberOfGunners;
+	int seatSwitchOrder[11];
+	int driverControlledGunPos;
+	unsigned char unknownF4[0x118 - 0xF4];
+	float maxSpeed;
+	unsigned char unknown11C[0x130 - 0x11C];
+	float maxBodyPitch;
+	float maxBodyRoll;
+	unsigned char unknown138[0x170 - 0x138];
+	const char *turretWeapon;
+	unsigned char unknown178[0x1A8 - 0x178];
+	const char *gunnerWeapon[4];
+	unsigned short gunnerWeaponIndex[4];
+	float gunnerRotRate;
+	vec2_t gunnerRestAngles[4];
+	unsigned char unknown1F4[0x2B8 - 0x1F4];
 	const char *sndNames[2];
 	unsigned int sndIndices[2];
-	unsigned char unknown2D0[0x590 - 0x2D0];
+	unsigned char unknown2D0[0x574 - 0x2D0];
+	float boostSpeedIncrease;
+	unsigned char unknown578[0x590 - 0x578];
 	VehicleButton gasButton;
 	VehicleButton reverseBrakeButton;
 	VehicleButton handBrakeButton;
@@ -47,11 +70,19 @@ struct VehicleDef
 	GraphFloat *steerGraph;
 	const char *accelGraphName;
 	GraphFloat *accelGraph;
-	unsigned char unknown640[0x664 - 0x640];
+	int isNitrous;
+	unsigned char unknown644[0x664 - 0x644];
 	int fakeBodyStabilizer;
 	unsigned char unknown668[0x688 - 0x668];
 	int vehHelicopterQuadRotor;
-	unsigned char unknown68C[0x7E0 - 0x68C];
+	unsigned char unknown68C[0x6B4 - 0x68C];
+	int joltVehicle;
+	int joltVehicleDriver;
+	float joltMaxTime;
+	float joltTime;
+	float joltWaves;
+	float joltIntensity;
+	unsigned char unknown6CC[0x7E0 - 0x6CC];
 	VehicleDriveBySound driveBySounds[40];
 	unsigned char unknownBA0[0xBD8 - 0xBA0];  // doFootSteps, isSentient, engine from its idleRpms
 	VehicleEngineSound engineOnload[5];       // engine.onload, engine.offload
@@ -59,6 +90,10 @@ struct VehicleDef
 	unsigned char unknownD18[0xDD8 - 0xD18];
 };
 static_assert(sizeof(VehicleDef) == 0xDD8, "VehicleDef (the server PDB's, x64)");
+static_assert(__builtin_offsetof(VehicleDef, driverControlledGunPos) == 0xF0, "VehicleDef.driverControlledGunPos");
+static_assert(__builtin_offsetof(VehicleDef, gunnerRestAngles) == 0x1D4, "VehicleDef.gunnerRestAngles");
+static_assert(__builtin_offsetof(VehicleDef, sndNames) == 0x2B8, "VehicleDef.sndNames");
+static_assert(__builtin_offsetof(VehicleDef, joltVehicle) == 0x6B4, "VehicleDef.joltVehicle");
 static_assert(__builtin_offsetof(VehicleDef, gasButton) == 0x590, "VehicleDef.gasButton");              // 1406442D6
 static_assert(__builtin_offsetof(VehicleDef, steerGraphName) == 0x620, "VehicleDef.steerGraphName");    // 140644372
 static_assert(__builtin_offsetof(VehicleDef, fakeBodyStabilizer) == 0x664, "VehicleDef.fakeBodyStabilizer");          // 140643ECB

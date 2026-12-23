@@ -1,5 +1,7 @@
 // universal/q_parse.cpp (Store builds): the text parser's state, one per thread. Layout: the server PDB's at x64 offsets.
 #pragma once
+#include <stdlib.h>
+#include <string.h>
 #include "universal/com_stringtable_store.h"
 
 #ifdef T6_STORE
@@ -64,5 +66,40 @@ static inline const char *Com_ParseOnLine(const char **data_p)
 		pi->lines = pi->backup_lines;
 	}
 	return Com_ParseExt(data_p, 0);
+}
+
+// 0078C830  universal/q_parse.cpp:394: an ERR_DROP with the parsed file's name and line
+void Com_ScriptErrorDrop(const char *msg, ...);
+void Com_ScriptError(const char *msg, ...);
+
+// 0078CA70  universal/q_parse.cpp:463 (inlined): the last token is read again by the next Com_Parse
+static inline void Com_UngetToken()
+{
+	ParseThreadInfo *parse = Com_GetParseThreadInfo();
+	parseInfo_t *pi = &parse->parseInfo[parse->parseInfoNum];
+	if (pi->ungetToken)
+		Com_ScriptErrorDrop("UngetToken called twice");
+	pi->ungetToken = true;
+	parse->tokenPos = parse->prevTokenPos;
+}
+
+// 0078D360  universal/q_parse.cpp:1113 (inlined)
+static inline bool Com_MatchToken(const char **buf_p, const char *match)
+{
+	const char *token = Com_Parse(buf_p);
+	if (!strcmp(token, match))
+		return true;
+	Com_ScriptError("MatchToken: got '%s', expected '%s'\n", token, match);
+	return false;
+}
+
+// universal/q_parse.cpp (inlined)
+static inline float Com_ParseFloat(const char **buf_p)
+{
+	return static_cast<float>(atof(Com_Parse(buf_p)));
+}
+static inline int Com_ParseInt(const char **buf_p)
+{
+	return atoi(Com_Parse(buf_p));
 }
 #endif

@@ -262,7 +262,8 @@ def auto(name, args=None, ret=None, calls=None, keep=(), seeds=64, strings=("", 
             continue  # the linker's jump to an import (memset, strchr): the harness models those
         if known is None:
             raise SystemExit(f"auto({name}): calls {t:X}, not named in {build} (records/names.tsv)")
-        scoped = symbols.scoped_name(known[0])
+        # identical functions the linker folded share an address: `calls` and `keep` choose by any of its names
+        scoped = next((n for n in map(symbols.scoped_name, known) if n in spec or n in keep), symbols.scoped_name(known[0]))
         if scoped in keep:
             continue
         if scoped in spec:

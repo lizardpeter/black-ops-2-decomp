@@ -4,6 +4,7 @@
 
 #include "bgame/bg_unlockables_store.h"
 #include "live/live_stats_store.h"
+#include "ui/ui_emblem.h"
 
 // the path in the Store's own build
 #define BG_EMBLEMS_CPP "d:\\workspace\\outrun\\t6\\pc\\dev\\code\\src\\bgame\\bg_emblems.cpp"
@@ -142,5 +143,31 @@ bool BG_EmblemsIsBackgroundPurchased(ControllerIndex_t controllerIndex, short id
 	unsigned char *buffer = Store_GetStatsBuffer(controllerIndex, BG_EMBLEMS_CPP, "BG_EmblemsIsBackgroundPurchased",
 	                                             0x569, STATS_LOCATION_NORMAL);
 	return DDL_GetUInt(&searchState, buffer) != 0;
+}
+
+// 00930C40  bgame/bg_emblems.cpp:2271 (1406158D0)
+void BG_EmblemsClearDefaults()
+{
+	for (BGDefaultEmblem &def : s_defaultEmblems)
+	{
+		def.maxlevel = -1;
+		def.minlevel = -1;
+	}
+}
+
+// 00930D90  bgame/bg_emblems.cpp:2306 (1406159E0): layerCount is always 32. Of several emblems for a level the last one
+// is on top, with what it leaves empty of the others'.
+void BG_EmblemsGenerateDefault(ControllerIndex_t, int level, CompositeEmblemLayer *layers, int)
+{
+	const int layerCount = MAX_EMBLEM_LAYERS;
+	for (int i = 0; i < layerCount; ++i)
+		CL_CompositeClearLayer(&layers[i]);
+	for (const BGDefaultEmblem &def : s_defaultEmblems)
+	{
+		if (def.minlevel > level || level > def.maxlevel)
+			continue;
+		const int count = layerCount <= def.layerCount ? layerCount : def.layerCount;
+		memcpy(layers, def.layers, static_cast<ptrdiff_t>(count) * sizeof(CompositeEmblemLayer));
+	}
 }
 #endif
