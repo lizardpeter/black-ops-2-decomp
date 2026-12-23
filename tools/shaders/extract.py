@@ -18,11 +18,12 @@ import struct
 import sys
 import tomllib
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools" / "assets"))
+import download  # noqa: E402
 import fastfile  # noqa: E402
 
 PREFIX = "bo2/DUMP/zone/all/"
@@ -53,10 +54,7 @@ def fetch(zone_dir: Path, name: str, sha256: str) -> Path:
     if not path.exists():
         cfg = tomllib.loads((ROOT / "target.toml").read_text())
         url = cfg["r2_public"] + urllib.parse.quote(PREFIX + name)
-        req = urllib.request.Request(url, headers={"User-Agent": "black-ops-2-decomp/fetch"})
-        with urllib.request.urlopen(req) as r, open(path, "wb") as f:
-            while chunk := r.read(1 << 20):
-                f.write(chunk)
+        download.save(url, path)
     h = hashlib.sha256()
     with open(path, "rb") as f:
         while chunk := f.read(1 << 20):

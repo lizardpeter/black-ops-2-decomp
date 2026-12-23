@@ -548,6 +548,8 @@ class Machine:
     def _hook_at(self, va):
         if va not in self._hooked:
             self._hooked.add(va)
+            # code that already ran is translated without the hook: translate it again
+            self.mu.ctl_remove_cache(va, va + 1)
             self.mu.hook_add(UC_HOOK_CODE, self._on_hooked, begin=va, end=va)
 
     def _arg(self, mu, i, kind):

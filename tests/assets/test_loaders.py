@@ -18,12 +18,13 @@ hold a whole number of its x64 element (layout.py, with the Store's differences)
 import hashlib
 import sys
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tools' / 'assets'))
 sys.path.insert(0, str(ROOT / 'tools' / 'assets' / 'loaders'))
+import download  # noqa: E402
 import fastfile  # noqa: E402
 import load  # noqa: E402
 import view  # noqa: E402
@@ -42,9 +43,7 @@ ZONES = {
 def fetch(key, sha, dest):
     out = dest / Path(key).name
     if not out.exists() or hashlib.sha256(out.read_bytes()).hexdigest() != sha:
-        req = urllib.request.Request(R2 + urllib.parse.quote(key), headers={'User-Agent': 'black-ops-2-decomp/test'})
-        with urllib.request.urlopen(req) as r:
-            out.write_bytes(r.read())
+        download.save(R2 + urllib.parse.quote(key), out)
     got = hashlib.sha256(out.read_bytes()).hexdigest()
     if got != sha:
         sys.exit(f'sha256 mismatch for {key}: {got}')

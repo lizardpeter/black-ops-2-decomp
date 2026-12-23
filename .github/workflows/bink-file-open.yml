@@ -16,6 +16,11 @@ jobs:
       matrix:
         clip: [la_pip_seq_6, blackout_virus, yemen_mendz]
         io_size: ['0x180000','0x10000']
+        # These two don't fit in the small buffer, so BinkOpen starts its streaming thread, which this job doesn't run:
+        # bink-stream-startup.yml checks them up to there
+        exclude:
+          - {clip: blackout_virus, io_size: '0x10000'}
+          - {clip: yemen_mendz, io_size: '0x10000'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,11 +53,10 @@ jobs:
             reconstructed_dlls/bink/bink_index.cpp -o build/bink_bootstrap.so
       - name: Execute actual Store file-backed flag path
         run: |
-          extra=()
-          if [ "${{ matrix.io_size }}" = "0x180000" ] || [ "${{ matrix.clip }}" = "la_pip_seq_6" ]; then extra+=(--library build/bink_bootstrap.so); fi
           python tests/dlls/probe_bink_memory_open.py \
             originals/dlls/binkw64.dll "originals/bik/${{ matrix.clip }}.bik" \
-            --flags 0x01104400 --io-size "${{ matrix.io_size }}" --out build/original-file-open.json "${extra[@]}"
+            --flags 0x01104400 --io-size "${{ matrix.io_size }}" --out build/original-file-open.json \
+            --library build/bink_bootstrap.so
       - uses: actions/upload-artifact@v4
         if: always()
         with:
