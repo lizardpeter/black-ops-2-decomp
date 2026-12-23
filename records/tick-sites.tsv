@@ -56,6 +56,7 @@ t6mp_msstore	1402BA5C7	missiles	ms		50 ms
 t6mp_msstore	1402BA684	missiles	ms		50 ms
 t6mp_msstore	1402BAA14	missiles	ms	Helicopter_Think	50 ms
 t6mp_msstore	1402F9D37	items	ms	G_CallSpawn	50 ms
+t6mp_msstore	14030922E	actors	fifth		0.05 s
 t6mp_msstore	14030BBAF	vehicles	ms		50 ms
 t6mp_msstore	14030CB7D	vehicles	fifth		0.05 s
 t6mp_msstore	14030CC3D	vehicles	times 5		20 a second
@@ -88,6 +89,7 @@ t6mp_msstore	140315D68	vehicles	fifth		the suspension limit, 3 * 0.05
 t6mp_msstore	140315EF5	vehicles	fifth		0.05 s
 t6mp_msstore	140316058	vehicles	square		0.05 s squared
 t6mp_msstore	14031651B	vehicles	fifth		0.05 s
+t6mp_msstore	1403169E5	vehicles	blend		the change of speed the body leans by, smoothed by half a frame
 t6mp_msstore	140316CC2	vehicles	square		0.05 s squared
 t6mp_msstore	140316CF6	vehicles	fifth		0.05 s
 t6mp_msstore	140316D2E	vehicles	times 5		20 a second
@@ -117,6 +119,16 @@ t6mp_msstore	140326F7E	vehicles	fifth		0.05 s
 t6mp_msstore	140327079	vehicles	times 5		360 * 20
 t6mp_msstore	1403270B8	vehicles	times 5		20 a second
 t6mp_msstore	14033B23E	vehicles	ms		50 ms
+t6mp_msstore	140344099	turrets	fifth		0.05 s
+t6mp_msstore	14034442E	turrets	ms		50 ms
+t6mp_msstore	1403448ED	turrets	fifth		0.05 s
+t6mp_msstore	140344901	turrets	fifth		0.05 s
+t6mp_msstore	140344DA0	turrets	fifth		0.05 s
+t6mp_msstore	140344E0C	turrets	fifth		0.05 s
+t6mp_msstore	1403474A6	turrets	ms		50 ms
+t6mp_msstore	140347A2F	turrets	ms		50 ms
+t6mp_msstore	140347B77	turrets	ms		50 ms
+t6mp_msstore	140349B9F	turrets	ms	G_SpawnTurret	50 ms
 t6mp_msstore	1405215E3	actors	ms		a new actor's first think: time + 50
 t6mp_msstore	140521854	actors	ms		the physics' frame of a new actor: 50 ms
 t6mp_msstore	1405248D4	actors	ms		Actor_Think: the next think at time + 50
@@ -200,6 +212,7 @@ t6zm_msstore	1402B8C07	missiles	ms		50 ms
 t6zm_msstore	1402B8CC4	missiles	ms		50 ms
 t6zm_msstore	1402B9054	missiles	ms	Helicopter_Think	50 ms
 t6zm_msstore	1402F9F17	items	ms	G_CallSpawn	50 ms
+t6zm_msstore	14030959E	actors	fifth		0.05 s
 t6zm_msstore	14030C1AF	vehicles	ms		50 ms
 t6zm_msstore	14030D17D	vehicles	fifth		0.05 s
 t6zm_msstore	14030D23D	vehicles	times 5		20 a second
@@ -232,6 +245,7 @@ t6zm_msstore	140316438	vehicles	fifth		the suspension limit, 3 * 0.05
 t6zm_msstore	1403165C5	vehicles	fifth		0.05 s
 t6zm_msstore	140316728	vehicles	square		0.05 s squared
 t6zm_msstore	140316BEB	vehicles	fifth		0.05 s
+t6zm_msstore	1403170B5	vehicles	blend		the change of speed the body leans by, smoothed by half a frame
 t6zm_msstore	140317392	vehicles	square		0.05 s squared
 t6zm_msstore	1403173C6	vehicles	fifth		0.05 s
 t6zm_msstore	1403173FE	vehicles	times 5		20 a second
@@ -261,6 +275,16 @@ t6zm_msstore	14032764E	vehicles	fifth		0.05 s
 t6zm_msstore	140327749	vehicles	times 5		360 * 20
 t6zm_msstore	140327788	vehicles	times 5		20 a second
 t6zm_msstore	14033B7BE	vehicles	ms		50 ms
+t6zm_msstore	140344BA9	turrets	fifth		0.05 s
+t6zm_msstore	140344F0D	turrets	ms		50 ms
+t6zm_msstore	14034535D	turrets	fifth		0.05 s
+t6zm_msstore	140345371	turrets	fifth		0.05 s
+t6zm_msstore	140345810	turrets	fifth		0.05 s
+t6zm_msstore	14034587C	turrets	fifth		0.05 s
+t6zm_msstore	140347C56	turrets	ms		50 ms
+t6zm_msstore	1403481DF	turrets	ms		50 ms
+t6zm_msstore	140348327	turrets	ms		50 ms
+t6zm_msstore	14034A34F	turrets	ms	G_SpawnTurret	50 ms
 t6zm_msstore	140522773	actors	ms		a new actor's first think: time + 50
 t6zm_msstore	1405229E4	actors	ms		the physics' frame of a new actor: 50 ms
 t6zm_msstore	140525E84	actors	ms		Actor_Think: the next think at time + 50
