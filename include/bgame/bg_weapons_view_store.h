@@ -42,4 +42,8 @@ bool BG_CalculateWeaponMovement_GunRecoil_SingleAngle(float *angle, float *speed
                                                       float accel, float speedMax, float speedDecay, float staticDecay);
 void BG_SetWeaponMovementAngles(weaponState_t *ws, vec3_t *angles);
 void BG_SetWeaponMovementOrigin(weaponState_t *ws, vec3_t *origin);  // name made up: inlined in the server
+float BG_CalculateWeaponMovement_VerticalBobFactor(const playerState_s *ps, float cycle, float speed);
+float BG_CalculateWeaponMovement_HorizontalBobFactor(const playerState_s *ps, float cycle, float speed);
+void BG_ComputeAndApplyWeaponMovement_IdleAngles(weaponState_t *ws, vec3_t &angles);
+void BG_ComputeAndApplyWeaponMovement_DamageKickAngles(weaponState_t *ws, vec3_t &angles);
 void BG_CalculateWeaponMovement(weaponState_t *ws, vec3_t *origin, vec3_t *angles);

@@ -1925,6 +1925,14 @@ t6mp_msstore	140640200	matches	src/bgame/bg_vehicle_store.cpp	BG_VehicleGroundTr
 t6mp_msstore	1406404B0	matches	src/bgame/bg_vehicle_store.cpp	BG_VehicleClipVelocity; tests/differential/test_bg_movement.py
 t6mp_msstore	140641FA0	matches	src/bgame/bg_vehicle_store.cpp	BG_VehicleGroundMove; tests/differential/test_bg_movement.py
 t6mp_msstore	140643E30	matches	src/bgame/bg_vehicle_store.cpp	BG_PlayerStateToVehicleState; tests/differential/test_bg_movement.py
+t6mp_msstore	14065DFB0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_VerticalBobFactor; tests/differential/test_bg_weapons_view_parts.py
+t6mp_msstore	14065E1C0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_HorizontalBobFactor; tests/differential/test_bg_weapons_view_parts.py
+t6mp_msstore	14065E380	matches	src/bgame/bg_weapons_view_store.cpp	BG_ComputeAndApplyWeaponMovement_IdleAngles; tests/differential/test_bg_weapons_view_parts.py
+t6mp_msstore	14065E530	matches	src/bgame/bg_weapons_view_store.cpp	BG_ComputeAndApplyWeaponMovement_DamageKickAngles; tests/differential/test_bg_weapons_view_parts.py
+t6mp_msstore	14065F1F0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_GunRecoil_SingleAngle; tests/differential/test_bg_weapons_view_parts.py
+t6mp_msstore	14065F960	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Bob; tests/differential/test_bg_weapons_view_parts.py
+t6mp_msstore	14065FBC0	matches	src/bgame/bg_weapons_view_store.cpp	BG_SetWeaponMovementAngles; tests/differential/test_bg_weapons_view_parts.py
+t6mp_msstore	14065FE00	matches	src/bgame/bg_weapons_view_store.cpp	BG_SetWeaponMovementOrigin; tests/differential/test_bg_weapons_view_parts.py
 t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
 t6zm_msstore	1400A9AB0	matches	src/aim_assist/aim_assist.cpp	AimAssist_VirtualToScreenX (name made up; the same code as Store MP 1400A9AB0 (tools/match/twins.py)

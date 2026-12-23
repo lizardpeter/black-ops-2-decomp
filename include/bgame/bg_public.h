@@ -111,7 +111,8 @@ struct playerState_s
 	int weaponDelay;      // milliseconds until its action happens (a shot, a grenade's release)
 	int weaponTimeLeft;   // the same two for a dual-wielded left gun
 	int weaponDelayLeft;
-	unsigned char unknown5C[0x6C - 0x5C];
+	int weaponIdleTime;
+	unsigned char unknown60[0x6C - 0x60];
 	int weaponRestrictKickTime;
 	bool mountAvailable;
 	bool bRunLeftGun;     // PM_Weapon is running for the left gun
@@ -313,9 +314,11 @@ struct WeaponDef
 	int offhandSlot;   // OffhandSlot: 3 equipment, 4 a specific use
 	unsigned char unknown68[T6_OFF(0x210, 0x36C)];
 	float fDuckedSprintCycleScale;
-	unsigned char unknown27C[T6_OFF(0x20, 0x20)];
+	unsigned char unknown27C[T6_OFF(0x18, 0x18)];
+	vec2_t vSprintBob;
 	float fSprintCycleScale;
-	unsigned char unknown2A0[T6_OFF(0x50, 0x50)];
+	unsigned char unknown2A0[T6_OFF(0x48, 0x48)];
+	vec2_t vDtpBob;
 	float fDtpCycleScale;
 	unsigned char unknown2F4[T6_OFF(0x174, 0x1C8)];
 	int iFireTime;
@@ -333,7 +336,9 @@ struct WeaponDef
 	unsigned char unknown5A8[T6_OFF(0x3C, 0x3C)];
 	float fAdsIdleAmount;
 	float fHipIdleAmount;
-	unsigned char unknown5EC[T6_OFF(0x10, 0x10)];
+	unsigned char unknown5EC[T6_OFF(0x8, 0x8)];
+	float fIdleCrouchFactor;
+	float fIdleProneFactor;
 	float fGunMaxPitch;
 	float fGunMaxYaw;
 	unsigned char unknown604[T6_OFF(0x34, 0x34)];
