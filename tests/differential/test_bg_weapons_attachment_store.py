@@ -51,7 +51,9 @@ def world(w, rnd, rows=None):
     cells = bytearray()
     for _ in range(rows):
         for c in range(columns):
-            if c == 2:
+            if c == 2 and rows > 40:  # more options than there is room for
+                text = words[rnd.choice(("weaponoption",) * 5 + ("attachment",))]
+            elif c == 2:
                 text = words[rnd.choice(("attachment", "attachment", "Attachment", "weaponoption", "weaponoption", "WeaponOption", "attachmen", ""))]
             elif c in (5, 12, 13, 14, 18):
                 text = rnd.choice(numbers)
