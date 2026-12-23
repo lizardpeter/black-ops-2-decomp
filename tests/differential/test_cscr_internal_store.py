@@ -126,7 +126,7 @@ def error(mu):
 
 def fatal(name):
     def run(mu):
-        record(name, text(mu, argument(mu, 0 if name == b"Sys_Error" else 1)))
+        record(name, dvars.formatted(mu, 0 if name == b"Sys_Error" else 1))
         mu.reg_write(X.UC_X86_REG_RAX, 0)
         state["m"].end_call()
     return run

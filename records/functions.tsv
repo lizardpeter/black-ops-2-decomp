@@ -2191,6 +2191,8 @@ t6mp_msstore	1404A7FD0	matches	src/xanim/xanim_tree_store.cpp	XAnimGetAbsDelta; 
 t6mp_msstore	1404A85F0	matches	src/xanim/xanim_tree_store.cpp	XAnimClearTreeGoalWeightsInternal; tests/differential/test_xanim_store.py
 t6mp_msstore	1404A9600	matches	src/xanim/xanim_tree_store.cpp	XAnimSetCompleteGoalWeight; tests/differential/test_xanim_store.py
 t6mp_msstore	14045E2A0	matches	src/universal/com_files_store.cpp	FS_AddFileToList; tests/differential/test_com_files_store.py
+t6mp_msstore	14039AE90	matches	src/qcommon/common_store.cpp	Com_ErrorAbort; tests/differential/test_common_store.py
+t6mp_msstore	1403B6FA0	matches	src/qcommon/common_store.cpp	sub_1403B6FA0; tests/differential/test_common_store.py
 t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
 t6zm_msstore	1400A9AB0	matches	src/aim_assist/aim_assist.cpp	AimAssist_VirtualToScreenX (name made up; the same code as Store MP 1400A9AB0 (tools/match/twins.py)
