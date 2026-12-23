@@ -51,7 +51,7 @@ static bool Modified(const dvar_t *dvar) { return dvar!=nullptr&&dvar->modified;
 static void ReadFloat(const dvar_t *dvar)
 {
     if(dvar!=nullptr&&dvar->type!=DVAR_TYPE_FLOAT&&dvar->type!=DVAR_TYPE_INT)
-        atof(dvar->current.string);
+        (void)atof(dvar->current.string);
 }
 
 // R_ResizeSunShadowmapRenderTarget_PC and R_ResizeSpotShadowmapRenderTarget_PC, inlined: the target made again at the
