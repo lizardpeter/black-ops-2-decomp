@@ -256,6 +256,8 @@ def auto(name, args=None, ret=None, calls=None, keep=(), seeds=64, strings=("", 
     spec = dict(calls or {})
     for t in code.calls:
         known = names.get(t)
+        if known is None and img.mapped[t - img.base:t - img.base + 2] == b"\xff\x25":
+            continue  # the linker's jump to an import (memset, strchr): the harness models those
         if known is None:
             raise SystemExit(f"auto({name}): calls {t:X}, not named in {build} (records/names.tsv)")
         scoped = symbols.scoped_name(known[0])
