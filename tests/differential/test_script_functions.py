@@ -662,7 +662,8 @@ CASES += [
     case("GScr_SetNemesisXuid", calls=MOVE_TO, observe={"SV_SetClientStat": "ixq"}),
     with_entity("GScr_SetMissileOwner", calls={"setEnt@EntHandle": "v:qq"}),
     with_entity("Scr_FXBlockSight", setup=lambda w, rnd: blockers(w, rnd)),
-    case("Scr_PrecacheShellShock", setup=lambda w, rnd: configstrings(w, rnd, 0x7FA, 16)),
+    case("Scr_PrecacheShellShock", setup=lambda w, rnd: configstrings(w, rnd, 0x7FA, 16),
+         fakes={"SL_FindLowercaseString": lambda mu: made["rnd"].choice((0, 0x501, 0x503, 0x50A, 0x700))}),
     case("GScr_GetCorpseAnim", setup=lambda w, rnd: corpses(w, rnd)),
 ]
 
@@ -767,7 +768,8 @@ CASES += [
         "Scr_GetTeam": lambda mu: made["rnd"].randrange(9), "SpawnSystem_UpdateSpawnPointsForPlayer": lambda mu: made["rnd"].randrange(4)}),
     case("GScr_GetScriptMenuIndex", setup=lambda w, rnd: configstrings(w, rnd, 0x80A, 32, made["words"] + [0]),
          strings=(None, "none", "default", "", "class_menu"), fakes={}, seeds=100),
-    case("Scr_LoadFX", setup=lambda w, rnd: effects(w, rnd), seeds=300),
+    case("Scr_LoadFX", setup=lambda w, rnd: effects(w, rnd), seeds=300,
+         fakes={"SL_FindLowercaseString": lambda mu: made["rnd"].choice((0, 0x501, 0x503, 0x50A, 0x700))}),
     case("Scr_SpawnFX", keep=("Vec3Normalize",), seeds=300, fakes={"Scr_SetFxAngles": fx_angles}, observe={"Scr_SetFxAngles": "ixq"}),
     case("Scr_SetExponentialFog", seeds=100),
     on(case("GScr_UpdateTagInternal", args="pip", setup=dobjs, ranges={1: (6, 9)}, seeds=300), {0: ENT, 2: CACHE}),
