@@ -120,3 +120,20 @@ other evidence (a caller matched by match.py) confirms them. Sibling functions a
 target agrees on the inputs the case has, so a case should include inputs that tell a function from its siblings
 (`Info_RemoveKey` and `_Big` differ only past 1,023 characters, where the oracle needs a faked `Com_Error`, which
 behaviour.py doesn't install).
+
+## tools/match/twins.py: the same code in the three Store builds
+
+The Store's Multiplayer, Zombies and Campaign exes came from one source tree and one compiler, so most engine functions
+are the same instructions in each, apart from the addresses inside them. `twins.py` pairs those functions by their
+bytes with the addresses masked (once in each exe; never by position), then pairs the masked addresses operand by
+operand, which names callees and globals: `--names` proposes `records/names.tsv` rows. A variable of which only fields
+are referred to is `medium`: where it starts is inferred from Multiplayer's layout.
+
+Without `--names` it proves which Multiplayer functions that `match` do so in the other build as well, without running
+them again: the originals are the same code, everything they refer to corresponds, and the reconstruction compiles to
+the same code using the same symbols. Its docstring has the conditions. `records/functions.tsv` cites it in the note.
+What it refuses needs tests in that build: code that differs, a source file with a branch for the build, a structure
+laid out differently (Campaign's `gfxMeshGlob` and `smodelLightGlob`), or a symbol not identified there.
+
+A new Multiplayer function therefore usually counts three times: reconstruct and test it for `t6mp_msstore`, build
+`t6mp_msstore`, `t6zm_msstore` and `t6sp_msstore`, and run `twins.py` for the other two.

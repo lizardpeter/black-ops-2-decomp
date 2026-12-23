@@ -52,6 +52,7 @@ struct ChildVariableValue
 			unsigned int prev;
 			unsigned int next;
 		} f;
+		unsigned int value;      // a string, object, vector or function handle, an int or a float
 	} u;
 	unsigned int next;           // the hash bucket's chain
 	unsigned char type;
@@ -79,12 +80,21 @@ struct scrVarGlob_t
 static_assert(sizeof(scrVarGlob_t) == 0x200, "scrVarGlob_t");
 static_assert(__builtin_offsetof(scrVarGlob_t, childVariableValue) == 0x180, "scrVarGlob_t.childVariableValue");
 
-// Only the save maps so far; the fields before them are at the x64 offsets layout_x64 predicts from the server PDB.
+// The fields are at the x64 offsets layout_x64 predicts from the server PDB.
 struct scrVarPub_t
 {
-	unsigned char unknown0[0x20];
+	unsigned char unknown0[0x10];
+	const char *error_message;
+	int error_index;
+	unsigned int time;
 	unsigned int timeArrayId;  // 0 until the instance's scripts are loaded (CG_DeployServerCommand 140155C50 tests [1])
-	unsigned char unknown24[0x68 - 0x24];
+	unsigned int pauseArrayId;
+	unsigned int levelId;
+	unsigned int gameId;
+	unsigned char unknown30[0x38 - 0x30];
+	unsigned int tempVariable;
+	bool bInited;
+	unsigned char unknown3D[0x68 - 0x3D];
 	unsigned short *saveIdMap;
 	unsigned short *saveIdMapRev;
 };

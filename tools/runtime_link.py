@@ -151,6 +151,8 @@ _LEAVES = {
                            "5e4510339a9056a007b72189d6c9923f65906e7f8364db0835aea4a443abd1a6"),
     "inflateReset": ({"t6mp_msstore": 0x1404B3410, "t6zm_msstore": 0x1404B3FE0}, 95,
                      "24f13697f6ce0c173ce5f7732a29241ef9f5b5ccc6ff3b08a89d017034d5302f"),
+    "vpx_codec_get_frame": ({"t6mp_msstore": 0x140003FA0, "t6zm_msstore": 0x140003FA0}, 39,
+                            "0352090ed2df87a05d60777c3b93389390377efc1183883f14bbaa9b32aaea73"),
     # up to and including the opcode of its final jump (to DB_FindXAssetHeader); the jump's distance follows
     "R_RegisterFont": ({"t6mp_msstore": 0x14071A780, "t6zm_msstore": 0x140718330}, 17,
                        "59e30d50bdb3e68efc5d1818616674a1d1389dfc2e72817183279a840666a139"),

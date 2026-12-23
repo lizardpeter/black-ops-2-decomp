@@ -136,7 +136,10 @@ struct playerState_s
 	int cursorHint;
 	int cursorHintString;
 	int cursorHintEntIndex;
-	unsigned char unknown4A0[0x548 - 0x4A0];
+	unsigned char unknown4A0[0x4C0 - 0x4A0];
+	int lastSprintStart;  // sprintState
+	int lastSprintEnd;
+	unsigned char unknown4C8[0x548 - 0x4C8];
 	unsigned int perks[2];
 	unsigned char unknown550[0x570 - 0x550];
 	Weapon inventoryWeapon;
