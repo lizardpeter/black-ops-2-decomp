@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<title>A chosen step</title>
+	<defs>
+		<linearGradient id="fall" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="21">
+			<stop offset="0" stop-color="#d69a63"/>
+			<stop offset="1" stop-color="#ce9252"/>
+		</linearGradient>
+	</defs>
+	<path fill="url(#fall)" d="M10 10L21 10L21 21L10 21Z"/>
+	<path fill="#c38243" d="M12 12.6L19.7 12.6L19.7 20L12 20Z"/>
+</svg>

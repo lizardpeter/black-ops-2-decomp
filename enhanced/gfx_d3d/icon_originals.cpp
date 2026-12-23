@@ -22,6 +22,8 @@ const char *const g_icons[ICON_COUNT][2] = {
 	{"hud_uav_radio_32", "hud_uav_radio"},
 	{"hud_us_flashgrenade_32", "hud_us_flashgrenade"},
 	{"hud_us_stungrenade_32", "hud_us_stungrenade"},
+	{"menu_mp_lobby_locked", "menu_mp_lobby_locked_big"},
+	{"purchase_token_64", "purchase_token_128"},
 	{nullptr, "hud_us_grenade"},
 	{nullptr, "hud_us_smokegrenade"},
 	{nullptr, "hud_tact_insert"},

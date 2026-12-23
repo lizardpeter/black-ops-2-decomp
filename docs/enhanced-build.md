@@ -166,9 +166,16 @@ makes the font texture again when the fonts load and when the resolution changes
 **P0122, HUD pictures from shapes (B0207).** The HUD's art was made for 720 lines too. `art/hud/` holds our own drawings
 of the plain shapes, one SVG for each of the game's images, named after it and with its size as the viewBox:
 
-- **So far (61 images):** the ammo and score digits, the line and slash between them, the frames in the bottom corners and what
-  is behind them, the scorestreak display, the weapon name's plate, the fire mode labels, the objective markers and
-  arrows. Emblems, medals, camouflage and weapon pictures aren't redrawn.
+- **So far (120 images):**
+  - Multiplayer HUD: the ammo and score digits, the line and slash between them, the frames in the bottom corners and what is
+    behind them, the scorestreak display, the weapon name's plate, the fire mode labels, the objective markers and
+    arrows, and the hit marker.
+  - Menus: arrows, rating and host stars, connection bars, page and step pips, Create a Class's cards and brackets,
+    playback buttons, warning, like, views and join signs.
+  - Zombies: the chalk round marks, the revive marker, the host's cross, the flamethrower's sight and arrows.
+- **Not redrawn:** painted art: emblems, medals, camouflage, weapons, perks, Zombies' ranks, buildable parts and the blood behind
+  the ammo. The hit markers with a vest or a mask (`damage_feedback_flak`, `_tac`) have such art in them and stay too.
+- **The chalk marks'** places and leans are measured from the game's; their rough edges and grain are our own.
 - **What is written in the game's typeface** is `<text>` in Agency FB and is drawn from the player's own `AGENCYB.TTF`, as
   the text is (P0121): the digits, the slash, the fire modes, and A, B and C in the round markers. For the digits and the slash a
   hidden path after the text is drawn where there is no such file, and tells whether the file is the right one. The
@@ -183,8 +190,8 @@ of the plain shapes, one SVG for each of the game's images, named after it and w
   the original's size), another face's by 14% or more. The honeycomb's fade is by eye.
 - The eleven `hud_mp_num_big_*_white` pictures of digits and the slash are empty in the game's files, and stay so.
 
-**P0123, equipment icons (B0207).** Thirteen grenades and pieces of equipment have a 32x32 picture and the same one at
-128x128. The small images now use the large pictures. The large ones came without mips and are shown at a third of
+**P0123, equipment icons (B0207).** Thirteen grenades and pieces of equipment, the menus' padlock and the purchase
+token have a small picture and the same one at 128x128. The small images now use the large pictures. The large ones came without mips and are shown at a third of
 their size, which made them jagged, so they get mips. The scorestreaks' `ks_menu_*_64` and `_256` are different
 pictures (grey and coloured) and stay as they are.
 
