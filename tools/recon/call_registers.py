@@ -6,7 +6,7 @@ volatile register across the call, when the callee doesn't touch it. A replaceme
 standard convention and may use every volatile register, so such a caller reads garbage after it.
 
 kept(image, va) returns {register: [call site, ...]} for the volatile registers (rax and xmm0, the results, left out)
-that the function at va never writes, in its own code or in any it calls, and that some caller reads after the call
+that the function at va never writes, in its own code (switches included) or in any it calls, and that some caller reads after the call
 before writing them, directly or through the arguments of its next call. The scan follows both sides of each branch
 until every register is written. It can report a register nobody needs (a variadic callee stores its unused argument
 registers), so a report is to be looked at.
@@ -122,6 +122,23 @@ class Image:
         return frozenset(found)
 
 
+    def jump_table(self, va):
+        """Where the switch's jump at va can go: MSVC loads a case's address, from the image's start, with
+        mov r32, [base + index*4 + table]; add; jmp. The table ends at the first entry that is not in the code near."""
+        for back in range(24, 3, -1):       # a start from which the code reads up to the jump
+            run = list(self.md.disasm(bytes(self.data[va - self.base - back:va - self.base]), va - back))
+            loads = [i for i in run if i.mnemonic == "mov" and len(i.operands) == 2 and i.operands[1].type == X86_OP_MEM
+                     and i.operands[1].mem.scale == 4 and i.operands[1].mem.index and i.operands[1].mem.disp > 0]
+            if not run or run[-1].address + run[-1].size != va or not loads:
+                continue
+            table, out = loads[-1].operands[1].mem.disp, []
+            while True:
+                rva = struct.unpack_from("<I", self.data, table + 4 * len(out))[0]
+                if abs(self.base + rva - va) > 0x4000 or self.at(self.base + rva) is None:
+                    return out
+                out.append(self.base + rva)
+        return []
+
     def written(self, va, wanted):
         """The volatile registers the function at va may write, with all it calls; all of them if it calls through a
         pointer or is too long to follow. Stops once it has every one of `wanted`."""
@@ -148,7 +165,11 @@ class Image:
                         functions.append(target)
                     elif ins.mnemonic == "jmp":
                         if target is None:
-                            return ALL
+                            cases = self.jump_table(at)
+                            if not cases:
+                                return ALL
+                            work += cases
+                            break
                         at = target
                         continue
                     elif ins.mnemonic[0] == "j" and target is not None:

@@ -312,7 +312,7 @@ def check_icons(ctx):
     ctx.imports({heap + "malloc": (malloc, 1), heap + "free": (lambda m, mu: None, 1)})
     dll = _map(ctx)
     static = lambda name: next(a for n, a in dll.items() if n.startswith(name))
-    kept = ((static("?s_icons@?A"), 17 * 24), (static("?s_iconsWaiting@?A"), 1), (SMALL, 0x40))
+    kept = ((static("?s_icons@?A"), 19 * 24), (static("?s_iconsWaiting@?A"), 1), (SMALL, 0x40))
     arg = lambda mu, i: ctx.m._arg(mu, i, "q")
     calls, state, find = [], {}, {}
 

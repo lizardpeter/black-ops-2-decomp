@@ -119,11 +119,18 @@ int Com_FrameWaitPrecise(int maxFps)
 	}
 }
 
+#ifdef T6_STORE_ZM
+void Content_UpdateUnreleasedPack();  // P0150, enhanced/qcommon/content_store.cpp
+#endif
+
 // src: Store 1403A4010 Com_Frame_Try_Block_Function. Enhanced: the wait (Com_FrameWaitPrecise), and before the client
 // reads its input the wait for the render thread (P0009) and the frame-latency wait (P0007); the stage timing.
 void Com_Frame_Try_Block_Function()
 {
 	CustomGames_UpdateStartup();
+#ifdef T6_STORE_ZM
+	Content_UpdateUnreleasedPack();
+#endif
 	LocalClientNum_t localClientNum = Com_LocalClients_GetPrimary();
 	sub_1403A2FF0(localClientNum);
 	EnhancedConfig_WriteIfChanged();  // P0023: archived settings to t6_enhanced.cfg when one changed

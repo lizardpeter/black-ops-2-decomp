@@ -377,5 +377,6 @@ Order:
 1. **Read the files: done** (docs/assets/zones.md, section 5).
 2. **Convert x86 zones to the Store's x64 layout: done** (docs/assets/x86-to-store.md), compiled scripts included. All
    nine maps convert and the Store's loaders read them. Still to do: a converter of its own that needs no exe.
-3. Register the pack and the maps in the enhanced Zombies DLL, only when the files are there.
-4. Loose GSC and CSC scripts, which the community port gets from Plutonium.
+3. **Register the pack: done** (docs/enhanced-build.md, "The unreleased Zombies maps"), only when the files are there.
+   All nine maps run in the game (under Wine). What is still open is listed there.
+4. **The port's loose GSC and CSC scripts: done** (docs/assets/gsc.md), compiled into the maps' zones.

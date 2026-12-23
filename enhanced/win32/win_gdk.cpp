@@ -56,6 +56,10 @@ long GdkUserCheckPrivilege(void *user, unsigned options, unsigned privilege, boo
 	return 0;
 }
 
+#ifdef T6_STORE_ZM
+void PMem_Enlarge();  // enhanced/universal/physicalmemory.cpp
+#endif
+
 extern "C" long GdkLoadRuntime()
 {
 	if (t6_gdk_module)
@@ -63,6 +67,9 @@ extern "C" long GdkLoadRuntime()
 	constexpr DWORD fromAddress = 4; // GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS
 	if (!GetModuleHandleExA(fromAddress, reinterpret_cast<const char *>(&GdkLoadRuntime), &t6_gdk_module))
 		return static_cast<long>(0x89240101u);
+#ifdef T6_STORE_ZM
+	PMem_Enlarge();  // P0154: WinMain has just set the memory aside, and nothing has used it yet
+#endif
 	CustomGames_ReadStartupOptions();
 	IdentityAudit_Trace("XGameRuntime resolved to enhanced DLL\n");
 	return 0;

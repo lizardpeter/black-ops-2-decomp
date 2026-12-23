@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<title>Marks the host</title>
+	<defs>
+		<filter id="soft" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.1"/></filter>
+		<linearGradient id="body" gradientUnits="userSpaceOnUse" x1="0" y1="7" x2="0" y2="13">
+			<stop offset="0" stop-color="#baab5d"/>
+			<stop offset="1" stop-color="#ff9c08"/>
+		</linearGradient>
+	</defs>
+	<path fill="#000000" fill-opacity="0.95" filter="url(#soft)" d="M16 -0.2L21.05 10.44L32.74 11.96L24.18 20.06L26.35 31.64L16 26L5.65 31.64L7.82 20.06L-0.74 11.96L10.95 10.44Z"/>
+	<path fill="#fffbb5" d="M16 1.1L20.06 11.82L31.5 12.36L22.56 19.53L25.58 30.59L16 24.3L6.42 30.59L9.44 19.53L0.5 12.36L11.94 11.82Z"/>
+	<path fill="#c6a552" d="M16 4.4L19.17 13.03L28.36 13.38L21.14 19.07L23.64 27.92L16 22.8L8.36 27.92L10.86 19.07L3.64 13.38L12.83 13.03Z"/>
+	<path fill="url(#body)" d="M16 8L19.29 12.87L24.94 14.5L21.33 19.13L21.53 25L16 23L10.47 25L10.67 19.13L7.06 14.5L12.71 12.87Z"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<title>A friend's party that can be joined</title>
+	<defs>
+		<linearGradient id="green" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="27">
+			<stop offset="0" stop-color="#3fae69"/>
+			<stop offset="0.45" stop-color="#3aa866"/>
+			<stop offset="0.5" stop-color="#10a552"/>
+			<stop offset="1" stop-color="#1cab52"/>
+		</linearGradient>
+		<linearGradient id="dark" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="18">
+			<stop offset="0" stop-color="#3c3c3c"/>
+			<stop offset="1" stop-color="#000000"/>
+		</linearGradient>
+	</defs>
+	<rect width="32" height="32" fill="#000000"/>
+	<path fill="#2bb35e" d="M7.6 5H24.4Q27 5 27 7.6V24.4Q27 27 24.4 27H7.6Q5 27 5 24.4V7.6Q5 5 7.6 5Z"/>
+	<path fill="url(#green)" d="M8 6H24Q26 6 26 8V24Q26 26 24 26H8Q6 26 6 24V8Q6 6 8 6Z"/>
+	<path fill="url(#dark)" d="M7.2 13L11.4 17L20.7 7.7L24.3 11.3L15 20.4L20.6 25.4L7.2 25.4Z"/>
+</svg>
