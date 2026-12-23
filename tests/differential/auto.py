@@ -17,7 +17,7 @@ original's code in the Store build under test (tests/differential/store_globals.
 
 args: one letter per argument: i int, u small non-negative int, b bool, f float, q 64-bit integer, p pointer to made-up
 memory, s string (from `strings`), e scr_entref_t (what a script command is called on), 0 zero. ret: the return type (harness.Machine.call), read from the name when it has
-one. keep: names of callees to run for real. pointers: the
+one. keep: names of callees to run for real. builds: only for these (a test with one build's addresses in it). pointers: the
 share of made-up memory that is pointers (more for a function that follows several). setup(w, rnd) runs last and can place what a case needs.
 """
 import random
@@ -164,6 +164,13 @@ class Code:
                             self.calls.append(t)
                     else:
                         todo.append(t)
+                if ins.mnemonic == "mov" and ins.operands[1].type == X.X86_OP_MEM and ins.operands[1].mem.scale == 4 \
+                        and _section(img, img.base + ins.operands[1].mem.disp) == ".text":
+                    # a switch's table of targets, from the image base; it ends where they stop being in the function
+                    t = ins.operands[1].mem.disp
+                    while va <= img.base + (to := struct.unpack_from("<I", img.mapped, t)[0]) < end:
+                        todo.append(img.base + to)
+                        t += 4
                 if ins.mnemonic in ("jmp", "int3", "ud2") or capstone.CS_GRP_RET in groups:
                     break
                 a = nxt
@@ -171,8 +178,10 @@ class Code:
 
 
 def auto(name, args=None, ret=None, calls=None, keep=(), seeds=64, strings=("", "none", "axis", "allies", "default"),
-         setup=None, values=(), fakes=None, observe=None, imports=None, area=0x400, ranges=None, pointers=0.35):
+         setup=None, values=(), fakes=None, observe=None, imports=None, area=0x400, ranges=None, pointers=0.35, builds=None):
     build = store_globals.store_build()
+    if builds and build not in builds:
+        return {"name": name, "ret": ret or "void", "builds": list(builds), "inputs": []}
     hit = symbols.resolve(build, name)
     case = {"name": name, "ret": ret or "void", "builds": [build], "inputs": []}
     if hit is None:
@@ -249,9 +258,12 @@ def auto(name, args=None, ret=None, calls=None, keep=(), seeds=64, strings=("", 
     spec = dict(calls or {})
     for t in code.calls:
         known = names.get(t)
+        if known is None and img.mapped[t - img.base:t - img.base + 2] == b"\xff\x25":
+            continue  # the linker's jump to an import (memset, strchr): the harness models those
         if known is None:
             raise SystemExit(f"auto({name}): calls {t:X}, not named in {build} (records/names.tsv)")
-        scoped = symbols.scoped_name(known[0])
+        # identical functions the linker folded share an address: `calls` and `keep` choose by any of its names
+        scoped = next((n for n in map(symbols.scoped_name, known) if n in spec or n in keep), symbols.scoped_name(known[0]))
         if scoped in keep:
             continue
         if scoped in spec:

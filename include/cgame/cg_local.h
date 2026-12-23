@@ -3,6 +3,7 @@
 
 #include "qcommon/qcommon.h"
 #include "t6_assert.h"
+#include "universal/q_shared.h"
 
 struct AnimStateDef;
 
@@ -11,7 +12,10 @@ struct AnimStateDef;
 struct centity_t
 {
 #ifdef T6_STORE
-	unsigned char unknown0[0x1F4];
+	unsigned char unknown0[0x40];
+	vec3_t poseOrigin;  // pose.origin, pose.angles
+	vec3_t poseAngles;
+	unsigned char unknown58[0x1F4 - 0x58];
 	unsigned char nextState[0x6A];  // entityState_s, read only through the fields below
 	unsigned short actorAiType;  // nextState.lerp.u.actor.aiType
 	unsigned char unknown260[0x266 - 0x260];
@@ -36,6 +40,7 @@ struct centity_t
 #ifdef T6_STORE
 // t6mp_msstore: CL_CreateCmd 140194E20 (Demo_ClampViewAngleForLockedOnEntity and CG_GetEntity inlined)
 static_assert(sizeof(centity_t) == 0x3D8, "centity_t (Store)");
+static_assert(__builtin_offsetof(centity_t, poseOrigin) == 0x40, "centity_t.pose.origin (Store)");  // RestoreMovers 1406F5265
 static_assert(__builtin_offsetof(centity_t, eType) == 0x2CC, "centity_t.eType (Store)");
 static_assert(__builtin_offsetof(centity_t, packed_bits) == 0x3CC, "centity_t.packed_bits (Store)");
 #else

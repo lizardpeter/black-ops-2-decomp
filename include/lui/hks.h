@@ -50,6 +50,8 @@ static_assert(__builtin_offsetof(lua_State, top) == 0x48, "lua_State::top");
 void lua_getfield(lua_State *s, int index, const char *k);
 int lua_isfunction(lua_State *s, int index);
 int lua_toboolean(lua_State *s, int index);
+int lua_tointeger(lua_State *s, int index);  // Store MP 140218A80
+const char *lua_tostring(lua_State *s, int index);  // Store MP 140218B90
 int lua_pcall(lua_State *s, int nargs, int nresults, int errfunc);
 
 // Inlined by hks's header: no check that the stack has room (the caller's frame always does).
