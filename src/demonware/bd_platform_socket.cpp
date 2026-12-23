@@ -58,7 +58,7 @@ extern "C" unsigned long long bdDatagramsSent;
 static constexpr char socketSource[] =
 	"d:\\workspace\\outrun\\t6\\pc\\dev\\code\\DemonWareGDK\\bdPlatform\\bdPlatformSocket\\bdPlatformSocket-xboxone.cpp";
 
-extern "C" unsigned BdGetHostByName(const char *name, BdSocketAddress *addresses, unsigned capacity)
+unsigned BdGetHostByNameImpl(const char *name, BdSocketAddress *addresses, unsigned capacity)
 {
 	AddressInfo hints{};
 	hints.family = ipv4;
@@ -88,6 +88,11 @@ extern "C" unsigned BdGetHostByName(const char *name, BdSocketAddress *addresses
 	}
 	freeaddrinfo(results);
 	return count;
+}
+
+extern "C" unsigned BdGetHostByName(const char *name, BdSocketAddress *addresses, unsigned capacity)
+{
+	return BdGetHostByNameImpl(name, addresses, capacity);
 }
 
 static int SendError(int error, bool v6)

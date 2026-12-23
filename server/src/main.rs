@@ -4,6 +4,7 @@
 //! this one, over HTTP. The players' games then connect to each other.
 
 mod buffer;
+mod introducer;
 mod matchmaking;
 
 use axum::body::Bytes;
@@ -11,10 +12,12 @@ use axum::extract::{ConnectInfo, DefaultBodyLimit, State};
 use axum::http::{HeaderMap, StatusCode};
 use axum::routing::{get, post};
 use axum::Router;
-use matchmaking::{Client, Error, Matchmaking};
-use std::net::{IpAddr, Ipv4Addr, SocketAddr};
+use introducer::{Introducer, Port};
+use matchmaking::{Client, Error, Matchmaking, Reach};
+use std::net::{IpAddr, Ipv4Addr, SocketAddr, SocketAddrV4};
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
+use tokio::net::UdpSocket;
 
 const MAGIC: &[u8; 4] = b"T6S1";
 /// Magic, title, token, service, task
@@ -28,12 +31,32 @@ const SERVICE_NOT_AVAILABLE: u32 = 108;
 
 struct Server {
     matchmaking: Mutex<Matchmaking>,
+    introducer: Mutex<Introducer>,
+    /// The first of three UDP ports in a row
+    udp_port: u16,
+    /// Where games send UDP when that isn't the name they reach the server by: a proxy only passes HTTP on
+    udp_host: String,
+    public_ip: Option<Ipv4Addr>,
     /// The header a proxy in front of the server names the client's address in
     address_header: Option<String>,
     verbose: bool,
 }
 
 impl Server {
+    /// The server's own address for a player: the public one, or on its own network the one there
+    async fn own_address(&self, player: SocketAddrV4) -> Ipv4Addr {
+        if let Some(public) = self.public_ip.filter(|_| !player.ip().is_private() && !player.ip().is_loopback()) {
+            return public;
+        }
+        // which address the system would send from
+        let socket = UdpSocket::bind("0.0.0.0:0").await;
+        let Ok(socket) = socket else { return Ipv4Addr::UNSPECIFIED };
+        match socket.connect(player).await.and_then(|()| socket.local_addr()) {
+            Ok(SocketAddr::V4(local)) => *local.ip(),
+            _ => Ipv4Addr::UNSPECIFIED,
+        }
+    }
+
     fn address(&self, peer: SocketAddr, headers: &HeaderMap) -> Option<Ipv4Addr> {
         let ip = match &self.address_header {
             Some(name) => headers.get(name)?.to_str().ok()?.trim().parse().ok()?,
@@ -55,13 +78,44 @@ fn client(body: &[u8]) -> Option<Client> {
     Some(Client { title, token: body[8..24].try_into().unwrap() })
 }
 
-/// The client's public address, as four bytes
+/// What a game asks before it starts its networking: its public address (four bytes), the UDP port (two) and the name
+/// to reach it by, empty for the one it used
 async fn address(
     State(server): State<Arc<Server>>,
     ConnectInfo(peer): ConnectInfo<SocketAddr>,
     headers: HeaderMap,
 ) -> Result<Vec<u8>, StatusCode> {
-    server.address(peer, &headers).map(|ip| ip.octets().to_vec()).ok_or(StatusCode::BAD_REQUEST)
+    let ip = server.address(peer, &headers).ok_or(StatusCode::BAD_REQUEST)?;
+    let mut reply = server.introducer.lock().unwrap().known_as(ip).octets().to_vec();
+    reply.extend(server.udp_port.to_le_bytes());
+    reply.extend(server.udp_host.as_bytes());
+    Ok(reply)
+}
+
+/// The introducer's sockets
+async fn introduce(server: Arc<Server>, sockets: Arc<[UdpSocket; 3]>, at: Port) {
+    let mut data = [0; 64];
+    loop {
+        let Ok((size, SocketAddr::V4(from))) = sockets[at as usize].recv_from(&mut data).await else {
+            continue; // Windows reports a player that is gone as an error of the next receive
+        };
+        let local = server.own_address(from).await;
+        let packet = server.introducer.lock().unwrap().packet(
+            at,
+            server.udp_port,
+            local,
+            from,
+            &data[..size],
+            Instant::now(),
+        );
+        if server.verbose {
+            let to = packet.as_ref().map(|p| format!("{} to {} from port {:?}", p.data[0], p.to, p.from));
+            println!("{from} udp {}: {}", data[0], to.as_deref().unwrap_or("nothing sent"));
+        }
+        if let Some(packet) = packet {
+            let _ = sockets[packet.from as usize].send_to(&packet.data, SocketAddr::V4(packet.to)).await;
+        }
+    }
 }
 
 /// One task: the request is the header above and the task's own payload, the reply the status, the number of results
@@ -77,8 +131,13 @@ async fn task(
     let (service, task, payload) = (body[24], body[25], &body[HEADER..]);
     let answer = match service {
         matchmaking::SERVICE => {
+            let now = Instant::now();
+            // The public address a host gives is right when its game's socket has just been heard from there
+            let introducer = server.introducer.lock().unwrap();
+            let ip = introducer.known_as(ip);
+            let heard = |address| introducer.seen(address, now);
             let mut matchmaking = server.matchmaking.lock().unwrap();
-            let answer = matchmaking.task(client, ip, task, payload, Instant::now());
+            let answer = matchmaking.task(client, Reach { ip, heard: &heard }, task, payload, now);
             if server.verbose {
                 let hex: String = payload.iter().map(|b| format!("{b:02x}")).collect();
                 let outcome = match &answer {
@@ -122,9 +181,14 @@ async fn status(State(server): State<Arc<Server>>) -> String {
             matchmaking.players())
 }
 
-const USAGE: &str = "t6-server [--listen 0.0.0.0:3080] [--address-header <name>] [--verbose]
+const USAGE: &str = "t6-server [--listen 0.0.0.0:3080] [--udp-port 3080] [--public-ip <address>] [--udp-host <name>]
+          [--address-header <name>] [--verbose]
 
 --listen          where to serve HTTP
+--udp-port        the first of three UDP ports in a row, which help players through their routers (3080 to 3082)
+--public-ip       this server's address on the internet, when it is behind a router (or a cloud's address translation).
+                  Its router has to pass the TCP port and the three UDP ports on to it.
+--udp-host        the name or address to send UDP to, when it isn't the one in online_server: with a proxy in front
 --address-header  behind a proxy: the header it puts the player's address in (Cloudflare: cf-connecting-ip). Only with a
                   proxy, and only when nothing else can reach the server: anyone can send a header.
 --verbose         print each task";
@@ -133,10 +197,16 @@ const USAGE: &str = "t6-server [--listen 0.0.0.0:3080] [--address-header <name>]
 async fn main() {
     let mut listen: SocketAddr = "0.0.0.0:3080".parse().unwrap();
     let (mut address_header, mut verbose) = (None, false);
+    let (mut udp_port, mut public_ip, mut udp_host) = (3080u16, None, String::new());
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         let ok = match arg.as_str() {
             "--listen" => args.next().and_then(|a| a.parse().ok()).map(|a| listen = a).is_some(),
+            "--udp-port" => {
+                args.next().and_then(|a| a.parse().ok()).filter(|p| *p <= u16::MAX - 2).map(|p| udp_port = p).is_some()
+            }
+            "--public-ip" => args.next().and_then(|a| a.parse().ok()).map(|a| public_ip = Some(a)).is_some(),
+            "--udp-host" => args.next().filter(|a| a.len() < 200).map(|a| udp_host = a).is_some(),
             "--address-header" => args.next().map(|a| address_header = Some(a)).is_some(),
             "--verbose" => {
                 verbose = true;
@@ -149,19 +219,38 @@ async fn main() {
             std::process::exit(2);
         }
     }
-    let server = Arc::new(Server { matchmaking: Mutex::default(), address_header, verbose });
+    let server = Arc::new(Server {
+        matchmaking: Mutex::default(),
+        introducer: Mutex::new(Introducer::new(public_ip)),
+        udp_port,
+        udp_host,
+        public_ip,
+        address_header,
+        verbose,
+    });
     let app = Router::new()
         .route("/", get(status))
         .route("/v1/address", get(address))
         .route("/v1/alive", post(alive))
         .route("/v1/task", post(task))
         .layer(DefaultBodyLimit::max(LARGEST_TASK))
-        .with_state(server);
+        .with_state(server.clone());
     let listener = tokio::net::TcpListener::bind(listen).await.unwrap_or_else(|e| {
         eprintln!("can't listen on {listen}: {e}");
         std::process::exit(1);
     });
-    println!("listening on {}", listener.local_addr().unwrap());
+    let mut sockets = Vec::new();
+    for port in udp_port..udp_port + 3 {
+        sockets.push(UdpSocket::bind((listen.ip(), port)).await.unwrap_or_else(|e| {
+            eprintln!("can't use UDP port {port}: {e}");
+            std::process::exit(1);
+        }));
+    }
+    let sockets: Arc<[UdpSocket; 3]> = Arc::new(sockets.try_into().unwrap());
+    for at in [Port::Main, Port::Second, Port::Third] {
+        tokio::spawn(introduce(server.clone(), sockets.clone(), at));
+    }
+    println!("listening on {}, UDP {udp_port} to {}", listener.local_addr().unwrap(), udp_port + 2);
     axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>())
         .with_graceful_shutdown(async {
             let _ = tokio::signal::ctrl_c().await;

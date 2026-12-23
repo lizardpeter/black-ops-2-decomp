@@ -6,7 +6,7 @@
 
 use crate::buffer::{put_blob, put_u32, Reader};
 use std::collections::HashMap;
-use std::net::Ipv4Addr;
+use std::net::{Ipv4Addr, SocketAddrV4};
 use std::time::{Duration, Instant};
 
 pub const SERVICE: u8 = 0x15;
@@ -31,6 +31,15 @@ const PUBLIC_IP: std::ops::Range<usize> = 30..34;
 pub struct Client {
     pub title: u32,
     pub token: [u8; 16],
+}
+
+/// Where a client can be reached
+#[derive(Clone, Copy)]
+pub struct Reach<'a> {
+    /// The address its request came from
+    pub ip: Ipv4Addr,
+    /// Whether a game's socket was at an address a moment ago
+    pub heard: &'a dyn Fn(SocketAddrV4) -> bool,
 }
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
@@ -77,10 +86,14 @@ struct Info {
 }
 
 impl Info {
-    fn read(r: &mut Reader, ip: Ipv4Addr) -> Option<Self> {
+    fn read(r: &mut Reader, reach: Reach) -> Option<Self> {
         let mut host: [u8; COMMON_ADDRESS] = r.blob()?.try_into().ok()?;
-        // Nobody can send other players to someone else's address
-        host[PUBLIC_IP].copy_from_slice(&ip.octets());
+        // Nobody can send other players to an address where there is no game
+        let said: [u8; 4] = host[PUBLIC_IP].try_into().unwrap();
+        let port = u16::from_le_bytes([host[PUBLIC_IP.end], host[PUBLIC_IP.end + 1]]);
+        if !(reach.heard)(SocketAddrV4::new(said.into(), port)) {
+            host[PUBLIC_IP].copy_from_slice(&reach.ip.octets());
+        }
         let (game_type, max_players) = (r.u32()?, r.u32()?);
         let before = r.rest();
         r.u64()?; // the security ID
@@ -142,7 +155,7 @@ impl Matchmaking {
     pub fn task(
         &mut self,
         client: Client,
-        ip: Ipv4Addr,
+        reach: Reach,
         task: u8,
         payload: &[u8],
         now: Instant,
@@ -151,8 +164,8 @@ impl Matchmaking {
         self.seen.insert(client, now);
         let mut r = Reader::new(payload);
         match task {
-            CREATE => self.create(client, ip, &mut r),
-            UPDATE => self.update(client, ip, &mut r),
+            CREATE => self.create(client, reach, &mut r),
+            UPDATE => self.update(client, reach, &mut r),
             DELETE => self.delete(client, &mut r),
             FIND => self.find(client, &mut r),
             _ => Err(Error::Malformed),
@@ -178,8 +191,8 @@ impl Matchmaking {
         }
     }
 
-    fn create(&mut self, client: Client, ip: Ipv4Addr, r: &mut Reader) -> Result<Answer, Error> {
-        let info = Info::read(r, ip).ok_or(Error::Malformed)?;
+    fn create(&mut self, client: Client, reach: Reach, r: &mut Reader) -> Result<Answer, Error> {
+        let info = Info::read(r, reach).ok_or(Error::Malformed)?;
         let own = self.sessions.values().filter(|s| s.owner == client).count();
         if own >= SESSIONS_A_CLIENT || self.sessions.len() >= SESSIONS {
             return Err(Error::Full);
@@ -200,9 +213,9 @@ impl Matchmaking {
         Ok((id, session))
     }
 
-    fn update(&mut self, client: Client, ip: Ipv4Addr, r: &mut Reader) -> Result<Answer, Error> {
+    fn update(&mut self, client: Client, reach: Reach, r: &mut Reader) -> Result<Answer, Error> {
         let (_, session) = self.own(client, r)?;
-        session.info = Info::read(r, ip).ok_or(Error::Malformed)?;
+        session.info = Info::read(r, reach).ok_or(Error::Malformed)?;
         Ok(Answer::done())
     }
 
@@ -269,6 +282,10 @@ mod tests {
         Client { title: 2410, token: [n; 16] }
     }
 
+    fn reach(ip: Ipv4Addr) -> Reach<'static> {
+        Reach { ip, heard: &|_| false }
+    }
+
     struct Test {
         m: Matchmaking,
         now: Instant,
@@ -280,7 +297,7 @@ mod tests {
         }
 
         fn ask(&mut self, n: u8, ip: Ipv4Addr, task: u8, payload: &[u8]) -> Result<Answer, Error> {
-            self.m.task(client(n), ip, task, payload, self.now)
+            self.m.task(client(n), reach(ip), task, payload, self.now)
         }
 
         fn host(&mut self, n: u8) -> Vec<u8> {
@@ -324,6 +341,15 @@ mod tests {
     }
 
     #[test]
+    fn a_host_is_where_its_game_was_heard() {
+        let mut t = Test::new();
+        let heard = |address| address == SocketAddrV4::new(Ipv4Addr::new(203, 0, 113, 11), 3074);
+        t.m.task(client(1), Reach { ip: HOST, heard: &heard }, CREATE, &bytes(NEW), t.now).ok().unwrap();
+        let answer = t.ask(2, OTHER, FIND, &bytes(SEARCH)).ok().unwrap();
+        assert_eq!(Reader::new(&answer.results).blob().unwrap()[PUBLIC_IP], [203, 0, 113, 11]);
+    }
+
+    #[test]
     fn only_other_players_of_the_same_game_find_it() {
         let mut t = Test::new();
         t.host(1);
@@ -332,7 +358,7 @@ mod tests {
         other[36] ^= 1; // the playlist
         assert_eq!(t.ask(2, OTHER, FIND, &other).ok().unwrap().count, 0);
         let multiplayer = Client { title: 2405, token: [2; 16] };
-        assert_eq!(t.m.task(multiplayer, OTHER, FIND, &bytes(SEARCH), t.now).ok().unwrap().count, 0);
+        assert_eq!(t.m.task(multiplayer, reach(OTHER), FIND, &bytes(SEARCH), t.now).ok().unwrap().count, 0);
     }
 
     #[test]

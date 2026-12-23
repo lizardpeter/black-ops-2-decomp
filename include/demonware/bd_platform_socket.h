@@ -11,5 +11,6 @@ struct BdSocketAddress
 extern "C" unsigned BdGetHostByName(const char *name, BdSocketAddress *addresses, unsigned capacity);
 extern "C" int BdSendTo(int socket, const BdSocketAddress *destination, unsigned short port,
                         const char *data, int size);
-// BdSendTo's body, for the enhanced build's to call
+// Their bodies, for the enhanced build's to call
+unsigned BdGetHostByNameImpl(const char *name, BdSocketAddress *addresses, unsigned capacity);
 int BdSendToImpl(int socket, const BdSocketAddress *destination, unsigned short port, const char *data, int size);

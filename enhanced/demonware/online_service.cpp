@@ -9,6 +9,7 @@
 // It can be plain HTTP for a server at home; over the internet it should be HTTPS, since a session's key goes through it.
 #ifdef T6_STORE
 #include "enhanced/online_service.h"
+#include "demonware/bd_platform_socket.h"
 #include "enhanced/local_demonware.h"
 #include "enhanced/local_service.h"
 #include "enhanced/local_service_core.h"
@@ -35,6 +36,13 @@ __declspec(dllimport) BOOL WINAPI WinHttpReceiveResponse(HINTERNET, void *);
 __declspec(dllimport) BOOL WINAPI WinHttpQueryHeaders(HINTERNET, DWORD, const wchar_t *, void *, DWORD *, DWORD *);
 __declspec(dllimport) BOOL WINAPI WinHttpReadData(HINTERNET, void *, DWORD, DWORD *);
 __declspec(dllimport) BOOL WINAPI WinHttpCloseHandle(HINTERNET);
+__declspec(dllimport) __UINTPTR_TYPE__ WINAPI socket(int, int, int);
+__declspec(dllimport) int WINAPI setsockopt(__UINTPTR_TYPE__, int, int, const char *, int);
+__declspec(dllimport) int WINAPI connect(__UINTPTR_TYPE__, const void *, int);
+__declspec(dllimport) int WINAPI send(__UINTPTR_TYPE__, const char *, int, int);
+__declspec(dllimport) int WINAPI recv(__UINTPTR_TYPE__, char *, int, int);
+__declspec(dllimport) int WINAPI closesocket(__UINTPTR_TYPE__);
+__declspec(dllimport) unsigned short WINAPI htons(unsigned short);
 }
 
 namespace
@@ -54,6 +62,9 @@ u8 s_token[tokenSize];  // the server knows this process's sessions by it
 enum : int { Unasked, None, Active };
 int s_state;
 unsigned s_address;
+// Where the server answers UDP. No port: it doesn't.
+unsigned s_introducer;
+unsigned short s_introducerPort;
 
 // "https://host:port/" taken apart. False when it isn't one.
 bool ParseUrl(const char *url, wchar_t (&host)[256], unsigned short &port, bool &secure)
@@ -119,6 +130,62 @@ int Request(const wchar_t *path, const u8 *body, unsigned size, u8 *reply, unsig
 	WinHttpCloseHandle(request);
 	return length;
 }
+
+// Whether the server's UDP side answers the question the game's networking will ask it (what is my address?). A network
+// that lets no UDP through, or a server whose ports are closed, must not keep the game offline: it has the public
+// address from the server's HTTP side then, and only players without a router in the way can connect to it.
+bool IntroducerAnswers(unsigned address, unsigned short port)
+{
+	struct
+	{
+		unsigned short family, port;
+		unsigned address;
+		unsigned char padding[8];
+	} const to{2, htons(port), address, {}};
+	constexpr unsigned char question[] = {30, 2, 0};
+	constexpr int solSocket = 0xffff, soRcvTimeo = 0x1006, tries = 4;
+	const DWORD waitMs = 500;
+	const auto s = socket(2, 2, 17);  // AF_INET, SOCK_DGRAM, IPPROTO_UDP
+	if (s == ~static_cast<__UINTPTR_TYPE__>(0))
+		return false;
+	bool answered = false;
+	setsockopt(s, solSocket, soRcvTimeo, reinterpret_cast<const char *>(&waitMs), sizeof(waitMs));
+	if (!connect(s, &to, sizeof(to)))
+		for (int i = 0; i < tries && !answered; ++i)
+		{
+			char reply[16];
+			answered = send(s, reinterpret_cast<const char *>(question), sizeof(question), 0) == sizeof(question) &&
+			           recv(s, reply, sizeof(reply), 0) == 9 && reply[0] == 31;
+		}
+	closesocket(s);
+	return answered;
+}
+
+// The rest of the server's answer about addresses: its UDP port, and the name to reach that by when it isn't
+// online_server's
+void FindIntroducer(const u8 *reply, unsigned size)
+{
+	unsigned short port;
+	char host[256];
+	memcpy(&port, reply, sizeof(port));
+	memcpy(host, reply + sizeof(port), size - sizeof(port));
+	host[size - sizeof(port)] = 0;
+	if (!*host)
+	{
+		const char *const from = online_server->current.string + (s_secure ? 8 : 7);  // after "https://" or "http://"
+		unsigned n = 0;
+		for (; n < sizeof(host) - 1 && from[n] && from[n] != ':' && from[n] != '/'; ++n)
+			host[n] = from[n];
+		host[n] = 0;
+	}
+	BdSocketAddress address{};
+	if (!port || !BdGetHostByNameImpl(host, &address, 1))
+		return;
+	memcpy(&s_introducer, address.address, sizeof(s_introducer));
+	if (IntroducerAnswers(s_introducer, port))
+		s_introducerPort = port;
+}
+
 // "T6S1", the title, the token, the service and the task
 void Header(u8 *out, u8 service, u8 task)
 {
@@ -146,23 +213,34 @@ void OnlineService_Register() { online_server = _Dvar_RegisterString("online_ser
 
 bool OnlineService_Active() { return s_state == Active; }
 
+bool OnlineService_Introducer(unsigned &address, unsigned short &port)
+{
+	if (s_state != Active || !s_introducerPort)
+		return false;
+	address = s_introducer;
+	port = s_introducerPort;
+	return true;
+}
+
 // The game also asks when it only makes its networking object, before the settings are read: no server yet, and it asks
 // again when it starts.
 bool OnlineService_PublicAddress(unsigned &address)
 {
 	if (s_state == Unasked && online_server && *online_server->current.string)
 	{
-		u8 reply[8];
-		const bool answered =
-		    Connect() && Request(L"/v1/address", nullptr, 0, reply, sizeof(reply)) == sizeof(s_address);
+		u8 reply[256];
+		const int size = Connect() ? Request(L"/v1/address", nullptr, 0, reply, sizeof(reply)) : -1;
+		const bool answered = size >= int(sizeof(s_address) + sizeof(s_introducerPort));
 		if (answered)
 		{
 			memcpy(&s_address, reply, sizeof(s_address));
+			FindIntroducer(reply + sizeof(s_address), unsigned(size) - sizeof(s_address));
 			if (const HANDLE thread = CreateThread(nullptr, 0, Alive, nullptr, 0, nullptr))
 				CloseHandle(thread);
 		}
-		LocalDemonware_Trace(answered ? "T6 Demonware: the online server answered\n"
-		                              : "T6 Demonware: the online server didn't answer\n");
+		LocalDemonware_Trace(!answered          ? "T6 Demonware: the online server didn't answer\n"
+		                     : s_introducerPort ? "T6 Demonware: the online server answered\n"
+		                                        : "T6 Demonware: the online server answered, but not over UDP\n");
 		s_state = answered ? Active : None;
 	}
 	address = s_address;

@@ -479,6 +479,9 @@ flags and default adjusted first, by name (without case, as the game's lookup do
   display's refresh rate, with no in-game option to change it) and `cg_fovScale` to 1.6 (original 1; `cg_fov` keeps
   its 65). A default is the dvar's reset value and its value until something sets it: a value the gamer profile or a
   config file sets still wins.
+- **P0169, waiting for a slow host.** `cl_connectionAttempts` defaults to 40 (original 10). A host answers nobody while
+  it loads the map; the client asks every three seconds and after ten times took the host for gone, became one itself
+  and played alone, so a host that took over half a minute to load lost everyone (B0256).
 
 Every other dvar registers exactly as in the original (`tests/enhanced/test_dvar.py` compares every byte both
 functions write, and every call they make, for both builds).
@@ -702,7 +705,7 @@ The matching overrides in `enhanced/` run when the two DLLs are installed.
 |---|---|---|
 | `140787868` | `GdkLoadRuntime` | Resolves the GDK loader entry points from `t6_enhanced.dll`. The local exports return unavailable for Xbox service interfaces and discard GDK error reports. |
 | `140788004` | `GdkSavePath` | Uses `save` in the game's folder (beside the exe), so nothing is written outside it. Local GDK initialization creates the directory and publishes it before the filesystem starts. |
-| `1407D0990` | `BdGetHostByName` | Resolves only the Demonware auth and lobby hosts, to loopback, starting the local Demonware service; every other name gets no address. |
+| `1407D0990` | `BdGetHostByName` | Resolves only the Demonware auth and lobby hosts, to loopback, starting the local Demonware service, and the first STUN host to the online server when there is one (P0168); every other name gets no address. |
 | `1407D0DA0` | `BdSendTo` | Returns the original wrapper's network-failure result for Demonware datagrams, unless an online server is set (P0167): then they go to the other players. Ordinary engine UDP calls still go to Winsock. |
 | `14049BD40` | `Sys_ReportUnhandledException` | Keeps the local fatal error and omits the call to Windows `ReportFault`. |
 | `1404740C0` | `Sys_ProbeTimeServer` | Returns an unsuccessful time probe before opening a socket. |
@@ -1088,7 +1091,8 @@ XPackageEnumeratePackages, as the 360 client's Content_SetDiscovered): in the Wi
 after start instead of 11.4 s, and the Online menu opened as soon as it was selected.
 
 The game's own multiplayer networking uses a loopback public address (the native address override) with UPnP off. With
-an online server (P0167) the address is the one that server sees.
+an online server (P0167) the address is the one that server sees, and when the server answers over UDP too the game's
+networking finds it out itself, with its NAT type, and connects to players behind routers (P0168).
 
 `tests/demonware/test_local_service.py` builds the service's protocol core (`enhanced/demonware/local_service.cpp`)
 for the host and replays `tests/demonware/parity_vectors.json`: 11 auth frames and 216 lobby frames on one

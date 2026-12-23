@@ -8,6 +8,15 @@ extern "C" unsigned BdGetHostByName(const char *name, BdSocketAddress *addresses
 {
 	if (!capacity)
 		return 0;
+	// The first of the servers that introduced players behind routers to each other: the online server does that (P0168).
+	// Without one the game has a public address set and doesn't ask for them (bd_net_start.cpp).
+	unsigned introducer;
+	unsigned short port;
+	if (!strcmp(name, "cod7-stun.us.demonware.net") && OnlineService_Introducer(introducer, port))
+	{
+		memcpy(addresses[0].address, &introducer, sizeof(introducer));
+		return 1;
+	}
 	const bool auth = !strcmp(name, "auth3.prod.demonware.net") || !strcmp(name, "auth3.dev.demonware.net");
 	const bool lobby = !strcmp(name, "lsg.2410.prod.demonware.net") || !strcmp(name, "lsg.2405.dev.demonware.net");
 	if (!auth && !lobby)
@@ -20,8 +29,8 @@ extern "C" unsigned BdGetHostByName(const char *name, BdSocketAddress *addresses
 	return 1;
 }
 
-// Datagrams go to other players only, whose addresses come from the online server's sessions: without a server there
-// are none. The original's own servers are never among them, since their names have no address (above).
+// Datagrams go to the online server (P0168) and to other players, whose addresses come from its sessions: without a
+// server there are none. The original's own servers are never among them, since their names have no address (above).
 extern "C" int BdSendTo(int socket, const BdSocketAddress *destination, unsigned short port, const char *data, int size)
 {
 	if (OnlineService_Active())
