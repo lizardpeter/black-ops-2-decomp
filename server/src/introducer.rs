@@ -199,7 +199,8 @@ mod tests {
         let (mut i, now) = (Introducer::new(None), Instant::now());
         let ask = traversal(INTRODUCE, "192.0.2.9:3074", "198.51.100.7:40000");
         assert!(send(&mut i, Port::Main, "192.0.2.9:3074", &ask, now).is_none()); // nobody there yet
-        assert!(send(&mut i, Port::Main, "198.51.100.7:40000", &traversal(14, "0.0.0.0:0", "0.0.0.0:0"), now).is_none());
+        let alive = traversal(KEEP_ALIVE, "0.0.0.0:0", "0.0.0.0:0");
+        assert!(send(&mut i, Port::Main, "198.51.100.7:40000", &alive, now).is_none());
         let p = send(&mut i, Port::Main, "192.0.2.9:3074", &ask, now).unwrap();
         assert_eq!((p.from, p.to), (Port::Main, at("198.51.100.7:40000")));
         assert_eq!(p.data, traversal(INTRODUCTION, "192.0.2.9:3074", "198.51.100.7:40000"));

@@ -3,9 +3,9 @@
 Dvar_RegisterNew and Dvar_Reregister are run in the original and the enhanced build on the same dvar state; every byte
 they write to the exe's globals, and every call they make, is compared. The enhanced run differs only where the
 patches say: cg_fov and cg_fovScale (any letter case) lose DVAR_CHEAT (0x80) and gain DVAR_ARCHIVE (1) on every
-registration, and so aren't put back to their default while cheats are off and are saved; r_vsync (bool) defaults to false cg_fovScale (float) to 1.6 and
-cl_connectionAttempts (int) to 40, as the
-new dvar's current, latched and reset values, or as the default Dvar_MakeExplicitType gets for a dvar a config file
+registration, and so aren't put back to their default while cheats are off and are saved; r_vsync (bool) defaults to
+false cg_fovScale (float) to 1.6 and cl_connectionAttempts (int) to 40, as the new dvar's current, latched and reset
+values, or as the default Dvar_MakeExplicitType gets for a dvar a config file
 made first. Other names, and the same names with another type, register exactly as in the original.
 """
 import struct

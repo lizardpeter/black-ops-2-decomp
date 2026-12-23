@@ -1,7 +1,7 @@
-"""P0167 and P0168: the online server. Without one (online_server empty, not an address, or a server that doesn't answer) the
-game starts its networking with a loopback public address and sends nothing to anyone, as P0010 and P0015 have it. Once
-one has answered, its answer is the public address, and the game's datagrams go out as the original's do. It is asked
-once, and not before the setting is there.
+"""P0167 and P0168: the online server. Without one (online_server empty, not an address, or a server that doesn't
+answer) the game starts its networking with a loopback public address and sends nothing to anyone, as P0010 and P0015
+have it. Once one has answered, its answer is the public address, and the game's datagrams go out as the original's
+do. It is asked once, and not before the setting is there.
 
 When it also answers over UDP, the game's networking asks it for the public address and for introductions (P0168): no
 address set beforehand, its port, and its address for the first of the names of Demonware's own such servers. When it
@@ -111,7 +111,8 @@ class Game:
             "kernel32.dll!CreateThread": returns(0, 6, thread), "kernel32.dll!CloseHandle": returns(1, 1),
             "kernel32.dll!OutputDebugStringA": returns(0, 1), "ws2_32.dll!sendto": (send, 6),
             "ws2_32.dll!htons": (htons, 1), "ws2_32.dll!getaddrinfo": (lookup, 4),
-            "api-ms-win-crt-string-l1-1-0.dll!isalpha": (letter, 1), "ws2_32.dll!freeaddrinfo": returns(0, 1), "ws2_32.dll!WSAGetLastError": returns(11001, 0),
+            "api-ms-win-crt-string-l1-1-0.dll!isalpha": (letter, 1), "ws2_32.dll!freeaddrinfo": returns(0, 1),
+            "ws2_32.dll!WSAGetLastError": returns(11001, 0),
             "ws2_32.dll!socket": returns(5, 3), "ws2_32.dll!setsockopt": returns(0, 5),
             "ws2_32.dll!connect": returns(0, 3, connected), "ws2_32.dll!send": (question, 4),
             "ws2_32.dll!recv": (receive, 4), "ws2_32.dll!closesocket": returns(0, 1)})
@@ -135,7 +136,8 @@ class Game:
         self.call(self.ctx.enhanced("OnlineService_Register"), [], "void")
 
     def params(self):
-        return bytes(self.call(self.ctx.enhanced("BdInitNetStartParams"), faithful.CASES[0]["inputs"][0], "uint64")[1][0])
+        args = faithful.CASES[0]["inputs"][0]
+        return bytes(self.call(self.ctx.enhanced("BdInitNetStartParams"), args, "uint64")[1][0])
 
     def start(self):
         return self.params()[PUBLIC_ADDRESS:PUBLIC_ADDRESS + 4]
@@ -177,7 +179,7 @@ def check_with_a_server(ctx):
         game.register()
         assert game.start() == ADDRESS
         assert game.asked == [(host, port), ("GET", "/v1/address", secure)], game.asked
-        assert (game.start(), len(game.asked), game.threads) == (ADDRESS, 2, 1), (game.asked, game.threads)  # asked once
+        assert (game.start(), len(game.asked), game.threads) == (ADDRESS, 2, 1), game.asked    # asked once
         assert game.send() == 4
         assert game.sent == [(b"test", struct.pack("<H", 2) + struct.pack(">H", 3074) + ADDRESS)], game.sent
 
@@ -195,7 +197,8 @@ def check_introductions(ctx):
         assert params[PUBLIC_ADDRESS:PUBLIC_ADDRESS + 4] != ADDRESS and params[PUBLIC_ADDRESS] != 127, params.hex()
         assert struct.unpack_from("<H", params, DISCOVERY_PORT)[0] == 3080, params.hex()
         assert game.names == [host], game.names
-        assert game.questions == [struct.pack("<H", 2) + struct.pack(">H", 3080) + INTRODUCER, b"\x1e\2\0"], game.questions
+        to = struct.pack("<H", 2) + struct.pack(">H", 3080) + INTRODUCER
+        assert game.questions == [to, b"\x1e\2\0"], game.questions
         assert [game.resolve(n) for n in SERVERS] == [INTRODUCER, None, None]
         assert game.params()[DISCOVERY_PORT:DISCOVERY_PORT + 2] == params[DISCOVERY_PORT:DISCOVERY_PORT + 2]
         assert len(game.questions) == 2                              # once
