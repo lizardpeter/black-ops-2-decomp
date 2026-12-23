@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 64">
+	<title>The middle of the plate behind the weapon's name</title>
+	<defs>
+		<filter id="halo" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.5"/></filter>
+	</defs>
+	<rect width="4" height="64" fill="#000000"/>
+	<path fill="#101010" filter="url(#halo)" d="M-100 23L100 23L100 40.45L-100 40.45Z"/>
+	<path fill="#4d4d4d" d="M-100 23L100 23L100 40.45L-100 40.45Z"/>
+</svg>

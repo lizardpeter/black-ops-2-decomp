@@ -7,6 +7,9 @@ A file's name is the game's image, and its viewBox that image's size. What is un
 - fill and stroke: a colour or a gradient; fill-opacity, stroke-opacity, opacity (of a shape, not of a group);
   stroke-width, with mitred corners and butt ends
 - linearGradient and radialGradient, gradientUnits="userSpaceOnUse", with gradientTransform
+- text in the game's typeface: font-family="Agency FB" font-weight="bold", with a font-size, a y and an x for each letter.
+  It is drawn from the player's own font file. A path right after it with display="none" is drawn where there is none;
+  without one the game keeps its own picture there
 - mask="url(#...)": a mask of one white rect over the whole picture, whose opacity or gradient is the mask; up to three
 - filter="url(#...)": a feGaussianBlur
 Anything else is an error, so a picture never looks different in the game than in an editor.
@@ -24,7 +27,8 @@ SVG = "{http://www.w3.org/2000/svg}"
 FLAT = 0.01  # how far a curve's lines may be from it, in the picture's units
 SAME = (1, 0, 0, 1, 0, 0)
 INHERITED = {"fill": "black", "stroke": "none", "stroke-width": "1", "fill-opacity": "1", "stroke-opacity": "1", "filter": None}
-KNOWN = {"id", "d", "x", "y", "width", "height", "points", "transform", "opacity", "mask", *INHERITED}
+UNITS = 2048  # the typeface's em
+KNOWN = {"id", "display", "font-family", "font-weight", "font-size", "d", "x", "y", "width", "height", "points", "transform", "opacity", "mask", *INHERITED}
 
 
 class ArtError(ValueError):
@@ -173,7 +177,7 @@ def colour(text):
 
 class Pack:
     def __init__(self):
-        self.pictures, self.shapes, self.paints, self.stops, self.lines = [], [], [], [], []
+        self.pictures, self.shapes, self.paints, self.lines, self.letters = [], [], [], [], []
 
     def paint(self, text, opacity, m):
         """The index of a colour or gradient, seen through the transform m."""
@@ -226,8 +230,14 @@ class Pack:
         if node.tag == SVG + "g":
             if node.get("opacity"):
                 raise ArtError("a group's opacity")
-            for child in node:
-                self.add(child, m, style, masks)
+            children = list(node)
+            for i, child in enumerate(children):
+                if child.get("display") == "none":
+                    if not i or children[i - 1].tag != SVG + "text":
+                        raise ArtError("something hidden that isn't right after a text")
+                    self.fallback(child, m)
+                else:
+                    self.add(child, m, style, masks)
             return
         whole, blur = float(node.get("opacity", 1)), 0.0
         if style["filter"]:
@@ -235,20 +245,47 @@ class Pack:
             if inner.tag != SVG + "feGaussianBlur":
                 raise ArtError("filter")
             blur = float(inner.get("stdDeviation")) * math.sqrt(abs(m[0] * m[3] - m[1] * m[2]))
+        if node.tag == SVG + "text":
+            self.text(node, m, style, whole, masks, blur)
+            return
         loops = outlines(node)
         for kind in ("fill", "stroke"):
             if style[kind] == "none":
                 continue
             drawn = [p for p, _ in loops] if kind == "fill" else [
                 l for p, closed in loops for l in stroked(p, closed, float(style["stroke-width"]))]
-            first = len(self.lines)
-            for loop in drawn:
-                loop = [moved(m, p) for p in loop]
-                for a, b in zip(loop, loop[1:] + loop[:1]):
-                    if a[1] != b[1]:  # a level line has no part in the coverage
-                        self.lines.append((*a, *b))
-            self.shapes.append((first, len(self.lines) - first, self.paint(style[kind], float(style[kind + "-opacity"]) * whole, m),
+            self.shapes.append((0, 0, *self.outline(drawn, m), self.paint(style[kind], float(style[kind + "-opacity"]) * whole, m),
                                 (*masks, -1, -1, -1)[:3], blur))
+
+    def outline(self, loops, m):
+        first = len(self.lines)
+        for loop in loops:
+            loop = [moved(m, p) for p in loop]
+            for a, b in zip(loop, loop[1:] + loop[:1]):
+                if a[1] != b[1]:  # a level line has no part in the coverage
+                    self.lines.append((*a, *b))
+        return first, len(self.lines) - first
+
+    def text(self, node, m, style, whole, masks, blur):
+        places, letters = numbers(node.get("x")), node.text
+        if (node.get("font-family"), node.get("font-weight")) != ("Agency FB", "bold") or len(places) != len(letters):
+            raise ArtError(f"text {letters!r}: another font, or not an x for each letter")
+        if style["stroke"] != "none" or abs(m[1]) > 1e-9:
+            raise ArtError(f"text {letters!r}: a stroke, or not level")
+        size, first = float(node.get("font-size")) / UNITS, len(self.letters)
+        for letter, x in zip(letters, places):
+            if letter == " ":
+                continue
+            a, _, c, d, e, f = times(m, (size, 0, 0, size, x, float(node.get("y"))))
+            self.letters.append((ord(letter), a, c, e, d, f))
+        self.shapes.append((first, len(self.letters) - first, 0, 0, self.paint(style["fill"], float(style["fill-opacity"]) * whole, m),
+                            (*masks, -1, -1, -1)[:3], blur))
+
+    def fallback(self, node, m):
+        if set(node.attrib) - {"display", "transform", "d"} or node.tag != SVG + "path":
+            raise ArtError("a text's hidden path has only a shape and a transform")
+        loops = [p for p, _ in outlines(node)]
+        self.shapes[-1] = (*self.shapes[-1][:2], *self.outline(loops, times(m, transform(node.get("transform")))), *self.shapes[-1][4:])
 
     def picture(self, name, text):
         root = ET.fromstring(text)
@@ -258,8 +295,10 @@ class Pack:
         self.size = w, h
         self.ids = {n.get("id"): n for n in root.iter() if n.get("id")}
         first = len(self.shapes)
-        for node in root:
-            self.add(node, SAME, dict(INHERITED), [])
+        root.tag = SVG + "g"
+        for key in ("viewBox", "width", "height"):
+            root.attrib.pop(key, None)
+        self.add(root, SAME, dict(INHERITED), [])
         self.pictures.append((name, int(w), int(h), first, len(self.shapes) - first))
 
     def source(self):
@@ -268,14 +307,16 @@ class Pack:
                '#include "enhanced/vector_art.h"', "", "// clang-format off", "extern const ArtPicture g_artPictures[] = {"]
         out += [f'\t{{"{name}", {w}, {h}, {first}, {count}}},' for name, w, h, first, count in self.pictures]
         out += ["};", f"extern const int g_artPictureCount = {len(self.pictures)};", "", "extern const ArtShape g_artShapes[] = {"]
-        out += [f"\t{{{first}, {count}, {paint}, {{{', '.join(map(str, masks))}}}, {n(blur)}}},"
-                for first, count, paint, masks, blur in self.shapes]
+        out += [f"\t{{{letter}, {letters}, {first}, {count}, {paint}, {{{', '.join(map(str, masks))}}}, {n(blur)}}},"
+                for letter, letters, first, count, paint, masks, blur in self.shapes]
         out += ["};", "", "extern const ArtPaint g_artPaints[] = {"]
         stops = []
         for kind, own, m in self.paints:
             out.append(f"\t{{{kind}, {len(stops)}, {len(own)}, {', '.join(map(n, m))}}},")
             stops += own
         out += ["};", "", "extern const ArtStop g_artStops[] = {"] + ["\t{" + ", ".join(map(n, s)) + "}," for s in stops]
+        out += ["};", "", "extern const ArtLetter g_artLetters[] = {"]
+        out += [f"\t{{{letter}, {', '.join(map(n, where))}}}," for letter, *where in self.letters or [(0, 0, 0, 0, 0, 0)]]
         out += ["};", "", "extern const float g_artLines[] = {"]
         out += ["\t" + " ".join(n(v) + "," for line in self.lines[i:i + 3] for v in line) for i in range(0, len(self.lines), 3)]
         return "\n".join(out + ["};", "#endif", ""])

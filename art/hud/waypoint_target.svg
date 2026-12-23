@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>The objective marker TARGET</title>
+	<defs>
+		<radialGradient id="under" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(32 25) scale(30 14)">
+			<stop offset="0" stop-color="#290800" stop-opacity="1"/>
+			<stop offset="1" stop-color="#290800" stop-opacity="0"/>
+		</radialGradient>
+		<linearGradient id="word" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="0">
+			<stop offset="0.039" stop-color="#ef6d29"/>
+			<stop offset="0.125" stop-color="#ef6d29"/>
+			<stop offset="0.227" stop-color="#fb7929"/>
+			<stop offset="0.336" stop-color="#ff8429"/>
+			<stop offset="0.445" stop-color="#ff8e29"/>
+			<stop offset="0.555" stop-color="#ff8e29"/>
+			<stop offset="0.664" stop-color="#ff8429"/>
+			<stop offset="0.773" stop-color="#fb7929"/>
+			<stop offset="0.875" stop-color="#ef6d29"/>
+			<stop offset="0.961" stop-color="#ef6d29"/>
+		</linearGradient>
+		<linearGradient id="across" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="60" y2="0">
+			<stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+			<stop offset="0.25" stop-color="#ffffff" stop-opacity="0.5"/>
+			<stop offset="0.5" stop-color="#ffffff" stop-opacity="1"/>
+			<stop offset="0.75" stop-color="#ffffff" stop-opacity="0.5"/>
+			<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+		</linearGradient>
+		<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="url(#across)"/></mask>
+		<linearGradient id="side0" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="57">
+			<stop offset="0.062" stop-color="#681406"/>
+			<stop offset="0.188" stop-color="#b2401c"/>
+			<stop offset="0.312" stop-color="#ae3e1a"/>
+			<stop offset="0.438" stop-color="#a93a18"/>
+			<stop offset="0.562" stop-color="#9c3218"/>
+			<stop offset="0.688" stop-color="#8c2818"/>
+		</linearGradient>
+		<linearGradient id="middle0" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="57">
+			<stop offset="0.062" stop-color="#e74d18"/>
+			<stop offset="0.188" stop-color="#e97c2b"/>
+			<stop offset="0.312" stop-color="#d96523"/>
+			<stop offset="0.438" stop-color="#c65121"/>
+			<stop offset="0.562" stop-color="#ad3c18"/>
+			<stop offset="0.688" stop-color="#942c18"/>
+		</linearGradient>
+		<linearGradient id="side1" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="57">
+			<stop offset="0.125" stop-color="#a43618"/>
+			<stop offset="0.25" stop-color="#e67b35"/>
+			<stop offset="0.375" stop-color="#eb863b"/>
+			<stop offset="0.5" stop-color="#ef8a40"/>
+			<stop offset="0.625" stop-color="#e9793f"/>
+			<stop offset="0.75" stop-color="#e76a42"/>
+			<stop offset="0.875" stop-color="#e75942"/>
+		</linearGradient>
+		<linearGradient id="middle1" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="57">
+			<stop offset="0.125" stop-color="#e76f29"/>
+			<stop offset="0.25" stop-color="#efa639"/>
+			<stop offset="0.375" stop-color="#f7a842"/>
+			<stop offset="0.5" stop-color="#ef9c42"/>
+			<stop offset="0.625" stop-color="#ef8242"/>
+			<stop offset="0.75" stop-color="#e76d42"/>
+			<stop offset="0.875" stop-color="#e75942"/>
+		</linearGradient>
+	</defs>
+	<path fill="#000000" d="M0 0L64 0L64 31.2L32 63.3L0 31.2Z"/>
+	<rect width="64" height="26" fill="url(#under)"/>
+	<path fill="url(#word)" d="M3.04 4.14L10.99 4.14L10.99 6.32L3.04 6.32ZM5.93 5.23L8.11 5.23L8.11 21.7L5.93 21.7ZM14.38 4.14L16.73 4.14L13.65 21.7L11.3 21.7ZM15.03 4.14L17.38 4.14L20.45 21.7L18.1 21.7ZM13.5 15.69L18.26 15.69L18.26 17.87L13.5 17.87ZM22.25 4.14L24.43 4.14L24.43 21.7L22.25 21.7ZM25.76 12.92L28.11 12.92L30.66 21.7L28.31 21.7ZM43.91 4.14L46.08 4.14L46.08 21.7L43.91 21.7ZM44.99 4.14L51 4.14L51 6.32L44.99 6.32ZM44.99 11.83L50.29 11.83L50.29 14.01L44.99 14.01ZM44.99 19.52L51 19.52L51 21.7L44.99 21.7ZM51.96 4.14L60.03 4.14L60.03 6.32L51.96 6.32ZM54.91 5.23L57.09 5.23L57.09 21.7L54.91 21.7Z"/>
+	<path fill="none" stroke="url(#word)" stroke-width="2.18" d="M23.34 5.23L25.4 5.23C27.8 5.23 29.69 7.11 29.69 9.51C29.69 11.91 27.8 13.8 25.4 13.8L23.34 13.8M40.03 9.93L40.03 9.41C40.03 7.07 38.67 5.23 36.93 5.23C35.2 5.23 33.83 7.07 33.83 9.41L33.83 16.43C33.83 18.77 35.2 20.61 36.93 20.61C38.67 20.61 40.03 18.77 40.03 16.43L40.03 14.01L36.93 14.01"/>
+	<path fill="url(#side0)" d="M4.1 28.1L5 25L59 25L59.9 28.1L32 56.2Z"/>
+	<path mask="url(#m)" fill="url(#middle0)" d="M4.1 28.1L5 25L59 25L59.9 28.1L32 56.2Z"/>
+	<path fill="url(#side1)" d="M4.1 28L59.9 28L58.1 30L5.9 30ZM7.9 32L56.1 32L54.1 34L9.9 34ZM11.9 36L52.1 36L50.1 38L13.9 38ZM15.9 40L48.1 40L46.1 42L17.9 42ZM19.9 44L44.1 44L42.1 46L21.9 46ZM23.9 48L40.1 48L38.1 50L25.9 50ZM27.9 52L36.1 52L34.1 54L29.9 54Z"/>
+	<path mask="url(#m)" fill="url(#middle1)" d="M4.1 28L59.9 28L58.1 30L5.9 30ZM7.9 32L56.1 32L54.1 34L9.9 34ZM11.9 36L52.1 36L50.1 38L13.9 38ZM15.9 40L48.1 40L46.1 42L17.9 42ZM19.9 44L44.1 44L42.1 46L21.9 46ZM23.9 48L40.1 48L38.1 50L25.9 50ZM27.9 52L36.1 52L34.1 54L29.9 54Z"/>
+</svg>
