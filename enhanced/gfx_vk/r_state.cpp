@@ -10,6 +10,8 @@
 #include "gfx_d3d/r_pipeline_state_store.h"
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/gfx_vk/engine_objects.h"
+#include <math.h>
+#include <stddef.h>
 
 namespace {
 
@@ -167,8 +169,10 @@ void R_DrawIndexedPrimitive(const GfxCmdBufState *__restrict, GfxCmdBufPrimState
 			gfxvk::SetConstants(pass, i, primState->constants[i], s_constantBufferSize[i]);
 		primState->constantsDirty[i] = false;
 	}
-	if (pass != nullptr)
-		gfxvk::DrawIndexed(pass, &gfxvk::g_renderer->pipelines, static_cast<uint32_t>(args->triCount * 3), static_cast<uint32_t>(args->baseIndex), 0);
+	if (pass == nullptr)
+		return;
+	R_VkSetDrawCamera(pass);
+	gfxvk::DrawIndexed(pass, &gfxvk::g_renderer->pipelines, static_cast<uint32_t>(args->triCount * 3), static_cast<uint32_t>(args->baseIndex), 0);
 }
 
 // 1407665C0 (MP; ZM 140764100, SP 14060C320), Vulkan: the renderer's blend state object for the bits (vk_state.h,
@@ -257,5 +261,109 @@ void R_TextureOverride(const GfxBackEndData *__restrict data, const StoreCmdBufC
 		}
 		textureOverride = ovr.prev;
 	}
+}
+
+// ---- the late latch's draws (P0165; docs/late-latch.md) ----------------------------------------------------------------
+
+namespace {
+
+// Kept in the unused end of the source state (R_InitCmdBufSourceState clears it): the CameraLatchMode of the view the
+// source was last set up for.
+static_assert(sizeof(GfxCmdBufSourceState::pad4) >= sizeof(unsigned), "the source state's unused end");
+void SetSourceLatch(GfxCmdBufSourceState *source, unsigned mode)
+{
+	memcpy(source->pad4, &mode, sizeof(mode));
+}
+unsigned SourceLatch(const GfxCmdBufSourceState *source)
+{
+	unsigned mode;
+	memcpy(&mode, source->pad4, sizeof(mode));
+	return mode;
+}
+
+// Sprites placed at a world position on the CPU and drawn in clip space (RB_SetIdentity): turned with the view while
+// this is set (render thread only).
+bool s_latchIdentity;
+
+}  // namespace
+
+void R_VkLatchIdentity(bool on)
+{
+	s_latchIdentity = on;
+}
+
+void R_VkSetDrawCamera(gfxvk::PassState *pass)
+{
+	const GfxCmdBufSourceState *source = static_cast<const GfxCmdBufSourceState *>(pass->drawSource);
+	if (source == nullptr)
+	{
+		if (pass->deferred)
+		{
+			pass->cameraMode = CAMERA_LATCH_OFF;
+			return;
+		}
+		source = &gfxCmdBufSourceState;
+	}
+	const unsigned mode = SourceLatch(source);
+	// what the view shows of the world; not the player's weapon, which moves with the camera, nor anything flat
+	const bool turned = source->viewMode == VIEW_MODE_3D ? source->depthHackFlags == 0 : source->viewMode == VIEW_MODE_IDENTITY && s_latchIdentity && !pass->deferred;
+	pass->cameraMode = turned ? mode : static_cast<unsigned>(CAMERA_LATCH_OFF);
+}
+
+void Store_Set3DView(GfxCmdBufSourceState *source);
+const unsigned CONST_SRC_CODE_GAMETIME = 25;  // src/gfx_d3d/r_state_store.cpp
+
+// 1407650C0 (MP; ZM 140762C00, SP 14060AE20), Vulkan: the faithful function, and whether the view is the scene's own,
+// whose camera may turn until the GPU draws it. The marks CameraLatch_BeginScene left in the scene's view parms are also
+// in the weapon's and the sonar's, which were copied from them, so it is the view info's own view parms that count.
+void R_BeginView(GfxCmdBufSourceState *source, const GfxSceneDef *sceneDef, const GfxViewParms *viewParms)
+{
+	source->sceneDef = *sceneDef;
+	source->viewParms3D = viewParms;
+	source->skinnedPlacement.base.origin[0] = sceneDef->viewOffset[0];
+	source->skinnedPlacement.base.origin[1] = sceneDef->viewOffset[1];
+	source->skinnedPlacement.base.origin[2] = sceneDef->viewOffset[2];
+	source->viewMode = VIEW_MODE_NONE;
+	Store_Set3DView(source);
+	source->materialTime = 0.0f;
+	source->destructibleBurnAmount = 0.0f;
+	const float t = source->sceneDef.floatTime;
+	const float frac = t - floorf(t);
+	const float angle = frac * 6.2831854820251465f;
+	source->input.consts[CONST_SRC_CODE_GAMETIME][0] = sinf(angle);
+	source->input.consts[CONST_SRC_CODE_GAMETIME][1] = cosf(angle);
+	source->input.consts[CONST_SRC_CODE_GAMETIME][2] = frac;
+	source->input.consts[CONST_SRC_CODE_GAMETIME][3] = t;
+	++source->constVersions[CONST_SRC_CODE_GAMETIME];
+	const bool scene = reinterpret_cast<const char *>(sceneDef) - reinterpret_cast<const char *>(viewParms) ==
+		static_cast<ptrdiff_t>(offsetof(GfxViewInfo, sceneDef) - offsetof(GfxViewInfo, viewParms));
+	SetSourceLatch(source, scene ? CameraLatch_Marked(viewParms) : static_cast<unsigned>(CAMERA_LATCH_OFF));
+}
+
+extern GfxImage *store_shadowmapSun;
+extern GfxImage *store_shadowmapSpot;
+void R_DrawEmissiveFXCallback(const void *userData, const StoreCmdBufContext *context, const GfxViewInfo *viewInfo);
+
+// 1407671A0 (MP; ZM 140764CE0, SP 14060CFC0), Vulkan: the faithful function, with the source its draws are made from
+// known to the pass (R_VkSetDrawCamera). The weapon's effects (draw list 14: its muzzle flash) stay with the weapon.
+void R_DrawCall(StoreDrawCallCallback callback, const void *userData, GfxCmdBufSourceState *source, const GfxViewInfo *viewInfo, const GfxViewParms *viewParms, const GfxCmdBuf *cmdBuf)
+{
+	R_BeginView(source, &viewInfo->sceneDef, viewParms);
+	if (callback == R_DrawEmissiveFXCallback && static_cast<const int *>(userData)[1] == 0x14)
+		SetSourceLatch(source, CAMERA_LATCH_OFF);
+	GfxCmdBufState state;
+	state.prim.device = cmdBuf->device;
+	gfxvk::PassState *const pass = PassOf(cmdBuf->device);
+	if (pass != nullptr)
+		pass->drawSource = source;
+	R_InitCmdBufState(&state, source->input.data);
+	source->input.codeImages[33] = store_shadowmapSun;
+	if (store_shadowmapSpot)
+		source->input.codeImages[34] = store_shadowmapSpot;
+	const StoreCmdBufContext context{source, &state};
+	callback(userData, &context, viewInfo);
+	R_ShutdownCmdBufState(&state);
+	if (pass != nullptr)
+		pass->drawSource = nullptr;
 }
 #endif

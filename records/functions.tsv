@@ -2743,3 +2743,5 @@ t6zm_msstore	14065D4F0	matches	src/bgame/bg_weapons_view_store.cpp	BG_SetWeaponM
 t6zm_msstore	1406BDB70	matches	src/lui/lui_cod_functions_store.cpp	LUI_CoD_LuaCall_SetClassItem@LUI; the same code as Store MP 1406C02B0 (tools/match/twins.py)
 t6zm_msstore	1406BEF20	matches	src/lui/lui_cod_functions_store.cpp	LUI_CoD_LuaCall_GetCurrentTokens@LUI; the same code as Store MP 1406C16E0 (tools/match/twins.py)
 t6zm_msstore	1406BF840	matches	src/lui/lui_cod_functions_store.cpp	LUI_CoD_LuaCall_GetItemOptionLocked@LUI; the same code as Store MP 1406C2030 (tools/match/twins.py)
+t6mp_msstore	140707E50	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py
+t6zm_msstore	140705A00	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py

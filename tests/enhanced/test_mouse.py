@@ -352,27 +352,35 @@ def check_menus_take_the_cursor_between_raw_reports(ctx):
 def check_raw_counters(ctx):
     add, take = ctx.enhanced("IN_RawInputAdd"), ctx.enhanced("IN_TakeRawMouse")
     dll = _map(ctx)
-    dx, dy = dll["s_rawDx"], dll["s_rawDy"]
+    total, taken = (dll["s_rawX"], dll["s_rawY"]), (dll["s_takenX"], dll["s_takenY"])
 
     def rawmouse(flags, x, y):
         return struct.pack("<HHIIiiI", flags, 0, 0, 0, x, y, 0)
 
-    def counters(x, y):
-        return lambda w: (w.write(dx, struct.pack("<q", x)), w.write(dy, struct.pack("<q", y)))
+    def counters(now, before):
+        return lambda w: [w.write(a, struct.pack("<q", v)) for a, v in zip(total + taken, now + before)]
+
+    def after(r, places, start):
+        # the harness reports net changes only: an unchanged counter isn't in the writes
+        out = []
+        for a, s in zip(places, start):
+            old = struct.pack("<q", s)
+            out.append(struct.unpack("<q", bytes(r[2][a + i][0] if a + i in r[2] else old[i] for i in range(8)))[0])
+        return out
 
     for flags, x, y, sx, sy in ((0, 5, -7, 100, 200), (0, -3, 0, -(1 << 40), 1 << 40), (1, 500, 600, 1, 2),
                                 (0, 0x7FFFFFFF, -0x7FFFFFFF, 0x7FFFFFFF, -0x7FFFFFFF)):
-        r = ctx.m.call(add, [rawmouse(flags, x, y)], "void", counters(sx, sy), {}, {})
-        # the harness reports net changes only: an unchanged counter isn't in the writes
-        got = [struct.unpack("<q", read(r[2], a, 8))[0] if a in r[2] else s for a, s in ((dx, sx), (dy, sy))]
+        r = ctx.m.call(add, [rawmouse(flags, x, y)], "void", counters((sx, sy), (0, 0)), {}, {})
+        got = after(r, total, (sx, sy))
         want = [sx, sy] if flags & 1 else [sx + x, sy + y]
-        assert got == want, f"add ({flags}, {x}, {y}) to ({sx}, {sy}): counters {got}, expected {want}"
-    for sx, sy, want in ((12, -34, (12, -34)), (1 << 40, -(1 << 40), (0x7FFFFFFF, -0x7FFFFFFF)), (0, 0, (0, 0))):
-        r = ctx.m.call(take, [bytes(4), bytes(4)], "void", counters(sx, sy), {}, {})
+        assert got == want, f"add ({flags}, {x}, {y}) to ({sx}, {sy}): totals {got}, expected {want}"
+    for now, before, want in (((12, -34), (0, 0), (12, -34)), ((1 << 40, -(1 << 40)), (0, 0), (0x7FFFFFFF, -0x7FFFFFFF)),
+                              ((0, 0), (0, 0), (0, 0)), (((1 << 33) + 5, -9), ((1 << 33) - 2, -4), (7, -5))):
+        r = ctx.m.call(take, [bytes(4), bytes(4)], "void", counters(now, before), {}, {})
         got = tuple(struct.unpack("<i", b)[0] for b in r[1])
-        assert got == want, f"take ({sx}, {sy}): {got}, expected {want}"
-        rest = [struct.unpack("<q", read(r[2], a, 8))[0] for a in (dx, dy)]
-        assert rest == [0, 0], f"take ({sx}, {sy}): counters left at {rest}"
+        assert got == want, f"take of {now} after {before}: {got}, expected {want}"
+        assert after(r, taken, before) == list(now), f"take of {now} after {before}: not all taken"
+        assert after(r, total, now) == list(now), f"take of {now} after {before}: the totals changed"
 
 
 def check_window_procedure(ctx):
@@ -381,7 +389,7 @@ def check_window_procedure(ctx):
     frees the WM_INPUT data)."""
     from unicorn import x86_const as x86
     wndproc = ctx.enhanced("IN_RawInputWndProc")
-    dx, dy = (_map(ctx)[n] for n in ("s_rawDx", "s_rawDy"))
+    dx, dy = (_map(ctx)[n] for n in ("s_rawX", "s_rawY"))
     state = {}
 
     def get_raw_input_data(m, mu):

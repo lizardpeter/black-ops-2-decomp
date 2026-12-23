@@ -2,7 +2,9 @@ name: Vulkan renderer
 # docs/vulkan-renderer.md: the Direct3D call census stays reproducible, the shader compiler handles every shader of the
 # test zones exactly (tests/vulkan/test_shaders.py, on Mesa lavapipe), the device layer runs clean under the validation
 # layers (tests/vulkan/test_device.py), the display mode lists keep what they should (tests/vulkan/test_display_modes.py),
-# and the Vulkan build compiles for Windows; for both Store builds, multiplayer and Zombies.
+# the late latch's arithmetic and the frame pacer hold (tests/vulkan/camera_latch_runner.cpp), and the Vulkan build
+# compiles for Windows, where the late latch gives the camera the game would have (tests/vulkan/test_latch_scene.py); for
+# both Store builds, multiplayer and Zombies.
 on:
   workflow_dispatch:
   push:
@@ -10,6 +12,10 @@ on:
       - .github/actions/llvm/**
       - 'enhanced/gfx_vk/**'
       - 'enhanced/include/enhanced/gfx_vk/**'
+      - 'enhanced/include/enhanced/camera_latch.h'
+      - 'enhanced/include/enhanced/frame_pacer.h'
+      - 'enhanced/client/camera_latch.cpp'
+      - 'enhanced/client/cl_input.cpp'
       - 'tests/vulkan/**'
       - 'tools/shaders/**'
       - 'tools/inventory/store_d3d_calls.py'
@@ -79,6 +85,10 @@ jobs:
           sudo apt-get install -y mesa-vulkan-drivers libvulkan-dev vulkan-tools vulkan-validationlayers glslang-tools
       - name: Device layer on lavapipe, and again under the validation layers
         run: python tests/vulkan/test_device.py --require-validation
+      - name: The late latch's compute shader is the one compiled in
+        run: python tools/shaders/compile_camera_latch.py --check
+      - name: The late latch's arithmetic and the frame pacer (tests/vulkan/camera_latch_runner.cpp)
+        run: clang++ -std=c++20 -O2 -Wall -Wextra -Werror -Ienhanced/include tests/vulkan/camera_latch_runner.cpp -o /tmp/camera_latch_runner && /tmp/camera_latch_runner
       - name: Display mode lists on the host (tests/vulkan/test_display_modes.py)
         run: python tests/vulkan/test_display_modes.py
   build:
@@ -96,6 +106,11 @@ jobs:
       - run: python tools/fetch_originals.py t6mp_msstore originals --only exe
       - name: Enhanced build with the Vulkan renderer's code (Windows x64)
         run: python tools/build_recon.py --build t6mp_msstore --enhanced --vulkan
+      - name: The late latch gives the camera the game would have
+        run: |
+          python -m pip install -q numpy==2.2.1
+          python tests/vulkan/test_latch_scene.py --build t6mp_msstore
       - run: python tools/fetch_originals.py t6zm_msstore originals --only exe
       - name: Zombies' enhanced build with the Vulkan renderer's code (Windows x64)
         run: python tools/build_recon.py --build t6zm_msstore --enhanced --vulkan
+      - run: python tests/vulkan/test_latch_scene.py --build t6zm_msstore

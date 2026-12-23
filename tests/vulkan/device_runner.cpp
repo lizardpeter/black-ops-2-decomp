@@ -18,8 +18,11 @@
 #include "enhanced/gfx_vk/vk_query.h"
 #include "enhanced/gfx_vk/vk_pass.h"
 #include "enhanced/gfx_vk/vk_model_batch.h"
+#include "enhanced/gfx_vk/vk_latch.h"
+#include "enhanced/gfx_vk/vk_latency.h"
 
 #include <algorithm>
+#include <chrono>
 #include <cstdio>
 #include <cmath>
 #include <cstdlib>
@@ -66,6 +69,30 @@ static VkResult CreateHeadlessSurface(const Host *host, VkInstance instance, VkS
 	info.sType = VK_STRUCTURE_TYPE_HEADLESS_SURFACE_CREATE_INFO_EXT;
 	return create(instance, &info, nullptr, surface);
 }
+
+// The late latch's buffers for a test that isn't about them: its draws use the identity.
+struct TestLatch
+{
+	Allocator *allocator = new Allocator;
+	Resources *resources = new Resources;
+	CameraLatch *latch = new CameraLatch;
+
+	explicit TestLatch(Device *device)
+	{
+		InitAllocator(allocator, device, 0);
+		InitResources(resources, device, allocator, 0);
+		Check(CreateLatch(latch, resources), "the camera block's buffers");
+	}
+	~TestLatch()
+	{
+		DestroyLatch(latch);
+		DestroyResources(resources);
+		DestroyAllocator(allocator);
+		delete latch;
+		delete resources;
+		delete allocator;
+	}
+};
 
 // A buffer the frame's image is copied into, to look at what was drawn.
 struct Readback
@@ -1046,9 +1073,10 @@ static void RunPipelines(Device *device, const char *shaderDir)
 	SamplerTable *samplers = new SamplerTable;
 	CreateSamplers(samplers, device);
 	PipelineLayout *layout = new PipelineLayout;
-	Check(CreatePipelineLayout(layout, device, samplers), "pipeline layout: a pushed set of 20, a cached sampler set of 16");
+	TestLatch latch(device);
+	Check(CreatePipelineLayout(layout, device, samplers, latch.latch), "pipeline layout: a pushed set of 21, a cached sampler set of 16");
 	const ShaderBindings bindings = PipelineShaderBindings();
-	Check(bindings.constantSet == 0 && bindings.textureSet == 0 && bindings.textureBinding == 4 && bindings.samplerSet == 1 && bindings.samplerBinding == 0,
+	Check(bindings.constantSet == 0 && bindings.textureSet == 0 && bindings.textureBinding == 4 && bindings.samplerSet == 1 && bindings.samplerBinding == 0 && bindings.cameraBinding == 20,
 		"the shader compiler is given the same layout");
 	VkSampler a[PIPELINE_SAMPLERS] = {}, b[PIPELINE_SAMPLERS] = {};
 	a[0] = GetSampler(samplers, 1, 0x02);
@@ -1514,7 +1542,8 @@ static void RunShaders(Device *device)
 		SamplerTable *samplers = new SamplerTable;
 		CreateSamplers(samplers, device);
 		PipelineLayout *pipelineLayout = new PipelineLayout;
-		CreatePipelineLayout(pipelineLayout, device, samplers);
+		TestLatch latch(device);
+		CreatePipelineLayout(pipelineLayout, device, samplers, latch.latch);
 		CommandContext *context = new CommandContext;
 		CreateContext(context, device, resources, CONTEXT_IMMEDIATE, 0);
 		VertexLayout *pooled = CreateEngineVertexLayout(store, elements, 3, vs);
@@ -2206,6 +2235,617 @@ static void RunCopies(Device *device)
 }
 
 
+// -- the late latch (vk_latch.cpp): the compute shader against the CPU's arithmetic, a mouse report that arrives after
+// the frame was submitted, and draws through the camera block
+
+static int g_mouseX, g_mouseY;
+static void MouseNow(int *x, int *y)
+{
+	*x = g_mouseX;
+	*y = g_mouseY;
+}
+
+static bool MatricesAgree(const CameraLatchMatrices &a, const CameraLatchMatrices &b, float tolerance)
+{
+	const float *p = &a.clip[0][0], *q = &b.clip[0][0];
+	for (int i = 0; i < 32; ++i)
+		if (!(std::fabs(p[i] - q[i]) <= tolerance))
+			return false;
+	return true;
+}
+
+// Holds the queue until Release: what is submitted behind it waits.
+struct QueueGate
+{
+	Device *device;
+	VkSemaphore semaphore = VK_NULL_HANDLE;
+	PFN_vkSignalSemaphore signal;
+
+	explicit QueueGate(Device *d) : device(d)
+	{
+		signal = reinterpret_cast<PFN_vkSignalSemaphore>(device->vki.GetDeviceProcAddr(device->handle, "vkSignalSemaphore"));
+		VkSemaphoreTypeCreateInfo type = {VK_STRUCTURE_TYPE_SEMAPHORE_TYPE_CREATE_INFO, nullptr, VK_SEMAPHORE_TYPE_TIMELINE, 0};
+		VkSemaphoreCreateInfo info = {VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO, &type, 0};
+		device->vk.CreateSemaphore(device->handle, &info, nullptr, &semaphore);
+		const uint64_t value = 1;
+		const VkPipelineStageFlags stage = VK_PIPELINE_STAGE_ALL_COMMANDS_BIT;
+		VkTimelineSemaphoreSubmitInfo timeline = {VK_STRUCTURE_TYPE_TIMELINE_SEMAPHORE_SUBMIT_INFO, nullptr, 1, &value, 0, nullptr};
+		VkSubmitInfo submit = {VK_STRUCTURE_TYPE_SUBMIT_INFO, &timeline, 1, &semaphore, &stage, 0, nullptr, 0, nullptr};
+		SubmitToQueue(device, 1, &submit, VK_NULL_HANDLE);
+	}
+	void Release()
+	{
+		const VkSemaphoreSignalInfo info = {VK_STRUCTURE_TYPE_SEMAPHORE_SIGNAL_INFO, nullptr, semaphore, 1};
+		signal(device->handle, &info);
+	}
+	~QueueGate()
+	{
+		device->vk.DeviceWaitIdle(device->handle);
+		device->vk.DestroySemaphore(device->handle, semaphore, nullptr);
+	}
+};
+
+static CameraLatchParams LatchParams(std::mt19937 &random)
+{
+	std::uniform_real_distribution<float> unit(-1, 1);
+	CameraLatchParams p = {};
+	p.baseX = static_cast<int>(random());
+	p.baseY = static_cast<int>(random());
+	p.yawPerCount = -0.0002f * (1.5f + unit(random));
+	p.pitchPerCount = 0.0002f * (1.5f + unit(random));
+	const float pitch = 1.4f * unit(random);
+	p.up[0] = 0;
+	p.up[1] = std::cos(pitch);
+	p.up[2] = -std::sin(pitch);
+	p.maxTurn = 0.05f + 0.15f * std::fabs(unit(random));
+	p.minPitch = -1.48f - pitch;
+	p.maxPitch = 1.48f - pitch;
+	p.scaleX = 0.7f + 0.5f * std::fabs(unit(random));
+	p.scaleY = p.scaleX * 16.0f / 9.0f;
+	return p;
+}
+
+static void SetLive(CameraLatch *latch, int x, int y, uint32_t sequence)
+{
+	const CameraLatchLive record = {x, y, sequence, CameraLatch_Check(x, y, sequence)};
+	std::memcpy(LatchLive(latch), &record, sizeof(record));
+}
+
+static void RunLatch(Device *device, const char *shaderDir)
+{
+	std::printf("-- the late latch\n");
+	Allocator *allocator = new Allocator;
+	InitAllocator(allocator, device, 0);
+	Resources *resources = new Resources;
+	InitResources(resources, device, allocator, 0);
+	CameraLatch *latch = new CameraLatch;
+	bool ok = CreateLatch(latch, resources);
+	Check(ok && LatchOnGpu(latch), "the latch's buffers and compute pipeline");
+	latch->mouseNow = MouseNow;
+	CommandContext *context = new CommandContext;
+	ok = ok && LatchOnGpu(latch) && CreateContext(context, device, resources, CONTEXT_IMMEDIATE, 0);
+	Buffer copy = {};
+	const BufferDesc copyDesc = {sizeof(CameraLatchMatrices), VK_BUFFER_USAGE_TRANSFER_DST_BIT, BUFFER_READBACK};
+	ok = ok && CreateBuffer(resources, &copyDesc, &copy);
+
+	// one frame with the latch, held in the queue while `late` runs; the matrices its slot then has
+	const auto frameOf = [&](uint32_t mode, const CameraLatchParams &params, auto late, CameraLatchMatrices *out) {
+		VkCommandBuffer frame;
+		if (BeginFrame(device, &frame) != FRAME_OK)
+			return false;
+		const uint32_t slot = device->frameNumber % FRAME_SLOTS;
+		const VkCommandBuffer commands = BeginContext(context, slot, nullptr);
+		BeginLatch(latch, commands, slot, mode, params);
+		if (!EndContext(context))
+			return false;
+		bool done;
+		{
+			QueueGate gate(device);
+			FinishLatch(latch, slot);
+			done = EndFrame(device, &commands, 1, false) == FRAME_OK;
+			late();
+			gate.Release();
+		}
+		if (mode != CAMERA_LATCH_GPU)
+		{
+			const VkDescriptorBufferInfo at = LatchBinding(latch, slot, mode);
+			std::memcpy(out, static_cast<const char *>(latch->shared.memory.mapped) + at.offset, sizeof(*out));
+			return done;
+		}
+		done = done && CopyBuffer(resources, &latch->turned, LatchBinding(latch, slot, mode).offset, &copy, 0, sizeof(*out)) && FlushUploads(resources);
+		std::memcpy(out, copy.memory.mapped, sizeof(*out));
+		return done;
+	};
+
+	std::mt19937 random(2);
+	bool cpu = ok, gpu = ok, torn = ok, lateReport = ok;
+	for (int i = 0; ok && i < 60; ++i)
+	{
+		const CameraLatchParams params = LatchParams(random);
+		const int dx = static_cast<int>(random() % 2001) - 1000, dy = static_cast<int>(random() % 2001) - 1000;
+		const int x = static_cast<int>(static_cast<uint32_t>(params.baseX) + static_cast<uint32_t>(dx));
+		const int y = static_cast<int>(static_cast<uint32_t>(params.baseY) + static_cast<uint32_t>(dy));
+		CameraLatchMatrices want, got;
+		CameraLatch_Matrices(params, x, y, &want);
+		g_mouseX = x;
+		g_mouseY = y;
+		cpu = cpu && frameOf(CAMERA_LATCH_CPU, params, [] {}, &got) && std::memcmp(&got, &want, sizeof(got)) == 0;
+		// the report comes when the frame is already in the queue
+		SetLive(latch, params.baseX, params.baseY, i);
+		g_mouseX = params.baseX;
+		g_mouseY = params.baseY;
+		gpu = gpu && frameOf(CAMERA_LATCH_GPU, params, [&] { SetLive(latch, x, y, i + 1); }, &got) && MatricesAgree(got, want, 2e-6f);
+		CameraLatchMatrices still;
+		CameraLatch_Matrices(params, params.baseX, params.baseY, &still);
+		lateReport = lateReport && (dx * dx + dy * dy < 100 || !MatricesAgree(got, still, 1e-4f));
+		// half a record: the counts the CPU had at the submission
+		g_mouseX = x;
+		g_mouseY = y;
+		torn = torn && frameOf(CAMERA_LATCH_GPU, params, [&] { LatchLive(latch)->x ^= 0x5555; }, &got) && MatricesAgree(got, want, 2e-6f);
+	}
+	Check(cpu, "CPU latch: the matrices are the submission's mouse counts'");
+	Check(gpu, "GPU latch: the compute shader's matrices are the CPU arithmetic's, to 2e-6");
+	Check(gpu && lateReport, "GPU latch: a mouse report made after the frame was submitted is in the frame");
+	Check(torn, "GPU latch: a torn record falls back to the counts at the submission");
+
+	// draws through the camera block
+	TextureStore *textures = new TextureStore;
+	InitTextureStore(textures, resources, 1);
+	TargetStore *targets = new TargetStore;
+	InitTargetStore(targets, textures);
+	BufferStore *buffers = new BufferStore;
+	InitBufferStore(buffers, resources);
+	SamplerTable *samplers = new SamplerTable;
+	CreateSamplers(samplers, device);
+	PipelineLayout *layout = new PipelineLayout;
+	CreatePipelineLayout(layout, device, samplers, latch);
+	PipelineCache cache;
+	CreatePipelineCache(&cache, device, nullptr, 0);
+	PipelineTable *pipelines = new PipelineTable;
+	InitPipelineTable(pipelines, &cache, layout);
+	PassState *state = new PassState;
+	InitPassState(state, context);
+	Shader vs = {}, ps = {};
+	const std::vector<uint32_t> vsWords = ReadSpirv(std::string(shaderDir) + "/latch_test.vert.spv");
+	const std::vector<uint32_t> psWords = ReadSpirv(std::string(shaderDir) + "/latch_test.frag.spv");
+	ok = ok && !vsWords.empty() && !psWords.empty() && CreateShaderModule(device, vsWords.data(), static_cast<uint32_t>(vsWords.size()), &vs.module)
+		&& CreateShaderModule(device, psWords.data(), static_cast<uint32_t>(psWords.size()), &ps.module);
+	VertexLayout vertexLayout = {};
+	vertexLayout.bindingCount = 1;
+	vertexLayout.bindings[0] = {0, 8, VK_VERTEX_INPUT_RATE_VERTEX};
+	vertexLayout.attributeCount = 1;
+	vertexLayout.attributes[0] = {0, 0, VK_FORMAT_R32G32_SFLOAT, 0};
+	// everything right of the middle, and far enough out to stay covered when it is turned
+	const float corners[4][2] = {{0, 4}, {4, 4}, {0, -4}, {4, -4}};
+	EngineBuffer *vertices = CreateEngineBuffer(buffers, sizeof(corners), ENGINE_VERTEX_BUFFER, false, corners);
+	const EngineTextureDesc targetDesc = {ENGINE_MAP_2D, 200, 8, 1, 1, ENGINE_IMAGE_TARGET, 28};
+	Image *target = CreateEngineTexture(textures, &targetDesc, nullptr);
+	TargetView *view = CreateTargetView(targets, target, 28, 0);
+	ok = ok && vertices && view && FlushEngineTextures(textures) && FlushUploads(resources);
+	CameraLatchParams params = {};
+	params.yawPerCount = -0.001f;
+	params.pitchPerCount = 0.001f;
+	params.up[1] = 1;
+	params.maxTurn = 0.2f;
+	params.minPitch = -1;
+	params.maxPitch = 1;
+	params.scaleX = params.scaleY = 1;
+	for (uint32_t mode = CAMERA_LATCH_OFF; mode <= CAMERA_LATCH_GPU; ++mode)
+	{
+		g_mouseX = 100;  // a tenth of a radian to the right: the edge goes left by its tangent
+		g_mouseY = 0;
+		SetLive(latch, 100, 0, 1000 + mode);
+		VkCommandBuffer frame;
+		bool drawn = ok && BeginFrame(device, &frame) == FRAME_OK;
+		if (drawn)
+		{
+			const uint32_t slot = device->frameNumber % FRAME_SLOTS;
+			const VkCommandBuffer commands = BeginContext(context, slot, nullptr);
+			if (mode != CAMERA_LATCH_OFF)
+				BeginLatch(latch, commands, slot, mode, params);
+			const float black[4] = {0, 0, 0, 1};
+			SetShaders(state, &vs, &ps);
+			SetVertexLayout(state, &vertexLayout);
+			SetStateBits(state, 0x18000000u, 2u);
+			SetVertexStream(state, 0, vertices, 0, 8);
+			SetTargets(state, &view, 1, nullptr);
+			SetViewport(state, 0, 0, 200, 8, 0, 1);
+			SetScissor(state, 0, 0, 200, 8);
+			ClearColor(state, view, black);
+			state->cameraMode = mode;
+			Draw(state, pipelines, VK_PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP, 4, 0);
+			EndPass(state);
+			drawn = state->skippedDraws == 0 && EndContext(context);
+			FinishLatch(latch, slot);
+			drawn = EndFrame(device, &commands, 1) == FRAME_OK && drawn;
+		}
+		device->vk.DeviceWaitIdle(device->handle);
+		std::vector<unsigned char> pixels(200 * 8 * 4);
+		target->layout = target->mipLayouts[0];
+		drawn = drawn && ReadImage(resources, target, 0, 0, pixels.data());
+		int edge = 0;
+		while (edge < 200 && pixels[4 * (200 * 4 + edge)] == 0)
+			++edge;
+		const int want = mode == CAMERA_LATCH_OFF ? 100 : static_cast<int>(100.0f - 100.0f * std::tan(0.1f) + 0.5f);
+		const char *const names[] = {"off", "CPU", "GPU"};
+		char what[160];
+		std::snprintf(what, sizeof(what), "a draw with the latch %s: the edge at the middle is drawn at %d of 200 (%d)", names[mode], edge, want);
+		Check(drawn && edge == want, what);
+	}
+	if (vs.module)
+		device->vk.DestroyShaderModule(device->handle, vs.module, nullptr);
+	if (ps.module)
+		device->vk.DestroyShaderModule(device->handle, ps.module, nullptr);
+	DestroyPipelineTable(pipelines);
+	DestroyPipelineCache(&cache);
+	DestroyPipelineLayout(layout);
+	DestroySamplers(samplers);
+	DestroyBufferStore(buffers);
+	DestroyTargetStore(targets);
+	DestroyTextureStore(textures);
+	DestroyBuffer(resources, &copy);
+	DestroyContext(context);
+	DestroyLatch(latch);
+	DestroyResources(resources);
+	DestroyAllocator(allocator);
+	delete state;
+	delete pipelines;
+	delete layout;
+	delete samplers;
+	delete buffers;
+	delete targets;
+	delete textures;
+	delete context;
+	delete latch;
+	delete resources;
+	delete allocator;
+}
+
+// -- the low latency modes (vk_latency.cpp) with a driver that has both vendors' extensions: the real one behind a few
+// functions that take the extensions out of what it is asked and write down what the renderer said
+
+namespace fake {
+
+struct Event
+{
+	char kind;  // S sleep, M marker, m sleep mode, A anti-lag input, P anti-lag present, a anti-lag off, Q submit, F present
+	uint64_t frame;
+	uint32_t value;
+	VkSwapchainKHR swapchain;
+};
+std::vector<Event> events;
+bool nvidia, amd, silent;
+VkSemaphore signalled;
+PFN_vkGetInstanceProcAddr next;
+PFN_vkGetDeviceProcAddr nextDevice;
+PFN_vkEnumerateDeviceExtensionProperties enumerate;
+PFN_vkGetPhysicalDeviceFeatures2 features2;
+PFN_vkCreateDevice createDevice;
+PFN_vkCreateSwapchainKHR createSwapchain;
+PFN_vkQueueSubmit submit;
+PFN_vkQueuePresentKHR present;
+bool latencySwapchain;
+
+VkResult VKAPI_CALL Enumerate(VkPhysicalDevice physical, const char *layer, uint32_t *count, VkExtensionProperties *out)
+{
+	const uint32_t room = *count;
+	const VkResult result = enumerate(physical, layer, count, out);
+	if (out != nullptr)
+	{
+		const auto add = [&](const char *name) {
+			if (*count < room)
+			{
+				out[*count] = {};
+				std::strcpy(out[(*count)++].extensionName, name);
+			}
+		};
+		if (nvidia)
+			add(VK_NV_LOW_LATENCY_2_EXTENSION_NAME);
+		if (nvidia)
+			add(VK_KHR_PRESENT_ID_EXTENSION_NAME);
+		if (amd)
+			add("VK_AMD_anti_lag");
+	}
+	return result;
+}
+
+// takes the structures only the fake driver knows out of a chain; `see` looks at each
+template <class See> const void *Strip(const void *chain, See see)
+{
+	VkBaseInStructure head = {};
+	head.pNext = static_cast<const VkBaseInStructure *>(chain);
+	for (VkBaseInStructure *at = &head; at->pNext != nullptr;)
+	{
+		if (see(at->pNext))
+			at->pNext = at->pNext->pNext;
+		else
+			at = const_cast<VkBaseInStructure *>(at->pNext);
+	}
+	return head.pNext;
+}
+
+void VKAPI_CALL Features2(VkPhysicalDevice physical, VkPhysicalDeviceFeatures2 *features)
+{
+	const void *chain = features->pNext;
+	for (VkBaseOutStructure *at = static_cast<VkBaseOutStructure *>(features->pNext); at != nullptr; at = at->pNext)
+	{
+		if (at->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR)
+			reinterpret_cast<VkPhysicalDevicePresentIdFeaturesKHR *>(at)->presentId = nvidia;
+		if (at->sType == static_cast<VkStructureType>(AMD_STRUCTURE_ANTI_LAG_FEATURES))
+			reinterpret_cast<AmdAntiLagFeatures *>(at)->antiLag = amd;
+	}
+	bool only = chain != nullptr;  // the latency query asks for nothing else
+	for (const VkBaseInStructure *at = static_cast<const VkBaseInStructure *>(chain); at != nullptr; at = at->pNext)
+		only = only && (at->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR || at->sType == static_cast<VkStructureType>(AMD_STRUCTURE_ANTI_LAG_FEATURES));
+	if (!only)
+		features2(physical, features);
+}
+
+int asked;  // the extensions enabled: 1 low latency, 2 present id, 4 anti-lag; features 8 and 16
+VkResult VKAPI_CALL CreateDevice(VkPhysicalDevice physical, const VkDeviceCreateInfo *info, const VkAllocationCallbacks *callbacks, VkDevice *device)
+{
+	VkDeviceCreateInfo real = *info;
+	std::vector<const char *> names;
+	for (uint32_t i = 0; i < info->enabledExtensionCount; ++i)
+	{
+		const char *name = info->ppEnabledExtensionNames[i];
+		if (std::strcmp(name, VK_NV_LOW_LATENCY_2_EXTENSION_NAME) == 0)
+			asked |= 1;
+		else if (std::strcmp(name, VK_KHR_PRESENT_ID_EXTENSION_NAME) == 0)
+			asked |= 2;
+		else if (std::strcmp(name, "VK_AMD_anti_lag") == 0)
+			asked |= 4;
+		else
+			names.push_back(name);
+	}
+	real.enabledExtensionCount = static_cast<uint32_t>(names.size());
+	real.ppEnabledExtensionNames = names.data();
+	real.pNext = Strip(info->pNext, [](const VkBaseInStructure *s) {
+		if (s->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR)
+			return asked |= reinterpret_cast<const VkPhysicalDevicePresentIdFeaturesKHR *>(s)->presentId ? 8 : 0, true;
+		if (s->sType == static_cast<VkStructureType>(AMD_STRUCTURE_ANTI_LAG_FEATURES))
+			return asked |= reinterpret_cast<const AmdAntiLagFeatures *>(s)->antiLag ? 16 : 0, true;
+		return false;
+	});
+	return createDevice(physical, &real, callbacks, device);
+}
+
+VkResult VKAPI_CALL CreateSwapchain(VkDevice device, const VkSwapchainCreateInfoKHR *info, const VkAllocationCallbacks *callbacks, VkSwapchainKHR *swapchain)
+{
+	VkSwapchainCreateInfoKHR real = *info;
+	latencySwapchain = false;
+	real.pNext = Strip(info->pNext, [](const VkBaseInStructure *s) {
+		if (s->sType != VK_STRUCTURE_TYPE_SWAPCHAIN_LATENCY_CREATE_INFO_NV)
+			return false;
+		latencySwapchain = reinterpret_cast<const VkSwapchainLatencyCreateInfoNV *>(s)->latencyModeEnable;
+		return true;
+	});
+	return createSwapchain(device, &real, callbacks, swapchain);
+}
+
+VkResult VKAPI_CALL Submit(VkQueue queue, uint32_t count, const VkSubmitInfo *info, VkFence fence)
+{
+	if (count != 1)
+		return submit(queue, count, info, fence);
+	VkSubmitInfo real = *info;
+	uint64_t frame = 0;
+	real.pNext = Strip(info->pNext, [&](const VkBaseInStructure *s) {
+		if (s->sType != VK_STRUCTURE_TYPE_LATENCY_SUBMISSION_PRESENT_ID_NV)
+			return false;
+		frame = reinterpret_cast<const VkLatencySubmissionPresentIdNV *>(s)->presentID;
+		return true;
+	});
+	events.push_back({'Q', frame, 0, VK_NULL_HANDLE});
+	return submit(queue, count, &real, fence);
+}
+
+VkResult VKAPI_CALL Present(VkQueue queue, const VkPresentInfoKHR *info)
+{
+	VkPresentInfoKHR real = *info;
+	uint64_t frame = 0;
+	real.pNext = Strip(info->pNext, [&](const VkBaseInStructure *s) {
+		if (s->sType != VK_STRUCTURE_TYPE_PRESENT_ID_KHR)
+			return false;
+		frame = reinterpret_cast<const VkPresentIdKHR *>(s)->pPresentIds[0];
+		return true;
+	});
+	events.push_back({'F', frame, 0, info->pSwapchains[0]});
+	return present(queue, &real);
+}
+
+VkResult VKAPI_CALL SetLatencySleepMode(VkDevice, VkSwapchainKHR swapchain, const VkLatencySleepModeInfoNV *info)
+{
+	events.push_back({'m', 0, (info->lowLatencyMode ? 1u : 0u) | (info->lowLatencyBoost ? 2u : 0u), swapchain});
+	return VK_SUCCESS;
+}
+
+VkResult VKAPI_CALL LatencySleep(VkDevice device, VkSwapchainKHR swapchain, const VkLatencySleepInfoNV *info)
+{
+	events.push_back({'S', 0, static_cast<uint32_t>(info->value), swapchain});
+	if (!silent)
+	{
+		const VkSemaphoreSignalInfo signal = {VK_STRUCTURE_TYPE_SEMAPHORE_SIGNAL_INFO, nullptr, info->signalSemaphore, info->value};
+		reinterpret_cast<PFN_vkSignalSemaphore>(nextDevice(device, "vkSignalSemaphore"))(device, &signal);
+	}
+	return VK_SUCCESS;
+}
+
+void VKAPI_CALL SetLatencyMarker(VkDevice, VkSwapchainKHR swapchain, const VkSetLatencyMarkerInfoNV *info)
+{
+	events.push_back({'M', info->presentID, static_cast<uint32_t>(info->marker), swapchain});
+}
+
+void VKAPI_CALL AntiLagUpdate(VkDevice, const AmdAntiLagData *data)
+{
+	const AmdAntiLagPresentationInfo *info = data->pPresentationInfo;
+	const bool typed = data->sType == static_cast<VkStructureType>(AMD_STRUCTURE_ANTI_LAG_DATA) &&
+		(info == nullptr || info->sType == static_cast<VkStructureType>(AMD_STRUCTURE_ANTI_LAG_PRESENTATION_INFO));
+	const char kind = !typed ? '?' : data->mode == AMD_ANTI_LAG_OFF ? 'a' : info != nullptr && info->stage == AMD_ANTI_LAG_STAGE_INPUT ? 'A' : 'P';
+	events.push_back({kind, info != nullptr ? info->frameIndex : 0, 0, VK_NULL_HANDLE});
+}
+
+PFN_vkVoidFunction VKAPI_CALL GetDevice(VkDevice device, const char *name)
+{
+	const PFN_vkVoidFunction real = nextDevice(device, name);
+#define FAKE(function, keep, type) if (std::strcmp(name, function) == 0) return keep = reinterpret_cast<type>(real), reinterpret_cast<PFN_vkVoidFunction>
+	FAKE("vkCreateSwapchainKHR", createSwapchain, PFN_vkCreateSwapchainKHR)(CreateSwapchain);
+	FAKE("vkQueueSubmit", submit, PFN_vkQueueSubmit)(Submit);
+	FAKE("vkQueuePresentKHR", present, PFN_vkQueuePresentKHR)(Present);
+	if (nvidia && std::strcmp(name, "vkSetLatencySleepModeNV") == 0)
+		return reinterpret_cast<PFN_vkVoidFunction>(SetLatencySleepMode);
+	if (nvidia && std::strcmp(name, "vkLatencySleepNV") == 0)
+		return reinterpret_cast<PFN_vkVoidFunction>(LatencySleep);
+	if (nvidia && std::strcmp(name, "vkSetLatencyMarkerNV") == 0)
+		return reinterpret_cast<PFN_vkVoidFunction>(SetLatencyMarker);
+	if (amd && std::strcmp(name, "vkAntiLagUpdateAMD") == 0)
+		return reinterpret_cast<PFN_vkVoidFunction>(AntiLagUpdate);
+	return real;
+}
+
+PFN_vkVoidFunction VKAPI_CALL GetInstance(VkInstance instance, const char *name)
+{
+	const PFN_vkVoidFunction real = next(instance, name);
+	FAKE("vkEnumerateDeviceExtensionProperties", enumerate, PFN_vkEnumerateDeviceExtensionProperties)(Enumerate);
+	FAKE("vkGetPhysicalDeviceFeatures2", features2, PFN_vkGetPhysicalDeviceFeatures2)(Features2);
+	FAKE("vkCreateDevice", createDevice, PFN_vkCreateDevice)(CreateDevice);
+	FAKE("vkGetDeviceProcAddr", nextDevice, PFN_vkGetDeviceProcAddr)(GetDevice);
+#undef FAKE
+	return real;
+}
+
+std::string Take()
+{
+	std::string text;
+	char item[40];
+	for (const Event &e : events)
+	{
+		if (e.kind == 'M')
+			std::snprintf(item, sizeof(item), "M%u:%llu ", e.value, static_cast<unsigned long long>(e.frame));
+		else if (e.kind == 'S')
+			std::snprintf(item, sizeof(item), "S ");
+		else if (e.kind == 'm')
+			std::snprintf(item, sizeof(item), "m%u ", e.value);
+		else
+			std::snprintf(item, sizeof(item), "%c%llu ", e.kind, static_cast<unsigned long long>(e.frame));
+		text += item;
+	}
+	events.clear();
+	return text;
+}
+
+}  // namespace fake
+
+static int g_submitted;
+
+static void CheckCalls(const char *what, const std::string &want)
+{
+	const std::string got = fake::Take();
+	Check(got == want, what);
+	if (got != want)
+		std::printf("     called %s\n     wanted %s\n", got.c_str(), want.c_str());
+}
+
+static void RunLatency(const Host *realHost)
+{
+	std::printf("-- the low latency modes, with a driver that says it has the vendors' extensions\n");
+	Host host = *realHost;
+	fake::next = host.getInstanceProcAddr;
+	host.getInstanceProcAddr = fake::GetInstance;
+	for (int vendor = 0; vendor < 3; ++vendor)
+	{
+		fake::nvidia = vendor == 1;
+		fake::amd = vendor == 2;
+		fake::silent = false;
+		fake::asked = 0;
+		fake::events.clear();
+		Device device;
+		if (!CreateDevice(&device, &host))
+		{
+			Check(false, "the device with the fake driver");
+			return;
+		}
+		SwapchainDesc desc = {};
+		desc.width = 64;
+		desc.height = 64;
+		const float color[4] = {0, 0, 0, 1};
+		uint64_t frame = 0;
+		// one of the game's frames, as r_latency.cpp calls (the render thread's half in DrawFrame)
+		const auto gameFrame = [&] {
+			LatencySleep(&device, ++frame);
+			LatencyMark(&device, frame, LATENCY_SIMULATION_START);
+			LatencyMark(&device, frame, LATENCY_INPUT_SAMPLE);
+			LatencyMark(&device, frame, LATENCY_SIMULATION_END);
+			device.latency.drawn = frame;
+			return DrawFrame(&device, color, nullptr) == FRAME_OK;
+		};
+		bool ok = CreateSwapchain(&device, &desc);
+		if (vendor == 0)
+		{
+			Check(ok && fake::asked == 0 && !fake::latencySwapchain && LatencyHas(&device, LATENCY_BUILT_IN) && !LatencyHas(&device, LATENCY_REFLEX) &&
+				!LatencyHas(&device, LATENCY_REFLEX_BOOST) && !LatencyHas(&device, LATENCY_ANTI_LAG), "neither extension: only the built-in mode is offered");
+			LatencySetMode(&device, LATENCY_REFLEX);
+			Check(device.latency.mode == LATENCY_OFF, "  and a mode the device lacks isn't set");
+			LatencySetMode(&device, LATENCY_BUILT_IN);
+			g_submitted = 0;
+			device.latency.onSubmit = [] { ++g_submitted; };
+			ok = gameFrame() && gameFrame() && gameFrame();
+			CheckCalls("  built-in: no driver call around the frames", "Q0 F0 Q0 F0 Q0 F0 ");
+			Check(ok && g_submitted == 3 && device.latency.submitted == 3 && LatencyWaitFinished(&device, 3, 5000000000ull) &&
+				!LatencyWaitFinished(&device, 4, 1000000), "  each submission is told and counted, and its finish seen on the timeline");
+		}
+		else if (vendor == 1)
+		{
+			Check(ok && fake::asked == (1 | 2 | 8) && fake::latencySwapchain && LatencyHas(&device, LATENCY_REFLEX) && !LatencyHas(&device, LATENCY_ANTI_LAG),
+				"Reflex: the extensions and the present id feature enabled, the swapchain made for it");
+			ok = gameFrame();
+			CheckCalls("  off: the frames keep their numbers, nothing else is called", "Q1 F1 ");
+			LatencySetMode(&device, LATENCY_REFLEX);
+			ok = ok && gameFrame() && gameFrame();
+			CheckCalls("  on: sleep, then every marker in order under one number, on the submission and the present too",
+				"m1 S M0:2 M6:2 M1:2 M2:2 Q2 M3:2 M4:2 F2 M5:2 S M0:3 M6:3 M1:3 M2:3 Q3 M3:3 M4:3 F3 M5:3 ");
+			LatencySetMode(&device, LATENCY_REFLEX_BOOST);
+			CheckCalls("  boost asks for the clocks too", "m3 ");
+			desc.vsync = true;
+			const VkSwapchainKHR before = device.swapchain.handle;
+			ok = ok && CreateSwapchain(&device, &desc);
+			Check(ok && device.swapchain.handle != before && fake::events.size() == 1 && fake::events[0].swapchain == device.swapchain.handle,
+				"  a new swapchain is put in the mode at once");
+			fake::events.clear();
+			device.latency.drawn = 3;  // the same frame drawn again
+			ok = ok && DrawFrame(&device, color, nullptr) == FRAME_OK;
+			CheckCalls("  a frame presented twice goes without a number the second time", "Q0 F0 ");
+			LatencySetMode(&device, LATENCY_OFF);
+			CheckCalls("  off again tells the driver", "m0 ");
+			LatencySetMode(&device, LATENCY_REFLEX);
+			fake::silent = true;
+			const auto start = std::chrono::steady_clock::now();
+			LatencySleep(&device, ++frame);
+			const double waited = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+			Check(waited > 0.05 && waited < 1.0, "  a driver that never answers holds a frame a tenth of a second, no longer");
+			DestroySwapchain(&device);
+			fake::events.clear();
+			LatencySleep(&device, ++frame);
+			LatencyMark(&device, frame, LATENCY_SIMULATION_START);
+			CheckCalls("  without a swapchain nothing is called", "");
+		}
+		else
+		{
+			Check(ok && fake::asked == (4 | 16) && !fake::latencySwapchain && LatencyHas(&device, LATENCY_ANTI_LAG) && !LatencyHas(&device, LATENCY_REFLEX),
+				"Anti-Lag 2: the extension and its feature enabled");
+			ok = gameFrame();
+			CheckCalls("  off: nothing called", "Q0 F0 ");
+			LatencySetMode(&device, LATENCY_ANTI_LAG);
+			ok = ok && gameFrame() && gameFrame();
+			CheckCalls("  on: told before the input and before the present, with the same frame number", "A2 Q0 P2 F0 A3 Q0 P3 F0 ");
+			LatencySetMode(&device, LATENCY_BUILT_IN);
+			ok = ok && gameFrame();
+			CheckCalls("  another mode turns it off once", "a0 Q0 F0 ");
+		}
+		Check(ok, "  every frame drawn and presented");
+		DestroyDevice(&device);
+	}
+}
+
 // -- drawing from the bound state (vk_draw.cpp): what R_DrawIndexedPrimitive and the functions before it do
 static void RunDraws(Device *device, const char *shaderDir)
 {
@@ -2213,7 +2853,8 @@ static void RunDraws(Device *device, const char *shaderDir)
 	SamplerTable *samplers = new SamplerTable;
 	CreateSamplers(samplers, device);
 	PipelineLayout *layout = new PipelineLayout;
-	CreatePipelineLayout(layout, device, samplers);
+	TestLatch latch(device);
+	CreatePipelineLayout(layout, device, samplers, latch.latch);
 	PipelineCache cache;
 	CreatePipelineCache(&cache, device, nullptr, 0);
 	PipelineTable *pipelines = new PipelineTable;
@@ -2811,6 +3452,8 @@ int main(int argc, char **argv)
 	RunPipelines(&device, std::getenv("GFXVK_TEST_SHADERS") != nullptr ? std::getenv("GFXVK_TEST_SHADERS") : ".");
 	RunDraws(&device, std::getenv("GFXVK_TEST_SHADERS") != nullptr ? std::getenv("GFXVK_TEST_SHADERS") : ".");
 
+	RunLatch(&device, std::getenv("GFXVK_TEST_SHADERS") != nullptr ? std::getenv("GFXVK_TEST_SHADERS") : ".");
+
 	if (messengerHandle != VK_NULL_HANDLE)
 	{
 		const PFN_vkDestroyDebugUtilsMessengerEXT destroy = reinterpret_cast<PFN_vkDestroyDebugUtilsMessengerEXT>(vkGetInstanceProcAddr(device.instance, "vkDestroyDebugUtilsMessengerEXT"));
@@ -2818,6 +3461,7 @@ int main(int argc, char **argv)
 	}
 	DestroyDevice(&device);
 	Check(device.instance == VK_NULL_HANDLE && device.handle == VK_NULL_HANDLE, "device destroyed");
+	RunLatency(&host);
 	RunRenderer(&host, validate ? &messenger : nullptr);
 	if (validate)
 		Check(g_validationMessages == 0, "no validation warnings or errors");
