@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<title>An enemy and which way they face</title>
+	<path fill="#e71818" fill-opacity="0.53" d="M16.58 8.74L22.83 20.29L22.83 23.96L18.72 23.96L16.82 21.33L15.84 21.33L13.94 23.96L9.83 23.96L9.83 20.29L16.08 8.74Z"/>
+	<path fill="none" stroke="#e71818" stroke-width="2.13" d="M16.58 8.74L22.83 20.29L22.83 23.96L18.72 23.96L16.82 21.33L15.84 21.33L13.94 23.96L9.83 23.96L9.83 20.29L16.08 8.74Z"/>
+</svg>

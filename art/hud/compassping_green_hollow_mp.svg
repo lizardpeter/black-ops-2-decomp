@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<title>A teammate</title>
+	<defs>
+		<filter id="glow" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.04251"/></filter>
+	</defs>
+	<path fill="none" stroke="#50ff56" stroke-width="2.61" stroke-opacity="0.9" filter="url(#glow)" d="M16.3 5.77L22.85 20.59L22.85 21.77L18.64 21.77L16.09 19.56L13.55 21.77L9.33 21.77L9.33 20.59L15.88 5.77Z"/>
+	<path fill="none" stroke="#50ff56" stroke-width="2.61" stroke-opacity="1" filter="url(#glow)" d="M16.3 5.77L22.85 20.59L22.85 21.77L18.64 21.77L16.09 19.56L13.55 21.77L9.33 21.77L9.33 20.59L15.88 5.77Z"/>
+	<path fill="#52ff5e" fill-opacity="0.1" d="M16.3 5.77L22.85 20.59L22.85 21.77L18.64 21.77L16.09 19.56L13.55 21.77L9.33 21.77L9.33 20.59L15.88 5.77Z"/>
+	<path fill="none" stroke="#f9fff9" stroke-width="2.54" d="M16.3 5.77L22.85 20.59L22.85 21.77L18.64 21.77L16.09 19.56L13.55 21.77L9.33 21.77L9.33 20.59L15.88 5.77Z"/>
+</svg>

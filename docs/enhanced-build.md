@@ -166,10 +166,12 @@ makes the font texture again when the fonts load and when the resolution changes
 **P0122, HUD pictures from shapes (B0207).** The HUD's art was made for 720 lines too. `art/hud/` holds our own drawings
 of the plain shapes, one SVG for each of the game's images, named after it and with its size as the viewBox:
 
-- **So far (120 images):**
+- **So far (160 images):**
   - Multiplayer HUD: the ammo and score digits, the line and slash between them, the frames in the bottom corners and what is
     behind them, the scorestreak display, the weapon name's plate, the fire mode labels, the objective markers and
     arrows, and the hit marker.
+  - Minimap: your arrow, teammates' and enemies' arrows, shots heard, and the outlines of drones, aircraft, turrets and
+    care packages. Also the speaker signs, the grenade pointer and the flag to pick up.
   - Menus: arrows, rating and host stars, connection bars, page and step pips, Create a Class's cards and brackets,
     playback buttons, warning, like, views and join signs.
   - Zombies: the chalk round marks, the revive marker, the host's cross, the flamethrower's sight and arrows.
