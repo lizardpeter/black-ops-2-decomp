@@ -151,7 +151,7 @@ CMD_VEH_IsTurretReady CMD_VEH_SetMaxPitchRoll CMD_VEH_SetYawSpeed CMD_VEH_IsVehi
 """.split()]
 # Scr_NotifyId's second argument is not read, and the original leaves its register
 for case in CASES:
-    if "Scr_NotifyId" in case["observe"]:
+    if "Scr_NotifyId" in case.get("observe", ()):
         case["observe"]["Scr_NotifyId"] = "ixiii"
 CASES += [command(name, GUNNER) for name in """
 CMD_VEH_SetGunnerTargetVec CMD_VEH_GetGunnerTargetEnt CMD_VEH_GetGunnerAnimPitch CMD_VEH_GetGunnerAnimYaw
