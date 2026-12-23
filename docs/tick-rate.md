@@ -133,3 +133,24 @@ rule above (`tests/enhanced/test_snapshot_rate.py`). In a custom match at 125 th
 interval and interpolation delay, killcams, and the upload per client. ZM has the same functions (paired by body, so the same
 layout) and the same tests; it isn't measured in game yet (Solo Play, which stopped at "UI Error 26466", works in the Wine test
 setup now that the local service has Zombies playlists). An enhanced client can then lower its 40 ms interpolation margin.
+
+## Zombies' AI between game frames (P0163)
+
+A client shows everything but itself between its last two snapshots. With faster snapshots alone (way A), what moves
+only in game frames stands still for most snapshots and makes its whole way in one: smooth at 20 a second, jerky at
+100 (B0247). So whatever should look smooth has to move between frames too. `enhanced/server_mp/ai_steps.cpp` does it
+for Zombies' AI while `sv_snapshotRate` is above 20:
+
+- at frame + 10, 20, 30 and 40 ms, just before the snapshot round, each actor takes one 10 ms step of what
+  `G_RunFrame` does for it (animation, then thinking and movement), and the frame itself does the fifth. A frame first
+  runs the steps the network loop didn't get to, so there are always five;
+- 10 ms because 50 divides by it, which keeps the scripts' `wait 0.05` exact. That makes **100 the rate to use**: at
+  125 snapshots come every 8 ms and some carry the same step as the one before;
+- the AI's 50 ms numbers are in its instructions. A list of 26 says what each is and what it becomes: a fifth for
+  times and shares, the fifth root for factors applied every think. They are checked first and changed only while the
+  steps are on;
+- scripts, the archive for killcams and everything that isn't an actor keep the 50 ms frame.
+
+Measured in a Zombies match under Wine: zombies moved 0.43 to 0.45 units a step, evenly, at the walking speeds of the
+original (22.4 units a second against 22.4 for the slowest). Not done yet: vehicles, and Multiplayer's dogs, which
+have a momentum of their own per think. Until they are, the default rate stays 20.

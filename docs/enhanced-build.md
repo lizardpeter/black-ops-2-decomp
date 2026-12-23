@@ -403,6 +403,11 @@ times, so others' positions reach clients up to 42 ms sooner and antilag rewinds
 frames, scripts and killcams stay on the 50 ms frame. Clients need no change (they measure the snapshot interval).
 Store MP and ZM (`docs/tick-rate.md`, `tests/enhanced/test_snapshot_round.py`, `test_snapshot_rate.py`).
 
+**P0163, zombies that move in every snapshot.** With P0060's faster snapshots, zombies still moved only in the 50 ms
+game frames, so on clients they stood still and jumped (B0247). While `sv_snapshotRate` is above 20 their animation,
+thinking and movement run in 10 ms steps; 100 is the rate that fits. Speeds, scripts and the default rate are
+unchanged. Store ZM (`docs/tick-rate.md`, `tests/enhanced/test_ai_steps.py`).
+
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
 game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS it is 127 ms, shorter than a healthy

@@ -380,7 +380,8 @@ struct gentity_t
 	int flags;
 	int eventTime;
 	int freeAfterEvent;
-	unsigned char unknown1B0[0x1BC - 0x1B0];
+	unsigned char unknown1B0[0x1B8 - 0x1B0];
+	int processedFrame;          // the level.framenum it last ran in (G_RunFrameForEntity)
 	EntHandle parent;
 	int nextthink;
 	int health;
@@ -452,6 +453,8 @@ static_assert(__builtin_offsetof(gentity_t, actorInfo.scripted) == 0x260, "genti
 static_assert(__builtin_offsetof(gentity_t, pAnimTree) == 0x330, "gentity_t.pAnimTree");
 static_assert(__builtin_offsetof(gentity_t, classname) == 0x192, "gentity_t.classname");
 static_assert(__builtin_offsetof(gentity_t, eventTime) == 0x1A8, "gentity_t.eventTime");
+static_assert(__builtin_offsetof(gentity_t, actor) == 0x160, "gentity_t.actor");
+static_assert(__builtin_offsetof(gentity_t, processedFrame) == 0x1B8, "gentity_t.processedFrame");
 static_assert(__builtin_offsetof(gentity_t, nextthink) == 0x1C0, "gentity_t.nextthink");
 static_assert(__builtin_offsetof(gentity_t, tagInfo) == 0x2D0, "gentity_t.tagInfo");
 static_assert(__builtin_offsetof(gentity_t, nextFree) == 0x350, "gentity_t.nextFree");
@@ -638,12 +641,15 @@ struct level_locals_t
 	int maxclients;
 	unsigned char unknown84[0xCC - 0x84];
 	objective_t objectives[32];
-	unsigned char unknown6CC[0x7D0 - 0x6CC];
+	unsigned char unknown6CC[0x7CC - 0x6CC];
+	int framenum;
 	int time;
-	unsigned char unknown7D4[0x1470 - 0x7D4];
+	int previousTime;
+	int frametime;
+	unsigned char unknown7DC[0x1470 - 0x7DC];
 	int savepersist;
 	unsigned char unknown1474[0x1484 - 0x1474];
-	int currentEntityThink;
+	int currentEntityThink;      // the entity number G_RunFrame is at, -1 outside its loop
 	unsigned char unknown1488[0x1494 - 0x1488];
 	cached_tag_mat_t cachedTagMat;
 	unsigned char unknown14D0[0x2D48 - 0x14D0];
