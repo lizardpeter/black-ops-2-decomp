@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<title>A page</title>
+	<defs>
+		<filter id="soft" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.2"/></filter>
+	</defs>
+	<rect width="32" height="32" fill="#000000"/>
+	<path fill="#0c0c0c" filter="url(#soft)" d="M15.1 5L25.1 15L15.1 25L5.1 15Z"/>
+	<path fill="#403d40" d="M15.1 7L23.1 15L15.1 23L7.1 15Z"/>
+</svg>

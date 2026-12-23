@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>The objective marker RETURN</title>
+	<defs>
+		<radialGradient id="under" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(32 25) scale(30 14)">
+			<stop offset="0" stop-color="#061007" stop-opacity="1"/>
+			<stop offset="1" stop-color="#061007" stop-opacity="0"/>
+		</radialGradient>
+		<linearGradient id="word" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="0">
+			<stop offset="0.039" stop-color="#4ac152"/>
+			<stop offset="0.125" stop-color="#4ac352"/>
+			<stop offset="0.227" stop-color="#4ac352"/>
+			<stop offset="0.336" stop-color="#52c752"/>
+			<stop offset="0.445" stop-color="#52c752"/>
+			<stop offset="0.555" stop-color="#52c752"/>
+			<stop offset="0.664" stop-color="#52c752"/>
+			<stop offset="0.773" stop-color="#4ac352"/>
+			<stop offset="0.875" stop-color="#4ac352"/>
+			<stop offset="0.961" stop-color="#4ac152"/>
+		</linearGradient>
+	</defs>
+	<path fill="#000000" d="M0 0L64 0L64 31.2L32 63.3L0 31.2Z"/>
+	<rect width="64" height="26" fill="url(#under)"/>
+	<path fill="url(#word)" d="M4.4 4.09L6.97 4.09L6.97 22.92L4.4 22.92ZM7.15 13.51L9.93 13.51L11.79 22.92L9.01 22.92ZM15 4.09L17.58 4.09L17.58 22.92L15 22.92ZM16.29 4.09L20.96 4.09L20.96 6.67L16.29 6.67ZM16.29 12.22L20.36 12.22L20.36 14.79L16.29 14.79ZM16.29 20.35L20.96 20.35L20.96 22.92L16.29 22.92ZM22.92 4.09L30.03 4.09L30.03 6.67L22.92 6.67ZM25.19 5.38L27.76 5.38L27.76 22.92L25.19 22.92ZM43.02 4.09L45.6 4.09L45.6 22.92L43.02 22.92ZM45.7 13.51L48.48 13.51L50.28 22.92L47.5 22.92ZM52.89 4.09L55.46 4.09L55.46 22.92L52.89 22.92ZM57.52 4.09L60.09 4.09L60.09 22.92L57.52 22.92ZM53.02 4.09L55.8 4.09L59.95 22.92L57.17 22.92Z"/>
+	<path fill="none" stroke="url(#word)" stroke-width="2.57" d="M5.69 5.38L6.72 5.38C8.92 5.38 10.64 7.37 10.64 9.91C10.64 12.45 8.92 14.45 6.72 14.45L5.69 14.45M38.82 4.09L38.82 17.27C38.82 19.71 37.72 21.63 36.33 21.63C34.93 21.63 33.84 19.71 33.84 17.27L33.84 4.09M44.31 5.38L45.34 5.38C47.46 5.38 49.13 7.37 49.13 9.91C49.13 12.45 47.46 14.45 45.34 14.45L44.31 14.45"/>
+	<path fill="#4dc152" d="M4.1 28.2L59.9 28.2L32 56.2Z"/>
+</svg>
