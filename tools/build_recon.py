@@ -532,6 +532,11 @@ def main():
             exe_slots.append((label, va))
             return label
         ref_table = symbols.table(symbols.reference_build())
+        import runtime_link
+        narrow = runtime_link.narrow_arguments(sorted(set(undefined) | src_defs))
+
+        def exe_jump(u, va):  # a call into the exe's function: narrow arguments extended (runtime_link._NARROW)
+            return [f'\t.globl "{u}"', f'"{u}":', *runtime_link.widen_asm(narrow.get(u, {})), f"\tjmpq *{slot(va)}(%rip)"]
         for u in undefined:
             q = '"' + u + '"'
             if u in iat:  # an import of this build is authoritative over a matcher pair for a CRT name
@@ -561,7 +566,7 @@ def main():
             if kind == "data" and tls_var(u, va):
                 continue
             if kind == "function":
-                asm += [f"\t.globl {q}", f"{q}:", f"\tjmpq *{slot(va)}(%rip)"]
+                asm += exe_jump(u, va)
             else:
                 exe_data.add(u)
                 slot(va, f'"{SLOT_PREFIX}{u}"')
@@ -569,12 +574,10 @@ def main():
         runtime = enhanced  # the enhanced Store DLL is the one loaded into the game (tools/runtime_link.py)
         redirects = []
         if runtime:
-            import runtime_link
             for u in sorted(src_defs - enhanced_defs):
                 hit = where(u)
                 if hit and hit[1] == "function":  # exe first: the exe's own copy, ahead of src/'s
-                    q = '"' + u + '"'
-                    asm += [f"\t.globl {q}", f"{q}:", f"\tjmpq *{slot(hit[0])}(%rip)"]
+                    asm += exe_jump(u, hit[0])
                     hybrid.append(f"{u}\texe-first\t{hit[0]:08X}")
             redirects = [(where(u)[0], u) for u in sorted(enhanced_defs) if where(u) and where(u)[1] == "function"]
             runtime_link.check_targets(build, exe_path, pe, redirects)
@@ -613,6 +616,7 @@ def main():
                else objs + [BUILD / "hybrid.obj"])
     link_args = ["/dll", "/nodefaultlib", *link, f"/out:{dll}", *[f"/export:{e}" for e in names],
         *(["/export:t6_redirects,DATA", "/export:t6_redirects_identity,DATA"] if exe_first else []),
+        *([f"/export:{line[:-1]}" for line in asm if line.startswith("t6_keep_registers_")] if exe_first else []),
         *(["/force:multiple"] if enhanced else []), f"/map:{BUILD / 'recon.map'}",
         *ordered, *env_objs, *import_libs]
     # Windows limits a command line to 32767 characters; the full export list exceeds it. A response file keeps the

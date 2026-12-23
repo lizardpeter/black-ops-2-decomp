@@ -55,7 +55,7 @@ void R_InitRenderTargets()
             DX(backBuffer),nullptr,&store_renderTargets[2].colorView);
         R_TargetCheck(hr,store_renderTargets[2].colorView,"the back buffer's render target view");
     }
-    // no reference of its own: R_ReleaseDxResources releases it once more than it is referenced (bugs.tsv B0122)
+    // no reference of its own: nothing releases it here
     DX(windows)[0].view=static_cast<ID3D11View *>(store_renderTargets[2].colorView);
     if(g_allocateMinimalResources){
         store_renderTargets[2].depthView=nullptr;

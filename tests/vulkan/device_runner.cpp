@@ -1718,7 +1718,7 @@ static void RunTargets(Device *device)
 		&& depthRead != nullptr && depthRead->view != VK_NULL_HANDLE && depthRead->owner == depth && depth->refs == 2,
 		"a depth buffer kept alive by its view, and read through a view of its depth");
 
-	// the back buffer as the engine shares it: its view, dx.windows[0].view and target 3 (B0122)
+	// the back buffer as the engine shares it: referenced more than once
 	TargetView *back = CreateBackBufferView(targets, 640, 360, VK_FORMAT_B8G8R8A8_UNORM);
 	RetainTargetView(targets, back);
 	RetainTargetView(targets, back);

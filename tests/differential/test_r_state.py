@@ -924,6 +924,19 @@ def release_techset_setup(loaded):
     return run
 
 
+def pixel_args_input(*kinds):
+    """A pass's stable arguments of these kinds (below 5: not the pixel shader's), the material constants found third."""
+    def run(w):
+        shader_args_setup(False, False, False)(w)
+        consts = b"".join(struct.pack("<I12s4f", 0x1000 + n, b"c", n, n + 0.5, n + 1.5, n + 2.5) for n in range(3))
+        w.write(CONST_TABLE_OBJ, consts)
+        for n, kind in enumerate(kinds):
+            value = {5: struct.pack("<II", 5 | (1 << 24), 0), 7: struct.pack("<Q", CONST_TABLE_OBJ + 0x10 + 0x20 * (n % 3))}
+            data = value.get(kind, struct.pack("<II", 0x1000 + n % 3, 0))
+            w.write(SHADER_ARGS_OBJ + 0x40 + 16 * n, struct.pack("<HHHH", kind, 16 * n, 16, 0) + data)
+    return {"args": [CMD_CTX_OBJ, len(kinds), SHADER_ARGS_OBJ + 0x40], "setup": run}
+
+
 def shader_args_setup(is_matrix, cached, mature):
     def run(w):
         sampler_setup(True, 1, 0)(w)
@@ -1189,7 +1202,8 @@ CASES += [
      "inputs": [{"args": [CMD_CTX_OBJ], "setup": shader_args_setup(False, False, False)}]},
     {"name": "R_SetPassPixelShaderStableArguments", "ret": "void", "builds": STORE,
      "inputs": [{"args": [CMD_CTX_OBJ, 3, SHADER_ARGS_OBJ + 0x40], "setup": shader_args_setup(False, c, False)}
-                for c in (False, True)]},
+                for c in (False, True)] + [pixel_args_input(*kinds) for kinds in (
+                    (0,), (4, 3, 0), (0, 4, 5), (3, 6), (0, 6, 6), (5, 5, 6, 7, 7), (7,), (7, 7, 7), (6, 7), (5,), (4, 5, 6, 7))]},
     {"name": "R_SetPassShaderStableArguments", "ret": "void", "builds": STORE,
      "inputs": [{"args": [CMD_CTX_OBJ, 5, SHADER_ARGS_OBJ + 0x80], "setup": shader_args_setup(False, False, m)}
                 for m in (False, True)]},
@@ -1330,12 +1344,9 @@ def shadowable_light_setup(light_type=1, has_shadow_map=1, same_lookup=False):
     return run
 
 
-def encode_sh_setup():
+def encode_sh_setup(values=(-20.0, -16.0, -8.0, 0.0, 4.0, 8.0, 16.0, 25.0, -4.5, 0.25, 12.75, -0.125)):
     def run(w):
-        w.write(SH_IN_OBJ, struct.pack("<12f",
-            -20.0, -16.0, -8.0, 0.0,
-            4.0, 8.0, 16.0, 25.0,
-            -4.5, 0.25, 12.75, -0.125))
+        w.write(SH_IN_OBJ, struct.pack("<12f", *values))
         w.write(SH_QUANT_OBJ, b"\x00" * 0x18)
     return run
 
@@ -1505,7 +1516,10 @@ CASES += [
      "inputs": [{"args": [SOURCE_STATE_OBJ, 1], "setup": shadowable_light_setup(lt, hsm, sl)}
                 for lt in (1, 2) for hsm in (0, 1) for sl in (False, True)]},
     {"name": "R_EncodeLightingSH", "ret": "void", "builds": STORE,
-     "inputs": [{"args": [SH_IN_OBJ, SH_QUANT_OBJ], "setup": encode_sh_setup()}]},
+     # every value inside, above and below the range, and mixes of them
+     "inputs": [{"args": [SH_IN_OBJ, SH_QUANT_OBJ], "setup": encode_sh_setup(*v)}
+                for v in ([()] + [([x] * 12,) for x in (0.0, 15.99, 17.0, -17.0, 16.0, -16.0, 1e30, -1e30)]
+                          + [([random.Random(1000 * k + i).uniform(-20.0, 20.0) for i in range(12)],) for k in range(30)])]},
     {"name": "R_SetModelLightingForSource", "ret": "void", "builds": STORE,
      "inputs": [{"args": [5, SOURCE_STATE_OBJ], "setup": model_lighting_source_setup()}]},
     {"name": "R_DrawXModelSurfLitInternal", "ret": "uint", "builds": STORE,
@@ -4068,7 +4082,7 @@ def b11_warm_shaders_setup(per_frame=("int", 5), carried=0, start=0, count=2, pa
     return setup
 
 
-def b11_render_buffers_setup(init=True):
+def b11_render_buffers_setup(init=True, buffers=True):
     def setup(w):
         model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
         w.u32(RETRY_VA, 0)
@@ -4079,24 +4093,14 @@ def b11_render_buffers_setup(init=True):
                 w.u32(gm + 0x38, 32)
                 w.u32(gm + 0x24, 0x10000)
         else:
-            for i in range(2):
-                cm = 0x142C3E670 + i * 0x40
-                w.u64(cm + 0x18, B11_SKIN_ALLOC_OBJ)
-                w.u64(cm + 0x28, model.new("ID3D11Resource"))
-                w.u64(cm + 0x30, B11_SKIN_ALLOC_OBJ)
-                bd = 0x142FC1580 + i * 0x4C0080
-                mm = bd + 0x4BE9E0
-                w.u64(mm + 0x18, B11_SKIN_ALLOC_OBJ)
-                w.u64(mm + 0x28, model.new("ID3D11Resource"))
-                w.u64(mm + 0x30, B11_SKIN_ALLOC_OBJ)
-                gm = bd + 0x4C0010
-                w.u64(gm + 0x18, B11_SKIN_ALLOC_OBJ)
-                w.u64(gm + 0x28, model.new("ID3D11Resource"))
-                w.u64(gm + 0x30, B11_SKIN_ALLOC_OBJ)
-            for i in range(4):
-                qm = 0x143248220 + i * 0x50 + 0x10
-                w.u64(qm + 0x18, B11_SKIN_ALLOC_OBJ)
-                w.u64(qm + 0x28, model.new("ID3D11Resource"))
+            meshes = [0x1427E72A0 + 0x40 * i for i in range(2)]                                   # g_codeMesh
+            meshes += [0x14324B400 + 0x4D6E00 * i + o for i in range(2) for o in (0x122C10, 0x122C50)]  # mark, glass
+            meshes += [0x142C403C0 + 0x50 * i for i in range(4)]                                  # gfxMeshGlob
+            for m in meshes:  # GfxMeshData: ib, indices, vb.buffer, vb.verts
+                w.u64(m + 0x10, model.new("ID3D11Resource"))
+                w.u64(m + 0x18, B11_SKIN_ALLOC_OBJ)
+                w.u64(m + 0x28, model.new("ID3D11Resource") if buffers else 0)
+                w.u64(m + 0x30, B11_SKIN_ALLOC_OBJ)
     return setup
 
 
@@ -4130,30 +4134,38 @@ def b11_store_wnd_setup(aspect_mode=0, fullscreen=1, native_valid=True, mode_typ
     return setup
 
 
-def b11_release_dx_setup():
+def b11_release_dx_setup(windows=1, minimal=False, present=True, views=2, occlusion=(0, 5, 0xFFFF, 39)):
+    """Everything R_ReleaseDxResources gives back, set (present) or null. occlusion: the sun flares' query handles."""
     def setup(w):
-        model = ComModel(PIPE_SIGS, dumps=PIPE_DUMPS); model.install(w.m)
+        model = ComModel({**PIPE_SIGS, ("IDXGISwapChain", 2 * 8): ""}, dumps=PIPE_DUMPS); model.install(w.m)
+
+        def put(va, kind="ID3D11Resource"):
+            w.u64(va, model.new(kind) if present else 0)
         w.u32(RETRY_VA, 0)
-        w.u64(DX_VA + 0x40, model.new("ID3D11View"))
-        w.u32(DX_VA + 0x10, 1)
-        w.u64(DX_VA + 0x10, model.new("ID3D11DeviceContext"))
-        w.u32(DX_VA + 0x18, 0)
-        # windowCount at +0x18? Wait: windowCount is at DX_VA + 0x20, windows[0].view is at DX_VA + 0x48!
-        w.u32(DX_VA + 0x20, 1)
-        w.u64(DX_VA + 0x48, model.new("ID3D11View"))
-        w.u64(0x14444EA60, IMAGE_OBJ)
-        w.u64(0x142C3E768 + 0x08, model.new("ID3D11Resource"))
-        w.u64(0x142C3E798, model.new("ID3D11Resource"))
-        w.u64(0x142C3E7A0, model.new("ID3D11Resource"))
-        w.u8(0x1427E72A0, 1)  # g_allocateMinimalResources = true
-        w.u64(DX_VA + 0x3C808, model.new("ID3D11Query"))
-        w.u64(DX_VA + 0x3C768, model.new("ID3D11Query"))
-        w.write(0x14449ECE0 + 0x0C, struct.pack("<H", 0))
-        for i in range(1, 4):
-            w.write(0x14449ECE0 + i * 0x10 + 0x0C, struct.pack("<H", 0xFFFF))
-        w.u32(0x142C41F90 + 0x04, 1)
-        w.u64(0x1432494A0 + 0x08, model.new("ID3D11Query"))
-        w.u64(0x143248218, model.new("ID3D11Resource"))
+        w.u32(0x14282E554, windows)                      # dx.windowCount
+        for i in range(windows):                         # dx.windows[i]: hwnd, swapChain, view, width, height
+            w.u64(0x14282E558 + 0x20 * i, 0x5000 + i)
+            w.u64(0x14282E560 + 0x20 * i, model.new("IDXGISwapChain"))
+            w.u64(0x14282E568 + 0x20 * i, model.new("ID3D11View"))
+        put(0x14282E580)                                 # dx.backBuffer
+        w.u64(0x14444EA58, IMAGE_OBJ if present else 0)  # modelLightGlob.image
+        for i in range(2):
+            put(0x142C3E768 + 24 * i + 8)                # store_dynamicVertexBufferPool[i].buffer
+        put(0x142C3E798)                                 # store_particleCloudVertexBuffer, store_particleCloudIndexBuffer
+        put(0x142C3E7A0)
+        w.u8(0x1427E729C, 1 if minimal else 0)           # g_allocateMinimalResources
+        put(0x14282E588, "ID3D11Query")
+        for i in range(8):
+            put(0x14282E4E8 + 8 * i, "ID3D11Query")
+        for i, handle in enumerate(occlusion):           # sunFlareArray[i].occlusionQueryHandle
+            w.write(0x143BF901C + 0x20 * i, struct.pack("<H", handle))
+        w.u32(0x1427E73A8, views)                        # gfxCfg.maxClientViews
+        for i in range(40):                              # s_occlusionQueries[i].query[2], enabled
+            w.write(0x142C3EDD0 + 0x38 * i, b"\1" * 0x38)
+            for j in range(2):
+                put(0x142C3EDD0 + 0x38 * i + 0x28 + 8 * j, "ID3D11Query")
+        for i in range(4):
+            put(0x1427E7388 + 8 * i, "ID3D11Query")      # store_pixelCountQueries
     return setup
 
 
@@ -4201,6 +4213,29 @@ def b11_dxgi_display_setup(has_dev=True, has_out=True, mon_idx=1, def_enum=True)
             w.u64(B11_DVAR_D + 0x48, B11_ENUM_ARR_OBJ)
         else:
             write_dvar(w, 0x1427E6FC8, B11_DVAR_D, True, 7, B11_RES_STR0_OBJ)
+    return setup
+
+
+def validate_mode_setup(mode, names=("800x600", "1280x720", "1920x1080"), kind="enum"):
+    """mode: r_mode's current value (None: no dvar), an enum over other strings, a string, or an enum without names;
+    names: the display modes' names (dx.resolutionNameTable, 14280ECA0)."""
+    def setup(w):
+        w.u64(0x1427E7120, 0 if mode is None else B11_DVAR_A)
+        w.write(B11_DVAR_A, bytes(0x70))
+        text = w.alloc((mode or "").encode() + b"\0")
+        if kind == "string":
+            w.u32(B11_DVAR_A + 0x18, 8)
+            w.u64(B11_DVAR_A + 0x20, text)
+        else:
+            w.u32(B11_DVAR_A + 0x18, 7)
+            w.u32(B11_DVAR_A + 0x20, 1)
+            w.u32(B11_DVAR_A + 0x50, 0 if kind == "no names" else 2)
+            w.u64(B11_DVAR_A + 0x58, w.alloc(struct.pack("<QQ", 0, text)))
+        for i, name in enumerate(names):
+            w.u64(0x14280ECA0 + 8 * i, w.alloc(name.encode() + b"\0"))
+        w.u64(0x14280ECA0 + 8 * len(names), 0)
+        w.u64(0x1427E6F98, 0x0D0A)                       # r_mode's external one, handed to the faked setter
+        w.write(0x1427F1DC8, struct.pack("<ii", 1600, 900))
     return setup
 
 
@@ -4642,7 +4677,7 @@ CASES.extend([
                "R_SetQuadMeshData": lambda mu: None, "R_InitDynamicVertexBufferState": lambda mu: None},
      "inputs": [{"args": [], "setup": b11_render_buffers_setup(True)}]},
     {"name": "R_FreeRenderBuffers", "ret": "void", "builds": STORE, "imports": B11_VFREE_IMPORTS,
-     "inputs": [{"args": [], "setup": b11_render_buffers_setup(False)}]},
+     "inputs": [{"args": [], "setup": b11_render_buffers_setup(False, buffers)} for buffers in (True, False)]},
     {"name": "R_StoreWindowSettings", "ret": "void", "builds": STORE, "imports": B11_RELEASE_IMPORTS,
      "fakes": {"Dvar_SetFloatFromSource": lambda mu: None, "Dvar_SetVariant": _b11_set_variant_fake},
      "inputs": [{"args": [B11_WND_PARMS_OBJ], "setup": b11_store_wnd_setup(**kw)}
@@ -4658,7 +4693,11 @@ CASES.extend([
     {"name": "R_ReleaseDxResources", "ret": "void", "builds": STORE, "imports": CRIT_IMPORTS,
      "fakes": {"R_ShutdownRenderTargets": lambda mu: None, "Image_Release": lambda mu: None,
                "R_FreeRenderBuffers": lambda mu: None, "RB_FreeSunFlareQueries": lambda mu: None},
-     "inputs": [{"args": [], "setup": b11_release_dx_setup()}]},
+     "observe": {"R_ShutdownRenderTargets": "", "Image_Release": "q", "R_FreeRenderBuffers": "",
+                 "RB_FreeSunFlareQueries": "q"},
+     "inputs": [{"args": [], "setup": b11_release_dx_setup(**kw)}
+                for kw in ({}, {"windows": 0}, {"minimal": True}, {"present": False}, {"views": 0},
+                           {"views": 4, "occlusion": (0xFFFF,) * 4})]},
     {"name": "R_GetMonitorDimensions", "ret": "void", "builds": STORE, "imports": B11_MON_IMPORTS,
      "fakes": {"Dvar_SetIntFromSource": lambda mu: None},
      "inputs": [{"args": [B11_MON_OUT_OBJ, B11_MON_OUT_OBJ + 4, B11_MON_OUT_OBJ + 8, B11_MON_OUT_OBJ + 12],
@@ -4676,8 +4715,11 @@ CASES.extend([
      "inputs": [{"args": [], "setup": b11_dxgi_display_setup()}]},
     {"name": "R_ValidateModeDvar", "ret": "void", "builds": STORE, "imports": B11_STRCMP_IMPORTS,
      "fakes": {"Dvar_SetIntFromSource": lambda mu: None, "R_SetModeDvar": lambda mu: None},
-     "inputs": [{"args": [ext], "setup": b11_dxgi_display_setup(True, True, 1, de)}
-                for ext, de in ((True, True), (False, False))]},
+     "observe": {"Dvar_SetIntFromSource": "qii", "R_SetModeDvar": "iib"},
+     "inputs": [{"args": [ext], "setup": validate_mode_setup(*kw)} for ext in (True, False)
+                for kw in (("1280x720",), ("1920x1080",), ("800x600",), ("1280x72",), ("1280x7200",), ("", ()),
+                           ("640x480", ()), (None,), ("1920x1080", ("800x600", "1920x1080"), "string"),
+                           ("", ("800x600", "")), ("1280x720", ("800x600",), "no names"))]},
     {"name": "R_SetFullscreenOutput", "ret": "void", "builds": STORE,
      "fakes": {"Dvar_SetIntFromSource": lambda mu: None, "RB_SetGammaRamp": lambda mu: None},
      "inputs": [{"args": [], "setup": b11_dxgi_display_setup(True, True, mi)} for mi in (1, 0)]},

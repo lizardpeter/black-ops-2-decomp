@@ -104,12 +104,40 @@ makes the library's calls and stops at the end of every buffer.
 - **libmkv**, which came with libvpx 1.1.0, wrote the video stream's file headers; it was dropped from
   libvpx later, and has no newer version.
 
+## How much of the exes is theirs
+
+`tools/external/extent.py` finds the functions of the three Store exes that belong to these libraries and lists them in
+`records/library.tsv`, each with the reason (`how`):
+
+- `item`: it uses a string or table only that library has, or is one of its assembly routines, byte for byte;
+- `between`: it lies between two of those, close together, with no function of the game or of XAL among them;
+- `callee`: only that library's functions refer to it.
+
+| Library | Multiplayer | Zombies | Campaign |
+|---|---:|---:|---:|
+| xbox-live-api | 504 | 676 | 584 |
+| libHttpClient | 454 | 438 | 469 |
+| libvpx | 489 | 287 | 114 |
+| libpng | 89 | 69 | 0 |
+| libtomcrypt | 65 | 76 | 6 |
+| flac | 55 | 40 | 30 |
+| libjpeg | 78 | 4 | 4 |
+| libtommath | 62 | 0 | 0 |
+| zlib | 14 | 25 | 18 |
+| speex | 19 | 8 | 8 |
+| **All** | **1,829** | **1,623** | **1,233** |
+
+That is what can be shown, so the real share is somewhat higher. It says whose code a function is, not that the exe's copy
+is upstream's unchanged: zlib is known to be edited. For xbox-live-api the source is the nearest public revision. `STATUS.md`
+gives the total beside the reconstructed functions, never as part of them.
+
 ## Tools
 
 - `tools/external/libraries.py`: each library's upstream commit, the files copied and the compile flags; the original
   versions (`LIBRARIES`) and the enhanced build's (`ENHANCED`).
 - `tools/external/vendor.py`: copies them. `--check` compares every file with upstream's git blob id
   (`external/manifest.tsv`). Never edit these files; build configuration goes in `external/config/`.
+- `tools/external/extent.py`: the functions that are the libraries' (above). CI checks that its evidence is still there.
 - `tools/external/check.py`: builds the libraries with mingw-w64 and looks for their constant tables, strings and
   assembly in the three exes. The result is `records/external.tsv`, and CI fails if it changes. The libvpx rows give the
   address of each assembly routine.

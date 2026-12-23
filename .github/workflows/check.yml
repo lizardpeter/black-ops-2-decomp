@@ -39,9 +39,10 @@ jobs:
       - run: python3 tools/external/vendor.py --check
       - run: |
           sudo apt-get update -q >/dev/null && sudo apt-get install -y -q gcc-mingw-w64-x86-64 yasm make >/dev/null
-          pip install -q --break-system-packages pefile
+          pip install -q --break-system-packages pefile numpy==2.2.1
           for b in t6mp_msstore t6zm_msstore t6sp_msstore; do python3 tools/fetch_originals.py $b originals --only exe; done
       - run: python3 tools/external/check.py
+      - run: python3 tools/external/extent.py
 
   differential:
     runs-on: ubuntu-latest
