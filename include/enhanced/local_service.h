@@ -76,6 +76,14 @@ bool RenameFileshareFile(const char *name, const char *to);  // in place of a fi
 // Moves a fileshare file, a rendered video, to the player's videos folder, named by its title and the time
 bool KeepVideo(const char *name, const char *title);
 
+// A task that needs other players, answered by the online server (enhanced/demonware/online_service.cpp): false when there
+// is none or it didn't answer, and the reply is as it was.
+namespace core
+{
+struct Reply;
+}
+bool OnlineTask(u8 service, u8 task, const u8 *p, unsigned n, core::Reply &r);
+
 // The playlists the generated online WADs carry (enhanced/demonware/local_playlists.cpp)
 extern const char playlistsMp[], playlistsZm[];
 // The message of the day the generated online WADs carry (enhanced/demonware/local_motd.cpp)

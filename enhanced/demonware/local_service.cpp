@@ -527,6 +527,7 @@ void CreateSession(Reply &r)
 		return;
 	}
 	r.results.Byte(19);
+	r.results.Byte(core::typeUInt32);
 	r.results.U32(sizeof(id));
 	r.results.Bytes(id, sizeof(id));
 	r.count = 1;
@@ -567,6 +568,8 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 	}
 	else if (service == 0x04)
 		core::StatsTask(task, p, n, r);  // leaderboards (local_leaderboards.cpp)
+	else if (service == 0x15 && OnlineTask(service, task, p, n, r))
+		return;  // matchmaking, with an online server
 	else if (service == 0x15 && task == 5)
 		return;  // findSessions: there are no other sessions, so the client hosts its own
 	else if (service == 0x15 && task == 1)

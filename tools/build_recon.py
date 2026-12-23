@@ -170,10 +170,30 @@ def vulkan_headers(build_dir):
     return out
 
 
+# the caller's copy of an argument passed by reference
+_ARGUMENT_COPY = re.compile(r"^(\s+%(?:agg\.tmp|byval-temp|indirect-arg-temp)[\w.]* = alloca .*, align )([1248])$", re.M)
+
+
+def align_argument_copies(ir):
+    """x64: a structure that doesn't fit a register is passed as a pointer to a copy the caller makes, which the
+    calling convention wants at a multiple of 16. MSVC does that and the exe counts on it (PartyHost's join request
+    copies its netadr_t with movaps, 1401E9414 in Store ZM: B0236); clang gives the copy the type's own alignment."""
+    return _ARGUMENT_COPY.sub(r"\g<1>16", ir)
+
+
 def compile_unit(src, obj, arch, extra=()):
     """src -> obj through assembly: obj.s is kept, since exe_relative_asm may rewrite it and reassemble."""
     asm = obj.with_suffix(".s")
-    run("clang++", "-std=c++17", ARCH[arch]["triple"], *ARCH[arch]["cflags"], *COMMON, *extra, "-S", src, "-o", asm)
+    flags = [ARCH[arch]["triple"], *ARCH[arch]["cflags"], *COMMON, *extra]
+    if arch == "x64":
+        ir = obj.with_suffix(".ll")
+        run("clang++", "-std=c++17", *flags, "-S", "-emit-llvm", "-Xclang", "-disable-llvm-passes",
+            "-fno-discard-value-names", src, "-o", ir)
+        ir.write_text(align_argument_copies(ir.read_text()))
+        run("clang++", *flags, "-Wno-unused-command-line-argument", "-S", ir, "-o", asm)
+        ir.unlink()
+    else:
+        run("clang++", "-std=c++17", *flags, "-S", src, "-o", asm)
     for line in asm.read_text().splitlines():
         if re.match(r"\s*\.(?:quad|long)\s+[.\w$@?\"]+\s*-\s*[.\w$@?\"]+\s*$", line):
             sys.exit(f"{asm}: a label-difference table ({line.strip()}): truncated to 32 bits across COFF sections")

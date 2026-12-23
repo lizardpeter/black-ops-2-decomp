@@ -698,7 +698,7 @@ The matching overrides in `enhanced/` run when the two DLLs are installed.
 | `140787868` | `GdkLoadRuntime` | Resolves the GDK loader entry points from `t6_enhanced.dll`. The local exports return unavailable for Xbox service interfaces and discard GDK error reports. |
 | `140788004` | `GdkSavePath` | Uses `save` in the game's folder (beside the exe), so nothing is written outside it. Local GDK initialization creates the directory and publishes it before the filesystem starts. |
 | `1407D0990` | `BdGetHostByName` | Resolves only the Demonware auth and lobby hosts, to loopback, starting the local Demonware service; every other name gets no address. |
-| `1407D0DA0` | `BdSendTo` | Returns the original wrapper's network-failure result for Demonware datagrams. Ordinary engine UDP calls still go to Winsock. |
+| `1407D0DA0` | `BdSendTo` | Returns the original wrapper's network-failure result for Demonware datagrams, unless an online server is set (P0161): then they go to the other players. Ordinary engine UDP calls still go to Winsock. |
 | `14049BD40` | `Sys_ReportUnhandledException` | Keeps the local fatal error and omits the call to Windows `ReportFault`. |
 | `1404740C0` | `Sys_ProbeTimeServer` | Returns an unsuccessful time probe before opening a socket. |
 | `140871040` | `BdConnectStream` | Opens only the loopback lobby stream (to the local service's own port); anything else gets the network-failure result. |
@@ -807,8 +807,8 @@ The files come from the community PC port ("Zombies Declassified", Beta 2), conv
   (`dlc 7`), and P0156 tells the game which pack they need (B0216). Each list has its own entry for a start location,
   37 in all, and the original has room for 32 (B0215). P0158 makes it 64: when the game opens the playlist file, the
   maps' array moves into the start of the rules' text behind it, and the start locations go on where it was. A Public Match on
-  one of the nine looks for others for 45 seconds and then starts, with one player too: the local service knows no
-  other sessions (Matchmaking, below). In the Wine run one on Shi No Numa searched, started and was played.
+  one of the nine looks for others for 45 seconds and then starts, with one player too: without an online server
+  (P0161) there are no other sessions to find. In the Wine run one on Shi No Numa searched, started and was played.
 - **The scoreboard** shows each map's own picture, from the pack (P0155, B0214).
 - **A hang.** Starting a map in the second between the menus' start and the pack's could stop the game for good, with
   the render thread waiting for an asset that was never coming and the main thread for the render thread (B0211).
@@ -827,7 +827,7 @@ The files come from the community PC port ("Zombies Declassified", Beta 2), conv
   each loading screen's song plays, and the maps' own music, ambience and voices.
 - **Known gaps, the port's own:** the scope of the Colt on Nacht der Untoten and Five, and effects a few scripts ask for
   that no zone has.
-- **Not tested:** the maps' Easter eggs, most traps, and more than one player.
+- **Not tested:** the maps' Easter eggs, most traps, and more than one player beyond a match's first rounds.
 - **Not used:** the port's two loose menu scripts (`mainlobby.lua`, `scoreboard.lua`). The port's own map
   selection script is not used either: `patch_ui_zm`, where the original is, outranks a pack's zone, and P0151 does
   what it changed.
@@ -1016,8 +1016,8 @@ launch option and no separate program. The first lookup of a Demonware host star
   then keeps it current with updateSession (2) and updateSessionPlayers (12) and searches again every few seconds;
   deleteSession (3) ends it. All but createSession are acknowledged. In the Wine run, Find Match opened a hosted
   Standard / Team Deathmatch lobby with its map vote and countdown, which stopped at "Waiting for 1 more player": the
-  game's own minimum for the mode. Joining another player's session needs a server that knows the other sessions
-  (the planned Rust server).
+  game's own minimum for the mode. With an online server (P0161, [online-server.md](online-server.md)) these tasks go
+  to it instead, and players find and join each other's lobbies.
 - **The globe** in the Online menu (UI_DrawPlaylistPopulation) is drawn only once `largeheatmap.raw` has arrived; with
   no file the client asked again after 2, 4, 8, 16 then every 30 seconds and the globe never showed. The service
   generates it: a zlib stream of a point count and 5-byte points (latitude and longitude in hundredths of a degree, a
@@ -1082,7 +1082,8 @@ online services" for the stats. P0075 marks discovery done when the content enum
 XPackageEnumeratePackages, as the 360 client's Content_SetDiscovered): in the Wine run the first stats read came 1.5 s
 after start instead of 11.4 s, and the Online menu opened as soon as it was selected.
 
-The game's own multiplayer networking uses a loopback public address (the native address override) with UPnP off.
+The game's own multiplayer networking uses a loopback public address (the native address override) with UPnP off. With
+an online server (P0161) the address is the one that server sees.
 
 `tests/demonware/test_local_service.py` builds the service's protocol core (`enhanced/demonware/local_service.cpp`)
 for the host and replays `tests/demonware/parity_vectors.json`: 11 auth frames and 216 lobby frames on one

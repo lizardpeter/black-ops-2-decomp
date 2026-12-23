@@ -52,6 +52,7 @@ bool TripleDesCbc(bool encrypt, const u8 key[keySize], const u8 iv[8], u8 *data,
 }
 bool HmacSha1(const u8 *key, unsigned n, const u8 *data, unsigned size, u8 out[20]) { return s_hmac(key, n, data, size, out); }
 void InitialVector(unsigned seed, u8 iv[24]) { s_iv(seed, iv); }
+bool OnlineTask(u8, u8, const u8 *, unsigned, core::Reply &) { return false; }
 bool Random(u8 *out, unsigned size) { return s_random(out, size); }
 u64 UnixTime() { return s_clock(0); }
 u64 MonotonicMs() { return s_clock(1); }

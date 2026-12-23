@@ -1,6 +1,7 @@
 #ifdef T6_STORE
 #include "demonware/bd_platform_socket.h"
 #include "enhanced/local_demonware.h"
+#include "enhanced/online_service.h"
 #include <string.h>
 
 extern "C" unsigned BdGetHostByName(const char *name, BdSocketAddress *addresses, unsigned capacity)
@@ -19,8 +20,12 @@ extern "C" unsigned BdGetHostByName(const char *name, BdSocketAddress *addresses
 	return 1;
 }
 
-extern "C" int BdSendTo(int socket, const BdSocketAddress *destination, unsigned short, const char *, int)
+// Datagrams go to other players only, whose addresses come from the online server's sessions: without a server there
+// are none. The original's own servers are never among them, since their names have no address (above).
+extern "C" int BdSendTo(int socket, const BdSocketAddress *destination, unsigned short port, const char *data, int size)
 {
+	if (OnlineService_Active())
+		return BdSendToImpl(socket, destination, port, data, size);
 	if (socket == -1)
 		return -10;
 	return destination->family == 2 || destination->family == 23 ? -5 : -1;

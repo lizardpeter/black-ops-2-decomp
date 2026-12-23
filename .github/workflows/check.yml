@@ -44,6 +44,17 @@ jobs:
       - run: python3 tools/external/check.py
       - run: python3 tools/external/extent.py
 
+  # The online server (docs/online-server.md)
+  online-server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+
   differential:
     runs-on: ubuntu-latest
     env:

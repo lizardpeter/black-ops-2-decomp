@@ -107,8 +107,7 @@ static int SendError(int error, bool v6)
 	}
 }
 
-extern "C" int BdSendTo(int socket, const BdSocketAddress *destination, unsigned short port,
-                        const char *data, int size)
+int BdSendToImpl(int socket, const BdSocketAddress *destination, unsigned short port, const char *data, int size)
 {
 	if (socket == -1)
 		return -10;
@@ -146,5 +145,10 @@ extern "C" int BdSendTo(int socket, const BdSocketAddress *destination, unsigned
 	bdDatagramBytesSent += static_cast<int>(static_cast<unsigned>(sent) + overhead);
 	++bdDatagramsSent;
 	return sent;
+}
+
+extern "C" int BdSendTo(int socket, const BdSocketAddress *destination, unsigned short port, const char *data, int size)
+{
+	return BdSendToImpl(socket, destination, port, data, size);
 }
 #endif
