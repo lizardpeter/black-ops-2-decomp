@@ -2133,6 +2133,21 @@ t6mp_msstore	14045BB40	matches	src/universal/com_expressions_eval_store.cpp	GetE
 t6mp_msstore	14045BC10	matches	src/universal/com_expressions_eval_store.cpp	Expression_ErrorOutputLimited; tests/differential/test_com_expressions_eval_store.py
 t6mp_msstore	14045BC90	matches	src/universal/com_expressions_eval_store.cpp	Expression_Error; tests/differential/test_com_expressions_eval_store.py
 t6mp_msstore	14045BD80	matches	src/universal/com_expressions_eval_store.cpp	Expression_Warn; tests/differential/test_com_expressions_eval_store.py
+t6mp_msstore	14045BF90	matches	src/universal/com_files_store.cpp	FS_GetCurrentThread; tests/differential/test_com_files_store.py
+t6mp_msstore	14045C520	matches	src/universal/com_files_store.cpp	FS_FCloseFile; tests/differential/test_com_files_store.py
+t6mp_msstore	14045C6E0	matches	src/universal/com_files_store.cpp	FS_FOpenFileWriteToDirForThread; tests/differential/test_com_files_store.py
+t6mp_msstore	14045CA70	matches	src/universal/com_files_store.cpp	FS_PureIgnoreFiles; tests/differential/test_com_files_store.py
+t6mp_msstore	14045DD60	matches	src/universal/com_files_store.cpp	FS_Delete; tests/differential/test_com_files_store.py
+t6mp_msstore	14045DDF0	matches	src/universal/com_files_store.cpp	FS_Read; tests/differential/test_com_files_store.py
+t6mp_msstore	14045DEF0	matches	src/universal/com_files_store.cpp	FS_Write; tests/differential/test_com_files_store.py
+t6mp_msstore	14045DFA0	matches	src/universal/com_files_store.cpp	FS_Printf; tests/differential/test_com_files_store.py
+t6mp_msstore	14045E030	matches	src/universal/com_files_store.cpp	FS_WriteFile; tests/differential/test_com_files_store.py
+t6mp_msstore	14051F3F0	matches	src/ddl/ddl_api_store.cpp	DDL_WriteUIntValueIfChanged; tests/differential/test_ddl_api_store.py
+t6mp_msstore	14051F470	matches	src/ddl/ddl_api_store.cpp	DDL_WriteIntValueInternal; tests/differential/test_ddl_api_store.py
+t6mp_msstore	14051F6D0	matches	src/ddl/ddl_api_store.cpp	DDL_SetInt; tests/differential/test_ddl_api_store.py
+t6mp_msstore	14051FA20	matches	src/ddl/ddl_api_store.cpp	DDL_SetValue; tests/differential/test_ddl_api_store.py
+t6mp_msstore	14051FC80	matches	include/ddl/ddl_state.h	DDL_GetUInt; tests/differential/test_ddl_api_store.py
+t6mp_msstore	14051FD70	matches	src/ddl/ddl_api_store.cpp	DDL_ReadInt64ValueInternal; tests/differential/test_ddl_api_store.py
 t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
 t6zm_msstore	1400A9AB0	matches	src/aim_assist/aim_assist.cpp	AimAssist_VirtualToScreenX (name made up; the same code as Store MP 1400A9AB0 (tools/match/twins.py)
