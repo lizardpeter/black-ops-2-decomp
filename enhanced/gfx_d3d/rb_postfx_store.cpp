@@ -1,13 +1,15 @@
-// gfx_d3d/rb_postfx.cpp, enhanced, Direct3D (P0116; Store MP and ZM): the bloom.
+// gfx_d3d/rb_postfx.cpp, enhanced, Direct3D (P0116, P0124; Store MP and ZM): the bloom.
 //
 // - B0079: a convolution nothing read is not drawn: one full-screen pass a frame less, the same picture.
 // - B0078: r_bloomHiQuality's first pass takes its sixteen taps on an even grid. Its shader's weights (1/16 and 7/16 on
 //   each axis) are the binomial row 1 7 21 35 35 21 7 1 read in pairs, whose centres are 0.875 and 2.625 texels out; the
 //   original has 2.875 for two of the four rows.
+// - B0205: above 720 lines the scene is brought to 720 first, so the first pass misses no pixel and glows don't flicker.
 // The rest is src/gfx_d3d/rb_postfx_store.cpp. The Vulkan renderer's is in enhanced/gfx_vk/rb_postfx.cpp.
 #if defined(T6_STORE) && !defined(T6_VULKAN)
 #define T6_SOURCE "gfx_d3d/rb_postfx.cpp"
 #include "gfx_d3d/r_store_local.h"
+#include "enhanced/render_targets.h"
 
 // src/gfx_d3d/rb_postfx_store.cpp
 void RB_AdditionalPostFX(const GfxViewInfo *viewInfo);
@@ -172,14 +174,33 @@ void RB_BloomLDR(const GfxViewInfo *viewInfo)
     RB_SetBloomRemapConstants(&bloom);
     const bool hiQuality=store_r_bloomHiQuality!=nullptr?Dvar_GetBool(store_r_bloomHiQuality):false;
 
+    // P0124 (B0205): the scene on 720 lines first, the size the taps below are for. Four taps a quarter of a line of the
+    // new size out read every pixel of a scene of up to 2880 lines. The material is the one that averages and no more;
+    // the next pass's shader also squares and remaps the average, so it can't be the one that shrinks.
+    unsigned char source=7;
+    if(store_renderTargets[BLOOM_SOURCE_TARGET].image!=nullptr){
+        Store_SetPassTarget(BLOOM_SOURCE_TARGET);
+        Store_ClearTargetOnceForMultiGpu(BLOOM_SOURCE_TARGET,&gfxCmdBufContext.state->prim.device);
+        ++gfxCmdBufSourceState.constVersions[107];
+        gfxCmdBufSourceState.input.codeImages[28]=*sceneImage;
+        const float x=0.25f/Store_TargetWidth(BLOOM_SOURCE_TARGET);
+        const float y=0.25f/Store_TargetHeight(BLOOM_SOURCE_TARGET);
+        gfxCmdBufSourceState.input.consts[107][0]=-x;
+        gfxCmdBufSourceState.input.consts[107][1]=-y;
+        gfxCmdBufSourceState.input.consts[107][2]=x;
+        gfxCmdBufSourceState.input.consts[107][3]=y;
+        Store_BloomFilter(rgp.bloomDownsampleConvolution);
+        source=BLOOM_SOURCE_TARGET;
+    }
+
     // the scene into target 38: sixteen taps with r_bloomHiQuality, four without
     Store_SetPassTarget(38);
     Store_ClearTargetOnceForMultiGpu(38,&gfxCmdBufContext.state->prim.device);
     ++gfxCmdBufSourceState.constVersions[107];
-    gfxCmdBufSourceState.input.codeImages[28]=*sceneImage;
+    gfxCmdBufSourceState.input.codeImages[28]=source==7?*sceneImage:store_renderTargets[source].image;
     {
-        const float width=Store_TargetWidth(7);
-        const float height=Store_TargetHeight(7);
+        const float width=Store_TargetWidth(source);
+        const float height=Store_TargetHeight(source);
         const Material *material;
         if(hiQuality){
             ++gfxCmdBufSourceState.constVersions[108];

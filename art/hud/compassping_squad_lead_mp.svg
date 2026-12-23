@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<title>A squad leader</title>
+	<defs>
+		<filter id="glow" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.79274"/></filter>
+		<linearGradient id="body" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="24">
+			<stop offset="0" stop-color="#063a58"/>
+			<stop offset="1" stop-color="#085484"/>
+		</linearGradient>
+		<linearGradient id="line" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="25">
+			<stop offset="0" stop-color="#0a5a8c"/>
+			<stop offset="1" stop-color="#0880bd"/>
+		</linearGradient>
+	</defs>
+	<path fill="none" stroke="#000609" stroke-width="3.61" stroke-opacity="0.94" filter="url(#glow)" d="M16.63 8.28L23.28 20.03L23.28 24.13L18.05 24.13L17.08 21.86L15.63 21.86L14.66 24.13L9.44 24.13L9.44 20.03L16.08 8.28Z"/>
+	<path fill="url(#body)" fill-opacity="0.4" d="M16.63 8.28L23.28 20.03L23.28 24.13L18.05 24.13L17.08 21.86L15.63 21.86L14.66 24.13L9.44 24.13L9.44 20.03L16.08 8.28Z"/>
+	<path fill="none" stroke="url(#line)" stroke-width="2.27" d="M16.63 8.28L23.28 20.03L23.28 24.13L18.05 24.13L17.08 21.86L15.63 21.86L14.66 24.13L9.44 24.13L9.44 20.03L16.08 8.28Z"/>
+</svg>

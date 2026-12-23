@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>A Hunter Killer drone</title>
+	<path fill="#ffffff" fill-opacity="0.45" d="M30.2 24.9L13 30.2L12.9 32.1L29.4 27.6Z"/>
+	<path fill="none" stroke="#ffffff" stroke-width="1.1" stroke-opacity="0.87" d="M30.2 24.9L13 30.2L12.9 32.1L29.4 27.6Z"/>
+	<path fill="#ffffff" fill-opacity="0.45" d="M34.8 24.9L52 30.2L52.1 32.1L35.6 27.6Z"/>
+	<path fill="none" stroke="#ffffff" stroke-width="1.1" stroke-opacity="0.87" d="M34.8 24.9L52 30.2L52.1 32.1L35.6 27.6Z"/>
+	<path fill="#ffffff" fill-opacity="0.38" d="M32.5 18.4L31.6 18.6L30.8 21.5L30.8 27.5L31.5 33L31.6 42L33.4 42L33.5 33L34.2 27.5L34.2 21.5L33.4 18.6Z"/>
+	<path fill="none" stroke="#ffffff" stroke-width="1.1" stroke-opacity="0.87" d="M32.5 18.4L31.6 18.6L30.8 21.5L30.8 27.5L31.5 33L31.6 42L33.4 42L33.5 33L34.2 27.5L34.2 21.5L33.4 18.6Z"/>
+	<path fill="#ffffff" fill-opacity="0.8" d="M31 41.4H34L37.6 43.8H27.4Z"/>
+</svg>
