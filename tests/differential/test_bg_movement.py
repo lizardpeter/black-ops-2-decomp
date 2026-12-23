@@ -11,9 +11,6 @@ import symbols
 from harness import OBJECTS
 from test_bg_pmove import DEFS, IMPORTS, VARIANTS, atof, f32, i32, rd  # noqa: F401
 
-# the addresses below are Store MP's; Zombies' and Campaign's are shown to be the same code (tools/match/twins.py)
-BUILDS = ["t6mp_msstore"]
-
 BUILD = "t6mp_msstore"
 PS, PM, PML = OBJECTS, OBJECTS + 0x4000, OBJECTS + 0x6000
 DVARS = OBJECTS + 0x7000

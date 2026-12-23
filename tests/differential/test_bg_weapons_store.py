@@ -6,6 +6,7 @@ definition, up to 63 attachments and attachment uniques (some slots empty), and 
 weapons. What the functions call is made up by auto(); the fakes here return weapons the player holds as often as not,
 so that the searches of the held weapons end in every way.
 """
+import functools
 import random
 import struct
 
@@ -13,7 +14,7 @@ from auto import POOL, auto
 from test_bg_pmove import IMPORTS
 
 # the addresses below are Store MP's; Zombies' and Campaign's are shown to be the same code (tools/match/twins.py)
-BUILDS = ["t6mp_msstore"]
+auto = functools.partial(auto, builds=["t6mp_msstore"])
 
 PS, PM, DVARS, TEXT = POOL, POOL + 0x4000, POOL + 0x6000, POOL + 0x8000
 VARIANTS, DEFS, ATTACHMENTS, UNIQUES, LISTS = (POOL + 0x10000 + k for k in (0, 0x2000, 0xA000, 0xB000, 0xC000))

@@ -17,7 +17,7 @@ original's code in the Store build under test (tests/differential/store_globals.
 
 args: one letter per argument: i int, u small non-negative int, b bool, f float, q 64-bit integer, p pointer to made-up
 memory, s string (from `strings`), e scr_entref_t (what a script command is called on), 0 zero. ret: the return type (harness.Machine.call), read from the name when it has
-one. keep: names of callees to run for real. pointers: the
+one. keep: names of callees to run for real. builds: only for these (a test with one build's addresses in it). pointers: the
 share of made-up memory that is pointers (more for a function that follows several). setup(w, rnd) runs last and can place what a case needs.
 """
 import random
@@ -178,8 +178,10 @@ class Code:
 
 
 def auto(name, args=None, ret=None, calls=None, keep=(), seeds=64, strings=("", "none", "axis", "allies", "default"),
-         setup=None, values=(), fakes=None, observe=None, imports=None, area=0x400, ranges=None, pointers=0.35):
+         setup=None, values=(), fakes=None, observe=None, imports=None, area=0x400, ranges=None, pointers=0.35, builds=None):
     build = store_globals.store_build()
+    if builds and build not in builds:
+        return {"name": name, "ret": ret or "void", "builds": list(builds), "inputs": []}
     hit = symbols.resolve(build, name)
     case = {"name": name, "ret": ret or "void", "builds": [build], "inputs": []}
     if hit is None:

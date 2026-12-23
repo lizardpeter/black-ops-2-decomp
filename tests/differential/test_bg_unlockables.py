@@ -9,6 +9,7 @@ functions over them (Store MP), with auto() (its docstring has the method) and s
 - EmblemSet, the command line, string tables and the parser's state are placed in the harness's objects region; the
   item, challenge and weapon option tables are the exe's own, filled in around the index an input uses.
 """
+import functools
 import random
 import struct
 
@@ -19,7 +20,7 @@ from harness import OBJECTS, TLS_BLOCK
 from store_globals import store_build
 
 # the addresses below are Store MP's; Zombies' and Campaign's are shown to be the same code (tools/match/twins.py)
-BUILDS = ["t6mp_msstore"]
+auto = functools.partial(auto, builds=["t6mp_msstore"])
 
 MEMBERS, DDL, DVARS, TEXT, LOG = (OBJECTS + o for o in (0x80000, 0x81000, 0x82000, 0x83000, 0x90000))
 VALUES, CMDARGS, ARGV, ARGTEXT = (OBJECTS + o for o in (0xA0000, 0xA1000, 0xA5000, 0xA6000))
