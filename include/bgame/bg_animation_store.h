@@ -10,7 +10,15 @@ struct entityState_s;
 
 struct scr_anim_s
 {
-	const unsigned char *linkPointer;  // or index and tree, two shorts
+	union
+	{
+		const unsigned char *linkPointer;
+		struct
+		{
+			unsigned short index;
+			unsigned short tree;
+		};
+	};
 };
 
 struct animation_s

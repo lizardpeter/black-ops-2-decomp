@@ -91,9 +91,13 @@ struct AmmoClip
 struct objective_t
 {
 	int state;  // objectiveState_t
-	unsigned char unknown4[0x30 - 0x4];  // origin, entNum ..
+	vec3_t origin;
+	short entNum;
+	vec2_t size;
+	unsigned char unknown1C[0x30 - 0x1C];  // icon ..
 };
 static_assert(sizeof(objective_t) == 0x30, "objective_t");
+static_assert(__builtin_offsetof(objective_t, size) == 0x14, "objective_t.size");
 
 struct playerState_s
 {
@@ -136,7 +140,10 @@ struct playerState_s
 	unsigned char unknown15A[0x15C - 0x15A];
 	int predictableEvents[4];
 	unsigned int predictableEventParms[4];
-	unsigned char unknown17C[0x1A0 - 0x17C];
+	short unpredictableEventSequence;
+	short unpredictableEventSequenceOld;
+	int unpredictableEvents[4];
+	unsigned int unpredictableEventParms[4];
 	int clientNum;  // ClientNum_t; Demo_ReadPacketClients 1405EC8E0 compares it with the client's number
 	Weapon offHandWeapon;
 	unsigned char unknown1A8[0x1B8 - 0x1A8];
@@ -194,7 +201,9 @@ struct playerState_s
 	unsigned char unknown574[0x580 - 0x574];
 	int weapAnim;
 	int weapAnimLeft;
-	unsigned char unknown588[0x5B8 - 0x588];
+	unsigned char unknown588[0x5B0 - 0x588];
+	float dofViewmodelStart;
+	float dofViewmodelEnd;
 	int waterlevel;
 	int smokeColorIndex;
 	unsigned char unknown5C0[0x5EC - 0x5C0];
@@ -383,7 +392,9 @@ struct WeaponDef
 	unsigned char unknown50C[T6_OFF(0x10, 0x10)];
 	int crawlOutFireTime;
 	int crawlOutTime;
-	unsigned char unknown524[T6_OFF(0x3C, 0x3C)];
+	unsigned char unknown524[T6_OFF(0x28, 0x28)];
+	int fuseTime;
+	unsigned char unknown550[T6_OFF(0x10, 0x10)];
 	unsigned int stackFire;
 	unsigned char unknown564[T6_OFF(0x4, 0x4)];
 	float stackFireAccuracyDecay;
@@ -422,7 +433,9 @@ struct WeaponDef
 	bool bUseAsMelee;
 	unsigned char unknown751[T6_OFF(0x3, 0x3)];
 	bool isHoldUseGrenade;
-	unsigned char unknown755[T6_OFF(0x53, 0x6B)];
+	unsigned char unknown755[T6_OFF(0x17, 0x2B)];
+	int guidedMissileType;  // guidedMissileType_t
+	unsigned char unknown770[T6_OFF(0x38, 0x3C)];
 	float fAdsGunKickAccel;
 	float fAdsGunKickSpeedMax;
 	float fAdsGunKickSpeedDecay;
@@ -462,6 +475,8 @@ static_assert(__builtin_offsetof(WeaponDef, fAdsGunKickAccel) == T6_OFF(0x7A8, 0
 static_assert(__builtin_offsetof(WeaponDef, fHipGunKickAccel) == T6_OFF(0x7FC, 0xA38), "WeaponDef.fHipGunKickAccel");
 static_assert(__builtin_offsetof(WeaponDef, fAdsViewKickCenterDuckedScale) == T6_OFF(0x828, 0xA64), "WeaponDef.fAdsViewKickCenterDuckedScale");
 static_assert(__builtin_offsetof(WeaponDef, playerAnimType) == T6_OFF(0x18, 0x30), "WeaponDef.playerAnimType");
+static_assert(__builtin_offsetof(WeaponDef, guidedMissileType) == T6_OFF(0x76C, 0x9A4), "WeaponDef.guidedMissileType");
+static_assert(__builtin_offsetof(WeaponDef, fuseTime) == T6_OFF(0x54C, 0x718), "WeaponDef.fuseTime");
 static_assert(__builtin_offsetof(WeaponDef, weapType) == T6_OFF(0x1C, 0x34), "WeaponDef.weapType");
 static_assert(__builtin_offsetof(WeaponDef, unlimitedAmmo) == T6_OFF(0x3E0, 0x590), "WeaponDef.unlimitedAmmo");
 static_assert(__builtin_offsetof(WeaponDef, damageRange) == T6_OFF(0x3FC, 0x5AC), "WeaponDef.damageRange");
@@ -578,7 +593,7 @@ struct WeaponVariantDef
 	WeaponAttachmentUnique **attachmentUniques;
 	unsigned char unknown20[T6_OFF(0x1B0, 0x1C8)];
 	int altWeaponIndex;
-	unsigned char unknown1D4[T6_OFF(0x4, 0x4)];
+	int iAttachments;  // a bit an attachment, for a weapon whose attachments are built in
 	bool bIgnoreAttachments;
 	unsigned char unknown1D9[T6_OFF(0x3, 0x3)];
 	int iClipSize;
