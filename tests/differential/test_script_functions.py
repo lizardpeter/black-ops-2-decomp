@@ -612,7 +612,8 @@ CASES += [
     case("GScr_GetXPScaled", setup=lambda w, rnd: dvar(w, rnd, 0x141F04918, DVARS, kinds=(2, 2, 6), values=(1, 2, 3, 0),
                                                        texts=(b"1.5", b"0.5", b""))),
     case("GScr_MissileDroneSetVisible", setup=lambda w, rnd: weapons(w, rnd)),
-    case("GScr_GetWeaponStatIndex", fakes={"G_GetBaseWeaponItemIndex": lambda mu: made["rnd"].choice((0xFFFFFFFF, 0, 7))}, seeds=300),
+    case("GScr_GetWeaponStatIndex", ranges={0: (0, 5)},
+         fakes={"G_GetBaseWeaponItemIndex": lambda mu: made["rnd"].choice((0xFFFFFFFF, 0, 7))}, seeds=300),
 ]
 CASES += [case(name, fakes={"GetEntity": maybe_none}) for name in ("GScr_SetBurn", "GScr_SetElectrified", "GScr_SetWaterDrops")]
 CASES += [with_entity(name) for name in ENTITY_ARGUMENTS]
