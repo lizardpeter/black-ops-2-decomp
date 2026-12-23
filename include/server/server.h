@@ -41,7 +41,9 @@ struct server_t
 	int start_frameTime;
 	int checksumFeed;
 #ifdef T6_STORE
-	unsigned char unknown20[0x2610 - 0x20];  // models ..
+	unsigned char unknown20[0x1024 - 0x20];  // models ..
+	unsigned short configstrings[2805];  // the script strings (MAX_CONFIGSTRINGS on the server)
+	unsigned char unknown260E[2];
 	svEntity_s svEntities[MAX_GENTITIES];
 #else
 	unsigned char unknown20[0x9E10 - 0x20];  // models ..
@@ -75,6 +77,7 @@ struct server_t
 #ifdef T6_STORE
 static_assert(sizeof(server_t) == 0x16090, "server_t");
 static_assert(__builtin_offsetof(server_t, allowNetPackets) == 0x11, "server_t.allowNetPackets");  // SV_RunEventLoop 1403D8010
+static_assert(__builtin_offsetof(server_t, configstrings) == 0x1024, "server_t.configstrings");  // SV_SetConfigstring 1403D2300
 static_assert(__builtin_offsetof(server_t, svEntities) == 0x2610, "server_t.svEntities");  // SpectatorThink 140259FBB
 static_assert(__builtin_offsetof(server_t, gentities) == 0xA610, "server_t.gentities");
 static_assert(__builtin_offsetof(server_t, gameActorSize) == 0xA638, "server_t.gameActorSize");

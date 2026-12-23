@@ -2084,6 +2084,22 @@ t6mp_msstore	1402806B0	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	Play
 t6mp_msstore	140282850	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	PlayerCmd_SetRank; tests/differential/test_client_script_commands.py
 t6mp_msstore	140283F70	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	PlayerCmd_UnlinkFromMissile; tests/differential/test_client_script_commands.py
 t6mp_msstore	140284640	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	PlayerCmd_SetHeldWeaponModel; tests/differential/test_client_script_commands.py
+t6mp_msstore	14028EEB0	matches	src/game/g_hudelem_store.cpp	HudElem_SetEnumString; tests/differential/test_hudelem_commands.py
+t6mp_msstore	140291910	matches	src/game/g_hudelem_store.cpp	HECmd_SetText; tests/differential/test_hudelem_commands.py
+t6mp_msstore	140291990	matches	src/game/g_hudelem_store.cpp	HECmd_ClearAllTextAfterHudElem; tests/differential/test_hudelem_commands.py
+t6mp_msstore	140291A00	matches	src/game/g_hudelem_store.cpp	HECmd_SetMaterial; tests/differential/test_hudelem_commands.py
+t6mp_msstore	1402920B0	matches	src/game/g_hudelem_store.cpp	HECmd_SetWaypoint; tests/differential/test_hudelem_commands.py
+t6mp_msstore	1402921F0	matches	src/game/g_hudelem_store.cpp	HECmd_FadeOverTime; tests/differential/test_hudelem_commands.py
+t6mp_msstore	140292500	matches	src/game/g_hudelem_store.cpp	HECmd_MoveOverTime; tests/differential/test_hudelem_commands.py
+t6mp_msstore	140292740	matches	src/game/g_hudelem_store.cpp	HECmd_SetGameTypeString; tests/differential/test_hudelem_commands.py
+t6mp_msstore	140292860	matches	src/game/g_hudelem_store.cpp	HECmd_SetPulseFX; tests/differential/test_hudelem_commands.py
+t6mp_msstore	140292D20	matches	src/game/g_hudelem_store.cpp	HECmd_GetTextWidth; tests/differential/test_hudelem_commands.py
+t6mp_msstore	140307970	matches	src/game_mp/g_utils_mp_store.cpp	G_FindConfigstringIndex; tests/differential/test_hudelem_commands.py
+t6mp_msstore	140307AA0	matches	src/game_mp/g_utils_mp_store.cpp	G_LocalizedStringIndex; tests/differential/test_hudelem_commands.py
+t6mp_msstore	140307C40	matches	src/game_mp/g_utils_mp_store.cpp	G_MaterialIndex; tests/differential/test_hudelem_commands.py
+t6mp_msstore	140307D70	matches	src/game_mp/g_utils_mp_store.cpp	G_ModelIndex; tests/differential/test_hudelem_commands.py
+t6mp_msstore	1403084E0	matches	src/game_mp/g_utils_mp_store.cpp	G_RumbleIndex; tests/differential/test_hudelem_commands.py
+t6mp_msstore	140309E20	matches	src/game_mp/g_utils_mp_store.cpp	G_InitGentity; tests/differential/test_hudelem_commands.py
 t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
 t6zm_msstore	1400A9AB0	matches	src/aim_assist/aim_assist.cpp	AimAssist_VirtualToScreenX (name made up; the same code as Store MP 1400A9AB0 (tools/match/twins.py)

@@ -30,15 +30,52 @@ union hudelem_color_t
 // A HUD element as the snapshot carries it (0x7C bytes, no pointers: the same in every build).
 struct hudelem_s
 {
-	unsigned char unknown0[0x18];  // x, y, z .. fontScaleStartTime
+	float x;
+	float y;
+	float z;
+	float fontScale;
+	float fromFontScale;
+	int fontScaleStartTime;
 	hudelem_color_t color;
 	hudelem_color_t fromColor;     // what a fade starts from
 	int fadeStartTime;
-	unsigned char unknown24[0x54 - 0x24];
+	int scaleStartTime;
+	float fromX;
+	float fromY;
+	int moveStartTime;
+	int time;
+	int duration;
+	float value;
+	float sort;
+	hudelem_color_t glowColor;
+	int fxBirthTime;
+	unsigned int flags;
+	short targetEntNum;
+	short fontScaleTime;
 	short fadeTime;                // milliseconds
-	unsigned char unknown56[0x70 - 0x56];  // label .. fxRedactDecayDuration
+	short label;
+	short width;
+	short height;
+	short fromWidth;
+	short fromHeight;
+	short scaleTime;
+	short moveTime;
+	short text;
+	unsigned short fxLetterTime;
+	unsigned short fxDecayStartTime;
+	unsigned short fxDecayDuration;
+	unsigned short fxRedactDecayStartTime;
+	unsigned short fxRedactDecayDuration;
 	unsigned char type;            // 0: not in use (MSG_ReadDeltaHudElems clears the elements after the last in use)
-	unsigned char unknown71[0x7C - 0x71];
+	unsigned char font;
+	unsigned char alignOrg;
+	unsigned char alignScreen;
+	unsigned char materialIndex;
+	unsigned char offscreenMaterialIdx;
+	unsigned char fromAlignOrg;
+	unsigned char fromAlignScreen;
+	unsigned char soundID;
+	char ui3dWindow;
 };
 static_assert(sizeof(hudelem_s) == 0x7C, "hudelem_s");
 static_assert(__builtin_offsetof(hudelem_s, type) == 0x70, "hudelem_s.type");
@@ -208,7 +245,8 @@ struct playerState_s
 	float dofViewmodelEnd;
 	int waterlevel;
 	int smokeColorIndex;
-	unsigned char unknown5C0[0x5EC - 0x5C0];
+	int hudElemLastAssignedSoundID;
+	unsigned char unknown5C4[0x5EC - 0x5C4];
 	objective_t objective[32];
 	int deltaTime;
 	unsigned char unknownBF0[0xBFC - 0xBF0];  // killCamEntity, killCamTargetEntity, introShotsFired

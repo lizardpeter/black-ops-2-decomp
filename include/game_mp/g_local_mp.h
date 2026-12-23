@@ -323,7 +323,9 @@ struct gentity_t
 	unsigned char physicsObject;
 	unsigned char unknown18B[0x18E - 0x18B];
 	unsigned char handler;
-	unsigned char unknown18F[0x192 - 0x18F];
+	unsigned char unknown18F[0x190 - 0x18F];
+	unsigned char avoidHandle;
+	unsigned char unknown191[0x192 - 0x191];
 	unsigned short classname;
 	unsigned short target;
 	unsigned short targetname;
@@ -332,7 +334,8 @@ struct gentity_t
 	int spawnflags;
 	int flags;
 	int eventTime;
-	unsigned char unknown1AC[0x1BC - 0x1AC];
+	int freeAfterEvent;
+	unsigned char unknown1B0[0x1BC - 0x1B0];
 	EntHandle parent;
 	int nextthink;
 	int health;
@@ -379,7 +382,8 @@ struct gentity_t
 	XAnimTree_s *pAnimTree;
 	unsigned char unknown338[0x350 - 0x338];
 	gentity_t *nextFree;
-	unsigned char unknown358[0x368 - 0x358];
+	int birthTime;
+	unsigned char unknown35C[0x368 - 0x35C];
 #else
 	entityShared_t r;
 	unsigned char unknown100[0x18C - 0xF8 - sizeof(entityShared_t)];

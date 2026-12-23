@@ -1,0 +1,182 @@
+// game_mp/g_utils_mp.cpp, Store build: the names the server gives numbers (config strings), and new entities. Each
+// comment gives the server's address and the Store MP's.
+#define T6_SOURCE "game_mp/g_utils_mp.cpp"
+#ifdef T6_STORE
+#include "game/g_script_args_store.h"
+
+unsigned int SL_FindLowercaseString(const char *str);
+unsigned int SL_FindStringOfSize(const char *str, unsigned int len);
+struct XModel *SV_XModelGet(const char *name);
+
+extern XModel *cached_models[MAX_MODELS];
+extern const dvar_t *loc_warnings;
+extern const dvar_t *loc_warningsAsErrors;
+extern const dvar_t *tu14_initialize_groundEntityNum;
+
+enum { CS_LOWERCASE = 0x3F1 };  // name made up: config strings from here on ignore case
+enum { AVOID_HANDLE_NONE = 'a' };  // gentity_t.avoidHandle: 97 handles, this is none of them
+
+// 006ED430  server_mp/sv_init_mp.cpp (inlined)
+static unsigned int SV_GetConfigstringConst(int index)
+{
+	return sv.configstrings[index];
+}
+
+// 008362B0  clientscript/cscr_stringlist.cpp (inlined)
+static unsigned int SL_FindString(const char *str)
+{
+	int len = 0;
+	while (str[len])
+		++len;
+	return SL_FindStringOfSize(str, len + 1);
+}
+
+// name made up: the search the functions below have inlined: the name's number, or the first free one
+static int FindConfigstring(unsigned int name, int start, int max, bool &found)
+{
+	int i = 1;
+	for (; i < max; ++i)
+	{
+		unsigned int string = SV_GetConfigstringConst(start + i);
+		if (string == scr_const._)
+			break;
+		if (string == name)
+		{
+			found = true;
+			return i;
+		}
+	}
+	found = false;
+	return i;
+}
+
+// 00641300 (inlined here with create set): G_FindConfigstringIndex, once the name isn't empty
+static int G_AddConfigstring(const char *name, unsigned int string, int start, int max)
+{
+	bool found;
+	int i = FindConfigstring(string, start, max, found);
+	if (found)
+		return i;
+	if (i == max)
+		Com_Error(ERR_DROP, "\x15G_FindConfigstringIndex: overflow (%d): '%s'", start, name);
+	SV_SetConfigstring(start + i, name);
+	return i;
+}
+
+// 00641300 (140307970): a name's number among the config strings from start on. A new name gets one with create set;
+// without, it is an error, or 0 when there is no message for one
+int G_FindConfigstringIndex(const char *name, int start, int max, int create, const char *errormsg)
+{
+	if (!name || !*name)
+		return 0;
+	unsigned int string = start < CS_LOWERCASE ? SL_FindString(name) : SL_FindLowercaseString(name);
+	bool found;
+	int i = FindConfigstring(string, start, max, found);
+	if (found)
+		return i;
+	if (create)
+	{
+		if (i == max)
+			Com_Error(ERR_DROP, "\x15G_FindConfigstringIndex: overflow (%d): '%s'", start, name);
+		SV_SetConfigstring(start + i, name);
+		return i;
+	}
+	if (errormsg)
+		SCR_ERROR(va("%s \"%s\" not precached", errormsg, name));
+	return 0;
+}
+
+// 00641430 (140307AA0): with loc_warnings set and loc_warningsAsErrors clear, a string that isn't precached is added
+int G_LocalizedStringIndex(const char *string)
+{
+	if (!*string)
+		return 0;
+	int create = level.initializing;
+	const char *errormsg = "localized string";
+	bool warnings = Dvar_GetBool(loc_warnings);
+	bool warningsAsErrors = Dvar_GetBool(loc_warningsAsErrors);
+	if (!create)
+	{
+		if (!warnings)
+			create = 1;
+		else if (!warningsAsErrors)
+			errormsg = nullptr;
+	}
+	int index = G_FindConfigstringIndex(string, CS_LOCALIZED_STRINGS, MAX_LOCALIZED_STRINGS, create, errormsg);
+	if (!index && !create && warnings && !warningsAsErrors && *string)
+		return G_AddConfigstring(string, SL_FindString(string), CS_LOCALIZED_STRINGS, MAX_LOCALIZED_STRINGS);
+	return index;
+}
+
+// 00641730 (140307C40)
+int G_MaterialIndex(const char *name)
+{
+	int initializing = level.initializing;
+	char shaderName[64];  // a longer name writes past it: only the server's asserts check
+	int length = 0;
+	do
+		shaderName[length] = name[length];
+	while (name[length++]);
+	for (char *c = shaderName; *c; ++c)
+	{
+		if (*c >= 'A' && *c <= 'Z')
+			*c += 'a' - 'A';
+	}
+	if (!shaderName[0])
+		return 0;
+	bool found;
+	int i = FindConfigstring(SL_FindLowercaseString(shaderName), CS_MATERIALS, MAX_MATERIALS, found);
+	if (found)
+		return i;
+	if (!initializing)
+	{
+		SCR_ERROR(va("%s \"%s\" not precached", "material", shaderName));
+		return 0;
+	}
+	if (i == MAX_MATERIALS)
+		Com_Error(ERR_DROP, "\x15G_FindConfigstringIndex: overflow (%d): '%s'", CS_MATERIALS, shaderName);
+	SV_SetConfigstring(CS_MATERIALS + i, shaderName);
+	return i;
+}
+
+// 00641920 (140307D70)
+int G_ModelIndex(const char *name)
+{
+	if (!*name)
+		return 0;
+	bool found;
+	int i = FindConfigstring(SL_FindLowercaseString(name), CS_MODELS, MAX_MODELS, found);
+	if (found)
+		return i;
+	if (!level.initializing)
+		SCR_ERROR(va("model '%s' not precached", name));
+	if (i == MAX_MODELS)
+		Com_Error(ERR_DROP, "\x15G_ModelIndex: overflow");
+	cached_models[i] = SV_XModelGet(name);
+	SV_SetConfigstring(CS_MODELS + i, name);
+	return i;
+}
+
+// 00642B10 (1403084E0)
+int G_RumbleIndex(const char *name)
+{
+	if (!name || !*name)
+		return 0;
+	return G_AddConfigstring(name, SL_FindLowercaseString(name), CS_RUMBLES, MAX_RUMBLES);
+}
+
+// 00643770 (140309E20)
+void G_InitGentity(gentity_t *e)
+{
+	e->nextFree = nullptr;
+	e->r.inuse = 1;
+	Scr_SetString(&e->classname, scr_const.noclass);
+	e->eventTime = 0;
+	e->avoidHandle = AVOID_HANDLE_NONE;
+	e->s.number = static_cast<int>(e - g_entities);
+	e->birthTime = level.time;
+	e->freeAfterEvent = 0;
+	if (Dvar_GetBool(tu14_initialize_groundEntityNum))
+		e->s.groundEntityNum = MAX_GENTITIES - 1;
+}
+#endif
