@@ -21,6 +21,7 @@ maps", has the rest.
 import argparse
 import multiprocessing
 import shutil
+import struct
 import sys
 from pathlib import Path
 
@@ -30,6 +31,7 @@ import x86_to_store  # noqa: E402
 import zombies_dlc5_scripts  # noqa: E402
 
 PACK, PACK_ZONE = 'mod_load', 'dlc5_load_zm'
+IMAGE_LIST_BLOCK = 5            # XFILE_BLOCK_VIRTUAL
 
 
 def plan(port, maps):
@@ -45,6 +47,35 @@ def plan(port, maps):
     return zones, copies
 
 
+def hash_key(text):
+    """The game's hash of a KeyValuePairs' key or zone name."""
+    total = sum((0x77 + i) * ord(c) for i, c in enumerate(text.lower()))
+    return total ^ (total ^ total >> 10) >> 10
+
+
+def rename_images(zone):
+    """The list of image files the pack's zone names (a KeyValuePairs, its last asset) under the name the game loads
+    the zone by, since it looks the list up by that. The files keep their names.
+
+    What follows the name is aligned to 4 and nothing else refers to it, so only the block's size changes."""
+    old, new = PACK.encode() + b'\0', PACK_ZONE.encode() + b'\0'
+    at = zone.index(struct.pack('<Q', 0xFFFFFFFF) + old)       # the list's last pointer, "in place", then its name
+    count = struct.unpack_from('<I', zone, at + 8 - 24 + 8)[0]
+    pairs = at + 8 + len(old)
+    end = pairs + 16 * count
+    if end + count * len(old) != len(zone):
+        raise ValueError(f'the list of image files is not what the zone ends with: {end:X}, {len(zone):X}')
+    out = bytearray(zone[:at + 8] + new + zone[pairs:])
+    for i in range(count):
+        entry = at + 8 + len(new) + 16 * i + 4
+        assert struct.unpack_from('<I', out, entry)[0] == hash_key(PACK)
+        struct.pack_into('<I', out, entry, hash_key(PACK_ZONE))
+    grown = (len(new) + 3 & ~3) - (len(old) + 3 & ~3)
+    for field, more in ((0, len(new) - len(old)), (8 + 4 * IMAGE_LIST_BLOCK, grown)):       # XFile: size, blockSize[8]
+        struct.pack_into('<I', out, field, struct.unpack_from('<I', out, field)[0] + more)
+    return bytes(out)
+
+
 def convert(game, port, source, target):
     edits = added = None
     if source.stem.startswith('zm_'):
@@ -52,7 +83,11 @@ def convert(game, port, source, target):
         scripts = zombies_dlc5_scripts.MapScripts(port, source.stem, source, patch)
         edits, added = scripts.edits, scripts.added
         print(f'{source.stem}: {len(scripts.compiled)} scripts compiled', flush=True)
+    elif source.stem == PACK:
+        edits = zombies_dlc5_scripts.pack_edits(source, game / 'zone' / 'all' / zombies_dlc5_scripts.PATCH)
     zone = x86_to_store.convert(source.read_bytes(), source.stem, load.image(game / 't6mp.exe'), edits, added)
+    if source.stem == PACK:
+        zone = rename_images(zone)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(x86_to_store.write_fastfile(zone))
 

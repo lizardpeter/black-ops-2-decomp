@@ -29,8 +29,8 @@ ROWS, ROW = 48, 0x11C
 FLAGS = (2, 4, 8, 0x10, 0x20, 0x40, 0x80, 0x100, 0x1000, 0x8000)
 
 
-def register(ctx, function, flag, owned, installed, dedicated=False, used=0, files=()):
-    """The rows' bytes after the call."""
+def register(ctx, function, flag, owned, installed, dedicated=False, used=0, files=(), writes=False):
+    """The rows' bytes after the call; or with `writes` what it wrote elsewhere."""
     packs, info = (symbols.resolve(ctx.build, n)[0] for n in ("s_contentPacks", "s_contentPackInfo"))
     seen = []
     assert info
@@ -54,11 +54,14 @@ def register(ctx, function, flag, owned, installed, dedicated=False, used=0, fil
         w.write(symbols.resolve(ctx.build, "s_contentInstalled")[0], bytes([1, installed, 0]))
     got = ctx.m.call(function, [flag], "void", setup, ctx.hooks({"Com_IsDedicatedServer": lambda mu: int(dedicated)}))
     assert not isinstance(got[0], str), got[0]
-    after = bytearray(before)
+    after, elsewhere = bytearray(before), {}
     for address, data in got[2].items():        # what the call wrote
-        assert packs <= address and address + len(data) <= packs + len(after), hex(address)
+        if not packs <= address < packs + len(after):
+            assert ctx.recon.base <= address, hex(address)      # the enhanced build's own state
+            elsewhere[address] = data
+            continue
         after[address - packs:address - packs + len(data)] = data
-    return bytes(after), seen
+    return elsewhere if writes else (bytes(after), seen)
 
 
 def rows(data):
@@ -164,6 +167,8 @@ Engine = {
   GetMaps = function(...) events[#events + 1] = "maps " .. table.concat({ ... }, ",") return "the maps" end,
   ExecNow = function(controller, command) events[#events + 1] = command end,
 }
+-- as the game has it: a function for every name it doesn't know
+setmetatable(Engine, { __index = function() return function() end end })
 function require() end
 for _ = 1, 2 do assert(loadfile(arg[1]))() end  -- the menus can load it again
 local function show(t)
@@ -211,4 +216,34 @@ def check_start_locations_from_the_table(ctx):
                 assert got[m][1][location] == {str(i + 1): v for i, v in enumerate(modes)}, (count, m, location)
 
 
-CHECKS = [check_rows_as_the_original, check_dlc5_with_its_file, check_start_locations_from_the_table]
+def check_listed_when_loaded(ctx):
+    """Content_UpdateUnreleasedPack from the pack's registration on: common_zm is asked for once, when the menus'
+    Lua is there, and the maps are listed again once, when the pack's zone is finished. Without the pack: nothing."""
+    file = r"C:\Games\Black Ops II\zone\all\dlc5_load_zm.ff"
+    names, commands = symbols.resolve(ctx.build, "g_zoneNames")[0], []
+    lua, state = symbols.resolve(ctx.build, "LUI_luaVM")[0], {}
+    hooks = ctx.hooks({"Cbuf_InsertText": lambda mu: commands.append(
+        ctx.m.read_cstr(mu.reg_read(x86.UC_X86_REG_RDX)).decode())})
+
+    def frame(vm, zone):
+        def setup(w):
+            for address, value in state.items():
+                w.write(address, value)
+            w.u64(lua, vm)
+            w.write(names + 0x4C * 5, struct.pack("<64sIII", b"dlc5_load_zm", 0x80, 0, zone))
+        got = ctx.m.call(ctx.enhanced("Content_UpdateUnreleasedPack"), [], "void", setup, hooks)
+        assert not isinstance(got[0], str), got[0]
+        state.update(got[2])
+        out = commands[:]
+        commands.clear()
+        return out
+    for files in ((), (file,)):
+        state.clear()
+        state.update(register(ctx, ctx.enhanced("Content_RegisterMapPack"), 0x80, 0, 0, files=files, writes=True))
+        steps = [frame(0, 0), frame(1, 0), frame(1, 0), frame(1, 2), frame(1, 3), frame(1, 3)]
+        want = [[], ["loadcommonff"], [], [], ["loadMaps"], []] if files else [[]] * 6
+        assert steps == want, (files, steps)
+
+
+CHECKS = [check_rows_as_the_original, check_dlc5_with_its_file, check_start_locations_from_the_table,
+          check_listed_when_loaded]

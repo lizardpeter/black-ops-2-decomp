@@ -1,7 +1,7 @@
 // bgame/bg_weapons_def.cpp, enhanced (P0153; Store ZM): an attachment whose other weapon is missing has none.
 //
 // Some attachments make a second weapon out of a weapon: a grenade launcher, a masterkey, one sight of two. Its name is
-// in the attachment, and the original ends the game when a map does not have it (B0208). The unreleased Zombies maps
+// in the attachment, and the original ends the game when a map does not have it (B0209). The unreleased Zombies maps
 // were never finished in this: each lacks one to four that its upgraded weapons name (dualoptic_saritch_upgraded_zm in
 // zm_prototype), and none could start. Here such an attachment is only what it is without its second weapon.
 #if defined(T6_STORE) && defined(T6_STORE_ZM)

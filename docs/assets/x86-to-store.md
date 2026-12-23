@@ -75,4 +75,3 @@ added ones go through the same loaders, and take no part in the x86 positions th
 ## Not converted yet
 
 - **Menus** (`menufile`): the run stops at one. None of the nine maps has any.
-- *Not checked*: a converted map running in the game.

@@ -246,7 +246,8 @@ R"lua(
 -- fills, and reads the map and location tables only as the menus start, before the map packs load theirs. So the
 -- locations and their game modes are read from the table itself, whatever their number, and the list of maps is read
 -- again (the game's own loadMaps command) when a menu asks for it.
-if Engine.GetStartLocsZombie and Engine.GetGamemodesZombie and not Engine.T6EnhancedStartLocs then
+-- (rawget: Engine has a function for every name it doesn't know, so a plain test of it is always true.)
+if rawget(Engine, "GetStartLocsZombie") and not rawget(Engine, "T6EnhancedStartLocs") then
 	Engine.T6EnhancedStartLocs = true
 
 	-- the first row of the table whose columns hold these values: its cell in the last column named, "" for none

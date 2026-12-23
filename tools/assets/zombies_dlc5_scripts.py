@@ -12,7 +12,7 @@ them compiled (gsc.py), made for that map:
   main() (Scr_LoadLevel, CScr_LoadLevel). So a main() runs later here than in the port. Theirs only replace
   functions, which is already done by then, and set a dvar;
 - the functions that the scripts replace, led to the new ones where they are (gsc.edit). Where that is a script of
-  patch_zm, the map gets a copy of it, which takes the original's place while the map is loaded;
+  patch_zm, the map gets a copy of it, which takes the original's place while the map is loaded (P0152);
 - raw/maps/mp/..., scripts that take the place of the game's, on the maps with dogs, which is what they are for.
 """
 import sys
@@ -26,6 +26,7 @@ import script_to_store as S  # noqa: E402
 
 START = "port_scripts_start"
 PATCH = "patch_zm.ff"
+PACK = Path("mods", "dlc5", "mod_load.ff")
 
 
 def exports(data):
@@ -33,17 +34,33 @@ def exports(data):
     return {script.text(name): count for _, _, name, count, _ in script.exports}
 
 
+def scripts_of(source):
+    """name -> x86 script, for the scripts in one of the port's fastfiles."""
+    return S.in_zone(fastfile_encrypted.read_zone(source.read_bytes(), source.stem)["data"], 4)
+
+
+def game_scripts(patch):
+    with patch.open("rb") as file:
+        return S.in_zone(bytes(fastfile.read_zone(file)[1]), 8)
+
+
+def pack_edits(source, patch):
+    """The pack's zone is loaded for every map. Where it has a script that patch_zm has too, it gets patch_zm's, so the
+    game's own maps run as before; the nine maps get the pack's (MapScripts)."""
+    game = game_scripts(patch)
+    return {name: lambda _, name=name: game[name] for name in scripts_of(source) if name in game}
+
+
 class MapScripts:
     """edits and added: what x86_to_store.convert takes, for the map whose x86 fastfile is `source`."""
 
     def __init__(self, port, name, source, patch):
         self.name = name
-        self.own = S.in_zone(fastfile_encrypted.read_zone(source.read_bytes(), name)["data"], 4)
-        with patch.open("rb") as file:
-            self.game = S.in_zone(bytes(fastfile.read_zone(file)[1]), 8)
+        self.own, self.game = scripts_of(source), game_scripts(patch)
         self.functions = {}
-        self.added, includes, redirects, self.compiled = {}, {}, {}, []
+        includes, redirects, self.compiled = {}, {}, []
         pluto = port / "PLUTO_T6"
+        self.added = {path: S.convert(data) for path, data in scripts_of(pluto / PACK).items() if path not in self.own}
         folders = [pluto / "raw" / "scripts" / "zm", pluto / "usermaps" / name / "scripts" / "zm"]
         self.replace(pluto / "raw")
         for kind, level in ((".gsc", f"maps/mp/{name}"), (".csc", f"clientscripts/mp/{name}")):

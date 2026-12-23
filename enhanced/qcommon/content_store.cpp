@@ -8,13 +8,18 @@
 //
 // Here DLC 5 is registered right after DLC 4 when zone\all\dlc5_load_zm.ff is in the game's folder. It was never sold,
 // so the files are what decides, not the Season Pass. The rest is the game's own code: it loads dlc5_load_zm, whose map
-// and start location tables, names and pictures take the place of patch_zm's (a pack's zone ranks above it, 140212970
+// and start location tables, names and pictures take the place of patch_zm's (P0152$
 // in Store MP). docs/enhanced-build.md, "The unreleased Zombies maps", has the files.
 #if defined(T6_STORE) && defined(T6_STORE_ZM)
+#include "client/client.h"
+
 #include <string.h>
 
 bool Com_IsDedicatedServer();
 bool Content_GameHasFile(const wchar_t *path);  // enhanced/win32/win_gdk_content.cpp
+bool DB_IsZoneFinished(const char *name);       // enhanced/database/db_zone_priority.cpp
+void Cbuf_InsertText(LocalClientNum_t localClientNum, const char *text);
+extern struct lua_State *LUI_luaVM;
 
 // What the exe knows of each pack (Store ZM 140A51DB0)
 struct ContentPackInfo
@@ -52,6 +57,14 @@ constexpr unsigned int packDlc4 = 0x80, packDlc5 = 0x100;
 constexpr unsigned int packsInSeasonPass = 0x91FC;
 constexpr int productSeasonPass = 1;
 
+enum class PackState
+{
+	None,         // the player doesn't have it
+	Registered,
+	Loading,
+	Listed
+} packState;
+
 void Register(unsigned int flag, bool present)
 {
 	const ContentPackInfo *info = nullptr;
@@ -81,6 +94,27 @@ void Content_RegisterMapPack(unsigned int flag)
 {
 	Register(flag, false);
 	if (flag == packDlc4 && Content_GameHasFile(L"zone\\all\\dlc5_load_zm.ff"))
+	{
 		Register(packDlc5, true);
+		packState = PackState::Registered;
+	}
+}
+
+// Every frame (enhanced/qcommon/common.cpp). The game loads the packs' zones once common_zm is loaded, and the map menu
+// has that loaded after it has made its list of maps. For the packs that were released this is no matter, since patch_zm
+// lists their maps; this one's would only be there from the menu's second time on (B0204). So common_zm is asked for as
+// soon as the menus are there, with the map menu's own command, and the maps are listed again when the pack is in.
+void Content_UpdateUnreleasedPack()
+{
+	if (packState == PackState::Registered && LUI_luaVM)
+	{
+		Cbuf_InsertText(LOCAL_CLIENT_0, "loadcommonff");
+		packState = PackState::Loading;
+	}
+	else if (packState == PackState::Loading && DB_IsZoneFinished("dlc5_load_zm"))
+	{
+		Cbuf_InsertText(LOCAL_CLIENT_0, "loadMaps");
+		packState = PackState::Listed;
+	}
 }
 #endif

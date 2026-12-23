@@ -4,7 +4,7 @@
 // priority comes from the flag the zone was loaded with. patch_zm (flag 2, 0x41) is above a map pack's load zone
 // (0x80, 0x36) and a map (0x8000, 0x39), since the game's own patch is newer than those. For the unreleased pack it is
 // the other way round: patch_zm knows nothing of its maps, and what the pack and the maps have in common with it (the
-// tables of maps and start locations, a few scripts) is theirs because they need their own (B0207).
+// tables of maps and start locations, a few scripts) is theirs because they need their own (B0208).
 #if defined(T6_STORE) && defined(T6_STORE_ZM)
 #include <string.h>
 
@@ -14,7 +14,7 @@ struct XZoneName
 	char name[0x40];
 	unsigned int flags;
 	int size;
-	int state;
+	int state;  // 3: loaded, and its assets have taken their places
 };
 static_assert(sizeof(XZoneName) == 0x4C, "XZoneName");
 constexpr int zoneNameCount = 66;
@@ -62,6 +62,14 @@ bool IsPackLoading()
 	return g_zoneCount > 0 && !strcmp(g_zoneNames[g_zones[g_zoneCount - 1].nameIndex].name, "dlc5_load_zm");
 }
 }  // namespace
+
+bool DB_IsZoneFinished(const char *name)
+{
+	for (const XZoneName &zone : g_zoneNames)
+		if (zone.state == 3 && !strcmp(zone.name, name))
+			return true;
+	return false;
+}
 
 // Store ZM 140214510, MP 140212970
 int DB_GetZonePriority(int flag)
