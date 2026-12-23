@@ -13,6 +13,7 @@
 		<mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="64"><rect width="32" height="64" fill="url(#fall)"/></mask>
 	</defs>
 	<g mask="url(#fade)">
-		<path fill="#ffffff" transform="matrix(1 0 -0.1763 1 12.12 15.3)" d="M7.49 0L12.08 0L4.75 21.26L9.94 21.26L9.94 12.02L14.31 12.02L14.31 21.26L16.54 21.26L16.54 25.12L14.31 25.12L14.31 31.12L9.94 31.12L9.94 25.12L0 25.12L0 21.26Z"/>
+		<text font-family="Agency FB" font-weight="bold" font-size="40.85" x="0" y="0" fill="#ffffff" transform="matrix(0.9769 0 -0.1755 1 5.78 46.48)">4</text>
+		<path display="none" transform="matrix(1 0 -0.1763 1 12.12 15.3)" d="M7.49 0L12.08 0L4.75 21.26L9.94 21.26L9.94 12.02L14.31 12.02L14.31 21.26L16.54 21.26L16.54 25.12L14.31 25.12L14.31 31.12L9.94 31.12L9.94 25.12L0 25.12L0 21.26Z"/>
 	</g>
 </svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>A small card, chosen</title>
+	<defs>
+		<filter id="soft" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2"/></filter>
+	</defs>
+	<rect width="64" height="64" fill="#000000"/>
+	<path fill="none" stroke="#5a2204" filter="url(#soft)" stroke-width="4" d="M8.4 9L54.9 9L54.9 50.2L8.4 50.2Z"/>
+	<path fill="none" stroke="#f7922e" stroke-width="1.9" d="M8.4 9L54.9 9L54.9 50.2L8.4 50.2Z"/>
+</svg>

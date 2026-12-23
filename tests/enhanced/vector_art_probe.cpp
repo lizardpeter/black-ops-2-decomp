@@ -1,12 +1,19 @@
 // Builds the picture drawing for the host with the pictures in ART_DATA (test_vector_art.py).
 #include "enhanced/gfx_d3d/coverage.cpp"
+#include "enhanced/gfx_d3d/font_file.cpp"
+#include "enhanced/gfx_d3d/icon_originals.cpp"
 #include "enhanced/gfx_d3d/vector_art.cpp"
 #include ART_DATA
 
-extern "C" int Probe(const char *name, int scale, unsigned char *out, int size)
+extern "C" int Probe(const char *name, int scale, unsigned char *out, int size, const unsigned char *file, unsigned fileSize)
 {
 	const ArtPicture *const art = FindArt(name);
-	return art && size == 4 * art->width * art->height * scale * scale && DrawArt(art, scale, out);
+	return art && size == 4 * art->width * art->height * scale * scale && DrawArt(art, scale, out, file, fileSize);
+}
+
+extern "C" bool Decode(const unsigned char *blocks, unsigned rowPitch, int w, int h, unsigned format, unsigned char *out)
+{
+	return DecodeBlocks(blocks, rowPitch, w, h, format, out);
 }
 
 // Each scale x scale square's average, its colour times its opacity, 0 to 1
