@@ -112,6 +112,11 @@ struct PassState
 		VkBuffer buffer;
 		VkDeviceSize offset;
 	} constants[PIPELINE_CONSTANT_BUFFERS];
+	// The late latch (vk_latch.h): the CameraLatchMode of the next draws' camera, CAMERA_LATCH_OFF for anything the
+	// camera's latest turn doesn't apply to. `drawSource` is what the engine side works it out from: the draw's
+	// GfxCmdBufSourceState, null for the render thread's own.
+	uint32_t cameraMode;
+	const void *drawSource;
 	VkCommandBuffer boundCommands;  // the command buffer boundPipeline was bound in
 	VkPipeline boundPipeline;
 	DrawBindings bound;

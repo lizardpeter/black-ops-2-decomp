@@ -154,6 +154,22 @@ static void Store_DrawMiscCommandBuffer(const GfxBackEndData *data,const GfxView
     LeaveCriticalSection(&s_criticalSectionDxDevice);
 }
 
+// P0165: the scene's camera is latched from here on (vk_latch.h): the shadow maps before it don't look through it.
+static void Vk_BeginSceneLatch(const GfxBackEndData *data,const GfxViewInfo *viewInfo)
+{
+    const unsigned mode=CameraLatch_Marked(&viewInfo->viewParms);
+    const CameraLatchParams *params=mode!=CAMERA_LATCH_OFF?CameraLatch_SceneParams(data):nullptr;
+    if(params==nullptr)
+        return;
+    EnterCriticalSection(&s_criticalSectionDxDevice);
+    if(gfxvk::PassState *pass=gfxvk::RendererPass(gfxvk::g_renderer,DX(context))){
+        gfxvk::EndPass(pass);
+        const gfxvk::CommandContext *context=pass->context;
+        gfxvk::BeginLatch(&gfxvk::g_renderer->latch,context->commands[context->slot],context->slot,mode,*params);
+    }
+    LeaveCriticalSection(&s_criticalSectionDxDevice);
+}
+
 // 140718370, Vulkan.
 void RB_StandardDrawCommands(GfxViewInfo *viewInfo)
 {
@@ -204,6 +220,8 @@ void RB_StandardDrawCommands(GfxViewInfo *viewInfo)
             LeaveCriticalSection(&s_criticalSectionDxDevice);
         }
     }
+    if(!isExtraCamera)
+        Vk_BeginSceneLatch(data,viewInfo);
     R_SetAndClearSceneTarget(viewInfo);
     RB_DrawLitCommandBuffer(data,viewInfo,0x10,1,R_DrawLit,13,"DEPTH_HACK",13,0);
     if(!isExtraCamera){
@@ -279,6 +297,7 @@ void RB_StandardDrawCommands(GfxViewInfo *viewInfo)
     if(!isExtraCamera){
         // RB_DrawOcclusionQueries
         const int localClientNum=viewInfo->localClientNum;
+        R_VkLatchIdentity(true);  // P0165: these are placed in the scene
         RB_SetIdentity();
         for(OcclusionQuery *query=s_occlusionQueries;query<s_occlusionQueries+40;++query){
             if(query->enabled&&query->localClientNum==localClientNum){
@@ -306,6 +325,9 @@ void RB_StandardDrawCommands(GfxViewInfo *viewInfo)
                 RB_EndTessSurface();
         }
         RB_DrawCoronas(viewInfo->localClientNum);
+        if(tess.indexCount!=0)
+            RB_EndTessSurface();
+        R_VkLatchIdentity(false);
     }
     if(viewInfo->sceneComposition.mainSceneMSAA==4){
         Store_SetSceneDepthTarget();

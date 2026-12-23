@@ -374,6 +374,7 @@ jobs:
           path: |
             build/t6mp_msstore/runtime/XINPUT1_4.dll
             build/t6mp_msstore/runtime/t6_enhanced.dll
+            build/t6mp_msstore/runtime/AGENCYB.TTF
       - name: Generated files are current
         run: |
           python tools/inventory/retail_calls.py originals/t6mp.exe

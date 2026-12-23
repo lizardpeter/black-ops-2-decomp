@@ -9,6 +9,7 @@
 #include "enhanced/enhanced_files.h"
 #include "enhanced/gfx_vk/vk_renderer.h"
 #include "enhanced/gfx_vk/vk_win32.h"
+#include "enhanced/gfx_vk/r_latency.h"
 #include <stdio.h>
 #include <stdlib.h>
 #undef Com_sprintf
@@ -477,6 +478,11 @@ static void EnterExclusive();
 // for mode 1, whose position (vid_xpos, vid_ypos) a borderless window must not take
 static bool s_borderlessFallback;
 
+void R_VkLogLine(const char *text, const char *more)
+{
+	Log("%s%s", text, more);
+}
+
 // 14071FEA0 (Store only; name made up), Vulkan: the renderer for `hwnd`, its swapchain at the description's size.
 // Exclusive fullscreen is requested on r_monitor's monitor when wndParms asks for it, taken by R_SetFullscreenOutput,
 // and the window minimized when it could not be had, as the Direct3D build does. The four constant buffers are not
@@ -528,6 +534,7 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 		}
 		Log("renderer made: swapchain %ux%u", renderer->device.swapchain.extent.width, renderer->device.swapchain.extent.height);
 		gfxvk::g_renderer = renderer;
+		R_VkInitLatency();  // P0165, P0166
 	}
 	// r_aaSamples as the device can take it: the engine picks its resolve shaders by DX(multiSampleType), so it is the
 	// count the targets are made with. Direct3D 11 hardware takes every count the menu offers; a Vulkan device that
@@ -1186,6 +1193,7 @@ static void R_VkDestroyRenderer()
 		gfxvk::ReleaseFullScreenExclusive(&renderer->device);
 	gfxvk::Win32_RestoreGammaRamp(static_cast<HWND>(renderer->device.host.window));
 	gfxvk::Win32_RestoreDisplayMode();
+	R_VkShutdownLatency();
 	gfxvk::DestroyRenderer(renderer);
 	gfxvk::g_renderer = nullptr;
 	VirtualFree(renderer, 0, MEM_RELEASE);
