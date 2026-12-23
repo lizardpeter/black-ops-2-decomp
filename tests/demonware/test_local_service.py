@@ -27,6 +27,7 @@ import vectors as traffic
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+# the account the test platform keeps (any user ID an account file holds; the recorded client traffic carries this one)
 LOCAL_USER = 0x2100000000000001
 U8P = C.POINTER(C.c_ubyte)
 
@@ -41,7 +42,8 @@ class Platform:
         self.unix, self.ms = 1_700_000_000, 0
         self.profile, self.publisher, self.folder = {}, {}, False
         self.location = None  # (latitude, longitude) in hundredths of a degree
-        self.xuid = 0  # the XUID the client signed in with (0: no GDK user)
+        self.account = account_file(LOCAL_USER)  # the account file (None: none yet)
+        self.name = b"Player"  # the name setting
         self.traces = []
 
     def des(self, encrypt, key, iv, data, size):
@@ -69,8 +71,11 @@ class Platform:
         return self.ms if monotonic else self.unix
 
     def read(self, publisher, name, out, capacity):
-        files = self.publisher if publisher else self.profile
-        data = files.get(C.string_at(name).decode("latin-1"))
+        if publisher == 2:
+            data = self.account
+        else:
+            files = self.publisher if publisher else self.profile
+            data = files.get(C.string_at(name).decode("latin-1"))
         if data is None:
             return -1
         if len(data) > capacity:
@@ -88,6 +93,18 @@ class Platform:
         self.profile[C.string_at(name).decode("latin-1")] = bytes(data[:size]) if size else b""
         return 1
 
+    def write_account(self, data, size):
+        self.account = bytes(data[:size])
+        return 1
+
+    def player_name(self, out, size):
+        C.memmove(out, self.name[:size - 1] + b"\0", min(len(self.name) + 1, size))
+
+
+def account_file(user):
+    """An account file as local_account.cpp keeps it: "T6AC", version 1, the user ID."""
+    return struct.pack("<4sIQ", b"T6AC", 1, user)
+
 
 def build(tmp):
     so = Path(tmp) / "local_service.so"
@@ -96,6 +113,11 @@ def build(tmp):
                     str(ROOT / "enhanced/demonware/local_playlists.cpp"),
                     str(ROOT / "enhanced/demonware/local_motd.cpp"),
                     str(ROOT / "enhanced/demonware/local_codtv.cpp"),
+                    str(ROOT / "enhanced/demonware/local_fileshare.cpp"),
+                    str(ROOT / "enhanced/demonware/local_motd_image.cpp"),
+                    str(ROOT / "enhanced/demonware/local_leaderboards.cpp"),
+                    str(ROOT / "enhanced/demonware/local_profiles.cpp"),
+                    str(ROOT / "enhanced/demonware/local_account.cpp"),
                     str(HERE / "host_shim.cpp"), "-o", str(so)], check=True)
     return C.CDLL(str(so))
 
@@ -113,10 +135,11 @@ class Service:
                  C.CFUNCTYPE(C.c_int, C.c_char_p, U8P, C.c_uint),
                  C.CFUNCTYPE(C.c_int),
                  C.CFUNCTYPE(C.c_int, C.POINTER(C.c_int), C.POINTER(C.c_int)),
-                 C.CFUNCTYPE(C.c_ulonglong)]
+                 C.CFUNCTYPE(C.c_int, U8P, C.c_uint),
+                 C.CFUNCTYPE(None, U8P, C.c_uint)]
         fns = [platform.des, platform.hmac, platform.iv, platform.rand, platform.clock,
                lambda e: platform.traces.append(e), platform.read, platform.write, lambda: platform.folder,
-               platform.where, lambda: platform.xuid]
+               platform.where, platform.write_account, platform.player_name]
         self.callbacks = [t(f) for t, f in zip(types, fns)]  # kept alive
         lib.Setup(*self.callbacks)
         lib.TestAnswerAuth.restype = C.c_uint
@@ -212,7 +235,7 @@ def check_auth(svc):
     client, server = base64.b64decode(response["client_ticket"]), base64.b64decode(response["server_ticket"])
     assert len(client) == len(server) == 128
     assert client[:4] == bytes([0xDE, 0xAD, 0xBD, 0xEF]) and struct.unpack_from("<I", client, 5)[0] == 2410
-    assert struct.unpack_from("<Q", client, 25)[0] == LOCAL_USER and client[33:45] == b"Local Player"
+    assert struct.unpack_from("<Q", client, 25)[0] == LOCAL_USER and client[33:40] == b"Player\0", client[25:45]
     assert json.loads(response["extra_data"]) == {"sbx": "RETAIL", "dpi": "LOCAL"}
     assert svc.auth(0) is None, "a sign-in without a title was answered"
 
@@ -312,6 +335,15 @@ def check_heatmap(svc, key):
     print("heatmap: the local player's place on the globe, drawn as the client draws it", flush=True)
 
 
+def check_store_items():
+    """Both playlist files switch the store items on, as the client reads it: a settings block, before anything else
+    but the version, with setdvar."""
+    for bundle in traffic.BUNDLES:
+        lines = [line for line in bundle["entries"][0]["text"].split("\n") if line]
+        assert lines[0].startswith("version ") and lines[1:3] == ["settings", "setdvar tu8_mtx_enabled 1"], lines[:4]
+    print("store items: switched on by both playlist files")
+
+
 def check_motd():
     """The generated message of the day against the Store client's MOTD parser (14040A860): its five header pairs
     first (version 3), then "data", each entry "vis" (a function the menus define) then "motd" of known keys within
@@ -329,9 +361,85 @@ def check_motd():
         assert entry[1][0] == "motd", entry[1][0]
         motd = dict(entry[1][1])
         assert set(motd) <= set(limits) and motd.get("message"), motd.keys()
+        # the image is a publisher file of that name, which the service lists (check_motd_image)
+        assert motd.get("image") == MOTD_IMAGE, motd.get("image")
         for k, v in motd.items():
             assert isinstance(v, str) and len(v) <= limits[k], (k, len(v))
     print("message of the day: the client parser's layout, keys and limits")
+
+
+MOTD_IMAGE = "motd_local"  # motdImageName
+
+
+def read_png(data):
+    """A PNG's size, colour type and rows (unfiltered), each chunk's CRC checked."""
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"
+    i, chunks = 8, []
+    while i < len(data):
+        length, kind = struct.unpack_from(">I4s", data, i)
+        body = data[i + 8:i + 8 + length]
+        assert struct.unpack_from(">I", data, i + 8 + length)[0] == zlib.crc32(kind + body), kind
+        chunks.append((kind, body))
+        i += 12 + length
+    assert [k for k, _ in chunks] == [b"IHDR", b"IDAT", b"IEND"], [k for k, _ in chunks]
+    width, height, depth, colour, method, filters, interlace = struct.unpack(">IIBBBBB", chunks[0][1])
+    assert (depth, method, filters, interlace) == (8, 0, 0, 0)
+    raw = zlib.decompress(chunks[1][1])
+    stride = 1 + width * 4
+    assert len(raw) == height * stride
+    rows = []
+    for y in range(height):
+        kind, line = raw[y * stride], bytearray(raw[y * stride + 1:(y + 1) * stride])
+        assert kind == 1, kind  # Sub
+        for x in range(4, len(line)):
+            line[x] = (line[x] + line[x - 4]) & 0xFF
+        rows.append(bytes(line))
+    return width, height, colour, rows
+
+
+def check_motd_image(svc, key):
+    """The message of the day's image: a 256 x 256 RGBA PNG (what the thumbnail viewer reads) within the client's
+    128 KB download, listed by listAllPublisherFiles under the MOTD's image name, its URL from
+    preDownloadPublisherFile (0x0A, as the client asks: file ID, its buffer size), and served over HTTP."""
+    lib = svc.lib
+    lib.TestMotdImage.restype = C.c_uint
+    lib.TestFileshareHttp.restype = C.c_uint
+    out = C.create_string_buffer(0x20000)
+    size = lib.TestMotdImage(out, len(out))
+    assert 0 < size <= 0x20000, size
+    image = out.raw[:size]
+    width, height, colour, rows = read_png(image)
+    assert (width, height, colour) == (256, 256, 6)
+    assert all(rows[y][x * 4 + 3] == 255 for y in range(0, 256, 17) for x in range(0, 256, 13)), "not opaque"
+    node, corner = rows[128][128 * 4:128 * 4 + 3], rows[0][:3]
+    assert min(node) > 230 and max(corner) < 40, (node, corner)
+    assert lib.TestMotdImage(out, size - 1) == 0, "an image that doesn't fit was cut"
+
+    def task(number, args):
+        return lobby_task(svc, key, bytes([0x32, 3, number]) + args + b"\0")
+
+    def u16(v): return b"\x06" + struct.pack("<H", v)
+    def u32(v): return b"\x08" + struct.pack("<I", v)
+    def u64(v): return b"\x0a" + struct.pack("<Q", v)
+
+    status, count, results = task(3, u32(0) + u16(10) + u16(0) + u16(0))  # as MOTD_GetImageDescriptors_f asks
+    assert (status, count) == (0, 1), (status, count)
+    meta = Typed(results).metadata()
+    assert meta["name"] == MOTD_IMAGE and meta["size"] == size and meta["category"] == 0, meta
+    assert meta["url"] == "https://fileshare.demonware.local/publisher/1" and meta["owner"] == 0, meta
+    for args in (u32(0) + u16(10) + u16(0) + u16(5), u32(0) + u16(10) + u16(1) + u16(0), u32(0) + u16(0) + u16(0) + u16(0)):
+        assert task(3, args)[:2] == (0, 0), "listed for another category, past the offset, or with max 0"
+    status, count, results = task(0x0A, u64(meta["id"]) + u32(0x20000))
+    assert (status, count) == (0, 1) and Typed(results).metadata() == meta, (status, count)
+    assert task(0x0A, u64(meta["id"] + 1) + u32(0x20000))[0] == 2000, "an unknown publisher file"
+
+    got = C.c_uint(0)
+    assert lib.TestFileshareHttp(meta["url"].encode(), None, 0, out, len(out), C.byref(got)) == 200
+    assert out.raw[:got.value] == image
+    assert lib.TestFileshareHttp(meta["url"].encode(), None, 0, out, size - 1, C.byref(got)) == 413
+    assert lib.TestFileshareHttp(b"https://fileshare.demonware.local/publisher/2", None, 0, out, len(out),
+                                 C.byref(got)) == 404
+    print(f"motd image: a 256 x 256 RGBA PNG of {size} bytes, listed, its URL, served")
 
 
 def check_codtv():
@@ -345,6 +453,7 @@ def check_codtv():
     filters = where | what | {"all", "self", "otherplayer", "friends", "staffpick", "clan", "leagueteam",
                               "bookmarked", "victories", "highestrated", "trending"}
     count = {"items": 0, "dwfolders": 0}
+    buttons = []
 
     def item(pairs):
         count["items"] += 1
@@ -358,7 +467,13 @@ def check_codtv():
         kind = fields["type"]
         rest = {"folder": ["content"], "videofolder": ["content"], "dwfolder": ["filters"],
                 "custombutton": ["action"]}[kind]
+        if keys[2:4] == ["imgCategory", "imgName"]:
+            keys[2:4] = []
         assert keys[2:] == rest, (kind, keys)
+        if kind == "custombutton":  # codtv.lua's; without an image the emblem button is a script error
+            assert fields["action"] in ("newemblem", "filemanager", "buystorage"), fields
+            assert fields["action"] != "newemblem" or (fields["imgCategory"], bool(fields["imgName"])) == ("material", True)
+            buttons.append(fields["action"])
         if kind == "dwfolder":
             count["dwfolders"] += 1
             assert set(fields["filters"]) <= filters, fields["filters"]
@@ -371,17 +486,18 @@ def check_codtv():
     for m in menus:
         item(m)
     assert count["items"] <= 70 and count["dwfolders"] <= 64, count
+    assert "newemblem" in buttons, "the only way to the emblem editor"
     roots = {dict(m).get("ref") for m in menus}
     assert {"recents", "community", "playerchannel", "customgames", "emblems", "combatrecord",
             "leagueidentity"} <= roots, roots
     print("COD TV: the client parser's order, types, filters and limits, and every root the menus open")
 
 
-def check_xuid_owner(svc, key):
-    """The client names its own storage files by the XUID it signed in with: a profile file read by that owner gets
-    the file, by any other owner none."""
+def check_account_owner(svc, key):
+    """A profile file is served to the player: owner 0, which is how the client reads its own files (its file
+    operations set m_ownerID to 0), or the account's user ID; to any other owner there is none. Refusing 0 made every
+    start a fresh profile, written over the saved one."""
     svc.p.profile["mine"] = b"\x07"
-    svc.p.xuid = 0x0009000001234567
     try:
         session = C.create_string_buffer(struct.pack("<Q", 1) + key)
 
@@ -393,13 +509,586 @@ def check_xuid_owner(svc, key):
             data = Cipher(TripleDES(key), modes.CBC(tiger.tiger(seed, BOXES)[:8])).encryptor().update(mac + plain[4:])
             reply = decrypt_reply(key, bytes.fromhex(svc.frame(session, b"\x01" + seed + data, seed)))
             return struct.unpack_from("<I", reply, 15)[0]
-        assert get(0x0009000001234567) == 0, "the signed-in XUID's file wasn't served"
-        assert get(0x2100000000000001) == 0, "the ticket's user's file wasn't served"
-        assert get(0) == 1000 and get(0x0009000001234568) == 1000, "another owner's file was served"
+        assert get(0) == 0, "the client's own read (owner 0) wasn't served"
+        assert get(LOCAL_USER) == 0, "the account's file wasn't served"
+        assert get(LOCAL_USER + 1) == 1000, "another owner's file was served"
     finally:
-        svc.p.xuid = 0
         del svc.p.profile["mine"]
-    print("profile owner: the ticket's user ID and the signed-in XUID, nobody else")
+    print("profile owner: the client's own reads (owner 0) and the account's user ID, nobody else")
+
+
+def check_account(svc):
+    """The account: read from its file; made the first time (an online-shaped user ID, 0x0009 and 48 random bits,
+    saved); the same again from the file; a file that isn't an account replaced; the ticket carries it."""
+    lib, p = svc.lib, svc.p
+    lib.TestAccountUserId.restype = C.c_ulonglong
+    try:
+        assert lib.TestAccountUserId() == LOCAL_USER
+        p.account = None
+        lib.TestForgetAccount()
+        p.random += bytes([0xFF, 0xFF, 0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC])
+        made = lib.TestAccountUserId()
+        assert made == 0x0009123456789ABC, hex(made)
+        assert p.account == account_file(made), p.account
+        lib.TestForgetAccount()
+        assert lib.TestAccountUserId() == made, "the account wasn't read back"
+        p.name = b"Someone"
+        client = __import__("base64").b64decode(json.loads(svc.auth(2410, 21))["client_ticket"])
+        assert struct.unpack_from("<Q", client, 25)[0] == made and client[33:41] == b"Someone\0", client[25:45]
+        for bad in (b"T6AC" + bytes(12), b"XXXX" + account_file(1)[4:], account_file(5)[:15], struct.pack("<4sIQ", b"T6AC", 2, 5)):
+            p.account = bad
+            lib.TestForgetAccount()
+            p.random += bytes(8)  # all zero: the smallest ID
+            assert lib.TestAccountUserId() == 0x0009000000000001 and p.account == account_file(0x0009000000000001), bad
+    finally:
+        p.account, p.name = account_file(LOCAL_USER), b"Player"
+        lib.TestForgetAccount()
+    print("account: read, made (0x0009 and 48 random bits) and saved, read back, a bad file replaced, in the ticket")
+
+
+class Typed:
+    """Reads bdByteBuffer typed values (a reply's results) in order."""
+
+    def __init__(self, data):
+        self.d, self.i = data, 0
+
+    def take(self, kind, size):
+        assert self.d[self.i] == kind, (self.i, self.d[self.i], kind, self.d[self.i:self.i + 16].hex())
+        value = self.d[self.i + 1:self.i + 1 + size]
+        self.i += 1 + size
+        return value
+
+    def u16(self): return struct.unpack("<H", self.take(6, 2))[0]
+    def u32(self): return struct.unpack("<I", self.take(8, 4))[0]
+    def u64(self): return struct.unpack("<Q", self.take(10, 8))[0]
+
+    def string(self):
+        assert self.d[self.i] == 16
+        end = self.d.index(0, self.i + 1)
+        text = self.d[self.i + 1:end].decode()
+        self.i = end + 1
+        return text
+
+    def blob(self):
+        assert self.d[self.i] == 19
+        self.i += 1
+        size = self.u32()
+        data = self.d[self.i:self.i + size]
+        self.i += size
+        return data
+
+    def u64s(self):
+        assert self.d[self.i] == 110
+        self.i += 1
+        size = self.u32()
+        count = struct.unpack_from("<I", self.d, self.i)[0]
+        assert size == count * 8
+        values = list(struct.unpack_from(f"<{count}Q", self.d, self.i + 4))
+        self.i += 4 + size
+        return values
+
+    def url(self):
+        return {"url": self.string(), "type": self.u16(), "index": self.string(), "id": self.u64()}
+
+    def metadata(self):
+        keys = ("id", "created", "modified", "size", "owner", "owner_name", "slot", "name", "url", "category",
+                "metadata", "summary_size", "tags", "copies", "origin")
+        readers = (self.u64, self.u32, self.u32, self.u32, self.u64, self.string, self.u16, self.string,
+                   self.string, self.u16, self.blob, self.u32, self.u64s, self.u32, self.u64)
+        return {k: r() for k, r in zip(keys, readers)}
+
+
+def lobby_task(svc, key, plain):
+    """One task frame on a fresh connection: the reply's status and its results (decrypted, padding included)."""
+    session = C.create_string_buffer(struct.pack("<Q", 1) + key)
+    plain = bytes(4) + plain + bytes(-(4 + len(plain)) % 8)
+    mac = hmac.new(key, plain[5:], hashlib.sha1).digest()[:4]
+    seed = bytes([1, 2, 3, 4])
+    data = Cipher(TripleDES(key), modes.CBC(tiger.tiger(seed, BOXES)[:8])).encryptor().update(mac + plain[4:])
+    reply = decrypt_reply(key, bytes.fromhex(svc.frame(session, b"\x01" + seed + data, seed)))
+    status = struct.unpack_from("<I", reply, 15)[0]
+    if len(reply) < 31:
+        return status, 0, b""  # no results
+    return status, struct.unpack_from("<I", reply, 27)[0], reply[31:]
+
+
+def check_fileshare(svc, key):
+    """The fileshare end to end: a custom game saved (preUpload, the PUT, postUpload), listed, downloaded, its
+    summary put and fetched, then deleted, each as the client asks; and the HTTP side's paths."""
+    lib = svc.lib
+    lib.TestFileshareHttp.restype = C.c_uint
+    lib.TestFileshareFile.restype = C.c_int
+    out = C.create_string_buffer(1 << 16)
+
+    def http(url, body=b""):
+        size = C.c_uint(0)
+        status = lib.TestFileshareHttp(url.encode(), body, len(body), out, len(out), C.byref(size))
+        return status, out.raw[:size.value]
+
+    def task(service, number, args):
+        return lobby_task(svc, key, bytes([service, 3, number]) + args + b"\0")
+
+    def s(text): return b"\x10" + text.encode() + b"\0"
+    def u16(v): return b"\x06" + struct.pack("<H", v)
+    def u32(v): return b"\x08" + struct.pack("<I", v)
+    def u64(v): return b"\x0a" + struct.pack("<Q", v)
+    def blob(data): return b"\x13" + u32(len(data)) + data
+    def u64s(values): return b"\x6e" + u32(8 * len(values)) + struct.pack(f"<I{len(values)}Q", len(values), *values)
+    owner = 0x2100000000000001
+    game = bytes(range(256)) * 12  # 3072 bytes, as the save's preUpload says
+    pre = s("CustomGame_400") + u16(400) + u32(len(game)) + u16(5) + blob(b"7abd" * 8) + s("")
+
+    status, count, results = task(0x32, 5, pre)
+    assert (status, count) == (0, 1), (status, count)
+    put = Typed(results).url()
+    assert put["url"] == "https://fileshare.demonware.local/put/400" and put["id"] & 0xFFFF == 400, put
+    assert http(put["url"], game[:-1])[0] == 400, "a short PUT was taken"
+    assert http(put["url"], game)[0] == 200
+    tags = [1, 2, 3, 4]
+    # postUpload as the Store client sends it: name, slot, the bdURL's server type and index, size, category,
+    # metadata, tags (pairs), a string
+    post = s("CustomGame_400") + u16(400) + u16(0) + s("") + u32(len(game)) + u16(5) + blob(b"meta") + u64s(tags) + s("")
+    status, count, results = task(0x32, 6, post)
+    assert (status, count) == (0, 1) and Typed(results).u64() == put["id"], (status, count)
+    assert lib.TestFileshareFile(b"file400", out, len(out)) == len(game) and out.raw[:len(game)] == game
+
+    def listing(category=0, who=owner):
+        status, count, results = task(0x32, 14, u64s([who]) + u32(0) + u16(100) + u16(0) + u16(category))
+        assert status == 0, status
+        reader = Typed(results)
+        return [reader.metadata() for _ in range(count)]
+    files = listing()
+    assert len(files) == 1, files
+    f = files[0]
+    assert (f["id"], f["size"], f["slot"], f["name"], f["category"], f["metadata"], f["tags"], f["owner"]) == \
+        (put["id"], len(game), 400, "CustomGame_400", 5, b"meta", tags, owner), f
+    assert f["url"].endswith("/get/400") and f["summary_size"] == 0
+    assert listing(category=5) and not listing(category=3), "the category filter"
+    assert not listing(who=0x0009000000000001), "another player's files were listed"
+
+    status, count, results = task(0x32, 9, u64(put["id"]) + u32(len(game)))
+    assert (status, count) == (0, 1)
+    assert http(Typed(results).metadata()["url"]) == (200, game), "the download"
+    assert task(0x32, 9, u64(put["id"] + 1) + u32(1))[0] == 2000, "an unknown file was offered"
+    status, count, results = task(0x32, 1, u32(2) + u64(put["id"]) + u64(put["id"] + 1))
+    assert (status, count) == (0, 1) and Typed(results).metadata()["slot"] == 400
+    assert task(0x32, 1, u32(2) + u64(put["id"]))[0] != 0 and task(0x32, 1, u32(65) + u64(1) * 65)[0] != 0
+
+    summary = b"a thumbnail and a description"
+    status, count, results = task(0x32, 0x11, u64(put["id"]) + u32(len(summary)) + u64s(tags) + blob(b"h" * 32))
+    assert (status, count) == (0, 1)
+    summary_url = Typed(results).url()["url"]
+    assert summary_url.endswith("/summary-put/400") and http(summary_url, summary)[0] == 200
+    assert task(0x32, 0x12, u64(put["id"]) + u32(len(summary)))[0] == 0
+    assert listing()[0]["summary_size"] == len(summary)
+    status, count, results = task(0x32, 0x13, u64(put["id"]))
+    meta = Typed(results).metadata()
+    assert (status, meta["size"]) == (0, len(summary)) and http(meta["url"]) == (200, summary)
+
+    # Create a Copy of one of the player's own files, without a summary (an emblem has none), then its deletion
+    original = task(0x32, 9, u64(put["id"]) + u32(1 << 20))
+    status, count, results = task(0x32, 0x14, u64(put["id"]) + u16(409))
+    source = Typed(results).url()
+    target = "https://fileshare.demonware.local/copy/409"
+    assert status == 0 and source["url"].endswith("/get/400") and target.encode() in results
+    assert svc.lib.TestFileshareCopy(source["url"].encode(), target.encode()) == 201
+    got = http(Typed(original[2]).metadata()["url"])[1]
+    status, count, results = task(0x32, 0x10, s("copy") + u16(409) + u16(source["type"]) + s(source["index"]) +
+                                  u32(len(got)) + u16(5) + u32(0) + blob(b"") + u64s([]) + b"\x01\x01" + u64(put["id"]))
+    assert (status, count) == (0, 1), status
+    copy = Typed(task(0x32, 9, Typed(results).take(10, 8) and u64(0x5436460000000000 | 409) + u32(1 << 20))[2]).metadata()
+    assert http(copy["url"]) == (200, got) and len(listing()) == 2
+    status, count, results = task(0x32, 8, u16(409))
+    assert status == 0 and len(listing()) == 2, "deleted before the DELETE"
+    assert task(0x32, 0x14, u64(put["id"] + 1) + u16(409))[0] == 2000
+    gone = Typed(results).url()["url"]
+    assert gone.endswith("/delete/409") and http(gone)[0] == 200 and len(listing()) == 1
+
+    base = "https://fileshare.demonware.local/"
+    for path in ("get/401", "get/", "get/4x0", "get/../index", "put/400", "summary-put/401", "index", "delete/401"):
+        assert http(base + path)[0] in (404, 400), path
+    assert http("https://example.com/get/400")[0] == 0, "a URL that isn't the service's was answered"
+
+    status, count, results = task(0x32, 8, u16(400))
+    assert (status, count) == (0, 1)
+    delete_url = Typed(results).url()["url"]
+    assert delete_url.endswith("/delete/400") and http(delete_url)[0] == 200
+    assert not listing() and task(0x32, 8, u16(400))[0] == 2000
+    assert lib.TestFileshareFile(b"file400", out, len(out)) == -1 and lib.TestFileshareFile(b"summary400", out, 1) == -1
+    assert lib.TestFileshareFile(b"index", out, len(out)) > 0, "the index wasn't kept"
+    print("fileshare: a custom game saved, listed, downloaded, its summary, deleted; the HTTP paths", flush=True)
+
+
+def check_films(svc, key):
+    """A match's film, as the client's pooled storage tasks send it (0x3A): preUpload with no size, the film in pieces,
+    postUpload, its metadata and tags with its summary, then its download. Films given up aren't kept, and only the
+    newest 50 are."""
+    lib = svc.lib
+    lib.TestFileshareHttp.restype = C.c_uint
+    lib.TestFileshareFile.restype = C.c_int
+    lib.TestFilmUpload.restype = C.c_bool
+    out = C.create_string_buffer(1 << 16)
+
+    def task(number, args):
+        return lobby_task(svc, key, bytes([0x3A, 3, number]) + args + b"\0")
+
+    def s(text): return b"\x10" + text.encode() + b"\0"
+    def u16(v): return b"\x06" + struct.pack("<H", v)
+    def u32(v): return b"\x08" + struct.pack("<I", v)
+    def u64(v): return b"\x0a" + struct.pack("<Q", v)
+    def blob(data): return b"\x13" + u32(len(data)) + data
+    def u64s(values): return b"\x6e" + u32(8 * len(values)) + struct.pack(f"<I{len(values)}Q", len(values), *values)
+
+    def upload():
+        # as the Store client sends it (recorded in the Wine run): name, category 1, no tags yet, no cluster
+        status, count, results = task(5, s("tdm_mp_la_12_22_2026_2_0.dem") + u16(1) + u64s([]) + s(""))
+        assert (status, count) == (0, 1), (status, count)
+        return Typed(results).url()
+
+    def piece(url, data, total, last=False):
+        return lib.TestFilmUpload(url.encode(), data, len(data), total, last)
+
+    put = upload()
+    assert put["url"] == "https://fileshare.demonware.local/pool-put/1", put
+    pieces = [bytes([i]) * 4096 for i in range(3)] + [b"end"]
+    film = b"".join(pieces)
+    post = u64(put["id"]) + u16(0) + s("") + u32(len(film))
+    total = 0
+    for p in pieces:
+        total += len(p)
+        assert piece(put["url"], p, total)
+    assert task(6, post)[0] == 2000, "a film still being sent was recorded"
+    assert piece(put["url"], b"", total, True) and not piece(put["url"], b"x", total + 1)
+    status, count, results = task(6, post)
+    assert (status, count) == (0, 1) and Typed(results).u64() == put["id"], (status, count)
+
+    summary, metadata = b"the summary", bytes(range(255))
+    tags = [v for i in range(60) for v in (i, 0x0009000000000000 + i)]  # as many as bdFileMetaData holds
+    status, count, results = task(0x11, u64(put["id"]) + u32(len(summary)) + blob(metadata) + u64s(tags))
+    assert (status, count) == (0, 1), (status, count)
+    url = Typed(results).url()["url"]
+    assert url.endswith("/pool-summary-put/1")
+    size = C.c_uint(0)
+    assert lib.TestFileshareHttp(url.encode(), summary, len(summary), out, len(out), C.byref(size)) == 200
+    assert task(0x12, u64(put["id"]) + u32(len(summary)))[0] == 0
+    for number, args, bytes_ in ((9, b"", film), (0x13, b"", summary)):
+        status, count, results = task(number, u64(put["id"]) + args)
+        assert (status, count) == (0, 1), (number, status, count)
+        meta = Typed(results).metadata()
+        assert (meta["size"], meta["metadata"], meta["tags"]) == (len(bytes_), metadata, tags), meta
+        assert lib.TestFileshareHttp(meta["url"].encode(), None, 0, out, len(out), C.byref(size)) == 200
+        assert out.raw[:size.value] == bytes_
+    url, whole = b"https://fileshare.demonware.local/pool-get/1", C.c_uint(0)  # in parts, as Theater asks
+    for offset, count, part in ((0, 5000, film[:5000]), (5000, 5000, film[5000:10000]), (10000, 5000, film[10000:])):
+        assert lib.TestFileshareRead(url, offset, out, count, C.byref(size), C.byref(whole)) == 200
+        assert (out.raw[:size.value], whole.value) == (part, len(film))
+    assert lib.TestFileshareRead(url, len(film), out, 1, C.byref(size), C.byref(whole)) == 416
+    assert lib.TestFileshareRead(url[:-1] + b"9", 0, out, 1, C.byref(size), C.byref(whole)) == 404
+    status, count, results = task(1, u64s([put["id"]]))
+    assert (status, count) == (0, 1) and Typed(results).metadata()["name"] == "tdm_mp_la_12_22_2026_2_0.dem"
+
+    def search(tags, where=2, offset=0, count=10):
+        # as Theater's Recent Games asks: pooled storage (2), offset, count, newest first
+        status, found, results = lobby_task(svc, key, bytes([0x34, 3, 5]) + u32(where) + u32(offset) + u32(count) +
+                                            b"\x01\x01" + u64s(tags) + b"\0")
+        assert status == 0, status
+        reader = Typed(results)
+        return [reader.u64() for _ in range(found)]
+
+    me = 0x0009000000000004  # the film's tags have it under 4, a winner; Theater asks for 8, 9 and 4, and 13 as it is
+    assert search([8, me, 9, me, 4, me, 13, 0x000900000000000D]) == [put["id"]]
+    assert not search([8, me, 9, me, 4, me, 13, 0]), "a tag that isn't the film's"
+    assert not search([8, me + 1, 9, me + 1, 4, me + 1]), "a player who wasn't in it"
+    assert not search([4, me], where=1) and not search([4, me], offset=1) and not search([4, me], count=0)
+
+    given_up = upload()
+    assert piece(given_up["url"], b"part", 4) and not piece(given_up["url"], b"", 0, True)
+    assert lib.TestFileshareFile(b"film2", out, len(out)) == -1, "a film given up was kept"
+    for _ in range(50):
+        u = upload()
+        assert piece(u["url"], b"film", 4) and piece(u["url"], b"", 4, True)
+        assert task(6, u64(u["id"]) + u16(0) + s("") + u32(4))[0] == 0
+    assert lib.TestFileshareFile(b"film1", out, len(out)) == -1 and task(9, u64(put["id"]))[0] == 2000
+    assert lib.TestFileshareFile(b"film51", out, len(out)) == 4, "the newest film isn't there"
+
+    # Save, on a film of Recent Games: copied to a slot of the player's (0x32/0F, an HTTP COPY for the film and one for
+    # its summary, 0x32/10), as the client's bdContentStreaming sends them
+    assert task(0x11, u64(u["id"]) + u32(len(summary)) + blob(b"") + u64s([]))[0] == 0
+    url = f"https://fileshare.demonware.local/pool-summary-put/{u['id'] & 0xFFFF}"
+    assert lib.TestFileshareHttp(url.encode(), summary, len(summary), out, len(out), C.byref(size)) == 200
+    assert task(0x12, u64(u["id"]) + u32(len(summary)))[0] == 0
+    pre = bytes([0x32, 3, 0x0F]) + u64(u["id"]) + u16(201) + b"\0"
+    post = bytes([0x32, 3, 0x10]) + s("film") + u16(201) + u16(0) + s("") + u32(4) + u16(1) + u32(len(summary)) + \
+        blob(b"copied") + u64s([1, 2]) + b"\x01\x01" + u64(u["id"]) + b"\0"
+    status, count, results = lobby_task(svc, key, pre)
+    assert (status, count) == (0, 2), (status, count)
+    assert lobby_task(svc, key, post)[0] == 2000, "a file not copied yet was recorded"
+    reader = Typed(results)
+    for _ in range(count):
+        source, target = reader.url()["url"], reader.string()
+        reader.u32()
+        assert lib.TestFileshareCopy(source.encode(), target.encode()) == 201, (source, target)
+        assert lib.TestFileshareCopy(source.encode(), target[:-1].encode() + b"9") == 404
+    status, count, results = lobby_task(svc, key, post)
+    assert (status, count) == (0, 1)
+    saved = Typed(results).u64()
+    for number, bytes_ in ((9, b"film"), (0x13, summary)):
+        status, count, results = lobby_task(svc, key, bytes([0x32, 3, number]) + u64(saved) + b"\0")
+        meta = Typed(results).metadata()
+        assert (status, meta["slot"], meta["metadata"], meta["tags"]) == (0, 201, b"copied", [1, 2]), meta
+        assert lib.TestFileshareHttp(meta["url"].encode(), None, 0, out, len(out), C.byref(size)) == 200
+        assert out.raw[:size.value] == bytes_
+    assert lobby_task(svc, key, pre.replace(u64(u["id"]), u64(u["id"] + 9)))[0] == 2000
+
+    # an edited film, saved to a slot of the player's (0x32) as Theater sends it: no size first, then streamed. The
+    # slot's film before stays until the new one is whole.
+    def edited(content, give_up=False):
+        args = s("Film_c.demo") + u16(200) + u32(0) + u16(2) + blob(b"") + s("")
+        status, count, results = lobby_task(svc, key, bytes([0x32, 3, 5]) + args + b"\0")
+        assert (status, count) == (0, 1), (status, count)
+        url = Typed(results).url()["url"]
+        assert url.endswith("/put/200") and piece(url, content[:5], 5)
+        if give_up:
+            return piece(url, b"", 0, True)
+        assert piece(url, content[5:], len(content)) and piece(url, b"", len(content), True)
+        args = s("Film_c.demo") + u16(200) + u16(0) + s("") + u32(len(content)) + u16(2) + blob(b"m") + u64s([]) + s("")
+        return lobby_task(svc, key, bytes([0x32, 3, 6]) + args + b"\0")[0] == 0
+
+    def kept():
+        size = lib.TestFileshareFile(b"file200", out, len(out))
+        return out.raw[:size]
+    assert edited(b"the first film") and not edited(b"another", give_up=True)
+    assert kept() == b"the first film"
+    assert edited(b"the second") and lib.TestFileshareFile(b"upload200", out, len(out)) == -1
+    assert kept() == b"the second"
+    print("films: streamed, recorded, summary and tags, downloaded; given up; the newest 50 kept", flush=True)
+
+
+def check_leaderboards(svc, key):
+    """bdStats: each way of merging a row, the three reads, ranks and names, and what is refused."""
+    me, file = 0x2100000000000001, 0x5436460000000190
+
+    def task(number, args):
+        return lobby_task(svc, key, bytes([4, 3, number]) + args + b"\0")
+
+    def u32(v): return b"\x08" + struct.pack("<I", v)
+    def u64(v): return b"\x0a" + struct.pack("<Q", v)
+
+    def row(board, entity, how, rating, columns):
+        return u32(board) + u64(entity) + bytes([3, how, 9]) + struct.pack("<q", rating) + \
+            b"".join(b"\x07" + struct.pack("<i", c) for c in columns)
+
+    def rows(results, count, columns):
+        out = []
+        for _ in range(count):
+            assert results[0] == 10 and results[9] == 9 and results[18] == 10 and results[27] == 16, results[:40]
+            entity, rating, rank = (struct.unpack_from("<Q", results, 1)[0], struct.unpack_from("<q", results, 10)[0],
+                                    struct.unpack_from("<Q", results, 19)[0])
+            end = results.index(b"\0", 28)
+            name = results[28:end]
+            assert results[end + 1] == 8
+            age = struct.unpack_from("<I", results, end + 2)[0]
+            results = results[end + 6:]
+            values = []
+            for _ in range(columns):
+                assert results[0] == 7
+                values.append(struct.unpack_from("<i", results, 1)[0])
+                results = results[5:]
+            out.append((entity, rating, rank, name, age, values))
+        return out, results
+
+    def read(board, columns=10):
+        status, count, results = task(3, u32(board) + u64(0x9000000000001) + u64(me))
+        assert status == 0, status
+        return rows(results, count, columns)[0]
+    a, b = [5, -3, 7, 0, 0, 0, 0, 0, 0, 9], [2, 4, 9, 0, 0, 0, 0, 0, 0, -1]
+    assert read(7) == [], "a row nobody wrote"
+    # one write of eight boards, as many as there are bdWriteType values, then another over them, 60 seconds later
+    assert task(1, b"".join(row(100 + how, me, how, 50, a) for how in range(8)))[0] == 0
+    svc.p.unix += 60
+    assert task(1, b"".join(row(100 + how, me, how, 40, b) for how in range(8)))[0] == 0
+    svc.p.unix += 5
+    merged = [(40, b), (90, [x + y for x, y in zip(a, b)]), (50, [max(x) for x in zip(a, b)]),
+              (40, [min(x) for x in zip(a, b)])]
+    for how, (rating, columns) in enumerate(merged):
+        assert read(100 + how) == [(me, rating, 1, b"Player", 5, columns)], (how, read(100 + how))
+        # ..._WHEN_RATING_INCREASE: 40 isn't over 50
+        assert read(104 + how) == [(me, 50, 1, b"Player", 65, a)], (how, read(104 + how))
+    assert task(1, row(105, me, 5, 60, b))[0] == 0
+    assert read(105) == [(me, 110, 1, b"Player", 0, merged[1][1])], read(105)
+
+    # ranks: by rating, on the board's own rows; a board with other columns
+    assert task(1, row(200, file, 0, 3, [1, 2]) + row(200, me, 0, 8, [3, 4]))[0] == 0
+    status, count, results = task(4, u32(200) + u64(1) + u32(301))
+    got, rest = rows(results, count, 2)
+    assert [(e, r, k, n, c) for e, r, k, n, _, c in got] == [(me, 8, 1, b"Player", [3, 4]), (file, 3, 2, b"", [1, 2])]
+    status, count, results = task(4, u32(200) + u64(2) + u32(1))
+    assert (status, count) == (0, 1) and rows(results, 1, 2)[0][0][0] == file
+
+    # the pairs read: a row, or an error and the entity's ID
+    status, count, results = task(11, u32(2) + u64(file) + u64(5) + u32(1) + u32(200))
+    assert (status, count) == (0, 2)
+    assert results[:10] == u32(200) + u32(0)
+    got, rest = rows(results[10:], 1, 2)
+    assert got[0][0] == file and rest[:5] == u32(200) and rest[5:10] != u32(0) and rest[10:19] == u64(5), rest
+
+    # refused, and nothing of it kept
+    for bad in (b"", row(300, me, 0, 1, a) + row(301, me, 8, 1, a), row(300, me, 0, 1, a) + u32(301),
+                row(300, me, 0, 1, a * 2)):
+        assert task(1, bad)[0] != 0, bad
+    assert read(300) == []
+    assert task(9, u32(1))[0] == 108
+
+    # votes: a like on a saved custom game, its likes, the history, and none left once it is deleted
+    def vote(number, args): return lobby_task(svc, key, bytes([0x37, 3, number]) + args + b"\0")
+    def u16(v): return b"\x06" + struct.pack("<H", v)
+    def s(text): return b"\x10" + text + b"\0"
+    def blob(data): return b"\x13" + u32(len(data)) + data
+    def fileshare(number, args): return lobby_task(svc, key, bytes([0x32, 3, number]) + args + b"\0")
+
+    def save(slot):
+        assert fileshare(5, s(b"g") + u16(slot) + u32(4) + u16(5) + blob(b"7abd" * 8) + s(b""))[0] == 0
+        out, size = C.create_string_buffer(64), C.c_uint(0)
+        url = f"https://fileshare.demonware.local/put/{slot}".encode()
+        assert svc.lib.TestFileshareHttp(url, b"game", 4, out, 64, C.byref(size)) == 200
+        assert fileshare(6, s(b"g") + u16(slot) + u16(0) + s(b"") + u32(4) + u16(5) + blob(b"") +
+                         b"\x6e" + u32(0) + bytes(4) + s(b""))[0] == 0
+        return 0x5436460000000000 | slot
+
+    def likes(entity):
+        status, count, results = task(11, u32(1) + u64(entity) + u32(1) + u32(4_000_000_005))
+        assert (status, count) == (0, 1) and results[:5] == u32(4_000_000_005)
+        if results[5:10] != u32(0):
+            return None
+        got, rest = rows(results[10:], 1, 0)
+        assert got[0][0] == entity and rest[:9] == u64(me) and rest[9:17] == s(b"Player"), rest[:40]
+        average, total = struct.unpack_from("<I", rest, 18)[0], struct.unpack_from("<I", rest, 23)[0]
+        up = int(total * average / 1000 + 0.5)  # 1407F94C0
+        return up, total - up
+
+    def history(category, offset=0, most=200):
+        status, count, results = vote(3, u16(category) + u32(offset) + u32(most))
+        assert status == 0, status
+        return [(struct.unpack_from("<Q", results, 14 * i + 1)[0], results[14 * i + 10],
+                 struct.unpack_from("<H", results, 14 * i + 12)[0]) for i in range(count)]
+    game = save(401)
+    assert history(0) == [] and likes(game) is None
+    assert vote(1, u64(game) + b"\x03\x0a")[0] == 0 and vote(2, u64(77) + b"\x03\x00" + u16(4))[0] == 0
+    assert likes(game) == (1, 0) and likes(77) == (0, 1)
+    assert history(0) == [(game, 10, 5), (77, 0, 4)] and history(5) == [(game, 10, 5)] and history(0, 1) == [(77, 0, 4)]
+    assert vote(1, u64(game) + b"\x03\x00")[0] == 0 and likes(game) == (0, 1), "a changed vote"
+    assert vote(1, u64(game) + b"\x03\x0b")[0] != 0 and vote(1, b"")[0] != 0
+    save(401)
+    assert likes(game) is None, "the file saved over it kept its vote"
+    print("leaderboards: rows merged each way, read by player, rank and pairs; votes: likes, history, gone with the file")
+
+
+def check_profiles(svc, key):
+    """bdProfiles and bdCounter: no profile until the player's is set, then as it was set; counters add up. And the
+    small ones: no linked YouTube or Twitch account, the event log acknowledged."""
+    me, other = LOCAL_USER, 0x9000000000001
+
+    def task(service, number, args): return lobby_task(svc, key, bytes([service, 3, number]) + args + b"\0")
+    def u32(v): return b"\x08" + struct.pack("<I", v)
+    def u64(v): return b"\x0a" + struct.pack("<Q", v)
+    def i64(v): return b"\x09" + struct.pack("<q", v)
+    def profile(data): return b"\x07" + struct.pack("<i", 2) + b"\x13" + u32(len(data)) + data
+    assert task(8, 1, u64(me))[:2] == (800, 0), "BD_NO_PROFILE_INFO_EXISTS makes the client start a profile"
+    card = bytes(i * 7 & 0xFF for i in range(1024))
+    assert task(8, 3, profile(card[:1000]))[0] != 0 and task(8, 3, b"")[0] != 0 and task(8, 1, b"")[0] == 4
+    assert task(8, 1, u64(me))[0] == 800
+    assert task(8, 3, profile(card))[0] == 0
+    status, count, results = task(8, 1, u64(other) + u64(me))
+    want = u64(me) + profile(card)
+    assert (status, count) == (0, 1) and results[:len(want)] == want
+    assert task(8, 1, u64(other))[:2] == (800, 0)
+    assert task(8, 9, b"")[0] == 108
+
+    def totals(ids):
+        status, count, results = task(0x17, 2, b"".join(map(u32, ids)))
+        assert (status, count) == (0, len(ids))
+        assert all(results[14 * i:14 * i + 5] == u32(c) and results[14 * i + 5] == 9 for i, c in enumerate(ids))
+        return [struct.unpack_from("<q", results, 14 * i + 6)[0] for i in range(count)]
+    assert totals([5, 6]) == [0, 0]
+    assert task(0x17, 1, u32(5) + i64(3) + u32(9) + i64(1 << 40))[0] == 0
+    assert task(0x17, 1, u32(5) + i64(-1))[0] == 0
+    assert task(0x17, 1, u32(5) + i64(100) + u32(6))[0] != 0 and task(0x17, 1, b"")[0] != 0
+    assert totals([9, 5, 6]) == [1 << 40, 2, 0]
+    assert len(totals(list(range(474)))) == 474, "all of the game's counters"
+
+    status, count, results = task(0x1F, 3, b"")
+    assert (status, count) == (0, 1) and results[:2] == b"\x01\x00"
+    assert task(0x43, 5, u32(1))[:2] == (0, 0)
+    print("profiles: started, kept and read; counters added up; no linked Twitch account", flush=True)
+
+
+def check_videos(svc, key):
+    """Theater's rendered videos (P0139): streamed to a slot of the fileshare, then published to the videos folder."""
+    def task(service, number, args): return lobby_task(svc, key, bytes([service, 3, number]) + args + b"\0")
+    def s(text): return b"\x10" + text + b"\0"
+    def u16(v): return b"\x06" + struct.pack("<H", v)
+    def u32(v): return b"\x08" + struct.pack("<I", v)
+    def u64(v): return b"\x0a" + struct.pack("<Q", v)
+
+    def blob(data): return b"\x13" + u32(len(data)) + data
+    lib, out = svc.lib, C.create_string_buffer(1 << 20)
+    lib.TestFileshareFile.restype = C.c_int
+    lib.TestFilmUpload.restype = C.c_bool
+
+    def files(name):
+        size = lib.TestFileshareFile(name, out, len(out))
+        return None if size == -1 else out.raw[:size]
+
+    def metadata(title):
+        return (int.from_bytes(title, "little") << 769).to_bytes(400, "little")
+
+    def save(slot, category, title, content):
+        status, count, results = task(0x32, 5, s(b"render.webm") + u16(slot) + u32(0) + u16(category) + blob(b"") + s(b""))
+        assert (status, count) == (0, 1), (status, count)
+        url = results[1:results.index(b"\0")]
+        assert lib.TestFilmUpload(url, content, len(content), len(content), False)
+        assert lib.TestFilmUpload(url, b"", 0, len(content), True)
+        data = metadata(title)
+        status, count, results = task(0x32, 6, s(b"render.webm") + u16(slot) + u16(0) + s(b"") + u32(len(content)) +
+                                      u16(category) + blob(data) + b"\x6e" + u32(0) + bytes(4) + s(b""))
+        assert (status, count) == (0, 1), (status, count)
+        return struct.unpack_from("<Q", results, 1)[0]
+
+    def publish(file): return task(0x21, 4, u64(file) + b"\x01\x01" + u32(0))
+    assert task(0x21, 2, b"")[:2] == (0, 1) and task(0x21, 2, b"")[2][:2] == b"\x01\x01", "an account"
+    status, count, results = task(0x21, 6, b"")
+    assert (status, count) == (0, 1) and results.count(b"local") == 4
+    for slot, category, title, name in ((100, 0x8000, b"My: best/film?..\\", b"video:My bestfilm"),
+                                        (101, 0x8001, b"", b"video:Video"), (102, 0x8000, b" " * 64, b"video:Video")):
+        file = save(slot, category, title, b"\x1aE\xdf\xa3" + name)
+        assert files(b"file%d" % slot)
+        assert publish(file)[:2] == (0, 0)
+        assert files(name) == b"\x1aE\xdf\xa3" + name and files(b"file%d" % slot) is None, "moved"
+        assert publish(file)[0] != 0, "its slot is free again"
+    # the length the game leaves out: the last block's time and the step to it
+    def element(id_, data, size=None): return bytes.fromhex(id_) + bytes([0x80 | len(data)] if size is None else size) + data
+    unknown = [1] + [0xFF] * 7
+
+    def film(info, blocks, width=4):  # the game's Info has a 4-byte size
+        clusters = b"".join(element("1f43b675", b"", unknown) + element("e7", struct.pack(">H", time)) +
+                            b"".join(element("a3", b"\x81" + struct.pack(">H", at) + b"\x80data") for at in steps)
+                            for time, steps in blocks)
+        return (element("1a45dfa3", b"\x42\x82\x84webm") + element("18538067", b"", unknown) +
+                element("1549a966", info, (len(info) | 1 << 7 * width).to_bytes(width, "big")) + element("1654ae6b", b"tracks") + clusters)
+    app, blocks = element("4d80", b"Call of duty"), [(0, [0, 0, 33, 66]), (1000, [0, 33, 33])]
+    long = element("4489", struct.pack(">f", 1066.0))
+    for given, want in ((film(app, blocks), film(long + app, blocks)), (film(app, blocks) + b"\xa3\x90cut", None),
+                        (film(app + long, blocks), film(app + long, blocks)), (film(app, []), film(app, [])),
+                        (film(app, blocks, 1), film(long + app, blocks, 1)),
+                        (film(app * 7 + app, blocks, 1), film(app * 7 + app, blocks, 1)),  # no room in the size
+                        (film(app + element("2ad7b1", b"\1"), blocks), film(app + element("2ad7b1", b"\1"), blocks))):
+        assert publish(save(100, 0x8000, b"Long", given))[0] == 0
+        want = want or film(long + app, blocks) + b"\xa3\x90cut"
+        assert files(b"video:Long") == want, (files(b"video:Long").hex(), want.hex())
+    screenshot = save(300, 3, b"shot", b"jpeg")
+    assert publish(screenshot)[0] != 0 and files(b"file300") == b"jpeg", "only videos"
+    assert publish(0)[0] != 0 and task(0x21, 4, b"")[0] != 0 and task(0x21, 1, b"")[0] == 108
+    print("videos: published to the player's folder under their titles, their slots free again", flush=True)
 
 
 def check_publisher_folder(svc, key):
@@ -441,9 +1130,17 @@ def main(exe, write=False):
         check_auth(svc)
         check_publisher_folder(svc, traffic.KEY)
         check_heatmap(svc, traffic.KEY)
+        check_store_items()
         check_motd()
         check_codtv()
-        check_xuid_owner(svc, traffic.KEY)
+        check_fileshare(svc, traffic.KEY)
+        check_films(svc, traffic.KEY)
+        check_leaderboards(svc, traffic.KEY)
+        check_profiles(svc, traffic.KEY)
+        check_videos(svc, traffic.KEY)
+        check_motd_image(svc, traffic.KEY)
+        check_account_owner(svc, traffic.KEY)
+        check_account(svc)
         assert svc.p.profile.get("a b/../c:d") == bytes([4]), "a profile file's name wasn't kept as given"
 
 

@@ -26,6 +26,7 @@
 #include "enhanced/custom_games.h"
 #include "enhanced/enhanced_config.h"
 #include "enhanced/live_offline_name.h"
+#include "enhanced/live_unlock_all.h"
 
 #include "client/client.h"
 #include "qcommon/qcommon.h"
@@ -165,9 +166,11 @@ void Com_Frame_Try_Block_Function()
 	FrameTiming_EndFrame();
 }
 #include "database/db_registry.h"
+#include "enhanced/local_demonware.h"
 #include "universal/q_shared.h"
 
 extern const char *store_14420E670;
+const dvar_t *_Dvar_RegisterString(const char *dvarName, const char *value, unsigned int flags);  // 14046CA30
 
 // src: Store MP 1403A0290, ZM 1403A0590 Com_ExecStartupConfigs. Enhanced (P0023): t6_enhanced.cfg's text is added after the bindings,
 // before the buffer runs, so its settings are in place before the hardware profile is applied (Com_Init applies it
@@ -194,6 +197,10 @@ void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configF
 	Cbuf_AddText(localClientNum, va("updateMustHaveBindings\n"));
 	OfflinePlayerName_Register();  // P0025, so the file can set it
 	SV_SnapshotRate_Register();  // P0060, likewise
+	_Dvar_RegisterString("t6_videosFolder", LocalDemonware_VideosFolder(), 0);  // P0139, for Theater's message
+#ifndef T6_STORE_ZM
+	UnlockAll_Register();  // P0134, the unlockall command
+#endif
 	EnhancedConfig_AddToBuffer(localClientNum);
 	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));
 	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));

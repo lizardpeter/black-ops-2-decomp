@@ -282,9 +282,10 @@ def check_update(ctx):
     ctx.imports({heap + "malloc": (lambda m, mu: mu.reg_write(x86.UC_X86_REG_RAX, HEAP), 1), heap + "free": (lambda m, mu: None, 1)})
     draw = next(a for n, a in _map(ctx).items() if n.startswith("?DrawFontAtlas@@"))
     read, main_thread = (next(a for n, a in _map(ctx).items() if n.startswith(p)) for p in ("?ReadTypefaceFile@@", "?Sys_IsMainThread@@"))
-    for fonts, drawn, lines, want in (([1, 2], (0, 0), 2160, 384 * 2), ([1, 2], (2, 2160), 2160, None),
+    for fonts, drawn, lines, want, *other in (([1, 2], (0, 0), 2160, 384 * 2), ([1, 2], (2, 2160), 2160, None),
                                       ([1, 2, 3], (2, 2160), 2160, 768), ([1, 2], (2, 1080), 1440, 512),
-                                      ([1, 2], (0, 0), 720, 256), ([], (0, 0), 2160, None), ([1], (0, 0), 0, None)):
+                                      ([1, 2], (0, 0), 720, 256), ([], (0, 0), 2160, None), ([1], (0, 0), 0, None),
+                                      ([1, 2], (0, 0), 2160, None, 0)):  # only on the main thread
         calls = []
 
         def create(mu):
@@ -322,7 +323,7 @@ def check_update(ctx):
             return FILE
         note = lambda name: lambda mu: calls.append((name,)) or None
         got = ctx.m.call(next(a for n, a in _map(ctx).items() if n.startswith("?R_UpdateFontAtlas@@")), [], "void", setup,
-                         ctx.hooks({draw: fill, read: typeface, main_thread: lambda mu: 1, "R_SyncRenderThread": note("sync"), "Image_Release": note("release"),
+                         ctx.hooks({draw: fill, read: typeface, main_thread: lambda mu: (other or [1])[0], "R_SyncRenderThread": note("sync"), "Image_Release": note("release"),
                                     "Image_Create2DTexture_PC": create, "Store_ImageTrackMemory": note("track")}), {})
         assert got[0] is None, got[0]
         if want is None:

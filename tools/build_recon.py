@@ -42,6 +42,7 @@ an enhanced replacement that can reach it stops the link.
 This is the `compiles` gate. It is not byte matching: that needs the original compilers.
 """
 import csv
+import fnmatch
 import os
 import re
 import subprocess
@@ -194,11 +195,16 @@ def external_objects(build_dir, arch):
             units += re.search(rf"^{var}\s*=(.*)$", text, re.M).group(1).split()
         units = [f for u in units for f in (sorted(str(p.relative_to(src)) for p in src.glob(u)) if "*" in u else [u])]
         for unit in units:
-            obj = build_dir / "obj" / "external" / lib["dir"] / Path(unit).with_suffix(".obj")
+            obj = build_dir / "obj" / "external" / lib["dir"] / Path(unit).with_suffix(".asm.obj" if unit.endswith(".asm") else ".obj")
             obj.parent.mkdir(parents=True, exist_ok=True)
-            run("clang", "-std=c11", ARCH[arch]["triple"], *ARCH[arch]["cflags"], *COMMON, "-O2", "-w",
-                "-ffunction-sections", *lib["flags"], *[f"-I{ROOT / 'external' / i}" for i in lib["includes"]],
-                "-c", src / unit, "-o", obj)
+            includes = [f"-I{ROOT / 'external' / i}" for i in lib["includes"]]
+            if unit.endswith(".asm"):  # x86 assembly in NASM's syntax
+                run("nasm", "-f", "win64", *[f"{i}/" for i in includes], src / unit, "-o", obj)
+            else:
+                # flags for the files built for newer processors (chosen at run time by the library)
+                extra = [f for glob, flags in lib.get("unit_flags", []) if fnmatch.fnmatch(unit, glob) for f in flags]
+                run("clang", "-std=c11", ARCH[arch]["triple"], *ARCH[arch]["cflags"], *COMMON, "-O2", "-w",
+                    "-ffunction-sections", *lib["flags"], *extra, *includes, "-c", src / unit, "-o", obj)
             objs.append(obj)
     return objs
 
@@ -302,7 +308,9 @@ def check_unwind_tables(dll, recon_map):
     """x64: every function compiled from src/ or enhanced/ that moves the stack pointer has an unwind entry (.pdata):
     without one, an exception raised in or beneath it can't be dispatched (the unwinder takes the top of the stack for
     the return address and faults again). A function with no entry must be a leaf that leaves rsp alone. hybrid.obj's
-    thunks (one jump each) and crt_x64's helpers are hand-written and not checked here."""
+    thunks (one jump each) and crt_x64's helpers are hand-written and not checked here. Nor do a library's assembly
+    routines have entries (upstream's don't, and neither do the exe's own copies of them): they only do arithmetic on
+    buffers, and must call nothing."""
     import capstone
     import pefile
     from capstone import x86_const as x86
@@ -326,6 +334,8 @@ def check_unwind_tables(dll, recon_map):
         for insn in md.disasm(code, va):
             if insn.id == x86.X86_INS_RET:
                 continue  # a leaf's return pops only what its caller pushed
+            if obj.endswith(".asm.obj") and insn.id != x86.X86_INS_CALL:
+                continue
             if insn.id in (x86.X86_INS_PUSH, x86.X86_INS_CALL) or x86.X86_REG_RSP in insn.regs_access()[1]:
                 missing.append(f"{va:X} {sym} ({obj})")
                 break

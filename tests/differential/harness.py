@@ -414,7 +414,7 @@ class Machine:
         self.imports_called = []
         self._ranges = [(img.base, img.base + img.size) for img in images]
         self._ranges += [(TLS_BLOCK, TLS_BLOCK + TLS_SIZE), (OBJECTS, OBJECTS + OBJECTS_SIZE)]
-        self._journal, self._setup_journal = {}, {}
+        self._journal, self._setup_journal = {}, []
         mu.hook_add(UC_HOOK_MEM_WRITE, self._on_write)
         self.tsc = 0
         self._hooked, self._fakes, self._observe, self._at, self.observed = set(), {}, {}, {}, []
@@ -475,8 +475,7 @@ class Machine:
         self._emulated_write(va, data)
 
     def _setup_write(self, va, data):
-        for i in range(len(data)):
-            self._setup_journal.setdefault(va + i, bytes(self.mu.mem_read(va + i, 1)))
+        self._setup_journal.append((va, bytes(self.mu.mem_read(va, len(data)))))
         self.mu.mem_write(va, data)
 
     def read_cstr(self, va, limit=512):
@@ -548,6 +547,8 @@ class Machine:
     def _hook_at(self, va):
         if va not in self._hooked:
             self._hooked.add(va)
+            # code that already ran is translated without the hook: translate it again
+            self.mu.ctl_remove_cache(va, va + 1)
             self.mu.hook_add(UC_HOOK_CODE, self._on_hooked, begin=va, end=va)
 
     def _arg(self, mu, i, kind):
@@ -617,7 +618,7 @@ class Machine:
         # previous call left
         mu.mem_write(STACK + STACK_SIZE - STACK_FILL, b"\xCC" * STACK_FILL)
         mu.mem_write(TLS_BLOCK, self._tls_template + b"\0" * (TLS_SIZE - len(self._tls_template)))
-        self._setup_journal, self.imports_called, self._stub_fault = {}, [], None
+        self._setup_journal, self.imports_called, self._stub_fault = [], [], None
         self._ended = False
         self.tsc = 0x100000000
         self._fakes, self._observe, self._at, self.observed = dict(fakes or {}), dict(observe or {}), dict(at or {}), []
@@ -721,9 +722,10 @@ class Machine:
         if ret == "cstr" and not fault:
             p = mu.reg_read(self._ax) & (MASK64 if self.x64 else 0xFFFFFFFF)
             returned_str = self.read_cstr(p) if p else None  # before rollback: it may point at a written global
-        for a, old in list(self._journal.items()) + list(self._setup_journal.items()):
+        # what the program wrote, then what the setup wrote before it, latest first
+        for a, old in list(self._journal.items()) + self._setup_journal[::-1]:
             mu.mem_write(a, old)
-        self._journal, self._setup_journal = {}, {}
+        self._journal, self._setup_journal = {}, []
         observed, self._fakes, self._observe, self._at = self.observed, {}, {}, {}
         if fault:
             return fault, [], writes, observed

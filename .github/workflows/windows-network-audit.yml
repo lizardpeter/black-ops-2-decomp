@@ -51,6 +51,7 @@ jobs:
           sparse-checkout: |
             target.toml
             tools/fetch_originals.py
+            tools/download.py
             tools/windows_network_audit.ps1
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5

@@ -16,6 +16,7 @@ GetFileAttributesW
 GetCommandLineW
 LocalFree
 GetTickCount64
+GetLocalTime
 MoveFileExW
 GetFileSizeEx
 DeleteFileW

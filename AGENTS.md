@@ -22,7 +22,7 @@ If a generated file is wrong, fix the script that wrote it and re-run. Don't pat
 | `src/`, `include/` | Faithful behaviour, including original quirks |
 | `enhanced/` | Overrides for intentional improvements, same layout as `src/`; a function defined there replaces the faithful one in the enhanced build |
 | `runtime/` | What puts the enhanced build into the game: the loader (`runtime/loader`, `XINPUT1_4.dll`); built with `tools/build_runtime.py` (docs/enhanced-build.md) |
-| `records/` | `functions.tsv` (status), `names.tsv` (identifications in builds without symbols), `bugs.tsv`, `patches.tsv` |
+| `records/` | `functions.tsv` (status), `names.tsv` (identifications in builds without symbols), `bugs.tsv`, `patches.tsv`, `library.tsv` (functions from `external/`'s libraries) |
 | `tests/differential/` | Reconstructions against the original code under Unicorn, x86 or x64 (`harness.py`, `run.py`, cases in `test_*.py`) |
 | `tests/replay/` | Store reconstructions against the original natively: the mapped exe and the `src/` files built for the host, side by side (`replay.py`, `run.py`, `verify_*.py` with their `*_probe.cpp`) |
 | `tools/assets/`, `tests/assets/`, `docs/assets*` | Asset formats for the Forge importer: reference readers, their tests, and the per-kind docs (`docs/assets.md` has the rules and the inventory) |
@@ -56,7 +56,9 @@ x64 builds at 0x140000000 read `1407B51D0`. Every tool uses that form. Server ad
 - `decompiled` / `compiles`: authored source exists / builds in CI
 - `matches`: passes `tests/differential/run.py --build <build>` against that build's original code, or, for the Store
   build, the native replay tests (`tests/replay/run.py`, see `tests/replay/replay.py`), which run the same `src/` file
-  beside the original in one process. Optimised builds
+  beside the original in one process. For Store Zombies and Campaign, a function that is the same code as a Store MP
+  one that `matches` is carried over by `tools/match/twins.py`, which proves it from the two exes and the two builds'
+  object files (`docs/matching.md`). Optimised builds
   won't byte-match; the test compares behaviour. CI fails if `records/functions.tsv` claims `matches` for a function
   that doesn't pass.
 - `integrated`: linked into the runnable reconstruction
@@ -107,6 +109,7 @@ These apply to every agent and every patch. Work that skips them is merged only 
 
 The toolchain is LLVM/Clang 23 from apt.llvm.org (clang, lld, llvm tools), first on `PATH` in every workflow
 (`.github/actions/llvm`); build with the same locally (`/usr/lib/llvm-23/bin` first on `PATH`).
+The enhanced build also needs `nasm`, which that action installs too.
 
 `tools/build_recon.py --build <id>` compiles every `.cpp` under `src/` into one Windows DLL for the build's
 architecture, hybrid-linked against its original exe: anything not reconstructed yet resolves to the original

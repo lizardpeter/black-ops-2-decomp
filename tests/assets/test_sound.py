@@ -18,13 +18,15 @@ import hashlib
 import json
 import subprocess
 import sys
-import urllib.request
+import urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tools' / 'assets'))
 sys.path.insert(0, str(ROOT / 'tools' / 'assets' / 'loaders'))
 sys.path.insert(0, str(ROOT / 'tests' / 'assets'))
+import download  # noqa: E402
 import fastfile  # noqa: E402
 import load  # noqa: E402
 import snd_fields  # noqa: E402
@@ -46,20 +48,14 @@ WHOLE = [SOUND + 'mpl_hijacked.all.sabl', SOUND + 'mpl_hijacked.all.sabs']
 
 def ranged(key):
     def read(offset, size):
-        r = urllib.request.Request(BUCKET + key, headers={'User-Agent': 'Mozilla/5.0',
-                                                          'Range': f'bytes={offset}-{offset + size - 1}'})
-        with urllib.request.urlopen(r) as f:
-            return f.read()
+        return download.get(BUCKET + key, offset, size)
     return read
 
 
 def whole(key, dest):
     out = dest / Path(key).name
     if not out.exists():
-        r = urllib.request.Request(BUCKET + key, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(r) as f, open(out, 'wb') as o:
-            while chunk := f.read(1 << 20):
-                o.write(chunk)
+        download.save(BUCKET + key, out)
     return out
 
 

@@ -17,6 +17,7 @@ WINBASEAPI BOOL WINAPI CreateDirectoryW(const wchar_t *, void *);
 WINBASEAPI int WINAPI WideCharToMultiByte(UINT, DWORD, const wchar_t *, int, char *, int, const char *, BOOL *);
 
 extern "C" HINSTANCE t6_gdk_module;
+extern "C" unsigned long long s_gdkUserXuid;
 extern "C" unsigned store_primaryDemonwareState;
 
 long GdkUserCheckPrivilege(void *user, unsigned options, unsigned privilege, bool *hasPrivilege, unsigned *reason)
@@ -112,7 +113,15 @@ extern "C" long InitializeApiImpl(unsigned long long, unsigned long long)
 	// Initialize its result directly for a local run, before the filesystem consumes it.
 	const long result = GdkSavePath(nullptr, sizeof(t6_store_save_path), t6_store_save_path);
 	if (result >= 0)
+	{
 		t6_store_save_ready = 1;
+		// P0135 (B0172): the player's XUID is its account's user ID, from the local Demonware service (which keeps
+		// the account in the save folder, hence after the save path). The Store stores the XUID only in its Xbox
+		// sign-in completion (MP 14034EB80, ZM 14034F330), from GdkUserGetId once XUserAddResult succeeds; with no
+		// Xbox user that never happens and it stayed 0, so the client never listed the player's fileshare files
+		// (LiveFileshare_UpdateSlots skips XUID 0) and Custom Games' Save, the File Manager and Theater found nothing.
+		s_gdkUserXuid = LocalDemonware_AccountUserId();
+	}
 	return result;
 }
 

@@ -53,6 +53,8 @@ extern ID3D11Resource *store_143063C70;
 extern ID3D11Resource *store_143063C78;
 extern HANDLE store_143063C80;
 
+static bool s_frameIsHiResTile;  // P0133 (B0181): the render thread's frame draws a high-resolution screenshot's tile
+
 #ifndef T6_VULKAN  // the Vulkan renderer presents through its own device (enhanced/gfx_vk/rb_backend.cpp)
 // Presents the frame (P0005): tearing allowed when the swap chain allows it (a flip-model one), without v-sync, in a
 // window; the render targets bound before a flip-model present are bound again after it.
@@ -96,7 +98,7 @@ void RB_SwapBuffers()
 	WebM_Capture_Frame();
 	if (store_1421E2467 && store_14421181E)
 		store_1407362F0();
-	if (s_hiResShot.active)
+	if (s_frameIsHiResTile)  // P0133
 	{
 		Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
 		ID3D11Resource *backBuffer;
@@ -227,7 +229,9 @@ void RB_RenderThreadDrawFrame()
 	RB_UploadDynamicBuffers(*(GfxMeshData **)(data + 0x122C00));
 	RB_UploadDynamicBuffers((GfxMeshData *)(data + 0x122C50));
 	Sys_LeaveCriticalSection(CRITSECT_DXCONTEXT);
+	s_frameIsHiResTile = R_HandedHiResTile();
 	RB_RenderThreadFrame();
+	s_frameIsHiResTile = false;
 }
 
 // src: RB_ResizeBuffers (inlined in RB_RenderThread). Enhanced: ResizeBuffers with the flags the swap chain was

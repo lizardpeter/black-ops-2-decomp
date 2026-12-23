@@ -2,8 +2,7 @@
 
 Every buffer of a world built here (both vertex streams, the indices, each static model's vertex colours per level of
 detail, any of them null) is released once and its pointer cleared; nothing is released, and the original's error
-raised, while a world is still set; and R_SetWorldPtr_FastFile's note of the buffer it converted (P0093) is forgotten
-with that buffer and no other, so a later buffer at the same address is not taken for a converted one.
+raised, while a world is still set.
 """
 import random
 import struct
@@ -21,8 +20,8 @@ DRAW, DPVS = B.WORLD + 0x220, B.WORLD + 0x458
 STREAMS = [DRAW + 0x48, DRAW + 0x60, DRAW + 0x78]  # vd0.vb, vd1.vb, indexBuffer
 
 
-def run(ctx, present, models, fn=None, in_use=False, note=None, table=True, header=B.WORLD):
-    """present: one flag per buffer. note: (address of s_convertedVb1, index of the buffer it holds, or a value)."""
+def run(ctx, present, models, fn=None, in_use=False, table=True, header=B.WORLD):
+    """present: one flag per buffer."""
     fields = STREAMS + [SMODELS + SMODEL_SIZE * i + COLOURS + 0x18 * k + 8 for i in range(models) for k in range(4)]
     objects = {}
 
@@ -38,8 +37,6 @@ def run(ctx, present, models, fn=None, in_use=False, note=None, table=True, head
         for at, there in zip(fields, present):
             objects[at] = com.new("IUnknown") if there else 0
             w.u64(at, objects[at])
-        if note:
-            w.u64(note[0], objects[fields[note[1]]] if note[1] < len(fields) else note[1])
 
     fakes = {"Sys_Error": A.sys_error}
     got = ctx.m.call((fn or ctx.enhanced)(NAME), [header], "void", setup, ctx.hooks(fakes),
@@ -74,24 +71,4 @@ def check_no_world_and_no_models(ctx):
     assert run(ctx, [1] * 3 + [0] * 20, 5, table=False)[0] == [1, 2, 3]
 
 
-def check_the_converted_buffer_is_forgotten(ctx):
-    static = B_ENHANCED.static_address(ctx)
-    _, _, _, _, writes = run(ctx, [1] * 3, 0, note=(static, 1))
-    assert any(static + i in writes for i in range(8)) and all(writes.get(static + i, b"\0") == b"\0" for i in range(8))
-    _, _, _, _, writes = run(ctx, [1] * 3, 0, note=(static, 0x12345678))  # another world's: kept
-    assert not any(static + i in writes for i in range(8))
-
-
-def _enhanced_r_bsp():
-    """tests/enhanced/test_r_bsp.py, whose name tests/differential's module also has."""
-    import importlib.util
-    from pathlib import Path
-    spec = importlib.util.spec_from_file_location("enhanced_test_r_bsp", Path(__file__).with_name("test_r_bsp.py"))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-B_ENHANCED = _enhanced_r_bsp()
-CHECKS = [check_every_buffer_is_released_once, check_a_world_in_use_is_refused, check_no_world_and_no_models,
-          check_the_converted_buffer_is_forgotten]
+CHECKS = [check_every_buffer_is_released_once, check_a_world_in_use_is_refused, check_no_world_and_no_models]

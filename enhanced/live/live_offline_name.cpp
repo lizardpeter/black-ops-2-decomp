@@ -56,6 +56,16 @@ void CopyName()
 }
 }  // namespace
 
+void OfflinePlayerName_Copy(char *out, unsigned size)
+{
+	unsigned n = 0;
+	for (; n + 1 < size && n + 1 < sizeof(store_143052692) && store_143052692[n]; ++n)
+		out[n] = store_143052692[n];
+	out[n] = 0;
+	if (!n)
+		I_strncpyz(out, "Player", int(size));
+}
+
 void OfflinePlayerName_UpdateAtStartup()
 {
 	if (!s_name || store_143051578 == signedIn)
