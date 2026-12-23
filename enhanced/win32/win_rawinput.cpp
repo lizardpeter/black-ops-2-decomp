@@ -3,7 +3,7 @@
 // The original turns the view by the Windows cursor's movement (GetCursorPos), after Windows' pointer speed and
 // acceleration ("Enhance pointer precision") and clipped by the screen's edges, sampled once a frame. Here a thread
 // of its own owns a message-only window registered for the mouse's raw input and adds every relative report, in
-// device counts, to two 64-bit counters; IN_MouseMove takes what has accumulated since its last call. Nothing is
+// device counts, to two 64-bit totals; IN_MouseMove takes what they have gained since its last call. Nothing is
 // lost between frames, nothing is rounded or accelerated, and the counters can't overflow however high the DPI.
 //
 // Polling rates: each report is one WM_INPUT on this thread, never on the game's, so an 8 kHz mouse costs the game
@@ -12,13 +12,16 @@
 // Store build only (the build that is played).
 #ifdef T6_STORE
 #include "enhanced/raw_input.h"
+#include "enhanced/camera_latch.h"
 
 #include "win32/win_local.h"
 
 WINBASEAPI DWORD WINAPI GetLastError();
 
-static long long s_rawDx;
-static long long s_rawDy;
+// The totals only grow by reports, never reset: the late latch (P0165) reads them from other threads to see what came
+// after the frame's own counts.
+static long long s_rawX, s_rawY;
+static long long s_takenX, s_takenY;  // the totals at the last IN_TakeRawMouse (the main thread's)
 static bool s_rawInputActive;
 static unsigned int s_rawInputError;  // GetLastError() when registration failed
 static bool s_rawInputTried;
@@ -28,17 +31,38 @@ void IN_RawInputAdd(const RAWMOUSE *mouse)
 {
 	if (mouse->usFlags & MOUSE_MOVE_ABSOLUTE)
 		return;
-	__atomic_fetch_add(&s_rawDx, (long long)mouse->lLastX, __ATOMIC_RELAXED);
-	__atomic_fetch_add(&s_rawDy, (long long)mouse->lLastY, __ATOMIC_RELAXED);
+	const long long x = __atomic_add_fetch(&s_rawX, (long long)mouse->lLastX, __ATOMIC_RELAXED);
+	const long long y = __atomic_add_fetch(&s_rawY, (long long)mouse->lLastY, __ATOMIC_RELAXED);
+#ifdef T6_VULKAN
+	CameraLatch_MouseReported((int)x, (int)y);
+#else
+	(void)x;
+	(void)y;
+#endif
 }
 
 void IN_TakeRawMouse(int *dx, int *dy)
 {
-	long long x = __atomic_exchange_n(&s_rawDx, 0, __ATOMIC_RELAXED);
-	long long y = __atomic_exchange_n(&s_rawDy, 0, __ATOMIC_RELAXED);
+	const long long nowX = __atomic_load_n(&s_rawX, __ATOMIC_RELAXED);
+	const long long nowY = __atomic_load_n(&s_rawY, __ATOMIC_RELAXED);
+	const long long x = nowX - s_takenX, y = nowY - s_takenY;
+	s_takenX = nowX;
+	s_takenY = nowY;
 	// a frame can't plausibly hold 2^31 counts; clamp rather than wrap
 	*dx = x > 0x7FFFFFFF ? 0x7FFFFFFF : x < -0x7FFFFFFF ? -0x7FFFFFFF : (int)x;
 	*dy = y > 0x7FFFFFFF ? 0x7FFFFFFF : y < -0x7FFFFFFF ? -0x7FFFFFFF : (int)y;
+}
+
+void IN_RawMouseTotals(int *x, int *y)
+{
+	*x = (int)__atomic_load_n(&s_rawX, __ATOMIC_RELAXED);
+	*y = (int)__atomic_load_n(&s_rawY, __ATOMIC_RELAXED);
+}
+
+void IN_TakenMouseTotals(int *x, int *y)
+{
+	*x = (int)s_takenX;
+	*y = (int)s_takenY;
 }
 
 // WM_INPUT on the raw input thread's window (not static: tests/enhanced/test_mouse.py drives it)

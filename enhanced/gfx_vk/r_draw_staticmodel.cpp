@@ -46,6 +46,7 @@ bool TryBatch(GfxCmdBufPrimState &prim, gfxvk::PassState *pass, const GfxStaticM
 		__builtin_memcpy(out + i * gfxvk::MODEL_BYTES, prim.constants[3], gfxvk::MODEL_BYTES);
 	}
 	prim.constantsDirty[3] = true;
+	R_VkSetDrawCamera(pass);
 	return gfxvk::DrawModelBatch(pass, &gfxvk::g_renderer->pipelines, indexCount, 0, 0, allocation, count, lit);
 }
 

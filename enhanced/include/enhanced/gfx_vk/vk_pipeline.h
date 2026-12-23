@@ -4,7 +4,8 @@
 // Bindings. Across every shader of the multiplayer zones (3923), vertex shaders declare cb0-cb3 and nothing else, and
 // pixel shaders cb0-cb3, t0-t15 and s0-s15: 36 bindings, more than the 32 push descriptors every device guarantees.
 // So set 0 is pushed and holds the constant buffers (bindings 0-3) and the textures (4-19), which change per draw;
-// set 1 holds the samplers (0-15), whose combinations are few (56 distinct samplers), as descriptor sets made the first
+// binding 20 is the late latch's camera block, which vertex shaders read their camera matrices through (vk_latch.h).
+// Set 1 holds the samplers (0-15), whose combinations are few (56 distinct samplers), as descriptor sets made the first
 // time a combination is used and kept. The shader compiler is given the same layout (PipelineShaderBindings).
 //
 // State. A GfxStateBits' two load words become the pipeline's rasterizer, blend and depth-stencil state exactly as
@@ -20,6 +21,7 @@
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_context.h"
 #include "enhanced/gfx_vk/vk_sampler.h"
+#include "enhanced/gfx_vk/vk_latch.h"
 #include "enhanced/gfx_vk/dxbc_spirv.h"
 
 namespace gfxvk {
@@ -30,6 +32,7 @@ enum : uint32_t
 	PIPELINE_TEXTURES = 16,
 	PIPELINE_SAMPLERS = 16,
 	PIPELINE_TEXTURE_BINDING = PIPELINE_CONSTANT_BUFFERS,  // t0 is binding 4 of set 0
+	PIPELINE_CAMERA_BINDING = PIPELINE_TEXTURE_BINDING + PIPELINE_TEXTURES,  // the camera block of set 0
 	SAMPLER_SET_CACHE = 4096,                              // sampler combinations kept (a power of two)
 };
 
@@ -46,6 +49,7 @@ struct PipelineLayout
 {
 	Device *device;
 	const SamplerTable *samplers;
+	const CameraLatch *latch;       // what the camera block is bound to
 	VkDescriptorSetLayout pushed;   // set 0
 	VkDescriptorSetLayout sampled;  // set 1
 	VkPipelineLayout handle;
@@ -55,7 +59,7 @@ struct PipelineLayout
 	volatile int lock;              // the workers look combinations up at the same time
 };
 
-bool CreatePipelineLayout(PipelineLayout *layout, Device *device, const SamplerTable *samplers);
+bool CreatePipelineLayout(PipelineLayout *layout, Device *device, const SamplerTable *samplers, const CameraLatch *latch);
 void DestroyPipelineLayout(PipelineLayout *layout);
 
 // The set 1 holding these samplers (each one of the table's, or null for a register the pass leaves unbound),

@@ -1,0 +1,59 @@
+#version 460
+// The GPU late latch (P0165; docs/late-latch.md): the camera turned by the mouse counts that arrived since the frame
+// read the mouse, as the GPU reaches the frame's view. The arithmetic is enhanced/include/enhanced/camera_latch.h's.
+// Compiled into enhanced/include/enhanced/gfx_vk/camera_latch_spv.h by tools/shaders/compile_camera_latch.py.
+layout(local_size_x = 1) in;
+
+layout(set = 0, binding = 0, std430) readonly buffer Params
+{
+	ivec2 base;
+	float yawPerCount, pitchPerCount;
+	vec3 up;
+	float maxTurn;
+	float minPitch, maxPitch;
+	float scaleX, scaleY;
+	ivec2 fallback;
+} p;
+
+// written by the raw input thread at any moment, also after the frame was submitted
+layout(set = 0, binding = 1, std430) coherent volatile readonly buffer Live
+{
+	uvec4 record;  // x, y, sequence, check
+} live;
+
+layout(set = 0, binding = 2, std430) writeonly buffer Camera
+{
+	vec4 clip[4];
+	vec4 inverseClip[4];
+} camera;
+
+vec2 SinCos(float a)
+{
+	const float q = a * a;
+	return vec2(a * (1.0 - q * (1.0 / 6.0 - q * (1.0 / 120.0 - q * (1.0 / 5040.0)))),
+	            1.0 - q * (0.5 - q * (1.0 / 24.0 - q * (1.0 / 720.0))));
+}
+
+void main()
+{
+	const uvec4 record = live.record;
+	const uint check = record.x ^ (record.y << 16 | record.y >> 16) ^ record.z ^ 0x9E3779B9u;
+	const ivec2 mouse = check == record.w ? ivec2(record.xy) : p.fallback;
+	const vec2 counts = vec2(mouse - p.base);
+	const float yaw = clamp(counts.x * p.yawPerCount, -p.maxTurn, p.maxTurn);
+	const float pitch = clamp(clamp(counts.y * p.pitchPerCount, -p.maxTurn, p.maxTurn), p.minPitch, p.maxPitch);
+	const vec2 y = SinCos(yaw), t = SinCos(pitch);
+	const mat3 turned = mat3(vec3(1.0, 0.0, 0.0), vec3(0.0, t.y, t.x), vec3(0.0, -t.x, t.y));
+	mat3 r;  // r[j][i]
+	for (int j = 0; j < 3; ++j)
+		r[j] = turned[j] * y.y - cross(p.up, turned[j]) * y.x + p.up * (dot(p.up, turned[j]) * (1.0 - y.y));
+	const float sx = p.scaleX, sy = p.scaleY;
+	camera.clip[0] = vec4(r[0].x, r[0].y * (sx / sy), 0.0, r[0].z * sx);
+	camera.clip[1] = vec4(r[1].x * (sy / sx), r[1].y, 0.0, r[1].z * sy);
+	camera.clip[2] = vec4(0.0, 0.0, 1.0, 0.0);
+	camera.clip[3] = vec4(r[2].x / sx, r[2].y / sy, 0.0, r[2].z);
+	camera.inverseClip[0] = vec4(r[0].x, r[0].y * (sy / sx), 0.0, r[0].z / sx);
+	camera.inverseClip[1] = vec4(r[1].x * (sx / sy), r[1].y, 0.0, r[1].z / sy);
+	camera.inverseClip[2] = vec4(0.0, 0.0, 1.0, 0.0);
+	camera.inverseClip[3] = vec4(r[2].x * sx, r[2].y * sy, 0.0, r[2].z);
+}

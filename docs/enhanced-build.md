@@ -565,6 +565,12 @@ functions write, and every call they make, for both builds).
 **P0030, memory size:** the game records the machine's memory size without the original's 4 GB cap (`sys_sysMB`,
 B0125), so a 16 GB machine reads 16384 instead of 4096.
 
+**P0165, late latch (Vulkan build):** the camera is turned by the newest mouse movement after the frame was built, by the CPU as
+the frame is submitted or by the GPU as it starts on the scene (`r_lateLatch`, docs/late-latch.md).
+
+**P0166, low latency modes (Vulkan build, B0251):** NVIDIA Reflex, AMD Radeon Anti-Lag 2, and a built-in mode for any GPU hold the frame back
+before it reads input, so it doesn't wait in the GPU's queue (`r_lowLatency`, docs/low-latency.md).
+
 **P0009, one frame on the CPU:**
 - **Input read after the render thread is done.** The original lets the main thread read input and build the next
   frame while the render thread is still submitting the last one: two frames on the CPU, and when the render thread

@@ -222,6 +222,7 @@ struct Compiler
 	bool inputIsPosition[32];
 	u32 outputVar[32];
 	u32 cbVar[14];
+	u32 cameraVar;
 	bool instanceModels;
 	u32 instanceBase;
 	u32 texVar[32], texType[32];
@@ -571,6 +572,75 @@ struct Compiler
 		return true;
 	}
 
+	// One row of a block of float4s at a constant index.
+	Value BlockRow(u32 block, u32 row)
+	{
+		const u32 pointer = NewId(), id = NewId();
+		Emit(body, OpAccessChain, Pointer(ScUniform, Type(T_FLOAT, 4)), pointer, block, Constant(T_INT, 0), Constant(T_INT, row));
+		Emit(body, OpLoad, Type(T_FLOAT, 4), id, pointer);
+		return {id, T_FLOAT, 4};
+	}
+
+	bool DeclareCamera()
+	{
+		if (cameraVar)
+			return true;
+		const u32 array = NewId(), block = NewId();
+		Emit(globals, OpTypeArray, array, Type(T_FLOAT, 4), Constant(T_UINT, 8));
+		Emit(decorations, OpDecorate, array, DecArrayStride, 16);
+		Emit(globals, OpTypeStruct, block, array);
+		Emit(decorations, OpDecorate, block, DecBlock);
+		Emit(decorations, OpMemberDecorate, block, 0, DecOffset, 0);
+		cameraVar = Global(ScUniform, block);
+		Emit(decorations, OpDecorate, cameraVar, DecDescriptorSet, bindings.constantSet);
+		Emit(decorations, OpDecorate, cameraVar, DecBinding, bindings.cameraBinding);
+		iface.readsCamera = true;
+		return true;
+	}
+
+	// The late latch (P0165): a row of a camera matrix, turned. A row here holds a column of the matrix (the shaders take
+	// dot products with them), so for M x clip, column j is the sum of M's columns weighted by clip's column j; for
+	// inverse clip x M, component k of a column is its dot product with row k. Neither moves clip z. The arithmetic is not
+	// contracted, as the rest of a vertex shader's, so passes that draw the same geometry agree on its depth.
+	Value CameraRowTurned(u32 reg, u32 row, const CameraRowPlace &place, Value plain)
+	{
+		DeclareCamera();
+		const u32 at = row - place.matrix;
+		if (place.kind == CAMERA_ROW_TO_CLIP)
+		{
+			if (at == 2)
+				return plain;
+			const Value weights = BlockRow(cameraVar, at);
+			Value sum = {0, T_FLOAT, 4};
+			for (u32 k = 0; k < 4; ++k)
+			{
+				if (k == 2)
+					continue;
+				const u8 component[1] = {u8(k)};
+				const Value term = Binary(OpFMul, T_FLOAT, k == at ? plain : BlockRow(cbVar[reg], place.matrix + k),
+				                          Splat(Shuffle(weights, component, 1), 4), true);
+				sum = sum.id ? Binary(OpFAdd, T_FLOAT, sum, term, true) : term;
+			}
+			return sum;
+		}
+		u32 parts[4];
+		for (u32 k = 0; k < 4; ++k)
+		{
+			parts[k] = NewId();
+			if (k == 2)
+			{
+				Emit(body, OpCompositeExtract, Scalar(T_FLOAT), parts[k], plain.id, 2);
+				continue;
+			}
+			const Value weights = BlockRow(cameraVar, 4 + k);
+			Emit(body, OpDot, Scalar(T_FLOAT), parts[k], weights.id, plain.id);
+			Emit(decorations, OpDecorate, parts[k], DecNoContraction);
+		}
+		const u32 id = NewId();
+		Emit(body, OpCompositeConstruct, Type(T_FLOAT, 4), id, parts[0], parts[1], parts[2], parts[3]);
+		return {id, T_FLOAT, 4};
+	}
+
 	// The operand's register as a whole (four components, or one for a scalar register), in its own type.
 	bool Whole(const Instruction &in, const Operand &o, Value &out)
 	{
@@ -604,7 +674,16 @@ struct Compiler
 				const auto &row = o.index[1];
 				iface.modelRowMask |= row.relative >= 0 || row.immediate >= 32 ? ~0u : 1u << row.immediate;
 			}
-			return Element(in, o, 1, cbVar[reg], iface.constantBufferVec4s[reg], ScUniform, T_FLOAT, true, out);
+			if (!Element(in, o, 1, cbVar[reg], iface.constantBufferVec4s[reg], ScUniform, T_FLOAT, true, out))
+				return false;
+			if (vertex && bindings.cameraBinding != NO_CAMERA_BINDING && o.index[1].relative < 0)
+			{
+				const CameraRowPlace place = CameraRow(reg, o.index[1].immediate);
+				// (a buffer declared too short for the matrix has something else there)
+				if (place.kind != CAMERA_ROW_NONE && iface.constantBufferVec4s[reg] >= place.matrix + 4)
+					out = CameraRowTurned(reg, o.index[1].immediate, place, out);
+			}
+			return true;
 		}
 		case OT_IMMEDIATE_CONSTANT_BUFFER:
 		{
