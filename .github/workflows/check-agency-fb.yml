@@ -13,7 +13,7 @@ jobs:
         shell: pwsh
         run: |
           Write-Host "Image $env:ImageOS $env:ImageVersion"
-          $files = @(Get-ChildItem -Path C:\ -Filter 'Agency*.ttf' -Recurse -File -Force -ErrorAction SilentlyContinue)
+          $files = @(Get-ChildItem -Path "$env:windir\Fonts","$env:LOCALAPPDATA\Microsoft\FontCache","$env:LOCALAPPDATA\Microsoft\Windows\Fonts","$env:ProgramFiles\Microsoft Office","${env:ProgramFiles(x86)}\Microsoft Office" -Filter 'Agency*.ttf' -Recurse -File -Force -ErrorAction SilentlyContinue)
           Write-Host "Agency font files: $($files.Count)"
           foreach ($file in $files) {
             Write-Host $file.FullName (Get-FileHash $file.FullName).Hash
