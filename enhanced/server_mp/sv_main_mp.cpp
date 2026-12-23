@@ -14,7 +14,7 @@
 #ifdef T6_STORE
 #define T6_SOURCE "server_mp/sv_main_mp.cpp"
 
-#include "enhanced/ai_steps.h"
+#include "enhanced/game_tick.h"
 #include "server/server.h"
 #include "t6_static.h"
 #include "universal/dvar.h"
@@ -55,7 +55,7 @@ void SV_SnapshotRate_Register()
 		rounds.rate = _Dvar_RegisterInt("sv_snapshotRate", 20, 20, 125, 1,
 		                                    "Snapshots a second the host sends: 20 is the original, one a game frame; "
 		                                    "more are sent between frames. Above 100 needs sv_network_fps 200");
-	SV_AiSteps_Install();  // P0163
+	SV_GameTick_Install();  // P0163
 }
 
 // P0060: the round due between game frames, if any. On the server thread, with the main thread outside any game frame
@@ -83,7 +83,7 @@ static void SV_SendSnapshotsBetweenFrames()
 	if (due <= rounds.sent || offset <= 0 || offset >= SV_FRAME_MSEC)
 		return;
 	rounds.sent = due;
-	SV_AiSteps_Run(offset);  // P0163: Zombies' AI is where it should be by then
+	SV_GameTick_Run(offset);  // P0163: the game world is where it should be by then
 	const int frameTime = svs.time;
 	svs.time = frameTime + offset;
 	SV_SendSnapshotRound();
