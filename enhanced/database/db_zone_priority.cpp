@@ -1,4 +1,4 @@
-// database/db_registry.cpp, enhanced (P0152; Store ZM): the unreleased Zombies maps' files count for more than patch_zm.
+// database/db_registry.cpp, enhanced (P0152; Store ZM): the unreleased maps' files count for more than patch_zm.
 //
 // When two zones have an asset of the same name, the one of the zone with the higher priority is used, and the
 // priority comes from the flag the zone was loaded with. patch_zm (flag 2, 0x41) is above a map pack's load zone

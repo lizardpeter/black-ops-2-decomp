@@ -103,7 +103,8 @@ def check_registration_defaults(ctx):
 
 
 def strip(ctx, writes):
-    """The writes outside the enhanced DLL's own statics, the import model's log (`log`) and where the thread's id is kept (0x7D there)."""
+    """The writes outside the enhanced DLL's own statics, the import model's log (`log`) and where the thread's id
+    is kept (0x7D there)."""
     dll = _map(ctx)
     own = {dll[n] + i for n in DVARS + ["s_nextScreen", "s_screenFrequency"] for i in range(8)}
     own |= {TLS_BLOCK + 0x38 + i for i in range(8)}

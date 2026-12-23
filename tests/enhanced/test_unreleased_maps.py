@@ -21,8 +21,8 @@ BUILDS = ["t6zm_msstore"]
 PATCH = "P0152"
 FLAGS = [0, 3, 0x80000000] + [1 << i for i in range(31)]
 PATCH_PRIORITY = 0x41
-MAPS = ["zm_prototype", "zm_asylum", "zm_sumpf", "zm_factory", "zm_theater", "zm_pentagon", "zm_cosmodrome", "zm_temple",
-        "zm_moon"]
+MAPS = ["zm_prototype", "zm_asylum", "zm_sumpf", "zm_factory", "zm_theater", "zm_pentagon", "zm_cosmodrome",
+        "zm_temple", "zm_moon"]
 
 
 def data(ctx, name):

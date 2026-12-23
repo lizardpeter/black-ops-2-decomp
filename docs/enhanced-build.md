@@ -732,8 +732,8 @@ The files come from the community PC port ("Zombies Declassified", Beta 2), conv
 - **The port's scripts.** 72 loose scripts fix and add to the maps, and Plutonium compiles and starts them for the
   port. Here they are compiled beforehand (docs/assets/gsc.md) and put into each map's zone, with one more script that
   starts them, which the map's own script includes. The game finds, links and runs them as it does its own. Where they
-  replace a function of `patch_zm` (`_zm_weapons`, on two maps), the map has a changed copy of that script, which with P0152 is used
-  while the map is loaded and at no other time. One difference: a
+  replace a function of `patch_zm` (`_zm_weapons`, on two maps), the map has a changed copy of that script,
+  which with P0152 is used while the map is loaded and at no other time. One difference: a
   script's `main` runs after the map's here, before it in the port. Theirs replace functions, which is already done by
   then, and set a dvar.
 - **Still open:** in Ascension's first room two panels are plain white. The maps' images are all there apart from

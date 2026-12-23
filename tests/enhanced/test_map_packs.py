@@ -78,7 +78,8 @@ def check_rows_as_the_original(ctx):
     made = 0
     for flag in FLAGS + (0, 1, 3, 0x200, 0x400, 0x2000, 0x180, 0xFFFFFFFF):
         for owned, installed, dedicated, used in (
-                (0, 0, False, 0), (1, 0, False, 3), (0, 1, False, 0), (1, 1, False, 47), (0, 0, True, 1), (1, 1, False, 48)):
+                (0, 0, False, 0), (1, 0, False, 3), (0, 1, False, 0), (1, 1, False, 47), (0, 0, True, 1),
+                (1, 1, False, 48)):
             want, _ = register(ctx, original, flag, owned, installed, dedicated, used)
             got, _ = register(ctx, enhanced, flag, owned, installed, dedicated, used)
             assert got == want, (hex(flag), owned, installed, dedicated, used, rows(got)[used:], rows(want)[used:])
