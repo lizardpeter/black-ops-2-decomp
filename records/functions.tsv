@@ -1070,6 +1070,112 @@ t6sp_msstore	1404E3920	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddIString
 t6sp_msstore	1404E39B0	matches	src/clientscript/cscr_vm_store.cpp	Scr_AddConstString; the same code as Store MP 14051D900 (tools/match/twins.py)
 t6sp_msstore	1404E3AF0	matches	src/clientscript/cscr_vm_store.cpp	Scr_MakeArray; the same code as Store MP 14051DB20 (tools/match/twins.py)
 t6sp_msstore	1404E3CF0	matches	src/clientscript/cscr_vm_store.cpp	Scr_SetErrorMessage; the same code as Store MP 14051DD10 (tools/match/twins.py)
+t6sp_msstore	1403A9FC0	matches	src/ui/ui_shared_store.cpp	Script_SetBackground; the same code as Store MP 1404188F0 (tools/match/twins.py)
+t6sp_msstore	1403AB8F0	matches	src/ui/ui_shared_store.cpp	Script_Show; the same code as Store MP 14041A420 (tools/match/twins.py)
+t6sp_msstore	1403AB990	matches	src/ui/ui_shared_store.cpp	Script_Hide; the same code as Store MP 14041A4C0 (tools/match/twins.py)
+t6sp_msstore	1403ABA30	matches	src/ui/ui_shared_store.cpp	Script_FadeIn; the same code as Store MP 14041A560 (tools/match/twins.py)
+t6sp_msstore	1403ABAE0	matches	src/ui/ui_shared_store.cpp	Script_FadeOut; the same code as Store MP 14041A610 (tools/match/twins.py)
+t6sp_msstore	1403ABB90	matches	src/ui/ui_shared_store.cpp	Script_ShowMenu; the same code as Store MP 14041A6C0 (tools/match/twins.py)
+t6sp_msstore	1403ABBE0	matches	src/ui/ui_shared_store.cpp	Script_HideMenu; the same code as Store MP 14041A710 (tools/match/twins.py)
+t6sp_msstore	1403AD460	matches	src/ui/ui_shared_store.cpp	Script_Close; the same code as Store MP 14041C2F0 (tools/match/twins.py)
+t6sp_msstore	1403AD500	matches	src/ui/ui_shared_store.cpp	Script_CloseImmediate; the same code as Store MP 14041C390 (tools/match/twins.py)
+t6sp_msstore	1403AD5A0	matches	src/ui/ui_shared_store.cpp	Script_InGameOpen; the same code as Store MP 14041C430 (tools/match/twins.py)
+t6sp_msstore	1403AD600	matches	src/ui/ui_shared_store.cpp	Script_InGameClose; the same code as Store MP 14041C490 (tools/match/twins.py)
+t6sp_msstore	1403AD760	matches	src/ui/ui_shared_store.cpp	Script_FocusFirstInMenu; the same code as Store MP 14041C5F0 (tools/match/twins.py)
+t6sp_msstore	1403AE0C0	matches	src/ui/ui_shared_store.cpp	Script_ResetDvar; the same code as Store MP 14041CF70 (tools/match/twins.py)
+t6sp_msstore	1403AE120	matches	src/ui/ui_shared_store.cpp	Script_ExecKeyHandler; the same code as Store MP 14041CFD0 (tools/match/twins.py)
+t6sp_msstore	1403AE290	matches	src/ui/ui_shared_store.cpp	Script_ExecKeyPress; the same code as Store MP 14041D140 (tools/match/twins.py)
+t6sp_msstore	1403B03C0	matches	src/ui/ui_shared_store.cpp	Item_RunEventScript; the same code as Store MP 14041E770 (tools/match/twins.py)
+t6sp_msstore	1403C4460	matches	src/ui/ui_shared_obj_store.cpp	PC_Float_Parse; the same code as Store MP 140430D30 (tools/match/twins.py)
+t6sp_msstore	1403C4790	matches	src/ui/ui_shared_obj_store.cpp	PC_Color_Parse; the same code as Store MP 140431060 (tools/match/twins.py)
+t6sp_msstore	1403C4880	matches	src/ui/ui_shared_obj_store.cpp	PC_Int_Parse; the same code as Store MP 140431150 (tools/match/twins.py)
+t6sp_msstore	1403C4930	matches	src/ui/ui_shared_obj_store.cpp	PC_UChar_Parse; the same code as Store MP 140431200 (tools/match/twins.py)
+t6sp_msstore	1403C6210	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_name; the same code as Store MP 140432AE0 (tools/match/twins.py)
+t6sp_msstore	1403C6280	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_fullscreen; the same code as Store MP 140432B50 (tools/match/twins.py)
+t6sp_msstore	1403C6290	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_rect; the same code as Store MP 140432B60 (tools/match/twins.py)
+t6sp_msstore	1403C6CB0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_forecolor; the same code as Store MP 140433580 (tools/match/twins.py)
+t6sp_msstore	1403C6CF0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_bordercolor; the same code as Store MP 1404335C0 (tools/match/twins.py)
+t6sp_msstore	1403C6D30	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_background; the same code as Store MP 140433600 (tools/match/twins.py)
+t6sp_msstore	1403C6EF0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_popup; the same code as Store MP 1404337C0 (tools/match/twins.py)
+t6sp_msstore	1403C6F00	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_outOfBoundsClick; the same code as Store MP 1404337D0 (tools/match/twins.py)
+t6sp_msstore	1403C6F10	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_soundLoop; the same code as Store MP 1404337E0 (tools/match/twins.py)
+t6sp_msstore	1403C6F60	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_fadeClamp; the same code as Store MP 140433830 (tools/match/twins.py)
+t6sp_msstore	1403C74E0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_execKey; the same code as Store MP 140433DB0 (tools/match/twins.py)
+t6sp_msstore	1403C7560	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_execKeyInt; the same code as Store MP 140433E30 (tools/match/twins.py)
+t6sp_msstore	1403C7650	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_blurWorld; the same code as Store MP 140433F20 (tools/match/twins.py)
+t6sp_msstore	1403C76B0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_legacySplitScreenScale; the same code as Store MP 140433F80 (tools/match/twins.py)
+t6sp_msstore	1403C76C0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_hiddenDuringScope; the same code as Store MP 140433F90 (tools/match/twins.py)
+t6sp_msstore	1403C76D0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_hiddenDuringFlashbang; the same code as Store MP 140433FA0 (tools/match/twins.py)
+t6sp_msstore	1403C76E0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_hiddenDuringUI; the same code as Store MP 140433FB0 (tools/match/twins.py)
+t6sp_msstore	1403C76F0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_allowedBinding; the same code as Store MP 140433FC0 (tools/match/twins.py)
+t6sp_msstore	1403C7770	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_allowSignIn; the same code as Store MP 140434040 (tools/match/twins.py)
+t6sp_msstore	1403C7780	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_ui3dWindowId; the same code as Store MP 140434050 (tools/match/twins.py)
+t6sp_msstore	1403C7790	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_priority; the same code as Store MP 140434060 (tools/match/twins.py)
+t6sp_msstore	1403C7860	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_openSlideSpeed; the same code as Store MP 140434130 (tools/match/twins.py)
+t6sp_msstore	1403C7940	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_closeSlideSpeed; the same code as Store MP 140434210 (tools/match/twins.py)
+t6sp_msstore	1403C7A20	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_openSlideDirection; the same code as Store MP 1404342F0 (tools/match/twins.py)
+t6sp_msstore	1403C7B10	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_closeSlideDirection; the same code as Store MP 1404343E0 (tools/match/twins.py)
+t6sp_msstore	1403C7C00	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_openFadingTime; the same code as Store MP 1404344D0 (tools/match/twins.py)
+t6sp_msstore	1403C7CE0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_closeFadingTime; the same code as Store MP 1404345B0 (tools/match/twins.py)
+t6sp_msstore	1403C7DC0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_control; the same code as Store MP 140434690 (tools/match/twins.py)
+t6sp_msstore	1403C7DE0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_name; the same code as Store MP 1404346B0 (tools/match/twins.py)
+t6sp_msstore	1403C8180	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_group; the same code as Store MP 140434A50 (tools/match/twins.py)
+t6sp_msstore	1403C81E0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_origin; the same code as Store MP 140434AB0 (tools/match/twins.py)
+t6sp_msstore	1403C8320	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_decoration; the same code as Store MP 140434BF0 (tools/match/twins.py)
+t6sp_msstore	1403C8330	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_notselectable; the same code as Store MP 140434C00 (tools/match/twins.py)
+t6sp_msstore	1403C8390	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_noScrollBars; the same code as Store MP 140434C60 (tools/match/twins.py)
+t6sp_msstore	1403C83F0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_noBlinkingHighlight; the same code as Store MP 140434CC0 (tools/match/twins.py)
+t6sp_msstore	1403C8450	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_usePaging; the same code as Store MP 140434D20 (tools/match/twins.py)
+t6sp_msstore	1403C84B0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_autowrapped; the same code as Store MP 140434D80 (tools/match/twins.py)
+t6sp_msstore	1403C84C0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_horizontalscroll; the same code as Store MP 140434D90 (tools/match/twins.py)
+t6sp_msstore	1403C84D0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_type; the same code as Store MP 140434DA0 (tools/match/twins.py)
+t6sp_msstore	1403C8520	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_elementwidth; the same code as Store MP 140434DF0 (tools/match/twins.py)
+t6sp_msstore	1403C8580	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_elementheight; the same code as Store MP 140434E50 (tools/match/twins.py)
+t6sp_msstore	1403C85E0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_feeder; the same code as Store MP 140434EB0 (tools/match/twins.py)
+t6sp_msstore	1403C9BB0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_bordersize; the same code as Store MP 140436480 (tools/match/twins.py)
+t6sp_msstore	1403CA0F0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_ownerdraw; the same code as Store MP 1404369C0 (tools/match/twins.py)
+t6sp_msstore	1403CA980	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_rotation; the same code as Store MP 140437250 (tools/match/twins.py)
+t6sp_msstore	1403CAA30	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_backcolor; the same code as Store MP 140437300 (tools/match/twins.py)
+t6sp_msstore	1403CAB20	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_forecolor; the same code as Store MP 1404373F0 (tools/match/twins.py)
+t6sp_msstore	1403CAC20	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_bordercolor; the same code as Store MP 1404374F0 (tools/match/twins.py)
+t6sp_msstore	1403CAD20	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_outlinecolor; the same code as Store MP 1404375F0 (tools/match/twins.py)
+t6sp_msstore	1403CAD50	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_background; the same code as Store MP 140437620 (tools/match/twins.py)
+t6sp_msstore	1403CAF70	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_onEnter; the same code as Store MP 140437840 (tools/match/twins.py)
+t6sp_msstore	1403CB3F0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_dvarTest; the same code as Store MP 140437CC0 (tools/match/twins.py)
+t6sp_msstore	1403CC0D0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_actionOnEnterPressOnly; the same code as Store MP 1404389A0 (tools/match/twins.py)
+t6sp_msstore	1403CC130	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_enableDvar; the same code as Store MP 140438A00 (tools/match/twins.py)
+t6sp_msstore	1403CC170	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_disableDvar; the same code as Store MP 140438A40 (tools/match/twins.py)
+t6sp_msstore	1403CC1B0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_showDvar; the same code as Store MP 140438A80 (tools/match/twins.py)
+t6sp_msstore	1403CC1F0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_hideDvar; the same code as Store MP 140438AC0 (tools/match/twins.py)
+t6sp_msstore	1403CC230	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_focusDvar; the same code as Store MP 140438B00 (tools/match/twins.py)
+t6sp_msstore	1403CC270	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_onEvent; the same code as Store MP 140438B40 (tools/match/twins.py)
+t6sp_msstore	1403CCC50	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_gameMsgWindowIndex; the same code as Store MP 140439520 (tools/match/twins.py)
+t6sp_msstore	1403CCC70	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_gameMsgWindowMode; the same code as Store MP 140439540 (tools/match/twins.py)
+t6sp_msstore	1403CCC90	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_selectBorder; the same code as Store MP 140439560 (tools/match/twins.py)
+t6sp_msstore	1403CCCF0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_elementHighlightColor; the same code as Store MP 1404395C0 (tools/match/twins.py)
+t6sp_msstore	1403CCD50	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_elementBackgroundColor; the same code as Store MP 140439620 (tools/match/twins.py)
+t6sp_msstore	1403CCDB0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_disableColor; the same code as Store MP 140439680 (tools/match/twins.py)
+t6sp_msstore	1403CCE10	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_focusColor; the same code as Store MP 1404396E0 (tools/match/twins.py)
+t6sp_msstore	1403CCE70	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_selectIcon; the same code as Store MP 140439740 (tools/match/twins.py)
+t6sp_msstore	1403CCEF0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_backgroundItemListbox; the same code as Store MP 1404397C0 (tools/match/twins.py)
+t6sp_msstore	1403CD010	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_highlightTexture; the same code as Store MP 1404398E0 (tools/match/twins.py)
+t6sp_msstore	1403CD130	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_onListboxSelectionChange; the same code as Store MP 140439A00 (tools/match/twins.py)
+t6sp_msstore	1403CD1C0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_ui3dWindowId; the same code as Store MP 140439A90 (tools/match/twins.py)
+t6sp_msstore	140085E20	matches	src/bgame/bg_animation_store.cpp	BG_AddVehicleName; the same code as Store MP 140604A50 (tools/match/twins.py)
+t6sp_msstore	14009C410	matches	src/bgame/bg_misc_store.cpp	BG_LerpHudColors; the same code as Store MP 140621E40 (tools/match/twins.py)
+t6sp_msstore	1400AA680	matches	src/physics/phys_colgeom_visitor_store.cpp	update@?$colgeom_visitor_inlined_t@$0BCM; the same code as Store MP 140541020 (tools/match/twins.py)
+t6sp_msstore	1400AB270	matches	src/bgame/bg_slidemove_store.cpp	gjkcc_info_find; the same code as Store MP 140631190 (tools/match/twins.py)
+t6sp_msstore	1400AB310	matches	src/bgame/bg_slidemove_store.cpp	gjkcc_prolog; the same code as Store MP 140631230 (tools/match/twins.py)
+t6sp_msstore	1400AB5A0	matches	src/bgame/bg_slidemove_store.cpp	gjkcc_epilog; the same code as Store MP 1406314C0 (tools/match/twins.py)
+t6sp_msstore	1400B4E10	matches	src/bgame/bg_vehicleinfo_load_obj_store.cpp	VehicleDef_PostLoadFixUp; the same code as Store MP 140644280 (tools/match/twins.py)
+t6sp_msstore	1400C2D80	matches	src/bgame/bg_weapons_store.cpp	BG_WeaponUsedOnVehicle; the same code as Store MP 140651C70 (tools/match/twins.py)
+t6sp_msstore	1400C76A0	matches	src/bgame/bg_weapons_load_obj_store.cpp	BG_CheckWeaponDamageRanges; the same code as Store MP 140657050 (tools/match/twins.py)
+t6sp_msstore	1400C7770	matches	src/bgame/bg_weapons_load_obj_store.cpp	SetConfigString; the same code as Store MP 140657120 (tools/match/twins.py)
+t6sp_msstore	1400C7C60	matches	src/bgame/bg_weapons_load_obj_store.cpp	BG_GetFlameTable; the same code as Store MP 140657610 (tools/match/twins.py)
+t6sp_msstore	1400C7CE0	matches	src/bgame/bg_weapons_load_obj_store.cpp	BG_LoadWeaponFile; the same code as Store MP 140657690 (tools/match/twins.py)
+t6sp_msstore	1400C9A50	matches	src/bgame/bg_weapons_load_obj_store.cpp	BG_LoadDefaultWeaponVariantDef; the same code as Store MP 1406593F0 (tools/match/twins.py)
+t6sp_msstore	1400CF1F0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_GunRecoil_SingleAngle; the same code as Store MP 14065F1F0 (tools/match/twins.py)
+t6sp_msstore	1403D57B0	matches	src/universal/com_expressions_eval.cpp	GetTempString; the same code as Store MP 14043D1A0 (tools/match/twins.py)
 t6mp_msstore	140766860	matches	src/gfx_d3d/r_state_store.cpp	R_HW_SetDepthStencilState; tests/differential/test_r_state.py
 t6mp_msstore	14072B540	matches	src/gfx_d3d/rb_backend_store.cpp	RB_DrawFullSceneTri; tests/differential/test_r_state.py
 t6mp_msstore	14072B6D0	matches	src/gfx_d3d/rb_backend_store.cpp	RB_DrawSW4Quads; tests/differential/test_r_state.py
@@ -1666,6 +1772,278 @@ t6mp_msstore	14054E690	matches	src/game/actor_script_cmd_store.cpp	Scr_UnsetTurr
 t6mp_msstore	140551D90	matches	src/game/actor_script_cmd_store.cpp	Scr_SetEnableNode; tests/differential/test_script_commands.py
 t6mp_msstore	140552600	matches	src/game/actor_script_cmd_store.cpp	Scr_GetPathnode; tests/differential/test_script_commands.py
 t6mp_msstore	140559F50	matches	src/game/g_scr_main_store.cpp	SentientScr_ReadOnly; tests/differential/test_script_commands.py
+t6mp_msstore	1404188F0	matches	src/ui/ui_shared_store.cpp	Script_SetBackground; tests/differential/test_ui_shared.py
+t6mp_msstore	14041A420	matches	src/ui/ui_shared_store.cpp	Script_Show; tests/differential/test_ui_shared.py
+t6mp_msstore	14041A4C0	matches	src/ui/ui_shared_store.cpp	Script_Hide; tests/differential/test_ui_shared.py
+t6mp_msstore	14041A560	matches	src/ui/ui_shared_store.cpp	Script_FadeIn; tests/differential/test_ui_shared.py
+t6mp_msstore	14041A610	matches	src/ui/ui_shared_store.cpp	Script_FadeOut; tests/differential/test_ui_shared.py
+t6mp_msstore	14041A6C0	matches	src/ui/ui_shared_store.cpp	Script_ShowMenu; tests/differential/test_ui_shared.py
+t6mp_msstore	14041A710	matches	src/ui/ui_shared_store.cpp	Script_HideMenu; tests/differential/test_ui_shared.py
+t6mp_msstore	14041C2F0	matches	src/ui/ui_shared_store.cpp	Script_Close; tests/differential/test_ui_shared.py
+t6mp_msstore	14041C390	matches	src/ui/ui_shared_store.cpp	Script_CloseImmediate; tests/differential/test_ui_shared.py
+t6mp_msstore	14041C430	matches	src/ui/ui_shared_store.cpp	Script_InGameOpen; tests/differential/test_ui_shared.py
+t6mp_msstore	14041C490	matches	src/ui/ui_shared_store.cpp	Script_InGameClose; tests/differential/test_ui_shared.py
+t6mp_msstore	14041C5F0	matches	src/ui/ui_shared_store.cpp	Script_FocusFirstInMenu; tests/differential/test_ui_shared.py
+t6mp_msstore	14041CF70	matches	src/ui/ui_shared_store.cpp	Script_ResetDvar; tests/differential/test_ui_shared.py
+t6mp_msstore	14041CFD0	matches	src/ui/ui_shared_store.cpp	Script_ExecKeyHandler; tests/differential/test_ui_shared.py
+t6mp_msstore	14041D140	matches	src/ui/ui_shared_store.cpp	Script_ExecKeyPress; tests/differential/test_ui_shared.py
+t6mp_msstore	14041D640	matches	src/ui/ui_shared_store.cpp	Script_ExecOnDvarStringValue; tests/differential/test_ui_shared.py
+t6mp_msstore	14041D670	matches	src/ui/ui_shared_store.cpp	Script_ExecOnDvarIntValue; tests/differential/test_ui_shared.py
+t6mp_msstore	14041D6A0	matches	src/ui/ui_shared_store.cpp	Script_ExecOnDvarFloatValue; tests/differential/test_ui_shared.py
+t6mp_msstore	14041D6D0	matches	src/ui/ui_shared_store.cpp	Script_ExecNowOnDvarStringValue; tests/differential/test_ui_shared.py
+t6mp_msstore	14041D700	matches	src/ui/ui_shared_store.cpp	Script_ExecNowOnDvarIntValue; tests/differential/test_ui_shared.py
+t6mp_msstore	14041D730	matches	src/ui/ui_shared_store.cpp	Script_ExecNowOnDvarFloatValue; tests/differential/test_ui_shared.py
+t6mp_msstore	14041D760	matches	src/ui/ui_shared_store.cpp	Script_RespondOnDvarStringValue; tests/differential/test_ui_shared.py
+t6mp_msstore	14041D780	matches	src/ui/ui_shared_store.cpp	Script_RespondOnDvarIntValue; tests/differential/test_ui_shared.py
+t6mp_msstore	14041D7A0	matches	src/ui/ui_shared_store.cpp	Script_RespondOnDvarFloatValue; tests/differential/test_ui_shared.py
+t6mp_msstore	14041DAC0	matches	src/ui/ui_shared_store.cpp	Script_FeederTop; tests/differential/test_ui_shared.py
+t6mp_msstore	14041E770	matches	src/ui/ui_shared_store.cpp	Item_RunEventScript; tests/differential/test_ui_shared.py
+t6mp_msstore	140430D30	matches	src/ui/ui_shared_obj_store.cpp	PC_Float_Parse; tests/differential/test_ui_shared.py
+t6mp_msstore	140431060	matches	src/ui/ui_shared_obj_store.cpp	PC_Color_Parse; tests/differential/test_ui_shared.py
+t6mp_msstore	140431150	matches	src/ui/ui_shared_obj_store.cpp	PC_Int_Parse; tests/differential/test_ui_shared.py
+t6mp_msstore	140431200	matches	src/ui/ui_shared_obj_store.cpp	PC_UChar_Parse; tests/differential/test_ui_shared.py
+t6mp_msstore	140432AE0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_name; tests/differential/test_ui_shared.py
+t6mp_msstore	140432B50	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_fullscreen; tests/differential/test_ui_shared.py
+t6mp_msstore	140432B60	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_rect; tests/differential/test_ui_shared.py
+t6mp_msstore	1404330D0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_onFocus; tests/differential/test_ui_shared.py
+t6mp_msstore	140433130	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_leaveFocus; tests/differential/test_ui_shared.py
+t6mp_msstore	140433190	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_onOpen; tests/differential/test_ui_shared.py
+t6mp_msstore	1404331F0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_onClose; tests/differential/test_ui_shared.py
+t6mp_msstore	140433250	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_onESC; tests/differential/test_ui_shared.py
+t6mp_msstore	140433560	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_borderSize; tests/differential/test_ui_shared.py
+t6mp_msstore	140433570	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_backcolor; tests/differential/test_ui_shared.py
+t6mp_msstore	140433580	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_forecolor; tests/differential/test_ui_shared.py
+t6mp_msstore	1404335C0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_bordercolor; tests/differential/test_ui_shared.py
+t6mp_msstore	1404335D0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_focuscolor; tests/differential/test_ui_shared.py
+t6mp_msstore	1404335E0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_disablecolor; tests/differential/test_ui_shared.py
+t6mp_msstore	1404335F0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_outlinecolor; tests/differential/test_ui_shared.py
+t6mp_msstore	140433600	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_background; tests/differential/test_ui_shared.py
+t6mp_msstore	1404337B0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_ownerdraw; tests/differential/test_ui_shared.py
+t6mp_msstore	1404337C0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_popup; tests/differential/test_ui_shared.py
+t6mp_msstore	1404337D0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_outOfBoundsClick; tests/differential/test_ui_shared.py
+t6mp_msstore	1404337E0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_soundLoop; tests/differential/test_ui_shared.py
+t6mp_msstore	140433830	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_fadeClamp; tests/differential/test_ui_shared.py
+t6mp_msstore	140433840	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_fadeAmount; tests/differential/test_ui_shared.py
+t6mp_msstore	140433850	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_fadeInAmount; tests/differential/test_ui_shared.py
+t6mp_msstore	140433860	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_fadeCycle; tests/differential/test_ui_shared.py
+t6mp_msstore	140433DB0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_execKey; tests/differential/test_ui_shared.py
+t6mp_msstore	140433E30	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_execKeyInt; tests/differential/test_ui_shared.py
+t6mp_msstore	140433F20	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_blurWorld; tests/differential/test_ui_shared.py
+t6mp_msstore	140433F80	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_legacySplitScreenScale; tests/differential/test_ui_shared.py
+t6mp_msstore	140433F90	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_hiddenDuringScope; tests/differential/test_ui_shared.py
+t6mp_msstore	140433FA0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_hiddenDuringFlashbang; tests/differential/test_ui_shared.py
+t6mp_msstore	140433FB0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_hiddenDuringUI; tests/differential/test_ui_shared.py
+t6mp_msstore	140433FC0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_allowedBinding; tests/differential/test_ui_shared.py
+t6mp_msstore	140434040	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_allowSignIn; tests/differential/test_ui_shared.py
+t6mp_msstore	140434050	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_ui3dWindowId; tests/differential/test_ui_shared.py
+t6mp_msstore	140434060	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_priority; tests/differential/test_ui_shared.py
+t6mp_msstore	140434130	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_openSlideSpeed; tests/differential/test_ui_shared.py
+t6mp_msstore	140434210	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_closeSlideSpeed; tests/differential/test_ui_shared.py
+t6mp_msstore	1404342F0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_openSlideDirection; tests/differential/test_ui_shared.py
+t6mp_msstore	1404343E0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_closeSlideDirection; tests/differential/test_ui_shared.py
+t6mp_msstore	1404344D0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_openFadingTime; tests/differential/test_ui_shared.py
+t6mp_msstore	1404345B0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_closeFadingTime; tests/differential/test_ui_shared.py
+t6mp_msstore	140434690	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_control; tests/differential/test_ui_shared.py
+t6mp_msstore	1404346B0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_name; tests/differential/test_ui_shared.py
+t6mp_msstore	140434700	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_focusSound; tests/differential/test_ui_shared.py
+t6mp_msstore	140434760	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_text; tests/differential/test_ui_shared.py
+t6mp_msstore	140434970	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_textsavegame; tests/differential/test_ui_shared.py
+t6mp_msstore	1404349E0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_textcinematicsubtitle; tests/differential/test_ui_shared.py
+t6mp_msstore	140434A50	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_group; tests/differential/test_ui_shared.py
+t6mp_msstore	140434AA0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_rect; tests/differential/test_ui_shared.py
+t6mp_msstore	140434AB0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_origin; tests/differential/test_ui_shared.py
+t6mp_msstore	140434BF0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_decoration; tests/differential/test_ui_shared.py
+t6mp_msstore	140434C00	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_notselectable; tests/differential/test_ui_shared.py
+t6mp_msstore	140434C60	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_noScrollBars; tests/differential/test_ui_shared.py
+t6mp_msstore	140434CC0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_noBlinkingHighlight; tests/differential/test_ui_shared.py
+t6mp_msstore	140434D20	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_usePaging; tests/differential/test_ui_shared.py
+t6mp_msstore	140434D80	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_autowrapped; tests/differential/test_ui_shared.py
+t6mp_msstore	140434D90	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_horizontalscroll; tests/differential/test_ui_shared.py
+t6mp_msstore	140434DA0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_type; tests/differential/test_ui_shared.py
+t6mp_msstore	140434DF0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_elementwidth; tests/differential/test_ui_shared.py
+t6mp_msstore	140434E50	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_elementheight; tests/differential/test_ui_shared.py
+t6mp_msstore	140434EB0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_feeder; tests/differential/test_ui_shared.py
+t6mp_msstore	140436480	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_bordersize; tests/differential/test_ui_shared.py
+t6mp_msstore	1404369C0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_ownerdraw; tests/differential/test_ui_shared.py
+t6mp_msstore	140436A20	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_align; tests/differential/test_ui_shared.py
+t6mp_msstore	140436AA0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_textalign; tests/differential/test_ui_shared.py
+t6mp_msstore	140436B50	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_textalignx; tests/differential/test_ui_shared.py
+t6mp_msstore	140436BD0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_textaligny; tests/differential/test_ui_shared.py
+t6mp_msstore	140436C50	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_textscale; tests/differential/test_ui_shared.py
+t6mp_msstore	140436CD0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_textpadding; tests/differential/test_ui_shared.py
+t6mp_msstore	140436D50	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_fontColor; tests/differential/test_ui_shared.py
+t6mp_msstore	140436E10	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_glowColor; tests/differential/test_ui_shared.py
+t6mp_msstore	140436ED0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_shadowColor; tests/differential/test_ui_shared.py
+t6mp_msstore	140436F90	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_fontBlur; tests/differential/test_ui_shared.py
+t6mp_msstore	140437010	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_glowSize; tests/differential/test_ui_shared.py
+t6mp_msstore	140437090	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_shadowSize; tests/differential/test_ui_shared.py
+t6mp_msstore	140437110	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_shadowOffset; tests/differential/test_ui_shared.py
+t6mp_msstore	1404371D0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_textstyle; tests/differential/test_ui_shared.py
+t6mp_msstore	140437250	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_rotation; tests/differential/test_ui_shared.py
+t6mp_msstore	140437280	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_textfont; tests/differential/test_ui_shared.py
+t6mp_msstore	140437300	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_backcolor; tests/differential/test_ui_shared.py
+t6mp_msstore	1404373F0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_forecolor; tests/differential/test_ui_shared.py
+t6mp_msstore	1404374F0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_bordercolor; tests/differential/test_ui_shared.py
+t6mp_msstore	1404375E0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_modal; tests/differential/test_ui_shared.py
+t6mp_msstore	1404375F0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_outlinecolor; tests/differential/test_ui_shared.py
+t6mp_msstore	140437620	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_background; tests/differential/test_ui_shared.py
+t6mp_msstore	140437700	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_doubleClick; tests/differential/test_ui_shared.py
+t6mp_msstore	1404377A0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_rightClick; tests/differential/test_ui_shared.py
+t6mp_msstore	140437840	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_onEnter; tests/differential/test_ui_shared.py
+t6mp_msstore	1404378C0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_onFocus; tests/differential/test_ui_shared.py
+t6mp_msstore	140437920	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_leaveFocus; tests/differential/test_ui_shared.py
+t6mp_msstore	140437980	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_mouseEnter; tests/differential/test_ui_shared.py
+t6mp_msstore	140437A20	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_mouseExit; tests/differential/test_ui_shared.py
+t6mp_msstore	140437AC0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_mouseEnterText; tests/differential/test_ui_shared.py
+t6mp_msstore	140437B60	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_mouseExitText; tests/differential/test_ui_shared.py
+t6mp_msstore	140437C00	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_action; tests/differential/test_ui_shared.py
+t6mp_msstore	140437C60	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_accept; tests/differential/test_ui_shared.py
+t6mp_msstore	140437CC0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_dvarTest; tests/differential/test_ui_shared.py
+t6mp_msstore	140437F70	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_profileFloat; tests/differential/test_ui_shared.py
+t6mp_msstore	140438070	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_maxChars; tests/differential/test_ui_shared.py
+t6mp_msstore	1404381A0	matches	src/ui/ui_shared_obj_store.cpp	Item_Parse_maxCharsGotoNext; tests/differential/test_ui_shared.py
+t6mp_msstore	140438240	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_maxPaintChars; tests/differential/test_ui_shared.py
+t6mp_msstore	140438370	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_dvarFloat; tests/differential/test_ui_shared.py
+t6mp_msstore	1404389A0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_actionOnEnterPressOnly; tests/differential/test_ui_shared.py
+t6mp_msstore	140438A00	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_enableDvar; tests/differential/test_ui_shared.py
+t6mp_msstore	140438A40	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_disableDvar; tests/differential/test_ui_shared.py
+t6mp_msstore	140438A80	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_showDvar; tests/differential/test_ui_shared.py
+t6mp_msstore	140438AC0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_hideDvar; tests/differential/test_ui_shared.py
+t6mp_msstore	140438B00	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_focusDvar; tests/differential/test_ui_shared.py
+t6mp_msstore	140438B40	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_onEvent; tests/differential/test_ui_shared.py
+t6mp_msstore	140438BD0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_execKey; tests/differential/test_ui_shared.py
+t6mp_msstore	140438CC0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_execKeyInt; tests/differential/test_ui_shared.py
+t6mp_msstore	140439520	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_gameMsgWindowIndex; tests/differential/test_ui_shared.py
+t6mp_msstore	140439540	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_gameMsgWindowMode; tests/differential/test_ui_shared.py
+t6mp_msstore	140439560	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_selectBorder; tests/differential/test_ui_shared.py
+t6mp_msstore	1404395C0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_elementHighlightColor; tests/differential/test_ui_shared.py
+t6mp_msstore	140439620	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_elementBackgroundColor; tests/differential/test_ui_shared.py
+t6mp_msstore	140439680	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_disableColor; tests/differential/test_ui_shared.py
+t6mp_msstore	1404396E0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_focusColor; tests/differential/test_ui_shared.py
+t6mp_msstore	140439740	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_selectIcon; tests/differential/test_ui_shared.py
+t6mp_msstore	1404397C0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_backgroundItemListbox; tests/differential/test_ui_shared.py
+t6mp_msstore	1404398E0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_highlightTexture; tests/differential/test_ui_shared.py
+t6mp_msstore	140439A00	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_onListboxSelectionChange; tests/differential/test_ui_shared.py
+t6mp_msstore	140439A90	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_ui3dWindowId; tests/differential/test_ui_shared.py
+t6mp_msstore	1400B03B0	matches	src/bgame/bg_animstatedef_store.cpp	BG_AnimStateDef_Precache; tests/differential/test_bg_unlockables.py
+t6mp_msstore	1400B0460	matches	src/bgame/bg_animstatedef_store.cpp	BG_AnimStateDef_ParseError; tests/differential/test_bg_unlockables.py
+t6mp_msstore	1400B0500	matches	src/bgame/bg_animstatedef_store.cpp	BG_AnimStateDef_GetNextToken; tests/differential/test_bg_unlockables.py
+t6mp_msstore	1400B06A0	matches	src/bgame/bg_animstatedef_store.cpp	BG_AnimStateDef_TokenizeNotify; tests/differential/test_bg_unlockables.py
+t6mp_msstore	1400B1050	matches	src/bgame/bg_animstatedef_store.cpp	BG_AnimStateDef_Load_Internal; tests/differential/test_bg_unlockables.py
+t6mp_msstore	1400B1380	matches	src/bgame/bg_clientfields_store.cpp	BG_GetFieldOffset; tests/differential/test_bg_unlockables.py
+t6mp_msstore	1400B3BD0	matches	src/bgame/bg_faction_store.cpp	BG_GetFactionForTeam; tests/differential/test_bg_unlockables.py
+t6mp_msstore	1400B3D20	matches	src/bgame/bg_faction_store.cpp	BG_GetFactionColor; tests/differential/test_bg_unlockables.py
+t6mp_msstore	1400B40E0	matches	src/bgame/bg_unlockable_items_store.cpp	BG_UnlockablesGetCurrentUnlocks; tests/differential/test_bg_unlockables.py
+t6mp_msstore	1400B4520	matches	src/bgame/bg_unlockable_items_store.cpp	BG_UnlockablesEquipClassToSlot; tests/differential/test_bg_unlockables.py
+t6mp_msstore	14043D1A0	matches	src/universal/com_expressions_eval.cpp	GetTempString; tests/differential/test_bg_unlockables.py
+t6mp_msstore	1406112D0	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsGetPurchasedLayerCount; tests/differential/test_bg_unlockables.py
+t6mp_msstore	140611A30	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsGetIconDesc; tests/differential/test_bg_unlockables.py
+t6mp_msstore	140611F60	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsIsIconLocked; tests/differential/test_bg_unlockables.py
+t6mp_msstore	140612060	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsIsIconPurchased; tests/differential/test_bg_unlockables.py
+t6mp_msstore	1406121E0	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsCheckEmblemAndBackingUnlocks; tests/differential/test_bg_unlockables.py
+t6mp_msstore	1406127B0	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsGetPurchasedBackgroundCount; tests/differential/test_bg_unlockables.py
+t6mp_msstore	140612DD0	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsIsBackgroundClassified; tests/differential/test_bg_unlockables.py
+t6mp_msstore	140612EA0	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsIsBackgroundPurchased; tests/differential/test_bg_unlockables.py
+t6mp_msstore	140636550	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesIsMaxLevelFromBuffer; tests/differential/test_bg_unlockables.py
+t6mp_msstore	140637B50	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesSpendPrestigeToken; tests/differential/test_bg_unlockables.py
+t6mp_msstore	140637E40	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesIsItemLockedFromBuffer; tests/differential/test_bg_unlockables.py
+t6mp_msstore	140637F50	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesIsItemLocked; tests/differential/test_bg_unlockables.py
+t6mp_msstore	140638150	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesIsItemNew; tests/differential/test_bg_unlockables.py
+t6mp_msstore	140638A60	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesSetItemPurchased; tests/differential/test_bg_unlockables.py
+t6mp_msstore	140639860	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesGetGunXPFromBuffer; tests/differential/test_bg_unlockables.py
+t6mp_msstore	140639910	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesGetGunPLevelFromBuffer; tests/differential/test_bg_unlockables.py
+t6mp_msstore	140639B00	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesIsItemAttachmentLocked; tests/differential/test_bg_unlockables.py
+t6mp_msstore	14063A040	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesGetStatPathForChallenge; tests/differential/test_bg_unlockables.py
+t6mp_msstore	14063A3E0	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesItemOptionLocked; tests/differential/test_bg_unlockables.py
+t6mp_msstore	14063A5A0	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesEmblemOrBackingLockedByChallenge; tests/differential/test_bg_unlockables.py
+t6mp_msstore	14063A750	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesEmblemLockedByChallenge; tests/differential/test_bg_unlockables.py
+t6mp_msstore	14063A9D0	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesEmblemBackingLockedByChallenge; tests/differential/test_bg_unlockables.py
+t6mp_msstore	14063AE30	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesClearItemNew; tests/differential/test_bg_unlockables.py
+t6mp_msstore	14063B690	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesEquipDefaultItemToSlotCmd; tests/differential/test_bg_unlockables.py
+t6mp_msstore	14063D850	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesBuildItemListForGroupForWeaponTableCmd; tests/differential/test_bg_unlockables.py
+t6mp_msstore	14063D8A0	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesBuildItemListForGroupNameCmd; tests/differential/test_bg_unlockables.py
+t6mp_msstore	14063DB10	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesCopyClassCmd; tests/differential/test_bg_unlockables.py
+t6mp_msstore	1406C02B0	matches	src/lui/lui_cod_functions_store.cpp	LUI_CoD_LuaCall_SetClassItem@LUI; tests/differential/test_bg_unlockables.py
+t6mp_msstore	1406C16E0	matches	src/lui/lui_cod_functions_store.cpp	LUI_CoD_LuaCall_GetCurrentTokens@LUI; tests/differential/test_bg_unlockables.py
+t6mp_msstore	1406C1F90	matches	src/lui/lui_cod_functions_store.cpp	LUI_CoD_LuaCall_GetItemAttachmentLocked@LUI; tests/differential/test_bg_unlockables.py
+t6mp_msstore	1406C2030	matches	src/lui/lui_cod_functions_store.cpp	LUI_CoD_LuaCall_GetItemOptionLocked@LUI; tests/differential/test_bg_unlockables.py
+t6mp_msstore	140644650	matches	src/bgame/bg_weapons_store.cpp	BG_LoadPenetrationDepthTable; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	1406448B0	matches	src/bgame/bg_weapons_store.cpp	BG_GetViewmodelWeaponIndex; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	1406449F0	matches	src/bgame/bg_weapons_store.cpp	BG_IsUseAsMeleeWeapon; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	140645F80	matches	src/bgame/bg_weapons_store.cpp	BG_GetChargeShotWeaponCenterSpeed; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	1406468B0	matches	src/bgame/bg_weapons_store.cpp	BG_UsingVehicleWeapon; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	140646BF0	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_FinishRechamber; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	140647B90	matches	src/bgame/bg_weapons_store.cpp	BG_IsAltSwitch; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	1406485A0	matches	src/bgame/bg_weapons_store.cpp	PM_GetWeaponFireButton; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14064A560	matches	src/bgame/bg_weapons_store.cpp	ShotLimitReached; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14064A6D0	matches	src/bgame/bg_weapons_store.cpp	BurstFirePending; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14064A7D0	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_BurstFireWaitingForTriggerRelease; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14064BEC0	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_IsHoldingGrenade; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14064E8E0	matches	src/bgame/bg_weapons_store.cpp	Crawl_State_Out; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	140651980	matches	src/bgame/bg_weapons_store.cpp	BG_LoadWeaponVariantDef_LoadObj; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	140651C70	matches	src/bgame/bg_weapons_store.cpp	BG_WeaponUsedOnVehicle; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	140651CD0	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetWeaponForAmmoClip; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	140651D50	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetWeaponForAmmoPool; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	140653280	matches	src/bgame/bg_weapons_ammo_store.cpp	PM_WeaponAmmoAvailable; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	140653380	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetClipSize; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	1406546B0	matches	src/bgame/bg_weapons_def_store.cpp	BG_ClearWeaponDef; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	140657050	matches	src/bgame/bg_weapons_load_obj_store.cpp	BG_CheckWeaponDamageRanges; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	140657120	matches	src/bgame/bg_weapons_load_obj_store.cpp	SetConfigString; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	140657610	matches	src/bgame/bg_weapons_load_obj_store.cpp	BG_GetFlameTable; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	1406593F0	matches	src/bgame/bg_weapons_load_obj_store.cpp	BG_LoadDefaultWeaponVariantDef; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14065A370	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsDualWield; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14065B7C0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetDualWieldWeapon; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14065B990	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsAltWeaponDisableSwitching; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14065BD80	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetPerks; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14064D920	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_OffHand_HoldUse; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14064DB70	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_OffHandStart; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14064DD80	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_OffHandEnd; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14064E7D0	matches	src/bgame/bg_weapons_store.cpp	Crawl_State_In; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14064F090	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_CheckForProne; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	140657690	matches	src/bgame/bg_weapons_load_obj_store.cpp	BG_LoadWeaponFile; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	140653500	matches	src/bgame/bg_weapons_attachment_store.cpp	BG_GetAttachmentIndex; tests/differential/test_bg_weapons_attachment_store.py
+t6mp_msstore	140653650	matches	src/bgame/bg_weapons_attachment_store.cpp	BG_GetWeaponOptionUnlockPLevel; tests/differential/test_bg_weapons_attachment_store.py
+t6mp_msstore	1406536E0	matches	src/bgame/bg_weapons_attachment_store.cpp	BG_GetWeaponOptionFromName; tests/differential/test_bg_weapons_attachment_store.py
+t6mp_msstore	1406537A0	matches	src/bgame/bg_weapons_attachment_store.cpp	BG_LoadWeaponAttachmentTableRow; tests/differential/test_bg_weapons_attachment_store.py
+t6mp_msstore	140653A60	matches	src/bgame/bg_weapons_attachment_store.cpp	BG_LoadAttachmentRow; tests/differential/test_bg_weapons_attachment_store.py
+t6mp_msstore	140653CC0	matches	src/bgame/bg_weapons_attachment_store.cpp	BG_LoadWeaponOptions; tests/differential/test_bg_weapons_attachment_store.py
+t6mp_msstore	140653EF0	matches	src/bgame/bg_weapons_attachment_store.cpp	BG_LoadWeaponAttachmentTable; tests/differential/test_bg_weapons_attachment_store.py
+t6mp_msstore	14018C860	matches	src/cgame/cg_weapons_shield_store.cpp	CG_ViewmodelShieldHitPosition; tests/differential/test_bg_movement.py
+t6mp_msstore	140541020	matches	src/physics/phys_colgeom_visitor_store.cpp	update@?$colgeom_visitor_inlined_t@$0BCM; tests/differential/test_bg_movement.py
+t6mp_msstore	1406108E0	matches	src/bgame/bg_dtp_store.cpp	Dtp_Interrupt; tests/differential/test_bg_movement.py
+t6mp_msstore	140610C50	matches	src/bgame/bg_dtp_store.cpp	Dtp_CanMove; tests/differential/test_bg_movement.py
+t6mp_msstore	140621E40	matches	src/bgame/bg_misc_store.cpp	BG_LerpHudColors; tests/differential/test_bg_movement.py
+t6mp_msstore	140621F30	matches	src/bgame/bg_misc_store.cpp	BG_LoadShellShockDvars; tests/differential/test_bg_movement.py
+t6mp_msstore	140624410	matches	src/bgame/bg_pmove_store.cpp	PM_GetEffectiveStance; tests/differential/test_bg_movement.py
+t6mp_msstore	14062A100	matches	src/bgame/bg_pmove_store.cpp	PM_GetMaxSpeed; tests/differential/test_bg_movement.py
+t6mp_msstore	14062A2D0	matches	src/bgame/bg_pmove_store.cpp	BG_CalcBob; tests/differential/test_bg_movement.py
+t6mp_msstore	14062DFE0	matches	src/bgame/bg_pmove_store.cpp	PM_MeleeChargeClear; tests/differential/test_bg_movement.py
+t6mp_msstore	14062E150	matches	src/bgame/bg_pmove_store.cpp	PM_IsValidCharge; tests/differential/test_bg_movement.py
+t6mp_msstore	140640200	matches	src/bgame/bg_vehicle_store.cpp	BG_VehicleGroundTrace; tests/differential/test_bg_movement.py
+t6mp_msstore	1406404B0	matches	src/bgame/bg_vehicle_store.cpp	BG_VehicleClipVelocity; tests/differential/test_bg_movement.py
+t6mp_msstore	140641FA0	matches	src/bgame/bg_vehicle_store.cpp	BG_VehicleGroundMove; tests/differential/test_bg_movement.py
+t6mp_msstore	140643E30	matches	src/bgame/bg_vehicle_store.cpp	BG_PlayerStateToVehicleState; tests/differential/test_bg_movement.py
+t6mp_msstore	14065DFB0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_VerticalBobFactor; tests/differential/test_bg_weapons_view_parts.py
+t6mp_msstore	14065E1C0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_HorizontalBobFactor; tests/differential/test_bg_weapons_view_parts.py
+t6mp_msstore	14065E380	matches	src/bgame/bg_weapons_view_store.cpp	BG_ComputeAndApplyWeaponMovement_IdleAngles; tests/differential/test_bg_weapons_view_parts.py
+t6mp_msstore	14065E530	matches	src/bgame/bg_weapons_view_store.cpp	BG_ComputeAndApplyWeaponMovement_DamageKickAngles; tests/differential/test_bg_weapons_view_parts.py
+t6mp_msstore	14065F1F0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_GunRecoil_SingleAngle; tests/differential/test_bg_weapons_view_parts.py
+t6mp_msstore	14065F960	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Bob; tests/differential/test_bg_weapons_view_parts.py
+t6mp_msstore	14065FBC0	matches	src/bgame/bg_weapons_view_store.cpp	BG_SetWeaponMovementAngles; tests/differential/test_bg_weapons_view_parts.py
+t6mp_msstore	14065FE00	matches	src/bgame/bg_weapons_view_store.cpp	BG_SetWeaponMovementOrigin; tests/differential/test_bg_weapons_view_parts.py
+t6mp_msstore	1406046A0	matches	src/bgame/bg_animation_store.cpp	BG_AnimationIndexForString; tests/differential/test_bg_animation.py
+t6mp_msstore	140604A50	matches	src/bgame/bg_animation_store.cpp	BG_AddVehicleName; tests/differential/test_bg_animation.py
+t6mp_msstore	14060AD50	matches	src/bgame/bg_animation_store.cpp	BG_AnimScriptEvent; tests/differential/test_bg_animation.py
+t6mp_msstore	14060D1D0	matches	src/bgame/bg_animation_store.cpp	BG_PlayerAnimation; tests/differential/test_bg_animation.py
+t6mp_msstore	14060F230	matches	src/bgame/bg_animation_store.cpp	BG_LocalEvalMoveStatus; tests/differential/test_bg_animation.py
+t6mp_msstore	140644280	matches	src/bgame/bg_vehicleinfo_load_obj_store.cpp	VehicleDef_PostLoadFixUp; tests/differential/test_bg_animation.py
+t6mp_msstore	140618800	matches	src/bgame/bg_mantle_store.cpp	Mantle_RegisterDvars; tests/differential/test_bg_movement_world.py
+t6mp_msstore	14061B350	matches	src/bgame/bg_mantle_store.cpp	Mantle_Check; tests/differential/test_bg_movement_world.py
+t6mp_msstore	140631190	matches	src/bgame/bg_slidemove_store.cpp	gjkcc_info_find; tests/differential/test_bg_movement_world.py
+t6mp_msstore	140631230	matches	src/bgame/bg_slidemove_store.cpp	gjkcc_prolog; tests/differential/test_bg_movement_world.py
+t6mp_msstore	1406314C0	matches	src/bgame/bg_slidemove_store.cpp	gjkcc_epilog; tests/differential/test_bg_movement_world.py
+t6mp_msstore	1406F5110	matches	src/bgame/bg_mover_store.cpp	RestoreMovers; tests/differential/test_bg_movement_world.py
+t6mp_msstore	140259DB0	matches	src/game/g_active_store.cpp	SpectatorThink; tests/differential/test_g_active.py
 t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
 t6zm_msstore	1400A9AB0	matches	src/aim_assist/aim_assist.cpp	AimAssist_VirtualToScreenX (name made up; the same code as Store MP 1400A9AB0 (tools/match/twins.py)
@@ -2176,5 +2554,194 @@ t6zm_msstore	1405479B0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_Star
 t6zm_msstore	14054F5D0	matches	src/game/actor_script_cmd_store.cpp	Scr_UnsetTurretNode; the same code as Store MP 14054E690 (tools/match/twins.py)
 t6zm_msstore	140552CD0	matches	src/game/actor_script_cmd_store.cpp	Scr_SetEnableNode; the same code as Store MP 140551D90 (tools/match/twins.py)
 t6zm_msstore	140553580	matches	src/game/actor_script_cmd_store.cpp	Scr_GetPathnode; the same code as Store MP 140552600 (tools/match/twins.py)
+t6zm_msstore	140419C10	matches	src/ui/ui_shared_store.cpp	Script_SetBackground; the same code as Store MP 1404188F0 (tools/match/twins.py)
+t6zm_msstore	14041B740	matches	src/ui/ui_shared_store.cpp	Script_Show; the same code as Store MP 14041A420 (tools/match/twins.py)
+t6zm_msstore	14041B7E0	matches	src/ui/ui_shared_store.cpp	Script_Hide; the same code as Store MP 14041A4C0 (tools/match/twins.py)
+t6zm_msstore	14041B880	matches	src/ui/ui_shared_store.cpp	Script_FadeIn; the same code as Store MP 14041A560 (tools/match/twins.py)
+t6zm_msstore	14041B930	matches	src/ui/ui_shared_store.cpp	Script_FadeOut; the same code as Store MP 14041A610 (tools/match/twins.py)
+t6zm_msstore	14041B9E0	matches	src/ui/ui_shared_store.cpp	Script_ShowMenu; the same code as Store MP 14041A6C0 (tools/match/twins.py)
+t6zm_msstore	14041BA30	matches	src/ui/ui_shared_store.cpp	Script_HideMenu; the same code as Store MP 14041A710 (tools/match/twins.py)
+t6zm_msstore	14041D610	matches	src/ui/ui_shared_store.cpp	Script_Close; the same code as Store MP 14041C2F0 (tools/match/twins.py)
+t6zm_msstore	14041D6B0	matches	src/ui/ui_shared_store.cpp	Script_CloseImmediate; the same code as Store MP 14041C390 (tools/match/twins.py)
+t6zm_msstore	14041D750	matches	src/ui/ui_shared_store.cpp	Script_InGameOpen; the same code as Store MP 14041C430 (tools/match/twins.py)
+t6zm_msstore	14041D7B0	matches	src/ui/ui_shared_store.cpp	Script_InGameClose; the same code as Store MP 14041C490 (tools/match/twins.py)
+t6zm_msstore	14041D910	matches	src/ui/ui_shared_store.cpp	Script_FocusFirstInMenu; the same code as Store MP 14041C5F0 (tools/match/twins.py)
+t6zm_msstore	14041E290	matches	src/ui/ui_shared_store.cpp	Script_ResetDvar; the same code as Store MP 14041CF70 (tools/match/twins.py)
+t6zm_msstore	14041E2F0	matches	src/ui/ui_shared_store.cpp	Script_ExecKeyHandler; the same code as Store MP 14041CFD0 (tools/match/twins.py)
+t6zm_msstore	14041E460	matches	src/ui/ui_shared_store.cpp	Script_ExecKeyPress; the same code as Store MP 14041D140 (tools/match/twins.py)
+t6zm_msstore	14041EDE0	matches	src/ui/ui_shared_store.cpp	Script_FeederTop; the same code as Store MP 14041DAC0 (tools/match/twins.py)
+t6zm_msstore	14041FA90	matches	src/ui/ui_shared_store.cpp	Item_RunEventScript; the same code as Store MP 14041E770 (tools/match/twins.py)
+t6zm_msstore	1404320E0	matches	src/ui/ui_shared_obj_store.cpp	PC_Float_Parse; the same code as Store MP 140430D30 (tools/match/twins.py)
+t6zm_msstore	140432410	matches	src/ui/ui_shared_obj_store.cpp	PC_Color_Parse; the same code as Store MP 140431060 (tools/match/twins.py)
+t6zm_msstore	140432500	matches	src/ui/ui_shared_obj_store.cpp	PC_Int_Parse; the same code as Store MP 140431150 (tools/match/twins.py)
+t6zm_msstore	1404325B0	matches	src/ui/ui_shared_obj_store.cpp	PC_UChar_Parse; the same code as Store MP 140431200 (tools/match/twins.py)
+t6zm_msstore	140433E90	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_name; the same code as Store MP 140432AE0 (tools/match/twins.py)
+t6zm_msstore	140433F00	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_fullscreen; the same code as Store MP 140432B50 (tools/match/twins.py)
+t6zm_msstore	140433F10	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_rect; the same code as Store MP 140432B60 (tools/match/twins.py)
+t6zm_msstore	140434930	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_forecolor; the same code as Store MP 140433580 (tools/match/twins.py)
+t6zm_msstore	140434970	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_bordercolor; the same code as Store MP 1404335C0 (tools/match/twins.py)
+t6zm_msstore	1404349B0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_background; the same code as Store MP 140433600 (tools/match/twins.py)
+t6zm_msstore	140434B70	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_popup; the same code as Store MP 1404337C0 (tools/match/twins.py)
+t6zm_msstore	140434B80	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_outOfBoundsClick; the same code as Store MP 1404337D0 (tools/match/twins.py)
+t6zm_msstore	140434B90	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_soundLoop; the same code as Store MP 1404337E0 (tools/match/twins.py)
+t6zm_msstore	140434BE0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_fadeClamp; the same code as Store MP 140433830 (tools/match/twins.py)
+t6zm_msstore	140435160	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_execKey; the same code as Store MP 140433DB0 (tools/match/twins.py)
+t6zm_msstore	1404351E0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_execKeyInt; the same code as Store MP 140433E30 (tools/match/twins.py)
+t6zm_msstore	1404352D0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_blurWorld; the same code as Store MP 140433F20 (tools/match/twins.py)
+t6zm_msstore	140435330	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_legacySplitScreenScale; the same code as Store MP 140433F80 (tools/match/twins.py)
+t6zm_msstore	140435340	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_hiddenDuringScope; the same code as Store MP 140433F90 (tools/match/twins.py)
+t6zm_msstore	140435350	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_hiddenDuringFlashbang; the same code as Store MP 140433FA0 (tools/match/twins.py)
+t6zm_msstore	140435360	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_hiddenDuringUI; the same code as Store MP 140433FB0 (tools/match/twins.py)
+t6zm_msstore	140435370	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_allowedBinding; the same code as Store MP 140433FC0 (tools/match/twins.py)
+t6zm_msstore	1404353F0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_allowSignIn; the same code as Store MP 140434040 (tools/match/twins.py)
+t6zm_msstore	140435400	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_ui3dWindowId; the same code as Store MP 140434050 (tools/match/twins.py)
+t6zm_msstore	140435410	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_priority; the same code as Store MP 140434060 (tools/match/twins.py)
+t6zm_msstore	1404354E0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_openSlideSpeed; the same code as Store MP 140434130 (tools/match/twins.py)
+t6zm_msstore	1404355C0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_closeSlideSpeed; the same code as Store MP 140434210 (tools/match/twins.py)
+t6zm_msstore	1404356A0	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_openSlideDirection; the same code as Store MP 1404342F0 (tools/match/twins.py)
+t6zm_msstore	140435790	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_closeSlideDirection; the same code as Store MP 1404343E0 (tools/match/twins.py)
+t6zm_msstore	140435880	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_openFadingTime; the same code as Store MP 1404344D0 (tools/match/twins.py)
+t6zm_msstore	140435960	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_closeFadingTime; the same code as Store MP 1404345B0 (tools/match/twins.py)
+t6zm_msstore	140435A40	matches	src/ui/ui_shared_obj_store.cpp	MenuParse_control; the same code as Store MP 140434690 (tools/match/twins.py)
+t6zm_msstore	140435A60	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_name; the same code as Store MP 1404346B0 (tools/match/twins.py)
+t6zm_msstore	140435E00	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_group; the same code as Store MP 140434A50 (tools/match/twins.py)
+t6zm_msstore	140435E60	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_origin; the same code as Store MP 140434AB0 (tools/match/twins.py)
+t6zm_msstore	140435FA0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_decoration; the same code as Store MP 140434BF0 (tools/match/twins.py)
+t6zm_msstore	140435FB0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_notselectable; the same code as Store MP 140434C00 (tools/match/twins.py)
+t6zm_msstore	140436010	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_noScrollBars; the same code as Store MP 140434C60 (tools/match/twins.py)
+t6zm_msstore	140436070	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_noBlinkingHighlight; the same code as Store MP 140434CC0 (tools/match/twins.py)
+t6zm_msstore	1404360D0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_usePaging; the same code as Store MP 140434D20 (tools/match/twins.py)
+t6zm_msstore	140436130	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_autowrapped; the same code as Store MP 140434D80 (tools/match/twins.py)
+t6zm_msstore	140436140	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_horizontalscroll; the same code as Store MP 140434D90 (tools/match/twins.py)
+t6zm_msstore	140436150	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_type; the same code as Store MP 140434DA0 (tools/match/twins.py)
+t6zm_msstore	1404361A0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_elementwidth; the same code as Store MP 140434DF0 (tools/match/twins.py)
+t6zm_msstore	140436200	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_elementheight; the same code as Store MP 140434E50 (tools/match/twins.py)
+t6zm_msstore	140436260	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_feeder; the same code as Store MP 140434EB0 (tools/match/twins.py)
+t6zm_msstore	140437830	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_bordersize; the same code as Store MP 140436480 (tools/match/twins.py)
+t6zm_msstore	140437D70	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_ownerdraw; the same code as Store MP 1404369C0 (tools/match/twins.py)
+t6zm_msstore	140438600	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_rotation; the same code as Store MP 140437250 (tools/match/twins.py)
+t6zm_msstore	1404386B0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_backcolor; the same code as Store MP 140437300 (tools/match/twins.py)
+t6zm_msstore	1404387A0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_forecolor; the same code as Store MP 1404373F0 (tools/match/twins.py)
+t6zm_msstore	1404388A0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_bordercolor; the same code as Store MP 1404374F0 (tools/match/twins.py)
+t6zm_msstore	1404389A0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_outlinecolor; the same code as Store MP 1404375F0 (tools/match/twins.py)
+t6zm_msstore	1404389D0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_background; the same code as Store MP 140437620 (tools/match/twins.py)
+t6zm_msstore	140438BF0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_onEnter; the same code as Store MP 140437840 (tools/match/twins.py)
+t6zm_msstore	140439070	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_dvarTest; the same code as Store MP 140437CC0 (tools/match/twins.py)
+t6zm_msstore	140439D50	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_actionOnEnterPressOnly; the same code as Store MP 1404389A0 (tools/match/twins.py)
+t6zm_msstore	140439DB0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_enableDvar; the same code as Store MP 140438A00 (tools/match/twins.py)
+t6zm_msstore	140439DF0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_disableDvar; the same code as Store MP 140438A40 (tools/match/twins.py)
+t6zm_msstore	140439E30	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_showDvar; the same code as Store MP 140438A80 (tools/match/twins.py)
+t6zm_msstore	140439E70	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_hideDvar; the same code as Store MP 140438AC0 (tools/match/twins.py)
+t6zm_msstore	140439EB0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_focusDvar; the same code as Store MP 140438B00 (tools/match/twins.py)
+t6zm_msstore	140439EF0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_onEvent; the same code as Store MP 140438B40 (tools/match/twins.py)
+t6zm_msstore	14043A8D0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_gameMsgWindowIndex; the same code as Store MP 140439520 (tools/match/twins.py)
+t6zm_msstore	14043A8F0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_gameMsgWindowMode; the same code as Store MP 140439540 (tools/match/twins.py)
+t6zm_msstore	14043A910	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_selectBorder; the same code as Store MP 140439560 (tools/match/twins.py)
+t6zm_msstore	14043A970	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_elementHighlightColor; the same code as Store MP 1404395C0 (tools/match/twins.py)
+t6zm_msstore	14043A9D0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_elementBackgroundColor; the same code as Store MP 140439620 (tools/match/twins.py)
+t6zm_msstore	14043AA30	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_disableColor; the same code as Store MP 140439680 (tools/match/twins.py)
+t6zm_msstore	14043AA90	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_focusColor; the same code as Store MP 1404396E0 (tools/match/twins.py)
+t6zm_msstore	14043AAF0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_selectIcon; the same code as Store MP 140439740 (tools/match/twins.py)
+t6zm_msstore	14043AB70	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_backgroundItemListbox; the same code as Store MP 1404397C0 (tools/match/twins.py)
+t6zm_msstore	14043AC90	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_highlightTexture; the same code as Store MP 1404398E0 (tools/match/twins.py)
+t6zm_msstore	14043ADB0	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_onListboxSelectionChange; the same code as Store MP 140439A00 (tools/match/twins.py)
+t6zm_msstore	14043AE40	matches	src/ui/ui_shared_obj_store.cpp	ItemParse_ui3dWindowId; the same code as Store MP 140439A90 (tools/match/twins.py)
+t6zm_msstore	1404B1D70	matches	src/webm/webm_capture_pc_store.cpp	yuv420_captureCallback; the same code as Store MP 1404B11A0 (tools/match/twins.py)
+t6zm_msstore	1400B0300	matches	src/bgame/bg_animstatedef_store.cpp	BG_AnimStateDef_Precache; the same code as Store MP 1400B03B0 (tools/match/twins.py)
+t6zm_msstore	1400B03B0	matches	src/bgame/bg_animstatedef_store.cpp	BG_AnimStateDef_ParseError; the same code as Store MP 1400B0460 (tools/match/twins.py)
+t6zm_msstore	1400B0450	matches	src/bgame/bg_animstatedef_store.cpp	BG_AnimStateDef_GetNextToken; the same code as Store MP 1400B0500 (tools/match/twins.py)
+t6zm_msstore	1400B05F0	matches	src/bgame/bg_animstatedef_store.cpp	BG_AnimStateDef_TokenizeNotify; the same code as Store MP 1400B06A0 (tools/match/twins.py)
+t6zm_msstore	1400B0FA0	matches	src/bgame/bg_animstatedef_store.cpp	BG_AnimStateDef_Load_Internal; the same code as Store MP 1400B1050 (tools/match/twins.py)
+t6zm_msstore	1400B17C0	matches	src/bgame/bg_clientfields_store.cpp	BG_GetFieldOffset; the same code as Store MP 1400B1380 (tools/match/twins.py)
+t6zm_msstore	1400B48C0	matches	src/bgame/bg_unlockable_items_store.cpp	BG_UnlockablesGetCurrentUnlocks; the same code as Store MP 1400B40E0 (tools/match/twins.py)
+t6zm_msstore	1400B4D00	matches	src/bgame/bg_unlockable_items_store.cpp	BG_UnlockablesEquipClassToSlot; the same code as Store MP 1400B4520 (tools/match/twins.py)
+t6zm_msstore	14018FC20	matches	src/cgame/cg_weapons_shield_store.cpp	CG_ViewmodelShieldHitPosition; the same code as Store MP 14018C860 (tools/match/twins.py)
+t6zm_msstore	140258870	matches	src/game/g_active_store.cpp	SpectatorThink; the same code as Store MP 140259DB0 (tools/match/twins.py)
+t6zm_msstore	14043E550	matches	src/universal/com_expressions_eval.cpp	GetTempString; the same code as Store MP 14043D1A0 (tools/match/twins.py)
+t6zm_msstore	1405421A0	matches	src/physics/phys_colgeom_visitor_store.cpp	update@?$colgeom_visitor_inlined_t@$0BCM; the same code as Store MP 140541020 (tools/match/twins.py)
+t6zm_msstore	1406041E0	matches	src/bgame/bg_animation_store.cpp	BG_AddVehicleName; the same code as Store MP 140604A50 (tools/match/twins.py)
+t6zm_msstore	14060A540	matches	src/bgame/bg_animation_store.cpp	BG_AnimScriptEvent; the same code as Store MP 14060AD50 (tools/match/twins.py)
+t6zm_msstore	14060C980	matches	src/bgame/bg_animation_store.cpp	BG_PlayerAnimation; the same code as Store MP 14060D1D0 (tools/match/twins.py)
+t6zm_msstore	14060EA60	matches	src/bgame/bg_animation_store.cpp	BG_LocalEvalMoveStatus; the same code as Store MP 14060F230 (tools/match/twins.py)
+t6zm_msstore	140610290	matches	src/bgame/bg_dtp_store.cpp	Dtp_Interrupt; the same code as Store MP 1406108E0 (tools/match/twins.py)
+t6zm_msstore	140610600	matches	src/bgame/bg_dtp_store.cpp	Dtp_CanMove; the same code as Store MP 140610C50 (tools/match/twins.py)
+t6zm_msstore	140610CB0	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsGetPurchasedLayerCount; the same code as Store MP 1406112D0 (tools/match/twins.py)
+t6zm_msstore	140611410	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsGetIconDesc; the same code as Store MP 140611A30 (tools/match/twins.py)
+t6zm_msstore	140611AB0	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsIsIconPurchased; the same code as Store MP 140612060 (tools/match/twins.py)
+t6zm_msstore	140611C30	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsCheckEmblemAndBackingUnlocks; the same code as Store MP 1406121E0 (tools/match/twins.py)
+t6zm_msstore	140612200	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsGetPurchasedBackgroundCount; the same code as Store MP 1406127B0 (tools/match/twins.py)
+t6zm_msstore	140612880	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsIsBackgroundClassified; the same code as Store MP 140612DD0 (tools/match/twins.py)
+t6zm_msstore	140612950	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsIsBackgroundPurchased; the same code as Store MP 140612EA0 (tools/match/twins.py)
+t6zm_msstore	14061ABA0	matches	src/bgame/bg_mantle_store.cpp	Mantle_Check; the same code as Store MP 14061B350 (tools/match/twins.py)
+t6zm_msstore	1406216A0	matches	src/bgame/bg_misc_store.cpp	BG_LerpHudColors; the same code as Store MP 140621E40 (tools/match/twins.py)
+t6zm_msstore	140623C70	matches	src/bgame/bg_pmove_store.cpp	PM_GetEffectiveStance; the same code as Store MP 140624410 (tools/match/twins.py)
+t6zm_msstore	140629AC0	matches	src/bgame/bg_pmove_store.cpp	PM_GetMaxSpeed; the same code as Store MP 14062A100 (tools/match/twins.py)
+t6zm_msstore	140629C90	matches	src/bgame/bg_pmove_store.cpp	BG_CalcBob; the same code as Store MP 14062A2D0 (tools/match/twins.py)
+t6zm_msstore	14062D9A0	matches	src/bgame/bg_pmove_store.cpp	PM_MeleeChargeClear; the same code as Store MP 14062DFE0 (tools/match/twins.py)
+t6zm_msstore	14062DB10	matches	src/bgame/bg_pmove_store.cpp	PM_IsValidCharge; the same code as Store MP 14062E150 (tools/match/twins.py)
+t6zm_msstore	140630B60	matches	src/bgame/bg_slidemove_store.cpp	gjkcc_info_find; the same code as Store MP 140631190 (tools/match/twins.py)
+t6zm_msstore	140630C00	matches	src/bgame/bg_slidemove_store.cpp	gjkcc_prolog; the same code as Store MP 140631230 (tools/match/twins.py)
+t6zm_msstore	140630E90	matches	src/bgame/bg_slidemove_store.cpp	gjkcc_epilog; the same code as Store MP 1406314C0 (tools/match/twins.py)
+t6zm_msstore	140635F20	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesIsMaxLevelFromBuffer; the same code as Store MP 140636550 (tools/match/twins.py)
+t6zm_msstore	140637030	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesSpendPrestigeToken; the same code as Store MP 140637B50 (tools/match/twins.py)
+t6zm_msstore	1406377C0	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesSetItemPurchased; the same code as Store MP 140638A60 (tools/match/twins.py)
+t6zm_msstore	140637F60	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesGetGunXPFromBuffer; the same code as Store MP 140639860 (tools/match/twins.py)
+t6zm_msstore	140638010	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesGetGunPLevelFromBuffer; the same code as Store MP 140639910 (tools/match/twins.py)
+t6zm_msstore	140638800	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesEmblemLockedByChallenge; the same code as Store MP 14063A750 (tools/match/twins.py)
+t6zm_msstore	140638A80	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesEmblemBackingLockedByChallenge; the same code as Store MP 14063A9D0 (tools/match/twins.py)
+t6zm_msstore	140639580	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesEquipDefaultItemToSlotCmd; the same code as Store MP 14063B690 (tools/match/twins.py)
+t6zm_msstore	14063B6F0	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesBuildItemListForGroupForWeaponTableCmd; the same code as Store MP 14063D850 (tools/match/twins.py)
+t6zm_msstore	14063BA00	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesCopyClassCmd; the same code as Store MP 14063DB10 (tools/match/twins.py)
+t6zm_msstore	14063DDB0	matches	src/bgame/bg_vehicle_store.cpp	BG_VehicleGroundTrace; the same code as Store MP 140640200 (tools/match/twins.py)
+t6zm_msstore	14063E060	matches	src/bgame/bg_vehicle_store.cpp	BG_VehicleClipVelocity; the same code as Store MP 1406404B0 (tools/match/twins.py)
+t6zm_msstore	14063FB50	matches	src/bgame/bg_vehicle_store.cpp	BG_VehicleGroundMove; the same code as Store MP 140641FA0 (tools/match/twins.py)
+t6zm_msstore	1406419E0	matches	src/bgame/bg_vehicle_store.cpp	BG_PlayerStateToVehicleState; the same code as Store MP 140643E30 (tools/match/twins.py)
+t6zm_msstore	140641E30	matches	src/bgame/bg_vehicleinfo_load_obj_store.cpp	VehicleDef_PostLoadFixUp; the same code as Store MP 140644280 (tools/match/twins.py)
+t6zm_msstore	140642200	matches	src/bgame/bg_weapons_store.cpp	BG_LoadPenetrationDepthTable; the same code as Store MP 140644650 (tools/match/twins.py)
+t6zm_msstore	140642460	matches	src/bgame/bg_weapons_store.cpp	BG_GetViewmodelWeaponIndex; the same code as Store MP 1406448B0 (tools/match/twins.py)
+t6zm_msstore	140642590	matches	src/bgame/bg_weapons_store.cpp	BG_IsUseAsMeleeWeapon; the same code as Store MP 1406449F0 (tools/match/twins.py)
+t6zm_msstore	140643B60	matches	src/bgame/bg_weapons_store.cpp	BG_GetChargeShotWeaponCenterSpeed; the same code as Store MP 140645F80 (tools/match/twins.py)
+t6zm_msstore	1406444B0	matches	src/bgame/bg_weapons_store.cpp	BG_UsingVehicleWeapon; the same code as Store MP 1406468B0 (tools/match/twins.py)
+t6zm_msstore	1406447F0	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_FinishRechamber; the same code as Store MP 140646BF0 (tools/match/twins.py)
+t6zm_msstore	140645790	matches	src/bgame/bg_weapons_store.cpp	BG_IsAltSwitch; the same code as Store MP 140647B90 (tools/match/twins.py)
+t6zm_msstore	140648270	matches	src/bgame/bg_weapons_store.cpp	BurstFirePending; the same code as Store MP 14064A6D0 (tools/match/twins.py)
+t6zm_msstore	140648370	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_BurstFireWaitingForTriggerRelease; the same code as Store MP 14064A7D0 (tools/match/twins.py)
+t6zm_msstore	14064B060	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_OffHand_HoldUse; the same code as Store MP 14064D920 (tools/match/twins.py)
+t6zm_msstore	14064B2B0	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_OffHandStart; the same code as Store MP 14064DB70 (tools/match/twins.py)
+t6zm_msstore	14064B4C0	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_OffHandEnd; the same code as Store MP 14064DD80 (tools/match/twins.py)
+t6zm_msstore	14064C0C0	matches	src/bgame/bg_weapons_store.cpp	Crawl_State_In; the same code as Store MP 14064E7D0 (tools/match/twins.py)
+t6zm_msstore	14064C1D0	matches	src/bgame/bg_weapons_store.cpp	Crawl_State_Out; the same code as Store MP 14064E8E0 (tools/match/twins.py)
+t6zm_msstore	14064C980	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_CheckForProne; the same code as Store MP 14064F090 (tools/match/twins.py)
+t6zm_msstore	14064F490	matches	src/bgame/bg_weapons_store.cpp	BG_WeaponUsedOnVehicle; the same code as Store MP 140651C70 (tools/match/twins.py)
+t6zm_msstore	14064F4F0	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetWeaponForAmmoClip; the same code as Store MP 140651CD0 (tools/match/twins.py)
+t6zm_msstore	14064F570	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetWeaponForAmmoPool; the same code as Store MP 140651D50 (tools/match/twins.py)
+t6zm_msstore	140650AA0	matches	src/bgame/bg_weapons_ammo_store.cpp	PM_WeaponAmmoAvailable; the same code as Store MP 140653280 (tools/match/twins.py)
+t6zm_msstore	140650BA0	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetClipSize; the same code as Store MP 140653380 (tools/match/twins.py)
+t6zm_msstore	140650D20	matches	src/bgame/bg_weapons_attachment_store.cpp	BG_GetAttachmentIndex; the same code as Store MP 140653500 (tools/match/twins.py)
+t6zm_msstore	140650E70	matches	src/bgame/bg_weapons_attachment_store.cpp	BG_LoadWeaponAttachmentTableRow; the same code as Store MP 1406537A0 (tools/match/twins.py)
+t6zm_msstore	140651130	matches	src/bgame/bg_weapons_attachment_store.cpp	BG_LoadAttachmentRow; the same code as Store MP 140653A60 (tools/match/twins.py)
+t6zm_msstore	140651390	matches	src/bgame/bg_weapons_attachment_store.cpp	BG_LoadWeaponOptions; the same code as Store MP 140653CC0 (tools/match/twins.py)
+t6zm_msstore	1406515C0	matches	src/bgame/bg_weapons_attachment_store.cpp	BG_LoadWeaponAttachmentTable; the same code as Store MP 140653EF0 (tools/match/twins.py)
+t6zm_msstore	140651D80	matches	src/bgame/bg_weapons_def_store.cpp	BG_ClearWeaponDef; the same code as Store MP 1406546B0 (tools/match/twins.py)
+t6zm_msstore	140654740	matches	src/bgame/bg_weapons_load_obj_store.cpp	BG_CheckWeaponDamageRanges; the same code as Store MP 140657050 (tools/match/twins.py)
+t6zm_msstore	140654810	matches	src/bgame/bg_weapons_load_obj_store.cpp	SetConfigString; the same code as Store MP 140657120 (tools/match/twins.py)
+t6zm_msstore	140654D00	matches	src/bgame/bg_weapons_load_obj_store.cpp	BG_GetFlameTable; the same code as Store MP 140657610 (tools/match/twins.py)
+t6zm_msstore	140654D80	matches	src/bgame/bg_weapons_load_obj_store.cpp	BG_LoadWeaponFile; the same code as Store MP 140657690 (tools/match/twins.py)
+t6zm_msstore	140656AE0	matches	src/bgame/bg_weapons_load_obj_store.cpp	BG_LoadDefaultWeaponVariantDef; the same code as Store MP 1406593F0 (tools/match/twins.py)
+t6zm_msstore	140657A60	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsDualWield; the same code as Store MP 14065A370 (tools/match/twins.py)
+t6zm_msstore	140658EB0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetDualWieldWeapon; the same code as Store MP 14065B7C0 (tools/match/twins.py)
+t6zm_msstore	140659080	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsAltWeaponDisableSwitching; the same code as Store MP 14065B990 (tools/match/twins.py)
+t6zm_msstore	140659470	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetPerks; the same code as Store MP 14065BD80 (tools/match/twins.py)
+t6zm_msstore	14065B6A0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_VerticalBobFactor; the same code as Store MP 14065DFB0 (tools/match/twins.py)
+t6zm_msstore	14065B8B0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_HorizontalBobFactor; the same code as Store MP 14065E1C0 (tools/match/twins.py)
+t6zm_msstore	14065BA70	matches	src/bgame/bg_weapons_view_store.cpp	BG_ComputeAndApplyWeaponMovement_IdleAngles; the same code as Store MP 14065E380 (tools/match/twins.py)
+t6zm_msstore	14065BC20	matches	src/bgame/bg_weapons_view_store.cpp	BG_ComputeAndApplyWeaponMovement_DamageKickAngles; the same code as Store MP 14065E530 (tools/match/twins.py)
+t6zm_msstore	14065C8E0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_GunRecoil_SingleAngle; the same code as Store MP 14065F1F0 (tools/match/twins.py)
+t6zm_msstore	14065D050	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Bob; the same code as Store MP 14065F960 (tools/match/twins.py)
+t6zm_msstore	14065D2B0	matches	src/bgame/bg_weapons_view_store.cpp	BG_SetWeaponMovementAngles; the same code as Store MP 14065FBC0 (tools/match/twins.py)
+t6zm_msstore	14065D4F0	matches	src/bgame/bg_weapons_view_store.cpp	BG_SetWeaponMovementOrigin; the same code as Store MP 14065FE00 (tools/match/twins.py)
+t6zm_msstore	1406BDB70	matches	src/lui/lui_cod_functions_store.cpp	LUI_CoD_LuaCall_SetClassItem@LUI; the same code as Store MP 1406C02B0 (tools/match/twins.py)
+t6zm_msstore	1406BEF20	matches	src/lui/lui_cod_functions_store.cpp	LUI_CoD_LuaCall_GetCurrentTokens@LUI; the same code as Store MP 1406C16E0 (tools/match/twins.py)
+t6zm_msstore	1406BF840	matches	src/lui/lui_cod_functions_store.cpp	LUI_CoD_LuaCall_GetItemOptionLocked@LUI; the same code as Store MP 1406C2030 (tools/match/twins.py)
 t6mp_msstore	140707E50	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py
 t6zm_msstore	140705A00	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py

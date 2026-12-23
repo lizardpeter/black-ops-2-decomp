@@ -162,7 +162,9 @@ struct UiContext
 #endif
 	int menuCount;
 #if defined(_WIN64)
-	unsigned char unknown27BC[0x4130 - 0x27BC];
+	unsigned char unknown27BC[0x28C4 - 0x27BC];
+	bool enableSlideAndFadeEffectForMenu;
+	unsigned char unknown28C5[0x4130 - 0x28C5];
 #else
 	unsigned char unknown14F8[0x21B4 - 0x14F8];
 #endif

@@ -12,7 +12,11 @@
 // The scene the cgame renders this frame (0x170E0 bytes in the server PDB's x64 layout); only its fog bank.
 struct refdef_t
 {
-	unsigned char unknown0[0x16E22];
+	unsigned char unknown0[0x34];
+	vec3_t vieworg;
+	unsigned char unknown40[0x44 - 0x40];
+	vec3_t viewaxis[3];
+	unsigned char unknown68[0x16E22 - 0x68];
 	unsigned short worldFogMode;
 	unsigned char unknown16E24[0x170E0 - 0x16E24];
 };
@@ -92,6 +96,9 @@ struct cg_t
 	int oldCommandTime;  // the last frame's predicted commandTime, origin and view angles
 	vec3_t oldOrigin;
 	vec3_t oldViewangles;
+	unsigned char unknown834B4[0x882B4 - 0x834B4];
+	int movers[64];  // 0x882B4: the entities the player may stand on, RestoreMovers 1406F522B
+	int moversCount;
 #else
 	unsigned char unknown4AAB0[0x64A74 - 0x4AAB0];
 	vec3_t damageKickAngles;
@@ -117,6 +124,7 @@ static_assert(__builtin_offsetof(cg_t, predictedErrorTime) == 0x4AEC0, "cg_t.pre
 static_assert(__builtin_offsetof(cg_t, playerTeleported) == 0x83484, "cg_t.playerTeleported");
 static_assert(__builtin_offsetof(cg_t, oldCommandTime) == 0x83498, "cg_t.oldCommandTime");
 static_assert(__builtin_offsetof(cg_t, oldViewangles) == 0x834A8, "cg_t.oldViewangles");
+static_assert(__builtin_offsetof(cg_t, moversCount) == 0x883B4, "cg_t.moversCount");
 static_assert(__builtin_offsetof(snapshot_s, ps) == 0x10, "snapshot_s.ps");
 // CL_CreateCmd 140194E20 (CL_CopyDamageKickAngles inlined)
 static_assert(__builtin_offsetof(cg_t, damageKickAngles) == 0x64B54, "cg_t.damageKickAngles");
