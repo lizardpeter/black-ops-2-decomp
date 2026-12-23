@@ -8,8 +8,9 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 140095860	CoDMPServer_PC	00B87640	`dynamic initializer for 'MENU_SUBTITLES_HASH''	ui/ui_shared.cpp	string	0.85	1 unique string(s): 'subtitles'
 1400958B0	CoDMPServer_PC	00B87650	`dynamic initializer for 'MENU_CINESUBTITLES_HASH''	ui/ui_shared.cpp	string	0.85	1 unique string(s): 'cinematicsubtitles'
 140098A80	CoDMPServer_PC	007980C0	Win_InitLocalization	win32/win_localize.cpp	string	0.85	1 unique string(s): 'localization.txt'
+1400A2BA0	CoDMPServer_PC	00B88AD0	`dynamic initializer for 'controllerFileOps''	live/live_storage.cpp	caller	0.85	caller of atexit with the same 2 matched callees and 0 matched callers
 1400A89A0	CoDMPServer_PC	00B8A5A0	`dynamic initializer for 'bdNATTravClient::m_cachedTraversals''	_external/t6/code/DemonWare/bdSocket/bdNAT/bdNATTravClient.cpp	caller	0.85	caller of `eh vector constructor iterator' with the same 1 matched callees and 0 matched callers
-1400A9960	CoDMPServer_PC	00792320	Sys_EnterCriticalSection	universal/win_common.cpp	order	0.80	called by dwCommonAddrToInAddr between the same matched calls
+1400A9960	CoDMPServer_PC	00728030	UI_SetLoadingScreenMaterial	ui/ui_shared.cpp	callee	0.75	only unmatched callee of Phys_BodyGrabSnapshotNitrous
 1400A9B90	CoDMPServer_PC	00407F40	AimAssist_UpdateTweakables	aim_assist/aim_assist.cpp	global	0.95	the only function on each side referencing the same 7 named globals
 1400A9F40	CoDMPServer_PC	004046B0	AimAssist_RegisterDvars	aim_assist/aim_assist.cpp	string	0.99	50 unique string(s): 'aim_aimAssistRangeScale'
 1400AB770	CoDMPServer_PC	00406080	AimTarget_GetTagPos	aim_assist/aim_assist.cpp	string-or-caller	0.85	1 unique string(s): 'AimTarget_GetTagPos: Cannot find tag [%s] on entity\n'; or its only caller AimAssist_CalcAimPos with it inlined
@@ -90,10 +91,10 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1400CBE90	CoDMPServer_PC	0042A6B0	CanLocalPlayerHearActorFootsteps	cgame_mp/cg_compassfriendlies_mp.cpp	global	0.95	the only function on each side referencing the same 4 named globals
 1400CC190	CoDMPServer_PC	0042A8F0	ActorUpdatePos	cgame_mp/cg_compassfriendlies_mp.cpp	caller	0.75	only unmatched caller of CanLocalPlayerHearActorFootsteps
 1400CDF90	CoDMPServer_PC	0042C510	CG_CompassIncreaseRadarTime	cgame_mp/cg_compassfriendlies_mp.cpp	global	0.90	the only function on each side referencing the same 3 named globals
-1400CF0B0	CoDMPServer_PC	0042E130	CG_ShellShock_Load_f	cgame_mp/cg_consolecmds_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'cg_shellshock_load'
+1400CF0B0	CoDMPServer_PC	0042E070	CG_ShellShock_f	cgame_mp/cg_consolecmds_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'cg_shellshock'
 1400CF4D0	CoDMPServer_PC	0042E200	CG_VoiceChat_f	cgame_mp/cg_consolecmds_mp.cpp	string	0.85	1 unique string(s): 'cmd vsay %s\n'
 1400CF550	CoDMPServer_PC	0042E270	CG_TeamVoiceChat_f	cgame_mp/cg_consolecmds_mp.cpp	string	0.85	1 unique string(s): 'cmd vsay_team %s\n'
-1400CF5D0	CoDMPServer_PC	0042E2E0	CG_PlayRumble_f	cgame_mp/cg_consolecmds_mp.cpp	caller	0.85	caller of CG_PlayRumbleOnClient with the same 1 matched callees and 0 matched callers
+1400CF5D0	CoDMPServer_PC	0042E2E0	CG_PlayRumble_f	cgame_mp/cg_consolecmds_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'playrumble'
 1400CF660	CoDMPServer_PC	0042E380	CG_InitConsoleCommandsProject	cgame_mp/cg_consolecmds_mp.cpp	string	0.99	5 unique string(s): 'cg_toggleScores'
 1400D0C60	CoDMPServer_PC	004341A0	CG_DrawFriendlyIndicators	cgame/cg_draw_indicators.cpp	global	0.95	the only function on each side referencing the same 16 named globals
 1400D1DA0	CoDMPServer_PC	00434D90	CG_DrawWarningPointer	cgame/cg_draw_indicators.cpp	global	0.95	the only function on each side referencing the same 5 named globals
@@ -218,6 +219,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14012B570	CoDMPServer_PC	0048C3E0	CScr_RandomIntRange	cgame/cg_scr_main.cpp	string	0.85	1 unique string(s): 'RandomIntRange range must be positive integer.\n'
 14012B650	CoDMPServer_PC	0048C440	CScr_RandomFloatRange	cgame/cg_scr_main.cpp	string	0.85	1 unique string(s): 'Scr_RandomFloatRange range must be positive float.\n'
 14012C5A0	CoDMPServer_PC	0048D030	CScr_LoadedFX	cgame/cg_scr_main.cpp	string	0.85	1 unique string(s): 'loadedfx could not find effect %s - ensure that effect is pr'
+14012CB70	CoDMPServer_PC	0048D100	CScr_AnimateUI	cgame/cg_scr_main.cpp	caller	0.75	only unmatched caller of UI_AnimateItem
 14012D1C0	CoDMPServer_PC	0048D5B0	CScr_SetSavedDvar	cgame/cg_scr_main.cpp	string	0.95	3 unique string(s): 'Cannot set saved dvar on client side with a string value'
 14012D960	CoDMPServer_PC	0048D910	CScr_PlaySound	cgame/cg_scr_main.cpp	string	0.85	1 unique string(s): 'playsound: invalid fade value %f. it must be between 0 and 3'
 14012E090	CoDMPServer_PC	0048DC40	CScr_PlayLoopSoundOnEntity	cgame/cg_scr_main.cpp	string	0.85	1 unique string(s): 'playloopsound: entity %d had NaN position %s'
@@ -381,7 +383,12 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 140186910	CoDMPServer_PC	004D8B00	CG_CalculateWeaponMovement_SaveAngles	cgame/cg_weapons.cpp	order	0.80	called by CG_CalculateWeaponMovement_ClientSpecific between the same matched calls
 140186BC0	CoDMPServer_PC	004D8C20	CG_CalculateWeaponMovement_ClientSpecific	cgame/cg_weapons.cpp	caller	0.75	only unmatched caller of CG_CalculateWeaponMovement_Debug
 140186FD0	CoDMPServer_PC	004E0B80	CG_AddViewWeapon	cgame/cg_weapons.cpp	caller	0.75	only unmatched caller of CG_AddPlayerWeapon
-1401874F0	CoDMPServer_PC	0042E070	CG_ShellShock_f	cgame_mp/cg_consolecmds_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'cg_shellshock'
+1401873D0	CoDMPServer_PC	004E4300	CG_NextWeapon_f	cgame/cg_weapons.cpp	named	0.89	registered/tabled under 1 name(s): 'weapnext'
+1401874F0	CoDMPServer_PC	004E4340	CG_PrevWeapon_f	cgame/cg_weapons.cpp	named	0.89	registered/tabled under 1 name(s): 'weapprev'
+1401875F0	CoDMPServer_PC	004E4380	CG_OutOfAmmoChange	cgame/cg_weapons.cpp	caller	0.85	caller of CycleWeapPrimary with the same 1 matched callees and 1 matched callers
+140187A10	CoDMPServer_PC	004E11E0	CycleWeapPrimary	cgame/cg_weapons.cpp	callee	0.85	callee of CG_EntityEvent with the same 0 matched callees and 3 matched callers
+140188010	CoDMPServer_PC	004E15F0	CG_CycleWeapon	cgame/cg_weapons.cpp	callee	0.85	callee of CL_ExecBinding with the same 1 matched callees and 1 matched callers
+140188620	CoDMPServer_PC	004E1860	CG_ActionSlot_SelectWeapon	cgame/cg_weapons.cpp	caller	0.85	caller of CycleWeapPrimary with the same 1 matched callees and 0 matched callers
 14018C860	CoDMPServer_PC	0093E7D0	BG_ShieldHitDecode	bgame/bg_misc.cpp	global	0.85	the only function on each side referencing the same 2 named globals
 14018C9E0	CoDMPServer_PC	004DBB60	CalcViewmodelHitPos	cgame/cg_weapons.cpp	caller	0.75	only unmatched caller of BG_ShieldHitDecode
 14018CC60	CoDMPServer_PC	004DC340	CG_BulletHitClientShieldEvent	cgame/cg_weapons.cpp	callee	0.85	callee of CG_EntityEvent with the same 1 matched callees and 1 matched callers
@@ -408,22 +415,26 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1401A2CE0	CoDMPServer_PC	004FC0E0	CL_GamepadButtonEvent	client/cl_gamepad.cpp	string-via-callee	0.75	1 unique string(s): 'menu_xboxlive', which belong(s) to GamepadButtonEvent_UnlockableItems, inlined into its only caller: 1603 bytes against 94 alone and 1409 with it
 1401A3430	CoDMPServer_PC	004FCB30	CL_WritePacket	client_mp/cl_input_mp.cpp	string	0.85	1 unique string(s): 'Overflow compressed msg buf in CL_WritePacket()'
 1401A4DF0	CoDMPServer_PC	004FFB90	Message_Key	client/cl_keys.cpp	string	0.90	2 unique string(s): 'say_team "%s"\n'
-1401A4F30	CoDMPServer_PC	0076A8D0	ReplaceString	universal/com_memory.cpp	callee	0.75	only unmatched callee of Key_Unbindall_f
-1401A5730	CoDMPServer_PC	004FE960	Key_Unbind2_f	client/cl_keys.cpp	named	0.89	registered/tabled under 1 name(s): 'unbind2'
-1401A5790	CoDMPServer_PC	004FE9C0	Key_Unbindall_f	client/cl_keys.cpp	named	0.89	registered/tabled under 1 name(s): 'unbindall'
+1401A4F30	CoDMPServer_PC	004FE110	Key_StringToKeynum	client/cl_keys.cpp	callee	0.85	callee of VehicleDef_PostLoadFixUp with the same 1 matched callees and 3 matched callers
+1401A5790	CoDMPServer_PC	004FE960	Key_Unbind2_f	client/cl_keys.cpp	named	0.89	registered/tabled under 1 name(s): 'unbind2'
+1401A5920	CoDMPServer_PC	005000C0	Key_Bind2_f	client/cl_keys.cpp	named	0.89	registered/tabled under 1 name(s): 'bind2'
 1401A6080	CoDMPServer_PC	00500460	CL_InitKeyCommands	client/cl_keys.cpp	string-or-caller	0.99	164 unique string(s): 'unbind'; or its only caller Com_Init_Try_Block_Function with it inlined
 1401A70B0	CoDMPServer_PC	00500DD0	CL_KeyEvent	client/cl_keys.cpp	caller	0.75	only unmatched caller of Message_Key
 1401A7750	CoDMPServer_PC	004FEA30	Key_ClearStates	client/cl_keys.cpp	callee	0.85	callee of UI_RunMenuScript with the same 1 matched callees and 1 matched callers
 1401A7860	CoDMPServer_PC	00501840	Party_PacketIsFromHost	client/cl_main.cpp	callee	0.85	callee of CL_DispatchConnectionlessPacket with the same 0 matched callees and 11 matched callers
-1401A7A70	CoDMPServer_PC	00501990	CL_Command_SetClientBeingUsedAndPrimaryAndActive	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'setclientbeingusedandprimaryandactive'
-1401A7A90	CoDMPServer_PC	005019C0	CL_Command_SetClientBeingUsed	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'setclientbeingused'
-1401A7C40	CoDMPServer_PC	00501D40	CL_Configstrings_f	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'configstrings'
-1401A8160	CoDMPServer_PC	0055EEB0	dwInstantSendTestMessage	DW/dwMessaging.cpp	named	0.89	registered/tabled under 1 name(s): 'sendinstantmessage'
-1401A8260	CoDMPServer_PC	00501D10	CL_ReferencedIWDList_f	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'fs_referencedList'
-1401A83F0	CoDMPServer_PC	00501E90	CL_Live_StopAllParties	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'xstopallparties'
+1401A79B0	CoDMPServer_PC	00501920	CL_Command_DisableAllButPrimaryClients	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'disableallbutprimaryclients'
+1401A7A20	CoDMPServer_PC	00501950	CL_Command_SetClientNotBeingUsed	client/cl_main.cpp	named	0.93	registered/tabled under 2 name(s): 'disableallclients'
+1401A7A70	CoDMPServer_PC	00501970	CL_Command_SetClientBeingUsedAndPrimary	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'setclientbeingusedandprimary'
+1401A7A90	CoDMPServer_PC	00501990	CL_Command_SetClientBeingUsedAndPrimaryAndActive	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'setclientbeingusedandprimaryandactive'
+1401A7B00	CoDMPServer_PC	005019D0	CL_Command_SetClientBeingUsedAndActive	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'setclientbeingusedandactive'
+1401A8160	CoDMPServer_PC	00501C70	CL_Snd_Restart_f	client/cl_main.cpp	global	0.90	the only function on each side referencing the same 3 named globals
+1401A8260	CoDMPServer_PC	00501CE0	CL_OpenedIWDList_f	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'fs_openedList'
+1401A8280	CoDMPServer_PC	00501D10	CL_ReferencedIWDList_f	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'fs_referencedList'
+1401A82A0	CoDMPServer_PC	00501E10	CL_Clientinfo_f	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'clientinfo'
+1401A83F0	CoDMPServer_PC	00501F00	CL_Live_StopPrivateParty	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'xstopprivateparty'
 1401A8580	CoDMPServer_PC	00502020	CL_Live_LocalClientJoinParty	client/cl_main.cpp	caller	0.75	only unmatched caller of PartyClient_RequestLocalJoin
-1401A8EC0	CoDMPServer_PC	004EF990	CL_Live_UpdatePartyMapPacks	client/cl_main_pc.cpp	named	0.89	registered/tabled under 1 name(s): 'xupdatepartymappacks'
-1401A9120	CoDMPServer_PC	00502520	CL_Live_PartyMapReady	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'xpartyready'
+1401A9120	CoDMPServer_PC	00502640	CL_Live_SessionUpdate	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'xsessionupdate'
+1401A9280	CoDMPServer_PC	005026F0	CL_AnimateUI_f	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'ui_animate'
 1401AA200	CoDMPServer_PC	00507670	CL_DownloadsComplete	client/cl_main.cpp	callee	0.85	callee of CL_ParseGamestate with the same 5 matched callees and 1 matched callers
 1401AA6C0	CoDMPServer_PC	00503090	CL_CheckForResend	client/cl_main.cpp	string	0.80	1 unique string(s) of its own and 1 of 1 callee(s) it inlined: 'connect '
 1401AAEC0	CoDMPServer_PC	005035F0	CL_DisconnectError	client/cl_main.cpp	string	0.90	2 unique string(s): 'EXE_PLAYERKICKED_COOP'
@@ -433,11 +444,13 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1401AD860	CoDMPServer_PC	00790C60	RMsg_AckSequence	universal/reliablemsg.cpp	string-or-caller	0.85	1 unique string(s): 'RA %i'; or its only caller CL_ConnectionlessPacket with it inlined
 1401ADF30	CoDMPServer_PC	00504A30	CL_ConnectionlessPacket	client/cl_main.cpp	caller	0.75	only unmatched caller of RMsg_AckSequence
 1401AEB00	CoDMPServer_PC	00505180	CL_InitRenderer	client/cl_main.cpp	string	0.90	2 unique string(s): 'console'
-1401AF060	CoDMPServer_PC	005056C0	CL_startZombies_f	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'startZombies'
-1401AF0D0	CoDMPServer_PC	00505710	CL_startMultiplayer_f	client/cl_main.cpp	caller	0.75	only unmatched caller of Sys_QuitAndStartProcess
-1401AF100	CoDMPServer_PC	00505670	CL_startSingleplayer_f	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'startSingleplayer'
+1401AF060	CoDMPServer_PC	00505670	CL_startSingleplayer_f	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'startSingleplayer'
+1401AF0D0	CoDMPServer_PC	005056C0	CL_startZombies_f	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'startZombies'
+1401AF100	CoDMPServer_PC	00505710	CL_startMultiplayer_f	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'startMultiplayer'
+1401AF4E0	CoDMPServer_PC	00505A80	CL_ForceVoiceFail_f	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'forcevoicefail'
 1401AF5B0	CoDMPServer_PC	0051F850	Party_ChoosePreviousPlaylist	client_mp/party.cpp	caller	0.85	caller of Party_SetupPlayList with the same 1 matched callees and 0 matched callers
 1401AF630	CoDMPServer_PC	00801FA0	Ragdoll_Register	ragdoll/ragdoll.cpp	caller	0.75	only unmatched caller of Ragdoll_InitDvars
+1401AF930	CoDMPServer_PC	00505D40	CL_FlushGumps	client/cl_main.cpp	named	0.93	registered/tabled under 2 name(s): 'FlushGump'
 1401AF950	CoDMPServer_PC	00505D50	CL_LoadGump	client/cl_main.cpp	string	0.85	1 unique string(s): 'CL_LoadGump called with NULL as gump name\n'
 1401AFB50	CoDMPServer_PC	00507CC0	CL_RegisterCommands	client/cl_main.cpp	string	0.99	5 unique string(s): 'sendinstantmessage'
 1401B1450	CoDMPServer_PC	00505EE0	CL_RemoveCommands	client/cl_main.cpp	string	0.99	5 unique string(s): 'toggleMenu'
@@ -445,7 +458,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1401B2CE0	CoDMPServer_PC	006BED50	Com_ExecStartupConfigs	qcommon/common.cpp	callee	0.85	callee of Com_Init_Try_Block_Function with the same 1 matched callees and 1 matched callers
 1401B3510	CoDMPServer_PC	00507150	CL_SanitizeClanName	client/cl_main.cpp	callee	0.85	callee of UI_Keyboard_ClanTagEntered with the same 1 matched callees and 1 matched callers
 1401B35B0	CoDMPServer_PC	008CDA00	eventAccumulator::startMatch	live/live_elite.cpp	string-or-caller	0.90	2 unique string(s): '"pm":'; or its only caller CL_UploadStatsForController with it inlined
-1401B3B10	CoDMPServer_PC	005024A0	CL_Live_PartyMapVeto	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'xpartyveto'
+1401B3B10	CoDMPServer_PC	00508460	CL_Live_PartyPlay	client/cl_main_dw.cpp	named	0.89	registered/tabled under 1 name(s): 'xpartygo'
 1401B3B60	CoDMPServer_PC	005084A0	CL_AddReliableCommand	client_mp/cl_main_mp.cpp	string	0.90	2 unique string(s): 'EXE_ERR_CLIENT_CMD_OVERFLOW'
 1401B45D0	CoDMPServer_PC	00508E20	AllocatePerLocalClientMemory	client_mp/cl_main_mp.cpp	string-or-caller	0.90	2 unique string(s): 'clientOnlyHunk'; or its only caller CL_AllocatePerLocalClientMemory with it inlined
 1401B4A20	CoDMPServer_PC	00509100	CL_AllocatePerLocalClientMemory	client_mp/cl_main_mp.cpp	caller	0.75	only unmatched caller of AllocatePerLocalClientMemory
@@ -489,6 +502,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1401C5160	CoDMPServer_PC	00512EE0	CL_TogglePlayerMuteForUI	client_mp/cl_voice.cpp	string-or-caller	0.90	2 unique string(s): 'unmute_error_popup_nobody'; or its only caller Party_ToggleMute_f with it inlined
 1401C6CC0	CoDMPServer_PC	0051BF30	PartyClient_DisconnectFromHost	client_mp/party.cpp	string	0.95	5 unique string(s) of its own and 1 of 1 callee(s) it inlined: '%ileaderdis'
 1401C7770	CoDMPServer_PC	0051F8E0	PartyClient_HostTimedOut	client_mp/party.cpp	caller	0.75	only unmatched caller of PartyClient_DisconnectFromHost
+1401C7AA0	CoDMPServer_PC	0068EE00	Live_DoubleXPUpdateMapPackInfo	live/live_doublexp.cpp	caller	0.75	only unmatched caller of Live_IsAnyUserInGame
 1401C7C80	CoDMPServer_PC	0051C3D0	Party_StopParty	client_mp/party.cpp	string	0.90	2 unique string(s): '%iendpartykeeptogether'
 1401C8A60	CoDMPServer_PC	0051A850	PartyClient_HandleLocalJoinFailed	client_mp/party.cpp	named	0.89	registered/tabled under 1 name(s): 'localJoinFailed'
 1401C8AE0	CoDMPServer_PC	0051A8B0	PartyClient_RequestLocalJoin	client_mp/party.cpp	string-or-caller	0.85	1 unique string(s): '%ilocalJoin'; or its only caller CL_Live_LocalClientJoinParty with it inlined
@@ -543,6 +557,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1401E41D0	CoDMPServer_PC	005253F0	PartyHost_TellClientToRejoin	client_mp/partyhost.cpp	string	0.85	1 unique string(s): '%irejoin'
 1401E4720	CoDMPServer_PC	00525590	Party_GenerateNewLobbyMessage	client_mp/partyhost.cpp	string-or-caller	0.85	1 unique string(s): '%inewlobby %x'; or its only caller Party_SendNewLobbyToAddr with it inlined
 1401E5D00	CoDMPServer_PC	0052C380	PartyHost_StartPartyComplete	client_mp/partyhost.cpp	string	0.85	1 unique string(s): "Started a lobby and we didn't have enough free slots to add "
+1401E6300	CoDMPServer_PC	0052C760	PartyHost_AutoStart	client_mp/partyhost.cpp	caller	0.75	only unmatched caller of PartyHost_StartMatch
 1401E66D0	CoDMPServer_PC	00525A50	PartyHost_HandleEchoRequest	client_mp/partyhost.cpp	string	0.85	1 unique string(s): '%iechoreply %s'
 1401E6760	CoDMPServer_PC	00525730	Party_SendNewLobbyToAddr	client_mp/partyhost.cpp	caller	0.75	only unmatched caller of Party_GenerateNewLobbyMessage
 1401E7050	CoDMPServer_PC	00529590	PartyHost_HandleClientPartyStateAck	client_mp/partyhost.cpp	named	0.89	registered/tabled under 1 name(s): 'psack'
@@ -598,8 +613,8 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 140211B80	CoDMPServer_PC	0054F7F0	DB_FindXAssetEntry	database/db_registry.cpp	caller	0.85	caller of I_stricmp with the same 1 matched callees and 1 matched callers
 140211C60	CoDMPServer_PC	0054F870	DB_FindXAssetDefaultHeaderInternal	database/db_registry.cpp	callee	0.85	callee of DB_CreateDefaultEntry with the same 1 matched callees and 2 matched callers
 140211D80	CoDMPServer_PC	0054F910	DB_CreateDefaultEntry	database/db_registry.cpp	string	0.90	2 unique string(s): "Could not load default asset '%s' for asset type '%s'.\nTried"
-140211FD0	CoDMPServer_PC	0054FD30	DB_DumpMaterialList_f	database/db_registry.cpp	named	0.89	registered/tabled under 1 name(s): 'dumpmateriallist'
-1402120F0	CoDMPServer_PC	0054FD90	DB_DumpModels_f	database/db_registry.cpp	named	0.89	registered/tabled under 1 name(s): 'dumpmodels'
+1402120F0	CoDMPServer_PC	0054FD30	DB_DumpMaterialList_f	database/db_registry.cpp	named	0.89	registered/tabled under 1 name(s): 'dumpmateriallist'
+140212120	CoDMPServer_PC	0054FD90	DB_DumpModels_f	database/db_registry.cpp	named	0.89	registered/tabled under 1 name(s): 'dumpmodels'
 140212150	CoDMPServer_PC	00556270	DB_FindXAssetHeader	database/db_registry.cpp	string	0.95	3 unique string(s): 'maps/so_'
 140212B30	CoDMPServer_PC	005504A0	DB_LinkXAssetEntry	database/db_registry.cpp	string	0.90	3 unique string(s) of its own and 1 of 1 callee(s) it inlined: 'Material %s is placed in a gump fastfile. Please move it to '
 140213B80	CoDMPServer_PC	005572B0	DB_LoadLoadFastfilesForNewContent	database/db_registry.cpp	string	0.85	1 unique string(s): '%s_load%s'
@@ -622,7 +637,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14021D830	CoDMPServer_PC	0055E780	bdSingleton<bdNetImpl>::getInstance	DW/dwMatchMaking.cpp	caller	0.75	only unmatched caller of bdNetImpl::bdNetImpl
 14021D900	CoDMPServer_PC	008EFA10	Live_JoinMessageAction	live/live_win.cpp	caller	0.75	only unmatched caller of JoinMessageReplyCriteriaError
 14021DD30	CoDMPServer_PC	0055ECE0	dwInstantSendMessage	DW/dwMessaging.cpp	caller	0.75	only unmatched caller of bdMessaging::sendGlobalInstantMessages
-14021DEF0	CoDMPServer_PC	00505E00	CL_AddListenIn_f	client/cl_main.cpp	named	0.89	registered/tabled under 1 name(s): 'shoutcastAddListenIn'
+14021DEF0	CoDMPServer_PC	0055EEB0	dwInstantSendTestMessage	DW/dwMessaging.cpp	named	0.89	registered/tabled under 1 name(s): 'sendinstantmessage'
 14021DFC0	CoDMPServer_PC	0055EAF0	dwLobbyEventHandler::onTeamProposal	DW/dwMessaging.cpp	string	0.90	2 unique string(s): 'MENU_CLAN_INVITATION_RECEIVED'
 14021E510	CoDMPServer_PC	0055EF30	dwProcessNotifications	DW/dwMessaging.cpp	named	0.89	registered/tabled under 1 name(s): 'processNotifications'
 14021E5B0	CoDMPServer_PC	005612F0	bdNetStartParams::~bdNetStartParams	DW/dwNet.cpp	order	0.80	called by bdNetImpl::~bdNetImpl between the same matched calls
@@ -632,11 +647,14 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14021F100	CoDMPServer_PC	005613C0	dwNetPump	DW/dwNet.cpp	caller	0.85	caller of bdNetImpl::pump with the same 1 matched callees and 0 matched callers
 14021F240	CoDMPServer_PC	005602A0	RegisterEndpoint	DW/dwNet.cpp	string	0.90	2 unique string(s): 'Attempted to register an endpoint with an unregistered secur'
 14021F530	CoDMPServer_PC	00560550	DeregisterEndpoint	DW/dwNet.cpp	string	0.90	2 unique string(s): 'Attempted to deregister an endpoint with an unregistered sec'
+14021F6F0	CoDMPServer_PC	0055F590	dwCheckConnections	DW/dwNet.cpp	callee	0.85	callee of dwNetStart with the same 0 matched callees and 2 matched callers
 14021F790	CoDMPServer_PC	0055FF60	RegisterCommonAddrGroup	DW/dwNet.cpp	string	0.85	1 unique string(s): 'No free addr handle groups'
 14021F8C0	CoDMPServer_PC	00560B40	dwCommonAddrToNetadr	DW/dwNet.cpp	caller	0.75	only unmatched caller of bdCommonAddr::isLoopback
 14021FB30	CoDMPServer_PC	0055F6D0	dwNetadrToAddrHandle	DW/dwNet.cpp	caller	0.75	only unmatched caller of bdAddressMap::findAddrHandle
+14021FD40	CoDMPServer_PC	005607C0	dwSendTo	DW/dwNet.cpp	caller	0.75	only unmatched caller of dwNetadrToAddrHandle
 14021FDE0	CoDMPServer_PC	00560E90	dwCloseConnection	DW/dwNet.cpp	caller	0.75	only unmatched caller of DeregisterEndpoint
-140220100	CoDMPServer_PC	009BC260	bdCommonAddrInfo::getBriefInfo	_external/t6/code/DemonWare/bdCore/bdSocket/bdCommonAddrInfo.cpp	caller	0.75	only unmatched caller of bdCommonAddrInfo::getBriefInfo
+140220040	CoDMPServer_PC	0055FC30	dwGetConnectionTaskStatus	DW/dwNet.cpp	callee	0.85	callee of CL_CheckForResend with the same 1 matched callees and 1 matched callers
+140220100	CoDMPServer_PC	0055FD00	dwPrintAddrGroups	DW/dwNet.cpp	named	0.89	registered/tabled under 1 name(s): 'dwPrintAddrs'
 1402201E0	CoDMPServer_PC	00560FC0	bdArray<bdString>::~bdArray<bdString>	DW/dwNet.cpp	caller	0.85	caller of bdString::~bdString with the same 2 matched callees and 1 matched callers
 140220240	CoDMPServer_PC	00561000	bdArray<bdString>::increaseCapacity	DW/dwNet.cpp	callee	0.85	callee of bdNetStartParams::bdNetStartParams with the same 3 matched callees and 2 matched callers
 140220350	CoDMPServer_PC	00561160	bdArray<bdInetAddr>::~bdArray<bdInetAddr>	DW/dwNet.cpp	caller	0.85	caller of bdMemory::deallocate with the same 2 matched callees and 0 matched callers
@@ -1276,6 +1294,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 140336630	CoDMPServer_PC	00674B20	G_ParseWeaponAccurayGraphs	game/g_weapon_load_obj.cpp	callee	0.85	callee of BG_LoadWeaponVariantDefInternal with the same 1 matched callees and 1 matched callers
 140336880	CoDMPServer_PC	00674EE0	GamerProfile_IsValidProfileVariable	game/gamerprofile.cpp	callee	0.85	callee of PlayerCmd_SetClientProfileVar with the same 0 matched callees and 2 matched callers
 140337460	CoDMPServer_PC	007239E0	Item_DvarEnum_Setting	ui/ui_shared.cpp	caller	0.85	caller of va with the same 1 matched callees and 1 matched callers
+140338060	CoDMPServer_PC	00675B50	GamerProfile_SetLocClassCmd	game/gamerprofile.cpp	named	0.89	registered/tabled under 1 name(s): 'setprofilelocclass'
 140338160	CoDMPServer_PC	00675C80	GamerProfile_SetupInitialClasses	game/gamerprofile.cpp	string	0.85	1 unique string(s): 'exec mp/reset_classes_offline.cfg'
 140338260	CoDMPServer_PC	00677570	GamerProfile_ResetExeVarsToDefault	game/gamerprofile.cpp	string	0.85	1 unique string(s): 'PLATFORM_NOMOTD'
 140338B40	CoDMPServer_PC	00675E50	GamerProfile_InitAllProfiles	game/gamerprofile.cpp	string	0.85	1 unique string(s): 'ddl/profile_common.ddl'
@@ -1289,6 +1308,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14034BB80	CoDMPServer_PC	0068B1A0	Decode_Sample	groupvoice/decode.cpp	callee	0.85	callee of Voice_IncomingVoiceData_Platform with the same 1 matched callees and 1 matched callers
 14034CD10	CoDMPServer_PC	0068CA30	JSMN_GetLocalizedString	json/json.cpp	string	0.85	1 unique string(s): 'noloc'
 140352CA0	CoDMPServer_PC	009EF4B0	bdSequenceNumberStore::getLastSequenceNumber	_external/t6/code/DemonWare/bdCore/bdContainers/bdSequenceNumberStore.cpp	callee	0.75	only unmatched callee of bdAddressMap::addrToCommonAddr
+140353DC0	CoDMPServer_PC	0068EE40	Live_DoubleXPUpdateMapPackInfoCmd	live/live_doublexp.cpp	named	0.89	registered/tabled under 1 name(s): 'checkdlcownership'
 140353E10	CoDMPServer_PC	0068EE70	Live_DoubleXPRecordSeasonPass	live/live_doublexp.cpp	string	0.90	2 unique string(s): 'Live_DoubleXPRecordSeasonPass'
 140353FD0	CoDMPServer_PC	0068EF10	Live_DoubleXPSetGroupMaskForController	live/live_doublexp.cpp	string	0.85	1 unique string(s): 'Live_DoubleXPSetGroupMaskForController'
 140354580	CoDMPServer_PC	0068F250	Live_DoubleXPInit	live/live_doublexp.cpp	string	0.99	6 unique string(s): 'mp/doublexpgroups.csv'
@@ -1342,21 +1362,22 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 140382FD0	CoDMPServer_PC	0069BAB0	CM_LoadAddonMapEnts	qcommon/cm_load.cpp	string-or-caller	0.90	2 unique string(s): 'maps/mp/%s.mapents'; or its only caller CM_LoadAddOnMapEnts with it inlined
 140391B10	CoDMPServer_PC	006B3F60	Cbuf_Execute	qcommon/cmd.cpp	callee	0.85	callee of PartyHost_EnterStartReadyState with the same 0 matched callees and 2 matched callers
 140391E90	CoDMPServer_PC	0075C6B0	GetExpressionResultStringCompile	universal/com_expressions_eval.cpp	string	0.85	1 unique string(s): 'runtime'
+140392910	CoDMPServer_PC	006B2D80	Cmd_List_f	qcommon/cmd.cpp	named	0.89	registered/tabled under 1 name(s): 'cmdlist'
 140393230	CoDMPServer_PC	006B4210	Cmd_Init	qcommon/cmd.cpp	string	0.95	3 unique string(s): 'cmdlist'
 140393AA0	CoDMPServer_PC	006B4F10	Com_SaveLump	qcommon/com_bsp_load_obj.cpp	string	0.80	1 unique string(s) of its own and 1 of 1 callee(s) it inlined: 'Failed to open file %s for writing'
 1403942B0	CoDMPServer_PC	006B5D10	Com_LocalClient_GetControllerIndex	qcommon/com_clients.cpp	callee	0.75	only unmatched callee of Key_ClearStates
 140394930	CoDMPServer_PC	006B7920	Com_FactionLookup	qcommon/com_factions.cpp	string	0.85	1 unique string(s): 'multiteam'
 140394AD0	CoDMPServer_PC	006B9330	Com_GametypeSettings_Init	qcommon/com_gametypesettings.cpp	string	0.95	7 unique string(s) of its own and 2 of 1 callee(s) it inlined: 'set_gametype'
 140395470	CoDMPServer_PC	006B8540	Com_GametypeSettings_GametypeSetting_f	qcommon/com_gametypesettings.cpp	named	0.89	registered/tabled under 1 name(s): 'gametype_setting'
-140395580	CoDMPServer_PC	006B9170	Com_GametypeSettings_RestrictAttachment_f	qcommon/com_gametypesettings.cpp	named	0.89	registered/tabled under 1 name(s): 'restrict_attachment'
-140395640	CoDMPServer_PC	006B8EB0	Com_GametypeSettings_Upload_f	qcommon/com_gametypesettings.cpp	named	0.89	registered/tabled under 1 name(s): 'gamesettings_upload'
+140395580	CoDMPServer_PC	006B90D0	Com_GametypeSettings_RestrictItem_f	qcommon/com_gametypesettings.cpp	named	0.89	registered/tabled under 1 name(s): 'restrict_item'
+140395640	CoDMPServer_PC	006B9170	Com_GametypeSettings_RestrictAttachment_f	qcommon/com_gametypesettings.cpp	named	0.89	registered/tabled under 1 name(s): 'restrict_attachment'
 140396810	CoDMPServer_PC	006B8D00	Com_GametypeSetting_Upload	qcommon/com_gametypesettings.cpp	string-or-caller	0.85	1 unique string(s): 'CustomGame_%d'; or its only caller Com_GametypeSettings_Upload_f with it inlined
-140396A10	CoDMPServer_PC	006B8EF0	Com_GametypeSettings_ClearUploadInfo_f	qcommon/com_gametypesettings.cpp	named	0.89	registered/tabled under 1 name(s): 'gamesettings_clearuploadinfo'
+140396B40	CoDMPServer_PC	006B8EF0	Com_GametypeSettings_ClearUploadInfo_f	qcommon/com_gametypesettings.cpp	named	0.89	registered/tabled under 1 name(s): 'gamesettings_clearuploadinfo'
 140396BA0	CoDMPServer_PC	006B8F90	Com_GametypeSettings_SetGametype	qcommon/com_gametypesettings.cpp	string	0.95	3 unique string(s): 'mp/gamesettings_'
 1403970C0	CoDMPServer_PC	006BB900	Com_SessionMode_IsPublicBotGame	qcommon/com_sessionmodes.cpp	callee	0.85	callee of CG_SetNextSnap with the same 0 matched callees and 2 matched callers
 140397150	CoDMPServer_PC	006BB810	Com_SessionMode_ResetModes	qcommon/com_sessionmodes.cpp	callee	0.85	callee of Com_ErrorCleanup with the same 1 matched callees and 2 matched callers
 140399BC0	CoDMPServer_PC	006BBBA0	Com_IsRunningMenuLevel	qcommon/common.cpp	global-or-caller	0.85	the only function on each side referencing the same 2 named globals; or its only caller IsServerRunning with it inlined
-140399D70	CoDMPServer_PC	006C17D0	Com_Shutdown	qcommon/common.cpp	caller	0.75	only unmatched caller of SV_Shutdown
+140399D70	CoDMPServer_PC	006C17D0	Com_Shutdown	qcommon/common.cpp	callee	0.85	callee of SV_CheckOverflow with the same 0 matched callees and 2 matched callers
 140399EC0	CoDMPServer_PC	00A24D60	R_ExtraCam_Init	gfx_d3d/r_extracam.cpp	string	0.85	1 unique string(s): 'xGlobalsSingleton'
 14039A540	CoDMPServer_PC	006C0A80	Com_ErrorCleanup	qcommon/common.cpp	string	0.85	1 unique string(s): 'EXE_DISCONNECTEDFROMOWNLISTENSERVER'
 14039AEB0	CoDMPServer_PC	006BC8B0	Com_Error	qcommon/common.cpp	string	0.90	2 unique string(s): 'Com_Error called within a task success/failure callback'
@@ -1369,22 +1390,26 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1403A06D0	CoDMPServer_PC	006C0F10	Com_Init_Try_Block_Function	qcommon/common.cpp	string	0.95	23 unique string(s) of its own and 17 of 9 callee(s) it inlined: '$init'
 1403A2DA0	CoDMPServer_PC	006C1820	Com_Init	qcommon/common.cpp	string-or-caller	0.85	1 unique string(s): 'Error during initialization:\n%s\n'; or its only caller WinMain with it inlined
 1403A3130	CoDMPServer_PC	00514E40	Con_WriteFilterConfigString	client/con_channels.cpp	string-or-caller	0.85	1 unique string(s): 'con_hidechannel *; con_showchannel'; or its only caller Com_WriteConfigToFile with it inlined
-1403A33A0	CoDMPServer_PC	006BF110	Com_WriteDefaults_f	qcommon/common.cpp	named	0.89	registered/tabled under 1 name(s): 'writedefaults'
+1403A33A0	CoDMPServer_PC	006BEF90	Com_WriteKeyConfig_f	qcommon/common.cpp	named	0.89	registered/tabled under 1 name(s): 'writekeyconfig'
+1403A3530	CoDMPServer_PC	006BF110	Com_WriteDefaults_f	qcommon/common.cpp	named	0.89	registered/tabled under 1 name(s): 'writedefaults'
 1403A4970	CoDMPServer_PC	006BFB90	Com_GetLevelSharedFastFile	qcommon/common.cpp	string-or-caller	0.90	2 unique string(s): 'level_dependency_info'; or its only caller Com_LoadLevelFastFiles with it inlined
+1403A4CC0	CoDMPServer_PC	006BFCF0	Com_LoadCommonFastFile	qcommon/common.cpp	named	0.89	registered/tabled under 1 name(s): 'loadcommonff'
 1403A5040	CoDMPServer_PC	006BFDF0	Com_LoadLevelFastFiles	qcommon/common.cpp	caller	0.75	only unmatched caller of Com_GetLevelSharedFastFile
 1403A5630	CoDMPServer_PC	006C01D0	Com_CheckSyncFrame	qcommon/common.cpp	string	0.95	3 unique string(s): 'send gump_flushed notify to script\n'
 1403A5960	CoDMPServer_PC	006C1720	Com_Frame	qcommon/common.cpp	caller	0.75	only unmatched caller of Com_ErrorCleanup
 1403A5EE0	CoDMPServer_PC	006C0830	Com_Quit_f	qcommon/common.cpp	callee	0.85	callee of Com_ErrorCleanup with the same 2 matched callees and 1 matched callers
 1403A7900	CoDMPServer_PC	006C27B0	Com_ClientDObjCreate	qcommon/dobj_management.cpp	caller	0.85	caller of Com_Error with the same 1 matched callees and 1 matched callers
 1403A8070	CoDMPServer_PC	006C2E80	Dvar_ToggleInternal	qcommon/dvar_cmds.cpp	string	0.85	1 unique string(s): '%s %s %s %s'
-1403A8A20	CoDMPServer_PC	006C3900	Dvar_SetToTime_f	qcommon/dvar_cmds.cpp	named	0.89	registered/tabled under 1 name(s): 'setdvartotime'
-1403A8BB0	CoDMPServer_PC	006C3C80	Dvar_List_f	qcommon/dvar_cmds.cpp	named	0.89	registered/tabled under 1 name(s): 'dvarlist'
+1403A88C0	CoDMPServer_PC	006C3320	Dvar_TogglePrint_f	qcommon/dvar_cmds.cpp	named	0.89	registered/tabled under 1 name(s): 'togglep'
+1403A8AA0	CoDMPServer_PC	006C3900	Dvar_SetToTime_f	qcommon/dvar_cmds.cpp	named	0.89	registered/tabled under 1 name(s): 'setdvartotime'
 1403A8C20	CoDMPServer_PC	006C39B0	Dvar_WriteSingleVariable	qcommon/dvar_cmds.cpp	string	0.85	1 unique string(s): 'seta %s "%s"\n'
 1403A8D10	CoDMPServer_PC	006C3A30	Dvar_WriteSingleDefault	qcommon/dvar_cmds.cpp	string	0.85	1 unique string(s): 'set %s "%s"\n'
-1403A8E20	CoDMPServer_PC	006C3E70	Dvar_Dump_f	qcommon/dvar_cmds.cpp	named	0.89	registered/tabled under 1 name(s): 'dvardump'
+1403A8E20	CoDMPServer_PC	006C3C80	Dvar_List_f	qcommon/dvar_cmds.cpp	named	0.89	registered/tabled under 1 name(s): 'dvarlist'
 1403A8EB0	CoDMPServer_PC	006C3CC0	Com_DvarDumpSingle	qcommon/dvar_cmds.cpp	string	0.90	2 unique string(s): '      %s "%s" -- latched "%s"\n'
+1403A90A0	CoDMPServer_PC	006C3E70	Dvar_Dump_f	qcommon/dvar_cmds.cpp	named	0.89	registered/tabled under 1 name(s): 'dvardump'
 1403A9320	CoDMPServer_PC	006C4040	Dvar_InfoString	qcommon/dvar_cmds.cpp	string	0.85	1 unique string(s): 'Attempting to join league game but league data is not availa'
 1403A9A60	CoDMPServer_PC	006C4440	Dvar_AddCommands	qcommon/dvar_cmds.cpp	string	0.99	6 unique string(s): 'setdvartotime'
+1403AA120	CoDMPServer_PC	006C4CC0	FS_TouchFile_f	qcommon/files.cpp	named	0.89	registered/tabled under 1 name(s): 'touchFile'
 1403AA190	CoDMPServer_PC	006C4CF0	FS_iwIwd	qcommon/files.cpp	string	0.99	4 unique string(s): '%s/iw_%02d'
 1403AA350	CoDMPServer_PC	006C4EA0	FS_SetRestrictions	qcommon/files.cpp	string	0.90	2 unique string(s): 'demomain'
 1403AB110	CoDMPServer_PC	006C5380	FS_PureServerSetLoadedIwds	qcommon/files.cpp	string	0.85	1 unique string(s): 'iwd sum/name mismatch'
@@ -1437,7 +1462,6 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1403D0C50	CoDMPServer_PC	006B1E60	SV_Cmd_ArgvBuffer	qcommon/cmd.cpp	callee	0.75	only unmatched callee of Cmd_Vote_f
 1403D19C0	CoDMPServer_PC	006EC3A0	SV_GetGuid	server/sv_game.cpp	callee	0.85	callee of G_Say with the same 0 matched callees and 2 matched callers
 1403D1C50	CoDMPServer_PC	006EC6C0	SV_InitGameVM	server/sv_game.cpp	global	0.90	the only function on each side referencing the same 3 named globals
-1403D2110	CoDMPServer_PC	0055FB10	dwCommonAddrToInAddr	DW/dwNet.cpp	caller	0.85	caller of bdMemory::allocate with the same 2 matched callees and 0 matched callers
 1403D2300	CoDMPServer_PC	006EEC40	SV_SetConfigstring	server_mp/sv_init_mp.cpp	order	0.80	called by GScr_SetMiniMap between the same matched calls
 1403D26C0	CoDMPServer_PC	006ED530	SV_GetUserinfo	server_mp/sv_init_mp.cpp	callee	0.85	callee of ClientUserinfoChanged with the same 1 matched callees and 1 matched callers
 1403D2930	CoDMPServer_PC	006EF2D0	SV_SetXUIDConfigStrings	server_mp/sv_init_mp.cpp	string	0.85	1 unique string(s): '%s %s %d %d %s'
@@ -1451,7 +1475,6 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1403D68C0	CoDMPServer_PC	006F0740	SVC_Status	server_mp/sv_main_mp.cpp	string-or-caller	0.95	3 unique string(s): 'demo %s'; or its only caller SV_ConnectionlessPacket with it inlined
 1403D6F70	CoDMPServer_PC	006F13D0	SV_ConnectionlessPacket	server_mp/sv_main_mp.cpp	string-or-caller	0.90	2 unique string(s): 'getstatus'; or its only caller SV_PacketEvent with it inlined
 1403D76E0	CoDMPServer_PC	006F1780	SV_PacketEvent	server_mp/sv_main_mp.cpp	caller	0.75	only unmatched caller of SV_ExecuteClientMessage
-1403D7980	CoDMPServer_PC	006ECFC0	SV_ConnectionLog_NewClient	server_mp/sv_connection_log.cpp	caller	0.75	only unmatched caller of dwCommonAddrToInAddr
 1403D7D20	CoDMPServer_PC	006F2D80	SV_PostFrame	server_mp/sv_main_mp.cpp	caller	0.75	only unmatched caller of SV_CheckTimeouts
 1403D80B0	CoDMPServer_PC	006F3390	SV_ServerThread	server_mp/sv_main_mp.cpp	caller	0.75	only unmatched caller of SV_PostFrame
 1403D8940	CoDMPServer_PC	006F2E60	SV_WaitServer	server_mp/sv_main_mp.cpp	caller	0.75	only unmatched caller of Com_CheckSyncFrame
@@ -1486,25 +1509,37 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1403EC300	CoDMPServer_PC	00707B80	UI_Codtv_ReadFolderImage	ui/ui_codtv.cpp	string	0.90	2 unique string(s): 'imgCategory'
 1403EC480	CoDMPServer_PC	00707600	UI_Codtv_ReadFolderContentDW	ui/ui_codtv.cpp	string-or-caller	0.85	1 unique string(s): 'filters'; or its only caller UI_Codtv_ReadFolder with it inlined
 1403EDE00	CoDMPServer_PC	00708020	UI_Codtv_ParseMenuFile	ui/ui_codtv.cpp	string-or-caller	0.85	1 unique string(s): 'menus'; or its only caller UI_Codtv_Parse with it inlined
+1403EE130	CoDMPServer_PC	00708220	UI_EmblemClampLayer	ui/ui_emblem.cpp	callee	0.85	callee of UI_EmblemRotate_f with the same 0 matched callees and 4 matched callers
 1403EEF00	CoDMPServer_PC	007086B0	UI_EmblemUpdate	ui/ui_emblem.cpp	string-or-caller	0.99	5 unique string(s): 'emblemMove 0 %f'; or its only caller UI_Project_Refresh with it inlined
+1403EF5B0	CoDMPServer_PC	00708DF0	UI_EmblemDuplicate_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemDuplicate'
 1403EFF00	CoDMPServer_PC	0051A010	Party_BroadcastLeagueEmblemChange	client_mp/party.cpp	string-or-caller	0.85	1 unique string(s): '%demblemupdate %lld'; or its only caller UI_EmblemSetLeagueIdentity_f with it inlined
-1403F0290	CoDMPServer_PC	00709760	UI_EmblemRotate_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemRotate'
-1403F03F0	CoDMPServer_PC	00709AE0	UI_EmblemToggleFlip_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemToggleFlip'
-1403F0470	CoDMPServer_PC	007097E0	UI_EmblemScale_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemScale'
-1403F0650	CoDMPServer_PC	007099F0	UI_EmblemPalette_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemPalette'
-1403F0700	CoDMPServer_PC	00709B00	UI_EmblemLayerIncreaseOpacity_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemIncreaseOpacity'
-1403F0990	CoDMPServer_PC	00709A90	UI_EmblemToggleOutline_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemToggleOutline'
-1403F0A20	CoDMPServer_PC	00709790	UI_EmblemMove_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemMove'
-1403F0B30	CoDMPServer_PC	00709C20	UI_EmblemSetScaleMode_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemSetScaleMode'
-1403F0D40	CoDMPServer_PC	00709D90	UI_EmblemSetLayerColorRGB_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemSetLayerColorRGB'
-1403F0FF0	CoDMPServer_PC	00709F10	UI_EmblemSetRGBTweakedColor_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemSetRGBTweakedColor'
-1403F12A0	CoDMPServer_PC	00709F70	UI_EmblemMoveLayerRelative_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemMoveLayerRelative'
-1403F1300	CoDMPServer_PC	00709F90	UI_EmblemCopy_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemCopy'
-1403F1860	CoDMPServer_PC	0070A190	UI_EmblemDump_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemDump'
-1403F19F0	CoDMPServer_PC	0070A010	UI_EmblemCopyLayer_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemCopyLayer'
+1403F0160	CoDMPServer_PC	00709600	UI_EmblemClearUploadInfo_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemClearUploadInfo'
+1403F01C0	CoDMPServer_PC	00709660	UI_EmblemSelect_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemSelect'
+1403F0290	CoDMPServer_PC	007096E0	UI_EmblemDelete_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemDelete'
+1403F0320	CoDMPServer_PC	00709700	UI_EmblemClearAll_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemClearAll'
+1403F03F0	CoDMPServer_PC	00709760	UI_EmblemRotate_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemRotate'
+1403F0470	CoDMPServer_PC	00709790	UI_EmblemMove_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemMove'
+1403F0560	CoDMPServer_PC	007097E0	UI_EmblemScale_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemScale'
+1403F0820	CoDMPServer_PC	007099F0	UI_EmblemPalette_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemPalette'
+1403F0990	CoDMPServer_PC	00709A60	UI_EmblemOutline_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemOutline'
+1403F0A20	CoDMPServer_PC	00709AB0	UI_EmblemFlip_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemFlip'
+1403F0B30	CoDMPServer_PC	00709BA0	UI_EmblemLayerSetOpacity_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemSetOpacity'
+1403F0BC0	CoDMPServer_PC	00709C20	UI_EmblemSetScaleMode_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemSetScaleMode'
+1403F0C30	CoDMPServer_PC	00709C40	UI_EmblemMoveLayer	ui/ui_emblem.cpp	callee	0.85	callee of UI_EmblemMoveLayer_f with the same 0 matched callees and 2 matched callers
+1403F0D40	CoDMPServer_PC	0070A790	UI_EmblemSetLayerColorFromSwatch_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemSetLayerColorFromSwatch'
+1403F0ED0	CoDMPServer_PC	00709D90	UI_EmblemSetLayerColorRGB_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemSetLayerColorRGB'
+1403F0FF0	CoDMPServer_PC	00709DE0	UI_EmblemSetSelectedRecentColor_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemSetSelectedRecentColor'
+1403F12A0	CoDMPServer_PC	00709F50	UI_EmblemMoveLayer_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemMoveLayer'
+1403F1300	CoDMPServer_PC	00709F70	UI_EmblemMoveLayerRelative_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemMoveLayerRelative'
+1403F1360	CoDMPServer_PC	00709F90	UI_EmblemCopy_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemCopy'
+1403F1410	CoDMPServer_PC	0070A010	UI_EmblemCopyLayer_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemCopyLayer'
+1403F14C0	CoDMPServer_PC	0070A090	UI_EmblemRevertLayerChanges_f	ui/ui_emblem.cpp	named	0.93	registered/tabled under 2 name(s): 'emblemPasteLayer'
+1403F1860	CoDMPServer_PC	0070A170	UI_EmblemSelectBackground_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemSelectBackground'
+1403F18E0	CoDMPServer_PC	0070A2B0	UI_EmblemSetAsDefault_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemSetAsDefault'
+1403F19F0	CoDMPServer_PC	0070A2E0	UI_EmblemSetFromDefault_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemSetFromDefault'
 1403F1A50	CoDMPServer_PC	00709470	UI_EmblemUploadToSlot	ui/ui_emblem.cpp	string-or-caller	0.85	1 unique string(s): 'Emblem_%d'; or its only caller UI_EmblemUploadToSlot_f with it inlined
-1403F1CC0	CoDMPServer_PC	0070A3B0	UI_EmblemSetLeagueIdentity_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemSetLeagueIdentity'
-1403F1E30	CoDMPServer_PC	0070A170	UI_EmblemSelectBackground_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemSelectBackground'
+1403F1C50	CoDMPServer_PC	0070A340	UI_EmblemLoadFromFile_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemLoadFromFile'
+1403F1F40	CoDMPServer_PC	0070A4F0	UI_EmblemSetPosition_f	ui/ui_emblem.cpp	named	0.89	registered/tabled under 1 name(s): 'emblemSetPosition'
 1403F2020	CoDMPServer_PC	0070A830	UI_EmblemRegisterCmds	ui/ui_emblem.cpp	string	0.99	62 unique string(s): 'emblemSelect'
 1403F4780	CoDMPServer_PC	0070BB60	UI_OverrideCursorPos	ui/ui_feeders.cpp	callee	0.85	callee of Item_ListBox_Paint with the same 0 matched callees and 2 matched callers
 1403F54F0	CoDMPServer_PC	0070C5B0	UI_RaiseFeederEvent	ui/ui_feeders.cpp	callee	0.85	callee of Item_ListBox_Paint with the same 1 matched callees and 1 matched callers
@@ -1525,6 +1560,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1403FD9F0	CoDMPServer_PC	00710B90	UI_RunMenuScript	ui/ui_main.cpp	string	0.99	8 unique string(s): 'setup_menu2'
 1403FF450	CoDMPServer_PC	007112B0	UI_SafeTranslateString	ui/ui_main.cpp	votes	0.79	paired with it at the same place among matched calls in 3 callers
 140400040	CoDMPServer_PC	00711B20	UI_SetClanName	ui/ui_main.cpp	caller	0.75	only unmatched caller of LiveStats_SetClanTagText
+140400130	CoDMPServer_PC	00711BF0	UI_CheckClanNameCmd	ui/ui_main.cpp	named	0.89	registered/tabled under 1 name(s): 'checkClanName'
 140401090	CoDMPServer_PC	00716BD0	UI_GetPlaylistDescription	ui/ui_main.cpp	string	0.90	3 unique string(s) of its own and 1 of 1 callee(s) it inlined: 'MPUI_PLAYLIST_MAPS_NOT_ENABLED'
 1404015E0	CoDMPServer_PC	00712100	UI_DrawScrollingTextLong	ui/ui_main.cpp	global	0.95	the only function on each side referencing the same 4 named globals
 140401960	CoDMPServer_PC	00712350	UI_DrawScrollingTextMOTD	ui/ui_main.cpp	global	0.95	the only function on each side referencing the same 4 named globals
@@ -1559,11 +1595,13 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 140411850	CoDMPServer_PC	0071AAC0	Playlist_FindGametype	ui/ui_playlists.cpp	string	0.85	1 unique string(s): "Unknown gametype name '%s' in playlist.\n"
 1404118E0	CoDMPServer_PC	0071D570	Playlist_ChooseEntry	ui/ui_playlists.cpp	global	0.85	the only function on each side referencing the same 2 named globals
 1404132B0	CoDMPServer_PC	0071AF10	Playlist_RegisterDvars	ui/ui_playlists.cpp	string-or-caller	0.99	7 unique string(s): 'playlist_next'; or its only caller Playlist_Init with it inlined
+140413BB0	CoDMPServer_PC	008CED80	LiveFileshare_DownloadSummary	live/live_fileshare.cpp	caller	0.85	caller of LiveFileShare_IsReady with the same 1 matched callees and 0 matched callers
 1404170A0	CoDMPServer_PC	00AAEA43	__libm_sse2_sinf	_external/dd/vctools/crt_bld/SELF_X86/crt/prebuild/tran/i386/sinf_sse2.c	order	0.80	called by Item_TextColor between the same matched calls
 140417170	CoDMPServer_PC	0071E100	String_Parse	ui/ui_shared.cpp	callee	0.85	callee of UI_RunMenuScript with the same 1 matched callees and 29 matched callers
 1404186D0	CoDMPServer_PC	0071F100	Script_SetColor	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'setcolor'
 1404188F0	CoDMPServer_PC	0071F200	Script_SetBackground	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'setbackground'
-1404189F0	CoDMPServer_PC	0071F2E0	Menu_FindFirstFocusableItemByName	ui/ui_shared.cpp	callee	0.85	callee of Script_SetFocus with the same 1 matched callees and 1 matched callers
+140418960	CoDMPServer_PC	0071F270	Menu_FindItemByName	ui/ui_shared.cpp	callee	0.85	callee of UI_MoveFeeder_f with the same 1 matched callees and 2 matched callers
+1404189F0	CoDMPServer_PC	0071F2E0	Menu_FindFirstFocusableItemByName	ui/ui_shared.cpp	callee	0.85	callee of UI_FocusItem_f with the same 1 matched callees and 2 matched callers
 1404194C0	CoDMPServer_PC	0072BE80	UI_AnimateItem	ui/ui_shared.cpp	callee	0.75	only unmatched callee of CL_SpectatorInput
 140419860	CoDMPServer_PC	0071FAB0	Script_SetItemColor	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'setitemcolor'
 140419AC0	CoDMPServer_PC	007200D0	Menus_ShowByName	ui/ui_shared.cpp	callee	0.75	only unmatched callee of Script_ShowMenu
@@ -1611,25 +1649,26 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14041E590	CoDMPServer_PC	007280D0	Item_RunSingleEventScript	ui/ui_shared.cpp	callee	0.75	only unmatched callee of Item_RunEventScript
 14041E770	CoDMPServer_PC	00728270	Item_RunEventScript	ui/ui_shared.cpp	callee	0.85	callee of Item_TextField_HandleKey with the same 1 matched callees and 4 matched callers
 14041E7F0	CoDMPServer_PC	00721EA0	Item_RunScript	ui/ui_shared.cpp	caller	0.75	only unmatched caller of UI_RunMenuScript
-14041EB00	CoDMPServer_PC	007220B0	UI_SetLocalVarInt_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'setlocalvarint'
-14041EBD0	CoDMPServer_PC	007220F0	UI_SetLocalVarFloat_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'setlocalvarfloat'
-14041EC90	CoDMPServer_PC	00722140	UI_SetLocalVarString_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'setlocalvarstring'
-14041ED70	CoDMPServer_PC	00722180	UI_FadeItem_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'fadeitem'
-14041F040	CoDMPServer_PC	00722350	UI_ShowMenu_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'showmenu'
-14041F0E0	CoDMPServer_PC	00722380	UI_HideMenu_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'hidemenu'
-14041F200	CoDMPServer_PC	00732DC0	UI_OpenMenuImmediate_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'openmenuimmediate'
-14041F2E0	CoDMPServer_PC	007223B0	UI_ChangeMenuOpenSlideDirection_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'changeMenuOpenSlideDirection'
-14041F780	CoDMPServer_PC	00730720	UI_FocusItem_f	ui/ui_shared.cpp	caller	0.75	only unmatched caller of Item_TextField_BeginEdit
-14041FF20	CoDMPServer_PC	00722910	UI_ChangeRowStatus_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'changeRowStatus'
+14041EB00	CoDMPServer_PC	00722060	UI_SetLocalVarBool_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'setlocalvarbool'
+14041EBD0	CoDMPServer_PC	007220B0	UI_SetLocalVarInt_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'setlocalvarint'
+14041EC90	CoDMPServer_PC	007220F0	UI_SetLocalVarFloat_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'setlocalvarfloat'
+14041ED70	CoDMPServer_PC	00722140	UI_SetLocalVarString_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'setlocalvarstring'
+14041F0E0	CoDMPServer_PC	00722350	UI_ShowMenu_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'showmenu'
+14041F140	CoDMPServer_PC	00722380	UI_HideMenu_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'hidemenu'
+14041F2E0	CoDMPServer_PC	0072D6A0	UI_CloseMenuImmediate_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'closemenuimmediate'
+14041F780	CoDMPServer_PC	00730720	UI_FocusItem_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'focusitem'
+14041F880	CoDMPServer_PC	0072D6E0	UI_MoveFeeder_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'movefeeder'
+14041FF20	CoDMPServer_PC	00728310	UI_RefreshFeederSelection_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'refreshFeederSelection'
+1404201E0	CoDMPServer_PC	00722960	UI_ValidatePrivateMatchGametype_f	ui/ui_shared.cpp	named	0.89	registered/tabled under 1 name(s): 'validatePrivateMatchGametype'
 1404202E0	CoDMPServer_PC	007229B0	UI_SetActiveMenu_f	ui/ui_shared.cpp	string	0.85	1 unique string(s): 'theater'
 140420570	CoDMPServer_PC	00732DE0	UI_RegisterCmds	ui/ui_shared.cpp	string	0.99	30 unique string(s): 'setlocalvarbool'
-140420F60	CoDMPServer_PC	0072D910	Item_SetFocus	ui/ui_shared.cpp	callee	0.85	callee of Menu_HandleKey with the same 2 matched callees and 3 matched callers
+140420F60	CoDMPServer_PC	0072D910	Item_SetFocus	ui/ui_shared.cpp	callee	0.85	callee of Menu_HandleKey with the same 2 matched callees and 4 matched callers
 140421C50	CoDMPServer_PC	00723150	Item_Listbox_Mouse_Column_Set	ui/ui_shared.cpp	string-or-caller	0.85	1 unique string(s): 'fsPrivateSlotCol'; or its only caller Item_ListBox_ModalSelection with it inlined
 140421E30	CoDMPServer_PC	0072DC40	Item_ListBox_ModalSelection	ui/ui_shared.cpp	caller	0.75	only unmatched caller of Item_Listbox_Mouse_Column_Set
 140422080	CoDMPServer_PC	0072DD70	Item_ListBox_MouseEnter	ui/ui_shared.cpp	caller	0.75	only unmatched caller of Item_ListBox_ModalSelection
 1404226F0	CoDMPServer_PC	0072E200	Item_ListBox_HandleKey	ui/ui_shared.cpp	global	0.85	only function referencing 1 global(s) registered under the same name
 140423140	CoDMPServer_PC	00723750	Item_Multi_Setting	ui/ui_shared.cpp	callee	0.85	callee of Item_Paint with the same 1 matched callees and 1 matched callers
-140423AA0	CoDMPServer_PC	00724010	Item_TextField_BeginEdit	ui/ui_shared.cpp	callee	0.85	callee of Menu_HandleKey with the same 0 matched callees and 3 matched callers
+140423AA0	CoDMPServer_PC	00724010	Item_TextField_BeginEdit	ui/ui_shared.cpp	callee	0.85	callee of Menu_HandleKey with the same 0 matched callees and 4 matched callers
 140423C20	CoDMPServer_PC	00730870	Item_TextField_HandleKey	ui/ui_shared.cpp	string-or-caller	0.85	1 unique string(s): 'chat_text_input'; or its only caller Menu_HandleKey with it inlined
 140425290	CoDMPServer_PC	0072EEB0	Item_HandleKey	ui/ui_shared.cpp	callee	0.85	callee of Menu_HandleKey with the same 1 matched callees and 1 matched callers
 1404262E0	CoDMPServer_PC	007245D0	Item_CorrectedTextRect	ui/ui_shared.cpp	callee	0.85	callee of Menu_HandleKey with the same 0 matched callees and 2 matched callers
@@ -1745,6 +1784,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14043A560	CoDMPServer_PC	0073C510	String_Alloc	ui/ui_utils.cpp	callee	0.85	callee of MenuParse_allowedBinding with the same 0 matched callees and 29 matched callers
 14043A770	CoDMPServer_PC	0073C8C0	UI_GetGameTypesList_FastFile	ui/ui_utils.cpp	string-or-caller	0.90	2 unique string(s): '%sgametypes/_gametypes.txt'; or its only caller UI_GetGameTypesList with it inlined
 14043AD40	CoDMPServer_PC	0073CB00	UI_GetGameTypesList	ui/ui_utils.cpp	caller	0.75	only unmatched caller of UI_GetGameTypesList_FastFile
+14043AE70	CoDMPServer_PC	0073CBE0	CL_SelectStringTableEntryInDvar_f	ui/ui_utils.cpp	named	0.89	registered/tabled under 1 name(s): 'selectStringTableEntryInDvar'
 14043B320	CoDMPServer_PC	00740C10	CCS_LoadConstantConfigStrings	universal/com_constantconfigstrings.cpp	string	0.85	1 unique string(s): '%s/configStrings/configStrings_%s.csv'
 14043C3F0	CoDMPServer_PC	007422A0	Expression_Parse	universal/com_expressions.cpp	string	0.85	1 unique string(s): 'expression'
 14043CA90	CoDMPServer_PC	007426A0	Expression_Read	universal/com_expressions.cpp	caller	0.75	only unmatched caller of Expression_Parse
@@ -1778,6 +1818,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 140449050	CoDMPServer_PC	00751940	GetScore	universal/com_expressions_eval.cpp	string	0.90	2 unique string(s): ' Must use an integer for the rank: %s\n'
 140449200	CoDMPServer_PC	00751A40	GetGameMessageWindowActive	universal/com_expressions_eval.cpp	string	0.85	1 unique string(s): 'UI Script error: gameMsgWndActive was passed an invalid wind'
 14044A210	CoDMPServer_PC	007523E0	EmblemIconUnlockDesc	universal/com_expressions_eval.cpp	caller	0.75	only unmatched caller of BG_EmblemsGetIconUnlockDesc
+14044A6F0	CoDMPServer_PC	00708DA0	UI_EmblemCanDuplicateLayer	ui/ui_emblem.cpp	caller	0.85	caller of BG_EmblemsGetPurchasedLayerCount with the same 1 matched callees and 0 matched callers
 14044B1B0	CoDMPServer_PC	00930FC0	BG_EmblemsGetBackgroundDesc	bgame/bg_emblems.cpp	string-or-caller	0.85	1 unique string(s): 'MENU_CLASSIFIED'; or its only caller EmblemBackgroundName with it inlined
 14044B3A0	CoDMPServer_PC	00752C10	EmblemBackgroundUnlockDesc	universal/com_expressions_eval.cpp	caller	0.75	only unmatched caller of BG_EmblemsGetBackgroundUnlockDesc
 14044B6D0	CoDMPServer_PC	00708FE0	UI_EmblemGetCategoryDisplay	ui/ui_emblem.cpp	string-or-caller	0.90	2 unique string(s): 'EM_CATEGORY_ALL'; or its only caller EmblemCategoryDisplay with it inlined
@@ -1832,7 +1873,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14045BF00	CoDMPServer_PC	00769060	Hunk_FindDataForFile	universal/com_memory.cpp	callee	0.85	callee of CScr_LoadEntityScripts with the same 0 matched callees and 4 matched callers
 14045CA70	CoDMPServer_PC	0075D980	FS_PureIgnoreFiles	universal/com_files.cpp	string	0.90	2 unique string(s): 'ban.txt'
 14045CD30	CoDMPServer_PC	00760140	FS_FOpenFileReadForThread	universal/com_files.cpp	string	0.85	2 unique string(s) of its own and 2 of 1 callee(s) it inlined: 'Impure client detected. Invalid .IWD files referenced!'
-14045DFA0	CoDMPServer_PC	0075DED0	FS_Printf	universal/com_files.cpp	callee	0.85	callee of Con_WriteFilterConfigString with the same 0 matched callees and 5 matched callers
+14045DFA0	CoDMPServer_PC	0075DED0	FS_Printf	universal/com_files.cpp	callee	0.85	callee of Con_WriteFilterConfigString with the same 0 matched callees and 6 matched callers
 14045E0B0	CoDMPServer_PC	0075E420	FS_OpenFileOverwrite	universal/com_files.cpp	callee	0.85	callee of Com_SaveLump with the same 1 matched callees and 1 matched callers
 14045E2A0	CoDMPServer_PC	0075E580	FS_AddFileToList	universal/com_files.cpp	callee	0.85	callee of FS_ListFilteredFiles with the same 1 matched callees and 1 matched callers
 14045E370	CoDMPServer_PC	0075E5E0	FS_ListFilteredFiles	universal/com_files.cpp	string	0.85	1 unique string(s): 'FS_ListFilteredFiles'
@@ -1873,7 +1914,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 140474870	CoDMPServer_PC	00791EB0	Sys_ListFiles	universal/win_common.cpp	string	0.90	2 unique string(s): 'Sys_ListFiles'
 140479140	CoDMPServer_PC	007954D0	VCS_Start	vcs/vcs_hooks.cpp	string-or-caller	0.95	3 unique string(s): 'vcs/kaboom.bin'; or its only caller VCS_Start_f with it inlined
 1404796C0	CoDMPServer_PC	00795AD0	VCS_RunFrameFuncCallback	vcs/vcs_hooks.cpp	named	0.89	registered/tabled under 1 name(s): 'VCS_RunFrameFunc'
-140479C10	CoDMPServer_PC	00795A40	VCS_Stop_f	vcs/vcs_hooks.cpp	named	0.89	registered/tabled under 1 name(s): 'vcs_stop'
+140479C10	CoDMPServer_PC	007959D0	VCS_Start_f	vcs/vcs_hooks.cpp	named	0.89	registered/tabled under 1 name(s): 'vcs_start'
 14048DDB0	CoDMPServer_PC	00B09220	_Curl_parsenetrc	_lib/libcurl/netrc	string	0.85	1 unique string(s): 'login'
 140495D70	CoDMPServer_PC	00517840	Party_ReadMember	client_mp/party.cpp	string	0.85	1 unique string(s): 'complete'
 140497FF0	CoDMPServer_PC	007965F0	Sys_CopyCpuidString	win32/win_configure.cpp	order	0.80	called by Sys_DetectCpuVendorAndName between the same matched calls
@@ -1897,6 +1938,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14049E130	CoDMPServer_PC	0079DD00	Sys_ShowConsole	win32/win_syscon.cpp	caller	0.75	only unmatched caller of Sys_CreateConsole
 14049E300	CoDMPServer_PC	0079DF00	Sys_SetErrorText	win32/win_syscon.cpp	string	0.85	1 unique string(s): 'WIN_ERROR'
 14049E3B0	CoDMPServer_PC	0079EBD0	Voice_Init	win32/win_voice.cpp	string	0.99	6 unique string(s): 'winvoice_mic_mute'
+14049E950	CoDMPServer_PC	0079ED80	Voice_Shutdown	win32/win_voice.cpp	callee	0.85	callee of CL_Snd_Restart_f with the same 0 matched callees and 2 matched callers
 14049EFE0	CoDMPServer_PC	0079DF90	Voice_IncomingVoiceData_Platform	win32/win_voice.cpp	string-or-caller	0.85	1 unique string(s): 'voice.wav'; or its only caller Voice_IncomingVoiceData with it inlined
 1404A0950	CoDMPServer_PC	0079EF70	`anonymous namespace'::SetupWorkerThread	win32/win_workercmds.cpp	named	0.89	registered/tabled under 1 name(s): 'setup_worker_threads'
 1404A2A50	CoDMPServer_PC	007A2450	DObjGetContents	xanim/dobj.cpp	callee	0.85	callee of SP_script_model with the same 0 matched callees and 3 matched callers
@@ -1944,10 +1986,10 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1404DA1B0	CoDMPServer_PC	007F2FC0	Phys_RunToTime	physics/phys_main.cpp	string	0.85	1 unique string(s): 'Physics update (obj=%d)'
 1404E05C0	CoDMPServer_PC	008012B0	XDoll_CreateXDollForConstraints	physics/xdoll.cpp	string-or-caller	0.85	1 unique string(s): 'body_animate_jnt'; or its only caller CG_DestructibleDamage with it inlined
 1404E1140	CoDMPServer_PC	00801CC0	Ragdoll_InitDvars	ragdoll/ragdoll.cpp	string-or-caller	0.99	13 unique string(s): 'ragdoll_debug'; or its only caller Ragdoll_Register with it inlined
-1404E1690	CoDMPServer_PC	00802930	Ragdoll_BaseLerpBone_f	ragdoll/ragdoll_cmds.cpp	named	0.89	registered/tabled under 1 name(s): 'ragdoll_baselerp_bone'
-1404E1B10	CoDMPServer_PC	00802E20	Ragdoll_Limit_f	ragdoll/ragdoll_cmds.cpp	named	0.89	registered/tabled under 1 name(s): 'ragdoll_limit'
-1404E1CB0	CoDMPServer_PC	00802FA0	Ragdoll_Selfpair_f	ragdoll/ragdoll_cmds.cpp	named	0.89	registered/tabled under 1 name(s): 'ragdoll_selfpair'
+1404E1B10	CoDMPServer_PC	00802D60	Ragdoll_Joint_f	ragdoll/ragdoll_cmds.cpp	named	0.89	registered/tabled under 1 name(s): 'ragdoll_joint'
+1404E1CB0	CoDMPServer_PC	00802E20	Ragdoll_Limit_f	ragdoll/ragdoll_cmds.cpp	named	0.89	registered/tabled under 1 name(s): 'ragdoll_limit'
 1404E24F0	CoDMPServer_PC	00803070	Ragdoll_InitCommands	ragdoll/ragdoll_cmds.cpp	string-or-caller	0.99	6 unique string(s): 'ragdoll_clear'; or its only caller Ragdoll_Register with it inlined
+1404E7DD0	CoDMPServer_PC	00802B00	Ragdoll_ResetBodiesUsingDef	ragdoll/ragdoll_cmds.cpp	callee	0.85	callee of Ragdoll_Joint_f with the same 0 matched callees and 2 matched callers
 1404E8F30	CoDMPServer_PC	0080B4B0	IK_InitSystem	ik/ik.cpp	callee	0.85	callee of Com_Init_Try_Block_Function with the same 1 matched callees and 2 matched callers
 1404E9130	CoDMPServer_PC	0080C160	IK_GetIKStateForEntity	ik/ik.cpp	caller	0.75	only unmatched caller of IK_CreateIKForEntity
 1404E95E0	CoDMPServer_PC	0080BDE0	IK_CreateIKForEntity	ik/ik.cpp	string	0.85	1 unique string(s): 'IK_FindFreeIKState() - entityNum is not a client: %i'
@@ -2038,8 +2080,9 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14051FD70	CoDMPServer_PC	00858AF0	DDL_GetInt64	ddl/ddl_api.cpp	callee	0.75	only unmatched callee of LiveStats_ReadXUIDFromStatsBuffer
 140520070	CoDMPServer_PC	00859480	DDL_GetValue	ddl/ddl_api.cpp	callee	0.75	only unmatched callee of LiveStats_GetStat
 1405202C0	CoDMPServer_PC	00858850	DDL_GetUInt	ddl/ddl_api.cpp	votes	0.79	paired with it at the same place among matched calls in 3 callers
-140520480	CoDMPServer_PC	0085A0D0	DDL_Cmd_ShowMember_f	ddl/ddl_cmd.cpp	named	0.89	registered/tabled under 1 name(s): 'ddlShowMember'
-140520FC0	CoDMPServer_PC	0085B100	DDL_Lookup_MoveTo	ddl/ddl_lookup.cpp	votes	0.88	paired with it at the same place among matched calls in 6 callers
+140520480	CoDMPServer_PC	00859FA0	DDL_Cmd_Show_f	ddl/ddl_cmd.cpp	named	0.89	registered/tabled under 1 name(s): 'ddlShow'
+140520580	CoDMPServer_PC	0085A0D0	DDL_Cmd_ShowMember_f	ddl/ddl_cmd.cpp	named	0.89	registered/tabled under 1 name(s): 'ddlShowMember'
+140520FC0	CoDMPServer_PC	0085B100	DDL_Lookup_MoveTo	ddl/ddl_lookup.cpp	callee	0.75	only unmatched callee of DDL_MoveTo
 140523080	CoDMPServer_PC	00861C90	Actor_PreThink	game/actor.cpp	callee	0.85	callee of Actor_ScriptedAnim_Think with the same 1 matched callees and 6 matched callers
 140523150	CoDMPServer_PC	0086A430	Actor_PostThink	game/actor.cpp	caller	0.75	only unmatched caller of Actor_UpdateOriginAndAngles
 1405251C0	CoDMPServer_PC	0085CE90	Actor_DebugDrawNodesInVolume	game/actor.cpp	callee	0.85	callee of Actor_EntInfo with the same 1 matched callees and 1 matched callers
@@ -2153,6 +2196,8 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14056E250	CoDMPServer_PC	008C4600	SND_CommandProcess	sound/snd_public_async_q.cpp	caller	0.75	only unmatched caller of SNDL_SetGameState
 14056F790	CoDMPServer_PC	004B6530	CG_ScriptSndLengthNotify	cgame/cg_sound.cpp	string-or-caller	0.85	1 unique string(s): 'sl %i %i'; or its only caller SND_NotifyProcess with it inlined
 14056FA90	CoDMPServer_PC	008C5090	SND_NotifyProcess	sound/snd_public_async_q.cpp	caller	0.75	only unmatched caller of CG_ScriptSndLengthNotify
+1405723F0	CoDMPServer_PC	008C9AE0	Live_CloseAllBusyPopups_f	live/live.cpp	named	0.89	registered/tabled under 1 name(s): 'closeallbusypopups'
+140572E60	CoDMPServer_PC	008C9D20	Live_IsAnyUserInGame	live/live.cpp	callee	0.85	callee of Live_DoubleXPSetGroupMaskForController with the same 0 matched callees and 2 matched callers
 1405752D0	CoDMPServer_PC	0079C6B0	dwPlatformInit	win32/win_net.cpp	caller	0.75	only unmatched caller of bdInetAddr::bdInetAddr
 1405756E0	CoDMPServer_PC	008C9F10	Live_Init	live/live.cpp	string	0.99	22 unique string(s): 'live_useYouTube'
 140576C30	CoDMPServer_PC	008CAE20	LiveAntiCheat_AnswerChallengesSuccess	live/live_anticheat.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveAntiCheatAnswerChallenges'
@@ -2164,18 +2209,17 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14057AC20	CoDMPServer_PC	008CCF50	LiveElite_GetTeamPublicProfileSuccess	live/live_elite.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveEliteGetTeamPublicProfile'
 14057B030	CoDMPServer_PC	008CD8D0	LiveElite_Init	live/live_elite.cpp	string	0.99	5 unique string(s): 'disableAllTheEliteThings'
 14057B570	CoDMPServer_PC	00B0B770	FUN_00b0b770	_lib/libcurl/inet_pton	string	0.85	1 unique string(s): '0123456789'
+14057C6B0	CoDMPServer_PC	008CDD40	LiveFileShare_IsReady	live/live_fileshare.cpp	callee	0.85	callee of PartyClient_ParsePartyStateHeaderData with the same 0 matched callees and 5 matched callers
 14057C760	CoDMPServer_PC	008CDD90	LiveFileShare_GetIndexFromGameType	live/live_fileshare.cpp	caller	0.85	caller of va with the same 1 matched callees and 2 matched callers
 14057C810	CoDMPServer_PC	008CDEA0	LiveFileshare_TagSanityCheck	live/live_fileshare.cpp	callee	0.85	callee of Demo_SaveScreenshotToContentServer with the same 0 matched callees and 2 matched callers
 14057E460	CoDMPServer_PC	008CF150	LiveFileshare_GetVoteStatsSuccess	live/live_fileshare.cpp	named	0.89	registered/tabled under 1 name(s): 'liveFileshareGetVoteStats'
 14057E500	CoDMPServer_PC	008CF1D0	LiveFileshare_GetViewStatsSuccess	live/live_fileshare.cpp	named	0.89	registered/tabled under 1 name(s): 'liveFileshareGetViewStats'
-140581250	CoDMPServer_PC	008CEEB0	LiveFileshare_AbortSummaryCmd	live/live_fileshare.cpp	named	0.89	registered/tabled under 1 name(s): 'fileshareAbortSummary'
-1405814E0	CoDMPServer_PC	008CEEF0	LiveFileshare_CopyFileParams	live/live_fileshare.cpp	named	0.89	registered/tabled under 1 name(s): 'fileshareClearCopyParams'
-140581650	CoDMPServer_PC	008CFB30	LiveFileshare_GetSlotsCmd	live/live_fileshare.cpp	named	0.89	registered/tabled under 1 name(s): 'fileshareGetSlots'
+1405814E0	CoDMPServer_PC	008CFB80	LiveFileshare_CopyFileCmd	live/live_fileshare.cpp	named	0.89	registered/tabled under 1 name(s): 'fileshareCopy'
 1405816A0	CoDMPServer_PC	008CFBF0	LiveFileshare_Init	live/live_fileshare.cpp	string-or-caller	0.99	22 unique string(s): 'fshElite'; or its only caller LiveStorage_Init with it inlined
 140582200	CoDMPServer_PC	008D03F0	Live_FileshareSearch_ReadVotesSuccess	live/live_fileshare_search.cpp	named	0.89	registered/tabled under 1 name(s): 'liveLeaderboardReadVotes'
 140582410	CoDMPServer_PC	008D05D0	Live_FileshareSearch_ReadViewsSuccess	live/live_fileshare_search.cpp	named	0.89	registered/tabled under 1 name(s): 'liveLeaderboardReadViews'
 140582B70	CoDMPServer_PC	00690690	LiveLeaderboard_GetByRank	live/live_leaderboard_dw.cpp	caller	0.75	only unmatched caller of dwReadStatsByRank
-140582FF0	CoDMPServer_PC	008D0720	Live_FileshareSearch_ClearContext	live/live_fileshare_search.cpp	named	0.89	registered/tabled under 1 name(s): 'fshSearchClear'
+140582FF0	CoDMPServer_PC	008D0980	Live_FileshareSearch_TestCmd	live/live_fileshare_search.cpp	named	0.89	registered/tabled under 1 name(s): 'fshSearchTest'
 140583880	CoDMPServer_PC	008D0FE0	Friends_SetInviteInfo	live/live_friends_pc.cpp	string-or-caller	0.99	5 unique string(s): 'CGAME_UNKNOWN'; or its only caller Live_ProcessFriendInstantMessage with it inlined
 1405841F0	CoDMPServer_PC	008D1EE0	LiveGroups_Init	live/live_groups_dw.cpp	string	0.99	16 unique string(s): 'live_zm'
 140584960	CoDMPServer_PC	008D2530	LiveGroups_UpdateGroupMemberships	live/live_groups_dw.cpp	string	0.95	3 unique string(s): 'dedicatedstatus/0'
@@ -2199,7 +2243,8 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1405919C0	CoDMPServer_PC	008DA6C0	LiveStats_RestoreStatsFromStable	live/live_stats.cpp	string	0.85	1 unique string(s): 'LiveStats_RestoreStatsFromStable'
 140591B70	CoDMPServer_PC	008DA790	LiveStats_SecurityErrorDetected	live/live_stats.cpp	string	0.85	1 unique string(s): 'MP_HOST_COMMS_FAILURE'
 140591C60	CoDMPServer_PC	008DFB30	LiveStats_SetStatChangedInternal	live/live_stats.cpp	string	0.80	1 unique string(s) of its own and 1 of 1 callee(s) it inlined: 'LiveStats_SetStatChangedInternal'
-1405920A0	CoDMPServer_PC	008DAA00	LiveStats_StatGetByNameInDvarCmd	live/live_stats.cpp	named	0.89	registered/tabled under 1 name(s): 'statGetByNameInDvar'
+1405920A0	CoDMPServer_PC	008DA930	LiveStats_StatAddByNameCmd	live/live_stats.cpp	named	0.89	registered/tabled under 1 name(s): 'statAddByName'
+1405921B0	CoDMPServer_PC	008DAA00	LiveStats_StatGetByNameInDvarCmd	live/live_stats.cpp	named	0.89	registered/tabled under 1 name(s): 'statGetByNameInDvar'
 140592330	CoDMPServer_PC	008DFF90	LiveStats_MakeStableStatsBuffer	live/live_stats.cpp	string	0.85	1 unique string(s): 'LiveStats_MakeStableStatsBuffer'
 1405924F0	CoDMPServer_PC	008DAC10	LiveStats_GetLastGameWeaponStat	live/live_stats.cpp	callee	0.85	callee of LiveStats_UpdateBestWeaponIndexAAR with the same 1 matched callees and 1 matched callers
 140592670	CoDMPServer_PC	008DACF0	LiveStats_UpdateBestWeaponIndexAAR	live/live_stats.cpp	string	0.95	3 unique string(s): 'timeused'
@@ -2237,7 +2282,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14059A710	CoDMPServer_PC	008D83E0	LiveStats_ReadXUIDFromStatsBuffer	live/live_stats.cpp	callee	0.85	callee of SV_DirectConnect with the same 0 matched callees and 3 matched callers
 14059A800	CoDMPServer_PC	008DEC10	LiveStats_ResetStats	live/live_stats.cpp	string	0.80	1 unique string(s) of its own and 3 of 2 callee(s) it inlined: 'LiveStats_ResetStats'
 14059D650	CoDMPServer_PC	008DEF50	LiveStats_CheckUnlockTokens	live/live_stats.cpp	string	0.85	1 unique string(s): 'LiveStats_CheckUnlockTokens'
-14059DA70	CoDMPServer_PC	008DF140	LiveStats_DoSecurityChecksCmd	live/live_stats.cpp	caller	0.85	caller of LiveStats_CheckUnlockTokens with the same 1 matched callees and 0 matched callers
+14059DA70	CoDMPServer_PC	008DF140	LiveStats_DoSecurityChecksCmd	live/live_stats.cpp	named	0.89	registered/tabled under 1 name(s): 'StatsCheck'
 14059DA90	CoDMPServer_PC	008D86A0	LiveStats_BackupAllStats	live/live_stats.cpp	string-or-caller	0.99	8 unique string(s): 'gt_skill_rating'; or its only caller LiveStats_PrestigeStatsResetAllCmd with it inlined
 14059E080	CoDMPServer_PC	008E15C0	LiveStats_PrestigeStatsResetCmd	live/live_stats.cpp	string	0.85	1 unique string(s): 'LiveStats_PrestigeStatsResetCmd'
 14059E3F0	CoDMPServer_PC	008DF160	LiveStats_PrestigeStatsResetAllCmd	live/live_stats.cpp	string	0.90	2 unique string(s): 'LiveStats_PrestigeStatsResetAllCmd'
@@ -2249,6 +2294,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1405A14D0	CoDMPServer_PC	008D9870	LiveStats_SetupStates	live/live_stats.cpp	string	0.99	10 unique string(s): 'playerstatslist'
 1405A1DE0	CoDMPServer_PC	008D9F00	LiveStats_UpdateContentData	live/live_stats.cpp	string-or-caller	0.90	2 unique string(s): 'mappacks'; or its only caller LiveStorage_WritePlayerStats with it inlined
 1405A2020	CoDMPServer_PC	008E18E0	LiveStats_Init	live/live_stats.cpp	string	0.95	65 unique string(s) of its own and 3 of 1 callee(s) it inlined: 'statSetByName'
+1405A3BC0	CoDMPServer_PC	008E9080	playerFileOperations::playerFileOperations	live/live_storage.cpp	caller	0.85	caller of bdFileMetaData::bdFileMetaData with the same 1 matched callees and 0 matched callers
 1405A42E0	CoDMPServer_PC	008E7570	LiveStorage_GetStatsBufferWithCaller	live/live_storage.cpp	votes	0.95	paired with it at the same place among matched calls in 10 callers
 1405A43C0	CoDMPServer_PC	008E7460	LiveStorage_VerifyStatsPresent	live/live_storage.cpp	string	0.85	1 unique string(s): '%s,%s,%d,%d'
 1405A4630	CoDMPServer_PC	008E76A0	LiveStorage_ValidateWithDDL	live/live_storage.cpp	string	0.85	1 unique string(s): 'LiveStorage_ValidateWithDDL'
@@ -2279,11 +2325,13 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1405A8420	CoDMPServer_PC	008E8310	LiveStorage_WriteStats	live/live_storage.cpp	string-or-caller	0.85	1 unique string(s): 'LiveStorage_WriteStats'; or its only caller LiveStorage_WritePlayerStats with it inlined
 1405A8850	CoDMPServer_PC	008E8580	LiveStorage_WritePlayerStatsFailure	live/live_storage.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveSavePlayerStats'
 1405A88E0	CoDMPServer_PC	008E75D0	LiveStorage_GetStatsWriteNeeded	live/live_storage.cpp	string-or-caller	0.85	1 unique string(s): 'LiveStorage_GetStatsWriteNeeded'; or its only caller LiveStorage_WritePlayerStats with it inlined
+1405A8AF0	CoDMPServer_PC	008E5D70	LiveStorage_WriteBackupStatsInternal	live/live_storage.cpp	callee	0.85	callee of LiveStorage_WriteBackupStats with the same 0 matched callees and 3 matched callers
 1405A8BB0	CoDMPServer_PC	008E87C0	LiveStorage_WriteBackupStats	live/live_storage.cpp	string	0.85	1 unique string(s): 'LiveStorage_WriteBackupStats'
 1405A8DD0	CoDMPServer_PC	008E5E50	LiveStorage_BackupCorruptedStatsDecompressError	live/live_storage.cpp	callee	0.85	callee of LiveStorage_GetUserFileDecompressError with the same 0 matched callees and 2 matched callers
 1405A8ED0	CoDMPServer_PC	008E8960	LiveStorage_BackupStatsToFile	live/live_storage.cpp	string	0.85	1 unique string(s): 'LiveStorage_BackupStatsToFile'
 1405A99D0	CoDMPServer_PC	008E61F0	LiveStorage_FileShare_ReadListing	live/live_storage.cpp	caller	0.75	only unmatched caller of dwFileShareGetListing
 1405AA420	CoDMPServer_PC	008E8BD0	LiveStorage_FileShare_LoadBlockSuccess	live/live_storage.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveFileShareLoadBlock'
+1405AA4C0	CoDMPServer_PC	008E6410	LiveStorage_FileShare_DownloadFile_f	live/live_storage.cpp	named	0.89	registered/tabled under 1 name(s): 'downloaddemofile'
 1405AA970	CoDMPServer_PC	008E8CB0	LiveStorage_FileShare_SearchSuccess	live/live_storage.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveFileShareSearch'
 1405AAE70	CoDMPServer_PC	008E66E0	LiveStorage_FileShare_ReadFileSuccess	live/live_storage.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveFileShareReadFile'
 1405AAFC0	CoDMPServer_PC	00563B90	dwFileShareWritePooledStorageFile	DW/dwStorage.cpp	caller	0.75	only unmatched caller of bdPooledStorage::upload
@@ -2296,13 +2344,17 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1405ABBF0	CoDMPServer_PC	008E7010	LiveStorage_FileShare_RemoveFileSuccess	live/live_storage.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveFileShareRemoveFile'
 1405ABED0	CoDMPServer_PC	005621F0	dwReadStatsByRank	DW/dwStats.cpp	caller	0.75	only unmatched caller of bdStats::readStatsByRank
 1405AC0E0	CoDMPServer_PC	008E8D00	LiveStorage_FileShare_ReadTopRatedSuccess	live/live_storage.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveFileGetTopRated'
+1405AC180	CoDMPServer_PC	008E8E40	LiveStorage_UploadStatsCmd	live/live_storage.cpp	named	0.89	registered/tabled under 1 name(s): 'uploadStats'
 1405ACC40	CoDMPServer_PC	008E8F00	LiveStorage_GetUserFileListSuccess	live/live_storage.cpp	named	0.89	registered/tabled under 1 name(s): 'GetUserFileList'
 1405ACD40	CoDMPServer_PC	008EAB30	LiveStorage_Init	live/live_storage.cpp	string	0.95	38 unique string(s) of its own and 5 of 1 callee(s) it inlined: 'fakeComError'
 1405AEF60	CoDMPServer_PC	007072B0	UI_Codtv_Init	ui/ui_codtv.cpp	string	0.85	1 unique string(s): 'codtvVideoPlaybackEnded'
 1405AF0D0	CoDMPServer_PC	008EC3B0	LiveStorage_ProcessOnlineWAD	live/live_storage_pub.cpp	constant	0.85	2 unique constant(s): 0x543377ab, 0xab773354
-1405AFC50	CoDMPServer_PC	008EB750	LiveStorage_RefetchOnlineWAD	live/live_storage_pub.cpp	named	0.89	registered/tabled under 1 name(s): 'refetchWAD'
+1405AFC50	CoDMPServer_PC	008EB750	LiveStorage_RefetchOnlineWAD	live/live_storage_pub.cpp	named	0.93	registered/tabled under 2 name(s): 'refetchWAD'
 1405AFEC0	CoDMPServer_PC	008EBAD0	LiveStorage_FetchFFOTDChunk	live/live_storage_pub.cpp	string	0.85	1 unique string(s): '%s.%02d'
 1405B0050	CoDMPServer_PC	008EBDF0	LiveStorage_HandleFFOTDTasks	live/live_storage_pub.cpp	string-via-callee	0.75	1 unique string(s): 'exec mp/ffotd_settings.cfg', which belong(s) to LiveStorage_ExecFFOTDSettings, inlined into its only caller: 469 bytes against 64 alone and 421 with it
+1405B0230	CoDMPServer_PC	008EBF60	LiveStorage_SetFFOTDVersion_f	live/live_storage_pub.cpp	named	0.89	registered/tabled under 1 name(s): 'ffotdversion'
+1405B02E0	CoDMPServer_PC	008EC810	SV_FreeFileOp	live/live_storage_win.cpp	named	0.89	registered/tabled under 1 name(s): 'freefs'
+1405B09D0	CoDMPServer_PC	008ED050	LiveTracker_ReportUser	live/live_tracker.cpp	named	0.89	registered/tabled under 1 name(s): 'reportUser'
 1405B0BE0	CoDMPServer_PC	008ED1C0	LiveTracker_Init	live/live_tracker.cpp	string	0.95	3 unique string(s): 'reportUserInterval'
 1405B1610	CoDMPServer_PC	008ED500	LiveTwitter_PrintError	live/live_twitter.cpp	string	0.99	5 unique string(s): 'MENU_TWITTER_DW_ERROR_INVALID_ACCOUNT_OR_PASSWORD'
 1405B19F0	CoDMPServer_PC	008ED670	LiveTwitter_UnregisterAccountSuccess	live/live_twitter.cpp	named	0.89	registered/tabled under 1 name(s): 'LiveTwitterUnregisterAccount'
@@ -2335,14 +2387,17 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1405D3460	CoDMPServer_PC	00907DE0	Demo_FreeCameraMove	demo/demo_camera.cpp	global	0.85	the only function on each side referencing the same 2 named globals
 1405D3D20	CoDMPServer_PC	009083E0	Demo_RegisterDvars	demo/demo_common.cpp	string-or-caller	0.99	58 unique string(s): 'demo_enabled'; or its only caller CL_InitOnceForAllClients with it inlined
 1405D5310	CoDMPServer_PC	009099C0	Demo_Play_f	demo/demo_common.cpp	string	0.99	4 unique string(s): '.demo'
-1405D5E70	CoDMPServer_PC	00909F00	Demo_StartClipRecord_f	demo/demo_common.cpp	named	0.89	registered/tabled under 1 name(s): 'demo_startcliprecord'
+1405D5A90	CoDMPServer_PC	00909DC0	Demo_Back_f	demo/demo_common.cpp	named	0.89	registered/tabled under 1 name(s): 'demo_back'
 1405D6010	CoDMPServer_PC	00908EE0	Demo_SaveAndUploadClip_f	demo/demo_common.cpp	string	0.85	1 unique string(s): 'MENU_DEMO_TOTAL_DURATION_LESS_THAN_ONE'
+1405D6920	CoDMPServer_PC	0090A5B0	Demo_PreviewSegment_f	demo/demo_common.cpp	named	0.89	registered/tabled under 1 name(s): 'demo_previewsegment'
 1405D69D0	CoDMPServer_PC	0090A6D0	Demo_MergeSegments_f	demo/demo_common.cpp	string	0.90	2 unique string(s): 'MENU_DEMO_UNABLE_TO_MERGE_DUE_TO_MAX_SIZE'
 1405D7070	CoDMPServer_PC	00909060	Demo_Keyboard_f	demo/demo_common.cpp	string	0.99	5 unique string(s): 'MENU_CLIP'
 1405D7290	CoDMPServer_PC	009101B0	Demo_HiResScreenshot	demo/demo_playback.cpp	string-or-caller	0.85	1 unique string(s): 'MENU_DEMO_SCREENSHOT_CAPTURE_FAILED'; or its only caller Demo_Screenshot_f with it inlined
 1405D7470	CoDMPServer_PC	0090DC20	Demo_SaveScreenshotToContentServer	demo/demo_contentserver.cpp	string-or-caller	0.85	1 unique string(s): 'Screenshot_%d.jpg'; or its only caller Demo_SaveScreenshot with it inlined
-1405D7A60	CoDMPServer_PC	0090BA40	Demo_SetLagFlag_f	demo/demo_common.cpp	named	0.89	registered/tabled under 1 name(s): 'demo_setlagflag'
+1405D77E0	CoDMPServer_PC	0090AD30	Demo_RegenerateHighlightReel_f	demo/demo_common.cpp	named	0.89	registered/tabled under 1 name(s): 'demo_regeneratehighlightreel'
+1405D7A60	CoDMPServer_PC	0090AF40	Demo_SwitchControls_f	demo/demo_common.cpp	named	0.89	registered/tabled under 1 name(s): 'demo_switchcontrols'
 1405D7CA0	CoDMPServer_PC	0090AFF0	Demo_AddDollyCamMarker_f	demo/demo_common.cpp	string	0.90	2 unique string(s): 'MENU_DEMO_DOLLYCAM_MAX_POINTS'
+1405D9100	CoDMPServer_PC	00909350	Demo_AbortFileshareDownload_f	demo/demo_common.cpp	named	0.89	registered/tabled under 1 name(s): 'demo_abortfilesharedownload'
 1405D9130	CoDMPServer_PC	0090BAF0	Demo_RegisterCommands	demo/demo_common.cpp	string	0.95	28 unique string(s) of its own and 4 of 1 callee(s) it inlined: 'demo_forward'
 1405D9D10	CoDMPServer_PC	00909370	Demo_IsEnabled	demo/demo_common.cpp	global	0.85	the only function on each side referencing the same 2 named globals
 1405D9F80	CoDMPServer_PC	00909660	Demo_Frame	demo/demo_common.cpp	caller	0.75	only unmatched caller of Demo_HighlightReelUpdate
@@ -2357,19 +2412,22 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1405DCE50	CoDMPServer_PC	0090DE40	Demo_UploadClipSuccess	demo/demo_contentserver.cpp	string	0.85	1 unique string(s): 'CLIP{id:%lld,loc:%d,hl:%d}'
 1405DD2B0	CoDMPServer_PC	0090E200	Demo_WriteRecordedClipToContentServer	demo/demo_contentserver.cpp	string	0.85	1 unique string(s): '%s_c.demo'
 1405DD570	CoDMPServer_PC	0090E460	Demo_DownloadFileCallback	demo/demo_contentserver.cpp	string	0.85	1 unique string(s): 'MENU_FILESHARE_FILENOTFOUND'
-1405DE670	CoDMPServer_PC	0090F410	Demo_PartyStopDemo_f	demo/demo_party.cpp	named	0.89	registered/tabled under 1 name(s): 'xpartystopdemo'
-1405DE6B0	CoDMPServer_PC	0090FD60	Demo_FreeDemoMemory_f	demo/demo_party.cpp	named	0.89	registered/tabled under 1 name(s): 'freeDemoMemory'
-1405DE760	CoDMPServer_PC	0090FAF0	Demo_AbortFileShareDownload	demo/demo_party.cpp	callee	0.85	callee of PartyClient_ParsePartyStateHeaderData with the same 0 matched callees and 3 matched callers
+1405DE300	CoDMPServer_PC	0090FB80	Demo_PartyUpdateDemo_f	demo/demo_party.cpp	named	0.89	registered/tabled under 1 name(s): 'xpartyupdatedemo'
+1405DE670	CoDMPServer_PC	0090F3D0	Demo_PartyPlayDemo_f	demo/demo_party.cpp	named	0.89	registered/tabled under 1 name(s): 'xpartyplaydemo'
+1405DE6B0	CoDMPServer_PC	0090F410	Demo_PartyStopDemo_f	demo/demo_party.cpp	named	0.89	registered/tabled under 1 name(s): 'xpartystopdemo'
+1405DE6F0	CoDMPServer_PC	0090FD60	Demo_FreeDemoMemory_f	demo/demo_party.cpp	named	0.89	registered/tabled under 1 name(s): 'freeDemoMemory'
 1405DE890	CoDMPServer_PC	0090F650	Demo_WriteHeartbeat	demo/demo_party.cpp	string-or-caller	0.85	1 unique string(s): '%idemoh'; or its only caller PartyHost_SendDemoHeartbeats with it inlined
 1405E07E0	CoDMPServer_PC	009189F0	Demo_IsTimeStopped	demo/demo_playback.cpp	callee	0.85	callee of CG_OffsetVehicleGunner with the same 0 matched callees and 2 matched callers
+1405E0D30	CoDMPServer_PC	00918A90	Demo_SwitchPlayer	demo/demo_playback.cpp	callee	0.85	callee of Demo_HighlightReelUpdate with the same 0 matched callees and 2 matched callers
 1405E1EB0	CoDMPServer_PC	0091AC20	Demo_ProcessKeyFrameJump	demo/demo_playback.cpp	string	0.85	1 unique string(s): 'snd_clear_script_duck'
 1405E24D0	CoDMPServer_PC	00911140	Demo_PopulateClipPlayerTags	demo/demo_playback.cpp	callee	0.85	callee of Demo_MergeSegments_f with the same 0 matched callees and 2 matched callers
 1405E4730	CoDMPServer_PC	00912400	Demo_ShouldGenerateKeyFrameSnapshot	demo/demo_playback.cpp	callee	0.85	callee of Demo_ParseSnapshot with the same 1 matched callees and 1 matched callers
 1405E5370	CoDMPServer_PC	009133C0	Demo_WriteClipGameState	demo/demo_playback.cpp	caller	0.75	only unmatched caller of CCS_GetChecksum
 1405E59A0	CoDMPServer_PC	00916940	Demo_InitClipRecord	demo/demo_playback.cpp	callee	0.85	callee of Demo_StartClipRecord with the same 1 matched callees and 1 matched callers
 1405E7870	CoDMPServer_PC	009177F0	Demo_CanStartClipRecord	demo/demo_playback.cpp	string	0.85	1 unique string(s): 'MENU_DEMO_MAX_CLIP_FILESIZE_REACHED'
-1405E7A00	CoDMPServer_PC	00918C60	Demo_StartClipRecord	demo/demo_playback.cpp	caller	0.75	only unmatched caller of Demo_CanStartClipRecord
+1405E7A00	CoDMPServer_PC	00918C60	Demo_StartClipRecord	demo/demo_playback.cpp	callee	0.85	callee of Demo_HighlightReelUpdate with the same 1 matched callees and 1 matched callers
 1405E7C30	CoDMPServer_PC	00918DF0	Demo_PauseClipRecord	demo/demo_playback.cpp	string	0.85	1 unique string(s): 'demo_savesegment 1'
+1405E8BA0	CoDMPServer_PC	00917B60	Demo_WriteDemoPreviewPoint	demo/demo_playback.cpp	callee	0.85	callee of Demo_PauseClipRecord with the same 0 matched callees and 3 matched callers
 1405E9510	CoDMPServer_PC	00913C90	Demo_SetDefaultVisionSet	demo/demo_playback.cpp	string	0.85	1 unique string(s): '%c %i "%s" 0'
 1405E9BA0	CoDMPServer_PC	00557D60	Demo_SetupHighlightReelStarLevels	demo/demo_highlightreel.cpp	string	0.85	1 unique string(s): 'mp/highlightReelStarLevels_mp.csv'
 1405EA130	CoDMPServer_PC	0091B650	Demo_ReadDemoMessage	demo/demo_playback.cpp	caller	0.75	only unmatched caller of Demo_ShouldGenerateKeyFrameSnapshot
@@ -2471,12 +2529,23 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14063A9D0	CoDMPServer_PC	00959A10	BG_UnlockablesEmblemBackingLockedByChallenge	bgame/bg_unlockable_items_mp.cpp	string	0.85	1 unique string(s): 'BG_UnlockablesEmblemBackingLockedByChallenge'
 14063AE30	CoDMPServer_PC	00959EF0	BG_UnlockablesClearItemNew	bgame/bg_unlockable_items_mp.cpp	string	0.85	1 unique string(s): 'BG_UnlockablesClearItemNew'
 14063B180	CoDMPServer_PC	00957110	BG_UnlockablesEquipClassSpecialPropertiesToSlot	bgame/bg_unlockable_items_mp.cpp	string-or-caller	0.99	7 unique string(s): '%sattachment%d'; or its only caller BG_UnlockablesEquipClassToSlot with it inlined
-14063B690	CoDMPServer_PC	00957840	BG_UnlockablesZeroPublicMatchClassSetCmd	bgame/bg_unlockable_items_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'zeroPublicMatchClassSet'
+14063B4F0	CoDMPServer_PC	0095A110	BG_UnlockablesEquipClassCmd	bgame/bg_unlockable_items_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'equipClass'
+14063B690	CoDMPServer_PC	0095A1B0	BG_UnlockablesEquipDefaultItemToSlotCmd	bgame/bg_unlockable_items_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'equipDefaultItemToSlot'
 14063B820	CoDMPServer_PC	00957430	BG_UnlockablesEquipDefaultCustomMatchClassCmd	bgame/bg_unlockable_items_mp.cpp	string-via-callee	0.75	1 unique string(s): 'LiveStats_GetCustomMatchCACRoot', which belong(s) to LiveStats_GetCustomMatchCACRoot, inlined into its only caller: 453 bytes against 50 alone and 214 with it
 14063B9F0	CoDMPServer_PC	009574E0	BG_UnlockablesEquipDefaultLeagueClassCmd	bgame/bg_unlockable_items_mp.cpp	string-via-callee	0.75	1 unique string(s): 'LiveStats_GetLeagueCACRoot', which belong(s) to LiveStats_GetLeagueCACRoot, inlined into its only caller: 453 bytes against 50 alone and 214 with it
 14063BE50	CoDMPServer_PC	009576B0	BG_UnlockablesZeroClassSet	bgame/bg_unlockable_items_mp.cpp	string-or-caller	0.85	1 unique string(s): 'CLASS_SLOT%d'; or its only caller BG_UnlockablesZeroClassSetCmdInternal with it inlined
-14063D850	CoDMPServer_PC	0095A5C0	BG_UnlockablesBuildItemListForGroupNameCmd	bgame/bg_unlockable_items_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'buildItemListForGroupName'
-14063D8A0	CoDMPServer_PC	0095A770	BG_UnlockablesBuildItemListForSlotNameAndGroupCmd	bgame/bg_unlockable_items_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'buildItemListForSlotNameAndGroup'
+14063C0E0	CoDMPServer_PC	00957840	BG_UnlockablesZeroPublicMatchClassSetCmd	bgame/bg_unlockable_items_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'zeroPublicMatchClassSet'
+14063C160	CoDMPServer_PC	009578A0	BG_UnlockablesZeroCustomMatchClassSetCmd	bgame/bg_unlockable_items_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'zeroCustomMatchClassSet'
+14063C1E0	CoDMPServer_PC	00957900	BG_UnlockablesZeroLeagueMatchClassSetCmd	bgame/bg_unlockable_items_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'zeroLeagueMatchClassSet'
+14063C790	CoDMPServer_PC	00957B50	BG_UnlockablesCopyToPublicMatchClassSetCmd	bgame/bg_unlockable_items_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'copyToPublicMatchClassSet'
+14063C960	CoDMPServer_PC	00957BC0	BG_UnlockablesCopyToCustomMatchClassSetCmd	bgame/bg_unlockable_items_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'copyToCustomMatchClassSet'
+14063CB30	CoDMPServer_PC	00957C30	BG_UnlockablesCopyToLeagueMatchClassSetCmd	bgame/bg_unlockable_items_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'copyToLeagueMatchClassSet'
+14063CD00	CoDMPServer_PC	00957CA0	BG_UnlockablesSetClassSetNameFromLocStringCmdInternal	bgame/bg_unlockable_items_mp.cpp	callee	0.85	callee of BG_UnlockablesSetPublicMatchClassSetNameFromLocStringCmd with the same 1 matched callees and 3 matched callers
+14063CE90	CoDMPServer_PC	00957DE0	BG_UnlockablesSetPublicMatchClassSetNameFromLocStringCmd	bgame/bg_unlockable_items_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'setPublicMatchClassSetNameFromLocString'
+14063CF10	CoDMPServer_PC	00957E40	BG_UnlockablesSetCustomMatchClassSetNameFromLocStringCmd	bgame/bg_unlockable_items_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'setCustomMatchClassSetNameFromLocString'
+14063CF90	CoDMPServer_PC	00957EA0	BG_UnlockablesSetLeagueMatchClassSetNameFromLocStringCmd	bgame/bg_unlockable_items_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'setLeagueMatchClassSetNameFromLocString'
+14063D4A0	CoDMPServer_PC	0095A2C0	BG_UnlockablesClearItemNewCmd	bgame/bg_unlockable_items_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'clearItemNew'
+14063D8A0	CoDMPServer_PC	0095A5C0	BG_UnlockablesBuildItemListForGroupNameCmd	bgame/bg_unlockable_items_mp.cpp	named	0.89	registered/tabled under 1 name(s): 'buildItemListForGroupName'
 14063DB10	CoDMPServer_PC	00958270	BG_UnlockablesCopyClassCmd	bgame/bg_unlockable_items_mp.cpp	string	0.95	3 unique string(s): 'customclassName'
 14063DDD0	CoDMPServer_PC	00958320	BG_UnlockablesSetClanTagCmd	bgame/bg_unlockable_items_mp.cpp	string	0.85	1 unique string(s): 'BG_UnlockablesSetClanTagCmd'
 14063ED60	CoDMPServer_PC	0095D8B0	BG_UnlockableItemsInit	bgame/bg_unlockable_items_mp.cpp	string	0.99	38 unique string(s): 'equipClass'
@@ -2507,7 +2576,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 140650B40	CoDMPServer_PC	0096E370	BG_WeaponFireRecoil	bgame/bg_weapons.cpp	global	0.85	the only function on each side referencing the same 2 named globals
 140651980	CoDMPServer_PC	009679F0	BG_LoadWeaponVariantDef_LoadObj	bgame/bg_weapons.cpp	caller	0.85	caller of Com_Error with the same 2 matched callees and 0 matched callers
 140651C70	CoDMPServer_PC	00967E80	BG_WeaponUsedOnVehicle	bgame/bg_weapons.cpp	callee	0.85	callee of PM_Footsteps with the same 0 matched callees and 2 matched callers
-140651D50	CoDMPServer_PC	00971610	BG_GetAmmoNotInClip	bgame/bg_weapons_ammo.cpp	callee	0.85	callee of CG_DrawPlayerActionSlot with the same 0 matched callees and 2 matched callers
+140651D50	CoDMPServer_PC	00971610	BG_GetAmmoNotInClip	bgame/bg_weapons_ammo.cpp	callee	0.85	callee of CG_DrawPlayerActionSlot with the same 0 matched callees and 3 matched callers
 140653650	CoDMPServer_PC	00972370	BG_GetWeaponOptionUnlockPLevel	bgame/bg_weapons_attachment.cpp	order	0.80	called by BG_UnlockablesItemOptionLocked between the same matched calls
 1406536E0	CoDMPServer_PC	00972490	BG_GetWeaponOptionFromName	bgame/bg_weapons_attachment.cpp	callee	0.85	callee of BuildChallengeTable with the same 1 matched callees and 1 matched callers
 140653A60	CoDMPServer_PC	00972680	BG_LoadAttachmentRow	bgame/bg_weapons_attachment.cpp	string	0.85	1 unique string(s): 'compatibleAttachments'
@@ -2534,7 +2603,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14067D720	CoDMPServer_PC	0076F110	TaskManager2_StartTask	universal/com_tasks.cpp	string	0.85	1 unique string(s): 'local'
 1406BAF60	CoDMPServer_PC	00835C60	SL_ConvertToStringSafe	clientscript/cscr_stringlist.cpp	string	0.85	1 unique string(s): '(NULL)'
 1406BB890	CoDMPServer_PC	00721C60	Script_SessionMode_ResetModes	ui/ui_shared.cpp	caller	0.85	caller of Com_SessionMode_ResetModes with the same 1 matched callees and 0 matched callers
-1406C02B0	CoDMPServer_PC	00959FF0	BG_UnlockablesEquipClass	bgame/bg_unlockable_items_mp.cpp	caller	0.85	caller of BG_UnlockablesEquipClassToSlot with the same 1 matched callees and 0 matched callers
+1406C0480	CoDMPServer_PC	00959FB0	BG_UnlockablesClearAllItemsNew	bgame/bg_unlockable_items_mp.cpp	caller	0.85	caller of BG_UnlockablesClearItemNew with the same 1 matched callees and 0 matched callers
 1406C16E0	CoDMPServer_PC	0095CB30	BG_UnlockablesPurchaseItem	bgame/bg_unlockable_items_mp.cpp	caller	0.75	only unmatched caller of BG_UnlockablesGetCurrentUnlocks
 1406C1F90	CoDMPServer_PC	0095D400	validateCACStatus_s::ValidateClass_Attachments	bgame/bg_unlockable_items_mp.cpp	caller	0.85	caller of BG_UnlockablesIsItemAttachmentLocked with the same 1 matched callees and 0 matched callers
 1406C2030	CoDMPServer_PC	0095D150	validateCACStatus_s::ValidateClass_WeaponOption	bgame/bg_unlockable_items_mp.cpp	caller	0.85	caller of BG_UnlockablesItemOptionLocked with the same 1 matched callees and 0 matched callers
@@ -2867,7 +2936,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1407E1E20	CoDMPServer_PC	009EE3A0	bdDTLSCookieEcho::~bdDTLSCookieEcho	_external/t6/code/DemonWare/bdSocket/bdDTLS/bdPacket/bdDTLSCookieEcho.cpp	callee	0.85	callee of bdSocketRouter::processPacket with the same 0 matched callees and 3 matched callers
 1407E1F20	CoDMPServer_PC	009EE4B0	bdDTLSCookieEcho::deserialize	_external/t6/code/DemonWare/bdSocket/bdDTLS/bdPacket/bdDTLSCookieEcho.cpp	caller	0.85	caller of bdBytePacker::removeBuffer with the same 1 matched callees and 2 matched callers
 1407E2020	CoDMPServer_PC	009EE570	bdSocketRouter::getKeyMap	_external/t6/code/DemonWare/bdSocket/bdSocketRouter.cpp	order	0.80	called by bdDTLSAssociation::handleCookieEcho between the same matched calls
-1407E2030	CoDMPServer_PC	009BAFC0	bdCommonAddr::getLocalAddrs	_external/t6/code/DemonWare/bdCore/bdSocket/bdCommonAddr.cpp	callee	0.75	only unmatched callee of bdCommonAddrInfo::getInfo
+1407E2030	CoDMPServer_PC	009BAFC0	bdCommonAddr::getLocalAddrs	_external/t6/code/DemonWare/bdCore/bdSocket/bdCommonAddr.cpp	votes	0.82	paired with it at the same place among matched calls in 4 callers
 1407E2040	CoDMPServer_PC	009EE590	bdDTLSCookieEcho::getECCKey	_external/t6/code/DemonWare/bdSocket/bdDTLS/bdPacket/bdDTLSCookieEcho.cpp	order	0.80	called by bdDTLSAssociation::handleCookieEcho between the same matched calls
 1407E2050	CoDMPServer_PC	009EE580	bdDTLSCookieEcho::getSecID	_external/t6/code/DemonWare/bdSocket/bdDTLS/bdPacket/bdDTLSCookieEcho.cpp	callee	0.85	callee of bdSocketRouter::processPacket with the same 0 matched callees and 2 matched callers
 1407E2060	CoDMPServer_PC	009EE400	bdDTLSCookieEcho::serialize	_external/t6/code/DemonWare/bdSocket/bdDTLS/bdPacket/bdDTLSCookieEcho.cpp	callee	0.75	only unmatched callee of bdDTLSAssociation::sendCookieEcho
@@ -2964,7 +3033,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1407EAB30	CoDMPServer_PC	009BF450	bdMatchMaking::createSession	_external/t6/code/DemonWare/bdLobby/bdMatchMaking/bdMatchMaking.cpp	string	0.85	1 unique string(s): 'bdMatchMaking::createSession'
 1407EAC80	CoDMPServer_PC	009BF6C0	bdMatchMaking::deleteSession	_external/t6/code/DemonWare/bdLobby/bdMatchMaking/bdMatchMaking.cpp	string-or-caller	0.85	1 unique string(s): 'bdMatchMaking::deleteSession'; or its only caller dwDeleteSession with it inlined
 1407EB260	CoDMPServer_PC	009BEFE0	bdTaskResult::bdTaskResult	_external/t6/code/DemonWare/bdLobby/bdLobbyCommon/bdTaskResult.cpp	order	0.80	called by bdFileMetaData::bdFileMetaData between the same matched calls
-1407EB270	CoDMPServer_PC	009BEFF0	bdTaskResult::~bdTaskResult	_external/t6/code/DemonWare/bdLobby/bdLobbyCommon/bdTaskResult.cpp	order	0.80	called by bdTeamMember::~bdTeamMember between the same matched calls
+1407EB270	CoDMPServer_PC	009BEFF0	bdTaskResult::~bdTaskResult	_external/t6/code/DemonWare/bdLobby/bdLobbyCommon/bdTaskResult.cpp	callee	0.85	callee of bdLobbyService::handlePushMessage with the same 0 matched callees and 2 matched callers
 1407EB380	CoDMPServer_PC	009BF2E0	bdMatchMakingInfo::deserialize	_external/t6/code/DemonWare/bdLobby/bdMatchMaking/bdMatchMakingInfo.cpp	string	0.85	1 unique string(s): 'bdMatchMakingInfo::deserialize'
 1407EB4E0	CoDMPServer_PC	009BF190	bdMatchMakingInfo::getHostAddrAsCommonAddr	_external/t6/code/DemonWare/bdLobby/bdMatchMaking/bdMatchMakingInfo.cpp	string	0.95	3 unique string(s): 'localCommonAddr not set. '
 1407EB640	CoDMPServer_PC	009BF090	bdMatchMakingInfo::serialize	_external/t6/code/DemonWare/bdLobby/bdMatchMaking/bdMatchMakingInfo.cpp	caller	0.85	caller of bdByteBuffer::writeBlob with the same 2 matched callees and 0 matched callers
@@ -3080,6 +3149,8 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1407FC100	CoDMPServer_PC	009CF6B0	bdLeague::readStatsByPivot	_external/t6/code/DemonWare/bdLobby/bdLeague/bdLeague.cpp	string-or-caller	0.85	1 unique string(s): 'bdLeague::readStatsByPivot'; or its only caller League_FetchLbDataByPivot with it inlined
 1407FC2E0	CoDMPServer_PC	009CF510	bdLeague::readStatsByRank	_external/t6/code/DemonWare/bdLobby/bdLeague/bdLeague.cpp	string-or-caller	0.85	1 unique string(s): 'bdLeague::readStatsByRank'; or its only caller League_FetchLbDataByRank with it inlined
 1407FCCB0	CoDMPServer_PC	009CFDA0	bdBoolResult::serialize	_external/t6/code/DemonWare/bdLobby/bdLobbyCommon/bdBoolResult.cpp	caller	0.85	caller of bdByteBuffer::writeBool with the same 1 matched callees and 0 matched callers
+1407FD0C0	CoDMPServer_PC	009D00D0	bdTag::bdTag	_external/t6/code/DemonWare/bdLobby/bdTags/bdTag.cpp	callee	0.85	callee of Demo_StreamingSuccessCallback with the same 1 matched callees and 2 matched callers
+1407FD0F0	CoDMPServer_PC	009D00F0	bdTag::~bdTag	_external/t6/code/DemonWare/bdLobby/bdTags/bdTag.cpp	callee	0.85	callee of Demo_StreamingSuccessCallback with the same 0 matched callees and 2 matched callers
 1407FD4D0	CoDMPServer_PC	009D0730	bdFileMetaData::bdFileMetaData	_external/t6/code/DemonWare/bdLobby/bdContentStreaming/bdFileMetaData.cpp	callee	0.85	callee of bdContentStreamingBase::bdContentStreamingBase with the same 1 matched callees and 1 matched callers
 1407FD690	CoDMPServer_PC	009D0870	bdFileMetaData::deserialize	_external/t6/code/DemonWare/bdLobby/bdContentStreaming/bdFileMetaData.cpp	caller	0.85	caller of bdByteBuffer::readBlob with the same 3 matched callees and 0 matched callers
 1407FE060	CoDMPServer_PC	009D0CC0	bdAntiCheatResponses::serialize	_external/t6/code/DemonWare/bdLobby/bdAntiCheat/bdAntiCheatResponses.cpp	callee	0.85	callee of bdAntiCheat::answerChallenges with the same 3 matched callees and 1 matched callers
@@ -3090,7 +3161,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 1407FF110	CoDMPServer_PC	009D1C00	bdUCDAccountInfo::deserialize	_external/t6/code/DemonWare/bdLobby/bdUCD/bdUCDAccountInfo.cpp	string	0.99	4 unique string(s): 'Error decrypting the padding of the bdUCDAccountInfo respons'
 1407FF470	CoDMPServer_PC	009D1A80	bdUCDAccountInfo::serialize	_external/t6/code/DemonWare/bdLobby/bdUCD/bdUCDAccountInfo.cpp	caller	0.85	caller of bdByteBuffer::writeString with the same 3 matched callees and 0 matched callers
 1407FF550	CoDMPServer_PC	009D17A0	bdTeamMember::bdTeamMember	_external/t6/code/DemonWare/bdLobby/bdTeams/bdTeamMember.cpp	order	0.80	called by LiveElite_GetMembersSuccess between the same matched calls
-1407FF580	CoDMPServer_PC	009D17C0	bdTeamMember::~bdTeamMember	_external/t6/code/DemonWare/bdLobby/bdTeams/bdTeamMember.cpp	callee	0.85	callee of LiveElite_GetMembersSuccess with the same 0 matched callees and 2 matched callers
+1407FF580	CoDMPServer_PC	009D17C0	bdTeamMember::~bdTeamMember	_external/t6/code/DemonWare/bdLobby/bdTeams/bdTeamMember.cpp	callee	0.85	callee of LiveElite_GetMembersSuccess with the same 1 matched callees and 2 matched callers
 1407FF750	CoDMPServer_PC	009D1420	bdUCDAccountStatus::deserialize	_external/t6/code/DemonWare/bdLobby/bdUCD/bdUCDAccountStatus.cpp	string	0.90	2 unique string(s): 'bdUCDAccountStatus::deserialize'
 1407FF9F0	CoDMPServer_PC	009D2000	bdVoteRankStatsInfo::serialize	_external/t6/code/DemonWare/bdLobby/bdVoteRank/bdVoteRankStatsInfo.cpp	caller	0.85	caller of bdByteBuffer::writeString with the same 3 matched callees and 0 matched callers
 1407FFB00	CoDMPServer_PC	009D0360	bdGroup::getGroupCounts	_external/t6/code/DemonWare/bdLobby/bdGroup/bdGroup.cpp	string	0.85	1 unique string(s): 'bdGroup::getGroupCounts'
@@ -3147,8 +3218,8 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14080B5D0	CoDMPServer_PC	009BB370	bdCommonAddr::calculateHash	_external/t6/code/DemonWare/bdCore/bdSocket/bdCommonAddr.cpp	caller	0.85	caller of bdHashTiger192::hash with the same 5 matched callees and 0 matched callers
 14080B810	CoDMPServer_PC	009BB940	bdCommonAddr::deserialize	_external/t6/code/DemonWare/bdCore/bdSocket/bdCommonAddr.cpp	order	0.80	called by bdMatchMakingInfo::getHostAddrAsCommonAddr between the same matched calls
 14080BAF0	CoDMPServer_PC	009BAF90	bdNATTypeDiscoveryClient::getStatus	_external/t6/code/DemonWare/bdSocket/bdNAT/bdNATTypeDiscoveryClient.cpp	order	0.80	called by bdCommonAddrInfo::getInfo between the same matched calls
-14080BB00	CoDMPServer_PC	009BB360	bdCommonAddr::getLocalAddrByIndex	_external/t6/code/DemonWare/bdCore/bdSocket/bdCommonAddr.cpp	order	0.80	called by bdNATTravClient::sendStage1 between the same matched calls
-14080BB10	CoDMPServer_PC	009EF730	bdNATTraversalPacket::getAddrSrc	_external/t6/code/DemonWare/bdSocket/bdNAT/bdPacket/bdNATTraversalPacket.cpp	order	0.80	called by dwCommonAddrToInAddr between the same matched calls
+14080BB00	CoDMPServer_PC	009BB360	bdCommonAddr::getLocalAddrByIndex	_external/t6/code/DemonWare/bdCore/bdSocket/bdCommonAddr.cpp	callee	0.75	only unmatched callee of bdCommonAddrInfo::getBriefInfo
+14080BB10	CoDMPServer_PC	009EF730	bdNATTraversalPacket::getAddrSrc	_external/t6/code/DemonWare/bdSocket/bdNAT/bdPacket/bdNATTraversalPacket.cpp	order	0.80	called by bdCommonAddrInfo::getBriefInfo between the same matched calls
 14080BB20	CoDMPServer_PC	009BAFA0	bdCommonAddr::isLoopback	_external/t6/code/DemonWare/bdCore/bdSocket/bdCommonAddr.cpp	callee	0.85	callee of bdCommonAddrInfo::getInfo with the same 0 matched callees and 3 matched callers
 14080BB30	CoDMPServer_PC	009BB0C0	bdCommonAddr::serialize	_external/t6/code/DemonWare/bdCore/bdSocket/bdCommonAddr.cpp	order	0.80	called by bdDTLSCookieEcho::bdDTLSCookieEcho between the same matched calls
 14080BC50	CoDMPServer_PC	009BBC90	bdInetAddr::bdInetAddr	_external/t6/code/DemonWare/bdCore/bdSocket/bdInetAddr.cpp	votes	0.79	paired with it at the same place among matched calls in 3 callers
@@ -3157,7 +3228,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14080BD90	CoDMPServer_PC	009BBC80	bdInetAddr::~bdInetAddr	_external/t6/code/DemonWare/bdCore/bdSocket/bdInetAddr.cpp	order	0.80	called by bdNetImpl::stop between the same matched calls
 14080BDA0	CoDMPServer_PC	009BBCD0	bdSequenceNumber::operator==	_external/t6/code/DemonWare/bdCore/bdContainers/bdSequenceNumber.cpp	callee	0.85	callee of bdUPnPDevice::parseGetMappingsResponse with the same 0 matched callees and 3 matched callers
 14080BDD0	CoDMPServer_PC	009BBD90	bdInetAddr::deserialize	_external/t6/code/DemonWare/bdCore/bdSocket/bdInetAddr.cpp	caller	0.85	caller of bdBytePacker::removeBuffer with the same 1 matched callees and 1 matched callers
-14080BE10	CoDMPServer_PC	009BBD50	bdInetAddr::getInAddr	_external/t6/code/DemonWare/bdCore/bdSocket/bdInetAddr.cpp	callee	0.85	callee of MatchRecord_InitMatchDataInternal with the same 0 matched callees and 4 matched callers
+14080BE10	CoDMPServer_PC	009BBD50	bdInetAddr::getInAddr	_external/t6/code/DemonWare/bdCore/bdSocket/bdInetAddr.cpp	callee	0.85	callee of MatchRecord_InitMatchDataInternal with the same 0 matched callees and 3 matched callers
 14080BE60	CoDMPServer_PC	009BBCF0	bdInetAddr::isValid	_external/t6/code/DemonWare/bdCore/bdSocket/bdInetAddr.cpp	order	0.80	called by bdConnectionStore::receiveAll between the same matched calls
 14080BEB0	CoDMPServer_PC	009BBD60	bdInetAddr::serialize	_external/t6/code/DemonWare/bdCore/bdSocket/bdInetAddr.cpp	callee	0.75	only unmatched callee of bdAddr::serialize
 14080BFA0	CoDMPServer_PC	009BBD20	bdInetAddr::toString	_external/t6/code/DemonWare/bdCore/bdSocket/bdInetAddr.cpp	callee	0.75	only unmatched callee of bdAddr::toString
@@ -3183,7 +3254,7 @@ target_va	ref_build	ref_va	ref_name	source	method	confidence	evidence
 14080CB40	CoDMPServer_PC	009BC730	bdEndpoint::getHash	_external/t6/code/DemonWare/bdCore/bdSocket/bdEndpoint.cpp	votes	0.79	paired with it at the same place among matched calls in 3 callers
 14080CC20	CoDMPServer_PC	009DE860	bdHashMap<bdEndpoint,bdReference<bdAddrHandle>,bdEndpointHashingClass>::next	_external/t6/code/DemonWare/bdSocket/bdSocketRouter.cpp	order	0.80	called by bdSocketRouter::onNATAddrDiscoveryFailed between the same matched calls
 14080CD00	CoDMPServer_PC	009BC550	bdSecurityInfo::bufferToString	_external/t6/code/DemonWare/bdCore/bdSocket/bdSecurityInfo.cpp	string	0.85	1 unique string(s): '%02hhx'
-14080CDB0	CoDMPServer_PC	009BC5C0	bdSecurityInfo::toString	_external/t6/code/DemonWare/bdCore/bdSocket/bdSecurityInfo.cpp	callee	0.85	callee of RegisterCommonAddrGroup with the same 1 matched callees and 12 matched callers
+14080CDB0	CoDMPServer_PC	009BC5C0	bdSecurityInfo::toString	_external/t6/code/DemonWare/bdCore/bdSocket/bdSecurityInfo.cpp	callee	0.85	callee of RegisterCommonAddrGroup with the same 1 matched callees and 13 matched callers
 14080CDC0	CoDMPServer_PC	009BC5E0	bdSecurityInfo::toString	_external/t6/code/DemonWare/bdCore/bdSocket/bdSecurityInfo.cpp	callee	0.85	callee of bdSecurityKeyMap::registerKey with the same 1 matched callees and 3 matched callers
 14080CDD0	CoDMPServer_PC	009BC0F0	bdCommonAddrInfo::getBriefInfo	_external/t6/code/DemonWare/bdCore/bdSocket/bdCommonAddrInfo.cpp	string-or-caller	0.95	3 unique string(s): 'Public Addr: %s\n'; or its only caller bdCommonAddrInfo::getBriefInfo with it inlined
 14080CFA0	CoDMPServer_PC	009BC2F0	bdCommonAddrInfo::getInfo	_external/t6/code/DemonWare/bdCore/bdSocket/bdCommonAddrInfo.cpp	string-or-caller	0.99	9 unique string(s): '**UNKNOWN**'; or its only caller bdCommonAddrInfo::getInfo with it inlined
