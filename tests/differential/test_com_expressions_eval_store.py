@@ -377,3 +377,6 @@ CASES = [
     dvars.one("GetExpressionResultString", 100, stack(1), lambda rnd: [rnd.randrange(4), ("q", 0x1234), ("q", OUT)], "cstr",
               dict(FAKES, EvaluateExpression=evaluated, Com_sprintf=long_sprintf)),
 ]
+
+for _case in CASES:  # some of the globals above are only identified in Store MP
+    _case["builds"] = ["t6mp_msstore"]

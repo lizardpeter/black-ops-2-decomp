@@ -308,3 +308,6 @@ for case_ in CASES:
             rnd = random.Random(i)
             kind = VALUES[i % len(VALUES)]
             inp["args"][1:] = [kind, payload(rnd, kind)]
+
+for _case in CASES:  # some of the globals above are only identified in Store MP
+    _case["builds"] = ["t6mp_msstore"]
