@@ -1976,7 +1976,7 @@ t6mp_msstore	140306CB0	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_hur
 t6mp_msstore	140306D30	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_once; tests/differential/test_script_commands.py
 t6mp_msstore	140307850	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_lookat; tests/differential/test_script_commands.py
 t6mp_msstore	1403078E0	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_ik_playerclip_terrain; tests/differential/test_script_commands.py
-t6mp_msstore	14031CCC0	matches	src/game/g_vehicle_script_cmd_store.cpp	VEH_GetOccupantsTeam; tests/differential/test_script_commands.py
+t6mp_msstore	14031CCC0	matches	src/game/g_vehicle_store.cpp	VEH_GetOccupantsTeam; tests/differential/test_script_commands.py
 t6mp_msstore	140327E80	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetModel; tests/differential/test_script_commands.py
 t6mp_msstore	140329150	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_SetBrake; tests/differential/test_script_commands.py
 t6mp_msstore	1403291D0	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetBrake; tests/differential/test_script_commands.py
@@ -3357,7 +3357,7 @@ t6zm_msstore	140307020	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_hur
 t6zm_msstore	1403070A0	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_once; the same code as Store MP 140306D30 (tools/match/twins.py)
 t6zm_msstore	140307BC0	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_lookat; the same code as Store MP 140307850 (tools/match/twins.py)
 t6zm_msstore	140307C50	matches	src/game_mp/g_trigger_mp_store.cpp	SP_trigger_ik_playerclip_terrain; the same code as Store MP 1403078E0 (tools/match/twins.py)
-t6zm_msstore	14031D390	matches	src/game/g_vehicle_script_cmd_store.cpp	VEH_GetOccupantsTeam; the same code as Store MP 14031CCC0 (tools/match/twins.py)
+t6zm_msstore	14031D390	matches	src/game/g_vehicle_store.cpp	VEH_GetOccupantsTeam; the same code as Store MP 14031CCC0 (tools/match/twins.py)
 t6zm_msstore	140328550	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetModel; the same code as Store MP 140327E80 (tools/match/twins.py)
 t6zm_msstore	140329820	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_SetBrake; the same code as Store MP 140329150 (tools/match/twins.py)
 t6zm_msstore	1403298A0	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_GetBrake; the same code as Store MP 1403291D0 (tools/match/twins.py)
