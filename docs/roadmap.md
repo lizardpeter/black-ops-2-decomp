@@ -203,6 +203,16 @@ Fix the known remote code execution and crash bugs the community clients patch, 
 reconstruction and written up in `docs/security.md`. Harden every network and file parser (security-critical
 functions make good early decomp targets).
 
+## Enhanced build for the campaign (started)
+
+`t6sp_msstore` compiles with `--enhanced --vulkan`, but doesn't link as a runtime yet and has no package.
+
+- **Placed:** see `records/names.tsv`; Store MP and Campaign share 7,967 functions unchanged.
+- **Left:** the variables `build_recon.py` reports as reached but not identified; reading every replaced function that
+  isn't the same code in Campaign (the post effects, RB_RenderThread, MainWndProc, SCR_UpdateScreen) against it; leaving
+  out what Campaign doesn't have (replays, parties, match video capture); Campaign's `_Dvar_Register*`, which are inlined
+  into Dvar_RegisterVariant there; the loader and package; the Graphics menu rows; tests and a run in the game.
+
 ## One executable for MP, ZM and campaign (open)
 
 Feasible after a full source-level decomp; not by merging the shipped binaries.

@@ -137,3 +137,12 @@ laid out differently (Campaign's `gfxMeshGlob` and `smodelLightGlob`), or a symb
 
 A new Multiplayer function therefore usually counts three times: reconstruct and test it for `t6mp_msstore`, build
 `t6mp_msstore`, `t6zm_msstore` and `t6sp_msstore`, and run `twins.py` for the other two.
+
+## tools/match/similar.py: names where the code differs
+
+`twins.py` needs the same code in both exes. `similar.py --build t6sp_msstore SYMBOLS...` places Store MP names where it
+isn't: functions by how alike their instructions and references are, dvars by the name they are registered under, other
+variables by the operand at the same place in paired functions. It prints `records/names.tsv` rows to review.
+
+A name found this way says what a function is, not that Multiplayer's reconstruction fits it: Campaign's version may use
+other structure layouts. Before `enhanced/` replaces such a function there, its code is read against Campaign's.

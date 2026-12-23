@@ -354,8 +354,8 @@ def main():
     triple = ARCH[arch]["triple"]
     reference = symbols.has_map(build)
     vulkan = "--vulkan" in sys.argv
-    if vulkan and (build not in ("t6mp_msstore", "t6zm_msstore") or not enhanced):
-        sys.exit("--vulkan requires --build t6mp_msstore or t6zm_msstore, and --enhanced")
+    if vulkan and (build not in ("t6mp_msstore", "t6zm_msstore", "t6sp_msstore") or not enhanced):
+        sys.exit("--vulkan requires a Store build and --enhanced")
     # The runtime DLL people run is optimised (-O2; strict aliasing off, as the reconstruction reads the engine's
     # structures through casts the way MSVC allows). The Vulkan build is always: its renderer is the game's hottest
     # code. --optimize does the same for any build (the tests run the Direct3D enhanced build both ways).
