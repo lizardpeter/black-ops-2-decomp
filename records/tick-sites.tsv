@@ -1,0 +1,313 @@
+build	va	group	rule	function	note
+t6mp_msstore	14025C422	actors	fifth		0.05 s
+t6mp_msstore	14025C6B8	actors	times 5		20 a second
+t6mp_msstore	14025C6CF	actors	times 5		20 a second
+t6mp_msstore	14025CD6B	actors	ms		50 ms
+t6mp_msstore	14025CDC0	actors	ms		50 ms
+t6mp_msstore	14028BF35	helicopters	times 5	HELI_CalcAccel	20 a second
+t6mp_msstore	14028BF5D	helicopters	fifth	HELI_CalcAccel	0.05 s
+t6mp_msstore	14028BFBC	helicopters	fifth	HELI_CalcAccel	0.05 s
+t6mp_msstore	14028C101	helicopters	fifth	HELI_CalcAccel	0.05 s
+t6mp_msstore	14028C16A	helicopters	fifth	HELI_CalcAccel	0.05 s
+t6mp_msstore	14028C25C	helicopters	fifth	HELI_CalcAccel	0.05 s
+t6mp_msstore	14028C668	helicopters	fifth	HELI_CalcAccel	0.05 s
+t6mp_msstore	14028C68D	helicopters	fifth	HELI_CalcAccel	half a frame, 0.05 / 2: the rotor tilt from the mean of two speeds
+t6mp_msstore	14028C6A0	helicopters	fifth	HELI_CalcAccel	0.05 s
+t6mp_msstore	14028C6C9	helicopters	fifth	HELI_CalcAccel	half a frame, the other axis
+t6mp_msstore	14028C940	helicopters	times 5		20 a second
+t6mp_msstore	14028C94C	helicopters	fifth		0.05 s
+t6mp_msstore	14028CB5D	helicopters	times 5		20 a second
+t6mp_msstore	14028D6D8	helicopters	fifth	VEH_UpdateClientChopper	0.05 s
+t6mp_msstore	14028D766	helicopters	fifth	VEH_UpdateClientChopper	0.05 / 360: the yaw speed as turns a frame
+t6mp_msstore	14028E624	helicopters	fifth		0.05 s
+t6mp_msstore	14028E9AE	helicopters	fifth		0.05 s
+t6mp_msstore	14028E9EC	helicopters	fifth		0.05 s
+t6mp_msstore	140296EE6	items	ms		50 ms
+t6mp_msstore	140297283	items	times 5		20 a second
+t6mp_msstore	1402972A3	items	ms		50 ms
+t6mp_msstore	1402A427D	missiles	fifth		0.05 s
+t6mp_msstore	1402A9CDB	missiles	times 5		20 a second
+t6mp_msstore	1402A9D96	missiles	fifth		0.05 s
+t6mp_msstore	1402AA08D	missiles	fifth		0.05 s
+t6mp_msstore	1402AA5CE	missiles	times 5		20 a second
+t6mp_msstore	1402AA6F1	missiles	times 5		20 a second
+t6mp_msstore	1402AABE7	missiles	fifth		0.05 s
+t6mp_msstore	1402AAC69	missiles	times 5		20 a second
+t6mp_msstore	1402AAE71	missiles	fifth		0.05 s
+t6mp_msstore	1402AB28E	missiles	fifth	DroneRotateVelocity	0.05 s
+t6mp_msstore	1402AB331	missiles	fifth	DroneRotateVelocity	0.05 s
+t6mp_msstore	1402AB9C2	missiles	times 5	JavelinMaxDPS	20 a second
+t6mp_msstore	1402ABC2C	missiles	fifth	JavelinRotateVelocity	0.05 s
+t6mp_msstore	1402ABCCE	missiles	fifth	JavelinRotateVelocity	0.05 s
+t6mp_msstore	1402AC281	missiles	fifth		0.05 s
+t6mp_msstore	1402AC4B4	missiles	fifth		0.05 s
+t6mp_msstore	1402AC511	missiles	fifth		0.05 s
+t6mp_msstore	1402AC53A	missiles	fifth		0.05 s
+t6mp_msstore	1402AC555	missiles	fifth		0.05 s
+t6mp_msstore	1402AC570	missiles	fifth		0.05 s
+t6mp_msstore	1402AC584	missiles	fifth		0.05 s
+t6mp_msstore	1402AC99F	missiles	blend	GuidedMissileSteering	half the way to the wanted velocity a frame
+t6mp_msstore	1402ACAFC	missiles	fifth	GuidedMissileSteering	0.05 s
+t6mp_msstore	1402ACD9F	missiles	fifth	GuidedMissileSteering	0.05 s
+t6mp_msstore	1402ACDBF	missiles	fifth	GuidedMissileSteering	0.05 s
+t6mp_msstore	1402AD073	missiles	fifth	GuidedMissileSteering	0.05 s
+t6mp_msstore	1402AD355	missiles	fifth	MissileTrajectory	0.05 s
+t6mp_msstore	1402BA5C7	missiles	ms		50 ms
+t6mp_msstore	1402BA684	missiles	ms		50 ms
+t6mp_msstore	1402BAA14	missiles	ms	Helicopter_Think	50 ms
+t6mp_msstore	1402F9D37	items	ms	G_CallSpawn	50 ms
+t6mp_msstore	14030922E	actors	fifth		0.05 s
+t6mp_msstore	14030BBAF	vehicles	ms		50 ms
+t6mp_msstore	14030CB7D	vehicles	fifth		0.05 s
+t6mp_msstore	14030CC3D	vehicles	times 5		20 a second
+t6mp_msstore	14030CD98	vehicles	times 5		360 * 20: turns a frame as degrees a second
+t6mp_msstore	14030CE92	vehicles	times 5		20 a second
+t6mp_msstore	14030D4F8	vehicles	fifth		0.05 s
+t6mp_msstore	14030D5F5	vehicles	fifth		0.05 s
+t6mp_msstore	14030D78C	vehicles	fifth		0.05 s
+t6mp_msstore	14030DD8E	vehicles	fifth		gravity on a wheel: 800 * 0.05
+t6mp_msstore	14030DD9A	vehicles	fifth		0.05 s
+t6mp_msstore	14030E3F4	vehicles	fifth		0.05 s
+t6mp_msstore	14030E4E6	vehicles	times 5		20 a second
+t6mp_msstore	14030F769	vehicles	ms		50 ms
+t6mp_msstore	140312287	vehicles	ms	VEH_UpdateGunnerWeapon	50 ms
+t6mp_msstore	14031293F	vehicles	fifth		0.05 s
+t6mp_msstore	140312957	vehicles	fifth		360 * 0.05: the shot sway phase
+t6mp_msstore	140312A7B	vehicles	ms		50 ms
+t6mp_msstore	1403136D3	vehicles	fifth		0.05 s
+t6mp_msstore	140313712	vehicles	fifth		0.05 / 360
+t6mp_msstore	1403142A5	vehicles	fifth		0.05 s
+t6mp_msstore	14031439D	vehicles	fifth		0.05 s
+t6mp_msstore	140314F33	vehicles	square		0.05 s squared
+t6mp_msstore	140314FEA	vehicles	fifth		0.05 s
+t6mp_msstore	1403157DD	vehicles	fifth		the body leans by its speed too, beside the change a frame
+t6mp_msstore	14031583F	vehicles	times 5		20 a second
+t6mp_msstore	140315AE4	vehicles	fifth		0.05 / 2: grip
+t6mp_msstore	140315C1A	vehicles	fifth		0.05 s
+t6mp_msstore	140315D2A	vehicles	fifth		0.05 s
+t6mp_msstore	140315D68	vehicles	fifth		the suspension limit, 3 * 0.05
+t6mp_msstore	140315EF5	vehicles	fifth		0.05 s
+t6mp_msstore	140316058	vehicles	square		0.05 s squared
+t6mp_msstore	14031651B	vehicles	fifth		0.05 s
+t6mp_msstore	1403169E5	vehicles	blend		the change of speed the body leans by, smoothed by half a frame
+t6mp_msstore	140316CC2	vehicles	square		0.05 s squared
+t6mp_msstore	140316CF6	vehicles	fifth		0.05 s
+t6mp_msstore	140316D2E	vehicles	times 5		20 a second
+t6mp_msstore	140316D5E	vehicles	fifth		0.05 s
+t6mp_msstore	140316E12	vehicles	fifth		0.05 s
+t6mp_msstore	14031739A	vehicles	fifth		0.05 s
+t6mp_msstore	1403173F8	vehicles	fifth		0.05 s
+t6mp_msstore	14031796A	vehicles	fifth		0.05 s
+t6mp_msstore	140318653	vehicles	fifth		0.05 s
+t6mp_msstore	140319228	vehicles	fifth		0.05 s
+t6mp_msstore	1403196FC	vehicles	fifth		0.05 s
+t6mp_msstore	14031981D	vehicles	times 5		20 a second
+t6mp_msstore	140319A9F	vehicles	fifth		0.05 s
+t6mp_msstore	14031DE24	vehicles	ms		50 ms
+t6mp_msstore	14031ED9F	vehicles	ms	Scr_Vehicle_Think	50 ms
+t6mp_msstore	14031EFE4	vehicles	times 5	Scr_Vehicle_Think	20 a second
+t6mp_msstore	14031F183	vehicles	fifth	Scr_Vehicle_Think	0.05 s
+t6mp_msstore	14031F6E9	vehicles	times 5	Scr_Vehicle_Think	180 * 20: the steering shown
+t6mp_msstore	14031F6F3	vehicles	times 5	Scr_Vehicle_Think	180 * 20: the steering shown
+t6mp_msstore	14031F7A2	vehicles	ms	Scr_Vehicle_Think	50 ms
+t6mp_msstore	140324FD7	vehicles	fifth		0.05 s
+t6mp_msstore	1403250DF	vehicles	fifth		0.05 s
+t6mp_msstore	14032696D	vehicles	times 5		20 a second
+t6mp_msstore	140326ADD	vehicles	fifth		0.05 s
+t6mp_msstore	140326EFD	vehicles	fifth		3 * 0.05: throttle and steering follow
+t6mp_msstore	140326F7E	vehicles	fifth		0.05 s
+t6mp_msstore	140327079	vehicles	times 5		360 * 20
+t6mp_msstore	1403270B8	vehicles	times 5		20 a second
+t6mp_msstore	14033B23E	vehicles	ms		50 ms
+t6mp_msstore	140344099	turrets	fifth		0.05 s
+t6mp_msstore	14034442E	turrets	ms		50 ms
+t6mp_msstore	1403448ED	turrets	fifth		0.05 s
+t6mp_msstore	140344901	turrets	fifth		0.05 s
+t6mp_msstore	140344DA0	turrets	fifth		0.05 s
+t6mp_msstore	140344E0C	turrets	fifth		0.05 s
+t6mp_msstore	1403474A6	turrets	ms		50 ms
+t6mp_msstore	140347A2F	turrets	ms		50 ms
+t6mp_msstore	140347B77	turrets	ms		50 ms
+t6mp_msstore	140349B9F	turrets	ms	G_SpawnTurret	50 ms
+t6mp_msstore	1405215E3	actors	ms		a new actor's first think: time + 50
+t6mp_msstore	140521854	actors	ms		the physics' frame of a new actor: 50 ms
+t6mp_msstore	1405248D4	actors	ms		Actor_Think: the next think at time + 50
+t6mp_msstore	1405249DA	actors	ms		.. with the AI off
+t6mp_msstore	140526CAF	actors	fifth		moving out of another's way: 0.05
+t6mp_msstore	140526CB8	actors	square		.. its square: 0.0025
+t6mp_msstore	14052B669	actors	bytes B8 67 66 66 66	Actor_UpdateAnglesAndDelta	a new half second every 10 thinks: time / 50 ..
+t6mp_msstore	14052B676	actors	bytes C1 F9 02	Actor_UpdateAnglesAndDelta	.. (the division's shift)
+t6mp_msstore	14052B680	actors	bytes B8 1F 85 EB 51	Actor_UpdateAnglesAndDelta	.. % 10; time / 10 % 50 now
+t6mp_msstore	14052B687	actors	bytes C1 FA 04	Actor_UpdateAnglesAndDelta	.. (its shift)
+t6mp_msstore	14052B691	actors	bytes 6B C2 32 90 90	Actor_UpdateAnglesAndDelta	.. (times 50)
+t6mp_msstore	14052B6A2	actors	fifth	Actor_UpdateAnglesAndDelta	a share of half a second's direction, x: 0.1 a think
+t6mp_msstore	14052B6CB	actors	fifth	Actor_UpdateAnglesAndDelta	.. y
+t6mp_msstore	14052B6F7	actors	fifth	Actor_UpdateAnglesAndDelta	.. x, the first of a new half second
+t6mp_msstore	14052B717	actors	fifth	Actor_UpdateAnglesAndDelta	.. y
+t6mp_msstore	14052C22C	actors	blend	Actor_UpdateOriginAndAngles	climbing onto something: half the turn left, a think
+t6mp_msstore	14052C24A	actors	root	Actor_UpdateOriginAndAngles	.. a quarter of the way left: 0.75 kept
+t6mp_msstore	14052D28F	actors	times 5	Path_UpdateMovementDelta	the move as a speed: 20
+t6mp_msstore	140535A9D	actors	fifth		the head's turning: 0.05
+t6mp_msstore	140535AB4	actors	root		the head's turning speed near its goal: 1.5 times a think
+t6mp_msstore	140535AF3	actors	fifth		.. -0.05
+t6mp_msstore	140535B0D	actors	brake		.. half as fast each think: -0.5
+t6mp_msstore	14053D4E7	actors	fifth	StepYaw	StepYaw: 0.05
+t6mp_msstore	14053D906	actors	fifth	Actor_UpdateBodyAngle	the body's turn: 300 degrees a second * 0.05
+t6mp_msstore	14053D995	actors	fifth		.. 360, lying: * 0.05
+t6mp_msstore	14054AB9E	actors	times 5		another's move as a speed: 20
+t6zm_msstore	14025AED2	actors	fifth		0.05 s
+t6zm_msstore	14025B168	actors	times 5		20 a second
+t6zm_msstore	14025B17F	actors	times 5		20 a second
+t6zm_msstore	14025B81B	actors	ms		50 ms
+t6zm_msstore	14025B870	actors	ms		50 ms
+t6zm_msstore	14028A445	helicopters	times 5	HELI_CalcAccel	20 a second
+t6zm_msstore	14028A46D	helicopters	fifth	HELI_CalcAccel	0.05 s
+t6zm_msstore	14028A4CC	helicopters	fifth	HELI_CalcAccel	0.05 s
+t6zm_msstore	14028A611	helicopters	fifth	HELI_CalcAccel	0.05 s
+t6zm_msstore	14028A67A	helicopters	fifth	HELI_CalcAccel	0.05 s
+t6zm_msstore	14028A76C	helicopters	fifth	HELI_CalcAccel	0.05 s
+t6zm_msstore	14028AB78	helicopters	fifth	HELI_CalcAccel	0.05 s
+t6zm_msstore	14028AB9D	helicopters	fifth	HELI_CalcAccel	half a frame, 0.05 / 2: the rotor tilt from the mean of two speeds
+t6zm_msstore	14028ABB0	helicopters	fifth	HELI_CalcAccel	0.05 s
+t6zm_msstore	14028ABD9	helicopters	fifth	HELI_CalcAccel	half a frame, the other axis
+t6zm_msstore	14028AE50	helicopters	times 5		20 a second
+t6zm_msstore	14028AE5C	helicopters	fifth		0.05 s
+t6zm_msstore	14028B06D	helicopters	times 5		20 a second
+t6zm_msstore	14028BBE8	helicopters	fifth	VEH_UpdateClientChopper	0.05 s
+t6zm_msstore	14028BC76	helicopters	fifth	VEH_UpdateClientChopper	0.05 / 360: the yaw speed as turns a frame
+t6zm_msstore	14028CB34	helicopters	fifth		0.05 s
+t6zm_msstore	14028CEBE	helicopters	fifth		0.05 s
+t6zm_msstore	14028CEFC	helicopters	fifth		0.05 s
+t6zm_msstore	1402953F6	items	ms		50 ms
+t6zm_msstore	140295793	items	times 5		20 a second
+t6zm_msstore	1402957B3	items	ms		50 ms
+t6zm_msstore	1402A26FD	missiles	fifth		0.05 s
+t6zm_msstore	1402A824B	missiles	times 5		20 a second
+t6zm_msstore	1402A8306	missiles	fifth		0.05 s
+t6zm_msstore	1402A85FD	missiles	fifth		0.05 s
+t6zm_msstore	1402A8B3E	missiles	times 5		20 a second
+t6zm_msstore	1402A8C61	missiles	times 5		20 a second
+t6zm_msstore	1402A9157	missiles	fifth		0.05 s
+t6zm_msstore	1402A91D9	missiles	times 5		20 a second
+t6zm_msstore	1402A93E1	missiles	fifth		0.05 s
+t6zm_msstore	1402A97FE	missiles	fifth	DroneRotateVelocity	0.05 s
+t6zm_msstore	1402A98A1	missiles	fifth	DroneRotateVelocity	0.05 s
+t6zm_msstore	1402A9F32	missiles	times 5	JavelinMaxDPS	20 a second
+t6zm_msstore	1402AA19C	missiles	fifth	JavelinRotateVelocity	0.05 s
+t6zm_msstore	1402AA23E	missiles	fifth	JavelinRotateVelocity	0.05 s
+t6zm_msstore	1402AA7F1	missiles	fifth		0.05 s
+t6zm_msstore	1402AAA24	missiles	fifth		0.05 s
+t6zm_msstore	1402AAA81	missiles	fifth		0.05 s
+t6zm_msstore	1402AAAAA	missiles	fifth		0.05 s
+t6zm_msstore	1402AAAC5	missiles	fifth		0.05 s
+t6zm_msstore	1402AAAE0	missiles	fifth		0.05 s
+t6zm_msstore	1402AAAF4	missiles	fifth		0.05 s
+t6zm_msstore	1402AAF0F	missiles	blend	GuidedMissileSteering	half the way to the wanted velocity a frame
+t6zm_msstore	1402AB06C	missiles	fifth	GuidedMissileSteering	0.05 s
+t6zm_msstore	1402AB30F	missiles	fifth	GuidedMissileSteering	0.05 s
+t6zm_msstore	1402AB32F	missiles	fifth	GuidedMissileSteering	0.05 s
+t6zm_msstore	1402AB5E3	missiles	fifth	GuidedMissileSteering	0.05 s
+t6zm_msstore	1402AB8C5	missiles	fifth	MissileTrajectory	0.05 s
+t6zm_msstore	1402B8C07	missiles	ms		50 ms
+t6zm_msstore	1402B8CC4	missiles	ms		50 ms
+t6zm_msstore	1402B9054	missiles	ms	Helicopter_Think	50 ms
+t6zm_msstore	1402F9F17	items	ms	G_CallSpawn	50 ms
+t6zm_msstore	14030959E	actors	fifth		0.05 s
+t6zm_msstore	14030C1AF	vehicles	ms		50 ms
+t6zm_msstore	14030D17D	vehicles	fifth		0.05 s
+t6zm_msstore	14030D23D	vehicles	times 5		20 a second
+t6zm_msstore	14030D398	vehicles	times 5		360 * 20: turns a frame as degrees a second
+t6zm_msstore	14030D492	vehicles	times 5		20 a second
+t6zm_msstore	14030DAF8	vehicles	fifth		0.05 s
+t6zm_msstore	14030DBF5	vehicles	fifth		0.05 s
+t6zm_msstore	14030DD8C	vehicles	fifth		0.05 s
+t6zm_msstore	14030E38E	vehicles	fifth		gravity on a wheel: 800 * 0.05
+t6zm_msstore	14030E39A	vehicles	fifth		0.05 s
+t6zm_msstore	14030E9F4	vehicles	fifth		0.05 s
+t6zm_msstore	14030EAE6	vehicles	times 5		20 a second
+t6zm_msstore	14030FEE6	vehicles	ms		50 ms
+t6zm_msstore	1403129BF	vehicles	ms	VEH_UpdateGunnerWeapon	50 ms
+t6zm_msstore	14031304F	vehicles	fifth		0.05 s
+t6zm_msstore	140313067	vehicles	fifth		360 * 0.05: the shot sway phase
+t6zm_msstore	14031318B	vehicles	ms		50 ms
+t6zm_msstore	140313DA3	vehicles	fifth		0.05 s
+t6zm_msstore	140313DE2	vehicles	fifth		0.05 / 360
+t6zm_msstore	140314975	vehicles	fifth		0.05 s
+t6zm_msstore	140314A6D	vehicles	fifth		0.05 s
+t6zm_msstore	140315603	vehicles	square		0.05 s squared
+t6zm_msstore	1403156BA	vehicles	fifth		0.05 s
+t6zm_msstore	140315EAD	vehicles	fifth		the body leans by its speed too, beside the change a frame
+t6zm_msstore	140315F0F	vehicles	times 5		20 a second
+t6zm_msstore	1403161B4	vehicles	fifth		0.05 / 2: grip
+t6zm_msstore	1403162EA	vehicles	fifth		0.05 s
+t6zm_msstore	1403163FA	vehicles	fifth		0.05 s
+t6zm_msstore	140316438	vehicles	fifth		the suspension limit, 3 * 0.05
+t6zm_msstore	1403165C5	vehicles	fifth		0.05 s
+t6zm_msstore	140316728	vehicles	square		0.05 s squared
+t6zm_msstore	140316BEB	vehicles	fifth		0.05 s
+t6zm_msstore	1403170B5	vehicles	blend		the change of speed the body leans by, smoothed by half a frame
+t6zm_msstore	140317392	vehicles	square		0.05 s squared
+t6zm_msstore	1403173C6	vehicles	fifth		0.05 s
+t6zm_msstore	1403173FE	vehicles	times 5		20 a second
+t6zm_msstore	14031742E	vehicles	fifth		0.05 s
+t6zm_msstore	1403174E2	vehicles	fifth		0.05 s
+t6zm_msstore	140317A6A	vehicles	fifth		0.05 s
+t6zm_msstore	140317AC8	vehicles	fifth		0.05 s
+t6zm_msstore	14031803A	vehicles	fifth		0.05 s
+t6zm_msstore	140318D23	vehicles	fifth		0.05 s
+t6zm_msstore	1403198F8	vehicles	fifth		0.05 s
+t6zm_msstore	140319DCC	vehicles	fifth		0.05 s
+t6zm_msstore	140319EED	vehicles	times 5		20 a second
+t6zm_msstore	14031A16F	vehicles	fifth		0.05 s
+t6zm_msstore	14031E4F4	vehicles	ms		50 ms
+t6zm_msstore	14031F488	vehicles	ms	Scr_Vehicle_Think	50 ms
+t6zm_msstore	14031F6C5	vehicles	times 5	Scr_Vehicle_Think	20 a second
+t6zm_msstore	14031F864	vehicles	fifth	Scr_Vehicle_Think	0.05 s
+t6zm_msstore	14031FDCA	vehicles	times 5	Scr_Vehicle_Think	180 * 20: the steering shown
+t6zm_msstore	14031FDD4	vehicles	times 5	Scr_Vehicle_Think	180 * 20: the steering shown
+t6zm_msstore	14031FE83	vehicles	ms	Scr_Vehicle_Think	50 ms
+t6zm_msstore	1403256A7	vehicles	fifth		0.05 s
+t6zm_msstore	1403257AF	vehicles	fifth		0.05 s
+t6zm_msstore	14032703D	vehicles	times 5		20 a second
+t6zm_msstore	1403271AD	vehicles	fifth		0.05 s
+t6zm_msstore	1403275CD	vehicles	fifth		3 * 0.05: throttle and steering follow
+t6zm_msstore	14032764E	vehicles	fifth		0.05 s
+t6zm_msstore	140327749	vehicles	times 5		360 * 20
+t6zm_msstore	140327788	vehicles	times 5		20 a second
+t6zm_msstore	14033B7BE	vehicles	ms		50 ms
+t6zm_msstore	140344BA9	turrets	fifth		0.05 s
+t6zm_msstore	140344F0D	turrets	ms		50 ms
+t6zm_msstore	14034535D	turrets	fifth		0.05 s
+t6zm_msstore	140345371	turrets	fifth		0.05 s
+t6zm_msstore	140345810	turrets	fifth		0.05 s
+t6zm_msstore	14034587C	turrets	fifth		0.05 s
+t6zm_msstore	140347C56	turrets	ms		50 ms
+t6zm_msstore	1403481DF	turrets	ms		50 ms
+t6zm_msstore	140348327	turrets	ms		50 ms
+t6zm_msstore	14034A34F	turrets	ms	G_SpawnTurret	50 ms
+t6zm_msstore	140522773	actors	ms		a new actor's first think: time + 50
+t6zm_msstore	1405229E4	actors	ms		the physics' frame of a new actor: 50 ms
+t6zm_msstore	140525E84	actors	ms		Actor_Think: the next think at time + 50
+t6zm_msstore	140525F8A	actors	ms		.. with the AI off
+t6zm_msstore	1405283AF	actors	fifth		moving out of another's way: 0.05
+t6zm_msstore	1405283B8	actors	square		.. its square: 0.0025
+t6zm_msstore	14052CD41	actors	bytes B8 67 66 66 66		a new half second every 10 thinks: time / 50 ..
+t6zm_msstore	14052CD4E	actors	bytes C1 F9 02		.. (the division's shift)
+t6zm_msstore	14052CD58	actors	bytes B8 1F 85 EB 51		.. % 10; time / 10 % 50 now
+t6zm_msstore	14052CD5F	actors	bytes C1 FA 04		.. (its shift)
+t6zm_msstore	14052CD69	actors	bytes 6B C2 32 90 90		.. (times 50)
+t6zm_msstore	14052CD7A	actors	fifth		a share of half a second's direction, x: 0.1 a think
+t6zm_msstore	14052CDA3	actors	fifth		.. y
+t6zm_msstore	14052CDCF	actors	fifth		.. x, the first of a new half second
+t6zm_msstore	14052CDEF	actors	fifth		.. y
+t6zm_msstore	14052D90C	actors	blend		climbing onto something: half the turn left, a think
+t6zm_msstore	14052D92A	actors	root		.. a quarter of the way left: 0.75 kept
+t6zm_msstore	14052E813	actors	times 5		the move as a speed: 20
+t6zm_msstore	14053707D	actors	fifth		the head's turning: 0.05
+t6zm_msstore	140537094	actors	root		the head's turning speed near its goal: 1.5 times a think
+t6zm_msstore	1405370D3	actors	fifth		.. -0.05
+t6zm_msstore	1405370ED	actors	brake		.. half as fast each think: -0.5
+t6zm_msstore	14053E657	actors	fifth		StepYaw: 0.05
+t6zm_msstore	14053EA6D	actors	fifth		the body's turn: 300 degrees a second * 0.05
+t6zm_msstore	14053EA9B	actors	fifth		.. 360, lying: * 0.05
+t6zm_msstore	14054BCAE	actors	times 5		another's move as a speed: 20
