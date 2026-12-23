@@ -313,6 +313,29 @@ if rawget(Engine, "GetStartLocsZombie") and not rawget(Engine, "T6EnhancedStartL
 		return getMaps(...)
 	end
 end
+
+-- P0155 (B0214): the scoreboard has a picture for each map of the packs that were released, and TranZit's for all others,
+-- which only TranZit's files have. The unreleased maps' own are in their pack.
+if not CoD.T6EnhancedMapPictures then
+	CoD.T6EnhancedMapPictures = {
+		zm_prototype = "faction_nacht",
+		zm_asylum = "faction_asylum",
+		zm_sumpf = "faction_sumpf",
+		zm_factory = "faction_factory",
+		zm_theater = "faction_theater",
+		zm_pentagon = "faction_pentagon",
+		zm_cosmodrome = "faction_cosmodrome",
+		zm_temple = "faction_temple",
+		zm_moon = "faction_moon"
+	}
+	local registerMaterial = RegisterMaterial
+	RegisterMaterial = function(name, ...)
+		if name == "faction_tranzit" then
+			name = CoD.T6EnhancedMapPictures[UIExpression.DvarString(nil, "mapname")] or name
+		end
+		return registerMaterial(name, ...)
+	end
+end
 )lua"
 #endif
 ;
