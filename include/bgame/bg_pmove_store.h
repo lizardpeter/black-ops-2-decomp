@@ -60,8 +60,10 @@ struct pml_t
 	vec3_t up;
 	float frametime;  // the step in seconds
 	int msec;
-	unsigned char unknown2C[0xA0 - 0x2C];  // walking .. holdrand
+	unsigned char unknown2C[0x9C - 0x2C];  // walking .. previous_velocity
+	unsigned int holdrand;
 };
+static_assert(__builtin_offsetof(pml_t, holdrand) == 0x9C, "pml_t.holdrand");  // 14064DD4B
 static_assert(__builtin_offsetof(pml_t, msec) == 0x28, "pml_t.msec");
 
 enum

@@ -1938,6 +1938,12 @@ t6mp_msstore	14065A370	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsDualWiel
 t6mp_msstore	14065B7C0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetDualWieldWeapon; tests/differential/test_bg_weapons_store.py
 t6mp_msstore	14065B990	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsAltWeaponDisableSwitching; tests/differential/test_bg_weapons_store.py
 t6mp_msstore	14065BD80	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetPerks; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14064D920	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_OffHand_HoldUse; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14064DB70	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_OffHandStart; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14064DD80	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_OffHandEnd; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14064E7D0	matches	src/bgame/bg_weapons_store.cpp	Crawl_State_In; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	14064F090	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_CheckForProne; tests/differential/test_bg_weapons_store.py
+t6mp_msstore	140657690	matches	src/bgame/bg_weapons_load_obj_store.cpp	BG_LoadWeaponFile; tests/differential/test_bg_weapons_store.py
 t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
 t6zm_msstore	1400A9AB0	matches	src/aim_assist/aim_assist.cpp	AimAssist_VirtualToScreenX (name made up; the same code as Store MP 1400A9AB0 (tools/match/twins.py)

@@ -22,6 +22,11 @@ extern const dvar_t *perk_weapMeleeMultiplier;
 #endif
 
 extern float penetrationDepthTable[NUM_PENETRATE_TYPES][NUM_SURFACE_TYPES];
+enum
+{
+	ENTITYNUM_NONE = 0x3FF,
+};
+
 T6_STATIC bool penetrationDepthTableLoaded T6_AT("", "penetrationDepthTableLoaded");
 
 static bool HasPerk(const unsigned int *perks, int perk)
@@ -218,6 +223,22 @@ static void PM_StartWeaponAnimBothGuns(playerState_s *ps, int anim)
 		return;
 	ps->weapAnim = (~ps->weapAnim & WEAPANIM_TOGGLE) | anim;
 	ps->weapAnimLeft = (~ps->weapAnimLeft & WEAPANIM_TOGGLE) | anim;
+}
+
+// Inlined: starts an animation of the right gun, unless the player is dead.
+static void PM_StartWeaponAnim(playerState_s *ps, int anim)
+{
+	if (ps->pm_type < PM_TYPE_DEAD_FIRST)
+		ps->weapAnim = (~ps->weapAnim & WEAPANIM_TOGGLE) | anim;
+}
+
+// Inlined, from bg_misc.cpp:2093: the last four events are kept, and the sequence number counts to 255.
+static void BG_AddPredictableEventToPlayerstate(int newEvent, unsigned int eventParm, playerState_s *ps)
+{
+	const int slot = ps->predictableEventSequence & 3;
+	ps->predictableEvents[slot] = newEvent;
+	ps->predictableEventParms[slot] = eventParm;
+	ps->predictableEventSequence = (ps->predictableEventSequence + 1) & 0xFF;
 }
 
 // Inlined, from qcommon/com_loadutils.cpp: the text of an info file after its identifier. Com_LoadInfoString_FastFile,
@@ -438,6 +459,116 @@ bool PM_Weapon_IsHoldingGrenade(pmove_t *pm)
 	return pm->cmd.button_bits.testBit(PM_GetWeaponFireButton(ps->weapon, pm, false));
 }
 
+// 0096CF90  bg_weapons.cpp:5707 (14064DB70)
+//
+// From holding a grenade or a piece of equipment to using it. A thing that is thrown when the button is let go waits
+// while it is held; a smoke grenade also goes when one of the four colours is chosen.
+void PM_Weapon_OffHandStart(pmove_t *pm, pml_t *pml)
+{
+	playerState_s *ps = pm->ps;
+	const WeaponDef *weapDef = BG_GetWeaponDef(ps->offHandWeapon);
+	if (weapDef->weapType == WEAPTYPE_GRENADE && !PM_WeaponAllowPlant(pm, ps->offHandWeapon, false))
+	{
+		BG_AddPredictableEventToPlayerstate(EV_CANNOTPLANT, ps->offHandWeapon.weaponData, ps);
+		PM_Weapon_OffHandEnd(ps);
+		return;
+	}
+
+	const bitarray<64> &buttons = pm->cmd.button_bits;
+	const bitarray<64> &oldButtons = pm->oldcmd.button_bits;
+	if (!weapDef->holdButtonToThrow &&
+	    (oldButtons.testBit(OFFHAND_BUTTON_FIRST) || oldButtons.testBit(OFFHAND_BUTTON_LAST)) &&
+	    (buttons.testBit(OFFHAND_BUTTON_FIRST) || buttons.testBit(OFFHAND_BUTTON_LAST)))
+	{
+		if (weapDef->offhandHoldIsCancelable && buttons.testBit(OFFHAND_CANCEL_BUTTON))
+		{
+			PM_Weapon_OffHandEnd(ps);
+			return;
+		}
+		const bool colorChosen = buttons.testBit(SMOKE_COLOR_1_BUTTON) || buttons.testBit(SMOKE_COLOR_2_BUTTON) ||
+		                         buttons.testBit(SMOKE_COLOR_4_BUTTON) || buttons.testBit(SMOKE_COLOR_3_BUTTON);
+		if (weapDef->offhandClass != OFFHAND_CLASS_SMOKE_GRENADE || !colorChosen)
+		{
+			ps->weaponDelay = 1;
+			return;
+		}
+	}
+
+	if (weapDef->isHoldUseGrenade)
+	{
+		PM_Weapon_OffHand_HoldUse(pm, pml);
+		return;
+	}
+
+	ps->smokeColorIndex = SMOKE_COLOR_NONE;
+	if (buttons.testBit(SMOKE_COLOR_1_BUTTON))
+		ps->smokeColorIndex = SMOKE_COLOR_1;
+	if (buttons.testBit(SMOKE_COLOR_2_BUTTON))
+		ps->smokeColorIndex = SMOKE_COLOR_2;
+	if (buttons.testBit(SMOKE_COLOR_4_BUTTON))
+		ps->smokeColorIndex = SMOKE_COLOR_4;
+	if (buttons.testBit(SMOKE_COLOR_3_BUTTON))
+		ps->smokeColorIndex = SMOKE_COLOR_3;
+	if (ps->smokeColorIndex != SMOKE_COLOR_NONE && weapDef->offhandClass == OFFHAND_CLASS_SMOKE_GRENADE)
+		Cbuf_AddText((LocalClientNum_t)pm->localClientNum, "-smoke\n");
+
+	ps->weaponstate = WEAPONSTATE_OFFHAND_START;
+	ps->weaponTime = BG_GetFireTime(ps->offHandWeapon);
+	ps->weapFlags |= PWF_USING_OFFHAND;
+	ps->weaponDelay = weapDef->iFireDelay;
+	PM_StartWeaponAnim(ps, WEAP_ATTACK);
+	BG_AnimScriptEvent(pm, ANIM_ET_FIREWEAPON, 0, 1, &pml->holdrand);
+}
+
+// 00966250  bg_weapons.cpp:5575 (14064D920)
+void PM_Weapon_OffHand_HoldUse(pmove_t *pm, pml_t *pml)
+{
+	playerState_s *ps = pm->ps;
+	ps->weaponTime = BG_GetWeaponDef(ps->offHandWeapon)->quickDropTime;
+	ps->weaponDelay = 0;
+	PM_StartWeaponAnim(ps, WEAP_DROP);
+	BG_AnimScriptEvent(pm, ANIM_ET_DROPWEAPON, 0, 1, &pml->holdrand);
+	ps->weapFlags |= PWF_USING_OFFHAND;
+	ps->weaponstate = WEAPONSTATE_OFFHAND_HOLDUSE;
+}
+
+// 00966400  bg_weapons.cpp:5833 (14064DD80)
+//
+// Back to the player's weapon. Of two guns only the right one's animation knows about an empty clip.
+void PM_Weapon_OffHandEnd(playerState_s *ps)
+{
+	if (!ps->weapon.weaponIdx)
+	{
+		ps->weapFlags |= PWF_OFFHAND_ENDED_UNARMED;
+		ps->weaponTime = 0;
+		ps->weaponDelay = 1;
+	}
+	else
+	{
+		const WeaponDef *weapDef = BG_GetWeaponDef(ps->weapon);
+		const bool clipEmpty = PM_WeaponClipEmpty(ps);
+		ps->weaponTime = weapDef->quickRaiseTime;
+		ps->weaponDelay = 0;
+		PM_StartWeaponAnim(ps, clipEmpty ? WEAP_EMPTY_RAISE : WEAP_QUICK_RAISE);
+		if (BG_IsDualWield(ps->weapon) && ps->pm_type < PM_TYPE_DEAD_FIRST)
+			ps->weapAnimLeft = (~ps->weapAnimLeft & WEAPANIM_TOGGLE) | WEAP_QUICK_RAISE;
+	}
+	ps->weapFlags &= ~(long long)(PWF_USING_OFFHAND | PWF_IGNORE_TRIGGER_RELEASE);
+	ps->pm_flags &= ~PMF_THROWING;
+	ps->throwBackGrenadeTimeLeft = 0;
+	ps->throwBackGrenadeOwner = ENTITYNUM_NONE;
+	ps->weaponstate = WEAPONSTATE_OFFHAND_END;
+}
+
+// 00966970  bg_weapons.cpp:6459 (14064E7D0)
+void Crawl_State_In(playerState_s *ps)
+{
+	ps->weaponstate = WEAPONSTATE_CRAWL_IN;
+	ps->weaponTime = BG_GetWeaponDef(ps->weapon)->crawlInTime;
+	ps->weaponDelay = 0;
+	PM_StartWeaponAnimBothGuns(ps, PM_WeaponClipEmpty(ps) ? WEAP_CRAWL_EMPTY_IN : WEAP_CRAWL_IN);
+}
+
 // 00966A40  bg_weapons.cpp:6483 (14064E8E0)
 void Crawl_State_Out(playerState_s *ps, int tryingToFire)
 {
@@ -446,6 +577,80 @@ void Crawl_State_Out(playerState_s *ps, int tryingToFire)
 	ps->weaponTime = tryingToFire ? weapDef->crawlOutFireTime : weapDef->crawlOutTime;
 	ps->weaponDelay = 0;
 	PM_StartWeaponAnimBothGuns(ps, PM_WeaponClipEmpty(ps) ? WEAP_CRAWL_EMPTY_OUT : WEAP_CRAWL_OUT);
+}
+
+// Inlined tests of a weapon's state in PM_Weapon_CheckForProne.
+static bool IsShootingOrMelee(int weaponstate)
+{
+	return (weaponstate >= WEAPONSTATE_FIRING && weaponstate <= WEAPONSTATE_RECHAMBERING) ||
+	       (weaponstate >= WEAPONSTATE_MELEE_INIT && weaponstate <= WEAPONSTATE_MELEE_END) ||
+	       weaponstate == WEAPONSTATE_CONTINUOUS_FIRE;
+}
+
+static bool IsCrawling(int weaponstate)
+{
+	return weaponstate >= WEAPONSTATE_CRAWL_IN && weaponstate <= WEAPONSTATE_CRAWL_OUT;
+}
+
+// 0096DD20  bg_weapons.cpp:6961 (14064F090)
+//
+// Takes the gun out of the way for a player who starts to crawl, and back for one who stops or wants to shoot.
+void PM_Weapon_CheckForProne(pmove_t *pm)
+{
+	playerState_s *ps = pm->ps;
+	if (ps->bRunLeftGun)
+		return;
+	const bool moving = pm->cmd.forwardmove || pm->cmd.rightmove;
+	if (ps->waterlevel > 3 || !pm->cmd.weapon.weaponIdx)
+		return;
+	const int state = ps->weaponstate;
+	if (IsShootingOrMelee(state) || IsShootingOrMelee(ps->weaponstateLeft))
+		return;
+	if ((state >= WEAPONSTATE_RAISING && state <= WEAPONSTATE_DROPPING_ALT) ||
+	    (state >= WEAPONSTATE_RELOAD_FIRST && state <= WEAPONSTATE_RELOAD_LAST) ||
+	    (state >= WEAPONSTATE_OFFHAND_FIRST && state <= WEAPONSTATE_SPRINT_LAST) ||
+	    (state >= WEAPONSTATE_DTP_FIRST && state <= WEAPONSTATE_DTP_LAST))
+		return;
+	if (ps->pm_flags & PMF_DTP)
+		return;
+
+	const bool limitReached = ShotLimitReached(ps, ps->weapon);
+	const bool shouldFire = PM_Weapon_ShouldBeFiring(pm, 0, true, ps->bRunLeftGun) != 0;
+	bool leftLimitReached = false;
+	bool leftShouldFire = false;
+	if (BG_IsDualWield(ps->weapon))
+	{
+		ps->bRunLeftGun = !ps->bRunLeftGun;
+		leftShouldFire = PM_Weapon_ShouldBeFiring(pm, 0, true, ps->bRunLeftGun) != 0;
+		leftLimitReached = ShotLimitReached(ps, ps->weapon);
+		ps->bRunLeftGun = !ps->bRunLeftGun;
+	}
+
+	if (((shouldFire && !limitReached) || (leftShouldFire && !leftLimitReached)) && IsCrawling(ps->weaponstate) &&
+	    ps->weaponstate != WEAPONSTATE_CRAWL_OUT)
+	{
+		Crawl_State_Out(ps, true);
+		return;
+	}
+	const bool prone = ps->pm_flags & PMF_PRONE;
+	if (!prone && ps->weaponstate >= WEAPONSTATE_CRAWL_FORWARD && ps->weaponstate <= WEAPONSTATE_CRAWL_LEFT)
+	{
+		Crawl_State_Out(ps, false);
+		return;
+	}
+	if (shouldFire && (!limitReached || IsCrawling(ps->weaponstate)))
+		return;
+	if (BG_IsDualWield(ps->weapon) && leftShouldFire && (!leftLimitReached || IsCrawling(ps->weaponstate)))
+		return;
+	if (prone && moving && !IsCrawling(ps->weaponstate))
+	{
+		Crawl_State_In(ps);
+		return;
+	}
+	if ((moving || !Dtp_CanMove(pm)) && (ps->pm_flags & PMF_PRONE))
+		return;
+	if (IsCrawling(ps->weaponstate) && ps->weaponstate != WEAPONSTATE_CRAWL_OUT)
+		Crawl_State_Out(ps, false);
 }
 
 // 009679F0  bg_weapons.cpp:8259 (140651980)

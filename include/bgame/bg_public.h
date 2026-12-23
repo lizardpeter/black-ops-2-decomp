@@ -92,7 +92,9 @@ struct playerState_s
 	int weaponDelay;      // milliseconds until its action happens (a shot, a grenade's release)
 	int weaponTimeLeft;   // the same two for a dual-wielded left gun
 	int weaponDelayLeft;
-	unsigned char unknown5C[0x6C - 0x5C];
+	unsigned char unknown5C[0x64 - 0x5C];
+	int throwBackGrenadeOwner;
+	int throwBackGrenadeTimeLeft;
 	int weaponRestrictKickTime;
 	unsigned char unknown70;
 	bool bRunLeftGun;     // PM_Weapon is running for the left gun
@@ -159,7 +161,8 @@ struct playerState_s
 	int weapAnimLeft;
 	unsigned char unknown588[0x5B8 - 0x588];
 	int waterlevel;
-	unsigned char unknown5BC[0x5EC - 0x5BC];
+	int smokeColorIndex;
+	unsigned char unknown5C0[0x5EC - 0x5C0];
 	objective_t objective[32];
 	int deltaTime;
 	unsigned char unknownBF0[0xBFC - 0xBF0];  // killCamEntity, killCamTargetEntity, introShotsFired
@@ -212,6 +215,9 @@ static_assert(__builtin_offsetof(playerState_s, chargeShotLevel) == 0x4EC, "play
 static_assert(__builtin_offsetof(playerState_s, shotsFiredFromChamber) == 0x4F0, "playerState_s.shotsFiredFromChamber");
 static_assert(__builtin_offsetof(playerState_s, waterlevel) == 0x5B8, "playerState_s.waterlevel");
 static_assert(__builtin_offsetof(playerState_s, lastWeaponAltModeSwitch) == 0x1C0, "playerState_s.lastWeaponAltModeSwitch");
+static_assert(__builtin_offsetof(playerState_s, throwBackGrenadeOwner) == 0x64, "playerState_s.throwBackGrenadeOwner");
+static_assert(__builtin_offsetof(playerState_s, throwBackGrenadeTimeLeft) == 0x68, "playerState_s.throwBackGrenadeTimeLeft");
+static_assert(__builtin_offsetof(playerState_s, smokeColorIndex) == 0x5BC, "playerState_s.smokeColorIndex");
 
 enum
 {
@@ -312,7 +318,9 @@ struct WeaponDef
 	bool unlimitedAmmo;
 	unsigned char unknown3E1[T6_OFF(0x1B, 0x1B)];
 	float damageRange[6];
-	unsigned char unknown414[T6_OFF(0x54, 0x70)];
+	unsigned char unknown414[T6_OFF(0x1C, 0x1C)];
+	int iFireDelay;
+	unsigned char unknown434[T6_OFF(0x34, 0x50)];
 	int iFireTime;
 	unsigned char unknown46C[T6_OFF(0x18, 0x18)];
 	int iBurstDelayTime;
@@ -321,7 +329,9 @@ struct WeaponDef
 	unsigned char unknown4A0[T6_OFF(0x24, 0x24)];
 	int quickDropTime;
 	int quickRaiseTime;
-	unsigned char unknown4CC[T6_OFF(0x50, 0x50)];
+	unsigned char unknown4CC[T6_OFF(0x3C, 0x3C)];
+	int crawlInTime;
+	unsigned char unknown50C[T6_OFF(0x10, 0x10)];
 	int crawlOutFireTime;
 	int crawlOutTime;
 	unsigned char unknown524[T6_OFF(0x3C, 0x3C)];
@@ -412,6 +422,8 @@ static_assert(__builtin_offsetof(WeaponDef, holdButtonToThrow) == T6_OFF(0x73E, 
 static_assert(__builtin_offsetof(WeaponDef, offhandHoldIsCancelable) == T6_OFF(0x73F, 0x963), "WeaponDef.offhandHoldIsCancelable");
 static_assert(__builtin_offsetof(WeaponDef, bUseAsMelee) == T6_OFF(0x750, 0x974), "WeaponDef.bUseAsMelee");
 static_assert(__builtin_offsetof(WeaponDef, isHoldUseGrenade) == T6_OFF(0x754, 0x978), "WeaponDef.isHoldUseGrenade");
+static_assert(__builtin_offsetof(WeaponDef, iFireDelay) == T6_OFF(0x430, 0x5E0), "WeaponDef.iFireDelay");
+static_assert(__builtin_offsetof(WeaponDef, crawlInTime) == T6_OFF(0x508, 0x6D4), "WeaponDef.crawlInTime");
 
 struct WeaponAttachment
 {

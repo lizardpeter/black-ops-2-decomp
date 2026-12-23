@@ -148,7 +148,18 @@ small = lambda mu: state["rnd"].choice((0, 0, 1, 2, 5, 40))
 any_weapon = lambda i, rnd: weapon(rnd)
 FAKES = {"BG_GetDualWieldWeapon": pick, "BG_GetAltWeapon": pick, "BG_GetWeaponForAmmoClip": pick, "BG_GetWeaponForAmmoPool": pick,
          "BG_GetFireType": fire_type, "BG_IsDualWield": truth, "BG_GetClipSize": small, "PM_WeaponAmmoAvailable": small,
-         "ShotLimitReached": truth, "BG_IsAltSwitch": truth, "BG_IsAltWeaponDisableSwitching": truth}
+         "BG_IsAltSwitch": truth, "BG_IsAltWeaponDisableSwitching": truth}
+
+
+def limit(mu):
+    """ShotLimitReached answers for the gun that runs: its answer, and which gun that was, show."""
+    left = mu.mem_read(PS + 0x71, 1)[0]
+    state["w"].m.program_write(POOL + 0xE000 + state["n"], bytes([1 + left]))
+    state["n"] += 1
+    return state["rnd"].randrange(2)
+
+
+FAKES["ShotLimitReached"] = limit
 STRNCMP = "api-ms-win-crt-string-l1-1-0.dll!strncmp"
 
 
@@ -190,6 +201,59 @@ CASES = [
          seeds=900, fakes={"PM_GetWeaponFireButton": button}),
     case("PM_Weapon_IsHoldingGrenade", {0: PM}, seeds=600),
     case("Crawl_State_Out", {0: PS, 1: lambda i, rnd: rnd.randrange(3)}, seeds=600, inlined=("PM_WeaponAmmoAvailable",)),
+]
+
+
+def offhand(w, rnd):
+    world(w, rnd)
+    for k in range(8):
+        at = DEFS + 0x1000 * k
+        w.write(at + 0x34, i32(rnd.choice((1, 1, 6, 2))))
+        w.write(at + 0x7C, i32(rnd.choice((1, 2, 2, 3))))
+        w.write(at + 0x962, bytes([rnd.randrange(2), rnd.randrange(2)]))
+        w.write(at + 0x978, bytes([rnd.random() < 0.2]))
+        w.write(at + 0x5E0, i32(rnd.randrange(1, 900)))
+        w.write(at + 0x690, i32(rnd.randrange(1, 900), rnd.randrange(1, 900)))
+        w.write(at + 0x6D4, i32(rnd.randrange(1, 900)))
+    if rnd.random() < 0.1:
+        w.write(PS + 0x1B8, i32(0x300))  # attachments of no weapon
+    w.write(PS + 0xC, i32(0xFFFFFFFF))
+    w.write(PS + 0x64, i32(5, 6))
+    w.write(PS + 0x158, struct.pack("<h", rnd.choice((0, 1, 2, 3, 6, 254, 255, 256, -1))))
+    bits = lambda some: i32(sum(bit for bit in some[0] if rnd.random() < 0.3), sum(bit for bit in some[1] if rnd.random() < 0.3))
+    w.write(PM + 0xC, bits(((0x10000, 0x20000, 0x20000, 1, 2, 0x40000), (0x4000, 0x80000000, 0x40000000, 0x20000000))))
+    w.write(PM + 0x48, bits(((0x10000, 0x20000, 0x8000, 0x40000), (0x30000,))))
+    w.write(PM + 0x264, i32(rnd.randrange(2)))
+
+
+def prone(w, rnd):
+    world(w, rnd)
+    other = (0, 9, 0xA, 0x29, 0x30, 0x34, 0x3A, 0x41, -1)
+    crawl = (0x3B, 0x3C, 0x3D, 0x3F, 0x40)
+    any_state = rnd.randrange(-1, 0x44)
+    w.write(PS + 0x1D0, i32(rnd.choice(crawl + other) if rnd.random() < 0.85 else any_state,
+                            rnd.choice((0, 0x3B)) if rnd.random() < 0.9 else rnd.randrange(-1, 0x44)))
+    w.write(PS + 0x71, bytes([rnd.random() < 0.05]))
+    w.write(PS + 0xC, i32(rnd.choice((0, 0, 1, 1, 0xFFDFFFFF, 0xFFDFFFFE, 0x200001))))
+    w.write(PS + 0x5B8, i32(rnd.choice((0, 1, 2, 3, 3, 4, 0))))
+    w.write(PM + 0x20, i32(rnd.choice((0x101, 1, 5, 7, 7, 7, 0x100))))
+    w.write(PM + 0x2C, rnd.choice((b"\0\0", b"\x7f\0", b"\0\x81", b"\x01\x01")))
+
+
+def can_move(mu):
+    """Dtp_CanMove may end a dive and with it the prone flag."""
+    if state["rnd"].random() < 0.3:
+        state["w"].m.program_write(PS + 0xC, i32(state["rnd"].randrange(2)))
+    return state["rnd"].randrange(2)
+
+
+CASES += [
+    case("PM_Weapon_OffHandStart", {0: PM, 1: POOL + 0x5800}, setup=offhand, seeds=1000, fakes={"PM_WeaponAllowPlant": lambda mu: state["rnd"].random() < 0.8},
+         observe={"Cbuf_AddText": "is"}),
+    case("PM_Weapon_OffHand_HoldUse", {0: PM, 1: POOL + 0x5800}, setup=offhand, seeds=60),
+    case("PM_Weapon_OffHandEnd", {0: PS}, setup=offhand, inlined=("PM_WeaponAmmoAvailable",)),
+    case("Crawl_State_In", {0: PS}, setup=offhand, inlined=("PM_WeaponAmmoAvailable",)),
+    case("PM_Weapon_CheckForProne", {0: PM}, setup=prone, seeds=2500, fakes={"PM_Weapon_ShouldBeFiring": truth, "Dtp_CanMove": can_move}),
 ]
 
 
@@ -238,6 +302,35 @@ def flame_tables(w, rnd):
         w.u64(0x14265DFC0 + 8 * k, POOL + 0xA000 + 0x220 * k)
 
 
+FILE = POOL + 0xE100  # the buffer weapon files are read into
+
+
+def weapon_file(w, rnd):
+    world(w, rnd)
+    body = rnd.choice((b"\\displayName\\M16", b"", b"\\a\\\"b\"", b"\\a\\b;c", b"\\x\\y"))
+    state["file"] = rnd.choice((b"WEAPONFILE",) * 5 + (b"WEAPONFILX", b"MODELFILE\0", b"")) + body
+    state["size"] = rnd.choice((len(state["file"]), len(state["file"]), 0x5009, 0x500A, 0x5100, -1, 0x4000)) if state["file"][10:] else 10
+    state["handle"] = rnd.choice((1, 3, 64)) if state["size"] >= 0 or rnd.random() < 0.5 else 0
+    state["at"] = 0
+    w.write(0x142155E08, i32(0))
+    for h in (0, state["handle"]):
+        w.write(0x142158F40 + 0x130 * h, b"\x55" * 0x130)
+
+
+def open_file(mu):
+    state["w"].m.program_write(mu.reg_read(UC_X86_REG_RDX), struct.pack("<Q", state["handle"]))
+    return state["size"]
+
+
+def read_file(mu):
+    m = state["w"].m
+    to, n = m._arg(mu, 0, "q"), m._arg(mu, 1, "i") & 0xFFFFFFFF
+    data = state["file"][state["at"]:state["at"] + n]
+    state["at"] += n
+    m.program_write(to, data)
+    return len(data)
+
+
 variant_or_null = lambda mu: 0 if state["rnd"].random() < 0.5 else VARIANTS + 0x400 * state["rnd"].randrange(8)
 # BG_LoadWeaponVariantDefInternal: the Store's does not read its first argument, the folder, and its caller leaves it unset
 CASES += [
@@ -251,6 +344,11 @@ CASES += [
     case("SetConfigString", {0: POOL + 0xC000}, seeds=40, strings=("", "a", "weapon_mp", "x" * 300),
          fakes={"Hunk_AllocLowAlign": lambda mu: POOL + 0xD000}),
     case("BG_GetFlameTable", {}, setup=flame_tables, seeds=200, strings=("flame_a", "Flame_b", "none", "")),
+    # the handle's address is the caller's stack
+    case("BG_LoadWeaponFile", {1: FILE}, setup=weapon_file, seeds=300, strings=("weapons/mp/m16_mp",), imports={**IMPORTS, STRNCMP: (strncmp, 3)},
+         fakes={"FS_GetCurrentThread": lambda mu: state["rnd"].choice((0, 1, 2, 3, 4, 6)), "FS_FOpenFileReadForThread": open_file,
+                "FS_Read": read_file},
+         observe={"FS_FOpenFileReadForThread": "sxi"}),
     case("BG_LoadDefaultWeaponVariantDef", {}, seeds=4, observe={"DB_FindXAssetHeader": "isbi"}),
     case("BG_ClearWeaponDef", {}, seeds=40, calls={"Set@WeaponVariantDefHash": "v:qi"},
          fakes={"BG_LoadDefaultWeaponVariantDef": lambda mu: VARIANTS + 0x400 * state["rnd"].randrange(8)}),

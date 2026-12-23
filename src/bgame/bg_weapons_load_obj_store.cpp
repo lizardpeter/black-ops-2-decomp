@@ -7,6 +7,7 @@
 #include "bgame/bg_weapons_store.h"
 #include "database/db_registry.h"
 #include "t6_static.h"
+#include "universal/com_files_store.h"
 
 #include <string.h>
 
@@ -68,6 +69,52 @@ flameTable *BG_GetFlameTable(const char *folder, const char *name)
 			return bg_flameTables[i];
 	}
 	return BG_LoadFlameTableInternal(folder, name);
+}
+
+// Inlined, from universal/com_files.cpp:6059: FS_FOpenFileByMode for reading. The size of the file, -1 for none.
+static int FS_FOpenFileRead(const char *qpath, long long *f)
+{
+	store_142155E08 = 1;
+	const FsThread thread = FS_GetCurrentThread();
+	int fileSize = -1;
+	if (thread == FS_THREAD_INVALID)
+		*f = 0;
+	else
+		fileSize = FS_FOpenFileReadForThread(qpath, f, thread);
+	if (*f)
+	{
+		fsh[*f].fileSize = fileSize;
+		fsh[*f].streamed = 0;
+	}
+	fsh[*f].handleSync = 0;
+	return fileSize;
+}
+
+// 00975EE0  bg_weapons_load_obj.cpp:3068 (140657690)
+//
+// Reads a weapon's file without its identifier into a buffer of WEAPON_FILE_BUFFER_SIZE bytes. The server prints a
+// warning for each thing that can be wrong with it; the Store only returns false.
+bool BG_LoadWeaponFile(const char *szFileName, char *szBuffer)
+{
+	const char *const identifier = "WEAPONFILE";
+	const int identifierLength = 10;
+	long long hFile;
+	int fileLength = FS_FOpenFileRead(szFileName, &hFile);
+	if (fileLength < 0)
+		return false;
+	FS_Read(szBuffer, identifierLength, hFile);
+	szBuffer[identifierLength] = '\0';
+	fileLength -= identifierLength;
+	if (strncmp(szBuffer, identifier, identifierLength) || fileLength >= WEAPON_FILE_BUFFER_SIZE)
+	{
+		FS_FCloseFile((int)hFile);
+		return false;
+	}
+	memset(szBuffer, 0, WEAPON_FILE_BUFFER_SIZE);
+	FS_Read(szBuffer, fileLength, hFile);
+	szBuffer[fileLength] = '\0';
+	FS_FCloseFile((int)hFile);
+	return !strchr(szBuffer, '"') && !strchr(szBuffer, ';');  // Info_Validate
 }
 
 // 00975FF0  bg_weapons_load_obj.cpp:3243 (inlined in BG_ClearWeaponDef 1406546B0)
