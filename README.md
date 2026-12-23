@@ -51,7 +51,8 @@ The [local service](docs/enhanced-build.md#local-demonware-service) saves profil
 
 **Snapshot rate and simulation rate are separate.** At `sv_snapshotRate 125`, use `sv_network_fps 200` before the
 host starts. The host can send extra updates between game frames. Scripts and killcam recording still
-advance at 20 Hz; Zombies' AI moves in 10 ms steps when the rate is above 20. The [timing notes](docs/tick-rate.md) explain what the engine ties to a 50 ms frame.
+advance at 20 Hz; in Zombies, everything that moves
+goes in 10 ms ticks when the rate is above 20. The [timing notes](docs/tick-rate.md) explain what the engine ties to a 50 ms frame.
 
 ## SIMD and Vulkan
 
@@ -178,7 +179,7 @@ The [patch ledger](records/patches.tsv) lists the affected builds, functions and
 | [P0059](tests/enhanced/test_command_rate.py) | **Short taps** | Keep sampling every frame. Replace a same-millisecond unsent command only when doing so preserves the earlier press. |
 | [P0060](tests/enhanced/test_snapshot_round.py) | **Host updates** | Schedule additional snapshots and lag compensation samples between game frames without speeding up scripts or killcams. |
 | [P0165](tests/enhanced/test_snapshot_send.py) | **Updates for online players** | Let the faster host updates reach the other players of an online lobby, not only the host and LAN players. Falls back to the original rate while the host struggles. |
-| [P0163](tests/enhanced/test_ai_steps.py) | **Zombie movement** | Above 20 updates a second, move zombies in 10 ms steps so every update shows them moving. Use `sv_snapshotRate 100`. |
+| [P0163](tests/enhanced/test_game_tick.py) | **World movement** | Zombies: above 20 updates a second, move zombies, vehicles and projectiles 100 times a second so every update shows them moving. Scripts keep their timing. Use `sv_snapshotRate 100`. |
 | [P0036](tests/enhanced/test_connection_interrupted.py) | **Disconnect warning** | Keep the acknowledgement window at 2,116 ms across frame rates. |
 
 </details>

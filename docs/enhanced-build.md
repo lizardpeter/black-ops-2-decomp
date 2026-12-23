@@ -409,10 +409,11 @@ reached only the host and LAN players: the original keeps everyone else in an on
 pings are bad. The host's upload grows with the rate. Store MP and ZM (`docs/tick-rate.md`,
 `tests/enhanced/test_snapshot_send.py`).
 
-**P0163, zombies that move in every snapshot.** With P0060's faster snapshots, zombies still moved only in the 50 ms
-game frames, so on clients they stood still and jumped (B0247). While `sv_snapshotRate` is above 20 their animation,
-thinking and movement run in 10 ms steps; 100 is the rate that fits. Speeds, scripts and the default rate are
-unchanged. Store ZM (`docs/tick-rate.md`, `tests/enhanced/test_ai_steps.py`).
+**P0163, a world that moves in every snapshot.** With P0060's faster snapshots, everything but players still moved only
+in the 50 ms game frames, so on clients it stood still and jumped (B0247). While `sv_snapshotRate` is above 20, the
+moving half of the game frame (zombies, vehicles, missiles, movers, items) runs in 10 ms ticks and the script half
+keeps its 50 ms; 100 is the rate that fits. Speeds, scripts and the default rate are unchanged. Store ZM
+(`docs/tick-rate.md`, `tests/enhanced/test_game_tick.py`).
 
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
