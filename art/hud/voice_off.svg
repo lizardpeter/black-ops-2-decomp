@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<title>Muted</title>
+	<defs>
+		<filter id="soft" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.9"/></filter>
+		<linearGradient id="in" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="28">
+			<stop offset="0" stop-color="#737473"/>
+			<stop offset="0.3" stop-color="#737473"/>
+			<stop offset="0.45" stop-color="#626262"/>
+			<stop offset="0.6" stop-color="#626262"/>
+			<stop offset="0.7" stop-color="#737473"/>
+			<stop offset="1" stop-color="#737473"/>
+		</linearGradient>
+	</defs>
+	<path fill="none" stroke="#000000" stroke-width="2.6" stroke-opacity="0.6" filter="url(#soft)" d="M3.5 13.5H6.8L14.5 4.9V27.1L6.8 18.5H3.5Z"/>
+	<path fill="url(#in)" d="M3.5 13.5H6.8L14.5 4.9V27.1L6.8 18.5H3.5Z"/>
+	<path fill="#626262" d="M15 14H16V18H15Z"/>
+	<path fill="none" stroke="#b6b6b6" stroke-width="1" d="M3.5 13.5H6.8L14.5 4.9V27.1L6.8 18.5H3.5Z"/>
+	<path fill="none" stroke="#b6b6b6" stroke-width="1" d="M15 13.5H16.5V18.5H15"/>
+	<path fill="none" stroke="#000000" stroke-width="2.5" stroke-opacity="0.85" d="M17.97 11.25C19.05 11.92 19.86 12.95 20.28 14.15C20.71 15.35 20.71 16.65 20.28 17.85C19.86 19.05 19.05 20.08 17.97 20.75"/>
+	<path fill="none" stroke="#000000" stroke-width="2.5" stroke-opacity="0.85" d="M19.04 8.41C20.88 9.39 22.31 11.01 23.05 12.96C23.78 14.92 23.78 17.08 23.05 19.04C22.31 20.99 20.88 22.61 19.04 23.59"/>
+	<path fill="none" stroke="#000000" stroke-width="2.5" stroke-opacity="0.85" d="M19.72 5.4C22.46 6.63 24.63 8.87 25.76 11.65C26.88 14.44 26.88 17.56 25.76 20.35C24.63 23.13 22.46 25.37 19.72 26.6"/>
+	<path fill="none" stroke="#b6b6b6" stroke-width="1.15" d="M17.97 11.25C19.05 11.92 19.86 12.95 20.28 14.15C20.71 15.35 20.71 16.65 20.28 17.85C19.86 19.05 19.05 20.08 17.97 20.75"/>
+	<path fill="none" stroke="#b6b6b6" stroke-width="1.15" d="M19.04 8.41C20.88 9.39 22.31 11.01 23.05 12.96C23.78 14.92 23.78 17.08 23.05 19.04C22.31 20.99 20.88 22.61 19.04 23.59"/>
+	<path fill="none" stroke="#b6b6b6" stroke-width="1.15" d="M19.72 5.4C22.46 6.63 24.63 8.87 25.76 11.65C26.88 14.44 26.88 17.56 25.76 20.35C24.63 23.13 22.46 25.37 19.72 26.6"/>
+	<path fill="none" stroke="#000000" stroke-width="5" stroke-opacity="0.5" filter="url(#soft)" d="M8.8 8.6L23.8 23.4M23.8 8.6L8.8 23.4"/>
+	<path fill="none" stroke="#ff0000" stroke-width="3.8" d="M9.2 9L23.4 23M23.4 9L9.2 23"/>
+</svg>

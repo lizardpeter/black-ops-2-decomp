@@ -8,7 +8,19 @@ NAME = "R_DrawSurfsDepthOnly"
 
 
 def check_depth_only_the_rest_is_the_original(ctx):
-    assert fc.same(ctx, rs, NAME) > 60
+    # from a clock with no entity's time left standing: that is P0125's, test_draw_lists.py
+    c = fc.case(rs, NAME)
+
+    def clean(setup):
+        def run(w):
+            setup(w)
+            w.write(rs.SOURCE_STATE + 0x1B48, bytes(4))
+        return run
+    inputs = [dict(inp, setup=clean(inp["setup"])) for inp in c["inputs"]]
+
+    class Cases:
+        CASES = [dict(c, inputs=inputs)]
+    assert fc.same(ctx, Cases, NAME) > 60
 
 
 def check_depth_only_skips_unknown_types(ctx):
