@@ -61,9 +61,8 @@ def world(w, rnd):
         w.write(variant + 0x210, bytes([flag()]))
         w.write(variant + 0x214, i32(rnd.choice((-3, 0, 1, 2, 7, 30, 31, 200, 0x7FFFFFFF))))
         w.write(variant + 0x294, i32(rnd.getrandbits(32), rnd.getrandbits(32)))
-        for i in range(64):
-            w.u64(slots + 8 * i, 0 if rnd.random() < 0.2 else ATTACHMENTS + 0x200 * rnd.randrange(6))
-            w.u64(slots + 0x200 + 8 * i, 0 if rnd.random() < 0.25 else UNIQUES + 0x280 * rnd.randrange(6))
+        w.write(slots, struct.pack("<128Q", *(0 if rnd.random() < 0.2 else ATTACHMENTS + 0x200 * rnd.randrange(6) for _ in range(64)),
+                                   *(0 if rnd.random() < 0.25 else UNIQUES + 0x280 * rnd.randrange(6) for _ in range(64))))
         w.write(at, bytes(0xC40))
         w.write(at + 0x30, i32(rnd.randrange(3), rnd.choice((0, 1, 1, 2, 5, 6, 6, 7))))
         w.write(at + 0x44, i32(rnd.choice((0, 1, 2, 3, 3, 3, 4, 5, 5))))
