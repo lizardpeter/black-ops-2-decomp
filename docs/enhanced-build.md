@@ -718,6 +718,51 @@ layout puts them). Leave the top of its `Content\` (`MicrosoftGame.config`, `app
 logos, `gamelaunchhelper.exe`) alone: those are the DLC package's own identity. The game's loaders look in a mounted
 DLC folder first and fall back to the game's own folders, so the merged files are found without a mount.
 
+## The unreleased Zombies maps
+
+**P0150 to P0154.** The enhanced Zombies build offers the nine maps of the never released fifth map pack when the player
+has put their files in the game's folder. The repo has no map files. All nine have been run in the real
+game under Wine: they start, zombies come and kill, the round ends with its scoreboard, and Five was started from the
+menus. Town, an official map, plays as before with the pack there.
+
+The files come from the community PC port ("Zombies Declassified", Beta 2), converted once:
+
+    python tools/assets/zombies_dlc5.py <game folder> <port folder> [zm_prototype ...]
+
+- **The pack.** The game's own start-up loads `<pack>_load_zm` for every pack the player owns. The exe still has DLC 5
+  in that list, with its flag (0x100) and name, but never registers it. P0150 registers it when
+  `zone\all\dlc5_load_zm.ff` is there. That file is the port's `mod_load.ff`: the map table with all nine maps, their
+  start locations, names, loading screens and map pictures. The converter gives its list of image files the zone's
+  new name, since the game looks the list up by that. The game loads the packs only once the map menu has been opened,
+  after it has made its list of maps, so P0150 has this one loaded and the maps listed as soon as the menus are there.
+- **Which file counts.** `patch_zm` (rank 0x41) is above a pack's zone (0x36) and a map (0x39) when both have something
+  of the same name (B0208), so the menus would go on showing its tables. P0152 puts this pack's zone, and a map of the
+  nine while it is loaded, above it. Where the pack has a script that `patch_zm` has too, the converter keeps
+  `patch_zm`'s in the pack, so official maps run on their own scripts, and puts the port's in the nine maps.
+- **Missing weapons.** Each map lacks one to four of the second weapons its attachments name, and the original ends
+  the game over one (B0209). P0153 leaves such an attachment without its second weapon.
+- **Memory.** The game has 512 MB for all of a map's data (B0210), and Shi No Numa, Shangri-La and Moon need more.
+  P0154 makes it 1 GB.
+- **Start locations.** The game has room for 16 and its own table fills them (B0212); with the nine maps there are 20.
+  It also reads the tables before the packs are loaded (B0213). P0151 has the menus read the table itself.
+- **The maps.** A map the exe's built-in list (140911060) does not have counts as one of the base game's, so nothing
+  refuses to start it (1401B5DC0). Zones a map does not come with (`so_zclassic_<map>`, `faction_<name>_zm`) are
+  skipped, as the game does for any that is not there.
+- **The port's scripts.** 72 loose scripts fix and add to the maps, and Plutonium compiles and starts them for the
+  port. Here they are compiled beforehand (docs/assets/gsc.md) and put into each map's zone, with one more script that
+  starts them, which the map's own script includes. The game finds, links and runs them as it does its own. Where they
+  replace a function of `patch_zm` (`_zm_weapons`, on two maps), the map has a changed copy of that script,
+  which with P0152 is used while the map is loaded and at no other time. One difference: a
+  script's `main` runs after the map's here, before it in the port. Theirs replace functions, which is already done by
+  then, and set a dvar.
+- **Still open:** in Ascension's first room two panels are plain white. The maps' images are all there apart from
+  weapon camouflage and one puff of smoke, so it is not a missing file. Some pictures on Der Riese's scoreboard are
+  white. The maps' sound has not been listened to. Solo Play and Public Match list the maps only with playlists that
+  have them.
+- **Not used:** the port's two loose menu scripts (`mainlobby.lua`, `scoreboard.lua`). The port's own map
+  selection script is not used either: `patch_ui_zm`, where the original is, outranks a pack's zone, and P0151 does
+  what it changed.
+
 ## Local Demonware service
 
 The enhanced build runs Demonware itself, inside `t6_enhanced.dll` (`t6_enhanced_zm.dll` for Zombies): there is no

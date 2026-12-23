@@ -69,7 +69,10 @@ typedef bool XPackageEnumerationCallback(void *context, const XPackageDetails *d
 
 constexpr int packageKindGame = 0, packageKindContent = 1;
 
-bool SeasonPassInstalled()
+}  // namespace
+
+// Whether the game's folder (where the exe is) has the file; `file` is relative to it.
+bool Content_GameHasFile(const wchar_t *file)
 {
 	wchar_t path[300];
 	DWORD n = GetModuleFileNameW(nullptr, path, 260);
@@ -77,13 +80,20 @@ bool SeasonPassInstalled()
 		--n;
 	if (!n)
 		return false;
-	const wchar_t file[] = L"zone\\all\\seasonpass.ipak";
-	for (unsigned i = 0; i < sizeof(file) / sizeof(*file); ++i)
-		path[n + i] = file[i];
+	do
+	{
+		if (n >= sizeof(path) / sizeof(*path))
+			return false;
+		path[n++] = *file;
+	} while (*file++);
 	const DWORD attributes = GetFileAttributesW(path);
 	return attributes != 0xFFFFFFFFu && !(attributes & 0x10);
 }
-}  // namespace
+
+static bool SeasonPassInstalled()
+{
+	return Content_GameHasFile(L"zone\\all\\seasonpass.ipak");
+}
 
 // The game's own callback for one associated product (Store MP 1403508A0; the name is ours)
 bool Content_OnStoreProduct(const XStoreProduct *product, void *context);
