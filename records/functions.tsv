@@ -2152,6 +2152,11 @@ t6mp_msstore	14032DC00	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_S
 t6mp_msstore	14032DF20	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_SetSeatOccupied; tests/differential/test_vehicle_commands.py
 t6mp_msstore	14032EF00	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_IsVehicleImmuneToDamage; tests/differential/test_vehicle_commands.py
 t6mp_msstore	14032F060	matches	src/game/g_vehicle_script_cmd_store.cpp	CMD_VEH_SetVehicleAvoidance; tests/differential/test_vehicle_commands.py
+t6mp_msstore	140276860	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	PlayerCmd_BotSetDefaultClass; tests/differential/test_client_script_commands.py
+t6mp_msstore	14027DD90	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	SetClientDvar; tests/differential/test_client_script_commands.py
+t6mp_msstore	1402D39F0	matches	src/game_mp/g_utils_mp_store.cpp	ScrCmd_PlaySoundWithNotify; tests/differential/test_vehicle_commands.py
+t6mp_msstore	1405443B0	matches	src/game/actor_script_cmd_store.cpp	ActorCmd_PredictOriginAndAngles; tests/differential/test_actor_commands.py
+t6mp_msstore	140551CD0	matches	src/game/pathnode_store.cpp	Scr_CanClaimNode; tests/differential/test_actor_commands.py
 t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
 t6zm_msstore	1400A9AB0	matches	src/aim_assist/aim_assist.cpp	AimAssist_VirtualToScreenX (name made up; the same code as Store MP 1400A9AB0 (tools/match/twins.py)

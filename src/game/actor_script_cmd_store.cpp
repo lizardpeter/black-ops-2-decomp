@@ -16,6 +16,8 @@ bool Actor_GetAnglesToLikelyEnemyPath(actor_t *self);
 int Actor_PushState(actor_t *self, ai_state_t eNewState);
 void Actor_KillAnimScript(actor_t *self);
 int Actor_TrimPathToAttack(actor_t *self);
+void Actor_UpdateAnglesAndDelta(actor_t *self);
+void Actor_DoMove(actor_t *self);
 bool Actor_KeepClaimedNode(actor_t *self);
 // the Store dropped the server's fourth argument, a distance
 bool Actor_CanSeePointFrom(actor_t *self, const vec3_t &from, const vec3_t &to, int ignoreEntNum);
@@ -307,6 +309,66 @@ void ActorCmd_AllowedStances(scr_entref_t entref)
 		self->eAllowedStances = STANCE_ANY;
 		SCR_ERROR("no allowed stances given");
 	}
+}
+
+// server/sv_game.cpp's SV_DObjInitServerTime with xanim/xanim.cpp's DObjInitServerTime (inlined): the entity's
+// animations up to a time
+struct XAnimState
+{
+	float currentAnimTime;
+	float oldTime;
+	short cycleCount;
+	short oldCycleCount;
+	float goalTime;
+	float goalWeight;
+	float weight;
+	float rate;
+	bool instantWeightChange;
+};
+struct XAnimTree_s
+{
+	void *anims;
+	unsigned short children;
+	// not read further yet
+};
+struct DObj
+{
+	XAnimTree_s *tree;
+	unsigned char unknown8[0x90 - 8];
+};
+extern "C" unsigned char objBuf[];  // DObj [], as cl_parse.h declares it
+extern short serverObjMap[MAX_GENTITIES];
+void XAnimUpdateOldTime(DObj *obj, unsigned int infoIndex, XAnimState *syncState, float dtime, bool parentHasTimeForParent,
+                        bool *childHasTimeForParent);
+static void SV_DObjInitServerTime(const gentity_t *ent, float dtime)
+{
+	short handle = serverObjMap[ent->s.number];
+	if (!handle)
+		return;
+	DObj *obj = &reinterpret_cast<DObj *>(objBuf)[handle];
+	if (!obj->tree || !obj->tree->children)
+		return;
+	XAnimState syncState;
+	syncState.currentAnimTime = 0.0f;
+	syncState.cycleCount = 0;
+	bool childHasTime;
+	XAnimUpdateOldTime(obj, obj->tree->children, &syncState, dtime, true, &childHasTime);
+}
+
+// 0088BA20  game/actor_script_cmd.cpp:3433 (1405443B0, with Actor_PredictOriginAndAngles inlined): one 50 ms frame on
+void ActorCmd_PredictOriginAndAngles(scr_entref_t entref)
+{
+	StoreActor *self = GetActor(entref);
+	if (self->ent->tagInfo)
+		SCR_ERROR("cannot predict when linked to an entity");
+	if (self->eScriptSetAnimMode == AI_ANIM_NOPHYSICS)
+		SCR_ERROR("cannot predict when using no physics");
+	self->eAnimMode = self->eScriptSetAnimMode ? self->eScriptSetAnimMode : AI_ANIM_USE_BOTH_DELTAS;
+	self->bUseGoalWeight = true;
+	const gentity_t *ent = self->ent;
+	Actor_UpdateAnglesAndDelta(ToActor(self));
+	Actor_DoMove(ToActor(self));
+	SV_DObjInitServerTime(ent, 0.05f);
 }
 
 // 0088B890  game/actor_script_cmd.cpp:3396 (140544220, with Actor_SetDesiredAngles inlined): there in one 50 ms frame

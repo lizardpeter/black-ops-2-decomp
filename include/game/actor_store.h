@@ -18,7 +18,11 @@ enum ai_traverse_mode_t
 	AI_TRAVERSE_NOGRAVITY = 2,
 	AI_TRAVERSE_NOCLIP = 3,
 };
-enum ai_animmode_t { AI_ANIM_NOPHYSICS = 8 };
+enum ai_animmode_t
+{
+	AI_ANIM_USE_BOTH_DELTAS = 4,
+	AI_ANIM_NOPHYSICS = 8,
+};
 enum ai_stance_e
 {
 	STANCE_BAD = 0,
@@ -154,7 +158,9 @@ struct StoreActor
 	unsigned short animScriptName;
 	unsigned char unknown5F2[0x5F8 - 0x5F2];
 	ai_traverse_mode_t eTraverseMode;
-	unsigned char unknown5FC[0x604 - 0x5FC];
+	unsigned char unknown5FC[0x600 - 0x5FC];
+	bool bUseGoalWeight;
+	unsigned char unknown601[0x604 - 0x601];
 	int eAnimMode;
 	int eScriptSetAnimMode;
 	unsigned char unknown60C[0x61C - 0x60C];

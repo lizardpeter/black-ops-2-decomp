@@ -3,8 +3,12 @@
 #define T6_SOURCE "game_mp/g_client_script_cmd_mp.cpp"
 #ifdef T6_STORE
 #include "bgame/bg_pmove_store.h"
+#include "bgame/bg_unlockables_store.h"
 #include "bgame/bg_weapons_store.h"
 #include "game/g_script_args_store.h"
+#include "t6_static.h"
+
+#include <string.h>
 
 void ClientSpawn(gentity_t *ent, const vec3_t &spawn_origin, const vec3_t &spawn_angles);
 gentity_t *Drop_Weapon(gentity_t *ent, Weapon weapon, unsigned char weaponModel, unsigned int tag);
@@ -31,10 +35,13 @@ int Bot_GetThreats(const bot_t *bot, float fov, bot_threat_t *threatList, int ma
 bool G_BotSightTrace(const client_t *cl, const gentity_t *ent, const vec3_t &point);
 // the Store added the last argument
 void G_GetPlayerBodyViewOrigin(const playerState_s *ps, vec3_t &origin, int unknown);
+enum dvar_cmd_t : int;  // which of the client dvars scripts may set
 pathnode_t *Scr_GetPathnode(scriptInstance_t inst, unsigned int index);
 // name made up: _snprintf with the old C runtime's ending, no terminator when the text fills the buffer
 extern "C" int _snprintf_legacy(char *buffer, size_t count, const char *format, ...);
 extern const dvar_t *sv_running;
+int BG_UnlockablesGetClassIndexFromName(const char *className);
+CACRoot Scr_GetCACRoot(gentity_t *ent, loadoutClass_t customClass);
 
 enum
 {
@@ -463,6 +470,38 @@ void PlayerCmd_BotClearLookAt(scr_entref_t entref)
 		level.bots[cl->gentity->s.number].flags &= ~BOT_LOOK_AT;
 }
 
+// 00957320  bgame/bg_unlockable_items_mp.cpp:4466 (inlined with resetKillstreaks set): the class's own item in each slot,
+// or the slot's default
+static void BG_UnlockablesEquipDefaultClass(const CACRoot &cacRoot, int customClass, int defaultClass)
+{
+	for (int slot = 0; slot < LOADOUTSLOT_COUNT; ++slot)
+	{
+		int itemIndex = s_unlockableItems.defaultClassLoadouts[defaultClass][slot];
+		if (itemIndex == -1)
+			itemIndex = s_unlockableItems.defaultItems[slot];
+		if (s_loadoutNames[slot])
+			BG_UnlockablesSetLoadoutItem(cacRoot, customClass, slot, itemIndex);
+	}
+}
+
+// 005C8040 (140276860)
+void PlayerCmd_BotSetDefaultClass(scr_entref_t entref)
+{
+	gentity_t *ent = GetCommandPlayer(entref);
+	if (!svs.clients[ent->s.number].bIsTestClient)
+	{
+		SCR_ERROR(va(BOT_ERROR("BotSetDefaultClass"), ent->client->name));
+		return;
+	}
+	int customClass = Scr_GetInt(SCRIPTINSTANCE_SERVER, 0);
+	const char *name = Scr_GetString(SCRIPTINSTANCE_SERVER, 1);
+	int defaultClass = BG_UnlockablesGetClassIndexFromName(name);
+	if (defaultClass == -1)
+		SCR_ERROR(va("BotSetDefaultClass(): unknown class name %s", name));
+	const CACRoot cacRoot = Scr_GetCACRoot(ent, static_cast<loadoutClass_t>(customClass));
+	BG_UnlockablesEquipDefaultClass(cacRoot, customClass, defaultClass);
+}
+
 // 005C86F0 (140277480)
 void PlayerCmd_BotLeaveGame(scr_entref_t entref)
 {
@@ -546,6 +585,37 @@ void PlayerCmd_RecordMedal(scr_entref_t entref)
 	gentity_t *ent = GetCommandPlayer(entref);
 	if (IsMatchRecorded())
 		MatchRecorder_RecordScoreEvent(ent->client, Scr_GetString(SCRIPTINSTANCE_SERVER, 0));
+}
+
+// 005CC1E0  (inlined): what a server command can't carry in quotes, and the apostrophe of Windows' own character set,
+// become plain apostrophes
+static void CleanStringForNetwork(const char *inString, char *const outString, int outStringSize)
+{
+	memset(outString, 0, outStringSize);
+	for (int i = 0; i < outStringSize - 1 && inString[i]; ++i)
+		outString[i] = inString[i] == '\x92' || inString[i] == '"' ? '\'' : inString[i];
+}
+T6_STATIC char clientDvarValue[1024] T6_AT("", "store_clientDvarValue");  // name made up
+
+// 005CC240 (14027DD90): a localized string is put together from all the arguments, anything else is the first one
+void SetClientDvar(scr_entref_t entref, dvar_cmd_t dvar)
+{
+	GetCommandPlayer(entref);
+	char message[1024];
+	const char *value;
+	if (Scr_GetType(SCRIPTINSTANCE_SERVER, 0) == VAR_ISTRING)
+	{
+		Scr_ConstructMessageString(0, Scr_GetNumParam(SCRIPTINSTANCE_SERVER) - 1, "Client Dvar Value", message,
+		                           sizeof(message));
+		value = message;
+	}
+	else
+	{
+		value = Scr_GetString(SCRIPTINSTANCE_SERVER, 0);
+	}
+	CleanStringForNetwork(value, clientDvarValue, sizeof(clientDvarValue));
+	SV_GameSendServerCommand(static_cast<ClientNum_t>(entref.entnum), SV_CMD_RELIABLE,
+	                         va("%c %d \"%s\"", '^', dvar, clientDvarValue));
 }
 
 // 005CDEB0 (1402800D0): in seconds

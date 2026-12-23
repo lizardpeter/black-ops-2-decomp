@@ -289,3 +289,21 @@ CASES.append(auto("ActorCmd_UseReacquireNode", setup=reacquire, seeds=400, fakes
     # Actor_FindPathToNode: the last two are 0 at this call, compiled into the Store's
     observe={**READ, "Sentient_GetEyePosition": "qx", "G_EntityCentroid": "qx", "Actor_CanSeePointFrom": "qxxi",
              "Actor_FindPathToNode": "qqxx"}))
+
+
+def predicted():
+    def setup(w, rnd):
+        actor(w, rnd)
+        w.u64(ENT + 0x2D0, rnd.choice((0, 0, POOL)))
+        w.write(0x143FCE1A0 + 2 * 7, struct.pack("<h", rnd.choice((0, 3, 3, 3))))
+        w.u64(0x143F85390 + 0x90 * 3, rnd.choice((0, POOL + 0x3800, POOL + 0x3800)))
+        w.write(POOL + 0x3808, struct.pack("<H", rnd.choice((0, 9, 9))))
+
+    def sync(mu):  # the time and the cycle it starts from, on the caller's stack
+        state["w"].m.program_write(POOL + 0x1F000, bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_R8), 4)) + bytes(
+            mu.mem_read(mu.reg_read(X.UC_X86_REG_R8) + 8, 2)))
+    return auto("ActorCmd_PredictOriginAndAngles", setup=setup, seeds=240,
+                fakes={"Actor_Get": get_actor, "XAnimUpdateOldTime": sync}, observe={"XAnimUpdateOldTime": "qixfbx"})
+
+
+CASES.append(predicted())

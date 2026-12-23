@@ -294,3 +294,52 @@ CASES += [
     camera(),
     xuid(),
 ]
+
+
+def client_dvar():
+    """A text with quotes and Windows' apostrophe, or one longer than the 1023 characters that fit."""
+    texts = [b"", b"plain", b'say "hi"', b"it\x92s", b'"\x92' * 300, b"x" * 1100, b"y" * 1023]
+    state = {}
+
+    def setup(w, rnd):
+        players(w, rnd)
+        state["w"] = w
+        w.write(POOL + 0x3000, struct.pack("<I", rnd.choice((3, 3, 2))))  # the argument: a localized string or another
+        w.write(0x1444B5590, b"left over" * 100)
+        text = rnd.choice(texts)
+        state["text"] = text if len(text) < 1024 else text[:1023]
+        w.write(POOL + 24 * 0x300 + 4, text + b"\0")
+        state["id"] = rnd.choice((0x300, 0x300, 0x300, 0))
+
+    def message(mu):
+        mu.mem_write(mu.reg_read(X.UC_X86_REG_R9), state["text"] + b"\0")
+    return auto("SetClientDvar", setup=setup, seeds=240, observe={"Scr_ConstructMessageString": "iisxi", "va": "sii"},
+                fakes={"Scr_ConstructMessageString": message, "Scr_GetConstString": lambda mu: state["id"]})
+
+
+def default_class():
+    slots = 44
+    state = {}
+
+    def setup(w, rnd):
+        bots(w, rnd)
+        state["w"], state["class"], state["n"] = w, rnd.choice((0, 3, 14, 0xFFFFFFFF)), 0
+        items = 0x1443B2110  # s_unlockableItems
+        w.write(items + 0x9808, struct.pack("<660h", *(rnd.choice((-1, 0, 5, 200)) for _ in range(15 * slots))))
+        w.write(items + 0xA538, struct.pack("<44h", *(rnd.randrange(-1, 256) for _ in range(slots))))
+        for i in range(slots):
+            w.u64(0x140D2E920 + 8 * i, rnd.choice((0, POOL, POOL, POOL)))
+
+    def root(mu):
+        mu.mem_write(mu.reg_read(X.UC_X86_REG_RCX), struct.pack("<QQ", POOL + 8, POOL + 16))
+        return mu.reg_read(X.UC_X86_REG_RCX)
+
+    def item(mu):
+        state["w"].m.program_write(POOL + 0x1F000 + 16 * state["n"], bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_RCX), 16)))
+        state["n"] += 1
+    return auto("PlayerCmd_BotSetDefaultClass", setup=setup, seeds=120, calls={"Scr_GetCACRoot": "q:xqi"},
+                fakes={"BG_UnlockablesGetClassIndexFromName": lambda mu: state["class"], "Scr_GetCACRoot": root,
+                       "BG_UnlockablesSetLoadoutItem": item}, observe={"BG_UnlockablesSetLoadoutItem": "xiii"})
+
+
+CASES += [client_dvar(), default_class()]
