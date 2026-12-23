@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+	<title>Where a strike will land</title>
+	<path fill="none" stroke="#ec881b" stroke-width="6.9" stroke-opacity="0.4" d="M17.55 64C17.55 38.35 38.35 17.55 64 17.55C89.65 17.55 110.45 38.35 110.45 64C110.45 89.65 89.65 110.45 64 110.45C38.35 110.45 17.55 89.65 17.55 64Z"/>
+	<path fill="none" stroke="#ec881b" stroke-width="11" stroke-opacity="0.6" d="M30.5 64C30.5 45.5 45.5 30.5 64 30.5C82.5 30.5 97.5 45.5 97.5 64C97.5 82.5 82.5 97.5 64 97.5C45.5 97.5 30.5 82.5 30.5 64Z"/>
+	<path fill="none" stroke="#ec881b" stroke-width="8" stroke-opacity="1" d="M43 64C43 52.4 52.4 43 64 43C75.6 43 85 52.4 85 64C85 75.6 75.6 85 64 85C52.4 85 43 75.6 43 64Z"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>A care package</title>
+	<path fill="#ffffff" fill-opacity="0.38" d="M16.75 6.3L47.8 6.3L47.8 59L16.75 59Z"/>
+	<path fill="none" stroke="#ffffff" stroke-width="1.9" stroke-opacity="0.87" d="M16.75 6.3L47.8 6.3L47.8 59L16.75 59Z"/>
+	<path fill="#ffffff" fill-opacity="0.98" d="M12.6 10.4H52.8V14.6H12.6ZM12.6 30.4H52.8V34.6H12.6ZM12.6 50.4H52.8V54.6H12.6Z"/>
+</svg>

@@ -2,7 +2,8 @@
 
 R_InitRenderTargets in the enhanced build against the original, with tests/differential/test_r_state.py's device and
 fakes:
-- every input of that test (every call succeeding): the same calls, observations and writes;
+- every input of that test (every call succeeding): the same calls, observations and writes, but for the bloom's own
+  target (P0124, test_bloom_source.py), refused here;
 - each of the five checked calls refused (the back buffer, its view, the depth texture, its view, the scene's sRGB
   view): the console line names that step and its HRESULT, then R_FatalInitError, and nothing after the step is made;
   the original carries on past it to the next step.
@@ -30,7 +31,9 @@ def fatal(mu):
 
 def check_same_as_original(ctx):
     c = case()
-    fakes, observe = ctx.hooks(c["fakes"]), ctx.hooks(c["observe"])
+    own = [rs.RENDER_TARGETS + 0x20 * 71]
+    fakes = ctx.hooks(dict(c["fakes"], Store_ImageSetup=lambda mu: own.append(mu.reg_read(rs.x86.UC_X86_REG_RCX))))
+    observe = ctx.hooks(c["observe"])
     for i, inp in enumerate(c["inputs"]):
         ctx.imports(c["imports"])
         want = ctx.m.call(ctx.original("R_InitRenderTargets"), [], "void", inp["setup"], fakes, observe)
@@ -39,7 +42,8 @@ def check_same_as_original(ctx):
         canon = lambda calls: [(ctx.canon.code(x[0]),) + tuple(x[1:]) if isinstance(x[0], int) else tuple(x)
                                for x in calls]
         assert canon(got[3]) == canon(want[3]), (i, got[3], want[3])
-        g, w_ = ctx.canon.writes(got[2]), ctx.canon.writes(want[2])
+        kept = {a: v for a, v in got[2].items() if not any(o <= a < o + 0x68 for o in own)}
+        g, w_ = ctx.canon.writes(kept), ctx.canon.writes(want[2])
         assert g == w_, (i, [x for x in g if x not in w_][:6], [x for x in w_ if x not in g][:6])
 
 

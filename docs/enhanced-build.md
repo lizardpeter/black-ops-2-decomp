@@ -166,10 +166,12 @@ makes the font texture again when the fonts load and when the resolution changes
 **P0122, HUD pictures from shapes (B0207).** The HUD's art was made for 720 lines too. `art/hud/` holds our own drawings
 of the plain shapes, one SVG for each of the game's images, named after it and with its size as the viewBox:
 
-- **So far (120 images):**
+- **So far (160 images):**
   - Multiplayer HUD: the ammo and score digits, the line and slash between them, the frames in the bottom corners and what is
     behind them, the scorestreak display, the weapon name's plate, the fire mode labels, the objective markers and
     arrows, and the hit marker.
+  - Minimap: your arrow, teammates' and enemies' arrows, shots heard, and the outlines of drones, aircraft, turrets and
+    care packages. Also the speaker signs, the grenade pointer and the flag to pick up.
   - Menus: arrows, rating and host stars, connection bars, page and step pips, Create a Class's cards and brackets,
     playback buttons, warning, like, views and join signs.
   - Zombies: the chalk round marks, the revive marker, the host's cross, the flamethrower's sight and arrows.
@@ -204,6 +206,20 @@ volatile registers across a call when it knows the callee leaves them alone. The
 and the pose conversions (P0073) used those registers, and every match crashed as it started from 19 to 22 December
 2026. The loader now enters the three through a small function that saves the registers, and the runtime build stops if
 any other replaced function has such a caller (tools/recon/call_registers.py).
+
+**P0124, steady bloom (B0205).** The glow round bright things starts by shrinking the frame to 360 lines with taps made for
+720. At 1080 and 2160 lines 56% of the pixels were never read, so a small light's glow flickered as it moved.
+
+- Above 720 lines the frame is averaged down to 720 first, in one more pass, and the bloom goes on from there exactly as it
+  does at 720.
+- The averaging has to come first: the game's own first pass also squares and remaps what it averages.
+- Every pixel counts up to 2880 lines. Above that some are missed again, fewer than before.
+
+**P0125, draw lists (B0036, B0043).** Two small faults in how a frame is put together:
+
+- Drawing static models left the shader clock on the scene's time but the record of it on the last entity's. The next entity
+  with that same time then animated its materials on the wrong clock.
+- An effect that found its draw list full still used up one of the frame's 2048 mesh slots, which other effects then missed.
 
 **P0116 to P0119, bloom, console, HUD messages, window.** The bloom draws one full-screen pass a frame less for the
 same picture, and its high-quality sampling is even. In the console, a line starting with `rcon` is run while
@@ -976,8 +992,9 @@ launch option and no separate program. The first lookup of a Demonware host star
   wireframe globe in the menus' orange), or read from `motd_local.png` in the publisher folder. In the Wine run the
   popup showed it beside the message. A message with no image, or one the descriptors don't have, still keeps the
   loading spinner (B0166). In Zombies loading any such picture ended the game: the first one freed the default image's
-  texture (B0231, P0137). Until the first match of a session Zombies shows a checkerboard in its place: the material
-  it is drawn with is in a zone the menus don't load (B0232).
+  texture (B0231, P0137). The original's Zombies also showed a checkerboard in its place until the first match of a
+  session: the material it is drawn with is in a zone the menus don't load (B0232). A copy of `ui_cursor`, the same
+  material but for its picture, stands in now (P0160).
 - **Matchmaking** (bdMatchMaking, 0x15): Find Match searches with findSessions (5), twice; the service finds no
   sessions, so the client hosts its own with createSession (1), whose reply is the session's 8-byte ID (a typed blob),
   then keeps it current with updateSession (2) and updateSessionPlayers (12) and searches again every few seconds;

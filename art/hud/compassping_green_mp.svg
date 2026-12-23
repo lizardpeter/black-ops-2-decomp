@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<title>A teammate</title>
+	<defs>
+		<filter id="glow" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.02395"/></filter>
+		<filter id="middle" filterUnits="userSpaceOnUse" x="-64" y="-64" width="512" height="384" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2"/></filter>
+	</defs>
+	<path fill="none" stroke="#50ff56" stroke-width="2.38" stroke-opacity="0.9" filter="url(#glow)" d="M16.38 5.68L22.96 20.67L22.96 21.85L18.62 21.85L16.09 19.62L13.56 21.85L9.22 21.85L9.22 20.67L15.79 5.68Z"/>
+	<path fill="none" stroke="#50ff56" stroke-width="2.38" stroke-opacity="1" filter="url(#glow)" d="M16.38 5.68L22.96 20.67L22.96 21.85L18.62 21.85L16.09 19.62L13.56 21.85L9.22 21.85L9.22 20.67L15.79 5.68Z"/>
+	<path fill="#52ff5e" fill-opacity="0.08" d="M16.38 5.68L22.96 20.67L22.96 21.85L18.62 21.85L16.09 19.62L13.56 21.85L9.22 21.85L9.22 20.67L15.79 5.68Z"/>
+	<path fill="#4aff5a" filter="url(#middle)" d="M13.09 12L19.09 12L19.09 20L13.09 20Z"/>
+	<path fill="none" stroke="#f9fff9" stroke-width="2.35" d="M16.38 5.68L22.96 20.67L22.96 21.85L18.62 21.85L16.09 19.62L13.56 21.85L9.22 21.85L9.22 20.67L15.79 5.68Z"/>
+</svg>
