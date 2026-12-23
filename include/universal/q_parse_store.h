@@ -1,5 +1,7 @@
 // universal/q_parse.cpp (Store builds): the text parser's state, one per thread. Layout: the server PDB's at x64 offsets.
 #pragma once
+#include "universal/com_stringtable_store.h"
+
 #ifdef T6_STORE
 
 struct parseInfo_t
@@ -22,6 +24,7 @@ struct parseInfo_t
 };
 static_assert(sizeof(parseInfo_t) == 0x440, "parseInfo_t");
 static_assert(__builtin_offsetof(parseInfo_t, lines) == 0x404, "parseInfo_t.lines");
+static_assert(__builtin_offsetof(parseInfo_t, ungetToken) == 0x408, "parseInfo_t.ungetToken");
 static_assert(__builtin_offsetof(parseInfo_t, backup_lines) == 0x428, "parseInfo_t.backup_lines");
 static_assert(__builtin_offsetof(parseInfo_t, backup_text) == 0x430, "parseInfo_t.backup_text");
 
@@ -36,6 +39,7 @@ struct ParseThreadInfo
 static_assert(sizeof(ParseThreadInfo) == 0x4818, "ParseThreadInfo");
 
 ParseThreadInfo *Com_GetParseThreadInfo();
+void Com_BeginParseSession(const char *filename);
 char *Com_ParseExt(const char **data_p, int allowLineBreaks);
 const char *Com_Parse(const char **data_p);
 
