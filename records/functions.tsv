@@ -2044,6 +2044,22 @@ t6mp_msstore	140631230	matches	src/bgame/bg_slidemove_store.cpp	gjkcc_prolog; te
 t6mp_msstore	1406314C0	matches	src/bgame/bg_slidemove_store.cpp	gjkcc_epilog; tests/differential/test_bg_movement_world.py
 t6mp_msstore	1406F5110	matches	src/bgame/bg_mover_store.cpp	RestoreMovers; tests/differential/test_bg_movement_world.py
 t6mp_msstore	140259DB0	matches	src/game/g_active_store.cpp	SpectatorThink; tests/differential/test_g_active.py
+t6mp_msstore	1403AC400	matches	src/qcommon/msg_store.cpp	MSG_ReadBit; tests/differential/test_msg_store.py
+t6mp_msstore	1403AD200	matches	src/qcommon/msg_store.cpp	MSG_ReadByte; tests/differential/test_msg_store.py
+t6mp_msstore	1403AD260	matches	src/qcommon/msg_store.cpp	MSG_ReadShort; tests/differential/test_msg_store.py
+t6mp_msstore	1403AD300	matches	src/qcommon/msg_store.cpp	MSG_ReadLong; tests/differential/test_msg_store.py
+t6mp_msstore	1403AD3E0	matches	src/qcommon/msg_store.cpp	MSG_ReadInt64; tests/differential/test_msg_store.py
+t6mp_msstore	1403AD570	matches	src/qcommon/msg_store.cpp	MSG_ReadString; tests/differential/test_msg_store.py
+t6mp_msstore	1403AD820	matches	src/qcommon/msg_store.cpp	MSG_ReadData; tests/differential/test_msg_store.py
+t6mp_msstore	1403ADB70	matches	src/qcommon/msg_store.cpp	MSG_SetDefaultUserCmd; tests/differential/test_msg_store.py
+t6mp_msstore	1403ADD30	matches	src/qcommon/msg_store.cpp	MSG_InitHuffman; tests/differential/test_msg_store.py
+t6mp_msstore	1403ADEC0	matches	src/qcommon/msg_store.cpp	MSG_ReadNumFieldsSkipped; tests/differential/test_msg_store.py
+t6mp_msstore	1403ADF90	matches	src/qcommon/msg_store.cpp	MSG_CopyFieldOver; tests/differential/test_msg_store.py
+t6mp_msstore	1403AE300	matches	src/qcommon/msg_store.cpp	MSG_ReadDeltaClient; tests/differential/test_msg_store.py
+t6mp_msstore	1403AE3E0	matches	src/qcommon/msg_store.cpp	MSG_ReadDeltaActor; tests/differential/test_msg_store.py
+t6mp_msstore	1403BD910	matches	src/qcommon/msg_store.cpp	MSG_WriteEntityRemoval; tests/differential/test_msg_store.py
+t6mp_msstore	1403BDAC0	matches	src/qcommon/msg_store.cpp	MSG_WriteDeltaClient; tests/differential/test_msg_store.py
+t6mp_msstore	1403BDBB0	matches	src/qcommon/msg_store.cpp	MSG_WriteDeltaActor; tests/differential/test_msg_store.py
 t6zm_msstore	140586720	matches	src/live/live_groups_dw.cpp	LiveGroups_GetGroupCountsComplete; tests/differential/test_live_groups.py
 t6zm_msstore	1407E9560	matches	src/demonware/bd_remote_task.cpp	BdRemoteTaskDeserializeReply; tests/differential/test_service_lifecycle.py
 t6zm_msstore	1400A9AB0	matches	src/aim_assist/aim_assist.cpp	AimAssist_VirtualToScreenX (name made up; the same code as Store MP 1400A9AB0 (tools/match/twins.py)
