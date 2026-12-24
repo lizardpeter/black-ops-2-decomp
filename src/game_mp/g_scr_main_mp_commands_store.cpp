@@ -1649,14 +1649,14 @@ static void G_AddEvent(gentity_t *ent, int event, unsigned int eventParm)
 // 00616250  game_mp/g_scr_main_mp.cpp:1917 (1402D1DE0): the pieces to blow off, each 0 to 7, and how, in one event
 void GScr_GibEnt(scr_entref_t entref)
 {
-	enum { EV_GIB = 0xE9, GIB_UP = 0x100, GIB_LIVEUPDATE = 0x200 };  // descriptive
+	enum { EV_GIB = 0xE9, GIB_FREEZE = 0x100, GIB_UP = 0x200 };  // descriptive
 	gentity_t *ent = GetEntity(entref);
 	unsigned int params = 0;
 	unsigned int how = Scr_GetConstString(SCRIPTINSTANCE_SERVER, 0);
-	if (how == scr_const.up)
+	if (how == scr_const.freeze)
+		params = GIB_FREEZE;
+	else if (how == scr_const.up)
 		params = GIB_UP;
-	else if (how == scr_const.liveupdate)
-		params = GIB_LIVEUPDATE;
 	if (Scr_GetPointerType(SCRIPTINSTANCE_SERVER, 1) != VAR_ARRAY)
 	{
 		Scr_ParamError(SCRIPTINSTANCE_SERVER, 1,
