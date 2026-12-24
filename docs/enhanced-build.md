@@ -872,7 +872,9 @@ in such a match.
   routers of their own and five of the game's own test clients (which stand still): eight started in eight places, all
   eight scores were on every client, two of the clients fought into round 2, and when one left (its process was stopped) the others
   played on with seven. With two real clients and six test clients: downs, deaths, Game Over, and back to the lobby
-  together. @PLACES@
+  together. With one client and seven test clients in a match started from the console: all eight came down in Ascension's lander, and went
+  through Der Riese's teleporter and through Kino's, by way of the projection room, back to the theater, each to a place of
+  their own (a test script started the teleporters).
 - **Not tested:** more than three real players, late rounds, the official maps with more than four (TranZit's bus and
   buildables above all), Easter eggs, the box and perks with eight.
 

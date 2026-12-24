@@ -84,21 +84,39 @@ constexpr Four fours[] = {
 constexpr unsigned char pushByte = 0x04;
 constexpr int places = 8;
 
-// Counts them; with a number, writes it over each
-int Fours(ScriptParseTree *script, const Four &four, int write)
+// Where they were found: a script stays in memory from one match to the next, and one of them has an 8 of its own that
+// is not to become a 4 (what it counts is not the places).
+constexpr int mostFours = 3;
+struct Found
+{
+	const unsigned char *code;
+	int at[mostFours];
+} s_found[sizeof(fours) / sizeof(fours[0])];
+
+bool IsNumber(const ScriptParseTree *script, int at, const Four &four, unsigned char value)
+{
+	const unsigned char *code = script->buffer + at;
+	return at >= 0 && at + 4 <= script->len && code[0] == pushByte && code[1] == value && code[2] == four.next[0] &&
+	       code[3] == four.next[1];
+}
+
+// Writes `number` over them, if the script has as many as it should
+void SetFours(ScriptParseTree *script, const Four &four, Found &found, int number)
 {
 	int count = 0;
-	unsigned char *code = script->buffer;
+	Found now{script->buffer, {}};
 	for (int at = 0; at + 4 <= script->len; ++at)
-	{
-		if (code[at] != pushByte || (code[at + 1] != zombiesPlayersOriginal && code[at + 1] != places) ||
-		    code[at + 2] != four.next[0] || code[at + 3] != four.next[1])
-			continue;
-		++count;
-		if (write)
-			code[at + 1] = static_cast<unsigned char>(write);
-	}
-	return count;
+		if (IsNumber(script, at, four, zombiesPlayersOriginal) && ++count <= four.count)
+			now.at[count - 1] = at;
+	if (count == four.count)
+		found = now;
+	else if (count || found.code != script->buffer)
+		return;
+	for (int i = 0; i < four.count; ++i)
+		if (!IsNumber(script, found.at[i], four, zombiesPlayersOriginal) && !IsNumber(script, found.at[i], four, places))
+			return;
+	for (int i = 0; i < four.count; ++i)
+		script->buffer[found.at[i] + 1] = static_cast<unsigned char>(number);
 }
 
 // The entities: `key` is `name`, with its number where it has one, and place i + 4 is `aside[i]` from place i. The
@@ -272,9 +290,9 @@ void ZombiesPlayers_Script(const char *name, ScriptParseTree *script)
 		if (limit)
 			*limit = static_cast<unsigned char>(most > zombiesPlayersOriginal ? most : zombiesPlayersOriginal);
 	}
-	for (const Four &four : fours)
-		if (!strcmp(name, four.script) && Fours(script, four, 0) == four.count)
-			Fours(script, four, most > zombiesPlayersOriginal ? places : zombiesPlayersOriginal);
+	for (unsigned i = 0; i < sizeof(fours) / sizeof(fours[0]); ++i)
+		if (!strcmp(name, fours[i].script))
+			SetFours(script, fours[i], s_found[i], most > zombiesPlayersOriginal ? places : zombiesPlayersOriginal);
 }
 
 void ZombiesPlayers_MapStart()

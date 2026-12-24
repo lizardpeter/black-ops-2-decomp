@@ -73,6 +73,7 @@ def check_scripts_limit(ctx):
 
 
 def check_scripts_places(ctx):
+    """Through one match after another, with the script left in memory as the match before had it."""
     rnd = random.Random(188)
     less, more, random_end, other = b"\x48\x3b", b"\x4b\x3b", b"\x03\x2e", b"\x2b\x2d"
     scripts = {"maps/mp/zm_theater_teleporter.gsc": [less] * 3 + [more] * 2 + [random_end],
@@ -81,16 +82,34 @@ def check_scripts_places(ctx):
 
     def code(uses, number):
         r = random.Random(1)
-        return b"".join(filler(r, 9) + b"\x04" + bytes([4 if u == other else number]) + u for u in uses) + filler(r, 9)
+        # the script's own 4 that counts something else, and its own 8 that is compared the same way (Ascension's)
+        return b"".join(filler(r, 9) + b"\x04" + bytes([4 if u == other else number]) + u for u in uses) + \
+            filler(r, 5) + b"\x04\x08" + less + filler(r, 9)
+
+    def matches(name, text, sizes):
+        """The script after each match: what the game keeps in its memory goes from one call to the next."""
+        keep, out = {}, []
+        for players in sizes:
+            def setup(w):
+                most(ctx, w, players)
+                for a, d in keep.items():
+                    w.write(a, d)
+                w.m.mu.mem_write(TREE, struct.pack("<QiiQ", w.cstr(name), len(text), 0, TREE + 0x20))
+                w.m.mu.mem_write(TREE + 0x20, text)
+            got = ctx.m.call(ctx.enhanced("ZombiesPlayers_Script"), [name.encode() + b"\0", TREE], "void", setup)
+            assert not isinstance(got[0], str), got[0]
+            text = bytes(ctx.m.mu.mem_read(TREE + 0x20, len(text)))
+            keep.update(got[2])
+            out.append(text)
+        return out
     for name, uses in scripts.items():
         rnd.shuffle(uses)
         uses.insert(2, other)
-        for before in (4, 8):
-            assert script(ctx, name, code(uses, before), 4) == code(uses, 4)
-            assert script(ctx, name, code(uses, before), 8) == code(uses, 8)
-        assert script(ctx, "maps/mp/zm_moon_teleporter.gsc", code(uses, 4), 8) == code(uses, 4)
-        fewer = code([u for u in uses if u != less], 4)      # another version of the script
-        assert less not in fewer and script(ctx, name, fewer, 8).count(b"\x04\x08" + less) == 0
+        four, eight = code(uses, 4), code(uses, 8)
+        assert matches(name, four, (4, 8, 8, 4, 8, 4, 1)) == [four, eight, eight, four, eight, four, four]
+        assert script(ctx, "maps/mp/zm_moon_teleporter.gsc", four, 8) == four
+        fewer = code([u for i, u in enumerate(uses) if i != uses.index(less)], 4)      # another version of the script
+        assert script(ctx, name, fewer, 8).count(b"\x04\x04" + less) == 2
 
 
 MAPS = {"zm_theater": ["teleport_room_", "projroom_teleport_player", "ee_teleport_player", "theater_teleport_player"],
