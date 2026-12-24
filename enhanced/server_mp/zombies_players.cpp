@@ -281,18 +281,20 @@ char *WithPlaces(const MapEnts *ents, int *chars)
 
 void ZombiesPlayers_Script(const char *name, ScriptParseTree *script)
 {
-	if (!script || !script->buffer)
+	const bool main = !strcmp(name, "maps/mp/zombies/_zm.gsc");
+	bool ours = main;
+	for (const Four &four : fours)
+		ours = ours || !strcmp(name, four.script);
+	if (!ours || !script || !script->buffer)
 		return;
 	const int most = ZombiesPlayers_Most();
-	if (!strcmp(name, "maps/mp/zombies/_zm.gsc"))
-	{
-		unsigned char *limit = FindLimit(script->buffer, script->len);
-		if (limit)
-			*limit = static_cast<unsigned char>(most > zombiesPlayersOriginal ? most : zombiesPlayersOriginal);
-	}
+	const bool more = most > zombiesPlayersOriginal;
+	unsigned char *limit = main ? FindLimit(script->buffer, script->len) : nullptr;
+	if (limit)
+		*limit = static_cast<unsigned char>(more ? most : zombiesPlayersOriginal);
 	for (unsigned i = 0; i < sizeof(fours) / sizeof(fours[0]); ++i)
 		if (!strcmp(name, fours[i].script))
-			SetFours(script, fours[i], s_found[i], most > zombiesPlayersOriginal ? places : zombiesPlayersOriginal);
+			SetFours(script, fours[i], s_found[i], more ? places : zombiesPlayersOriginal);
 }
 
 void ZombiesPlayers_MapStart()

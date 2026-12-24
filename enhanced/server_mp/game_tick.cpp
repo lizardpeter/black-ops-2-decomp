@@ -269,7 +269,9 @@ void SV_GameTick_InitGame(int levelTime, int randomSeed, int restart, int regist
 	if (want != steps.on)
 		SwitchSteps(want);
 	memset(told, 0, sizeof(told));
-	ZombiesPlayers_MapStart();
+#ifdef T6_STORE_ZM
+	ZombiesPlayers_MapStart();  // P0188
+#endif
 	reinterpret_cast<void (*)(int, int, int, int, int)>(Exe(G_INIT_GAME))(levelTime, randomSeed, restart, registerDvars, savegame);
 }
 
