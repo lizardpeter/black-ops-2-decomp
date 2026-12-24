@@ -4319,4 +4319,14 @@ t6mp_msstore	14020F820	matches	src/database/db_load_assets_store.cpp	Load_Glasse
 t6mp_msstore	140218420	matches	src/database/db_stream_store.cpp	DB_PushStreamPos; tests/differential/test_db_load_assets_store.py
 t6mp_msstore	1402184B0	matches	src/database/db_stream_store.cpp	DB_PopStreamPos; tests/differential/test_db_load_assets_store.py
 t6mp_msstore	140218530	matches	src/database/db_stream_store.cpp	Load_Stream; tests/differential/test_db_load_assets_store.py
+t6mp_msstore	1400BF610	matches	src/universal/com_math.cpp	Vec3Normalize; tests/differential/test_common_math_store.py
+t6mp_msstore	1402BDE30	matches	src/game/g_scr_main_commands_store.cpp	GScr_DiffTrackAngle; tests/differential/test_common_math_store.py
+t6mp_msstore	140392910	matches	src/qcommon/cmd.cpp	Cmd_List_f; tests/differential/test_common_math_store.py
+t6mp_msstore	140397150	matches	src/qcommon/com_sessionmodes.cpp	Com_SessionMode_ResetModes; tests/differential/test_common_math_store.py
+t6mp_msstore	1403B2170	matches	src/qcommon/net_chan_store.cpp	NET_AdrToString; tests/differential/test_common_math_store.py
+t6mp_msstore	140460B20	matches	src/universal/com_math.cpp	DiffTrackAngle; tests/differential/test_common_math_store.py
+t6mp_msstore	140461020	matches	src/universal/com_math.cpp	vectoangles; tests/differential/test_common_math_store.py
+t6mp_msstore	140462BB0	matches	src/universal/com_math.cpp	AnglesSubtract; tests/differential/test_common_math_store.py
+t6mp_msstore	140462CC0	matches	src/universal/com_math.cpp	AngleNormalize360; tests/differential/test_common_math_store.py
+t6mp_msstore	140473F30	matches	src/universal/surfaceflags_store.cpp	Com_SurfaceFrictionScale; tests/differential/test_common_math_store.py
 t6zm_msstore	140705A00	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py

@@ -9,6 +9,7 @@
 
 #include "bgame/bg_unlockables_store.h"
 #include "live/live_stats_store.h"
+#include "universal/com_math.h"
 
 enum GameTypeSettingsType : int
 {
@@ -947,5 +948,15 @@ void GScr_printChannelSet()
 	}
 	level.scriptPrintChannel = channel;
 	Scr_AddInt(SCRIPTINSTANCE_SERVER, oldChannel);
+}
+
+// 00606890  game/g_scr_main.cpp:2493 (1402BDE30)
+void GScr_DiffTrackAngle()
+{
+	float tgt = Scr_GetFloat(SCRIPTINSTANCE_SERVER, 0);
+	float cur = Scr_GetFloat(SCRIPTINSTANCE_SERVER, 1);
+	float rate = Scr_GetFloat(SCRIPTINSTANCE_SERVER, 2);
+	float deltaTime = Scr_GetFloat(SCRIPTINSTANCE_SERVER, 3);
+	Scr_AddFloat(SCRIPTINSTANCE_SERVER, DiffTrackAngle(tgt, cur, rate, deltaTime));
 }
 #endif
