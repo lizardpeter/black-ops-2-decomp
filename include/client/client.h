@@ -491,6 +491,13 @@ static_assert(__builtin_offsetof(clientStatic_t, vidConfig) == 0x89B4, "clientSt
 #endif
 
 extern clientStatic_t cls;  // cl_main.cpp
+#ifdef T6_STORE
+// 004F0860  client_mp/cl_cgame_mp.cpp:998 (inlined, without its bound assert: B0187)
+inline const char *CL_GetConfigString(int configStringIndex)
+{
+	return cls.gameState.stringData + cls.gameState.stringOffsets[configStringIndex];
+}
+#endif
 
 // cl_parse.cpp, cl_parse_mp.cpp: a snapshot's entities
 void CL_CopyOldEntity(clientActive_t *cl, clSnapshot_t *frame, entityState_s *old);

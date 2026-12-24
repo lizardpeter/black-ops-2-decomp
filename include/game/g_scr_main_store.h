@@ -25,12 +25,6 @@ enum
 	SVF_BROADCAST = 0x8,        // entityShared_t.svFlags
 	TR_LINEAR = 3,
 	TR_GRAVITY = 6,
-	ET_GENERAL = 0,
-	ET_PLAYER_CORPSE = 2,
-	ET_ITEM = 3,
-	ET_PLAYER_INVISIBLE = 5,
-	ET_FX = 8,
-	ET_STREAMER_HINT = 0x13,
 	MAX_CLIENTS = 18,
 	CON_CONNECTED = 2,
 };

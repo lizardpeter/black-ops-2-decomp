@@ -102,7 +102,9 @@ struct DynEntityDef
 	const FxEffectDef *destroyFx;
 	unsigned int destroySound;
 	XModelPieces *destroyPieces;
-	unsigned char unknown50[0x70 - 0x50];  // physPreset .. target
+	unsigned char unknown50[0x6C - 0x50];  // physPreset ..
+	unsigned short targetname;             // script strings
+	unsigned short target;
 };
 static_assert(sizeof(DynEntityDef) == 0x70, "DynEntityDef (Store)");
 static_assert(__builtin_offsetof(DynEntityDef, destroyFx) == 0x38, "DynEntityDef.destroyFx (Store)");

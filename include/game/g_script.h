@@ -17,16 +17,6 @@ enum svscmd_type
 	SV_CMD_CAN_IGNORE = 0,
 	SV_CMD_RELIABLE = 1,
 };
-enum : int
-{
-	ET_PLAYER = 1,
-	ET_MISSILE = 4,
-	ET_SCRIPTMOVER = 6,
-	ET_LIGHT = 10,
-	ET_VEHICLE = 14,
-	ET_ACTOR = 0x10,
-	ET_ACTOR_SPAWNER = 0x11,
-};
 
 gentity_t *GetEntity(scr_entref_t entref);
 gentity_t *GetPlayerEntity(scr_entref_t entref);

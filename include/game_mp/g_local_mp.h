@@ -49,14 +49,18 @@ struct LerpEntityState
 		} streamerHint;
 		struct
 		{
-			unsigned char unknown50[0x66 - 0x50];
+			int index;
+			int species;       // 0 a dog, 1 a big dog, 2 a zombie, 3 a zombie dog
+			unsigned char unknown58[0x66 - 0x58];
 			unsigned short aiType;
 		} actor;
 		struct
 		{
 			unsigned char unknown50[0x60 - 0x50];
 			short animScriptedAnim;
-			unsigned char unknown62[0x6E - 0x62];
+			unsigned char unknown62[0x6A - 0x62];
+			short scale;       // 65535 for 10
+			unsigned char unknown6C[0x6E - 0x6C];
 			unsigned short aiType;
 		} scriptMover;
 		struct
@@ -68,8 +72,21 @@ struct LerpEntityState
 				short pitch;
 				short yaw;
 			} gunnerAngles[4];                     // or a quad rotor's arms
-			short bodyPitch;
+			union
+			{
+				short bodyPitch;
+				short throttle;                    // 32767 for all of it
+			};
 		} vehicle;
+		struct
+		{
+			unsigned char colorAndExp[4];
+			float intensity;
+			float radius;
+			float cosHalfFovOuter;
+			float cosHalfFovInner;
+			unsigned int mixerIndex;               // 1 on, 0 for none: a client script's light mixer
+		} primaryLight;
 		unsigned char unknown50[0x76 - 0x50];
 	} u;
 	short teamAndOwnerIndex;               // faction: the team in the low 4 bits
@@ -84,6 +101,29 @@ struct clientLinkInfo_t
 	unsigned char flags;
 };
 
+// entityState_s.eType
+enum
+{
+	ET_GENERAL = 0,
+	ET_PLAYER = 1,
+	ET_PLAYER_CORPSE = 2,
+	ET_ITEM = 3,
+	ET_MISSILE = 4,
+	ET_PLAYER_INVISIBLE = 5,
+	ET_SCRIPTMOVER = 6,
+	ET_FX = 8,
+	ET_LIGHT = 10,
+	ET_TURRET = 11,
+	ET_HELICOPTER = 12,
+	ET_PLANE = 13,
+	ET_VEHICLE = 14,
+	ET_VEHICLE_CORPSE = 15,
+	ET_ACTOR = 16,
+	ET_ACTOR_SPAWNER = 17,
+	ET_ACTOR_CORPSE = 18,
+	ET_STREAMER_HINT = 19,
+	ET_ZBARRIER = 20,
+};
 struct entityState_s
 {
 	int number;
@@ -101,6 +141,11 @@ struct entityState_s
 			unsigned char hintString;      // an index from CS_HINTSTRINGS on
 		} hardline;                        // un2.hardline: a script mover's hint
 		short animState;                   // un2.animState.state: a player's vehicle's flags
+		struct
+		{
+			short flags;
+			unsigned char defIndex;        // of bg_vehicleDefs
+		} vehicleState;                    // un2.vehicleState
 		struct
 		{
 			unsigned short state;
@@ -182,19 +227,37 @@ static_assert(sizeof(sentient_t) == 0xA0, "sentient_t");
 struct VehicleParameter
 {
 	float m_speed_max;
-	// m_accel_max ..: not read yet
+	unsigned char unknown4[0x5C - 0x4];  // m_accel_max ..
+	float m_peel_out_max_speed;
+	// m_tire_damp_coast ..: not read yet
 };
 enum { NITROUS_BOOSTING = 0x10000 };  // NitrousVehicle.m_flags; descriptive, get_max_speed adds the boost's speed with it
 struct VehicleDef;
+struct WheelState
+{
+	int m_state;  // WheelEffectState
+	int m_last_state;
+	float m_state_time;
+	float m_rate;
+};
+struct rigid_body_constraint_wheel
+{
+	unsigned char unknown0[0xC0];
+	unsigned int m_flags;  // name made up; bit 0: it touches the ground
+};
 struct NitrousVehicle
 {
-	unsigned char unknown0[0x220];
+	void *m_phys_user_data;
+	WheelState m_wheel_state[6];
+	unsigned char unknown68[0x220 - 0x68];
 	const VehicleParameter *m_parameter;
-	unsigned char unknown228[0x22C - 0x228];
+	float m_throttle;
 	float m_brake;
 	float m_hand_brake;
 	float m_script_brake;
-	unsigned char unknown238[0x278 - 0x238];
+	unsigned char unknown238[0x240 - 0x238];
+	float m_forward_vel;
+	unsigned char unknown244[0x278 - 0x244];
 	const VehicleDef *m_vehicle_def;
 	struct XModel *m_xmodel;
 	unsigned char unknown288[0x298 - 0x288];
@@ -206,6 +269,10 @@ struct NitrousVehicle
 	float m_drivepath_scale;
 	unsigned char unknown408[0x430 - 0x408];
 	int refcount;
+	rigid_body_constraint_wheel *m_wheels[6];
+	unsigned char unknown468[0x480 - 0x468];
+	float m_steer_current_angle;
+	float m_steer_max_angle;
 	void start_path(int unknown);  // name of the parameter not known
 };
 static_assert(__builtin_offsetof(NitrousVehicle, m_parameter) == 0x220, "NitrousVehicle.m_parameter");

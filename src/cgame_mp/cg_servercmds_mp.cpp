@@ -21,6 +21,7 @@
 #include "clientscript/cscr_vm.h"
 #include "live/live.h"
 #include "qcommon/qcommon.h"
+#include "sound/snd_public_async_store.h"
 #include "ui/ui.h"
 #include "universal/dvar.h"
 #include "universal/q_shared.h"
@@ -51,38 +52,9 @@ void CG_ScrCamera(LocalClientNum_t localClientNum, int cameraMode);
 // name made up: the Store's in-game menu opener (its "open_ingame_menu" LUI event), a command the server lacks
 void store_UI_OpenInGameMenu(LocalClientNum_t localClientNum);
 // cgame/cg_sound.cpp
-union SndEntHandle  // snd.h
-{
-	unsigned int handle;
-};
 SndEntHandle CG_SndEntHandle(LocalClientNum_t localClientNum, int entityNum);
 void CG_PlaySound(LocalClientNum_t localClientNum, int entitynum, const vec3_t *origin, int fadeMs, bool doNotify,
                   float attenuation, unsigned int id);
-// sound/snd_public_async.cpp
-struct SndCommand
-{
-	SndCommand *next;
-	int type;  // SndCommandType
-	union alignas(8)  // SndCommandContext (holds pointers)
-	{
-		struct
-		{
-			SndEntHandle ent;
-			unsigned int alias_name;
-		} stop_alias;
-		unsigned char unknown[0x90];
-	} context;
-};
-static_assert(__builtin_offsetof(SndCommand, type) == 8 && __builtin_offsetof(SndCommand, context) == 0x10,
-              "SndCommand (x64)");
-enum
-{
-	SND_COMMAND_STOP_ALIAS = 3,
-};
-SndCommand *SND_GetNewCommand();
-void SND_CommandPush(SndCommand *cmd);
-// name made up: g_snd.init, the server's SndLocal field SND_Active returns (g_snd's Store base isn't mapped)
-extern "C" int g_snd_init;
 // cgame_mp/cg_draw_mp.cpp
 enum BlurTime
 {
@@ -218,12 +190,6 @@ static bool StoreDvarBool(const dvar_t *dvar)
 	if (dvar->type == DVAR_TYPE_BOOL)
 		return dvar->current.enabled;
 	return atoi(dvar->current.string) != 0;
-}
-
-// 004F0860  client_mp/cl_cgame_mp.cpp:998 (inlined, without its bound assert: B0187)
-static const char *CL_GetConfigString(int configStringIndex)
-{
-	return cls.gameState.stringData + cls.gameState.stringOffsets[configStringIndex];
 }
 
 // 006B7DC0  qcommon/com_gamemodes.cpp:119 (inlined): the Store's mode word, a bit per mode
