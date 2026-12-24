@@ -32,6 +32,17 @@ enum ai_stance_e
 	STANCE_ANY = 7,
 };
 
+enum CombatMode
+{
+	AI_COMBAT_COVER = 0,
+	AI_COMBAT_NO_COVER = 1,
+	AI_COMBAT_COVER_ONLY = 2,
+	AI_COMBAT_AMBUSH = 3,
+	AI_COMBAT_AMBUSH_NODES_ONLY = 4,
+	AI_COMBAT_EXPOSED_NODES_ONLY = 5,
+	AI_COMBAT_ANY_EXPOSED_NODES_ONLY = 6,
+};
+
 struct ai_orient_t
 {
 	int eMode;  // ai_orient_mode_t
@@ -168,7 +179,11 @@ struct StoreActor
 	path_trim_t TrimInfo;
 	unsigned char unknownA38[0xA98 - 0xA38];
 	int unknownA98;
-	unsigned char unknownA9C[0xB4C - 0xA9C];
+	unsigned char unknownA9C[0xAF0 - 0xA9C];
+	int combatMode;                             // combat (CombatMode)
+	unsigned char unknownAF4[0xB00 - 0xAF4];
+	bool doingAmbush;
+	unsigned char unknownB01[0xB4C - 0xB01];
 	bool potentialThreatEnabled;                // potentialThreat
 	unsigned char unknownB4D[3];
 	float potentialThreatDir[2];
@@ -218,4 +233,6 @@ struct scr_anim_s
 	unsigned short index;
 	unsigned short tree;
 };
+static_assert(__builtin_offsetof(StoreActor, combatMode) == 0xAF0 && __builtin_offsetof(StoreActor, doingAmbush) == 0xB00,
+              "StoreActor.combat");
 #endif

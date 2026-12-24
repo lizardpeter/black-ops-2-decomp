@@ -550,7 +550,8 @@ static_assert(__builtin_offsetof(WeaponDef, crawlInTime) == T6_OFF(0x508, 0x6D4)
 
 struct WeaponAttachment
 {
-	unsigned char unknown0[T6_OFF(0x8, 0x10)];
+	const char *szInternalName;
+	const char *szDisplayName;
 	eAttachment attachmentType;
 	unsigned char unknownC[T6_OFF(0x4, 0x4)];
 	PenetrateType penetrateType;

@@ -25,3 +25,29 @@ bool Com_SessionMode_CanPauseZombiesGame()
 	return false;
 }
 #endif
+
+#ifdef T6_STORE
+extern "C" bool store_141EF8675;  // bInBackupState
+
+// com_sessionmodes.cpp (inlined; its message names com_gamemodes.cpp's function)
+static void Com_SessionMode_SetMode(eSessionModes mode, bool enable)
+{
+	if (store_141EF8675)
+		Com_Error(ERR_FATAL, "\x15" "Com_GameMode_SetMode: Can not set the mode when in backup block!");
+	if (enable)
+		sSessionModeState |= 1 << mode;
+	else
+		sSessionModeState &= ~(1 << mode);
+}
+
+// 006BB810  qcommon/com_sessionmodes.cpp (140397150): all but Zombies off
+void Com_SessionMode_ResetModes()
+{
+	if (store_141EF8675)
+		Com_Error(ERR_FATAL, "\x15" "Com_SessionMode_ResetModes: Can not reset the modes when in backup block!");
+	Com_SessionMode_SetMode(SESSIONMODE_ONLINE, false);
+	Com_SessionMode_SetMode(SESSIONMODE_PRIVATE, false);
+	Com_SessionMode_SetMode(SESSIONMODE_SYSTEMLINK, false);
+	Com_SessionMode_SetMode(SESSIONMODE_OFFLINE, false);
+}
+#endif

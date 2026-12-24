@@ -61,6 +61,22 @@ struct LerpEntityState
 		} scriptMover;
 		struct
 		{
+			float scale;
+			float radius;
+			int duration;
+		} earthquake;
+		struct
+		{
+			unsigned char unknown50[0x6C - 0x50];
+			int flags;
+		} turret;
+		struct
+		{
+			unsigned char unknown50[0x54 - 0x50];
+			int species;
+		} actorSpecies;                        // actor
+		struct
+		{
 			float steerYaw;
 			float bodyRoll;
 			struct
@@ -130,7 +146,8 @@ struct entityState_s
 	short eventSequence;
 	unsigned char surfType;
 	unsigned char clientNum;
-	unsigned char unknownF4[0xF6 - 0xF4];
+	unsigned char iHeadIcon;
+	unsigned char weaponModel;
 	unsigned char scale;                   // un1: a hint string's index, or an effect's
 	unsigned char unknownF7;
 };
@@ -366,9 +383,10 @@ struct gentity_t
 	vehicle_t *vehicle;
 	unsigned short model;
 	unsigned char physicsObject;
-	unsigned char unknown18B[0x18E - 0x18B];
+	unsigned char takedamage;
+	unsigned char unknown18C[0x18E - 0x18C];
 	unsigned char handler;
-	unsigned char unknown18F[0x190 - 0x18F];
+	unsigned char team;
 	unsigned char avoidHandle;
 	unsigned char unknown191[0x192 - 0x191];
 	unsigned short classname;
@@ -393,7 +411,9 @@ struct gentity_t
 		int spawnerTeam;
 		struct
 		{
-			unsigned char unknown0[0xC];
+			int threshold;
+			int accumulate;
+			int timestamp;
 			int singleUserEntIndex;
 			unsigned char perk;
 			bool requireLookAt;
@@ -405,6 +425,12 @@ struct gentity_t
 			int team;
 			unsigned char flags;
 		} missile;
+		struct
+		{
+			vec3_t mins;
+			vec3_t maxs;
+			vec3_t velocity;
+		} slide;  // mover.slide
 		struct
 		{
 			unsigned char unknown0[4];  // team: spawnerTeam
@@ -483,12 +509,17 @@ struct gclient_t
 	unsigned char unknown54EC[0x54F0 - 0x54EC];
 	int clientIndex;             // sess.cs
 	int team;                    // sess.cs.team
-	unsigned char unknown54F8[0x5534 - 0x54F8];
+	int ffaTeam;                 // sess.cs
+	unsigned char unknown54FC[0x5534 - 0x54FC];
 	char name[32];               // sess.cs
 	unsigned char unknown5554[0x5558 - 0x5554];
 	int rank;                    // sess.cs
 	int prestige;                // sess.cs
-	unsigned char unknown5560[0x5680 - 0x5560];
+	unsigned char unknown5560[0x55C0 - 0x5560];
+	int statusIcon;              // sess.cs.score.status_icon
+	unsigned char unknown55C4[0x5604 - 0x55C4];
+	int clientUIVisibilityFlags; // sess.cs
+	unsigned char unknown5608[0x5680 - 0x5608];
 	int spectatorClient;
 	int flags;
 	unsigned char unknown5688[0x568C - 0x5688];
@@ -556,9 +587,17 @@ static_assert(__builtin_offsetof(actor_t, simulatedStateLevel) == 0xDC, "actor_t
 
 struct pathnode_t;
 // game/g_path.h: where an actor or a bot is going
+struct pathpoint_t
+{
+	vec3_t vOrigPoint;
+	vec2_t fDir2D;
+	float fOrigLength;
+	int iNodeNum;  // -1 for a point that is no node
+};
+static_assert(sizeof(pathpoint_t) == 0x1C, "pathpoint_t");
 struct path_t
 {
-	unsigned char pts[32][0x1C];
+	pathpoint_t pts[32];
 	short wPathLen;
 	unsigned char unknown382[0x3A8 - 0x382];
 	vec3_t lookaheadDir;
@@ -587,7 +626,13 @@ struct bot_t
 {
 	gentity_t *ent;
 	bot_goal_t goals[4];
-	unsigned char unknownA8[0xDC - 0xA8];  // aim, steering
+	struct
+	{
+		Weapon grenadeWeapon;  // none when no throw is under way
+		vec3_t grenadeOrigin;
+		int grenadeTime;       // no other throw before this
+	} aim;
+	unsigned char unknownBC[0xDC - 0xBC];  // steering
 	path_t path;
 	vec3_t vLookAt;
 	pathnode_t *failsafe;
@@ -599,7 +644,7 @@ struct bot_t
 };
 #ifdef T6_STORE
 static_assert(sizeof(bot_t) == 0x540, "bot_t");
-static_assert(__builtin_offsetof(bot_t, vLookAt) == 0x4F0, "bot_t.vLookAt");
+static_assert(__builtin_offsetof(bot_t, vLookAt) == 0x4F0 && __builtin_offsetof(bot_t, aim) == 0xA8, "bot_t.vLookAt");
 static_assert(__builtin_offsetof(bot_t, weapon) == 0x508, "bot_t.weapon");
 static_assert(__builtin_offsetof(bot_t, flags) == 0x538, "bot_t.flags");
 #endif
@@ -661,7 +706,9 @@ struct level_locals_t
 	int manualNameChange;
 	unsigned char unknown2D6C[0x31BC - 0x2D6C];
 	int bUpdateScoresForIntermission;
-	unsigned char unknown31C0[0x3280 - 0x31C0];
+	unsigned char unknown31C0[0x3208 - 0x31C0];
+	int bombTimer[2];            // matchState.archivedState: a bomb's end time, primary and secondary
+	unsigned char unknown3210[0x3280 - 0x3210];
 	int teamScores[10];
 	unsigned char unknown32A8[0x3B40 - 0x32A8];
 	sv_FxVisBlock_t fxVisibilityEnts[32];

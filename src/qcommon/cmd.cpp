@@ -156,3 +156,19 @@ const char **Cmd_GetAutoCompleteFileList(const char *cmdName, int *fileCount, in
 		return nullptr;
 	return FS_ListFiles(cmd->autoCompleteDir, cmd->autoCompleteExt, 0, fileCount, allocTrackType);
 }
+
+#ifdef T6_STORE
+// The server's has a third argument, whether case matters; the Store's callers all pass false and its compiler dropped it.
+bool Com_Filter(const char *filter, const char *name);
+
+// 006B2D80  qcommon/cmd.cpp:1642 (140392910): lists the commands, or those a wildcard matches. The Store prints nothing.
+void Cmd_List_f()
+{
+	const char *match = Cmd_Argc() > 1 ? Cmd_Argv(1) : nullptr;
+	for (cmd_function_s *cmd = cmd_functions; cmd; cmd = cmd->next)
+	{
+		if (match)
+			Com_Filter(match, cmd->name);
+	}
+}
+#endif
