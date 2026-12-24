@@ -6,6 +6,7 @@
 #define T6_ASSERT_FILE T6_ASSERT_DIR "com_clients.cpp"
 #define T6_SOURCE "qcommon/com_clients.cpp"
 
+#include "win32/win_gamepad.h"
 #include "t6_assert.h"
 #include "t6_static.h"
 #include "qcommon/qcommon.h"
