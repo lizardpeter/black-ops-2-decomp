@@ -6,8 +6,18 @@
 #include "gfx_d3d/r_store_local.h"
 
 // 14075A9D0  gfx_d3d/r_meshdata.cpp:132 (CoDMPServer_PC 00A84920)
+#ifdef T6_STORE_SP
+void R_SetQuadMeshData(GfxQuadMeshData *quad,float x,float y,float w,float h)
+{
+    quad->x=x;
+    quad->y=y;
+    quad->width=w;
+    quad->height=h;
+    GfxMeshData *const mesh=&quad->meshData;
+#else
 void R_SetQuadMeshData(GfxMeshData *mesh,float x,float y,float w,float h)
 {
+#endif
     unsigned int mapType=(mesh->vb.used!=0)?5u:4u;
     ID3D11Buffer *vb=mesh->vb.buffer;
     EnterCriticalSection(&s_criticalSectionDxDevice);

@@ -204,6 +204,28 @@ Fix the known remote code execution and crash bugs the community clients patch, 
 reconstruction and written up in `docs/security.md`. Harden every network and file parser (security-critical
 functions make good early decomp targets).
 
+## Enhanced build for the campaign (runs; what is left)
+
+`t6sp_msstore` builds and runs with `--vulkan` (P0173, [enhanced-build.md](enhanced-build.md#the-campaign)).
+
+- **Not in it yet:** the developer console, the weapon view and movement changes, and the Direct3D enhanced build. `enhanced/t6sp_msstore.tsv` lists every
+  file left out and why.
+- **To play through:** only Pyrrhic Victory's first part has been played. The other missions use features multiplayer doesn't
+  (the campaign's own post effects, Strike Force's overhead view, picture-in-picture, drones), and movies between them.
+
+## Direct3D 12 renderer (possible, after the campaign)
+
+A third renderer beside D3D11 and Vulkan. Not started, and not decided.
+
+- **Why:** Intel XeLL is Direct3D 12 only; Reflex and Anti-Lag 2 have D3D12 versions too. No higher frame rate than
+  Vulkan is expected.
+- **Reused:** the engine side of `enhanced/gfx_vk/` (about 10,000 lines, 9 of which name Vulkan) and the frame pacer.
+- **To write:** the counterpart of the `vk_*` files (about 8,800 lines): device, swap chain, descriptors, root
+  signatures, pipelines, barriers, uploads, queries. D3D12 takes the game's shader model 5 bytecode as it is, so
+  `dxbc_spirv.cpp` has no counterpart.
+- **To decide first:** the GPU late latch, which today is added while shaders are translated to SPIR-V. D3D12 needs
+  either a DXBC patch or constants the GPU writes before the frame reads them.
+
 ## One executable for MP, ZM and campaign (open)
 
 Feasible after a full source-level decomp; not by merging the shipped binaries.

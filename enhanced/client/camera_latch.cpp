@@ -81,8 +81,15 @@ bool IsSceneProjection(const float m[4][4])
 bool SeenByPlayer(const GfxViewParms *viewParms)
 {
 	const clientActive_t *cl = CL_GetLocalClientGlobals(LOCAL_CLIENT_0);
-	const float pitch = (cl->viewangles.x + cl->snap.ps.delta_angles.x) * DEGREES;
-	const float yaw = (cl->viewangles.y + cl->snap.ps.delta_angles.y) * DEGREES;
+#ifdef T6_STORE_SP
+	// the campaign's clientActive_t: its player state starts at 0xB8, with the delta angles at 0x98 as Store MP's has
+	const float *viewangles = reinterpret_cast<const float *>(reinterpret_cast<const char *>(cl) + 0x1CC0);
+	const float *deltaAngles = reinterpret_cast<const float *>(reinterpret_cast<const char *>(cl) + 0xB8 + 0x98);
+#else
+	const float *viewangles = &cl->viewangles.x, *deltaAngles = &cl->snap.ps.delta_angles.x;
+#endif
+	const float pitch = (viewangles[0] + deltaAngles[0]) * DEGREES;
+	const float yaw = (viewangles[1] + deltaAngles[1]) * DEGREES;
 	const float level = cosf(pitch);
 	const float forward[3] = {level * cosf(yaw), level * sinf(yaw), -sinf(pitch)};
 	const float *axis = viewParms->axis[0];

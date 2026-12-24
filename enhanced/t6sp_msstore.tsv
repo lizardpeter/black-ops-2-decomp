@@ -1,0 +1,85 @@
+# What the campaign's enhanced build (t6sp_msstore) leaves out, and which replaced functions were read against the
+# campaign's code. tools/build_recon.py refuses to replace any other function that isn't the same code as Store MP's.
+# skip	file under enhanced/	why
+skip	bgame/bg_pmove.cpp	movement: the campaign's pmove_t and tick are its own
+skip	bgame/bg_weapons.cpp	movement: the campaign's weapon timing is its own
+skip	bgame/bg_weapons_view.cpp	the campaign has its own weapon sway
+skip	cgame_mp/cg_draw_net_mp.cpp	multiplayer connection display
+skip	cgame_mp/cg_predict_mp.cpp	multiplayer prediction
+skip	cgame_mp/cg_servercmds_mp.cpp	multiplayer server commands
+skip	cgame_mp/cg_view_mp.cpp	cg_t differs
+skip	client/cl_console.cpp	the developer console, whose screen part is multiplayer's
+skip	client/cl_input.cpp	enhanced/campaign/cl_input_sp.cpp has the campaign's mouse; its commands and stance are its own
+skip	client/cl_main_mp.cpp	multiplayer dev map party
+skip	client/cl_parse.cpp	multiplayer game state
+skip	client_mp/cl_parse_mp.cpp	multiplayer snapshots
+skip	client_mp/cl_scrn_mp.cpp	enhanced/campaign/cl_scrn_sp.cpp
+skip	client_mp/partyhost.cpp	parties: PartyData_s differs, and no online play
+skip	client_mp/partymigrate.cpp	parties: PartyData_s differs, and no online play
+skip	clientscript/cscr_variable_store.cpp	the campaign sizes its script variables itself
+skip	demo/demo_playback.cpp	theater
+skip	gfx_d3d/jpeg_buffer.cpp	theater screenshots
+skip	gfx_vk/jpeg_screenshot.cpp	theater screenshots
+skip	gfx_vk/ui_main_mp.cpp	playlist map
+skip	gfx_vk/vcs_hooks.cpp	theater video export
+skip	gfx_vk/webm_camera_pc.cpp	livestream camera
+skip	gfx_vk/webm_capture_pc.cpp	livestream capture
+skip	universal/dvar.cpp	enhanced/campaign/dvar_sp.cpp: the campaign registers dvars in one function
+skip	win32/win_voice.cpp	voice chat
+skip	groupvoice/voice_devices.cpp	voice chat
+skip	live/live_author_name.cpp	emblem and theater author names
+skip	live/live_stats.cpp	multiplayer statistics
+skip	live/live_unlock_all.cpp	multiplayer unlocks
+skip	lui/lui_customelements.cpp	web images in the multiplayer menus
+skip	qcommon/com_eventloop.cpp	the developer console, whose screen part is multiplayer's
+skip	qcommon/msg.cpp	multiplayer snapshots
+skip	qcommon/msg_mp.cpp	multiplayer snapshots
+skip	server_mp/sv_main_mp.cpp	multiplayer server loop
+skip	ui/ui_png_reader.cpp	playlist map
+skip	webm/jpeg_picture.cpp	web images
+skip	webm/url_load.cpp	web images
+skip	webm/webm_capture_job.cpp	livestream capture
+skip	win32/win_gdk_content.cpp	downloaded map packs
+# reviewed	function	what differs from Store MP's code
+reviewed	Com_ExecStartupConfigs	its config names (default_controls_, bindings_sp.bdg)
+reviewed	CL_MouseMove	written for the campaign: enhanced/campaign/cl_input_sp.cpp
+reviewed	Com_Frame_Try_Block_Function	written for the campaign: enhanced/campaign/common_sp.cpp
+reviewed	SCR_UpdateScreen	written for the campaign: enhanced/campaign/cl_scrn_sp.cpp
+reviewed	Dvar_SetVariant	a jump table's place and one comparison written another way
+reviewed	IN_MouseMove	when a menu takes the mouse is the campaign's own test
+reviewed	MainWndProc	pauses the movie with the session lock; no disableVidRestart
+reviewed	RB_AdditionalPostFX	RB_Filter's split-screen test inlined
+reviewed	RB_BloomLDR	RB_Filter not inlined
+reviewed	RB_CallExecuteRenderCommands	ending the frame's query not inlined
+reviewed	RB_CreateVisionLut	RB_Filter not inlined
+reviewed	RB_DepthOfFieldFX	RB_Filter not inlined
+reviewed	RB_DepthOfFieldHQ	RB_Filter not inlined
+reviewed	RB_RenderThread	R_LockVertexBuffer not inlined
+reviewed	RB_SSAO	RB_Filter not inlined
+reviewed	RB_StandardDrawCommands	RB_DrawMiscCommandBuffer inlined; running and releasing a command list not inlined
+reviewed	RB_SwapBuffers	no livestream capture; WebM_FrameAllAutoFrames inlined
+reviewed	RB_UI3D_RenderToTexture	RB_Filter not inlined
+reviewed	RB_UploadDynamicBuffers	R_LockVertexBuffer not inlined
+reviewed	R_CreateDeviceInternal	allowTearing's test written another way
+reviewed	R_CreateForInitOrReset	addresses inside instructions
+reviewed	R_DrawLitCmd	a jump table's place and addresses inside instructions
+reviewed	R_DrawSurfs	setting the viewport and the code constants not inlined
+reviewed	R_DrawSurfsBsp	setting the viewport and the code constants not inlined
+reviewed	R_DrawSurfsDepthOnly	setting the viewport and the code constants not inlined
+reviewed	R_DrawSurfsStaticModel	setting the viewport and the code constants not inlined
+reviewed	R_PreCreateWindow	registering an enum dvar inlined
+reviewed	R_SetIndexDataIndexCount	R_LockVertexBuffer not inlined
+reviewed	R_SetQuadMeshData	takes the quad and stores its rectangle
+reviewed	R_SetVertexData	R_LockVertexBuffer not inlined
+reviewed	WebM_Frame	webmPlayback is 0x18 bytes shorter; no heap of its own per thread
+reviewed	r_draw_depthCallback	only its jump table
+reviewed	BdConnectStream	only its jump table
+reviewed	FLAC__stream_decoder_process_single	only its jump table
+reviewed	Store_ImageUploadData	addresses inside instructions
+reviewed	Store_ImageUploadVolume	only its jump tables
+reviewed	BdSendTo	only its jump table
+reviewed	deflateInit_	deflateReset inlined; every function that touches its state is replaced
+reviewed	WebM_Clear	black compiled in
+reviewed	inflate	only its jump table
+reviewed	Dvar_RegisterVariant	enhanced/campaign/dvar_sp.cpp is written from this function
+reviewed	Com_ShutdownDynamicMemorySystems	enhanced/gfx_vk/dynamic_memory.cpp follows this function too: one gump slot, no theater

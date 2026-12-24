@@ -250,8 +250,8 @@ def main():
     data = exe.read_bytes()
     if hashlib.sha256(data).hexdigest() != spec["exe"]["sha256"]:
         sys.exit("exe sha256 does not match target.toml")
-    if build not in ("t6mp_msstore", "t6zm_msstore"):
-        sys.exit("dx offsets are mapped for the Store builds only (t6mp_msstore, t6zm_msstore)")
+    if build not in ("t6mp_msstore", "t6zm_msstore", "t6sp_msstore"):
+        sys.exit("dx offsets are mapped for the Store builds only")
     pe = pefile.PE(data=data, fast_load=True)
     base = pe.OPTIONAL_HEADER.ImageBase
     text = next(s for s in pe.sections if s.Name.rstrip(b"\0") == b".text")

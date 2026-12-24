@@ -1,4 +1,4 @@
-// lui/lui_cod_fileio.cpp, enhanced: the enhanced build's own menu options (P0024; Store MP and ZM).
+// lui/lui_cod_fileio.cpp, enhanced: the enhanced build's own menu options (P0024; Store MP, ZM and SP).
 //
 // LUI loads its Lua through LUI_CoD_GetRawFile (src/lui/lui_cod_fileio.cpp). LUI_CoD_Init requires "T6.ffotdmp" once
 // the menus are loaded (Treyarch's "fastfile of the day" patch script, ui_mp/t6/ffotdmp.lua). Here that name gives a
@@ -6,7 +6,9 @@
 // requires the game's own script under another name ("T6.ffotdmp_original", which gives the real
 // ui_mp/t6/ffotdmp.lua), then adds to the settings menu (CoD.OptionsSettings). Zombies requires its own,
 // "T6.Zombie.ffotdzm" (ui_mp/t6/zombie/ffotdzm.lua), so there the names are that one's; its settings menu is the same
-// script (ui/t6/menus/optionssettings.lua is the same 39626 bytes in patch_mp.ff and patch_zm.ff).
+// script (ui/t6/menus/optionssettings.lua is the same 39626 bytes in patch_mp.ff, patch_zm.ff and the campaign's
+// patch.ff). The campaign requires "T6.ffotdsp" (ui/t6/ffotdsp.lua, an empty script; its search path is "ui_sp/?.lua;
+// ui/?.lua;", and nothing is under ui_sp).
 // - Max FPS (Advanced, com_maxfps in the hardware profile) offers 30 to 1000 instead of the original's 30 to 120,
 //   and the current value when it's another (set in the console or a config);
 // - Advanced gains Menu FPS Limit (com_menuMaxFps) and Loading Screen FPS Limit (com_loadingMaxFps, P0021);
@@ -36,14 +38,24 @@ namespace
 {
 // the FFOTD script each build's LUI_CoD_Init requires (its own string), the alias the original is required under, and
 // the files those names give
-#ifdef T6_STORE_ZM
+#if defined(T6_STORE_ZM)
 #define T6_FFOTD_ORIGINAL_MODULE "T6.Zombie.ffotdzm_original"
 #define T6_FFOTD_FILE "ui_mp/t6/zombie/ffotdzm.lua"
 #define T6_FFOTD_ORIGINAL_FILE "ui_mp/t6/zombie/ffotdzm_original.lua"
+#elif defined(T6_STORE_SP)
+#define T6_FFOTD_ORIGINAL_MODULE "T6.ffotdsp_original"
+#define T6_FFOTD_FILE "ui/t6/ffotdsp.lua"
+#define T6_FFOTD_ORIGINAL_FILE "ui/t6/ffotdsp_original.lua"
 #else
 #define T6_FFOTD_ORIGINAL_MODULE "T6.ffotdmp_original"
 #define T6_FFOTD_FILE "ui_mp/t6/ffotdmp.lua"
 #define T6_FFOTD_ORIGINAL_FILE "ui_mp/t6/ffotdmp_original.lua"
+#endif
+
+#ifdef T6_STORE_SP
+#define T6_FOV_SCALE_HINT "\"Multiplies the field of view. 1 is the game's own, which its scenes are framed for.\""
+#else
+#define T6_FOV_SCALE_HINT "\"Multiplies the field of view. 1 is the game's own; the enhanced build's default is 1.6.\""
 #endif
 
 const char s_enhancedLua[] = R"lua(-- t6_enhanced: the enhanced build's settings menu options (enhanced/lui/lui_cod_fileio.cpp)
@@ -299,7 +311,7 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 		local list = menu and menu.buttonList
 		if list and list.addDvarLeftRightSlider then
 			local slider = list:addDvarLeftRightSlider(controller, "FIELD OF VIEW SCALE", "cg_fovScale", 0.2, 2,
-				"Multiplies the field of view. 1 is the game's own; the enhanced build's default is 1.6.")
+				)lua" T6_FOV_SCALE_HINT R"lua()
 			if slider then
 				slider:setNumericDisplayFormatString("%.2f")
 				slider:setStepValue(0.05)
@@ -310,6 +322,9 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 	end
 end
 
+)lua"
+#ifndef T6_STORE_SP
+R"lua(
 -- Theater's Render Video (P0139): offered always (the original asks for a measured upload speed), and the message at
 -- the end says where the film is (the original: on YouTube)
 pcall(require, "T6.Menus.TheaterLobby")
@@ -350,6 +365,7 @@ if MOTD and MOTD.DescriptorsDone and MOTD.GetImageFileID and not MOTD.T6Enhanced
 	end
 end
 )lua"
+#endif
 #ifdef T6_STORE_ZM
 R"lua(
 -- P0151 (B0212, B0213): the game keeps the start locations of zm/gametypestable.csv in an array of 16, which its own table

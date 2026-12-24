@@ -61,7 +61,8 @@ void SV_SnapshotRate_Register()
 		rounds.rate = _Dvar_RegisterInt("sv_snapshotRate", 20, 20, 125, 1,
 		                                    "Snapshots a second the host sends: 20 is the original, one a game frame; "
 		                                    "more are sent between frames. Above 100 needs sv_network_fps 200");
-	SV_GameTick_Install();  // P0163
+	SV_GameTick_Install();   // P0163
+	CL_KeepMoreSnapshots();  // P0171
 }
 
 // P0060: the round due between game frames, if any. On the server thread, with the main thread outside any game frame

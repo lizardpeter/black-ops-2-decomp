@@ -14,8 +14,8 @@
 </p>
 
 We're reconstructing **Call of Duty: Black Ops II** in C++ and using that work to improve how it plays on modern PCs.
-The project targets the **[Microsoft Store 1.1.8.0 release](docs/store-build.md)**. Multiplayer and Zombies can run
-with the enhanced DLLs today. Campaign is a reconstruction target and has no enhanced runtime yet.
+The project targets the **[Microsoft Store 1.1.8.0 release](docs/store-build.md)**. Multiplayer, Zombies and the campaign run
+with the enhanced DLLs today; the campaign's is Vulkan only.
 
 | Build | What it does |
 | --- | --- |
@@ -179,6 +179,7 @@ The [patch ledger](records/patches.tsv) lists the affected builds, functions and
 | [P0059](tests/enhanced/test_command_rate.py) | **Short taps** | Keep sampling every frame. Replace a same-millisecond unsent command only when doing so preserves the earlier press. |
 | [P0060](tests/enhanced/test_snapshot_round.py) | **Host updates** | Schedule additional snapshots and lag compensation samples between game frames without speeding up scripts or killcams. |
 | [P0163](tests/enhanced/test_game_tick.py) | **One game tick** | Above 20 updates a second, run the whole game 100 times a second, scripts and triggers included, at the same speeds and timings. Start the map with `sv_snapshotRate 100`. |
+| [P0171](tests/enhanced/test_snapshot_backup.py) | **Longer client memory** | Keep 1.3 s of the host's updates at 100 a second. The original's 8 updates were lost in one 80 ms hitch, and enough of those ended a Zombies match. |
 | [P0036](tests/enhanced/test_connection_interrupted.py) | **Disconnect warning** | Keep the acknowledgement window at 2,116 ms across frame rates. |
 
 </details>

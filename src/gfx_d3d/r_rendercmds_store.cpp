@@ -51,7 +51,11 @@ void R_InitRenderBuffers()
         quad->y=0.0f;
         quad->width=w;
         quad->height=h;
+#ifdef T6_STORE_SP
+        R_SetQuadMeshData(quad,0.0f,0.0f,w,h);
+#else
         R_SetQuadMeshData(&quad->meshData,0.0f,0.0f,w,h);
+#endif
     }
     for(int i=0;i<2;++i){
         GfxMeshData *glassMesh=&(&s_backEndData[i])->glassMesh;

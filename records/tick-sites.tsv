@@ -88,6 +88,7 @@ t6mp_msstore	140315D2A	vehicles	fifth		0.05 s
 t6mp_msstore	140315D68	vehicles	fifth		the suspension limit, 3 * 0.05
 t6mp_msstore	140315EF5	vehicles	fifth		0.05 s
 t6mp_msstore	140316058	vehicles	square		0.05 s squared
+t6mp_msstore	1403160D6	vehicles	fifth		0.05 s: a flight braking to its goal
 t6mp_msstore	14031651B	vehicles	fifth		0.05 s
 t6mp_msstore	1403169E5	vehicles	blend		the change of speed the body leans by, smoothed by half a frame
 t6mp_msstore	140316CC2	vehicles	square		0.05 s squared
@@ -95,9 +96,14 @@ t6mp_msstore	140316CF6	vehicles	fifth		0.05 s
 t6mp_msstore	140316D2E	vehicles	times 5		20 a second
 t6mp_msstore	140316D5E	vehicles	fifth		0.05 s
 t6mp_msstore	140316E12	vehicles	fifth		0.05 s
+t6mp_msstore	1403172DB	vehicles	fifth		1 / 17.6: the most the wanted speed can lead by, in a frame
 t6mp_msstore	14031739A	vehicles	fifth		0.05 s
+t6mp_msstore	1403173BA	vehicles	times 5		17.6 a frame: how much of that lead the speed gains, as an acceleration
 t6mp_msstore	1403173F8	vehicles	fifth		0.05 s
+t6mp_msstore	140317627	vehicles	fifth		1 / 17.6: the change of speed the body tilts by, a frame
 t6mp_msstore	14031796A	vehicles	fifth		0.05 s
+t6mp_msstore	140317E84	vehicles	fifth		1 / 17.6: the most the wanted speed can lead by, in a frame
+t6mp_msstore	140317F2A	vehicles	times 5		17.6 a frame: how much of that lead the speed gains, as an acceleration
 t6mp_msstore	140318653	vehicles	fifth		0.05 s
 t6mp_msstore	140319228	vehicles	fifth		0.05 s
 t6mp_msstore	1403196FC	vehicles	fifth		0.05 s
@@ -114,6 +120,7 @@ t6mp_msstore	140324FD7	vehicles	fifth		0.05 s
 t6mp_msstore	1403250DF	vehicles	fifth		0.05 s
 t6mp_msstore	14032696D	vehicles	times 5		20 a second
 t6mp_msstore	140326ADD	vehicles	fifth		0.05 s
+t6mp_msstore	140326B77	vehicles	fifth		1 / 17.6: the change of speed the body tilts by, a frame
 t6mp_msstore	140326EFD	vehicles	fifth		3 * 0.05: throttle and steering follow
 t6mp_msstore	140326F7E	vehicles	fifth		0.05 s
 t6mp_msstore	140327079	vehicles	times 5		360 * 20
@@ -146,6 +153,7 @@ t6mp_msstore	14052B6F7	actors	fifth	Actor_UpdateAnglesAndDelta	.. x, the first o
 t6mp_msstore	14052B717	actors	fifth	Actor_UpdateAnglesAndDelta	.. y
 t6mp_msstore	14052C22C	actors	blend	Actor_UpdateOriginAndAngles	climbing onto something: half the turn left, a think
 t6mp_msstore	14052C24A	actors	root	Actor_UpdateOriginAndAngles	.. a quarter of the way left: 0.75 kept
+t6mp_msstore	14052C610	actors	ms		50 ms: a leader's path counts for a frame more
 t6mp_msstore	14052D28F	actors	times 5	Path_UpdateMovementDelta	the move as a speed: 20
 t6mp_msstore	140535A9D	actors	fifth		the head's turning: 0.05
 t6mp_msstore	140535AB4	actors	root		the head's turning speed near its goal: 1.5 times a think
@@ -244,6 +252,7 @@ t6zm_msstore	1403163FA	vehicles	fifth		0.05 s
 t6zm_msstore	140316438	vehicles	fifth		the suspension limit, 3 * 0.05
 t6zm_msstore	1403165C5	vehicles	fifth		0.05 s
 t6zm_msstore	140316728	vehicles	square		0.05 s squared
+t6zm_msstore	1403167A6	vehicles	fifth		0.05 s: a flight braking to its goal
 t6zm_msstore	140316BEB	vehicles	fifth		0.05 s
 t6zm_msstore	1403170B5	vehicles	blend		the change of speed the body leans by, smoothed by half a frame
 t6zm_msstore	140317392	vehicles	square		0.05 s squared
@@ -251,9 +260,14 @@ t6zm_msstore	1403173C6	vehicles	fifth		0.05 s
 t6zm_msstore	1403173FE	vehicles	times 5		20 a second
 t6zm_msstore	14031742E	vehicles	fifth		0.05 s
 t6zm_msstore	1403174E2	vehicles	fifth		0.05 s
+t6zm_msstore	1403179AB	vehicles	fifth		1 / 17.6: the most the wanted speed can lead by, in a frame
 t6zm_msstore	140317A6A	vehicles	fifth		0.05 s
+t6zm_msstore	140317A8A	vehicles	times 5		17.6 a frame: how much of that lead the speed gains, as an acceleration
 t6zm_msstore	140317AC8	vehicles	fifth		0.05 s
+t6zm_msstore	140317CF7	vehicles	fifth		1 / 17.6: the change of speed the body tilts by, a frame
 t6zm_msstore	14031803A	vehicles	fifth		0.05 s
+t6zm_msstore	140318554	vehicles	fifth		1 / 17.6: the most the wanted speed can lead by, in a frame
+t6zm_msstore	1403185FA	vehicles	times 5		17.6 a frame: how much of that lead the speed gains, as an acceleration
 t6zm_msstore	140318D23	vehicles	fifth		0.05 s
 t6zm_msstore	1403198F8	vehicles	fifth		0.05 s
 t6zm_msstore	140319DCC	vehicles	fifth		0.05 s
@@ -270,6 +284,7 @@ t6zm_msstore	1403256A7	vehicles	fifth		0.05 s
 t6zm_msstore	1403257AF	vehicles	fifth		0.05 s
 t6zm_msstore	14032703D	vehicles	times 5		20 a second
 t6zm_msstore	1403271AD	vehicles	fifth		0.05 s
+t6zm_msstore	140327247	vehicles	fifth		1 / 17.6: the change of speed the body tilts by, a frame
 t6zm_msstore	1403275CD	vehicles	fifth		3 * 0.05: throttle and steering follow
 t6zm_msstore	14032764E	vehicles	fifth		0.05 s
 t6zm_msstore	140327749	vehicles	times 5		360 * 20
@@ -302,6 +317,7 @@ t6zm_msstore	14052CDCF	actors	fifth		.. x, the first of a new half second
 t6zm_msstore	14052CDEF	actors	fifth		.. y
 t6zm_msstore	14052D90C	actors	blend		climbing onto something: half the turn left, a think
 t6zm_msstore	14052D92A	actors	root		.. a quarter of the way left: 0.75 kept
+t6zm_msstore	14052DCF0	actors	ms		50 ms: a leader's path counts for a frame more
 t6zm_msstore	14052E813	actors	times 5		the move as a speed: 20
 t6zm_msstore	14053707D	actors	fifth		the head's turning: 0.05
 t6zm_msstore	140537094	actors	root		the head's turning speed near its goal: 1.5 times a think

@@ -40,7 +40,11 @@ struct webmPlayback {
     int lastFrame;                         // 2848: shows frames up to this one; negative: follow the clock
     unsigned char unknown284C;
     bool manualFrames;                     // 284D: not advanced by WebM_FrameAllAutoFrames
+#ifdef T6_STORE_SP
+    unsigned char unknown284E[0x62];       // the campaign's has 0x18 bytes fewer here
+#else
     unsigned char unknown284E[0x7a];
+#endif
     GfxImage *image;                       // 28C8: where the frames are shown
     unsigned char unknown28D0[0x8];
     long long fixedTime;                   // 28D8: when not 0, the movie time to show instead of the clock's
@@ -63,6 +67,16 @@ struct webmPlayback {
     FastCriticalSection lock;              // E9EC: the queues' lock (writers only, here)
     unsigned char unknownE9F4[0x4];
 };
+#ifdef T6_STORE_SP
+static_assert(offsetof(webmPlayback,stopped)==0x2845 && offsetof(webmPlayback,lastFrame)==0x2848
+    && offsetof(webmPlayback,manualFrames)==0x284d && offsetof(webmPlayback,image)==0x28b0
+    && offsetof(webmPlayback,fixedTime)==0x28c0 && offsetof(webmPlayback,clip)==0x28d4
+    && offsetof(webmPlayback,startTime)==0x28d8 && offsetof(webmPlayback,decoded)==0x28e8
+    && offsetof(webmPlayback,decodedCount)==0x2900 && offsetof(webmPlayback,frameNum)==0x290c
+    && offsetof(webmPlayback,desiredTime)==0x2910 && offsetof(webmPlayback,timeCallback)==0x2920
+    && offsetof(webmPlayback,clipCallback)==0x2928 && offsetof(webmPlayback,lock)==0xe9d4
+    && sizeof(webmPlayback)==0xe9e0,"webmPlayback (campaign)");
+#else
 static_assert(offsetof(webmPlayback,stopped)==0x2845 && offsetof(webmPlayback,lastFrame)==0x2848
     && offsetof(webmPlayback,manualFrames)==0x284d && offsetof(webmPlayback,image)==0x28c8
     && offsetof(webmPlayback,fixedTime)==0x28d8 && offsetof(webmPlayback,clip)==0x28ec
@@ -71,6 +85,7 @@ static_assert(offsetof(webmPlayback,stopped)==0x2845 && offsetof(webmPlayback,la
     && offsetof(webmPlayback,desiredTime)==0x2928 && offsetof(webmPlayback,timeCallback)==0x2938
     && offsetof(webmPlayback,clipCallback)==0x2940 && offsetof(webmPlayback,lock)==0xe9ec
     && sizeof(webmPlayback)==0xe9f8,"Store webmPlayback");
+#endif
 
 // D3D11_TEXTURE2D_DESC and D3D11_SHADER_RESOURCE_VIEW_DESC (a Texture2D view), as far as they are used here
 struct WebM_Texture2DDesc {
@@ -114,7 +129,9 @@ extern GfxImage *webm_cameraImage;              // 1441FC9F8 (name made up): whe
 // WebM_heapSetDec (WebM/WebM_heap.cpp), inlined: the decoder's heap for this thread's allocations
 static inline void WebM_heapSetDec()
 {
+#ifndef T6_STORE_SP  // the campaign's movies use no heap of their own per thread
     webm_threadHeap=vp8HeapDec;
+#endif
 }
 
 // Sys_LockWrite / Sys_UnlockWrite (qcommon/threads_interlock.h), inlined
@@ -301,6 +318,7 @@ paused:
 // advanced by hand shows its due frames.
 void WebM_FrameAllAutoFrames()
 {
+#ifndef T6_STORE_SP  // the livestream's camera
     GfxImage *image=webm_cameraImage;
     if(webm_cameraPixels!=nullptr && image!=nullptr && webm_cameraPC!=nullptr && webm_cameraPC->deviceCount>0){
         EnterCriticalSection(&s_criticalSectionDxDevice);
@@ -325,6 +343,7 @@ void WebM_FrameAllAutoFrames()
         }
         LeaveCriticalSection(&s_criticalSectionDxDevice);
     }
+#endif
     WebM_heapSetDec();
     __sync_add_and_fetch(&webm_playbacksLock.readCount,1);  // Sys_LockRead
     while(webm_playbacksLock.writeCount!=0)
@@ -336,6 +355,14 @@ void WebM_FrameAllAutoFrames()
     __sync_sub_and_fetch(&webm_playbacksLock.readCount,1);  // Sys_UnlockRead
 }
 
+#ifdef T6_STORE_SP
+static void WebM_ClearTo(GfxImage *image,float red,float green,float blue);
+void WebM_Clear(GfxImage *image)  // 140407810: the campaign's, with black compiled in
+{
+    WebM_ClearTo(image,0.0f,0.0f,0.0f);
+}
+#endif
+
 // 1404879E0: fills the image with one colour (red, green and blue from 0 to 1) as YUV (BT.601, full range). The
 // chroma values are clamped to 0..255 before 128 is added, so a negative U or V comes out as 128 and one above 127
 // wraps (bugs.tsv B0093; the console does the same).
@@ -344,7 +371,11 @@ static unsigned char ChromaByte(int value)  // B0093: clamped around the middle,
     value+=0x80;
     return static_cast<unsigned char>(value<0?0:(value>0xff?0xff:value));
 }
+#ifdef T6_STORE_SP
+static void WebM_ClearTo(GfxImage *image,float red,float green,float blue)
+#else
 void WebM_Clear(GfxImage *image,float red,float green,float blue)
+#endif
 {
     int value=static_cast<int>(red*0x1.30faep+6f+green*0x1.2b5eb8p+7f+blue*0x1.d11eb8p+4f);
     const unsigned char yValue=value<0?0:(value>0xff?0xff:static_cast<unsigned char>(value));

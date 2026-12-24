@@ -8,8 +8,18 @@
 #include "enhanced/gfx_vk/engine_objects.h"
 
 // 14075A9D0, Vulkan: mapType 4 is WRITE_DISCARD (the next copy), 5 WRITE_NO_OVERWRITE (the current one).
+#ifdef T6_STORE_SP
+void R_SetQuadMeshData(GfxQuadMeshData *quad,float x,float y,float w,float h)
+{
+    quad->x=x;
+    quad->y=y;
+    quad->width=w;
+    quad->height=h;
+    GfxMeshData *const mesh=&quad->meshData;
+#else
 void R_SetQuadMeshData(GfxMeshData *mesh,float x,float y,float w,float h)
 {
+#endif
     unsigned int mapType=(mesh->vb.used!=0)?5u:4u;
     ID3D11Buffer *vb=mesh->vb.buffer;
     EnterCriticalSection(&s_criticalSectionDxDevice);
