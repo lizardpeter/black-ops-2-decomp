@@ -86,4 +86,41 @@ void BG_GetPerks(Weapon weapon, unsigned int *perks)
 		perks[1] |= attachments[i]->perks[1];
 	}
 }
+
+// 009788D0  bg_weapons_util.cpp:992 (14065A600)
+bool BG_IsLaserSight(Weapon weapon)
+{
+	if (!weapon.weaponData || !weapon.weaponIdx)
+		return false;
+	if (BG_GetWeaponDef(weapon)->laserSight)
+		return true;
+	if (BG_GetWeaponVariantDef(weapon)->bIgnoreAttachments)
+		return false;
+	WeaponAttachment *attachmentList[MAX_WEAPON_ATTACHMENTS];
+	BG_GetWeaponAttachments(weapon, attachmentList);
+	for (int i = 0; i < MAX_WEAPON_ATTACHMENTS && attachmentList[i]; ++i)
+	{
+		if (attachmentList[i]->laserSight)
+			return true;
+	}
+	return false;
+}
+
+// 0097A790  bg_weapons_util.cpp:2459 (14065C6F0): the first attachment's that isn't the one the weapon has without any
+weapOverlayReticle_t BG_GetOverlayReticle(Weapon weapon)
+{
+	const WeaponVariantDef *weapVariantDef = BG_GetWeaponVariantDef(weapon);
+	WeaponAttachmentUnique *attachments[MAX_WEAPON_ATTACHMENTS];
+	BG_GetWeaponAttachmentUniques(weapon, attachments);
+	const WeaponAttachmentUnique *base = weapVariantDef->attachmentUniques[0];
+	if (base)
+	{
+		for (int i = 0; i < MAX_WEAPON_ATTACHMENTS && attachments[i]; ++i)
+		{
+			if (base->overlayReticle != attachments[i]->overlayReticle)
+				return (weapOverlayReticle_t)attachments[i]->overlayReticle;
+		}
+	}
+	return (weapOverlayReticle_t)BG_GetWeaponDef(weapon)->overlayReticle;
+}
 #endif

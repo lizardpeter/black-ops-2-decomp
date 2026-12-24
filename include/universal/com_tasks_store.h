@@ -79,4 +79,17 @@ static inline bool TaskManager2_TaskIsInProgressForController(const TaskDefiniti
 	}
 	return false;
 }
+
+// universal/com_tasks.cpp (inlined): one of any controller's
+static inline bool TaskManager2_TaskIsInProgress(const TaskDefinition *definition)
+{
+	for (const TaskRecord *task = s_activeTasks; task; task = task->next)
+	{
+		if ((task->state == TASK_STATE_INPROGRESS || task->state == TASK_STATE_CHILDCOMPLETE ||
+		     task->state == TASK_STATE_CHILDFAILED) &&
+		    !task->cancelImmediately && task->definition == definition)
+			return true;
+	}
+	return false;
+}
 #endif

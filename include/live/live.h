@@ -20,7 +20,9 @@ struct winUserData_t
 	char gamertag[32];
 	unsigned char unknown113A[0x1140 - 0x113A];
 	unsigned long long xuid;
-	unsigned char unknown1148[0x1170 - 0x1148];
+	unsigned char unknown1148[0x1160 - 0x1148];
+	int tier;  // Live_GetTier's
+	unsigned char unknown1164[0x1170 - 0x1164];
 };
 static_assert(sizeof(winUserData_t) == 0x1170, "winUserData_t (Store)");
 static_assert(__builtin_offsetof(winUserData_t, gamertag) == 0x111A, "winUserData_t.gamertag (Store)");

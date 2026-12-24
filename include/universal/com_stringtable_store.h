@@ -22,6 +22,9 @@ static_assert(__builtin_offsetof(StringTable, values) == 0x10, "StringTable.valu
 void StringTable_GetAsset(const char *filename, const StringTable **tablePtr);
 // The server's takes two more columns and values to compare; the Store's callers have none, and it lost them.
 int StringTable_LookupRowNumForValue(const StringTable *table, int comparisonColumn, const char *value);
+int StringTable_LookupRowNumForValue(const StringTable *table, int comparisonColumn1, const char *value1,
+                                     int comparisonColumn2, const char *value2, int comparisonColumn3,
+                                     const char *value3);  // -1 for a column that isn't compared
 
 // 0076BC00  universal/com_stringtable.cpp:214 (inlined): "" for a cell that isn't there
 static inline const char *StringTable_GetColumnValueForRow(const StringTable *table, int row, int column)

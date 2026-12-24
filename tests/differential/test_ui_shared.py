@@ -8,6 +8,7 @@ import random
 import struct
 
 from auto import POOL, auto
+from harness import OBJECTS
 from unicorn import x86_const as X
 from store_globals import at
 
@@ -181,3 +182,138 @@ CASES += [auto("Script_ResetDvar", setup=setup, seeds=200, calls={"Dvar_FindMall
                       "Dvar_SetVariant": lambda mu: record(bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_RDX), 16)))},
                observe=OBSERVE)]
 CASES += [auto("Item_RunEventScript", setup=setup, seeds=200, pointers=0.95)]
+
+
+# Lists, rectangles and whole items. The handles here are 1 to 63, with a file or without one.
+SOURCES, FILES, BUFFER, ITEMS = 0x140D5B550, POOL + 0x12000, OBJECTS + 0x2000, OBJECTS + 0x38000
+KEYWORDS, HANDLERS = (b"rect", b"Text", b"name"), (0x140436460, 0x140433300, 0x1404336E0)
+BLOCK = (b"{", b"}", b",", b";", b"rect", b"TEXT", b"name", b"other", b"", b"a b", b"\xe9t")
+
+
+def files(w, rnd):
+    values(w, rnd)
+    state["null"], state["first"], state["count"] = False, True, 0
+    for handle in range(66):
+        w.u64(SOURCES + 8 * handle, 0 if rnd.random() < 0.3 else FILES + 0x40 * rnd.randrange(8))
+    for i in range(4):  # an item's lists are in the pool too: a name that is given already
+        w.u64(POOL + 0x2F00 + 8 * i, rnd.choice((0, 5)))
+
+
+def word_reader(words, end, first=b"{"):
+    """PC_ReadTokenHandle: `first` most times, then any of `words`, and the block's end one time in `end`"""
+    def read(mu):
+        rnd = state["tokens"]
+        if rnd.random() < 0.02:
+            return 0
+        word = first if state["first"] and rnd.random() < 0.9 else b"}" if rnd.randrange(end) == 0 else rnd.choice(words)
+        state["first"] = False
+        kind, subtype = rnd.choice((1, 2, 3, 4, 5, 5, 6)), rnd.choice((0, 0x1E, 0x1F))
+        token = struct.pack("<Iiif", kind, subtype, rnd.choice((0, 1, 7)), rnd.choice((0.0, 0.5, -3.25)))
+        state["w"].m.program_write(mu.reg_read(X.UC_X86_REG_RDX), token + word + b"\0")
+        return 1
+    return read
+
+
+def keywords(w, rnd):
+    files(w, rnd)
+    for i, (word, handler) in enumerate(zip(KEYWORDS, HANDLERS)):
+        n = sum(c * (0x17A + j) for j, c in enumerate(word.lower()))
+        row = POOL + 0x13000 + 0x20 * i
+        w.write(row, struct.pack("<QQ", row + 0x10, handler) + word + b"\0")
+        w.u64(0x1441167F0 + 8 * ((n >> 8) + n & 0x3FF), row)
+
+
+def allocated(mu):
+    """Hunk_AllocAlign: cleared memory, one piece after another"""
+    rnd, at_ = state["tokens"], BUFFER + 0x400 * state["count"]
+    state["count"] += 1
+    state["w"].m.program_write(at_, bytes(0x400))
+    return at_
+
+
+def menus(w, rnd):
+    files(w, rnd)
+    for address in range(POOL, POOL + 0x2000, 0x400):
+        w.u32(address + 0xC0, rnd.choice((0, 1, 7, 511, 512, 600)))
+        w.u64(address + 0x1C0, ITEMS + 0x2000)
+    w.write(0x144124428, struct.pack("<8Q", *(rnd.getrandbits(40) for _ in range(8))))
+
+
+def states(w, rnd):
+    """Items without animation states, or with some already"""
+    files(w, rnd)
+    for i, address in enumerate(range(POOL, POOL + 0x2000, 0x400)):
+        w.u64(address + 0xE8, POOL + 0x10000)
+        w.u64(address + 0x150, rnd.choice((0, ITEMS + 0x1000)))
+    w.write(ITEMS + 0x1000, struct.pack("<IIQ", rnd.randrange(8), 0, ITEMS + 0x2000))
+
+
+def validated(mu):
+    """Item_ValidateTypeData, for a new item: a type whose data is all made"""
+    item_, data = mu.reg_read(X.UC_X86_REG_RCX), ITEMS
+    kind = state["tokens"].choice((4, 4, 4, 1))
+    state["w"].m.program_write(data, bytes(0x100))
+    state["w"].m.program_write(data + 0x90, struct.pack("<Q", data + 0x100))
+    state["w"].m.program_write(data + 0x128, struct.pack("<Q", data + 0x200))
+    state["w"].m.program_write(data + 0x200, b"\7" * 0x20)
+    state["w"].m.program_write(item_ + 0xB0, struct.pack("<II", kind, kind))
+    state["w"].m.program_write(item_ + 0xE8, struct.pack("<Q", data))
+
+
+def some_item(mu):
+    """Item_Parse(handle, item): now and then the item has animation states"""
+    rnd, item_ = state["tokens"], mu.reg_read(X.UC_X86_REG_RDX)
+    if rnd.random() < 0.5:
+        state["w"].m.program_write(item_ + 0x150, struct.pack("<Q", ITEMS + 0x1000))
+        state["w"].m.program_write(ITEMS + 0x1000, struct.pack("<IIQ", rnd.randrange(1, 8), 0, 0x144124428))
+    return rnd.random() < 0.8
+
+
+def handled(case, argument=0):
+    for i, inp in enumerate(case["inputs"]):
+        inp["args"][argument] = (i * 7) % 66 if i % 5 else 1
+    return case
+
+
+SIZED = {"Hunk_AllocAlign": allocated}
+LINES = {**FAKES, "PC_ReadLineHandle": read_token, "PC_CopyToken": lambda mu: POOL + 0x11000}
+SEEN = {**OBSERVE, "PC_ReadLineHandle": "ix"}
+MORE = [*VALUES, "PC_Int_ParseLine", "PC_Flag_ParseOptional"]
+
+
+def lists(name, reader, **kw):
+    kw = {"setup": files, "seeds": 400, "pointers": 0.95, "keep": MORE, **kw}
+    return handled(item(auto(name, fakes={**LINES, "PC_ReadTokenHandle": reader, **kw.pop("fakes", {})}, observe=SEEN, **kw), 0), 1)
+
+
+def typed(*types):
+    """files(), with items of these types mostly"""
+    def run(w, rnd):
+        files(w, rnd)
+        for address in range(POOL, POOL + 0x10000, 0x400):
+            if rnd.random() < 0.8:
+                w.write(address + 0xB0, struct.pack("<II", *[rnd.choice(types)] * 2))
+    return run
+
+
+LIST_WORDS = word_reader(BLOCK[2:], 30)
+LONG = word_reader((b"x" * 600, b"yy", b"'", b"z" * 900), 25)
+CASES += [handled(auto(name, setup=files, seeds=400, pointers=0.95, fakes=LINES, observe=SEEN, keep=MORE))
+          for name in ("PC_Int_ParseLine", "PC_Flag_ParseOptional", "PC_Rect_Parse")]
+CASES += [handled(auto("PC_Script_Parse", setup=files, seeds=600, pointers=1.0, observe=SEEN, keep=("chkstk", "I_stricmp", "I_strncat", "I_strncpyz"),
+                       fakes={**LINES, "PC_ReadTokenHandle": reader})) for reader in (word_reader(BLOCK[2:], 12),)]
+CASES += [handled(auto("Item_Parse", setup=keywords, seeds=600, pointers=1.0, keep=("I_stricmp",),
+                       fakes={**LINES, "PC_ReadTokenHandle": word_reader(BLOCK[3:], 12), **{h: (lambda mu: state["tokens"].random() < 0.9) for h in HANDLERS}},
+                       observe={**SEEN, **{h: "qi" for h in HANDLERS}},
+                       imports={"api-ms-win-crt-string-l1-1-0.dll!tolower": (lambda m, mu: ord(chr(mu.reg_read(X.UC_X86_REG_RCX) & 0x7F).lower())
+                                                                             if mu.reg_read(X.UC_X86_REG_ECX) < 0x80 else mu.reg_read(X.UC_X86_REG_ECX), 1)}))]
+CASES += [lists("WindowParse_frame", read_token)]
+CASES += [lists("ItemParse_ownerdrawFlag", read_token)]
+CASES += [lists(name, read_token, fakes=SIZED, setup=typed(4)) for name in ("ItemParse_elementtype", "ItemParse_columns", "ItemParse_menuarea")]
+CASES += [lists(name, LIST_WORDS, setup=typed(10)) for name in ("ItemParse_dvarStrList", "ItemParse_dvarFloatList")]
+CASES += [lists(name, LIST_WORDS, setup=typed(22)) for name in ("ItemParse_profileStrList", "ItemParse_profileFloatList")]
+CASES += [lists("ItemParse_dvarEnumList", LIST_WORDS, setup=typed(11))]
+CASES += [lists("Item_ValidateTypeData", read_token, fakes=SIZED)]
+CASES += [lists("ItemParse_state", read_token, setup=states, fakes={**SIZED, "Item_Parse": lambda mu: state["tokens"].random() < 0.8})]
+CASES += [lists("MenuParse_itemDef", read_token, setup=menus, fakes={**SIZED, "Com_Error": lambda mu: None, "Item_ValidateTypeData": validated,
+                "Item_Parse": some_item})]

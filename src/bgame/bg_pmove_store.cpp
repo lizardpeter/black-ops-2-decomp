@@ -5,6 +5,8 @@
 #ifdef T6_STORE
 
 #include "bgame/bg_pmove_store.h"
+#include "bgame/bg_weapons_store.h"
+#include "live/live_stats_store.h"
 #include "qcommon/qcommon.h"
 #include "universal/com_math.h"
 #include "universal/dvar.h"
@@ -12,6 +14,7 @@
 extern const dvar_t *bg_movingPlatformPitchScale;
 extern const dvar_t *player_bayonetLaunchProof;
 extern const dvar_t *player_bayonetLaunchZCap;
+extern const dvar_t *player_standingViewHeight;
 extern const dvar_t *player_strafeSpeedScale;
 extern const dvar_t *player_backSpeedScale;
 extern const dvar_t *tu7_clampMeleeChargeJumping;
@@ -214,5 +217,74 @@ float PM_GetMaxSpeed(pmove_t *pm, int walking, int sprinting)
 			speed *= BG_GetADSMoveSpeedScale(ps->weapon);
 	}
 	return speed * PM_CmdScaleForStance(pm) * pm->ps->moveSpeedScaleMultiplier;
+}
+
+// 00941610  bg_pmove.cpp:328 (1406240F0): in Zombies a perk keeps heavy weapons from slowing a sprint
+float PM_GetMoveSpeedScale(pmove_t *pm, const WeaponDef *weapDef)
+{
+	enum { PERK_UNLIMITED_SPRINT_SPEED = 0x25 };  // name made up
+	if (Com_SessionMode_IsMode(SESSIONMODE_ZOMBIES) && (pm->ps->pm_flags & PMF_SPRINTING))
+	{
+		const playerState_s *ps = pm->ps;
+		if ((ps->perks[PERK_UNLIMITED_SPRINT_SPEED >> 5] & (1u << (PERK_UNLIMITED_SPRINT_SPEED & 31))) ||
+		    BG_WeaponHasPerk(BG_GetViewmodelWeaponIndex(ps), PERK_UNLIMITED_SPRINT_SPEED))
+		{
+			if (weapDef->moveSpeedScale < 1.1f)
+				return 1.1f;
+		}
+	}
+	return weapDef->moveSpeedScale;
+}
+
+// name made up (140627EB0; inlined in the server's PM_CmdScaleForStance): how far the view has come from one height to
+// another, 0 when it isn't on that way
+float PM_GetViewHeightLerp(const pmove_t *pm, int fromHeight, int toHeight)
+{
+	const playerState_s *ps = pm->ps;
+	if (!ps->viewHeightLerpTime || toHeight != ps->viewHeightLerpTarget)
+		return 0.0f;
+	if (toHeight == 0x28 && !(fromHeight == 0xB && !ps->viewHeightLerpDown) &&
+	    !(fromHeight == Store_DvarGetInt(player_standingViewHeight) && ps->viewHeightLerpDown))
+		return 0.0f;
+	const float perMillisecond = ps->viewHeightLerpTarget == 0xB                                ? 1.0f / 600.0f
+	                             : ps->viewHeightLerpTarget == 0x28 && !ps->viewHeightLerpDown ? 1.0f / 400.0f
+	                                                                                             : 1.0f / 200.0f;
+	const float fraction = (float)(pm->cmd.serverTime - ps->viewHeightLerpTime) * perMillisecond;
+	if (fraction < 0.0f)
+		return 0.0f;
+	return fraction < 1.0f ? fraction : 1.0f;
+}
+
+// 009470F0  bg_pmove.cpp:797 (1406246E0): 0.15 lying down, 0.65 crouching, and between them on the way
+float PM_CmdScaleForStance(const pmove_t *pm)
+{
+	const playerState_s *ps = pm->ps;
+	if (ps->pm_flags & 0x200000)
+		return 1.0f;
+	if (ps->viewHeightLerpTime && ps->viewHeightLerpTarget == 0xB)
+	{
+		float fraction = (float)(pm->cmd.serverTime - ps->viewHeightLerpTime) * (1.0f / 600.0f);
+		if (fraction >= 0.0f)
+		{
+			if (fraction > 1.0f)
+				fraction = 1.0f;
+			if (fraction != 0.0f)
+				return (1.0f - fraction) * 0.65f + fraction * 0.15f;
+		}
+	}
+	const float fraction = PM_GetViewHeightLerp(pm, 0xB, 0x28);
+	if (fraction != 0.0f)
+		return (1.0f - fraction) * 0.15f + fraction * 0.65f;
+	switch (ps->viewHeightTarget == 0x16 ? ps->waterlevel >= 3 ? 0 : (ps->waterlevel != 0) + 1
+	        : ps->viewHeightTarget == 0x28 ? 2
+	                                       : ps->viewHeightTarget == 0xB)  // PM_GetEffectiveStance, inlined
+	{
+	case 1:
+		return 0.15f;
+	case 2:
+		return 0.65f;
+	default:
+		return 1.0f;
+	}
 }
 #endif

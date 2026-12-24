@@ -145,6 +145,10 @@ int BG_GetAmmoNotInClip(const playerState_s *ps, Weapon weapon);  // inlined
 int PM_WeaponClipEmpty(playerState_s *ps);                        // inlined
 
 // bg_weapons_util.cpp
+enum weapOverlayReticle_t : int;
+weapOverlayReticle_t BG_GetOverlayReticle(Weapon weapon);
+bool BG_IsLaserSight(Weapon weapon);
+bool BG_WeaponHasPerk(Weapon weapon, unsigned int perkIndex);  // bg_perks.cpp
 bool BG_IsDualWield(Weapon weapon);
 Weapon BG_GetDualWieldWeapon(Weapon weapon);
 bool BG_IsAltWeaponDisableSwitching(Weapon weapon);

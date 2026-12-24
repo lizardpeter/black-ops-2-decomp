@@ -5870,7 +5870,7 @@ t6mp_msstore	14050B540	function	Scr_SetString	?Scr_SetString@@YAXPAGI@Z	clientsc
 t6mp_msstore	1402E3D10	function	GScr_UpdateTagInternal	?GScr_UpdateTagInternal@@YAHPAUgentity_t@@IPAUcached_tag_mat_t@@@Z	game_mp/g_scr_main_mp.cpp	structure	the server's GScr_UpdateTagInternal (006227E0): returns when time, entity and name match the cached matrix, else rebuilds it	high
 t6mp_msstore	140462D70	function	AxisToAngles	?AxisToAngles@@YAXQBTvec3_t@@AAT1@@Z	universal/com_math.cpp	structure	the server's AxisToAngles (00764A20): GScr_GetTagAngles calls it on the tag's matrix	high
 t6mp_msstore	140558F80	function	Sentient_GetEyePosition	?Sentient_GetEyePosition@@YAXPBUsentient_t@@AATvec3_t@@@Z	game/sentient.cpp	structure	the server's Sentient_GetEyePosition (008A8C20): ScrCmd_GetEye calls it on ent->sentient; reads the actor's, vehicle's or client's eye	high
-t6mp_msstore	1405B06A0	function	LiveTracker_WriteByName	?LiveTracker_WriteByName@@YAHPBD_KH@Z	live/live_tracker.cpp	structure	the server's LiveTracker_WriteByName (008ECCD0): reads mp/trackercolumns.csv for the column name; ScrCmd_ReportUser calls it	high
+t6mp_msstore	1405B06A0	function	LiveTracker_WriteByName	?LiveTracker_WriteByName@@YAHPEBD_KH@Z	live/live_tracker.cpp	structure	the server's LiveTracker_WriteByName (008ECCD0): reads mp/trackercolumns.csv for the column name; ScrCmd_ReportUser calls it	high
 t6mp_msstore	140555640	function	Path_ConnectPathsForEntity	?Path_ConnectPathsForEntity@@YAXPAUgentity_t@@@Z	game/pathnode.cpp	structure	the server's Path_ConnectPathsForEntity (0089E820): GScr_ConnectPaths's last call	high
 t6mp_msstore	1403D07E0	function	SV_AddTestClient	?SV_AddTestClient@@YAPAUgentity_t@@XZ	server_mp/sv_client_mp.cpp	structure	the server's SV_AddTestClient (006EA460): GScr_AddTestClient's first call; finds a free slot below com_maxclients	high
 t6mp_msstore	140307C40	function	G_MaterialIndex	?G_MaterialIndex@@YAHPBD@Z	game_mp/g_utils_mp.cpp	structure	the server's G_MaterialIndex (00641730): lowercases the name; Scr_PrecacheShader's last call	high
@@ -9337,4 +9337,125 @@ t6mp_msstore	143ED7818	data	s_endToken	?s_endToken@@3PEAUjsmntok_t@@EA	live/live
 t6mp_msstore	143ED78A0	data	s_parseBuffer	?s_parseBuffer@@3PEBDEB	live/live_leagues.cpp	caller	GetTokenString adds a token's start to it, as the server's	high
 t6mp_msstore	1444B9A20	data	s_tokenString	?s_tokenString@@3PADA	live/live_leagues.cpp	structure	GetTokenString's static buffer result (named here with s_)	high
 t6mp_msstore	140A5AAAC	data	s_leagueVersion	?s_leagueVersion@@3HA	live/live_leagues.cpp	caller	the first number League_RecordEvent prints, as the server's	high
+t6mp_msstore	14057A790	function	LiveElite_GetMembersSuccess	?LiveElite_GetMembersSuccess@@YA_NPEAUTaskRecord@@@Z	live/live_elite.cpp	named	the server's 008CCCD0	high
+t6mp_msstore	14057A990	function	LiveElite_GetClanXPAndLevelSuccess	?LiveElite_GetClanXPAndLevelSuccess@@YA_NPEAUTaskRecord@@@Z	live/live_elite.cpp	named	the server's 008CBEF0	high
+t6mp_msstore	14057AAD0	function	LiveElite_GetMembershipSuccess	?LiveElite_GetMembershipSuccess@@YA_NPEAUTaskRecord@@@Z	live/live_elite.cpp	named	the server's 008CCE70	high
+t6mp_msstore	14057AC20	function	LiveElite_GetTeamPublicProfileSuccess	?LiveElite_GetTeamPublicProfileSuccess@@YA_NPEAUTaskRecord@@@Z	live/live_elite.cpp	named	the server's 008CCF50	high
+t6mp_msstore	140583230	function	FriendsUnified_UpdateList	?FriendsUnified_UpdateList@@YAXW4ControllerIndex_t@@@Z	live/live_friends_pc.cpp	callee	LiveElite_GetMembersSuccess 14057A790 calls it where the server's calls FriendsUnified_UpdateList; rebuilds a controller's list of pointers	high
+t6mp_msstore	1407FF550	function	?0bdTeamMember	??0bdTeamMember@@QEAA@XZ	demonware/bdTeamMember.cpp	callee	the constructor of the server's memberSwap in LiveElite_GetMembersSuccess 14057A790	high
+t6mp_msstore	1407FF580	function	?1bdTeamMember	??1bdTeamMember@@QEAA@XZ	demonware/bdTeamMember.cpp	callee	the destructor of the server's memberSwap in LiveElite_GetMembersSuccess 14057A790	high
+t6mp_msstore	143024440	data	s_elite	?s_elite@@3PAUeliteUser_t@@A	live/live_elite.cpp	callee	0x6700 bytes a controller, indexed as the server's in LiveElite_GetMembersSuccess	high
+t6mp_msstore	1409101A8	data	s_eliteStatNames	?s_eliteStatNames@@3PAPEBDA	live/live_elite.cpp	structure	name made up: LiveElite_GetStatValue 14057A470 takes the member of eliteStats from it; the first is "isMember"	high
+t6mp_msstore	142581778	data	disableAllTheEliteThings	?disableAllTheEliteThings@@3PEBUdvar_t@@EB	live/live_elite.cpp	string	registered by that name in 14057B030	high
+t6mp_msstore	142581780	data	enableJapaneseElite	?enableJapaneseElite@@3PEBUdvar_t@@EB	live/live_elite.cpp	string	registered by that name in 14057B030	high
+t6mp_msstore	142121178	data	loc_language	?loc_language@@3PEBUdvar_t@@EB	stringed/stringed_hooks.cpp	caller	SEH_InitLanguage 1404604B0 and LiveElite_IsAvailable 14057B330 compare it with languages	high
+t6mp_msstore	14057C6B0	function	LiveFileShare_IsReady	?LiveFileShare_IsReady@@YA_NW4ControllerIndex_t@@_N@Z	live/live_fileshare.cpp	callee	the server's 008CDD40	high
+t6mp_msstore	14057C760	function	LiveFileShare_GetIndexFromGameType	?LiveFileShare_GetIndexFromGameType@@YAHPEBD0@Z	live/live_fileshare.cpp	caller	the server's 008CDD90	high
+t6mp_msstore	14057C810	function	LiveFileshare_TagSanityCheck	?LiveFileshare_TagSanityCheck@@YA_NPEAUbdTag@@H@Z	live/live_fileshare.cpp	callee	the server's 008CDEA0	high
+t6mp_msstore	14057E460	function	LiveFileshare_GetVoteStatsSuccess	?LiveFileshare_GetVoteStatsSuccess@@YA_NPEAUTaskRecord@@@Z	live/live_fileshare.cpp	named	the server's 008CF150	high
+t6mp_msstore	14057E500	function	LiveFileshare_GetViewStatsSuccess	?LiveFileshare_GetViewStatsSuccess@@YA_NPEAUTaskRecord@@@Z	live/live_fileshare.cpp	named	the server's 008CF1D0	high
+t6mp_msstore	14057E740	function	LiveFileshare_GetVoteStats	?LiveFileshare_GetVoteStats@@YAXW4ControllerIndex_t@@H@Z	live/live_fileshare.cpp	callee	LiveFileshare_GetVoteStatsSuccess 14057E460 calls it with 100, as the server's	high
+t6mp_msstore	14057E5E0	function	LiveFileshare_GetStats	?LiveFileshare_GetStats@@YAXW4ControllerIndex_t@@HHPEBIHPEBUTaskDefinition@@W4fileshareState_e@@@Z	live/live_fileshare.cpp	callee	LiveFileshare_GetViewStats, inlined in 14057E500, passes the four leaderboards 0xEE6CAEA2, .. to it	high
+t6mp_msstore	1405A93F0	function	LiveStorage_FileShare_IsReady	?LiveStorage_FileShare_IsReady@@YA_NW4ControllerIndex_t@@_N@Z	live/live_storage.cpp	callee	LiveFileShare_IsReady 14057C6B0 calls it as the server's; goes through the file share's task definitions	high
+t6mp_msstore	14426F968	data	s_fileshareData	?s_fileshareData@@3PEAUfileshareData_t@@EA	live/live_fileshare.cpp	callee	as the server's s_fileshareData in LiveFileshare_GetVoteStatsSuccess	high
+t6mp_msstore	140912DC0	data	task_liveFileshareGetViewStats	?task_liveFileshareGetViewStats@@3UTaskDefinition@@B	live/live_fileshare.cpp	callee	the task LiveFileShare_IsReady 14057C6B0 asks for first; its callback is 14057E500	high
+t6mp_msstore	140912DF0	data	task_liveFileshareGetVoteStats	?task_liveFileshareGetVoteStats@@3UTaskDefinition@@B	live/live_fileshare.cpp	callee	the task LiveFileShare_IsReady 14057C6B0 asks for second; its callback is 14057E460	high
+t6mp_msstore	140FA54DC	data	s_fileShareRowColumnCount	?s_fileShareRowColumnCount@@3HA	live/live_fileshare.cpp	callee	name made up: LeaderboardFileShareRow::setColumnCount, inlined in 14057E500, sets it	high
+t6mp_msstore	140466590	function	StringTable_LookupRowNumForValue	?StringTable_LookupRowNumForValue@@YAHPEBUStringTable@@HPEBDH1H1@Z	universal/com_stringtable.cpp	callee	LiveFileShare_GetIndexFromGameType 14057C760 passes two columns and values, and -1 for the third, as the server's StringTable_Lookup	high
+t6mp_msstore	140366120	function	LiveYouTube_UnregisterAccountSuccess	?LiveYouTube_UnregisterAccountSuccess@@YA_NPEAUTaskRecord@@@Z	live/live_youtube.cpp	named	the server's 0069AA80	high
+t6mp_msstore	140365F40	function	LUI_YouTubeUnlinkComplete	?LUI_YouTubeUnlinkComplete@@YAXW4ControllerIndex_t@@_N@Z	live/live_youtube.cpp	string	name made up: sends "live_dw_youtube_unlink_complete" to the menus	high
+t6mp_msstore	142FF49F0	data	s_youTube	?s_youTube@@3PAUyouTubeUser_t@@A	live/live_youtube.cpp	callee	0x18E8 bytes a controller, cleared as the server's LiveYouTube_ClearAccount does	high
+t6mp_msstore	140363810	function	LiveTwitch_UnregisterAccountSuccess	?LiveTwitch_UnregisterAccountSuccess@@YA_NPEAUTaskRecord@@@Z	live/live_twitch.cpp	named	the server's 00699480	high
+t6mp_msstore	140363630	function	LUI_TwitchUnlinkComplete	?LUI_TwitchUnlinkComplete@@YAXW4ControllerIndex_t@@_N@Z	live/live_twitch.cpp	string	name made up: sends "live_dw_twitch_unlink_complete" to the menus	high
+t6mp_msstore	142FF2BC0	data	s_twitch	?s_twitch@@3PAUtwitchUser_t@@A	live/live_twitch.cpp	callee	0x530 bytes a controller, cleared as the server's LiveTwitch_ClearAccount does	high
+t6mp_msstore	1405B19F0	function	LiveTwitter_UnregisterAccountSuccess	?LiveTwitter_UnregisterAccountSuccess@@YA_NPEAUTaskRecord@@@Z	live/live_twitter.cpp	named	the server's 008ED670	high
+t6mp_msstore	1405B1EE0	function	LiveTwitter_SearchSuccess	?LiveTwitter_SearchSuccess@@YA_NPEAUTaskRecord@@@Z	live/live_twitter.cpp	named	the server's 008EDA00	high
+t6mp_msstore	1405B1810	function	LUI_TwitterUnlinkComplete	?LUI_TwitterUnlinkComplete@@YAXW4ControllerIndex_t@@_N@Z	live/live_twitter.cpp	string	name made up: sends "live_dw_twitter_unlink_complete" to the menus	high
+t6mp_msstore	14304F7B0	data	s_twitter	?s_twitter@@3PAUtwitterUser_t@@A	live/live_twitter.cpp	callee	0xA8 bytes a controller, cleared as the server's LiveTwitter_ClearAccount does	high
+t6mp_msstore	1405B06A0	function	LiveTracker_WriteByName	?LiveTracker_WriteByName@@YAHPEBD_KH@Z	live/live_tracker.cpp	structure	the server's 008ECCD0	high
+t6mp_msstore	1405B0760	function	LiveTracker_WriteForAllLocalUsers	?LiveTracker_WriteForAllLocalUsers@@YAHHH@Z	live/live_tracker.cpp	semantic	the server's 008ECDF0	high
+t6mp_msstore	1421615E8	data	s_trackerColumns	?s_trackerColumns@@3PEBUStringTable@@EB	live/live_tracker.cpp	string	set to mp/trackercolumns.csv's table in LiveTracker_WriteByName 1405B06A0	high
+t6mp_msstore	140353DC0	function	Live_DoubleXPUpdateMapPackInfoCmd	?Live_DoubleXPUpdateMapPackInfoCmd@@YAXXZ	live/live_doublexp.cpp	named	the server's 0068EE40	high
+t6mp_msstore	140353FD0	function	Live_DoubleXPSetGroupMaskForController	?Live_DoubleXPSetGroupMaskForController@@YAXW4ControllerIndex_t@@_N@Z	live/live_doublexp.cpp	callee	Live_DoubleXPUpdateMapPackInfoCmd 140353DC0 calls it with (0, false), as the server's	high
+t6mp_msstore	143ED0A64	data	s_doubleXPContentPacksChecked	?s_doubleXPContentPacksChecked@@3PA_NA	live/live_doublexp.cpp	callee	name made up: the server's s_doubleXPData.contentPacksChecked, a byte a controller	high
+t6mp_msstore	1405723F0	function	Live_CloseAllBusyPopups_f	?Live_CloseAllBusyPopups_f@@YAXXZ	live/live.cpp	named	the server's 008C9AE0	high
+t6mp_msstore	140572E60	function	Live_IsAnyUserInGame	?Live_IsAnyUserInGame@@YAHXZ	live/live.cpp	callee	the server's 008C9D20	high
+t6mp_msstore	1405B27D0	function	IsServerRunning	?IsServerRunning@@YA_NXZ	live/live_win.cpp	order	the server's 008EE1D0	high
+t6mp_msstore	1405B0230	function	LiveStorage_SetFFOTDVersion_f	?LiveStorage_SetFFOTDVersion_f@@YAXXZ	live/live_storage_pub.cpp	named	the server's 008EBF60	high
+t6mp_msstore	140399BC0	function	Com_IsRunningMenuLevel	?Com_IsRunningMenuLevel@@YA_NPEBD@Z	qcommon/common.cpp	callee	IsServerRunning 1405B27D0 calls it as the server's; compares the map's name with "ui"	high
+t6mp_msstore	144261B6E	data	s_joinSessionPopupOpen	?s_joinSessionPopupOpen@@3_NA	live/live_sessions.cpp	callee	name made up: cleared before popup_joinsession is closed in Live_CloseAllBusyPopups_f 1405723F0	high
+t6mp_msstore	141F04A08	data	tu8_mtx_enabled	?tu8_mtx_enabled@@3PEBUdvar_t@@EB	live/live_mtx.cpp	string	registered by that name in 1403A7340	high
+t6mp_msstore	141F04A10	data	s_mtxServerBits	?s_mtxServerBits@@3PAIA	live/live_mtx.cpp	structure	name made up: HasMTX 1403A7400 looks here first	high
+t6mp_msstore	141F04A00	data	s_mtxClientBits	?s_mtxClientBits@@3PAY01IA	live/live_mtx.cpp	structure	name made up: HasMTX 1403A7400 looks here for each controller	high
+t6mp_msstore	140585580	function	LiveGroups_GetGroupID	?LiveGroups_GetGroupID@@YA_NPEBDPEAHPEAPEAUGroupSet@@@Z	live/live_groups_dw.cpp	callee	LiveGroups_GetCount 140585CB0 calls it as the server's 008D16C0	high
+t6mp_msstore	144270D81	data	s_touchedCounts	?s_touchedCounts@@3_NA	live/live_groups_dw.cpp	callee	set by LiveGroups_GetCount, as the server's	high
+t6mp_msstore	140430FD0	function	PC_Int_ParseLine	?PC_Int_ParseLine@@YAHHPEAH@Z	ui/ui_shared_obj.cpp	callee	the server's 00734360: ItemParse_menuarea 140435CC0 reads the alignments with it	high
+t6mp_msstore	1404312F0	function	PC_Flag_ParseOptional	?PC_Flag_ParseOptional@@YAHHPEAH@Z	ui/ui_shared_obj.cpp	callee	the server's 00734400	high
+t6mp_msstore	140432880	function	Item_Parse	?Item_Parse@@YAHHPEAUitemDef_s@@@Z	ui/ui_shared_obj.cpp	string	the server's 0073AC00	high
+t6mp_msstore	140433BF0	function	MenuParse_itemDef	?MenuParse_itemDef@@YAHPEAUmenuDef_t@@H@Z	ui/ui_shared_obj.cpp	named	the server's 0073AD90	high
+t6mp_msstore	140434F00	function	ItemParse_elementtype	?ItemParse_elementtype@@YAHPEAUitemDef_s@@H@Z	ui/ui_shared_obj.cpp	named	the server's 00738E30	high
+t6mp_msstore	140435050	function	ItemParse_columns	?ItemParse_columns@@YAHPEAUitemDef_s@@H@Z	ui/ui_shared_obj.cpp	named	the server's 00738ED0	high
+t6mp_msstore	140435CC0	function	ItemParse_menuarea	?ItemParse_menuarea@@YAHPEAUitemDef_s@@H@Z	ui/ui_shared_obj.cpp	named	the server's 007395F0	high
+t6mp_msstore	140438470	function	ItemParse_dvarStrList	?ItemParse_dvarStrList@@YAHPEAUitemDef_s@@H@Z	ui/ui_shared_obj.cpp	named	the server's 007372D0	high
+t6mp_msstore	140438590	function	ItemParse_profileStrList	?ItemParse_profileStrList@@YAHPEAUitemDef_s@@H@Z	ui/ui_shared_obj.cpp	named	the server's 00737460	high
+t6mp_msstore	1404386B0	function	ItemParse_dvarFloatList	?ItemParse_dvarFloatList@@YAHPEAUitemDef_s@@H@Z	ui/ui_shared_obj.cpp	named	the server's 0073A500	high
+t6mp_msstore	1404387D0	function	ItemParse_profileFloatList	?ItemParse_profileFloatList@@YAHPEAUitemDef_s@@H@Z	ui/ui_shared_obj.cpp	named	the server's 0073A670	high
+t6mp_msstore	1404388F0	function	ItemParse_dvarEnumList	?ItemParse_dvarEnumList@@YAHPEAUitemDef_s@@H@Z	ui/ui_shared_obj.cpp	string	the server's 007375F0	high
+t6mp_msstore	140439AA0	function	ItemParse_state	?ItemParse_state@@YAHPEAUitemDef_s@@H@Z	ui/ui_shared_obj.cpp	string	the server's 0073AF60	high
+t6mp_msstore	14043A460	function	Item_PropertiesToAnimState	?Item_PropertiesToAnimState@@YAXPEAUitemDef_s@@PEAUanimParamsDef_t@@@Z	ui/ui_utils.cpp	callee	ItemParse_state 140439AA0 calls it as the server's 0073C290, copies the same members	high
+t6mp_msstore	140430B30	function	Menu_FreeItemMemory	?Menu_FreeItemMemory@@YAXPEAUitemDef_s@@@Z	ui/ui_shared_obj.cpp	callee	MenuParse_itemDef 140433BF0 calls it when the item can't be read, as the server's	high
+t6mp_msstore	1400B48F0	function	PC_CopyToken	?PC_CopyToken@@YAPEAUtoken_s@@PEAU1@@Z	botlib/l_precomp.cpp	callee	PC_UnreadLastTokenHandle, inlined in PC_Flag_ParseOptional 1404312F0, copies the last token with it	high
+t6mp_msstore	1400B86F0	function	PC_ReadLineHandle	?PC_ReadLineHandle@@YAHHPEAUpc_token_s@@@Z	botlib/l_precomp.cpp	callee	PC_Int_ParseLine 140430FD0 calls it as the server's	high
+t6mp_msstore	140D5B550	data	sourceFiles	?sourceFiles@@3PAPEAUsource_s@@A	botlib/l_precomp.cpp	callee	indexed by a handle of 1 to 63 in PC_Flag_ParseOptional 1404312F0	high
+t6mp_msstore	1441167F0	data	itemParseKeywordHash	?itemParseKeywordHash@@3PAPEAUItemKeywordHashEntry@@A	ui/ui_shared_obj.cpp	callee	Item_Parse 140432880 looks keywords up in it	high
+t6mp_msstore	144124428	data	g_loadAnimStates	?g_loadAnimStates@@3PAPEAUanimParamsDef_t@@A	ui/ui_shared_obj.cpp	callee	name made up: the server's g_load.animStates in ItemParse_state 140439AA0	high
+t6mp_msstore	14040AD50	function	Playlist_GetPlaylistFilename	?Playlist_GetPlaylistFilename@@YAPEBDXZ	ui/ui_playlists.cpp	string	the server's 00719D20	high
+t6mp_msstore	14040AED0	function	Playlist_AppendRules	?Playlist_AppendRules@@YA_NPEBD0@Z	ui/ui_playlists.cpp	string	the server's 00719EC0	high
+t6mp_msstore	140410A00	function	Playlist_GetNumEntries	?Playlist_GetNumEntries@@YAHH@Z	ui/ui_playlists.cpp	callee	0 past the 200th playlist, else the number of its entries; the server inlines it in Playlist_CalcTotalWeights	high
+t6mp_msstore	1404114D0	function	Playlist_ResetWeights	?Playlist_ResetWeights@@YAXH@Z	ui/ui_playlists.cpp	callee	the server's 0071A890	high
+t6mp_msstore	1404115C0	function	Playlist_CalcTotalWeights	?Playlist_CalcTotalWeights@@YAHHHH@Z	ui/ui_playlists.cpp	callee	the server's 0071A900	high
+t6mp_msstore	1404116E0	function	Playlist_FindEntryByWeight	?Playlist_FindEntryByWeight@@YAHHHHH@Z	ui/ui_playlists.cpp	string	the server's 0071A9C0	high
+t6mp_msstore	140411850	function	Playlist_FindGametype	?Playlist_FindGametype@@YAPEAUplaylistGametype@@PEBD@Z	ui/ui_playlists.cpp	string	the server's 0071AAC0	high
+t6mp_msstore	1404118E0	function	Playlist_ChooseEntry	?Playlist_ChooseEntry@@YAHW4ControllerIndex_t@@HH@Z	ui/ui_playlists.cpp	string	the server's 0071D570: chooses from the current playlist, not one of the last two entries	high
+t6mp_msstore	1401D6B80	function	Playlist_ChooseEntry	?Playlist_ChooseEntry@@YAHXZ	ui/ui_playlists.cpp	caller	the server's 0071D730, for g_lobbyData only	high
+t6mp_msstore	140413220	function	Playlist_GetPlaylistId	?Playlist_GetPlaylistId@@YAHXZ	ui/ui_playlists.cpp	callee	name made up: gives s_playlistId, or another when that has no entries; the server reads s_playlistId in Playlist_ChooseEntry	high
+t6mp_msstore	1404111E0	function	Playlist_UpdateIgnoredEntries	?Playlist_UpdateIgnoredEntries@@YAXHPEAUPartyData_s@@@Z	ui/ui_playlists.cpp	callee	name made up: Playlist_ChooseEntry 1401D6B80 calls it with the playlist and the lobby before it adds up the weights; counts the party's members and sets the entries' ignore	high
+t6mp_msstore	14058C180	function	Live_GetMapIndex	?Live_GetMapIndex@@YAHPEBD@Z	live/live_presence.cpp	callee	PartyHost_MapIsAcceptable, inlined in Playlist_CalcTotalWeights 1404115C0, calls it as the server's	high
+t6mp_msstore	140913060	data	s_liveMaps	?s_liveMaps@@3QBUliveMapInfo_t@@B	live/live_presence.cpp	callee	name made up: the table Live_GetMapIndex 14058C180 looks a map up in, 24 bytes a row	high
+t6mp_msstore	1440ACE10	data	playlists	?playlists@@3PAUplaylistInfo@@A	ui/ui_playlists.cpp	callee	0x78 bytes each, as the server's in Playlist_FindEntryByWeight 1404116E0	high
+t6mp_msstore	1440B8FE0	data	playlistEntries	?playlistEntries@@3PAUplaylistEntry@@A	ui/ui_playlists.cpp	callee	0x28 bytes each, as the server's in Playlist_FindEntryByWeight 1404116E0	high
+t6mp_msstore	140A617D8	data	s_defaultPlaylistEntry	?s_defaultPlaylistEntry@@3UplaylistEntry@@A	ui/ui_playlists.cpp	callee	name made up: Playlist_GetEntry, inlined in Playlist_FindEntryByWeight 1404116E0, gives it for an entry that isn't there	high
+t6mp_msstore	1440B87D0	data	gametypes	?gametypes@@3PAUplaylistGametype@@A	ui/ui_playlists.cpp	callee	as the server's in Playlist_FindGametype 140411850	high
+t6mp_msstore	1440B47D0	data	s_playlistRuleBuffer	?s_playlistRuleBuffer@@3PADA	ui/ui_playlists.cpp	callee	as the server's in Playlist_AppendRules 14040AED0	high
+t6mp_msstore	1440A3CDC	data	s_playlistRuleBufferUsed	?s_playlistRuleBufferUsed@@3HA	ui/ui_playlists.cpp	callee	as the server's in Playlist_AppendRules 14040AED0	high
+t6mp_msstore	1440B8FD8	data	s_playlistRuleBufferBase	?s_playlistRuleBufferBase@@3HA	ui/ui_playlists.cpp	callee	as the server's in Playlist_AppendRules 14040AED0	high
+t6mp_msstore	142155DD0	data	playlist_allowdevmaps	?playlist_allowdevmaps@@3PEBUdvar_t@@EB	ui/ui_playlists.cpp	string	registered by that name in 1404132B0	high
+t6mp_msstore	140E629C8	data	party_linearMapCycle	?party_linearMapCycle@@3PEBUdvar_t@@EB	ui/ui_playlists.cpp	string	registered by that name in 1404132B0	high
+t6mp_msstore	140E63158	data	party_linearMapCycleRandom	?party_linearMapCycleRandom@@3PEBUdvar_t@@EB	ui/ui_playlists.cpp	string	registered by that name in 1404132B0	high
+t6mp_msstore	140400040	function	UI_SetClanName	?UI_SetClanName@@YAXW4ControllerIndex_t@@PEBD@Z	ui/ui_main.cpp	caller	the server's 00711B20	high
+t6mp_msstore	140400130	function	UI_CheckClanNameCmd	?UI_CheckClanNameCmd@@YAXXZ	ui/ui_main.cpp	named	the server's 00711BF0	high
+t6mp_msstore	1403F54F0	function	UI_RaiseFeederEvent	?UI_RaiseFeederEvent@@YAXW4LocalClientNum_t@@PEAUitemDef_s@@PEBD@Z	ui/ui_feeders.cpp	callee	the server's 0070C5B0	high
+t6mp_msstore	1404083A0	function	UI_GetMapLocationName	?UI_GetMapLocationName@@YAPEBDXZ	ui_mp/ui_main_mp.cpp	string	the server's 00718870; the Store's has no parameter	high
+t6mp_msstore	14043AD40	function	UI_GetGameTypesList	?UI_GetGameTypesList@@YAXXZ	ui/ui_utils.cpp	caller	the server's 0073CB00	high
+t6mp_msstore	1403F9190	function	UI_Keyboard_EmailEntry_f	?UI_Keyboard_EmailEntry_f@@YAXXZ	ui/ui_keyboard.cpp	string	the server's 0070DF00	high
+t6mp_msstore	14059A190	function	LiveStats_SetClanTagText	?LiveStats_SetClanTagText@@YA_NW4ControllerIndex_t@@PEBD@Z	live/live_stats.cpp	callee	UI_SetClanName 140400040 calls it as the server's	high
+t6mp_msstore	1401B3510	function	CL_SanitizeClanName	?CL_SanitizeClanName@@YAXW4ControllerIndex_t@@@Z	client/cl_main.cpp	callee	UI_SetClanName 140400040 calls it as the server's 00507150	high
+t6mp_msstore	1403FFF00	function	UI_CheckCODClanTag	?UI_CheckCODClanTag@@YA_NPEBD@Z	ui/ui_main.cpp	callee	UI_CheckClanTagAllowed, inlined in UI_SetClanName 140400040, calls it as the server's	high
+t6mp_msstore	14042E5D0	function	Menu_IsVisible	?Menu_IsVisible@@YA_NW4LocalClientNum_t@@PEAUUiContext@@PEAUmenuDef_t@@@Z	ui/ui_shared.cpp	callee	Menu_IsMenuOpenAndVisible 1403FFA90 calls it as the server's 00727580	high
+t6mp_msstore	14042E120	function	Menus_AnyFullScreenVisible	?Menus_AnyFullScreenVisible@@YAHPEAUUiContext@@@Z	ui/ui_shared.cpp	callee	UI_CloseFocusedMenu 1403FF9D0 calls it as the server's 007274D0	high
+t6mp_msstore	14041A1D0	function	Menus_CloseAll	?Menus_CloseAll@@YAXW4LocalClientNum_t@@PEAUUiContext@@@Z	ui/ui_shared.cpp	callee	UI_CloseFocusedMenu 1403FF9D0 calls it as the server's 0072C7A0; closes each menu	high
+t6mp_msstore	14043A770	function	UI_GetGameTypesList_FastFile	?UI_GetGameTypesList_FastFile@@YAXXZ	ui/ui_utils.cpp	callee	UI_GetGameTypesList 14043AD40 calls it as the server's 0073C8C0	high
+t6mp_msstore	1403F5570	function	UI_FeederData	?UI_FeederData@@YAXW4LocalClientNum_t@@PEAUitemDef_s@@PEBDPEAPEBDPEAM@Z	ui/ui_feeders.cpp	callee	UI_RaiseFeederEvent 1403F54F0 asks it for "action" as the server's	high
+t6mp_msstore	1404684E0	function	utf32_toupper	?utf32_toupper@@YAHH@Z	universal/com_utf.cpp	callee	UI_ToUpper 140404220 calls it as the server's	high
+t6mp_msstore	140468670	function	utf8_to_utf32	?utf8_to_utf32@@YAPEBDPEBDHPEAH@Z	universal/com_utf.cpp	callee	UI_ToUpper 140404220 calls it as the server's	high
+t6mp_msstore	1421213C0	data	g_currentMapLoadName	?g_currentMapLoadName@@3PADA	ui_mp/ui_main_mp.cpp	structure	name made up: UI_GetMapLocationName 1404083A0 looks for the map with this load name	high
+t6mp_msstore	140654E10	function	BG_WeaponVariantNameHashCompare	?BG_WeaponVariantNameHashCompare@@YAHPEBX0@Z	bgame/bg_weapons_def.cpp	callee	BG_FindWeaponForName 140654E30 hands it to qsort and bsearch, as the server's	high
+t6mp_msstore	1443B1FF0	data	bg_perkNameHashes	?bg_perkNameHashes@@3PAHA	bgame/bg_perks.cpp	callee	as the server's in BG_GetPerkIndexForName 1406230C0	high
+t6mp_msstore	14060A480	function	BG_FirstValidItem	?BG_FirstValidItem@@YAPEAUanimScriptItem_t@@HPEAUanimScript_t@@@Z	bgame/bg_animation.cpp	callee	BG_AnimScriptEventGetCommand 14060ACC0 calls it as the server's	high
+t6mp_msstore	14060A560	function	BG_PlayAnim	?BG_PlayAnim@@YAHPEAUplayerState_s@@HHHHHH@Z	bgame/bg_animation.cpp	callee	BG_ExecuteCommand 14060AA10 calls it as the server's	high
+t6mp_msstore	142657070	data	weaponStrings	?weaponStrings@@3PAUanimStringItem_t@@A	bgame/bg_animation.cpp	callee	as the server's in BG_InitWeaponStrings 140604980	high
+t6mp_msstore	1443C2AC0	data	s_playerWeaponNames	?s_playerWeaponNames@@3PAPEBDA	bgame/bg_animation.cpp	structure	name made up: BG_InitWeaponStrings 140604980 takes the names from it	high
+t6mp_msstore	1443C223C	data	s_numPlayerWeaponNames	?s_numPlayerWeaponNames@@3IA	bgame/bg_animation.cpp	structure	name made up: how many of them	high
+t6mp_msstore	140627EB0	function	PM_GetViewHeightLerp	?PM_GetViewHeightLerp@@YAMPEBUpmove_t@@HH@Z	bgame/bg_pmove.cpp	callee	name made up: PM_CmdScaleForStance 1406246E0 calls it for the way from 0xB to 0x28, which the server's 009470F0 works out inline	high
+t6mp_msstore	14265D0AC	data	bg_lastParsedWeaponIndex	?bg_lastParsedWeaponIndex@@3IA	bgame/bg_weapons_def.cpp	callee	as the server's in BG_FindWeaponForName 140654E30	high
 t6zm_msstore	1427EFDD0	data	store_rg_sunShadowmapScale	store_rg_sunShadowmapScale	gfx_d3d/r_scene.cpp	structure	Store MP 1427F1D50: the same code apart from the addresses it refers to (tools/match/twins.py); called from R_SetupVisibilityEarly's twin 140705A00 at the same place	high

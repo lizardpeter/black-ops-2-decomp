@@ -19,3 +19,17 @@ extern unsigned s_groupCounts[MAX_GROUPS] __asm__("t6s@live/live_groups_dw.cpp@@
 extern bool s_groupCountsFetched __asm__("t6s@live/live_groups_dw.cpp@@s_groupCountsFetched");
 
 bool LiveGroups_GetGroupCountsComplete(TaskRecord *task);
+
+struct GroupSet
+{
+	const char *name;
+	bool exclusive;
+	const char **groupNames;
+	int capacity;
+	unsigned int start;  // in s_groupCounts
+};
+static_assert(sizeof(GroupSet) == 0x20, "GroupSet");
+
+extern bool s_touchedCounts;
+bool LiveGroups_GetGroupID(const char *path, int *offset, GroupSet **groupSet);
+unsigned int LiveGroups_GetCount(const char *path);

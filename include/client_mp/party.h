@@ -72,14 +72,21 @@ struct PartyData_s
 	lobbyBanSlot_t lobbyBans[16];
 	int partyJoinTime;
 	PartyHostDetails currentHost;
-	char pad1[0xA08C - 0x9FB8];
+	char pad1[0xA061 - 0x9FB8];
+	bool readyToStart;  // hostData.readyToStart
+	char pad1b[0xA08C - 0xA062];
 	int areWeHost;
 	int joiningAnotherParty;
 	int inParty;
 	int party_systemActive;
 	char pad2[0xA0CC - 0xA09C];
 	int partyId;
-	char pad3[0xBDDC - 0xA0D0];
+	char pad3[0xA0D8 - 0xA0D0];
+	unsigned int mapPackFlags;  // the content packs that everybody has
+	char pad3b[0xBDBC - 0xA0DC];
+	unsigned char playlistHistory[8];  // names made up: the entries that were played last
+	int playlistHistoryPos;
+	char pad3c[0xBDDC - 0xBDC8];
 	int hostChangelist;
 #else
 	char pad0[0x208];
