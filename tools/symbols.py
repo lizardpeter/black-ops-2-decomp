@@ -147,12 +147,15 @@ def table(build: str) -> dict:
     for r in authored:
         reviewed.setdefault(scoped_name(r["symbol"] or r["name"]), []).append(r["symbol"] or r["name"])
     out = {s: at for s, at in out.items() if not any(same_overload(s, a) for a in reviewed.get(scoped_name(s), ()))}
-    # nor is a matched name kept at an address whose function was reviewed and is another one
-    known = {int(r["va"], 16) for r in authored if r["kind"] == "function"}
-    out = {s: at for s, at in out.items() if at[0] not in known}
     for r in authored:
         out[r["symbol"] or r["name"]] = (int(r["va"], 16), r["kind"])
     return out
+
+
+@lru_cache(maxsize=None)
+def reviewed(build: str) -> frozenset:
+    """The symbols of the build that records/names.tsv names, against the matcher's."""
+    return frozenset(r["symbol"] or r["name"] for r in read_tsv(ROOT / "records" / "names.tsv") if r["build"] == build)
 
 
 @lru_cache(maxsize=None)

@@ -73,14 +73,14 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 | status | functions | reached |
 |---|---:|---|
 | located | 12,686 | ████████████████████ 100.00% |
-| named | 672 | ██░░░░░░░░░░░░░░░░░░ 11.17% |
+| named | 673 | ██░░░░░░░░░░░░░░░░░░ 11.18% |
 | typed | 0 | █░░░░░░░░░░░░░░░░░░░ 6.47% |
 | decompiled | 6 | █░░░░░░░░░░░░░░░░░░░ 6.47% |
 | compiles | 0 | █░░░░░░░░░░░░░░░░░░░ 6.43% |
 | matches | 918 | █░░░░░░░░░░░░░░░░░░░ 6.43% |
 | integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
 
-14,282 functions known. Reconstructed (decompiled or better): 924.
+14,283 functions known. Reconstructed (decompiled or better): 924.
 
 **Source known: 2,151 functions, 15.1% (11.6% of the code).** That adds the 1,227 functions shown to be from the open-source libraries in `external/` ([how](docs/external-libraries.md#how-much-of-the-exes-is-theirs)). Nobody has to decompile those, but the exe's copies aren't tested against that source yet, so they aren't in the table.
 

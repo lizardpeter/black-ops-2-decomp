@@ -203,6 +203,8 @@ def auto(name, args=None, ret=None, calls=None, keep=(), seeds=64, strings=("", 
         if k == "function":
             names.setdefault(v, []).append(s)
             places.setdefault(symbols.scoped_name(s), set()).add(v)
+    reviewed = symbols.reviewed(build)  # where the matcher has another name for the address, the reviewed one counts
+    names = {v: sorted(ss, key=lambda s: s not in reviewed) for v, ss in names.items()}
     overloads = {n: len(vs) for n, vs in places.items()}
     pdata = {img.base + e.struct.BeginAddress: img.base + e.struct.EndAddress for e in _exceptions(img)}
     end = pdata.get(va)
