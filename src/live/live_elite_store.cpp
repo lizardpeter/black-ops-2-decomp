@@ -180,4 +180,19 @@ bool LiveElite_IsAvailable()
 		return Store_DvarGetBool(enableJapaneseElite);
 	return true;
 }
+
+const dvar_t *_Dvar_RegisterBool(const char *dvarName, bool value, unsigned int flags, const char *description);
+void LiveElite_Clear(ControllerIndex_t controllerIndex);
+
+// 008CD8D0  live/live_elite.cpp:3426 (14057B030)
+void LiveElite_Init()
+{
+	enum { DVAR_CONFIGURABLE = 0x20000 };  // name made up
+	LiveElite_Clear(CONTROLLER_INDEX_0);
+	disableAllTheEliteThings = _Dvar_RegisterBool("disableAllTheEliteThings", true, DVAR_CONFIGURABLE, "");
+	_Dvar_RegisterBool("enableUCDErrorRecording", false, DVAR_CONFIGURABLE, "");
+	_Dvar_RegisterBool("enableERegErrorRecording", true, DVAR_CONFIGURABLE, "");
+	enableJapaneseElite = _Dvar_RegisterBool("enableJapaneseElite", true, DVAR_CONFIGURABLE, "");
+	_Dvar_RegisterBool("tu6_marketingOptIn", true, DVAR_CONFIGURABLE, "");
+}
 #endif

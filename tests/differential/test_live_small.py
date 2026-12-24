@@ -6,7 +6,7 @@ from unicorn import x86_const as X
 
 import test_bg_unlockables as U
 from harness import OBJECTS
-from test_bg_unlockables import S, command, log, put, reg
+from test_bg_unlockables import S, command, log, put, reg, text
 from test_live_stats_store import R8, R9, RDX, bools, also, controller, dvars, stat
 from test_live_storage_store import CALLBACKS, NESTED, NUMBERS, PAYLOAD, REMOTE, TASK, TASK_ARG, TASK_OR_NONE, call_backs, clients, one_of, users
 
@@ -185,3 +185,32 @@ CASES = [
     stat("HasMTX", **NONE, ret="bool", more=items, seeds=400, inputs=lambda rnd, a: [rnd.choice((-1, rnd.randrange(64), rnd.randrange(64)))]),
     stat("LiveGroups_GetCount", **NONE, more=also(groups, filled(COUNTS, 0x1000)), seeds=200, calls={"LiveGroups_GetGroupID": "b:sxx"}, fakes={"LiveGroups_GetGroupID": group_id}, inputs=lambda rnd, a: [b"online\0"]),
 ]
+
+
+FOUND, CREATED = OBJECTS + 0xD000, OBJECTS + 0xD100
+FIND_DVAR = "?Dvar_FindMalleableVar@@YAPEAUdvar_t@@PEBD@Z"
+
+
+def variant(value, domain):
+    """Dvar_RegisterNew's or Dvar_Reregister's value and domain, as their type has them; the rest is the stack's"""
+    def run(mu):
+        kind = reg(mu, RDX) & 0xFFFFFFFF if value else stack_arg(mu, 0, reg(mu, R8)) & 0xFFFFFFFF
+        at = (reg(mu, R9), stack_arg(mu, 4)) if value else (stack_arg(mu, 4), stack_arg(mu, 5))
+        size, limits = {1: (1, 16), 6: (4, 8)}.get(kind, (8, 16))
+        data = bytes(mu.mem_read(at[0], size))
+        if size == 8:  # a string's address
+            data = text(mu, struct.unpack("<Q", data)[0])
+        log(struct.pack("<I", kind) + data + bytes(mu.mem_read(at[1], limits)))
+        return CREATED + 0x10 * S["rnd"].randrange(8) if value else 0
+    return run
+
+
+def stack_arg(mu, i, register=None):
+    """The i-th argument from the stack"""
+    return register if register is not None else struct.unpack("<Q", bytes(mu.mem_read(reg(mu, X.UC_X86_REG_RSP) + 8 + 8 * i, 8)))[0]
+
+
+DVARS_MADE = {"keep": ("_Dvar_RegisterBool", "_Dvar_RegisterInt", "_Dvar_RegisterString"),
+              "calls": {"Dvar_FindMalleableVar": "q:s", "Dvar_RegisterNew": "q:siixxs", "Dvar_Reregister": "v:qsiixxs"},
+              "fakes": {FIND_DVAR: lambda mu: S["rnd"].choice((0, FOUND)), "Dvar_RegisterNew": variant(1, 1), "Dvar_Reregister": variant(0, 0)}}
+CASES += [stat("LiveElite_Init", **NONE, seeds=30, **DVARS_MADE)]

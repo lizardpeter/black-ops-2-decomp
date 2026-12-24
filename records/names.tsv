@@ -9517,4 +9517,18 @@ t6mp_msstore	140E4BA88	data	ui_email_address	?ui_email_address@@3PEBUdvar_t@@EB	
 t6mp_msstore	1440A3CE0	data	last_email_sent	?last_email_sent@@3PADA	ui/ui_keyboard.cpp	callee	as the server's in UI_Keyboard_CheckValidEmail	high
 t6mp_msstore	1403F8EE0	function	UI_Keyboard_ParseEmail	?UI_Keyboard_ParseEmail@@YAHPEBD@Z	ui/ui_keyboard.cpp	callee	UI_Keyboard_CheckValidEmail 1403F9030 calls it as the server's 0070DD70	high
 t6mp_msstore	14046D180	function	Dvar_SetString	?Dvar_SetString@@YAXPEBUdvar_t@@PEBD@Z	universal/dvar.cpp	callee	CL_SelectStringTableEntryInDvar_f 14043AE70 calls it as the server's	high
+t6mp_msstore	1405AFEC0	function	LiveStorage_FetchFFOTDChunk	?LiveStorage_FetchFFOTDChunk@@YAPEAUTaskRecord@@W4ControllerIndex_t@@H@Z	live/live_storage_pub.cpp	string	the server's 008EBAD0	high
+t6mp_msstore	1442DA690	data	s_ffotdInfo	?s_ffotdInfo@@3UFFOTDInfo@@A	live/live_storage_pub.cpp	callee	0x58 bytes, as the server's in LiveStorage_FetchFFOTDChunk 1405AFEC0	high
+t6mp_msstore	14304DA60	data	s_ffotdChunkInfo	?s_ffotdChunkInfo@@3UdwFileOperationInfo@@A	live/live_storage_pub.cpp	callee	as the server's in LiveStorage_FetchFFOTDChunk 1405AFEC0	high
+t6mp_msstore	1442EA6F0	data	s_ffotdBuffer	?s_ffotdBuffer@@3PAEA	live/live_storage_pub.cpp	callee	0x20000 bytes, as the server's in LiveStorage_FetchFFOTDChunk 1405AFEC0	high
+t6mp_msstore	140F47E28	data	s_ffotdBaseName	?s_ffotdBaseName@@3PADA	live/live_storage_pub.cpp	callee	name made up: what comes before the part's number in LiveStorage_FetchFFOTDChunk 1405AFEC0	high
+t6mp_msstore	140914120	data	task_LiveFetchFFOTD	?task_LiveFetchFFOTD@@3UTaskDefinition@@B	live/live_storage_pub.cpp	callee	the task LiveStorage_FetchFFOTDChunk 1405AFEC0 creates, as the server's	high
+t6mp_msstore	1405AFD60	function	LiveStorage_FetchFFOTDChunkSuccessful	?LiveStorage_FetchFFOTDChunkSuccessful@@YAXW4ControllerIndex_t@@PEAX@Z	live/live_storage_pub.cpp	callee	LiveStorage_FetchFFOTDChunk 1405AFEC0 stores it as the server's	high
+t6mp_msstore	1405AFD00	function	LiveStorage_PublisherStorageFetchFFOTDNotFound	?LiveStorage_PublisherStorageFetchFFOTDNotFound@@YA?AW4taskCompleteResults@@W4ControllerIndex_t@@PEAX@Z	live/live_storage_pub.cpp	callee	LiveStorage_FetchFFOTDChunk 1405AFEC0 stores it as the server's	high
+t6mp_msstore	14057B030	function	LiveElite_Init	?LiveElite_Init@@YAXXZ	live/live_elite.cpp	string	the server's 008CD8D0, without its commands	high
+t6mp_msstore	14057A5B0	function	LiveElite_Clear	?LiveElite_Clear@@YAXW4ControllerIndex_t@@@Z	live/live_elite.cpp	callee	LiveElite_Init 14057B030 calls it for controller 0, as the server's	high
+t6mp_msstore	1404132B0	function	Playlist_RegisterDvars	?Playlist_RegisterDvars@@YAXXZ	ui/ui_playlists.cpp	string	the server's 0071AF10	high
+t6mp_msstore	140E62670	data	playlist_entry	?playlist_entry@@3PEBUdvar_t@@EB	ui/ui_playlists.cpp	string	registered by that name in 1404132B0	high
+t6mp_msstore	142155DC8	data	tu2_partyCheckRulesAlways	?tu2_partyCheckRulesAlways@@3PEBUdvar_t@@EB	ui/ui_playlists.cpp	string	registered by that name in 1404132B0	high
+t6mp_msstore	142155DD8	data	tu2_partyCheckRulesOnSetup	?tu2_partyCheckRulesOnSetup@@3PEBUdvar_t@@EB	ui/ui_playlists.cpp	string	registered by that name in 1404132B0	high
 t6zm_msstore	1427EFDD0	data	store_rg_sunShadowmapScale	store_rg_sunShadowmapScale	gfx_d3d/r_scene.cpp	structure	Store MP 1427F1D50: the same code apart from the addresses it refers to (tools/match/twins.py); called from R_SetupVisibilityEarly's twin 140705A00 at the same place	high

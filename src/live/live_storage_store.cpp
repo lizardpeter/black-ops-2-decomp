@@ -717,4 +717,50 @@ bool LiveStorage_FileShare_WriteSummarySuccess(TaskRecord *task)
 		fsTask->successCallback(task->controllerIndex, fsTask->fileID);
 	return true;
 }
+
+// live/live_storage_pub.cpp: the day's fastfile of settings, which comes in parts
+struct FFOTDInfo
+{
+	char filename[64];
+	unsigned int totalSize;
+	unsigned int timestamp;
+	int chunkCount;
+	int chunksDownloaded;
+	int bytesDownloaded;
+	bool downloadComplete;
+};
+static_assert(sizeof(FFOTDInfo) == 0x58, "FFOTDInfo");
+enum { MAX_FFOTD_SIZE = 0x20000 };
+extern FFOTDInfo s_ffotdInfo;
+extern dwFileOperationInfo s_ffotdChunkInfo;
+extern unsigned char s_ffotdBuffer[MAX_FFOTD_SIZE];
+extern char s_ffotdBaseName[];  // name made up
+extern const TaskDefinition task_LiveFetchFFOTD;
+extern "C" int _snprintf(char *buffer, size_t count, const char *format, ...);
+TaskRecord *LiveStorage_ReadDWFile(ControllerIndex_t controllerIndex, dwFileOperationInfo *fileInfo);
+void LiveStorage_FetchFFOTDChunkSuccessful(ControllerIndex_t controllerIndex, void *data);
+taskCompleteResults LiveStorage_PublisherStorageFetchFFOTDNotFound(ControllerIndex_t controllerIndex, void *data);
+
+// 008EBAD0  live/live_storage_pub.cpp:1042 (1405AFEC0): after the parts that are here already
+TaskRecord *LiveStorage_FetchFFOTDChunk(ControllerIndex_t controllerIndex, int part)
+{
+	if (!part)
+		memset(&s_ffotdInfo, 0, sizeof(s_ffotdInfo));
+	else
+	{
+		s_ffotdChunkInfo.retryInfo.lastAttemptTime = 0;
+		s_ffotdChunkInfo.retryInfo.retryCount = 0;
+	}
+	_snprintf(s_ffotdInfo.filename, sizeof(s_ffotdInfo.filename), "%s.%02d", s_ffotdBaseName, part);
+	s_ffotdChunkInfo.fileBuffer = s_ffotdBuffer + s_ffotdInfo.bytesDownloaded;
+	s_ffotdChunkInfo.bufferSize = MAX_FFOTD_SIZE - s_ffotdInfo.bytesDownloaded;
+	s_ffotdChunkInfo.isUserFile = false;
+	s_ffotdChunkInfo.isCompressedFile = false;
+	s_ffotdChunkInfo.fileTask.m_filename = s_ffotdInfo.filename;
+	s_ffotdChunkInfo.fileTask.m_optional = false;
+	s_ffotdChunkInfo.fileOperationSucessFunction = LiveStorage_FetchFFOTDChunkSuccessful;
+	s_ffotdChunkInfo.fileNotFoundFunction = LiveStorage_PublisherStorageFetchFFOTDNotFound;
+	TaskRecord *task = LiveStorage_ReadDWFile(controllerIndex, &s_ffotdChunkInfo);
+	return task ? LiveStorage_SetupNestedTask(&task_LiveFetchFFOTD, controllerIndex, task, &s_ffotdChunkInfo) : nullptr;
+}
 #endif

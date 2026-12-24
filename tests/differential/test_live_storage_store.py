@@ -281,3 +281,28 @@ CASES += [
     stat("LiveStorage_FileShare_WriteSummarySuccess", **NONE, more=task(shared_summary, null=False), seeds=100, imports=TIME, inputs=TASK_ARG,
          calls={"Com_RealTimeFromTime": "v:ixi"}, fakes={at: callback() for at in CALLBACKS}, observe={at: "iq" for at in CALLBACKS}),
 ]
+
+
+# The day's settings, part by part
+FFOTD, CHUNK, BASENAME = 0x1442DA690, 0x14304DA60, 0x140F47E28
+
+
+def parts(w, rnd):
+    users(w, rnd)
+    w.write(BASENAME, b"ffotd_mp\0")
+    w.write(FFOTD, bytes(rnd.randrange(256) for _ in range(0x50)) + struct.pack("<ii", rnd.choice((0, 0x100, 0x1FFFF)), 1))
+    w.write(CHUNK, b"\x33" * 0x150)
+    w.write(TASK, bytes(0x60))
+    w.u64(ACTIVE, rnd.choice((0, TASK + 0x100)))
+
+
+def part_name(mu):
+    """_snprintf(name, 64, "%s.%02d", base, part)"""
+    name = text(mu, reg(mu, R9)) + b".%02d" % (struct.unpack("<I", bytes(mu.mem_read(reg(mu, X.UC_X86_REG_RSP) + 0x28, 4)))[0] % 100)
+    put(reg(mu, RCX), name + b"\0")
+    return len(name)
+
+
+CASES += [stat("LiveStorage_FetchFFOTDChunk", **NONE, more=parts, seeds=200, keep=("LiveStorage_SetupNestedTask",), calls={**SESSION["calls"], "snprintf": "i:qis"},
+               fakes={**SESSION["fakes"], "snprintf": part_name, "LiveStorage_ReadDWFile": lambda mu: S["rnd"].choice((0, NESTED, NESTED, NESTED)), "TaskManager2_CreateTask": lambda mu: S["rnd"].choice((TASK, TASK, TASK, 0))},
+               inputs=lambda rnd, a: [rnd.randrange(2), rnd.choice((0, 1, 7, 12))])]

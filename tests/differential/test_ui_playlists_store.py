@@ -6,6 +6,7 @@ from unicorn import x86_const as X
 import test_bg_unlockables as U
 from harness import OBJECTS
 from test_bg_unlockables import S
+from test_live_small import DVARS_MADE
 from test_live_stats_store import also, bools, dvars, returns, stat
 
 PLAYLISTS, ENTRIES, DEFAULT, TYPES, RULES = 0x1440ACE10, 0x1440B8FE0, 0x140A617D8, 0x1440B87D0, 0x1440B47D0
@@ -76,3 +77,4 @@ CASES = [
     stat("?Playlist_ChooseEntry@@YAHXZ", **NONE, more=playlists, keep=KEEP, seeds=400, imports=RAND, fakes={**WEIGHT, **RETURNS},
          calls={"Playlist_ChooseEntry": "i:xii"}),
 ]
+CASES += [stat("Playlist_RegisterDvars", **NONE, seeds=30, **DVARS_MADE)]

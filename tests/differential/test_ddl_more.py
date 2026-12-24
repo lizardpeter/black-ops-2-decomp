@@ -8,10 +8,17 @@ from unicorn import x86_const as X
 import test_bg_unlockables as U
 import test_dvar_store as dvars
 from harness import OBJECTS
-from store_globals import at
+from store_globals import at as store_address, store_build
 from test_ddl_api_store import fixed as fixed_value
 from test_ddl_api_store import BUFFER, MEMBER, READ, STATE, TEXT, WRITE, buffer, offset, state
 from test_dvar_store import called, one, some
+
+MP = store_build() == "t6mp_msstore"  # what is tested here is identified in Multiplayer only so far
+
+
+def at(address):
+    return store_address(address) if MP else 0
+
 
 STRING_INDEX = at(0x14449E9C8)
 DEFINITION, STRUCTS, ENUMS, MEMBERS, HASHES, NAMES, ENUM_NAMES = (OBJECTS + 0x140000 + o for o in (0, 0x100, 0x200, 0x400, 0x1000, 0x1800, 0x2000))
@@ -130,3 +137,5 @@ CASES = [
     one("DDL_Buffer_ReadBits", 400, state(), lambda rnd: [("q", BUFFER), rnd.randrange(-20, 900), rnd.choice((1, 3, 5, 7, 8, 9, 16, 24, 31, 32, rnd.randrange(1, 33)))], "int"),
     one("DDL_Buffer_WriteBits", 200, state(), lambda rnd: [("q", BUFFER), rnd.randrange(-20, 900), rnd.choice((0, 1, 5, 8, 9, 31, 32)), rnd.getrandbits(32)]),
 ]
+if not MP:
+    CASES = []

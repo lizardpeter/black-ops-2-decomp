@@ -4410,4 +4410,7 @@ t6mp_msstore	140590120	matches	src/live/live_sessions_store.cpp	Session_CreateNo
 t6mp_msstore	140590340	matches	src/live/live_sessions_store.cpp	Session_ModifySessionSuccess; tests/differential/test_live_sessions_store.py
 t6mp_msstore	1405AFC50	matches	src/live/live_sessions_store.cpp	LiveStorage_RefetchOnlineWAD; tests/differential/test_live_sessions_store.py
 t6mp_msstore	1406444E0	matches	src/bgame/bg_weapons_store.cpp	BG_ParsePenetrationDepthTable; tests/differential/test_bg_more.py
+t6mp_msstore	1404132B0	matches	src/ui/ui_playlists_store.cpp	Playlist_RegisterDvars; tests/differential/test_ui_playlists_store.py
+t6mp_msstore	14057B030	matches	src/live/live_elite_store.cpp	LiveElite_Init; tests/differential/test_live_small.py
+t6mp_msstore	1405AFEC0	matches	src/live/live_storage_store.cpp	LiveStorage_FetchFFOTDChunk; tests/differential/test_live_storage_store.py
 t6zm_msstore	140705A00	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py

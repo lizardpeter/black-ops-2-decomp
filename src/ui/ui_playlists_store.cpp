@@ -256,4 +256,28 @@ int Playlist_ChooseEntry()
 	Playlist_MarkEntryPlayed(playlistId, entry);
 	return entry;
 }
+
+extern const dvar_t *playlist_entry;
+extern const dvar_t *tu2_partyCheckRulesAlways;
+extern const dvar_t *tu2_partyCheckRulesOnSetup;
+const dvar_t *_Dvar_RegisterBool(const char *dvarName, bool value, unsigned int flags, const char *description);
+const dvar_t *_Dvar_RegisterInt(const char *dvarName, int value, int min, int max, unsigned int flags,
+                                const char *description);
+const dvar_t *_Dvar_RegisterString(const char *dvarName, const char *value, unsigned int flags);
+
+// 0071AF10  ui/ui_playlists.cpp:3217 (1404132B0): the Store keeps no texts for them
+void Playlist_RegisterDvars()
+{
+	party_linearMapCycle = _Dvar_RegisterBool("party_linearMapCycle", false, 0, "");
+	party_linearMapCycleRandom = _Dvar_RegisterBool("party_linearMapCycleRandom", false, 0, "");
+	_Dvar_RegisterBool("playlist_enabled", false, 0x14, "");
+	_Dvar_RegisterInt("playlist_next", 1, 1, MAX_PLAYLISTS, 0, "");
+	playlist_entry = _Dvar_RegisterInt("playlist_entry", 0, 0, 0x2000, 4, "");
+	_Dvar_RegisterString("playlist_excludeMap", "", 0);
+	_Dvar_RegisterString("playlist_excludeGametype", "", 0);
+	_Dvar_RegisterString("playlist_excludeGametypeMap", "", 0);
+	playlist_allowdevmaps = _Dvar_RegisterBool("playlist_allowdevmaps", false, 0x20000, "");
+	tu2_partyCheckRulesAlways = _Dvar_RegisterBool("tu2_partyCheckRulesAlways", true, 0x20000, "");
+	tu2_partyCheckRulesOnSetup = _Dvar_RegisterBool("tu2_partyCheckRulesOnSetup", true, 0x20000, "");
+}
 #endif

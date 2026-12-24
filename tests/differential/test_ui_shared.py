@@ -189,6 +189,11 @@ CASES += [auto("Script_ResetDvar", setup=setup, seeds=200, calls={"Dvar_FindMall
 CASES += [auto("Item_RunEventScript", setup=setup, seeds=200, pointers=0.95)]
 
 
+def auto_mp(*args, **kw):
+    """The rest is identified in Multiplayer only so far"""
+    return auto(*args, builds=["t6mp_msstore"], **kw)
+
+
 # Lists, rectangles and whole items. The handles here are 1 to 63, with a file or without one.
 SOURCES, FILES, BUFFER, ITEMS = 0x140D5B550, POOL + 0x12000, OBJECTS + 0x2000, OBJECTS + 0x38000
 KEYWORDS, HANDLERS = (b"rect", b"Text", b"name"), (0x140436460, 0x140433300, 0x1404336E0)
@@ -301,7 +306,7 @@ MORE = [*VALUES, "PC_Int_ParseLine", "PC_Flag_ParseOptional"]
 
 def lists(name, reader, **kw):
     kw = {"setup": files, "seeds": 400, "pointers": 0.95, "keep": MORE, **kw}
-    return handled(item(auto(name, fakes={**LINES, "PC_ReadTokenHandle": reader, **kw.pop("fakes", {})}, observe=SEEN, **kw), 0), 1)
+    return handled(item(auto_mp(name, fakes={**LINES, "PC_ReadTokenHandle": reader, **kw.pop("fakes", {})}, observe=SEEN, **kw), 0), 1)
 
 
 def typed(*types):
@@ -316,11 +321,11 @@ def typed(*types):
 
 LIST_WORDS = word_reader(BLOCK[2:], 30)
 LONG = word_reader((b"x" * 600, b"yy", b"'", b"z" * 900), 25)
-CASES += [handled(auto(name, setup=files, seeds=400, pointers=0.95, fakes=LINES, observe=SEEN, keep=MORE))
+CASES += [handled(auto_mp(name, setup=files, seeds=400, pointers=0.95, fakes=LINES, observe=SEEN, keep=MORE))
           for name in ("PC_Int_ParseLine", "PC_Flag_ParseOptional", "PC_Rect_Parse")]
-CASES += [handled(auto("PC_Script_Parse", setup=files, seeds=600, pointers=1.0, observe=SEEN, keep=("chkstk", "I_stricmp", "I_strncat", "I_strncpyz"),
+CASES += [handled(auto_mp("PC_Script_Parse", setup=files, seeds=600, pointers=1.0, observe=SEEN, keep=("chkstk", "I_stricmp", "I_strncat", "I_strncpyz"),
                        fakes={**LINES, "PC_ReadTokenHandle": reader})) for reader in (word_reader(BLOCK[2:], 12),)]
-CASES += [handled(auto("Item_Parse", setup=keywords, seeds=600, pointers=1.0, keep=("I_stricmp",),
+CASES += [handled(auto_mp("Item_Parse", setup=keywords, seeds=600, pointers=1.0, keep=("I_stricmp",),
                        fakes={**LINES, "PC_ReadTokenHandle": word_reader(BLOCK[3:], 12), **{h: (lambda mu: 0 if state["tokens"].random() < 0.2 else 1) for h in HANDLERS}},
                        observe={**SEEN, **{h: "qi" for h in HANDLERS}},
                        imports={"api-ms-win-crt-string-l1-1-0.dll!tolower": (returns(lower), 0)}))]
@@ -408,11 +413,11 @@ def strstr(m, mu):
 STRSTR = {"vcruntime140.dll!strstr": (returns(strstr), 0)}
 ZERO = lambda rnd: 0
 IN_CRT = {"api-ms-win-crt-convert-l1-1-0.dll!atof": (lambda m, mu: mu.reg_write(X.UC_X86_REG_XMM0, struct.unpack("<Q", struct.pack("<d", 260.5))[0]), 0)}
-CASES += [with_args(auto("Item_SetColor", setup=files, seeds=100, pointers=0.95, keep=("I_stricmp",),
+CASES += [with_args(auto_mp("Item_SetColor", setup=files, seeds=100, pointers=0.95, keep=("I_stricmp",),
                          strings=("backcolor", "ForeColor", "bordercolor", "other")), ZERO, ITEM, None, ITEM)]
-CASES += [with_args(auto("Menu_GetMatchingItemByNumber", setup=named_items, seeds=500, keep=("I_stricmp", "I_strncmp"),
+CASES += [with_args(auto_mp("Menu_GetMatchingItemByNumber", setup=named_items, seeds=500, keep=("I_stricmp", "I_strncmp"),
                          strings=("list", "list*", "*", "li*st", "none"), imports=STRSTR), lambda rnd: ("q", POOL), lambda rnd: rnd.randrange(4))]
-CASES += [with_args(auto("Item_ListBox_Viewmax", setup=listbox, seeds=400, fakes={**LINES, "EvaluateExpression": evaluated}, calls={"EvaluateExpression": "b:iqqx"}, imports=IN_CRT),
+CASES += [with_args(auto_mp("Item_ListBox_Viewmax", setup=listbox, seeds=400, fakes={**LINES, "EvaluateExpression": evaluated}, calls={"EvaluateExpression": "b:iqqx"}, imports=IN_CRT),
                     ZERO, ZERO, ITEM)]
-CASES += [with_args(auto("Item_ListBox_SetCursorPos", setup=listbox, seeds=900, fakes=LINES, observe=UNREAD), ZERO, ZERO, ITEM,
+CASES += [with_args(auto_mp("Item_ListBox_SetCursorPos", setup=listbox, seeds=900, fakes=LINES, observe=UNREAD), ZERO, ZERO, ITEM,
                     lambda rnd: rnd.choice((9, 10, 11)), lambda rnd: rnd.choice((4, 5, 6, 20)), lambda rnd: rnd.randrange(12))]
