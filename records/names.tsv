@@ -9345,3 +9345,5 @@ t6mp_msstore	142653900	data	store_142653900	?store_142653900@@3PEAXEA	demo/demo_
 t6zm_msstore	142651980	data	store_142653900	?store_142653900@@3PEAXEA	demo/demo_playback.cpp	structure	no name: when set, "SnapshotDemoPlaybackBuffer" is freed once more and it is cleared (14039A102)	high
 t6mp_msstore	14048FD20	function	store_14048FD20	?store_14048FD20@@YA_NXZ	demo/demo_playback.cpp	structure	no name: polled every 10 ms until it returns true (14039A0B9)	high
 t6zm_msstore	140490A10	function	store_14048FD20	?store_14048FD20@@YA_NXZ	demo/demo_playback.cpp	structure	no name: polled every 10 ms until it returns true (14039A0B9)	high
+t6sp_msstore	140B96FB0	data	bdDatagramBytesSent	bdDatagramBytesSent	demonware/bd_platform_socket.cpp	caller	BdSendTo 140676200 adds the payload plus 28 or 48 bytes (140676344, 140676443), as Store MP 1407D0DA0 does at the same places.	high
+t6sp_msstore	140B96FB8	data	bdDatagramsSent	bdDatagramsSent	demonware/bd_platform_socket.cpp	caller	BdSendTo 140676200 counts a sent datagram (14067634B, 14067644A), as Store MP 1407D0DA0 does at the same places.	high
