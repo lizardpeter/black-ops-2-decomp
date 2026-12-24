@@ -84,6 +84,10 @@ function	name	site	slot	interface	method	receiver	confidence
 1404879E0	WebM_Clear	140487B6A	2	IUnknown	Release	unknown	medium
 1404879E0	WebM_Clear	140487CB7	15	ID3D11DeviceContext	Unmap	dx.context	high
 1404879E0	WebM_Clear	140487CC5	2	IUnknown	Release	unknown	medium
+14048FD20	WebMRTEnc_DisableAsync	14048FDE9	2	IUnknown	Release	store_webmCaptureTexture	high
+14048FD20	WebMRTEnc_DisableAsync	14048FE02	2	IUnknown	Release	store_webmCaptureStaging	high
+14048FD20	WebMRTEnc_DisableAsync	14048FE1B	2	IUnknown	Release	store_webmCaptureStaging+0x8	high
+14048FD20	WebMRTEnc_DisableAsync	14048FE34	2	IUnknown	Release	store_webmCaptureView	high
 140490A30	WebM_camera_Enable	140490AF8	15		slot15	[global:1441FC9E8+0x10]	low
 140490A30	WebM_camera_Enable	140490B16	4		slot4	[global:1441FC9E8+0x0]	low
 140490A30	WebM_camera_Enable	140490B23	4		slot4	[global:1441FC9E8+0x0]	low
@@ -125,7 +129,7 @@ function	name	site	slot	interface	method	receiver	confidence
 1404B15B0	WebM_Capture_Frame	1404B1759	91	ID3D11DeviceContext	OMGetBlendState	dx.context	high
 1404B15B0	WebM_Capture_Frame	1404B176D	78	ID3D11DeviceContext	IAGetInputLayout	dx.context	high
 1404B15B0	WebM_Capture_Frame	1404B1788	95	ID3D11DeviceContext	RSGetViewports	dx.context	high
-1404B15B0	WebM_Capture_Frame	1404B17AB	7		slot7	global:142C3F7D8	low
+1404B15B0	WebM_Capture_Frame	1404B17AB	7		slot7	store_renderTargets+0x48	high
 1404B15B0	WebM_Capture_Frame	1404B17C0	7		slot7	[global:142C3F870+0x0]	low
 1404B15B0	WebM_Capture_Frame	1404B17D7	47	ID3D11DeviceContext	CopyResource	dx.context	high
 1404B15B0	WebM_Capture_Frame	1404B17E5	2	IUnknown	Release	unknown	medium
@@ -213,6 +217,10 @@ function	name	site	slot	interface	method	receiver	confidence
 14071B610	R_FreeRenderBuffers	14071B6D6	2	IUnknown	Release	global:14336E038	medium
 14071B610	R_FreeRenderBuffers	14071B726	2	IUnknown	Release	global:142C403E8	medium
 14071B610	R_FreeRenderBuffers	14071B7AB	2	IUnknown	Release	unknown	medium
+14071D4D0	R_UpdateFrontEndDvarOptions	14071D7CD	2	IUnknown	Release	store_renderTargets+0x1e8	high
+14071D4D0	R_UpdateFrontEndDvarOptions	14071D7DF	2	IUnknown	Release	store_renderTargets+0x1f0	high
+14071D4D0	R_UpdateFrontEndDvarOptions	14071D8EF	2	IUnknown	Release	store_renderTargets+0x208	high
+14071D4D0	R_UpdateFrontEndDvarOptions	14071D901	2	IUnknown	Release	store_renderTargets+0x210	high
 14071EA30	R_CreateForInitOrReset	14071EB61	6	ID3D11Device	CreateTexture3D	dx.device	high
 14071EA30	R_CreateForInitOrReset	14071EC24	3	ID3D11Device	CreateBuffer	dx.device	high
 14071EA30	R_CreateForInitOrReset	14071EC6B	24	ID3D11Device	CreateQuery	dx.device	high
@@ -293,10 +301,10 @@ function	name	site	slot	interface	method	receiver	confidence
 140721860	R_ShutdownInternal	1407218E3	2	IUnknown	Release	global:142C3EA18	medium
 140721860	R_ShutdownInternal	140721907	2	IUnknown	Release	global:142C3EA30	medium
 140721860	R_ShutdownInternal	140721AA9	2	ID3D11Device	Release	dx.device	high
-1407236E0	R_UI3D_Shutdown	14072372D	2	IUnknown	Release	global:142C3F9D8	medium
-1407236E0	R_UI3D_Shutdown	14072373F	2	IUnknown	Release	global:142C3F9E0	medium
-1407236E0	R_UI3D_Shutdown	140723773	2	IUnknown	Release	global:142C3F9B8	medium
-1407236E0	R_UI3D_Shutdown	140723785	2	IUnknown	Release	global:142C3F9C0	medium
+1407236E0	R_UI3D_Shutdown	14072372D	2	IUnknown	Release	store_renderTargets+0x248	high
+1407236E0	R_UI3D_Shutdown	14072373F	2	IUnknown	Release	store_renderTargets+0x250	high
+1407236E0	R_UI3D_Shutdown	140723773	2	IUnknown	Release	store_renderTargets+0x228	high
+1407236E0	R_UI3D_Shutdown	140723785	2	IUnknown	Release	store_renderTargets+0x230	high
 140723D60	RB_UI3D_RenderToTexture	140723F67	50	ID3D11DeviceContext	ClearRenderTargetView	gfxCmdBufState.prim.device	high
 140723D60	RB_UI3D_RenderToTexture	140723FF7	45	ID3D11DeviceContext	RSSetScissorRects	gfxCmdBufState.prim.device	high
 140723D60	RB_UI3D_RenderToTexture	140724068	45	ID3D11DeviceContext	RSSetScissorRects	gfxCmdBufState.prim.device	high
@@ -342,12 +350,12 @@ function	name	site	slot	interface	method	receiver	confidence
 140731C40	RB_PCCopyImageGenMIPCmd	140731D35	7	ID3D11Device	CreateShaderResourceView	dx.device	high
 140731C40	RB_PCCopyImageGenMIPCmd	140731D48	2	IUnknown	Release	unknown	medium
 140731C40	RB_PCCopyImageGenMIPCmd	140731D59	7		slot7	[[[arg0+0x0]+0x10]+0x0]	low
-140731C40	RB_PCCopyImageGenMIPCmd	140731D6A	7		slot7	global:142C3FAB8	low
+140731C40	RB_PCCopyImageGenMIPCmd	140731D6A	7		slot7	store_renderTargets+0x328	high
 140731C40	RB_PCCopyImageGenMIPCmd	140731D9E	46	ID3D11DeviceContext	CopySubresourceRegion	dx.context	high
 140731C40	RB_PCCopyImageGenMIPCmd	140731DB6	54	ID3D11DeviceContext	GenerateMips	dx.context	high
 140731C40	RB_PCCopyImageGenMIPCmd	140731DC3	2	IUnknown	Release	unknown	medium
 140731C40	RB_PCCopyImageGenMIPCmd	140731DCD	2	IUnknown	Release	unknown	medium
-140735BC0	RB_SwapBuffers	140735C2B	7		slot7	global:142C3F7D8	low
+140735BC0	RB_SwapBuffers	140735C2B	7		slot7	store_renderTargets+0x48	high
 140735BC0	RB_SwapBuffers	140735C58	57	ID3D11DeviceContext	ResolveSubresource	dx.context	high
 140735BC0	RB_SwapBuffers	140735C69	2	IUnknown	Release	unknown	medium
 140735BC0	RB_SwapBuffers	140735C84	47	ID3D11DeviceContext	CopyResource	dx.context	high
@@ -442,28 +450,28 @@ function	name	site	slot	interface	method	receiver	confidence
 140752AA0	R_InitRenderTargets	140752C1E	10	ID3D11Device	CreateDepthStencilView	dx.device	high
 140752AA0	R_InitRenderTargets	140752C34	2	IUnknown	Release	unknown	medium
 140752AA0	R_InitRenderTargets	140752CFD	1	IUnknown	AddRef	unknown	medium
-140752AA0	R_InitRenderTargets	140752D0F	1	IUnknown	AddRef	global:142C3F800	medium
+140752AA0	R_InitRenderTargets	140752D0F	1	IUnknown	AddRef	store_renderTargets+0x70	high
 140752AA0	R_InitRenderTargets	140752D40	1	IUnknown	AddRef	unknown	medium
-140752AA0	R_InitRenderTargets	140752D52	1	IUnknown	AddRef	global:142C3F860	medium
+140752AA0	R_InitRenderTargets	140752D52	1	IUnknown	AddRef	store_renderTargets+0xd0	high
 140752AA0	R_InitRenderTargets	140752DA8	1	IUnknown	AddRef	unknown	medium
-140752AA0	R_InitRenderTargets	14075314D	7		slot7	global:142C3F818	low
-140752AA0	R_InitRenderTargets	140753160	8		slot8	global:142C3F818	low
+140752AA0	R_InitRenderTargets	14075314D	7		slot7	store_renderTargets+0x88	high
+140752AA0	R_InitRenderTargets	140753160	8		slot8	store_renderTargets+0x88	high
 140752AA0	R_InitRenderTargets	1407531BB	7	ID3D11Device	CreateShaderResourceView	dx.device	high
 140752AA0	R_InitRenderTargets	1407531D2	2	IUnknown	Release	unknown	medium
-140753660	R_ShutdownRenderTargets	14075368C	2	IUnknown	Release	global:142C3F798	medium
-140753660	R_ShutdownRenderTargets	14075369B	2	IUnknown	Release	global:142C3F7A0	medium
-140753840	R_ShutdownExtraCamRenderTargets	14075385A	2	IUnknown	Release	global:142C3F9F8	medium
-140753840	R_ShutdownExtraCamRenderTargets	14075386C	2	IUnknown	Release	global:142C3FA00	medium
-140753840	R_ShutdownExtraCamRenderTargets	1407538A0	2	IUnknown	Release	global:142C3FA18	medium
-140753840	R_ShutdownExtraCamRenderTargets	1407538B2	2	IUnknown	Release	global:142C3FA20	medium
-140753840	R_ShutdownExtraCamRenderTargets	1407538E6	2	IUnknown	Release	global:142C3FA38	medium
-140753840	R_ShutdownExtraCamRenderTargets	1407538F8	2	IUnknown	Release	global:142C3FA40	medium
-140753840	R_ShutdownExtraCamRenderTargets	14075392C	2	IUnknown	Release	global:142C3FA58	medium
-140753840	R_ShutdownExtraCamRenderTargets	14075393E	2	IUnknown	Release	global:142C3FA60	medium
-140753840	R_ShutdownExtraCamRenderTargets	140753972	2	IUnknown	Release	global:142C3FA78	medium
-140753840	R_ShutdownExtraCamRenderTargets	140753984	2	IUnknown	Release	global:142C3FA80	medium
-140753840	R_ShutdownExtraCamRenderTargets	1407539B8	2	IUnknown	Release	global:142C3FA98	medium
-140753840	R_ShutdownExtraCamRenderTargets	1407539CA	2	IUnknown	Release	global:142C3FAA0	medium
+140753660	R_ShutdownRenderTargets	14075368C	2	IUnknown	Release	store_renderTargets+0x8	high
+140753660	R_ShutdownRenderTargets	14075369B	2	IUnknown	Release	store_renderTargets+0x10	high
+140753840	R_ShutdownExtraCamRenderTargets	14075385A	2	IUnknown	Release	store_renderTargets+0x268	high
+140753840	R_ShutdownExtraCamRenderTargets	14075386C	2	IUnknown	Release	store_renderTargets+0x270	high
+140753840	R_ShutdownExtraCamRenderTargets	1407538A0	2	IUnknown	Release	store_renderTargets+0x288	high
+140753840	R_ShutdownExtraCamRenderTargets	1407538B2	2	IUnknown	Release	store_renderTargets+0x290	high
+140753840	R_ShutdownExtraCamRenderTargets	1407538E6	2	IUnknown	Release	store_renderTargets+0x2a8	high
+140753840	R_ShutdownExtraCamRenderTargets	1407538F8	2	IUnknown	Release	store_renderTargets+0x2b0	high
+140753840	R_ShutdownExtraCamRenderTargets	14075392C	2	IUnknown	Release	store_renderTargets+0x2c8	high
+140753840	R_ShutdownExtraCamRenderTargets	14075393E	2	IUnknown	Release	store_renderTargets+0x2d0	high
+140753840	R_ShutdownExtraCamRenderTargets	140753972	2	IUnknown	Release	store_renderTargets+0x2e8	high
+140753840	R_ShutdownExtraCamRenderTargets	140753984	2	IUnknown	Release	store_renderTargets+0x2f0	high
+140753840	R_ShutdownExtraCamRenderTargets	1407539B8	2	IUnknown	Release	store_renderTargets+0x308	high
+140753840	R_ShutdownExtraCamRenderTargets	1407539CA	2	IUnknown	Release	store_renderTargets+0x310	high
 140755B70	R_UploadModelLighting	140755C10	14	ID3D11DeviceContext	Map	dx.context	high
 140755B70	R_UploadModelLighting	140755D71	15	ID3D11DeviceContext	Unmap	dx.context	high
 140755B70	R_UploadModelLighting	140755D8D	7		slot7	[global:14444EA58+0x0]	low
@@ -490,13 +498,13 @@ function	name	site	slot	interface	method	receiver	confidence
 14075D840	RB_ResolveTXAA	14075D99E	92	ID3D11DeviceContext	OMGetDepthStencilState	dx.context	high
 14075D840	RB_ResolveTXAA	14075D9BA	91	ID3D11DeviceContext	OMGetBlendState	dx.context	high
 14075D840	RB_ResolveTXAA	14075D9CE	78	ID3D11DeviceContext	IAGetInputLayout	dx.context	high
-14075D840	RB_ResolveTXAA	14075DC11	7		slot7	global:142C3FE98	low
+14075D840	RB_ResolveTXAA	14075DC11	7		slot7	store_renderTargets+0x708	high
 14075D840	RB_ResolveTXAA	14075DC1E	7		slot7	[global:142C3FE70+0x0]	low
 14075D840	RB_ResolveTXAA	14075DC74	57	ID3D11DeviceContext	ResolveSubresource	dx.context	high
 14075D840	RB_ResolveTXAA	14075DC99	2	IUnknown	Release	[unknown+-0x80]	medium
 14075D840	RB_ResolveTXAA	14075DCA3	2	IUnknown	Release	[unknown+-0x78]	medium
-14075D840	RB_ResolveTXAA	14075DCDC	7		slot7	global:142C3FE98	low
-14075D840	RB_ResolveTXAA	14075DCED	7		slot7	global:142C3F878	low
+14075D840	RB_ResolveTXAA	14075DCDC	7		slot7	store_renderTargets+0x708	high
+14075D840	RB_ResolveTXAA	14075DCED	7		slot7	store_renderTargets+0xe8	high
 14075D840	RB_ResolveTXAA	14075DD02	47	ID3D11DeviceContext	CopyResource	dx.context	high
 14075D840	RB_ResolveTXAA	14075DD0F	2	IUnknown	Release	[unknown+-0x80]	medium
 14075D840	RB_ResolveTXAA	14075DD19	2	IUnknown	Release	[unknown+-0x78]	medium

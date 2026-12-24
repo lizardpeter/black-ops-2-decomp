@@ -12,6 +12,7 @@ function	name	source	status	sites	unclassified	methods
 1404879F0	WebM_Frame	WebM/vp8dec_webm.cpp	matches	4	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Release
 140488080	WebM_FrameAllAutoFrames	WebM/vp8dec_webm.cpp	matches	4	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Release
 1404886D0	WebM_Clear	WebM/vp8dec_webm.cpp	matches	5	1	DeviceContext::Map DeviceContext::Unmap IUnknown::Releasex2
+140490A10	WebMRTEnc_DisableAsync	WebM/WebM_stream.cpp	matches	4	0	IUnknown::Releasex4
 140491720	WebM_camera_Enable	WebM/WebM_camera_pc.cpp	matches	16	11	Device::CreateShaderResourceView Device::CreateTexture2D IUnknown::Releasex3
 1404A05F0	MainWndProc	win32/win_wndproc.cpp	matches	2	0	SwapChain::GetFullscreenState SwapChain::SetFullscreenState
 1404B1A30	WebM_Capture_CreateTargets	WebM/WebM_capture_pc.cpp	matches	4	0	Device::CreateRenderTargetView Device::CreateTexture2Dx3
@@ -142,6 +143,7 @@ function	name	source	status	sites	unclassified	methods
 140717CF0	Material_WarmAllShaders	gfx_d3d/r_material.cpp	matches	3	0	DeviceContext::DrawIndexed DeviceContext::PSSetShaderx2
 140718DB0	R_InitDynamicMesh	gfx_d3d/r_buffers.cpp	matches	1	0	Device::CreateBuffer
 1407191C0	R_FreeRenderBuffers	gfx_d3d/r_rendercmds.cpp	matches	4	0	IUnknown::Releasex4
+14071B080	R_UpdateFrontEndDvarOptions	gfx_d3d/r_rendercmds.cpp	matches	4	0	IUnknown::Releasex4
 14071C5E0	R_CreateForInitOrReset	gfx_d3d/r_init.cpp	located	5	0	Device::CreateBuffer Device::CreateQueryx3 Device::CreateTexture3D
 14071CA40	R_ReleaseDxResources	gfx_d3d/r_init.cpp	matches	9	0	IUnknown::Releasex5 Query::Releasex2 SwapChain::Release Texture2D::Release
 14071CD40	R_GetMonitorDimensions	gfx_d3d/r_init.cpp	matches	7	3	IUnknown::QueryInterface IUnknown::Releasex3
