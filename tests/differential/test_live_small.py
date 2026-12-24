@@ -182,6 +182,6 @@ CASES = [
     stat("Live_IsAnyUserInGame", **NONE, more=in_game, seeds=100),
     stat("IsServerRunning", **NONE, more=lobby, seeds=100, calls={"Com_IsRunningMenuLevel": "b:x"}),
     stat("LiveStorage_SetFFOTDVersion_f", **NONE, seeds=60, more=command((U.NUMBERS,))),
-    stat("HasMTX", **NONE, more=items, seeds=400, inputs=lambda rnd, a: [rnd.choice((-1, rnd.randrange(64), rnd.randrange(64)))]),
+    stat("HasMTX", **NONE, ret="bool", more=items, seeds=400, inputs=lambda rnd, a: [rnd.choice((-1, rnd.randrange(64), rnd.randrange(64)))]),
     stat("LiveGroups_GetCount", **NONE, more=also(groups, filled(COUNTS, 0x1000)), seeds=200, calls={"LiveGroups_GetGroupID": "b:sxx"}, fakes={"LiveGroups_GetGroupID": group_id}, inputs=lambda rnd, a: [b"online\0"]),
 ]
