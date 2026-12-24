@@ -188,4 +188,5 @@ Still to do before 100 can be the default:
   weren't reached.
 - **Helicopters and driven vehicles.** Converted and checked instruction by instruction, not yet compared with the
   original in play.
-- **The host's cost** in a late round: up to five times the game's own work.
+- **The host's cost** in a late round. With 11 zombies up, the server thread used 90 ms of processor time per second of
+  game at 100, 41 at 20, on a slow test machine: 0.9 ms of each 10. A round with all 24 wasn't measured.
