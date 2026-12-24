@@ -4,6 +4,7 @@
 #ifdef T6_STORE
 #include "game/g_hudelem_store.h"
 #include "game/g_script.h"
+#include "game/script_fields_store.h"
 
 bool Con_OpenChannel(const char *name, bool allowScript);
 // name made up: "entinfo", "animscript" or "codestate" to the script debugger's channel, -1 for another name
@@ -195,15 +196,6 @@ void GScr_BBPostDemoStreamStatsForRound()
 }
 
 // The fields scripts can read but not set: one function a kind of object, named by the field's table entry
-struct ScriptFieldName
-{
-	const char *name;
-};
-struct vehicle_fields_s : ScriptFieldName {};
-struct client_fields_s : ScriptFieldName {};
-struct actor_fields_s : ScriptFieldName {};
-struct sentient_fields_s : ScriptFieldName {};
-
 // (1402F8EF0)  game_mp/g_spawn_mp.cpp
 void Scr_ReadOnlyField(gentity_t *, int)
 {

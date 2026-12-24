@@ -180,8 +180,47 @@ void G_InitGentity(gentity_t *e)
 		e->s.groundEntityNum = MAX_GENTITIES - 1;
 }
 
+// 00645560  game_mp/g_utils_mp.cpp:1880 (14030AF60): an entity that is only an event, gone a moment later. The server's
+// limits on other events in Zombies are gone from the multiplayer exe.
+extern int gNumPhysExplosionSpheres;
+extern gentity_t gDudEntity;
+extern const dvar_t *sv_maxPhysExplosionSpheres;
+gentity_t *G_TempEntity(const vec3_t &origin, int event)
+{
+	enum { EV_PHYS_EXPLOSION_SPHERE = 0x58, ET_EVENTS = 0x15 };  // descriptive
+	if (event == EV_PHYS_EXPLOSION_SPHERE)
+	{
+		const int max = -Dvar_GetInt(sv_maxPhysExplosionSpheres);  // no limit for a positive value
+		if (max >= 0)
+		{
+			if (gNumPhysExplosionSpheres >= max)
+			{
+				gDudEntity.s.clientMask[0] = 0;
+				return &gDudEntity;
+			}
+			++gNumPhysExplosionSpheres;
+		}
+	}
+	gentity_t *ent = G_Spawn();
+	ent->s.eType = static_cast<short>(ET_EVENTS + event);
+	Scr_SetString(&ent->classname, scr_const.tempEntity);
+	ent->eventTime = level.time;
+	ent->sharedEventTime = level.time;
+	ent->freeAfterEvent = 1;
+	const vec3_t snapped = {{static_cast<float>(static_cast<int>(origin.x)),
+	                         static_cast<float>(static_cast<int>(origin.y)),
+	                         static_cast<float>(static_cast<int>(origin.z))}};
+	ent->s.lerp.pos.trBase = snapped;  // G_SetOrigin (inlined)
+	ent->s.lerp.pos.trType = 0;
+	ent->s.lerp.pos.trTime = 0;
+	ent->s.lerp.pos.trDuration = 0;
+	ent->s.lerp.pos.trDelta = {{0.0f, 0.0f, 0.0f}};
+	ent->currentOrigin = snapped;
+	SV_LinkEntity(ent);
+	return ent;
+}
+
 // 00645830  game_mp/g_utils_mp.cpp:2146 (inlined): the entity that has the clients play it
-gentity_t *G_TempEntity(const vec3_t &origin, int event);
 void G_RegisterSoundWait(gentity_t *ent, unsigned int alias, unsigned int notifyString);
 unsigned int SND_FindAliasId(const char *name);
 static gentity_t *G_PlaySoundAliasWithNotify(gentity_t *ent, unsigned int alias, unsigned int notifyString,
