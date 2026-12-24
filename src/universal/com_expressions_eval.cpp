@@ -1,6 +1,6 @@
 // universal/com_expressions_eval.cpp (CoDMPServer_PC: com_expressions_eval.obj), Store build
 //
-// The menu expressions' functions (UIExpression.* in LUI). Only the Store's GetSelfGamertag so far.
+// The menu expressions' functions (UIExpression.* in LUI). Only the Store's GetSelfGamertag and GetTempString so far.
 #define T6_SOURCE "universal/com_expressions_eval.cpp"
 #ifdef T6_STORE
 #include "universal/com_expressions.h"
@@ -32,5 +32,17 @@ void GetSelfGamertag(LocalClientNum_t localClientNum, itemDef_s *, OperandStack 
 	dataStack->stack[dataStack->numOperandLists].operandCount = 1;
 	dataStack->stack[dataStack->numOperandLists].operands[1].dataType = VAL_INT;
 	++dataStack->numOperandLists;
+}
+
+extern int currentTempOperand;
+extern char s_tempOperandValueAsString[32][256];
+
+// 00742A50  universal/com_expressions_eval.cpp:366 (14043D1A0)
+// The next of 32 buffers, used in turn, for a string an expression makes.
+char *GetTempString()
+{
+	char *buffer = s_tempOperandValueAsString[currentTempOperand];
+	currentTempOperand = (currentTempOperand + 1) % 32;
+	return buffer;
 }
 #endif

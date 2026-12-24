@@ -302,6 +302,7 @@ struct Case
 	float constants[4][256][4];
 	float inputs[16][4];
 	float textures[32][4];
+	float camera[8][4];  // the late latch's block (enhanced/camera_latch.h CameraLatchMatrices)
 };
 
 struct Result
@@ -311,7 +312,7 @@ struct Result
 };
 
 Image targets[8];
-Buffer constantBuffers[4], inputBuffer, readback, vertexBuffer;
+Buffer constantBuffers[4], cameraBuffer, inputBuffer, readback, vertexBuffer;
 VkShaderModule passthrough;
 std::vector<uint8_t> arenaMemory(16u << 20);
 
@@ -330,7 +331,7 @@ bool Run(const Case &c, Result &result)
 	fclose(f);
 
 	gfxvk::Arena arena = {arenaMemory.data(), arenaMemory.size(), 0};
-	const gfxvk::ShaderBindings bindings = {0, 0, 1, 0, 1, 32};
+	const gfxvk::ShaderBindings bindings = {0, 0, 1, 0, 1, 32, 20};
 	gfxvk::ShaderResult shader;
 	if (!gfxvk::DxbcToSpirv(dxbc.data(), dxbc.size(), bindings, arena, shader))
 	{
@@ -359,6 +360,8 @@ bool Run(const Case &c, Result &result)
 	for (uint32_t i = 0; i < 4; ++i)
 		if (info.constantBufferVec4s[i])
 			set0.push_back({i, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, 1, VK_SHADER_STAGE_ALL_GRAPHICS, nullptr});
+	if (info.readsCamera)
+		set0.push_back({20, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, 1, VK_SHADER_STAGE_VERTEX_BIT, nullptr});
 	for (uint32_t i = 0; i < 32; ++i)
 	{
 		if (info.textures & (1u << i))
@@ -387,6 +390,7 @@ bool Run(const Case &c, Result &result)
 	// inputs
 	for (uint32_t i = 0; i < 4; ++i)
 		memcpy(constantBuffers[i].mapped, c.constants[i], sizeof(c.constants[i]));
+	memcpy(cameraBuffer.mapped, c.camera, sizeof(c.camera));
 	memcpy(inputBuffer.mapped, c.inputs, sizeof(c.inputs));
 	memcpy(vertexBuffer.mapped, c.inputs, sizeof(c.inputs));
 
@@ -472,6 +476,17 @@ bool Run(const Case &c, Result &result)
 			w.pBufferInfo = &bufferInfos[i];
 			writes.push_back(w);
 		}
+	if (info.readsCamera)
+	{
+		bufferInfos[5] = {cameraBuffer.buffer, 0, sizeof(c.camera)};
+		VkWriteDescriptorSet w = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET};
+		w.dstSet = sets[0];
+		w.dstBinding = 20;
+		w.descriptorCount = 1;
+		w.descriptorType = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
+		w.pBufferInfo = &bufferInfos[5];
+		writes.push_back(w);
+	}
 	bufferInfos[4] = {inputBuffer.buffer, 0, 256};
 	VkWriteDescriptorSet inputWrite = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET};
 	inputWrite.dstSet = sets[2];
@@ -651,6 +666,7 @@ int main(int argc, char **argv)
 	for (Buffer &b : constantBuffers)
 		b = MakeBuffer(4096, VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT);
 	inputBuffer = MakeBuffer(256, VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT);
+	cameraBuffer = MakeBuffer(128, VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT);
 	vertexBuffer = MakeBuffer(256, VK_BUFFER_USAGE_VERTEX_BUFFER_BIT);
 	readback = MakeBuffer(32 * 16, VK_BUFFER_USAGE_TRANSFER_DST_BIT | VK_BUFFER_USAGE_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT);
 	{
@@ -674,7 +690,7 @@ int main(int argc, char **argv)
 		if (!ReadValue(in, length) || length > 4096)
 			return 2;
 		c.path.resize(length);
-		if (fread(&c.path[0], 1, length, in) != length || !ReadValue(in, c.constants) || !ReadValue(in, c.inputs) || !ReadValue(in, c.textures))
+		if (fread(&c.path[0], 1, length, in) != length || !ReadValue(in, c.constants) || !ReadValue(in, c.inputs) || !ReadValue(in, c.textures) || !ReadValue(in, c.camera))
 			return 2;
 		Result result = {};
 		ran += Run(c, result);

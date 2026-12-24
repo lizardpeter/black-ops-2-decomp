@@ -123,17 +123,35 @@ class Build:
         self.named_data = collections.defaultdict(set)  # string -> {global}: g = Register("name", ...)
         ret_regs = {X86.X86_REG_EAX, X86.X86_REG_RAX}
         code_lo, code_hi = tva, tva + len(tdata)
+        volatile = [getattr(X86, "X86_REG_" + r) for r in ("RAX", "RCX", "RDX", "R8", "R9", "R10", "R11")]
         for va, f in self.fn.items():
             off = va - tva
             if off < 0 or off >= len(tdata) or f["size"] <= 0:
                 continue
             recent = []  # last few address operands: ("s", string) or ("f", function)
             call_strings = None  # the strings loaded for the last call, until its result is stored
+            held, stored = {}, {}  # x64: register or global -> the string or function whose address it holds
             for ins in md.disasm(tdata[off:off + f["size"]], va):
                 if ins.mnemonic.startswith("call"):
                     call_strings = [x for k, x in recent if k == "s"]
                 if ins.mnemonic.startswith("call") or ins.mnemonic.startswith("j"):
                     recent = []  # a registration's arguments are loaded between two calls
+                if x64 and ins.mnemonic.startswith("call"):
+                    for reg in volatile:
+                        held.pop(reg, None)
+                elif x64 and len(ins.operands) == 2:
+                    dst, src = ins.operands
+                    if ins.mnemonic == "mov" and dst.type == X86.X86_OP_MEM and dst.mem.base == rip \
+                            and src.type == X86.X86_OP_REG and src.reg in held:
+                        stored[ins.address + ins.size + dst.mem.disp] = held[src.reg]
+                        # a function that has gone into its record is not what the next string names
+                        recent = [x for x in recent if x != held[src.reg] or x[0] != "f"]
+                    if dst.type == X86.X86_OP_REG:
+                        held.pop(dst.reg, None)
+                        if ins.mnemonic == "lea" and src.mem.base == rip:
+                            t = ins.address + ins.size + src.mem.disp
+                            if strs.get(t) is not None or t in self.fn:
+                                held[dst.reg] = ("s", strs[t]) if strs.get(t) is not None else ("f", t)
                 if ins.mnemonic == "mov" and len(ins.operands) == 2 and call_strings is not None:
                     dst, src = ins.operands
                     if src.type == X86.X86_OP_REG and src.reg in ret_regs and dst.type == X86.X86_OP_MEM \
@@ -187,6 +205,12 @@ class Build:
                         if len(names) == 1 and len(funcs) == 1:
                             self.named[names[0]].add(funcs[0])
                             recent = []
+            # an inlined registration fills in a record: the name, and the function up to 32 bytes on (Cmd_AddCommand's
+            # cmd_function_s: name at 8, function at 32)
+            for g, (k, target) in stored.items():
+                names = [stored[g - d][1] for d in (8, 16, 24, 32) if stored.get(g - d, ("",))[0] == "s"]
+                if k == "f" and len(names) == 1:
+                    self.named[names[0]].add(target)
         # data tables of {const char *name; ...; function pointer} (script built-ins, command and callback tables)
         for name in (b".rdata", b".data"):
             sec = secs.get(name)
@@ -203,8 +227,8 @@ class Build:
                     if fv in self.fn:
                         self.named[st].add(fv)
                         break
-                    if strs.get(fv) is not None:
-                        break  # next entry's name: no function in this entry
+                    if strs.get(fv) is not None or tva <= fv < tva + len(tdata):
+                        break  # the next entry's name, or a function the analysis doesn't know: not the next entry's
 
 
 def main():

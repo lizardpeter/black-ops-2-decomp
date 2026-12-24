@@ -17,6 +17,7 @@
 #include "enhanced/gfx_vk/engine_objects.h"
 #include "enhanced/frame_timing.h"
 #include "enhanced/gfx_vk/vk_win32.h"
+#include "enhanced/gfx_vk/r_latency.h"
 #include <string.h>
 
 extern const dvar_t *r_vsync;
@@ -88,6 +89,7 @@ void RB_RenderThreadDrawFrame()
 {
 	// a fullscreen change asked for on another thread (the window procedure), made between frames
 	R_VkApplyFullscreenRequest();
+	R_VkFrameDrawn();  // P0166
 	Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
 	GfxBackEndData *data = static_cast<GfxBackEndData *>(s_renderThreadBackEndData);
 	GfxVertexBufferState *skinnedCacheVb = data->skinnedCacheVb;

@@ -285,7 +285,7 @@ void GScr_MakeGrenadeDud(scr_entref_t entref)
 		SCR_ERROR("MakeGrenadeDud: entity must be a grenade entity");
 		return;
 	}
-	ent->s.lerp.u.missile.ownerNum = 1;
+	ent->s.lerp.u.missile.forcedDud = 1;
 }
 
 // 00630740 (1402EBF70)

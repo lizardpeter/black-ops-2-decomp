@@ -5,6 +5,7 @@ enum CriticalSection
 {
 #ifdef T6_STORE
 	CRITSECT_CONSOLE = 0x11,  // the console's output (the Store's CL_DrawScreen 1401BC660, inlining Con_DrawSolidConsole)
+	CRITSECT_STATMON = 0x14,  // name made up: the code warnings on the screen (the Store's 1403B6FA0)
 #else
 	CRITSECT_CONSOLE = 0x0E,  // the console's output (Con_DrawSolidConsole 004FA210)
 #endif

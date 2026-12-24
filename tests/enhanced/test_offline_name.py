@@ -79,11 +79,13 @@ def check_startup_registers_then_copies(ctx):
         dvar_with(w, "Lizard")
         w.write(STATE, struct.pack("<i", 0))
         w.write(RECORD_NAME, bytes(32))
-    fakes = dict(cs.FAKES, _Dvar_RegisterString=register, _Dvar_RegisterInt=lambda mu: ec.RATE_DVAR)
+    fakes = dict(cs.FAKES, _Dvar_RegisterString=register, _Dvar_RegisterInt=lambda mu: ec.RATE_DVAR,
+                 SV_GameTick_Install=lambda mu: 0)
     got = ctx.m.call(ctx.enhanced("Com_ExecStartupConfigs"), inp["args"], "void", setup, ctx.hooks(fakes),
                      ctx.hooks(cs.SEEN))
     assert not isinstance(got[0], str), got[0]
-    registered = [r for r in registered if r[0] != "t6_videosFolder"]  # P0139's
+    others = ("t6_videosFolder", "online_server")  # P0139's and P0167's
+    registered = [r for r in registered if r[0] not in others]
     assert [r[:3] for r in registered] == [("name", "Player", 1)], registered
     # registered before the file is opened, so its seta finds the dvar
     assert registered[0][3] == 0 and any(c[0] == "CreateFileW" for c in ec.S["calls"]), (registered, ec.S["calls"])
@@ -103,7 +105,8 @@ def check_startup_leaves_a_signed_in_player(ctx):
         dvar_with(w, "Lizard")
         w.write(STATE, struct.pack("<i", 2))
         w.write(RECORD_NAME, bytes(32))
-    fakes = dict(cs.FAKES, _Dvar_RegisterString=lambda mu: DVAR, _Dvar_RegisterInt=lambda mu: ec.RATE_DVAR)
+    fakes = dict(cs.FAKES, _Dvar_RegisterString=lambda mu: DVAR, _Dvar_RegisterInt=lambda mu: ec.RATE_DVAR,
+                 SV_GameTick_Install=lambda mu: 0)
     got = ctx.m.call(ctx.enhanced("Com_ExecStartupConfigs"), inp["args"], "void", setup, ctx.hooks(fakes),
                      ctx.hooks(cs.SEEN))
     assert not isinstance(got[0], str), got[0]

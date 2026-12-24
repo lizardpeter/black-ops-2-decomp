@@ -12,7 +12,11 @@
 // The scene the cgame renders this frame (0x170E0 bytes in the server PDB's x64 layout); only its fog bank.
 struct refdef_t
 {
-	unsigned char unknown0[0x16E22];
+	unsigned char unknown0[0x34];
+	vec3_t vieworg;
+	unsigned char unknown40[0x44 - 0x40];
+	vec3_t viewaxis[3];
+	unsigned char unknown68[0x16E22 - 0x68];
 	unsigned short worldFogMode;
 	unsigned char unknown16E24[0x170E0 - 0x16E24];
 };
@@ -65,7 +69,9 @@ struct cg_t
 	vec3_t damageKickAngles;
 	unsigned char unknown64B60[0x6A53C - 0x64B60];
 	int teamScores[10];  // 0x6A53C
-	unsigned char unknown6A564[0x6B554 - 0x6A564];
+	unsigned char unknown6A564[0x6B440 - 0x6A564];
+	int bombTimer[2];  // 0x6B440, GetBombTime 1404489C0
+	unsigned char unknown6B448[0x6B554 - 0x6B448];
 	Weapon weaponSelect;
 	int weaponSelectTime;  // CL_ParseGamestate's inlined CG_LoadMigrationPers (1401BAD74)
 	bool weaponForcedSelect;
@@ -92,6 +98,9 @@ struct cg_t
 	int oldCommandTime;  // the last frame's predicted commandTime, origin and view angles
 	vec3_t oldOrigin;
 	vec3_t oldViewangles;
+	unsigned char unknown834B4[0x882B4 - 0x834B4];
+	int movers[64];  // 0x882B4: the entities the player may stand on, RestoreMovers 1406F522B
+	int moversCount;
 #else
 	unsigned char unknown4AAB0[0x64A74 - 0x4AAB0];
 	vec3_t damageKickAngles;
@@ -117,6 +126,7 @@ static_assert(__builtin_offsetof(cg_t, predictedErrorTime) == 0x4AEC0, "cg_t.pre
 static_assert(__builtin_offsetof(cg_t, playerTeleported) == 0x83484, "cg_t.playerTeleported");
 static_assert(__builtin_offsetof(cg_t, oldCommandTime) == 0x83498, "cg_t.oldCommandTime");
 static_assert(__builtin_offsetof(cg_t, oldViewangles) == 0x834A8, "cg_t.oldViewangles");
+static_assert(__builtin_offsetof(cg_t, moversCount) == 0x883B4, "cg_t.moversCount");
 static_assert(__builtin_offsetof(snapshot_s, ps) == 0x10, "snapshot_s.ps");
 // CL_CreateCmd 140194E20 (CL_CopyDamageKickAngles inlined)
 static_assert(__builtin_offsetof(cg_t, damageKickAngles) == 0x64B54, "cg_t.damageKickAngles");
@@ -134,6 +144,7 @@ static_assert(__builtin_offsetof(cg_t, holdBreathFrac) == 0x6B7B8, "cg_t.holdBre
 static_assert(__builtin_offsetof(cg_t, refdef) + __builtin_offsetof(refdef_t, worldFogMode) == 0x64712,
               "cg_t.refdef.worldFogMode");
 static_assert(__builtin_offsetof(cg_t, teamScores) == 0x6A53C, "cg_t.teamScores");
+static_assert(__builtin_offsetof(cg_t, bombTimer) == 0x6B440, "cg_t.bombTimer");
 static_assert(__builtin_offsetof(cg_t, waterDropCount) == 0x6B664, "cg_t.waterDropCount");
 static_assert(__builtin_offsetof(cg_t, waterDropStopTime) == 0x6B66C, "cg_t.waterDropStopTime");
 #else
