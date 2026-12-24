@@ -50,7 +50,7 @@ void BG_AnimStateDef_ParseError(const char *filename, const char *msg, ...)
 	va_start(va, msg);
 	_vsnprintf(text, sizeof(text), msg, va);
 	va_end(va);
-	Com_Error(ERR_DROP, "\x15%s: (file %s, line %i)", text, filename, Com_GetCurrentParseLine());
+	Com_Error(ERR_DROP, "\x15%s: (file %s, line %i)", text, filename, Com_GetCurrentParseLine() + 1);
 }
 
 // 1400B0500  the Xbox 360 client's BG_AnimStateDef_GetNextToken (the server inlines it: 0040C1D0, 0040C340)

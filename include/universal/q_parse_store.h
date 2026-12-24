@@ -45,11 +45,11 @@ void Com_BeginParseSession(const char *filename);
 char *Com_ParseExt(const char **data_p, int allowLineBreaks);
 const char *Com_Parse(const char **data_p);
 
-// The Xbox 360 client's Com_GetCurrentParseLine (inlined)
+// 0078C690  universal/q_parse.cpp:325 (inlined)
 static inline int Com_GetCurrentParseLine()
 {
 	const ParseThreadInfo *parse = Com_GetParseThreadInfo();
-	return parse->parseInfo[parse->parseInfoNum].lines + 1;
+	return parse->parseInfo[parse->parseInfoNum].lines;
 }
 
 // 0078D2E0  universal/q_parse.cpp:1077 (inlined)

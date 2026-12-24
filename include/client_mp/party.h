@@ -277,6 +277,11 @@ struct PartyHostData
 	int uiEventTime;
 	int sessionSendTime;
 	int lastValidLeagueTime;
+#ifdef T6_STORE
+	unsigned char votePossible;
+	bool readyToStart;  // IsServerRunning 1405B27D0; on the server the sixth of these seven
+	bool unknown2A[5];  // the server's other five flags, their order here not known
+#else
 	unsigned char votePossible;
 	bool preloadingMap;
 	bool firstLobby;
@@ -284,6 +289,7 @@ struct PartyHostData
 	bool stopAfterRound;
 	bool readyToStart;
 	bool initialAckComplete;
+#endif
 };
 static_assert(sizeof(PartyHostData) == 0x30, "PartyHostData");
 
@@ -393,6 +399,7 @@ static_assert(__builtin_offsetof(PartyData_s, subpartyCount) == 0x9E28, "PartyDa
 static_assert(__builtin_offsetof(PartyData_s, lobbyBans) == 0x9E30, "PartyData_s (Store)");
 static_assert(__builtin_offsetof(PartyData_s, currentHost) == 0x9F38, "PartyData_s (Store)");
 static_assert(__builtin_offsetof(PartyData_s, potentialHost) == 0x9FB8, "PartyData_s (Store)");
+static_assert(__builtin_offsetof(PartyData_s, hostData.readyToStart) == 0xA061, "PartyData_s (Store)");  // 1405B27D0
 static_assert(__builtin_offsetof(PartyData_s, hostData) == 0xA038, "PartyData_s (Store)");  // 1401CC160 (uiEvent +0x14)
 static_assert(__builtin_offsetof(PartyData_s, mergeData) == 0xA068, "PartyData_s (Store)");
 static_assert(__builtin_offsetof(PartyData_s, areWeHost) == 0xA08C, "PartyData_s (Store)");

@@ -225,7 +225,7 @@ void BG_AnimParseError(const char *msg, ...)
 	va_start(va, msg);
 	_vsnprintf(text, sizeof(text), msg, va);
 	va_end(va);
-	const int line = Com_GetCurrentParseLine();
+	const int line = Com_GetCurrentParseLine() + 1;
 	Com_Error(ERR_DROP, "\x15%s: (%s, line %i)", text,
 	          demo.state == DEMO_STATE_PLAYING && demo.header.version <= 9 ? "mp/playeranim_v1.script"
 	                                                                       : "mp/playeranim.script",

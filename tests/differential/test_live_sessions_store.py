@@ -56,7 +56,8 @@ def flags(w, rnd):
 CASES = [
     stat("Session_CreateNonMatchmakingSessionSuccess", **NONE, more=sessions, seeds=200, calls={**SESSION["calls"], "bdSecurityInfo_toString": "v:qxi"},
          fakes={**SESSION["fakes"], "LiveStorage_StatsReadyToWrite": some(0, 1, 1), "IsServerRunning": some(0, 0, 1)}, inputs=TASK_ARG),
-    stat("Session_ModifySessionSuccess", **NONE, more=modified, seeds=300, inputs=TASK_ARG),
+    stat("Session_ModifySessionSuccess", **NONE, more=modified, seeds=300, inputs=TASK_ARG,
+         calls={"PartyHost_GamestateChanged": "v:q"}),
     stat("Live_FileshareSearch_ReadViewsSuccess", **NONE, more=search, seeds=200, inputs=TASK_ARG),
     stat("LiveStorage_RefetchOnlineWAD", **NONE, more=flags, seeds=20, fakes={"Com_Error": lambda mu: None, "Win_GetTheOtherExeName": lambda mu: OBJECTS + 0x800}),
 ]

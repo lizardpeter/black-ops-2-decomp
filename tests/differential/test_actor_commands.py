@@ -10,6 +10,7 @@ import struct
 from auto import POOL, auto
 from harness import OBJECTS
 from store_globals import at
+from test_cl_input import floorf_import
 from unicorn import x86_const as X
 
 auto = functools.partial(auto, builds=["t6mp_msstore"])
@@ -109,13 +110,14 @@ def command(name, setup=actor, fakes=None, **more):
 
 
 VECTOR = {"Scr_GetVector": "iix"}
+FLOOR = {"api-ms-win-crt-math-l1-1-0.dll!floorf": (floorf_import, 0)}  # the recon calls it; the Store inlines it
 CASES = [
     # the original leaves what is in Scr_GetAnim's third register, which only its error returns
     command("ActorCmd_SetLookAtAnimNodes", observe={"Scr_GetAnim": "iix"}, calls={"Scr_GetAnim": "i:iix"}),
     command("ActorCmd_SetLookAt", fakes={"Scr_GetFloat": cycle(0.0, 20.0, 20.5, 180.0, float("nan"))}, observe=VECTOR),
     command("ActorCmd_ReacquireMove"),
     command("ActorCmd_LastKnownTime"),
-    command("ActorCmd_LerpPosition", keep=("AngleNormalize360",), observe=VECTOR),
+    command("ActorCmd_LerpPosition", keep=("AngleNormalize360",), observe=VECTOR, imports=FLOOR),
     command("ActorCmd_SetGoalVolume"),
     command("ActorCmd_GetPerfectInfo"),
 ]
