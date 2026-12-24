@@ -1,4 +1,5 @@
-; CNG imports the enhanced build makes that the Store exe doesn't (the local Demonware's Triple DES and HMAC). x64 only.
+; CNG imports the enhanced build makes that the Store exe doesn't (the local Demonware's Triple DES and HMAC,
+; the online account's key). x64 only.
 LIBRARY bcrypt.dll
 EXPORTS
 BCryptSetProperty
@@ -8,3 +9,8 @@ BCryptDestroyKey
 BCryptHashData
 BCryptFinishHash
 BCryptDestroyHash
+BCryptGenerateKeyPair
+BCryptFinalizeKeyPair
+BCryptExportKey
+BCryptImportKeyPair
+BCryptSignHash

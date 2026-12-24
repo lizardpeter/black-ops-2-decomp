@@ -813,6 +813,29 @@ int ReadAccountFile(u8 *out, unsigned capacity)
 	return size < 0 ? -1 : size;
 }
 
+int ReadIdentityFile(const char *name, u8 *out, unsigned capacity)
+{
+	wchar_t path[330];
+	if (!s_accountPath[0] || !FilePath(s_accountPath, name, path, 330))
+		return -1;
+	const int size = ReadWholeFile(path, out, capacity);
+	return size < 0 ? -1 : size;
+}
+
+bool WriteIdentityFile(const char *name, const u8 *data, unsigned size)
+{
+	wchar_t path[330];
+	if (!s_accountPath[0] || !FilePath(s_accountPath, name, path, 330))
+		return false;
+	const HANDLE file = CreateFileW(path, GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+	if (file == INVALID_HANDLE_VALUE)
+		return false;
+	DWORD written = 0;
+	const bool ok = WriteFile(file, data, size, &written, nullptr) && written == size;
+	CloseHandle(file);
+	return ok;
+}
+
 bool WriteAccountFile(const u8 *data, unsigned size)
 {
 	wchar_t temporary[310];

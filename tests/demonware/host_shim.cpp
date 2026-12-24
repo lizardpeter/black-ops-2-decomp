@@ -52,7 +52,13 @@ bool TripleDesCbc(bool encrypt, const u8 key[keySize], const u8 iv[8], u8 *data,
 }
 bool HmacSha1(const u8 *key, unsigned n, const u8 *data, unsigned size, u8 out[20]) { return s_hmac(key, n, data, size, out); }
 void InitialVector(unsigned seed, u8 iv[24]) { s_iv(seed, iv); }
+// no online server (tests/enhanced/test_online_account.py has one)
 bool OnlineTask(u8, u8, const u8 *, unsigned, core::Reply &) { return false; }
+bool AccountTask(u8, u8, const u8 *, unsigned, core::Reply &) { return false; }
+bool OnlineServer() { return false; }
+void OnlineFileChanged(const char *, const char *, u8) {}
+void OnlineFileFlush(const char *, const char *) {}
+int OnlineFileFetch(u64, const char *, const char *, u8 *, unsigned) { return -1; }
 bool Random(u8 *out, unsigned size) { return s_random(out, size); }
 u64 UnixTime() { return s_clock(0); }
 u64 MonotonicMs() { return s_clock(1); }

@@ -47,20 +47,14 @@ __declspec(dllimport) unsigned short WINAPI htons(unsigned short);
 
 namespace
 {
-#ifdef T6_STORE_ZM
-constexpr unsigned title = 2410;
-#else
-constexpr unsigned title = 2405;
-#endif
-constexpr unsigned tokenSize = 16, headerSize = 4 + 4 + tokenSize + 2;
+constexpr unsigned tokenSize = onlineTokenSize, headerSize = 4 + 4 + tokenSize + 2;
 constexpr int timeoutMs = 3000;
 
 const dvar_t *online_server;
 HINTERNET s_connection;
 bool s_secure;
-u8 s_token[tokenSize];  // the server knows this process's sessions by it
-enum : int { Unasked, None, Active };
-int s_state;
+enum : long { Unasked, Asking, None, Active };
+volatile long s_state;
 unsigned s_address;
 // Where the server answers UDP. No port: it doesn't.
 unsigned s_introducer;
@@ -101,12 +95,22 @@ bool Connect()
 		return false;
 	WinHttpSetTimeouts(session, timeoutMs, timeoutMs, timeoutMs, timeoutMs);
 	s_connection = WinHttpConnect(session, host, port, 0);
-	return s_connection && LocalService::Random(s_token, tokenSize);
+	return s_connection && LocalService::Random(onlineToken, tokenSize);
 }
 
-// One request: the reply's size, or -1 when there is no reply with status 200 that fits
 int Request(const wchar_t *path, const u8 *body, unsigned size, u8 *reply, unsigned capacity)
 {
+	unsigned status;
+	return OnlineService_Request(path, body, size, reply, capacity, status);
+}
+}  // namespace
+
+u8 onlineToken[onlineTokenSize];
+
+int OnlineService_Request(const wchar_t *path, const u8 *body, unsigned size, u8 *reply, unsigned capacity,
+                          unsigned &httpStatus)
+{
+	httpStatus = 0;
 	constexpr DWORD flagSecure = 0x800000, bypassCache = 0x100;
 	const HINTERNET request = WinHttpOpenRequest(s_connection, body ? L"POST" : L"GET", path, nullptr, nullptr, nullptr,
 	                                             bypassCache | (s_secure ? flagSecure : 0));
@@ -118,7 +122,7 @@ int Request(const wchar_t *path, const u8 *body, unsigned size, u8 *reply, unsig
 	if (WinHttpSendRequest(request, nullptr, 0, const_cast<u8 *>(body), size, size, 0) &&
 	    WinHttpReceiveResponse(request, nullptr) &&
 	    WinHttpQueryHeaders(request, queryStatusCode | queryAsNumber, nullptr, &status, &statusSize, nullptr) &&
-	    status == 200)
+	    (httpStatus = status) == 200)
 	{
 		unsigned total = 0;
 		DWORD read = 0;
@@ -130,6 +134,9 @@ int Request(const wchar_t *path, const u8 *body, unsigned size, u8 *reply, unsig
 	WinHttpCloseHandle(request);
 	return length;
 }
+
+namespace
+{
 
 // Whether the server's UDP side answers the question the game's networking will ask it (what is my address?). A network
 // that lets no UDP through, or a server whose ports are closed, must not keep the game offline: it has the public
@@ -190,8 +197,8 @@ void FindIntroducer(const u8 *reply, unsigned size)
 void Header(u8 *out, u8 service, u8 task)
 {
 	memcpy(out, "T6S1", 4);
-	memcpy(out + 4, &title, 4);
-	memcpy(out + 8, s_token, tokenSize);
+	memcpy(out + 4, &onlineTitle, 4);
+	memcpy(out + 8, onlineToken, tokenSize);
 	out[8 + tokenSize] = service;
 	out[9 + tokenSize] = task;
 }
@@ -222,38 +229,53 @@ bool OnlineService_Introducer(unsigned &address, unsigned short &port)
 	return true;
 }
 
-// The game also asks when it only makes its networking object, before the settings are read: no server yet, and it asks
-// again when it starts.
+// The game's networking asks for the address, and the local service for what the server keeps: whichever comes first
+// finds out whether there is a server, and the other waits. Both also ask before the settings are read (the game when
+// it only makes its networking object): no server yet, and they ask again.
+bool OnlineService_Start()
+{
+	if (s_state >= None || !online_server || !*online_server->current.string)
+		return s_state == Active;
+	if (_InterlockedCompareExchange(&s_state, Asking, Unasked) != Unasked)
+	{
+		while (s_state == Asking)
+			Sleep(1);
+		return s_state == Active;
+	}
+	u8 reply[256];
+	const int size = Connect() ? Request(L"/v1/address", nullptr, 0, reply, sizeof(reply)) : -1;
+	const bool answered = size >= int(sizeof(s_address) + sizeof(s_introducerPort));
+	if (answered)
+	{
+		memcpy(&s_address, reply, sizeof(s_address));
+		FindIntroducer(reply + sizeof(s_address), unsigned(size) - sizeof(s_address));
+		if (const HANDLE thread = CreateThread(nullptr, 0, Alive, nullptr, 0, nullptr))
+			CloseHandle(thread);
+		OnlineAccount_Start();
+	}
+	LocalDemonware_Trace(!answered          ? "T6 Demonware: the online server didn't answer\n"
+	                     : s_introducerPort ? "T6 Demonware: the online server answered\n"
+	                                        : "T6 Demonware: the online server answered, but not over UDP\n");
+	_InterlockedExchange(&s_state, answered ? Active : None);
+	return answered;
+}
+
 bool OnlineService_PublicAddress(unsigned &address)
 {
-	if (s_state == Unasked && online_server && *online_server->current.string)
-	{
-		u8 reply[256];
-		const int size = Connect() ? Request(L"/v1/address", nullptr, 0, reply, sizeof(reply)) : -1;
-		const bool answered = size >= int(sizeof(s_address) + sizeof(s_introducerPort));
-		if (answered)
-		{
-			memcpy(&s_address, reply, sizeof(s_address));
-			FindIntroducer(reply + sizeof(s_address), unsigned(size) - sizeof(s_address));
-			if (const HANDLE thread = CreateThread(nullptr, 0, Alive, nullptr, 0, nullptr))
-				CloseHandle(thread);
-		}
-		LocalDemonware_Trace(!answered          ? "T6 Demonware: the online server didn't answer\n"
-		                     : s_introducerPort ? "T6 Demonware: the online server answered\n"
-		                                        : "T6 Demonware: the online server answered, but not over UDP\n");
-		s_state = answered ? Active : None;
-	}
+	const bool active = OnlineService_Start();
 	address = s_address;
-	return s_state == Active;
+	return active;
 }
 
 namespace LocalService
 {
+bool OnlineServer() { return OnlineService_Start(); }
+
 bool OnlineTask(u8 service, u8 task, const u8 *p, unsigned n, core::Reply &r)
 {
 	if (!OnlineService_Active())
 		return false;
-	constexpr unsigned largestTask = 4096;
+	constexpr unsigned largestTask = 8192;
 	u8 *const buffer = n <= largestTask - headerSize ? static_cast<u8 *>(Allocate(frameLimit)) : nullptr;
 	if (!buffer)
 		return false;

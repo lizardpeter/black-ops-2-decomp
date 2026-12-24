@@ -83,11 +83,30 @@ namespace core
 struct Reply;
 }
 bool OnlineTask(u8 service, u8 task, const u8 *p, unsigned n, core::Reply &r);
+// The same for a task about the players' accounts (enhanced/demonware/online_account.cpp), signed as the player's:
+// false too when the player isn't signed in.
+bool AccountTask(u8 service, u8 task, const u8 *p, unsigned n, core::Reply &r);
+// Whether there is an online server. The first time this asks it, which can take some seconds.
+bool OnlineServer();
+// The server's copies of the player's files. A name is profileFiles or fileshareFiles and the file's own.
+constexpr char profileFiles[] = "profile/", fileshareFiles[] = "fileshare/";
+// A file was written, or read for the first time: the server gets a copy soon. Who may read that: 0 the player,
+// 1 everyone, 2 as before.
+void OnlineFileChanged(const char *folder, const char *name, u8 visibility);
+// Sends it now if it still waits
+void OnlineFileFlush(const char *folder, const char *name);
+// The server's copy: of another player's file, or with owner 0 of the player's own, for a PC that has none. Its size,
+// or -1.
+int OnlineFileFetch(u64 owner, const char *folder, const char *name, u8 *out, unsigned capacity);
+// The key and the PC's number of the account (online_account.cpp), beside the account file: as ReadAccountFile
+int ReadIdentityFile(const char *name, u8 *out, unsigned capacity);
+bool WriteIdentityFile(const char *name, const u8 *data, unsigned size);
 
 // The playlists the generated online WADs carry (enhanced/demonware/local_playlists.cpp)
 extern const char playlistsMp[], playlistsZm[];
-// The message of the day the generated online WADs carry (enhanced/demonware/local_motd.cpp)
-extern const char motd[];
+// The message of the day the generated online WADs carry (enhanced/demonware/local_motd.cpp), and the one with an
+// online server
+extern const char motd[], motdOnline[];
 // The COD TV menu tree the generated online WADs carry (enhanced/demonware/local_codtv.cpp)
 extern const char codtv[];
 

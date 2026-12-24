@@ -286,22 +286,36 @@ void GetProfileFile(const u8 *p, unsigned n, Reply &r)
 	// The owner is 0 when the client reads its own files (its file operations set m_ownerID to 0) and a user ID when it
 	// reads a player's by name
 	const u64 user = U64(owner + 1);
-	if (user && !IsLocalUser(user))
-	{
-		r.status = BD_NO_FILE;
-		return;
-	}
+	const bool own = !user || IsLocalUser(user);
 	u8 *data = static_cast<u8 *>(Allocate(maxStorageFile));
 	if (!data)
 	{
 		r.status = BD_SERVICE_NOT_AVAILABLE;
 		return;
 	}
-	Lock();
-	const int size = ReadProfileFile(name, data, maxStorageFile);
-	if (size >= 0 && !KnownProfileFile(name) && s_profileCount < maxProfileFiles)
-		strcpy(s_profileNames[s_profileCount++], name);
-	Unlock();
+	int size = -1;
+	if (own)
+	{
+		bool first = false;
+		Lock();
+		size = ReadProfileFile(name, data, maxStorageFile);
+		if (size >= 0 && !KnownProfileFile(name) && s_profileCount < maxProfileFiles)
+			strcpy(s_profileNames[s_profileCount++], name), first = true;
+		Unlock();
+		if (first)
+			OnlineFileChanged(profileFiles, name, 2);
+	}
+	if (size < 0)
+	{
+		// The online server has the other players' files, and the player's own for a PC that doesn't
+		size = OnlineFileFetch(own ? 0 : user, profileFiles, name, data, maxStorageFile);
+		if (size >= 0 && own)
+		{
+			Lock();
+			WriteProfileFile(name, data, unsigned(size));
+			Unlock();
+		}
+	}
 	if (size < 0)
 		r.status = BD_NO_FILE;
 	else
@@ -346,6 +360,8 @@ void UploadProfileFile(const u8 *p, unsigned n, Reply &r)
 	else if (!known)
 		strcpy(s_profileNames[s_profileCount++], name);
 	Unlock();
+	if (!r.status)
+		OnlineFileChanged(profileFiles, name, !body[1]);  // (the flag is set for a private file)
 }
 
 // zlib's stored (uncompressed) form, which any inflater reads (one block: under 64 KB)
@@ -387,7 +403,7 @@ unsigned Bundle(u8 *buffer, unsigned capacity, const char *playlist)
 	// (local_motd.cpp), and the COD TV menu tree (local_codtv.cpp)
 	const char *const texts[] = {mp ? playlistsMp : playlistsZm,
 	                             "{\"version\":1,\"leagues\":[{\"name\":\"Local\"}],\"divisions\":[{\"name\":\"Local\"}]}",
-	                             motd, codtv};
+	                             OnlineServer() ? motdOnline : motd, codtv};
 	constexpr unsigned headerSize = 16, entrySize = 44, entries = 4;
 	if (capacity < headerSize + entries * entrySize)
 		return 0;
@@ -540,9 +556,19 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 	if (service == 0x43 && task == 5)
 		return;  // the event log (the publisher's telemetry): acknowledged, not kept
 	if (service == 0x44 && task == 1)
+	{
 		r.status = UpdatePresence(p, n);
+		Reply online = r;
+		if (!r.status)
+			AccountTask(service, task, p, n, online);
+	}
 	else if (service == 0x44 && task == 2)
+	{
+		if (AccountTask(service, task, p, n, r) && !r.status)
+			return;
+		r.status = BD_NO_ERROR, r.count = 0, r.results.size = 0;
 		QueryPresence(p, n, r);
+	}
 	else if (service == 0x51 && (task == 2 || task == 6 || task == 8))
 		return;  // the local profile has no league teams or team members
 	else if (service == 0x37)
@@ -589,9 +615,19 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 		r.count = 1;
 	}
 	else if (service == 0x1C && task == 1)
+	{
 		r.status = SetGroups(p, n);
+		Reply online = r;
+		if (!r.status)
+			OnlineTask(service, task, p, n, online);
+	}
 	else if (service == 0x1C && task == 4)
+	{
+		if (OnlineTask(service, task, p, n, r) && !r.status)
+			return;
+		r.status = BD_NO_ERROR, r.count = 0, r.results.size = 0;
 		GroupCounts(p, n, r);
+	}
 	else if (service == 0x1B && task == 3)
 	{
 		// bdDMLHierarchicalInfo: four location strings, two float32 coordinates, five uint32 hierarchy fields

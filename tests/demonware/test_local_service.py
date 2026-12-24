@@ -348,23 +348,26 @@ def check_motd():
     """The generated message of the day against the Store client's MOTD parser (14040A860): its five header pairs
     first (version 3), then "data", each entry "vis" (a function the menus define) then "motd" of known keys within
     their buffers, and an expiration still ahead; the parser takes strings as written, so no escapes."""
-    text = traffic.BUNDLES[0]["entries"][2]["text"]
-    assert "\\" not in text, "the message of the day has an escape the parser would keep as written"
-    pairs = json.loads(text, object_pairs_hook=list)
-    header = {"version", "motdVersion", "singleView", "expiration", "imageCategory"}
-    assert {k for k, _ in pairs[:5]} == header and pairs[5][0] == "data" and len(pairs) in (6, 7), [k for k, _ in pairs]
-    fields = dict(pairs[:5])
-    assert fields["version"] == 3 and fields["motdVersion"] >= 1 and fields["expiration"] > 2_000_000_000
-    limits = {"title": 64, "message": 1024, "image": 32, "action": 31, "actionContext": 32, "actionString": 32}
-    for entry in pairs[5][1]:
-        assert entry[0][0] == "vis" and entry[0][1] in ("MOTD_ShowDefaultMsg", "MOTD_ShowTrialDLC1Msg"), entry[0]
-        assert entry[1][0] == "motd", entry[1][0]
-        motd = dict(entry[1][1])
-        assert set(motd) <= set(limits) and motd.get("message"), motd.keys()
-        # the image is a publisher file of that name, which the service lists (check_motd_image)
-        assert motd.get("image") == MOTD_IMAGE, motd.get("image")
-        for k, v in motd.items():
-            assert isinstance(v, str) and len(v) <= limits[k], (k, len(v))
+    versions = []
+    for text in (traffic.BUNDLES[0]["entries"][2]["text"], traffic.motd(online=True)):
+        assert "\\" not in text, "the message of the day has an escape the parser would keep as written"
+        pairs = json.loads(text, object_pairs_hook=list)
+        header = {"version", "motdVersion", "singleView", "expiration", "imageCategory"}
+        assert {k for k, _ in pairs[:5]} == header and pairs[5][0] == "data" and len(pairs) in (6, 7), [k for k, _ in pairs]
+        fields = dict(pairs[:5])
+        assert fields["version"] == 3 and fields["motdVersion"] >= 1 and fields["expiration"] > 2_000_000_000
+        limits = {"title": 64, "message": 1024, "image": 32, "action": 31, "actionContext": 32, "actionString": 32}
+        for entry in pairs[5][1]:
+            assert entry[0][0] == "vis" and entry[0][1] in ("MOTD_ShowDefaultMsg", "MOTD_ShowTrialDLC1Msg"), entry[0]
+            assert entry[1][0] == "motd", entry[1][0]
+            motd = dict(entry[1][1])
+            assert set(motd) <= set(limits) and motd.get("message"), motd.keys()
+            # the image is a publisher file of that name, which the service lists (check_motd_image)
+            assert motd.get("image") == MOTD_IMAGE, motd.get("image")
+            for k, v in motd.items():
+                assert isinstance(v, str) and len(v) <= limits[k], (k, len(v))
+        versions.append(fields["motdVersion"])
+    assert versions[0] != versions[1], "a player who has seen one of the two messages wouldn't be shown the other"
     print("message of the day: the client parser's layout, keys and limits")
 
 

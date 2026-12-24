@@ -11,5 +11,22 @@ bool OnlineService_PublicAddress(unsigned &address);
 // Where the server helps players through their routers (P0168): its UDP address (network order) and port, when it
 // answered there. Only after OnlineService_PublicAddress; false without one.
 bool OnlineService_Introducer(unsigned &address, unsigned short &port);
+// Whether the server is set and answers, asking it when that hasn't been done: what the two above do first. False
+// before the settings are read.
+bool OnlineService_Start();
+// One HTTP request to it, a POST when there is a body: the reply's size, or -1 without one of status 200 that fits.
+// status is the HTTP status, 0 without a reply.
+int OnlineService_Request(const wchar_t *path, const unsigned char *body, unsigned size, unsigned char *reply,
+                          unsigned capacity, unsigned &status);
+constexpr unsigned onlineTokenSize = 16;
+extern unsigned char onlineToken[onlineTokenSize];  // the server knows this process's sessions by it
+#ifdef T6_STORE_ZM
+constexpr unsigned onlineTitle = 2410;
+#else
+constexpr unsigned onlineTitle = 2405;
+#endif
+// The player's account there (online_account.cpp): signs in, on a thread of its own that also sends the files
+void OnlineAccount_Start();
+bool OnlineAccount_SignIn();  // that thread's first part
 // Whether the game may send to other players: once OnlineService_PublicAddress had an answer.
 bool OnlineService_Active();
