@@ -37,6 +37,7 @@ import fastfile  # noqa: E402
 import fastfile_encrypted  # noqa: E402
 import hks_to_store  # noqa: E402
 import script_to_store  # noqa: E402
+import store_assets  # noqa: E402
 from layout import Layouts  # noqa: E402
 from view import HEADER_STRUCTS  # noqa: E402
 from zone import ASSET_TYPES  # noqa: E402
@@ -229,12 +230,16 @@ ALIGNMENT = re.compile(r'_ld\(0x143dea2c0, 8, (False|True)\)(, 64\)|\))* ?\+ \((
 
 class Converter(load.ZoneLoad):
     """edits: {name of a script or raw file: function from its Store form to what to put there instead}.
-    added: {name: Store form} of compiled scripts to add to the zone, behind its own assets."""
+    added: {name: Store form} of compiled scripts to add to the zone, behind its own assets.
+    copies: [(kind, name, store_assets.Source)] of assets to add from Store zones, behind those."""
 
-    def __init__(self, data, backing, edits=None, added=None):
+    def __init__(self, data, backing, edits=None, added=None, copies=()):
         super().__init__(data, backing)
+        self.copies, self.source = list(copies), None   # source: the zone the asset being loaded is copied from
+        self.copied, self.reference = {}, None      # what is loaded here -> where it is there; a name to write
+        self.behind = None                          # (here, there) of what follows an inline read in place
         self.edits, self.added = dict(edits or {}), dict(added or {})
-        self.adding = False                         # the asset being loaded is one of `added`: x86 has no place for it
+        self.adding = False                         # the asset being loaded is one of `added` or `copies`: x86 has none
         self.W = Widener(self._pointer)
         self.xfile = fastfile.parse_xfile(data)
         self.out = []                               # the Store zone, read by read
@@ -243,6 +248,7 @@ class Converter(load.ZoneLoad):
         self.x86_end, self.x64_end = [0] * 8, [0] * 8
         self.loads = [[] for _ in range(8)]         # per block: (x86 start, x86 size, Store start, type)
         self.region_starts, self.regions = [], {}   # what is loaded where in the Store's memory: start -> (size, type)
+        self.late = {}                              # copied data of blocks 3 and 4, which is read after the rest
         self.waiting, self.stale = {}, []           # references whose target is not loaded yet
         self.align = self.forced = self.follows = self.current = None
         self.delayed = {}
@@ -438,11 +444,11 @@ class Converter(load.ZoneLoad):
         if self.file:
             x86_size = len(self.file[0])
         elif self.forced == st('XAsset'):
-            x86_size -= len(self.added) * self.W.x86(t)
+            x86_size -= (len(self.added) + len(self.copies)) * self.W.x86(t)
         x86, x64 = self._next(ptr)
         if self.block == TEMP and t in HEADERS:
             self.assets_open.append([ptr, len(self.out), 0])
-        if self.assets_open:
+        if self.assets_open and not self.source:
             self.assets_open[-1][2] += size - x86_size
         self._place(x86, x86_size, x64, size, t)
         self._region(ptr, size, t)
@@ -453,6 +459,8 @@ class Converter(load.ZoneLoad):
         self.current = None
         if self.block not in (3, 4):
             del self.delayed[ptr]
+        elif self.source:
+            self.late[ptr] = self.source.mem.read(self._origin(ptr), size)
         return result
 
     def _link(self, M, args):
@@ -494,10 +502,14 @@ class Converter(load.ZoneLoad):
         self._place(x86, n, x64, size, t)
         self._region(ptr, size, t)
         self.follows = (ptr + size, following or U8)
+        if self.source:
+            self.behind = ptr + size, self._origin(ptr) + size
         return self._take(ptr, size, t, 1, n, part=True)
 
     def _take(self, ptr, size, t, count, n, part=False):
         """Read n x86 bytes, `count` of t (or, with `part`, the start of one), and give the loader their Store form."""
+        if self.source or ptr in self.late:
+            return self._copy(ptr, size, t)
         data = self.data[self.pos:self.pos + n]
         if len(data) != n:
             raise EOFError(f'the x86 zone ends inside {count} of {t}')
@@ -514,6 +526,55 @@ class Converter(load.ZoneLoad):
         self.mem.write(ptr, wide)
         self.out.append(bytearray(wide))
         return 0
+
+    # --- copies from a Store zone ---
+    def _origin(self, ptr):
+        """Where the source has what is loaded at ptr."""
+        if self.behind and self.behind[0] == ptr:
+            return self.behind[1]
+        field = self.mem.last_store[ptr]
+        start = self.region_starts[bisect.bisect_right(self.region_starts, field) - 1]
+        return self.source._r(self.copied[start] + field - start, '<Q')[0]
+
+    def _copy(self, ptr, size, t):
+        if ptr in self.late:                        # read after everything else (blocks 3 and 4)
+            data = bytearray(self.late.pop(ptr))
+        else:
+            origin = self._origin(ptr)
+            data = bytearray(self.source.bytes_at(origin, size))
+            stride = self.W.x64(t)
+            if t in HEADERS and len(self.assets_open) > 1:
+                kind = next(k for k, name in HEADER_STRUCTS.items() if st(name) == t)
+                at = store_assets.name_offset(self.W.L, kind)
+                name = self.source._cstr(self.source._r(origin + at, '<Q')[0]).lstrip(b',')
+                self.reference = ptr + at, b',' + name
+                data = bytearray(size)
+                data[at:at + 8] = INLINE[0].to_bytes(8, 'little')
+            else:
+                for q in range(0, size, stride):
+                    for y in self._pointers(t, data[q:q + stride]):
+                        if any(data[q + y:q + y + 8]):
+                            data[q + y:q + y + 8] = INLINE[0].to_bytes(8, 'little')
+            self.copied[ptr] = origin
+        self.mem.write(ptr, bytes(data))
+        self.out.append(data)
+        return 0
+
+    def _pointers(self, t, element):
+        """The Store offsets of the pointers in a Store element of t."""
+        for k, _, y, _ in self.W.ops(t):
+            if k == 'ptr':
+                yield y
+            elif k == 'choose':
+                yield from (y + i for i in self._pointers(self.W.choose(t, element), element[y:]))
+
+    def _load_copy(self, kind, name, source):
+        self.source, self.reference, self.behind = source, None, None
+        at = store_assets.name_offset(self.W.L, kind)
+        header = source.find(kind, name, at)
+        self.copied = {self._r(S.VAR_XASSET_HEADER, '<Q')[0]: self.pool_alloc(16)}
+        source._w(self.copied[self._r(S.VAR_XASSET_HEADER, '<Q')[0]], '<Q', header)
+        self.M.call(S.LOAD_XASSET_HEADER, [])
 
     def _open_file(self, t, header):
         """A ScriptParseTree or RawFile with the length of its file's Store form. Its name and the file follow it."""
@@ -553,6 +614,12 @@ class Converter(load.ZoneLoad):
     def _read_string(self, M, args):
         ptr = self._r(args[0], '<Q')[0]
         x86, x64 = self._next(ptr)
+        if self.source:
+            if self.reference and self.reference[0] == args[0]:
+                text, self.reference = self.reference[1] + b'\0', None
+            else:
+                text = self.source._cstr(self._origin(ptr)) + b'\0'
+            self._insert(self.pos, text)            # for load.ZoneLoad's, which reads it from there
         end = self.data.index(b'\0', self.pos) + 1
         n = end - self.pos
         self._place(x86, n, x64, n, U8)
@@ -596,17 +663,20 @@ class Converter(load.ZoneLoad):
                 if field == listing + 8:            # script strings become their ids
                     text = self._r(a, '<Q')[0]
                     self._w(a, '<Q', self._sl(None, [text, 0, len(self._cstr(text)) + 1]) if text else 0)
-        if self.added:
-            count = struct.pack('<I', assets + len(self.added))
+        more = ['scriptparsetree'] * len(self.added) + [kind for kind, _, _ in self.copies]
+        if more:
+            count = struct.pack('<I', assets + len(more))
             self.mem.write(listing + 0x20, count)
             self.out[0][0x20:0x24] = count
-            self._insert(self.pos + 8 * assets, struct.pack('<2I', ASSET_TYPES.index('scriptparsetree'), INLINE[0])
-                         * len(self.added))
-        ptr = self._array(listing + 0x28, st('XAsset'), assets + len(self.added))
-        for a in range(ptr, ptr + 16 * (assets + len(self.added)), 16):
+            self._insert(self.pos + 8 * assets, b''.join(struct.pack('<2I', ASSET_TYPES.index(kind), INLINE[0])
+                                                         for kind in more))
+        ptr = self._array(listing + 0x28, st('XAsset'), assets + len(more))
+        copies = ptr + 16 * (assets + len(self.added))
+        for a in range(ptr, ptr + 16 * (assets + len(more)), 16):
             kind = self._r(a, '<I')[0]
-            if a == ptr + 16 * assets:
+            if a >= ptr + 16 * assets:
                 self.adding = True
+            if a == ptr + 16 * assets:
                 self._insert(self.pos, b''.join(
                     struct.pack('<3I', INLINE[0], len(script), INLINE[0])
                     + name.encode('latin1') + b'\0' + script + b'\0'
@@ -616,12 +686,15 @@ class Converter(load.ZoneLoad):
             self._region(a + 8, 8, ('ptr', st(HEADER_STRUCTS[ASSET_TYPES[kind]])))
             self._resolve(a + 8, a + 16)
             try:
-                self.M.call(S.LOAD_XASSET_HEADER, [])
+                if a >= copies:
+                    self._load_copy(*self.copies[(a - copies) // 16])
+                else:
+                    self.M.call(S.LOAD_XASSET_HEADER, [])
                 self._settle()
             except (ConvertError, EOFError) as error:
                 raise ConvertError(f'asset {(a - ptr) // 16} ({ASSET_TYPES[kind]}): {error}') from error
             self.assets.append((kind, self._r(a + 8, '<Q')[0]))
-        self.adding = False
+        self.adding, self.source = False, None
         for k in range(self._r(S.DELAY_COUNT, '<I')[0]):
             self._read(self.M, self._r(S.DELAY_ARRAY + 16 * k, '<QI'))
         self._check()
@@ -679,12 +752,14 @@ def write_fastfile(zone, level=6):
     return bytes(out + bytes(0x40 + -len(out) % 0x40))
 
 
-def convert(data, name, backing, edits=None, added=None):
-    """An x86 fastfile's bytes to the Store's zone data; `edits` and `added` as Converter has them."""
+def convert(data, name, backing, edits=None, added=None, copies=(), change=None):
+    """An x86 fastfile's bytes to the Store's zone data; `edits`, `added` and `copies` as Converter has them. `change`
+    is given the x86 zone data first, and returns what to convert."""
     zone = fastfile_encrypted.read_zone(data, name)
     if zone['order'] != '<':
         raise ConvertError('a console zone: only x86 zones are converted')
-    return Converter(zone['data'], backing, edits, added).run().zone()
+    data = change(zone['data']) if change else zone['data']
+    return Converter(data, backing, edits, added, copies).run().zone()
 
 
 def main(argv):

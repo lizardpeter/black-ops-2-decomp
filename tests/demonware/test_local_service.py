@@ -348,23 +348,27 @@ def check_motd():
     """The generated message of the day against the Store client's MOTD parser (14040A860): its five header pairs
     first (version 3), then "data", each entry "vis" (a function the menus define) then "motd" of known keys within
     their buffers, and an expiration still ahead; the parser takes strings as written, so no escapes."""
-    text = traffic.BUNDLES[0]["entries"][2]["text"]
-    assert "\\" not in text, "the message of the day has an escape the parser would keep as written"
-    pairs = json.loads(text, object_pairs_hook=list)
-    header = {"version", "motdVersion", "singleView", "expiration", "imageCategory"}
-    assert {k for k, _ in pairs[:5]} == header and pairs[5][0] == "data" and len(pairs) in (6, 7), [k for k, _ in pairs]
-    fields = dict(pairs[:5])
-    assert fields["version"] == 3 and fields["motdVersion"] >= 1 and fields["expiration"] > 2_000_000_000
-    limits = {"title": 64, "message": 1024, "image": 32, "action": 31, "actionContext": 32, "actionString": 32}
-    for entry in pairs[5][1]:
-        assert entry[0][0] == "vis" and entry[0][1] in ("MOTD_ShowDefaultMsg", "MOTD_ShowTrialDLC1Msg"), entry[0]
-        assert entry[1][0] == "motd", entry[1][0]
-        motd = dict(entry[1][1])
-        assert set(motd) <= set(limits) and motd.get("message"), motd.keys()
-        # the image is a publisher file of that name, which the service lists (check_motd_image)
-        assert motd.get("image") == MOTD_IMAGE, motd.get("image")
-        for k, v in motd.items():
-            assert isinstance(v, str) and len(v) <= limits[k], (k, len(v))
+    versions = []
+    for text in (traffic.BUNDLES[0]["entries"][2]["text"], traffic.motd(online=True)):
+        assert "\\" not in text, "the message of the day has an escape the parser would keep as written"
+        pairs = json.loads(text, object_pairs_hook=list)
+        header = {"version", "motdVersion", "singleView", "expiration", "imageCategory"}
+        names = [k for k, _ in pairs]
+        assert set(names[:5]) == header and names[5] == "data" and len(names) in (6, 7), names
+        fields = dict(pairs[:5])
+        assert fields["version"] == 3 and fields["motdVersion"] >= 1 and fields["expiration"] > 2_000_000_000
+        limits = {"title": 64, "message": 1024, "image": 32, "action": 31, "actionContext": 32, "actionString": 32}
+        for entry in pairs[5][1]:
+            assert entry[0][0] == "vis" and entry[0][1] in ("MOTD_ShowDefaultMsg", "MOTD_ShowTrialDLC1Msg"), entry[0]
+            assert entry[1][0] == "motd", entry[1][0]
+            motd = dict(entry[1][1])
+            assert set(motd) <= set(limits) and motd.get("message"), motd.keys()
+            # the image is a publisher file of that name, which the service lists (check_motd_image)
+            assert motd.get("image") == MOTD_IMAGE, motd.get("image")
+            for k, v in motd.items():
+                assert isinstance(v, str) and len(v) <= limits[k], (k, len(v))
+        versions.append(fields["motdVersion"])
+    assert versions[0] != versions[1], "a player who has seen one of the two messages wouldn't be shown the other"
     print("message of the day: the client parser's layout, keys and limits")
 
 
@@ -610,6 +614,53 @@ def lobby_task(svc, key, plain):
     if len(reply) < 31:
         return status, 0, b""  # no results
     return status, struct.unpack_from("<I", reply, 27)[0], reply[31:]
+
+
+def check_player_counts(svc, key):
+    """P0183: with an online server the player's groups go to it and its counts are the menus'; when it refuses, the
+    local player's own."""
+    def u32(v): return b"\x08" + struct.pack("<I", v)
+
+    def ids(*groups):
+        return b"\x6c\x08" + struct.pack("<II", 4 * len(groups), len(groups)) + struct.pack(f"<{len(groups)}I", *groups)
+
+    def task(number, args):
+        return lobby_task(svc, key, bytes([0x1C, 3, number]) + args)
+
+    def asked():
+        out = C.create_string_buffer(256)
+        size = svc.lib.TestOnlineAsked(out, len(out))
+        return out.raw[:size]
+    own = task(1, ids(0, 293)), task(4, ids(0, 293))
+    counts = u32(0) + u32(12) + u32(293) + u32(3)
+    good, refused = struct.pack("<II", 0, 2) + counts, struct.pack("<II", 1, 0)
+    svc.lib.TestOnline(good, len(good))
+    assert task(1, ids(0, 293)) == own[0] and asked().startswith(b"\x1c\1" + ids(0, 293)), asked()
+    status, count, results = task(4, ids(0, 293))
+    assert (status, count, results[:len(counts)]) == (0, 2, counts), results
+    assert asked().startswith(b"\x1c\4" + ids(0, 293)), asked()
+    svc.lib.TestOnline(refused, len(refused))
+    assert (task(1, ids(0, 293)), task(4, ids(0, 293))) == own
+    svc.lib.TestOnline(None, 0)
+    assert task(4, ids(0, 293)) == own[1] and not own[1][2].startswith(counts)
+    print("player counts: the online server's, or the local player's", flush=True)
+
+
+def check_push(svc, key):
+    """P0184: another player's message is a push frame (2) of kind 0x15, once: the sender, its name, the message."""
+    session = C.create_string_buffer(struct.pack("<Q", 1) + key)
+    data = b"1f" + bytes(range(0x60))
+    message = struct.pack("<Q16s", 0x9000012345678, b"Bravo") + data
+    svc.p.random = bytearray([5, 6, 7, 8])
+    size = svc.lib.TestPushFrame(session, message, svc.reply)
+    frame = svc.reply.raw[:size]
+    assert frame[:9] == struct.pack("<IB", size - 4, 1) + bytes([5, 6, 7, 8]), frame[:9].hex()
+    want = (b"\xef\xbe\xad\xde\x02" + b"\x08" + struct.pack("<I", 0x15) + b"\x0a" + struct.pack("<Q", 0x9000012345678) +
+            b"\x10Bravo\0" + b"\x13\x08" + struct.pack("<I", len(data)) + data)
+    plain = decrypt_reply(key, frame)
+    assert plain == want + bytes(-len(want) % 8), plain.hex()
+    assert svc.lib.TestPushFrame(session, None, svc.reply) == 0
+    print("push: another player's message, once", flush=True)
 
 
 def check_fileshare(svc, key):
@@ -1203,6 +1254,8 @@ def main(exe, write=False):
         check_store_items()
         check_motd()
         check_codtv()
+        check_player_counts(svc, traffic.KEY)
+        check_push(svc, traffic.KEY)
         check_fileshare(svc, traffic.KEY)
         check_films(svc, traffic.KEY)
         check_leaderboards(svc, traffic.KEY)

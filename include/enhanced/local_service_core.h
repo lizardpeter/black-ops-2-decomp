@@ -216,6 +216,9 @@ void PooledStorageTask(u8 task, const u8 *p, unsigned n, Reply &r);  // the film
 void TagsTask(u8 task, const u8 *p, unsigned n, Reply &r);           // finding files by their tags
 // Leaderboards (4: bdStats): enhanced/demonware/local_leaderboards.cpp
 void StatsTask(u8 task, const u8 *p, unsigned n, Reply &r);
+// Forgets the leaderboards and the public profile in memory: their files are new. Under Lock()
+void ReloadLeaderboards();
+void ReloadProfile();
 void VoteTask(u8 task, const u8 *p, unsigned n, Reply &r);  // votes on files (0x37: bdVoteRank)
 unsigned FileCategory(u64 id);  // a kept file's category (local_fileshare.cpp), 0 when there is none; under Lock()
 void ForgetVote(u64 file);      // when a file is deleted or replaced; under Lock()

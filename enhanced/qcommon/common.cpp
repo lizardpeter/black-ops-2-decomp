@@ -173,6 +173,7 @@ void Com_Frame_Try_Block_Function()
 #endif
 #include "database/db_registry.h"
 #include "enhanced/local_demonware.h"
+#include "enhanced/online_service.h"
 #include "universal/q_shared.h"
 
 extern const char *store_14420E670;
@@ -215,6 +216,7 @@ void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configF
 #ifndef T6_STORE_SP  // no names, snapshots, Theater or unlocks in the campaign
 	OfflinePlayerName_Register();  // P0025, so the file can set it
 	SV_SnapshotRate_Register();  // P0060, likewise
+	OnlineService_Register();  // P0167, likewise
 	_Dvar_RegisterString("t6_videosFolder", LocalDemonware_VideosFolder(), 0);  // P0139, for Theater's message
 #ifndef T6_STORE_ZM
 	UnlockAll_Register();  // P0134, the unlockall command

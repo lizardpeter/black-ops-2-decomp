@@ -23,7 +23,8 @@
 // most; each vote's file ID, value and file category.
 //
 // Both are kept with the fileshare's files, as `leaderboards` and `votes`. The players here are the local one, so it
-// is first on every board it has a row on, and a file's votes are its own.
+// is first on every board it has a row on, and a file's votes are its own. An online server (P0181) gets a copy of the
+// first after every write, and answers the reads of the game's own boards with everyone's rows.
 #if defined(T6_STORE) || defined(T6_HOST_TEST)
 #include "enhanced/local_service_core.h"
 
@@ -365,8 +366,28 @@ void ReadPairs(In in, Reply &r)
 }
 }  // namespace
 
+// Whether these are the game's leaderboards, which the online server ranks for all players, and not votes on files
+bool GameBoards(In in)
+{
+	for (unsigned i = in.UInt32(); i && in.ok; --i)
+		in.UInt64();
+	for (unsigned i = in.UInt32(); i && in.ok; --i)
+		if (in.UInt32() >= voteBoards)
+			return false;
+	return in.ok;
+}
+
+void ReloadLeaderboards() { s_loaded = false; }
+
 void StatsTask(u8 task, const u8 *p, unsigned n, Reply &r)
 {
+	if (task == 3 || task == 4 || (task == 0x0b && GameBoards({p, n})))
+	{
+		OnlineFileFlush(fileshareFiles, fileName);
+		if (AccountTask(4, task, p, n, r) && r.status == BD_NO_ERROR)
+			return;
+		r.status = BD_NO_ERROR, r.count = 0, r.results.size = 0;
+	}
 	const In in{p, n};
 	Lock();
 	Load();
@@ -379,6 +400,8 @@ void StatsTask(u8 task, const u8 *p, unsigned n, Reply &r)
 	default: r.status = BD_SERVICE_NOT_AVAILABLE;
 	}
 	Unlock();
+	if (task == 1 && !r.status)
+		OnlineFileChanged(fileshareFiles, fileName, 0);
 	if (r.status)
 		r.count = 0;
 }

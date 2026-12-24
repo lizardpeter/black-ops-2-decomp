@@ -1,0 +1,12 @@
+; WinHTTP imports the enhanced build makes that the Store exe doesn't (requests to the online server). x64 only.
+LIBRARY winhttp.dll
+EXPORTS
+WinHttpOpen
+WinHttpSetTimeouts
+WinHttpConnect
+WinHttpOpenRequest
+WinHttpSendRequest
+WinHttpReceiveResponse
+WinHttpQueryHeaders
+WinHttpReadData
+WinHttpCloseHandle

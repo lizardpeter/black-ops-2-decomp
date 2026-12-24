@@ -10,6 +10,7 @@ The served Lua (test_lui_options.py reads it from the DLL) runs in Lua 5.1 on ta
 expected answers follow the original's loader (Store ZM 1403F83D0) and readers (1406B9530, 1406B97C0) as written out
 in `original_locations` and `original_modes`, without the array's limit."""
 import json
+import random
 import shutil
 import struct
 import subprocess
@@ -26,6 +27,8 @@ BUILDS = ["t6zm_msstore"]
 PATCH = "P0150"
 EXE = test_dlc.EXE
 ROWS, ROW = 48, 0x11C
+UNRELEASED = ["zm_prototype", "zm_asylum", "zm_sumpf", "zm_factory", "zm_theater", "zm_pentagon", "zm_cosmodrome",
+              "zm_temple", "zm_moon"]
 FLAGS = (2, 4, 8, 0x10, 0x20, 0x40, 0x80, 0x100, 0x1000, 0x8000)
 
 
@@ -151,7 +154,10 @@ HARNESS = r"""
 local rows = %ROWS%
 local events = {}
 CoD = { gametypesTable = "zm/gametypestable.csv" }
-UIExpression = { DvarString = function() return "" end, TableLookup = function(controller, name, ...)
+local mapname = "zm_transit"
+function RegisterMaterial(name) return name end
+UIExpression = { DvarString = function(_, dvar) return dvar == "mapname" and mapname or "" end,
+  TableLookup = function(controller, name, ...)
   assert(controller == nil and name == CoD.gametypesTable)
   local args = { ... }
   assert(#args == 3 or #args == 5 or #args == 7, "the expression takes 1 to 3 pairs")
@@ -189,6 +195,10 @@ assert(Engine.GetStartLocsZombie("") == nil and Engine.GetStartLocsZombie(nil) =
 assert(Engine.GetGamemodesZombie("zm_transit", "") == nil and Engine.GetGamemodesZombie("zm_transit", "none") == nil)
 assert(next(Engine.GetStartLocsZombie("zm_none")) == nil)
 assert(Engine.GetMaps(1, 2) == "the maps" and table.concat(events, ";") == "loadMaps;maps 1,2", table.concat(events, ";"))
+-- P0155: TranZit's scoreboard picture on an unreleased map is that map's
+assert(RegisterMaterial("faction_tranzit") == "faction_tranzit" and RegisterMaterial("white") == "white")
+mapname = "zm_moon"
+assert(RegisterMaterial("faction_tranzit") == "faction_moon" and RegisterMaterial("faction_tomb") == "faction_tomb")
 print("{" .. table.concat(out, ",") .. "}")
 """
 
@@ -246,5 +256,43 @@ def check_listed_when_loaded(ctx):
         assert steps == want, (files, steps)
 
 
+def check_packs_of_a_playlist(ctx):
+    """P0156: Playlist_GetMapPacksUsedByPlaylist for playlists of random official and unknown maps: the original's
+    packs; for the unreleased ones the pack 0x100. And in the service's Zombies playlists no list is too long for the
+    game, and each unreleased map is in two, for Solo Play and for Public Match."""
+    original = ctx.original("Playlist_GetMapPacksUsedByPlaylist")
+    enhanced = ctx.enhanced("Playlist_GetMapPacksUsedByPlaylist")
+    va = {n: symbols.resolve(ctx.build, n)[0] for n in ("playlists", "playlistEntries")}
+    rnd = random.Random(156)
+
+    def packs(function, playlist, maps, base):
+        def setup(w):
+            w.write(va["playlists"] + 0x78 * playlist + 0x2C, struct.pack("<II", base, len(maps)))
+            for i, name in enumerate(maps):
+                w.ptr(va["playlistEntries"] + 0x28 * (base + i), w.cstr(name))
+        return ctx.m.call(function, [playlist], "int", setup)[0]
+    known = ["zm_transit", "zm_nuked", "zm_highrise", "zm_transit_dr", "zm_prison", "zm_buried", "zm_tomb",
+             "mp_dockside", "zm_unknown", ""]
+    for _ in range(60):
+        maps, playlist, base = rnd.choices(known, k=rnd.randrange(5)), rnd.randrange(200), rnd.randrange(50)
+        want = packs(original, playlist, maps, base)
+        assert packs(enhanced, playlist, maps, base) == want, (maps, want)
+        own = rnd.choices(UNRELEASED, k=2)
+        assert packs(original, playlist, maps + own, base) == want | 2
+        assert packs(enhanced, playlist, maps + own, base) == want | 0x100, (maps, own)
+    assert packs(enhanced, 200, ["zm_moon"], 0) == packs(original, 200, ["zm_moon"], 0) == 0
+
+    text = (symbols.ROOT / "enhanced/demonware/local_playlists.cpp").read_text()
+    text = text[text.index("playlistsZm[]"):]
+    blocks = [b.split("\n") for b in text.split("\n\n")]
+    for word, room in (("supercategory", 32), ("category", 64)):        # P0158
+        names = [b[0].split()[1] for b in blocks if b[0].startswith(word + " ")]
+        assert len(names) == len(set(names)) <= room, (word, len(names))
+    for m in UNRELEASED:        # one in Solo Play, one in Public Match, both for one player or more
+        own = [b for b in blocks if b[0].startswith("playlist ") and "dlc 7" in b and
+               "rule party_minplayers 1" in b and any(line.startswith(m + ",zclassic,") for line in b)]
+        assert sorted("rule party_maxplayers 4" in b for b in own) == [False, True], m
+
+
 CHECKS = [check_rows_as_the_original, check_dlc5_with_its_file, check_start_locations_from_the_table,
-          check_listed_when_loaded]
+          check_listed_when_loaded, check_packs_of_a_playlist]

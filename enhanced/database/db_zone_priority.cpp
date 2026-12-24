@@ -8,6 +8,8 @@
 #if defined(T6_STORE) && defined(T6_STORE_ZM)
 #include <string.h>
 
+bool Content_IsUnreleasedMap(const char *name);  // enhanced/qcommon/content_store.cpp
+
 // Store ZM 143D4D2A0; the first is not used
 struct XZoneName
 {
@@ -36,20 +38,10 @@ namespace
 constexpr int patchPriority = 0x41, abovePatch = 0x42;  // 0x42 is for flag 0x20000000, which Zombies doesn't use
 constexpr unsigned int zoneFlagsMask = 0x3FFFFFFF;
 
-bool IsPackMap(const char *name)
-{
-	static const char *const maps[] = {"zm_prototype", "zm_asylum", "zm_sumpf", "zm_factory", "zm_theater",
-	                                   "zm_pentagon", "zm_cosmodrome", "zm_temple", "zm_moon"};
-	for (const char *map : maps)
-		if (!strcmp(name, map))
-			return true;
-	return false;
-}
-
 bool IsPackMapLoaded()
 {
 	for (const XZoneName &zone : g_zoneNames)
-		if ((zone.flags & zoneFlagsMask) == 0x8000 && IsPackMap(zone.name))
+		if ((zone.flags & zoneFlagsMask) == 0x8000 && Content_IsUnreleasedMap(zone.name))
 			return true;
 	return false;
 }

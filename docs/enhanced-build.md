@@ -493,6 +493,9 @@ flags and default adjusted first, by name (without case, as the game's lookup do
   display's refresh rate, with no in-game option to change it) and `cg_fovScale` to 1.6 (original 1; `cg_fov` keeps
   its 65). A default is the dvar's reset value and its value until something sets it: a value the gamer profile or a
   config file sets still wins.
+- **P0169, waiting for a slow host.** `cl_connectionAttempts` defaults to 40 (original 10). A host answers nobody while
+  it loads the map; the client asks every three seconds and after ten times took the host for gone, became one itself
+  and played alone, so a host that took over half a minute to load lost everyone (B0256).
 
 Every other dvar registers exactly as in the original (`tests/enhanced/test_dvar.py` compares every byte both
 functions write, and every call they make, for both builds).
@@ -742,8 +745,8 @@ The matching overrides in `enhanced/` run when the two DLLs are installed.
 |---|---|---|
 | `140787868` | `GdkLoadRuntime` | Resolves the GDK loader entry points from `t6_enhanced.dll`. The local exports return unavailable for Xbox service interfaces and discard GDK error reports. |
 | `140788004` | `GdkSavePath` | Uses `save` in the game's folder (beside the exe), so nothing is written outside it. Local GDK initialization creates the directory and publishes it before the filesystem starts. |
-| `1407D0990` | `BdGetHostByName` | Resolves only the Demonware auth and lobby hosts, to loopback, starting the local Demonware service; every other name gets no address. |
-| `1407D0DA0` | `BdSendTo` | Returns the original wrapper's network-failure result for Demonware datagrams. Ordinary engine UDP calls still go to Winsock. |
+| `1407D0990` | `BdGetHostByName` | Resolves only the Demonware auth and lobby hosts, to loopback, starting the local Demonware service, and the first STUN host to the online server when there is one (P0168); every other name gets no address. |
+| `1407D0DA0` | `BdSendTo` | Returns the original wrapper's network-failure result for Demonware datagrams, unless an online server is set (P0167): then they go to the other players. Ordinary engine UDP calls still go to Winsock. |
 | `14049BD40` | `Sys_ReportUnhandledException` | Keeps the local fatal error and omits the call to Windows `ReportFault`. |
 | `1404740C0` | `Sys_ProbeTimeServer` | Returns an unsuccessful time probe before opening a socket. |
 | `140871040` | `BdConnectStream` | Opens only the loopback lobby stream (to the local service's own port); anything else gets the network-failure result. |
@@ -816,10 +819,13 @@ DLC folder first and fall back to the game's own folders, so the merged files ar
 
 ## The unreleased Zombies maps
 
-**P0150 to P0154.** The enhanced Zombies build offers the nine maps of the never released fifth map pack when the player
-has put their files in the game's folder. The repo has no map files. All nine have been run in the real
-game under Wine: they start, zombies come and kill, the round ends with its scoreboard, and Five was started from the
-menus. Town, an official map, plays as before with the pack there.
+**P0150 to P0158.** The enhanced Zombies build offers the nine maps of the never released fifth map pack when the player
+has put their files in the game's folder. The repo has no map files. All nine have been played in the real
+game under Wine, by a test script compiled into scratch copies of the maps: every door opened, the power on, each perk
+machine used, three draws from the box, a weapon through the Pack-a-Punch where there is one, every weapon of the map
+and its upgrade given, then the rounds (to between 6 and 18), with each map's own enemies: hellhounds, nova crawlers,
+the Pentagon thief, space monkeys, the shrieker and napalm zombies, the astronaut. Moon's teleporter was taken. Five from
+Custom Games and Shangri-La from Solo Play were started in the menus. Town, an official map, plays as before.
 
 The files come from the community PC port ("Zombies Declassified", Beta 2), converted once:
 
@@ -831,6 +837,10 @@ The files come from the community PC port ("Zombies Declassified", Beta 2), conv
   start locations, names, loading screens and map pictures. The converter gives its list of image files the zone's
   new name, since the game looks the list up by that. The game loads the packs only once the map menu has been opened,
   after it has made its list of maps, so P0150 has this one loaded and the maps listed as soon as the menus are there.
+- **What Steam has elsewhere.** The maps expect a few assets in the zones that are always loaded. On Steam `common_zm`
+  has them; the Store's has them in TranZit's zones. Without them every light ray, flare and zombie's eye was plain
+  white. The converter copies them from the player's `zm_transit.ff` and `so_zclassic_zm_transit.ff` into the pack
+  (tools/assets/store_assets.py): one set of effect shaders, two images, three materials and an effect.
 - **Which file counts.** `patch_zm` (rank 0x41) is above a pack's zone (0x36) and a map (0x39) when both have something
   of the same name (B0208), so the menus would go on showing its tables. P0152 puts this pack's zone, and a map of the
   nine while it is loaded, above it. Where the pack has a script that `patch_zm` has too, the converter keeps
@@ -841,6 +851,16 @@ The files come from the community PC port ("Zombies Declassified", Beta 2), conv
   P0154 makes it 1 GB.
 - **Start locations.** The game has room for 16 and its own table fills them (B0212); with the nine maps there are 20.
   It also reads the tables before the packs are loaded (B0213). P0151 has the menus read the table itself.
+- **Solo Play and Public Match.** The local service's playlists have the nine maps in both, shown only with the pack
+  (`dlc 7`), and P0156 tells the game which pack they need (B0216). Each list has its own entry for a start location,
+  37 in all, and the original has room for 32 (B0215). P0158 makes it 64: when the game opens the playlist file, the
+  maps' array moves into the start of the rules' text behind it, and the start locations go on where it was. A Public Match on
+  one of the nine looks for others for 45 seconds and then starts, with one player too: without an online server
+  (P0167) there are no other sessions to find. In the Wine run one on Shi No Numa searched, started and was played.
+- **The scoreboard** shows each map's own picture, from the pack (P0155, B0214).
+- **A hang.** Starting a map in the second between the menus' start and the pack's could stop the game for good, with
+  the render thread waiting for an asset that was never coming and the main thread for the render thread (B0211).
+  P0157 ends that wait.
 - **The maps.** A map the exe's built-in list (140911060) does not have counts as one of the base game's, so nothing
   refuses to start it (1401B5DC0). Zones a map does not come with (`so_zclassic_<map>`, `faction_<name>_zm`) are
   skipped, as the game does for any that is not there.
@@ -851,13 +871,45 @@ The files come from the community PC port ("Zombies Declassified", Beta 2), conv
   which with P0152 is used while the map is loaded and at no other time. One difference: a
   script's `main` runs after the map's here, before it in the port. Theirs replace functions, which is already done by
   then, and set a dvar.
-- **Still open:** in Ascension's first room two panels are plain white. The maps' images are all there apart from
-  weapon camouflage and one puff of smoke, so it is not a missing file. Some pictures on Der Riese's scoreboard are
-  white. The maps' sound has not been listened to. Solo Play and Public Match list the maps only with playlists that
-  have them.
+- **Sound.** The banks' checksums are those the zones ask for. Recordings of all nine were matched against the banks:
+  each loading screen's song plays, and the maps' own music, ambience and voices.
+- **Known gaps, the port's own:** the scope of the Colt on Nacht der Untoten and Five, and effects a few scripts ask for
+  that no zone has.
+- **Not tested:** the maps' Easter eggs, most traps, and more than one player beyond a match's first rounds.
 - **Not used:** the port's two loose menu scripts (`mainlobby.lua`, `scoreboard.lua`). The port's own map
   selection script is not used either: `patch_ui_zm`, where the original is, outranks a pack's zone, and P0151 does
   what it changed.
+
+## More than four in Zombies
+
+**P0185 to P0188.** In Public Match each map has a second entry, "TranZit, 8 Players" and so on: one team of up to
+eight. The normal entries stay at four. Mob of the Dead and Origins have no such entry; their scripts count to four in
+more places and have not been checked. Everyone needs a build with these patches and the online server (P0167): a
+search only finds players on the same playlist and the same version of the playlist file, so older builds never end up
+in such a match.
+
+- **What limited it.** Not the exe: Grief is eight players, and the server, the snapshots and the lobby have room for 18
+  in both games. `party_maxplayers` comes from the playlist. A script every map runs (`_zm.gsc`) ends the match when a fifth
+  player spawns; P0185 makes its 4 the number the match has room for, in the compiled script as the game looks it up,
+  and 4 again for the next match of four (B0405).
+- **Starting places.** The maps have four. The fifth player and the others would start inside the first; P0186 puts a player
+  who starts where another stands on the nearest free floor around (B0406).
+- **Scores.** The HUD's list had four rows, and stopped changing with a fifth score. It has eight now, and the
+  scoreboard's rows the same eight colors (P0187, B0407).
+- **Kino der Toten, Der Riese and Ascension** put everyone on one of four places in their teleporters and in the lander
+  the players arrive in. A fifth player stopped those scripts, on Kino with everyone held in the teleporter. P0188 gives the
+  maps four more places next to their own, and the scripts count to eight (B0408).
+- **What follows by itself:** the zombies of a round grow with each player as from one to four (the game's own formula), but never
+  more than 24 are alive at a time. Characters go round, so each appears twice.
+- **Tested** under Wine: Shi No Numa in Public Match through the online server, with three real clients behind
+  routers of their own and five of the game's own test clients (which stand still): eight started in eight places, all
+  eight scores were on every client, two of the clients fought into round 2, and when one left (its process was stopped) the others
+  played on with seven. With two real clients and six test clients: downs, deaths, Game Over, and back to the lobby
+  together. With one client and seven test clients in a match started from the console: all eight came down in Ascension's lander, and went
+  through Der Riese's teleporter and through Kino's, by way of the projection room, back to the theater, each to a place of
+  their own (a test script started the teleporters).
+- **Not tested:** more than three real players, late rounds, the official maps with more than four (TranZit's bus and
+  buildables above all), Easter eggs, the box and perks with eight.
 
 ## Local Demonware service
 
@@ -873,8 +925,8 @@ launch option and no separate program. The first lookup of a Demonware host star
   initialisation (InitializeApiImpl, once the save path is known) sets the client's XUID, `s_gdkUserXuid`, from the
   account (P0135; the Store stores it only in its Xbox sign-in completion, B0172). The account loads before the game
   has started Winsock, so the service's setup (its lock, CNG, the folders) comes apart from the lobby, which still
-  starts on the first lookup. An online server would make the account instead, and the local copy would say who
-  the player is before it is reached.
+  starts on the first lookup. An online server takes this account as it is and binds it to a key (P0180,
+  [online-server.md](online-server.md), "Accounts").
 - **Auth** is answered in process. The native auth pump gets a WinHTTP response object as before, filled with the
   service's Store auth reply: a client ticket the original parser reads (title, the account's user ID, the player's
   name, a fresh session key) and a server ticket the lobby accepts once, within a minute, for that title.
@@ -982,7 +1034,10 @@ launch option and no separate program. The first lookup of a Demonware host star
   and sends them with bdGroup setGroups (0x1C/1); the menus read getGroupCounts (0x1C/4), which the client only asks
   for after a setGroups has gone through, every `groupDownloadInterval`. Both are a typed uint32 array (tag 108,
   element type 8, size in bytes, count, the IDs). The service keeps the local player's groups and counts 1 for each
-  of them, 0 for the rest.
+  of them, 0 for the rest. With an online server both go to it, and it counts everyone (P0183).
+- **With an online server** (P0181) this service still answers for the player, from the save folder, and sends the
+  server a copy of each file that changes. The server answers for others: public profiles, presence and the
+  leaderboards.
 - **Store items** (the Personalization Pack: 25 weapon packs with their camos and reticles, 5 calling card packs and
   the extra class sets, `mtx_storage`; mp/mtxitems.csv): the game marks all 31 owned from the pack's flag (P0019), but
   uses none while `tu8_mtx_enabled` is 0, its default. That dvar is one of the online settings (flag 0x20000), which
@@ -1043,8 +1098,8 @@ launch option and no separate program. The first lookup of a Demonware host star
   then keeps it current with updateSession (2) and updateSessionPlayers (12) and searches again every few seconds;
   deleteSession (3) ends it. All but createSession are acknowledged. In the Wine run, Find Match opened a hosted
   Standard / Team Deathmatch lobby with its map vote and countdown, which stopped at "Waiting for 1 more player": the
-  game's own minimum for the mode. Joining another player's session needs a server that knows the other sessions
-  (the planned Rust server).
+  game's own minimum for the mode. With an online server (P0167, [online-server.md](online-server.md)) these tasks go
+  to it instead, and players find and join each other's lobbies.
 - **The globe** in the Online menu (UI_DrawPlaylistPopulation) is drawn only once `largeheatmap.raw` has arrived; with
   no file the client asked again after 2, 4, 8, 16 then every 30 seconds and the globe never showed. The service
   generates it: a zlib stream of a point count and 5-byte points (latitude and longitude in hundredths of a degree, a
@@ -1121,7 +1176,9 @@ online services" for the stats. P0075 marks discovery done when the content enum
 XPackageEnumeratePackages, as the 360 client's Content_SetDiscovered): in the Wine run the first stats read came 1.5 s
 after start instead of 11.4 s, and the Online menu opened as soon as it was selected.
 
-The game's own multiplayer networking uses a loopback public address (the native address override) with UPnP off.
+The game's own multiplayer networking uses a loopback public address (the native address override) with UPnP off. With
+an online server (P0167) the address is the one that server sees, and when the server answers over UDP too the game's
+networking finds it out itself, with its NAT type, and connects to players behind routers (P0168).
 
 `tests/demonware/test_local_service.py` builds the service's protocol core (`enhanced/demonware/local_service.cpp`)
 for the host and replays `tests/demonware/parity_vectors.json`: 11 auth frames and 216 lobby frames on one
@@ -1149,5 +1206,6 @@ uses `so_zsurvival_zm_transit.ff`, which contains the four player character scri
 
 The Store build uses Demonware service `0x44`, task 1 for rich presence updates and task 2 for
 queries. Task 1 serializes a zero user-ID field followed by a presence blob. Task 2 sends the
-requested user IDs and attaches a result array. Xbox presence also has a separate
-`XblPresenceSetPresenceAsync` path at `14082E7D0`.
+requested user IDs and attaches a result array. An online server gets both (P0181), and fills the friends list, which
+the original got from Xbox's social service and which was always empty here (P0182, `enhanced/live/live_friends.cpp`).
+Xbox presence also has a separate `XblPresenceSetPresenceAsync` path at `14082E7D0`.
