@@ -256,5 +256,6 @@ Not tested: four players, real routers, players far apart, and a match over HTTP
 to another PC and leaderboards with rows, in the game itself; and the friends list in Multiplayer, which has only run in
 the tests.
 
-Parties, the same way with two Zombies clients: Join Game from the friends list into a party and into a public lobby,
-an invitation sent, listed under Game Invites and accepted, and a party of two going into a Shi No Numa match together.
+Parties, the same way: with two Multiplayer clients, Join Game into a party; with two Zombies clients, Join Game from
+the friends list into a party and into a public lobby, an invitation sent, listed under Game Invites and accepted, and
+a party of two going into Shi No Numa together, from its normal entry and from the one for eight players.
