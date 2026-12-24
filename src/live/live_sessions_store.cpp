@@ -159,4 +159,45 @@ void LiveStorage_RefetchOnlineWAD()
 	s_completedOnlineWAD = false;
 	Sys_QuitAndStartProcess(Sys_GetExecutableName("mp"), nullptr);
 }
+
+// live/live_win.cpp: how much can be sent in a second. bdBandwidthTestClient's functions, called with it (names made up).
+struct bdBandwidthTestClient;
+struct bdBandwidthTestResults;
+extern bdBandwidthTestClient *g_bandwidthTestClient;
+extern int s_uploadBitsPerSec;
+void bdBandwidthTestClient_pump(bdBandwidthTestClient *client);
+int bdBandwidthTestClient_getErrorCode(const bdBandwidthTestClient *client);
+int bdBandwidthTestClient_getStatus(const bdBandwidthTestClient *client);
+const bdBandwidthTestResults *bdBandwidthTestClient_getUploadResults(const bdBandwidthTestClient *client);
+void bdBandwidthTestClient_stop(bdBandwidthTestClient *client);
+void bdBandwidthTestClient_quit(bdBandwidthTestClient *client);
+float bdBandwidthTestResults_getBandwidth(const bdBandwidthTestResults *results);  // in thousands of bits
+
+enum LocalTaskState  // the enumerators' names made up
+{
+	LOCAL_TASK_INPROGRESS = 0,
+	LOCAL_TASK_COMPLETE = 1,
+	LOCAL_TASK_FAILED = 2,
+};
+
+// 008EEEF0  live/live_win.cpp:1924 (1405B5070)
+LocalTaskState Live_RunBandwidthTest(TaskRecord *)
+{
+	enum { BD_BANDWIDTH_TEST_DONE = 7 };
+	bdBandwidthTestClient_pump(g_bandwidthTestClient);
+	if (bdBandwidthTestClient_getErrorCode(g_bandwidthTestClient))
+	{
+		bdBandwidthTestClient_stop(g_bandwidthTestClient);
+		bdBandwidthTestClient_quit(g_bandwidthTestClient);
+		s_uploadBitsPerSec = -1;
+		return LOCAL_TASK_FAILED;
+	}
+	if (bdBandwidthTestClient_getStatus(g_bandwidthTestClient) != BD_BANDWIDTH_TEST_DONE)
+		return LOCAL_TASK_INPROGRESS;
+	s_uploadBitsPerSec = (int)(bdBandwidthTestResults_getBandwidth(
+	                               bdBandwidthTestClient_getUploadResults(g_bandwidthTestClient)) * 1000.0f);
+	bdBandwidthTestClient_stop(g_bandwidthTestClient);
+	bdBandwidthTestClient_quit(g_bandwidthTestClient);
+	return LOCAL_TASK_COMPLETE;
+}
 #endif

@@ -141,4 +141,48 @@ bool LiveFileshare_GetViewStatsSuccess(TaskRecord *task)
 		s_fileshareData->state = FILESHARE_STATE_VIEWS_FETCHED;
 	return true;
 }
+
+struct fileshareCopy_t  // the file that is being copied to one of the player's slots
+{
+	bdFileMetaData descriptor;
+	int numDescriptors;
+	int location;  // fileShareLocation
+	int slot;
+};
+extern fileshareCopy_t s_fileshareCopy;
+enum { FILESHARE_LOCATION_USERSTORAGE = 2, FILESHARE_LOCATION_POOLEDSTORAGE = 3 };
+
+extern "C" long long _atoi64(const char *string);
+int Cmd_Argc();
+const char *Cmd_Argv(int argIndex);
+void bdFileID_construct(bdFileID *fileID);  // names made up: bdFileID's constructor and destructor as functions
+void bdFileID_destroy(bdFileID *fileID);
+void LiveStorage_FileShare_LoadPage(ControllerIndex_t controllerIndex, int numFiles, const bdFileID *files, int location,
+                                    bdFileMetaData *descriptors, int *numDescriptors, bool unknown7,
+                                    void (*successCallback)(ControllerIndex_t controllerIndex),
+                                    void (*failureCallback)(ControllerIndex_t controllerIndex));
+void LiveFileshare_Copy_DownloadDescriptorSuccess(ControllerIndex_t controllerIndex);
+void LiveFileshare_Copy_DownloadDescriptorFailure(ControllerIndex_t controllerIndex);  // name made up
+
+// 008CFB80  live/live_fileshare.cpp:2311 (1405814E0), with LiveFileshare_CopyFile (008CFA90): the file's ID, whether it
+// is in the pool, and the slot
+void LiveFileshare_CopyFileCmd()
+{
+	if (Cmd_Argc() != 4)
+		return;
+	const unsigned long long fileID = _atoi64(Cmd_Argv(1));
+	const bool isPooled = atoi(Cmd_Argv(2)) == 1;
+	const int slot = atoi(Cmd_Argv(3));
+	bdFileID file;
+	bdFileID_construct(&file);
+	file.m_fileID = fileID;
+	s_fileshareCopy.numDescriptors = 0;
+	s_fileshareCopy.descriptor.m_fileID = 0;
+	s_fileshareCopy.location = isPooled ? FILESHARE_LOCATION_POOLEDSTORAGE : FILESHARE_LOCATION_USERSTORAGE;
+	s_fileshareCopy.slot = slot;
+	LiveStorage_FileShare_LoadPage(CONTROLLER_INDEX_0, 1, &file, s_fileshareCopy.location, &s_fileshareCopy.descriptor,
+	                               &s_fileshareCopy.numDescriptors, true, LiveFileshare_Copy_DownloadDescriptorSuccess,
+	                               LiveFileshare_Copy_DownloadDescriptorFailure);
+	bdFileID_destroy(&file);
+}
 #endif

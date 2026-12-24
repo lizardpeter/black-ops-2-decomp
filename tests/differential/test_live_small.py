@@ -7,7 +7,7 @@ from unicorn import x86_const as X
 import test_bg_unlockables as U
 from harness import OBJECTS
 from test_bg_unlockables import S, command, log, put, reg, text
-from test_live_stats_store import R8, R9, RDX, bools, also, controller, dvars, stat
+from test_live_stats_store import R8, R9, RCX, RDX, bools, also, controller, dvars, stat
 from test_live_storage_store import CALLBACKS, NESTED, NUMBERS, PAYLOAD, REMOTE, TASK, TASK_ARG, TASK_OR_NONE, call_backs, clients, one_of, users
 
 COUNTS = 0x144270D90
@@ -214,3 +214,19 @@ DVARS_MADE = {"keep": ("_Dvar_RegisterBool", "_Dvar_RegisterInt", "_Dvar_Registe
               "calls": {"Dvar_FindMalleableVar": "q:s", "Dvar_RegisterNew": "q:siixxs", "Dvar_Reregister": "v:qsiixxs"},
               "fakes": {FIND_DVAR: lambda mu: S["rnd"].choice((0, FOUND)), "Dvar_RegisterNew": variant(1, 1), "Dvar_Reregister": variant(0, 0)}}
 CASES += [stat("LiveElite_Init", **NONE, seeds=30, **DVARS_MADE)]
+
+
+def sixty_four(m, mu):
+    """_atoi64"""
+    digits = text(mu, reg(mu, RCX))
+    mu.reg_write(X.UC_X86_REG_RAX, int(digits) & 0xFFFFFFFFFFFFFFFF if digits.lstrip(b"-").isdigit() else 0)
+
+
+def page(mu):
+    """LiveStorage_FileShare_LoadPage(controller, count, files, ..): the file's ID is on the caller's stack"""
+    log(mu.mem_read(reg(mu, R8) + 8, 8))
+
+
+CASES += [stat("LiveFileshare_CopyFileCmd", **NONE, more=also(command(((b"77", b"1234567890123", b"x", b""), (b"0", b"1", b"2"), U.NUMBERS)), filled(0x14302AB40, 0xA40)), seeds=200,
+               imports={"api-ms-win-crt-convert-l1-1-0.dll!_atoi64": (sixty_four, 0)}, fakes={"LiveStorage_FileShare_LoadPage": page},
+               calls={"bdFileID_construct": "v:x", "bdFileID_destroy": "v:x", "LiveStorage_FileShare_LoadPage": "v:iixiqqiqq"})]

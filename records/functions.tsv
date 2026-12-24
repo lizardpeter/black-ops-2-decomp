@@ -4413,4 +4413,6 @@ t6mp_msstore	1406444E0	matches	src/bgame/bg_weapons_store.cpp	BG_ParsePenetratio
 t6mp_msstore	1404132B0	matches	src/ui/ui_playlists_store.cpp	Playlist_RegisterDvars; tests/differential/test_ui_playlists_store.py
 t6mp_msstore	14057B030	matches	src/live/live_elite_store.cpp	LiveElite_Init; tests/differential/test_live_small.py
 t6mp_msstore	1405AFEC0	matches	src/live/live_storage_store.cpp	LiveStorage_FetchFFOTDChunk; tests/differential/test_live_storage_store.py
+t6mp_msstore	1405814E0	matches	src/live/live_fileshare_store.cpp	LiveFileshare_CopyFileCmd; tests/differential/test_live_small.py
+t6mp_msstore	1405B5070	matches	src/live/live_sessions_store.cpp	Live_RunBandwidthTest; tests/differential/test_live_sessions_store.py
 t6zm_msstore	140705A00	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py

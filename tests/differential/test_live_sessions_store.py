@@ -1,6 +1,8 @@
 """live/live_sessions_dw.cpp, live_fileshare_search.cpp and live_storage_pub.cpp, Store MP: answers of the online service."""
 import struct
 
+from unicorn import x86_const as X
+
 from harness import OBJECTS
 from test_bg_unlockables import S, put, reg
 from test_live_stats_store import RCX, RDX, also, stat
@@ -58,3 +60,16 @@ CASES = [
     stat("Live_FileshareSearch_ReadViewsSuccess", **NONE, more=search, seeds=200, inputs=TASK_ARG),
     stat("LiveStorage_RefetchOnlineWAD", **NONE, more=flags, seeds=20, fakes={"Com_Error": lambda mu: None, "Sys_GetExecutableName": lambda mu: OBJECTS + 0x800}),
 ]
+
+
+def bandwidth(w, rnd):
+    w.u64(0x1425A3090, INFO)
+    w.u32(0x14430B458, 5)
+
+
+def kilobits(mu):
+    mu.reg_write(X.UC_X86_REG_XMM0, struct.unpack("<I", struct.pack("<f", S["rnd"].choice((0.0, 1.5, 512.25, 90000.0))))[0])
+
+
+CASES += [stat("Live_RunBandwidthTest", **NONE, more=bandwidth, seeds=60, inputs=TASK_ARG,
+               fakes={"bdBandwidthTestClient_getErrorCode": some(0, 0, 0, 5), "bdBandwidthTestClient_getStatus": some(7, 7, 7, 3), "bdBandwidthTestResults_getBandwidth": kilobits})]
