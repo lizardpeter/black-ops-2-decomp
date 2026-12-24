@@ -5985,3 +5985,6 @@ t6zm_msstore	14029DF50	function	G_RunFrameForEntity	?G_RunFrameForEntity@@YAXPEA
 t6zm_msstore	14029D790	function	ScriptPump	?ScriptPump@@YAXXZ	game_mp/g_main_mp.cpp	structure	the callback G_RunFrame gives G_DObjUpdateServerTime	high
 t6zm_msstore	143FCC220	data	serverObjMap	serverObjMap	qcommon/dobj_management.cpp	structure	G_RunFrame reads an entity's DObj handle from it (Com_GetServerDObj inlined): objBuf + handle * 0x90	high
 t6zm_msstore	141EC33D0	data	level_bgs	level_bgs	game_mp/g_main_mp.cpp	structure	G_RunFrame points the thread's bgs at it and writes time (+0x20), latestSnapshotTime (+0x24) and frametime (+0x28) from level's	high
+t6zm_msstore	14027AC70	function	PlayerCmd_spawn	?PlayerCmd_spawn@@YAXUscr_entref_t@@@Z	game_mp/g_client_script_cmd_mp.cpp	structure	the player method table's (1408ECF90) function for "spawn", 3 parameters at most	high
+t6zm_msstore	1402672A0	function	ClientSpawn	?ClientSpawn@@YAXPEAUgentity_t@@AEBTvec3_t@@1@Z	game_mp/g_client_mp.cpp	callee	PlayerCmd_spawn gives it the player, the origin and the angles	high
+t6zm_msstore	1403E3DD0	function	SV_Trace	?SV_Trace@@YAXPEAUTraceResults@@AEBTvec3_t@@111PEAUTraceContext@@@Z	server/sv_world.cpp	structure	playerPhysicsTrace (1402DD280) calls it with the player's box and mask 0x820011 and takes the fraction at +0x10	high

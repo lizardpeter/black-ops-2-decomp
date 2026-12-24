@@ -7,6 +7,7 @@
 // (B0211). Here the render thread then gets the default asset, as everyone does once loading is over.
 #if defined(T6_STORE) && defined(T6_STORE_ZM)
 #include "database/db_registry.h"
+#include "enhanced/zombies_players.h"
 #include "gfx_d3d/r_dx.h"
 #include "qcommon/threads.h"
 
@@ -47,7 +48,7 @@ int Com_sprintf(char *dest, int size, const char *fmt, ...);
 
 namespace
 {
-constexpr XAssetType addonMapEnts = (XAssetType)0x34;
+constexpr XAssetType scriptParseTree = (XAssetType)0x30, addonMapEnts = (XAssetType)0x34;
 
 bool IsSet(HANDLE event)
 {
@@ -166,6 +167,8 @@ XAssetHeader DB_FindXAssetHeader(XAssetType type, const char *name, bool errorIf
 		LeaveCriticalSection(&s_dbHashSection);
 	}
 	entry->inuse = true;
+	if (type == scriptParseTree)
+		ZombiesPlayers_Script(name, static_cast<ScriptParseTree *>(entry->header.data));  // P0185
 	return entry->header;
 }
 #endif
