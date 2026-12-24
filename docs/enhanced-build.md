@@ -847,6 +847,37 @@ The files come from the community PC port ("Zombies Declassified", Beta 2), conv
   selection script is not used either: `patch_ui_zm`, where the original is, outranks a pack's zone, and P0151 does
   what it changed.
 
+## More than four in Zombies
+
+**P0185 to P0188.** In Public Match each map has a second entry, "TranZit, 8 Players" and so on: one team of up to
+eight. The normal entries stay at four. Mob of the Dead and Origins have no such entry; their scripts count to four in
+more places and have not been checked. Everyone needs a build with these patches and the online server (P0167): a
+search only finds players on the same playlist and the same version of the playlist file, so older builds never end up
+in such a match.
+
+- **What limited it.** Not the exe: Grief is eight players, and the server, the snapshots and the lobby have room for 18
+  in both games. `party_maxplayers` comes from the playlist. A script every map runs (`_zm.gsc`) ends the match when a fifth
+  player spawns; P0185 makes its 4 the number the match has room for, in the compiled script as the game looks it up,
+  and 4 again for the next match of four (B0305).
+- **Starting places.** The maps have four. The fifth player and the others would start inside the first; P0186 puts a player
+  who starts where another stands on the nearest free floor around (B0306).
+- **Scores.** The HUD's list had four rows, and stopped changing with a fifth score. It has eight now, and the
+  scoreboard's rows the same eight colors (P0187, B0307).
+- **Kino der Toten, Der Riese and Ascension** put everyone on one of four places in their teleporters and in the lander
+  the players arrive in. A fifth player stopped those scripts, on Kino with everyone held in the teleporter. P0188 gives the
+  maps four more places next to their own, and the scripts count to eight (B0308).
+- **What follows by itself:** the zombies of a round grow with each player as from one to four (the game's own formula), but never
+  more than 24 are alive at a time. Characters go round, so each appears twice.
+- **Tested** under Wine: Shi No Numa in Public Match through the online server, with three real clients behind
+  routers of their own and five of the game's own test clients (which stand still): eight started in eight places, all
+  eight scores were on every client, two of the clients fought into round 2, and when one left (its process was stopped) the others
+  played on with seven. With two real clients and six test clients: downs, deaths, Game Over, and back to the lobby
+  together. With one client and seven test clients in a match started from the console: all eight came down in Ascension's lander, and went
+  through Der Riese's teleporter and through Kino's, by way of the projection room, back to the theater, each to a place of
+  their own (a test script started the teleporters).
+- **Not tested:** more than three real players, late rounds, the official maps with more than four (TranZit's bus and
+  buildables above all), Easter eggs, the box and perks with eight.
+
 ## Local Demonware service
 
 The enhanced build runs Demonware itself, inside `t6_enhanced.dll` (`t6_enhanced_zm.dll` for Zombies): there is no

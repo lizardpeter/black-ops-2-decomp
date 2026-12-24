@@ -17,7 +17,8 @@
 //   resolution change);
 // - Graphics gains Late Latch (r_lateLatch, P0165) and Low Latency Mode (r_lowLatency, P0166: the modes this GPU has),
 //   where the renderer registered them (the Vulkan build).
-// Zombies also gets the menus' side of map packs with more start locations than the game has room for (P0151).
+// Zombies also gets the menus' side of map packs with more start locations than the game has room for (P0151)
+// and the scores of more than four players (P0187).
 // Lua source is read by the reader below, which hands the text over once per load (the original's reader never ends a
 // chunk: B0124). The new rows set their dvars directly, which t6_enhanced.cfg keeps (P0023). Everything else is the original's.
 #if defined(T6_STORE)
@@ -423,6 +424,30 @@ if not CoD.T6EnhancedMapPictures then
 			name = CoD.T6EnhancedMapPictures[UIExpression.DvarString(nil, "mapname")] or name
 		end
 		return registerMaterial(name, ...)
+	end
+end
+
+-- P0187 (B0307): the scores of up to eight players in one team (P0185). The list on the HUD has eight rows for the modes
+-- with two teams and four for the others, and when there are more scores than rows none of them changes any more. A row
+-- without a score is not drawn, so eight rows look the same for up to four players. A row's color is its place's in
+-- PlayerColors, which has four. The scoreboard went round those four; its rows get the same colors as the HUD's.
+if CoD.CompetitiveScoreboard and CoD.Zombie and CoD.Zombie.PlayerColors and #CoD.Zombie.PlayerColors == 4 then
+	CoD.CompetitiveScoreboard.TeamPlayerCount = 8
+	local colors = CoD.Zombie.PlayerColors
+	colors[5] = { r = 1, g = 0.553, b = 0.341, a = 1 }
+	colors[6] = { r = 0.78, g = 0.6, b = 1, a = 1 }
+	colors[7] = { r = 1, g = 0.62, b = 0.8, a = 1 }
+	colors[8] = { r = 0.63, g = 0.72, b = 0.63, a = 1 }
+	local row = CoD.ScoreboardRow
+	local rowColor = row and row.GetRowTextColor
+	if rowColor then
+		row.GetRowTextColor = function(index)
+			if UIExpression.DvarString(nil, "ui_gametype") == CoD.Zombie.GAMETYPE_ZGRIEF then
+				return rowColor(index)
+			end
+			local color = colors[(index - 1) % 8 + 1]
+			return color.r, color.g, color.b
+		end
 	end
 end
 )lua"
