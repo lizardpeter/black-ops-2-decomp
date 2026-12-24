@@ -107,8 +107,6 @@ struct clientHeader_t
 	// netchan's prof .. predictedVehicle: not read yet
 };
 
-// server.h: a client of the server (0x4E100 bytes on the server, 0x4E380 in the Store), as far as reconstructed code
-// reads it: at the server PDB's offsets, or the Store revision's (SV_SendClientMessages 1403E0DB0)
 // What a client was sent (0x2A40 bytes in both builds).
 struct clientSnapshot_t
 {
@@ -130,11 +128,15 @@ struct clientSnapshot_t
 };
 static_assert(sizeof(clientSnapshot_t) == 0x2A40, "clientSnapshot_t");
 
+// server.h: a client of the server (0x4E100 bytes on the server, 0x4E380 in the Store), as far as reconstructed code
+// reads it: at the server PDB's offsets, or the Store revision's (SV_SendClientMessages 1403E0DB0)
 struct client_t
 {
 	clientHeader_t header;
 #ifdef T6_STORE
-	unsigned char unknownHeader[0x53A4 - sizeof(clientHeader_t)];
+	unsigned char unknownHeader[0x748 - sizeof(clientHeader_t)];
+	char userinfo[1024];
+	unsigned char unknownB48[0x53A4 - 0xB48];
 #else
 	unsigned char unknownHeader[0x5190 - sizeof(clientHeader_t)];
 #endif
@@ -173,6 +175,7 @@ struct client_t
 };
 #ifdef T6_STORE
 static_assert(sizeof(client_t) == 0x4E380, "client_t");
+static_assert(__builtin_offsetof(client_t, userinfo) == 0x748, "client_t.userinfo");  // 1403CF230
 static_assert(__builtin_offsetof(client_t, frames) == 0x5818, "client_t.frames");  // 1403DB360
 static_assert(__builtin_offsetof(client_t, guid) == 0x40480, "client_t.guid");
 static_assert(__builtin_offsetof(client_t, header.netchan) == 0x18, "client_t.header.netchan");

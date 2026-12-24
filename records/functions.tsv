@@ -4261,4 +4261,14 @@ t6mp_msstore	1401CE2D0	matches	src/client_mp/party_store.cpp	Party_GetConnectivi
 t6mp_msstore	1401DB390	matches	src/client_mp/partyhost_store.cpp	PartyHost_ClearMembers; tests/differential/test_party_store.py
 t6mp_msstore	1401DEF50	matches	src/client_mp/partyhost_store.cpp	PartyHost_RemoveAllPartyMembersAtSlotAddress; tests/differential/test_party_store.py
 t6mp_msstore	1401DFEE0	matches	src/client_mp/partyhost_store.cpp	PartyHost_MarkPacketReceivedForClients; tests/differential/test_party_store.py
+t6mp_msstore	1401A5790	matches	src/client/cl_keys_store.cpp	Key_Unbind2_f; tests/differential/test_client_store.py
+t6mp_msstore	1401A7750	matches	src/client/cl_keys_store.cpp	Key_ClearStates; tests/differential/test_client_store.py
+t6mp_msstore	1403CF230	matches	src/server/sv_migration_store.cpp	SV_UpdateUserinfo_f; tests/differential/test_client_store.py
+t6mp_msstore	1403DB060	matches	src/server/sv_migration_store.cpp	HandleRatingMsg; tests/differential/test_client_store.py
+t6mp_msstore	1403DB240	matches	src/server/sv_migration_store.cpp	HandleHeaderAckMsg; tests/differential/test_client_store.py
+t6mp_msstore	1405CF110	matches	src/demo/demo_party_store.cpp	Demo_IsTimeScaleAdjustmentEnabled; tests/differential/test_client_store.py
+t6mp_msstore	1405E07E0	matches	src/demo/demo_party_store.cpp	Demo_IsTimeStopped; tests/differential/test_client_store.py
+t6mp_msstore	1405E0880	matches	src/demo/demo_party_store.cpp	Demo_IsPaused; tests/differential/test_client_store.py
+t6mp_msstore	1405E0D30	matches	src/demo/demo_party_store.cpp	Demo_SwitchPlayer; tests/differential/test_client_store.py
+t6mp_msstore	1405E7870	matches	src/demo/demo_party_store.cpp	Demo_CanStartClipRecord; tests/differential/test_client_store.py
 t6zm_msstore	140705A00	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py

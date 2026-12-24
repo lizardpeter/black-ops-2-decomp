@@ -16,7 +16,8 @@ from harness import OBJECTS
 auto = functools.partial(auto, builds=["t6mp_msstore"])
 
 UI = 0x140E61790             # clientUIActives: flags, keyCatchers, connectionState
-DEMO, PLAYBACK = 0x1425A3280, OBJECTS + 0xF0000
+DEMO = 0x1425A3280
+PLAYBACK = 0x143100000       # 0x270000 bytes of the exe's own data that nothing here uses
 CHALLENGES = 0x143C26390     # s_challengeTableInfo
 ITEMS = 0x1443B2110          # s_unlockableItems
 RANKS = 0x143C470B0          # s_rankData
@@ -316,4 +317,78 @@ CASES += [
         w.u8(0x144093D7C, rnd.choice((0, 0, 1))), w.u32(0x141EF9A00, 1),
         w.u32(0x141EF9A00 + 0xAC, rnd.choice((1, 2, 2, 3))), w.u64(0x141EF9A00 + 0xD0, POOL)), seeds=300),
     with_args(one("SV_Netchan_TransmitNextFragment", more=netchan, seeds=40), ("q", CLIENTS), ("q", CHANNEL)),
+]
+
+
+# ---- films, keys and the old host's migration ----------------------------------------------------------------------
+MIGRATION = 0x144093A80
+
+
+def film(w, rnd):
+    """demo() and the rest of what stops a film: its end, a pause, a clip, a download that is behind."""
+    demo(w, rnd)
+    w.u8(DEMO + 0x200E8, rnd.choice((0, 0, 0, 1)))            # header.isDemoClip
+    w.u8(DEMO + 0x2AEE8, rnd.choice((0, 0, 0, 1)))            # shutdownInProgress
+    for at, values in ((0, (0, 0, 1)), (0x13, (0, 1, 1)), (0x63578, (0, 0, 0, 1)), (0xEE7F0, (0, 1))):
+        w.u8(PLAYBACK + at, rnd.choice(values))
+    for at, values in ((0xD4C00, (0, 1, 2, 2)), (0xD4C04, (0, 1, 2, 2)), (0x243FC0, (0, 3, 20)), (0x1017A4, (0, 0, 2, 3, 4)),
+                       (0xEE864, (0, 0xEFFFF, 0xF0000)), (0xEE790, (0, 1, 8, 8))):
+        w.u32(PLAYBACK + at, rnd.choice(values))
+    w.u64(PLAYBACK + 0xEE868, rnd.choice((0, POOL, POOL)))    # mainClipRecordingBuf
+    for i in range(8):
+        w.u32(PLAYBACK + 0xED4C8 + 0x60 * i, 1000 * i + 500)
+    w.u64(CGARRAY, CG)
+    w.u32(CG + 0x4808C, rnd.choice((0, 500, 1200, 3500, 90000)))  # time
+    w.u32(0x142656970, rnd.randrange(7))                      # the download's phase, writer and what is read
+    w.u32(0x14438BBCC, 1000)
+    w.u32(0x1426568E4, rnd.choice((1000, 0x10000 + 999, 0x10000 + 1000)))
+    if rnd.random() < 0.05:
+        w.u64(DEMO + 0xB0680, 0)
+
+
+PAUSE, CGARRAY, CG = 0x1425A3268, 0x140E53A20, OBJECTS + 0x60000
+SPEED = lambda mu: S["rnd"].choice((0.0, 1.0, -1.0, 0.5))
+
+
+def migration(w, rnd):
+    server(w, rnd)
+    state = rnd.choice((2, 2, 2, 1, 3))
+    w.u32(MIGRATION, state)
+    for i in range(18):
+        w.write(MIGRATION + 4 + 0x14 * i, struct.pack("<5i", rnd.choice((0, 1, 1, 2, 2)), 1, 2, 77, 4))
+    w.u32(MIGRATION + 0x2EC, rnd.choice((0, 1, 5)))
+    w.u32(0x143EC558C, rnd.choice((0, 1200, 5000, 38400, 100000)))
+    w.u32(CLIENTS, rnd.choice((1, 4, 5)))  # the first client's state
+
+
+def one_client(case, *choices):
+    for i, given in enumerate(case["inputs"]):
+        given["args"][0] = random.Random(i).choice(choices)
+    return case
+
+
+ONE = (None, (6, 0), (6, 1), (6, 1), (1, 1), (2, 1.5), (8, "1"), (7, 1))  # an int dvar of any type, at most 1
+FILM_DVARS = {0x1425A3240: ONE}
+ARGUMENTS = OBJECTS + 0x1F8000
+CASES += [
+    one("Demo_IsPaused", more=film, dvars={PAUSE: P.BOOL}, seeds=300),
+    one("Demo_IsTimeStopped", more=film, seeds=3000, fakes={"Demo_IsPaused": lambda mu: S["rnd"].random() < 0.2}),
+    # the local client is never set for Demo_GetInterpolatedTimeScaleForDollyCamMarker
+    one("Demo_IsTimeScaleAdjustmentEnabled", "0", more=film, seeds=600,
+        calls={"Demo_GetInterpolatedTimeScaleForDollyCamMarker": "f:xi"},
+        fakes={"Demo_GetInterpolatedTimeScaleForDollyCamMarker": SPEED}),
+    one("Demo_CanStartClipRecord", "0", more=film, seeds=3000),
+    one("Demo_SwitchPlayer", "0bi", more=film, dvars=FILM_DVARS, seeds=1000),
+    one("Key_Unbind2_f", words=((b"MOUSE1", b"nokey"),),
+        calls={"Key_StringToKeynum": "i:xsx"}, fakes={"Key_StringToKeynum": lambda mu: S["rnd"].choice((0xFFFFFFFF, 0, 200))}),
+    one("Key_ClearStates", "0", seeds=20, more=lambda w, rnd: [
+        w.u32(0x140E5D364 + 0x10 * i, rnd.choice((0, 0, 1))) for i in range(256)]),
+    # a client with no more than the first one set up: connectivity bits of 0 for it, or all of them
+    one_client(one("HandleRatingMsg", "nm", more=migration, seeds=600, dvars={MAXCLIENTS: ONE},
+                   fakes={"MSG_ReadLong": lambda mu: S["rnd"].choice((0xFFFFFFFF, 0, 1, 2, 0x3FFFF))}), 0, 1, 5),
+    one_client(one("HandleHeaderAckMsg", "nm", more=migration, seeds=400), 0, 1, 5),
+    with_args(one("SV_UpdateUserinfo_f", seeds=60, more=lambda w, rnd: (
+        server(w, rnd), w.u32(0x141EF9A00, 1), w.u32(0x141EF9A00 + 0xAC, rnd.choice((1, 2, 3))),
+        w.u64(0x141EF9A00 + 0xD0, ARGUMENTS), w.write(ARGUMENTS, struct.pack("<2Q", 0, rnd.choice((0, w.cstr("\\name\\x"))))))),
+        ("q", CLIENTS)),
 ]

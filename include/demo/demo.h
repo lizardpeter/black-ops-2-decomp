@@ -82,10 +82,13 @@ static_assert(sizeof(demoDollyCameraMarker) == 0x60, "demoDollyCameraMarker");
 // revision has the free camera's lock 0x80 bytes further on (its CL_CreateCmd 140194E20).
 struct demoPlayback
 {
-	unsigned char unknown0[0x14];
+	bool overridePause;
+	unsigned char unknown1[0x13 - 1];
+	bool waitingForDownloadData;
 	bool requestedForScreenshotCapture;
 #if defined(_WIN64)
-	unsigned char unknown15[0x63579 - 0x15];  // the Store's hide flags are 0x10 further on (Demo_HiResScreenshotInternal)
+	unsigned char unknown15[0x63578 - 0x15];
+	bool completed;  // the Store's hide flags are 0x10 further on (Demo_HiResScreenshotInternal)
 #else
 	unsigned char unknown15[0x63569 - 0x15];
 #endif
@@ -99,7 +102,8 @@ struct demoPlayback
 #endif
 	demoCameraMode cameraMode;
 #if defined(_WIN64)
-	unsigned char unknownD4C04[0xEBD34 - 0xD4C04];
+	int dollyCameraMode;  // demoDollyCameraMode: 1 is edit, 2 is play
+	unsigned char unknownD4C08[0xEBD34 - 0xD4C08];
 #else
 	unsigned char unknownD4C04[0xEBCB4 - 0xD4C04];
 #endif
@@ -111,7 +115,9 @@ struct demoPlayback
 	unsigned int ghostDollyCameraHeadFxHandle;
 	unsigned int ghostDollyCameraGlowFxHandle;
 	int dollyCamMarkerCount;  // Demo_GetTimeScaleModeNameForDollyCamMarker 1405F6F10
-	unsigned char unknownEE794[0xEE828 - 0xEE794];
+	unsigned char unknownEE794[0xEE7F0 - 0xEE794];
+	bool clipPausedState;
+	unsigned char unknownEE7F1[0xEE828 - 0xEE7F1];
 	msg_t clipRecordingMsg;  // Demo_ReadPacketEntities 1405EB2A0 writes the clip being recorded here
 	int prevClipRecordBufIndex;
 	int clipRecordBufIndex;
@@ -281,7 +287,9 @@ struct demoMain
 	int loadedTime;
 	demoHeader header;  // Store: 1425A3280 + 0x200DC (version at 1425C335C)
 	demoFooter footer;  // 1425C3378
-	unsigned char unknown2AEC0[0x2AF80 - 0x2AEC0];
+	unsigned char unknown2AEC0[0x2AEE8 - 0x2AEC0];
+	bool shutdownInProgress;  // Demo_IsTimeStopped 1405E07E0
+	unsigned char unknown2AEE9[0x2AF80 - 0x2AEE9];
 #else
 	unsigned char unknown88[0x200C8 - 0x88];
 	demoHeader header;
@@ -319,6 +327,9 @@ static_assert(__builtin_offsetof(demoMain, spawnDebugBufferPos) == 0xA0674, "dem
 static_assert(__builtin_offsetof(demoPlayback, clipRecordingMsg) == 0xEE828, "demoPlayback.clipRecordingMsg (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipState) == 0x1017A4, "demoPlayback.clipState (Store)");
 static_assert(__builtin_offsetof(demoPlayback, dollyCamMarkerCount) == 0xEE790, "demoPlayback (Store)");
+static_assert(__builtin_offsetof(demoPlayback, completed) == 0x63578, "demoPlayback (Store)");
+static_assert(__builtin_offsetof(demoPlayback, clipPausedState) == 0xEE7F0, "demoPlayback (Store)");
+static_assert(__builtin_offsetof(demoMain, shutdownInProgress) == 0x2AEE8, "demoMain (Store)");
 static_assert(__builtin_offsetof(demoPlayback, prevSnapshot) == 0x63580, "demoPlayback.prevSnapshot (Store)");
 static_assert(__builtin_offsetof(demoPlayback, cameraMode) == 0xD4C00, "demoPlayback.cameraMode (Store)");
 static_assert(__builtin_offsetof(demoPlayback, originalFilmTime) == 0x1017B4, "demoPlayback.originalFilmTime (Store)");
