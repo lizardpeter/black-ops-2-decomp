@@ -891,14 +891,14 @@ in such a match.
 - **What limited it.** Not the exe: Grief is eight players, and the server, the snapshots and the lobby have room for 18
   in both games. `party_maxplayers` comes from the playlist. A script every map runs (`_zm.gsc`) ends the match when a fifth
   player spawns; P0185 makes its 4 the number the match has room for, in the compiled script as the game looks it up,
-  and 4 again for the next match of four (B0305).
+  and 4 again for the next match of four (B0405).
 - **Starting places.** The maps have four. The fifth player and the others would start inside the first; P0186 puts a player
-  who starts where another stands on the nearest free floor around (B0306).
+  who starts where another stands on the nearest free floor around (B0406).
 - **Scores.** The HUD's list had four rows, and stopped changing with a fifth score. It has eight now, and the
-  scoreboard's rows the same eight colors (P0187, B0307).
+  scoreboard's rows the same eight colors (P0187, B0407).
 - **Kino der Toten, Der Riese and Ascension** put everyone on one of four places in their teleporters and in the lander
   the players arrive in. A fifth player stopped those scripts, on Kino with everyone held in the teleporter. P0188 gives the
-  maps four more places next to their own, and the scripts count to eight (B0308).
+  maps four more places next to their own, and the scripts count to eight (B0408).
 - **What follows by itself:** the zombies of a round grow with each player as from one to four (the game's own formula), but never
   more than 24 are alive at a time. Characters go round, so each appears twice.
 - **Tested** under Wine: Shi No Numa in Public Match through the online server, with three real clients behind

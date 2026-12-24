@@ -221,7 +221,7 @@ are the Store Multiplayer's.
 
 **Party Privacy has to be Open** on the side that is joined (P in the online menu; the game keeps it). The game's
 default for a new profile is Closed. Then a friend's Join Game is turned down, or, when the host is in a public lobby,
-let in and dropped again two seconds later (B0300).
+let in and dropped again two seconds later (B0400).
 
 ## Not there yet
 

@@ -463,7 +463,7 @@ if not CoD.T6EnhancedMapPictures then
 	end
 end
 
--- P0187 (B0307): the scores of up to eight players in one team (P0185). The list on the HUD has eight rows for the modes
+-- P0187 (B0407): the scores of up to eight players in one team (P0185). The list on the HUD has eight rows for the modes
 -- with two teams and four for the others, and when there are more scores than rows none of them changes any more. A row
 -- without a score is not drawn, so eight rows look the same for up to four players. A row's color is its place's in
 -- PlayerColors, which has four. The scoreboard went round those four; its rows get the same colors as the HUD's.
