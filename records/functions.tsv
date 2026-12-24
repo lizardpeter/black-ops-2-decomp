@@ -4256,7 +4256,7 @@ t6mp_msstore	14014F0E0	matches	src/cgame_mp/cg_scr_main_mp_store.cpp	CScr_AddZom
 t6mp_msstore	14014F5D0	matches	src/cgame_mp/cg_scr_main_mp_store.cpp	CScr_RopeGetPosition; tests/differential/test_cg_script_functions.py
 t6mp_msstore	1401503C0	matches	src/cgame_mp/cg_scr_main_mp_store.cpp	CScrCmd_ShellShock; tests/differential/test_cg_script_functions.py
 t6mp_msstore	140150CB0	matches	src/cgame_mp/cg_scr_main_mp_store.cpp	CScr_SetFlagAsAway; tests/differential/test_cg_script_functions.py
-t6mp_msstore	1400A9EE0	matches	src/aim_assist/aim_assist.cpp	AimAssist_UpdateAdsLerp; tests/differential/test_cgame_store.py
+t6mp_msstore	1400A9EE0	matches	src/aim_assist/aim_assist_ads_store.cpp	AimAssist_UpdateAdsLerp; tests/differential/test_cgame_store.py
 t6mp_msstore	1400BF570	matches	src/cgame/cg_spawn_store.cpp	CG_InitBolt; tests/differential/test_cgame_store.py
 t6mp_msstore	1400BF890	matches	src/cgame/cg_view_state_store.cpp	CG_StartCameraTween; tests/differential/test_cgame_store.py
 t6mp_msstore	1400CF4D0	matches	src/cgame_mp/cg_consolecmds_mp_store.cpp	CG_VoiceChat_f; tests/differential/test_cgame_store.py

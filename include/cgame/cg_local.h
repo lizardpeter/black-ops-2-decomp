@@ -4,9 +4,7 @@
 #include "qcommon/qcommon.h"
 #include "t6_assert.h"
 #include "universal/q_shared.h"
-#ifdef T6_STORE
 #include "game_mp/g_local_mp.h"
-#endif
 
 struct AnimStateDef;
 struct XAnimTree_s;
@@ -94,16 +92,6 @@ static_assert(__builtin_offsetof(centity_t, vehicle) == 0x328, "centity_t.vehicl
 static_assert(sizeof(centity_t) == 0x380, "centity_t");
 static_assert(__builtin_offsetof(centity_t, actorAiType) == 0x246, "centity_t.nextState.lerp.u.actor.aiType");
 static_assert(__builtin_offsetof(centity_t, eType) == 0x2B4, "centity_t.nextState.eType");
-#endif
-
-#ifndef T6_STORE  // the Store's are game_mp/g_local_mp.h's
-enum
-{
-	ET_SCRIPTMOVER = 6,
-	ET_HELICOPTER = 12,
-	ET_ACTOR = 16,
-	ET_ACTOR_CORPSE = 18,
-};
 #endif
 
 #define MAX_LOCAL_CENTITIES ((1<<10) + 768)
