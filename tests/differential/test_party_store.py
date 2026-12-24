@@ -192,7 +192,7 @@ def party(name, args="PCam", fields={}, dvars={}, words=(), more=None, seeds=200
                 "L": lambda: ("q", LOBBY_DATA), "G": lambda: ("q", PARTY_DATA), "C": lambda: rnd.choice((0, 0, 0, 1)),
                 "a": lambda: ("q", ADDRESS), "m": lambda: ("q", POOL + 0x100), "n": lambda: rnd.randrange(18),
                 "i": lambda: rnd.choice((0, 0, 1, 2, 3, 5)), "b": lambda: rnd.randrange(2),
-                "x": lambda: ("q", rnd.choice(XUIDS)), "q": lambda: rnd.randrange(1 << 32),
+                "0": lambda: 0, "x": lambda: ("q", rnd.choice(XUIDS)), "q": lambda: rnd.randrange(1 << 32),
                 "s": lambda: (lambda t: 0 if t is None else t + b"\0")(rnd.choice(strings))}
         one["args"] = [make[c]() for c in args]
     return case
