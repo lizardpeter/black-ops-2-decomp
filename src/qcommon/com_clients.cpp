@@ -51,6 +51,19 @@ LocalClientNum_t Com_LocalClients_GetPrimaryDefault()
 	return primaryLocalClient != INVALID_LOCAL_CLIENT ? primaryLocalClient : LOCAL_CLIENT_0;
 }
 
+#ifdef T6_STORE
+// 006B60F0  qcommon/com_clients.cpp:461
+LocalClientNum_t Com_ControllerIndex_GetLocalClientNum(ControllerIndex_t controllerIndex)
+{
+	for (int i = 0; i < MAX_LOCAL_CLIENTS; ++i)
+	{
+		if (clientGameStates[i].controllerIndex == controllerIndex)
+			return clientGameStates[i].localClientNum;
+	}
+	return INVALID_LOCAL_CLIENT;
+}
+#endif
+
 // 006B6300  qcommon/com_clients.cpp:615
 // A change of input device only takes after it has persisted for 200 ms. Switching to or from the gamepad rebinds the
 // vehicle controls.

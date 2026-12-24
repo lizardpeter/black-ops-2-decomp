@@ -4158,4 +4158,44 @@ t6zm_msstore	1405568F0	matches	src/game/pathnode_store.cpp	Path_ConnectPathsForE
 t6zm_msstore	140615120	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsClearDefaults; the same code as Store MP 1406158D0 (tools/match/twins.py)
 t6zm_msstore	140615230	matches	src/bgame/bg_emblems_store.cpp	BG_EmblemsGenerateDefault; the same code as Store MP 1406159E0 (tools/match/twins.py)
 t6mp_msstore	140707E50	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py
+t6mp_msstore	140591180	matches	src/live/live_stats_store.cpp	LiveStats_GetStat; tests/differential/test_live_stats_store.py
+t6mp_msstore	140591280	matches	src/live/live_stats_store.cpp	LiveStats_GetIntPlayerStatFromBuffer; tests/differential/test_live_stats_store.py
+t6mp_msstore	140591380	matches	src/live/live_stats_store.cpp	LiveStats_GetIntPlayerStat; tests/differential/test_live_stats_store.py
+t6mp_msstore	140591400	matches	src/live/live_stats_store.cpp	LiveStats_GetIntPlayerStatByGameType; tests/differential/test_live_stats_store.py
+t6mp_msstore	140591580	matches	src/live/live_stats_store.cpp	LiveStats_SetIntPlayerStat; tests/differential/test_live_stats_store.py
+t6mp_msstore	1405916B0	matches	src/live/live_stats_store.cpp	LiveStats_GetIntPlayerBackupStatByKey; tests/differential/test_live_stats_store.py
+t6mp_msstore	1405918B0	matches	src/live/live_stats_store.cpp	LiveStats_SetDInt64Stat; tests/differential/test_live_stats_store.py
+t6mp_msstore	1405920A0	matches	src/live/live_stats_store.cpp	LiveStats_StatAddByNameCmd; tests/differential/test_live_stats_store.py
+t6mp_msstore	1405921B0	matches	src/live/live_stats_store.cpp	LiveStats_StatGetByNameInDvarCmd; tests/differential/test_live_stats_store.py
+t6mp_msstore	1405924F0	matches	src/live/live_stats_store.cpp	LiveStats_GetLastGameWeaponStat; tests/differential/test_live_stats_store.py
+t6mp_msstore	140592890	matches	src/live/live_stats_store.cpp	LiveStats_GameHistory_IncCompletionStat; tests/differential/test_live_stats_store.py
+t6mp_msstore	1405930F0	matches	src/live/live_stats_store.cpp	LiveStats_GameHistory_MoveToCurrentHistory; tests/differential/test_live_stats_store.py
+t6mp_msstore	1405932D0	matches	src/live/live_stats_store.cpp	LiveStats_GameHistory_MoveToHistory; tests/differential/test_live_stats_store.py
+t6mp_msstore	140593920	matches	src/live/live_stats_store.cpp	LiveStats_Probation_GetProbationQuitTypeCost; tests/differential/test_live_stats_store.py
+t6mp_msstore	140593AC0	matches	src/live/live_stats_store.cpp	LiveStats_Probation_MoveToMatchHistory; tests/differential/test_live_stats_store.py
+t6mp_msstore	140594650	matches	src/live/live_stats_store.cpp	LiveStats_Probation_ForgiveProbation; tests/differential/test_live_stats_store.py
+t6mp_msstore	140595250	matches	src/live/live_stats_store.cpp	LiveStats_SetLobbyPopup; tests/differential/test_live_stats_store.py
+t6mp_msstore	1405961A0	matches	src/live/live_stats_store.cpp	LiveStats_StoreOriginalValues; tests/differential/test_live_stats_store.py
+t6mp_msstore	140598270	matches	src/live/live_stats_store.cpp	LiveStats_ResetWeaponChallenges; tests/differential/test_live_stats_store.py
+t6mp_msstore	140598D90	matches	src/live/live_stats_store.cpp	LiveStats_IncrementPlayerLeanMatchesCount; tests/differential/test_live_stats_store.py
+t6mp_msstore	140599AE0	matches	src/live/live_stats_store.cpp	LiveStats_StatReadDDLCommand; tests/differential/test_live_stats_store.py
+t6mp_msstore	140599CA0	matches	src/live/live_stats_store.cpp	LiveStats_StatWriteDDLCmdInternal; tests/differential/test_live_stats_store.py
+t6mp_msstore	140599E40	matches	src/live/live_stats_store.cpp	LiveStats_ClearCustomClassWarning; tests/differential/test_live_stats_store.py
+t6mp_msstore	140599F00	matches	src/live/live_stats_store.cpp	LiveStats_CheckClassVersion; tests/differential/test_live_stats_store.py
+t6mp_msstore	14059A070	matches	src/live/live_stats_store.cpp	LiveStats_GetClanTagFeature; tests/differential/test_live_stats_store.py
+t6mp_msstore	14059A3E0	matches	src/live/live_stats_store.cpp	LiveStats_GetXp; tests/differential/test_live_stats_store.py
+t6mp_msstore	14059A6A0	matches	src/live/live_stats_store.cpp	LiveStats_WriteXUIDToStats; tests/differential/test_live_stats_store.py
+t6mp_msstore	14059A710	matches	src/live/live_stats_store.cpp	LiveStats_ReadXUIDFromStatsBuffer; tests/differential/test_live_stats_store.py
+t6mp_msstore	14059A780	matches	src/live/live_stats_store.cpp	LiveStats_ReadXUIDFromStats; tests/differential/test_live_stats_store.py
+t6mp_msstore	14059D0D0	matches	src/live/live_stats_store.cpp	LiveStats_SetDemonwareFlag; tests/differential/test_live_stats_store.py
+t6mp_msstore	14059DA70	matches	src/live/live_stats_store.cpp	LiveStats_DoSecurityChecksCmd; tests/differential/test_live_stats_store.py
+t6mp_msstore	14059EAD0	matches	src/live/live_stats_store.cpp	LiveStats_PrestigeAddCACCmd; tests/differential/test_live_stats_store.py
+t6mp_msstore	14059EE70	matches	src/live/live_stats_store.cpp	LiveStats_MoveToGameTypeStatPath; tests/differential/test_live_stats_store.py
+t6mp_msstore	14059F0E0	matches	src/live/live_stats_store.cpp	LiveStats_MoveToWeaponStatPath; tests/differential/test_live_stats_store.py
+t6mp_msstore	14059F190	matches	src/live/live_stats_store.cpp	LiveStats_MoveToAttachmentStatPath; tests/differential/test_live_stats_store.py
+t6mp_msstore	14059F230	matches	src/live/live_stats_store.cpp	LiveStats_MoveToGroupStatPath; tests/differential/test_live_stats_store.py
+t6mp_msstore	14059F2D0	matches	src/live/live_stats_store.cpp	LiveStats_SetMOTDViewedCmd; tests/differential/test_live_stats_store.py
+t6mp_msstore	1405A1AB0	matches	src/live/live_stats_store.cpp	LiveStats_GetGameTypeIndex; tests/differential/test_live_stats_store.py
+t6mp_msstore	1405A1B60	matches	src/live/live_stats_store.cpp	LiveStats_GetGameTypeIndexFromRef; tests/differential/test_live_stats_store.py
+t6mp_msstore	1405A1C10	matches	src/live/live_stats_store.cpp	LiveStats_GetGameTypeName; tests/differential/test_live_stats_store.py
 t6zm_msstore	140705A00	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py
