@@ -4265,4 +4265,27 @@ t6mp_msstore	140276360	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	Play
 t6mp_msstore	14027ACC0	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	PlayerCmd_OpenMenuNoMouse; tests/differential/test_bot_commands_store.py
 t6mp_msstore	14027E0B0	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	PlayerCmd_SetClientProfileVar; tests/differential/test_bot_commands_store.py
 t6mp_msstore	14027E2B0	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	PlayerCmd_SetClientUIVisibilityFlag; tests/differential/test_bot_commands_store.py
+t6mp_msstore	1400B4800	matches	src/botlib/l_precomp_store.cpp	SourceError; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B4860	matches	src/botlib/l_precomp_store.cpp	PC_PushIndent; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B48F0	matches	src/botlib/l_precomp_store.cpp	PC_CopyToken; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B4A00	matches	src/botlib/l_precomp_store.cpp	PC_ReadSourceToken; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B5B50	matches	src/botlib/l_precomp_store.cpp	PC_Directive_undef; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B64C0	matches	src/botlib/l_precomp_store.cpp	PC_Directive_if_def; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B66A0	matches	src/botlib/l_precomp_store.cpp	PC_Directive_else; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B6760	matches	src/botlib/l_precomp_store.cpp	PC_Directive_endif; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B7AB0	matches	src/botlib/l_precomp_store.cpp	PC_Directive_elif; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B7BA0	matches	src/botlib/l_precomp_store.cpp	PC_Directive_if; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B7BF0	matches	src/botlib/l_precomp_store.cpp	PC_Directive_line; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B7C10	matches	src/botlib/l_precomp_store.cpp	PC_Directive_error; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B7C70	matches	src/botlib/l_precomp_store.cpp	PC_Directive_pragma; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B7F60	matches	src/botlib/l_precomp_store.cpp	PC_DollarDirective_evalint; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B8060	matches	src/botlib/l_precomp_store.cpp	PC_DollarDirective_evalfloat; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B85E0	matches	src/botlib/l_precomp_store.cpp	PC_ReadTokenHandle; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B8910	matches	src/botlib/l_script_store.cpp	ScriptError; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B8980	matches	src/botlib/l_script_store.cpp	ScriptWarning; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B8B40	matches	src/botlib/l_script_store.cpp	PS_ReadWhiteSpace; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B8C20	matches	src/botlib/l_script_store.cpp	PS_ReadEscapeCharacter; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B8E40	matches	src/botlib/l_script_store.cpp	PS_ReadString; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B9000	matches	src/botlib/l_script_store.cpp	NumberValue; tests/differential/test_botlib_store.py
+t6mp_msstore	1400B91E0	matches	src/botlib/l_script_store.cpp	PS_ReadNumber; tests/differential/test_botlib_store.py
 t6zm_msstore	140705A00	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py
