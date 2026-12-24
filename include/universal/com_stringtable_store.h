@@ -44,6 +44,7 @@ static inline const char *StringTable_Lookup(const StringTable *table, int compa
 
 enum CoreStringTable
 {
+	CORE_TABLE_STATS = 0,
 	CORE_TABLE_RANK_ICON = 9,
 	CORE_TABLE_SCORE_INFO = 10,
 	CORE_TABLE_GAMETYPES = 11,

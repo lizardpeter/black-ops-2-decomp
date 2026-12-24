@@ -31,4 +31,61 @@ void BG_UnlockablesEquipClassToSlot(const CACRoot &cacRoot, loadoutClass_t custo
 		BG_UnlockablesEquipClassSpecialPropertiesToSlot(cacRoot, customClass, itemIndex, loadoutName);
 	}
 }
+
+// The name of a loadout slot, null for one past the last
+static const char *LoadoutName(unsigned int loadoutSlot, unsigned int count)
+{
+	return loadoutSlot < count ? s_loadoutNames[loadoutSlot] : nullptr;
+}
+
+// 00410AF0, 00410BB0, 00410D10, 00410E00  bgame/bg_unlockable_items.cpp:230, 257, 308, 339 (inlined): to a slot of one class, or one that all share
+static int MoveToLoadoutSlot(const CACRoot &cacRoot, ddlState_t *searchState, int customClass, int loadoutSlot)
+{
+	if (!cacRoot.rootState)
+		return 0;
+	return DDL_MoveTo(cacRoot.rootState, searchState, 3, "customClass", va("%d", customClass),
+	                  LoadoutName(loadoutSlot, LOADOUTSLOT_COUNT));
+}
+static int MoveToGlobalSlot(const CACRoot &cacRoot, ddlState_t *searchState, int loadoutSlot)
+{
+	if (!cacRoot.rootState)
+		return 0;
+	return DDL_MoveTo(cacRoot.rootState, searchState, 1, LoadoutName(loadoutSlot, LOADOUTSLOT_COUNT + 1));
+}
+static bool IsGlobalSlot(int loadoutSlot)
+{
+	return (unsigned int)(loadoutSlot - LOADOUTSLOT_GLOBAL_FIRST) < LOADOUTSLOT_GLOBAL_COUNT;
+}
+
+// 00410CA0  bgame/bg_unlockable_items.cpp:281 (1400B4250)
+void BG_UnlockablesSetLoadoutItem(const CACRoot &cacRoot, int customClass, int loadoutSlot, int itemIndex)
+{
+	if ((unsigned int)(customClass + 1) > CUSTOM_CLASS_COUNT || (unsigned int)(loadoutSlot + 1) > LOADOUTSLOT_COUNT ||
+	    !cacRoot.buffer)
+		return;
+	ddlState_t searchState;
+	if (IsGlobalSlot(loadoutSlot) ? MoveToGlobalSlot(cacRoot, &searchState, loadoutSlot)
+	                              : MoveToLoadoutSlot(cacRoot, &searchState, customClass, loadoutSlot))
+		DDL_SetInt(&searchState, itemIndex, cacRoot.buffer);
+}
+
+// 00410EC0  bgame/bg_unlockable_items.cpp:359 (1400B4340)
+int BG_UnlockablesGetLoadoutItem(const CACRoot &cacRoot, int customClass, int loadoutSlot)
+{
+	if (!cacRoot.buffer)
+		return -1;
+	ddlState_t searchState;
+	if (IsGlobalSlot(loadoutSlot))
+	{
+		if (!MoveToGlobalSlot(cacRoot, &searchState, loadoutSlot))
+			return -1;
+		return DDL_GetUInt(&searchState, cacRoot.buffer);
+	}
+	if (customClass >= DEFAULT_CLASS_FIRST && customClass < TOTAL_CLASS_COUNT)
+		customClass -= DEFAULT_CLASS_FIRST;
+	if ((unsigned int)(loadoutSlot + 1) > LOADOUTSLOT_COUNT ||
+	    !MoveToLoadoutSlot(cacRoot, &searchState, customClass, loadoutSlot))
+		return -1;
+	return DDL_GetUInt(&searchState, cacRoot.buffer);
+}
 #endif

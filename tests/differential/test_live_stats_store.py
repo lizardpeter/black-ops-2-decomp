@@ -135,6 +135,11 @@ def dvars(*addresses, floats=False):
     return more
 
 
+def bools(*addresses):
+    """Dvars read as bools"""
+    return lambda w, rnd: [dvar(w, rnd, a, U.DVARS + 0x100 * (i + 1)) for i, a in enumerate(addresses)]
+
+
 def also(*setups):
     return lambda w, rnd: [f(w, rnd) for f in setups]
 

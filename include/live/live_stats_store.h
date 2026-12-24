@@ -163,4 +163,8 @@ extern "C" long long _time64(long long *timer);
 
 // 008E5740  live/live_storage.cpp:2609 (inlined)
 static inline int LiveStorage_GetUTC() { return (int)_time64(nullptr) + s_UTCOffset; }
+
+// The roots of the custom classes in the player's stats, for the kind of match
+extern ddlState_t g_statsCustomMatchCacState;  // at customMatchCacLoadouts
+extern ddlState_t g_statsLeagueCacState;       // at leagueCacLoadouts
 #endif

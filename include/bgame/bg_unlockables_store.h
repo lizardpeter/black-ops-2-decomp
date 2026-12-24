@@ -11,11 +11,16 @@ enum loadoutClass_t
 {
 	CLASS_INVALID = -1,
 	CUSTOM_CLASS_1 = 0,
+	CUSTOM_CLASS_COUNT = 10,
+	DEFAULT_CLASS_FIRST = 10,
+	TOTAL_CLASS_COUNT = 15,
 };
 
 enum loadoutSlot_t
 {
 	LOADOUTSLOT_INVALID = -1,
+	LOADOUTSLOT_GLOBAL_FIRST = 40,  // name made up: four slots every class shares
+	LOADOUTSLOT_GLOBAL_COUNT = 4,
 	LOADOUTSLOT_COUNT = 44,
 };
 
@@ -89,8 +94,14 @@ struct unlockableItemsData
 	int numItemsInSlot;
 	int numPurchasedItemsInSlot;
 	short defaultItems[LOADOUTSLOT_COUNT];
-	// actualDefaultItems .. numSpecialtyCollection: not read here
+	short actualDefaultItems[LOADOUTSLOT_COUNT];
+	int clanTagFeatureRows[256];
+	int numClanTagFeatures;
+	gunLevelRow_t gunLevelRows[1024];
+	short numGunLevelRows;
+	// specialtyCollection, numSpecialtyCollection: not read here
 };
+static_assert(__builtin_offsetof(unlockableItemsData, gunLevelRows) == 0xA9EC, "unlockableItemsData.gunLevelRows");
 static_assert(__builtin_offsetof(unlockableItemsData, itemsInSlot) == 0x9D30, "unlockableItemsData.itemsInSlot");
 static_assert(__builtin_offsetof(unlockableItemsData, numItemsInSlot) == 0xA530, "unlockableItemsData.numItemsInSlot");
 static_assert(__builtin_offsetof(unlockableItemsData, defaultItems) == 0xA538, "unlockableItemsData.defaultItems");
@@ -238,6 +249,7 @@ extern EmblemChallengeTable s_emblemChallengeTable;
 extern EmblemSet *s_emblemSet;
 extern const char *s_itemGroupNames[ITEMGROUP_COUNT];
 extern const char *s_loadoutNames[LOADOUTSLOT_COUNT];
+extern const char *s_defaultClassNames[TOTAL_CLASS_COUNT];
 
 // bg_unlockable_items.cpp
 int BG_UnlockablesGetCurrentUnlocks(ControllerIndex_t controllerIndex, int unlockIndex);
@@ -248,6 +260,10 @@ void BG_UnlockablesEquipClassToSlot(const CACRoot &cacRoot, loadoutClass_t custo
 const CACRoot BG_UnlockablesGetLocalCACRoot(ControllerIndex_t controllerIndex, loadoutClass_t customClass);
 
 // bg_unlockable_items_mp.cpp
+int BG_UnlockablesGetItemIndexFromName(const char *itemName);
+int BG_UnlockablesGetItemIndexFromRef(const char *itemRef);
+const char *BG_UnlockablesGetColStringForItemIndex(int itemIndex, int column);
+bool BG_UnlockablesIsItemPurchased(ControllerIndex_t controllerIndex, int itemIndex);
 itemGroup_t BG_UnlockablesGetItemGroupFromName(const char *groupName);
 bool BG_UnlockablesIsItemDLCAvailable(ControllerIndex_t controllerIndex, int itemIndex);
 bool BG_UnlockablesIsItemPermanentlyUnlockedFromBuffer(unsigned char *buffer, int itemIndex);

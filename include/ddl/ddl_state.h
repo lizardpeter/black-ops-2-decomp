@@ -53,13 +53,42 @@ static_assert(sizeof(ddlMemberDef_t) == 0x30, "ddlMemberDef_t");
 static_assert(__builtin_offsetof(ddlMemberDef_t, type) == 0x10, "ddlMemberDef_t.type");
 static_assert(__builtin_offsetof(ddlMemberDef_t, arraySize) == 0x24, "ddlMemberDef_t.arraySize");
 
+struct ddlHash_t  // sorted by the hash
+{
+	int hash;
+	int index;
+};
+
+struct ddlStructDef_t
+{
+	const char *name;
+	int size;
+	int memberCount;
+	ddlMemberDef_t *members;
+	ddlHash_t *hashTable;
+};
+static_assert(sizeof(ddlStructDef_t) == 0x20, "ddlStructDef_t");
+
+struct ddlEnumDef_t
+{
+	const char *name;
+	int memberCount;
+	const char **members;
+	ddlHash_t *hashTable;
+};
+static_assert(sizeof(ddlEnumDef_t) == 0x20, "ddlEnumDef_t");
+
 struct ddlDef_t
 {
 	int version;
 	int size;  // in bits
-	// structList .. next: not read here
+	ddlStructDef_t *structList;
+	int structCount;
+	ddlEnumDef_t *enumList;
+	int enumCount;
+	ddlDef_t *next;  // another version
 };
-static_assert(__builtin_offsetof(ddlDef_t, size) == 4, "ddlDef_t.size");
+static_assert(sizeof(ddlDef_t) == 0x30, "ddlDef_t");
 
 union ddlValue_t
 {
