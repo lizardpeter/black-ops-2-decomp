@@ -1469,4 +1469,155 @@ int Menus_OpenImmediateByName(LocalClientNum_t localClientNum, UiContext *dc, co
 		strcpy(lastMenuImmediate, p);  // the server says once that it isn't there
 	return 0;
 }
+
+extern const dvar_t *ui_listboxIndex;
+bool Menu_IsMenuOpenAndVisible(LocalClientNum_t localClientNum, const char *menuName);
+void Item_RunEventScript(LocalClientNum_t localClientNum, UiContext *dc, itemDef_s *item, const char *name);
+
+struct MenuRow  // ui/ui_shared.h; only what is used here is named
+{
+	void *cells;
+	char *eventName;
+	char *onFocusEventName;
+	unsigned char unknown18[0x10];
+};
+static_assert(sizeof(MenuRow) == 0x28, "MenuRow");
+
+struct rectData_s
+{
+	ExpressionStatement rectXExp;
+	ExpressionStatement rectYExp;
+	ExpressionStatement rectWExp;
+	ExpressionStatement rectHExp;
+};
+static_assert(sizeof(rectData_s) == 0x60, "rectData_s");
+
+enum { FEEDER_DYNAMIC_MENU = 54 };  // name made up: a list whose rows a script filled in
+
+// 0071DEE0  ui/ui_shared.cpp:349 (140416D70)
+void Item_SetColor(UIContextIndex_t contextIndex, itemDef_s *item, const char *name, const vec4_t &color)
+{
+	vec4_t *out;
+	if (!I_stricmp(name, "backcolor"))
+		out = &item->window.backColor;
+	else if (!I_stricmp(name, "forecolor"))
+	{
+		out = &item->window.foreColor;
+		Window_AddDynamicFlags(contextIndex, &item->window, WINDOW_FORECOLOR_SET);
+	}
+	else if (!I_stricmp(name, "bordercolor"))
+		out = &item->window.borderColor;
+	else
+		return;
+	*out = color;
+}
+
+// 0071EFF0  ui/ui_shared.cpp:1010 (1404184C0): the index-th item with this name or in this group; with a * only what is
+// before it is compared, and by case
+itemDef_s *Menu_GetMatchingItemByNumber(menuDef_t *menu, int index, const char *name)
+{
+	const char *star = strstr(name, "*");
+	const int wildcard = star ? (int)(star - name) : -1;
+	int count = 0;
+	for (int i = 0; i < menu->itemCount; ++i)
+	{
+		itemDef_s *item = menu->items[i];
+		const auto matches = [&](const char *text) {
+			return text && !(wildcard == -1 ? I_stricmp(text, name) : I_strncmp(text, name, wildcard));
+		};
+		if (!matches(item->window.name) && !matches(item->window.group))
+			continue;
+		if (count == index)
+			return menu->items[i];
+		++count;
+	}
+	return nullptr;
+}
+
+// ui/ui_shared.cpp (inlined): the tallest it is in any of its animation states
+static inline float Item_ListBox_GetMaxHeight(LocalClientNum_t localClientNum, itemDef_s *item)
+{
+	float height = item->window.rect.h;
+	if (!item->animInfo)
+		return height;
+	// the Store tests the first 32 bits of the statement, where the server's has the file name's pointer
+	if (item->rectExpData && *reinterpret_cast<const int *>(&item->rectExpData->rectHExp))
+	{
+		Operand result;
+		float value = 0.0f;
+		if (EvaluateExpression(localClientNum, item, &item->rectExpData->rectHExp, &result))
+		{
+			if (result.dataType == VAL_FLOAT)
+				value = result.internals.floatVal;
+			else if (result.dataType == VAL_INT)
+				value = (float)result.internals.intVal;
+			else
+				value = (float)atof(result.internals.string);
+		}
+		if (value > height)
+			height = value;
+	}
+	for (int i = 0; i < item->animInfo->animStateCount; ++i)
+	{
+		if (item->animInfo->animStates[i]->rectClient.h > height)
+			height = item->animInfo->animStates[i]->rectClient.h;
+	}
+	return height;
+}
+
+// 00722BF0  ui/ui_shared.cpp:5058 (140421300): how many rows, or columns, can be seen
+int Item_ListBox_Viewmax(LocalClientNum_t localClientNum, UIContextIndex_t, itemDef_s *item)
+{
+	const listBoxDef_s *listPtr = Item_GetListBoxDef(item);
+	float totalSize;
+	float unitSize;
+	if (item->window.staticFlags & WINDOW_HORIZONTAL)
+	{
+		totalSize = item->window.rect.w - 2.0f;
+		unitSize = listPtr->elementWidth;
+	}
+	else
+	{
+		totalSize = Item_ListBox_GetMaxHeight(localClientNum, item) - 2.0f;
+		unitSize = listPtr->elementHeight;
+	}
+	if (totalSize <= 0.0f)
+		totalSize = 0.0f;
+	return (int)(totalSize / unitSize);
+}
+
+// 00728AB0  ui/ui_shared.cpp:5590 (140422310): scrolls by one row once the cursor is past the middle
+void Item_ListBox_SetCursorPos(LocalClientNum_t localClientNum, UIContextIndex_t contextIndex, itemDef_s *item, int max,
+                               int viewmax, int newCursorPos)
+{
+	listBoxDef_s *listPtr = Item_GetListBoxDef(item);
+	const int delta = newCursorPos - listPtr->cursorPos[contextIndex];
+	listPtr->cursorPos[contextIndex] = newCursorPos;
+	if (listPtr->special != FEEDER_DYNAMIC_MENU)
+	{
+		const int start = listPtr->startPos[contextIndex];
+		if (!newCursorPos)
+			listPtr->startPos[contextIndex] = 0;
+		else if (newCursorPos == max)
+			listPtr->startPos[contextIndex] = max < viewmax ? 0 : max - viewmax + 1;
+		else if (delta > 0)
+		{
+			if (start + viewmax <= max && newCursorPos > viewmax / 2 + start)
+				listPtr->startPos[contextIndex] = start + 1;
+		}
+		else if (delta < 0 && start > 0 && newCursorPos < viewmax / 2 - (max % 2 == 0) + start)
+			listPtr->startPos[contextIndex] = start - 1;
+	}
+	Dvar_SetInt(ui_listboxIndex, newCursorPos - listPtr->startPos[contextIndex]);
+	UI_FeederSelection(localClientNum, contextIndex, listPtr->special, newCursorPos);
+	UiContext *dc = &store_uiRefresh_info.uiDC;
+	if (listPtr->special == FEEDER_DYNAMIC_MENU)
+	{
+		const char *eventName = listPtr->rows[listPtr->cursorPos[contextIndex]].onFocusEventName;
+		if (*eventName)
+			Item_RunEventScript(localClientNum, dc, item, eventName);
+	}
+	if (item->parent->window.name && Menu_IsMenuOpenAndVisible(localClientNum, item->parent->window.name))
+		Item_RunEventScript(localClientNum, dc, item, "onListboxSelectionChange");
+}
 #endif

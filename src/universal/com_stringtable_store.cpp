@@ -14,7 +14,6 @@
 
 enum
 {
-	CORE_TABLE_COUNT = 17,  // the server's CORE_TABLE_MTX_ITEMS, the last, is 16
 	STRINGTABLE_CACHE_SIZE = 16,
 };
 

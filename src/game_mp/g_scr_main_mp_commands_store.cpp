@@ -4,6 +4,7 @@
 #ifdef T6_STORE
 #include "clientscript/cscr_internal_store.h"
 #include "game/g_scr_main_store.h"
+#include "qcommon/content_store.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -1205,13 +1206,6 @@ void GScr_SetPlayerStatsForMatchRecording()
 extern ddlState_t s_ddlStateRestrictedItems;
 extern unsigned char s_currentGametypeSettings[];
 extern const dvar_t *tu11_AddMapPackFlagsUserInfo;
-// name made up: the downloadable content packs, by an item's dlcIndex; the flag a player who has it carries
-struct ContentPackInfo
-{
-	unsigned int flags;
-	unsigned char unknown4[0x98 - 4];
-};
-extern ContentPackInfo store_contentPacks[];
 
 // 00624C20  game_mp/g_scr_main_mp.cpp:12362 (1402E79F0): switched off by the game type's settings, or from a map pack
 // the player doesn't have

@@ -54,7 +54,7 @@ extern const dvar_t *partyend_reason;
 float MSG_ReadFloat(msg_t *msg);
 void Dvar_SetString(const dvar_t *dvar, const char *value);
 void UI_OpenMenu(LocalClientNum_t localClientNum, const char *menuName);
-void UI_CloseMenu(LocalClientNum_t localClientNum, const char *menuName);
+void LUI_ClosePopup(LocalClientNum_t localClientNum, const char *menuName);
 bool CL_WritePeerToPeerOOBString(SessionData *session, ControllerIndex_t localControllerIndex, ClientNum_t clientNum,
 	netsrc_t remoteLocalNetID, const char *string);
 int LiveTracker_WriteForAllLocalUsers(int stat, int value);
@@ -141,7 +141,7 @@ void PartyMigrate_CheckBeforeContinuingToHost(PartyData_s *party)
 		Party_Awake(&g_partyData, g_partyData.session->dyn.sessionCreateController);
 	LiveTracker_WriteForAllLocalUsers(57, 1);  // TRACKER_LOBBY_MIGRATION_FAIL_CANNOT_HOST
 	Dvar_SetString(partyend_reason, "@MENU_NOGOODHOST");
-	UI_CloseMenu(localClientNum, "popup_xboxlive_lobbyended");
+	LUI_ClosePopup(localClientNum, "popup_xboxlive_lobbyended");
 	UI_OpenMenu(localClientNum, "popup_xboxlive_partyended");
 }
 #endif

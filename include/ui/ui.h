@@ -116,20 +116,38 @@ struct gameTypeInfo
 	char gameTypeNameCaps[32];
 	int splitscreen;
 };
+#ifdef T6_STORE
+struct mapInfo  // the server's is 0x70 bytes; only what is used here is named
+{
+	char mapName[32];
+	char mapLoadName[24];
+	unsigned char unknown38[0x140 - 0x38];
+};
+#endif
 struct sharedUiInfo_t
 {
 	CachedAssets_t assets;
 #ifdef T6_STORE
-	unsigned char unknownB0[0x3184 - 0xB0];
+	unsigned char unknownB0[0x57C - 0xB0];
+	int numGameTypes;
+	unsigned char unknown580[0x3184 - 0x580];
 	int numCustomMatchGameTypes;
 	gameTypeInfo customMatchGameTypes[32];
-	unsigned char unknown3F88[0x2F738 - 0x3F88];
+	unsigned char unknown3F88[0xB48C - 0x3F88];
+	int numJoinGameTypes;
+	gameTypeInfo joinGameTypes[32];
+	int mapCount;
+	int mapsLoadedCount;
+	mapInfo mapList[128];
+	unsigned char unknown16298[0x2F730 - 0x16298];
+	unsigned long long visibilityBits[1];  // by LocalClientNum_t
 	unsigned long long localVisibilityBits[1];  // by LocalClientNum_t
 #endif
 };
 #ifdef T6_STORE
 // 1421296F4, 1421296F8 (UI_ValidatePrivateMatchGametype_f 1404201E0) and 142155CA8 (Script_SetUIVisibilityBit 14041E4F0)
 static_assert(__builtin_offsetof(sharedUiInfo_t, numCustomMatchGameTypes) == 0x3184, "sharedUiInfo_t (Store)");
+static_assert(__builtin_offsetof(sharedUiInfo_t, mapCount) == 0xC290, "sharedUiInfo_t (Store: UI_GetMapLocationName 1404083A0)");
 static_assert(__builtin_offsetof(sharedUiInfo_t, localVisibilityBits) == 0x2F738, "sharedUiInfo_t (Store)");
 #endif
 extern sharedUiInfo_t sharedUiInfo;  // ui/ui_main.cpp

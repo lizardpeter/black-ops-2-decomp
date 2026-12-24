@@ -16,7 +16,7 @@
 extern "C" __declspec(dllimport) void Sleep(unsigned long dwMilliseconds);
 extern const dvar_t *party_disconnectPlayerOnRemoval;
 extern const dvar_t *party_reconnectToClientOnTimeout;
-void UI_CloseMenu(LocalClientNum_t localClientNum, const char *menuName);
+void LUI_ClosePopup(LocalClientNum_t localClientNum, const char *menuName);
 void MSG_ReadData(msg_t *msg, void *data, int len);
 char *MSG_ReadString(msg_t *msg, char *string, unsigned int maxChars);
 void League_MSGReadStats(msg_t *msg, LeagueStats *stats);
@@ -174,7 +174,7 @@ void PartyHost_HandleClientDisconnect(PartyData_s *party, ControllerIndex_t loca
 	if (memberSlot < 0)
 		return;
 	PartyHost_RemovePlayer(party, memberSlot, false, "");
-	UI_CloseMenu(Com_ControllerIndex_GetLocalClientNum(localControllerIndex), "popup_reconnectingtoparty");
+	LUI_ClosePopup(Com_ControllerIndex_GetLocalClientNum(localControllerIndex), "popup_reconnectingtoparty");
 	if (Dvar_GetBool(party_disconnectPlayerOnRemoval))
 		Party_CloseDWConnectionIfDone(&g_partyData, from);
 }

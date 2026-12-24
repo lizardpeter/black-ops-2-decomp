@@ -1109,6 +1109,7 @@ void Info_SetValueForKey_Big(char *s, const char *key, const char *value)
 	strcat(s, newi);
 }
 
+#ifndef T6_STORE  // the Store's (1404728F0) takes the same but has not been compared with this
 // 0078F4B0  universal/q_shared.cpp:1994
 // The server's link-time code generation gave this function a custom register convention (pField in ESI,
 // pStruct in EDI, parseStrCpy in ECX, iMaxFieldTypes in EDX), so it is tested through its callers.
@@ -1199,6 +1200,7 @@ int KeyValueToField(unsigned char *pStruct, const cspField_t *pField, const char
 		return 0;
 	return 1;
 }
+#endif
 
 // 0078F8E0  universal/q_shared.cpp:2115
 // Fills the fields named in an info string; false if any field failed.

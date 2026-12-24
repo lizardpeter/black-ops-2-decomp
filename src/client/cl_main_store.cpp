@@ -5,23 +5,17 @@
 
 #include <stdlib.h>
 
+#include "win32/win_launch_store.h"
 #include "client/cl_main_store.h"
 #include "client_mp/party_local.h"
 #include "t6_static.h"
 #include "universal/q_shared.h"
 
-struct LaunchData  // win32/win_main.cpp: what the next process is started with; only this is read here
-{
-	bool mpZombieMode;
-};
-extern LaunchData g_launchData;
 extern bool s_dontUnlockControllers;  // com_clients.cpp
 extern bool g_acceptingInvite;        // live
 extern char store_quitCommandLine[1024];  // name made up: win32's command line for after the game quits
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentDirectoryA(unsigned long nBufferLength, char *lpBuffer);
-const char *Win_GetTheOtherExeName(const char *mode);
-void Sys_QuitAndStartProcess(const char *exeName, const char *parameters);
 void FS_LoadedIwds(const char **checksums, const char **names);
 void FS_ReferencedIwds(const char **checksums, const char **names);
 const char *Dvar_InfoString(LocalClientNum_t localClientNum, int bit);

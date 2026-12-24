@@ -25,7 +25,7 @@ int SV_GetClientStat(ClientNum_t clientNum, ddlState_t *searchState, ddlValue_t 
 void SV_SetClientStat(ClientNum_t clientNum, ddlState_t *searchState, ddlValue_t value);
 int DDL_Lookup_MoveTo(const ddlState_t *searchState, const char *name, ddlState_t *resultState);
 unsigned int Com_GametypeSettings_GetUInt(GameTypeSettingsType setting);
-void LiveStats_GameHistory_FinishMatch(ControllerIndex_t controllerIndex, int finishType, int kills, int deaths, int score,
+void LiveStats_GameHistory_FinishMatch(ClientNum_t clientNum, int finishType, int kills, int deaths, int score,
                                        int scoreboardPosition, float teamScoreRatio);
 int LiveStats_GetGameTypeIndex(const char *gameTypeRef, bool isHardcore);
 const char *LiveStats_GetGameTypeName(int index);
@@ -494,7 +494,7 @@ void GScr_GameHistoryFinishMatch(scr_entref_t entref)
 	int score = Scr_GetInt(SCRIPTINSTANCE_SERVER, 3);
 	int scoreboardPosition = Scr_GetInt(SCRIPTINSTANCE_SERVER, 4);
 	float teamScoreRatio = Scr_GetFloat(SCRIPTINSTANCE_SERVER, 5);
-	LiveStats_GameHistory_FinishMatch(static_cast<ControllerIndex_t>(ent->s.clientNum), finishType, kills, deaths, score,
+	LiveStats_GameHistory_FinishMatch(static_cast<ClientNum_t>(ent->s.clientNum), finishType, kills, deaths, score,
 	                                  scoreboardPosition, teamScoreRatio);
 }
 

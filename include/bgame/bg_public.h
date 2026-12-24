@@ -206,7 +206,10 @@ struct playerState_s
 	vec3_t viewangles;
 	int viewHeightTarget;
 	float viewHeightCurrent;
-	unsigned char unknown20C[0x238 - 0x20C];
+	int viewHeightLerpTime;    // when it started to change
+	int viewHeightLerpTarget;
+	int viewHeightLerpDown;
+	unsigned char unknown218[0x238 - 0x218];
 	int stats[4];
 	PlayerHeldWeapon heldWeapons[15];
 	AmmoPool ammoNotInClip[15];
@@ -452,7 +455,9 @@ struct WeaponDef
 	unsigned char unknown56C[T6_OFF(0x1C, 0x20)];
 	float moveSpeedScale;
 	float adsMoveSpeedScale;
-	unsigned char unknown590[T6_OFF(0x14, 0x14)];
+	unsigned char unknown590[T6_OFF(0x4, 0x4)];
+	int overlayReticle;  // weapOverlayReticle_t
+	unsigned char unknown598[T6_OFF(0xC, 0xC)];
 	float fAdsBobFactor;
 	unsigned char unknown5A8[T6_OFF(0x3C, 0x3C)];
 	float fAdsIdleAmount;
@@ -466,7 +471,9 @@ struct WeaponDef
 	bool bBoltAction;
 	unsigned char unknown635[T6_OFF(0x3, 0x3)];
 	bool aimDownSight;
-	unsigned char unknown639[T6_OFF(0x15, 0x15)];
+	unsigned char unknown639[T6_OFF(0x12, 0x12)];
+	bool laserSight;
+	unsigned char unknown64C[T6_OFF(0x2, 0x2)];
 	bool bHasBayonet;
 	bool bDualWield;
 	unsigned char unknown650[T6_OFF(0xD, 0xD)];
@@ -565,7 +572,8 @@ struct WeaponAttachment
 	unsigned char unknown22[T6_OFF(0xA, 0xA)];
 	bool bSilenced;
 	bool bDualMag;
-	unsigned char unknown2E[T6_OFF(0x2, 0x2)];
+	bool laserSight;
+	unsigned char unknown2F[T6_OFF(0x1, 0x1)];
 	bool bUseAsMelee;
 	bool bDualWield;
 	unsigned char unknown32[T6_OFF(0x2, 0x2)];
@@ -593,6 +601,9 @@ struct WeaponAttachment
 	unsigned int perks[2];
 	unsigned char unknown104[T6_OFF(0x18, 0x1C)];
 };
+static_assert(__builtin_offsetof(WeaponDef, overlayReticle) == T6_OFF(0x594, 0x764), "WeaponDef.overlayReticle");
+static_assert(__builtin_offsetof(WeaponDef, laserSight) == T6_OFF(0x64B, 0x81B), "WeaponDef.laserSight");
+static_assert(__builtin_offsetof(WeaponAttachment, laserSight) == T6_OFF(0x2E, 0x36), "WeaponAttachment.laserSight");
 static_assert(sizeof(WeaponAttachment) == T6_OFF(0x11C, 0x128), "WeaponAttachment");
 static_assert(__builtin_offsetof(WeaponAttachment, attachmentType) == T6_OFF(0x8, 0x10), "WeaponAttachment.attachmentType");
 static_assert(__builtin_offsetof(WeaponAttachment, penetrateType) == T6_OFF(0x10, 0x18), "WeaponAttachment.penetrateType");
@@ -626,10 +637,13 @@ struct WeaponAttachmentUnique
 	int altWeaponIndex;
 	unsigned char unknown1C[T6_OFF(0x4, 0xC)];
 	unsigned int dualWieldWeaponIndex;
-	unsigned char unknown24[T6_OFF(0xB0, 0xE4)];
+	unsigned char unknown24[T6_OFF(0xA8, 0xDC)];
+	int overlayReticle;  // weapOverlayReticle_t
+	unsigned char unknownD0[T6_OFF(0x4, 0x4)];
 	int iAltRaiseTime;
 	unsigned char unknownD8[T6_OFF(0xD0, 0x134)];
 };
+static_assert(__builtin_offsetof(WeaponAttachmentUnique, overlayReticle) == T6_OFF(0xCC, 0x110), "WeaponAttachmentUnique.overlayReticle");
 static_assert(sizeof(WeaponAttachmentUnique) == T6_OFF(0x1A8, 0x250), "WeaponAttachmentUnique");
 static_assert(__builtin_offsetof(WeaponAttachmentUnique, altWeaponIndex) == T6_OFF(0x18, 0x20), "WeaponAttachmentUnique.altWeaponIndex");
 static_assert(__builtin_offsetof(WeaponAttachmentUnique, iAltRaiseTime) == T6_OFF(0xD4, 0x118), "WeaponAttachmentUnique.iAltRaiseTime");

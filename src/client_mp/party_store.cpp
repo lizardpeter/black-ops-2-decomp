@@ -26,7 +26,7 @@ void Dvar_SetString(const dvar_t *dvar, const char *value);
 bool Playlist_RunRules(ControllerIndex_t controllerIndex, int playlistEntryNum);
 const char *UI_GetMapDisplayName(const char *mapName);
 void UI_OpenMenu(LocalClientNum_t localClientNum, const char *menuName);
-void UI_CloseMenu(LocalClientNum_t localClientNum, const char *menuName);
+void LUI_ClosePopup(LocalClientNum_t localClientNum, const char *menuName);
 bool LiveStats_Probation_CheckForProbation(ControllerIndex_t controllerIndex, eGameModes mode, bool showMessage);
 extern const dvar_t *party_maxlocalplayers;
 extern const dvar_t *tu2_stopPartyForPlaylistRules;

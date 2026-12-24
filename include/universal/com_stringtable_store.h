@@ -70,4 +70,22 @@ static inline const char *StringTable_Lookup(const StringTable *table, int compa
 	return StringTable_GetColumnValueForRow(table, StringTable_LookupRowNumForValue(table, comparisonColumn, value),
 	                                        valueColumn);
 }
+
+enum CoreStringTable
+{
+	CORE_TABLE_STATS = 0,
+	CORE_TABLE_RANK_ICON = 9,
+	CORE_TABLE_SCORE_INFO = 10,
+	CORE_TABLE_GAMETYPES = 11,
+	CORE_TABLE_COUNT = 17,  // the server's CORE_TABLE_MTX_ITEMS, the last, is 16
+};
+extern const StringTable *s_coreAssets[CORE_TABLE_COUNT];
+
+// 0076C1E0  universal/com_stringtable.cpp:463 (inlined, with the table's file name): looked up once
+static inline const StringTable *StringTable_GetCoreAsset(CoreStringTable id, const char *name)
+{
+	if (!s_coreAssets[id])
+		StringTable_GetAsset(name, &s_coreAssets[id]);
+	return s_coreAssets[id];
+}
 #endif
