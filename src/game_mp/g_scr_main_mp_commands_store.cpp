@@ -387,7 +387,7 @@ static int SV_GetAssignedTeam(int clientNum)
 {
 	if (svs.clients[clientNum].bIsTestClient)
 		return 0;
-	const SessionUser &user = g_serverSession.users[clientNum];
+	const SessionUser &user = g_serverSession.dyn.users[clientNum];
 	if (!user.registered || !user.xuid)
 		return 0;
 	return Party_GetAssignedTeam(&g_lobbyData, user.xuid);

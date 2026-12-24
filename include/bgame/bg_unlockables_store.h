@@ -142,14 +142,42 @@ static_assert(__builtin_offsetof(challengeTableRow_t, group) == 0x32, "challenge
 
 enum { MAX_CHALLENGES = 1024 };
 
+struct hashName_t
+{
+	int hash;
+	const char *name;
+};
+
+struct challengeHashLookup_t
+{
+	const char **baseStatNames;
+	int baseStatNameCount;
+	int *baseStatNameHash;
+	const char **challengeStatNames;
+	int challengeStatCount;
+};
+
 struct challengeTableInfo_t
 {
 	challengeTableRow_t challengeTable[MAX_CHALLENGES];
 	short startIndices[5][20];
 	short numEntries[5][20];
 	short challengeRowIndices[MAX_CHALLENGES];  // a challenge's row by its index, -1 for none
-	// uniqueChallengeIndices ..: not read here
+	short uniqueChallengeIndices[MAX_CHALLENGES];
+	unsigned int challengeCount;
+	unsigned int uniqueChallengeCount;
+	hashName_t itemHashNames[1536];
+	hashName_t attachmentHashNames[180];
+	hashName_t groupHashNames[120];
+	hashName_t gametypeHashNames[640];
+	int weaponStatHash[11];
+	int gametypeStatHash[18];
+	challengeHashLookup_t weaponChallengeHashLookup;
+	challengeHashLookup_t gametypeChallengeHashLookup;
 };
+static_assert(__builtin_offsetof(challengeTableInfo_t, startIndices) == 0x16000, "challengeTableInfo_t");
+static_assert(__builtin_offsetof(challengeTableInfo_t, gametypeHashNames) == 0x1E458, "challengeTableInfo_t");  // 1401B8090
+static_assert(__builtin_offsetof(challengeTableInfo_t, gametypeChallengeHashLookup) == 0x20CF8, "challengeTableInfo_t");  // 1401B8090
 static_assert(__builtin_offsetof(challengeTableInfo_t, challengeRowIndices) == 0x16190, "challengeTableInfo_t");
 
 struct emblemChallengeLookup_t

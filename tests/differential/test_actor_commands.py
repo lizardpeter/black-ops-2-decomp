@@ -240,7 +240,7 @@ CASES += [
     auto("ScrCmd_IsDangerousNode", setup=nodes, seeds=400, fakes=TEAMS),
     # the original calls it knowing that its third argument is set, and leaves the register
     auto("Scr_LinkNodes", setup=nodes, seeds=240, fakes={**NODE, "va": link_text},
-         observe={**READ, "va": "s", "pathnode_resized_links_add": "qqx"}),
+         observe={**READ, "va": "t", "pathnode_resized_links_add": "qqx"}),
     auto("Scr_GetNode", setup=get_node, seeds=240, fakes={"Scr_GetOffset": lambda mu: state["offset"],
                                                           "Scr_GetConstString": lambda mu: state["string"] * (mu.reg_read(X.UC_X86_REG_RDX) == 0 or state["seed"] % 5 > 0)}),
 ]

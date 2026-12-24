@@ -52,3 +52,44 @@ bool CL_IsFirstActiveLocalClient(LocalClientNum_t localClientNum)
 	}
 	return true;
 }
+
+#ifdef T6_STORE
+#include "client/cl_main_store.h"
+#include "live/live.h"
+#include "universal/dvar.h"
+
+extern const dvar_t *splitscreen_playerCount;
+extern const dvar_t *player_name;
+bool G_ExitAfterConnectPaths();
+
+// 00983500  client/splitscreen.cpp:20 (1406F52E0, which cl_main_mp.cpp's Store code calls by that number)
+void CL_LocalClient_SetActive(LocalClientNum_t localClientNum, bool active)
+{
+	if ((clientUIActives[localClientNum].flags & 1) == active)
+		return;
+	if (!active && clientUIActives[localClientNum].connectionState > CA_LOGO)
+		CL_Disconnect(localClientNum, true);
+	if (active)
+		clientUIActives[localClientNum].flags |= 1;
+	else
+		clientUIActives[localClientNum].flags &= ~1;
+	const int activeCount = clientUIActives[0].flags & 1;
+	Dvar_SetInt(splitscreen_playerCount, activeCount > 1 ? activeCount : 1);
+}
+
+// 009834A0  client/splitscreen.cpp:390 (1406F5360): the signed-in player's name, or the player's own
+const char *CL_ControllerIndex_GetUsername(ControllerIndex_t controllerIndex)
+{
+	if (!G_ExitAfterConnectPaths() &&
+		((controllerIndex == CONTROLLER_INDEX_0 && !s_winUserData[controllerIndex].signInState) ||
+			s_winUserData[controllerIndex].signInState > 0))
+		return s_winUserData[controllerIndex].gamertag;
+	if (!player_name)
+		return "";
+	if (player_name->type != DVAR_TYPE_ENUM)
+		return player_name->current.string;
+	return player_name->domain.enumeration.stringCount
+		? player_name->domain.enumeration.strings[player_name->current.integer]
+		: "";
+}
+#endif
