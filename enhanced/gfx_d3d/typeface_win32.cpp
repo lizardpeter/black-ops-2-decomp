@@ -1,6 +1,6 @@
-// Finds the file of the typeface the game's text is drawn in, Agency FB Bold (P0121). Microsoft Office installs it, and
-// it is not this project's to give out, so it is only read where the user has it. font_outlines.cpp checks that it is
-// the right font and does without it otherwise.
+// Finds the file of the typeface the game's text is drawn in, Agency FB Bold (P0121). The build puts it next to
+// the enhanced DLL (assets/fonts); without it there, the computer's own is taken, which Microsoft Office installs.
+// font_outlines.cpp checks that it is the right font and does without it otherwise.
 #ifdef T6_STORE
 #include "enhanced/enhanced_files.h"
 #include "enhanced/font_file.h"

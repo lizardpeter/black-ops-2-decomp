@@ -4,7 +4,7 @@ import ctypes as C
 import mmap,pathlib,random,struct,subprocess,sys,tempfile
 from verify_store_render_release import reader,SPECS,ROOT
 # The Store renderer's files: every src/**/*_store.cpp built on the shared gfx_d3d/r_store_local.h
-STORE_RENDERER_SOURCES=sorted(str(p) for p in (ROOT/'src').rglob('*_store.cpp') if '"gfx_d3d/r_store_local.h"' in p.read_text())
+STORE_RENDERER_SOURCES=sorted(str(p) for p in (ROOT/'src/gfx_d3d').glob('*_store.cpp') if '"gfx_d3d/r_store_local.h"' in p.read_text())
 from verify_store_extra_cam import relocate
 
 SPECS_FN={

@@ -1,7 +1,7 @@
 // bgame/bg_pmove.cpp (CoDMPServer_PC: bg_pmove.obj)
 //
-// The player's movement. So far Pmove, Store builds: one command run for one player, by the server for each command
-// that arrives and by the client's prediction for each the server has not answered yet.
+// The player's movement, Store builds. Pmove is one command run for one player, by the server for each command that
+// arrives and by the client's prediction for each the server has not answered yet.
 #ifdef T6_STORE
 
 #include "bgame/bg_pmove_store.h"
@@ -10,6 +10,17 @@
 #include "universal/dvar.h"
 
 extern const dvar_t *bg_movingPlatformPitchScale;
+extern const dvar_t *player_bayonetLaunchProof;
+extern const dvar_t *player_bayonetLaunchZCap;
+extern const dvar_t *player_strafeSpeedScale;
+extern const dvar_t *player_backSpeedScale;
+extern const dvar_t *tu7_clampMeleeChargeJumping;
+extern const dvar_t *tu7_clampMeleeChargeJumpingMaxZVel;
+extern const dvar_t *tu7_clampMeleeChargeHorzLaunch;
+
+float Vec3Normalize(vec3_t &v);
+float PM_GetMoveSpeedScale(pmove_t *pm, const WeaponDef *weapDef);
+float PM_CmdScaleForStance(const pmove_t *pm);
 
 void BG_AdjustPositionForMover(unsigned char handler, LocalClientNum_t localClientNum, int moverEntityNum, int fromTime,
                                int toTime, vec3_t *position, vec3_t *angles);
@@ -101,5 +112,107 @@ void Pmove(pmove_t *pm)
 	gjkcc_epilog(&input, &pm->ps->origin);
 	pm->m_gjkcc_input = nullptr;
 	RestoreMovers(pm->handler, (LocalClientNum_t)pm->localClientNum, false);
+}
+
+// 009419D0  bg_pmove.cpp:578 (140624410): 0 standing, 1 lying down, 2 crouching. At
+// the view height 0x16 the water decides: lying on dry ground, crouching in shallow water, standing in deep
+int PM_GetEffectiveStance(const playerState_s *ps)
+{
+	if (ps->viewHeightTarget == 0x16)
+	{
+		if (ps->waterlevel < 3)
+			return (ps->waterlevel != 0) + 1;
+		return 0;
+	}
+	if (ps->viewHeightTarget == 0x28)
+		return 2;
+	return ps->viewHeightTarget == 0xB;
+}
+
+// 009445C0  bg_pmove.cpp:4687 (14062A2D0): the step's place in the walk cycle, 0 to 255
+int BG_CalcBob(pmove_t *pm, pml_t *pml, int bobCycle, float bobmove)
+{
+	const playerState_s *ps = pm->ps;
+	float bob = (float)pml->msec * bobmove;
+	if (ps->pm_flags & PMF_DTP)
+		bob *= BG_GetWeaponDef(ps->weapon)->fDtpCycleScale;
+	else if ((ps->pm_flags & PMF_SPRINTING) && ps->viewHeightTarget == 0x28)
+		bob *= BG_GetWeaponDef(ps->weapon)->fDuckedSprintCycleScale;
+	else if (((ps->pm_flags & PMF_SPRINTING) && !(ps->weapFlags & 0x1000000)) || ps->waterlevel >= 4)
+		bob *= BG_GetWeaponDef(ps->weapon)->fSprintCycleScale;
+	return (int)(bob + (float)bobCycle) & 0xFF;
+}
+
+// 00945CC0  bg_pmove.cpp:6287 (14062DFE0)
+void PM_MeleeChargeClear(playerState_s *ps)
+{
+	ps->pm_flags &= ~PMF_MELEE_CHARGE;
+	ps->meleeChargeDist = 0;
+	ps->meleeChargeTime = 0;
+	ps->meleeChargeEnt = ENTITYNUM_NONE;
+	if (Dvar_GetBool(player_bayonetLaunchProof))
+		ps->velocity.z = I_fmin(ps->velocity.z, Dvar_GetFloat(player_bayonetLaunchZCap));
+}
+
+// 00946020  bg_pmove.cpp:6423 (14062E150): whether a charge at a melee victim goes on. One that leaves the ground too
+// fast ends, slowed to the player's speed.
+bool PM_IsValidCharge(pmove_t *pm)
+{
+	playerState_s *ps = pm->ps;
+	const bool valid = (ps->pm_flags & PMF_MELEE_CHARGE) && ps->pm_type == PM_NORMAL && !(ps->eFlags & 0x300) &&
+	                   !(ps->pm_flags & 0xC);
+	if (Dvar_GetBool(tu7_clampMeleeChargeJumping) && valid && ps->groundEntityNum == ENTITYNUM_NONE &&
+	    Dvar_GetFloat(tu7_clampMeleeChargeJumpingMaxZVel) < ps->velocity.z)
+	{
+		if (Dvar_GetBool(tu7_clampMeleeChargeHorzLaunch) &&
+		    ps->velocity.x * ps->velocity.x + ps->velocity.y * ps->velocity.y + ps->velocity.z * ps->velocity.z >
+		        (float)ps->speed * (float)ps->speed)
+		{
+			Vec3Normalize(ps->velocity);
+			const float speed = (float)ps->speed;
+			ps->velocity.x *= speed;
+			ps->velocity.y *= speed;
+			ps->velocity.z *= speed;
+		}
+		return false;
+	}
+	return valid;
+}
+
+// 009481A0  bg_pmove.cpp:4441 (14062A100): the player's speed for the way the command moves, slower to the side and
+// back, and for the weapon held
+float PM_GetMaxSpeed(pmove_t *pm, int walking, int sprinting)
+{
+	const float strafeScale = Dvar_GetFloat(player_strafeSpeedScale);
+	const float backScale = Dvar_GetFloat(player_backSpeedScale);
+	const playerState_s *ps = pm->ps;
+	float speed = (float)ps->speed;
+	if (pm->cmd.forwardmove)
+	{
+		if (pm->cmd.rightmove)
+		{
+			speed *= (strafeScale - 1.0f) * 0.375f + 1.0f;
+			if (pm->cmd.forwardmove < 0)
+				speed *= backScale * 0.5f + 0.5f;
+		}
+		else if (pm->cmd.forwardmove < 0)
+			speed *= backScale;
+	}
+	else if (pm->cmd.rightmove)
+		speed *= (strafeScale - 1.0f) * 0.75f + 1.0f;
+
+	if (walking)
+		speed *= 0.4f;
+	else if (sprinting)
+		speed *= 1.5f;  // BG_GetSprintSpeedScale, inlined: the server's asks the weapon
+
+	if (ps->weapon.weaponData && ps->weapon.weaponIdx)
+	{
+		if (BG_GetWeaponDef(ps->weapon)->moveSpeedScale > 0.0f && !(ps->pm_flags & PMF_ADS))
+			speed *= PM_GetMoveSpeedScale(pm, BG_GetWeaponDef(ps->weapon));
+		else
+			speed *= BG_GetADSMoveSpeedScale(ps->weapon);
+	}
+	return speed * PM_CmdScaleForStance(pm) * pm->ps->moveSpeedScaleMultiplier;
 }
 #endif
