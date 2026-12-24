@@ -345,6 +345,23 @@ def check_unwind_tables(dll, recon_map):
                  + "\n  ".join(missing[:20]))
 
 
+def runtime_port(build):
+    """enhanced/<build>.tsv: {"skip": {file: why}, "reviewed": {symbol: what differs}}, or None (Store MP, and Zombies,
+    whose replacements have their own tests)."""
+    path = ROOT / "enhanced" / f"{build}.tsv"
+    if not path.exists():
+        return None
+    port = {"skip": {}, "reviewed": {}}
+    for line in path.read_text().splitlines():
+        if line and not line.startswith("#"):
+            kind, what, why = line.split("\t")
+            port[kind][what] = why
+    for rel in port["skip"]:
+        if not (ROOT / "enhanced" / rel).exists():
+            sys.exit(f"{path}: no file enhanced/{rel}")
+    return port
+
+
 def main():
     build = sys.argv[sys.argv.index("--build") + 1] if "--build" in sys.argv else symbols.reference_build()
     enhanced = "--enhanced" in sys.argv
@@ -355,8 +372,8 @@ def main():
     triple = ARCH[arch]["triple"]
     reference = symbols.has_map(build)
     vulkan = "--vulkan" in sys.argv
-    if vulkan and (build not in ("t6mp_msstore", "t6zm_msstore") or not enhanced):
-        sys.exit("--vulkan requires --build t6mp_msstore or t6zm_msstore, and --enhanced")
+    if vulkan and (build not in ("t6mp_msstore", "t6zm_msstore", "t6sp_msstore") or not enhanced):
+        sys.exit("--vulkan requires a Store build and --enhanced")
     # The runtime DLL people run is optimised (-O2; strict aliasing off, as the reconstruction reads the engine's
     # structures through casts the way MSVC allows). The Vulkan build is always: its renderer is the game's hottest
     # code. --optimize does the same for any build (the tests run the Direct3D enhanced build both ways).
@@ -369,8 +386,12 @@ def main():
     units = [("src", p) for p in sorted((ROOT / "src").rglob("*.cpp"))]
     if enhanced:
         units = [("enhanced", p) for p in sorted((ROOT / "enhanced").rglob("*.cpp"))] + units
+    # the campaign's own list: files its enhanced build leaves out, and functions read against its code
+    port = runtime_port(build) if enhanced else None
     for tree, src in units:
         rel = src.relative_to(ROOT / tree)
+        if port and tree == "enhanced" and rel.as_posix() in port["skip"]:
+            continue
         obj = BUILD / "obj" / (tree if tree == "enhanced" else "") / rel.with_suffix(".obj")
         obj.parent.mkdir(parents=True, exist_ok=True)
         flags = [f"-I{ROOT / 'enhanced' / 'include'}"] if enhanced else []
@@ -581,6 +602,8 @@ def main():
                     asm += exe_jump(u, hit[0])
                     hybrid.append(f"{u}\texe-first\t{hit[0]:08X}")
             redirects = [(where(u)[0], u) for u in sorted(enhanced_defs) if where(u) and where(u)[1] == "function"]
+            if port:
+                runtime_link.check_same_code(build, redirects, port["reviewed"])
             runtime_link.check_targets(build, exe_path, pe, redirects)
             asm += runtime_link.redirect_asm(pe, redirects)
             asm += ["\t.text"]

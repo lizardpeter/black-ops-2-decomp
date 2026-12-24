@@ -508,6 +508,11 @@ def propose(p, ours, theirs, at):
             continue
         b = p.ref(v) if p.ref(v) is not None else next(iter(hits))
         exact = p.ref(v) is not None
+        # Only what follows the variable was seen: it is in the variable, or in one Store MP hasn't named after it.
+        # Zombies links its variables in Store MP's order, so either way the distance holds. The campaign doesn't: of
+        # 38 placed so with other evidence to compare, 27 were wrong (r_autopriority: a crash in MainWndProc).
+        if not exact and p.build != "t6zm_msstore":
+            continue
         by = p.by.get((v, b)) if exact else None
         count = sum(p.refs[v].values()) if exact else hits[b]
         for s in at[v]:

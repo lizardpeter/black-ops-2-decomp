@@ -84,10 +84,10 @@ function	name	site	slot	interface	method	receiver	confidence
 1404879E0	WebM_Clear	140487B6A	2	IUnknown	Release	unknown	medium
 1404879E0	WebM_Clear	140487CB7	15	ID3D11DeviceContext	Unmap	dx.context	high
 1404879E0	WebM_Clear	140487CC5	2	IUnknown	Release	unknown	medium
-14048FD20	WebMRTEnc_DisableAsync	14048FDE9	2	IUnknown	Release	store_webmCaptureTexture	high
-14048FD20	WebMRTEnc_DisableAsync	14048FE02	2	IUnknown	Release	store_webmCaptureStaging	high
-14048FD20	WebMRTEnc_DisableAsync	14048FE1B	2	IUnknown	Release	store_webmCaptureStaging+0x8	high
-14048FD20	WebMRTEnc_DisableAsync	14048FE34	2	IUnknown	Release	store_webmCaptureView	high
+14048FD20	store_14048FD20	14048FDE9	2	IUnknown	Release	store_webmCaptureTexture	high
+14048FD20	store_14048FD20	14048FE02	2	IUnknown	Release	store_webmCaptureStaging	high
+14048FD20	store_14048FD20	14048FE1B	2	IUnknown	Release	store_webmCaptureStaging+0x8	high
+14048FD20	store_14048FD20	14048FE34	2	IUnknown	Release	store_webmCaptureView	high
 140490A30	WebM_camera_Enable	140490AF8	15		slot15	[global:1441FC9E8+0x10]	low
 140490A30	WebM_camera_Enable	140490B16	4		slot4	[global:1441FC9E8+0x0]	low
 140490A30	WebM_camera_Enable	140490B23	4		slot4	[global:1441FC9E8+0x0]	low

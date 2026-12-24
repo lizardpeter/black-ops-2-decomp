@@ -4,7 +4,7 @@ name: Vulkan renderer
 # layers (tests/vulkan/test_device.py), the display mode lists keep what they should (tests/vulkan/test_display_modes.py),
 # the late latch's arithmetic and the frame pacer hold (tests/vulkan/camera_latch_runner.cpp), and the Vulkan build
 # compiles for Windows, where the late latch gives the camera the game would have (tests/vulkan/test_latch_scene.py); for
-# both Store builds, multiplayer and Zombies.
+# the three Store builds.
 on:
   workflow_dispatch:
   push:
@@ -16,14 +16,21 @@ on:
       - 'enhanced/include/enhanced/frame_pacer.h'
       - 'enhanced/client/camera_latch.cpp'
       - 'enhanced/client/cl_input.cpp'
+      - 'enhanced/campaign/**'
+      - 'enhanced/t6sp_msstore.tsv'
+      - 'runtime/loader/**'
       - 'tests/vulkan/**'
+      - 'tests/verify_store_ui_build_default.py'
       - 'tools/shaders/**'
       - 'tools/inventory/store_d3d_calls.py'
       - 'tools/build_recon.py'
+      - 'tools/build_runtime.py'
+      - 'tools/runtime_link.py'
       - 'tools/recon/**'
       - 'analysis/t6mp_msstore/d3d/**'
       - 'analysis/t6mp_msstore/shaders/**'
       - 'analysis/t6zm_msstore/d3d/**'
+      - 'analysis/t6sp_msstore/d3d/**'
       - 'analysis/t6zm_msstore/shaders/**'
       - 'records/names.tsv'
       - '.github/workflows/vulkan-renderer.yml'
@@ -44,6 +51,9 @@ jobs:
         run: python tools/inventory/store_d3d_calls.py originals/t6mp_msstore.exe --check
       - name: Zombies' Direct3D call census matches the committed one
         run: python tools/inventory/store_d3d_calls.py originals/t6zm_msstore.exe --build t6zm_msstore --check
+      - run: python tools/fetch_originals.py t6sp_msstore originals --only exe
+      - name: The campaign's Direct3D call census matches the committed one
+        run: python tools/inventory/store_d3d_calls.py originals/t6sp_msstore.exe --build t6sp_msstore --check
   shaders:
     runs-on: ubuntu-24.04
     steps:
@@ -114,3 +124,12 @@ jobs:
       - name: Zombies' enhanced build with the Vulkan renderer's code (Windows x64)
         run: python tools/build_recon.py --build t6zm_msstore --enhanced --vulkan
       - run: python tests/vulkan/test_latch_scene.py --build t6zm_msstore
+      - run: python tools/fetch_originals.py t6sp_msstore originals --only exe
+      - name: The campaign's runtime package (Windows x64), which fails on code the campaign's exe has otherwise
+        run: python tools/build_runtime.py --build t6sp_msstore --vulkan
+      - run: python tests/vulkan/test_latch_campaign.py
+      - name: The loader's change to ui_drawBuildNumber in the three exes
+        run: |
+          mkdir -p /tmp/exes
+          for m in mp zm sp; do ln -s $PWD/originals/t6${m}_msstore.exe /tmp/exes/t6$m.exe; done
+          python tests/verify_store_ui_build_default.py /tmp/exes

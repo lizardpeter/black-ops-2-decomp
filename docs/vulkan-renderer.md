@@ -770,8 +770,8 @@ The player walks, turns, fires and strafes in the Vulkan build, and the match ru
   the monitor holding the window), so the two agree with each other there. That DXGI's order is the same is assumed;
   to be checked on a machine with several monitors.
 
-- **Zombies and campaign.** Everything here is measured on multiplayer. The Zombies and campaign exes have the same
-  renderer at other addresses; their census and shaders follow multiplayer.
+- **Zombies and campaign.** Everything here is measured on multiplayer. Zombies and the campaign have the same renderer at
+  other addresses and use the same code; the campaign has played part of one mission (P0173).
 
 ## Shared renderer SIMD (Store MP and Zombies)
 

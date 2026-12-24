@@ -120,6 +120,7 @@ int Com_FrameWaitPrecise(int maxFps)
 	}
 }
 
+#ifndef T6_STORE_SP  // the campaign's frame: enhanced/campaign/common_sp.cpp
 #ifdef T6_STORE_ZM
 void Content_UpdateUnreleasedPack();  // P0150, enhanced/qcommon/content_store.cpp
 #endif
@@ -169,6 +170,7 @@ void Com_Frame_Try_Block_Function()
 	FrameTiming_Add(FRAME_TIMING_MAIN_FRAME, frameStart);
 	FrameTiming_EndFrame();
 }
+#endif
 #include "database/db_registry.h"
 #include "enhanced/local_demonware.h"
 #include "universal/q_shared.h"
@@ -183,32 +185,47 @@ void SV_SnapshotRate_Register();  // enhanced/server_mp/sv_main_mp.cpp
 
 void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configFile)
 {
-	Cbuf_AddText(localClientNum, "exec default_mp.cfg\n");
 	char controls[64];
+#ifdef T6_STORE_SP  // 140368190
+	Cbuf_AddText(localClientNum, "exec default.cfg\n");
+	Com_sprintf(controls, sizeof(controls), "default_controls_%s.cfg", store_14420E670);
+	if (DB_FindXAssetHeader(ASSET_TYPE_RAWFILE, controls, true, -1).data)
+		Cbuf_AddText(localClientNum, va("exec %s\n", controls));
+	else
+		Cbuf_AddText(localClientNum, "exec default_controls.cfg\n");
+#else
+	Cbuf_AddText(localClientNum, "exec default_mp.cfg\n");
 	Com_sprintf(controls, sizeof(controls), "default_mp_controls_%s.cfg",
 	            Com_IsDedicatedServer() ? "english" : store_14420E670);
 	if (DB_FindXAssetHeader(ASSET_TYPE_RAWFILE, controls, true, -1).data)
 		Cbuf_AddText(localClientNum, va("exec %s\n", controls));
 	else
 		Cbuf_AddText(localClientNum, "exec default_mp_controls.cfg\n");
+#endif
 	if (configFile)
 		Cbuf_AddText(localClientNum, va("exec %s\n", configFile));
 #ifdef T6_STORE_ZM
 	Cbuf_AddText(localClientNum, va("binds %s\n", "bindings_zm.bdg"));
+#elif defined(T6_STORE_SP)
+	Cbuf_AddText(localClientNum, va("binds %s\n", "bindings_sp.bdg"));
 #else
 	Cbuf_AddText(localClientNum, va("binds %s\n", "bindings_mp.bdg"));
 #endif
 	Cbuf_AddText(localClientNum, va("updateMustHaveBindings\n"));
+#ifndef T6_STORE_SP  // no names, snapshots, Theater or unlocks in the campaign
 	OfflinePlayerName_Register();  // P0025, so the file can set it
 	SV_SnapshotRate_Register();  // P0060, likewise
 	_Dvar_RegisterString("t6_videosFolder", LocalDemonware_VideosFolder(), 0);  // P0139, for Theater's message
 #ifndef T6_STORE_ZM
 	UnlockAll_Register();  // P0134, the unlockall command
 #endif
+#endif
 	EnhancedConfig_AddToBuffer(localClientNum);
 	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));
 	Cbuf_Execute(localClientNum, Com_LocalClient_GetControllerIndex(localClientNum));
+#ifndef T6_STORE_SP
 	OfflinePlayerName_UpdateAtStartup();
+#endif
 }
 
 #endif

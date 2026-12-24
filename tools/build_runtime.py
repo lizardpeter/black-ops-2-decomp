@@ -4,7 +4,7 @@
     python3 tools/build_runtime.py --build t6mp_msstore
     python3 tools/build_runtime.py --build t6zm_msstore
 
-- t6_enhanced.dll (MP) or t6_enhanced_zm.dll (ZM), with the runtime
+- t6_enhanced.dll (MP), t6_enhanced_zm.dll (ZM) or t6_enhanced_sp.dll (campaign, --vulkan only), with the runtime
   link's exe-first thunks, redirect table and checks (tools/runtime_link.py).
 - XINPUT1_4.dll: the loader (runtime/loader): forwards XInput to the system DLL, selects the enhanced DLL
   for the supported exe, and applies its redirects.
@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tests" / "differential"))
-TARGETS = {"t6mp_msstore": "t6_enhanced.dll", "t6zm_msstore": "t6_enhanced_zm.dll"}
+TARGETS = {"t6mp_msstore": "t6_enhanced.dll", "t6zm_msstore": "t6_enhanced_zm.dll", "t6sp_msstore": "t6_enhanced_sp.dll"}
 LOADER = ROOT / "runtime" / "loader"
 TRIPLE = "--target=x86_64-pc-windows-msvc"
 
@@ -99,8 +99,8 @@ def main():
     build = args.build
     if args.renderer_native and build != "t6mp_msstore":
         parser.error("--renderer-native is only available for t6mp_msstore")
-    if args.vulkan and build not in ("t6mp_msstore", "t6zm_msstore"):
-        parser.error("--vulkan is only available for the Store builds (t6mp_msstore, t6zm_msstore)")
+    if build == "t6sp_msstore" and not args.vulkan:
+        parser.error("the campaign has the Vulkan build only (--vulkan)")
     exe = pefile.PE(str(original_exe(build)), fast_load=True)
     out = ROOT / "build" / build / ("runtime-vulkan" if args.vulkan else "runtime")
     dll_name = TARGETS[build]
