@@ -29,6 +29,9 @@ extern const dvar_t *ui_mapname;
 extern const dvar_t *ui_gametype;
 extern const dvar_t *sv_running;
 void Dvar_SetBoolFromSource(const dvar_t *dvar, bool value, DvarSetSource source);
+bool PartyHost_PlayerJustConnected(PartyData_s *party, ClientNum_t memberIndex);
+bool Voice_RegisterRemotePlayer(ControllerIndex_t controllerIndex, SessionData *session, unsigned long long xuid,
+	ClientNum_t clientNum);
 void PartyHost_StoreMapVoteStats(ControllerIndex_t controllerIndex, const char *mapname);
 void Party_SendNewLobbyToAddr(PartyData_s *party, XSESSION_INFO *sessionInfo, int publicSlots, int privateSlots,
 	int partyId, unsigned int challenge, netadr_t addr, int isDedicated);
@@ -501,6 +504,62 @@ void PartyHost_EnterStartReadyState(PartyData_s *party, ControllerIndex_t localC
 		(winner == VOTED_ROTATIONAL_MAP || winner == VOTED_PREVIOUS_MAP) && Com_GameMode_IsMode(GAMEMODE_PUBLIC_MATCH))
 		PartyHost_StoreMapVoteStats(localControllerIndex, mapname);
 	PartyHost_GamestateChanged(party, "EnterStartReadyState");
+}
+
+// 00521D90  client_mp/partyhost.cpp:370 (1401DB390)
+void PartyHost_ClearMembers(PartyData_s *party)
+{
+	for (int i = 0; i < MAX_PARTY_MEMBERS; ++i)
+	{
+		memset(&party->partyMembers[i], 0, sizeof(party->partyMembers[i]));
+		memset(&party->memberLeagueData[i], 0, sizeof(party->memberLeagueData[i]));
+	}
+}
+
+// 0052B6D0  client_mp/partyhost.cpp (1401DEF50): everyone on a player's machine leaves with them
+void PartyHost_RemoveAllPartyMembersAtSlotAddress(PartyData_s *party, ClientNum_t memberIndex, bool tellThem,
+	const char *reason)
+{
+	if (party->partyMembers[memberIndex].status <= 2)
+		return;
+	const netadr_t addr = Party_MemberAddr(party, memberIndex);
+	for (int i = 0; i < MAX_PARTY_MEMBERS; ++i)
+	{
+		if (party->partyMembers[i].status <= 2)
+			continue;
+		const netadr_t memberAddr = Party_MemberAddr(party, i);
+		Com_IsDedicatedServer();  // left of the server's choice of comparison (Com_UseRawUDP), its answer unused
+		if (!NET_CompareBaseAdrSigned(&addr, &memberAddr))
+			PartyHost_RemovePlayer(party, (ClientNum_t)i, tellThem, reason);
+	}
+}
+
+// qcommon/com_clients.cpp (inlined): the controller of a packet's local address
+static inline ControllerIndex_t Com_NetworkID_GetControllerIndex(netsrc_t networkID)
+{
+	if (networkID == NS_SERVER)
+		return Com_LocalClient_GetControllerIndex(Com_LocalClients_GetPrimary());
+	for (int i = 0; i < MAX_LOCAL_CLIENTS; ++i)
+	{
+		if (clientGameStates[i].networkID == networkID)
+			return clientGameStates[i].controllerIndex;
+	}
+	return INVALID_CONTROLLER_PORT;
+}
+
+// 0052B7D0  client_mp/partyhost.cpp (1401DFEE0): a player is there, or there again
+void PartyHost_MarkPacketReceivedForClients(PartyData_s *party, netadr_t from)
+{
+	const ClientNum_t slot = Party_FindMember(party, from);
+	if (slot < 0)
+		return;
+	PartyMember &member = party->partyMembers[slot];
+	member.lastPacketTime = Sys_Milliseconds();
+	if (member.status != 1 || !PartyHost_PlayerJustConnected(party, slot))
+		return;
+	Voice_RegisterRemotePlayer(Com_NetworkID_GetControllerIndex(party->currentHost.addr.localNetID), party->session,
+		member.player, slot);
+	PartyHost_MemberInfoChanged(party, slot);
 }
 
 #endif

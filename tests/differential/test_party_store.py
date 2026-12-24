@@ -256,6 +256,32 @@ def entries(w, rnd):
     w.u32(0x143ED8224, rnd.choice((0, 1, 1)))
 
 
+def timed_out(w, rnd):
+    """Our own xuid, mostly in the session; whether a migration runs; the host's address shared by some members."""
+    ours = rnd.choice(XUIDS)
+    w.u64(0x1430526B8, ours)
+    w.u64(0x1430526B8 + 0x1170, ours)
+    w.u32(0x143C4A770, rnd.choice((0, 0, 1, 3, 4, 5)))  # s_migrateClientData.clientState
+    for k, at in enumerate((LOBBY_DATA, PARTY_DATA, OTHER)):
+        for i in range(19):
+            w.u8(SESSIONS + 0x2000 * k + 0x68 + 0x48 * i, rnd.choice((0, 1, 1)))
+
+
+def random_source(mu):
+    return S["rnd"].choice((0, 7, 1 << 31, 0xFFFFFFFF))
+
+
+def networks(w, rnd):
+    w.u32(CLIENTS + 0x10, rnd.randrange(2))  # networkID
+    w.u32(0x140A53D88, 0)                    # primaryLocalClient
+
+
+def lobby_menu(w, rnd):
+    w.u32(0x140E61798, rnd.choice((0, 3, 4, 10)))   # clientUIActives[0].connectionState
+    w.u32(0x1425A3308, rnd.choice((0, 0, 2)))       # demo.state
+    w.u32(0x14212560C, rnd.choice((0, 1, 2, 3)))    # the menu that is up
+
+
 XUID_READ = {"MSG_ReadInt64": lambda mu: S["rnd"].choice(XUIDS)}
 
 
@@ -383,4 +409,19 @@ CASES = [
     party("PartyHost_EnterStartReadyState", "PCi", seeds=600, dvars={0x142126558: STRING, 0x140E628B8: BOOL},
           fakes={**SET_VARIANT, "Party_GetVetoCount": lambda mu: S["rnd"].randrange(3)},
           calls={"Dvar_SetVariant": "v:qxi", "PartyHost_GamestateChanged": "v:q"}, more=entries),
+    party("PartyClient_CountMembers", "P"),
+    party("Party_CountMembersAtAddr", "Pai", seeds=600, fields={0xA098: (1, 1, 0), 0xA094: (1, 1, 0)}),
+    party("Party_GetConnectivityBitsForAddress", "Pa", seeds=1500),
+    # jitters of 0 divide by zero
+    party("Party_SetLastSessionSearch", "P", dvars={0x140E631C8: ((6, 5), (6, 5000), (6, -3), *INT)},
+          calls={"getRandomUInt@bdTrulyRandomImpl": "i:q"}, fakes={"getRandomUInt@bdTrulyRandomImpl": random_source}),
+    party("PartyClient_CleanUpInviteSessions", "P", more=lambda w, rnd: w.u8(0x142269D0A, rnd.choice((0, 1, 1)))),
+    party("Party_JoinAttemptFailed", "PCs", strings=(b"reason",), calls={"Com_Error": "v:iss"}),
+    # 1401C7A1B: Sys_Milliseconds' first call, which can't happen in the second of its two inlined copies
+    party("PartyClient_HostTimedOut", "PCs", more=timed_out, seeds=1500,
+          fakes={"PartyMigrate_IsEnabled": lambda mu: S["rnd"].random() < 0.9}),
+    party("PartyClient_SwitchToLobby", "Cibbss", more=lobby_menu, seeds=400, strings=(b"a.cfg", b"b.cfg", None)),
+    party("PartyHost_ClearMembers", "P", seeds=5),
+    party("PartyHost_RemoveAllPartyMembersAtSlotAddress", "Pnbs", seeds=600),
+    party("PartyHost_MarkPacketReceivedForClients", "Pa", fakes=FIND, seeds=600, more=networks),
 ]

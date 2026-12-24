@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "client/client.h"
 #include "client_mp/party_local.h"
 #include "ddl/ddl.h"
 #include "ddl/ddl_state.h"
@@ -52,6 +53,25 @@ extern unsigned char store_profileBuffers[][0x7D3];  // name made up: the player
 extern ddlState_t store_profileRootState;            // name made up: the root of the profile's DDL
 // name made up (1403370E0): changes a profile variable and does what goes with some of them
 bool Store_SetProfileInt(ControllerIndex_t controllerIndex, ddlState_t *state, int value, unsigned char *buffer);
+extern const dvar_t *party_mergingJitter;
+extern bool g_acceptingInvite;
+extern "C" int store_uiRefresh_menuType;
+void sub_1404071C0(LocalClientNum_t localClientNum, int menu);  // UI_SetActiveMenu
+void Cbuf_ExecuteBuffer(LocalClientNum_t localClientNum, ControllerIndex_t controllerIndex, itemDef_s *item,
+	const char *buffer);
+
+// The DemonWare library's (demonware/)
+template <class T>
+class bdSingleton
+{
+public:
+	static T *getInstance();
+};
+class bdTrulyRandomImpl
+{
+public:
+	unsigned int getRandomUInt() const;
+};
 void Party_SetVoiceConnectivityBits(LocalClientNum_t localClientNum, SessionData *session, unsigned int bits);
 
 // 00501840  client_mp/party_local.h:161 (1401A7860)
@@ -453,6 +473,161 @@ void PartyClient_HandlePartyPrivacyMsg(PartyData_s *party, ControllerIndex_t loc
 			Store_SetProfileInt(localControllerIndex, &state, privacyStatus, store_profileBuffers[localControllerIndex]);
 	}
 	party->privacyStatus = privacyStatus;
+}
+
+// 00515D50  client_mp/party.cpp:876 (1401C5330): the players, without those whose special flag 2 is set
+int PartyClient_CountMembers(PartyData_s *party)
+{
+	if (!party->inParty)
+		return 0;
+	int count = 0;
+	for (int i = 0; i < MAX_PARTY_MEMBERS; ++i)
+		count += party->partyMembers[i].status > 2 && !(party->partyMembers[i].specialFlags & 2);
+	return count;
+}
+
+// 00515E50  client_mp/party.cpp:934 (1401C5760): the players from a slot on whose machine has this address
+int Party_CountMembersAtAddr(PartyData_s *party, netadr_t addr, int startSlot)
+{
+	if (!party->party_systemActive || !party->inParty)
+		return 0;
+	int count = 0;
+	for (int i = startSlot; i < MAX_PARTY_MEMBERS; ++i)
+	{
+		const PartyMember &member = party->partyMembers[i];
+		if (member.status <= 2)
+			continue;
+		if ((addr.type == NA_LOOPBACK && member.platformAddr.netAddr.type == NA_LOOPBACK) ||
+			!NET_CompareBaseAdrSigned(&addr, &member.platformAddr.netAddr))
+			++count;
+	}
+	return count;
+}
+
+// client_mp/party.cpp (1401CE2D0, the loop of the server's 00518550): a bit for each member, or reserved slot, at an
+// address
+unsigned int Party_GetConnectivityBitsForAddress(PartyData_s *party, netadr_t addr)
+{
+	unsigned int bits = 0;
+	for (int i = 0; i < MAX_PARTY_MEMBERS; ++i)
+	{
+		const PartyMember &member = party->partyMembers[i];
+		if (member.status > 1 && !NET_CompareBaseAdrSigned(&addr, &member.platformAddr.netAddr))
+			bits |= 1u << i;
+	}
+	return bits;
+}
+
+// Name made up (1401C6A50, the end of the server's Party_ClearJoinParty 0051BE60): when lobbies may merge next. Divides
+// by party_mergingJitter.
+void Party_SetLastSessionSearch(PartyData_s *party)
+{
+	const unsigned int jitter = Dvar_GetInt(party_mergingJitter);
+	const unsigned int delay = bdSingleton<bdTrulyRandomImpl>::getInstance()->getRandomUInt() % jitter;
+	party->mergeData.lastSessionSearch = delay + Sys_Milliseconds();
+}
+
+// 0051BE60  client_mp/party.cpp:1427 (inlined)
+static inline void Party_ClearJoinParty(PartyData_s *party)
+{
+	party->joiningAnotherParty = 0;
+	party->localPlayerFlags[0] &= ~1;
+	Party_SetLastSessionSearch(party);
+}
+
+// 0051BEE0  client_mp/party.cpp:1442 (1401C6B00): an invitation we were taking up is off, and the other party's session
+// with it
+void PartyClient_CleanUpInviteSessions(PartyData_s *party)
+{
+	if (!g_acceptingInvite)
+		return;
+	PartyData_s *other = &g_lobbyData;
+	if (party == &g_lobbyData)
+	{
+		if (g_partyData.inParty)
+			return;
+		other = &g_partyData;
+	}
+	Party_ClearJoinParty(other);
+	other->session->dyn.sessionHandle = false;
+	memset(&other->session->dyn.sessionInfo, 0, sizeof(other->session->dyn.sessionInfo));
+}
+
+// 0051C960  client_mp/party.cpp:2409 (1401C89B0)
+void Party_JoinAttemptFailed(PartyData_s *party, ControllerIndex_t localControllerIndex, const char *reason)
+{
+	const netadr_t addr = party->potentialHost.addr;
+	NET_OutOfBandPrint(NS_SERVER, addr, va("%idis", party->partyId));
+	PartyClient_CleanUpInviteSessions(party);
+	Party_StopParty(party, false);
+	Party_ClearJoinParty(party);
+	Com_Error(ERR_DROP, "%s", reason);
+}
+
+// 0051F8E0  client_mp/party.cpp:1781 (1401C7770): the host is gone. In a public lobby the others look for a new one;
+// anywhere else, or for a member the session doesn't know, that is the end of it.
+void PartyClient_HostTimedOut(PartyData_s *party, ControllerIndex_t localControllerIndex, const char *reason)
+{
+	if (!PartyMigrate_IsEnabled(party))
+	{
+		PartyClient_DisconnectFromHost(party, localControllerIndex, reason ? reason : "@XBOXLIVE_PARTYENDED", false, true);
+		return;
+	}
+	// Live_GetOurClientNum, inlined
+	int ourClientNum = 0;
+	while (ourClientNum < MAX_PARTY_MEMBERS && !(party->session->dyn.users[ourClientNum].registered &&
+		party->session->dyn.users[ourClientNum].xuid == s_winUserData[localControllerIndex].xuid))
+		++ourClientNum;
+	if (ourClientNum >= MAX_PARTY_MEMBERS)
+	{
+		Party_StopParty(party, false);
+		return;
+	}
+	const ClientNum_t hostNum = party->currentHost.hostNum;
+	if (PartyMigrate_MigrateActive(party, localControllerIndex))
+	{
+		if (party->session->dyn.users[hostNum].registered)
+			PartyClient_RemovePartyMember(party, hostNum, false);
+		return;
+	}
+	// PartyClient_RemoveAllPartyMembersAtSlotAddress, inlined
+	const netadr_t hostAddr = party->partyMembers[hostNum].platformAddr.netAddr;
+	if (party->partyMembers[hostNum].status)
+	{
+		for (int i = 0; i < MAX_PARTY_MEMBERS; ++i)
+		{
+			if (party->partyMembers[i].status > 2 &&
+				!NET_CompareBaseAdrSigned(&hostAddr, &party->partyMembers[i].platformAddr.netAddr))
+				PartyClient_RemovePartyMember(party, (ClientNum_t)i, false);
+		}
+	}
+	if (party->currentHost.isDedicated)
+		party->currentHost.isDedicated = false;
+	Party_SetMigrateActive(party, true);
+	if (!PartyMigrate_MigrateActive(party, localControllerIndex))
+		PartyClient_DisconnectFromHost(party, localControllerIndex, reason ? reason : "@XBOXLIVE_PARTYENDED", false, true);
+	party->currentHost.lastPacketTime = 0;
+}
+
+// 00517CB0  client_mp/party.cpp:3807 (1401CB5E0): shows a lobby's menu, with its config files run first when asked to
+void PartyClient_SwitchToLobby(ControllerIndex_t localControllerIndex, int menu, bool resetDvars, bool runRules,
+	const char *configFile, const char *secondConfigFile)
+{
+	if (resetDvars)
+	{
+		s_canSetConfigDvars = true;
+		Cbuf_ExecuteBuffer(Com_ControllerIndex_GetLocalClientNum(localControllerIndex), localControllerIndex, nullptr,
+			va("exec %s", configFile));
+		if (secondConfigFile)
+			Cbuf_ExecuteBuffer(Com_ControllerIndex_GetLocalClientNum(localControllerIndex), localControllerIndex, nullptr,
+				va("exec %s", secondConfigFile));
+		if (runRules)
+			Playlist_RunRules(localControllerIndex, g_lobbyData.lastEntries[g_lobbyData.currentEntry]);
+		s_canSetConfigDvars = false;
+	}
+	if (clientUIActives[0].connectionState < CA_CONNECTING && !Demo_IsPlaying() &&
+		(store_uiRefresh_menuType != menu || resetDvars))
+		sub_1404071C0(Com_ControllerIndex_GetLocalClientNum(localControllerIndex), menu);
 }
 
 #endif

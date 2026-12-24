@@ -96,6 +96,14 @@ void Party_SetMigrateActive(PartyData_s *party, bool state)
 	s_migrateClientData.clientState = MIGRATE_CLIENT_IDLE;
 }
 
+// 0052F360  client_mp/partymigrate.cpp:981 (inlined, e.g. PartyClient_HostTimedOut 1401C7770)
+bool PartyMigrate_MigrateActive(PartyData_s *party, ControllerIndex_t localControllerIndex)
+{
+	(void)localControllerIndex;
+	return !party->partyId && (s_migrateClientData.clientState == MIGRATE_ACTIVE ||
+		s_migrateClientData.clientState == MIGRATE_BECOMING_HOST);
+}
+
 // 00530200  client_mp/partymigrate.cpp:1741 (1401EFDA0)
 // The host asks everyone to find a better one.
 void PartyMigrate_RequestFindBestHost(PartyData_s *party, ControllerIndex_t localControllerIndex)

@@ -30,6 +30,24 @@ inline int NET_CompareAdrSigned(const netadr_t *a, const netadr_t *b)
 	return difference;
 }
 
+// 006D1B20  qcommon/net_chan.cpp:1294 (inlined, with skipLocalClient): the same machine. A loopback or bot address is
+// its port; an internet one leaves the port out.
+inline int NET_CompareBaseAdrSigned(const netadr_t *a, const netadr_t *b)
+{
+	if (a->type != b->type)
+		return a->type - b->type;
+	if (a->type == NA_LOOPBACK || a->type == NA_BOT)
+		return a->port - b->port;
+	if (a->type != NA_IP)
+		return 0;
+	if (a->serverID != b->serverID)
+		return a->serverID - b->serverID;
+	int difference = 0;
+	for (int i = 0; i < 4 && !difference; ++i)
+		difference = a->ip[i] - b->ip[i];
+	return difference;
+}
+
 // 006D1E20  qcommon/net_chan.cpp:1392 (inlined)
 inline int NET_CompareAdr(const netadr_t &a, const netadr_t &b)
 {
@@ -111,6 +129,9 @@ enum voteWinner_e
 };
 int Party_GetVetoCount(PartyData_s *party, voteWinner_e voteType);
 int PartyUI_CountTeamMembers(PartyData_s *party, int team);  // partyui.cpp
+void PartyClient_RemovePartyMember(PartyData_s *party, ClientNum_t memberIndex, bool swapping);
+void PartyClient_CleanUpInviteSessions(PartyData_s *party);
+void Party_SetLastSessionSearch(PartyData_s *party);  // name made up
 void Party_JoinAttemptFailed(PartyData_s *party, ControllerIndex_t localControllerIndex, const char *reason);
 
 // partyhost.cpp
@@ -130,6 +151,7 @@ void PartyHost_SetLeagueDataState(PartyData_s *party, int memberIndex, LeagueDat
 void PartyMigrate_HostRead(PartyData_s *party, ControllerIndex_t localControllerIndex, msg_t *msg, netadr_t from);
 bool PartyMigrate_IsEnabled(PartyData_s *party);
 void Party_SetMigrateActive(PartyData_s *party, bool state);
+bool PartyMigrate_MigrateActive(PartyData_s *party, ControllerIndex_t localControllerIndex);
 
 // elsewhere
 void Demo_End(bool showEndMessage);

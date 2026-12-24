@@ -4250,4 +4250,15 @@ t6mp_msstore	1405E24A0	matches	src/demo/demo_party_store.cpp	Demo_IsClipPreviewR
 t6mp_msstore	1405F6F10	matches	src/demo/demo_party_store.cpp	Demo_GetTimeScaleModeNameForDollyCamMarker; tests/differential/test_client_store.py
 t6mp_msstore	1406F52E0	matches	src/client/splitscreen.cpp	CL_LocalClient_SetActive; tests/differential/test_client_store.py
 t6mp_msstore	1406F5360	matches	src/client/splitscreen.cpp	CL_ControllerIndex_GetUsername; tests/differential/test_client_store.py
+t6mp_msstore	1401C5330	matches	src/client_mp/party_store.cpp	PartyClient_CountMembers; tests/differential/test_party_store.py
+t6mp_msstore	1401C5760	matches	src/client_mp/party_store.cpp	Party_CountMembersAtAddr; tests/differential/test_party_store.py
+t6mp_msstore	1401C6A50	matches	src/client_mp/party_store.cpp	Party_SetLastSessionSearch; tests/differential/test_party_store.py
+t6mp_msstore	1401C6B00	matches	src/client_mp/party_store.cpp	PartyClient_CleanUpInviteSessions; tests/differential/test_party_store.py
+t6mp_msstore	1401C7770	matches	src/client_mp/party_store.cpp	PartyClient_HostTimedOut; tests/differential/test_party_store.py
+t6mp_msstore	1401C89B0	matches	src/client_mp/party_store.cpp	Party_JoinAttemptFailed; tests/differential/test_party_store.py
+t6mp_msstore	1401CB5E0	matches	src/client_mp/party_store.cpp	PartyClient_SwitchToLobby; tests/differential/test_party_store.py
+t6mp_msstore	1401CE2D0	matches	src/client_mp/party_store.cpp	Party_GetConnectivityBitsForAddress; tests/differential/test_party_store.py
+t6mp_msstore	1401DB390	matches	src/client_mp/partyhost_store.cpp	PartyHost_ClearMembers; tests/differential/test_party_store.py
+t6mp_msstore	1401DEF50	matches	src/client_mp/partyhost_store.cpp	PartyHost_RemoveAllPartyMembersAtSlotAddress; tests/differential/test_party_store.py
+t6mp_msstore	1401DFEE0	matches	src/client_mp/partyhost_store.cpp	PartyHost_MarkPacketReceivedForClients; tests/differential/test_party_store.py
 t6zm_msstore	140705A00	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py
