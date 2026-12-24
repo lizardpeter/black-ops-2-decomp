@@ -388,7 +388,8 @@ impl Accounts {
         }
         if name == PUBLIC_PROFILE && data.len() == 8 + 1024 && data.starts_with(b"T6PP") {
             let version = i32::from_le_bytes(data[4..8].try_into().unwrap());
-            transaction.execute("INSERT OR REPLACE INTO profiles VALUES (?1, ?2, ?3)", params![id, version, &data[8..]])?;
+            let profile = params![id, version, &data[8..]];
+            transaction.execute("INSERT OR REPLACE INTO profiles VALUES (?1, ?2, ?3)", profile)?;
         }
         transaction.commit()?;
         Ok(Ok(Answer { count: 0, results: Vec::new() }))
@@ -500,11 +501,13 @@ impl Accounts {
     }
 
     fn rows_by_pairs(&self, r: &mut Reader) -> rusqlite::Result<Option<Answer>> {
-        let Some(users) = r.u32().filter(|n| *n <= 128).and_then(|n| (0..n).map(|_| r.u64()).collect::<Option<Vec<_>>>())
+        let count = r.u32().filter(|n| *n <= 128);
+        let Some(users) = count.and_then(|n| (0..n).map(|_| r.u64()).collect::<Option<Vec<_>>>())
         else {
             return Ok(None);
         };
-        let Some(boards) = r.u32().filter(|n| *n <= 64).and_then(|n| (0..n).map(|_| r.u32()).collect::<Option<Vec<_>>>())
+        let count = r.u32().filter(|n| *n <= 64);
+        let Some(boards) = count.and_then(|n| (0..n).map(|_| r.u32()).collect::<Option<Vec<_>>>())
         else {
             return Ok(None);
         };
@@ -784,7 +787,8 @@ mod tests {
         put_u32(&mut ask, 50);
         let answer = t.ask(BOB, 2, (STATS, 4), &ask).unwrap().unwrap();
         let mut r = Reader::new(&answer);
-        for (user, rating, rank, name, columns) in [(BOB, 200, 1, "Bob", &[5][..]), (ALICE, 100, 2, "Alice", &[1, -2])] {
+        let rows = [(BOB, 200, 1, "Bob", &[5][..]), (ALICE, 100, 2, "Alice", &[1, -2])];
+        for (user, rating, rank, name, columns) in rows {
             assert_eq!((r.u64(), r.i64(), r.u64()), (Some(user), Some(rating), Some(rank)));
             assert_eq!(r.string(), Some(name));
             assert!((5..60).contains(&r.u32().unwrap()));

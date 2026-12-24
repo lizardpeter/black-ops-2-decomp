@@ -1,8 +1,8 @@
-"""P0180, P0181 and P0182: the player's account on the online server. The key is made once and kept, every request is signed
-with it (checked here with another ECDSA) for the server's run and time and never for the same time twice, and nothing
-secret is traced. Files that change go to the server once each, as they are then; a PC without the leaderboards gets
-the server's; with no server, no key or another's key nothing is sent and the game's own service answers. The friends table is filled from the server's
-list."""
+"""P0180, P0181 and P0182: the player's account on the online server. The key is made once and kept, every request is
+signed with it (checked here with another ECDSA) for the server's run and time and never for the same time twice, and
+nothing secret is traced. Files that change go to the server once each, as they are then; a PC without the leaderboards
+gets the server's; with no server, no key or another's key nothing is sent and the game's own service answers. The
+friends table is filled from the server's list."""
 import struct
 
 from cryptography.exceptions import InvalidSignature
@@ -112,7 +112,8 @@ class Game:
             return at
 
         def algorithm(mu):
-            mu.mem_write(mu.reg_read(RCX), struct.pack("<Q", {"SHA256": 1, "ECDSA_P256": 2}[wide(mu, mu.reg_read(RDX))]))
+            algorithm = {"SHA256": 1, "ECDSA_P256": 2}[wide(mu, mu.reg_read(RDX))]
+            mu.mem_write(mu.reg_read(RCX), struct.pack("<Q", algorithm))
 
         def generate(mu):
             assert (mu.reg_read(RCX), mu.reg_read(R8) & 0xFFFFFFFF) == (2, 256)
@@ -180,7 +181,8 @@ class Game:
         nothing = model(1)(lambda mu: 0)
         self.ctx.imports({
             "bcrypt.dll!BCryptOpenAlgorithmProvider": model(4)(algorithm),
-            "bcrypt.dll!BCryptGenerateKeyPair": model(4)(generate), "bcrypt.dll!BCryptFinalizeKeyPair": model(2)(lambda _: 0),
+            "bcrypt.dll!BCryptGenerateKeyPair": model(4)(generate),
+            "bcrypt.dll!BCryptFinalizeKeyPair": model(2)(lambda _: 0),
             "bcrypt.dll!BCryptExportKey": model(7)(export), "bcrypt.dll!BCryptImportKeyPair": model(7)(import_),
             "bcrypt.dll!BCryptDestroyKey": nothing, "bcrypt.dll!BCryptCreateHash": model(7)(create),
             "bcrypt.dll!BCryptHashData": model(4)(add), "bcrypt.dll!BCryptFinishHash": model(4)(finish),

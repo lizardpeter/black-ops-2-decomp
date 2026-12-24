@@ -353,7 +353,8 @@ def check_motd():
         assert "\\" not in text, "the message of the day has an escape the parser would keep as written"
         pairs = json.loads(text, object_pairs_hook=list)
         header = {"version", "motdVersion", "singleView", "expiration", "imageCategory"}
-        assert {k for k, _ in pairs[:5]} == header and pairs[5][0] == "data" and len(pairs) in (6, 7), [k for k, _ in pairs]
+        names = [k for k, _ in pairs]
+        assert set(names[:5]) == header and names[5] == "data" and len(names) in (6, 7), names
         fields = dict(pairs[:5])
         assert fields["version"] == 3 and fields["motdVersion"] >= 1 and fields["expiration"] > 2_000_000_000
         limits = {"title": 64, "message": 1024, "image": 32, "action": 31, "actionContext": 32, "actionString": 32}
@@ -613,6 +614,36 @@ def lobby_task(svc, key, plain):
     if len(reply) < 31:
         return status, 0, b""  # no results
     return status, struct.unpack_from("<I", reply, 27)[0], reply[31:]
+
+
+def check_player_counts(svc, key):
+    """P0183: with an online server the player's groups go to it and its counts are the menus'; when it refuses, the
+    local player's own."""
+    def u32(v): return b"\x08" + struct.pack("<I", v)
+
+    def ids(*groups):
+        return b"\x6c\x08" + struct.pack("<II", 4 * len(groups), len(groups)) + struct.pack(f"<{len(groups)}I", *groups)
+
+    def task(number, args):
+        return lobby_task(svc, key, bytes([0x1C, 3, number]) + args)
+
+    def asked():
+        out = C.create_string_buffer(256)
+        size = svc.lib.TestOnlineAsked(out, len(out))
+        return out.raw[:size]
+    own = task(1, ids(0, 293)), task(4, ids(0, 293))
+    counts = u32(0) + u32(12) + u32(293) + u32(3)
+    good, refused = struct.pack("<II", 0, 2) + counts, struct.pack("<II", 1, 0)
+    svc.lib.TestOnline(good, len(good))
+    assert task(1, ids(0, 293)) == own[0] and asked().startswith(b"\x1c\1" + ids(0, 293)), asked()
+    status, count, results = task(4, ids(0, 293))
+    assert (status, count, results[:len(counts)]) == (0, 2, counts), results
+    assert asked().startswith(b"\x1c\4" + ids(0, 293)), asked()
+    svc.lib.TestOnline(refused, len(refused))
+    assert (task(1, ids(0, 293)), task(4, ids(0, 293))) == own
+    svc.lib.TestOnline(None, 0)
+    assert task(4, ids(0, 293)) == own[1] and not own[1][2].startswith(counts)
+    print("player counts: the online server's, or the local player's", flush=True)
 
 
 def check_fileshare(svc, key):
@@ -1136,6 +1167,7 @@ def main(exe, write=False):
         check_store_items()
         check_motd()
         check_codtv()
+        check_player_counts(svc, traffic.KEY)
         check_fileshare(svc, traffic.KEY)
         check_films(svc, traffic.KEY)
         check_leaderboards(svc, traffic.KEY)

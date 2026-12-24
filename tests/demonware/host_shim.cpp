@@ -1,6 +1,7 @@
 // tests/demonware: the local Demonware service's protocol core (enhanced/demonware/local_service.cpp) built for the
 // host, with its platform functions supplied by test_local_service.py through these callbacks.
 #include "enhanced/local_service.h"
+#include "enhanced/local_service_core.h"
 
 #include <cstdlib>
 #include <cstring>
@@ -35,6 +36,8 @@ static FolderFn s_folder;
 static LocationFn s_location;
 static AccountWriteFn s_writeAccount;
 static NameFn s_name;
+static bool s_online;  // an online server that answers
+static std::string s_asked, s_answer;
 
 extern "C" void Setup(DesFn des, HmacFn hmac, IvFn iv, RandomFn random, ClockFn clock, TraceFn trace, ReadFn read,
                       WriteFn write, FolderFn folder, LocationFn location, AccountWriteFn writeAccount, NameFn name)
@@ -52,8 +55,17 @@ bool TripleDesCbc(bool encrypt, const u8 key[keySize], const u8 iv[8], u8 *data,
 }
 bool HmacSha1(const u8 *key, unsigned n, const u8 *data, unsigned size, u8 out[20]) { return s_hmac(key, n, data, size, out); }
 void InitialVector(unsigned seed, u8 iv[24]) { s_iv(seed, iv); }
-// no online server (tests/enhanced/test_online_account.py has one)
-bool OnlineTask(u8, u8, const u8 *, unsigned, core::Reply &) { return false; }
+// no online server unless TestOnline says so; the account's tasks are in tests/enhanced/test_online_account.py
+bool OnlineTask(u8 service, u8 task, const u8 *p, unsigned n, core::Reply &r)
+{
+	if (!s_online)
+		return false;
+	s_asked = std::string{char(service), char(task)} + std::string(reinterpret_cast<const char *>(p), n);
+	memcpy(&r.status, s_answer.data(), 4);
+	memcpy(&r.count, s_answer.data() + 4, 4);
+	r.results.Bytes(s_answer.data() + 8, unsigned(s_answer.size() - 8));
+	return true;
+}
 bool AccountTask(u8, u8, const u8 *, unsigned, core::Reply &) { return false; }
 bool OnlineServer() { return false; }
 void OnlineFileChanged(const char *, const char *, u8) {}
@@ -156,6 +168,14 @@ extern "C" unsigned TestFileshareHttp(const char *url, const u8 *body, unsigned 
 // the account as the service holds it, and forgetting it (the next use loads the account file again, or makes one)
 extern "C" unsigned long long TestAccountUserId() { return LocalService::AccountUserId(); }
 extern "C" void TestForgetAccount() { LocalService::ForgetAccount(); }
+
+// from here on an online server answers this (its status, count and results), or with none there is no server
+extern "C" void TestOnline(const char *answer, unsigned size)
+{
+	s_online = answer != nullptr;
+	s_answer.assign(answer ? answer : "", answer ? size : 0);
+}
+extern "C" unsigned TestOnlineAsked(char *out, unsigned capacity) { return unsigned(s_asked.copy(out, capacity)); }
 
 extern "C" unsigned TestMotdImage(u8 *out, unsigned capacity) { return LocalService::MotdImage(out, capacity); }
 

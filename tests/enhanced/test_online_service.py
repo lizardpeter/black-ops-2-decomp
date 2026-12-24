@@ -109,7 +109,8 @@ class Game:
             "winhttp.dll!WinHttpQueryHeaders": (query, 6), "winhttp.dll!WinHttpReadData": (read, 4),
             "winhttp.dll!WinHttpCloseHandle": returns(1, 1), "bcrypt.dll!BCryptGenRandom": (random, 4),
             "kernel32.dll!InitializeCriticalSection": returns(0, 1),
-            "kernel32.dll!VirtualAlloc": returns(0x1000, 4), "kernel32.dll!CreateThread": returns(0, 6, thread), "kernel32.dll!CloseHandle": returns(1, 1),
+            "kernel32.dll!VirtualAlloc": returns(0x1000, 4),
+            "kernel32.dll!CreateThread": returns(0, 6, thread), "kernel32.dll!CloseHandle": returns(1, 1),
             "kernel32.dll!OutputDebugStringA": returns(0, 1), "ws2_32.dll!sendto": (send, 6),
             "ws2_32.dll!htons": (htons, 1), "ws2_32.dll!getaddrinfo": (lookup, 4),
             "api-ms-win-crt-string-l1-1-0.dll!isalpha": (letter, 1), "ws2_32.dll!freeaddrinfo": returns(0, 1),
@@ -180,7 +181,8 @@ def check_with_a_server(ctx):
         game.register()
         assert game.start() == ADDRESS
         assert game.asked == [(host, port), ("GET", "/v1/address", secure)], game.asked
-        assert (game.start(), len(game.asked), game.threads) == (ADDRESS, 2, 2), game.asked    # asked once; it says it is on, and signs in, on threads of their own
+        # asked once; it says it is on, and signs in, on threads of their own
+        assert (game.start(), len(game.asked), game.threads) == (ADDRESS, 2, 2), game.asked
         assert game.send() == 4
         assert game.sent == [(b"test", struct.pack("<H", 2) + struct.pack(">H", 3074) + ADDRESS)], game.sent
 

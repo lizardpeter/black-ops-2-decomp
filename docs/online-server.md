@@ -2,8 +2,9 @@
 
 The enhanced build's Demonware service runs inside the game and knows one player
 ([enhanced-build.md](enhanced-build.md), "Local Demonware service"). `server/` is a server of ours, in Rust, for what
-needs others. So far that is matchmaking (which lobbies are open, and how to reach them) and introducing players behind
-routers to each other. The players' games then connect to each other, with the game's own peer-to-peer code.
+needs others: matchmaking (which lobbies are open, and how to reach them), introducing players behind routers to each
+other, and accounts, with the players' stats, public profiles, presence, the friends list and the player counts. In a
+match the players' games connect to each other, with the game's own peer-to-peer code.
 
 It is off unless the setting `online_server` names a server (P0167). Without one, or when it doesn't answer as the
 game starts its networking, the game is as it is without a server: it sends nothing to anyone.
@@ -40,6 +41,10 @@ or play over a VPN such as Tailscale.
 
 `GET /` says how many games are on and how many lobbies are open. `--verbose` prints each request.
 
+The accounts are in a SQLite file, `t6-accounts.db` in the folder the server is started from (`--accounts <path>`
+chooses another): that is what to back up. `--forget <name>` removes the account with that name, and all it has there,
+from the file and exits.
+
 ## How a match comes about
 
 1. Before it starts its networking the game asks the server for its own public address and the server's UDP port
@@ -58,6 +63,49 @@ or play over a VPN such as Tailscale.
 
 Each game says that it is still there every 30 seconds (`POST /v1/alive`); the server forgets one that hasn't for 100,
 with its lobbies.
+
+## Accounts
+
+P0180 to P0183. Nothing is typed in, and there is no password.
+
+**The account** is the one the game's own service already made on that PC, `demonware-account` in the save folder: a
+user ID with 48 random bits. The first time the game meets a server it makes a key pair (ECDSA, P-256) and keeps it
+beside that as `demonware-account-key`. The server binds the user ID to the first key that comes with it, and from then
+on takes requests for that account only when they are signed with that key. The key itself never leaves the PC and is
+never logged; the server only has the public half.
+
+- **Another PC, or a new Windows:** copy `demonware-account` and `demonware-account-key` to the save folder there.
+  Whoever has those two files has the account, so they are not for sharing.
+- **The key is lost:** the server can't tell the player from anyone else then. Whoever runs it uses `--forget <name>`,
+  and the next start makes a new key for the same user ID. The progress on the PC stays, and goes to the server again.
+  A key file that is damaged is left as it is, and the game plays without an account until it is put back or removed.
+- **The name** is the game's `name` setting, without color codes and at most 15 characters. No two accounts have the
+  same one, whatever its capitals: the second Alpha is `Alpha 2` in friends lists and leaderboards. In a match the
+  players see each other's own names, as before.
+
+**How the stats meet.** The files in the save folder stay the ones the game plays with, with a server and without one,
+and nothing from the server ever replaces them: progress is made on the PC and can't be lost to a server that is gone,
+wiped or wrong. The server gets a copy of each file as it changes, so it also has what the player did before there was
+an account. A PC that has no file of a name (a new one, with the account copied to it) starts with the server's newest
+copy. Each PC's copies are kept apart, so when two PCs were both played without a server neither loses anything, but
+their progress is not added up either: each keeps its own.
+
+What the server keeps of an account: its files (the stats, the classes and their backups, the options), up to 160 files
+of 100 KB and 4 MB for each of up to 4 PCs; its public profile (the player card); and its own rows of the leaderboards.
+
+**What others get to see** is the name, the public profile, the leaderboard rows and the presence (what the menus call
+"At the main menu", "In lobby" and so on, and whether the player is on). The other files are only for the account they
+belong to. Only an account's own key can write anything of it.
+
+**The friends list** (P0182). `online_friends` says who is in it: `*`, the default, is everyone who has an account on
+the server, up to 100, those who are on first; names with commas between them (`seta online_friends "Alpha,Bravo"`) are
+only those. There is no asking and accepting: it is meant for a server among friends. The list, the presence in it and
+the player cards are the game's own.
+
+**The leaderboards** show everyone on the server. The rows are what the players' games sent, and the server can't check
+that they were really played for.
+
+**The message of the day** is another one with a server than without.
 
 ## The requests
 
@@ -87,6 +135,45 @@ playlist version, playlist, 0, the size of the party; then what isn't used here:
 found when it is listed, has room for the party, and its netcode version, playlist version and playlist are the
 search's.
 
+**Player counts.** bdGroup (service 0x1C) also goes to `/v1/task`: setGroups (1) says which groups the game's player is
+in, getGroupCounts (4) asks how many are in each. The server counts the games of that title it has heard from in the
+last 100 seconds.
+
+### Signed requests
+
+`POST /v1/account` is for what belongs to an account:
+
+| Bytes | |
+|---|---|
+| 4 | `T6S2` |
+| 4 | the title (UInt32) |
+| 16 | the secret this start of the game made |
+| 1, 1 | service and task |
+| 8 | the user ID |
+| 16, 8 | the server's run and its time in milliseconds, as `GET /v1/time` gives them |
+| | the task's payload |
+| 64 | the ECDSA signature (r, s) of the SHA-256 of all of the above |
+
+The run is 16 random bytes for each start of the server. The time has to be within two minutes of the server's, and
+later than the last one of the same account and start of the game. So over plain HTTP too, someone who reads a request
+can't make another or send it again. They can read it, though: over the internet, HTTPS.
+
+The server answers 400 to what it can't read, 403 when the key isn't the account's, 409 when the run or time is old (the
+game then asks for them and tries once more), 429 when there were too many, and 500 when the file can't be written. An
+address can make 10 accounts an hour and send 600 requests a minute.
+
+| Service, task | | Payload | Results |
+|---|---|---|---|
+| F0/1 | sign in | the public key (x, y: 64 bytes), the name | the name on the server |
+| F0/2 | put a file | the PC's number (8), who can see it (1), name and a zero, the data | |
+| F0/3 | get a file | the owner (UInt64, 0: one's own), name and a zero | the data |
+| F0/4 | the friends list | the names with commas, or `*` | for each: user ID, whether on, name |
+| 04/03, 04/04, 04/0B | bdStats, the leaderboards' reads | the game's | the game's |
+| 08/01 | bdProfiles getPublicInfos, of others | the game's | the game's |
+| 44/01, 44/02 | bdRichPresence set, get | the game's | the game's |
+
+`server/src/accounts.rs` is the server's side, `enhanced/demonware/online_account.cpp` the game's.
+
 ## Through routers
 
 A home router sends a machine's packets on from its own address, and lets in only answers. The game's networking has
@@ -114,9 +201,33 @@ request really came from: nobody can have it send packets to others.
 
 ## Not there yet
 
-- **Accounts, friends, parties, invitations and stats** stay with the local service.
-- **The player counts** in the menus are the local service's.
+- **Parties, invitations and Join Game** (below).
+- **Films, emblems and custom games** of others, clans and leagues stay with the local service, and so does voting.
+- A friend request that the other accepts, and blocking a player.
 - Restarting the server ends its list: open lobbies are found again once their hosts make new ones.
+
+### What parties and invitations need
+
+The game's code for them is all there and is peer to peer, like a match; what is missing is one player's message
+reaching the other. (Addresses are the Store Multiplayer's.)
+
+1. **Sending.** The invitation, the request to join and the answer to it are messages of 0x60 bytes. 14021DD30 puts
+   `1` and the kind of message (0x66) in front of one and sends it with bdMessaging sendGlobalInstantMessages (service
+   6, task 0x12): the message as a blob, then the user IDs it is for. The local service would sign that and hand it on,
+   like presence, and the server would keep it for the other account, for a minute or so and a few at a time.
+2. **Getting it.** Demonware pushes it down the lobby connection, a message the client didn't ask for. The local service
+   has never sent one, so the type and form of such a message has to be read from bdLobbyService's handler. The local
+   service would ask the server for messages every few seconds.
+3. **Then the original's code goes on.** 1405B6F10 takes the message: a request to join (type 0, from 1405B7930) is
+   answered by 1405B7F20 with the session (type 1: its address, ID and key, free slots, whether the party is open), and
+   1405B4450 joins it; an invitation (type 2) goes to the list in the menus (140583880) if its sender is a friend, which
+   the friends list now makes possible. Joining checks the netcode version.
+4. **Join Game in the friends list** shows for a friend whose presence says that the party can be joined (1405864E0).
+   The presence with that in it is on the server now; that the menu then shows it has not been seen.
+5. **Routers.** The party's address in the message is the same 37 bytes as a lobby's, so the introducer works for it.
+   The host has to have registered the session's ID and key with bdSecurity, as it does for a public lobby.
+
+Xbox's own invitations (XblMultiplayerActivity) aren't needed for any of it.
 
 ## Tested
 
@@ -136,4 +247,11 @@ type Moderate, the direct packets were dropped, and one introduction from the se
   Multiplayer's search leaves out hosts with a high ping: with both games drawn in software, at a frame a second, they
   saw each other's lobbies and stayed apart.
 
-Not tested: four players, real routers, players far apart, and a match over HTTPS.
+- **Accounts:** `cargo test` has the signing, replayed and changed requests, another's key, names, limits, files of
+  several PCs, leaderboards, profiles and presence; `tests/enhanced/test_online_account.py` the game's side. In the two
+  Zombies clients both signed in and sent their stats and public profiles, and Alpha's friends list showed Bravo with
+  emblem, "At the main menu", and the player card.
+
+Not tested: four players, real routers, players far apart, and a match over HTTPS. Of the accounts: a player who moves
+to another PC and leaderboards with rows, in the game itself; and the friends list in Multiplayer, which has only run in
+the tests.

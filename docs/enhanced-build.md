@@ -861,8 +861,8 @@ launch option and no separate program. The first lookup of a Demonware host star
   initialisation (InitializeApiImpl, once the save path is known) sets the client's XUID, `s_gdkUserXuid`, from the
   account (P0135; the Store stores it only in its Xbox sign-in completion, B0172). The account loads before the game
   has started Winsock, so the service's setup (its lock, CNG, the folders) comes apart from the lobby, which still
-  starts on the first lookup. An online server would make the account instead, and the local copy would say who
-  the player is before it is reached.
+  starts on the first lookup. An online server takes this account as it is and binds it to a key (P0180,
+  [online-server.md](online-server.md), "Accounts").
 - **Auth** is answered in process. The native auth pump gets a WinHTTP response object as before, filled with the
   service's Store auth reply: a client ticket the original parser reads (title, the account's user ID, the player's
   name, a fresh session key) and a server ticket the lobby accepts once, within a minute, for that title.
@@ -970,7 +970,10 @@ launch option and no separate program. The first lookup of a Demonware host star
   and sends them with bdGroup setGroups (0x1C/1); the menus read getGroupCounts (0x1C/4), which the client only asks
   for after a setGroups has gone through, every `groupDownloadInterval`. Both are a typed uint32 array (tag 108,
   element type 8, size in bytes, count, the IDs). The service keeps the local player's groups and counts 1 for each
-  of them, 0 for the rest.
+  of them, 0 for the rest. With an online server both go to it, and it counts everyone (P0183).
+- **With an online server** (P0181) this service still answers for the player, from the save folder, and sends the
+  server a copy of each file that changes. The server answers for others: public profiles, presence and the
+  leaderboards.
 - **Store items** (the Personalization Pack: 25 weapon packs with their camos and reticles, 5 calling card packs and
   the extra class sets, `mtx_storage`; mp/mtxitems.csv): the game marks all 31 owned from the pack's flag (P0019), but
   uses none while `tu8_mtx_enabled` is 0, its default. That dvar is one of the online settings (flag 0x20000), which
@@ -1127,5 +1130,6 @@ uses `so_zsurvival_zm_transit.ff`, which contains the four player character scri
 
 The Store build uses Demonware service `0x44`, task 1 for rich presence updates and task 2 for
 queries. Task 1 serializes a zero user-ID field followed by a presence blob. Task 2 sends the
-requested user IDs and attaches a result array. Xbox presence also has a separate
-`XblPresenceSetPresenceAsync` path at `14082E7D0`.
+requested user IDs and attaches a result array. An online server gets both (P0181), and fills the friends list, which
+the original got from Xbox's social service and which was always empty here (P0182, `enhanced/live/live_friends.cpp`).
+Xbox presence also has a separate `XblPresenceSetPresenceAsync` path at `14082E7D0`.
