@@ -8,6 +8,7 @@ line is a CmdArgs the thread's value table points to.
 """
 import functools
 import random
+import re
 import struct
 
 from unicorn import x86_const as X
@@ -91,7 +92,7 @@ S = {}
 
 def base(fields, dvars, words, more):
     def setup(w, rnd):
-        S["w"], S["rnd"], S["ticks"] = w, random.Random(rnd.random()), 5000
+        S["w"], S["rnd"], S["ticks"], S["va"] = w, random.Random(rnd.random()), 5000, 0
         for i, at in enumerate((LOBBY_DATA, PARTY_DATA, OTHER)):
             session = SESSIONS + 0x2000 * i
             w.write(at, party_data(rnd, session, fields))
@@ -147,6 +148,30 @@ def sleep(m, mu):
 IMPORTS = {"winmm.dll!timeGetTime": (ticks, 0), "kernel32.dll!Sleep": (sleep, 0)}
 
 
+def printed(mu, first, fmt):
+    """The text a printf-like function makes of its arguments from number `first` on (%i %d %u %x %s and the like)."""
+    m, at = S["w"].m, [first - 1]
+
+    def one(match):
+        at[0] += 1
+        i, kind = at[0], match[0][-1:]
+        value = mu.reg_read((X.UC_X86_REG_RCX, X.UC_X86_REG_RDX, X.UC_X86_REG_R8, X.UC_X86_REG_R9)[i]) if i < 4 else \
+            struct.unpack("<Q", mu.mem_read(mu.reg_read(X.UC_X86_REG_RSP) + 8 + 8 * i, 8))[0]
+        if kind == b"s":
+            return m.read_cstr(value) if value else b"(null)"
+        return b"%x" % (value & (0xFFFFFFFFFFFFFFFF if b"ll" in match[0] else 0xFFFFFFFF))
+    return re.sub(rb"%[-0-9.l]*[a-zA-Z]", one, fmt)
+
+
+def va(mu):
+    """va: the text, in one of its buffers (its arguments are compared through it)."""
+    m = S["w"].m
+    S["va"] = (S["va"] + 1) % 8
+    at = TEXT + 0x400 * S["va"]
+    m.program_write(at, printed(mu, 1, m.read_cstr(mu.reg_read(X.UC_X86_REG_RCX))) + b"\0")
+    return at
+
+
 # What the Store's callers set of some functions' arguments: its compiler left out the ones the callee's code doesn't read
 # (Party_StopParty's third, PartyMigrate_ClientRead's controller, LiveTracker_WriteForAllLocalUsers' value, the
 # probation check's bool, Party_JoinAttemptFailed's controller). dwCloseConnection gets a pointer to the caller's copy of an address: its contents.
@@ -158,6 +183,8 @@ def party(name, args="PCam", fields={}, dvars={}, words=(), more=None, seeds=200
     """args: a letter each: P one of the parties, L or G always g_lobbyData or g_partyData, C a controller, a an address,
     m a message, n a member, i a small number, b a bool, s a text."""
     case = auto(name, setup=base(fields, dvars, words, more), seeds=seeds, imports=IMPORTS, **kw)
+    if "va" in case.get("fakes", {}):
+        case["fakes"]["va"] = va
     case["observe"] = {k: AS_CALLED.get(k, v) for k, v in case.get("observe", {}).items()}
     for i, one in enumerate(case["inputs"]):
         rnd = random.Random(f"{name} {i} arguments")
