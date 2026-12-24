@@ -55,7 +55,7 @@ impl<'a> Reader<'a> {
         if head[..2] != [ARRAY + UINT32, UINT32] || count > most || size != count * 4 {
             return None;
         }
-        Some(self.bytes(size)?.chunks_exact(4).map(|n| u32::from_le_bytes(n.try_into().unwrap())).collect())
+        Some(self.bytes(size)?.as_chunks().0.iter().map(|n| u32::from_le_bytes(*n)).collect())
     }
 
     pub fn f32(&mut self) -> Option<f32> {

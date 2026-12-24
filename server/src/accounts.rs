@@ -485,8 +485,8 @@ impl Accounts {
         put_u64(out, rank as u64);
         put_string(out, &name);
         put_u32(out, (now_unix() - written).clamp(0, u32::MAX.into()) as u32);
-        for column in columns.chunks_exact(4) {
-            put_i32(out, i32::from_le_bytes(column.try_into().unwrap()));
+        for column in columns.as_chunks::<4>().0 {
+            put_i32(out, i32::from_le_bytes(*column));
         }
         Ok(true)
     }
@@ -635,7 +635,9 @@ fn rows(data: &[u8], user: u64) -> Vec<Row> {
     }
     let u32_at = |row: &[u8], at: usize| u32::from_le_bytes(row[at..at + 4].try_into().unwrap());
     data[16..]
-        .chunks_exact(ROW)
+        .as_chunks::<ROW>()
+        .0
+        .iter()
         .filter(|row| row[16..24] == user.to_le_bytes())
         .map(|row| Row {
             board: u32_at(row, 0),
