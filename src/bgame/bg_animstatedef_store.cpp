@@ -127,4 +127,24 @@ void BG_AnimStateDef_Load_Internal(AnimStateDef *def, void *(*Alloc)(int))
 		}
 	}
 }
+
+struct AnimStateDefProperty  // name made up
+{
+	const char *name;
+	int flag;
+	void *parse[2];
+};
+extern const AnimStateDefProperty animStateDefProperties[];
+
+// 0040C130  bgame/bg_animstatedef.cpp:144 (1400B05C0)
+void BG_AnimStateDef_ValidateAgainstPropertyNames(const char *token, const char *filename)
+{
+	for (const AnimStateDefProperty *property = animStateDefProperties; property->name; ++property)
+	{
+		if (!I_strcmp(token, property->name))
+			BG_AnimStateDef_ParseError(filename,
+			                           "BG_AnimStateDef_Parse: invalid %s '%s', cannot be the same as a property name",
+			                           "state name", token);
+	}
+}
 #endif

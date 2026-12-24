@@ -4400,4 +4400,14 @@ t6mp_msstore	140654E10	matches	src/bgame/bg_weapons_def_store.cpp	BG_WeaponVaria
 t6mp_msstore	140654E30	matches	src/bgame/bg_weapons_def_store.cpp	BG_FindWeaponForName; tests/differential/test_bg_more.py
 t6mp_msstore	14065A600	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsLaserSight; tests/differential/test_bg_more.py
 t6mp_msstore	14065C6F0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetOverlayReticle; tests/differential/test_bg_more.py
+t6mp_msstore	1400B05C0	matches	src/bgame/bg_animstatedef_store.cpp	BG_AnimStateDef_ValidateAgainstPropertyNames; tests/differential/test_bg_more.py
+t6mp_msstore	1400B45D0	matches	src/bgame/bg_unlockable_items_store.cpp	BG_UnlockablesGetLocalCACRoot; tests/differential/test_bg_more.py
+t6mp_msstore	1403F9030	matches	src/ui/ui_main_store.cpp	UI_Keyboard_CheckValidEmail; tests/differential/test_ui_main_store.py
+t6mp_msstore	140415910	matches	src/ui/ui_main_store.cpp	UI_Screenshot_IsReady; tests/differential/test_ui_main_store.py
+t6mp_msstore	14043AE70	matches	src/ui/ui_main_store.cpp	CL_SelectStringTableEntryInDvar_f; tests/differential/test_ui_main_store.py
+t6mp_msstore	140582410	matches	src/live/live_sessions_store.cpp	Live_FileshareSearch_ReadViewsSuccess; tests/differential/test_live_sessions_store.py
+t6mp_msstore	140590120	matches	src/live/live_sessions_store.cpp	Session_CreateNonMatchmakingSessionSuccess; tests/differential/test_live_sessions_store.py
+t6mp_msstore	140590340	matches	src/live/live_sessions_store.cpp	Session_ModifySessionSuccess; tests/differential/test_live_sessions_store.py
+t6mp_msstore	1405AFC50	matches	src/live/live_sessions_store.cpp	LiveStorage_RefetchOnlineWAD; tests/differential/test_live_sessions_store.py
+t6mp_msstore	1406444E0	matches	src/bgame/bg_weapons_store.cpp	BG_ParsePenetrationDepthTable; tests/differential/test_bg_more.py
 t6zm_msstore	140705A00	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py

@@ -11,6 +11,7 @@ from test_live_stats_store import R8, R9, RCX, RDX, also, dvars, returns, stat
 
 PS, PM, BGS, SCRIPT, COMMAND, ITEM, RAND, PARSE, NAMES = (OBJECTS + o for o in (0x20000, 0x23000, 0x24000, 0x26000, 0x25000, 0x25100, 0x25800, 0x100000, 0x25900))
 ANIMS = OBJECTS + 0x110000
+CG_ARRAY = 0x140E53A20
 SESSION, DEMO, HASHES, SORTED, LAST, PERKS = 0x143ED9A14, 0x1425A3308, 0x1443C22C0, 0x1443B1F45, 0x14265D0AC, 0x1443B1FF0
 NONE = {"stats": False}
 some = lambda *values: lambda mu: S["rnd"].choice(values)
@@ -161,4 +162,52 @@ CASES = [
          inputs=lambda rnd, a: [("q", PS), ("q", COMMAND), 1, 0, rnd.randrange(2)]),
     stat("BG_AnimParseError", **NONE, args="", more=parser, keep=("_local_stdio_printf_options",), seeds=60, observe={"Com_Error": "isssi"},
          fakes={"Com_GetParseThreadInfo": lambda mu: PARSE}, inputs=lambda rnd, a: [b"BG: %d of '%s'\0", rnd.randrange(-5, 5), b"a state\0"]),
+]
+
+
+# Where a player's classes are, and two tables' names
+SETTINGS, PRESET, MODES = 0x143F011E0, 0x140A5D8EC, 0x143ED8224
+CG = OBJECTS + 0x80000
+
+
+def classes(w, rnd):
+    w.u64(CG_ARRAY, CG)
+    w.u32(CG, rnd.randrange(3))
+    for i in range(3):
+        w.u32(CG + 0x6B988 + 0x870 * i + 0x2C, rnd.choice((0, 1, 2, 3)))
+    w.u32(PRESET, rnd.choice((10, 10, 10, 0, 1, 2)))
+    w.u32(SESSION, rnd.choice((0, 0, 0, 2)))
+    w.u32(MODES, rnd.choice((0, 2, 4, 0x40, 0x42)))
+
+
+def surfaces(w, rnd):
+    w.write(NAMES, b"0.5\0".ljust(0x20, b"\0") + b"\0")
+    for i in range(31):
+        w.write(NAMES + 0x100 + 0x10 * i, b"surface%d\0" % i)
+        w.write(0x140A56080 + 24 * i, struct.pack("<QQQ", NAMES + 0x100 + 0x10 * i, 5, 6))
+
+
+def param_name(mu):
+    """Com_sprintf(name, size, "%s_%s", type, surface)"""
+    surface = struct.unpack("<Q", bytes(mu.mem_read(reg(mu, X.UC_X86_REG_RSP) + 0x28, 8)))[0]
+    name = U.text(mu, reg(mu, R9)) + b"_" + U.text(mu, surface)
+    put(reg(mu, RCX), name + b"\0")
+    return 0xFFFFFFFF if S["rnd"].random() < 0.01 else len(name)
+
+
+def field_value(mu):
+    """KeyValueToField(struct, field, value, ..): the field is on the caller's stack"""
+    name, offset, kind = struct.unpack("<Qii", bytes(mu.mem_read(reg(mu, RDX), 16)))
+    log(U.text(mu, name) + struct.pack("<ii", offset, kind))
+    return S["rnd"].random() < 0.995
+
+
+CASES += [
+    stat("BG_UnlockablesGetLocalCACRoot", args="", more=classes, seeds=400, fakes={"Com_GametypeSettings_GetUInt": some(0, 1, 2, 2)},
+         inputs=lambda rnd, a: [("q", OBJECTS + 0x600), 0, rnd.choice((0, 9, 10, 14, 15, 12, 3))]),
+    stat("BG_AnimStateDef_ValidateAgainstPropertyNames", **NONE, seeds=40, keep=("I_strcmp",), calls={"BG_AnimStateDef_ParseError": "v:ssss"},
+         fakes={"BG_AnimStateDef_ParseError": lambda mu: None}, inputs=lambda rnd, a: [rnd.choice((b"restart\0", b"notify\0", b"missing_legs\0", b"Restart\0", b"idle\0")), b"zombie.asd\0"]),
+    stat("BG_ParsePenetrationDepthTable", **NONE, seeds=60, keep=("chkstk",), calls={"Info_ValueForKey": "s:ss", "KeyValueToField": "i:qxsiqq", "Com_sprintf": "i:xiss"},
+         fakes={"Info_ValueForKey": lambda mu: NAMES + 0x20 * S["rnd"].randrange(2), "KeyValueToField": field_value, "Com_sprintf": param_name, "Com_Error": lambda mu: None},
+         more=surfaces, inputs=lambda rnd, a: [b"small\0", ("q", OBJECTS + 0x1000), b"x\\1\0"]),
 ]

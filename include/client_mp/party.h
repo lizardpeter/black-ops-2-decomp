@@ -66,7 +66,9 @@ static_assert(__builtin_offsetof(PartyMember, player) == 0x30, "PartyMember.play
 struct PartyData_s
 {
 #ifdef T6_STORE
-	char pad0[0x210];
+	struct SessionData *session;
+	struct SessionData *presenceSession;
+	char pad0[0x210 - 0x10];
 	PartyMember partyMembers[19];
 	char pad0b[0x9E30 - 0x1A68];
 	lobbyBanSlot_t lobbyBans[16];

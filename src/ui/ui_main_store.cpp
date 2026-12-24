@@ -13,6 +13,7 @@
 #include "ui/ui.h"
 #include "ui/ui_main_store.h"
 #include "universal/com_expressions.h"
+#include "universal/com_stringtable_store.h"
 #include "universal/q_shared.h"
 
 const char *Clan_GetName(ControllerIndex_t controllerIndex);
@@ -218,5 +219,97 @@ const char *UI_ToUpper(const char *sourceString)
 	}
 	*out = '\0';
 	return va("%s", upperString);
+}
+
+// ui/ui_screenshot.cpp: the pictures of files, by what they are of
+struct screenshotKey_t  // these names made up
+{
+	unsigned long long owner;
+	unsigned char unknown8[8];
+	int kind;
+	int unknown14;
+};
+struct screenshot_t
+{
+	int unknown0;
+	int state;  // 4: ready
+	unsigned char unknown8[0x38];
+};
+static_assert(sizeof(screenshotKey_t) == 0x18 && sizeof(screenshot_t) == 0x40, "screenshot_t");
+enum { MAX_SCREENSHOTS = 20 };
+extern screenshot_t s_screenshots[MAX_SCREENSHOTS];
+extern screenshotKey_t s_screenshotKeys[MAX_SCREENSHOTS];
+extern screenshot_t s_ownScreenshot;
+
+// 140415910, not in the server: kinds 1 to 3 are looked up, every other is the one that was made here
+bool UI_Screenshot_IsReady(int kind, unsigned long long owner)
+{
+	const screenshot_t *screenshot = nullptr;
+	if ((unsigned int)(kind - 1) > 2)
+		screenshot = &s_ownScreenshot;
+	else
+	{
+		for (int i = 0; i < MAX_SCREENSHOTS; ++i)
+		{
+			if (s_screenshotKeys[i].owner == owner && s_screenshotKeys[i].kind == kind)
+			{
+				screenshot = &s_screenshots[i];
+				break;
+			}
+		}
+	}
+	return screenshot && screenshot->state == 4;
+}
+
+extern const dvar_t *ui_email_address;
+extern char last_email_sent[64];
+int UI_Keyboard_ParseEmail(const char *address);
+enum RecordEventType { DW_EVENT_EMAIL = 5 };
+void dwRecordEventFormat(ControllerIndex_t controllerIndex, RecordEventType type, const char *format, ...);
+
+// 0070DE80  ui/ui_keyboard.cpp:567 (1403F9030): an address is sent once
+void UI_Keyboard_CheckValidEmail()
+{
+	if (!UI_Keyboard_ParseEmail(Store_DvarGetString(ui_email_address)))
+	{
+		UI_OpenMenu(LOCAL_CLIENT_0, "email_rejected");
+		return;
+	}
+	UI_OpenMenu(LOCAL_CLIENT_0, "email_accepted");
+	const char *address = Store_DvarGetString(ui_email_address);
+	if (I_strncmp(address, last_email_sent, sizeof(last_email_sent)))
+	{
+		I_strncpyz(last_email_sent, address, sizeof(last_email_sent));
+		dwRecordEventFormat(CONTROLLER_INDEX_0, DW_EVENT_EMAIL, "EMAIL:%s", address);
+	}
+}
+
+extern "C" int rand(void);
+extern "C" void srand(unsigned int seed);
+bool G_ExitAfterConnectPaths();
+int Cmd_Argc();
+const char *Cmd_Argv(int argIndex);
+int Sys_Milliseconds();
+dvar_t *Dvar_FindMalleableVar(const char *dvarName);
+void Dvar_SetString(const dvar_t *dvar, const char *value);
+const dvar_t *_Dvar_RegisterString(const char *dvarName, const char *value, unsigned int flags);
+
+// 0073CBE0  ui/ui_utils.cpp:999 (14043AE70): selectStringTableEntryInDvar <table> <column> <dvar>: any row's
+void CL_SelectStringTableEntryInDvar_f()
+{
+	enum { DVAR_EXTERNAL = 0x4000 };
+	if (G_ExitAfterConnectPaths() || Cmd_Argc() < 4)
+		return;
+	const StringTable *table;
+	StringTable_GetAsset(Cmd_Argv(1), &table);
+	srand(Sys_Milliseconds());
+	const int row = (int)((float)table->rowCount * (float)rand() * (1.0f / 32767.0f));
+	const char *dvarName = Cmd_Argv(3);
+	const dvar_t *dvar = dvarName && *dvarName ? Dvar_FindMalleableVar(dvarName) : nullptr;  // Dvar_FindVar, inlined
+	const char *value = StringTable_GetColumnValueForRow(table, row, atoi(Cmd_Argv(2)));
+	if (dvar)
+		Dvar_SetString(dvar, value);
+	else
+		_Dvar_RegisterString(dvarName, value, DVAR_EXTERNAL);
 }
 #endif

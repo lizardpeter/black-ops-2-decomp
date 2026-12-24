@@ -675,4 +675,46 @@ int BG_WeaponUsedOnVehicle(int eFlags)
 {
 	return (eFlags & EF_VEHICLE_DRIVER) && !Dvar_GetBool(player_disableWeaponsOnVehicle);
 }
+
+struct surfaceTypeInfo_t  // names made up: the material tools' parameters, of which the first are the surfaces
+{
+	const char *name;
+	unsigned long long surfaceFlags;
+	unsigned long long unknown10;
+};
+extern const surfaceTypeInfo_t surfaceTypes[NUM_SURFACE_TYPES - 1];
+const char *Info_ValueForKey(const char *s, const char *key);
+void BG_StringCopy(unsigned char *member, const char *keyValue);
+
+// universal/surfaceflags.cpp (inlined)
+static inline const char *Com_SurfaceTypeToName(int iTypeIndex)
+{
+	return (unsigned int)(iTypeIndex - 1) < NUM_SURFACE_TYPES - 1 ? surfaceTypes[iTypeIndex - 1].name : "default";
+}
+
+// 009631F0  bg_weapons.cpp:203 (1406444E0): <type>_<surface>'s number for each kind of surface
+void BG_ParsePenetrationDepthTable(const char *penetrateType, float *table, const char *buffer)
+{
+	enum { CSPFT_FLOAT = 8 };
+	char paramNames[NUM_SURFACE_TYPES][256];
+	cspField_t paramFields[NUM_SURFACE_TYPES];
+	for (int i = 0; i < NUM_SURFACE_TYPES; ++i)
+	{
+		if (Com_sprintf(paramNames[i], sizeof(paramNames[i]), "%s_%s", penetrateType, Com_SurfaceTypeToName(i)) < 0)
+			Com_Error(ERR_DROP, "\x15" "Bullet penetration table param name [%s_%s] is to long.\n", penetrateType,
+			          Com_SurfaceTypeToName(i));
+		paramFields[i].szName = paramNames[i];
+		paramFields[i].iOffset = i * sizeof(float);
+		paramFields[i].iFieldType = CSPFT_FLOAT;
+	}
+	bool failed = false;  // ParseConfigStringToStruct, inlined
+	for (const cspField_t &field : paramFields)
+	{
+		const char *value = Info_ValueForKey(buffer, field.szName);
+		if (*value && !KeyValueToField(reinterpret_cast<unsigned char *>(table), &field, value, 0, nullptr, BG_StringCopy))
+			failed = true;
+	}
+	if (failed)
+		Com_Error(ERR_DROP, "\x15" "Error parsing bullet penetration table [%s].\n", penetrateType);
+}
 #endif

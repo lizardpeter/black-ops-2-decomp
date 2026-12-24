@@ -5,8 +5,9 @@ from unicorn import x86_const as X
 
 import test_bg_unlockables as U
 from harness import OBJECTS
-from test_bg_unlockables import S, log, put, reg
-from test_live_stats_store import R8, R9, RCX, RDX, also, stat
+from test_bg_unlockables import S, command, log, put, reg
+from test_live_stats_store import R8, R9, RCX, RDX, also, returns, stat
+from test_live_storage_store import CLOCK
 
 UI, CLIENTS, SHARED, USERS, MAPNAME = 0x1421214C0, 0x140E61790, 0x142126570, 0x143051578, 0x1421213C0
 MENUS, ITEM, TEXT = OBJECTS + 0x1000, OBJECTS + 0x3000, OBJECTS + 0x800
@@ -103,4 +104,52 @@ CASES = [
          inputs=lambda rnd, a: [b"MENU_OK\0"]),
     stat("UI_ToUpper", **NONE, seeds=300, fakes={"utf8_to_utf32": decode, "utf32_toupper": lambda mu: reg(mu, RCX) & 0xFFFFFFFF},
          calls={"utf8_to_utf32": "q:six"}, inputs=lambda rnd, a: [b"a" * rnd.choice((0, 1, 5, 30, 400, 600)) + b"\0"]),
+]
+
+
+# The pictures of files, an email address, and a word of a string table
+KEYS, PICTURES, MINE = 0x144115570, 0x144115070, 0x144115760
+TABLE, CELLS, ADDRESS, SENT = OBJECTS + 0x5000, OBJECTS + 0x5100, 0x140E4BA88, 0x1440A3CE0
+UTILITY = "api-ms-win-crt-utility-l1-1-0.dll!"
+
+
+def pictures(w, rnd):
+    for i in range(20):
+        w.write(KEYS + 0x18 * i, struct.pack("<QQii", rnd.choice((TEXT, TEXT + 8, 0)), 0, rnd.randrange(1, 4), 0))
+        w.u32(PICTURES + 0x40 * i + 4, rnd.choice((4, 4, 3, 0)))
+    if rnd.random() < 0.4:
+        w.write(KEYS, bytes(0x18 * 20))
+    w.u32(MINE + 4, rnd.choice((4, 3)))
+
+
+def address(w, rnd):
+    texts = (b"a@b.com", b"A@b.com", b"c" * 70, b"c" * 64, b"")
+    for i, t in enumerate(texts):
+        w.write(TEXT + 0x80 * i, t + b"\0")
+    kind, at = rnd.choice((8, 8, 7)), U.DVARS + 0x100
+    w.write(at + 0x18, struct.pack("<iiQ", kind, 0, TEXT + 0x80 * rnd.randrange(5) if kind == 8 else rnd.randrange(3)))
+    w.write(at + 0x50, struct.pack("<iiQ", rnd.choice((0, 3, 3)), 0, at + 0x80))
+    w.write(at + 0x80, struct.pack("<3Q", *(TEXT + 0x80 * k for k in (0, 2, 4))))
+    w.u64(ADDRESS, at if rnd.random() < 0.95 else 0)
+    w.write(SENT, rnd.choice(texts).ljust(64, b"\0")[:63] + b"\0")
+
+
+def words(w, rnd):
+    command((U.NUMBERS, (b"0", b"1", b"2", b"9", b"-1", b""), (b"ui_word", b"", b"other")))(w, rnd)
+    columns, rows = rnd.choice((1, 2, 3)), rnd.choice((0, 1, 4))
+    w.write(TABLE, struct.pack("<QiiQQ", 0, columns, rows, CELLS, 0))
+    for i in range(columns * max(rows, 1)):
+        w.write(CELLS + 0x10 * i, struct.pack("<Qi4x", 0 if rnd.random() < 0.15 else CELLS + 0x800 + 8 * (i % 9), 0))
+    for i in range(9):
+        w.write(CELLS + 0x800 + 8 * i, b"word%d\0" % i)
+
+
+CASES += [
+    stat("UI_Screenshot_IsReady", **NONE, more=pictures, seeds=200, inputs=lambda rnd, a: [rnd.choice((0, 1, 2, 3, 4, -1)), ("q", rnd.choice((TEXT, TEXT + 8)))]),
+    stat("UI_Keyboard_CheckValidEmail", **NONE, more=address, seeds=300, keep=("I_strncmp", "I_strncpyz"), calls={"dwRecordEventFormat": "v:iiss"},
+         fakes={"UI_Keyboard_ParseEmail": some(0, 1, 1, 1)}),
+    stat("CL_SelectStringTableEntryInDvar_f", **NONE, more=words, seeds=400, observe={"_Dvar_RegisterString": "ssi"}, calls={"StringTable_GetAsset": "v:sx"},
+         fakes={"StringTable_GetAsset": lambda mu: put(reg(mu, RDX), struct.pack("<Q", TABLE)), "Dvar_FindMalleableVar": some(0, ITEM), "_Dvar_RegisterString": lambda mu: 0, "G_ExitAfterConnectPaths": some(0, 0, 0, 1)},
+         imports={**CLOCK, UTILITY + "srand": (lambda m, mu: log(struct.pack("<I", reg(mu, RCX) & 0xFFFFFFFF)), 0),
+                  UTILITY + "rand": (returns(lambda m, mu: S["rnd"].choice((0, 0x7FFF, 0x4000, S["rnd"].randrange(0x8000)))), 0)}),
 ]

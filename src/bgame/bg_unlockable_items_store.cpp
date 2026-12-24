@@ -1,6 +1,7 @@
 // bgame/bg_unlockable_items.cpp (Store builds): the unlock tokens and the custom classes' loadouts.
 #ifdef T6_STORE
 
+#include "qcommon/com_gamemodes_store.h"
 #include "bgame/bg_unlockables_store.h"
 #include "live/live_stats_store.h"
 
@@ -87,5 +88,65 @@ int BG_UnlockablesGetLoadoutItem(const CACRoot &cacRoot, int customClass, int lo
 	    !MoveToLoadoutSlot(cacRoot, &searchState, customClass, loadoutSlot))
 		return -1;
 	return DDL_GetUInt(&searchState, cacRoot.buffer);
+}
+
+extern unsigned char s_currentGametypeSettings[];
+extern ddlState_t s_gametypeSettingsCacStates[];  // name made up: the preset classes of each team
+extern int s_currentPresetClassTeam;              // 10: no team's, the player's own classes are changed
+extern ddlState_t g_gamerProfileCacState;         // names made up: the classes in the profile on this machine
+extern unsigned char g_gamerProfiles[][0x7D3];
+enum GameTypeSettingsType : int;
+unsigned int Com_GametypeSettings_GetUInt(GameTypeSettingsType setting);
+struct cg_t;
+extern cg_t *cgArray;
+
+// 00410F90  bgame/bg_unlockable_items.cpp:411 (1400B45D0): where a player's classes are, or the match's preset ones
+const CACRoot BG_UnlockablesGetLocalCACRoot(ControllerIndex_t controllerIndex, loadoutClass_t customClass)
+{
+	enum
+	{
+		TEAM_NUM_TEAMS = 10,
+		CLASS_PRESET_FIRST = 10,
+		CLASS_PRESET_COUNT = 5,
+		SETTING_TEAM_COUNT = 4,
+		SETTING_PRESET_CLASSES_PER_TEAM = 5,
+	};
+	CACRoot root;
+	int team = 0;
+	if ((unsigned int)(customClass - CLASS_PRESET_FIRST) < CLASS_PRESET_COUNT)
+	{
+		if (Com_GametypeSettings_GetUInt((GameTypeSettingsType)SETTING_TEAM_COUNT) > 1 &&
+		    Com_GametypeSettings_GetUInt((GameTypeSettingsType)SETTING_PRESET_CLASSES_PER_TEAM))
+		{
+			// cg_t's clientNum and bgs.clientinfo[].team
+			const char *cg = reinterpret_cast<const char *>(cgArray);
+			team = *reinterpret_cast<const int *>(cg + 0x6B988 + 0x870 * *reinterpret_cast<const int *>(cg) + 0x2C);
+		}
+	}
+	else
+	{
+		team = s_currentPresetClassTeam;  // Com_GametypeSettings_GetCurrentPresetClassTeam, inlined
+		if (team == TEAM_NUM_TEAMS)
+		{
+			if (Com_SessionMode_IsMode(SESSIONMODE_SYSTEMLINK) || Com_GameMode_IsMode(GAMEMODE_LOCAL_SPLITSCREEN))
+			{
+				root.buffer = g_gamerProfiles[controllerIndex];
+				root.rootState = &g_gamerProfileCacState;
+				return root;
+			}
+			// LiveStats_GetCACRoot, inlined
+			ddlState_t *state = Com_GameMode_IsMode(GAMEMODE_LEAGUE_MATCH)    ? &g_statsLeagueCacState
+			                    : Com_GameMode_IsMode(GAMEMODE_PRIVATE_MATCH) ? &g_statsCustomMatchCacState
+			                                                                  : &g_statsCacState;
+			root.buffer = Store_GetStatsBuffer(controllerIndex,
+			                                   "d:\\workspace\\outrun\\t6\\pc\\dev\\code\\src\\live\\live_stats.cpp",
+			                                   "LiveStats_GetCACRoot", 0x1FB9, STATS_LOCATION_NORMAL);
+			root.rootState = state;
+			return root;
+		}
+	}
+	root.buffer = s_currentGametypeSettings;
+	root.rootState = &s_gametypeSettingsCacStates[team];
+	return root;
 }
 #endif
