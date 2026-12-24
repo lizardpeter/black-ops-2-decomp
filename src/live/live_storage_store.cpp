@@ -630,4 +630,91 @@ bool LiveStorage_FileShare_WriteFileSuccess(TaskRecord *task)
 		fsTask->successCallback(task->controllerIndex, fsTask->outFileID.m_fileID);
 	return true;
 }
+
+unsigned int LUI_ChecksumContinue(const char *data, int length, unsigned int crc);
+class bdTitleUtilities
+{
+public:
+	RemoteTaskRef getServerTime(bdTimeStamp *result);
+};
+bdTitleUtilities *bdLobbyService_getTitleUtilities(void *service);  // name made up
+extern bdTimeStamp bdServerTime;
+extern fileRetryInfo s_UTCRetryInfo;
+extern const TaskDefinition task_LiveGetServerTime;
+
+void LUI_ControllerEvent(ControllerIndex_t controllerIndex, const char *name);  // name made up: tells the menus' scripts
+void UI_OpenToastPopup(int contextIndex, LocalClientNum_t localClientNum, const char *title, const char *description);
+
+// 008E7D00  live/live_storage.cpp:1564 (1405A6200): the class sets' file is there; a damaged one is started anew
+void LiveStorage_ReadClassSetsSuccessful(ControllerIndex_t controllerIndex, void *data)
+{
+	classSets_t *classSets = &controllerNetworkData[controllerIndex].classSets;
+	unsigned char *buffer = classSets->classSetsBuffer;
+	unsigned int savedChecksum;
+	memcpy(&savedChecksum, buffer, sizeof(savedChecksum));
+	const unsigned int checksum = LUI_ChecksumContinue(  // DDL_SetUpdatedChecksum, inlined
+	    reinterpret_cast<const char *>(buffer) + 4, static_cast<const dwFileOperationInfo *>(data)->decompressedSize - 4, 0);
+	memcpy(buffer, &checksum, sizeof(checksum));
+	if (savedChecksum == checksum)
+	{
+		if (DDL_AssociateBufferNonDestructive(buffer, CLASS_SETS_BUFFER_SIZE, g_classSetsDDL, "ddl_mp/class_sets.ddl",
+		                                      nullptr))
+		{
+			LUI_ControllerEvent(controllerIndex, "class_sets_downloaded");
+			classSets->classSetsFetched = true;
+			return;
+		}
+		if (g_classSetsDDL)
+			DDL_ResetAndAssociateBuffer(buffer, CLASS_SETS_BUFFER_SIZE, g_classSetsDDL);
+	}
+	LiveStorage_ResetClassSets(controllerIndex);
+	LUI_ControllerEvent(controllerIndex, "class_sets_downloaded");
+}
+
+// 008E80A0  live/live_storage.cpp:2515 (1405A77F0)
+TaskRecord *LiveStorage_SyncTime(ControllerIndex_t controllerIndex)
+{
+	if (!LiveStorage_TryFile(&s_UTCRetryInfo))
+		return nullptr;
+	void *lobby = dwGetTwitchService(controllerIndex);
+	bdTitleUtilities *utilities = lobby ? bdLobbyService_getTitleUtilities(lobby) : nullptr;
+	if (!utilities)
+		return nullptr;
+	RemoteTask *remoteTask = utilities->getServerTime(&bdServerTime).m_ptr;
+	if (!remoteTask)
+		return nullptr;
+	TaskRecord *task = TaskManager2_CreateTask(&task_LiveGetServerTime, controllerIndex, nullptr, 0);
+	TaskRecord_SetRemoteTask(task, remoteTask);
+	TaskManager2_StartTask(task);
+	return task;
+}
+
+// 008E6BC0  live/live_storage.cpp:4751 (1405AB8B0). The Store looks for the client's record before the first one when
+// the controller has no client.
+bool LiveStorage_FileShare_WriteSummarySuccess(TaskRecord *task)
+{
+	qtime_s systemTime;
+	Com_RealTimeFromTime((int)_time64(nullptr), &systemTime, true);  // for a print, which is gone
+	const dwFileShareSummaryTask *fsTask = static_cast<const dwFileShareSummaryTask *>(task->payload);
+	if (fsTask->showSuccess)
+	{
+		const char *description = UI_SafeTranslateString("MENU_FILESHARE_UPDATED_CAPS");
+		LocalClientNum_t localClientNum = INVALID_LOCAL_CLIENT;
+		for (int i = 0; i < MAX_LOCAL_CLIENTS; ++i)  // Com_ControllerIndex_GetLocalClientNum, inlined
+		{
+			if (clientGameStates[i].controllerIndex == task->controllerIndex)
+			{
+				localClientNum = clientGameStates[i].localClientNum;
+				break;
+			}
+		}
+		// Com_LocalClient_GetUIContextIndex, inlined
+		const ClientGameState *state = clientGameStates + localClientNum;
+		UI_OpenToastPopup(state->localClientNum == localClientNum ? state->uiContextIndex : -1, localClientNum, "",
+		                  description);
+	}
+	if (fsTask->successCallback)
+		fsTask->successCallback(task->controllerIndex, fsTask->fileID);
+	return true;
+}
 #endif

@@ -56,6 +56,16 @@ extern TaskRecord *s_activeTasks;  // name made up: the list of tasks that were 
 TaskRecord *TaskManager2_CreateTask(const TaskDefinition *definition, ControllerIndex_t controllerIndex,
                                     TaskRecord *nestedTask, int timeout);
 
+// bdReference<bdRemoteTask>::operator= on a task's remoteTask (inlined)
+static inline void TaskRecord_SetRemoteTask(TaskRecord *task, RemoteTask *remoteTask)  // name made up
+{
+	if (task->remoteTask)
+		task->remoteTask->reference.release();
+	task->remoteTask = remoteTask;
+	if (remoteTask)
+		++remoteTask->reference.count;
+}
+
 // 0076F110  universal/com_tasks.cpp:1214 (inlined)
 static inline void TaskManager2_StartTask(TaskRecord *task)
 {

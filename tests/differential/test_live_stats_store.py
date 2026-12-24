@@ -72,6 +72,11 @@ def set_read(mu):
     return S["rnd"].randrange(2)
 
 
+def returns(fn):
+    """An import's model that leaves fn's result in RAX"""
+    return lambda m, mu: mu.reg_write(X.UC_X86_REG_RAX, fn(m, mu) & 0xFFFFFFFFFFFFFFFF)
+
+
 def utc(m, mu):
     mu.reg_write(X.UC_X86_REG_RAX, 0x65000000 + S["rnd"].randrange(1000))
 

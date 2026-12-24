@@ -5,7 +5,9 @@
 
 #include <string.h>
 
+#include "live/live.h"
 #include "live/live_leagues_store.h"
+#include "universal/com_tasks_store.h"
 #include "universal/q_shared.h"
 
 extern "C" int sscanf(const char *string, const char *format, ...);
@@ -284,5 +286,173 @@ void League_RecordEvent(ControllerIndex_t controllerIndex, const char *event)
 		length += _snprintf(msgString + length, sizeof(msgString) - length, ",%f", lookup->stats.m_floats[i]);
 	++lookup->workCount;
 	dwRecordEvent(controllerIndex, DW_EVENT_LEAGUE, 0, msgString, (int)strlen(msgString) + 1);
+}
+
+class bdLeague
+{
+public:
+	RemoteTaskRef getTeamID(const unsigned long long *userIDs, unsigned int numUsers, bdGenericLeagueID *result);
+	RemoteTaskRef getSubdivisionInfos(const unsigned long long *subdivisionIDs, bdLeagueSubdivisionInfo *results,
+	                                  unsigned int numSubdivisions);
+};
+void *dwGetTwitchService(int controllerIndex);  // the lobby service
+bdLeague *bdLobbyService_getLeague(void *service);  // name made up: bdLobbyService::getLeagues
+
+extern const TaskDefinition task_leagueGetTeamID;
+extern const TaskDefinition task_leagueFetchSoloTeamID;
+extern const TaskDefinition task_leagueFetchHistorySubdivisionInfos;  // name made up
+extern TeamLookup s_teamLookups[12];
+
+bool League_FetchLeagueHistoryInternal(ControllerIndex_t controllerIndex, unsigned long long teamID, short leagueIndex);
+
+struct tm
+{
+	int tm_sec, tm_min, tm_hour, tm_mday, tm_mon, tm_year, tm_wday, tm_yday, tm_isdst;
+};
+extern "C" long long _mktime64(tm *time);
+
+// the online service's part for leagues (inlined)
+static inline bdLeague *dwGetLeagueService(ControllerIndex_t controllerIndex)
+{
+	void *lobby = dwGetTwitchService(controllerIndex);
+	return lobby ? bdLobbyService_getLeague(lobby) : nullptr;
+}
+
+// 00692820  live/live_leagues.cpp:443 (140354F30): "2012-11-13 08:00" as seconds since 1970, whatever the time zone here
+int GetTokenTime(jsmntok_t *token)
+{
+	tm tval = {};
+	tval.tm_mday = 2;
+	tval.tm_year = 70;
+	const int offset = (int)_mktime64(&tval) - 86400;
+	tval = {};
+	const char *string = GetTokenString(token);
+	if (sscanf(string, "%04d-%02d-%02d %02d:%02d", &tval.tm_year, &tval.tm_mon, &tval.tm_mday, &tval.tm_hour,
+	           &tval.tm_min) != 5)
+	{
+		va("could not parse date string (%s)", string);  // for DataError, which is gone
+		return 0;
+	}
+	tval.tm_year -= 1900;
+	tval.tm_mon -= 1;
+	return (int)_mktime64(&tval) - offset;
+}
+
+// 00695950  live/live_leagues.cpp:1589 (1403583F0): true when the players' team is known already; else it is asked for,
+// one team at a time, in place of the one that was looked up the longest ago
+bool League_GetTeamID(ControllerIndex_t controllerIndex, const unsigned long long *members, int memberCount,
+                      unsigned long long *result)
+{
+	bdLeague *league = dwGetLeagueService(controllerIndex);
+	if (!league)
+		return false;
+	TeamLookup *oldest = nullptr;
+	for (TeamLookup &lookup : s_teamLookups)
+	{
+		if (lookup.memberCount == memberCount && !memcmp(lookup.members, members, sizeof(members[0]) * memberCount))
+		{
+			lookup.lru = Sys_Milliseconds();
+			if (!lookup.teamID.m_id)
+				return false;
+			*result = lookup.teamID.m_id;
+			return true;
+		}
+		if (!oldest || lookup.lru < oldest->lru)
+			oldest = &lookup;
+	}
+	if (TaskManager2_TaskIsInProgress(&task_leagueGetTeamID))
+		return false;
+	if (!oldest)
+	{
+		Com_Error(ERR_FATAL, "Ran out of league team lookup slots\n");
+		return false;
+	}
+	oldest->lru = Sys_Milliseconds();
+	oldest->memberCount = memberCount;
+	memcpy(oldest->members, members, sizeof(members[0]) * memberCount);
+	oldest->teamID.m_id = 0;
+	++s_statsLookups[controllerIndex].workCount;
+	RemoteTask *remoteTask = league->getTeamID(members, memberCount, &oldest->teamID).m_ptr;
+	if (remoteTask)
+	{
+		TaskRecord *task = TaskManager2_CreateTask(&task_leagueGetTeamID, controllerIndex, nullptr, 0);
+		task->payload = oldest;
+		TaskRecord_SetRemoteTask(task, remoteTask);
+		TaskManager2_StartTask(task);
+	}
+	return false;
+}
+
+// 00695FF0  live/live_leagues.cpp:2087 (inlined)
+static inline bool League_FetchSoloTeamID(ControllerIndex_t controllerIndex)
+{
+	bdLeague *league = dwGetLeagueService(controllerIndex);
+	if (!league)
+		return false;
+	LeagueTeamsData *teamsData = &s_statsLookups[controllerIndex].teamsData;
+	RemoteTask *remoteTask = league->getTeamID(&teamsData->currPlayerXuid, 1, &teamsData->soloTeamID).m_ptr;
+	TaskRecord *task = TaskManager2_CreateTask(&task_leagueFetchSoloTeamID, controllerIndex, nullptr, 0);
+	task->payload = teamsData;
+	TaskRecord_SetRemoteTask(task, remoteTask);
+	TaskManager2_StartTask(task);
+	teamsData->isUpdating = true;
+	return true;
+}
+
+// 006960F0  live/live_leagues.cpp:2109 (140359330): a player's teams; for another player than the last one, the team of
+// that player alone first
+bool League_FetchTeamsList(ControllerIndex_t controllerIndex, int offset, int numResultsToFetch, unsigned long long xuid)
+{
+	if (numResultsToFetch > MAX_LEAGUE_TEAMS)
+		numResultsToFetch = MAX_LEAGUE_TEAMS;
+	LeagueTeamsData *teamsData = &s_statsLookups[controllerIndex].teamsData;
+	teamsData->currTeamsListOffset = offset;
+	teamsData->numResultsToFetch = numResultsToFetch;
+	if (!xuid)
+		xuid = s_winUserData[controllerIndex].xuid;
+	if (!offset && teamsData->currPlayerXuid != xuid)
+	{
+		teamsData->currPlayerXuid = xuid;
+		return League_FetchSoloTeamID(controllerIndex);
+	}
+	teamsData->currPlayerXuid = xuid;
+	return League_FetchTeamsListInternal(controllerIndex, offset, numResultsToFetch);
+}
+
+// live/live_leagues.cpp (inlined): the names of all the divisions the team was in
+static inline void League_FetchLeagueHistorySubdivisionInfos(ControllerIndex_t controllerIndex)
+{
+	bdLeague *league = dwGetLeagueService(controllerIndex);
+	if (!league)
+		return;
+	unsigned long long subdivisionIDs[128];
+	LeagueHistoryData *historyData = &s_statsLookups[controllerIndex].historyData;
+	int count = 0;
+	for (int i = 0; i < s_leagueCount; ++i)
+	{
+		const LeagueSeasonHistory *season = &historyData->leagueSeasonHistory[i];
+		for (int j = 0; j < season->numResults; ++j)
+			subdivisionIDs[count++] = season->history[j].subdivisionID;
+	}
+	RemoteTask *remoteTask = league->getSubdivisionInfos(subdivisionIDs, historyData->subdivisionInfos, count).m_ptr;
+	if (!remoteTask)
+		return;
+	TaskRecord *task =
+	    TaskManager2_CreateTask(&task_leagueFetchHistorySubdivisionInfos, controllerIndex, nullptr, 0);
+	TaskRecord_SetRemoteTask(task, remoteTask);
+	TaskManager2_StartTask(task);
+}
+
+// 00696910  live/live_leagues.cpp:2625 (14035B0B0): one league after another
+bool League_FetchLeagueHistorySuccess(TaskRecord *task)
+{
+	const LeagueHistoryData *historyData = &s_statsLookups[task->controllerIndex].historyData;
+	static_cast<LeagueSeasonHistory *>(task->payload)->numResults = bdRemoteTask_getNumResults(task->remoteTask);
+	if (historyData->currLeagueIndex + 1 < s_leagueCount &&
+	    League_FetchLeagueHistoryInternal(task->controllerIndex, historyData->currTeamID,
+	                                      (short)(historyData->currLeagueIndex + 1)))
+		return true;
+	League_FetchLeagueHistorySubdivisionInfos(task->controllerIndex);
+	return true;
 }
 #endif

@@ -103,6 +103,41 @@ struct LeagueLbData
 };
 static_assert(__builtin_offsetof(LeagueLbData, lastUpdated) == 0x13D50, "LeagueLbData");
 
+struct bdLeagueTeamHistory  // name made up; only what is used here is named
+{
+	unsigned char unknown0[0x10];
+	unsigned long long subdivisionID;
+};
+struct LeagueSeasonHistory
+{
+	bdLeagueTeamHistory history[16];
+	int numResults;
+};
+static_assert(sizeof(LeagueSeasonHistory) == 0x188, "LeagueSeasonHistory");
+struct bdLeagueSubdivisionInfo
+{
+	unsigned char unknown0[0x1030];
+};
+struct LeagueHistoryData
+{
+	LeagueSeasonHistory leagueSeasonHistory[8];
+	bdLeagueSubdivisionInfo subdivisionInfos[128];
+	int numSubdivisionInfos;
+	unsigned long long currTeamID;
+	short currLeagueIndex;
+	int lastUpdated;
+};
+static_assert(__builtin_offsetof(LeagueHistoryData, currTeamID) == 0x82448, "LeagueHistoryData");
+
+struct TeamLookup  // the team of up to 6 players
+{
+	int memberCount;
+	int lru;
+	unsigned long long members[6];
+	bdGenericLeagueID teamID;
+};
+static_assert(sizeof(TeamLookup) == 0x48, "TeamLookup");
+
 struct StatsLookup  // one a controller
 {
 	StatsState state;
@@ -120,7 +155,9 @@ struct StatsLookup  // one a controller
 	bdLeagueSubdivisionResult subdivision;
 	bdLeagueStatsInfo stats;
 	LeagueTeamsData teamsData;
-	unsigned char unknown6C210[0xEE720 - 0x6C210];  // historyData .. matchOutcome
+	unsigned char unknown6C210[8];
+	LeagueHistoryData historyData;
+	unsigned char unknownEE670[0xEE720 - 0xEE670];  // .. matchOutcome
 	unsigned long long previousSubdivisionID;
 	int previousDivisionID;
 	bool refreshRequested;

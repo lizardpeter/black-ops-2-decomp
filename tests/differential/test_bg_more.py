@@ -7,7 +7,7 @@ import test_bg_unlockables as U
 import test_bg_weapons_util as W
 from harness import OBJECTS, TLS_BLOCK
 from test_bg_unlockables import S, log, put, reg
-from test_live_stats_store import R8, R9, RCX, RDX, also, dvars, stat
+from test_live_stats_store import R8, R9, RCX, RDX, also, dvars, returns, stat
 
 PS, PM, BGS, SCRIPT, COMMAND, ITEM, RAND, PARSE, NAMES = (OBJECTS + o for o in (0x20000, 0x23000, 0x24000, 0x26000, 0x25000, 0x25100, 0x25800, 0x100000, 0x25900))
 ANIMS = OBJECTS + 0x110000
@@ -62,7 +62,6 @@ def sort(m, mu):
     log(struct.pack("<QQQ", base, count, size))
     rows = [bytes(mu.mem_read(base + size * i, size)) for i in range(count)]
     m.program_write(base, b"".join(sorted(rows, key=lambda r: struct.unpack("<i", r[:4])[0])))
-    return 0
 
 
 def search(m, mu):
@@ -142,10 +141,10 @@ CASES = [
     stat("BG_WeaponHasPerk", **NONE, more=weapons, seeds=300, inputs=lambda rnd, a: [SET(rnd), rnd.randrange(63)]),
     stat("BG_GetPerkIndexForName", **NONE, more=hashes, seeds=300, imports=U.TOLOWER,
          inputs=lambda rnd, a: [rnd.choice((b"specialty_fastads\0", b"Specialty_Quieter\0", b"\0", b"none\0", 0))]),
-    stat("WeaponVariantDefHash::Set", **NONE, more=variants, seeds=60, imports=U.TOLOWER, inputs=lambda rnd, a: [("q", COMMAND), rnd.randrange(5)]),
+    stat("?Set@WeaponVariantDefHash@@QEAAXH@Z", **NONE, more=variants, seeds=60, imports=U.TOLOWER, inputs=lambda rnd, a: [("q", COMMAND), rnd.randrange(5)]),
     stat("BG_WeaponVariantNameHashCompare", **NONE, seeds=60, more=lambda w, rnd: w.write(COMMAND, struct.pack("<iiii", rnd.choice((1, 2, -5)), 0, rnd.choice((1, 2, -5)), 0)),
          inputs=lambda rnd, a: [("q", COMMAND), ("q", COMMAND + 8)]),
-    stat("BG_FindWeaponForName", **NONE, more=table, seeds=100, imports={**U.TOLOWER, UTILITY + "qsort": (sort, 0), UTILITY + "bsearch": (search, 0)},
+    stat("BG_FindWeaponForName", **NONE, more=table, seeds=100, imports={**U.TOLOWER, UTILITY + "qsort": (sort, 0), UTILITY + "bsearch": (returns(search), 0)},
          inputs=lambda rnd, a: [rnd.choice(tuple(x + b"\0" for x in WORDS) + (b"TAR21_MP\0", b"none\0", 0))]),
     stat("BG_LoadDefaultWeaponAttachment", **NONE, seeds=4, fakes=DB),
     stat("VehicleDef_Register", **NONE, seeds=4, fakes=DB, inputs=lambda rnd, a: [b"tank\0"]),

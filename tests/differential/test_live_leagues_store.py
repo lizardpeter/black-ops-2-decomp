@@ -8,8 +8,8 @@ from unicorn import x86_const as X
 import test_bg_unlockables as U
 from harness import OBJECTS
 from test_bg_unlockables import S, STRINGS, log, put, reg, text
-from test_live_stats_store import R8, R9, RCX, RDX, controller, stat
-from test_live_storage_store import CLOCK, NESTED, NUMBERS, PAYLOAD, REMOTE, TASK, TASK_ARG
+from test_live_stats_store import R8, R9, RCX, RDX, controller, returns, stat
+from test_live_storage_store import ACTIVE, CALLBACKS, CLOCK, NESTED, NUMBERS, PAYLOAD, REMOTE, TASK, TASK_ARG
 
 LOOKUPS, STRIDE, TEAMS, INFOS, COUNT, END, PARSE = 0x142EFEE20, 0xEE730, 0x1140, 0x1140 + 0x3498, 0x143ED7810, 0x143ED7818, 0x143ED78A0
 TOKENS, NEXT = OBJECTS + 0x1000, OBJECTS + 0x9000
@@ -93,6 +93,89 @@ def found(mu):
     return 1
 
 
+
+REF, SERVICE, OLDTASK, MEMBERS = OBJECTS + 0xA000, OBJECTS + 0xB000, OBJECTS + 0xC000, OBJECTS + 0x700
+LOOKUP, SEASONS, RELEASE = 0x142FED550, 0x6C218, CALLBACKS[0]
+
+
+def request(result):
+    """A service's request (this, returned reference, ..): the reference is to a remote task, or to none"""
+    def run(mu):
+        task = S["rnd"].choice(result)
+        put(reg(mu, RDX), struct.pack("<Q", task))
+        return reg(mu, RDX)
+    return run
+
+
+def services(w, rnd):
+    """Remote tasks counted once or twice, whose table's first function (CALLBACKS[0]) frees them, and a new task's record"""
+    w.u64(SERVICE + 0x100, RELEASE)
+    for at in (REF, REF + 0x100, REMOTE):
+        w.write(at, bytes(0x60))
+        w.write(at, struct.pack("<QI", SERVICE + 0x100, rnd.choice((1, 2, 2))))
+    w.write(OLDTASK, bytes(0x60))
+    w.u64(OLDTASK + 0x38, rnd.choice((0, 0, REF + 0x100)))
+    w.u64(ACTIVE, rnd.choice((0, OLDTASK + 0x100)))
+    w.write(OLDTASK + 0x100, struct.pack("<QQii", 0, rnd.choice((0x1408F7220, 0x1408F7250)), rnd.choice((2, 2, 3, 6)), 0) + bytes(0x48))
+
+
+def teams(w, rnd):
+    services(w, rnd)
+    w.write(MEMBERS, struct.pack("<6Q", 5, 6, 7, 8, 9, 10))
+    for i in range(12):
+        members = [5, 6, 7, 8, 9, 10] if rnd.random() < 0.15 else [5, 6, 0, 1, 2, 3]
+        w.write(LOOKUP + 0x48 * i, struct.pack("<ii6QQQ", rnd.choice((0, 2, 3, 3)), rnd.randrange(1000), *members, 0, rnd.choice((0, 77))))
+    for i in range(2):
+        w.u32(LOOKUPS + STRIDE * i + 4, 3)
+        w.u64(LOOKUPS + STRIDE * i + TEAMS + 0x6B0C8, rnd.choice((0, 5, 6)))
+        w.u64(0x143051578 + 0x1170 * i + 0x1140, 6)
+
+
+def seasons(w, rnd):
+    services(w, rnd)
+    w.u32(COUNT, rnd.choice((0, 1, 3, 8)))
+    for i in range(2):
+        at = LOOKUPS + STRIDE * i
+        for season in range(8):
+            w.write(at + SEASONS + 0x188 * season, bytes(rnd.randrange(256) for _ in range(0x180)) + struct.pack("<i", rnd.choice((0, 1, 5, 16))))
+        w.write(at + 0xEE660, struct.pack("<Qhhi", 99, rnd.choice((0, 0, 2, 7)), 0, 0))
+    w.write(TASK, bytes(0x60))
+    w.u32(TASK + 0x14, rnd.choice((0, 0, 1)))
+    w.u64(TASK + 0x38, REMOTE)
+    w.u64(TASK + 0x48, LOOKUPS + SEASONS)
+
+
+def ids(mu):
+    """getSubdivisionInfos(this, reference, IDs, results, count)"""
+    count = stack(mu, 4) & 0xFFFFFFFF
+    log(struct.pack("<I", count) + bytes(mu.mem_read(reg(mu, R8), 8 * count)))
+    return request((0, REF, REF, REF))(mu)
+
+
+def make_time(m, mu):
+    """_mktime64: a zone two hours from Greenwich"""
+    t = struct.unpack("<9i", bytes(mu.mem_read(reg(mu, RCX), 36)))
+    log(struct.pack("<9i", *t))
+    return ((t[5] * 372 + t[4] * 31 + t[3]) * 86400 + t[2] * 3600 + t[1] * 60 + t[0] - 7200) & 0xFFFFFFFFFFFFFFFF
+
+
+def date(mu):
+    """sscanf(text, .., year, month, day, hour, minute)"""
+    log(text(mu, reg(mu, RCX)) + text(mu, reg(mu, RDX)))
+    for at, v in zip((reg(mu, R8), reg(mu, R9), stack(mu, 4), stack(mu, 5), stack(mu, 6)), (2012, 11, 13, 8, 30)):
+        put(at, struct.pack("<i", v))
+    return S["rnd"].choice((5, 5, 4))
+
+
+def memcmp(m, mu):
+    a, b = (bytes(mu.mem_read(reg(mu, r), reg(mu, R8))) for r in (RCX, RDX))
+    return (a > b) - (a < b)
+
+
+MEMORY = {**CLOCK, "vcruntime140.dll!memcmp": (returns(memcmp), 0)}
+ASKED = {"fakes": {"dwGetTwitchService": lambda mu: S["rnd"].choice((0,) + (SERVICE,) * 8), "bdLobbyService_getLeague": lambda mu: S["rnd"].choice((0,) + (SERVICE,) * 8),
+                   "getTeamID@bdLeague": request((0, REF, REF, REF)), "getSubdivisionInfos@bdLeague": ids, "TaskManager2_CreateTask": lambda mu: OLDTASK, RELEASE: lambda mu: None},
+         "observe": {RELEASE: "qi"}}
 OUT = [("q", OBJECTS + 0x800 + 0x10 * i) for i in range(4)]
 CASES = [
     stat("GetEndToken", **NONE, more=tokens, keep=("GetEndToken",), inputs=lambda rnd, a: [("q", TOKENS + 0x20 * rnd.randrange(12))]),
@@ -113,4 +196,12 @@ CASES = [
          calls={"League_FindTeamAndLeagueInFetchedData": "b:iqixx"}, fakes={"League_FindTeamAndLeagueInFetchedData": found}, inputs=TASK_ARG),
     stat("League_RecordEvent", **NONE, more=lookups, seeds=60, calls={"snprintf": "i:xx", "dwRecordEvent": "v:iiixi"},
          fakes={"snprintf": snprintf, "dwRecordEvent": lambda mu: log(text(mu, reg(mu, R9)))}, inputs=lambda rnd, a: [rnd.randrange(2), b"event\0"]),
+    stat("GetTokenTime", **NONE, seeds=20, calls={"sscanf": "i:xs"}, imports={"api-ms-win-crt-time-l1-1-0.dll!_mktime64": (returns(make_time), 1)},
+         fakes={"sscanf": date, "GetTokenString": lambda mu: STRINGS}, inputs=lambda rnd, a: [("q", TOKENS)]),
+    stat("League_GetTeamID", **NONE, more=teams, seeds=600, imports=MEMORY, calls={"getTeamID@bdLeague": "q:qxqiq"}, **ASKED,
+         inputs=lambda rnd, a: [rnd.randrange(2), ("q", MEMBERS), rnd.choice((2, 3, 3)), OUT[0]]),
+    stat("League_FetchTeamsList", **NONE, more=teams, seeds=300, calls={"getTeamID@bdLeague": "q:qxqiq"}, **ASKED,
+         inputs=lambda rnd, a: [rnd.randrange(2), rnd.choice((0, 0, 12)), rnd.choice((5, 12, 13)), ("q", rnd.choice((0, 5, 6)))]),
+    stat("League_FetchLeagueHistorySuccess", **NONE, more=seasons, seeds=200, calls={"getSubdivisionInfos@bdLeague": "q:qxxqi"}, observe=ASKED["observe"],
+         fakes={**ASKED["fakes"], **NUMBERS, "League_FetchLeagueHistoryInternal": some(0, 0, 1)}, inputs=TASK_ARG),
 ]

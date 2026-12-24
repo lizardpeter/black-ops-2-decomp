@@ -239,3 +239,45 @@ CASES = [
     stat("LiveStorage_FileShare_WriteFileSuccess", **NONE, seeds=500, more=with_name(task(write_file, False)),
          fakes={**HTTP, **call_backs("")["fakes"]}, observe={CALLBACKS[0]: "iq", CALLBACKS[1]: "i"}, inputs=TASK_ARG),
 ]
+
+# The class sets' file, and the online service's clock
+REF, SERVICE, RECORD = OBJECTS + 0xA000, OBJECTS + 0xB000, OBJECTS + 0xC000
+
+
+def sets(w, rnd):
+    w.write(NET + 0x24C0F, bytes(rnd.randrange(256) for _ in range(0x20)))
+    w.u32(NET + 0x24C0F, 1000)
+    w.u64(0x1425A1BA8, rnd.choice((0, PAYLOAD, PAYLOAD)))
+    w.u32(PAYLOAD, 0x01020304)
+    w.u32(PAYLOAD + 0x124, 0x100)
+
+
+def server(w, rnd):
+    w.u64(SERVICE + 0x100, CALLBACKS[0])
+    for at in (REF, REF + 0x100):
+        w.write(at, struct.pack("<QI", SERVICE + 0x100, rnd.choice((1, 2, 2))))
+    w.write(RECORD, bytes(0x60))
+    w.u64(RECORD + 0x38, rnd.choice((0, 0, REF + 0x100)))
+    w.u64(ACTIVE, rnd.choice((0, RECORD + 0x100)))
+
+
+def server_time(mu):
+    put(reg(mu, RDX), struct.pack("<Q", S["rnd"].choice((0, REF, REF, REF))))
+    return reg(mu, RDX)
+
+
+def shared_summary(rnd):
+    return struct.pack("<QQQQQQiB3xQQ", 77, 0, 0, 0, 0, 0, 0, rnd.randrange(2), one_of(rnd), 0)
+
+
+CASES += [
+    stat("LiveStorage_ReadClassSetsSuccessful", **NONE, more=sets, seeds=100, keep=("DDL_ResetAndAssociateBuffer",),
+         fakes={"LUI_ChecksumContinue": lambda mu: S["rnd"].choice((1000, 1000, 0x12345678)), "DDL_AssociateBufferNonDestructive": lambda mu: S["rnd"].randrange(2)},
+         inputs=lambda rnd, a: [0, ("q", PAYLOAD)]),
+    stat("LiveStorage_SyncTime", **NONE, more=server, seeds=200, calls={"getServerTime@bdTitleUtilities": "q:qxq"}, observe={CALLBACKS[0]: "qi"},
+         fakes={"LiveStorage_TryFile": lambda mu: S["rnd"].choice((0, 1, 1, 1, 1)), "dwGetTwitchService": lambda mu: S["rnd"].choice((0,) + (SERVICE,) * 6),
+                "bdLobbyService_getTitleUtilities": lambda mu: S["rnd"].choice((0,) + (SERVICE,) * 6), "getServerTime@bdTitleUtilities": server_time,
+                "TaskManager2_CreateTask": lambda mu: RECORD, CALLBACKS[0]: lambda mu: None}, inputs=lambda rnd, a: [controller(rnd)]),
+    stat("LiveStorage_FileShare_WriteSummarySuccess", **NONE, more=task(shared_summary, null=False), seeds=100, imports=TIME, inputs=TASK_ARG,
+         calls={"Com_RealTimeFromTime": "v:ixi"}, fakes={at: callback() for at in CALLBACKS}, observe={at: "iq" for at in CALLBACKS}),
+]

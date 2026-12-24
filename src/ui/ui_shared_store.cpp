@@ -1470,7 +1470,7 @@ int Menus_OpenImmediateByName(LocalClientNum_t localClientNum, UiContext *dc, co
 	return 0;
 }
 
-extern "C" const dvar_t *ui_listboxIndex;
+extern const dvar_t *ui_listboxIndex;
 bool Menu_IsMenuOpenAndVisible(LocalClientNum_t localClientNum, const char *menuName);
 void Item_RunEventScript(LocalClientNum_t localClientNum, UiContext *dc, itemDef_s *item, const char *name);
 

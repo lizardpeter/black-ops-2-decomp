@@ -6,7 +6,7 @@ from unicorn import x86_const as X
 import test_bg_unlockables as U
 from harness import OBJECTS
 from test_bg_unlockables import S
-from test_live_stats_store import also, bools, dvars, stat
+from test_live_stats_store import also, bools, dvars, returns, stat
 
 PLAYLISTS, ENTRIES, DEFAULT, TYPES, RULES = 0x1440ACE10, 0x1440B8FE0, 0x140A617D8, 0x1440B87D0, 0x1440B47D0
 USED, BASE, FLAGS, HISTORY, LOBBY = 0x1440A3CDC, 0x1440B8FD8, 0x142D7CEB8, 0x142D7EB9C, 0x142D72DE0
@@ -32,7 +32,7 @@ def playlists(w, rnd):
     w.u32(FLAGS, rnd.choice((1, 0xFFFFFFFF, 0xFFFFFFFF, 3)))
     bools(ALLOW, LINEAR, LINEAR_RANDOM)(w, rnd)
     w.u32(MODES, rnd.choice((0, 0x40, 0x41, 1)))
-    w.write(HISTORY, bytes(rnd.randrange(8) for _ in range(8)) + struct.pack("<i", rnd.randrange(8)))
+    w.write(HISTORY, bytes(rnd.randrange(8) for _ in range(8)) + struct.pack("<i", rnd.choice((0, 1, 2, 3, 4, 5, 6, 7, -3))))
 
 
 def types(w, rnd):
@@ -57,7 +57,7 @@ def rules(w, rnd):
 ID = lambda rnd: rnd.choice((0, 1, 2, 199, 199, 200, -1))
 LAST = lambda rnd: rnd.choice((-1, 0, 1, 2, 4, 7))
 INDEX = {"Live_GetMapIndex": some(0, 0, 0, 1, 7, 39, 40, 0xFFFFFFFF)}
-RAND = {"api-ms-win-crt-utility-l1-1-0.dll!rand": (lambda m, mu: S["rnd"].choice((0, 1, 0x7FFF, 0x4000, S["rnd"].randrange(0x8000))), 0)}
+RAND = {"api-ms-win-crt-utility-l1-1-0.dll!rand": (returns(lambda m, mu: S["rnd"].choice((0, 1, 0x7FFF, 0x4000, S["rnd"].randrange(0x8000)))), 0)}
 WEIGHT = {"Playlist_CalcTotalWeights": some(0, 1, 7, 100, 100), "Playlist_FindEntryByWeight": some(0, 1, 2, 4, 7, 8, 0xFFFFFFFF),
           "Playlist_GetPlaylistId": some(0, 1, 2, 199, 199, 200)}
 CASES = [

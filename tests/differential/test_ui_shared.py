@@ -19,6 +19,11 @@ CONTEXT = POOL + 0x10000  # the scripts' UiContext
 state = {}
 
 
+def returns(fn):
+    """An import's model that leaves fn's result in RAX"""
+    return lambda m, mu: mu.reg_write(X.UC_X86_REG_RAX, fn(m, mu) & 0xFFFFFFFFFFFFFFFF)
+
+
 def string(mu, address):
     out = bytearray()
     while address and (c := bytes(mu.mem_read(address, 1))) != b"\0" and len(out) < 0x200:
@@ -223,6 +228,11 @@ def keywords(w, rnd):
         w.u64(0x1441167F0 + 8 * ((n >> 8) + n & 0x3FF), row)
 
 
+def lower(m, mu):
+    c = mu.reg_read(X.UC_X86_REG_ECX)
+    return c + 32 if 65 <= c <= 90 else c
+
+
 def allocated(mu):
     """Hunk_AllocAlign: cleared memory, one piece after another"""
     rnd, at_ = state["tokens"], BUFFER + 0x400 * state["count"]
@@ -237,6 +247,14 @@ def menus(w, rnd):
         w.u32(address + 0xC0, rnd.choice((0, 1, 7, 511, 512, 600)))
         w.u64(address + 0x1C0, ITEMS + 0x2000)
     w.write(0x144124428, struct.pack("<8Q", *(rnd.getrandbits(40) for _ in range(8))))
+
+
+def new_items(w, rnd):
+    """Items of any type, most without their data yet"""
+    files(w, rnd)
+    for address in range(POOL, POOL + 0x2000, 0x400):
+        w.u32(address + 0xB0, rnd.choice(TYPES))
+        w.u64(address + 0xE8, rnd.choice((0, 0, 0, POOL + 0x10000)))
 
 
 def states(w, rnd):
@@ -303,17 +321,98 @@ CASES += [handled(auto(name, setup=files, seeds=400, pointers=0.95, fakes=LINES,
 CASES += [handled(auto("PC_Script_Parse", setup=files, seeds=600, pointers=1.0, observe=SEEN, keep=("chkstk", "I_stricmp", "I_strncat", "I_strncpyz"),
                        fakes={**LINES, "PC_ReadTokenHandle": reader})) for reader in (word_reader(BLOCK[2:], 12),)]
 CASES += [handled(auto("Item_Parse", setup=keywords, seeds=600, pointers=1.0, keep=("I_stricmp",),
-                       fakes={**LINES, "PC_ReadTokenHandle": word_reader(BLOCK[3:], 12), **{h: (lambda mu: state["tokens"].random() < 0.9) for h in HANDLERS}},
+                       fakes={**LINES, "PC_ReadTokenHandle": word_reader(BLOCK[3:], 12), **{h: (lambda mu: 0 if state["tokens"].random() < 0.2 else 1) for h in HANDLERS}},
                        observe={**SEEN, **{h: "qi" for h in HANDLERS}},
-                       imports={"api-ms-win-crt-string-l1-1-0.dll!tolower": (lambda m, mu: ord(chr(mu.reg_read(X.UC_X86_REG_RCX) & 0x7F).lower())
-                                                                             if mu.reg_read(X.UC_X86_REG_ECX) < 0x80 else mu.reg_read(X.UC_X86_REG_ECX), 1)}))]
+                       imports={"api-ms-win-crt-string-l1-1-0.dll!tolower": (returns(lower), 0)}))]
 CASES += [lists("WindowParse_frame", read_token)]
 CASES += [lists("ItemParse_ownerdrawFlag", read_token)]
 CASES += [lists(name, read_token, fakes=SIZED, setup=typed(4)) for name in ("ItemParse_elementtype", "ItemParse_columns", "ItemParse_menuarea")]
 CASES += [lists(name, LIST_WORDS, setup=typed(10)) for name in ("ItemParse_dvarStrList", "ItemParse_dvarFloatList")]
 CASES += [lists(name, LIST_WORDS, setup=typed(22)) for name in ("ItemParse_profileStrList", "ItemParse_profileFloatList")]
 CASES += [lists("ItemParse_dvarEnumList", LIST_WORDS, setup=typed(11))]
-CASES += [lists("Item_ValidateTypeData", read_token, fakes=SIZED)]
+CASES += [lists("Item_ValidateTypeData", read_token, fakes=SIZED, setup=new_items, seeds=600)]
 CASES += [lists("ItemParse_state", read_token, setup=states, fakes={**SIZED, "Item_Parse": lambda mu: state["tokens"].random() < 0.8})]
 CASES += [lists("MenuParse_itemDef", read_token, setup=menus, fakes={**SIZED, "Com_Error": lambda mu: None, "Item_ValidateTypeData": validated,
                 "Item_Parse": some_item})]
+
+# Lists' cursors and rows, colours, and items found by name
+def listbox(w, rnd):
+    files(w, rnd)
+    at_ = POOL
+    for i in range(8):
+        a = at_ + 0x400 * i
+        kind = 4
+        w.write(a + 0x58, struct.pack("<II", rnd.choice((0, 0x200000, 0xFFDFFFFF)), 0))
+        w.write(a + 8, struct.pack("<4f", *(rnd.choice((0.0, 1.5, 100.0, 200.0, 333.0)) for _ in range(4))))
+        w.write(a + 0xB0, struct.pack("<II", kind, kind))
+        w.u64(a + 0xE8, ITEMS)
+        w.u64(a + 0xF0, ITEMS + 0x800)
+        w.u64(a + 0xF8, rnd.choice((0, ITEMS + 0xA00)))
+        w.u64(a + 0x150, rnd.choice((0, ITEMS + 0xB00, ITEMS + 0xB00)))
+    w.u64(ITEMS + 0x90, ITEMS + 0x100)
+    w.u64(ITEMS + 0x128, ITEMS + 0x200)
+    w.write(ITEMS + 0x200, struct.pack("<iiiiiffif", 0, rnd.choice((0, 3, 5, 9, 10)), rnd.choice((0, 1, 3, 8)), 0, 0, rnd.choice((10.0, 16.0)), rnd.choice((12.0, 20.0)), 3, rnd.choice((54.0, 54.0, 4.0, 7.0, 0.0))))
+    w.u64(ITEMS + 0x200 + 0x2A0, ITEMS + 0x600)
+    for i in range(12):
+        w.u64(ITEMS + 0x600 + 0x28 * i + 0x10, ITEMS + 0xC00 + 8 * rnd.randrange(2))
+    w.write(ITEMS + 0xC00, b"onRow\0\0\0\0\0\0")
+    w.u64(ITEMS + 0x800, rnd.choice((0, ITEMS + 0xC00)))
+    w.write(ITEMS + 0xA48, struct.pack("<QiiQ", rnd.choice((0, 5)), 0, 0, 0))
+    w.write(ITEMS + 0xB00, struct.pack("<iiQ", rnd.randrange(11), 0, ITEMS + 0xD00))
+    for i in range(11):
+        w.u64(ITEMS + 0xD00 + 8 * i, ITEMS + 0xE00 + 0x80 * i)
+        w.f32(ITEMS + 0xE00 + 0x80 * i + 0x14, rnd.choice((0.0, 50.0, 90.0, 250.0, 400.0)))
+
+
+def evaluated(mu):
+    rnd = state["tokens"]
+    kind = rnd.choice((0, 1, 1, 2))
+    state["w"].m.program_write(ITEMS + 0xC20, b"260.5\0")
+    state["w"].m.program_write(mu.reg_read(X.UC_X86_REG_R9), struct.pack("<iI", kind, 0) + (struct.pack("<iI", rnd.choice((0, 300, -5)), 0) if kind == 0 else
+                               struct.pack("<fI", rnd.choice((0.0, 120.25, 500.0)), 0) if kind == 1 else struct.pack("<Q", ITEMS + 0xC20)))
+    return 1 if rnd.random() < 0.8 else 0
+
+
+def named_items(w, rnd):
+    names = (b"list", b"LIST", b"list_a", b"list_b", b"other", b"")
+    files(w, rnd)
+    w.u32(POOL + 0xC0, rnd.choice((0, 1, 5, 8)))
+    w.u64(POOL + 0x1C0, ITEMS + 0x100)
+    for i, name in enumerate(names):
+        w.write(ITEMS + 0x10 * i, name + b"\0")
+    for i in range(8):
+        w.u64(ITEMS + 0x100 + 8 * i, POOL + 0x400 * (i + 1))
+        w.u64(POOL + 0x400 * (i + 1), rnd.choice((0,) + tuple(ITEMS + 0x10 * k for k in range(6))))
+        w.u64(POOL + 0x400 * (i + 1) + 0x38, rnd.choice((0,) + tuple(ITEMS + 0x10 * k for k in range(6))))
+
+
+def with_args(case, *makers):
+    """make(rnd) for each argument that is given one"""
+    for i, inp in enumerate(case["inputs"]):
+        rnd = random.Random(f"{case['name']} {i}")
+        for k, make in enumerate(makers):
+            if make:
+                inp["args"][k] = make(rnd)
+    return case
+
+
+ITEM = lambda rnd: ("q", POOL + 0x400 * rnd.randrange(8))
+
+
+def strstr(m, mu):
+    text = string(mu, mu.reg_read(X.UC_X86_REG_RCX))
+    at_ = text.find(string(mu, mu.reg_read(X.UC_X86_REG_RDX)))
+    return mu.reg_read(X.UC_X86_REG_RCX) + at_ if at_ >= 0 else 0
+
+
+STRSTR = {"vcruntime140.dll!strstr": (returns(strstr), 0)}
+ZERO = lambda rnd: 0
+IN_CRT = {"api-ms-win-crt-convert-l1-1-0.dll!atof": (lambda m, mu: mu.reg_write(X.UC_X86_REG_XMM0, struct.unpack("<Q", struct.pack("<d", 260.5))[0]), 0)}
+CASES += [with_args(auto("Item_SetColor", setup=files, seeds=100, pointers=0.95, keep=("I_stricmp",),
+                         strings=("backcolor", "ForeColor", "bordercolor", "other")), ZERO, ITEM, None, ITEM)]
+CASES += [with_args(auto("Menu_GetMatchingItemByNumber", setup=named_items, seeds=500, keep=("I_stricmp", "I_strncmp"),
+                         strings=("list", "list*", "*", "li*st", "none"), imports=STRSTR), lambda rnd: ("q", POOL), lambda rnd: rnd.randrange(4))]
+CASES += [with_args(auto("Item_ListBox_Viewmax", setup=listbox, seeds=400, fakes={**LINES, "EvaluateExpression": evaluated}, calls={"EvaluateExpression": "b:iqqx"}, imports=IN_CRT),
+                    ZERO, ZERO, ITEM)]
+CASES += [with_args(auto("Item_ListBox_SetCursorPos", setup=listbox, seeds=900, fakes=LINES, observe=UNREAD), ZERO, ZERO, ITEM,
+                    lambda rnd: rnd.choice((9, 10, 11)), lambda rnd: rnd.choice((4, 5, 6, 20)), lambda rnd: rnd.randrange(12))]
