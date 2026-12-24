@@ -517,7 +517,9 @@ struct gclient_t
 	int prestige;                // sess.cs
 	unsigned char unknown5560[0x55C0 - 0x5560];
 	int statusIcon;              // sess.cs.score.status_icon
-	unsigned char unknown55C4[0x5680 - 0x55C4];
+	unsigned char unknown55C4[0x5604 - 0x55C4];
+	int clientUIVisibilityFlags; // sess.cs
+	unsigned char unknown5608[0x5680 - 0x5608];
 	int spectatorClient;
 	int flags;
 	unsigned char unknown5688[0x568C - 0x5688];
@@ -585,9 +587,17 @@ static_assert(__builtin_offsetof(actor_t, simulatedStateLevel) == 0xDC, "actor_t
 
 struct pathnode_t;
 // game/g_path.h: where an actor or a bot is going
+struct pathpoint_t
+{
+	vec3_t vOrigPoint;
+	vec2_t fDir2D;
+	float fOrigLength;
+	int iNodeNum;  // -1 for a point that is no node
+};
+static_assert(sizeof(pathpoint_t) == 0x1C, "pathpoint_t");
 struct path_t
 {
-	unsigned char pts[32][0x1C];
+	pathpoint_t pts[32];
 	short wPathLen;
 	unsigned char unknown382[0x3A8 - 0x382];
 	vec3_t lookaheadDir;
@@ -616,7 +626,13 @@ struct bot_t
 {
 	gentity_t *ent;
 	bot_goal_t goals[4];
-	unsigned char unknownA8[0xDC - 0xA8];  // aim, steering
+	struct
+	{
+		Weapon grenadeWeapon;  // none when no throw is under way
+		vec3_t grenadeOrigin;
+		int grenadeTime;       // no other throw before this
+	} aim;
+	unsigned char unknownBC[0xDC - 0xBC];  // steering
 	path_t path;
 	vec3_t vLookAt;
 	pathnode_t *failsafe;
@@ -628,7 +644,7 @@ struct bot_t
 };
 #ifdef T6_STORE
 static_assert(sizeof(bot_t) == 0x540, "bot_t");
-static_assert(__builtin_offsetof(bot_t, vLookAt) == 0x4F0, "bot_t.vLookAt");
+static_assert(__builtin_offsetof(bot_t, vLookAt) == 0x4F0 && __builtin_offsetof(bot_t, aim) == 0xA8, "bot_t.vLookAt");
 static_assert(__builtin_offsetof(bot_t, weapon) == 0x508, "bot_t.weapon");
 static_assert(__builtin_offsetof(bot_t, flags) == 0x538, "bot_t.flags");
 #endif

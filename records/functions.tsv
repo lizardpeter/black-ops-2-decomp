@@ -4251,4 +4251,18 @@ t6mp_msstore	14030AF60	matches	src/game_mp/g_utils_mp_store.cpp	G_TempEntity; te
 t6mp_msstore	140534B70	matches	src/game/script_fields_store.cpp	ActorScr_SetSpecies; tests/differential/test_script_setup_store.py
 t6mp_msstore	140534D30	matches	src/game/script_fields_store.cpp	ActorScr_Clamp_0_1; tests/differential/test_script_setup_store.py
 t6mp_msstore	140535190	matches	src/game/script_fields_store.cpp	ActorScr_SetCombatMode; tests/differential/test_script_setup_store.py
+t6mp_msstore	14025D8A0	matches	src/game_mp/bot_store.cpp	Bot_GetCurrentGoal; tests/differential/test_bot_commands_store.py
+t6mp_msstore	14025D940	matches	src/game_mp/bot_store.cpp	Bot_GoalFailed; tests/differential/test_bot_commands_store.py
+t6mp_msstore	14025D9F0	matches	src/game_mp/bot_store.cpp	G_BotGoalAdd; tests/differential/test_bot_commands_store.py
+t6mp_msstore	14025EAC0	matches	src/game_mp/bot_store.cpp	Bot_InvalidatePaths; tests/differential/test_bot_commands_store.py
+t6mp_msstore	140261CC0	matches	src/game_mp/bot_store.cpp	Bot_FreePath; tests/differential/test_bot_commands_store.py
+t6mp_msstore	140271CC0	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	PlayerCmd_CameraSetPosition; tests/differential/test_bot_commands_store.py
+t6mp_msstore	140273FE0	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	PlayerCmd_setSpawnWeapon; tests/differential/test_bot_commands_store.py
+t6mp_msstore	1402748B0	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	PlayerCmd_BotAddGoal; tests/differential/test_bot_commands_store.py
+t6mp_msstore	140274C20	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	PlayerCmd_BotAtGoal; tests/differential/test_bot_commands_store.py
+t6mp_msstore	140275B40	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	PlayerCmd_BotPredictPosition; tests/differential/test_bot_commands_store.py
+t6mp_msstore	140276360	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	PlayerCmd_BotThrowGrenade; tests/differential/test_bot_commands_store.py
+t6mp_msstore	14027ACC0	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	PlayerCmd_OpenMenuNoMouse; tests/differential/test_bot_commands_store.py
+t6mp_msstore	14027E0B0	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	PlayerCmd_SetClientProfileVar; tests/differential/test_bot_commands_store.py
+t6mp_msstore	14027E2B0	matches	src/game_mp/g_client_script_cmd_mp_store.cpp	PlayerCmd_SetClientUIVisibilityFlag; tests/differential/test_bot_commands_store.py
 t6zm_msstore	140705A00	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py
