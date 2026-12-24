@@ -574,8 +574,8 @@ class Machine:
             run(mu)
         spec = self._observe.get(address)
         if spec is not None:
-            # one letter per argument: b = bool/char (low byte), i = 32-bit integer, q = pointer-sized, f = float
-            # (its 32-bit pattern), s = C string pointer, a = netadr_t by value on x64 (a pointer to the caller's
+            # one letter per argument: b = bool/char (low byte), h = short (low 16 bits), i = 32-bit integer,
+            # q = pointer-sized, f = float (its 32-bit pattern), s = C string pointer, a = netadr_t by value on x64 (a pointer to the caller's
             # copy: what it holds, without its padding), t = the format string of a printf-like function on x64, which
             # ends the list: the text it makes of the arguments after it, x = not compared (e.g. a pointer into the caller's stack)
             got = []
@@ -594,7 +594,7 @@ class Machine:
                     adr = bytes(mu.mem_read(raw, 0x12))
                     got.append(adr[:6] + adr[8:])
                 else:
-                    got.append(raw & {"q": MASK64 if self.x64 else 0xFFFFFFFF, "b": 0xFF}.get(kind, 0xFFFFFFFF))
+                    got.append(raw & {"q": MASK64 if self.x64 else 0xFFFFFFFF, "b": 0xFF, "h": 0xFFFF}.get(kind, 0xFFFFFFFF))
             self.observed.append((address, *got))
         fn = self._fakes.get(address) or self._standing.get(address)
         if fn:

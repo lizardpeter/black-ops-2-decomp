@@ -11,7 +11,6 @@ enum
 	VEHICLE_PLANE = 3,       // VehicleDef.type; descriptive, setmaxpitchroll takes these two
 	VEHICLE_HELICOPTER = 6,
 	MAX_SEATS = 11,
-	ET_VEHICLE_CORPSE = 0xF,
 	VEH_USED = 0x1,          // entityState_s.animState: a player is aboard
 	VEH_ON_PATH = 0x2,       // vehicle_t.flags; these three descriptive
 	VEH_AVOIDANCE = 0x8,

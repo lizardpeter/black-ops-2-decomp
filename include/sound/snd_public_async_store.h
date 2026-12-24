@@ -7,24 +7,55 @@ struct SndDriverGlobals;
 
 enum SndCommandType : int  // the ones used here so far
 {
+	SND_COMMAND_STOP_ALIAS = 3,
+	SND_COMMAND_SET_PLAYBACK_ATTENUATION = 0xE,
+	SND_COMMAND_SET_PLAYBACK_ATTENUATION_RATE = 0xF,
+	SND_COMMAND_SET_PLAYBACK_PITCH = 0x10,
+	SND_COMMAND_SET_PLAYBACK_PITCH_RATE = 0x11,
 	SND_COMMAND_LOAD_PATCH = 0x22,
 	SND_COMMAND_LOAD_GLOBALS = 0x24,
+	SND_COMMAND_SET_LOOP_STATE = 0x2E,
+};
+union SndEntHandle  // snd.h
+{
+	unsigned int handle;
 };
 struct SndCommand
 {
 	SndCommand *next;
 	SndCommandType type;
-	union
+	union alignas(8)  // SndCommandContext (holds pointers)
 	{
+		struct
+		{
+			SndEntHandle ent;
+			unsigned int alias_name;
+		} stop_alias;
+		struct
+		{
+			int playback_id;
+			float value;  // its attenuation, pitch or rate of either
+		} playback;       // name made up: four commands of the server's with one layout
+		struct
+		{
+			SndEntHandle ent;
+			unsigned int alias_name;
+			float attenuation;
+			float attenuation_rate;
+			float pitch;
+			float pitch_rate;
+		} loop_state;
 		SndPatch *patch;
 		SndDriverGlobals *globals;
 		unsigned char unknown[0x90];
 	} context;
 };
-static_assert(sizeof(SndCommand) == 0xA0 && __builtin_offsetof(SndCommand, context) == 0x10, "SndCommand");
+static_assert(sizeof(SndCommand) == 0xA0 && __builtin_offsetof(SndCommand, context) == 0x10, "SndCommand (x64)");
 
 SndCommand *SND_GetNewCommand();
 void SND_CommandPush(SndCommand *cmd);
+// name made up: g_snd.init, the server's SndLocal field SND_Active returns (g_snd's Store base isn't mapped)
+extern "C" int g_snd_init;
 void SNDL_AddBank(SndBank *bank);
 bool Com_IsDedicatedServer();
 extern bool win_noSound;          // name made up: no sound device, or "nosnd" on the command line (WinMain 14049BFC0)

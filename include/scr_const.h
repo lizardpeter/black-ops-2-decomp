@@ -1,5 +1,5 @@
 // scr_const.cpp: the script strings the engine itself uses, interned by GScr_LoadConsts. Field names and order from the
-// server PDB; the Store's are at the same offsets.
+// server PDB; the Store's are at the same offsets up to slide, which it adds.
 #pragma once
 
 struct scr_const_t
@@ -466,6 +466,9 @@ struct scr_const_t
 	unsigned short node_not_safe;
 	unsigned short noclip;
 	unsigned short nogravity;
+#ifdef T6_STORE
+	unsigned short slide;  // not on the server: every later field is 2 bytes on (GScr_LoadConsts 14033D750 on)
+#endif
 	unsigned short nophysics;
 	unsigned short pain;
 	unsigned short react;
@@ -721,6 +724,17 @@ struct scr_const_t
 	unsigned short tag_board_4;
 	unsigned short tag_board_5;
 	unsigned short tag_board_6;
+#ifdef T6_STORE
+	unsigned short tag_control_dial_1;
+	unsigned short tag_control_dial_2;
+#endif
 };
+#ifndef T6_STORE
 static_assert(sizeof(scr_const_t) == 0x5a8, "scr_const_t");
+#endif
+#ifdef T6_STORE
+static_assert(__builtin_offsetof(scr_const_t, slide) == 0x3AA && __builtin_offsetof(scr_const_t, cf_int) == 0x594 &&
+                  __builtin_offsetof(scr_const_t, tag_control_dial_2) == 0x5AC,
+              "scr_const_t (Store)");  // CScr_RegisterClientField 14014E5E0
+#endif
 extern scr_const_t scr_const;

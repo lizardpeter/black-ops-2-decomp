@@ -37,9 +37,13 @@ static_assert(sizeof(AimOutput) == 0x10, "AimOutput");
 // The player state aim assist keeps its own copy of (0x68 bytes); only the fields reconstructed code reads.
 struct AimAssistPlayerState
 {
-	unsigned char unknown0[0x48];
+	unsigned char unknown0[0x30];
+	int eFlags;
+	unsigned char unknown34[0x48 - 0x34];
 	int weaponstate;  // weaponstate_t
-	unsigned char unknown4C[0x68 - 0x4C];
+	unsigned char unknown4C[0x50 - 0x4C];
+	float fWeaponPosFrac;
+	unsigned char unknown54[0x68 - 0x54];
 };
 
 // One local client's aim assist (0x12D0 bytes on the server); only the fields reconstructed code uses. The Store
@@ -49,7 +53,9 @@ struct AimAssistGlobals
 	AimAssistPlayerState ps;
 	LocalClientNum_t localClientNum;
 	bool initialized;
-	unsigned char unknown6D[0xE0 - 0x6D];
+	unsigned char unknown6D[0xD4 - 0x6D];
+	float adsLerp;       // how far down the sights the assist takes him to be
+	unsigned char unknownD8[0xE0 - 0xD8];
 	float screenWidth;   // the view's real size (AimAssist_Setup: realViewportSize)
 	float screenHeight;
 	unsigned char unknownE8[0x12B0 - 0xE8];

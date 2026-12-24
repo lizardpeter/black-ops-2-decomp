@@ -107,7 +107,9 @@ enum scriptAnimMoveStatus_t  // the enumerators' names are descriptive
 // A player as the animation code and the client see it
 struct clientInfo_t
 {
-	unsigned char unknown0[0x460];
+	unsigned char unknown0[0x2C];
+	int team;  // team_t
+	unsigned char unknown30[0x460 - 0x30];
 	lerpFrame_t legs;
 	lerpFrame_t torso;
 	unsigned char unknown4E0[0x4F4 - 0x4E0];
@@ -116,7 +118,10 @@ struct clientInfo_t
 	unsigned char unknown4FC[0x57C - 0x4FC];
 	unsigned int clientConditions[25];
 	XAnimTree_s *pXAnimTree;
-	unsigned char unknown5E8[0x870 - 0x5E8];
+	unsigned char unknown5E8[0x614 - 0x5E8];
+	int attachedVehEntNum;  // ENTITYNUM_NONE outside vehicles
+	int attachedVehSeat;
+	unsigned char unknown61C[0x870 - 0x61C];
 };
 static_assert(sizeof(clientInfo_t) == 0x870, "clientInfo_t (Store)");  // 14060F35A
 static_assert(__builtin_offsetof(clientInfo_t, leftHandGun) == 0x4F4, "clientInfo_t.leftHandGun");

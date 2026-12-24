@@ -2,6 +2,7 @@
 // Store MP's.
 #define T6_SOURCE "game/actor_script_cmd.cpp"
 #ifdef T6_STORE
+#include "bgame/bg_actor_store.h"
 #include "game/actor_store.h"
 #include "game/g_script_args_store.h"
 #include "game/pathnode_store.h"
@@ -470,13 +471,6 @@ void ActorCmd_SetTalkToSpecies(scr_entref_t entref)
 }
 
 // bgame/bg_actor.cpp: the animation states' names and their numbers
-struct ActorAnimStateName  // name made up
-{
-	unsigned short *name;
-	unsigned long long unknown8;
-};
-extern ActorAnimStateName store_actorAnimStates[47];  // name made up
-
 // 009220E0  bgame/bg_actor.cpp (inlined): 0 for a name that isn't one
 static int BG_Actor_GetAnimStateIndex(unsigned short name)
 {
