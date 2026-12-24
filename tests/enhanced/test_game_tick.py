@@ -11,6 +11,7 @@ enhanced/server_mp/game_tick.cpp).
 - A touched trigger tells its script at once and then every 50 ms, each pair on its own; touches the same.
 - G_RunFrame runs once for each 10 ms of the game's time, in order, however the network loop's calls fall.
 """
+import functools
 import math
 import random
 import struct
@@ -31,8 +32,6 @@ NEARBY = 0x145000000           # where the module looks first
 PROTECT = NEARBY + 0x8000      # a VirtualProtect for GetProcAddress to give: the exe imports none
 EXE = 0x140000000
 RATE = 0x7E57
-FRAME_CALL = 0x1403D8915
-HALF_SECOND, HALF_SECOND_END = 0x14052CD41, 0x14052CD70
 CS = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 CS.detail = True
 
@@ -40,11 +39,18 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/recon"))
 import tick_edits  # noqa: E402
 
-INIT_CALL, INIT_GAME, RUN_FRAME = 0x1403D1E1B, 0x14029A450, 0x14029E990
-TRIGGER_CALL, TRIGGER = 0x1403063D9, 0x1403061D0
-TOUCH_TEST, SCRIPTS_RUNNING = 0x140258703, 0x142481EA0
-LEAN, LEAN_SIZE = 0x14031719C, 12
-WAIT, WAIT_SIZE, WAIT_BP = 0x140517652, 14, 0x74
+# the places game_tick.cpp changes, by build
+PLACES = {
+    "t6mp_msstore": dict(
+        FRAME_CALL=0x1403D8705, RUN_FRAME=0x1402A0510, INIT_CALL=0x1403D1D6B, INIT_GAME=0x14029BF20,
+        TRIGGER_CALL=0x1403061F9, TRIGGER=0x140305FF0, TOUCH_TEST=0x140259C43, SCRIPTS_RUNNING=0x142483E20,
+        WAIT=0x1405164C2, LEAN=0x140316ACC, HALF_SECOND=0x14052B669, HALF_SECOND_END=0x14052B698, MOMENTUM=0x14052D31C),
+    "t6zm_msstore": dict(
+        FRAME_CALL=0x1403D8915, RUN_FRAME=0x14029E990, INIT_CALL=0x1403D1E1B, INIT_GAME=0x14029A450,
+        TRIGGER_CALL=0x1403063D9, TRIGGER=0x1403061D0, TOUCH_TEST=0x140258703, SCRIPTS_RUNNING=0x142481EA0,
+        WAIT=0x140517652, LEAN=0x14031719C, HALF_SECOND=0x14052CD41, HALF_SECOND_END=0x14052CD70, MOMENTUM=0),
+}
+WAIT_SIZE, WAIT_BP, LEAN_SIZE, MOMENTUM_SIZE = 14, 0x74, 12, 8
 
 def arg(mu, i):
     return mu.reg_read((x86.UC_X86_REG_RCX, x86.UC_X86_REG_RDX, x86.UC_X86_REG_R8, x86.UC_X86_REG_R9)[i])
@@ -132,9 +138,6 @@ def jump(ctx, memory, va):
 
 def check_installed(ctx):
     memory = install(ctx)
-    if ctx.build == "t6mp_msstore":
-        assert not changed(ctx, memory), sorted(map(hex, changed(ctx, memory)))[:4]
-        return
     got = changed(ctx, memory)
     calls = {FRAME_CALL: "SV_GameTick_RunFrame", INIT_CALL: "SV_GameTick_InitGame"}
     assert got <= {a for call_at in calls for a in range(call_at, call_at + 5)}, sorted(map(hex, got))
@@ -144,8 +147,6 @@ def check_installed(ctx):
 
 
 def check_numbers(ctx):
-    if ctx.build == "t6mp_msstore":
-        return
     installed = install(ctx)
     on = start_map(ctx, installed, 100)
     left = changed(ctx, on) - changed(ctx, installed)
@@ -173,7 +174,7 @@ def check_numbers(ctx):
     left.difference_update(range(HALF_SECOND, HALF_SECOND_END))
 
     assert jump(ctx, on, TRIGGER_CALL) == ctx.enhanced("SV_GameTick_Trigger")
-    for at, size in ((TRIGGER_CALL, 5), (TOUCH_TEST, 7), (WAIT, WAIT_SIZE), (LEAN, LEAN_SIZE)):  # the checks below
+    for at, size in ((TRIGGER_CALL, 5), (TOUCH_TEST, 7), (WAIT, WAIT_SIZE), (LEAN, LEAN_SIZE), (MOMENTUM, MOMENTUM_SIZE)):  # the checks below
         left.difference_update(range(at, at + size))
     assert not left, sorted(map(hex, left))  # nothing changed that isn't checked here
 
@@ -182,8 +183,6 @@ def check_numbers(ctx):
 
 
 def check_half_second(ctx):
-    if ctx.build == "t6mp_msstore":
-        return
     on = start_map(ctx, install(ctx), 100)
     size = HALF_SECOND_END - HALF_SECOND
     old = bytes(ctx.m.mu.mem_read(HALF_SECOND, size))
@@ -209,8 +208,6 @@ def check_half_second(ctx):
 
 
 def check_wait(ctx):
-    if ctx.build == "t6mp_msstore":
-        return
     on = start_map(ctx, install(ctx), 100)
 
     def run(code, client, clock, frames):
@@ -239,8 +236,6 @@ def check_wait(ctx):
 
 def check_lean(ctx):
     """The mean of two speeds is still half their sum, whatever the smoothing left in xmm4, and the flags pass through."""
-    if ctx.build == "t6mp_msstore":
-        return
     on = start_map(ctx, install(ctx), 100)
 
     def run(code, xmm4):
@@ -260,6 +255,40 @@ def check_lean(ctx):
             x86.UC_X86_REG_XMM1, x86.UC_X86_REG_XMM2, x86.UC_X86_REG_XMM3, x86.UC_X86_REG_XMM4)]
     old, new = bytes(ctx.m.mu.mem_read(LEAN, LEAN_SIZE)), exe_bytes(ctx, on, LEAN, LEAN_SIZE)
     assert run(old, 0.5) == run(new, 0.125) == [1.5, -3.5, 0.125, 0.5]
+
+
+def check_momentum(ctx):
+    """An MP actor keeps the fifth root of the share of its direction it kept a think, and nothing else is touched."""
+    if not MOMENTUM:
+        return
+    on = start_map(ctx, install(ctx), 100)
+    xmm = lambda mu, r: struct.unpack("<f", struct.pack("<I", mu.reg_read(r) & 0xFFFFFFFF))[0]
+    ctx.imports({"api-ms-win-crt-math-l1-1-0.dll!powf": (lambda m, mu: mu.reg_write(x86.UC_X86_REG_XMM0, struct.unpack(
+        "<I", struct.pack("<f", xmm(mu, x86.UC_X86_REG_XMM0) ** xmm(mu, x86.UC_X86_REG_XMM1)))[0]), 2)})
+    for share in (0.001, 0.25, 0.5, 0.9, 0.999):
+        got = ctx.m.call(ctx.enhanced("SV_GameTick_Momentum"), [("f", share)], "float", lambda w: apply(w, on), {})[0]
+        assert isinstance(got, float), got
+        assert math.isclose(got ** 5, share, rel_tol=1e-5), (share, got)
+    mu = unicorn.Uc(unicorn.UC_ARCH_X86, unicorn.UC_MODE_64)
+    mu.mem_map(MOMENTUM & ~0xFFF, 0x1000)
+    mu.mem_write(MOMENTUM, exe_bytes(ctx, on, MOMENTUM, MOMENTUM_SIZE))
+    mu.mem_map(NEARBY, 0x10000)
+    mu.mem_write(NEARBY, bytes(ctx.m.mu.mem_read(NEARBY, 0x1000)))
+    to = decode(exe_bytes(ctx, on, MOMENTUM, 5), MOMENTUM).operands[0].imm
+    slot = to + 32
+    assert struct.unpack("<Q", bytes(mu.mem_read(slot, 8)))[0] == ctx.enhanced("SV_GameTick_Momentum")
+    mu.mem_write(slot, struct.pack("<Q", NEARBY + 0xE000))
+    mu.mem_write(NEARBY + 0xE000, b"\xF3\x0F\x58\xC0\xC3")  # addss xmm0, xmm0; ret
+    bits = lambda f: struct.unpack("<I", struct.pack("<f", f))[0]
+    mu.reg_write(x86.UC_X86_REG_RSP, NEARBY + 0xB000)
+    mu.reg_write(x86.UC_X86_REG_XMM9, bits(0.375))
+    aligned = []
+    mu.hook_add(unicorn.UC_HOOK_CODE, lambda m, a, n, _: aligned.append(m.reg_read(x86.UC_X86_REG_RSP) % 16), None,
+                NEARBY + 0xE000, NEARBY + 0xE000)
+    mu.emu_start(MOMENTUM, MOMENTUM + MOMENTUM_SIZE, count=30)
+    assert mu.reg_read(x86.UC_X86_REG_RIP) == MOMENTUM + MOMENTUM_SIZE and mu.reg_read(x86.UC_X86_REG_RSP) == NEARBY + 0xB000
+    assert aligned == [8]
+    assert all(mu.reg_read(r) & 0xFFFFFFFF == bits(0.75) for r in (x86.UC_X86_REG_XMM1, x86.UC_X86_REG_XMM2, x86.UC_X86_REG_XMM9))
 
 
 def told(ctx, name, kinds):
@@ -288,13 +317,10 @@ def told(ctx, name, kinds):
 
 
 def check_trigger(ctx):
-    if ctx.build == "t6zm_msstore":
-        told(ctx, "SV_GameTick_Trigger", "call")
+    told(ctx, "SV_GameTick_Trigger", "call")
 
 
 def check_touch(ctx):
-    if ctx.build == "t6mp_msstore":
-        return
     told(ctx, "SV_GameTick_Touch", "value")
     on = start_map(ctx, install(ctx), 100)
     code = exe_bytes(ctx, on, TOUCH_TEST, 7)
@@ -310,8 +336,6 @@ def check_touch(ctx):
 
 
 def check_steps(ctx):
-    if ctx.build == "t6mp_msstore":
-        return
     rng = random.Random(0x163)
     level, svs = (symbols.resolve(ctx.build, n)[0] for n in ("level", "svs"))
     installed = install(ctx)
@@ -354,4 +378,13 @@ def check_header(ctx):
     assert run.returncode == 0, run.stderr
 
 
-CHECKS = [check_header, check_installed, check_numbers, check_half_second, check_wait, check_lean, check_trigger, check_touch, check_steps]
+def at_places(check):
+    @functools.wraps(check)
+    def run(ctx):
+        globals().update(PLACES[ctx.build])
+        check(ctx)
+    return run
+
+
+CHECKS = [at_places(c) for c in (check_header, check_installed, check_numbers, check_half_second, check_wait, check_lean,
+                                 check_momentum, check_trigger, check_touch, check_steps)]

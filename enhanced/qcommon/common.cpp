@@ -23,6 +23,7 @@
 
 #include "enhanced/dxgi_flip.h"
 #include "enhanced/frame_timing.h"
+#include "enhanced/gfx_vk/r_latency.h"
 #include "enhanced/custom_games.h"
 #include "enhanced/enhanced_config.h"
 #include "enhanced/live_offline_name.h"
@@ -159,6 +160,9 @@ void Com_Frame_Try_Block_Function()
 		}
 		long long start = FrameTiming_Now();
 		R_WaitForFrameLatency();  // P0007
+#ifdef T6_VULKAN
+		R_VkFrameStart();  // P0166: the low latency modes' wait (the Vulkan renderer's, in place of P0007's)
+#endif
 		FrameTiming_Add(FRAME_TIMING_WAIT_DISPLAY, start);
 		Com_FrameClient(clientMsec);
 	}

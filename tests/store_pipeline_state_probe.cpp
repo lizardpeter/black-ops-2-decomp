@@ -650,6 +650,19 @@ struct GfxDrawMethod {
     unsigned char litTechType[16][32];
 } gfxDrawMethod{};
 GfxScene scene{};
+// r_scene_store.cpp's R_SetupVisibilityEarly, linked but not run here (r_dpvs_store.h's own
+// declarations clash with this file's stand-ins)
+alignas(16) unsigned char dpvsGlob[0x10000];
+float store_rg_sunShadowmapScale=0.0f;
+struct DpvsCachedCell {static int Compare(const void *a,const void *b);};
+int DpvsCachedCell::Compare(const void *,const void *){std::abort();}
+void R_SetupWorldSurfacesDpvs(const GfxViewParms *,unsigned int){std::abort();}
+void R_AddWorldSurfacesPortalWalk(int){std::abort();}
+void R_StartCachedDpvsBatches(unsigned int,unsigned int){std::abort();}
+void R_SetupSunShadowGlobals(){std::abort();}
+void R_SetupSunShadowMaps(const GfxViewParms *,GfxSunShadow *){std::abort();}
+void R_AddSunShadowSurfacesFrustumOnly(unsigned int){std::abort();}
+void R_FinishSunShadowMaps(int){std::abort();}
 extern const int partialPrepassDrawLists[5] = {0, 1, 2, 17, 16};
 extern const int prepassDrawLists[8] = {0, 1, 2, 7, 8, 9, 17, 16};
 void Sys_AssistAndWaitWorkerCmdInternal(jqBatchGroup *) {}

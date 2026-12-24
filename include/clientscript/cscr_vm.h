@@ -14,6 +14,7 @@ enum
 	VAR_VECTOR = 4,
 	VAR_FLOAT = 6,
 	VAR_INTEGER = 7,
+	VAR_ANIMATION = 0xC,
 	VAR_ENTITY = 0x14,  // an object's type, as VAR_ARRAY
 	VAR_ARRAY = 0x15,
 	VAR_MASK = 0x7F,    // the type bits of ObjectVariableValue's typeAndData

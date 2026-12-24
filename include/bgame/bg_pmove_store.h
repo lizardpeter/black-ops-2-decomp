@@ -60,12 +60,20 @@ struct pml_t
 	vec3_t up;
 	float frametime;  // the step in seconds
 	int msec;
-	unsigned char unknown2C[0xA0 - 0x2C];  // walking .. holdrand
+	unsigned char unknown2C[0x9C - 0x2C];  // walking .. previous_velocity
+	unsigned int holdrand;
 };
+static_assert(__builtin_offsetof(pml_t, holdrand) == 0x9C, "pml_t.holdrand");  // 14064DD4B
 static_assert(__builtin_offsetof(pml_t, msec) == 0x28, "pml_t.msec");
 
 enum
 {
+	// playerState_s.pm_flags; the names are descriptive, from the functions that set and test them
+	PMF_ADS = 0x40,
+	PMF_KNOCKBACK = 0x100,
+	PMF_MELEE_CHARGE = 0x20000,
+	PMF_DTP = 0x200000,           // diving to prone
+
 	// playerState_s.weaponstate (weaponstate_t); the names are descriptive, from what PM_Weapon does with them
 	WEAPONSTATE_READY = 0,
 	WEAPONSTATE_RAISING = 1,
@@ -102,4 +110,9 @@ enum
 
 void PmoveSingle(pmove_t *pm);
 void Pmove(pmove_t *pm);
+int PM_GetEffectiveStance(const playerState_s *ps);
+void PM_MeleeChargeClear(playerState_s *ps);
+bool PM_IsValidCharge(pmove_t *pm);
+int BG_CalcBob(pmove_t *pm, pml_t *pml, int bobCycle, float bobmove);
+float PM_GetMaxSpeed(pmove_t *pm, int walking, int sprinting);
 int PM_Weapon_WeaponTimeAdjust(pmove_t *pm, pml_t *pml);
