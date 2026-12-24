@@ -36,6 +36,30 @@ ControllerIndex_t Com_LocalClient_GetControllerIndex(LocalClientNum_t localClien
 	return clientGameStates[localClientNum].controllerIndex;
 }
 
+// 006B60F0  qcommon/com_clients.cpp:461
+LocalClientNum_t Com_ControllerIndex_GetLocalClientNum(ControllerIndex_t controllerIndex)
+{
+	bcassert_at(463, controllerIndex, MAX_GPAD_COUNT);
+	for (int i = 0; i < MAX_LOCAL_CLIENTS; ++i)
+	{
+		if (clientGameStates[i].controllerIndex == controllerIndex)
+			return clientGameStates[i].localClientNum;
+	}
+	return INVALID_LOCAL_CLIENT;
+}
+
+// 006B6160  qcommon/com_clients.cpp:489
+netsrc_t Com_ControllerIndex_GetNetworkID(ControllerIndex_t controllerIndex)
+{
+	bcassert_at(491, controllerIndex, MAX_GPAD_COUNT);
+	for (int i = 0; i < MAX_LOCAL_CLIENTS; ++i)
+	{
+		if (clientGameStates[i].controllerIndex == controllerIndex)
+			return clientGameStates[i].networkID;
+	}
+	return NS_PACKET;
+}
+
 // 006B5EC0  qcommon/com_clients.cpp:265
 LocalClientNum_t Com_LocalClients_GetPrimary()
 {

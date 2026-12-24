@@ -567,7 +567,8 @@ class Machine:
         spec = self._observe.get(address)
         if spec is not None:
             # one letter per argument: b = bool/char (low byte), i = 32-bit integer, q = pointer-sized, f = float
-            # (its 32-bit pattern), s = C string pointer, x = not compared (e.g. a pointer into the caller's stack)
+            # (its 32-bit pattern), s = C string pointer, a = netadr_t by value on x64 (a pointer to the caller's
+            # copy: what it holds, without its padding), x = not compared (e.g. a pointer into the caller's stack)
             got = []
             for i, kind in enumerate(spec):
                 raw = self._arg(mu, i, kind)
@@ -575,6 +576,9 @@ class Machine:
                     got.append(None)
                 elif kind == "s":
                     got.append(self.read_cstr(raw))
+                elif kind == "a":
+                    adr = bytes(mu.mem_read(raw, 0x12))
+                    got.append(adr[:6] + adr[8:])
                 else:
                     got.append(raw & {"q": MASK64 if self.x64 else 0xFFFFFFFF, "b": 0xFF}.get(kind, 0xFFFFFFFF))
             self.observed.append((address, *got))

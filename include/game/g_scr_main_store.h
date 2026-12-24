@@ -41,7 +41,11 @@ extern const char *store_entityTypeNames[];  // name made up: G_GetEntityTypeNam
 extern "C" unsigned int store_143ED8224;  // sGameModeState
 enum eGameModes
 {
+	GAMEMODE_PUBLIC_MATCH = 0,
+	GAMEMODE_PRIVATE_MATCH = 1,
 	GAMEMODE_LOCAL_SPLITSCREEN = 2,
+	GAMEMODE_WAGER_MATCH = 3,
+	GAMEMODE_THEATER = 5,
 	GAMEMODE_LEAGUE_MATCH = 6,
 };
 inline bool Com_GameMode_IsMode(eGameModes mode)
@@ -154,20 +158,8 @@ static_assert(__builtin_offsetof(scr_data_t, gametype.list) == 0xCC, "scr_data_t
 static_assert(__builtin_offsetof(scr_data_t, playerCorpseInfo) == 0x5FA0, "scr_data_t.playerCorpseInfo");
 extern scr_data_t g_scr_data;
 
-// live/live_sessions.cpp: the session the server's players are in
-struct SessionUser
-{
-	bool registered;
-	unsigned __int64 xuid;
-	unsigned char unknown10[0x48 - 0x10];
-};
-struct SessionData
-{
-	unsigned char unknown0[0x68];
-	SessionUser users[19];
-};
-static_assert(sizeof(SessionUser) == 0x48, "SessionUser");
-extern SessionData g_serverSession;
+// live/live_sessions.cpp: the session the server's players are in (g_serverSession)
+#include "live/live_sessions.h"
 
 // live/live_stats.h: a stat's value and what is added to it
 union statValue_t
