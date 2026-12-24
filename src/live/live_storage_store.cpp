@@ -71,7 +71,7 @@ struct qtime_s
 };
 void Com_RealTimeFromTime(int time, qtime_s *qtime, bool local);
 int Sys_Milliseconds();
-void Cmd_ExecuteSingleCommand(LocalClientNum_t localClientNum, ControllerIndex_t controllerIndex, int itemsAllowed,
+void Cmd_ExecuteSingleCommand(LocalClientNum_t localClientNum, ControllerIndex_t controllerIndex, itemDef_s *item,
                               const char *text, bool fromRemote);
 void dwRecordEventFormat(ControllerIndex_t controllerIndex, RecordEventType type, const char *fmt, ...);
 TaskRecord *dwReadFileInternal(ControllerIndex_t controllerIndex, dwFileTask *fileTask, bool isUserFile);
@@ -491,9 +491,9 @@ void LiveStorage_ResetClassSets(ControllerIndex_t controllerIndex)
 		return;
 	classSets_t *classSets = &controllerNetworkData[controllerIndex].classSets;
 	DDL_ResetAndAssociateBuffer(classSets->classSetsBuffer, CLASS_SETS_BUFFER_SIZE, g_classSetsDDL);
-	Cmd_ExecuteSingleCommand(Com_ControllerIndex_GetLocalClientNum(controllerIndex), controllerIndex, 0,
+	Cmd_ExecuteSingleCommand(Com_ControllerIndex_GetLocalClientNum(controllerIndex), controllerIndex, nullptr,
 	                         "exec mp/reset_public_class_sets.cfg", false);
-	Cmd_ExecuteSingleCommand(Com_ControllerIndex_GetLocalClientNum(controllerIndex), controllerIndex, 0,
+	Cmd_ExecuteSingleCommand(Com_ControllerIndex_GetLocalClientNum(controllerIndex), controllerIndex, nullptr,
 	                         "exec mp/reset_other_class_sets.cfg", false);
 	classSets->classSetsFetched = true;
 	classSets->classSetsWriteNeeded = true;

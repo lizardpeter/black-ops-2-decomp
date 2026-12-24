@@ -117,6 +117,7 @@ extern "C" int DDL_MoveTo(const ddlState_t *from, ddlState_t *to, int depth, ...
 extern "C" int DDL_SetInt(ddlState_t *searchState, int value, unsigned char *buffer);
 int DDL_SetFloat(ddlState_t *searchState, float value, unsigned char *buffer);
 int DDL_SetValue(ddlState_t *searchState, const char *value, unsigned char *buffer);
+int DDL_SetValue(ddlState_t *searchState, ddlValue_t value, unsigned char *buffer);
 int DDL_ReadValueInternal(ddlState_t *state, int absoluteOffset, ddlValue_t *result, unsigned char *buffer);
 unsigned long long DDL_ReadInt64ValueInternal(ddlState_t *state, int absoluteOffset, unsigned char *buffer);
 const char *DDL_ReadStringValueInternal(ddlState_t *state, int absoluteOffset, unsigned char *buffer);

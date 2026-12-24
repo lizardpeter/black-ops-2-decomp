@@ -9,8 +9,10 @@
 #include "bgame/bg_unlockables_store.h"
 #include "bgame/bg_weapons_attachment_store.h"
 #include "live/live.h"
-#include "live/live_stats_store.h"
+#include "live/live_storage_store.h"
+#include "live/live_user_store.h"
 #include "qcommon/com_gamemodes_store.h"
+#include "server/server.h"
 #include "universal/com_hash_store.h"
 #include "universal/com_stringtable_store.h"
 
@@ -31,8 +33,34 @@ enum msgLocErrType_t
 };
 const char *SEH_LocalizeTextMessage(const char *pszInputBuffer, const char *pszMessageType, msgLocErrType_t errType);
 
-// live_storage.cpp
-void LiveStorage_WritePlayerStats(ControllerIndex_t controllerIndex);
+int LiveStorage_ValidateWithDDL(ControllerIndex_t controllerIndex, statsLocation location);  // live_storage.cpp
+int LiveTracker_WriteByID(int column, unsigned long long xuid, int value);
+int LiveTracker_GetColumnByName(const char *name);
+int CL_GetRankForXp(int xp);
+challengeTableRow_t *CL_FindFirstWeaponChallengeRow(int challengeType, int statNameHash, int itemIndex);
+challengeTableRow_t *CL_FindFirstChallengeRow(int challengeType, int statNameHash, int index);
+challengeTableRow_t *CL_GetNextCompletedChallenge(int minVal, int maxVal, int rank, int pLevel,
+                                                  challengeTableRow_t *challengeRow, int index);
+extern "C" void *DB_FindXAssetHeader(int type, const char *name, bool errorIfMissing);
+void SV_CacheClientStatChange(ClientNum_t clientNum, ddlState_t *searchState);
+
+extern const dvar_t *tu7_skipStableStats;
+extern const dvar_t *tu6_writeStatsXUIDOnGameStart;
+extern const dvar_t *probation_version;
+extern const dvar_t *probation_public_enabled;
+extern const dvar_t *probation_league_enabled;
+extern const dvar_t *probation_public_probationThreshold;
+extern const dvar_t *probation_league_probationThreshold;
+extern const dvar_t *probation_public_probationTime;
+extern const dvar_t *probation_league_probationTime;
+extern const ddlDef_t *g_classSetsDDL;
+extern "C" unsigned char *svs_clients;  // name made up: svs.clients
+extern bool s_ffotdProcessed;
+extern bool s_stableStatsBufferInitialized[1];  // by controller
+extern ddlState_t g_statsEmblemState;   // at emblemstats
+extern ddlState_t g_statsWeaponState;   // at weaponstats
+extern ddlState_t g_statsClanTagState;  // at clantagstats
+extern ddlState_t g_statsConsoleState;  // at consoleinfo
 
 extern const dvar_t *classVersionNumber;
 extern const dvar_t *probation_public_timeoutScalar;
@@ -43,8 +71,6 @@ extern const dvar_t *probation_league_timeoutScalar;
 extern const dvar_t *probation_league_kickScalar;
 extern const dvar_t *probation_league_quitScalar;
 extern const dvar_t *probation_league_forgiveCount;
-
-enum { PLAYER_STATS_BUFFER_SIZE = 0xC400 };
 
 enum demonwareFlags_e
 {
@@ -91,6 +117,10 @@ bool LiveStats_GameHistory_MoveToCurrentHistory(unsigned char *liveStatsBuffer, 
 int LiveStats_GetLastGameWeaponStat(unsigned char *liveStatsBuffer, unsigned char *oldStatsBuffer, const char *statName,
                                     int itemIndex);
 const char *LiveStats_GetGameTypeName(int index);
+bool LiveStats_ParsePathToState(const char *path, ddlState_t *state);
+float LiveStats_Probation_GetProbationPoints(ControllerIndex_t controllerIndex, eGameModes gamemode,
+                                             ddlState_t &matchHistorySearchState, unsigned int &probationMatchCount,
+                                             unsigned int (&probationMatchs)[32]);
 void LiveStats_CheckPrestigeFiles(ControllerIndex_t controllerIndex);
 void LiveStats_CheckUnlockTokens(ControllerIndex_t controllerIndex);
 
@@ -692,5 +722,433 @@ const char *LiveStats_GetGameTypeName(int index)
 		s_gameTypeName[0] = 0;
 	I_strncat(s_gameTypeName, sizeof(s_gameTypeName), StringTable_GetColumnValueForRow(table, row->row, 1));
 	return s_gameTypeName;
+}
+
+// 008DA6C0  live/live_stats.cpp:1314 (1405919C0): takes back what the stats were when the match began
+void LiveStats_RestoreStatsFromStable(ControllerIndex_t controllerIndex)
+{
+	const unsigned long long xuid =
+	    LiveStats_ReadXUIDFromStatsBuffer(LiveStats_GetBuffer(controllerIndex, "LiveStats_RestoreStatsFromStable", 0x531,
+	                                                          STATS_LOCATION_STABLE));
+	if (xuid != s_winUserData[controllerIndex].xuid || !LiveStorage_ValidateWithDDL(controllerIndex, STATS_LOCATION_STABLE) ||
+	    !LiveStats_GetBuffer(controllerIndex, "LiveStats_RestoreStatsFromStable", 0x532, STATS_LOCATION_STABLE))
+		return;
+	unsigned char *stableStats =
+	    LiveStats_GetBuffer(controllerIndex, "LiveStats_RestoreStatsFromStable", 0x534, STATS_LOCATION_STABLE);
+	memcpy(LiveStorage_GetStatsBufferWithCaller(controllerIndex, STATS_LOCATION_NORMAL, false), stableStats,
+	       PLAYER_STATS_BUFFER_SIZE);
+}
+
+// 008DAAC0  live/live_stats.cpp:1584 (1405922B0)
+bool LiveStats_CheckXUIDAndReport(ControllerIndex_t controllerIndex)
+{
+	enum
+	{
+		TRACKER_FAILED_STATS_XUID_CURRENT = 98,  // names made up: the user, whose stats they were, and stats of nobody
+		TRACKER_FAILED_STATS_XUID_SAVED = 99,
+		TRACKER_FAILED_STATS_XUID_ZERO = 100,
+	};
+	const unsigned long long myXuid = s_winUserData[controllerIndex].xuid;
+	const unsigned long long statsXuid = LiveStats_ReadXUIDFromStats(controllerIndex);
+	if (statsXuid == myXuid)
+		return true;
+	if (statsXuid)
+	{
+		LiveTracker_WriteByID(TRACKER_FAILED_STATS_XUID_CURRENT, myXuid, 1);
+		LiveTracker_WriteByID(TRACKER_FAILED_STATS_XUID_SAVED, statsXuid, 1);
+	}
+	else
+	{
+		LiveTracker_WriteByID(TRACKER_FAILED_STATS_XUID_ZERO, myXuid, 1);
+	}
+	return false;
+}
+
+// 008DFF90  live/live_stats.cpp:1613 (140592330): a copy of the stats from before the match
+void LiveStats_MakeStableStatsBuffer(ControllerIndex_t controllerIndex)
+{
+	if (Store_DvarGetBool(tu7_skipStableStats) &&
+	    (Com_SessionMode_IsMode(SESSIONMODE_SYSTEMLINK) || Com_SessionMode_IsMode(SESSIONMODE_OFFLINE)))
+		return;
+	if (!LiveStats_CheckXUIDAndReport(controllerIndex) && Store_DvarGetBool(tu6_writeStatsXUIDOnGameStart))
+		LiveStats_WriteXUIDToStats(controllerIndex);
+	const unsigned char *statsBuffer =
+	    LiveStats_GetBuffer(controllerIndex, "LiveStats_MakeStableStatsBuffer", 0x678, STATS_LOCATION_NORMAL);
+	if (!statsBuffer)
+		return;
+	memcpy(LiveStorage_GetStatsBufferWithCaller(controllerIndex, STATS_LOCATION_STABLE, true), statsBuffer,
+	       PLAYER_STATS_BUFFER_SIZE);
+	controllerNetworkData[controllerIndex].stableStatsBuffer.statsFetched = true;
+	LiveStats_StoreOriginalValues(controllerIndex, LiveStats_GetBuffer(controllerIndex, "LiveStats_MakeStableStatsBuffer",
+	                                                                   0x685, STATS_LOCATION_STABLE));
+	s_stableStatsBufferInitialized[controllerIndex] = true;
+}
+
+// 008D6970  live/live_stats.cpp:1702 (inlined). A member that isn't found is written wherever the state is left.
+static void LiveStats_SetItemStat(ddlState_t *searchStateStats, const char *statMember, unsigned char *buffer,
+                                  unsigned int value)
+{
+	if (!buffer)
+		return;
+	ddlState_t searchState;
+	DDL_MoveTo(searchStateStats, &searchState, 1, statMember);
+	DDL_SetInt(&searchState, value, buffer);
+}
+
+// 008DACF0  live/live_stats.cpp:1778 (140592670)
+// The weapon with the most kills of the last match (of those, the longest in use), and its accuracy in thousandths.
+void LiveStats_UpdateBestWeaponIndexAAR(unsigned char *liveStatsBuffer, unsigned char *oldStatsBuffer)
+{
+	enum { LOADOUTSLOT_PRIMARY_WEAPON = 0, LOADOUTSLOT_SECONDARY_WEAPON = 10 };
+	int maxKills = 0;
+	int maxTimeUsed = 0;
+	int bestItemIndex = 0;
+	for (int itemIndex = 0; itemIndex < MAX_UNLOCKABLE_ITEMS; ++itemIndex)
+	{
+		const itemInfo_t *item = &s_unlockableItems.itemTable[itemIndex];
+		if (!item->isValid || item->isNullItem ||
+		    (item->loadoutSlot != LOADOUTSLOT_PRIMARY_WEAPON && item->loadoutSlot != LOADOUTSLOT_SECONDARY_WEAPON) ||
+		    !liveStatsBuffer || !oldStatsBuffer)
+			continue;
+		const int kills = LiveStats_GetLastGameWeaponStat(liveStatsBuffer, oldStatsBuffer, "kills", itemIndex);
+		const int timeUsed = LiveStats_GetLastGameWeaponStat(liveStatsBuffer, oldStatsBuffer, "timeused", itemIndex);
+		if (kills > maxKills || (kills == maxKills && timeUsed > maxTimeUsed))
+		{
+			maxKills = kills;
+			maxTimeUsed = timeUsed;
+			bestItemIndex = itemIndex;
+		}
+	}
+	const int shots = LiveStats_GetLastGameWeaponStat(liveStatsBuffer, oldStatsBuffer, "shots", bestItemIndex);
+	const int hits = LiveStats_GetLastGameWeaponStat(liveStatsBuffer, oldStatsBuffer, "hits", bestItemIndex);
+	const int accuracy = shots ? 1000 * hits / shots : 1000;
+	ddlState_t searchStateStats;
+	DDL_MoveTo(&s_playerStatsRootState, &searchStateStats, 1, "AfterActionReportStats");
+	LiveStats_SetItemStat(&searchStateStats, "bestWeaponIndex", liveStatsBuffer, bestItemIndex);
+	DDL_MoveTo(&s_playerStatsRootState, &searchStateStats, 1, "AfterActionReportStats");
+	LiveStats_SetItemStat(&searchStateStats, "bestWeaponAccuracy", liveStatsBuffer, accuracy);
+}
+
+// 008D6B60  live/live_stats.cpp:2177 (inlined)
+static unsigned int LiveStats_GameHistory_GetMatchStatUInt(ddlState_t *matchHistorySearchState,
+                                                           unsigned char *liveStatsBuffer, const char *key)
+{
+	ddlState_t searchState;
+	return DDL_MoveTo(matchHistorySearchState, &searchState, 1, key) ? DDL_GetUInt(&searchState, liveStatsBuffer) : 0;
+}
+
+// 008D6C10, 008D6D00  live/live_stats.cpp:2230, 2262 (inlined): clientNum is a client of this server that is told of
+// the change, or none
+static void LiveStats_GameHistory_SetMatchStatUInt(ClientNum_t clientNum, ddlState_t *matchHistorySearchState,
+                                                   unsigned char *liveStatsBuffer, const char *key, unsigned int value)
+{
+	ddlState_t searchState;
+	if (DDL_MoveTo(matchHistorySearchState, &searchState, 1, key) && DDL_SetInt(&searchState, value, liveStatsBuffer) &&
+	    clientNum != INVALID_CLIENT_INDEX)
+		SV_CacheClientStatChange(clientNum, &searchState);
+}
+static void LiveStats_GameHistory_SetMatchStatFloat(ClientNum_t clientNum, ddlState_t *matchHistorySearchState,
+                                                    unsigned char *liveStatsBuffer, const char *key, float value)
+{
+	ddlState_t searchState;
+	if (DDL_MoveTo(matchHistorySearchState, &searchState, 1, key) && DDL_SetFloat(&searchState, value, liveStatsBuffer) &&
+	    clientNum != INVALID_CLIENT_INDEX)
+		SV_CacheClientStatChange(clientNum, &searchState);
+}
+
+// 008DBD40  live/live_stats.cpp:2534 (1405933C0): the server records how a client's match ended, once
+void LiveStats_GameHistory_FinishMatch(ClientNum_t clientNum, int finishType, int kills, int deaths, int score,
+                                       int scoreboardPosition, float teamScoreRatio)
+{
+	if (!LiveStats_ShouldSetStats())
+		return;
+	unsigned char *stats = reinterpret_cast<client_t *>(svs_clients)[clientNum].stats;
+	ddlState_t matchState;
+	unsigned int matchHistoryIndex;
+	if (!LiveStats_GameHistory_MoveToCurrentHistory(stats, &matchState, &matchHistoryIndex) ||
+	    LiveStats_GameHistory_GetMatchStatUInt(&matchState, stats, "endingTime"))
+		return;
+	LiveStats_GameHistory_SetMatchStatUInt(clientNum, &matchState, stats, "endingTime", LiveStorage_GetUTC());
+	LiveStats_GameHistory_SetMatchStatUInt(clientNum, &matchState, stats, "quitType", finishType);
+	LiveStats_GameHistory_SetMatchStatUInt(clientNum, &matchState, stats, "score", score);
+	LiveStats_GameHistory_SetMatchStatUInt(clientNum, &matchState, stats, "kills", kills);
+	LiveStats_GameHistory_SetMatchStatUInt(clientNum, &matchState, stats, "deaths", deaths);
+	LiveStats_GameHistory_SetMatchStatUInt(clientNum, &matchState, stats, "scoreboardPosition", scoreboardPosition);
+	LiveStats_GameHistory_SetMatchStatFloat(clientNum, &matchState, stats, "teamScoreRatio", teamScoreRatio);
+}
+
+// 008DBEF0  live/live_stats.cpp:2584 (140593690): the player's own, when the server didn't
+void LiveStats_GameHistory_FinishMatch(ControllerIndex_t controllerIndex, int finishType)
+{
+	if (!LiveStats_ShouldSetStats())
+		return;
+	unsigned char *stats =
+	    LiveStats_GetBuffer(controllerIndex, "LiveStats_GameHistory_FinishMatch", 0xA38, STATS_LOCATION_NORMAL);
+	ddlState_t matchState;
+	unsigned int matchHistoryIndex;
+	if (!stats || !LiveStats_GameHistory_MoveToCurrentHistory(stats, &matchState, &matchHistoryIndex) ||
+	    LiveStats_GameHistory_GetMatchStatUInt(&matchState, stats, "endingTime"))
+		return;
+	LiveStats_GameHistory_SetMatchStatUInt(INVALID_CLIENT_INDEX, &matchState, stats, "endingTime", LiveStorage_GetUTC());
+	LiveStats_GameHistory_SetMatchStatUInt(INVALID_CLIENT_INDEX, &matchState, stats, "quitType", finishType);
+	LiveStats_GameHistory_SetMatchStatUInt(INVALID_CLIENT_INDEX, &matchState, stats, "score", 0);
+	LiveStats_GameHistory_SetMatchStatUInt(INVALID_CLIENT_INDEX, &matchState, stats, "kills", 0);
+	LiveStats_GameHistory_SetMatchStatUInt(INVALID_CLIENT_INDEX, &matchState, stats, "deaths", 0);
+	LiveStats_GameHistory_SetMatchStatUInt(INVALID_CLIENT_INDEX, &matchState, stats, "scoreboardPosition", 0);
+	LiveStats_GameHistory_SetMatchStatFloat(INVALID_CLIENT_INDEX, &matchState, stats, "teamScoreRatio", 0.0f);
+}
+
+// 008DC460  live/live_stats.cpp:2824 (140593C30), LiveStats_GameHistory_ClearMatchStats (008DC2E0) inlined
+// A newer probation_version forgets every match so far.
+void LiveStats_Probation_ValidateProbationVersion(ControllerIndex_t controllerIndex, eGameModes gamemode)
+{
+	unsigned char *buffer = LiveStats_GetBuffer(controllerIndex, "LiveStats_Probation_ValidateProbationVersion", 0xB29,
+	                                            STATS_LOCATION_NORMAL);
+	const char *gameModeString = GameModeName(gamemode);
+	ddlState_t probationSearchState;
+	ddlState_t searchState;
+	ddlValue_t version;
+	if (!buffer || !DDL_MoveTo(&s_playerStatsRootState, &probationSearchState, 2, "probation", gameModeString) ||
+	    !DDL_MoveTo(&probationSearchState, &searchState, 1, "version") || !DDL_GetValue(&searchState, &version, buffer) ||
+	    version.intValue >= Store_DvarGetInt(probation_version))
+		return;
+	version.intValue = Store_DvarGetInt(probation_version);
+	DDL_SetValue(&searchState, version, buffer);
+	if (LiveStats_ShouldSetStats())
+	{
+		buffer = LiveStats_GetBuffer(controllerIndex, "LiveStats_GameHistory_ClearMatchStats", 0xB0A, STATS_LOCATION_NORMAL);
+		unsigned int firstIndex = 0;
+		int totalCount = 0;
+		ddlState_t matchState;
+		if (buffer &&
+		    LiveStats_Probation_MoveToMatchHistory(controllerIndex, gameModeString, matchState, firstIndex, totalCount))
+		{
+			for (int i = 0; i < totalCount; ++i)
+			{
+				const int index = (int)(firstIndex - i) < 0 ? firstIndex + (totalCount - i) : firstIndex - i;
+				LiveStats_GameHistory_MoveToHistory(buffer, gameModeString, &matchState, index);
+				LiveStats_GameHistory_SetMatchStatUInt(INVALID_CLIENT_INDEX, &matchState, buffer, "startingTime", 0);
+				LiveStats_GameHistory_SetMatchStatUInt(INVALID_CLIENT_INDEX, &matchState, buffer, "endingTime", 0);
+			}
+		}
+	}
+	LiveStorage_WritePlayerStats(controllerIndex);
+}
+
+// 008DC700  live/live_stats.cpp:2935 (1405941D0)
+bool LiveStats_Probation_ShouldCheckProbation(ControllerIndex_t controllerIndex, eGameModes gamemode)
+{
+	return LiveStats_ShouldSetStats() && LiveStorage_StatsReadyToWrite(controllerIndex) &&
+	       (Store_DvarGetBool(probation_public_enabled) || gamemode != GAMEMODE_PUBLIC_MATCH) &&
+	       (Store_DvarGetBool(probation_league_enabled) || gamemode != GAMEMODE_LEAGUE_MATCH);
+}
+
+// 008DC040  live/live_stats.cpp:2694 (1405947F0): puts who quit too many matches on probation for a while
+bool LiveStats_Probation_GiveProbation(ControllerIndex_t controllerIndex, eGameModes gamemode, bool)
+{
+	if (!LiveStorage_StatsReadyToWrite(controllerIndex) || !LiveStats_Probation_ShouldCheckProbation(controllerIndex, gamemode))
+		return false;
+	unsigned int probationMatchCount = 0;
+	unsigned int probationMatchs[32];
+	ddlState_t matchState;
+	const float points =
+	    LiveStats_Probation_GetProbationPoints(controllerIndex, gamemode, matchState, probationMatchCount, probationMatchs);
+	if (points < Store_DvarGetFloat(gamemode == GAMEMODE_LEAGUE_MATCH ? probation_league_probationThreshold
+	                                                                  : probation_public_probationThreshold))
+		return false;
+	const float minutes =
+	    Store_DvarGetFloat(gamemode == GAMEMODE_LEAGUE_MATCH ? probation_league_probationTime : probation_public_probationTime);
+	unsigned char *buffer =
+	    LiveStats_GetBuffer(controllerIndex, "LiveStats_Probation_GiveProbation", 0xAA7, STATS_LOCATION_NORMAL);
+	ddlState_t probationState;
+	ddlState_t searchState;
+	if (buffer && DDL_MoveTo(&s_playerStatsRootState, &probationState, 2, "probation", GameModeName(gamemode)) &&
+	    DDL_MoveTo(&probationState, &searchState, 1, "timeWhenProbationIsDone"))
+	{
+		const int now = LiveStorage_GetUTC();
+		DDL_SetInt(&searchState, now + (int)(long long)(minutes * 60.0f), buffer);
+		ddlValue_t count;
+		if (DDL_MoveTo(&probationState, &searchState, 1, "count") && DDL_GetValue(&searchState, &count, buffer))
+			DDL_SetInt(&searchState, count.intValue + 1, buffer);
+	}
+	LiveStats_Probation_ForgiveProbation(controllerIndex, gamemode, matchState, probationMatchCount, probationMatchs);
+	LiveStorage_WritePlayerStats(controllerIndex);
+	return true;
+}
+
+// 008E0F40  live/live_stats.cpp:5727 (140598A10)
+// The challenge of a row's kind the player is at: the last tier done, or the first that isn't. -1 for none.
+int LiveStats_GetCurrentChallengeIndex(ControllerIndex_t controllerIndex, unsigned short challengeIndex, int index)
+{
+	if (challengeIndex >= MAX_CHALLENGES || s_challengeTableInfo.challengeRowIndices[challengeIndex] == -1)
+		return -1;
+	challengeTableRow_t *row = &s_challengeTableInfo.challengeTable[s_challengeTableInfo.challengeRowIndices[challengeIndex]];
+	challengeTableRow_t *firstRow = row->type == 1
+	                                    ? CL_FindFirstWeaponChallengeRow(row->type, row->statNameHash, index)
+	                                    : CL_FindFirstChallengeRow(row->type, row->statNameHash, index);
+	if (!firstRow)
+		return -1;
+	const char *statType = row->isLifeTime ? "statValue" : "challengeValue";
+	const char *statName = CL_GetChallengeStatName(row, index);
+	ddlState_t searchState;
+	int found;
+	switch (row->type)
+	{
+	case 0:
+		found = DDL_MoveTo(&g_statsPlayerState, &searchState, 2, statName, statType);
+		break;
+	case 1:
+		found = LiveStats_MoveToWeaponStatPath(&searchState, index, statName, statType);
+		break;
+	case 2:
+		found = LiveStats_MoveToGameTypeStatPath(&searchState, statName, statType, index);
+		break;
+	case 3:
+		found = LiveStats_MoveToGroupStatPath(&searchState, index, statName, statType);
+		break;
+	case 4:
+		found = LiveStats_MoveToAttachmentStatPath(&searchState, index, statName, statType);
+		break;
+	default:
+		return -1;
+	}
+	if (!found)
+		return -1;
+	const unsigned int value = DDL_GetUInt(
+	    &searchState,
+	    LiveStats_GetBuffer(controllerIndex, "LiveStats_GetCurrentChallengeIndex", 0x16AF, STATS_LOCATION_NORMAL));
+	const int rank = LiveStats_GetRank(controllerIndex);
+	const int pLevel = LiveStats_GetPrestige(controllerIndex);
+	const challengeTableRow_t *current = nullptr;
+	const challengeTableRow_t *next = CL_GetNextCompletedChallenge(0, 0x7FFFFFFF, rank, pLevel, firstRow, index);
+	while (next)
+	{
+		current = next;
+		if (value < current->maxVal)
+			break;
+		next = CL_GetNextCompletedChallenge(current->maxVal, 0x7FFFFFFF, rank, pLevel, firstRow, index);
+	}
+	return current ? current->index : -1;
+}
+
+// 008D86A0  live/live_stats.cpp:9756 (14059DA90): what a reset of the stats leaves as it was
+void LiveStats_BackupAllStats(unsigned char *fromBuffer, unsigned char *toBuffer)
+{
+	static const char *const names[] = {
+	    "gameHistory", "probation", "skill_rating", "skill_variance", "gt_skill_rating", "gt_skill_variance",
+	    "activeFriends", "numActiveFriends", "lastConsoleSave", "consoleInfo", "connectionID", "uploadBandwidth",
+	    "demonwareFlags", "StatResetNotification", "lastConsoleSave", "bestLeague", "GameBookmarks",
+	    "GameBookmarkIndex", "SessionRejoinTimestamp", "GameBookmarkIndex", "SessionRejoinSessionSecID",
+	    "liveStreamingAuthUsername", "liveStreamingAuthToken", "motdVersionViewed", "motdViewTime",
+	    "motdVersionViewed", "combatTrainingWins", "doubleXPGroups", "gfxDisplayInfo", "youtube", "eliteStats",
+	    "DLC",
+	};
+	for (const char *name : names)
+	{
+		ddlState_t searchState;
+		if (DDL_Lookup_MoveTo(&s_playerStatsRootState, name, &searchState))
+			DDL_BitwiseCopy(&searchState, &searchState, fromBuffer, toBuffer);
+	}
+}
+
+// 008D8CD0  live/live_stats.cpp:10026 (14059EB60): the stats the anti-cheat watches, from mp/statDeltas.csv
+void LiveStats_BuildStatsDeltaTable()
+{
+	const StringTable *table;
+	if (!s_ffotdProcessed)
+		return;
+	StringTable_GetAsset("mp/statDeltas.csv", &table);
+	if (!table)
+		return;
+	for (int i = 0; i < MAX_STATS_DELTAS; ++i)
+	{
+		statsDeltaRow_t *delta = &s_statDeltas[i];
+		const int row = StringTable_LookupRowNumForValue(table, 0, va("%d", i));
+		if (row == -1)
+			continue;
+		const char *path = StringTable_GetColumnValueForRow(table, row, 1);
+		if (!*path || !LiveStats_ParsePathToState(path, &delta->searchState))
+			continue;
+		delta->reportDelta.minDelta = atoi(StringTable_GetColumnValueForRow(table, row, 2));
+		delta->reportDelta.maxDelta = atoi(StringTable_GetColumnValueForRow(table, row, 3));
+		delta->clampDelta.minDelta = atoi(StringTable_GetColumnValueForRow(table, row, 4));
+		delta->clampDelta.maxDelta = atoi(StringTable_GetColumnValueForRow(table, row, 5));
+		delta->dropDelta.minDelta = atoi(StringTable_GetColumnValueForRow(table, row, 6));
+		delta->dropDelta.maxDelta = atoi(StringTable_GetColumnValueForRow(table, row, 7));
+		delta->clientTrackerCol = LiveTracker_GetColumnByName(StringTable_GetColumnValueForRow(table, row, 8));
+		delta->serverTrackerCol = LiveTracker_GetColumnByName(StringTable_GetColumnValueForRow(table, row, 9));
+		delta->isValid = true;
+	}
+}
+
+struct ddlRoot_t
+{
+	const char *name;
+	ddlDef_t *ddlDef;
+};
+
+// 008570F0  ddl/ddl_api.cpp:444 (inlined): the newest version of a definition
+static const ddlDef_t *DDL_LoadAsset(const char *fileName)
+{
+	enum { ASSET_TYPE_DDL = 45 };
+	const ddlRoot_t *root = static_cast<const ddlRoot_t *>(DB_FindXAssetHeader(ASSET_TYPE_DDL, fileName, true));
+	if (!root)
+		return nullptr;
+	const ddlDef_t *newest = root->ddlDef;
+	for (const ddlDef_t *def = root->ddlDef; def; def = def->next)
+	{
+		if (def->version > newest->version)
+			newest = def;
+	}
+	return newest;
+}
+
+// 008D9870  live/live_stats.cpp:11727 (1405A14D0)
+void LiveStats_SetupStates()
+{
+	store_playerStatsSchema = DDL_LoadAsset("ddl_mp/stats.ddl");
+	DDL_Reset(&s_playerStatsRootState, store_playerStatsSchema);
+	DDL_Lookup_MoveTo(&s_playerStatsRootState, "playerstatslist", &g_statsPlayerState);
+	DDL_Lookup_MoveTo(&s_playerStatsRootState, "unlocks", &g_statsUnlocksState);
+	DDL_Lookup_MoveTo(&s_playerStatsRootState, "emblemstats", &g_statsEmblemState);
+	DDL_Lookup_MoveTo(&s_playerStatsRootState, "weaponstats", &g_statsWeaponState);
+	DDL_Lookup_MoveTo(&s_playerStatsRootState, "playerstatsbygametype", &g_statsGametypeState);
+	DDL_Lookup_MoveTo(&s_playerStatsRootState, "ItemStats", &g_statsItemState);
+	DDL_Lookup_MoveTo(&s_playerStatsRootState, "Attachments", &g_statsAttachmentsState);
+	DDL_Lookup_MoveTo(&s_playerStatsRootState, "GroupStats", &g_statsGroupState);
+	DDL_Lookup_MoveTo(&s_playerStatsRootState, "clantagstats", &g_statsClanTagState);
+	DDL_Lookup_MoveTo(&s_playerStatsRootState, "consoleinfo", &g_statsConsoleState);
+	DDL_Lookup_MoveTo(&s_playerStatsRootState, "customMatchCacLoadouts", &g_statsCustomMatchCacState);
+	DDL_Lookup_MoveTo(&s_playerStatsRootState, "leagueCacLoadouts", &g_statsLeagueCacState);
+	DDL_MoveTo(&s_playerStatsRootState, &g_statsRankXPState, 3, "PlayerStatsList", "RANKXP", "StatValue");
+	DDL_Lookup_MoveTo(&s_playerStatsRootState, "CacLoadouts", &g_statsCacState);
+	g_classSetsDDL = DDL_LoadAsset("ddl_mp/class_sets.ddl");
+}
+
+// 008D9A10  live/live_stats.cpp:11789 (1405A1730): the game types that are on, from mp/gametypesTable.csv
+void LiveStats_InitGameTypes()
+{
+	memset(&s_gameTypesTable, 0, sizeof(s_gameTypesTable));
+	const StringTable *table = StringTable_GetCoreAsset(CORE_TABLE_GAMETYPES, "mp/gametypesTable.csv");
+	for (int row = 0; row < table->rowCount; ++row)
+	{
+		const char *isValid = StringTable_GetColumnValueForRow(table, row, 0);
+		if (!*isValid || I_strcmp("0", isValid))
+			continue;
+		gameTypeRow_t *gameType = &s_gameTypesTable.gameTypeRows[s_gameTypesTable.numGameTypes];
+		const char *name = StringTable_GetColumnValueForRow(table, row, 1);
+		gameType->refHash = Com_HashString(name);
+		int hardcoreRefHash = 0;
+		if (!I_stricmp(StringTable_GetColumnValueForRow(table, row, 10), "yes"))
+		{
+			gameType->hardcoreAllowed = true;
+			hardcoreRefHash = Com_HashString(va("hc%s", name));
+		}
+		gameType->hardcoreRefHash = hardcoreRefHash;
+		gameType->isParty = !I_stricmp(StringTable_GetColumnValueForRow(table, row, 9), "party");
+		gameType->row = row;
+		gameType->isValid = true;
+		++s_gameTypesTable.numGameTypes;
+	}
 }
 #endif

@@ -9,6 +9,7 @@ import test_bg_unlockables as U
 import test_dvar_store as dvars
 from harness import OBJECTS
 from store_globals import at
+from test_ddl_api_store import fixed as fixed_value
 from test_ddl_api_store import BUFFER, MEMBER, READ, STATE, TEXT, WRITE, buffer, offset, state
 from test_dvar_store import called, one, some
 
@@ -115,6 +116,10 @@ CASES = [
     # 1405200D9 and what follows: the second test of a structure or an enum, which has just been ruled out
     one("DDL_ReadValueInternal", 600, state(KINDS), lambda rnd: [("q", STATE), offset(rnd), ("q", TEXT), buffer(rnd)], "int", VALUES),
     one("DDL_SetFloat", 200, state(), lambda rnd: [("q", STATE), ("f", rnd.choice((0.0, 1.0, -2.5, 1e20))), buffer(rnd)], "int", WRITE),
+    # by its decorated name: DDL_SetValue is also the one that takes text; without a member the original crashes
+    one("?DDL_SetValue@@YAHPEAUddlState_t@@TddlValue_t@@PEAE@Z", 500, state(KINDS), lambda rnd: [("q", STATE), ("q", rnd.choice((TEXT, rnd.getrandbits(32), 0x3F800000))), buffer(rnd)], "int",
+        dict(WRITE, DDL_WriteIntValueInternal=called(b"int", *"qiiq", result=some(0, 1)), DDL_WriteInt64ValueInternal=called(b"int64", *"qiqq", result=some(0, 1)),
+             DDL_WriteFixedPointValueInternal=fixed_value, DDL_WriteStringValueInternal=called(b"string", *"qiqq", result=some(0, 1)))),
     one("DDL_SetBits", 100, whole, lambda rnd: [("q", BUFFER), rnd.randrange(40), rnd.choice((-1, 0, 1, 7, 8, 31, 32, 33, 64, 100))], "int"),
     one("DDL_ZeroState", 400, whole, lambda rnd: [("q", STATE), ("q", BUFFER)]),
     one("DDL_GetStateForCmdPath", 400, path, lambda rnd: [("q", rnd.choice((0,) + (STATE,) * 9)), rnd.randrange(3), rnd.randrange(5)], "int", {"DDL_Lookup_MoveTo": step}),

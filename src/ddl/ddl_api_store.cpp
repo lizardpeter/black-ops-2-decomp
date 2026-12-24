@@ -364,4 +364,33 @@ extern "C" int DDL_MoveTo(const ddlState_t *from, ddlState_t *to, int depth, ...
 	__builtin_va_end(names);
 	return 1;
 }
+
+// 008585C0  ddl/ddl_api.cpp:1654 (14051F830, DDL_WriteValueInternal 00857F10 inlined). A state with no member crashes,
+// as the other one's does.
+int DDL_SetValue(ddlState_t *searchState, ddlValue_t value, unsigned char *buffer)
+{
+	if (searchState->member->arraySize > 1 && searchState->arrayIndex == -1)
+		return 0;
+	if (!buffer || !DDL_IsStateReadyForIO(searchState))
+		return 0;
+	const int absoluteOffset = searchState->absoluteOffset;
+	switch (searchState->member->type)
+	{
+	case DDL_BYTE_TYPE:
+	case DDL_SHORT_TYPE:
+	case DDL_UINT_TYPE:
+	case DDL_FLOAT_TYPE:
+		return WriteUIntValue(searchState, absoluteOffset, value.uintValue, buffer);
+	case DDL_INT_TYPE:
+		return DDL_WriteIntValueInternal(searchState, absoluteOffset, value.intValue, buffer);
+	case DDL_INT64_TYPE:
+		return DDL_WriteInt64ValueInternal(searchState, absoluteOffset, value.uint64Value, buffer);
+	case DDL_FIXEDPOINT_TYPE:
+		return DDL_WriteFixedPointValueInternal(searchState, absoluteOffset, value.fixedPointValue, buffer);
+	case DDL_STRING_TYPE:
+		return DDL_WriteStringValueInternal(searchState, absoluteOffset, value.stringPtr, buffer);
+	default:
+		return 0;
+	}
+}
 #endif
