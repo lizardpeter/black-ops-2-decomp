@@ -114,6 +114,8 @@ FROM_ARG = lambda rnd: ("q", rnd.choice((0,) + (FROM,) * 15))
 
 # Branches the inputs can't reach: 14052107F and 140521172 (a place found by the search tested against the table's ends),
 # 140520332 (a negative number of bits)
+# one case a function: test_ddl_buffer.py, which has the server's inputs, runs these too
+WRITE_BITS = one("DDL_Buffer_WriteBits", 200, state(), lambda rnd: [("q", BUFFER), rnd.randrange(-20, 900), rnd.choice((0, 1, 5, 8, 9, 31, 32)), rnd.getrandbits(32)])
 CASES = [
     one("DDL_WriteInt64ValueInternal", 100, state(sizes=(64, 64, 2, 0, 66)), lambda rnd: [("q", STATE), offset(rnd), ("q", rnd.getrandbits(64)), buffer(rnd)], "int", WRITE),
     one("DDL_WriteFixedPointValueInternal", 200, fixed, lambda rnd: [("q", STATE), offset(rnd), ("f", rnd.choice((0.0, 1.0, 0.1, -2.5, 1e6, 3e9, 1e20, rnd.uniform(0, 99)))), buffer(rnd)], "int", WRITE),
@@ -135,7 +137,6 @@ CASES = [
     one("DDL_Lookup_MoveTo", 1200, definition, lambda rnd: [FROM_ARG(rnd), name(rnd), ("q", rnd.choice((0,) + (TO,) * 15))], "int",
         {"DDL_Lookup_FindMemberDef": lookup}, imports=U.TOLOWER),
     one("DDL_Buffer_ReadBits", 400, state(), lambda rnd: [("q", BUFFER), rnd.randrange(-20, 900), rnd.choice((1, 3, 5, 7, 8, 9, 16, 24, 31, 32, rnd.randrange(1, 33)))], "int"),
-    one("DDL_Buffer_WriteBits", 200, state(), lambda rnd: [("q", BUFFER), rnd.randrange(-20, 900), rnd.choice((0, 1, 5, 8, 9, 31, 32)), rnd.getrandbits(32)]),
 ]
 if not MP:
     CASES = []

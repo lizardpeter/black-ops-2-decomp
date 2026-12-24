@@ -4895,7 +4895,7 @@ t6mp_msstore	14051FEC0	matches	src/ddl/ddl_api_store.cpp	DDL_ReadFixedPointValue
 t6mp_msstore	14051FF50	matches	src/ddl/ddl_api_store.cpp	DDL_ReadStringValueInternal; tests/differential/test_ddl_more.py
 t6mp_msstore	140520070	matches	src/ddl/ddl_api_store.cpp	DDL_ReadValueInternal; tests/differential/test_ddl_more.py
 t6mp_msstore	1405202C0	matches	src/ddl/ddl_lookup_store.cpp	DDL_Buffer_ReadBits; tests/differential/test_ddl_more.py
-t6mp_msstore	1405203B0	matches	src/ddl/ddl_buffer.cpp	DDL_Buffer_WriteBits; tests/differential/test_ddl_more.py
+t6mp_msstore	1405203B0	matches	src/ddl/ddl_buffer.cpp	DDL_Buffer_WriteBits; tests/differential/test_ddl_buffer.py
 t6mp_msstore	140520D90	matches	src/ddl/ddl_lookup_store.cpp	DDL_Lookup_FindMemberDef; tests/differential/test_ddl_more.py
 t6mp_msstore	140520FC0	matches	src/ddl/ddl_lookup_store.cpp	DDL_Lookup_MoveTo; tests/differential/test_ddl_more.py
 t6mp_msstore	14063A1D0	matches	src/bgame/bg_unlockable_items_mp_store.cpp	BG_UnlockablesItemOptionLockedByChallenge; tests/differential/test_bg_unlockables_more.py

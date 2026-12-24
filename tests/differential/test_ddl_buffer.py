@@ -9,6 +9,7 @@ compiled-in asserts do not fire; Com_PrintError (SetRawBytes' error paths) is fa
 import random
 
 from harness import OBJECTS
+from test_ddl_more import WRITE_BITS
 
 SERVER = "CoDMPServer_PC"
 BUILD = SERVER
@@ -53,6 +54,8 @@ def setrawbytes_inputs():
 FAKES = {"Com_PrintError": lambda mu: None}
 
 CASES = [
-    {"name": "DDL_Buffer_WriteBits", "ret": "void", "builds": [BUILD], "inputs": writebits_inputs()},
+    {"name": "DDL_Buffer_WriteBits", "ret": "void", "builds": [BUILD, "t6mp_msstore"],
+     "inputs": [{**i, "builds": [BUILD]} for i in writebits_inputs()]
+               + [{**i, "builds": ["t6mp_msstore"]} for i in WRITE_BITS["inputs"]]},
     {"name": "DDL_SetRawBytes", "ret": "int", "builds": [BUILD], "fakes": FAKES, "inputs": setrawbytes_inputs()},
 ]
