@@ -46,4 +46,15 @@ void R_FreeRenderBuffers()
 	for (int i = 0; i < 2; ++i)
 		FreeMesh(&s_backEndData[i].glassMesh, true);
 }
+
+// R_FreeGlassRenderBuffers (the server's 00A2EF60), Vulkan: at a map's end, from GlassCl_FreeMemory
+// (enhanced/gfx_vk/dynamic_memory.cpp).
+void R_FreeGlassRenderBuffers()
+{
+	for (int i = 0; i < 2; ++i)
+	{
+		FreeMesh(&s_backEndData[i].glassMesh, true);
+		s_backEndData[i].glassMesh = {};
+	}
+}
 #endif

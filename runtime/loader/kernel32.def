@@ -15,3 +15,5 @@ DisableThreadLibraryCalls
 CreateFileW
 WriteFile
 CloseHandle
+GetFileAttributesW
+GetLastError

@@ -1,7 +1,8 @@
 # The enhanced build in the game
 
 The enhanced Store build loads into the original Store 1.1.8.0 executables. Multiplayer uses
-`t6_enhanced.dll` and Zombies uses `t6_enhanced_zm.dll`. Both use the same `XINPUT1_4.dll` loader.
+`t6_enhanced.dll`, Zombies uses `t6_enhanced_zm.dll` and the campaign uses `t6_enhanced_sp.dll`. All three use the same
+`XINPUT1_4.dll` loader.
 
 ## Shared MP and Zombies UI enhancement (P0017)
 
@@ -638,6 +639,21 @@ Limits:
 - If Windows refuses raw input (it practically never does), the game stops at its first mouse read with an error that
   names the Windows error code. There is no fallback to the cursor: remove the two DLLs to play without raw input.
 
+## The campaign
+
+P0173, in `t6_enhanced_sp.dll`. Vulkan only: there is no Direct3D enhanced build of it. It has the Vulkan renderer and its
+display modes, raw mouse input with `m_sens` (P0002, P0003), the precise frame cap and the input latency work (P0006, P0007,
+P0009), the settings menu's rows (P0024) with the late latch (P0165) and low latency modes (P0166). Its settings are in
+`t6_enhanced_sp.cfg`, its logs `t6_enhanced_sp.log`, `t6_vulkan_sp.log` and `t6_frame_timing_sp.log`.
+
+- **How it is built.** The files are the ones multiplayer uses. A replacement goes in when the campaign's function is the same
+  code as multiplayer's, or when it was read against the campaign's (`reviewed` in `enhanced/t6sp_msstore.tsv`); the build
+  stops at any other. `enhanced/campaign/` has the functions whose campaign version is its own: the frame, the screen, the
+  mouse and dvar registration. `skip` lists the files left out, and why.
+- **Field of view.** Field of View Scale starts at 1, not 1.6: the missions' scenes are framed for the original view. Late latch
+  turns only the player's own view, so it is off in cutscenes.
+- **Not in it:** the developer console, and the weapon view and movement changes.
+
 ## Voice chat leaves your microphone alone (P0001)
 
 The original sets every Windows recording device's level to `winvoice_mic_reclevel` (100% by default) and its mute
@@ -658,6 +674,10 @@ reconstructed (`records/bugs.tsv` B0029).
    `zone/english/en_base.ipak` for the menu text.
 3. Start multiplayer as usual. `t6_enhanced.log` appears next to the DLLs and should end with
    `enhanced build active`.
+
+The campaign: `python3 tools/build_runtime.py --build t6sp_msstore --vulkan` writes `XINPUT1_4.dll`, `t6_enhanced_sp.dll` and
+`AGENCYB.TTF` to `build/t6sp_msstore/runtime-vulkan/`. Copy them next to `t6sp.exe`; its log is `t6_enhanced_sp.log`. The
+loader is the same file for all three modes, so keep the newest.
 
 To remove it, delete `XINPUT1_4.dll`, `t6_enhanced.dll` and `AGENCYB.TTF` (and the log, and `t6_enhanced.cfg` if you don't want its
 settings back later).
@@ -684,7 +704,8 @@ offline profile so the class selection screen can read weapon and loadout data.
   controllers work as before.
 - **Executable detection.** The loader uses the PE timestamp and image size to select the matching enhanced DLL
   and read its `t6_redirects` table. An unsupported executable named `t6mp.exe` or `t6zm.exe` stops during loading.
-  In `t6sp.exe` and other applications the loader forwards XInput to the system.
+  In `t6sp.exe` without `t6_enhanced_sp.dll` beside it, and in other applications, the loader only forwards XInput to the
+  system, so installing just the multiplayer and Zombies files leaves the campaign as it was.
 - **Startup checks.** The loader checks the table's executable identity, length, and every function's original bytes
   before writing the 14-byte jumps. MP and Zombies exit with a DLL initialization error if the enhanced DLL is
   missing, incompatible, or any jump fails to install. Details go to the debugger and, when available,

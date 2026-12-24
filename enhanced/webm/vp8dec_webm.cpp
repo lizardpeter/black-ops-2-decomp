@@ -38,7 +38,11 @@ struct webmPlayback {
     int lastFrame;                         // 2848: shows frames up to this one; negative: follow the clock
     unsigned char unknown284C;
     bool manualFrames;                     // 284D: not advanced by WebM_FrameAllAutoFrames
+#ifdef T6_STORE_SP
+    unsigned char unknown284E[0x62];       // the campaign's has 0x18 bytes fewer here
+#else
     unsigned char unknown284E[0x7a];
+#endif
     GfxImage *image;                       // 28C8: where the frames are shown
     unsigned char unknown28D0[0x8];
     long long fixedTime;                   // 28D8: when not 0, the movie time to show instead of the clock's
@@ -61,6 +65,16 @@ struct webmPlayback {
     FastCriticalSection lock;              // E9EC: the queues' lock (writers only, here)
     unsigned char unknownE9F4[0x4];
 };
+#ifdef T6_STORE_SP
+static_assert(offsetof(webmPlayback,stopped)==0x2845 && offsetof(webmPlayback,lastFrame)==0x2848
+    && offsetof(webmPlayback,manualFrames)==0x284d && offsetof(webmPlayback,image)==0x28b0
+    && offsetof(webmPlayback,fixedTime)==0x28c0 && offsetof(webmPlayback,clip)==0x28d4
+    && offsetof(webmPlayback,startTime)==0x28d8 && offsetof(webmPlayback,decoded)==0x28e8
+    && offsetof(webmPlayback,decodedCount)==0x2900 && offsetof(webmPlayback,frameNum)==0x290c
+    && offsetof(webmPlayback,desiredTime)==0x2910 && offsetof(webmPlayback,timeCallback)==0x2920
+    && offsetof(webmPlayback,clipCallback)==0x2928 && offsetof(webmPlayback,lock)==0xe9d4
+    && sizeof(webmPlayback)==0xe9e0,"webmPlayback (campaign)");
+#else
 static_assert(offsetof(webmPlayback,stopped)==0x2845 && offsetof(webmPlayback,lastFrame)==0x2848
     && offsetof(webmPlayback,manualFrames)==0x284d && offsetof(webmPlayback,image)==0x28c8
     && offsetof(webmPlayback,fixedTime)==0x28d8 && offsetof(webmPlayback,clip)==0x28ec
@@ -69,6 +83,7 @@ static_assert(offsetof(webmPlayback,stopped)==0x2845 && offsetof(webmPlayback,la
     && offsetof(webmPlayback,desiredTime)==0x2928 && offsetof(webmPlayback,timeCallback)==0x2938
     && offsetof(webmPlayback,clipCallback)==0x2940 && offsetof(webmPlayback,lock)==0xe9ec
     && sizeof(webmPlayback)==0xe9f8,"Store webmPlayback");
+#endif
 
 // D3D11_TEXTURE2D_DESC and D3D11_SHADER_RESOURCE_VIEW_DESC (a Texture2D view), as far as they are used here
 struct WebM_Texture2DDesc {
@@ -112,7 +127,9 @@ extern GfxImage *webm_cameraImage;              // 1441FC9F8 (name made up): whe
 // WebM_heapSetDec (WebM/WebM_heap.cpp), inlined: the decoder's heap for this thread's allocations
 static inline void WebM_heapSetDec()
 {
+#ifndef T6_STORE_SP  // the campaign's movies use no heap of their own per thread
     webm_threadHeap=vp8HeapDec;
+#endif
 }
 
 // Sys_LockWrite / Sys_UnlockWrite (qcommon/threads_interlock.h), inlined

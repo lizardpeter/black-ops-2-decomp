@@ -1,6 +1,6 @@
 // runtime/loader/xinput_proxy.c: XINPUT1_4.dll in the game folder, which loads the enhanced build.
 //
-// t6mp.exe and t6zm.exe import XInputGetState, XInputSetState and XInputGetCapabilities by ordinal (2, 3,
+// t6mp.exe, t6zm.exe and t6sp.exe import XInputGetState, XInputSetState and XInputGetCapabilities by ordinal (2, 3,
 // 4), and Windows looks in the game's folder before the system folder for it. This DLL forwards those (and the rest
 // of xinput1_4's exports) to the system's xinput1_4.dll, so controllers work as before. When the process is the
 // supported Store executables (checked by PE timestamp and image size), it loads the matching enhanced DLL
@@ -30,6 +30,8 @@ typedef void (*FARPROC)(void);
 #define GENERIC_WRITE 0x40000000
 #define CREATE_ALWAYS 2
 #define FILE_ATTRIBUTE_NORMAL 0x80
+#define INVALID_FILE_ATTRIBUTES ((DWORD)-1)
+#define ERROR_FILE_NOT_FOUND 2
 #define INVALID_HANDLE_VALUE ((HANDLE)(long long)-1)
 #define MAX_PATH 260
 
@@ -48,6 +50,8 @@ __declspec(dllimport) HANDLE WINAPI CreateFileW(const WCHAR *name, DWORD access,
                                                DWORD disposition, DWORD flags, HANDLE templ);
 __declspec(dllimport) BOOL WINAPI WriteFile(HANDLE file, const void *data, DWORD size, DWORD *written, void *overlapped);
 __declspec(dllimport) BOOL WINAPI CloseHandle(HANDLE handle);
+__declspec(dllimport) DWORD WINAPI GetFileAttributesW(const WCHAR *name);
+__declspec(dllimport) DWORD WINAPI GetLastError(void);
 
 // -- the system xinput1_4.dll's exports, by ordinal; each export of this DLL jumps through its slot (xinput_stubs.s)
 FARPROC xinput_slots[7];
@@ -145,6 +149,7 @@ static BOOL Install(HMODULE self)
 	const char *dllName;
 	const char *logName;
 	const char *banner;
+	BOOL campaign = 0;
 	if (timestamp == 0x6758BF4Fu && imageSize == 0x045AC000u)
 	{
 		dllName = "t6_enhanced.dll";
@@ -157,6 +162,13 @@ static BOOL Install(HMODULE self)
 		logName = "t6_enhanced_zm.log";
 		banner = "t6_enhanced: t6zm.exe 1.1.8.0\r\n";
 	}
+	else if (timestamp == 0x6758BF4Bu && imageSize == 0x04219000u)
+	{
+		dllName = "t6_enhanced_sp.dll";
+		logName = "t6_enhanced_sp.log";
+		banner = "t6_enhanced: t6sp.exe 1.1.8.0\r\n";
+		campaign = 1;
+	}
 	else
 	{
 		WCHAR exePath[MAX_PATH];
@@ -167,7 +179,7 @@ static BOOL Install(HMODULE self)
 		while (start && exePath[start - 1] != '\\')
 			--start;
 		if (!SameName(exePath + start, "t6mp.exe") && !SameName(exePath + start, "t6zm.exe"))
-			return 1;
+			return 1;  // another program, or a campaign of another version, which runs as it is
 		return Fail("T6 loader: unsupported multiplayer or Zombies executable version.\r\n");
 	}
 
@@ -177,6 +189,18 @@ static BOOL Install(HMODULE self)
 		return Fail("T6 loader: could not find the proxy DLL directory.\r\n");
 	while (n && path[n - 1] != '\\')
 		--n;
+	if (campaign)
+	{
+		// the campaign has a package of its own: without it, the game runs as it is
+		for (DWORD i = 0; ; ++i)
+		{
+			path[n + i] = (WCHAR)dllName[i];
+			if (!dllName[i])
+				break;
+		}
+		if (GetFileAttributesW(path) == INVALID_FILE_ATTRIBUTES && GetLastError() == ERROR_FILE_NOT_FOUND)
+			return 1;
+	}
 	for (DWORD i = 0; ; ++i)
 	{
 		path[n + i] = (WCHAR)logName[i];
@@ -256,7 +280,7 @@ static BOOL Install(HMODULE self)
 		Log("\r\n");
 	}
 	// Change just the bool default from 1 to 0 before any game initialization.
-	BYTE *defaultByte = exe + buildNumber->rva + T6_BUILD_NUMBER_DEFAULT_OFFSET;
+	BYTE *defaultByte = exe + buildNumber->rva + buildNumber->defaultOffset;
 	DWORD oldDefaultProtect;
 	if (!VirtualProtect(defaultByte, 1, PAGE_EXECUTE_READWRITE, &oldDefaultProtect))
 		return Fail("T6 loader: could not make UI default writable.\r\n");

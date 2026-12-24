@@ -149,12 +149,12 @@ _LEAVES = {
                       "33b199127e539ff76377e6267525cb7d76c235bf18f330c1ff389d167133f616"),
     "R_EncodeLightingSH": ({"t6mp_msstore": 0x140755480, "t6zm_msstore": 0x140752FC0}, 545,
                            "5e4510339a9056a007b72189d6c9923f65906e7f8364db0835aea4a443abd1a6"),
-    "inflateReset": ({"t6mp_msstore": 0x1404B3410, "t6zm_msstore": 0x1404B3FE0}, 95,
+    "inflateReset": ({"t6mp_msstore": 0x1404B3410, "t6zm_msstore": 0x1404B3FE0, "t6sp_msstore": 0x140430BB0}, 95,
                      "24f13697f6ce0c173ce5f7732a29241ef9f5b5ccc6ff3b08a89d017034d5302f"),
-    "vpx_codec_get_frame": ({"t6mp_msstore": 0x140003FA0, "t6zm_msstore": 0x140003FA0}, 39,
+    "vpx_codec_get_frame": ({"t6mp_msstore": 0x140003FA0, "t6zm_msstore": 0x140003FA0, "t6sp_msstore": 0x140003FA0}, 39,
                             "0352090ed2df87a05d60777c3b93389390377efc1183883f14bbaa9b32aaea73"),
     # up to and including the opcode of its final jump (to DB_FindXAssetHeader); the jump's distance follows
-    "R_RegisterFont": ({"t6mp_msstore": 0x14071A780, "t6zm_msstore": 0x140718330}, 17,
+    "R_RegisterFont": ({"t6mp_msstore": 0x14071A780, "t6zm_msstore": 0x140718330, "t6sp_msstore": 0x1405C12F0}, 17,
                        "59e30d50bdb3e68efc5d1818616674a1d1389dfc2e72817183279a840666a139"),
     # up to its jump table; Zombies only (P0152)
     "DB_GetZonePriority": ({"t6zm_msstore": 0x140214510}, 383,
@@ -223,6 +223,55 @@ def verified_brush_trace(build, pe, va, length):
     return hashlib.sha256(code).hexdigest() == "588a88b35ab9c2712c440d9c29893824d3371a2d2f5d89c7c3d16cb17fec22e2"
 
 
+# Libraries whose functions share a state only they understand: a build replaces all of a set it has, or none. (The
+# campaign's inflateReset alone was zlib 1.4's, with 1.2.3's inflate reading its state: no fastfile loaded.)
+_TOGETHER = (("inflate", "inflateReset"), ("deflate", "deflateInit_", "deflateEnd"),
+             ("vpx_codec_dec_init_ver", "vpx_codec_decode", "vpx_codec_get_frame", "vpx_codec_destroy"),
+             ("FLAC__stream_decoder_new", "FLAC__stream_decoder_init_stream", "FLAC__stream_decoder_process_single",
+              "FLAC__stream_decoder_reset"),
+             ("ecc_make_key", "ecc_free", "ecc_export", "ecc_import", "ecc_shared_secret"))
+
+
+def check_together(redirects):
+    import symbols
+    replaced = {symbols.scoped_name(sym) for _, sym in redirects}
+    for group in _TOGETHER:
+        missing = [n for n in group if n not in replaced]
+        if missing and len(missing) < len(group):
+            sys.exit(f"{', '.join(n for n in group if n in replaced)} replaced without {', '.join(missing)}, which "
+                     "read the same state")
+
+
+def check_same_code(build, redirects, reviewed):
+    """Every replaced function is the same code as Store MP's (equal once the addresses it refers to are masked), for
+    which the replacement was written, or is listed as read against this build's code. An entry for a function that is
+    the same, or isn't replaced, is stale."""
+    sys.path.insert(0, str(ROOT / "tools" / "match"))
+    import symbols
+    import twins
+    here, mp = (twins.Exe(ROOT / "originals" / f"{b}.exe") for b in (build, twins.REFERENCE))
+    differ, stale = [], set(reviewed)
+    for va, sym in redirects:
+        name = symbols.scoped_name(sym)
+        ref = symbols.resolve(twins.REFERENCE, sym)
+        a, b = (ref[0] - twins.BASE if ref else None), va - twins.BASE
+        n = mp.pdata.get(a) or here.pdata.get(b) or _LEAVES.get(name, (0, 0))[1]
+        if a is not None and n:
+            x, y = mp.masked(a, n), here.masked(b, n)
+            if (x is not None and x == y) or (x is None and name in _LEAVES):
+                continue
+        if name in reviewed:
+            stale.discard(name)
+        else:
+            differ.append(f"{name} {va:X}")
+    if differ:
+        sys.exit(f"{len(differ)} enhanced replacements were written for other code than {build}'s, and "
+                 f"enhanced/{build}.tsv doesn't list them as reviewed:\n  " + "\n  ".join(differ))
+    if stale:
+        sys.exit(f"enhanced/{build}.tsv: reviewed entries for functions that are the same code or not replaced: "
+                 + ", ".join(sorted(stale)))
+
+
 def check_targets(build, exe_path, pe, redirects):
     """Each replaced exe function is at least PATCH_SIZE bytes (unwind records or a verified leaf) and no branch in the exe lands in
     its first PATCH_SIZE bytes past the entry."""
@@ -251,6 +300,7 @@ def check_targets(build, exe_path, pe, redirects):
         while end in sizes and root(end) == va:
             end += sizes[end]
         return end - va
+    check_together(redirects)
     disasm = ROOT / "analysis" / build / "disasm"
     problems = []
     interiors = set()

@@ -127,6 +127,9 @@ bool BuildConfigText(unsigned *length)
 #ifdef T6_STORE_ZM
 	text.Add("// t6_enhanced: settings the game doesn't save itself, written when one changes. The graphics options "
 	         "are kept in hardwareprofiles\\hardware_zm.chp.\r\n");
+#elif defined(T6_STORE_SP)
+	text.Add("// t6_enhanced: settings the game doesn't save itself, written when one changes. The graphics options "
+	         "are kept in hardwareprofiles\\hardware.chp.\r\n");
 #else
 	text.Add("// t6_enhanced: settings the game doesn't save itself, written when one changes. The graphics options "
 	         "are kept in hardwareprofiles\\hardware_mp.chp.\r\n");

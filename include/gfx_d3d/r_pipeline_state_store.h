@@ -1708,7 +1708,11 @@ void R_InitSizedRenderTargetImage(int imageProgType,int fullscreen,int picmip,un
 GfxImage *R_CreateDepthReadImage(int imageProgType,StoreRenderTarget *target);
 void R_InitUI3DRenderTarget(int width,int height,int location,bool allocatePingPongBuffer);
 void R_UploadModelLighting(const GfxModelLightingPatch *patchList,unsigned int patchCount);
+#ifdef T6_STORE_SP
+void R_SetQuadMeshData(GfxQuadMeshData *quad,float x,float y,float w,float h);  // stores the rectangle too
+#else
 void R_SetQuadMeshData(GfxMeshData *mesh,float x,float y,float w,float h);
+#endif
 void R_ForceDefaultSamplers();
 namespace BinkMoviePlayer {
 void R_Cinematic_ReleaseImages(CinematicTextureSet *textureSet);
