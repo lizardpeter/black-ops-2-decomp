@@ -44,6 +44,47 @@ jobs:
       - run: python3 tools/external/check.py
       - run: python3 tools/external/extent.py
 
+  # The enhanced builds: every differential test on each of them, then their own tests. A job a build: with the tests
+  # above in one job they passed the six hours GitHub gives one.
+  enhanced:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        build: [CoDMPServer_PC, t6mp_msstore, t6zm_msstore]
+    env:
+      T6_ORIGINALS: originals
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/llvm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Toolchain
+        run: |
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q lua5.1 >/dev/null
+          pip install -q -r tests/differential/requirements.txt
+      - name: Fetch originals
+        run: |
+          for b in CoDMPServer_PC t6mp t6mp_msstore t6zm_msstore t6sp_msstore; do python tools/fetch_originals.py $b originals --only exe; done
+      - name: Build
+        run: python tools/build_recon.py --build ${{ matrix.build }} --enhanced
+      - name: Differential tests
+        run: python tests/differential/run.py --build ${{ matrix.build }} --enhanced
+      - name: Enhanced tests
+        run: python tests/enhanced/run.py --build ${{ matrix.build }}
+      - name: Runtime package
+        if: matrix.build == 't6mp_msstore'
+        run: python tools/build_runtime.py
+      - uses: actions/upload-artifact@v4
+        if: matrix.build == 't6mp_msstore'
+        with:
+          name: enhanced-runtime
+          path: |
+            build/t6mp_msstore/runtime/XINPUT1_4.dll
+            build/t6mp_msstore/runtime/t6_enhanced.dll
+            build/t6mp_msstore/runtime/AGENCYB.TTF
+
   differential:
     runs-on: ubuntu-latest
     env:
@@ -357,22 +398,6 @@ jobs:
       - name: Differential tests
         run: |
           for b in CoDMPServer_PC t6mp t6mp_msstore t6zm_msstore; do python tests/differential/run.py --build $b --check-records; done
-      - name: Enhanced build
-        run: |
-          for b in CoDMPServer_PC t6mp_msstore t6zm_msstore; do
-            python tools/build_recon.py --build $b --enhanced
-            python tests/differential/run.py --build $b --enhanced
-            python tests/enhanced/run.py --build $b
-          done
-      - name: Enhanced runtime package
-        run: python tools/build_runtime.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: enhanced-runtime
-          path: |
-            build/t6mp_msstore/runtime/XINPUT1_4.dll
-            build/t6mp_msstore/runtime/t6_enhanced.dll
-            build/t6mp_msstore/runtime/AGENCYB.TTF
       - name: Generated files are current
         run: |
           python tools/inventory/retail_calls.py originals/t6mp.exe
