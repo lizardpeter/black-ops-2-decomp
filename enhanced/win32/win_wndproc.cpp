@@ -40,6 +40,13 @@ extern const dvar_t *vid_ypos;              // 1427E7278
 extern const dvar_t *r_mode;                // 1427E6F98
 extern const dvar_t *cl_paused;             // 141F04888
 extern bool store_disableVidRestart;        // 1441FC3CA
+#ifdef T6_STORE_SP  // the campaign pauses its movie with the session lock
+extern int campaign_movie;                  // 1427CCB70
+extern unsigned long campaign_unlockTime;
+void campaign_PauseMovie(int movie,int unused);
+void campaign_ResumeMovie(int movie,int unused);
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
+#endif
 extern bool store_rendererInitialized;      // 1427E7511
 extern int store_140E61798;
 extern vidConfig_t vidConfig;               // 14282E5C0
@@ -311,7 +318,11 @@ LRESULT WINAPI MainWndProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPARAM lParam)
         if(wParam!=VK_RETURN)
             goto keyDown;
         // Alt+Enter: windowed, or back to the fullscreen mode that was left
+#ifdef T6_STORE_SP
+        if(store_140E61798==8 || r_fullscreen==nullptr)
+#else
         if(store_disableVidRestart || store_140E61798==8 || r_fullscreen==nullptr)
+#endif
             return 0;
         Dvar_SetIntFromSource(r_fullscreen,Dvar_GetInt(r_fullscreen)==0?Dvar_GetInt(r_previousFullscreen):0,
             DVAR_SOURCE_SCRIPT);
@@ -371,7 +382,16 @@ LRESULT WINAPI MainWndProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPARAM lParam)
                 Dvar_SetIntFromSource(cl_paused,1,DVAR_SOURCE_INTERNAL);
                 s_sessionLockPaused=true;
             }
+#ifdef T6_STORE_SP
+            if(campaign_movie)
+                campaign_PauseMovie(campaign_movie,0);
+#endif
         }else if(wParam==WTS_SESSION_UNLOCK){
+#ifdef T6_STORE_SP
+            if(campaign_movie)
+                campaign_ResumeMovie(campaign_movie,0);
+            campaign_unlockTime=timeGetTime();
+#endif
             if(s_sessionLockPaused && Dvar_GetInt(cl_paused)==1)
                 Dvar_SetIntFromSource(cl_paused,0,DVAR_SOURCE_INTERNAL);
             s_sessionLockPaused=false;

@@ -227,9 +227,11 @@ gfxvk::StagingTexture *R_VkReadBackBuffer()
 void RB_SwapBuffers()
 {
 	gfxvk::Renderer *renderer = gfxvk::g_renderer;
+#ifndef T6_STORE_SP  // the campaign has no livestream
 	WebM_Capture_Frame();
 	if (store_1421E2467 && store_14421181E)
 		store_1407362F0();
+#endif
 	if (s_frameIsHiResTile)  // P0133
 	{
 		Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);

@@ -1,5 +1,5 @@
 // The enhanced build's own files: its DLL (tools/build_runtime.py names it, runtime/loader loads it) and the files it
-// keeps next to it. Zombies' have a _zm suffix, as its log does (runtime/loader/xinput_proxy.c), so the two modes,
+// keeps next to it. Zombies' have a _zm suffix and the campaign's _sp, as its log does (runtime/loader/xinput_proxy.c), so the two modes,
 // whose settings differ, never share one.
 #pragma once
 
@@ -10,6 +10,13 @@
 #define T6_ENHANCED_CFG L"t6_enhanced_zm.cfg"
 #define T6_FRAME_TIMING_LOG L"t6_frame_timing_zm.log"
 #define T6_VULKAN_LOG L"t6_vulkan_zm.log"
+#elif defined(T6_STORE_SP)
+#define T6_ENHANCED_DLL_A "t6_enhanced_sp.dll"
+#define T6_ENHANCED_DLL L"t6_enhanced_sp.dll"
+#define T6_ENHANCED_CFG_A "t6_enhanced_sp.cfg"
+#define T6_ENHANCED_CFG L"t6_enhanced_sp.cfg"
+#define T6_FRAME_TIMING_LOG L"t6_frame_timing_sp.log"
+#define T6_VULKAN_LOG L"t6_vulkan_sp.log"
 #else
 #define T6_ENHANCED_DLL_A "t6_enhanced.dll"
 #define T6_ENHANCED_DLL L"t6_enhanced.dll"

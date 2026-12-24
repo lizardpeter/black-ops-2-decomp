@@ -21,6 +21,12 @@ extern const dvar_t *r_fullscreen;
 extern clientMouse_t mouseIn;                                              // client/cl_input.cpp
 void Store_LUIMouseEvent(LocalClientNum_t localClientNum, int x, int y);  // client/cl_input.cpp
 
+#ifdef T6_STORE_SP
+extern int campaign_menuState;
+extern char campaign_menuInfo[];
+void *campaign_FocusedMenu(void *info);
+#endif
+
 // src: the Store's CL_MouseEvent (client/cl_input.cpp, inlined in IN_MouseMove 140499A10), with the cursor's movement
 // and the raw counts kept apart. A menu takes the mouse when either moved: raw reports come less often than frames
 // (a 1000 Hz mouse against a game at 1000 fps or more), so on most frames of a moving mouse the counts are 0 while the
@@ -36,7 +42,14 @@ static int IN_MouseEvent(LocalClientNum_t localClientNum, int x, int y, int curs
 	if (cursorDx || cursorDy || rawDx || rawDy)
 	{
 		bool tookIt = false;
+#ifdef T6_STORE_SP  // the campaign's own test: not in menu state 8, nor when the open menu says so
+		void *menu = 0;
+		const bool menuTakes = (clientUIActive->keyCatchers & 0x48) && campaign_menuState != 8 &&
+			(!(menu = campaign_FocusedMenu(campaign_menuInfo)) || *(int *)((char *)menu + 0xBC) < 0);
+		if (menuTakes)
+#else
 		if ((clientUIActive->keyCatchers & 0x48) && !UI_KeysBypassMenu(localClientNum))
+#endif
 		{
 			UI_MouseEvent(localClientNum, x, y);
 			tookIt = true;
