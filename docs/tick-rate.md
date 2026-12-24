@@ -183,15 +183,33 @@ TranZit's bus, traced from its start to its stop at the depot, 2,300 units with 
 units a second in both, every point reached within 5 ms of the original's timing until it brakes and 35 ms at the stop.
 It sets off 0.3 s sooner after the map starts; why wasn't looked into.
 
+Riding it, in a match where the depot's door was bought and the player boarded: he stands on it the whole way at both
+rates, and the zombies that climb on move against it by no more than their own steps (1.5 units a tick).
+
+Scorestreaks called in by a test script in Multiplayer, in place of `_emp.gsc` in a copy of the zone, at 20 and at 100:
+
+| | 20 | 100 |
+|---|---|---|
+| K9 dogs: speed, 90% of the time at most | 320 | 320 |
+| K9 dogs: fastest turn they keep up, degrees a second | 300 | 300 |
+| Stealth Chopper and Escort Drone: fastest | 2,640 | 2,640 |
+| Escort Drone: speed, 90% of the time at most | 1,329 | 1,326 |
+| Warthog: usual and fastest speed | 3,520, 4,928 | 3,520, 4,928 |
+
+That comparison found flight wrong at first: its acceleration is written as 17.6 * 0.05 of a lead that is itself a frame's,
+and only the 0.05 had been changed, so a helicopter braked with a fifth of its strength and flew thousands of units past
+its goal.
+
+**The host's cost.** At round 20 with 25 zombies up, the server thread used 138 ms of processor time per second of game at
+100, 53 at 20, on a slow test machine: 1.4 ms of each 10. With 11 up, 90 and 41.
+
+**What the client keeps (P0171).** It held 8 snapshots, 60 ms of them at 100 on TranZit. The round 20 match ended itself
+after 180 s for that (B0289). With 128 it was still running at 879 s.
+
 Still to do before 100 can be the default:
 
-- **A whole Multiplayer match.** The first 40 s of Team Deathmatch against bots was played under Wine at 100: they joined,
-  fought and scored, with the script clock at 4,005 ticks at 40.05 s and no access violations. Scorestreaks and dogs
-  weren't reached.
-- **Helicopters and driven vehicles.** Converted and checked instruction by instruction, not yet compared with the
-  original in play.
-- **The host's cost** in a late round. With 11 zombies up, the server thread used 90 ms of processor time per second of
-  game at 100, 41 at 20, on a slow test machine: 0.9 ms of each 10. A round with all 24 wasn't measured.
+- **People playing it.** The matches above were played by scripts and bots, on a software renderer at a few frames a
+  second. How it feels, and two machines over the internet, are untested.
 
 ## The other players of an online session (P0170)
 
@@ -210,5 +228,6 @@ players are sent to as in the original. The byte budget is per round, so the hos
 Measured in a hosted match under Wine at 100, on the host's own player with a remote one's limits
 (`sv_onlineHostSnapshotRateThrottled`): 40 to 42 snapshots a second of game time, against 41 without the limits (the
 software renderer's few frames a second leave no time for more), and 10 while the host counted as struggling. Not
-measured with a second machine. A client keeps 32 snapshots to base the next on, 320 ms of them at 100 a second: a
-player with a longer round trip gets full snapshots instead of changes.
+measured with a second machine. The server keeps each player's last 32 snapshots to base the next on, 320 ms of
+them at 100 a second: a player with a longer round trip gets full snapshots instead of changes. The original's client
+keeps only 16, 160 ms (B0289); the enhanced one 128.

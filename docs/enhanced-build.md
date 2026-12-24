@@ -410,6 +410,11 @@ whole frame runs every 10 ms: zombies, dogs, vehicles, missiles, triggers and sc
 100 is the rate that fits. The default rate is unchanged. Store MP and ZM (`docs/tick-rate.md`,
 `tests/enhanced/test_game_tick.py`).
 
+**P0171, the client keeps more snapshots** (`enhanced/client/snapshot_backup.cpp`). It kept the last 8 of a local game and
+16 of another's: 0.4 and 0.8 s at 20 a second, but 80 and 160 ms at 100. One late frame lost those between, and in Zombies
+each such gap could leave the map's client scripts with a second set of their entities, until there was no room and the
+match ended (B0289). Now 128, 1.3 s at 100, for 9 MB (`tests/enhanced/test_snapshot_backup.py`).
+
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
 the server has acknowledged none of the last 127 commands, and the game makes one command per frame. At the 60 FPS the
 game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS it is 127 ms, shorter than a healthy
