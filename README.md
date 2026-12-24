@@ -174,6 +174,7 @@ The [patch ledger](records/patches.tsv) lists the affected builds, functions and
 | [P0003](tests/enhanced/test_mouse.py) | **Sensitivity** | `m_sens` defaults to 1.5. One count turns the camera by `m_sens × 0.0066°` at hip fire and while aiming down sights. Use this setting in place of the old mouse slider. |
 | [P0004](tests/enhanced/test_keytime.py) | **Key timing** | Timestamp presses and releases on the game's clock to the millisecond. A partial frame of movement now counts on both edges of a key press. |
 | [P0057](tests/enhanced/test_stance_release.py) | **Vehicle controls** | Releasing stance clears the held down input even if you left the vehicle before releasing the key. |
+| [P0170](tests/enhanced/test_snapshot_send.py) | **Updates for online players** | Let the faster host updates reach the other players of an online lobby, not only the host and LAN players. Falls back to the original rate while the host struggles. |
 | [P0058](tests/enhanced/test_command_rate.py) | **Packet cadence** | Reduce the minimum command send interval for internet hosts from 33 ms to 8 ms. Local and LAN sends already run each frame. |
 | [P0059](tests/enhanced/test_command_rate.py) | **Short taps** | Keep sampling every frame. Replace a same-millisecond unsent command only when doing so preserves the earlier press. |
 | [P0060](tests/enhanced/test_snapshot_round.py) | **Host updates** | Schedule additional snapshots and lag compensation samples between game frames without speeding up scripts or killcams. |

@@ -126,8 +126,8 @@ There is no fallback to Direct3D afterwards.
 **Zombies.** The same code builds for the Store Zombies exe: `tools/build_recon.py --build t6zm_msstore --enhanced
 --vulkan`, packaged by `tools/build_runtime.py --build t6zm_msstore --vulkan`. Zombies' renderer is multiplayer's:
 `tools/inventory/store_d3d_calls.py --build t6zm_msstore` (from its `.pdata`, since it has no Ghidra analysis; on MP
-that gives Ghidra's 152 functions exactly) finds the same 152 Direct3D-calling functions, the build replaces the same
-191 exe functions as multiplayer's, and the 9 it leaves are the same 9 (TXAA, the Bink player WebM replaced, DirectDraw's
+that gives Ghidra's functions exactly) finds the same Direct3D-calling functions, the build replaces the same exe
+functions as multiplayer's, and the 9 it leaves are the same 9 (TXAA, the Bink player WebM replaced, DirectDraw's
 memory queries). Its zones' shaders (`tools/shaders/extract.py --build t6zm_msstore`: the code zones, common, UI, the
 patches and Tranzit) are 3637, 1825 of them not in multiplayer's test zones; they use two things multiplayer's don't (a
 16-float4 cb2, relative indexing into cb1), and all compile and agree with the reference interpreter
@@ -136,6 +136,15 @@ patches and Tranzit) are 3637, 1825 of them not in multiplayer's test zones; the
 `so_zclassic_zm_transit.ff` and `zm_transit_patch.ff`), the Zombies Vulkan build reaches the main menu and, through
 `--custom-games`, a Green Run (Tranzit) match: the bus depot, zombies, the HUD, no fault; the Direct3D build's frame
 of the same match shows the same scene.
+
+**A function the census missed stops the game** (B0237, P0164). An exe function that uses a graphics object and has no
+Vulkan version calls the renderer's object as a Direct3D one. Two did: R_UpdateFrontEndDvarOptions `14071D4D0`, which
+makes the shadow maps again when the shadow quality changes, and WebMRTEnc_DisableAsync `14048FD20`, which ends a
+rendered film's capture. The census didn't know the globals they release from; it now takes the render targets and the
+capture's objects as graphics objects (`OBJECT_GLOBALS`), and what it lists without a Vulkan version is TXAA and
+DirectDraw's memory queries. Both functions are the faithful source compiled with the renderer's own release. In Wine
+runs of the multiplayer build the shadow quality was changed four times at the menu, then Theater rendered two videos
+in a row.
 
 ## Shaders
 

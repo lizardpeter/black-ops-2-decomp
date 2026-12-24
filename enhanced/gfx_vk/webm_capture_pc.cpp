@@ -6,6 +6,7 @@
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/gfx_vk/vk_renderer.h"
 #include "enhanced/gfx_vk/engine_objects.h"
+#include "webm/webm_capture_store.h"
 #include <string.h>
 
 extern int store_webmCaptureWidth;              // 144261AF0 (names made up): the stream's frame size
@@ -74,6 +75,29 @@ void WebM_Capture_CreateTargets()
         store_webmCaptureView=texture!=nullptr?gfxvk::CreateTargetView(&renderer->targets,texture,0x1c,0):nullptr;
     }
     store_webmCaptureFrameCount=0;
+}
+
+// Vulkan (P0164, B0237): the target, its view and the three copies are the renderer's own and go through it, once the
+// frames that use them have finished. The original's end of a capture releases the exe's four pointers as Direct3D
+// objects, so a rendered film's end stopped the game.
+void WebM_Capture_ReleaseTargets()
+{
+    gfxvk::Renderer *const renderer=gfxvk::g_renderer;
+    const auto frame=gfxvk::ReleaseFrame();
+    if(store_webmCaptureView!=nullptr)
+        gfxvk::ReleaseTargetView(&renderer->targets,static_cast<gfxvk::TargetView *>(store_webmCaptureView),frame);
+    if(store_webmCaptureTexture!=nullptr)
+        gfxvk::ReleaseEngineTexture(&renderer->textures,static_cast<gfxvk::Image *>(store_webmCaptureTexture),frame);
+    s_webmCaptureSignalled=nullptr;
+    for(gfxvk::StagingTexture *&copy:s_webmCaptureCopies){
+        if(copy!=nullptr)
+            gfxvk::ReleaseStagingTexture(&renderer->textures,copy,frame);
+        copy=nullptr;
+    }
+    store_webmCaptureTexture=nullptr;
+    store_webmCaptureStaging[0]=nullptr;
+    store_webmCaptureStaging[1]=nullptr;
+    store_webmCaptureView=nullptr;
 }
 
 // 1404B0F70 (name made up): the capture draw's shaders, full-screen quad, input layout and states, and the event

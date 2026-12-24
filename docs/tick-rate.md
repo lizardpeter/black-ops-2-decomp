@@ -18,6 +18,8 @@ players a modern update rate. The counts come from `tools/inventory/tick_constan
   `nextSnapshotTime` has come, each frame: 20 a second. The `snaps 20` and `rate 5000` every client puts in its connect
   string do nothing: `SV_RateMsec` (006FD7F0) returns -1. The only limit is a total byte budget a frame,
   `Live_GetNecessaryBandwidth(com_maxclients) / 160` (bits a second over 8 bits and 20 frames).
+  (That is a dedicated server's code, the PDB build's. The Store's `SV_RateMsec`, 1403E0CA0, does limit the players of
+  an online session who aren't the host: see P0170 below.)
 - **The client adapts to the snapshot interval.** `CL_AdjustTimeDelta` (client_mp/cl_cgame_mp.cpp) renders other
   players behind the newest snapshot by the measured interval between the last two snapshots plus
   `unpausedTimeBehind` (40 ms in MP; Zombies lowers it to 5). Faster snapshots shorten that delay with no client
@@ -190,3 +192,23 @@ Still to do before 100 can be the default:
   original in play.
 - **The host's cost** in a late round. With 11 zombies up, the server thread used 90 ms of processor time per second of
   game at 100, 41 at 20, on a slow test machine: 0.9 ms of each 10. A round with all 24 wasn't measured.
+
+## The other players of an online session (P0170)
+
+P0060's rounds skip a player whose `nextSnapshotTime` hasn't come. For anyone but the host of an online session, three
+limits put that at least 50 ms away (B0248); LAN sessions have none of them:
+
+- `SV_SnapshotRateHeuristic`: 100 ms, or 50 with `sv_rateBoostingEnabled` and upload to spare;
+- the Store's `SV_RateMsec`: 5000 bytes a second;
+- 50 ms for each message past five the player hasn't answered.
+
+With `sv_snapshotRate` above 20 (`enhanced/server_mp/sv_snapshot_send.cpp`) the first two don't apply, and the third
+counts time instead of messages: past 250 ms of unanswered ones, each costs one snapshot's time, up to a second. While
+the host's frames run late, most players have bad pings, or `sv_rateBoostingRecoverTime` since either hasn't passed,
+players are sent to as in the original. The byte budget is per round, so the host's upload grows with the rate.
+
+Measured in a hosted match under Wine at 100, on the host's own player with a remote one's limits
+(`sv_onlineHostSnapshotRateThrottled`): 40 to 42 snapshots a second of game time, against 41 without the limits (the
+software renderer's few frames a second leave no time for more), and 10 while the host counted as struggling. Not
+measured with a second machine. A client keeps 32 snapshots to base the next on, 320 ms of them at 100 a second: a
+player with a longer round trip gets full snapshots instead of changes.

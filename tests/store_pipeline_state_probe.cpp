@@ -937,6 +937,31 @@ void R_InitExtraCamRenderTargets(unsigned,unsigned,unsigned,unsigned,int) {}
 extern "C" void Store_ImageTrackMemory(void *,unsigned,unsigned,unsigned,unsigned,unsigned) {}
 const dvar_t *store_sm_sunQuality = nullptr;
 const dvar_t *store_sm_spotQuality = nullptr;
+// r_rendercmds.cpp: R_UpdateFrontEndDvarOptions (r_front_end_dvars_store.cpp, not replayed here)
+const dvar_t *store_r_lightTweakAmbient = nullptr;
+const dvar_t *store_r_lightTweakSunLight = nullptr;
+const dvar_t *store_r_lightTweakAmbientColor = nullptr;
+const dvar_t *store_r_lightTweakSunColor = nullptr;
+const dvar_t *store_r_lightTweakSunDiffuseColor = nullptr;
+const dvar_t *store_r_lightTweakSunDirection = nullptr;
+const dvar_t *store_r_sun_from_dvars = nullptr;
+const dvar_t *store_r_highLodDist = nullptr;
+const dvar_t *store_r_mediumLodDist = nullptr;
+const dvar_t *store_r_lowLodDist = nullptr;
+const dvar_t *store_r_lowestLodDist = nullptr;
+const dvar_t *store_r_showMissingLightGrid = nullptr;
+const dvar_t *store_r_fullbright = nullptr;
+const dvar_t *store_r_debugPerformance = nullptr;
+const dvar_t *store_r_outdoorFeather = nullptr;
+const dvar_t *r_forceLod = nullptr;
+void R_UpdateLightsFromDvars() {}
+void R_SetSunFromDvars(sunflare_t *) {}
+void R_SetDefaultLitTechTypes() {}
+// WebM/WebM_stream.cpp (webm_stream_store.cpp, not replayed here)
+int store_webmStreamState = 0;
+int store_webmStreamRequest = 0;
+dvar_t *webm_encStreamEnabled = nullptr;
+void PMem_Free(const char *) {}
 const dvar_t *store_r_dof_bias = nullptr;
 const dvar_t *store_r_ssao = nullptr;
 const dvar_t *store_r_ssaoBias = nullptr;
