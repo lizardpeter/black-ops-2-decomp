@@ -481,7 +481,7 @@ CASES = [
     case("CScr_SetGenericSceneValue", fakes=arguments(ints=((0, 0, 0, 0, 0, 0, 0, 1, 2, -1), tuple(range(-1, 17)))), seeds=300),
     case("Scr_SetCustomDynEntFieldReadOnly", args="i0", setup=None),
     case("CScr_GetDynEnt", setup=dynents, seeds=300),
-    case("CScr_SetDynEntEnabled"),
+    case("CScr_SetDynEntEnabled", observe={"DynEntCl_Enable": "hb"}),  # an unsigned short: the callee reads cx
     case("CScr_loadGump", setup=gumps, fakes=arguments(ints=((0, 1, 11),)), calls={"Sys_GumpPrint": "v:sqq"}),
     case("CScr_useAlternateReviveIcon"),
     entity("CScr_GetStance", 1, 1, 5, 6),
