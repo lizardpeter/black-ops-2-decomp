@@ -171,6 +171,8 @@ address can make 10 accounts an hour and send 600 requests a minute.
 | 04/03, 04/04, 04/0B | bdStats, the leaderboards' reads | the game's | the game's |
 | 08/01 | bdProfiles getPublicInfos, of others | the game's | the game's |
 | 44/01, 44/02 | bdRichPresence set, get | the game's | the game's |
+| 06/12 | bdMessaging sendGlobalInstantMessages | the game's: the message (a blob), the user IDs it is for | |
+| F0/5 | the messages that wait for the player | | for each: the sender's user ID and name, the message |
 
 `server/src/accounts.rs` is the server's side, `enhanced/demonware/online_account.cpp` the game's.
 
@@ -199,35 +201,33 @@ address and not at the port counts as open.
 The server sends only answers, and introductions to games it has heard from in the last minute, for the address the
 request really came from: nobody can have it send packets to others.
 
+## Parties, invitations and Join Game
+
+The game's own code does all of this, player to player, once one player's message reaches the other (P0184). Addresses
+are the Store Multiplayer's.
+
+1. **Sending.** The invitation, the request to join and the answer to it are messages of 0x60 bytes. 14021DD30 puts
+   `1` and the kind of message (0x66) in front of one and sends it with bdMessaging sendGlobalInstantMessages. The local
+   service signs that and hands it on; the server (`server/src/messages.rs`) keeps it a short while for the other
+   account, a few at a time, and takes only messages of this kind.
+2. **Getting it.** Demonware pushed messages down the lobby connection. The game's account thread asks the server for
+   them every 1.5 seconds, and the local service pushes them the same way: an encrypted frame of type 2, with the kind
+   0x15, the sender's user ID and name, and the message.
+3. **Then the original's code goes on.** 1405B6F10 takes the message: a request to join (type 0) is answered with the
+   session (type 1), and 1405B4450 joins it; an invitation (type 2) goes to the menus' Game Invites. That one asks
+   Xbox whether the two may talk (14034E270), which was always no without an Xbox user; between players of the server it
+   is yes (`enhanced/live/live_permission.cpp`). The same question decides over voice chat, which hasn't been tried.
+4. **Routers.** The party's address in the message is the same 37 bytes as a lobby's, so the introducer works for it.
+
+**Party Privacy has to be Open** on the side that is joined (P in the online menu; the game keeps it). The game's
+default for a new profile is Closed. Then a friend's Join Game is turned down, or, when the host is in a public lobby,
+let in and dropped again two seconds later (B0300).
+
 ## Not there yet
 
-- **Parties, invitations and Join Game** (below).
 - **Films, emblems and custom games** of others, clans and leagues stay with the local service, and so does voting.
 - A friend request that the other accepts, and blocking a player.
 - Restarting the server ends its list: open lobbies are found again once their hosts make new ones.
-
-### What parties and invitations need
-
-The game's code for them is all there and is peer to peer, like a match; what is missing is one player's message
-reaching the other. (Addresses are the Store Multiplayer's.)
-
-1. **Sending.** The invitation, the request to join and the answer to it are messages of 0x60 bytes. 14021DD30 puts
-   `1` and the kind of message (0x66) in front of one and sends it with bdMessaging sendGlobalInstantMessages (service
-   6, task 0x12): the message as a blob, then the user IDs it is for. The local service would sign that and hand it on,
-   like presence, and the server would keep it for the other account, for a minute or so and a few at a time.
-2. **Getting it.** Demonware pushes it down the lobby connection, a message the client didn't ask for. The local service
-   has never sent one, so the type and form of such a message has to be read from bdLobbyService's handler. The local
-   service would ask the server for messages every few seconds.
-3. **Then the original's code goes on.** 1405B6F10 takes the message: a request to join (type 0, from 1405B7930) is
-   answered by 1405B7F20 with the session (type 1: its address, ID and key, free slots, whether the party is open), and
-   1405B4450 joins it; an invitation (type 2) goes to the list in the menus (140583880) if its sender is a friend, which
-   the friends list now makes possible. Joining checks the netcode version.
-4. **Join Game in the friends list** shows for a friend whose presence says that the party can be joined (1405864E0).
-   The presence with that in it is on the server now; that the menu then shows it has not been seen.
-5. **Routers.** The party's address in the message is the same 37 bytes as a lobby's, so the introducer works for it.
-   The host has to have registered the session's ID and key with bdSecurity, as it does for a public lobby.
-
-Xbox's own invitations (XblMultiplayerActivity) aren't needed for any of it.
 
 ## Tested
 
@@ -255,3 +255,6 @@ type Moderate, the direct packets were dropped, and one introduction from the se
 Not tested: four players, real routers, players far apart, and a match over HTTPS. Of the accounts: a player who moves
 to another PC and leaderboards with rows, in the game itself; and the friends list in Multiplayer, which has only run in
 the tests.
+
+Parties, the same way with two Zombies clients: Join Game from the friends list into a party and into a public lobby,
+an invitation sent, listed under Game Invites and accepted, and a party of two going into a Shi No Numa match together.

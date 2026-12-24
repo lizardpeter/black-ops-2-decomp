@@ -434,4 +434,12 @@ def check_messages(ctx):
     assert take() is None
 
 
-CHECKS = [check_signing_in, check_no_account, check_files, check_friends, check_messages]
+def check_permission(ctx):
+    """P0184: players of the online server may talk to and invite each other; without a server the answer stays no."""
+    game = Game(ctx, Server(title(ctx)))
+    for active, user, allowed in ((1, USER, True), (1, 0, False), (0, USER, False)):
+        game.fakes[ctx.enhanced("OnlineService_Active")] = lambda mu, active=active: active
+        assert game.call("Live_MayCommunicateWith", [struct.pack("<Q", user)], "bool")[0] == allowed
+
+
+CHECKS = [check_signing_in, check_no_account, check_files, check_friends, check_messages, check_permission]

@@ -175,8 +175,8 @@ streaming budgets.
   networking stays, for peer/LAN play and our own server later.
 - **Our own online server, in Rust** (`server/`, [online-server.md](online-server.md)): it has matchmaking, so players
   meet in Public Match (P0167), introduces players behind routers to each other (P0168), and has accounts with stats,
-  public profiles, presence, the friends list and player counts (P0180 to P0183). Next: parties and invitations, for
-  which that page says what is missing. It is to replay `tests/demonware/parity_vectors.json`, the protocol's contract
+  public profiles, presence, the friends list and player counts (P0180 to P0183), and carries invitations and requests to
+  join between players (P0184). Next: friend requests, blocking. It is to replay `tests/demonware/parity_vectors.json`, the protocol's contract
   recorded from the in-game C++ service (`enhanced/demonware/local_service.cpp`), so the two stay in step.
 - **External DLLs:** replace or reimplement them natively where they tie the game to vendors.
   - `XCurl.dll`: **true source-level reconstruction** of the used entry points and their transitive internal graph, from the pinned Store DLL; explicitly remove any unnecessary vendor-service callers.
