@@ -149,23 +149,23 @@ IMPORTS = {"winmm.dll!timeGetTime": (ticks, 0), "kernel32.dll!Sleep": (sleep, 0)
 
 # What the Store's callers set of some functions' arguments: its compiler left out the ones the callee's code doesn't read
 # (Party_StopParty's third, PartyMigrate_ClientRead's controller, LiveTracker_WriteForAllLocalUsers' value, the
-# probation check's bool). dwCloseConnection gets a pointer to the caller's copy of an address: its contents.
+# probation check's bool, Party_JoinAttemptFailed's controller). dwCloseConnection gets a pointer to the caller's copy of an address: its contents.
 AS_CALLED = {"Party_StopParty": "qb", "PartyMigrate_ClientRead": "qxq", "LiveTracker_WriteForAllLocalUsers": "i",
-             "LiveStats_Probation_CheckForProbation": "ii", "dwCloseConnection": "a"}
+             "Party_JoinAttemptFailed": "qxs", "LiveStats_Probation_CheckForProbation": "ii", "dwCloseConnection": "a"}
 
 
 def party(name, args="PCam", fields={}, dvars={}, words=(), more=None, seeds=200, strings=(b"reason", b"", None), **kw):
     """args: a letter each: P one of the parties, L or G always g_lobbyData or g_partyData, C a controller, a an address,
     m a message, n a member, i a small number, b a bool, s a text."""
     case = auto(name, setup=base(fields, dvars, words, more), seeds=seeds, imports=IMPORTS, **kw)
-    case["observe"] = {k: AS_CALLED.get(k, v) for k, v in case["observe"].items()}
+    case["observe"] = {k: AS_CALLED.get(k, v) for k, v in case.get("observe", {}).items()}
     for i, one in enumerate(case["inputs"]):
         rnd = random.Random(f"{name} {i} arguments")
         make = {"P": lambda: ("q", rnd.choice((LOBBY_DATA, LOBBY_DATA, PARTY_DATA, PARTY_DATA, OTHER))),
                 "L": lambda: ("q", LOBBY_DATA), "G": lambda: ("q", PARTY_DATA), "C": lambda: rnd.choice((0, 0, 0, 1)),
                 "a": lambda: ("q", ADDRESS), "m": lambda: ("q", POOL + 0x100), "n": lambda: rnd.randrange(18),
                 "i": lambda: rnd.choice((0, 0, 1, 2, 3, 5)), "b": lambda: rnd.randrange(2),
-                "x": lambda: ("q", rnd.choice(XUIDS)),
+                "x": lambda: ("q", rnd.choice(XUIDS)), "q": lambda: rnd.randrange(1 << 32),
                 "s": lambda: (lambda t: 0 if t is None else t + b"\0")(rnd.choice(strings))}
         one["args"] = [make[c]() for c in args]
     return case
@@ -173,6 +173,62 @@ def party(name, args="PCam", fields={}, dvars={}, words=(), more=None, seeds=200
 
 MEMBER = lambda mu: S["rnd"].choice((0, 1, 2, 5, 17, 17, 0xFFFFFFFF))
 FIND = {"Party_FindMember": MEMBER}
+
+
+def local_player(w, rnd):
+    w.u64(0x1430526B8, rnd.choice(XUIDS))  # s_winUserData[0].xuid
+
+
+def film(w, rnd):
+    """A theater lobby with a session id, mostly, and a session on the server's side."""
+    w.u32(0x143ED8224, rnd.choice((0x20, 0x20, 0x20, 0)))
+    w.u8(0x143044BD0, rnd.randrange(2))
+    for at in (LOBBY_DATA, PARTY_DATA, OTHER):
+        if rnd.random() < 0.6:  # the message is from the host
+            w.write(at + 0x9F38, address(random.Random(5)))
+            w.write(ADDRESS, address(random.Random(5)))
+
+
+def ages(w, rnd):
+    """Members gone for a while, among them one from the future."""
+    for at in (LOBBY_DATA, PARTY_DATA, OTHER):
+        for i in range(19):
+            w.u8(at + MEMBERS + i * MEMBER_SIZE, rnd.choice((0, 1, 1, 1, 3)))
+            w.u32(at + MEMBERS + i * MEMBER_SIZE + 8, rnd.choice((rnd.randrange(3000), 9000, 0xFFFFFFFF)))
+
+
+def full(w, rnd):
+    """The first free slot anywhere, or none."""
+    for at in (LOBBY_DATA, PARTY_DATA, OTHER):
+        free = rnd.randrange(24)
+        for i in range(19):
+            w.u8(at + MEMBERS + i * MEMBER_SIZE, 0 if i == free else rnd.choice((1, 2, 3, 5)))
+
+
+def playing(w, rnd):
+    w.u32(0x143ED9A14, rnd.choice((4, 4, 4, 0, 12)))
+    for at in (LOBBY_DATA, PARTY_DATA, OTHER):
+        w.u8(at + 0xA0AC, rnd.choice((0, 1, 1)))
+
+
+def hearing(w, rnd):
+    """Mostly what the member's bits are already, in the session and in the party, and what it tells."""
+    bits = rnd.choice((0, 5, 7))
+    for k, at in enumerate((LOBBY_DATA, PARTY_DATA, OTHER)):
+        w.u32(at + 0xA08C, 1)
+        for i in range(18):
+            w.u32(SESSIONS + 0x2000 * k + 0x90 + 0x48 * i, rnd.choice((bits, bits, 5, 7)))
+            w.u32(at + MEMBERS + i * MEMBER_SIZE + 0x124, rnd.choice((bits, bits, 5, 7)))
+        w.u8(at + MEMBERS + 5 * MEMBER_SIZE, 3)
+
+
+def entries(w, rnd):
+    for at in (LOBBY_DATA, PARTY_DATA, OTHER):
+        w.write(at + 0xBDBC, bytes(rnd.choice((3, 0xFF)) for _ in range(8)))
+        w.u32(at + 0xBDC4, rnd.choice((0, 1, 2, 7, 0xFFFFFFFD)))
+    w.u32(0x143ED8224, rnd.choice((0, 1, 1)))
+
+
 XUID_READ = {"MSG_ReadInt64": lambda mu: S["rnd"].choice(XUIDS)}
 
 
@@ -183,6 +239,26 @@ def set_variant(mu):
     kind, value = struct.unpack("<i", mu.mem_read(var + 0x18, 4))[0], bytes(mu.mem_read(at, 8))
     m.observed.append(("value", m.read_cstr(struct.unpack("<Q", value)[0]) if kind == 8 else
                        value[:1] if kind == 1 else value[:4]))
+
+
+def read_data(mu):
+    """MSG_ReadData: made-up bytes."""
+    S["w"].m.program_write(mu.reg_read(X.UC_X86_REG_RDX),
+                           bytes([S["rnd"].randrange(256)]) * (mu.reg_read(X.UC_X86_REG_R8) & 0xFFFF))
+
+
+def no_return(mu):
+    """Com_Error, for a function with a result: the run ends here, with none."""
+    mu.reg_write(X.UC_X86_REG_RAX, 0)
+    S["w"].m.end_call()
+
+
+def text_format(mu):
+    """Com_sprintf("%s"): the text."""
+    m = S["w"].m
+    text = mu.reg_read(X.UC_X86_REG_R9)
+    m.program_write(mu.reg_read(X.UC_X86_REG_RCX), (m.read_cstr(text) if text else b"(null)") + b"\0")
+    return 1
 
 
 SET_VARIANT = {"Dvar_SetVariant": set_variant}
@@ -228,4 +304,56 @@ CASES = [
     # Dvar_SetString is inlined there, and Live_CanHostServer's first argument is never set
     party("PartyMigrate_CheckBeforeContinuingToHost", "P", fields={0x10: (0, 1, 3, -6)}, dvars={0x140E63210: STRING}, fakes={**SET_VARIANT},
           calls={"PartyHost_GamestateChanged": "v:q", "Live_CanHostServer": "b:xix", "Dvar_SetVariant": "v:qxi"}),
+    party("Party_FindMemberByController", "PC", seeds=300, more=local_player),
+    party("Party_GetVetoCount", "Pi", more=local_player),
+    party("PartyUI_CountTeamMembers", "Pi"),
+    # Com_sprintf fills a buffer of the caller's, which Com_Error then gets. UI_GetPlaylistDescription's local client is
+    # never set
+    party("Party_CheckPlaylistRules", "C", dvars={0x140E63088: BOOL, 0x140E63120: BOOL}, strings=(b"x",),
+          fakes={"Playlist_IsLocked": lambda mu: S["rnd"].choice((0, 1, 2, 3, 4, 9)), "Com_sprintf": text_format, "Com_Error": no_return},
+          calls={"Com_sprintf": "i:xiss", "UI_GetPlaylistDescription": "s:xii", "Com_Error": "v:iss"}),
+    # PartyProber_StartInvite's session is the caller's local, which is also copied into the party, and its fifth argument
+    # is never set
+    party("PartyClient_HandleReconnect", seeds=300, keep=("?0bdSecurityID", "?0bdSecurityKey"), more=lambda w, rnd: [
+              w.u8(at + 0xA139, rnd.choice((0, 0, 1))) for at in (LOBBY_DATA, PARTY_DATA, OTHER)],
+          fields={0xA098: (1, 1, 1, 0)}, fakes={"MSG_ReadData": read_data, "IsServerRunning": lambda mu: S["rnd"].random() < 0.2},
+          calls={"MSG_ReadData": "v:qxi", "PartyProber_StartInvite": "v:qixixb"}),
+    party("PartyClient_HandlePlayDemoMsg", seeds=500, keep=("?0bdSecurityID",), more=film,
+          dvars={0x140E630B0: INT, 0x142155D20: STRING}, fields={0xA098: (1, 1, 1, 0), 0xA094: (1, 1, 0)}),
+    party("PartyClient_HandleStopDemoMsg", seeds=300, keep=("?0bdSecurityID",), more=film,
+          fields={0xA098: (1, 1, 1, 0), 0xA094: (1, 1, 0)}),
+    # Demo_ReadHeartbeat's party is never set
+    party("PartyClient_HandleDemoHeartbeatMsg", seeds=500, keep=("?0bdSecurityID",), more=film,
+          fields={0xA098: (1, 1, 1, 0), 0xA094: (1, 1, 0)}, calls={"Demo_ReadHeartbeat": "v:ixq"}),
+    party("PartyClient_HandleProfilesMsg", words=(NUMBERS,), fakes={"MSG_ReadData": read_data, "MSG_ReadBit":
+          lambda mu: S["rnd"].randrange(2)}),
+    party("PartyClient_HandleProfileAckMsg", words=(NUMBERS,), fakes={"Party_FindMemberByController": MEMBER}),
+    # the ddlState_t is the caller's local
+    party("PartyClient_HandlePartyPrivacyMsg", seeds=400,
+          calls={"DDL_Lookup_MoveTo": "i:qsx", "Store_SetProfileInt": "b:ixiq"}),
+    party("PartyHost_HasRoomFor", "Pi", dvars={0x140E631E8: ((6, 18), (6, 8), (6, 5), *INT)}),
+    party("PartyHost_FindOldestZombieSlot", "P", seeds=900, more=ages),
+    party("PartyHost_AddAnonymousMemberAtSlot", "Pnaq"),
+    party("PartyHost_AddAnonymousMember", "Paqx", seeds=400, more=full,
+          fakes={"PartyHost_HasRoomFor": lambda mu: S["rnd"].random() < 0.8,
+                 "PartyHost_FindOldestZombieSlot": lambda mu: S["rnd"].choice((0xFFFFFFFF, 0, 4))}),
+    # 1401DB0BE: teamBased, which was tested before, is false; 1401DB0D6: no team is allowed, and the original then divides
+    # by zero
+    party("PartyHost_GetMaxFreeSlots", "Pi", seeds=600, dvars={0x140E631E8: ((6, 18), (6, 8), *INT)}, more=playing,
+          fields={0xA0CC: (0, 0, 0, 1), 0xA0A8: (6, 6, 2, 0x1FE, 0x155, 0x400)},
+          fakes={"IsServerRunning": lambda mu: S["rnd"].random() < 0.8,
+                 "PartyUI_CountTeamMembers": lambda mu: S["rnd"].choice((0, 1, 2, 5, 0x7FFFFFFF))}),
+    party("PartyHost_StopDemo", "PC", dvars={0x142155D20: STRING},
+          fields={0xA08C: (1, 1, 0), 0xA094: (1, 1, 0), 0xA098: (1, 1, 1, 0)}),
+    # PartyHost_SendGo's controller and Party_SendNewLobbyToAddr's fifth argument are never set
+    party("PartyHost_HandleHeartbeatAck", seeds=600, dvars={0x142126558: STRING, 0x142155D00: STRING},
+          fields={0xA08C: (0, 1, 1), 0xA0CC: (0, 0, 1)},
+          fakes={**FIND, "MSG_ReadBit": lambda mu: S["rnd"].randrange(2),
+                 "MSG_ReadLong": lambda mu: S["rnd"].choice((0xFFFFFFFF, 0x3F800000, 7))},
+          calls={"PartyHost_SendGo": "v:qxiss", "Party_SendNewLobbyToAddr": "v:qqiixiai"}),
+    party("PartyHost_HandleIHearMsg", fakes=FIND, words=(NUMBERS,), seeds=600, more=hearing,
+          dvars={0x140E63008: BOOL, 0x141F048F0: BOOL}),
+    party("PartyHost_EnterStartReadyState", "PCi", seeds=600, dvars={0x142126558: STRING, 0x140E628B8: BOOL},
+          fakes={**SET_VARIANT, "Party_GetVetoCount": lambda mu: S["rnd"].randrange(3)},
+          calls={"Dvar_SetVariant": "v:qxi", "PartyHost_GamestateChanged": "v:q"}, more=entries),
 ]

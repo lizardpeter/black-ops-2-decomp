@@ -4192,4 +4192,24 @@ t6mp_msstore	1401E9C60	matches	src/client_mp/partyhost_store.cpp	PartyHost_Handl
 t6mp_msstore	1401E9D70	matches	src/client_mp/partyhost_store.cpp	PartyHost_HandleLeagueEmblemUpdate; tests/differential/test_party_store.py
 t6mp_msstore	1401ECE40	matches	src/client_mp/partymigrate.cpp	PartyMigrate_CheckBeforeContinuingToHost; tests/differential/test_party_store.py
 t6mp_msstore	1401EFDA0	matches	src/client_mp/partymigrate.cpp	PartyMigrate_RequestFindBestHost; tests/differential/test_party_store.py
+t6mp_msstore	1401C5F00	matches	src/client_mp/party_store.cpp	Party_FindMemberByController; tests/differential/test_party_store.py
+t6mp_msstore	1401C5FB0	matches	src/client_mp/party_store.cpp	Party_GetVetoCount; tests/differential/test_party_store.py
+t6mp_msstore	1401CB770	matches	src/client_mp/party_store.cpp	Party_CheckPlaylistRules; tests/differential/test_party_store.py
+t6mp_msstore	1401CECB0	matches	src/client_mp/party_store.cpp	PartyClient_HandleReconnect; tests/differential/test_party_store.py
+t6mp_msstore	1401D0950	matches	src/client_mp/party_store.cpp	PartyClient_HandlePlayDemoMsg; tests/differential/test_party_store.py
+t6mp_msstore	1401D0C20	matches	src/client_mp/party_store.cpp	PartyClient_HandleStopDemoMsg; tests/differential/test_party_store.py
+t6mp_msstore	1401D0DE0	matches	src/client_mp/party_store.cpp	PartyClient_HandleDemoHeartbeatMsg; tests/differential/test_party_store.py
+t6mp_msstore	1401D0F10	matches	src/client_mp/party_store.cpp	PartyClient_HandleProfilesMsg; tests/differential/test_party_store.py
+t6mp_msstore	1401D10D0	matches	src/client_mp/party_store.cpp	PartyClient_HandleProfileAckMsg; tests/differential/test_party_store.py
+t6mp_msstore	1401D15C0	matches	src/client_mp/party_store.cpp	PartyClient_HandlePartyPrivacyMsg; tests/differential/test_party_store.py
+t6mp_msstore	1401DB000	matches	src/client_mp/partyhost_store.cpp	PartyHost_GetMaxFreeSlots; tests/differential/test_party_store.py
+t6mp_msstore	1401DB920	matches	src/client_mp/partyhost_store.cpp	PartyHost_FindOldestZombieSlot; tests/differential/test_party_store.py
+t6mp_msstore	1401DBB40	matches	src/client_mp/partyhost_store.cpp	PartyHost_AddAnonymousMemberAtSlot; tests/differential/test_party_store.py
+t6mp_msstore	1401DBC00	matches	src/client_mp/partyhost_store.cpp	PartyHost_HasRoomFor; tests/differential/test_party_store.py
+t6mp_msstore	1401DBD90	matches	src/client_mp/partyhost_store.cpp	PartyHost_AddAnonymousMember; tests/differential/test_party_store.py
+t6mp_msstore	1401E1F30	matches	src/client_mp/partyhost_store.cpp	PartyHost_StopDemo; tests/differential/test_party_store.py
+t6mp_msstore	1401E6760	matches	src/client_mp/partyhost_store.cpp	PartyHost_HandleHeartbeatAck; tests/differential/test_party_store.py
+t6mp_msstore	1401E8750	matches	src/client_mp/partyhost_store.cpp	PartyHost_HandleIHearMsg; tests/differential/test_party_store.py
+t6mp_msstore	1401EB5F0	matches	src/client_mp/partyhost_store.cpp	PartyHost_EnterStartReadyState; tests/differential/test_party_store.py
+t6mp_msstore	1401F5690	matches	src/client_mp/party_store.cpp	PartyUI_CountTeamMembers; tests/differential/test_party_store.py
 t6zm_msstore	140705A00	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py

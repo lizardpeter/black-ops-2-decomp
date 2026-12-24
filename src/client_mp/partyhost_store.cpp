@@ -9,6 +9,7 @@
 
 #include "client_mp/party_local.h"
 #include "demo/demo.h"
+#include "game_mp/g_local_mp.h"
 #include "t6_static.h"
 #include "universal/q_shared.h"
 
@@ -20,6 +21,19 @@ void MSG_ReadData(msg_t *msg, void *data, int len);
 char *MSG_ReadString(msg_t *msg, char *string, unsigned int maxChars);
 void League_MSGReadStats(msg_t *msg, LeagueStats *stats);
 int Playlist_GetCurrentId();
+extern const dvar_t *ui_demoname;
+extern const dvar_t *party_maxplayers;
+extern const dvar_t *party_isPreviousMapVoted;
+extern const dvar_t *party_forceMemberUpdateOnVoiceConnectivityBits;
+extern const dvar_t *ui_mapname;
+extern const dvar_t *ui_gametype;
+extern const dvar_t *sv_running;
+void Dvar_SetBoolFromSource(const dvar_t *dvar, bool value, DvarSetSource source);
+void PartyHost_StoreMapVoteStats(ControllerIndex_t controllerIndex, const char *mapname);
+void Party_SendNewLobbyToAddr(PartyData_s *party, XSESSION_INFO *sessionInfo, int publicSlots, int privateSlots,
+	int partyId, unsigned int challenge, netadr_t addr, int isDedicated);
+// name made up (140577C00): keeps a joining player's answer to the LAN challenge
+void Store_SetLanChallengeResponse(int memberIndex, unsigned long long response);
 
 
 static inline netadr_t &Party_MemberAddr(PartyData_s *party, int memberIndex)  // name made up: written out at each use
@@ -253,6 +267,240 @@ void PartyHost_HandleLeagueEmblemUpdate(PartyData_s *party, ControllerIndex_t lo
 			NET_OutOfBandPrint(NS_SERVER, Party_MemberAddr(party, i),
 				va("%iembleminvalidate %s", party->partyId, Cmd_Argv(1)));
 	}
+}
+
+// Name made up (1401DBC00): the members, the slots reserved for joining players and this many more fit the party
+bool PartyHost_HasRoomFor(PartyData_s *party, int players)
+{
+	int anonymousPlayers = 0;  // PartyHost_CountAnonymousPlayers, inlined
+	if (party->inParty)
+	{
+		for (int i = 0; i < MAX_PARTY_MEMBERS; ++i)
+			anonymousPlayers += party->partyMembers[i].status == 2;
+	}
+	const int members = PartyClient_CountMembers(party);
+	return anonymousPlayers + members + players <= Dvar_GetInt(party_maxplayers);
+}
+
+// 00521EF0  client_mp/partyhost.cpp:412 (1401DB920): the slot of the player who left longest ago, or -1
+ClientNum_t PartyHost_FindOldestZombieSlot(PartyData_s *party)
+{
+	int oldest = INVALID_CLIENT_INDEX;
+	int oldestTime = Sys_Milliseconds();
+	for (int i = 0; i < MAX_PARTY_MEMBERS; ++i)
+	{
+		const PartyMember &member = party->partyMembers[i];
+		if (member.status == 1 && member.lastPacketTime < oldestTime)
+		{
+			oldest = i;
+			oldestTime = member.lastPacketTime;
+		}
+	}
+	return (ClientNum_t)oldest;
+}
+
+// 0052A1D0  client_mp/partyhost.cpp:479 (1401DBB40): reserves a slot for a player who may join
+void PartyHost_AddAnonymousMemberAtSlot(PartyData_s *party, ClientNum_t memberIndex, netadr_t *addr,
+	unsigned int challenge)
+{
+	PartyMember &member = party->partyMembers[memberIndex];
+	if (party->session->dyn.users[memberIndex].registered)
+		PartyHost_RemovePlayer(party, memberIndex, false, "");
+	memset(&member, 0, sizeof(member));
+	member.status = 2;
+	member.challenge = challenge;
+	member.lastPacketTime = Sys_Milliseconds();
+	member.platformAddr.netAddr = *addr;
+}
+
+// 0052A270  client_mp/partyhost.cpp:592 (1401DBD90)
+bool PartyHost_AddAnonymousMember(PartyData_s *party, netadr_t *addr, unsigned int challenge,
+	unsigned long long lanChalRespKey)
+{
+	if (Session_PublicSlots(party->session) == PartyClient_CountMembers(party))
+		return false;
+	if (!PartyHost_HasRoomFor(party, 1))
+		return false;
+	int memberIndex = 0;
+	while (memberIndex < MAX_PARTY_MEMBERS && party->partyMembers[memberIndex].status)
+		++memberIndex;
+	if (memberIndex >= MAX_PARTY_MEMBERS)
+	{
+		memberIndex = PartyHost_FindOldestZombieSlot(party);
+		if (memberIndex < 0)
+			return false;
+		PartyHost_RemovePlayer(party, (ClientNum_t)memberIndex, false, "");
+	}
+	Store_SetLanChallengeResponse(memberIndex, lanChalRespKey);
+	PartyHost_AddAnonymousMemberAtSlot(party, (ClientNum_t)memberIndex, addr, challenge);
+	return true;
+}
+
+// 005278C0  client_mp/partyhost.cpp:213 (1401DB000): how many players at most could still join, less playersJoining. In a running
+// public team game that is what fills the smallest team. With teams and none of them allowed it divides by zero.
+int PartyHost_GetMaxFreeSlots(PartyData_s *party, int playersJoining)
+{
+	if (party->partyId || !party->teamBased || !Com_SessionMode_IsPublicOnlineGame() || !IsServerRunning())
+		return Dvar_GetInt(party_maxplayers) - playersJoining;
+	const int maxPlayers = Dvar_GetInt(party_maxplayers);
+	int teamCount = 1;
+	if (party->teamBased)
+	{
+		teamCount = 0;
+		for (int team = 1; team < 9; ++team)
+			teamCount += (party->allowedTeams & (1 << team)) != 0;
+	}
+	int players = 0;
+	for (int team = 1; team < 9; ++team)
+		players += PartyUI_CountTeamMembers(party, team);
+	const int allowedTeams = party->allowedTeams;
+	int smallest = 0x7FFFFFFF;
+	for (int team = 1; team < 9; ++team)
+	{
+		if (!(allowedTeams & (1 << team)))
+			continue;
+		const int members = PartyUI_CountTeamMembers(party, team);
+		if (members <= smallest)
+			smallest = members;
+	}
+	if (smallest == 0x7FFFFFFF)
+		smallest = 0;
+	const int freeSlots = maxPlayers / teamCount - smallest - playersJoining + players;
+	return freeSlots < 0 ? 0 : freeSlots;
+}
+
+// 00524750  client_mp/partyhost.cpp:3358 (1401E1F30, which the compiler made use g_lobbyData instead of its argument):
+// the theater lobby's film stops, everywhere
+void PartyHost_StopDemo(PartyData_s *party, ControllerIndex_t localControllerIndex)
+{
+	(void)party;
+	if (!Party_IsRunning(&g_lobbyData) || !g_lobbyData.inParty || !g_lobbyData.areWeHost)
+		return;
+	g_lobbyData.hostData.expectedPlayers = 0;
+	for (int i = 0; i < MAX_PARTY_MEMBERS; ++i)
+	{
+		const PartyMember &member = g_lobbyData.partyMembers[i];
+		if (member.status <= 2)
+			continue;
+		if (member.platformAddr.netAddr.type == NA_LOOPBACK)
+			Party_ResetReportedConnStates();
+		else
+		{
+			// PartyHost_SendStopDemo, inlined: sent twice
+			for (int k = 0; k < 2; ++k)
+				NET_OutOfBandPrint(NS_SERVER, member.platformAddr.netAddr,
+					va("%istopdemo %s", g_lobbyData.partyId, Store_DvarGetString(ui_demoname)));
+		}
+		++g_lobbyData.hostData.expectedPlayers;
+	}
+	Demo_End(false);
+	Party_SetUIPlayerCount(&g_lobbyData);
+	Live_SetLobbyPresence(localControllerIndex);
+}
+
+// 0052C8C0  client_mp/partyhost.cpp:5428 (1401E6760): "pha", a client's answer to our heartbeat. A client we aren't the
+// host of any more is told of our lobby; one who should be in the running match is sent into it.
+void PartyHost_HandleHeartbeatAck(PartyData_s *party, ControllerIndex_t localControllerIndex, netadr_t from, msg_t *msg)
+{
+	if (!party->areWeHost)
+	{
+		if (party->inParty && !party->partyId && Com_SessionMode_IsPublicOnlineGame())
+			Party_SendNewLobbyToAddr(party, &party->session->dyn.sessionInfo, Session_PublicSlots(party->session),
+				Session_PrivateSlots(party->session), party->partyId, party->currentHost.challenge, from,
+				party->currentHost.isDedicated);
+		return;
+	}
+	PartyHost_MarkPacketReceivedForClients(party, from);
+	const ClientNum_t memberSlot = Party_FindMember(party, from);
+	if (IsServerRunning() && memberSlot >= 0)
+		PartyHost_SendGo(party, localControllerIndex, memberSlot, Store_DvarGetString(ui_mapname),
+			Store_DvarGetString(ui_gametype));
+	PartyMigrate_HostRead(party, localControllerIndex, msg, from);
+}
+
+// 00523EB0  client_mp/partyhost.cpp:2645 (inlined): whether to tell the others
+static inline bool PartyHost_UpdateBitsIfNeeded(int *bits, int newBits)
+{
+	if (*bits != newBits)
+	{
+		*bits = newBits;
+		return true;
+	}
+	return Dvar_GetBool(party_forceMemberUpdateOnVoiceConnectivityBits);
+}
+
+// 00525C70  client_mp/partyhost.cpp:6236 (1401E8750): "ihear", who this member can hear
+void PartyHost_HandleIHearMsg(PartyData_s *party, ControllerIndex_t localControllerIndex, netadr_t from, msg_t *msg)
+{
+	if (!party->areWeHost)
+		return;
+	const ClientNum_t memberIndex = Party_FindMember(party, from);
+	if (memberIndex < 0)
+		return;
+	const int bits = atoi(Cmd_Argv(1)) | Party_GetConnectivityBitsForClientAddress(party, party->currentHost.hostNum);
+	// PartyHost_UpdateVoiceConnectivityBits, inlined
+	PartyMember &member = party->partyMembers[memberIndex];
+	if (member.status > 2 &&
+		(PartyHost_UpdateBitsIfNeeded(&party->session->dyn.users[memberIndex].voiceConnectivityBits, bits) ||
+			PartyHost_UpdateBitsIfNeeded(&member.voiceConnectivityBits, bits)))
+		PartyHost_MemberInfoChanged(party, memberIndex);
+	if (Dvar_GetBool(sv_running))
+		level.clients[memberIndex].voiceConnectivityBits = bits;
+}
+
+// universal/dvar.cpp (inlined). The value's first byte is compared whatever the dvar's type is.
+static inline void Dvar_SetBoolIfChanged(const dvar_t *dvar, bool value)
+{
+	if (dvar && *(const unsigned char *)&dvar->current != value)
+		Dvar_SetBoolFromSource(dvar, value, DVAR_SOURCE_INTERNAL);
+}
+
+// 00527590  client_mp/partyhost.cpp:7548 (inlined)
+static inline voteWinner_e PartyHost_DetermineVoteWinner(PartyData_s *party)
+{
+	const int nextMap = Party_GetVetoCount(party, VOTED_NEXT_ROTATIONAL_MAP);
+	const int previousMap = Party_GetVetoCount(party, VOTED_PREVIOUS_MAP);
+	const int thisMap = Party_GetVetoCount(party, VOTED_ROTATIONAL_MAP);
+	int most = nextMap > previousMap ? nextMap : previousMap;
+	if (most < thisMap)
+		most = thisMap;
+	party->hostData.votePossible = 2;
+	if (most == thisMap)
+	{
+		Dvar_SetBoolIfChanged(party_isPreviousMapVoted, false);
+		return VOTED_ROTATIONAL_MAP;
+	}
+	if (most == nextMap)
+	{
+		Dvar_SetBoolIfChanged(party_isPreviousMapVoted, false);
+		return VOTED_NEXT_ROTATIONAL_MAP;
+	}
+	Dvar_SetBoolIfChanged(party_isPreviousMapVoted, true);
+	return VOTED_PREVIOUS_MAP;
+}
+
+// 0052A040  client_mp/partyhost.cpp:7661 (1401EB5F0): the vote is over, and the map that won is loaded
+void PartyHost_EnterStartReadyState(PartyData_s *party, ControllerIndex_t localControllerIndex,
+	LocalClientNum_t localClientNum)
+{
+	party->enteringStartReadyState = false;
+	const voteWinner_e winner = PartyHost_DetermineVoteWinner(party);
+	const int entryBefore = g_lobbyData.currentEntry ? (g_lobbyData.currentEntry - 1) % 8 : 7;
+	if (winner == VOTED_NEXT_ROTATIONAL_MAP)
+	{
+		Cbuf_AddText(localClientNum, "xplaylistchoosegame\n");
+		Cbuf_Execute(localClientNum, localControllerIndex);
+	}
+	else if (winner == VOTED_PREVIOUS_MAP && party->lastEntries[entryBefore % 8] != 0xFF)
+	{
+		Cbuf_AddText(localClientNum, "xplaylistchoosepreviousgame\n");
+		Cbuf_Execute(localClientNum, localControllerIndex);
+	}
+	const char *mapname = Store_DvarGetString(ui_mapname);
+	if (mapname && *mapname && Party_GetVetoCount(party, winner) &&
+		(winner == VOTED_ROTATIONAL_MAP || winner == VOTED_PREVIOUS_MAP) && Com_GameMode_IsMode(GAMEMODE_PUBLIC_MATCH))
+		PartyHost_StoreMapVoteStats(localControllerIndex, mapname);
+	PartyHost_GamestateChanged(party, "EnterStartReadyState");
 }
 
 #endif

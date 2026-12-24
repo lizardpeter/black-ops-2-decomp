@@ -7,8 +7,14 @@
 #include <string.h>
 
 #include "client_mp/party_local.h"
+#include "ddl/ddl.h"
+#include "ddl/ddl_state.h"
+#include "demo/demo.h"
+#include "live/live.h"
 #include "t6_static.h"
+#include "universal/q_shared.h"
 
+extern const dvar_t *ui_demoname;
 extern "C" void StoreSetControllerInUse(ControllerIndex_t controller, bool inUse);  // Com_LocalClient_SetBeingUsed
 extern int com_errorEntered;
 extern const dvar_t *tu2_partyCheckRulesOnSetup;
@@ -21,6 +27,31 @@ const char *UI_GetMapDisplayName(const char *mapName);
 void UI_OpenMenu(LocalClientNum_t localClientNum, const char *menuName);
 void UI_CloseMenu(LocalClientNum_t localClientNum, const char *menuName);
 bool LiveStats_Probation_CheckForProbation(ControllerIndex_t controllerIndex, eGameModes mode, bool showMessage);
+extern const dvar_t *party_maxlocalplayers;
+extern const dvar_t *tu2_stopPartyForPlaylistRules;
+extern const dvar_t *tu2_delayComErrorForPlaylistRules;
+extern bool s_canSetConfigDvars;
+int Playlist_GetCurrentId();
+enum PlaylistLockState
+{
+	PLS_UNLOCKED = 0,
+	PLS_XP = 2,
+	PLS_PLEVEL = 3,
+};
+PlaylistLockState Playlist_IsLocked(ControllerIndex_t controllerIndex, int playlistId);
+const char *UI_GetPlaylistDescription(LocalClientNum_t localClientNum, int playlistId, PlaylistLockState lockState);
+int DDL_Lookup_MoveTo(const ddlState_t *fromState, const char *name, ddlState_t *toState);
+void MSG_ReadData(msg_t *msg, void *data, int len);
+void Demo_ReadHeartbeat(LocalClientNum_t localClientNum, PartyData_s *party, msg_t *msg);
+void Cmd_ExecuteSingleCommand(LocalClientNum_t localClientNum, ControllerIndex_t controllerIndex, itemDef_s *item,
+	const char *text, bool fromRemoteConsole);
+struct PartyProber;
+void PartyProber_StartInvite(PartyProber *prober, ControllerIndex_t controllerIndex, XSESSION_INFO *sessionInfo,
+	int publicSlots, int partyId, bool isDedicated);
+extern unsigned char store_profileBuffers[][0x7D3];  // name made up: the player profile's DDL buffers
+extern ddlState_t store_profileRootState;            // name made up: the root of the profile's DDL
+// name made up (1403370E0): changes a profile variable and does what goes with some of them
+bool Store_SetProfileInt(ControllerIndex_t controllerIndex, ddlState_t *state, int value, unsigned char *buffer);
 void Party_SetVoiceConnectivityBits(LocalClientNum_t localClientNum, SessionData *session, unsigned int bits);
 
 // 00501840  client_mp/party_local.h:161 (1401A7860)
@@ -211,6 +242,217 @@ void Party_ChoosePreviousPlaylist(ControllerIndex_t localControllerIndex)
 	const int entry = g_lobbyData.lastEntries[g_lobbyData.currentEntry];
 	PartyHost_GamestateChanged(&g_lobbyData, "ChoosePreviousPlaylist");
 	Party_SetupPlayList(CONTROLLER_INDEX_0, entry);  // the Store's one controller, whatever the argument
+}
+
+// 00516020  client_mp/party.cpp:1100 (1401C5F00)
+ClientNum_t Party_FindMemberByController(PartyData_s *party, ControllerIndex_t controller)
+{
+	const netsrc_t networkID = Com_ControllerIndex_GetNetworkID(controller);
+	for (int i = 0; i < MAX_PARTY_MEMBERS; ++i)
+	{
+		const PartyMember &member = party->partyMembers[i];
+		if (member.status > 1 && Live_XUIDIsLocalPlayer(member.player) &&
+			member.platformAddr.netAddr.localNetID == networkID)
+			return (ClientNum_t)i;
+	}
+	return INVALID_CLIENT_INDEX;
+}
+
+// 005160B0  client_mp/party.cpp:1146 (1401C5FB0): how many players voted for this; our own vote is the party's
+int Party_GetVetoCount(PartyData_s *party, voteWinner_e voteType)
+{
+	int count = 0;
+	for (int i = 0; i < MAX_PARTY_MEMBERS; ++i)
+	{
+		const PartyMember &member = party->partyMembers[i];
+		if (member.status <= 2)
+			continue;
+		if ((Live_XUIDIsLocalPlayer(member.player) ? party->veto : member.vetoedMap) == voteType)
+			++count;
+	}
+	return count;
+}
+
+// client_mp/partyui.cpp (1401F5690): the players on a team, without those whose special flag 2 is set
+int PartyUI_CountTeamMembers(PartyData_s *party, int team)
+{
+	int count = 0;
+	for (int i = 0; i < MAX_PARTY_MEMBERS; ++i)
+	{
+		const PartyMember &member = party->partyMembers[i];
+		if (!(member.specialFlags & 2) && member.status > 2 && member.teamInfo.team == team)
+			++count;
+	}
+	return count;
+}
+
+// 008C9B10  live/live.cpp:1296 (inlined, and so without a symbol of its own): the error is raised later, by the frame
+extern char s_comErrorString[1024] __asm__("t6s@live/live.cpp@@s_comErrorString");
+extern bool s_shouldComError __asm__("t6s@live/live.cpp@@s_shouldComError");
+static inline void Live_DelayedComError(const char *comErrorString)
+{
+	I_strncpyz(s_comErrorString, comErrorString, sizeof(s_comErrorString));
+	s_shouldComError = true;
+}
+
+// 0051CA50  client_mp/party.cpp:3835 (1401CB770): whether we may play the current playlist; if not the lobby ends with
+// the reason
+bool Party_CheckPlaylistRules(ControllerIndex_t localControllerIndex)
+{
+	if (!Com_SessionMode_IsPublicOnlineGame())
+		return true;
+	const int playlistId = Playlist_GetCurrentId();
+	const PlaylistLockState lockState = Playlist_IsLocked(localControllerIndex, playlistId);
+	if (lockState == PLS_UNLOCKED)
+		return true;
+	char comErrorString[1024];
+	Com_sprintf(comErrorString, sizeof(comErrorString), "%s",
+		lockState == PLS_XP || lockState == PLS_PLEVEL
+			? "MPUI_PLAYLIST_LOCKED_FOR_LEVEL"
+			: UI_GetPlaylistDescription(Com_ControllerIndex_GetLocalClientNum(localControllerIndex), playlistId, lockState));
+	if (Dvar_GetBool(tu2_stopPartyForPlaylistRules))
+		Party_StopParty(&g_lobbyData, false);
+	if (Dvar_GetBool(tu2_delayComErrorForPlaylistRules))
+		Live_DelayedComError(comErrorString);
+	else
+		Com_Error(ERR_DROP, "%s", comErrorString);
+	return false;
+}
+
+// 00518900  client_mp/party.cpp:5320 (1401CECB0): "rejoin", back to the party through its session. As on the server
+// nothing checks who sent it.
+void PartyClient_HandleReconnect(PartyData_s *party, ControllerIndex_t localControllerIndex, netadr_t from, msg_t *msg)
+{
+	if (!Party_IsRunning(party) || IsServerRunning() || party->rejoining)
+		return;
+	XSESSION_INFO newSessionInfo;
+	MSG_ReadData(msg, &newSessionInfo, sizeof(newSessionInfo));
+	const int publicSlots = MSG_ReadByte(msg);
+	const int privateSlots = MSG_ReadByte(msg);
+	party->rejoining = true;
+	party->inParty = 0;
+	Party_SetMigrateActive(party, false);
+	party->potentialHost.addr = from;
+	party->potentialHost.sessionInfo = newSessionInfo;
+	party->potentialHost.numPrivateSlots = privateSlots;
+	party->potentialHost.numPublicSlots = publicSlots;
+	party->potentialHost.lastPacketTime = 0;
+	party->potentialHost.lastPacketSentTime = 0;
+	PartyProber_StartInvite(nullptr, localControllerIndex, &newSessionInfo, publicSlots, 1, false);
+}
+
+// 005212E0  client_mp/party.cpp:6116 (1401D0950): "playdemo", the theater lobby's host starts the film
+void PartyClient_HandlePlayDemoMsg(PartyData_s *party, ControllerIndex_t localControllerIndex, netadr_t from, msg_t *msg)
+{
+	if (!Party_IsRunning(party) || !party->inParty ||
+		(party == &g_partyData && !g_serverSession.dyn.sessionHandle))
+		return;
+	if (Dvar_GetInt(party_maxlocalplayers) < (clientGameStates[0].flags & 1))
+	{
+		Com_Error(ERR_DROP, "EXE_ERR_MAX_LOCAL_PLAYERS");
+		return;
+	}
+	if (!Party_PacketIsFromHost(party, from) || !XSESSION_INFO_HasID(&party->currentHost.sessionInfo))
+		return;
+	if (g_partyData.party_systemActive)  // Party_Sleep, inlined
+	{
+		g_partyData.party_systemActive = 0;
+		if (g_partyData.joiningAnotherParty)
+			Party_JoinAttemptFailed(&g_partyData, localControllerIndex, "@XBOXLIVE_CANTJOINSESSION");
+	}
+	const char *command = va("demo_play %s", Store_DvarGetString(ui_demoname));
+	Cmd_ExecuteSingleCommand(Com_ControllerIndex_GetLocalClientNum(localControllerIndex), localControllerIndex, nullptr,
+		command, false);
+	Party_HostPacketReceived(party);
+	Party_AddHostConnectivity(party);
+	Party_ResetReportedConnStates();
+}
+
+// 00518C50  client_mp/party.cpp:6180 (1401D0C20): "stopdemo"
+void PartyClient_HandleStopDemoMsg(PartyData_s *party, ControllerIndex_t localControllerIndex, netadr_t from, msg_t *msg)
+{
+	if (!Party_IsRunning(party) || !party->inParty ||
+		(party == &g_partyData && !g_serverSession.dyn.sessionHandle))
+		return;
+	if (!Party_PacketIsFromHost(party, from) || !XSESSION_INFO_HasID(&party->currentHost.sessionInfo))
+		return;
+	Demo_End(false);
+	Party_SetUIPlayerCount(&g_lobbyData);
+	Live_SetLobbyPresence(localControllerIndex);
+	Party_HostPacketReceived(party);
+	Party_AddHostConnectivity(party);
+	Party_ResetReportedConnStates();
+}
+
+// 00518DE0  client_mp/party.cpp:6243 (1401D0DE0): "demoh", where the host's film is
+void PartyClient_HandleDemoHeartbeatMsg(PartyData_s *party, ControllerIndex_t localControllerIndex, netadr_t from,
+	msg_t *msg)
+{
+	if (!Party_IsRunning(party) || !Com_GameMode_IsMode(GAMEMODE_THEATER) || !party->inParty ||
+		(party == &g_partyData && !g_serverSession.dyn.sessionHandle))
+		return;
+	if (!Party_PacketIsFromHost(party, from) || !XSESSION_INFO_HasID(&party->currentHost.sessionInfo))
+		return;
+	Demo_ReadHeartbeat(Com_ControllerIndex_GetLocalClientNum(localControllerIndex), party, msg);
+	Party_HostPacketReceived(party);
+}
+
+// Name made up (1401D0F10, not on the server): "profiles", the members' profiles the host has news of, acknowledged
+// with a bit for each. Nothing checks who sent it.
+void PartyClient_HandleProfilesMsg(PartyData_s *party, ControllerIndex_t localControllerIndex, netadr_t from, msg_t *msg)
+{
+	if (!Party_IsRunning(party))
+		return;
+	const int updateTime = atoi(Cmd_Argv(1));
+	int received = 0;
+	for (int i = 0; i < MAX_PARTY_MEMBERS; ++i)
+	{
+		if (!MSG_ReadBit(msg))
+			continue;
+		PartyMemberProfile &profile = party->partyProfiles[i];
+		MSG_ReadData(msg, profile.DDL, sizeof(profile.DDL));
+		const PartyMember &member = party->partyMembers[i];
+		if (member.status > 2 && (!party->inParty || member.platformAddr.netAddr.type != NA_LOOPBACK))
+		{
+			profile.updateTime = updateTime;
+			Party_MemberProfileChanged(party, localControllerIndex, (ClientNum_t)i);
+		}
+		received |= 1 << i;
+	}
+	const char *message = va("%iprofilesack %d %d", party->partyId, updateTime, received);
+	NET_OutOfBandPrint(Com_ControllerIndex_GetNetworkID(localControllerIndex), party->currentHost.addr, message);
+}
+
+// Name made up (1401D10D0, not on the server): "profileack", the host has our profile as of this time
+void PartyClient_HandleProfileAckMsg(PartyData_s *party, ControllerIndex_t localControllerIndex, netadr_t from,
+	msg_t *msg)
+{
+	if (!Party_IsRunning(party))
+		return;
+	const ClientNum_t memberIndex = Party_FindMemberByController(party, localControllerIndex);
+	if (memberIndex >= 0)
+		party->partyProfiles[memberIndex].ackTime = atoi(Cmd_Argv(1));
+}
+
+// Name made up (1401D15C0, not on the server): "partyprivacy", who may join the party, which its host changed. Also kept
+// in our profile (party_privacyStatus), whatever the number.
+void PartyClient_HandlePartyPrivacyMsg(PartyData_s *party, ControllerIndex_t localControllerIndex, netadr_t from,
+	msg_t *msg)
+{
+	if (!Party_IsRunning(party))
+		return;
+	if (!Party_PacketIsFromHost(party, from) && !Party_PacketIsFromPotentialHost(party, from))
+		return;
+	const int privacyStatus = MSG_ReadByte(msg);
+	if ((Com_SessionMode_IsMode(SESSIONMODE_ONLINE) && Com_SessionMode_IsMode(SESSIONMODE_PRIVATE) &&
+			party == &g_lobbyData) ||
+		party == &g_partyData)
+	{
+		ddlState_t state;
+		if (DDL_Lookup_MoveTo(&store_profileRootState, "party_privacyStatus", &state))
+			Store_SetProfileInt(localControllerIndex, &state, privacyStatus, store_profileBuffers[localControllerIndex]);
+	}
+	party->privacyStatus = privacyStatus;
 }
 
 #endif

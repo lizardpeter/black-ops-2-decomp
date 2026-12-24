@@ -51,6 +51,7 @@ void PartyMigrate_ClientRead(PartyData_s *party, ControllerIndex_t localControll
 #include "client_mp/party_local.h"
 
 extern const dvar_t *partyend_reason;
+float MSG_ReadFloat(msg_t *msg);
 void Dvar_SetString(const dvar_t *dvar, const char *value);
 void UI_OpenMenu(LocalClientNum_t localClientNum, const char *menuName);
 void UI_CloseMenu(LocalClientNum_t localClientNum, const char *menuName);
@@ -60,6 +61,23 @@ int LiveTracker_WriteForAllLocalUsers(int stat, int value);
 void Party_Awake(PartyData_s *party, ControllerIndex_t localControllerIndex);
 bool Live_CanHostServer(ControllerIndex_t controllerIndex, int players, int *reason);
 bool Store_IsUserPenalized(int penalty);  // name made up (140577430): a timed penalty of this kind is still running
+
+T6_STATIC migrateHostData_t s_migrateHostData T6_AT("", "s_migrateHostData");
+
+// 0052FA30  client_mp/partymigrate.cpp:1552 (inlined in PartyHost_HandleHeartbeatAck 1401E6760)
+// A client's test packet results. The Store's have a third number.
+void PartyMigrate_HostRead(PartyData_s *party, ControllerIndex_t localControllerIndex, msg_t *msg, netadr_t from)
+{
+	if (party->partyId || !MSG_ReadBit(msg))
+		return;
+	const ClientNum_t clientNum = Party_FindMember(party, from);
+	if (clientNum == INVALID_CLIENT_INDEX)
+		return;
+	migrateHostPeerResults_t &results = s_migrateHostData.peerResults[clientNum];
+	results.receivedPacketCount = MSG_ReadByte(msg);
+	results.totalLatencyMS = MSG_ReadShort(msg);
+	results.unknown8 = MSG_ReadFloat(msg);
+}
 
 // 0052F390  client_mp/partymigrate.cpp:986 (inlined, e.g. PartyClient_HandleReconnect 1401CECB0)
 // Migration of the lobby starts, or is over. The party (partyId 1) never migrates.

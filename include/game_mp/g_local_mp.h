@@ -488,7 +488,9 @@ struct gclient_t
 	unsigned char unknown5554[0x5558 - 0x5554];
 	int rank;                    // sess.cs
 	int prestige;                // sess.cs
-	unsigned char unknown5560[0x5680 - 0x5560];
+	unsigned char unknown5560[0x559C - 0x5560];
+	int voiceConnectivityBits;   // sess.cs
+	unsigned char unknown55A0[0x5680 - 0x55A0];
 	int spectatorClient;
 	int flags;
 	unsigned char unknown5688[0x568C - 0x5688];
@@ -513,6 +515,7 @@ struct gclient_t
 static_assert(sizeof(gclient_t) == 0x57F8, "gclient_t");
 static_assert(__builtin_offsetof(gclient_t, newnetname) == 0x54AC, "gclient_t.sess.newnetname");
 static_assert(__builtin_offsetof(gclient_t, rank) == 0x5558, "gclient_t.sess.cs.rank");
+static_assert(__builtin_offsetof(gclient_t, voiceConnectivityBits) == 0x559C, "gclient_t.sess.cs");  // 1401E8750
 static_assert(__builtin_offsetof(gclient_t, damage_blood) == 0x56B4, "gclient_t.damage_blood");
 static_assert(__builtin_offsetof(gclient_t, linkAnglesFrac) == 0x56FC, "gclient_t.linkAnglesFrac");
 // SpectatorThink 140259DB0

@@ -101,7 +101,23 @@ void Party_SetupPlayList(ControllerIndex_t localControllerIndex, int playlistEnt
 bool Party_CheckPlaylistRules(ControllerIndex_t localControllerIndex);
 unsigned int Party_GetConnectivityBitsForAddress(PartyData_s *party, netadr_t addr);  // name made up
 
+ClientNum_t Party_FindMemberByController(PartyData_s *party, ControllerIndex_t controller);
+enum voteWinner_e
+{
+	NOT_VOTED_ANY_MAP = 0,
+	VOTED_ROTATIONAL_MAP = 1,
+	VOTED_PREVIOUS_MAP = 2,
+	VOTED_NEXT_ROTATIONAL_MAP = 3,
+};
+int Party_GetVetoCount(PartyData_s *party, voteWinner_e voteType);
+int PartyUI_CountTeamMembers(PartyData_s *party, int team);  // partyui.cpp
+void Party_JoinAttemptFailed(PartyData_s *party, ControllerIndex_t localControllerIndex, const char *reason);
+
 // partyhost.cpp
+bool PartyHost_HasRoomFor(PartyData_s *party, int players);  // name made up
+ClientNum_t PartyHost_FindOldestZombieSlot(PartyData_s *party);
+void PartyHost_AddAnonymousMemberAtSlot(PartyData_s *party, ClientNum_t memberIndex, netadr_t *addr,
+	unsigned int challenge);
 void PartyHost_GamestateChanged(PartyData_s *party, const char *reason);
 void PartyHost_MemberInfoChanged(PartyData_s *party, ClientNum_t memberIndex);
 void PartyHost_MarkPacketReceivedForClients(PartyData_s *party, netadr_t from);
@@ -111,10 +127,21 @@ void PartyHost_RemoveAllPartyMembersAtSlotAddress(PartyData_s *party, ClientNum_
 void PartyHost_SetLeagueDataState(PartyData_s *party, int memberIndex, LeagueDataState state, const char *teamName);
 
 // partymigrate.cpp
+void PartyMigrate_HostRead(PartyData_s *party, ControllerIndex_t localControllerIndex, msg_t *msg, netadr_t from);
 bool PartyMigrate_IsEnabled(PartyData_s *party);
 void Party_SetMigrateActive(PartyData_s *party, bool state);
 
 // elsewhere
+void Demo_End(bool showEndMessage);
+void Live_SetLobbyPresence(ControllerIndex_t controllerIndex);
+extern const dvar_t *party_playerCount;
+
+// 00533EB0  client_mp/partyui.cpp:1119 (inlined)
+inline void Party_SetUIPlayerCount(PartyData_s *party)
+{
+	Dvar_SetInt(party_playerCount, party->party_systemActive ? PartyClient_CountMembers(party) : 0);
+}
+
 bool IsServerRunning();
 void Party_SetGameTypeName(const char *gametype);  // name made up (1401C8E60)
 
