@@ -1,7 +1,8 @@
-"""P0180 and P0181: the player's account on the online server. The key is made once and kept, every request is signed
+"""P0180, P0181 and P0182: the player's account on the online server. The key is made once and kept, every request is signed
 with it (checked here with another ECDSA) for the server's run and time and never for the same time twice, and nothing
 secret is traced. Files that change go to the server once each, as they are then; a PC without the leaderboards gets
-the server's; with no server, no key or another's key nothing is sent and the game's own service answers."""
+the server's; with no server, no key or another's key nothing is sent and the game's own service answers. The friends table is filled from the server's
+list."""
 import struct
 
 from cryptography.exceptions import InvalidSignature
@@ -10,6 +11,8 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import (Prehashed, decode_dss_signature, encode_dss_signature)
 from unicorn import x86_const as x86
 
+import store_globals
+
 PATCH = "P0180"
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 RCX, RDX, R8, R9, RAX, RSP = (getattr(x86, "UC_X86_REG_" + r) for r in ("RCX", "RDX", "R8", "R9", "RAX", "RSP"))
@@ -17,6 +20,7 @@ HEAP, HEAP_SIZE = 0x7A0000000000, 0x400000
 USER = 0x0009123456789ABC
 RUN = bytes(range(16, 32))
 HEAD = 58
+FRIENDS = [(USER + 1, 1, 2410, b"Alpha"), (USER + 2, 1, 2405, b"Bravo"), (USER + 3, 0, 0, b"Charlie the 3rd")]
 BOARDS, PROFILE = "leaderboards", "publicprofile"
 
 
@@ -67,6 +71,9 @@ class Server:
             assert payload[-1] == 0
             file = self.files.get(payload[8:-1].decode())
             return 200, struct.pack("<II", 0, 1) + file[2] if file else struct.pack("<II", 1000, 0)
+        if (service, task) == (0xF0, 4):
+            return 200, struct.pack("<II", 0, len(FRIENDS)) + b"".join(
+                struct.pack("<QBI", *f[:3]) + f[3] + b"\0" for f in FRIENDS)
         return 200, struct.pack("<II", 0, 3) + b"rows"
 
 
@@ -357,4 +364,42 @@ def check_files(ctx):
     assert second.files == {"fileshare/" + BOARDS: b"T6LB", "fileshare/" + PROFILE: b"T6PP"}, second.files
 
 
-CHECKS = [check_signing_in, check_no_account, check_files]
+def check_friends(ctx):
+    """The menus ask at every turn, the server is asked every 15 seconds, and each answer fills the table once."""
+    server = Server(title(ctx))
+    game = Game(ctx, server)
+    assert game.sign_in()
+    table = store_globals.at(0x143033640)
+    filled, told = [], []
+
+    def profile(mu):
+        p, out = bytes(mu.mem_read(mu.reg_read(RCX), 0xA8)), mu.reg_read(RDX)
+        user, name, state = struct.unpack_from("<Q92si", p)
+        filled.append((user, name.split(b"\0")[0], state, p[0xA0], (out - table) // 0xE8))
+        mu.mem_write(out, struct.pack("<iiQ", 4 * state, 0, user))
+        return 1
+    e = ctx.original
+    game.fakes.update({
+        ctx.enhanced("OnlineService_Active"): lambda mu: 1,
+        e("LiveFriends_FromProfile"): profile, e("LiveFriends_SetPresenceText"): lambda mu: 0,
+        e("FriendsUnified_UpdateList"): lambda mu: told.append("list") or 0,
+        e("FriendsUnified_SortList"): lambda mu: told.append("sort") or 0,
+        e("LiveFriends_NotifyMenus"): lambda mu: told.append("menus") or 0})
+
+    def update():
+        game.call("Live_UpdateFriendsList", [0], "bool")
+    update()
+    assert not told and not filled                              # asked for, not there yet
+    game.call("OnlineAccount_AskFriends", ret="void")
+    update()
+    here = title(ctx)
+    assert filled == [(f[0], f[3], f[1], f[1] and f[2] == here, i) for i, f in enumerate(FRIENDS)], filled
+    assert told == ["list", "sort", "menus"]
+    count = b"".join(game.memory.get(table + 0x5AA0 + i, b"\0") for i in range(4))
+    assert count == struct.pack("<i", 3), count
+    update()
+    assert len(filled) == 3 and len(told) == 3                  # nothing new
+    assert sum(entry[:2] == (0xF0, 4) for entry in server.log) == 1 and server.log[-1][2] == b"*"
+
+
+CHECKS = [check_signing_in, check_no_account, check_files, check_friends]

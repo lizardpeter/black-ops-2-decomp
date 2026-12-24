@@ -17,6 +17,7 @@ pub const ACCOUNT: u8 = 0xF0;
 const SIGN_IN: u8 = 1;
 const PUT: u8 = 2;
 const GET: u8 = 3;
+const LIST_FRIENDS: u8 = 4;
 /// Demonware's: bdStats, bdProfiles, bdRichPresence
 const STATS: u8 = 0x04;
 const PROFILES: u8 = 0x08;
@@ -34,7 +35,9 @@ const WINDOW: u64 = 120_000;
 /// A signed-in game asks or says something every 30 seconds
 const PRESENT: Duration = Duration::from_secs(100);
 
-const NAME: usize = 24;
+/// The game's names have room for 15 characters
+const NAME: usize = 15;
+const FRIENDS: i64 = 100;
 const FILE: usize = 100 * 1024;
 const FILES: i64 = 160;
 const FILES_SIZE: i64 = 4 << 20;
@@ -310,7 +313,8 @@ impl Accounts {
             if owner.is_none_or(|o| o == id) {
                 break;
             }
-            given = format!("{name} {n}");
+            let number = format!(" {n}");
+            given = format!("{}{number}", name[..name.len().min(NAME - number.len())].trim_end());
         }
         self.store.execute(
             "INSERT INTO accounts (id, key, name, folded, made, seen) VALUES (?1, ?2, ?3, ?4, ?5, ?5)
@@ -326,6 +330,7 @@ impl Accounts {
         let answer = match (request.service, request.task) {
             (ACCOUNT, PUT) => return self.put(request.user, request.payload),
             (ACCOUNT, GET) => return self.get(request.user, request.payload),
+            (ACCOUNT, LIST_FRIENDS) => self.friends(request.user, request.payload, now)?,
             (STATS, 3) => self.rows_of(&mut r)?,
             (STATS, 4) => self.rows_by_rank(&mut r)?,
             (STATS, 0x0B) => self.rows_by_pairs(&mut r)?,
@@ -407,6 +412,39 @@ impl Accounts {
             )
             .optional()?;
         Ok(data.map(|results| Answer { count: 1, results }).ok_or(NO_FILE))
+    }
+
+    /// The players of these names (with commas between them), or with "*" everyone, the ones online first and then the
+    /// ones seen last. For each: the user ID, whether it is online, its title, its name with a zero.
+    fn friends(&self, user: u64, payload: &[u8], now: Instant) -> rusqlite::Result<Option<Answer>> {
+        let Ok(names) = std::str::from_utf8(payload) else { return Ok(None) };
+        let mut found: Vec<(u64, String)> = Vec::new();
+        if names.trim() == "*" {
+            let mut query = self.store.prepare_cached("SELECT id, name FROM accounts ORDER BY seen DESC LIMIT ?1")?;
+            let rows = query.query_map([FRIENDS + 1], |r| Ok((r.get::<_, i64>(0)? as u64, r.get(1)?)))?;
+            found = rows.collect::<Result<_, _>>()?;
+        } else {
+            let mut query = self.store.prepare_cached("SELECT id, name FROM accounts WHERE folded = ?1")?;
+            for name in names.split(',').map(|n| n.trim().to_ascii_lowercase()).take(FRIENDS as usize) {
+                let row = query.query_row([name], |r| Ok((r.get::<_, i64>(0)? as u64, r.get(1)?))).optional()?;
+                found.extend(row.filter(|r| found.iter().all(|f| f.0 != r.0)));
+            }
+        }
+        found.retain(|f| f.0 != user);
+        let title = |id: u64| {
+            self.present.get(&id).filter(|p| now.duration_since(p.seen) < PRESENT).map(|p| p.client.title)
+        };
+        found.sort_by_key(|f| title(f.0).is_none());
+        found.truncate(FRIENDS as usize);
+        let mut answer = Answer { count: found.len() as u32, results: Vec::new() };
+        for (id, name) in found {
+            answer.results.extend(id.to_le_bytes());
+            answer.results.push(title(id).is_some().into());
+            answer.results.extend(title(id).unwrap_or(0).to_le_bytes());
+            answer.results.extend(name.as_bytes());
+            answer.results.push(0);
+        }
+        Ok(Some(answer))
     }
 
     fn put_row(&self, out: &mut Vec<u8>, board: u32, user: u64) -> rusqlite::Result<bool> {
@@ -660,7 +698,9 @@ mod tests {
         assert_eq!(t.sign_in(ALICE, 1, "").unwrap(), "Player");
         assert_eq!(t.sign_in(BOB, 2, "alice a").unwrap(), "alice a");
         assert_eq!(t.sign_in(BOB, 2, &"x".repeat(60)).unwrap(), "x".repeat(NAME));
+        assert_eq!(t.sign_in(ALICE, 1, &"x".repeat(60)).unwrap(), "x".repeat(NAME - 2) + " 2");
         assert_eq!(t.a.count(), 2);
+        t.sign_in(ALICE, 1, "").unwrap();
         assert!(t.a.forget("PLAYER").unwrap() && !t.a.forget("nobody").unwrap());
         assert_eq!(t.a.count(), 1);
     }
@@ -805,6 +845,33 @@ mod tests {
         t.time += 101_000;
         let answer = t.ask(BOB, 2, (PRESENCE, 2), &ask).unwrap().unwrap();
         assert_eq!(answer[..2], [1, 0]);
+    }
+
+    #[test]
+    fn friends_are_by_name_or_everyone() {
+        let mut t = Test::new();
+        t.sign_in(BOB, 2, "Bob").unwrap();
+        t.now += PRESENT;
+        t.time += 100_000;
+        t.sign_in(ALICE + 9, 3, "Carol").unwrap();
+        t.sign_in(ALICE, 1, "Alice").unwrap();
+        let mut ask = |names: &str| {
+            let list = t.ask(ALICE, 1, (ACCOUNT, LIST_FRIENDS), names.as_bytes()).unwrap().unwrap();
+            let mut out = Vec::new();
+            let mut rest = &list[..];
+            while !rest.is_empty() {
+                let end = 13 + rest[13..].iter().position(|b| *b == 0).unwrap();
+                let title = u32::from_le_bytes(rest[9..13].try_into().unwrap());
+                out.push((String::from_utf8(rest[13..end].to_vec()).unwrap(), rest[8], title));
+                rest = &rest[end + 1..];
+            }
+            out
+        };
+        let (carol, bob) = (("Carol".to_string(), 1, 2410), ("Bob".to_string(), 0, 0));
+        assert_eq!(ask("*"), [carol.clone(), bob.clone()]);
+        assert_eq!(ask("bob, CAROL,nobody,alice,bob"), [carol, bob.clone()]);
+        assert_eq!(ask("Bob"), [bob]);
+        assert!(ask("").is_empty());
     }
 
     #[test]

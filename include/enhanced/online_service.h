@@ -27,6 +27,19 @@ constexpr unsigned onlineTitle = 2405;
 #endif
 // The player's account there (online_account.cpp): signs in, on a thread of its own that also sends the files
 void OnlineAccount_Start();
+// Registers online_friends: names with commas between them, or "*" for everyone on the server
+void OnlineAccount_Register();
 bool OnlineAccount_SignIn();  // that thread's first part
+// The friends list, for the menus (enhanced/live/live_friends.cpp): how many, once for each time the server has
+// answered, or -1. It is asked again when this is and 15 seconds have passed; nothing here waits for it.
+struct OnlineFriend
+{
+	unsigned long long userId;
+	bool online;
+	unsigned title;  // while online
+	char name[16];
+};
+int OnlineAccount_Friends(OnlineFriend *out, int capacity);
+void OnlineAccount_AskFriends();  // the account's thread's part of it
 // Whether the game may send to other players: once OnlineService_PublicAddress had an answer.
 bool OnlineService_Active();

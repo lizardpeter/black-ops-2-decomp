@@ -216,7 +216,11 @@ DWORD WINAPI Alive(void *)
 }
 }  // namespace
 
-void OnlineService_Register() { online_server = _Dvar_RegisterString("online_server", "", DVAR_ARCHIVE); }
+void OnlineService_Register()
+{
+	online_server = _Dvar_RegisterString("online_server", "", DVAR_ARCHIVE);
+	OnlineAccount_Register();
+}
 
 bool OnlineService_Active() { return s_state == Active; }
 

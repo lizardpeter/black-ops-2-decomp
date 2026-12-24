@@ -5985,3 +5985,19 @@ t6zm_msstore	14029DF50	function	G_RunFrameForEntity	?G_RunFrameForEntity@@YAXPEA
 t6zm_msstore	14029D790	function	ScriptPump	?ScriptPump@@YAXXZ	game_mp/g_main_mp.cpp	structure	the callback G_RunFrame gives G_DObjUpdateServerTime	high
 t6zm_msstore	143FCC220	data	serverObjMap	serverObjMap	qcommon/dobj_management.cpp	structure	G_RunFrame reads an entity's DObj handle from it (Com_GetServerDObj inlined): objBuf + handle * 0x90	high
 t6zm_msstore	141EC33D0	data	level_bgs	level_bgs	game_mp/g_main_mp.cpp	structure	G_RunFrame points the thread's bgs at it and writes time (+0x20), latestSnapshotTime (+0x24) and frametime (+0x28) from level's	high
+t6mp_msstore	140583DA0	function	Live_UpdateFriendsList	Live_UpdateFriendsList	live/live_friends.cpp	structure	the server's name for the friends table's refresh; every 15 s at most it asks Xbox's social service for the player's friends on a thread, and the answer (1405841D0's lambda) fills s_xfriends	high
+t6zm_msstore	140585460	function	Live_UpdateFriendsList	Live_UpdateFriendsList	live/live_friends.cpp	structure	Store MP 140583DA0: the same code at the same distance in the live_friends block	high
+t6mp_msstore	1405836B0	function	LiveFriends_FromProfile	LiveFriends_FromProfile	live/live_friends.cpp	structure	name made up: clears a FriendInfo and fills it from one profile of Xbox's answer (XUID, gamertag, presence state, title), with the status bits from the cached rich presence	high
+t6zm_msstore	140584D70	function	LiveFriends_FromProfile	LiveFriends_FromProfile	live/live_friends.cpp	structure	Store MP 1405836B0: the same code at the same distance in the live_friends block	high
+t6mp_msstore	1405835F0	function	LiveFriends_SetPresenceText	LiveFriends_SetPresenceText	live/live_friends.cpp	structure	name made up: MENU_OFFLINE, MENU_ONLINE or the rich presence's text into FriendInfo.presence	high
+t6zm_msstore	140584CB0	function	LiveFriends_SetPresenceText	LiveFriends_SetPresenceText	live/live_friends.cpp	structure	Store MP 1405835F0: the same code at the same distance in the live_friends block	high
+t6mp_msstore	140583230	function	FriendsUnified_UpdateList	FriendsUnified_UpdateList	live/live_friends.cpp	structure	the server's 008D0C20: rebuilds the menus' table of pointers from the friends	high
+t6zm_msstore	1405848F0	function	FriendsUnified_UpdateList	FriendsUnified_UpdateList	live/live_friends.cpp	structure	Store MP 140583230: the same code at the same distance in the live_friends block	high
+t6mp_msstore	140583140	function	FriendsUnified_SortList	FriendsUnified_SortList	live/live_friends.cpp	structure	the server's 008D0B20: sorts that table by status, then name	high
+t6zm_msstore	140584800	function	FriendsUnified_SortList	FriendsUnified_SortList	live/live_friends.cpp	structure	Store MP 140583140: the same code at the same distance in the live_friends block	high
+t6mp_msstore	140583450	function	LiveFriends_NotifyMenus	LiveFriends_NotifyMenus	live/live_friends.cpp	structure	name made up: the menus' friends_updated event	high
+t6zm_msstore	140584B10	function	LiveFriends_NotifyMenus	LiveFriends_NotifyMenus	live/live_friends.cpp	structure	Store MP 140583450: the same code at the same distance in the live_friends block	high
+t6mp_msstore	143033640	data	s_xfriends	s_xfriends	live/live_friends.cpp	structure	the friends of each controller: 100 FriendInfo (0xE8) and a count at 0x5AA0	high
+t6zm_msstore	1430316C0	data	s_xfriends	s_xfriends	live/live_friends.cpp	structure	Store MP 143033640: the same code at the same distance in the live_friends block	high
+t6mp_msstore	143ED03C4	data	s_gdkTitleId	s_gdkTitleId	win32/win_gdk.cpp	structure	name made up: the running title, which a friend's title is compared with	high
+t6zm_msstore	143ECE444	data	s_gdkTitleId	s_gdkTitleId	win32/win_gdk.cpp	structure	Store MP 143ED03C4: the same code at the same distance in the live_friends block	high

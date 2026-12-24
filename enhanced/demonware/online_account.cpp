@@ -19,7 +19,11 @@
 #include "enhanced/local_service_core.h"
 #include "enhanced/online_service.h"
 
+#include "universal/dvar.h"
+
 #include <windows.h>
+
+const dvar_t *_Dvar_RegisterString(const char *dvarName, const char *value, unsigned int flags);
 
 typedef void *BCRYPT_HANDLE;
 typedef long NTSTATUS;
@@ -129,7 +133,7 @@ bool Sign(const u8 *data, unsigned size, u8 signature[signatureSize])
 
 // ---- requests ----
 constexpr u8 accountService = 0xF0;
-enum : u8 { signIn = 1, putFile = 2, getFile = 3 };
+enum : u8 { signIn = 1, putFile = 2, getFile = 3, listFriends = 4 };
 constexpr unsigned headSize = 4 + 4 + onlineTokenSize + 2 + 8 + 16 + 8, largest = 128 * 1024;
 
 CRITICAL_SECTION s_requests;  // one at a time: the server takes them in the order of their times
@@ -321,6 +325,54 @@ void Exchange(const char *own)
 		Wait(name, 0);
 }
 
+// ---- friends ----
+constexpr int maxFriends = 100;
+constexpr unsigned friendsEveryMs = 15 * 1000;
+const dvar_t *online_friends;
+OnlineFriend s_friends[maxFriends];  // under Lock()
+int s_friendCount = -1;              // -1: no new list
+volatile long s_friendsWanted;
+u64 s_friendsAsked;
+
+}  // namespace
+
+void OnlineAccount_AskFriends()
+{
+	const char *names = online_friends ? online_friends->current.string : "*";
+	const Part part{names, unsigned(strlen(names))};
+	unsigned status;
+	EnterCriticalSection(&s_requests);
+	const int size = Request(accountService, listFriends, &part, 1, status);
+	if (size >= 8 && !core::U32(s_buffer))
+	{
+		// for each the user ID, whether it is online, its title, its name with a zero
+		constexpr unsigned fixed = 8 + 1 + 4;
+		const u8 *p = s_buffer + 8, *const end = s_buffer + size;
+		Lock();
+		s_friendCount = 0;
+		while (s_friendCount < maxFriends && end - p > int(fixed))
+		{
+			OnlineFriend &f = s_friends[s_friendCount];
+			unsigned n = 0;
+			while (p + fixed + n < end && p[fixed + n])
+				++n;
+			if (p + fixed + n == end)
+				break;
+			f = {};
+			f.userId = core::U64(p);
+			f.online = p[8] != 0;
+			f.title = core::U32(p + 9);
+			memcpy(f.name, p + fixed, n < sizeof(f.name) ? n : sizeof(f.name) - 1);
+			p += fixed + n + 1;
+			++s_friendCount;
+		}
+		Unlock();
+	}
+	LeaveCriticalSection(&s_requests);
+}
+
+namespace
+{
 // ---- signing in ----
 // True when that is settled: signed in, or no account here for good
 bool SignIn()
@@ -381,7 +433,11 @@ DWORD WINAPI Worker(void *)
 		return 0;
 	constexpr DWORD pause[] = {2000, 100, 30 * 1000};  // by what became of the last
 	for (;;)
+	{
+		if (_InterlockedExchange(&s_friendsWanted, 0))
+			OnlineAccount_AskFriends();
 		Sleep(pause[SendFile(nullptr)]);
+	}
 }
 
 // Signed in, or -1 when there is no server or account; a game that has just started may wait for it
@@ -394,6 +450,29 @@ bool Ready(bool wait)
 	return s_state == SignedIn;
 }
 }  // namespace
+
+void OnlineAccount_Register() { online_friends = _Dvar_RegisterString("online_friends", "*", DVAR_ARCHIVE); }
+
+int OnlineAccount_Friends(OnlineFriend *out, int capacity)
+{
+	if (!OnlineService_Active() || s_state != SignedIn)
+		return -1;
+	const u64 now = GetTickCount64();
+	if (!s_friendsAsked || now - s_friendsAsked >= friendsEveryMs)
+	{
+		s_friendsAsked = now;
+		_InterlockedExchange(&s_friendsWanted, 1);
+	}
+	Lock();
+	int count = s_friendCount;
+	s_friendCount = -1;
+	if (count > capacity)
+		count = capacity;
+	if (count > 0)
+		memcpy(out, s_friends, count * sizeof(*out));
+	Unlock();
+	return count;
+}
 
 void OnlineAccount_Start()
 {
