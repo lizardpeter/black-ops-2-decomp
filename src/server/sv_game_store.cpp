@@ -41,6 +41,14 @@ int SV_GetGuid(ClientNum_t clientNum)
 	return 0;
 }
 
+// 006ED530  server_mp/sv_init_mp.cpp:385 (1403D26C0)
+void SV_GetUserinfo(int index, char *buffer, int bufferSize)
+{
+	if (index < 0 || index >= Dvar_GetInt(com_maxclients))
+		Com_Error(ERR_DROP, "\x15" "SV_GetUserinfo: bad index %i\n", index);
+	I_strncpyz(buffer, svs.clients[index].userinfo, bufferSize);
+}
+
 // 006F6290  server_mp/sv_net_chan_mp.cpp:107 (1403DB360): with the last fragment gone, the snapshot of the next message
 // starts empty
 bool SV_Netchan_TransmitNextFragment(client_t *client, netchan_t *chan)

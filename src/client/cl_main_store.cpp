@@ -3,6 +3,8 @@
 #ifdef T6_STORE
 #define T6_SOURCE "client/cl_main.cpp"
 
+#include <stdlib.h>
+
 #include "client/cl_main_store.h"
 #include "client_mp/party_local.h"
 #include "t6_static.h"
@@ -25,6 +27,8 @@ void FS_ReferencedIwds(const char **checksums, const char **names);
 const char *Dvar_InfoString(LocalClientNum_t localClientNum, int bit);
 void Info_Print(const char *s);
 void DB_FlushGump(int slot);
+void DB_LoadGump(const char *fastfileName, unsigned int slot, int flags);
+void Sys_GumpPrint(const char *fmt, ...);
 void Session_DeleteSession(SessionData *session);
 void PartyHost_StartMatch(PartyData_s *party, ControllerIndex_t localControllerIndex);
 const char *Clan_GetName(ControllerIndex_t controllerIndex);
@@ -137,6 +141,28 @@ void CL_startMultiplayer_f()
 {
 	g_launchData.mpZombieMode = false;
 	Sys_QuitAndStartProcess(Win_GetTheOtherExeName("mp"), nullptr);
+}
+
+// 00505A80  client/cl_main.cpp:5538 (1401AF4E0): tells the host that a client can't hear this one
+void CL_ForceVoiceFail_f()
+{
+	const int clientNum = atoi(Cmd_Argv(1));
+	const PartyData_s *party = Party_InParty(&g_partyData) ? &g_partyData : &g_lobbyData;
+	NET_OutOfBandPrint(NS_MAXCLIENTS, party->currentHost.addr, va("%icanthear %i", party->partyId, clientNum));
+}
+
+// 00505D50  client/cl_main.cpp:5799 (1401AF950): loadgump <name> [flags] [slot]
+void CL_LoadGump()
+{
+	const char *fastfileName = Cmd_Argc() > 1 ? Cmd_Argv(1) : nullptr;
+	if (!fastfileName || !*fastfileName)
+	{
+		Sys_GumpPrint("CL_LoadGump called with NULL as gump name\n");
+		return;
+	}
+	const int flags = Cmd_Argc() < 3 ? 0 : atoi(Cmd_Argv(2));
+	const int slot = Cmd_Argc() > 3 ? atoi(Cmd_Argv(3)) : 0;
+	DB_LoadGump(fastfileName, slot, flags);
 }
 
 // 00505D40  client/cl_main.cpp:5789 (1401AF930)

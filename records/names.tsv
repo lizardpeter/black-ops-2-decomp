@@ -9285,4 +9285,11 @@ t6mp_msstore	1403942B0	function	Com_LocalClient_GetControllerIndex	?Com_LocalCli
 t6mp_msstore	1401A2CE0	function	CL_GamepadButtonEvent	?CL_GamepadButtonEvent@@YAXW4LocalClientNum_t@@W4ControllerIndex_t@@HHIH@Z	client/cl_gamepad.cpp	callee	Key_ClearStates 1401A7750's call for each key that is down, six arguments, as on the server	high
 t6mp_msstore	141EF8677	data	store_bindingsModified	?store_bindingsModified@@3_NA	client/cl_keys.cpp	structure	name made up: set by Key_Unbind2_f 1401A5790 when it clears a binding	high
 t6mp_msstore	1425A3268	data	demo_pause	?demo_pause@@3PEBUdvar_t@@EB	demo/demo_common.cpp	string	registered as "demo_pause"	high
+t6mp_msstore	1408E6870	data	g_color_table	?g_color_table@@3QBTvec4_t@@B	universal/q_shared.cpp	callee	14019E3B0 (CL_LookupColor) indexes its 16-byte entries by '0' to '7', as the server's 004F26B0	high
+t6mp_msstore	143C11C00	data	color_allies	?color_allies@@3Tvec4_t@@A	client_mp/cl_cgame_mp.cpp	callee	14019E3B0 (CL_LookupColor) copies it for '8', as the server's 004F26B0	high
+t6mp_msstore	143C11C10	data	color_axis	?color_axis@@3Tvec4_t@@A	client_mp/cl_cgame_mp.cpp	callee	14019E3B0 (CL_LookupColor) copies it for '9', as the server's 004F26B0	high
+t6mp_msstore	1401F8A30	function	DB_LoadGump	?DB_LoadGump@@YAXPEBDIH@Z	database/db_gump.cpp	callee	1401AF950 (CL_LoadGump) ends in it with the name, slot and flags, as the server's 00505D50	high
+t6mp_msstore	1403C2CC0	function	Sys_GumpPrint	?Sys_GumpPrint@@YAXPEBDZZ	qcommon/threads.cpp	callee	1401AF950 (CL_LoadGump) gives it "CL_LoadGump called with NULL as gump name", as the server's 00505D50	high
+t6mp_msstore	1444B52D0	data	t6s@client_mp/partyui.cpp@PartyUI_NameWithClan@changedName	t6s@client_mp/partyui.cpp@PartyUI_NameWithClan@changedName	client_mp/partyui.cpp	callee	the static buffer 1401F54E0 (PartyUI_NameWithClan) copies the name to and returns	high
+t6mp_msstore	1403D26C0	function	SV_GetUserinfo	?SV_GetUserinfo@@YAXHPEADH@Z	server_mp/sv_init_mp.cpp	structure	the only function that copies svs.clients[index].userinfo out, with "SV_GetUserinfo: bad index"	high
 t6zm_msstore	1427EFDD0	data	store_rg_sunShadowmapScale	store_rg_sunShadowmapScale	gfx_d3d/r_scene.cpp	structure	Store MP 1427F1D50: the same code apart from the addresses it refers to (tools/match/twins.py); called from R_SetupVisibilityEarly's twin 140705A00 at the same place	high

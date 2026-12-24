@@ -60,6 +60,12 @@ inline bool Party_IsRunning(PartyData_s *party)
 	return party->party_systemActive == 1;
 }
 
+// client_mp/party.cpp (inlined)
+inline bool Party_InParty(const PartyData_s *party)
+{
+	return party->party_systemActive == 1 && party->inParty;
+}
+
 // 00518350  client_mp/party.cpp (inlined)
 inline bool Party_AreWeHost(PartyData_s *party)
 {

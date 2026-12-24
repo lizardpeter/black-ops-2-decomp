@@ -4271,4 +4271,10 @@ t6mp_msstore	1405E07E0	matches	src/demo/demo_party_store.cpp	Demo_IsTimeStopped;
 t6mp_msstore	1405E0880	matches	src/demo/demo_party_store.cpp	Demo_IsPaused; tests/differential/test_client_store.py
 t6mp_msstore	1405E0D30	matches	src/demo/demo_party_store.cpp	Demo_SwitchPlayer; tests/differential/test_client_store.py
 t6mp_msstore	1405E7870	matches	src/demo/demo_party_store.cpp	Demo_CanStartClipRecord; tests/differential/test_client_store.py
+t6mp_msstore	14019A6E0	matches	src/client_mp/cl_cgame_mp.cpp	CL_GetUserCmd; tests/differential/test_client_store.py
+t6mp_msstore	14019E3B0	matches	src/client_mp/cl_cgame_mp.cpp	CL_LookupColor; tests/differential/test_client_store.py
+t6mp_msstore	1401AF4E0	matches	src/client/cl_main_store.cpp	CL_ForceVoiceFail_f; tests/differential/test_client_store.py
+t6mp_msstore	1401AF950	matches	src/client/cl_main_store.cpp	CL_LoadGump; tests/differential/test_client_store.py
+t6mp_msstore	1401F54E0	matches	src/client_mp/partyui_store.cpp	PartyUI_NameWithClan; tests/differential/test_client_store.py
+t6mp_msstore	1403D26C0	matches	src/server/sv_game_store.cpp	SV_GetUserinfo; tests/differential/test_client_store.py
 t6zm_msstore	140705A00	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py

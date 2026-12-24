@@ -392,3 +392,39 @@ CASES += [
         w.u64(0x141EF9A00 + 0xD0, ARGUMENTS), w.write(ARGUMENTS, struct.pack("<2Q", 0, rnd.choice((0, w.cstr("\\name\\x"))))))),
         ("q", CLIENTS)),
 ]
+
+
+def ring(w, rnd):
+    """The command ring's newest command, and one per slot that says which it is."""
+    w.u64(CLIENTS_ACTIVE, ACTIVE)
+    w.u32(ACTIVE + 0x44AC4, 1000)
+    for i in range(128):
+        w.write(ACTIVE + 0x42CC4 + 0x3C * i, bytes((i * 7 + j) & 0xFF for j in range(0x3C)))
+
+
+def each(case, *choices):
+    for i, given in enumerate(case["inputs"]):
+        given["args"] = list(choices[i % len(choices)])
+    return case
+
+
+CLIENTS_ACTIVE, ACTIVE, COPY = 0x140E61BF8, OBJECTS + 0x100000, OBJECTS + 0x1F9000
+CASES += [
+    # the first argument is never read; va never gives null (1401F54FA)
+    each(one("PartyUI_NameWithClan", ret="cstr", seeds=13), (0, b"\0", 0), *((0, tag, name) for tag in (b"\0", b"ab\0", b"A^1z\0")
+         for name in (b"\0", b"someone\0", b"a name that is longer than the forty-two characters kept\0"))),
+    each(one("CL_GetUserCmd", more=ring, seeds=10, calls={"Com_Error": "v:isii"},
+             fakes={"Com_Error": P.no_return}),
+         *((0, n, ("q", COPY)) for n in (1000, 999, 873, 872, 500, 1001, 1100, 0, -1))),
+    # its white (14019E3D0) is for codes above '9', which are made '7' first
+    each(one("CL_LookupColor", seeds=256, more=lambda w, rnd: w.write(TEAM_COLORS, struct.pack("<8f", *range(3, 11)))),
+         *((c, ("q", COPY)) for c in range(256))),
+    one("CL_ForceVoiceFail_f", words=(P.NUMBERS,), seeds=300),
+    one("CL_LoadGump", words=((b"hud", b"", None), P.NUMBERS, P.NUMBERS), seeds=300,
+        calls={"Sys_GumpPrint": "v:s"}),
+    # every caller gives 1024, which the Store's code has as a constant; a client's userinfo is never at 0 (1403D2756)
+    each(one("SV_GetUserinfo", dvars={MAXCLIENTS: P.INT}, seeds=60, more=lambda w, rnd: (
+        server(w, rnd), w.write(CLIENTS + 0x748, rnd.choice((b"\0", b"\\name\\x\0", b"u" * 0x500))))),
+        *((n, ("q", COPY), 1024) for n in (0, 0, 0, -1, 18))),
+]
+TEAM_COLORS = 0x143C11C00
