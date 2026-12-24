@@ -184,7 +184,7 @@ static_assert(offsetof(Material,stateBitsTable)==0x78,"Store Material stateBitsT
 
 union GfxTexture {
     ID3D11ShaderResourceView *basemap;
-    void *loadDef;
+    struct GfxImageLoadDef *loadDef;
 };
 static_assert(sizeof(GfxTexture)==0x8,"Store GfxTexture");
 

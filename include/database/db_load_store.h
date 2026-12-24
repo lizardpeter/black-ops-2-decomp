@@ -58,7 +58,6 @@ void DB_PopStreamPos();
 XAssetEntry *DB_LinkXAssetEntry(XAsset *newAsset, int allowOverride);
 void Load_XString(bool atStreamStart);
 void Load_XStringCustom(const char **str);
-void Load_ScriptString(bool atStreamStart);
 extern const char **varXString;
 
 // 00557610  database/db_stream.cpp:109 (inlined): the next address with none of `alignment`'s bits set
@@ -79,6 +78,13 @@ inline const void **DB_InsertPointer()
 	return pointer;
 }
 
+// name made up: a named asset's structure starts with its name
+inline void Load_Name(const char **name)
+{
+	varXString = name;
+	Load_XString(false);
+}
+
 inline unsigned char *DB_OffsetToPointer(unsigned int offset)  // name made up: what the two below share
 {
 	--offset;
@@ -90,4 +96,22 @@ inline void DB_ConvertOffsetToAlias(T **data)
 {
 	*data = *reinterpret_cast<T **>(DB_OffsetToPointer(static_cast<unsigned int>(reinterpret_cast<unsigned long long>(*data))));
 }
+// database/db_stream_load.cpp (inlined): to the place itself
+template <typename T>
+inline void DB_ConvertOffsetToPointer(T **data)
+{
+	*data = reinterpret_cast<T *>(DB_OffsetToPointer(static_cast<unsigned int>(reinterpret_cast<unsigned long long>(*data))));
+}
+
+struct MemoryBlock
+{
+	const char *name;
+	bool mainMem;
+	bool videoMem;
+	bool streamMem;
+	unsigned int size;
+	unsigned int alignment;
+	unsigned char *data;
+};
+static_assert(sizeof(MemoryBlock) == 0x20 && __builtin_offsetof(MemoryBlock, data) == 0x18, "MemoryBlock");
 #endif

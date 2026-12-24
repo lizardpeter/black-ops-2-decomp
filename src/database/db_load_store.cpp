@@ -71,16 +71,6 @@ struct LocalizeEntry
 	const char *value;
 	const char *name;
 };
-struct MemoryBlock
-{
-	const char *name;
-	bool mainMem;
-	bool videoMem;
-	bool streamMem;
-	unsigned int size;
-	unsigned int alignment;
-	unsigned char *data;
-};
 struct pathnode_t;
 struct pathbasenode_t;
 struct pathnode_tree_t;
@@ -109,7 +99,6 @@ struct GameWorldMp
 };
 static_assert(sizeof(FootstepTableDef) == 0x388 && sizeof(SkinnedVertsDef) == 0x10 && sizeof(LocalizeEntry) == 0x10,
               "assets with a name");
-static_assert(sizeof(MemoryBlock) == 0x20 && __builtin_offsetof(MemoryBlock, data) == 0x18, "MemoryBlock");
 static_assert(sizeof(PathData) == 0x48 && sizeof(GameWorldSp) == 0x50 && sizeof(GameWorldMp) == 0x50, "PathData");
 static_assert(sizeof(WeaponAttachment) == 0x128, "WeaponAttachment");
 
@@ -319,12 +308,7 @@ static void Load_MenuAsset(menuDef_t **menu)
 		loaded->items[i]->parent = *menu;
 }
 
-// A named asset's structure: its name, then whatever else it has
-static void Load_Name(const char **name)  // name made up
-{
-	varXString = name;
-	Load_XString(false);
-}
+// The structures of the few assets whose loaders the Store inlined here; db_load_assets_store.cpp has others
 // 0053E0D0  cgame/cg_footsteptable_load_db.h:224 (inlined)
 static void Load_FootstepTableDef(bool atStreamStart)
 {
