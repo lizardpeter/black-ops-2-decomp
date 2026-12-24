@@ -30,7 +30,9 @@ struct cgVehicle_t
 struct centity_t
 {
 #ifdef T6_STORE
-	unsigned char unknown0[0x4];
+	unsigned char unknown0[0x2];
+	unsigned char poseEType;           // pose.eType
+	unsigned char poseETypeUnion;      // pose.eTypeUnion
 	unsigned char poseLocalClientNum;  // pose.localClientNum
 	unsigned char unknown5[0x40 - 0x5];
 	vec3_t poseOrigin;  // pose.origin, pose.angles

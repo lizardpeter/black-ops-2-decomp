@@ -413,7 +413,7 @@ void CScr_IsExtraCam(scr_entref_t entref)
 	const int camIndex = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 0);
 	if (camIndex < 0 || camIndex >= 4)
 		CSCR_ERROR(va("IsExtraCam: camIndex out of range: %d", camIndex));
-	cg->scriptExtraCam.entNum[camIndex] = entref.entnum;
+	cg->cameraData.scriptExtraCam.entNum[camIndex] = entref.entnum;
 }
 
 // 004A53C0  cgame_mp/cg_scr_main_mp.cpp:376 (140149C80)

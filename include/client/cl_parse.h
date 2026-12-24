@@ -67,7 +67,9 @@ struct PhysConstraint
 	unsigned char unknown10[0x20 - 0x10];  // target_ent1 .. attach_point_type2's preceding padding
 	int attach_point_type2;
 	int target_index2;
-	unsigned char unknown28[0xC8 - 0x28];
+	unsigned char unknown28[0xB4 - 0x28];
+	int centity_num[4];  // by local client: a light's entity, -1 for none
+	unsigned char unknownC4[0xC8 - 0xC4];
 };
 static_assert(sizeof(PhysConstraint) == 0xC8, "PhysConstraint (Store)");
 static_assert(__builtin_offsetof(PhysConstraint, type) == 0x4, "PhysConstraint.type");
@@ -102,11 +104,14 @@ struct DynEntityDef
 	const FxEffectDef *destroyFx;
 	unsigned int destroySound;
 	XModelPieces *destroyPieces;
-	unsigned char unknown50[0x6C - 0x50];  // physPreset ..
+	void *physPreset;
+	short physConstraints[4];  // indices of cm.constraints, 0x1FF for none
+	unsigned char unknown60[0x6C - 0x60];  // health, flags, contents
 	unsigned short targetname;             // script strings
 	unsigned short target;
 };
 static_assert(sizeof(DynEntityDef) == 0x70, "DynEntityDef (Store)");
+static_assert(__builtin_offsetof(DynEntityDef, physConstraints) == 0x58, "DynEntityDef.physConstraints (Store)");  // 14022EB20
 static_assert(__builtin_offsetof(DynEntityDef, destroyFx) == 0x38, "DynEntityDef.destroyFx (Store)");
 static_assert(__builtin_offsetof(DynEntityDef, destroySound) == 0x40, "DynEntityDef.destroySound (Store)");
 static_assert(__builtin_offsetof(DynEntityDef, destroyPieces) == 0x48, "DynEntityDef.destroyPieces (Store)");

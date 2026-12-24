@@ -159,7 +159,9 @@ struct playerState_s
 	int weaponRestrictKickTime;
 	bool mountAvailable;
 	bool bRunLeftGun;     // PM_Weapon is running for the left gun
-	unsigned char unknown72[0x90 - 0x72];
+	unsigned char unknown72[0x84 - 0x72];
+	bool bThirdPerson;
+	unsigned char unknown85[0x90 - 0x85];
 	float leanf;
 	int speed;
 	vec3_t delta_angles;

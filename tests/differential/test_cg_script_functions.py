@@ -331,6 +331,11 @@ def sound_origin(mu):
     return made["rnd"].randrange(100)
 
 
+def moving(w, rnd):
+    for ent in [CG + 0x4AAB8] + [ENTITIES + ENTITY_SIZE * i for i in range(4)]:
+        w.write(ent + 0x200, bytes([rnd.choice((0, 1, 10, 14, 3, 6, 15))]))
+
+
 def saved_dvar(w, rnd):
     server.words(w, rnd, ("", "cg_fov", "a b", "x_1", "9", "$x", 'say "hi"', "a" * 1000))
     for i in range(3):
@@ -503,7 +508,7 @@ CASES = [
     wheels("CScrCmd_IsWheelSliding", 13, 14, 15),
     wheels("CScrCmd_IsWheelColliding", 13, 14, 15),
     case("CScr_Attach", seeds=300),
-    entity("CScrCmd_MoveGravity", fakes={"Scr_GetVector": not_finite, "Scr_GetFloat": finite, "BG_EvaluateTrajectory": lambda mu: server.vector(mu)}, observe={"BG_EvaluateTrajectory": "qix"}, seeds=300),
+    entity("CScrCmd_MoveGravity", setup=moving, fakes={"Scr_GetVector": not_finite, "Scr_GetFloat": finite, "BG_EvaluateTrajectory": lambda mu: server.vector(mu)}, observe={"BG_EvaluateTrajectory": "qix"}, seeds=300),
     animated("CScr_ClearAnim"),
     animated("CScr_ClearAnimLimited"),
     animated("CScr_AnimGetChildAt", ends=("does not have an animtree",), fakes=arguments(ints=((0,), (0, 1, 2, 3, -1)))),

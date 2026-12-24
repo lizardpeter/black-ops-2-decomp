@@ -34,7 +34,7 @@ struct LerpEntityState
 	int eFlags2;
 	trajectory_t pos;
 	trajectory_t apos;
-	union __attribute__((packed, aligned(2)))  // 0x26 bytes: the next field follows at 0x76
+	union __attribute__((packed, aligned(2)))  // 0x24 bytes
 	{
 		struct
 		{
@@ -56,9 +56,13 @@ struct LerpEntityState
 		} actor;
 		struct
 		{
-			unsigned char unknown50[0x60 - 0x50];
+			unsigned char attachTagIndex[4];
+			int attachedTagIndex;
+			short attachModelIndex[4];
 			short animScriptedAnim;
-			unsigned char unknown62[0x6A - 0x62];
+			short attachedEntNum;                  // ENTITYNUM_NONE for none
+			int attachedEntTime;
+			short exploderIndex;
 			short scale;       // 65535 for 10
 			unsigned char unknown6C[0x6E - 0x6C];
 			unsigned short aiType;
@@ -87,8 +91,18 @@ struct LerpEntityState
 			float cosHalfFovInner;
 			unsigned int mixerIndex;               // 1 on, 0 for none: a client script's light mixer
 		} primaryLight;
-		unsigned char unknown50[0x76 - 0x50];
+		struct
+		{
+			vec3_t gunAngles;
+			int ownerNum;
+			float heatVal;
+			int overheating;
+			float pivotOffset;
+			int flags;
+		} turret;
+		unsigned char unknown50[0x74 - 0x50];
 	} u;
+	short useCount;                        // which use of its number the entity is
 	short teamAndOwnerIndex;               // faction: the team in the low 4 bits
 	unsigned char unknown78[0x7C - 0x78];  // clientFields
 };

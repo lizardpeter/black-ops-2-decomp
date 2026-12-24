@@ -15,6 +15,7 @@
 #include "t6_static.h"
 #include "bgame/bg_public.h"
 #include "cgame_mp/cg_local_mp.h"
+#include "cgame_mp/cg_draw_mp_store.h"
 #include "client/client.h"
 #include "client/cl_parse.h"
 #include "clientscript/cscr_stringlist.h"
@@ -55,43 +56,6 @@ void store_UI_OpenInGameMenu(LocalClientNum_t localClientNum);
 SndEntHandle CG_SndEntHandle(LocalClientNum_t localClientNum, int entityNum);
 void CG_PlaySound(LocalClientNum_t localClientNum, int entitynum, const vec3_t *origin, int fadeMs, bool doNotify,
                   float attenuation, unsigned int id);
-// cgame_mp/cg_draw_mp.cpp
-enum BlurTime
-{
-	BLUR_TIME_RELATIVE = 0,
-	BLUR_TIME_ABSOLUTE = 1,
-};
-enum BlurPriority
-{
-	BLUR_PRIORITY_NONE = 0,
-	BLUR_PRIORITY_SCRIPT = 1,
-};
-struct ScreenBlur
-{
-	BlurPriority priority;
-	BlurTime time;
-	int timeStart;
-	int timeEnd;
-	float start;
-	float end;
-	float radius;
-};
-static_assert(sizeof(ScreenBlur) == 0x1C, "ScreenBlur");
-struct ScreenBurn  // also each client's electrified state
-{
-	int startTime;
-	int endTime;
-	LocalClientNum_t localClientNum;
-};
-static_assert(sizeof(ScreenBurn) == 0xC, "ScreenBurn");
-T6_STATIC ScreenBurn s_screenBurn[1] T6_AT("", "s_screenBurn");
-T6_STATIC ScreenBurn s_screenElectrified[1] T6_AT("", "s_screenElectrified");
-T6_STATIC ScreenBlur s_screenBlur[1] T6_AT("", "s_screenBlur");
-void CG_Blur(LocalClientNum_t localClientNum, int time, float endBlur, BlurTime timeType, BlurPriority priority);
-void CG_ClearBurn(LocalClientNum_t localClientNum);
-void CG_ClearElectrified(LocalClientNum_t localClientNum);
-void CG_SetupFlameFX(LocalClientNum_t localClientNum, int enable);
-void CG_SetupElectrifiedFX(LocalClientNum_t localClientNum, int enable);
 // cgame/cg_view.cpp, cgame/cg_main.cpp
 float CG_GetDefaultFovForView(LocalClientNum_t localClientNum);
 extern const dvar_t *cg_fov;
