@@ -17,6 +17,7 @@
 //   resolution change);
 // - Graphics gains Late Latch (r_lateLatch, P0165) and Low Latency Mode (r_lowLatency, P0166: the modes this GPU has),
 //   where the renderer registered them (the Vulkan build).
+// The message of the day's menu shows no spinner for a picture there isn't (P0162).
 // Zombies also gets the menus' side of map packs with more start locations than the game has room for (P0151)
 // and the scores of more than four players (P0187).
 // Lua source is read by the reader below, which hands the text over once per load (the original's reader never ends a
@@ -327,6 +328,25 @@ if TheaterLobby and TheaterLobby.RenderComplete and not TheaterLobby.T6EnhancedR
 		lobby:openPopup("popup_render_complete", event.controller, {
 			message = "Your video has been saved in " .. UIExpression.DvarString(nil, "t6_videosFolder")
 		})
+	end
+end
+
+-- The message of the day's pictures (P0162, B0166): once the list of them is here, the original shows each picture's
+-- place and starts its download even when the message has no picture or names one that isn't listed (both give the file
+-- ID "0"), and the loading spinner there never ends. Without its name the original leaves a picture hidden, as it is
+-- made.
+pcall(require, "T6.Menus.MOTD")
+local MOTD = CoD.MOTD
+if MOTD and MOTD.DescriptorsDone and MOTD.GetImageFileID and not MOTD.T6EnhancedPictures then
+	MOTD.T6EnhancedPictures = true
+	local descriptorsDone = MOTD.DescriptorsDone
+	MOTD.DescriptorsDone = function(menu, event)
+		for _, name in ipairs({ "imageID", "bannerImageID" }) do
+			if menu[name] ~= nil and (MOTD.GetImageFileID(menu[name]) or "0") == "0" then
+				menu[name] = nil
+			end
+		end
+		return descriptorsDone(menu, event)
 	end
 end
 )lua"

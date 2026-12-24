@@ -9,6 +9,9 @@
 //   without it none can be used, owned or not (1403A7400).
 //   probation_*_enabled 0: no lockout from Public Match for leaving matches early (or a crash in one), since there
 //   are no other players here to leave.
+//   sv_rateBoostingEnabled, 0 by default: a match's host sends its players 20 updates a second, not 10, while its
+//   frames keep up and there is upload to spare (SV_SnapshotRateHeuristic; the speed is BandwidthTest's, in
+//   local_service.cpp).
 // - gametype <id>: a mode, with `name english "<name>"` and `script <maps/mp/gametypes script>`; its `rule`
 //   lines are dvar settings run with it.
 // - maplist <id>: map names, one a line.
@@ -51,10 +54,11 @@
 
 namespace LocalService
 {
-extern const char playlistsMp[] = R"(version 3
+extern const char playlistsMp[] = R"(version 4
 
 settings
 setdvar tu8_mtx_enabled 1
+setdvar sv_rateBoostingEnabled 1
 setdvar probation_public_enabled 0
 setdvar probation_league_enabled 0
 
@@ -415,10 +419,11 @@ base,dm,1
 
 )";
 
-extern const char playlistsZm[] = R"(version 5
+extern const char playlistsZm[] = R"(version 6
 
 settings
 setdvar tu8_mtx_enabled 1
+setdvar sv_rateBoostingEnabled 1
 
 gametype zclassic
 name english "TranZit"

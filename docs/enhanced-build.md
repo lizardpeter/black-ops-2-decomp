@@ -336,7 +336,8 @@ sound exactly the same: FLAC is lossless. [Details](external-libraries.md#curren
 
 **P0140, the key exchange between players.** Two games that connect agree on a key, starting from one the other player
 sends. That code is now libtomcrypt 1.18.2's, not 2007's, and it refuses a key that isn't written exactly right. It still
-works with players on the original game.
+works with players on the original game. Until December 2026 a key with an impossible length could make the enhanced game
+read through memory and crash; the original game refuses such a key, and so does the enhanced one now.
 
 **P0141, movies and the video stream.** The `.webm` movies are decoded by libvpx 1.17.0 instead of 1.1.0 from 2012. The
 pictures are exactly the same. The encoder behind the game's video stream is the new one too, and takes 12 to
@@ -415,6 +416,12 @@ game was tuned for that is 2.1 s; the Store exe ships uncapped, and at 1000 FPS 
 round trip, so the warning flickered on good connections (B0001). The enhanced build asks the same question of time:
 nothing acknowledged from the last 2116 ms (127 frames at 60 FPS). At 60 FPS it is unchanged; at any other frame rate
 it shows only after the same 2.1 s. Everything else (when it is never shown, what it draws) is the original's.
+
+**P0170, faster snapshots for online players** (`enhanced/server_mp/sv_snapshot_send.cpp`). P0060's extra snapshots
+reached only the host and LAN players: the original keeps everyone else in an online lobby to 10 or 20 a second
+(B0248). With `sv_snapshotRate` above 20 they get them too, except while the host's frames run late or most players'
+pings are bad. The host's upload grows with the rate. Store MP and ZM (`docs/tick-rate.md`,
+`tests/enhanced/test_snapshot_send.py`).
 
 **P0024, the enhanced build's options in the settings menu** (`enhanced/lui/lui_cod_fileio.cpp`). LUI's menus are
 compiled Lua in the fastfiles, loaded through `LUI_CoD_GetRawFile`. After the menus, `LUI_CoD_Init` requires
@@ -1055,8 +1062,8 @@ launch option and no separate program. The first lookup of a Demonware host star
   rows as 8-bit RGBA without converting them (an RGB file came out sheared), into a square. The service's image,
   `motd_local`, is made in code (`enhanced/demonware/local_motd_image.cpp`: a 256 x 256 RGBA PNG, about 37 KB, a
   wireframe globe in the menus' orange), or read from `motd_local.png` in the publisher folder. In the Wine run the
-  popup showed it beside the message. A message with no image, or one the descriptors don't have, still keeps the
-  loading spinner (B0166). In Zombies loading any such picture ended the game: the first one freed the default image's
+  popup showed it beside the message. A message with no image, or one the descriptors don't have, used to keep a
+  loading spinner for good (B0166); its place now stays empty (P0162). In Zombies loading any such picture ended the game: the first one freed the default image's
   texture (B0231, P0137). The original's Zombies also showed a checkerboard in its place until the first match of a
   session: the material it is drawn with is in a zone the menus don't load (B0232). A copy of `ui_cursor`, the same
   material but for its picture, stands in now (P0160).
@@ -1078,6 +1085,16 @@ launch option and no separate program. The first lookup of a Demonware host star
   and the exe's own function, run on it in the emulator, lights the one cell. A `largeheatmap.raw` in the `publisher`
   folder replaces it, like the other publisher files.
 
+- **The upload speed** (P0161). The client runs Demonware's bandwidth test at sign-in (bdBandwidthTestClient) and, when
+  it fails, takes its speed as -1. That is room to host two players, and ten updates a second to the others in a match
+  it hosts. The service used to refuse the test (B0236). Packets sent to it would only time the loopback, so its answer
+  asks for none and states 1.46 Mbit/s: enough to send 18 players twenty updates a second, and just under what turns on
+  livestreaming, which has no service to stream to. The playlist files' settings switch the twenty updates on
+  (`sv_rateBoostingEnabled`, off by default). The game goes back to ten while its frames run late or the players' data
+  nears the speed. The host's own player gets every update either way. In a Wine match, with the host's player held to
+  the others' rate (`sv_onlineHostSnapshotRateThrottled`) and the late-frame limit raised, the faster rate ran with
+  this speed and stopped with -1.
+
 If the lobby can't listen, the debugger output says so and the game's lobby connection fails as it would offline.
 
 ### What the client asks for
@@ -1088,11 +1105,13 @@ A loopback Wine run of the multiplayer client at the main menu, the services nam
 | Task | Function | Answer |
 |---|---|---|
 | 26/04 | anti-cheat console report | acknowledged |
-| 12/01 | bandwidth test | `BD_SERVICE_NOT_AVAILABLE` |
+| 12/01 | bandwidth test | no packets to send, then a stated speed, 1.46 Mbit/s |
 | 0A/07 | bdStorage getPublisherFile (FFOTD, online WAD, heatmap) | the generated files; no FFOTD |
-| 0A/06 | bdStorage listAllPublisherFiles (the online WAD's timestamp) | not available |
+| 0A/06 | bdStorage listAllPublisherFiles (the online WAD's timestamp) | the file's entry, its time a checksum of its contents |
+| 0F/02 | bdKeyArchive read (the player's best league) | none |
 | 0A/03, 0A/01 | bdStorage getFile, uploadFile (`mpstatsCompressed`, `mpClassSets`, `mpdatabk0000`) | the profile's files |
 | 51/02, 51/06, 51/08 | bdLeague team IDs, infos, members | none |
+| 51/01 | bdLeague getTeamID (the player's solo team) | not available: the client keeps 0, no team |
 | 0C/06 | bdTitleUtilities getServerTime | the time |
 | 1B/03 | bdDML getUserHierarchicalData | "Local" |
 | 1C/01, 1C/04 | bdGroup setGroups, getGroupCounts (the player counts) | the local player's groups, counted |

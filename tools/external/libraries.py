@@ -119,7 +119,8 @@ ENHANCED = [
          units=["src/pk/ecc/ecc.c", "src/pk/ecc/ltc_*.c"] + [f"src/pk/ecc/ecc_{n}.c" for n in (
                     "export", "free", "get_size", "import", "make_key", "shared_secret", "sizes")] + [
                 "src/pk/asn1/der/**/*.c", "src/math/*.c", "src/misc/**/*.c",
-                "../config/libtom/ecc_t6.c"],
+                "../config/libtom/der_lengths.c", "../config/libtom/ecc_t6.c"],
+         skip=["src/pk/asn1/der/integer/der_decode_integer.c", "src/pk/asn1/der/sequence/der_decode_sequence_ex.c"],
          includes=["config/libtom", "libtomcrypt-1.18.2/src/headers", "libtommath-1.3.0"],
          flags=["-include", "options.h", "-DLTC_SOURCE"],
          note="key exchange between players (enhanced/demonware/ecc.cpp)"),

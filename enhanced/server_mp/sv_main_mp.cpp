@@ -15,6 +15,7 @@
 #define T6_SOURCE "server_mp/sv_main_mp.cpp"
 
 #include "enhanced/game_tick.h"
+#include "enhanced/snapshot_rate.h"
 #include "server/server.h"
 #include "t6_static.h"
 #include "universal/dvar.h"
@@ -45,6 +46,11 @@ static SnapshotRounds rounds = {nullptr, -1, 0};
 SnapshotRounds *SV_SnapshotRounds()
 {
 	return &rounds;
+}
+
+int SV_SnapshotRate()
+{
+	return rounds.rate ? Dvar_GetInt(rounds.rate) : 1000 / SV_FRAME_MSEC;
 }
 
 // P0060: registered at startup on the main thread (Com_ExecStartupConfigs), before t6_enhanced.cfg runs, so the file

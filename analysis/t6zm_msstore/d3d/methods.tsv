@@ -185,6 +185,6 @@ IDXGISwapChain	ResizeTarget	3	1
 IDXGISwapChain	GetBuffer	2	2
 IDXGISwapChain	Release	1	1
 IDXGISwapChain	ResizeBuffers	1	1
-IUnknown	Release	176	58
+IUnknown	Release	184	60
 IUnknown	AddRef	14	7
 IUnknown	QueryInterface	2	2

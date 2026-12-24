@@ -489,6 +489,27 @@ bool LocalFileName(const char *name)
 	return true;
 }
 
+// A publisher file's contents: the publisher folder's file, or without that folder the generated one. The size read,
+// -1 for none of that name, -2 for one that can't be served.
+int PublisherFile(const char *name, u8 *data)
+{
+	if (HasPublisherFolder())
+	{
+		if (!LocalFileName(name))
+			return -1;
+		const int size = ReadPublisherFile(name, data, maxStorageFile + 1);
+		return size == -1 ? -1 : size < 0 || unsigned(size) > maxStorageFile ? -2 : size;
+	}
+	// the generated bundles stand in for the publisher's own
+	if (!strcmp(name, "online_tu17_mp_english.wad"))
+		return int(Bundle(data, maxStorageFile, "playlists_mp.info"));
+	if (!strcmp(name, "online_tu17_zm_english.wad"))
+		return int(Bundle(data, maxStorageFile, "playlists_zm.info"));
+	if (!strcmp(name, "largeheatmap.raw"))
+		return int(Heatmap(data, maxStorageFile));
+	return -1;
+}
+
 void GetPublisherFile(const u8 *p, unsigned n, Reply &r)
 {
 	char name[128];
@@ -505,32 +526,112 @@ void GetPublisherFile(const u8 *p, unsigned n, Reply &r)
 		r.status = BD_SERVICE_NOT_AVAILABLE;
 		return;
 	}
-	if (!HasPublisherFolder())
-	{
-		// the generated bundles stand in for the publisher's own
-		const char *playlist = !strcmp(name, "online_tu17_mp_english.wad")   ? "playlists_mp.info"
-		                       : !strcmp(name, "online_tu17_zm_english.wad") ? "playlists_zm.info"
-		                                                                     : nullptr;
-		if (playlist)
-			FileResult(r, data, Bundle(data, maxStorageFile, playlist));
-		else if (!strcmp(name, "largeheatmap.raw"))
-			FileResult(r, data, Heatmap(data, maxStorageFile));
-		else
-			r.status = BD_NO_FILE;
-	}
-	else if (!LocalFileName(name))
-		r.status = BD_NO_FILE;
+	const int size = PublisherFile(name, data);
+	if (size < 0)
+		r.status = size == -1 ? BD_NO_FILE : BD_SERVICE_NOT_AVAILABLE;
 	else
+		FileResult(r, data, unsigned(size));
+	Free(data);
+}
+
+// listAllPublisherFiles: typed, the oldest date wanted, the most results, the first one's index and a name. The client
+// asks for the online WAD's entry every WADTimestampUpdateInterval and fetches the file again when its modified time
+// isn't the last one's (LiveStorage_GetOnlineWADTimestampSuccess), so that time is a checksum of the contents: it
+// changes when the file does, whatever wrote it.
+void ListPublisherFiles(const u8 *p, unsigned n, Reply &r)
+{
+	char name[128];
+	const u8 *rest;
+	unsigned restSize;
+	if (n < 11 || p[0] != 8 || p[5] != 6 || p[8] != 6 || !StorageName(p + 11, n - 11, name, rest, restSize))
 	{
-		const int size = ReadPublisherFile(name, data, maxStorageFile + 1);
-		if (size == -1)
-			r.status = BD_NO_FILE;
-		else if (size < 0 || unsigned(size) > maxStorageFile)
-			r.status = BD_SERVICE_NOT_AVAILABLE;
-		else
-			FileResult(r, data, unsigned(size));
+		r.status = BD_HANDLE_TASK_FAILED;
+		return;
+	}
+	if ((!p[6] && !p[7]) || p[9] || p[10])
+		return;  // no results wanted, or those after the one there is
+	u8 *data = static_cast<u8 *>(Allocate(maxStorageFile + 1));
+	if (!data)
+	{
+		r.status = BD_SERVICE_NOT_AVAILABLE;
+		return;
+	}
+	const int size = PublisherFile(name, data);
+	if (size >= 0)
+	{
+		unsigned sum = 2166136261u;  // FNV-1a
+		for (int i = 0; i < size; ++i)
+			sum = (sum ^ data[i]) * 16777619u;
+		sum |= !sum;  // 0 is the client's "none yet"
+		// bdFileInfo: size, ID, created, modified, private, owner, name
+		r.results.Byte(8);
+		r.results.U32(unsigned(size));
+		r.results.Byte(10);
+		r.results.U64(1);
+		for (int i = 0; i < 2; ++i)
+		{
+			r.results.Byte(8);
+			r.results.U32(sum);
+		}
+		r.results.Byte(1);
+		r.results.Byte(0);
+		r.results.Byte(10);
+		r.results.U64(0);
+		r.results.Byte(16);
+		r.results.Bytes(name, unsigned(strlen(name)) + 1);
+		r.count = 1;
 	}
 	Free(data);
+}
+
+// The bandwidth test (bdBandwidthTestClient, 140800500 to 140802200): a request (0, the test's kind: 0 upload), whose
+// reply says how many packets to send where, then once they are sent another (1, the client's own five results), whose
+// reply has the speed. Both are untyped.
+//
+// Without an answer the client takes its upload speed as -1 (Live_RunBandwidthTest, 1405B5070): room to host two
+// players (Live_HowManyPlayersCanWeHost), and no more than ten updates a second to the players of a match it hosts,
+// whatever sv_rateBoostingEnabled says (SV_SnapshotRateHeuristic, 1403DBAE0).
+//
+// Packets sent to this process would time the loopback, not the line, and there is no other server to send them to, so
+// the test asks for none and states a speed. It is over what 18 players need for twenty updates a second (band_18players
+// 580000 x sv_rateBoostingMinUploadScale 1.8), which the game still takes away while the server's frames are late or
+// the players' data nears the speed, and under webm_lq_bandwidth (1500000), so livestreaming, which has no service to
+// stream to, stays off.
+constexpr unsigned uploadSpeed = 1460000;  // bits a second
+
+void BandwidthTest(const u8 *p, unsigned n, Reply &r)
+{
+	if (n < 2 || p[0] > 1 || (p[0] == 0 && p[1] != 0) || (p[0] == 1 && n < 21))
+	{
+		r.status = BD_SERVICE_NOT_AVAILABLE;
+		return;
+	}
+	r.untyped = true;
+	r.results.Byte(0);  // accepted
+	if (p[0] == 0)
+	{
+		r.results.U32(1024);  // a packet's size
+		r.results.U32(0);     // how many to send
+		r.results.U32(0);     // ms before the first
+		r.results.U32(1000);  // ms to send them in
+		r.results.U32(0);     // the download test's three times
+		r.results.U32(0);
+		r.results.U32(0);
+		r.results.Byte(0);  // the port and address to send them to
+		r.results.Byte(0);
+		r.results.U32(0);
+		r.results.U64(0);  // the test's ID, which the packets carry
+	}
+	else
+	{
+		// bytes received, ms taken; then the smallest, largest and mean gap. The client's speed is bytes x 8 / seconds
+		// / 1024 x 1000 (140803070).
+		r.results.U32(uploadSpeed / 1000 * 1024 / 8);
+		r.results.U32(1000);
+		r.results.U32(0);
+		r.results.U32(0);
+		r.results.U32(0);
+	}
 }
 
 // createSession: a bdSessionID, the 8-byte ID the client advertises its session by (a typed blob)
@@ -575,7 +676,8 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 			r.status = BD_SERVICE_NOT_AVAILABLE;
 	}
 	else if (service == 0x51 && (task == 2 || task == 6 || task == 8))
-		return;  // the local profile has no league teams or team members
+		return;  // the local profile has no league teams or team members. Its solo team's ID (task 1) is refused below:
+		         // the client then keeps 0, no team, where an empty answer would have it fetch that team's data
 	else if (service == 0x37)
 		core::VoteTask(task, p, n, r);  // votes on files (local_leaderboards.cpp)
 	else if (service == 0x32)
@@ -613,6 +715,12 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 		GetProfileFile(p, n, r);
 	else if (service == 0x0A && task == 7)
 		GetPublisherFile(p, n, r);
+	else if (service == 0x0A && task == 6)
+		ListPublisherFiles(p, n, r);
+	else if (service == 0x12 && task == 1)
+		BandwidthTest(p, n, r);
+	else if (service == 0x0F && task == 2)
+		return;  // bdKeyArchive read: the player's best league, which there is none of
 	else if (service == 0x0C && task == 6)
 	{
 		r.results.Byte(8);
@@ -804,14 +912,24 @@ int HandleFrame(Session &session, const u8 *frame, unsigned size, u8 *reply)
 	Unlock();
 	Out out{reply + 9, 0, frameLimit - 5};
 	out.U32(0xDEADBEEF);
-	out.Byte(1);
-	out.Byte(10);
-	out.U64(transaction);
-	out.Byte(8);
-	out.U32(r.status);
-	out.Byte(3);
-	out.Byte(id);
-	if (r.status == BD_NO_ERROR)
+	if (r.untyped)
+	{
+		// the bandwidth test's own kind of reply (5): the transaction ID, then the answer as it is
+		out.Byte(5);
+		out.U64(transaction);
+		out.Bytes(results, r.results.size);
+	}
+	else
+	{
+		out.Byte(1);
+		out.Byte(10);
+		out.U64(transaction);
+		out.Byte(8);
+		out.U32(r.status);
+		out.Byte(3);
+		out.Byte(id);
+	}
+	if (r.status == BD_NO_ERROR && !r.untyped)
 	{
 		out.Byte(8);
 		out.U32(r.count);

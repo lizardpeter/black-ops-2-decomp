@@ -14,6 +14,8 @@
 //   many: the same time to the millisecond, from whatever tick it starts on.
 // - A trigger tells its script on every frame someone is in it, and so does a touch. The first is on the next tick; then
 //   the same two are told again every 50 ms, the pace scripts are written for. (A hurt trigger already keeps its own.)
+// - What a player can ride (a mover, a vehicle) has a history of its last 32 frames, 1.55 s, for judging a player's
+//   command where the ride was at its time. It is thinned to reach back 1.45 s.
 //
 // 10 ms because 50 divides by it. Whether a map runs so is settled when its game starts, by sv_snapshotRate, before any
 // script has asked for a wait. Every instruction is checked first; if one byte differs from the list (another build),
@@ -61,6 +63,10 @@ struct TickEdit
 #define SCRIPTS_RUNNING 0x142481EA0ull
 #define WAIT_ADD 0x140517652ull           // VM_Execute's wait: the script clock + the frames to wait
 #define LEAN_AVERAGE 0x14031719Cull       // a ground vehicle's mean speed: three numbers times its lean smoothing's 0.5
+#define MOVED_COUNT 0x14265C93Cull        // how many movers have moved this frame (bgame/bg_mover.cpp)
+#define MOVER_TREE 0x143037A98ull         // every mover's history, by its entity's address
+#define NOTE_MOVER 0x1406F18B0ull         // puts an entity's place now into its history (name made up)
+static const unsigned long long NOTE_MOVER_CALLS[] = {0x1402B0526, 0x1402B0E6F, 0x1402B116C, 0x140525F6D};
 #else
 #define G_RUN_FRAME_CALL 0x1403D8705ull
 #define G_RUN_FRAME 0x1402A0510ull
@@ -73,6 +79,10 @@ struct TickEdit
 #define SCRIPTS_RUNNING 0x142483E20ull
 #define WAIT_ADD 0x1405164C2ull
 #define LEAN_AVERAGE 0x140316ACCull
+#define MOVED_COUNT 0x14265E8BCull
+#define MOVER_TREE 0x143039A18ull
+#define NOTE_MOVER 0x1406F42B0ull
+static const unsigned long long NOTE_MOVER_CALLS[] = {0x1402B1F06, 0x1402B284F, 0x1402B2B4C, 0x1405249BD};
 #define MOMENTUM 0x14052D31Cull           // Path_UpdateMovementDelta: how much of its old direction an actor keeps a think
 #define MOMENTUM_BYTES "\x41\x0F\x28\xC9\x41\x0F\x28\xD1"  // movaps xmm1, xmm9; movaps xmm2, xmm9
 #endif
@@ -89,9 +99,10 @@ struct GameTick
 	int wait;
 	int average;
 	int momentum;
+	int mover;
 	bool on;                // the edits are written
 };
-static GameTick steps = {nullptr, nullptr, 0, 0, 0, 0, 0, false};
+static GameTick steps = {nullptr, nullptr, 0, 0, 0, 0, 0, 0, false};
 
 // Who was told of whom, and when: entity numbers, open addressing. What is older than TRIGGER_AGAIN_MSEC is free.
 struct Told
@@ -102,6 +113,27 @@ struct Told
 #define TOLD_COUNT 4096
 #define TOLD_TRIES 32  // in a row that a pair can be in: more at once in one place than any map has
 static Told told[TOLD_COUNT];
+
+// A mover's places, the newest at `newest`, and the tree they are found in (names made up)
+struct MoverPlace
+{
+	vec3_t origin;
+	vec3_t angles;
+	int time;
+};
+struct MoverHistory
+{
+	MoverPlace places[32];
+	int newest;
+};
+static_assert(__builtin_offsetof(MoverHistory, newest) == 0x380, "MoverHistory");
+struct MoverNode
+{
+	MoverHistory *history;
+	unsigned int entity;  // the low half of its address
+	MoverNode *below, *above;
+};
+static_assert(__builtin_offsetof(MoverNode, below) == 0x10, "MoverNode");
 
 // Where the state is kept: a function, so the tests can reach it (the DLL exports functions only)
 GameTick *SV_GameTickState()
@@ -164,6 +196,8 @@ static void SwitchSteps(bool on)
 		Write(Exe(WAIT_ADD) + 13, "\x90", 1);
 		WriteCall(LEAN_AVERAGE, steps.nearby + steps.average, 8);
 		Write(Exe(LEAN_AVERAGE) + 8, "\x90\x90\x90\x90", 4);
+		for (const unsigned long long call : NOTE_MOVER_CALLS)
+			WriteCall(call, steps.nearby + steps.mover, 5);
 #ifdef MOMENTUM
 		WriteCall(MOMENTUM, steps.nearby + steps.momentum, 8);
 #endif
@@ -174,6 +208,8 @@ static void SwitchSteps(bool on)
 		Write(Exe(TOUCH_TEST), TOUCH_TEST_BYTES, 7);
 		Write(Exe(WAIT_ADD), WAIT_ADD_BYTES, 14);
 		Write(Exe(LEAN_AVERAGE), LEAN_AVERAGE_BYTES, 12);
+		for (const unsigned long long call : NOTE_MOVER_CALLS)
+			WriteCall(call, Exe(NOTE_MOVER), 5);
 #ifdef MOMENTUM
 		Write(Exe(MOMENTUM), MOMENTUM_BYTES, 8);
 #endif
@@ -233,10 +269,40 @@ float SV_GameTick_Momentum(float share)
 }
 #endif
 
+// In place of the calls that note where a mover is. The two newest places stay a tick apart: what rides it is carried by
+// their difference on each think. The older ones are kept up to 50 ms apart: when a new tick's place comes, the last one
+// takes the slot of the one before it if that leaves no wider gap.
+void *SV_GameTick_NoteMover(gentity_t *ent, const float *origin, const float *angles, int time)
+{
+	const unsigned int entity = (unsigned int)(unsigned long long)ent;
+	for (const MoverNode *node = *(MoverNode **)Exe(MOVER_TREE); node; node = entity < node->entity ? node->below : node->above)
+	{
+		if (node->entity != entity)
+			continue;
+		MoverHistory *const history = node->history;
+		// the original's own test for an entity whose place it doesn't note
+		if (!history || (*(const int *)((const char *)ent + 8) >= 0 && !*(void *const *)((const char *)ent + 0x180)))
+			break;
+		MoverPlace *const last = &history->places[history->newest];
+		MoverPlace *const second = &history->places[(history->newest + 31) % 32];
+		const MoverPlace *const third = &history->places[(history->newest + 30) % 32];
+		if (last->time < time && last->time - third->time <= SV_FRAME_MSEC)
+		{
+			*second = *last;
+			last->time = time;  // so the original writes the new place here
+		}
+		break;
+	}
+	return reinterpret_cast<void *(*)(gentity_t *, const float *, const float *, int)>(Exe(NOTE_MOVER))(ent, origin, angles, time);
+}
+
 static void RunFrame(int time)
 {
 	const int frameTime = svs.time;
 	svs.time = time;
+	// SV_ServerThread empties this list before its frame. A mover on it twice would be put back in the wrong place after
+	// a player's command: where the command saw it.
+	*(int *)Exe(MOVED_COUNT) = 0;
 	reinterpret_cast<void (*)(int)>(Exe(G_RUN_FRAME))(time);
 	svs.time = frameTime;
 }
@@ -305,6 +371,8 @@ void SV_GameTick_Install()
 #ifdef MOMENTUM
 	known = known && Matches(MOMENTUM, MOMENTUM_BYTES, 8);
 #endif
+	for (const unsigned long long call : NOTE_MOVER_CALLS)
+		known = known && MatchesCall(call, NOTE_MOVER);
 	for (const TickEdit &edit : TICK_EDITS)
 		known = known && Matches(edit.va, edit.original, edit.length);
 	// within reach of every instruction above: after the exe, whose image is under 0x5000000 long
@@ -327,6 +395,9 @@ void SV_GameTick_Install()
 	WriteCall(G_INIT_GAME_CALL, at - 16, 5);
 	steps.trigger = (int)(at - steps.nearby);
 	Jump(&at, (void *)SV_GameTick_Trigger);
+
+	steps.mover = (int)(at - steps.nearby);
+	Jump(&at, (void *)SV_GameTick_NoteMover);
 
 	steps.touch = (int)(at - steps.nearby);
 	memcpy(at, "\x48\x89\xF9\x48\x89\xF2", 6);  // mov rcx, rdi; mov rdx, rsi: the two entities

@@ -9,6 +9,8 @@ enhanced/server_mp/game_tick.cpp).
 - "A new half second" is found once every 500 ms, at the same times, by the original's 50 ms thinks and by 10 ms ones.
 - A script's wait is five times the frames on the server, unchanged for the client's scripts.
 - A touched trigger tells its script at once and then every 50 ms, each pair on its own; touches the same.
+- A mover's history reaches back 1.45 s, its two newest places a tick apart; the exe's own lookup finds the mover where it
+  was at any time in it. The list of what moved is empty at the start of every tick.
 - G_RunFrame runs once for each 10 ms of the game's time, in order, however the network loop's calls fall.
 """
 import functools
@@ -44,11 +46,15 @@ PLACES = {
     "t6mp_msstore": dict(
         FRAME_CALL=0x1403D8705, RUN_FRAME=0x1402A0510, INIT_CALL=0x1403D1D6B, INIT_GAME=0x14029BF20,
         TRIGGER_CALL=0x1403061F9, TRIGGER=0x140305FF0, TOUCH_TEST=0x140259C43, SCRIPTS_RUNNING=0x142483E20,
-        WAIT=0x1405164C2, LEAN=0x140316ACC, HALF_SECOND=0x14052B669, HALF_SECOND_END=0x14052B698, MOMENTUM=0x14052D31C),
+        WAIT=0x1405164C2, LEAN=0x140316ACC, HALF_SECOND=0x14052B669, HALF_SECOND_END=0x14052B698, MOMENTUM=0x14052D31C,
+        MOVED_COUNT=0x14265E8BC, MOVER_TREE=0x143039A18, MOVER_AT=0x1406F4680,
+        NOTE_CALLS=(0x1402B1F06, 0x1402B284F, 0x1402B2B4C, 0x1405249BD)),
     "t6zm_msstore": dict(
         FRAME_CALL=0x1403D8915, RUN_FRAME=0x14029E990, INIT_CALL=0x1403D1E1B, INIT_GAME=0x14029A450,
         TRIGGER_CALL=0x1403063D9, TRIGGER=0x1403061D0, TOUCH_TEST=0x140258703, SCRIPTS_RUNNING=0x142481EA0,
-        WAIT=0x140517652, LEAN=0x14031719C, HALF_SECOND=0x14052CD41, HALF_SECOND_END=0x14052CD70, MOMENTUM=0),
+        WAIT=0x140517652, LEAN=0x14031719C, HALF_SECOND=0x14052CD41, HALF_SECOND_END=0x14052CD70, MOMENTUM=0,
+        MOVED_COUNT=0x14265C93C, MOVER_TREE=0x143037A98, MOVER_AT=0x1406F1C80,
+        NOTE_CALLS=(0x1402B0526, 0x1402B0E6F, 0x1402B116C, 0x140525F6D)),
 }
 WAIT_SIZE, WAIT_BP, LEAN_SIZE, MOMENTUM_SIZE = 14, 0x74, 12, 8
 
@@ -176,6 +182,9 @@ def check_numbers(ctx):
     assert jump(ctx, on, TRIGGER_CALL) == ctx.enhanced("SV_GameTick_Trigger")
     for at, size in ((TRIGGER_CALL, 5), (TOUCH_TEST, 7), (WAIT, WAIT_SIZE), (LEAN, LEAN_SIZE), (MOMENTUM, MOMENTUM_SIZE)):  # the checks below
         left.difference_update(range(at, at + size))
+    for at in NOTE_CALLS:
+        assert jump(ctx, on, at) == ctx.enhanced("SV_GameTick_NoteMover")
+        left.difference_update(range(at, at + 5))
     assert not left, sorted(map(hex, left))  # nothing changed that isn't checked here
 
     off = start_map(ctx, on, 20)
@@ -335,6 +344,57 @@ def check_touch(ctx):
     assert got[0] == 0  # no scripts running
 
 
+def check_movers(ctx):
+    on = start_map(ctx, install(ctx), 100)
+    ent, node, history, other = OBJECTS, OBJECTS + 0x1000, OBJECTS + 0x1100, OBJECTS + 0x1800
+    origin, angles = OBJECTS + 0x1900, OBJECTS + 0x1910
+
+    def place(t):
+        return 3000 * math.sin(t / 900), 0.21 * t, 64 + t % 7  # a bus's 211 units a second, and turning
+
+    def run(name, args, memory):
+        got = ctx.m.call(ctx.enhanced(name) if isinstance(name, str) else name, args, "void", lambda w: apply(w, memory), {})
+        assert not (isinstance(got[0], str) and got[0]), got[0]
+        return {**memory, **got[2]}
+
+    def entries(memory):
+        raw = exe_bytes(ctx, memory, history, 0x384)
+        newest, = struct.unpack_from("<i", raw, 0x380)
+        return [struct.unpack_from("<6fi", raw, (newest - i) % 32 * 0x1C) for i in range(32)]
+
+    memory = dict(on)
+
+    def put(va, data):
+        memory.update({va + i: data[i:i + 1] for i in range(len(data))})
+    put(ent, struct.pack("<iii", 5, 0, -1))  # its number; the field the original tests
+    put(MOVER_TREE, struct.pack("<Q", other))
+    put(other, struct.pack("<QQQQ", 0, (ent & 0xFFFFFFFF) + 8, node, 0))  # the root: another entity's, above this one
+    put(node, struct.pack("<QQQQ", history, ent & 0xFFFFFFFF, 0, 0))
+    put(history, struct.pack("<6fi", *place(1000), 0, 0, 0, 1000) * 32 + struct.pack("<i", 0))
+    for t in range(1010, 5000, 10):
+        put(origin, struct.pack("<3f", *place(t)))
+        put(angles, struct.pack("<3f", 0, t / 100, 0))
+        memory = run("SV_GameTick_NoteMover", [ent, origin, angles, t], memory)
+        if t % 130 and t < 4900:
+            continue
+        got = entries(memory)
+        times = [e[6] for e in got]
+        assert times[0] == t and times[1] == t - 10, times
+        assert all(0 <= a - b <= 50 for a, b in zip(times, times[1:])), times
+        assert times[-1] <= max(t - 1450, 1000), (t, times)
+        for e in got:
+            assert all(abs(a - b) < 1e-2 for a, b in zip(e[:3], place(e[6]))), e
+    for back in (0, 5, 10, 47, 320, 700, 1111, 1440):  # the exe's own lookup
+        found = run(MOVER_AT, [history, 4990 - back, origin, angles], memory)
+        x, y, _ = struct.unpack("<3f", exe_bytes(ctx, found, origin, 12))
+        assert abs(x - place(4990 - back)[0]) < 1.5 and abs(y - place(4990 - back)[1]) < 1e-2, (back, x, y)
+
+    before = entries(memory)  # an entity the original doesn't note: nothing changes
+    put(ent + 8, struct.pack("<i", 1))
+    memory = run("SV_GameTick_NoteMover", [ent, origin, angles, 5000], memory)
+    assert entries(memory) == before
+
+
 def check_steps(ctx):
     rng = random.Random(0x163)
     level, svs = (symbols.resolve(ctx.build, n)[0] for n in ("level", "svs"))
@@ -348,6 +408,7 @@ def check_steps(ctx):
             nonlocal now
             time = arg(mu, 0) & 0xFFFFFFFF
             assert struct.unpack("<i", bytes(mu.mem_read(svs_time, 4)))[0] == time
+            assert bytes(mu.mem_read(MOVED_COUNT, 4)) == b"\0" * 4
             mu.mem_write(level + 0x7D0, struct.pack("<i", time))
             now = time
             ran.append(time)
@@ -357,6 +418,7 @@ def check_steps(ctx):
                 apply(w, memory)
                 w.write(level + 0x7D0, struct.pack("<i", now))
                 w.write(svs_time, struct.pack("<i", svs_now))
+                w.write(MOVED_COUNT, struct.pack("<i", 3))
             got = ctx.m.call(ctx.enhanced(name), args, "void", setup, {RUN_FRAME: g_run_frame})
             assert not (isinstance(got[0], str) and got[0]), got[0]
             assert struct.unpack("<i", exe_bytes(ctx, got[2], svs_time, 4))[0] == svs_now or svs_time not in got[2]
@@ -387,4 +449,4 @@ def at_places(check):
 
 
 CHECKS = [at_places(c) for c in (check_header, check_installed, check_numbers, check_half_second, check_wait, check_lean,
-                                 check_momentum, check_trigger, check_touch, check_steps)]
+                                 check_momentum, check_trigger, check_touch, check_movers, check_steps)]

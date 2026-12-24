@@ -55,6 +55,7 @@ struct Reply
 	unsigned status;
 	Out results;
 	unsigned count;
+	bool untyped = false;  // the results are the whole answer, with no types, status or count (the bandwidth test)
 };
 
 bool IsLocalUser(u64 id);

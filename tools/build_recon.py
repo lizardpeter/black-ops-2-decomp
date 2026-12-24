@@ -213,7 +213,8 @@ def external_objects(build_dir, arch):
             mk, var = ref.split(":")
             text = (src / mk).read_text().replace("\\\n", " ")
             units += re.search(rf"^{var}\s*=(.*)$", text, re.M).group(1).split()
-        units = [f for u in units for f in (sorted(str(p.relative_to(src)) for p in src.glob(u)) if "*" in u else [u])]
+        units = [f for u in units for f in (sorted(str(p.relative_to(src)) for p in src.glob(u)) if "*" in u else [u])
+                 if f not in lib.get("skip", [])]
         for unit in units:
             obj = build_dir / "obj" / "external" / lib["dir"] / Path(unit).with_suffix(".asm.obj" if unit.endswith(".asm") else ".obj")
             obj.parent.mkdir(parents=True, exist_ok=True)

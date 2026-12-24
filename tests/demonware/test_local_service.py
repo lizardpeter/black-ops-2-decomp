@@ -1142,6 +1142,74 @@ def check_videos(svc, key):
     print("videos: published to the player's folder under their titles, their slots free again", flush=True)
 
 
+def check_bandwidth(svc, key):
+    """The bandwidth test as bdBandwidthTestClient reads it: both replies are the untyped kind (5, then the transaction
+    ID). The first (140800D50) asks for no packets and leaves no time a zero the client divides by; the second
+    (140802F60) gives the speed (140803070, times 1000 in 1405B5070). The speed is over what twenty updates a second to
+    18 players take (band_18players x sv_rateBoostingMinUploadScale) and under livestreaming's least (webm_lq_bandwidth),
+    and both playlist files switch those updates on."""
+    def ask(payload):
+        session = C.create_string_buffer(struct.pack("<Q", 1) + key)
+        plain = bytes(4) + bytes([0x12, 1]) + payload
+        plain += bytes(-len(plain) % 8)
+        mac = hmac.new(key, plain[5:], hashlib.sha1).digest()[:4]
+        seed = bytes([1, 2, 3, 4])
+        data = Cipher(TripleDES(key), modes.CBC(tiger.tiger(seed, BOXES)[:8])).encryptor().update(mac + plain[4:])
+        reply = decrypt_reply(key, bytes.fromhex(svc.frame(session, b"\x01" + seed + data, seed)))
+        assert reply[:4] == b"\xEF\xBE\xAD\xDE"
+        return reply[4], reply[13:]
+    # as the client sent it (a Wine run)
+    kind, body = ask(bytes.fromhex("000000000100000038748c40010000000101"))
+    accepted, size, count, _, duration = struct.unpack_from("<B4I", body)
+    assert (kind, accepted, count) == (5, 0, 0) and size > 12 and duration > 0 and len(body) >= 43, body.hex()
+    kind, body = ask(b"\x01" + struct.pack("<5I", 0, 1, 0xFFFFFFFF, 0, 0))
+    accepted, received, ms = struct.unpack_from("<B2I", body)
+    assert (kind, accepted) == (5, 0) and len(body) >= 21, body.hex()
+    speed = int(received * 8 / (max(1, ms) / 1000) / 1024 * 1000)
+    assert 580_000 * 1.8 < speed < 1_500_000, speed
+    for payload in (b"\x01" + bytes(4), b"\x00\x01", b"\x02\x00"):  # short results, a download test, no such request
+        assert ask(payload)[0] == 1, payload
+    for bundle in traffic.BUNDLES:
+        settings = bundle["entries"][0]["text"].split("\n\n")[1].split("\n")
+        assert settings[0] == "settings" and "setdvar sv_rateBoostingEnabled 1" in settings, settings
+    print(f"bandwidth test: no packets asked for, {speed} bits a second, twenty updates a second switched on")
+
+
+def check_file_list(svc, key):
+    """listAllPublisherFiles as the client asks for the online WAD's entry: one bdFileInfo, whose modified time stays
+    while the file does and changes with it. The key archive has no best league, and there is no solo team."""
+    ask = bytes.fromhex("0a0306" "0800000000" "060100" "060000") + b"\x10online_tu17_mp_english.wad\0"
+
+    def entry(request=ask):
+        status, count, results = lobby_task(svc, key, request)
+        assert status == 0
+        if not count:
+            return None
+        assert count == 1
+        tags = [results[i] for i in (0, 5, 14, 19, 24, 26, 35)]
+        assert tags == [8, 10, 8, 8, 1, 10, 16], results.hex()
+        size, modified = struct.unpack_from("<I", results, 1)[0], struct.unpack_from("<I", results, 20)[0]
+        assert results[36:].split(b"\0")[0] == b"online_tu17_mp_english.wad"
+        return size, modified
+    generated = entry()
+    svc.p.unix += 100
+    assert generated == entry() and generated[1], "the generated file's time isn't its own"
+    assert entry(ask.replace(b"\x06\x00\x00", b"\x06\x01\x00")) is None, "a second result"
+    svc.p.folder, svc.p.publisher = True, {"online_tu17_mp_english.wad": b"one"}
+    one = entry()
+    svc.p.publisher = {"online_tu17_mp_english.wad": b"two"}
+    two = entry()
+    svc.p.publisher = {}
+    assert one[0] == two[0] == 3 and len({generated[1], one[1], two[1]}) == 3 and entry() is None
+    svc.p.folder = False
+    assert lobby_task(svc, key, ask[:14])[0] != 0
+    archive = bytes.fromhex("0f03020a8140cdf7546c0900060300010006e80306e903")
+    assert lobby_task(svc, key, archive)[:2] == (0, 0)
+    team = bytes.fromhex("5103016e0808000000010000008140cdf7546c0900")
+    assert lobby_task(svc, key, team)[0] != 0
+    print("file list: the online WAD's entry, its time with its contents; no best league, no solo team")
+
+
 def check_publisher_folder(svc, key):
     """A folder of publisher files in place of the generated ones."""
     svc.p.folder = True
@@ -1180,6 +1248,8 @@ def main(exe, write=False):
         check_vectors(got, json.loads(path.read_text()))
         check_auth(svc)
         check_publisher_folder(svc, traffic.KEY)
+        check_bandwidth(svc, traffic.KEY)
+        check_file_list(svc, traffic.KEY)
         check_heatmap(svc, traffic.KEY)
         check_store_items()
         check_motd()

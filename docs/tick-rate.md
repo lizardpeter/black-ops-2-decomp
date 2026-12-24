@@ -18,6 +18,8 @@ players a modern update rate. The counts come from `tools/inventory/tick_constan
   `nextSnapshotTime` has come, each frame: 20 a second. The `snaps 20` and `rate 5000` every client puts in its connect
   string do nothing: `SV_RateMsec` (006FD7F0) returns -1. The only limit is a total byte budget a frame,
   `Live_GetNecessaryBandwidth(com_maxclients) / 160` (bits a second over 8 bits and 20 frames).
+  (That is a dedicated server's code, the PDB build's. The Store's `SV_RateMsec`, 1403E0CA0, does limit the players of
+  an online session who aren't the host: see P0170 below.)
 - **The client adapts to the snapshot interval.** `CL_AdjustTimeDelta` (client_mp/cl_cgame_mp.cpp) renders other
   players behind the newest snapshot by the measured interval between the last two snapshots plus
   `unpausedTimeBehind` (40 ms in MP; Zombies lowers it to 5). Faster snapshots shorten that delay with no client
@@ -164,6 +166,12 @@ Whether a map runs this way is settled when its game starts (`SV_InitGameVM`'s c
   (`Path_UpdateMovementDelta`). Thinking five times as often, it keeps the fifth root of that share, so it turns as
   slowly as before.
 
+- **What players ride.** A player's command is judged with the bus and every other mover put where it was at the command's
+  time, then put back. The list of what moved is emptied by `SV_ServerThread` before its 50 ms frame, so it is emptied
+  before every tick now; with a mover on it twice, the bus was left where the command saw it, up to 100 ms behind, until
+  the next tick. Each mover's history holds 32 places, 1.55 s of frames; its older ones are kept 50 ms apart, so it still
+  reaches back 1.45 s, and its two newest a tick apart, since riders are carried by their difference.
+
 What stays outside the tick, after each 50 ms frame: bots' thinking, the archives behind killcams and antilag's rewind
 (which works between its entries), and the client's own scripts, 60 a second.
 
@@ -171,11 +179,36 @@ In Zombies matches under Wine at 100: the script clock was at 4,599 ticks when t
 walked at 20 to 42 units a second in moves of 0.2 to 0.5, an idle player was hit once for 60 and healed, and a match
 ran from its first round to its game over screen. No access violations.
 
+TranZit's bus, traced from its start to its stop at the depot, 2,300 units with two corners: the same road and end, 211
+units a second in both, every point reached within 5 ms of the original's timing until it brakes and 35 ms at the stop.
+It sets off 0.3 s sooner after the map starts; why wasn't looked into.
+
 Still to do before 100 can be the default:
 
 - **A whole Multiplayer match.** The first 40 s of Team Deathmatch against bots was played under Wine at 100: they joined,
   fought and scored, with the script clock at 4,005 ticks at 40.05 s and no access violations. Scorestreaks and dogs
   weren't reached.
-- **Vehicles and helicopters driving.** Converted and checked instruction by instruction, not yet compared with the
-  original on the road.
-- **The host's cost** in a late round: up to five times the game's own work.
+- **Helicopters and driven vehicles.** Converted and checked instruction by instruction, not yet compared with the
+  original in play.
+- **The host's cost** in a late round. With 11 zombies up, the server thread used 90 ms of processor time per second of
+  game at 100, 41 at 20, on a slow test machine: 0.9 ms of each 10. A round with all 24 wasn't measured.
+
+## The other players of an online session (P0170)
+
+P0060's rounds skip a player whose `nextSnapshotTime` hasn't come. For anyone but the host of an online session, three
+limits put that at least 50 ms away (B0248); LAN sessions have none of them:
+
+- `SV_SnapshotRateHeuristic`: 100 ms, or 50 with `sv_rateBoostingEnabled` and upload to spare;
+- the Store's `SV_RateMsec`: 5000 bytes a second;
+- 50 ms for each message past five the player hasn't answered.
+
+With `sv_snapshotRate` above 20 (`enhanced/server_mp/sv_snapshot_send.cpp`) the first two don't apply, and the third
+counts time instead of messages: past 250 ms of unanswered ones, each costs one snapshot's time, up to a second. While
+the host's frames run late, most players have bad pings, or `sv_rateBoostingRecoverTime` since either hasn't passed,
+players are sent to as in the original. The byte budget is per round, so the host's upload grows with the rate.
+
+Measured in a hosted match under Wine at 100, on the host's own player with a remote one's limits
+(`sv_onlineHostSnapshotRateThrottled`): 40 to 42 snapshots a second of game time, against 41 without the limits (the
+software renderer's few frames a second leave no time for more), and 10 while the host counted as struggling. Not
+measured with a second machine. A client keeps 32 snapshots to base the next on, 320 ms of them at 100 a second: a
+player with a longer round trip gets full snapshots instead of changes.

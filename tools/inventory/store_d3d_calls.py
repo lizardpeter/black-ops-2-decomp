@@ -19,6 +19,8 @@ The Store build is LTCG: there is no D3D wrapper layer left, each engine functio
   remove handler                                                            functions release what the loaders made)
   [reg+0xD0] / [reg+0] loads (prim.device,  ID3D11DeviceContext             medium: slot > 42, or the same receiver
   GfxCmdBuf.device), arguments                                              also makes a call only a context has
+  the render targets' views and the capture's  IUnknown                        high (OBJECT_GLOBALS, by their names
+  objects (globals)                                                         in records/names.tsv)
   anything else                             by slot within renderer code    low (listed for review, not guessed)
 
 A function is listed when it has a high-confidence site, when records/names.tsv gives it a gfx_d3d source file, or
@@ -217,10 +219,18 @@ def remove_handlers(pe, base, table_va):
     return out
 
 
+# the exe's own globals that hold Direct3D objects, by their name in records/names.tsv: the pointers' offsets in each
+OBJECT_GLOBALS = {"store_renderTargets": [32 * i + k for i in range(72) for k in (8, 16)],  # colour and depth views
+                  "store_webmCaptureTexture": [0], "store_webmCaptureStaging": [0, 8], "store_webmCaptureView": [0]}
+OBJECTS = {}  # filled in by main: address -> receiver name
+
+
 def classify_receiver(prov):
     """(receiver name, interface, confidence) from a provenance string."""
     if prov.startswith("global:"):
         va = int(prov[7:], 16)
+        if va in OBJECTS:
+            return OBJECTS[va], "IUnknown", "high"
         if va in STATE_GLOBALS:
             return "gfxCmdBufState.prim.device", "ID3D11DeviceContext", "high"
         if DX is not None and DX <= va < DX + DX_SIZE:
@@ -283,6 +293,9 @@ def main():
             if r["build"] == build and r["kind"] == "data" and r["name"] == "dx":
                 global DX
                 DX = int(r["va"], 16)
+            if r["build"] == build and r["kind"] == "data" and r["name"] in OBJECT_GLOBALS:
+                for offset in OBJECT_GLOBALS[r["name"]]:
+                    OBJECTS[int(r["va"], 16) + offset] = r["name"] + (f"+{offset:#x}" if offset else "")
             if r["build"] == build and r["kind"] == "data" and r["name"] == "DB_RemoveXAssetHandler":
                 handler_table = int(r["va"], 16)
     status = {}
@@ -386,6 +399,7 @@ def main():
             conf = conf if conf == "high" else "medium"
         else:
             method = f"slot{slot}"
+            iface = "" if iface == "IUnknown" else iface  # an object whose interface isn't known
         rows.append({"function": f"{fn:X}", "name": names.get(fn, ""), "site": f"{site:X}", "slot": slot,
                      "interface": iface, "method": method, "receiver": recv, "confidence": conf})
     with open(out / "calls.tsv", "w", newline="") as f:
