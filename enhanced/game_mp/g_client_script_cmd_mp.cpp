@@ -1,9 +1,9 @@
 // game_mp/g_client_script_cmd_mp.cpp, enhanced (P0186; Store ZM): a player doesn't start inside another one.
 //
-// Zombies' maps have a place for each of four players to start at. Their script gives the fifth and those after it the
-// first one's (getfreespawnpoint's last line), so with more than four (P0185) players stand in each other. Here, a
-// player who is put where another stands goes to the nearest free place around: one a player can walk to from there in a
-// straight line, with a floor under it. When there is none, and in a match for up to four, all is as it was.
+// Zombies' maps have a place for each of four players to start at. Their script gives the fifth and those after it
+// the first one's (getfreespawnpoint's last line), so with more than four (P0185) players stand in each other. Here,
+// a player who is put where another stands goes to the nearest free place around: one a player can walk to from there
+// in a straight line, with a floor under it. When there is none, and in a match for up to four, all is as it was.
 #if defined(T6_STORE) && defined(T6_STORE_ZM)
 #define T6_SOURCE "game_mp/g_client_script_cmd_mp.cpp"
 #include "enhanced/zombies_players.h"

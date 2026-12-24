@@ -40,11 +40,12 @@
 // Public Match playlists start with one player too (`rule party_minplayers 1`): this service knows no other sessions,
 // so a lobby that needs a second player never starts.
 //
-// Zombies' last playlists are for up to eight players (P0185): a second entry, "..., 8 Players", behind each map's own,
-// which stay at four. `rule party_maxplayers 8` is all that asks for it; the game takes the match's room from it. A search
-// names its playlist, and players on another version of this file don't match, so everyone in a match has the same
-// number. They keep the default of two players at least. Mob of the Dead and Origins have none: with more than four
-// they are reported to break in other clients, and their scripts have not been checked.
+// Zombies' last playlists are for up to eight players (P0185): a second entry, "..., 8 Players", behind each map's
+// own, which stays at four (the two longest names are cut: the menu would wrap them into the description). `rule
+// party_maxplayers 8` is all that asks for it; the game takes the match's room from it. A search names its playlist,
+// and players on another version of this file don't match, so everyone in a match has the same number. They keep the
+// default of two players at least. Mob of the Dead and Origins have none: their scripts count more than the others'
+// to four, and have not been checked.
 #if defined(T6_STORE) || defined(T6_HOST_TEST)
 #include "enhanced/local_service.h"
 
@@ -1464,7 +1465,7 @@ rule party_maxplayers 8
 zm_buried,zclassic,processing,1
 
 playlist 67
-name english "Nacht der Untoten, 8 Players"
+name english "Nacht, 8 Players"
 description english "Up to eight players in one team. Characters appear twice."
 category default
 ranked
@@ -1508,7 +1509,7 @@ rule party_maxplayers 8
 zm_factory,zclassic,factory,1
 
 playlist 71
-name english "Kino der Toten, 8 Players"
+name english "Kino, 8 Players"
 description english "Up to eight players in one team. Characters appear twice."
 category theater
 ranked

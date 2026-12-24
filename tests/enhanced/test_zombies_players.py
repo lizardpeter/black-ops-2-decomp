@@ -193,7 +193,7 @@ def check_places(ctx):
                     p, q = ([float(x) for x in e["origin"].split()] for e in (a, b))
                     assert p[2] == q[2] and 31 <= math.dist(p, q) <= 64.01, (p, q)
                     spots.append(q)
-            broken = text.replace(MAPS[name][-1] + ("2" if name != "zm_cosmodrome" else ""), "gone", 1)
+            broken = text.replace('"' + MAPS[name][-1] + ("2" if name != "zm_cosmodrome" else "") + '"', '"gone"', 1)
             assert start(ctx, name, broken, 8)[0] == broken
 
 
@@ -265,12 +265,14 @@ def check_playlists(ctx):
     assert len({b[0] for b in lists}) == len(lists)
     eight = [b for b in lists if ", 8 Players\"" in b[1]]
     others = {"\n".join(b[1:2] + b[3:]) for b in lists if b not in eight}
-    maps = []
+    maps, short = [], {"Nacht": "Nacht der Untoten", "Kino": "Kino der Toten"}
     for b in eight:
+        name = re.search(r'"(.*), 8 Players"', b[1])[1]
+        assert len(name) <= 13, name      # the menu wraps longer ones into the description
         assert "maxparty 8" in b and "rule party_maxplayers 8" in b
         assert not any("party_minplayers" in line for line in b)
-        four = "\n".join(b[1:2] + b[3:]).replace(", 8 Players", "").replace("maxparty 8", "maxparty 4") \
-            .replace("party_maxplayers 8", "party_maxplayers 4")
+        four = "\n".join(b[1:2] + b[3:]).replace(name + ", 8 Players", short.get(name, name)) \
+            .replace("maxparty 8", "maxparty 4").replace("party_maxplayers 8", "party_maxplayers 4")
         assert four in others or four.replace("maxplayers 4", "maxplayers 4\nrule party_minplayers 1") in others, b
         maps.append(b[-1].split(",")[0])
     assert len(eight) == 16 and not {"zm_prison", "zm_tomb"} & set(maps), maps
