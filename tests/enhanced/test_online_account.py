@@ -34,6 +34,7 @@ class Server:
     def __init__(self, title):
         self.title, self.time, self.last, self.run = title, 500_000, 0, RUN
         self.key, self.files, self.log, self.statuses, self.up = None, {}, [], [], True
+        self.messages = []
 
     def get(self, path):
         assert path == "/v1/time", path
@@ -74,6 +75,10 @@ class Server:
         if (service, task) == (0xF0, 4):
             return 200, struct.pack("<II", 0, len(FRIENDS)) + b"".join(
                 struct.pack("<QBI", *f[:3]) + f[3] + b"\0" for f in FRIENDS)
+        if (service, task) == (0xF0, 5):
+            waiting, self.messages = self.messages, []
+            return 200, struct.pack("<II", 0, len(waiting)) + b"".join(
+                struct.pack("<Q", user) + name + b"\0" + data for user, name, data in waiting)
         return 200, struct.pack("<II", 0, 3) + b"rows"
 
 
@@ -404,4 +409,29 @@ def check_friends(ctx):
     assert sum(entry[:2] == (0xF0, 4) for entry in server.log) == 1 and server.log[-1][2] == b"*"
 
 
-CHECKS = [check_signing_in, check_no_account, check_files, check_friends]
+def check_messages(ctx):
+    """P0184: what the server has for the player is given on once each, in order, and only messages about parties."""
+    server = Server(title(ctx))
+    game = Game(ctx, server)
+    size = 0x62
+    party = [b"1f" + bytes([n]) * (size - 2) for n in range(10)]
+
+    def take():
+        got = game.call("TakePlayerMessage@LocalService", [bytes(8 + 16 + size + 6)], "bool")
+        user, name, data = struct.unpack_from(f"<Q16s{size}s", got[1][0])
+        return (user, name.rstrip(b"\0"), data) if got[0] else None
+    assert take() is None                                       # not signed in
+    assert game.sign_in()
+    server.messages = [(USER + 1, b"Alpha", party[0]), (USER + 2, b"Bravo", b"1l" + party[1][2:]),
+                       (USER + 3, b"Charlie the 3rd", party[2])]
+    game.call("OnlineAccount_AskMessages", ret="void")
+    assert [take(), take(), take()] == [(USER + 1, b"Alpha", party[0]), (USER + 3, b"Charlie the 3rd", party[2]), None]
+    server.messages = [(USER + 1, b"Alpha", m) for m in party]
+    game.call("OnlineAccount_AskMessages", ret="void")
+    assert [m and m[2] for m in (take() for _ in range(9))] == party[:8] + [None]
+    server.messages = [(USER + 1, b"A name that is too long", party[0])]
+    game.call("OnlineAccount_AskMessages", ret="void")
+    assert take() is None
+
+
+CHECKS = [check_signing_in, check_no_account, check_files, check_friends, check_messages]

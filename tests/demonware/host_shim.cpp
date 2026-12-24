@@ -68,6 +68,13 @@ bool OnlineTask(u8 service, u8 task, const u8 *p, unsigned n, core::Reply &r)
 }
 bool AccountTask(u8, u8, const u8 *, unsigned, core::Reply &) { return false; }
 bool OnlineServer() { return false; }
+static PlayerMessage s_message;  // the one that waits, when it has a sender
+bool TakePlayerMessage(PlayerMessage &message)
+{
+	message = s_message;
+	s_message.sender = 0;
+	return message.sender != 0;
+}
 void OnlineFileChanged(const char *, const char *, u8) {}
 void OnlineFileFlush(const char *, const char *) {}
 int OnlineFileFetch(u64, const char *, const char *, u8 *, unsigned) { return -1; }
@@ -198,4 +205,11 @@ extern "C" int TestHandshake(const u8 *hello, const u8 *frame, unsigned size, Lo
 extern "C" int TestHandleFrame(LocalService::Session *session, const u8 *frame, unsigned size, u8 *reply)
 {
 	return LocalService::HandleFrame(*session, frame, size, reply);
+}
+
+extern "C" int TestPushFrame(LocalService::Session *session, const LocalService::PlayerMessage *message, u8 *frame)
+{
+	if (message)
+		LocalService::s_message = *message;
+	return LocalService::PushFrame(*session, frame);
 }

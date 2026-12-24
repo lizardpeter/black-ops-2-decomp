@@ -56,6 +56,7 @@ extern "C" __declspec(dllimport) int WINAPI bind(SOCKET, const void *, int);
 extern "C" __declspec(dllimport) int WINAPI listen(SOCKET, int);
 extern "C" __declspec(dllimport) SOCKET WINAPI accept(SOCKET, void *, int *);
 extern "C" __declspec(dllimport) int WINAPI recv(SOCKET, char *, int, int);
+extern "C" __declspec(dllimport) int WINAPI select(int, void *, void *, void *, const void *);
 extern "C" __declspec(dllimport) int WINAPI send(SOCKET, const char *, int, int);
 extern "C" __declspec(dllimport) int WINAPI setsockopt(SOCKET, int, int, const char *, int);
 extern "C" __declspec(dllimport) int WINAPI closesocket(SOCKET);
@@ -238,6 +239,21 @@ void Timeouts(SOCKET s, DWORD receiveMs)
 	setsockopt(s, solSocket, soSndTimeo, reinterpret_cast<const char *>(&sendMs), sizeof(sendMs));
 }
 
+// Whether something can be read, or the client is gone, within a quarter of a second: 1 or 0, and -1 for an error
+int Readable(SOCKET s)
+{
+	struct
+	{
+		unsigned count;
+		SOCKET sockets[1];
+	} set{1, {s}};
+	const struct
+	{
+		long seconds, microseconds;
+	} wait{0, 250 * 1000};
+	return select(0, &set, nullptr, nullptr, &wait);
+}
+
 DWORD WINAPI Connection(void *argument)
 {
 	const SOCKET s = SOCKET(argument);
@@ -255,9 +271,14 @@ DWORD WINAPI Connection(void *argument)
 		{
 			LocalDemonware_Trace("T6 Demonware: lobby connection authenticated\n");
 			Timeouts(s, 0);
-			while (ReadFrame(s, frame, size))
+			for (;;)
 			{
-				const int n = LocalService::HandleFrame(session, frame, size, reply);
+				const int waits = Readable(s);
+				if (waits < 0 || (waits && !ReadFrame(s, frame, size)))
+					break;
+				// nothing asked for the moment: what others have sent the player
+				const int n = waits ? LocalService::HandleFrame(session, frame, size, reply)
+				                    : LocalService::PushFrame(session, reply);
 				if (n < 0 || (n > 0 && !SendAll(s, reply, unsigned(n))))
 					break;
 			}

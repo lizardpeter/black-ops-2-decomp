@@ -40,6 +40,7 @@ struct OnlineFriend
 	char name[16];
 };
 int OnlineAccount_Friends(OnlineFriend *out, int capacity);
-void OnlineAccount_AskFriends();  // the account's thread's part of it
+void OnlineAccount_AskFriends();   // the account's thread's part of it
+void OnlineAccount_AskMessages();  // that thread's too: what other players have sent (P0184)
 // Whether the game may send to other players: once OnlineService_PublicAddress had an answer.
 bool OnlineService_Active();

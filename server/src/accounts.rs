@@ -5,7 +5,8 @@
 //! the first key that comes with it. The store is one SQLite file.
 
 use crate::buffer::{put_blob, put_i32, put_i64, put_string, put_u32, put_u64, Reader};
-use crate::matchmaking::{Answer, Client};
+use crate::matchmaking::{Answer, Client, Reach};
+use crate::messages::{self, Messages};
 use p256::ecdsa::signature::Verifier;
 use p256::ecdsa::{Signature, VerifyingKey};
 use rusqlite::{params, Connection, OptionalExtension};
@@ -18,8 +19,10 @@ const SIGN_IN: u8 = 1;
 const PUT: u8 = 2;
 const GET: u8 = 3;
 const LIST_FRIENDS: u8 = 4;
-/// Demonware's: bdStats, bdProfiles, bdRichPresence
+const GET_MESSAGES: u8 = 5;
+/// Demonware's: bdStats, bdMessaging, bdProfiles, bdRichPresence
 const STATS: u8 = 0x04;
+const MESSAGING: u8 = 0x06;
 const PROFILES: u8 = 0x08;
 const PRESENCE: u8 = 0x44;
 
@@ -45,6 +48,7 @@ const FILES_SIZE: i64 = 4 << 20;
 const DEVICES: i64 = 4;
 const ACCOUNTS_AN_HOUR: u32 = 10;
 const REQUESTS_A_MINUTE: u32 = 600;
+const MESSAGES_A_MINUTE: u32 = 60;
 
 /// The game's files the server also reads (enhanced/demonware/local_leaderboards.cpp, local_profiles.cpp)
 const LEADERBOARDS: &str = "fileshare/leaderboards";
@@ -152,6 +156,8 @@ pub struct Accounts {
     present: HashMap<u64, Present>,
     made: Limit<std::net::Ipv4Addr>,
     asked: Limit<std::net::Ipv4Addr>,
+    messages: Messages,
+    sent: Limit<u64>,
 }
 
 const SCHEMA: &str = "
@@ -202,6 +208,8 @@ impl Accounts {
             present: HashMap::new(),
             made: Limit::new(ACCOUNTS_AN_HOUR, Duration::from_secs(3600)),
             asked: Limit::new(REQUESTS_A_MINUTE, Duration::from_secs(60)),
+            messages: Messages::default(),
+            sent: Limit::new(MESSAGES_A_MINUTE, Duration::from_secs(60)),
         })
     }
 
@@ -246,6 +254,7 @@ impl Accounts {
         &mut self,
         request: &Request,
         from: std::net::Ipv4Addr,
+        reach: Reach,
         now: Instant,
     ) -> Result<Result<Answer, u32>, Refusal> {
         if !self.asked.allows(from, now) {
@@ -284,7 +293,7 @@ impl Accounts {
             return Ok(Ok(Answer { count: 1, results: name.into_bytes() }));
         }
         self.seen(request, now);
-        self.answer(request, now)
+        self.answer(request, reach, now)
     }
 
     fn seen(&mut self, request: &Request, now: Instant) {
@@ -324,12 +333,19 @@ impl Accounts {
         Ok(given)
     }
 
-    fn answer(&mut self, request: &Request, now: Instant) -> Result<Result<Answer, u32>, Refusal> {
+    fn answer(&mut self, request: &Request, reach: Reach, now: Instant) -> Result<Result<Answer, u32>, Refusal> {
         let malformed = Ok(Err(crate::HANDLE_TASK_FAILED));
         let mut r = Reader::new(request.payload);
         let answer = match (request.service, request.task) {
             (ACCOUNT, PUT) => return self.put(request.user, request.payload),
             (ACCOUNT, GET) => return self.get(request.user, request.payload),
+            (ACCOUNT, GET_MESSAGES) => Some(self.get_messages(request, now)?),
+            (MESSAGING, 0x12) => {
+                if !self.sent.allows(request.user, now) {
+                    return Err(Refusal::TooMany);
+                }
+                self.send_message(request, reach, now)
+            }
             (ACCOUNT, LIST_FRIENDS) => self.friends(request.user, request.payload, now)?,
             (STATS, 3) => self.rows_of(&mut r)?,
             (STATS, 4) => self.rows_by_rank(&mut r)?,
@@ -546,6 +562,36 @@ impl Accounts {
         Ok(Some(answer))
     }
 
+    /// sendGlobalInstantMessages: to those of the players who are on, in the same game
+    fn send_message(&mut self, request: &Request, reach: Reach, now: Instant) -> Option<Answer> {
+        let (data, to) = messages::read(request.payload, reach)?;
+        for user in to {
+            let on = self.present.get(&user).is_some_and(|p| now.duration_since(p.seen) < PRESENT);
+            if on && user != request.user {
+                self.messages.send(request.client.title, request.user, user, data, now);
+            }
+        }
+        Some(Answer { count: 0, results: Vec::new() })
+    }
+
+    /// The messages for the player, once: for each the sender's user ID, name with a zero, and the message
+    fn get_messages(&mut self, request: &Request, now: Instant) -> rusqlite::Result<Answer> {
+        let mut answer = Answer { count: 0, results: Vec::new() };
+        for m in self.messages.take(request.client.title, request.user, now) {
+            let name: Option<String> = self
+                .store
+                .query_row("SELECT name FROM accounts WHERE id = ?1", [m.sender as i64], |r| r.get(0))
+                .optional()?;
+            let Some(name) = name else { continue };
+            answer.results.extend(m.sender.to_le_bytes());
+            answer.results.extend(name.as_bytes());
+            answer.results.push(0);
+            answer.results.extend(m.data);
+            answer.count += 1;
+        }
+        Ok(answer)
+    }
+
     fn set_presence(&mut self, user: u64, r: &mut Reader) -> Option<Answer> {
         r.u64()?; // always 0: the player's own
         let presence = r.blob().filter(|b| b.len() <= 32)?;
@@ -648,7 +694,8 @@ mod tests {
         }
 
         fn send(&mut self, body: &[u8]) -> Result<Result<Answer, u32>, Refusal> {
-            self.a.task(&Request::read(body).ok_or(Refusal::Malformed)?, HOME, self.now)
+            let reach = Reach { ip: HOME, heard: &|_| false };
+            self.a.task(&Request::read(body).ok_or(Refusal::Malformed)?, HOME, reach, self.now)
         }
 
         fn ask(&mut self, user: u64, n: u8, what: (u8, u8), payload: &[u8]) -> Result<Result<Vec<u8>, u32>, Refusal> {
@@ -849,6 +896,44 @@ mod tests {
         t.time += 101_000;
         let answer = t.ask(BOB, 2, (PRESENCE, 2), &ask).unwrap().unwrap();
         assert_eq!(answer[..2], [1, 0]);
+    }
+
+    #[test]
+    fn messages_reach_the_other_once() {
+        let mut t = Test::new();
+        t.sign_in(ALICE, 1, "Alice").unwrap();
+        t.sign_in(BOB, 2, "Bob").unwrap();
+        let send = |t: &mut Test, kind: u8, what: u8, size: usize, to: &[u64]| {
+            let mut message = vec![0x31, kind, what, 0, 0, 0];
+            message.resize(size, 5);
+            let mut payload = Vec::new();
+            put_blob(&mut payload, &message);
+            to.iter().for_each(|u| put_u64(&mut payload, *u));
+            t.ask(ALICE, 1, (MESSAGING, 0x12), &payload)
+        };
+        let get = |t: &mut Test, user, n| t.ask(user, n, (ACCOUNT, GET_MESSAGES), &[]).unwrap().unwrap();
+        // a request, sent twice, and an answer, whose public address becomes the one it came from
+        for what in [0, 0, 1] {
+            send(&mut t, 0x66, what, messages::SIZE, &[BOB, ALICE, 77]).unwrap().unwrap();
+        }
+        let got = get(&mut t, BOB, 2);
+        let one = 8 + 6 + messages::SIZE;
+        assert_eq!(got.len(), 2 * one);
+        assert_eq!(got[..14], [&ALICE.to_le_bytes()[..], b"Alice\0"].concat());
+        assert_eq!((got[14..20].to_vec(), got[one + 16]), (vec![0x31, 0x66, 0, 0, 0, 0], 1));
+        assert!(got[20..one].iter().all(|b| *b == 5) && got[one..].windows(4).any(|w| w == HOME.octets()));
+        assert!(get(&mut t, BOB, 2).is_empty() && get(&mut t, ALICE, 1).is_empty());
+        // nothing that another game would do something else for
+        for (kind, what, size) in [(0x6C, 0, messages::SIZE), (0x66, 3, messages::SIZE), (0x66, 0, 90)] {
+            assert_eq!(send(&mut t, kind, what, size, &[BOB]).unwrap(), Err(crate::HANDLE_TASK_FAILED));
+        }
+        assert!(send(&mut t, 0x66, 0, messages::SIZE, &[]).unwrap().is_err());
+        send(&mut t, 0x66, 2, messages::SIZE, &[BOB]).unwrap().unwrap();
+        t.now += Duration::from_secs(61);
+        t.time += 61_000;
+        assert!(get(&mut t, BOB, 2).is_empty()); // too old
+        let many = (0..=MESSAGES_A_MINUTE).map(|_| send(&mut t, 0x66, 2, messages::SIZE, &[BOB])).find(Result::is_err);
+        assert_eq!(many, Some(Err(Refusal::TooMany)));
     }
 
     #[test]

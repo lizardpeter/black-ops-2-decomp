@@ -42,6 +42,16 @@ pub struct Reach<'a> {
     pub heard: &'a dyn Fn(SocketAddrV4) -> bool,
 }
 
+/// Nobody can send other players to an address where there is no game: a host's public address (in its bdCommonAddr)
+/// is one its game was just heard from, or else the one the request came from
+pub fn public_host(host: &mut [u8], reach: Reach) {
+    let said: [u8; 4] = host[PUBLIC_IP].try_into().unwrap();
+    let port = u16::from_le_bytes([host[PUBLIC_IP.end], host[PUBLIC_IP.end + 1]]);
+    if !(reach.heard)(SocketAddrV4::new(said.into(), port)) {
+        host[PUBLIC_IP].copy_from_slice(&reach.ip.octets());
+    }
+}
+
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub enum Error {
     /// The payload isn't one the game sends
@@ -88,12 +98,7 @@ struct Info {
 impl Info {
     fn read(r: &mut Reader, reach: Reach) -> Option<Self> {
         let mut host: [u8; COMMON_ADDRESS] = r.blob()?.try_into().ok()?;
-        // Nobody can send other players to an address where there is no game
-        let said: [u8; 4] = host[PUBLIC_IP].try_into().unwrap();
-        let port = u16::from_le_bytes([host[PUBLIC_IP.end], host[PUBLIC_IP.end + 1]]);
-        if !(reach.heard)(SocketAddrV4::new(said.into(), port)) {
-            host[PUBLIC_IP].copy_from_slice(&reach.ip.octets());
-        }
+        public_host(&mut host, reach);
         let (game_type, max_players) = (r.u32()?, r.u32()?);
         let before = r.rest();
         r.u64()?; // the security ID

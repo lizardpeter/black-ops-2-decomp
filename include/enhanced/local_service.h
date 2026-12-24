@@ -86,6 +86,16 @@ bool OnlineTask(u8 service, u8 task, const u8 *p, unsigned n, core::Reply &r);
 // The same for a task about the players' accounts (enhanced/demonware/online_account.cpp), signed as the player's:
 // false too when the player isn't signed in.
 bool AccountTask(u8 service, u8 task, const u8 *p, unsigned n, core::Reply &r);
+// A message from another player's game (P0184) that waits for this one, once: an invitation, or a request to join and
+// the answer to it. False when there is none.
+constexpr unsigned playerMessageSize = 2 + 0x60;
+struct PlayerMessage
+{
+	u64 sender;
+	char name[16];
+	u8 data[playerMessageSize];
+};
+bool TakePlayerMessage(PlayerMessage &message);
 // Whether there is an online server. The first time this asks it, which can take some seconds.
 bool OnlineServer();
 // The server's copies of the player's files. A name is profileFiles or fileshareFiles and the file's own.
@@ -156,4 +166,8 @@ bool Handshake(const u8 hello[8], const u8 *frame, unsigned size, Session &sessi
 // One lobby frame (after its length) from an authenticated client: the bytes to send back (0 for none), or -1 to
 // close the connection. `reply` holds frameLimit + 4 bytes.
 int HandleFrame(Session &session, const u8 *frame, unsigned size, u8 *reply);
+
+// What the service has to say to that client without having been asked: the bytes to send, 0 for nothing. `frame` holds
+// frameLimit + 4 bytes.
+int PushFrame(Session &session, u8 *frame);
 }  // namespace LocalService

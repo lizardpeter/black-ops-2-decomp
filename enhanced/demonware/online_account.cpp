@@ -133,7 +133,7 @@ bool Sign(const u8 *data, unsigned size, u8 signature[signatureSize])
 
 // ---- requests ----
 constexpr u8 accountService = 0xF0;
-enum : u8 { signIn = 1, putFile = 2, getFile = 3, listFriends = 4 };
+enum : u8 { signIn = 1, putFile = 2, getFile = 3, listFriends = 4, getMessages = 5 };
 constexpr unsigned headSize = 4 + 4 + onlineTokenSize + 2 + 8 + 16 + 8, largest = 128 * 1024;
 
 CRITICAL_SECTION s_requests;  // one at a time: the server takes them in the order of their times
@@ -373,6 +373,49 @@ void OnlineAccount_AskFriends()
 
 namespace
 {
+// ---- messages from other players ----
+constexpr unsigned maxMessages = 8;
+constexpr u64 messagesEveryMs = 1500;
+PlayerMessage s_messages[maxMessages];  // under Lock()
+unsigned s_messageCount;
+u64 s_messagesAsked;
+
+}  // namespace
+
+// The server gives each once, and keeps only messages about parties (server/src/messages.rs). Here too nothing else
+// goes on: the game would do other things for other kinds, console commands among them.
+void OnlineAccount_AskMessages()
+{
+	unsigned status;
+	EnterCriticalSection(&s_requests);
+	const int size = Request(accountService, getMessages, nullptr, 0, status);
+	if (size > 8 && !core::U32(s_buffer))
+	{
+		const u8 *p = s_buffer + 8, *const end = s_buffer + size;
+		Lock();
+		while (end - p > 8)
+		{
+			PlayerMessage m{};
+			m.sender = core::U64(p);
+			p += 8;
+			unsigned n = 0;
+			while (p + n < end && p[n])
+				++n;
+			if (n >= sizeof(m.name) || end - p < int(n + 1 + playerMessageSize))
+				break;
+			memcpy(m.name, p, n);
+			memcpy(m.data, p + n + 1, playerMessageSize);
+			p += n + 1 + playerMessageSize;
+			if (m.data[0] == 0x31 && m.data[1] == 0x66 && s_messageCount < maxMessages)
+				s_messages[s_messageCount++] = m;
+		}
+		Unlock();
+	}
+	LeaveCriticalSection(&s_requests);
+}
+
+namespace
+{
 // ---- signing in ----
 // True when that is settled: signed in, or no account here for good
 bool SignIn()
@@ -431,11 +474,16 @@ DWORD WINAPI Worker(void *)
 {
 	if (!OnlineAccount_SignIn())
 		return 0;
-	constexpr DWORD pause[] = {2000, 100, 30 * 1000};  // by what became of the last
+	constexpr DWORD pause[] = {500, 100, 30 * 1000};  // by what became of the last
 	for (;;)
 	{
 		if (_InterlockedExchange(&s_friendsWanted, 0))
 			OnlineAccount_AskFriends();
+		if (GetTickCount64() - s_messagesAsked >= messagesEveryMs)
+		{
+			OnlineAccount_AskMessages();
+			s_messagesAsked = GetTickCount64();
+		}
 		Sleep(pause[SendFile(nullptr)]);
 	}
 }
@@ -487,6 +535,21 @@ void OnlineAccount_Start()
 
 namespace LocalService
 {
+bool TakePlayerMessage(PlayerMessage &message)
+{
+	if (s_state != SignedIn)
+		return false;
+	Lock();
+	const bool any = s_messageCount != 0;
+	if (any)
+	{
+		message = s_messages[0];
+		memmove(s_messages, s_messages + 1, --s_messageCount * sizeof(*s_messages));
+	}
+	Unlock();
+	return any;
+}
+
 bool AccountTask(u8 service, u8 task, const u8 *p, unsigned n, core::Reply &r)
 {
 	if (!Ready(false))

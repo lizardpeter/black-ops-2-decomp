@@ -8,6 +8,7 @@ mod buffer;
 mod groups;
 mod introducer;
 mod matchmaking;
+mod messages;
 
 use accounts::{Accounts, Refusal, Request};
 use axum::body::Bytes;
@@ -193,7 +194,12 @@ async fn account(
     let request = Request::read(&body).ok_or(StatusCode::BAD_REQUEST)?;
     let what = (request.service, request.task);
     // (the store is a file: no task waits for another's turn on it)
-    let answer = tokio::task::block_in_place(|| server.accounts.lock().unwrap().task(&request, ip, Instant::now()));
+    let answer = tokio::task::block_in_place(|| {
+        let now = Instant::now();
+        let known = server.introducer.lock().unwrap().known_as(ip);
+        let reach = Reach { ip: known, heard: &|address| server.introducer.lock().unwrap().seen(address, now) };
+        server.accounts.lock().unwrap().task(&request, ip, reach, now)
+    });
     if server.verbose {
         let outcome = match &answer {
             Ok(Ok(a)) => format!("{} results, {} bytes", a.count, a.results.len()),

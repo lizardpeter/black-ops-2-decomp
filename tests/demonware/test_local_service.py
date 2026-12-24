@@ -646,6 +646,23 @@ def check_player_counts(svc, key):
     print("player counts: the online server's, or the local player's", flush=True)
 
 
+def check_push(svc, key):
+    """P0184: another player's message is a push frame (2) of kind 0x15, once: the sender, its name, the message."""
+    session = C.create_string_buffer(struct.pack("<Q", 1) + key)
+    data = b"1f" + bytes(range(0x60))
+    message = struct.pack("<Q16s", 0x9000012345678, b"Bravo") + data
+    svc.p.random = bytearray([5, 6, 7, 8])
+    size = svc.lib.TestPushFrame(session, message, svc.reply)
+    frame = svc.reply.raw[:size]
+    assert frame[:9] == struct.pack("<IB", size - 4, 1) + bytes([5, 6, 7, 8]), frame[:9].hex()
+    want = (b"\xef\xbe\xad\xde\x02" + b"\x08" + struct.pack("<I", 0x15) + b"\x0a" + struct.pack("<Q", 0x9000012345678) +
+            b"\x10Bravo\0" + b"\x13\x08" + struct.pack("<I", len(data)) + data)
+    plain = decrypt_reply(key, frame)
+    assert plain == want + bytes(-len(want) % 8), plain.hex()
+    assert svc.lib.TestPushFrame(session, None, svc.reply) == 0
+    print("push: another player's message, once", flush=True)
+
+
 def check_fileshare(svc, key):
     """The fileshare end to end: a custom game saved (preUpload, the PUT, postUpload), listed, downloaded, its
     summary put and fetched, then deleted, each as the client asks; and the HTTP side's paths."""
@@ -1168,6 +1185,7 @@ def main(exe, write=False):
         check_motd()
         check_codtv()
         check_player_counts(svc, traffic.KEY)
+        check_push(svc, traffic.KEY)
         check_fileshare(svc, traffic.KEY)
         check_films(svc, traffic.KEY)
         check_leaderboards(svc, traffic.KEY)

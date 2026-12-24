@@ -569,6 +569,11 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 		r.status = BD_NO_ERROR, r.count = 0, r.results.size = 0;
 		QueryPresence(p, n, r);
 	}
+	else if (service == 0x06 && task == 0x12)
+	{
+		if (!AccountTask(service, task, p, n, r))
+			r.status = BD_SERVICE_NOT_AVAILABLE;
+	}
 	else if (service == 0x51 && (task == 2 || task == 6 || task == 8))
 		return;  // the local profile has no league teams or team members
 	else if (service == 0x37)
@@ -650,6 +655,24 @@ void Iv8(const u8 seed[4], u8 iv[8])
 	u8 full[24];
 	InitialVector(U32(seed), full);
 	memcpy(iv, full, 8);
+}
+
+// Encrypts what out has written from frame + 9 on, with the head of a frame before it: the frame's size, or -1
+int Seal(const Session &session, u8 *frame, Out &out)
+{
+	u8 seed[4], iv[8];
+	while (out.ok && out.size % 8)
+		out.Byte(0);
+	if (!out.ok || !Random(seed, 4))
+		return -1;
+	Iv8(seed, iv);
+	if (!TripleDesCbc(true, session.key, iv, frame + 9, out.size))
+		return -1;
+	Out head{frame, 0, 9};
+	head.U32(5 + out.size);
+	head.Byte(1);
+	head.Bytes(seed, 4);
+	return int(9 + out.size);
 }
 }  // namespace
 
@@ -776,12 +799,6 @@ int HandleFrame(Session &session, const u8 *frame, unsigned size, u8 *reply)
 
 	// The reply: the magic word, a typed transaction ID and status, the task, then the results' count (twice,
 	// typed) and the results
-	u8 seed[4];
-	if (!Random(seed, 4))
-	{
-		Free(results);
-		return -1;
-	}
 	Lock();
 	const u64 transaction = ++s_nextTransaction;
 	Unlock();
@@ -806,17 +823,9 @@ int HandleFrame(Session &session, const u8 *frame, unsigned size, u8 *reply)
 		}
 	}
 	Free(results);
-	while (out.ok && out.size % 8)
-		out.Byte(0);
-	if (!out.ok)
+	const int frameSize = Seal(session, reply, out);
+	if (frameSize < 0)
 		return -1;
-	Iv8(seed, iv);
-	if (!TripleDesCbc(true, session.key, iv, reply + 9, out.size))
-		return -1;
-	Out head{reply, 0, 9};
-	head.U32(5 + out.size);
-	head.Byte(1);
-	head.Bytes(seed, 4);
 	char event[96] = "T6 Demonware: lobby task ";
 	static const char hex[] = "0123456789abcdef";
 	char *e = event + strlen(event);
@@ -824,7 +833,31 @@ int HandleFrame(Session &session, const u8 *frame, unsigned size, u8 *reply)
 	*e++ = hex[id >> 4], *e++ = hex[id & 15];
 	strcpy(e, r.status ? " failed\n" : " answered\n");
 	Trace(event);
-	return int(9 + out.size);
+	return frameSize;
+}
+
+int PushFrame(Session &session, u8 *frame)
+{
+	PlayerMessage message;
+	if (!TakePlayerMessage(message))
+		return 0;
+	// a push message (2) of the kind onGlobalInstantMessage: the sender's user ID and name, and the message
+	Out out{frame + 9, 0, frameLimit - 5};
+	out.U32(0xDEADBEEF);
+	out.Byte(2);
+	out.Byte(core::typeUInt32);
+	out.U32(0x15);
+	out.Byte(10);
+	out.U64(message.sender);
+	out.Byte(16);
+	out.Text(message.name);
+	out.Byte(0);
+	out.Byte(19);
+	out.Byte(core::typeUInt32);
+	out.U32(sizeof(message.data));
+	out.Bytes(message.data, sizeof(message.data));
+	Trace("T6 Demonware: a message from another player\n");
+	return Seal(session, frame, out);
 }
 }  // namespace LocalService
 #endif
