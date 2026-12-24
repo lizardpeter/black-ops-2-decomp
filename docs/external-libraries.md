@@ -75,6 +75,9 @@ The packets are Opus's own, so voice works only between players on the enhanced 
 **libtomcrypt and libtommath (P0140).** Players' games agree on a session key through five libtomcrypt functions, which
 `enhanced/demonware/ecc.cpp` replaces together. `external/config/libtom/` holds the options (the P-224 curve and what it
 needs, nothing else), the random numbers from `bcrypt.dll`, and `ecc_t6.c`, which also checks a peer's key more strictly.
+1.18.2 has an error of its own on Windows: two of its decoders add a length of up to four bytes to a position in 32 bits,
+so a peer's key with a length near 4 GB passed the check and was read to the end of memory, where 1.17 refuses it.
+`der_lengths.c` checks that length first; upstream's files are unmodified.
 The exe's other uses stay: the Tiger hash and the AES and Blowfish ciphers of the YouTube login, whose code in 1.18.2 is
 1.17's (only their self-tests changed), and the Yarrow generator, which nothing draws from now.
 

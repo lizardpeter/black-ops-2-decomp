@@ -336,7 +336,8 @@ sound exactly the same: FLAC is lossless. [Details](external-libraries.md#curren
 
 **P0140, the key exchange between players.** Two games that connect agree on a key, starting from one the other player
 sends. That code is now libtomcrypt 1.18.2's, not 2007's, and it refuses a key that isn't written exactly right. It still
-works with players on the original game.
+works with players on the original game. Until December 2026 a key with an impossible length could make the enhanced game
+read through memory and crash; the original game refuses such a key, and so does the enhanced one now.
 
 **P0141, movies and the video stream.** The `.webm` movies are decoded by libvpx 1.17.0 instead of 1.1.0 from 2012. The
 pictures are exactly the same. The encoder behind the game's video stream is the new one too, and takes 12 to

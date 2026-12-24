@@ -5,7 +5,8 @@ enhanced run the exe's five libtomcrypt functions jump to the DLL's, as the load
 test's, so a run can be repeated and its private key is known. A P-224 of the test's own checks the results.
 - a key and a secret are the right ones, and the original and the enhanced agree on a secret in both directions;
 - a key takes the room the game has for one, 0x28 bytes, and what follows it stays;
-- keys that are damaged, off the curve, out of range or private are refused, and nothing is leaked.
+- keys that are damaged, off the curve, out of range or private are refused, and nothing is leaked;
+- keys with lengths that wrap around in 32 bits are refused by both.
 """
 import hashlib
 import random
@@ -223,6 +224,24 @@ def read(data):
     return (x, y) if 0 <= x < P and 0 <= y < P and on_curve(x, y) and data == packet(x, y) else None
 
 
+def wrapping(good):
+    """Keys with a length near 4 GB, which added to a position in 32 bits comes out small (der_lengths.c)."""
+    out = []
+    for end in (0xFF, 0xFA, 0xF8, 0xF0):
+        size = b"\x84\xFF\xFF\xFF" + bytes([end])
+        out += [b"\x30" + size + good[2:96], good[:3] + size + good[4:96], good[:7] + size + good[8:96],
+                good[:10] + size + good[11:96], good[:10] + size + good[15:]]
+    return out
+
+
+def check_lengths_that_wrap(ctx):
+    """1.18.2 alone read on to the end of memory for one of these; the original refuses them all."""
+    keys = wrapping(packet(*times(12345, G)))
+    for enhanced in (False, True):
+        _, _, answers = exchange(ctx, enhanced, "wrap", keys)
+        assert all(a == (0, b"\xEE" * 28) for a in answers), (enhanced, answers)
+
+
 def check_bad_keys_are_refused(ctx):
     rnd = random.Random(141)
     x, y = times(rnd.randrange(1, N), G)
@@ -230,6 +249,7 @@ def check_bad_keys_are_refused(ctx):
     bad = [bytes(100), b"\xFF" * 100, packet(x, y ^ 1), packet(0, 0), packet(x + P, y), packet(x, y + P), packet(x - P, y),
            packet(x, y, size=24), packet(x, y, size=0), packet(x, y, size=2 ** 31), packet(x, y, private=5),
            packet(x, y, flags=b"\0")]
+    bad += wrapping(good)
     for _ in range(150):
         p = bytearray(good)
         for _ in range(rnd.randrange(1, 4)):
@@ -250,4 +270,5 @@ def check_bad_keys_are_refused(ctx):
     assert refused > 150, refused
 
 
-CHECKS = [check_right_keys_and_secrets, check_agrees_with_the_original, check_bad_keys_are_refused]
+CHECKS = [check_right_keys_and_secrets, check_agrees_with_the_original, check_lengths_that_wrap,
+          check_bad_keys_are_refused]
