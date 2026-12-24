@@ -4291,4 +4291,14 @@ t6mp_msstore	14023D330	matches	src/EffectsCore/fx_draw_store.cpp	fx_elemsetupCal
 t6mp_msstore	1402430A0	matches	src/EffectsCore/fx_draw_store.cpp	fx_add_markCallback; tests/differential/test_cgame_store.py
 t6mp_msstore	14056E1B0	matches	src/sound/snd_public_async_store.cpp	SND_CommandPush; tests/differential/test_cgame_store.py
 t6mp_msstore	140571700	matches	src/sound/snd_public_async_store.cpp	SND_FindAliasId; tests/differential/test_cgame_store.py
+t6mp_msstore	1400C72B0	matches	src/cgame/cg_camerashake_store.cpp	CG_UpdateCameraShake; tests/differential/test_cgame_store.py
+t6mp_msstore	1400C73D0	matches	src/cgame/cg_camerashake_store.cpp	CG_StartShakeCamera; tests/differential/test_cgame_store.py
+t6mp_msstore	1400C7540	matches	src/cgame/cg_camerashake_store.cpp	CG_ShakeCamera; tests/differential/test_cgame_store.py
+t6mp_msstore	1400CF0B0	matches	src/cgame_mp/cg_consolecmds_mp_store.cpp	CG_ShellShock_f; tests/differential/test_cgame_store.py
+t6mp_msstore	1400FCB20	matches	src/cgame_mp/cg_killcam_dof_store.cpp	CG_UpdateTurretKillCamDof; tests/differential/test_cgame_store.py
+t6mp_msstore	1400FD770	matches	src/cgame_mp/cg_killcam_dof_store.cpp	CG_UpdateHelicopterKillCamDof; tests/differential/test_cgame_store.py
+t6mp_msstore	1400FDBB0	matches	src/cgame_mp/cg_killcam_dof_store.cpp	CG_UpdateScriptedKillCamDof; tests/differential/test_cgame_store.py
+t6mp_msstore	1400FE0A0	matches	src/cgame_mp/cg_killcam_dof_store.cpp	CG_UpdateDestructibleKillCamDof; tests/differential/test_cgame_store.py
+t6mp_msstore	140129DA0	matches	src/universal/com_color_store.cpp	Byte4PackRgba; tests/differential/test_cgame_store.py
+t6mp_msstore	140155270	matches	src/cgame_mp/cg_client_dvars_store.cpp	CG_SetClientDvarFromServer; tests/differential/test_cgame_store.py
 t6zm_msstore	140705A00	matches	src/gfx_d3d/r_scene_store.cpp	R_SetupVisibilityEarly (R_DpvsGetVisibleCells, R_SunShadowMaps inlined); tests/differential/test_r_scene_store.py

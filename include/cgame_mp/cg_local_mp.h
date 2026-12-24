@@ -180,7 +180,11 @@ struct cg_t
 	Camera cameraData;         // 0x649DC
 	unsigned char unknown64B08[0x64B54 - 0x64B08];
 	vec3_t damageKickAngles;
-	unsigned char unknown64B60[0x6A53C - 0x64B60];
+	unsigned char unknown64B60[0x69FAD - 0x64B60];
+	char objectiveText[0x400];  // 0x69FAD, CG_SetClientDvarFromServer 140155270
+	unsigned char unknown6A3AD[0x6A434 - 0x6A3AD];
+	char scriptMainMenu[0x100];  // 0x6A434, there too
+	unsigned char unknown6A534[0x6A53C - 0x6A534];
 	int teamScores[10];  // 0x6A53C
 	unsigned char unknown6A564[0x6A640 - 0x6A564];
 	objectiveMapInfo_t objectiveMapInfo[64][2];  // 0x6A640: the server's objectives, then the client scripts' 32
@@ -201,14 +205,21 @@ struct cg_t
 	unsigned char unknown6B670[0x6B69C - 0x6B670];  // weaponIdleTime ..
 	vec3_t kickAVel;    // 0x6B69C, CG_KickAngles 14016B0A2: degrees a second
 	vec3_t kickAngles;  // 0x6B6A8, 14016B189: the view's kick, part of the commands' angles
-	unsigned char unknown6B6B4[0x6B75C - 0x6B6B4];  // offsetAngles .. healthFadeTime
+	unsigned char unknown6B6B4[0x6B714 - 0x6B6B4];  // offsetAngles .. viewModelAxis
+	float rumbleScale;                              // 0x6B714, CG_ShakeCamera 1400C7540
+	unsigned char unknown6B718[0x6B75C - 0x6B718];  // compassNorthYaw .. healthFadeTime
 	int ammoFadeTime;                               // 0x6B75C
 	int stanceFadeTime;
 	int sprintFadeTime;
 	int offhandFadeTime;
 	unsigned char unknown6B76C[0x6B778 - 0x6B76C];  // offhandFlashTime ..
 	shellshock_t shellshock;                        // 0x6B778
-	unsigned char unknown6B7A0[0x6B7AC - 0x6B7A0];  // testShock, shellshockSoundActive
+	struct
+	{
+		int time;
+		int duration;
+	} testShock;  // 0x6B7A0, CG_ShellShock_f 1400CF0B0
+	int shellshockSoundActive;
 	int holdBreathTime;  // 0x6B7AC
 	int holdBreathInTime;
 	int holdBreathDelay;
@@ -285,6 +296,9 @@ static_assert(__builtin_offsetof(cg_t, moversCount) == 0x883B4, "cg_t.moversCoun
 static_assert(sizeof(cg_t) == 0x8B480, "cg_t (Store)");  // CScr_GetVehicleHealth 14014AB60: cgArray's stride
 static_assert(__builtin_offsetof(cg_t, predictedPlayerEntity) == 0x4AAB8, "cg_t.predictedPlayerEntity");
 static_assert(__builtin_offsetof(cg_t, refdef.rimIntensity) == 0x4DB70, "cg_t.refdef.rimIntensity");  // 140149540
+static_assert(__builtin_offsetof(cg_t, rumbleScale) == 0x6B714, "cg_t.rumbleScale");
+static_assert(__builtin_offsetof(cg_t, testShock) == 0x6B7A0, "cg_t.testShock");
+static_assert(__builtin_offsetof(cg_t, scriptMainMenu) == 0x6A434, "cg_t.scriptMainMenu");
 static_assert(__builtin_offsetof(cg_t, refdefViewAngles) == 0x649D0, "cg_t.refdefViewAngles");        // 140140000
 static_assert(__builtin_offsetof(cg_t, cameraData.scriptExtraCam.entNum) == 0x64ADC, "cg_t.cameraData.scriptExtraCam.entNum");  // 1401519B0
 static_assert(__builtin_offsetof(cg_t, objectiveMapInfo[32][0].flags) == 0x6AA4C, "cg_t.objectiveMapInfo");           // 14014C670

@@ -1,7 +1,7 @@
 """The client game's small functions (cgame/, cgame_mp/, DynEntity/, sound/, EffectsCore/), Store build.
 
 Inputs are auto.py's with the client's state of test_cg_script_functions.py. Branches no input can reach: a second local
-client, and an entity's address compared with null.
+client, an entity's address compared with null, and CG_ShellShock_f's second argument missing (1400CF155: it asked for two).
 """
 import random
 import struct
@@ -12,6 +12,8 @@ import test_cg_script_functions as client
 import test_script_functions as server
 from auto import POOL
 from harness import OBJECTS, TLS_BLOCK
+from test_bg_weapons_view_parts import sinf
+from test_cg_draw_net_mp import floorf_import
 from test_cg_script_functions import CG, CLIENT_UI, ENTITIES, ENTITY_SIZE, SNAPSHOT, case, client_entity, number
 from test_script_functions import WEAPON, WEAPON_DEF, made, numbers, weapons
 
@@ -232,6 +234,57 @@ def clock(m, mu):
     mu.reg_write(X.UC_X86_REG_RAX, 123456)
 
 
+def dof(*pointers):
+    return lambda w, rnd: dvars(w, rnd, *pointers)
+
+
+SHAKES = 0x143BFB000
+
+
+def shake(rnd):
+    """One around now (cg.time is set to 10000), running, over or still to come."""
+    return struct.pack("<i8f", 10000 - rnd.choice((0, 100, 400, 1000, -5)), rnd.choice((0.0, 0.3, 1.0, 2.0)), rnd.choice((400.0, 1000.0, 2000.0)),
+                       rnd.choice((0.0, 50.0, 1000.0)), *(rnd.uniform(-100, 100) for _ in range(3)), rnd.choice((-1.0, 0.1, 0.5, 1.5)), rnd.random())
+
+
+def shakes(w, rnd):
+    w.write(CG + 0x4808C, struct.pack("<i", 10000))
+    w.write(CG + 0x4D924, struct.pack("<3f", *(rnd.uniform(-100, 100) for _ in range(3))))
+    w.write(CG + 0x6B714, struct.pack("<f", rnd.choice((0.0, 0.0, 0.4, 3.0))))
+    w.write(CG + 0x649D0, struct.pack("<3f", *(rnd.uniform(-90, 90) for _ in range(3))))
+    running = rnd.random() < 0.5
+    for i in range(4):
+        one = shake(rnd)
+        if running:
+            one = struct.pack("<i", 9900) + one[4:]
+        w.write(SHAKES + 0x24 * i, one if rnd.random() < 0.8 else bytes(0x24))
+    w.write(SHAKES + 0x90, struct.pack("<f", rnd.uniform(-3, 3)))
+    w.write(POOL, shake(rnd))
+    w.write(POOL + 0x100, struct.pack("<3f", *(rnd.uniform(-100, 100) for _ in range(3))))
+
+
+def colour(w, rnd):
+    w.write(POOL, struct.pack("<4f", *(rnd.choice((rnd.random(), rnd.uniform(-2, 2), k / 255, (k + 0.5) / 255, float("nan"), 1e20)) for k in (0, 17, 254, 255))))
+
+
+def shock(w, rnd):
+    command(w, rnd)
+    w.u64(POOL + 0x108, POOL + 0x700)
+    w.u64(POOL + 0x110, POOL + 0x720)
+    w.write(POOL + 0x700, rnd.choice((b"2", b"0.0125", b"-1.5", b"", b"3.0005")) + b"\0")
+    w.write(POOL + 0x720, b"default\0")
+    w.write(CG + 0x4808C, struct.pack("<i", rnd.randrange(100000)))
+
+
+def draw(m, mu):
+    """rand()"""
+    mu.reg_write(X.UC_X86_REG_RAX, made["rnd"].randrange(0x8000))
+
+
+FLOOR = {"api-ms-win-crt-math-l1-1-0.dll!floorf": (floorf_import, 0)}  # the original has it inlined
+SINES = {"api-ms-win-crt-math-l1-1-0.dll!sinf": (sinf, 0), "api-ms-win-crt-utility-l1-1-0.dll!rand": (draw, 0)}
+KEEP = ("CG_UpdateCameraShake",)
+STOPPED = {"Demo_IsTimeStopped": lambda mu: int(made["rnd"].random() < 0.1)}
 P = ("q", POOL)
 CLIENT = one_of(0)
 CASES = [
@@ -265,4 +318,16 @@ CASES = [
     fixed("SND_FindAliasId", [one_of(b"mpl_kill_alert\0", b"\0", b"A\0", b"wpn_AK47 \0", 0)]),
     fixed("AimAssist_UpdateAdsLerp", [P], setup=assist),
     *(fixed(n, [P], setup=batch) for n in ("fx_draw_sprite_geoCallback", "fx_elemsetupCallback", "fx_add_markCallback")),
+    *(fixed(n, ["f", P], setup=dof(*at)) for n, at in (
+        ("CG_UpdateTurretKillCamDof", (0x143C025E8, 0x143BFC7A8, 0x143C025D8, 0x143C024D0, 0x143C024A0, 0x143C02550)),
+        ("CG_UpdateHelicopterKillCamDof", (0x143C024A8, 0x143C025D0, 0x143C02610, 0x143BFD528, 0x143C024D8, 0x143C02568)),
+        ("CG_UpdateScriptedKillCamDof", (0x143C025C8, 0x143C02620, 0x143C024F0, 0x143C02558, 0x143C02618, 0x143C024B8)),
+        ("CG_UpdateDestructibleKillCamDof", (0x143C02530, 0x143C02540, 0x143C025A0, 0x143BFDBB8, 0x143C02628, 0x143C02508)))),
+    fixed("CG_UpdateCameraShake", [("q", CG), P], ret="int", setup=shakes, fakes=STOPPED, seeds=300),
+    fixed("CG_StartShakeCamera", [0, "f", one_of(1, 200, 1000), ("q", POOL + 0x100), "f"], setup=shakes, keep=KEEP, fakes=STOPPED, seeds=300),
+    fixed("CG_ShakeCamera", [0], setup=shakes, keep=KEEP, imports=SINES, fakes=STOPPED, seeds=300),
+    case("CG_ShellShock_f", setup=shock, imports=FLOOR, fakes={"BG_LoadShellShockDvars": lambda mu: made["rnd"].randrange(2)}),
+    fixed("Byte4PackRgba", [P, ("q", POOL + 0x40)], setup=colour, imports=FLOOR, seeds=300),
+    fixed("CG_SetClientDvarFromServer", [("q", CG), one_of(*range(-1, 16)), one_of(b"1\0", b"menu_team\0", b"\0", b"x" * 0x120 + b"\0", b"y" * 0x410 + b"\0", 0)],
+          seeds=300),
 ]

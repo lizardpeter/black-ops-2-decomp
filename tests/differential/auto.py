@@ -207,7 +207,8 @@ def auto(name, args=None, ret=None, calls=None, keep=(), seeds=64, strings=("", 
         end = pdata[end]
     if end is None:  # a leaf without unwind data: up to the padding, or the next function
         k = va - img.base
-        while img.mapped[k] != 0xCC and (k == va - img.base or img.base + k not in names):
+        # (a lone CC is part of an instruction)
+        while img.mapped[k:(k | 15) + 1].strip(b"\xcc") and (k == va - img.base or img.base + k not in names):
             k += 1
         end = img.base + k
     code = Code(img, va, end - va)

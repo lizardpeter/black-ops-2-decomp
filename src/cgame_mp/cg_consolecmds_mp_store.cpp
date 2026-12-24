@@ -1,6 +1,9 @@
 // cgame_mp/cg_consolecmds_mp.cpp and cg_draw_mp.cpp, Store build. Each comment gives the server's address, file and line and
 // the Store MP's address.
 #ifdef T6_STORE
+#include <math.h>
+#include <stdlib.h>
+
 #include "cgame/cg_script_store.h"
 #include "cgame_mp/cg_draw_mp_store.h"
 #include "universal/dvar.h"
@@ -8,6 +11,11 @@
 
 void CG_PlayRumbleOnClient(LocalClientNum_t localClientNum, const char *rumbleName, int entityNum, int rumbleScale, int clientNum,
                            int unknown);  // the Store's parameters; their names, but the first two, are made up
+
+struct shellshock_parms_t;
+extern unsigned char bg_shellshockParms[][0x204];  // shellshock_parms_t
+int BG_LoadShellShockDvars(const char *name);
+void BG_SetShellShockParmsFromDvars(shellshock_parms_t *parms);
 
 // name made up: the two voice commands: for whom the game lets speak, a spectator (the names in the snapshot's flags)
 static void VoiceChat(const char *command)
@@ -18,6 +26,21 @@ static void VoiceChat(const char *command)
 	if (snap->ps.pm_type != 6 && !(snap->ps.otherFlags & 4))
 		return;
 	Cbuf_AddText(LOCAL_CLIENT_0, va(command, Cmd_Argv(1)));
+}
+
+// 0042E070  cgame_mp/cg_consolecmds_mp.cpp:165 (1400CF0B0): "cg_shellshock <duration> <filename?>", to try one
+void CG_ShellShock_f()
+{
+	if (!cgArray || !cgArray->nextSnap)
+		return;
+	if (Cmd_Argc() != 2 && (Cmd_Argc() != 3 || !BG_LoadShellShockDvars(Cmd_Argv(2))))
+		return;
+	const float seconds = static_cast<float>(atof(Cmd_Argv(1)));
+	cg_t *cgameGlob = cgArray;
+	const int duration = static_cast<int>(floorf(seconds * 1000.0f + 0.5f));
+	BG_SetShellShockParmsFromDvars(reinterpret_cast<shellshock_parms_t *>(bg_shellshockParms[0]));
+	cgameGlob->testShock.duration = duration;
+	cgameGlob->testShock.time = cgameGlob->time;
 }
 
 // 0042E200  cgame_mp/cg_consolecmds_mp.cpp:260 (1400CF4D0)
