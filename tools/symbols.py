@@ -140,9 +140,15 @@ def table(build: str) -> dict:
     authored = read_tsv(ROOT / "records" / "names.tsv")
     if build == "t6mp_msstore":
         authored += read_tsv(ROOT / "records" / "store-renderer-bindings.tsv")
+    authored = [r for r in authored if r["build"] == build]
+    # a reviewed name replaces a matched one of the same function also where the pointers are spelt for the other size
+    # (the reference's PAU, this build's PEAU): two addresses for one name would leave it unresolved
+    reviewed = {}
     for r in authored:
-        if r["build"] == build:
-            out[r["symbol"] or r["name"]] = (int(r["va"], 16), r["kind"])
+        reviewed.setdefault(scoped_name(r["symbol"] or r["name"]), []).append(r["symbol"] or r["name"])
+    out = {s: at for s, at in out.items() if not any(same_overload(s, a) for a in reviewed.get(scoped_name(s), ()))}
+    for r in authored:
+        out[r["symbol"] or r["name"]] = (int(r["va"], 16), r["kind"])
     return out
 
 

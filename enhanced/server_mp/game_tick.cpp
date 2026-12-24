@@ -1,4 +1,4 @@
-// enhanced/server_mp/game_tick.cpp: the whole game on one 10 ms tick (P0163, B0247). Store ZM so far.
+// enhanced/server_mp/game_tick.cpp: the whole game on one 10 ms tick (P0163, B0247).
 //
 // The host runs the game in 50 ms frames, and with sv_snapshotRate above 20 it also sends snapshots between them
 // (P0060). A client shows everything but itself between its last two snapshots, so what moves only in game frames would
@@ -20,7 +20,7 @@
 // nothing is changed.
 #include "enhanced/game_tick.h"
 
-#ifdef T6_STORE_ZM
+#if defined(T6_STORE) && !defined(T6_STORE_SP)
 #define T6_SOURCE "server_mp/game_tick.cpp"
 
 #include "game_mp/g_local_mp.h"
@@ -29,6 +29,7 @@
 #include "t6_static.h"
 #include "universal/dvar.h"
 
+#include <math.h>
 #include <string.h>
 #include <windows.h>
 
@@ -47,19 +48,35 @@ struct TickEdit
 	int value;           // which of the build's numbers
 };
 #include "enhanced/tick_edits.h"
+#ifdef T6_STORE_ZM
 #define G_RUN_FRAME_CALL 0x1403D8915ull   // SV_ServerThread's
 #define G_RUN_FRAME 0x14029E990ull
-#define G_INIT_GAME_CALL 0x1403D1E1Bull    // SV_InitGameVM's
+#define G_INIT_GAME_CALL 0x1403D1E1Bull   // SV_InitGameVM's
 #define G_INIT_GAME 0x14029A450ull
-#define TRIGGER_CALL 0x1403063D9ull        // a touched trigger's call of G_Trigger (name made up for both)
+#define TRIGGER_CALL 0x1403063D9ull       // a touched trigger's call of G_Trigger (name made up for both)
 #define G_TRIGGER 0x1403061D0ull
-#define TOUCH_TEST 0x140258703ull          // cmp dword ptr [scripts running], 0 before a touch is told to scripts
+#define TOUCH_TEST 0x140258703ull         // cmp dword ptr [scripts running], 0 before a touch is told to scripts
+#define TOUCH_TEST_BYTES "\x83\x3D\x96\x97\x22\x02\x00"
 #define SCRIPTS_RUNNING 0x142481EA0ull
-#define WAIT_ADD 0x140517652ull            // VM_Execute's wait: the script clock + the frames to wait
-#define LEAN_AVERAGE 0x14031719Cull        // a ground vehicle's mean speed: three numbers times the 0.5 of its lean's smoothing
+#define WAIT_ADD 0x140517652ull           // VM_Execute's wait: the script clock + the frames to wait
+#define LEAN_AVERAGE 0x14031719Cull       // a ground vehicle's mean speed: three numbers times its lean smoothing's 0.5
+#else
+#define G_RUN_FRAME_CALL 0x1403D8705ull
+#define G_RUN_FRAME 0x1402A0510ull
+#define G_INIT_GAME_CALL 0x1403D1D6Bull
+#define G_INIT_GAME 0x14029BF20ull
+#define TRIGGER_CALL 0x1403061F9ull
+#define G_TRIGGER 0x140305FF0ull
+#define TOUCH_TEST 0x140259C43ull
+#define TOUCH_TEST_BYTES "\x83\x3D\xD6\xA1\x22\x02\x00"
+#define SCRIPTS_RUNNING 0x142483E20ull
+#define WAIT_ADD 0x1405164C2ull
+#define LEAN_AVERAGE 0x140316ACCull
+#define MOMENTUM 0x14052D31Cull           // Path_UpdateMovementDelta: how much of its old direction an actor keeps a think
+#define MOMENTUM_BYTES "\x41\x0F\x28\xC9\x41\x0F\x28\xD1"  // movaps xmm1, xmm9; movaps xmm2, xmm9
+#endif
 #define TRIGGER_AGAIN_MSEC 50
 #define LEAN_AVERAGE_BYTES "\xF3\x0F\x59\xDC\xF3\x0F\x59\xCC\xF3\x0F\x59\xD4"
-#define TOUCH_TEST_BYTES "\x83\x3D\x96\x97\x22\x02\x00"
 #define WAIT_ADD_BYTES "\x03\x7D\x8C\x48\x89\x44\x24\x28\x81\xE7\xFF\xFF\xFF\x00"
 
 struct GameTick
@@ -70,9 +87,10 @@ struct GameTick
 	int touch;
 	int wait;
 	int average;
+	int momentum;
 	bool on;                // the edits are written
 };
-static GameTick steps = {nullptr, nullptr, 0, 0, 0, 0, false};
+static GameTick steps = {nullptr, nullptr, 0, 0, 0, 0, 0, false};
 
 // Who was told of whom, and when: entity numbers, open addressing. What is older than TRIGGER_AGAIN_MSEC is free.
 struct Told
@@ -145,6 +163,9 @@ static void SwitchSteps(bool on)
 		Write(Exe(WAIT_ADD) + 13, "\x90", 1);
 		WriteCall(LEAN_AVERAGE, steps.nearby + steps.average, 8);
 		Write(Exe(LEAN_AVERAGE) + 8, "\x90\x90\x90\x90", 4);
+#ifdef MOMENTUM
+		WriteCall(MOMENTUM, steps.nearby + steps.momentum, 8);
+#endif
 	}
 	else
 	{
@@ -152,6 +173,9 @@ static void SwitchSteps(bool on)
 		Write(Exe(TOUCH_TEST), TOUCH_TEST_BYTES, 7);
 		Write(Exe(WAIT_ADD), WAIT_ADD_BYTES, 14);
 		Write(Exe(LEAN_AVERAGE), LEAN_AVERAGE_BYTES, 12);
+#ifdef MOMENTUM
+		Write(Exe(MOMENTUM), MOMENTUM_BYTES, 8);
+#endif
 	}
 	steps.on = on;
 }
@@ -200,6 +224,14 @@ int SV_GameTick_Touch(gentity_t *ent, gentity_t *other)
 	return *(int *)Exe(SCRIPTS_RUNNING) && TellAgain(ent->s.number, other->s.number, 1);
 }
 
+#ifdef MOMENTUM
+// The share of its direction an actor keeps a think, as a tick's: kept five times over, it is the same
+float SV_GameTick_Momentum(float share)
+{
+	return powf(share, (float)GAME_TICK_MSEC / SV_FRAME_MSEC);
+}
+#endif
+
 static void RunFrame(int time)
 {
 	const int frameTime = svs.time;
@@ -244,6 +276,12 @@ static bool Matches(unsigned long long va, const char *bytes, int length)
 	return memcmp(Exe(va), bytes, length) == 0;
 }
 
+static bool MatchesCall(unsigned long long va, unsigned long long target)
+{
+	const int distance = (int)(target - (va + 5));
+	return Matches(va, "\xE8", 1) && memcmp(Exe(va) + 1, &distance, 4) == 0;
+}
+
 // jmp [rip], in 16 bytes; the DLL can be out of a call's reach
 static void Jump(unsigned char **at, void *target)
 {
@@ -257,9 +295,12 @@ void SV_GameTick_Install()
 	if (steps.exe)
 		return;
 	steps.exe = (unsigned char *)GetModuleHandleW(nullptr);
-	bool known = Matches(G_RUN_FRAME_CALL, "\xE8\x76\x60\xEC\xFF", 5) && Matches(G_INIT_GAME_CALL, "\xE8\x30\x86\xEC\xFF", 5) &&
-	             Matches(TRIGGER_CALL, "\xE8\xF2\xFD\xFF\xFF", 5) && Matches(TOUCH_TEST, TOUCH_TEST_BYTES, 7) &&
+	bool known = MatchesCall(G_RUN_FRAME_CALL, G_RUN_FRAME) && MatchesCall(G_INIT_GAME_CALL, G_INIT_GAME) &&
+	             MatchesCall(TRIGGER_CALL, G_TRIGGER) && Matches(TOUCH_TEST, TOUCH_TEST_BYTES, 7) &&
 	             Matches(WAIT_ADD, WAIT_ADD_BYTES, 14) && Matches(LEAN_AVERAGE, LEAN_AVERAGE_BYTES, 12);
+#ifdef MOMENTUM
+	known = known && Matches(MOMENTUM, MOMENTUM_BYTES, 8);
+#endif
 	for (const TickEdit &edit : TICK_EDITS)
 		known = known && Matches(edit.va, edit.original, edit.length);
 	// within reach of every instruction above: after the exe, whose image is under 0x5000000 long
@@ -301,8 +342,17 @@ void SV_GameTick_Install()
 	at += 16;
 	steps.average = (int)(at - steps.nearby);
 	memcpy(at, "\xF3\x0F\x10\x25\xE8\xFF\xFF\xFF" LEAN_AVERAGE_BYTES "\xC3", 21);
+	at += 32;
+
+#ifdef MOMENTUM
+	// sub rsp, 28h; movaps xmm0, xmm9; call [rip + 12h]; movaps xmm9, xmm0; add rsp, 28h; the two it is in place of; ret
+	steps.momentum = (int)(at - steps.nearby);
+	memcpy(at, "\x48\x83\xEC\x28\x41\x0F\x28\xC1\xFF\x15\x12\x00\x00\x00\x44\x0F\x28\xC8\x48\x83\xC4\x28" MOMENTUM_BYTES "\xC3", 31);
+	float (*const momentum)(float) = SV_GameTick_Momentum;
+	memcpy(at + 32, &momentum, 8);
+#endif
 }
-#else  // Multiplayer: not yet (docs/tick-rate.md)
+#else
 void SV_GameTick_Install()
 {
 }

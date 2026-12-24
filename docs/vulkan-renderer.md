@@ -92,8 +92,8 @@ scissor, stencil reference and depth bias are dynamic state, as the engine chang
 
 **Constants.** The engine keeps four constant buffers (0x990, 0x410, 0x200 and 0xC0 bytes, the same four for both
 stages) and re-uploads a dirty one whole before a draw (R_DrawIndexedPrimitive). Each command context owns a
-persistently mapped ring: a dirty buffer is copied into the ring and bound by offset. The GPU late latch
-(docs/roadmap.md) builds on this: the camera's constants live in mapped memory the GPU reads when it starts the frame.
+persistently mapped ring: a dirty buffer is copied into the ring and bound by offset. The late latch (P0165,
+docs/late-latch.md) has a block of its own, which every vertex shader reads its camera matrices through.
 
 **Textures and samplers.** The engine already filters redundant binds (`samplerTexture[16]`, `samplerState[16]` in
 `GfxCmdBufState`); what changes is pushed as descriptors (`VK_KHR_push_descriptor`, core since Vulkan 1.4), image by
@@ -112,7 +112,8 @@ straight into it. The engine's streaming budgets and image pools stay the engine
 
 **Presentation.** Immediate presentation without v-sync, FIFO with it; real exclusive fullscreen for `r_fullscreen 1`
 ("Decided" below); one frame queued, with the frame's input read
-after the wait as today (P0007, P0009). Reflex (`VK_NV_low_latency2`) and HDR come after the port (docs/roadmap.md).
+after the wait as today (P0007, P0009). The low latency modes (P0166: Reflex, Anti-Lag 2, built-in) make that wait:
+docs/low-latency.md. HDR comes after the port (docs/roadmap.md).
 
 **Where the code goes.** `enhanced/gfx_vk/` holds the renderer: the device layer and the Vulkan implementation of each
 engine function, in files named after the original source file. It is compiled by
@@ -319,7 +320,7 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
    - `vk_pipeline.cpp`: the pipeline layout, the state bits and the pipelines. Measured over all 3923 shaders of
      the multiplayer zones, vertex shaders declare cb0-cb3 only and pixel shaders cb0-cb3, t0-t15 and s0-s15:
      36 bindings, more than the 32 push descriptors devices guarantee. So set 0 is pushed (the constant buffers at
-     bindings 0-3, the textures at 4-19, which change per draw) and set 1 holds the samplers (0-15) as descriptor
+     bindings 0-3, the textures at 4-19, which change per draw, and the late latch's camera block at 20) and set 1 holds the samplers (0-15) as descriptor
      sets made once per combination and kept (a hashed cache, safe for the workers); the shader compiler is given
      the same layout. A GfxStateBits' two words become the rasterizer, blend and depth-stencil state exactly as
      Load_CreateStateBits, R_HW_CreateBlendState and R_HW_CreateDepthStencilState build theirs, through the same
@@ -609,8 +610,8 @@ extraction and the test take any zone list; `tools/shaders/extract.py`). Those a
      surface"), 147 of 152.
    - The test (9 more checks) writes a dynamic texture before and during frames and reads each frame's contents back,
      and draws the quad as a non-indexed strip with bindings set back after.
-6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then late latch
-   on the GPU, Reflex, HDR.
+6. **Switch over:** the Vulkan build becomes the enhanced build; Direct3D-only enhancements retired; then HDR. (The late
+   latch and Reflex came first: P0165, P0166.)
 
 Each step is checked against frames from the Direct3D 11 build on the same scene, and against the validation layers.
 

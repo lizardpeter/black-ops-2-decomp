@@ -144,8 +144,18 @@ def resolve_hooks(spec, build, m, recon, missing=None):
             # function of the name); a plain key matches by scoped name, and as written as well, since scoped_name
             # reads a leading underscore as C decoration (_Dvar_RegisterFloat is the C++ name itself)
             if e == key if key.startswith("?") else symbols.scoped_name(e) in (symbols.scoped_name(key), key):
-                out[va] = x
+                if jump_target(m, va) not in out:  # a stub on the way to a hooked function: it would count twice
+                    out[va] = x
     return out
+
+
+def jump_target(m, va):
+    """Where the linker's stub at va (jmp [rip + slot]) goes; None for anything else."""
+    code = bytes(m.mu.mem_read(va, 6))
+    if code[:2] != b"\xff\x25" or not m.x64:
+        return None
+    slot = va + 6 + int.from_bytes(code[2:], "little", signed=True)
+    return int.from_bytes(m.mu.mem_read(slot, 8), "little")
 
 
 def trap_at(fault):
@@ -161,7 +171,7 @@ def trap_at(fault):
 
 def recon_convention(symbol, nargs):
     """The reconstruction's own convention: standard, except a __thiscall member (this in ECX)."""
-    if re.search(r"@@[QAIEMU][AB]E", symbol):
+    if not MACHINE.x64 and re.search(r"@@[QAIEMU][AB]E", symbol):  # x64 has one convention, and its references are AE
         return ["ecx"] + ["stack"] * (nargs - 1)
     return None
 

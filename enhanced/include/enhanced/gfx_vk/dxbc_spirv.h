@@ -26,7 +26,34 @@ struct ShaderBindings
 	uint32_t constantSet, constantBinding;  // cb0..: uniform blocks of float4
 	uint32_t textureSet, textureBinding;    // t0..: sampled images
 	uint32_t samplerSet, samplerBinding;    // s0..: samplers
+	// The late latch (P0165, docs/late-latch.md): a uniform block of CameraLatchMatrices (enhanced/camera_latch.h) in the
+	// constants' set. A vertex shader's reads of a camera matrix's rows (CameraRow) are turned by it. NO_CAMERA_BINDING:
+	// the shader is compiled as it is.
+	uint32_t cameraBinding = 0xFFFFFFFFu;
 };
+
+enum : uint32_t { NO_CAMERA_BINDING = 0xFFFFFFFFu };
+
+// The camera matrices that end or start in clip space, where every shader of the game has them: the engine's
+// constant buffers have one layout, which the shaders' own reflection data names (tests/vulkan/test_shaders.py checks
+// every shader's). The view matrix alone (cb2, worldViewMatrix, inverseViewMatrix) stays the frame's: what is computed with it is in the
+// frame's view space until one of these takes it to clip space.
+enum CameraRowKind : uint32_t { CAMERA_ROW_NONE, CAMERA_ROW_TO_CLIP, CAMERA_ROW_FROM_CLIP };
+struct CameraRowPlace
+{
+	CameraRowKind kind;
+	uint32_t matrix;  // the matrix's first row in its buffer
+};
+inline CameraRowPlace CameraRow(uint32_t buffer, uint32_t row)
+{
+	if (buffer == 0 && row >= 32 && row < 40)  // projectionMatrix, viewProjectionMatrix
+		return {CAMERA_ROW_TO_CLIP, row & ~3u};
+	if (buffer == 0 && row >= 44 && row < 48)  // inverseViewProjectionMatrix
+		return {CAMERA_ROW_FROM_CLIP, 44};
+	if (buffer == 1 && row >= 4 && row < 8)    // worldViewProjectionMatrix
+		return {CAMERA_ROW_TO_CLIP, 4};
+	return {CAMERA_ROW_NONE, 0};
+}
 
 enum ShaderStage : uint32_t { SHADER_STAGE_VERTEX, SHADER_STAGE_PIXEL };
 
@@ -50,6 +77,7 @@ struct ShaderInterface
 	uint32_t samplers;              // bit n: s<n> is declared
 	uint32_t compareSamplers;       // bit n: s<n> is a comparison sampler
 	uint32_t modelRowMask;          // cb3 rows read by instructions, all bits for relative indexing
+	bool readsCamera;               // the camera block is declared (ShaderBindings::cameraBinding)
 	bool readsFragCoord;
 	bool discards;
 };

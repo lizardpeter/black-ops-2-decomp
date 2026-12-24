@@ -20,6 +20,15 @@ struct clientsPositionArchive_t
 static_assert(sizeof(clientsPositionArchive_t) == 0x1D8, "clientsPositionArchive_t");
 static_assert(__builtin_offsetof(clientsPositionArchive_t, angles) == 0x100, "clientsPositionArchive_t.angles");
 
+// An entity in the collision world, by its number (CoDMPServer_PC's, 0x20 bytes there too)
+struct svEntity_s
+{
+	unsigned short worldSector;
+	unsigned short nextEntityInWorldSector;
+	unsigned char unknown4[0x20 - 0x4];
+};
+static_assert(sizeof(svEntity_s) == 0x20, "svEntity_s");
+
 struct server_t
 {
 	int state;  // serverState_t
@@ -32,7 +41,10 @@ struct server_t
 	int start_frameTime;
 	int checksumFeed;
 #ifdef T6_STORE
-	unsigned char unknown20[0xA610 - 0x20];  // models ..
+	unsigned char unknown20[0x1024 - 0x20];  // models ..
+	unsigned short configstrings[2805];
+	unsigned char unknown260E[0x2610 - 0x260E];
+	svEntity_s svEntities[MAX_GENTITIES];
 #else
 	unsigned char unknown20[0x9E10 - 0x20];  // models ..
 #endif
@@ -65,6 +77,8 @@ struct server_t
 #ifdef T6_STORE
 static_assert(sizeof(server_t) == 0x16090, "server_t");
 static_assert(__builtin_offsetof(server_t, allowNetPackets) == 0x11, "server_t.allowNetPackets");  // SV_RunEventLoop 1403D8010
+static_assert(__builtin_offsetof(server_t, configstrings) == 0x1024, "server_t.configstrings");  // Scr_PrecacheShellShock 1402DEC20
+static_assert(__builtin_offsetof(server_t, svEntities) == 0x2610, "server_t.svEntities");  // SpectatorThink 140259FBB
 static_assert(__builtin_offsetof(server_t, gentities) == 0xA610, "server_t.gentities");
 static_assert(__builtin_offsetof(server_t, gameActorSize) == 0xA638, "server_t.gameActorSize");
 static_assert(__builtin_offsetof(server_t, bpsTotalBytes) == 0xA69C, "server_t.bpsTotalBytes");  // 1403E0DB0
@@ -107,7 +121,10 @@ struct client_t
 	char lastClientCommandString[1024];
 	gentity_t *gentity;
 #ifdef T6_STORE
-	unsigned char unknown57B0[0x580C - 0x57B0];  // name ..
+	unsigned char unknown57B0[0x57F0 - 0x57B0];  // name ..
+	unsigned int doubleXPGroupMask;
+	unsigned int dlcMask;  // name made up: the map packs the player has, bits ItemRestricted tests
+	unsigned char unknown57F8[0x580C - 0x57F8];
 #else
 	unsigned char unknown5598[0x55F0 - 0x5598];  // name ..
 #endif
@@ -120,7 +137,11 @@ struct client_t
 #endif
 	int bIsTestClient;
 #ifdef T6_STORE
-	unsigned char unknown40490[0x4E380 - 0x40490];
+	unsigned char unknown40490[0x40498 - 0x40490];
+	unsigned char stats[0xC400];             // the player's stats, in stats.ddl's layout
+	unsigned char unknown4C898[0x4C9B8 - 0x4C898];
+	unsigned char bonusCardsActive[10];      // a bit a bonus card, by custom class
+	unsigned char unknown4C9C2[0x4E380 - 0x4C9C2];
 #else
 	unsigned char unknown4028C[0x4E100 - 0x4028C];
 #endif
@@ -130,6 +151,7 @@ static_assert(sizeof(client_t) == 0x4E380, "client_t");
 static_assert(__builtin_offsetof(client_t, header.netchan) == 0x18, "client_t.header.netchan");
 static_assert(__builtin_offsetof(client_t, header.netchan.remoteAddress.type) == 0x30, "client_t netchan type");
 static_assert(__builtin_offsetof(client_t, gentity) == 0x57A8, "client_t.gentity");
+static_assert(__builtin_offsetof(client_t, doubleXPGroupMask) == 0x57F0, "client_t.doubleXPGroupMask");
 static_assert(__builtin_offsetof(client_t, nextSnapshotTime) == 0x580C, "client_t.nextSnapshotTime");
 #else
 static_assert(sizeof(client_t) == 0x4E100, "client_t");

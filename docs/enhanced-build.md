@@ -151,10 +151,10 @@ past its table (B0117).
 **P0120, sharp text (B0206).** The game ships its fonts for a 720-line screen only and stretches them. The enhanced build
 makes the font texture again when the fonts load and when the resolution changes:
 
-- **The letters** are drawn from the typeface's own outlines if the computer has it (P0121). It is Agency FB Bold: with
+- **The letters** are drawn from the typeface's own outlines (P0121). It is Agency FB Bold: with
   each letter put where the game's is, the median difference is 6% of full coverage, and 40% or more for another face.
-  `AGENCYB.TTF`, which Microsoft Office installs, is looked for next to the enhanced DLL, in Windows' fonts and in the
-  user's own. It is used only if its letters match the game's. It isn't ours to give out: never commit or package it.
+  `assets/fonts/AGENCYB.TTF` goes in every package, next to the enhanced DLL. If it isn't there, Windows' fonts and the
+  user's own are looked in (Microsoft Office installs it). It is used only if its letters match the game's.
 - **Without that file** they are drawn from outlines recovered from the game's own largest font. All its fonts but the console's are
   that typeface, the italics slanted by 20 degrees (measured: each size matches the large one's shapes), so small text has
   the large letters' detail.
@@ -178,7 +178,7 @@ of the plain shapes, one SVG for each of the game's images, named after it and w
 - **Not redrawn:** painted art: emblems, medals, camouflage, weapons, perks, Zombies' ranks, buildable parts and the blood behind
   the ammo. The hit markers with a vest or a mask (`damage_feedback_flak`, `_tac`) have such art in them and stay too.
 - **The chalk marks'** places and leans are measured from the game's; their rough edges and grain are our own.
-- **What is written in the game's typeface** is `<text>` in Agency FB and is drawn from the player's own `AGENCYB.TTF`, as
+- **What is written in the game's typeface** is `<text>` in Agency FB and is drawn from `AGENCYB.TTF`, as
   the text is (P0121): the digits, the slash, the fire modes, and A, B and C in the round markers. For the digits and the slash a
   hidden path after the text is drawn where there is no such file, and tells whether the file is the right one. The
   labels and round markers then stay the game's pictures.
@@ -405,8 +405,8 @@ Store MP and ZM (`docs/tick-rate.md`, `tests/enhanced/test_snapshot_round.py`, `
 
 **P0163, one tick for the whole game.** With P0060's faster snapshots, everything but players still moved only in the
 50 ms game frames, so on clients it stood still and jumped (B0247). On a map started with `sv_snapshotRate` above 20, the
-whole frame runs every 10 ms: zombies, vehicles, missiles, triggers and scripts. Speeds and script times are the same;
-100 is the rate that fits. The default rate is unchanged. Store ZM (`docs/tick-rate.md`,
+whole frame runs every 10 ms: zombies, dogs, vehicles, missiles, triggers and scripts. Speeds and script times are the same;
+100 is the rate that fits. The default rate is unchanged. Store MP and ZM (`docs/tick-rate.md`,
 `tests/enhanced/test_game_tick.py`).
 
 **P0036, "Connection interrupted"** (`enhanced/cgame_mp/cg_draw_net_mp.cpp`). The original shows the warning when
@@ -572,6 +572,12 @@ functions write, and every call they make, for both builds).
 **P0030, memory size:** the game records the machine's memory size without the original's 4 GB cap (`sys_sysMB`,
 B0125), so a 16 GB machine reads 16384 instead of 4096.
 
+**P0165, late latch (Vulkan build):** the camera is turned by the newest mouse movement after the frame was built, by the CPU as
+the frame is submitted or by the GPU as it starts on the scene (`r_lateLatch`, docs/late-latch.md).
+
+**P0166, low latency modes (Vulkan build, B0251):** NVIDIA Reflex, AMD Radeon Anti-Lag 2, and a built-in mode for any GPU hold the frame back
+before it reads input, so it doesn't wait in the GPU's queue (`r_lowLatency`, docs/low-latency.md).
+
 **P0009, one frame on the CPU:**
 - **Input read after the render thread is done.** The original lets the main thread read input and build the next
   frame while the render thread is still submitting the last one: two frames on the CPU, and when the render thread
@@ -639,15 +645,15 @@ reconstructed (`records/bugs.tsv` B0029).
 ## Installing
 
 1. Build: `python3 tools/build_runtime.py` (needs the pinned `t6mp_msstore` exe, like the tests). It writes
-   `build/t6mp_msstore/runtime/XINPUT1_4.dll` and `t6_enhanced.dll`. CI builds the same two files as the
+   `build/t6mp_msstore/runtime/XINPUT1_4.dll`, `t6_enhanced.dll` and `AGENCYB.TTF`. CI builds the same three files as the
    `enhanced-runtime` artifact.
-2. Copy both into a complete Store 1.1.8.0 installation, next to `t6mp.exe`. The English multiplayer menu
+2. Copy all three into a complete Store 1.1.8.0 installation, next to `t6mp.exe`. The English multiplayer menu
    uses `localization_en.txt`, the startup fastfiles, `zone/all/base.ipak` for the artwork, and
    `zone/english/en_base.ipak` for the menu text.
 3. Start multiplayer as usual. `t6_enhanced.log` appears next to the DLLs and should end with
    `enhanced build active`.
 
-To remove it, delete `XINPUT1_4.dll` and `t6_enhanced.dll` (and the log, and `t6_enhanced.cfg` if you don't want its
+To remove it, delete `XINPUT1_4.dll`, `t6_enhanced.dll` and `AGENCYB.TTF` (and the log, and `t6_enhanced.cfg` if you don't want its
 settings back later).
 
 ## Opening Custom Games locally
