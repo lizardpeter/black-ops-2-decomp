@@ -84,7 +84,7 @@ def check_startup_registers_then_copies(ctx):
     got = ctx.m.call(ctx.enhanced("Com_ExecStartupConfigs"), inp["args"], "void", setup, ctx.hooks(fakes),
                      ctx.hooks(cs.SEEN))
     assert not isinstance(got[0], str), got[0]
-    others = ("t6_videosFolder", "online_server")  # P0139's and P0167's
+    others = ("t6_videosFolder", "online_server", "online_friends")  # P0139's, P0167's and P0182's
     registered = [r for r in registered if r[0] not in others]
     assert [r[:3] for r in registered] == [("name", "Player", 1)], registered
     # registered before the file is opened, so its seta finds the dvar
