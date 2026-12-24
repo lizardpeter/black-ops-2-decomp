@@ -13,6 +13,7 @@ enum CriticalSection
 	CRITSECT_DXCONTEXT = 0x25,
 	CRITSECT_AUDIO_PHYSICS = 0x2B,  // the server's name for 0x2B; the Store's Com_Frame guards a per-controller flag with it
 #ifdef T6_STORE
+	CRITSECT_DBHASH = 0x46,  // the asset registry's hash table and entries (the server's 0x48)
 	CRITSECT_VCS = 0x2C,  // the Atari 2600 emulator (the Store's VCS_Start 140479140 locks s_criticalSection[0x2C])
 #else
 	CRITSECT_VCS = 0x2D,
