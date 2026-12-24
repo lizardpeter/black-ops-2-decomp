@@ -6,7 +6,7 @@ and the script VM's second instance.
 
 Branches no input can reach: a second local client (MAX_LOCAL_CLIENTS is 1: the local client loops end after one), cgArray
 null after it was read through (CG_GetLocalClientFromEntity in GetCamPos and GetCamAngles), an entity's address compared
-with null.
+with null, "" copied by CScr_flushGump running out of room, and "fx/" ending before its third character (CScr_LoadedFX).
 """
 import functools
 import random
@@ -54,7 +54,7 @@ def world(w, rnd, kinds=None):
     server.constants(w, rnd)
     # the VM: some arguments, and (mostly) room for a result
     for i in range(-10, 12):
-        w.write(STACK + 8 * i, struct.pack("<ii", rnd.choice((0, 1, 2, 2, 6, 7, 7, 4)), rnd.randrange(200)))
+        w.write(STACK + 8 * i, struct.pack("<ii", rnd.choice((0, 1, 2, 2, 3, 6, 7, 7, 4)), rnd.randrange(200)))
     w.u64(VM + 0x20, STACK)
     w.u64(VM + 8, STACK if rnd.random() < 0.12 else STACK + 0x100)
     w.write(VM + 0x2C, struct.pack("<II", rnd.randrange(3), rnd.choice((0, 1, 1, 2, 2, 3, 3, 4, 5, 6, 7, 8, 9, 10))))
@@ -150,6 +150,11 @@ for unused in ("GetEntity", "GetPlayerEntity"):
     del FAKES[unused]
 
 
+# what looks a name up: the comparison is the game's own
+SEARCHES = ("CScr_PrecacheRumble", "CScr_LoadedFX", "CScr_Attach", "CScr_SpawnDynEnt", "CScr_AddZombieBoxWeapon", "CScrCmd_ShellShock",
+            "CScr_SetMixerLightModels", "CScr_SetMixerSpinModels")
+
+
 def case(name, setup=None, seeds=150, fakes=None, observe=None, imports=None, kinds=None, ends=(), ask=(), **more):
     def both(w, rnd):
         made.clear()
@@ -159,6 +164,8 @@ def case(name, setup=None, seeds=150, fakes=None, observe=None, imports=None, ki
         if setup:
             setup(w, rnd)
 
+    if name in SEARCHES:
+        more["keep"] = ("I_stricmp", *more.get("keep", ()))
     fakes = {**FAKES, **(ending(*ends) if ends else {}), **(fakes or {})}
     observe = {**server.OBSERVE, "Scr_AddVector": "ix", **(observe or {})}
     fakes.pop(name, None)
@@ -223,6 +230,210 @@ def fake_entities(w, rnd):
 FILTERS = arguments(ints=((0, 1, 2, 7, 8, -1, 3, 4), (0, 1, 2, 3, 4, 31, 32, -1, 15, 16), (0, 1, 2, 3, 15, 16, 63, 64, 400, 401, -1)))
 OVERLAYS = arguments(ints=((0, 1, 2, 2, 3, -1), (0, 1, 15, 16, 63, 64, -1), (0, 1, 2, 3, -1)))
 
+MIXERS, MIXER_LOGIC = OBJECTS + 0x70000, 0x143C08CB8  # gLightMixerPool
+
+
+def mixers(w, rnd):
+    w.u64(MIXER_LOGIC, MIXERS)
+    w.write(MIXERS, numbers(rnd, 3 * 0x1F0))
+    for i in range(3):
+        w.u64(MIXERS + 0x1F0 * i, ENTITIES + ENTITY_SIZE * rnd.randrange(4))
+        for channel in range(2):
+            w.u64(MIXERS + 0x1F0 * i + 8 + 0xA0 * channel + 0x98, MIXERS + 0x1F0 * i)
+    for ent in [CG + 0x4AAB8] + [ENTITIES + ENTITY_SIZE * i for i in range(4)]:
+        w.write(ent + 0x25C, struct.pack("<I", rnd.choice((0, 1, 1, 2, 3))))
+        w.write(ent + 0x24C, struct.pack("<f", rnd.choice((0.0, 0.29, 0.3, 0.31, 1.0, float("nan")))))
+    w.write(POOL + 24 * made["words"][1] + 4, b"*12\0")  # a model by its number
+    for i in range(12):  # the behaviours' names, in scr_const
+        name, = struct.unpack("<Q", bytes(w.m.mu.mem_read(0x1408E59D0 + 8 * i, 8)))
+        w.write(name, struct.pack("<H", made["words"][2 + i % 12] if i < 8 else 0x700 + i))
+
+
+def mixer(name, **more):
+    # the Store compiled CG_GetMixerLightSide for argument 0 alone: nothing sets its parameter
+    return entity(name, 10, 10, 10, setup=mixers, seeds=400, observe={"CG_GetMixerLightSide": "x"} if "Models" not in name and name != "CScr_SetMixerParam" else None, **more)
+
+
+TREES, ANIMS, INFOS = POOL + 0xA000, POOL + 0xA100, 0x144211840
+
+
+def animation(w, rnd):
+    """Animation trees: the entity's own or its DObj's, or none; leaves and blends of every kind."""
+    w.u64(TREES, ANIMS)
+    for i in range(12):
+        leaf = rnd.random() < 0.5
+        w.write(ANIMS + 0x20 + 0x18 * i, struct.pack("<5H6x", 1, 0 if leaf else rnd.randrange(1, 4), 0, 0, rnd.randrange(12)))
+        w.write(ANIMS + 0x30 + 0x18 * i, struct.pack("<Q", PARTS + 0x20 * rnd.randrange(2)) if leaf else
+                struct.pack("<HHI", rnd.choice((0, 1, 2, 3, 0x20, 0x21)), rnd.randrange(12), 0))
+        w.write(INFOS + 0x50 * i + 0x20, struct.pack("<f", rnd.random()))
+    w.write(PARTS, b"\0" * 0x40)
+    w.write(PARTS + 0x34, b"\1")
+    for i in range(4):
+        w.write(0x143FCD390 + 2 * i, struct.pack("<h", rnd.choice((0, 1, 2, 2, 2))))
+    w.u64(0x143F85390 + 0x90, 0)
+    w.u64(0x143F85390 + 0x120, TREES)
+    for ent in [CG + 0x4AAB8] + [ENTITIES + ENTITY_SIZE * i for i in range(4)]:
+        w.u64(ent + 0x308, rnd.choice((0, TREES, TREES)))
+        if rnd.random() < 0.2:
+            w.write(ent + 0x1F4, struct.pack("<i", 0x400))
+
+
+PARTS = POOL + 0xA800
+HALVES = (0.0, 0.5, 1.0, 1.5, -0.5, 1.0, float("nan"))
+
+
+def animated(name, **more):
+    # Scr_GetAnim doesn't read the tree it is given in the server, and nothing sets it here
+    return entity(name, setup=animation, ends=("no model or animtree", *more.pop("ends", ())), seeds=300, observe={"Scr_GetAnim": "iix", **more.pop("observe", {})},
+                  fakes={"Scr_GetAnim": lambda mu: made["rnd"].randrange(12) | 0x50000, "XAnimGetInfoIndex": lambda mu: made["rnd"].randrange(8),
+                         **arguments(floats=((0.2,), HALVES)), **more.pop("fakes", {})}, **more)
+
+
+def wheels(name, *kinds):
+    def names(w, rnd):
+        made["consts"] = [0x100 + i for i in range(0x400)]
+    return entity(name, *kinds, setup=names, ask=WHEELS + (0x310,), seeds=250,
+                  keep=("Scr_AddString",) if "Surface" in name else ())  # inlined for "none"
+
+
+def players(w, rnd):
+    server.dvar(w, rnd, 0x141F04878, POOL + 0x7000, kinds=(6, 7, 1, 2), values=(1, 2, 3, 18), texts=(b"3", b"2", b"0"))
+
+
+def number(mu):
+    """What a script gives for a number: any."""
+    return made["rnd"].choice((0.0, 1.0, 0.5, 31.0, 33.0, -1.0, float("inf"), float("nan"), 32.0))
+
+
+def finite(mu):
+    return made["rnd"].choice((0.0, 1.0, 0.5, 31.0, 33.0, -1.0, 32.0, 2.25))
+
+
+def not_finite(mu):
+    server.vector(mu, more=(float("inf"), float("nan")))
+
+
+def sound(w, rnd):
+    w.write(0x1424A3584, struct.pack("<i", rnd.choice((0, 1, 1, 1))))
+    for ent in [CG + 0x4AAB8] + [ENTITIES + ENTITY_SIZE * i for i in range(4)]:
+        if rnd.random() < 0.2:
+            w.write(ent + 0x40 + 4 * rnd.randrange(3), struct.pack("<f", float("nan")))
+
+
+COMMAND = {"SND_GetNewCommand": lambda mu: 0 if made["rnd"].random() < 0.1 else POOL + 0x6000}
+# whether it notifies: the callers leave its place on the stack as it was
+SOUND = {"CG_PlaySoundWithHandle": "iixixfi"}
+
+
+def sound_origin(mu):
+    at = mu.reg_read(X.UC_X86_REG_R8)
+    log(mu.mem_read(at, 12) if at else b"none")
+    return made["rnd"].randrange(100)
+
+
+def saved_dvar(w, rnd):
+    server.words(w, rnd, ("", "cg_fov", "a b", "x_1", "9", "$x", 'say "hi"', "a" * 1000))
+    for i in range(3):
+        w.write(POOL + 0x7000 + 0x100 * i + 0x14, struct.pack("<I", (0, 0x1000, 0x1001)[i]))
+
+
+def isalnum(m, mu):
+    c = mu.reg_read(X.UC_X86_REG_ECX)
+    mu.reg_write(X.UC_X86_REG_RAX, int(chr(c & 0xFF).isalnum() and c < 128))
+
+
+def log_text(register):
+    def fake(mu):
+        log(text(made["machine"], mu.reg_read(register)).encode("latin1")[-16:])
+        log(struct.pack("<i", len(text(made["machine"], mu.reg_read(register)))))
+        return POOL + 0x7000
+    return fake
+
+
+def translated(mu):
+    at = POOL + 0x9000
+    made["machine"].program_write(at, made["rnd"].choice((b"", b"Press [{+use}]", b"x" * 1023, b"y" * 1024, b"z" * 1500)).ljust(1600, b"\0"))
+    return at
+
+
+def replaced(mu):
+    log(mu.mem_read(mu.reg_read(X.UC_X86_REG_RDX), 4))
+    log(mu.mem_read(mu.reg_read(X.UC_X86_REG_R8), 4))
+    log(text(made["machine"], mu.reg_read(X.UC_X86_REG_R9)).encode("latin1")[-16:])
+    if made["rnd"].random() < 0.5:
+        return 0
+    mu.mem_write(mu.reg_read(X.UC_X86_REG_R9), b"F")
+    return 1
+
+
+def boxes(w, rnd):
+    full = rnd.random() < 0.1
+    used = 32 if full else rnd.randrange(32)
+    for i in range(32):
+        w.write(0x140E5A310 + 0x18 * i, struct.pack("<H", 7 if i < used else 0))
+
+
+def ropes(w, rnd):
+    w.u64(0x142258358, OBJECTS + 0x72000)
+    for i in range(3):
+        w.write(OBJECTS + 0x72000 + 0xC78 * i, numbers(rnd, 0x3E8))
+        w.write(OBJECTS + 0x72000 + 0xC78 * i + 0x73C, struct.pack("<i", rnd.choice((1, 2, 5, 25, -1))))
+
+
+def curve_kind(mu):
+    """AddNode, which may set the curve's type."""
+    log(mu.mem_read(mu.reg_read(X.UC_X86_REG_RDX), 12))
+    if made["rnd"].random() < 0.3:
+        mu.mem_write(0x140A70080 + 0x2A48, struct.pack("<i", 3))
+
+
+def curve_position(mu):
+    mu.mem_write(mu.reg_read(X.UC_X86_REG_R8), struct.pack("<3f", 1.0, 2.0, made["rnd"].random()))
+
+
+def dobjs(w, rnd):
+    w.write(0x143FCD390, struct.pack("<8h", *(rnd.choice((0, 1, 2, 7, 7)) for _ in range(8))))
+
+
+def dynent_made(mu):
+    for register in (X.UC_X86_REG_RDX, X.UC_X86_REG_R8, X.UC_X86_REG_R9):
+        log(mu.mem_read(mu.reg_read(register), 16 if register == X.UC_X86_REG_RDX else 12))
+    log(mu.mem_read(struct.unpack("<Q", bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_RSP) + 0x28, 8)))[0], 12))
+    return made["rnd"].randrange(300)
+
+
+def quat(mu):
+    for i in range(3):
+        log(mu.mem_read(mu.reg_read(X.UC_X86_REG_RCX) + 12 * i, 12))
+    mu.mem_write(mu.reg_read(X.UC_X86_REG_RDX), struct.pack("<4f", *(made["rnd"].random() for _ in range(4))))
+
+
+def axis(mu):
+    log(mu.mem_read(mu.reg_read(X.UC_X86_REG_RCX), 12))
+    mu.mem_write(mu.reg_read(X.UC_X86_REG_RDX), struct.pack("<9f", *(made["rnd"].random() for _ in range(9))))
+
+
+def gump_cleared(mu):
+    """Dvar_SetVariant's value: a text's address, or an enumeration's number."""
+    m, at = made["machine"], mu.reg_read(X.UC_X86_REG_RDX)
+    kind, = struct.unpack("<i", bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_RCX) + 0x18, 4)))
+    value, = struct.unpack("<Q", bytes(mu.mem_read(at, 8)))
+    log(b"text " + text(m, value).encode() if kind == 8 else struct.pack("<I", value & 0xFFFFFFFF))
+
+
+def gump_dvars(w, rnd):
+    gumps(w, rnd)
+    for i in range(12):
+        w.write(POOL + 0x7000 + 0x100 * i, struct.pack("<QQiIi", rnd.choice((0, POOL, POOL)), 0, 0, 0, rnd.choice((8, 8, 7))))
+
+
+def slots(w, rnd):
+    w.write(0x141EF91E4, struct.pack("<ii", rnd.choice((0, 0, 1, -1)), rnd.randrange(4)))
+    for ent in [CG + 0x4AAB8] + [ENTITIES + ENTITY_SIZE * i for i in range(4)]:
+        w.write(ent + 0x26E, struct.pack("<H", rnd.choice((0, 1, 2, 3)) | rnd.randrange(16) << 4))
+
+
+CLIENT = (0, 0, 0, 0, 1, -1)
 CASES = [
     field("CScr_ReadOnly"),
     field("VehicleCScr_GetVehicleDefField", 12, 13, 15, 11),
@@ -230,14 +441,14 @@ CASES = [
     field("CScr_GetIsDog", 16, 18, 17),
     field("CScr_GetIsBigDog", 16, 18, 17),
     case("CScr_RandomIntRange"),
-    case("CScr_RandomFloatRange"),
+    case("CScr_RandomFloatRange", fakes={"Scr_GetFloat": number}),
     case("CScr_AnimateUI", fakes=arguments(ints=((0,), (0,), (0,), (0,), (0, 1, 500, -1)))),
     *(sound_commands(n) for n in ("CScr_SetSoundVolume", "CScr_SetSoundPitch", "CScr_SetSoundVolumeRate", "CScr_SetSoundPitchRate")),
     entity("CScrCmd_GetMaxSpeed", 11, 12, 15),
     entity("CScrCmd_GetThrottle", 11, 12, 15),
     entity("CScrCmd_GetBrake", 11, 12, 15),
     entity("CScrCmd_GetSteering", 11, 12, 15, ends=("PHYSICS vehicle.",)),
-    entity("CScrCmd_GetLocalClientDriver", 11, 12, 15),
+    entity("CScrCmd_GetLocalClientDriver", 11, 12, 15, seeds=400),
     entity("CScrCmd_IsVehiclePeelingOut", 13, 14, 15),
     case("CScr_PixBeginEvent"),
     case("CScr_PrecacheRumble", setup=lambda w, rnd: config_strings(w, rnd, 0x3F2, 0x30)),
@@ -252,7 +463,7 @@ CASES = [
     *(case(n, fakes=FILTERS, seeds=300) for n in ("CScr_Set_Filter_Pass_Material", "CScr_Set_Filter_Pass_Enabled", "CScr_Set_Filter_Pass_Quads",
                                        "CScr_Set_Filter_Pass_Constant", "CScr_Set_Filter_Bit_Flag")),
     *(case(n, fakes=OVERLAYS, seeds=300) for n in ("CScr_Set_Overlay_Material", "CScr_Set_Overlay_Constant", "CScr_Set_Overlay_Enabled")),
-    case("CScrCmd_GetLocalClientNumber"),
+    case("CScrCmd_GetLocalClientNumber", seeds=300),
     case("CScr_SetFakeEntOrg", setup=fake_entities, ends=(NO_CLIENT,), fakes=arguments(ints=((0, 0, 0, 0, 1, -1), (0, 1, 2, 3, 0x20)))),
 
     case("CPlayerCmd_HasPerk", args="i", ranges={0: (0, 20)}, fakes={**arguments(ints=((0, 0, 1, -1),)), "BG_GetPerkIndexForName": lambda mu: made["rnd"].choice((0, 5, 0x3E, 0x3F))}),
@@ -261,7 +472,7 @@ CASES = [
     entity("CScr_GetAnimState", 16, 18, 17, setup=anim_states),
     entity("CScr_GetAnimStateCategory", 16, 18, 17, setup=anim_states),
     case("CScr_PlayViewmodelFX", fakes=arguments(ints=((0, 0, 0, 1, -1), (0, 1, 5, 195)))),
-    case("CScr_SetRimIntensity", fakes=arguments(ints=((0, 0, 0, 1, 2, -1),))),
+    case("CScr_SetRimIntensity", fakes={**arguments(ints=((0, 0, 0, 1, 2, -1),)), "Scr_GetFloat": number}),
     case("CScr_SetGenericSceneValue", fakes=arguments(ints=((0, 0, 0, 0, 0, 0, 0, 1, 2, -1), tuple(range(-1, 17)))), seeds=300),
     case("Scr_SetCustomDynEntFieldReadOnly", args="i0", setup=None),
     case("CScr_GetDynEnt", setup=dynents, seeds=300),
@@ -271,6 +482,67 @@ CASES = [
     entity("CScr_GetStance", 1, 1, 5, 6),
     *(case(n) for n in ("CScr_UseAlternateAimParams", "CScr_ClearAlternateAimParams", "CScr_EquipFlashlight", "CScr_RemoveFlashlight")),
     case("CScr_IsExtraCam", ends=("out of range",), fakes=arguments(ints=((0, 1, 2, 3, 4, -1),))),
+
+    # ---- the second part ----
+    field("CScr_GetType", *range(0, 21)),
+    field("CScr_GetSpecies", 2, 16, 18, 16, 18),
+    case("CScr_IsAlive", kinds=(1, 10, 12, 13, 14, 15, 16, 17)),
+    case("CScr_MakeLocalizedString", fakes={"SEH_LocalizeTextMessage": translated, "SEH_ReplaceDirective": replaced},
+         observe={"SEH_LocalizeTextMessage": "ssi", "SEH_ReplaceDirective": "ixxx"}, calls={"SEH_ReplaceDirective": "b:iqqq"}),
+    case("CScr_LoadedFX", setup=lambda w, rnd: (server.words(w, rnd, ("", "fx/a", "fx", "fxa", "weapon/flash", "FX/x")), config_strings(w, rnd, 0x636, 196)), seeds=400),
+    case("CScr_SetSavedDvar", setup=saved_dvar, seeds=300, imports={server.STRING + "isalnum": (isalnum, 1)},
+         fakes={"Dvar_FindMalleableVar": lambda mu: made["rnd"].choice((0, POOL + 0x7000, POOL + 0x7100, POOL + 0x7200, POOL + 0x7100)),
+                "Dvar_SetFromStringFromSource": log_text(X.UC_X86_REG_RDX), "_Dvar_RegisterString": log_text(X.UC_X86_REG_RDX)},
+         observe={"Dvar_SetFromStringFromSource": "qxi", "_Dvar_RegisterString": "sxi"}),
+    case("CScr_PlaySound", fakes={**arguments(ints=(CLIENT,)), "Scr_GetFloat": number, "CG_PlaySoundWithHandle": sound_origin}, observe=SOUND, seeds=300),
+    entity("CScr_PlayLoopSoundOnEntity", setup=sound, fakes={"Scr_GetFloat": number, "CG_PlaySoundWithHandle": sound_origin}, observe=SOUND, seeds=300),
+    case("CScr_SetLoopState", setup=sound, fakes={"Scr_GetFloat": number, **COMMAND}, seeds=300),
+    case("CScrCmd_IsDriving", setup=players, seeds=300),
+    entity("CScrCmd_IsLocalClientDriver", 11, 12, 15),
+    wheels("CScrCmd_GetWheelSurface", 11, 12, 15),
+    wheels("CScrCmd_IsWheelSliding", 13, 14, 15),
+    wheels("CScrCmd_IsWheelColliding", 13, 14, 15),
+    case("CScr_Attach", seeds=300),
+    entity("CScrCmd_MoveGravity", fakes={"Scr_GetVector": not_finite, "Scr_GetFloat": finite, "BG_EvaluateTrajectory": lambda mu: server.vector(mu)}, observe={"BG_EvaluateTrajectory": "qix"}, seeds=300),
+    animated("CScr_ClearAnim"),
+    animated("CScr_ClearAnimLimited"),
+    animated("CScr_AnimGetChildAt", ends=("does not have an animtree",), fakes=arguments(ints=((0,), (0, 1, 2, 3, -1)))),
+    animated("CScr_GetAnimTime", ends=()),
+    animated("CScr_SetAnimTime", observe={"XAnimSetTime": "qif"}),
+    case("CG_CheckMixerLight", args="p", ret="bool", kinds=(10, 10, 9)),
+    case("CG_GetMixerLightSide", args="0", ask=(0x94,), fakes=arguments(ints=((-1, 0, 1, 2),))),
+    case("CG_SetMixerLightIntensity", args="ppfb", setup=mixers),
+    case("CG_CreateLightModelsAndFX", args="ppipi", setup=lambda w, rnd: (w.u64(POOL + 0x5018, ENTITIES), w.write(CLIENT_UI + 8, struct.pack("<i", rnd.choice((8, 9, 9, 9, 10))))),
+         fakes={"CG_Spawn": lambda mu: ENTITIES + 0x400 * ENTITY_SIZE}),
+    mixer("CScr_SetMixerLightModels"),
+    mixer("CScr_SetMixerSpinModels", fakes=arguments(ints=((0, 1, 195),))),
+    mixer("CScr_SetMixerLightBehavior"),
+    mixer("CScr_SetMixerLightParam", fakes=arguments(ints=((0, 1, 2, -1), (-1, 0, 1, 16, 17), (5, 6)))),
+    mixer("CScr_SetMixerParam", fakes=arguments(ints=((-1, 0, 1, 3, 4, 5), (5, 6)))),
+
+    case("CScr_PlayFXOnTag", setup=dobjs, fakes=arguments(ints=(CLIENT, (0, 1, 2, 195, 196, 7))), ends=(NO_CLIENT, "invalid effect id")),
+    case("CScr_Objective_OnEntity", fakes=arguments(ints=(CLIENT, (0, 1, 31, 32, -1), (0,), (0, 1), (0, 1), (0, 1)))),
+    case("CScr_SetClientVolumetricFog", fakes={"Scr_GetFloat": number}, seeds=300),
+    case("CScr_SwitchToClientVolumetricFog", fakes=arguments(ints=(CLIENT,))),
+    case("CScr_SpawnDynEnt", seeds=300, fakes={"AnglesToAxis": axis, "AxisToQuat": quat, "DynEntCl_CreateEntityModel": dynent_made},
+         observe={"AnglesToAxis": "xx", "AxisToQuat": "xx", "DynEntCl_CreateEntityModel": "qxxxxiq"}),
+    case("CScr_flushGump", setup=gump_dvars, fakes={**arguments(ints=((0, 1, 11),)), "Dvar_SetVariant": gump_cleared}, observe={"Dvar_SetVariant": "qxi"},
+         keep=("Dvar_StringToEnum",), calls={"Sys_GumpPrint": "v:sq"}),
+    case("CScr_RegisterClientField", ask=(0x594, 0x596, 0x592), seeds=300, fakes={**arguments(ints=((0,), (0,), (0, 1, 9), (0, 1, 32, 33, -1, 5), (0,), (0,), (0, 1, 2), (0, 1, 2))),
+         "BG_GetClientFieldSetFromSetName": lambda mu: made["rnd"].choice((-1, 0, 1, 2, 5, 7)), "BG_RegisterClientField": lambda mu: made["rnd"].choice((0, POOL + 0x8000, POOL + 0x8000))}),
+    case("CScr_AddZombieBoxWeapon", setup=boxes, fakes={**arguments(ints=((0, 1, 2),)), "BG_GetWeaponForFullName": lambda mu: made["rnd"].choice((0, 0x105, 5, 9, 0x100))}),
+    case("CScr_RopeGetPosition", setup=ropes, fakes={**arguments(ints=((0, 1, 2),), floats=((0.0,), (0.0, 0.5, 1.0, 1.5, -0.5, float("nan")))),
+         "AddNode@cCurve": curve_kind, "GetPos@cCurve": curve_position}, observe={"AddNode@cCurve": "qx", "GetPos@cCurve": "qfx", "Build@cCurve": "q"},
+         calls={"AddNode@cCurve": "v:qq", "Build@cCurve": "v:q", "GetPos@cCurve": "v:qfq"}),
+    case("CScrCmd_ShellShock", setup=lambda w, rnd: config_strings(w, rnd, 0x7FB, 15), fakes={**arguments(ints=(CLIENT,)), "Scr_GetFloat": lambda mu: made["rnd"].choice((0.0, 1.0, 2.2505, 60.0, 60.001, -1.0, 1e30))}),
+    entity("CScr_SetFlagAsAway", setup=slots, fakes=arguments(ints=(CLIENT, (0, 1)))),
 ]
 for entry in next(c for c in CASES if c["name"] == "Scr_SetCustomDynEntFieldReadOnly")["inputs"]:
     entry["args"][1] = ("q", POOL + 0x40)
+for entry in next(c for c in CASES if c["name"] == "CG_SetMixerLightIntensity")["inputs"]:
+    entry["args"][:2] = [("q", MIXERS), ("q", MIXERS + 8)]
+    entry["args"][2] = ("f", random.Random(repr(entry["args"])).choice((float("nan"), -1.0, 0.0, 0.29, 0.3, 1.0)))
+for entry in next(c for c in CASES if c["name"] == "CG_CreateLightModelsAndFX")["inputs"]:
+    entry["args"][1] = ("q", POOL + 0x5000)
+for entry in next(c for c in CASES if c["name"] == "CG_CheckMixerLight")["inputs"]:
+    entry["args"][0] = ("q", ENTITIES)

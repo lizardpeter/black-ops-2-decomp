@@ -37,6 +37,142 @@ unsigned int BG_GetPerkIndexForName(const char *perkName);
 bool CG_ClientHasPerk(LocalClientNum_t localClientNum, ClientNum_t clientNum, unsigned int perkIndex);
 
 
+// physics/rope.h: a rope's particles, as far as this reads them
+struct par_t
+{
+	vec3_t p;
+	unsigned char unknownC[0x28 - 0xC];
+};
+struct rope_t
+{
+	par_t m_particles[25];
+	unsigned char unknown3E8[0x73C - 0x3E8];  // m_constraints, m_entity_anchors
+	int m_num_particles;
+	unsigned char unknown740[0xC78 - 0x740];
+};
+static_assert(sizeof(rope_t) == 0xC78 && __builtin_offsetof(rope_t, m_num_particles) == 0x73C, "rope_t (Store)");
+extern rope_t *g_ropes;
+
+// universal/curve.h: a curve through some points
+class cCurve
+{
+public:
+	enum eCurveType
+	{
+		CURVE_BSPLINE = 3,
+	};
+	struct nodeData
+	{
+		unsigned char unknown0[0x24];
+	};
+	nodeData mNodes[300];
+	int mNotifyEntNum;
+	int mCameraEntNum;
+	bool mNotifyLevel;
+	float mSpeed;
+	int mNumNodes;
+	bool mActive;
+	int mCurveType;  // eCurveType
+	float mDistance;
+	bool mDraw;
+	vec4_t mDrawColor;
+	bool mUseColor;
+	bool mPaused;
+	float mCurPos;
+	float mCurServerPos;
+	int mLastNode;
+	int mIndex;
+	void AddNode(vec3_t &point);
+	void Build();
+	void GetPos(float frac, vec3_t &pos);
+	void Reinit()  // 00770890, inlined
+	{
+		mActive = true;
+		mNumNodes = 0;
+		mCurveType = 0;
+		mDistance = 0.0f;
+		mCurPos = 0.0f;
+		mCurServerPos = 0.0f;
+		mDraw = false;
+		mUseColor = false;
+		mPaused = true;
+		mNotifyEntNum = ENTITYNUM_NONE;
+		mNotifyLevel = false;
+		mCameraEntNum = ENTITYNUM_NONE;
+		mLastNode = -1;
+	}
+};
+static_assert(sizeof(cCurve) == 0x2A78 && __builtin_offsetof(cCurve, mNumNodes) == 0x2A40, "cCurve");
+extern cCurve g_ropeCurve;
+
+// The fog client scripts set, until they switch to it
+struct FogSettings
+{
+	float start;
+	float r, g, b;
+	float density;
+	float heightDensity;
+	float baseHeight;
+	float fogColorScale;
+	float sunFogColorR, sunFogColorG, sunFogColorB;
+	float sunFogDirX, sunFogDirY, sunFogDirZ;
+	float sunFogStartAng;
+	float sunFogEndAng;
+	float fogMaxOpacity;
+};
+extern FogSettings clientFogSettings;
+void R_SetFogFromServer(int localClientNum, float start, float r, float g, float b, float density, float heightDensity,
+                        float baseHeight, float fogColorScale, float sunFogColorR, float sunFogColorG, float sunFogColorB,
+                        float sunFogDirX, float sunFogDirY, float sunFogDirZ, float sunFogStartAng, float sunFogEndAng,
+                        float fogMaxOpacity);
+void R_SwitchFog(int localClientNum, int fogvar, int startTime, int transitionTime);
+
+struct WeaponVariantDef;
+extern WeaponVariantDef *bg_weaponVariantDefs[];
+Weapon CG_GetWeaponForName_Internal(const char *name);
+struct zombieBoxWeapon_t
+{
+	unsigned short weaponNameIndex;  // of its model
+	const WeaponVariantDef *pWeapDef;
+	bool bIsDualWield;
+};
+static_assert(sizeof(zombieBoxWeapon_t) == 0x18, "zombieBoxWeapon_t (Store)");
+extern zombieBoxWeapon_t zombieBoxWeapons[32];
+extern int gNumZombieWeaponsInBox;
+
+extern unsigned char bg_shellshockParms[][0x204];  // shellshock_parms_t
+struct PhysPreset;
+void AnglesToAxis(const vec3_t &angles, vec3_t *const axis);
+void AxisToQuat(const vec3_t *const mat, vec4_t &out);
+unsigned short DynEntCl_CreateEntityModel(XModel *model, const vec4_t &quat, const vec3_t &origin, const vec3_t &hitPos,
+                                          const vec3_t &force, int flags, PhysPreset *physPreset);
+struct XModelPhysics  // name made up: an XModel, as far as this reads it
+{
+	unsigned char unknown0[0x110];
+	PhysPreset *physPreset;
+};
+
+int BG_GetClientFieldSetFromSetName(const char *setName);
+struct clientField_t  // name made up: a registered client field, as far as this writes it
+{
+	unsigned char unknown0[0x24];
+	float minFloat;
+	float maxFloat;
+};
+// the server's returns nothing and takes the two numbers
+clientField_t *BG_RegisterClientField(int fieldSet, const char *name, int version, unsigned int numBits, unsigned int type,
+                                      unsigned __int64 func, int splitScreenHostOnly, int callbacksFor0WhenNew);
+unsigned __int64 Scr_GetFunc(scriptInstance_t inst, unsigned int index);
+
+struct LocalClientSlot  // name made up: Com_LocalClient_GetControllerIndex's table, 0x18 bytes a client
+{
+	int localClientNum;
+	int controllerIndex;
+	int unknown8[4];
+};
+extern int store_chatPlacementSplit;  // name made up: the table's start
+void store_LUI_UpdateScoreInfo(int controllerIndex, bool force);  // name made up
+
 // 004A5E00  cgame_mp/cg_scr_main_mp.cpp:724 (14014AA00)
 void CPlayerCmd_HasPerk(scr_entref_t entref)
 {
@@ -118,7 +254,7 @@ void CScr_SetRimIntensity()
 	if (static_cast<unsigned int>(localClientNum) < 2 && LocalClientIsActive(localClientNum))
 	{
 		const float intensity = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 1);
-		if (intensity < 0.0f)
+		if (!(intensity >= 0.0f))
 			CSCR_ERROR("setRimIntensity: intensity must be greater or equal to 0");
 		cgArray->refdef.rimIntensity = intensity;
 	}
@@ -278,5 +414,302 @@ void CScr_IsExtraCam(scr_entref_t entref)
 	if (camIndex < 0 || camIndex >= 4)
 		CSCR_ERROR(va("IsExtraCam: camIndex out of range: %d", camIndex));
 	cg->scriptExtraCam.entNum[camIndex] = entref.entnum;
+}
+
+// 004A53C0  cgame_mp/cg_scr_main_mp.cpp:376 (140149C80)
+void CScr_PlayFXOnTag()
+{
+	const LocalClientNum_t localClientNum = CScr_GetLocalClientNum(0);
+	const int fxId = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 1);
+	const scr_entref_t entref = Scr_GetEntityRef(SCRIPTINSTANCE_CLIENT, 2);
+	if (!Com_GetClientDObj(entref.entnum, localClientNum))
+	{
+		CSCR_ERROR(va("CScr_PlayFX: invalid entity for local client %i, either not in the snapshot for the client or dobj does "
+		              "not exist yet",
+		              localClientNum));
+	}
+	if (fxId < 1 || fxId >= MAX_EFFECT_NAMES)
+		CSCR_ERROR(va("CScr_PlayFX: invalid effect id %d", fxId));
+	const FxEffectDef *fxDef = cgsArray->fxs[fxId];
+	const unsigned int boneName =
+	    SL_FindLowercaseString(SL_ConvertToString(Scr_GetConstLowercaseString(SCRIPTINSTANCE_CLIENT, 3)));
+	Scr_AddInt(SCRIPTINSTANCE_CLIENT, static_cast<int>(CG_PlayBoltedEffect(localClientNum, fxDef, entref.entnum, boneName)));
+}
+
+// 004A75C0  cgame_mp/cg_scr_main_mp.cpp:1601 (14014C670)
+void CScr_Objective_OnEntity()
+{
+	if (Scr_GetNumParam(SCRIPTINSTANCE_CLIENT) != 6)
+		CSCR_ERROR(va("Expected 6 parameters, received %i\n", Scr_GetNumParam(SCRIPTINSTANCE_CLIENT)));
+	CScr_GetLocalClientNum(0);
+	cg_t *cg = cgArray;
+	const int index = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 1);
+	if (index < 0 || index >= 32)
+	{
+		Scr_ParamError(SCRIPTINSTANCE_CLIENT, 1,
+		               va("index %i is an illegal objective index. Valid indexes are 0 to %i\n", index, 31));
+		return;
+	}
+	const scr_entref_t entref = Scr_GetEntityRef(SCRIPTINSTANCE_CLIENT, 2);
+	const bool rotateWithEntity = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 3) != 0;
+	const bool clipToMap = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 4) != 0;
+	const bool colorMaterialInCode = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 5) != 0;
+	cg->clientObjectives[index].entNum = static_cast<short>(entref.entnum);
+	for (objectiveMapInfo_t &info : cg->objectiveMapInfo[32 + index])
+		info.flags = static_cast<unsigned char>((info.flags & ~0x1A) | rotateWithEntity << 1 | clipToMap << 3 | colorMaterialInCode << 4);
+}
+
+// 004A7AD0  cgame_mp/cg_scr_main_mp.cpp:1783 (14014CC00)
+void CScr_SetClientVolumetricFog()
+{
+	const float start = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 0);
+	if (!(start >= 0.0f))
+		CSCR_ERROR("setClientVolFog: startDist must be greater or equal to 0");
+	const float halfwayDist = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 1);
+	if (!(halfwayDist > 0.0f))
+		CSCR_ERROR("setClientVolFog: halfwayDist must be greater than 0");
+	const float halfwayHeight = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 2);
+	if (!(halfwayHeight >= 0.0f))
+		CSCR_ERROR("setClientVolFog: halfwayHeight must be greater or equal to 0");
+	const float baseHeight = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 3);
+	const float heightDensity = halfwayHeight >= 1.0f ? 1.0f / halfwayHeight : 0.0f;
+	const float r = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 4);
+	const float g = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 5);
+	const float b = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 6);
+	clientFogSettings.start = start;
+	clientFogSettings.r = r;
+	clientFogSettings.g = g;
+	clientFogSettings.b = b;
+	clientFogSettings.density = 1.0f / halfwayDist;
+	clientFogSettings.heightDensity = heightDensity;
+	clientFogSettings.baseHeight = baseHeight;
+	if (Scr_GetNumParam(SCRIPTINSTANCE_CLIENT) == 8)
+	{
+		clientFogSettings.fogColorScale = 1.0f;
+		clientFogSettings.sunFogColorR = 0.0f;
+		clientFogSettings.sunFogColorG = 0.0f;
+		clientFogSettings.sunFogColorB = 0.0f;
+		clientFogSettings.sunFogDirX = 0.0f;
+		clientFogSettings.sunFogDirY = 0.0f;
+		clientFogSettings.sunFogDirZ = 0.0f;
+		clientFogSettings.sunFogStartAng = 0.0f;
+		clientFogSettings.sunFogEndAng = 0.0f;
+		clientFogSettings.fogMaxOpacity = 1.0f;
+		return;
+	}
+	clientFogSettings.fogColorScale = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 7);
+	clientFogSettings.sunFogColorR = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 8);
+	clientFogSettings.sunFogColorG = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 9);
+	clientFogSettings.sunFogColorB = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 10);
+	clientFogSettings.sunFogDirX = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 11);
+	clientFogSettings.sunFogDirY = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 12);
+	clientFogSettings.sunFogDirZ = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 13);
+	clientFogSettings.sunFogStartAng = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 14);
+	clientFogSettings.sunFogEndAng = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 15);
+	clientFogSettings.fogMaxOpacity = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 17);  // 16 is the server's transition time
+}
+
+// 004A81F0  cgame_mp/cg_scr_main_mp.cpp:1910 (14014D270)
+void CScr_SwitchToClientVolumetricFog()
+{
+	if (Scr_GetNumParam(SCRIPTINSTANCE_CLIENT) != 1)
+		CSCR_ERROR("Incorrect number of parameters\nUSAGE: SwitchToClientVolumetricFog(localClientNum)\n");
+	const LocalClientNum_t localClientNum = CScr_GetLocalClientNum(0);
+	const int startTime = cgArray->time;
+	const FogSettings &fog = clientFogSettings;
+	R_SetFogFromServer(localClientNum, fog.start, fog.r, fog.g, fog.b, fog.density, fog.heightDensity, fog.baseHeight,
+	                   fog.fogColorScale, fog.sunFogColorR, fog.sunFogColorG, fog.sunFogColorB, fog.sunFogDirX, fog.sunFogDirY,
+	                   fog.sunFogDirZ, fog.sunFogStartAng, fog.sunFogEndAng, fog.fogMaxOpacity);
+	R_SwitchFog(localClientNum, 1, startTime, 0);
+}
+
+// 004A8880  cgame_mp/cg_scr_main_mp.cpp:2236 (14014D8E0)
+void CScr_SpawnDynEnt()
+{
+	const char *modelName = Scr_GetString(SCRIPTINSTANCE_CLIENT, 0);
+	XModel *model = CG_GetXModel(modelName, LOCAL_CLIENT_0);
+	if (!model)
+	{
+		Scr_ParamError(SCRIPTINSTANCE_CLIENT, 0, va("spawndynent, failed to find model %s.", modelName));
+		return;
+	}
+	if (!reinterpret_cast<const XModelPhysics *>(model)->physPreset)
+	{
+		Scr_ParamError(SCRIPTINSTANCE_CLIENT, 0,
+		               va("spawndynent, failed to spawn %s dyn ent because no physPreset is specified in the xmodel GDT.",
+		                  modelName));
+		return;
+	}
+	vec3_t origin, angles, axis[3];
+	vec4_t quat;
+	Scr_GetVector(SCRIPTINSTANCE_CLIENT, 1, origin);
+	Scr_GetVector(SCRIPTINSTANCE_CLIENT, 2, angles);
+	AnglesToAxis(angles, axis);  // AnglesToQuat, inlined
+	AxisToQuat(axis, quat);
+	vec3_t hitPos = {}, force = {};
+	const unsigned short absDynEntId = DynEntCl_CreateEntityModel(model, quat, origin, hitPos, force, 0, nullptr);
+	Scr_AddObject(SCRIPTINSTANCE_CLIENT, Scr_GetEntityId(SCRIPTINSTANCE_CLIENT, absDynEntId, 4, Com_LocalClients_GetPrimary()));
+}
+
+// 004A8CD0  cgame_mp/cg_scr_main_mp.cpp:2504 (14014E070; Dvar_SetString inlined)
+void CScr_flushGump()
+{
+	const int slot = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 0);
+	Dvar_SetString(gump_name[slot], "");
+	Sys_GumpPrint("GScr_flushGump %u\n", slot);
+	CL_FlushGump(slot);
+}
+
+// 0040E6D0  bgame/bg_clientfields.cpp:239 (inlined)
+static unsigned int BG_GetClientFieldTypeFromTypeName(unsigned short typeName)
+{
+	if (typeName == scr_const.cf_int)
+		return 0;
+	if (typeName == scr_const.cf_float)
+		return 1;
+	Com_Error(ERR_DROP, "Unknown type passed to BG_GetClientFieldTypeFromTypeName");
+	return 0;
+}
+
+// 004A8FB0  cgame_mp/cg_scr_main_mp.cpp:2670 (14014E5E0)
+void CScr_RegisterClientField()
+{
+	const char *setName = Scr_GetString(SCRIPTINSTANCE_CLIENT, 0);
+	const char *fieldName = Scr_GetString(SCRIPTINSTANCE_CLIENT, 1);
+	const int version = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 2);
+	const int numBits = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 3);
+	const unsigned short typeName = static_cast<unsigned short>(Scr_GetConstString(SCRIPTINSTANCE_CLIENT, 4));
+	unsigned __int64 func = 0;
+	if (Scr_GetType(SCRIPTINSTANCE_CLIENT, 5) != VAR_UNDEFINED)
+		func = Scr_GetFunc(SCRIPTINSTANCE_CLIENT, 5);
+	const int fieldSet = BG_GetClientFieldSetFromSetName(setName);
+	if (fieldSet == -1)
+	{
+		Scr_ParamError(SCRIPTINSTANCE_CLIENT, 0, va("%s not a valid name for a clientfield set.", setName));
+		return;
+	}
+	if (numBits < 1 || numBits > 32)
+	{
+		Scr_ParamError(SCRIPTINSTANCE_CLIENT, 1,
+		               va("RegisterClientField can only accept bit ranges between 1 and 32.  %i requested.", numBits));
+		return;
+	}
+	const unsigned int type = BG_GetClientFieldTypeFromTypeName(typeName);
+	int splitScreenHostOnly = 0;
+	int callbacksFor0WhenNew = 0;
+	float minFloat = 0.0f;
+	float maxFloat = 1.0f;
+	if (Scr_GetNumParam(SCRIPTINSTANCE_CLIENT) > 6)
+		splitScreenHostOnly = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 6) == 1;
+	if (Scr_GetNumParam(SCRIPTINSTANCE_CLIENT) > 7)
+		callbacksFor0WhenNew = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 7) == 1;
+	if (Scr_GetNumParam(SCRIPTINSTANCE_CLIENT) > 8)
+		minFloat = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 8);
+	if (Scr_GetNumParam(SCRIPTINSTANCE_CLIENT) > 9)
+		maxFloat = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 9);
+	clientField_t *field = BG_RegisterClientField(fieldSet, fieldName, version, static_cast<unsigned int>(numBits), type, func,
+	                                              splitScreenHostOnly, callbacksFor0WhenNew);
+	if (field)
+	{
+		field->minFloat = minFloat;
+		field->maxFloat = maxFloat;
+	}
+}
+
+// 004A9660  cgame_mp/cg_scr_main_mp.cpp:3000 (14014F0E0): nothing when the box is full
+void CScr_AddZombieBoxWeapon()
+{
+	const char *weaponName = Scr_GetString(SCRIPTINSTANCE_CLIENT, 0);
+	const char *modelName = Scr_GetString(SCRIPTINSTANCE_CLIENT, 1);
+	const int isDualWield = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 2);
+	for (zombieBoxWeapon_t &entry : zombieBoxWeapons)
+	{
+		if (entry.weaponNameIndex)
+			continue;
+		entry.weaponNameIndex = static_cast<unsigned short>(CG_GetModelIndex(modelName, LOCAL_CLIENT_0));
+		entry.bIsDualWield = isDualWield == 1;
+		const Weapon weapon = BG_GetWeaponForFullName(weaponName, CG_GetWeaponForName_Internal);
+		if (!weapon.weaponIdx)
+			CSCR_ERROR(va("AddZombieBoxWeapon: Failed to find weapon %s", weaponName));
+		++gNumZombieWeaponsInBox;
+		entry.pWeapDef = bg_weaponVariantDefs[weapon.weaponIdx];
+		return;
+	}
+}
+
+// 004A99D0  cgame_mp/cg_scr_main_mp.cpp:3119 (14014F5D0; Rope_GetPosition inlined): a rope without particles leaves the
+// result as the stack had it
+void CScr_RopeGetPosition()
+{
+	const int ropeIndex = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 0);
+	const float frac = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 1);
+	if (!(frac >= 0.0f) || frac > 1.0f)
+		CSCR_ERROR("The fraction must be between 0 and 1");
+	vec3_t pos;
+	rope_t *rope = &g_ropes[ropeIndex];
+	if (rope->m_num_particles)
+	{
+		g_ropeCurve.Reinit();
+		for (int i = 0; i < rope->m_num_particles; ++i)
+			g_ropeCurve.AddNode(rope->m_particles[i].p);
+		if (g_ropeCurve.mCurveType != cCurve::CURVE_BSPLINE)
+			g_ropeCurve.mCurveType = cCurve::CURVE_BSPLINE;
+		g_ropeCurve.Build();
+		g_ropeCurve.GetPos(frac, pos);
+	}
+	Scr_AddVector(SCRIPTINSTANCE_CLIENT, pos);
+}
+
+// 004A9E60  cgame_mp/cg_scr_main_mp.cpp:3424 (1401503C0)
+void CScrCmd_ShellShock(scr_entref_t entref)
+{
+	CG_GetEntity(static_cast<LocalClientNum_t>(entref.client), entref.entnum);
+	CScr_GetLocalClientNum(0);
+	const char *name = Scr_GetString(SCRIPTINSTANCE_CLIENT, 1);
+	const int duration = RoundHalfUp(Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 2) * 1000.0f);
+	if (duration < 0 || duration > 60000)
+	{
+		Scr_ParamError(SCRIPTINSTANCE_CLIENT, 1,
+		               va("duration %g should be >= 0 and <= 60", static_cast<double>(duration * 0.001f)));
+	}
+	cg_t *cg = cgArray;
+	for (int i = 1; i < MAX_SHELLSHOCKS; ++i)
+	{
+		if (I_stricmp(CL_GetConfigString(CS_SHELLSHOCKS + i), name))
+			continue;
+		cg->shellshock.duration = duration;
+		cg->shellshock.parms = reinterpret_cast<const shellshock_parms_t *>(bg_shellshockParms[i]);
+		cg->shellshock.startTime = cg->time;
+		return;
+	}
+	CSCR_ERROR(va("shellshock '%s' was not precached.  You need to precache it in the server script before calling it on the "
+	              "client.\n",
+	              name));
+}
+
+// 004AA630  cgame_mp/cg_scr_main_mp.cpp:3848 (140150CB0)
+void CScr_SetFlagAsAway(scr_entref_t entref)
+{
+	const centity_t *cent = CScr_GetEntity(entref);
+	if (!(cent->packed_bits[0] & NEXT_VALID))
+	{
+		CSCR_ERROR("SetFlagAsAway must be called on a valid entity");
+		return;
+	}
+	const LocalClientNum_t localClientNum = CScr_GetLocalClientNum(0);
+	const int away = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 1);
+	// Com_LocalClient_GetControllerIndex, inlined
+	const LocalClientSlot &slot = reinterpret_cast<const LocalClientSlot *>(&store_chatPlacementSplit)[localClientNum];
+	const int controllerIndex = slot.localClientNum == localClientNum ? slot.controllerIndex : -1;
+	switch (cent->nextState.lerp.teamAndOwnerIndex & 0xF)
+	{
+	case 1:
+		cgArray->alliesFlagAway = away != 0;
+		break;
+	case 2:
+		cgArray->axisFlagAway = away != 0;
+		break;
+	}
+	store_LUI_UpdateScoreInfo(controllerIndex, true);
 }
 #endif

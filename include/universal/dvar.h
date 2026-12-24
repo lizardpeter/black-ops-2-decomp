@@ -88,6 +88,7 @@ enum
 {
 	DVAR_ARCHIVE = 1 << 0,    // kept between sessions (seta)
 	DVAR_CHEAT = 1 << 7,      // changes only while sv_cheats is on, and goes back to its default when it's off
+	DVAR_SAVED = 1 << 12,     // kept in saved games; SetSavedDvar asks for it (descriptive name)
 	DVAR_EXTERNAL = 1 << 14,  // a string dvar a mod or the UI set, read through the typed getters (descriptive name)
 };
 

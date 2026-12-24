@@ -20,6 +20,7 @@ enum
 	MAX_EFFECT_NAMES = 196,  // cgs_t.fxs
 	MAX_FAKE_ENTITIES = 768, // the client's own entities, after the MAX_GENTITIES of the server's
 	NEXT_VALID = 0x2,        // centity_t.packed_bits[0]: in the next snapshot
+	CS_EFFECT_NAMES = 0x636,  // the first of their configstrings
 	CLIENT_VIEWMODEL_DOBJ = MAX_LOCAL_CENTITIES,  // descriptive: the view model's handle among an entity's DObjs
 };
 enum

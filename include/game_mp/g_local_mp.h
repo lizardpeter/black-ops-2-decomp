@@ -171,7 +171,8 @@ struct entityState_s
 	short otherEntityNum;
 	unsigned char unknownE0[0xE4 - 0xE0];
 	Weapon weapon;
-	unsigned char unknownE8[0xF0 - 0xE8];
+	unsigned char unknownE8[0xEE - 0xE8];
+	short loopSoundFade;
 	short eventSequence;
 	unsigned char surfType;
 	unsigned char clientNum;
@@ -233,6 +234,7 @@ struct VehicleParameter
 };
 enum { NITROUS_BOOSTING = 0x10000 };  // NitrousVehicle.m_flags; descriptive, get_max_speed adds the boost's speed with it
 struct VehicleDef;
+enum { WHEEL_SLIDING = 2 };  // WheelState.m_state; descriptive, CScrCmd_IsWheelSliding asks for it
 struct WheelState
 {
 	int m_state;  // WheelEffectState

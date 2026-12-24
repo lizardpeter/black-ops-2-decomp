@@ -126,7 +126,16 @@ struct AIDemoLockOnValues
 struct AITypeScript
 {
 #ifdef T6_STORE
-	unsigned char unknown0[0x48];
+	unsigned __int64 main;       // the scripts' functions
+	unsigned __int64 precache;
+	unsigned __int64 spawner;
+	unsigned char aiTypeIndex;
+	unsigned char clientAiTypeIndex;
+	unsigned __int64 clientMain;
+	unsigned __int64 clientPrecache;
+	void *footstepTable;
+	void *footstepFXTable;
+	AnimStateDef *animStateDef;
 #else
 	int main;
 	int precache;
@@ -140,20 +149,62 @@ struct AITypeScript
 	AnimStateDef *animStateDef;
 #endif
 	AIDemoLockOnValues demoLockOn;
+#ifdef T6_STORE
+	bool bAITypeGeneratesFootstepCallback;
+	bool bClientPrecacheCalled;
+#endif
 };
-#ifndef T6_STORE
+#ifdef T6_STORE
+static_assert(sizeof(AITypeScript) == 0x68 && __builtin_offsetof(AITypeScript, demoLockOn) == 0x48, "AITypeScript (Store)");
+static_assert(__builtin_offsetof(AITypeScript, clientPrecache) == 0x28 && __builtin_offsetof(AITypeScript, bClientPrecacheCalled) == 0x65,
+              "AITypeScript (Store: CScr_BuildClientsideAITypeList 140147070)");
+#else
 static_assert(__builtin_offsetof(AITypeScript, demoLockOn) == 0x24, "AITypeScript.demoLockOn");
 #endif
 
-// The cgame's level state; only aiTypes. The Store's base isn't located: its layout is anchored at aiTypes
-// (140E59268, CL_CreateCmd 140194E20).
+// The entity strings' key and value pairs as they are read (SpawnVar)
+struct SpawnVar
+{
+	bool spawnVarsValid;
+	int numSpawnVars;
+	char *spawnVars[64][2];
+	int numSpawnVarChars;
+	char spawnVarChars[2048];
+};
+#ifdef T6_STORE
+static_assert(sizeof(SpawnVar) == 0xC10, "SpawnVar (Store)");
+struct FootstepTableDef;
+struct FootstepFXTableDef;
+#endif
+
+// The cgame's level state
 struct cg_level_locals_t
 {
-#ifndef T6_STORE
-	unsigned char unknown0[0x3E1C];
-#endif
+#ifdef T6_STORE
+	int scriptPrintChannel;
+	SpawnVar spawnVar;
+	unsigned char unknownC18[0x4028 - 0xC18];  // triggerIndex .. entTriggerIndex
 	AITypeScript *aiTypes[255];
+	void *zbarrierTypes[255];                  // ZBarrierType
+	FootstepTableDef *player1stPerson;
+	FootstepTableDef *player3rdPerson;
+	FootstepTableDef *player1stPersonQuiet;
+	FootstepTableDef *player3rdPersonQuiet;
+	FootstepTableDef *player3rdPersonLoud;
+	FootstepTableDef *defaultAi;
+	FootstepTableDef *dogSteps;
+	FootstepFXTableDef *defaultFootstepFX;
+	unsigned char unknown5058[0x5068 - 0x5058];  // mapLatLong, mapLatLongOrigin
+#else
+	unsigned char unknown0[0x3E1C];
+	AITypeScript *aiTypes[255];
+#endif
 };
+#ifdef T6_STORE
+static_assert(sizeof(cg_level_locals_t) == 0x5068, "cg_level_locals_t (the server PDB's, x64)");
+static_assert(__builtin_offsetof(cg_level_locals_t, aiTypes) == 0x4028, "cg_level_locals_t.aiTypes (Store)");  // CL_CreateCmd 140194E20
+static_assert(__builtin_offsetof(cg_level_locals_t, player1stPerson) == 0x5018, "cg_level_locals_t.player1stPerson (Store)");  // 140147270
+#endif
 
 extern cg_level_locals_t cg_level;  // cg_main.cpp
 
