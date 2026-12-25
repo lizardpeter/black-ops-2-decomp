@@ -5692,4 +5692,5 @@ t6mp_msstore	1404A2A50	matches	src/xanim/dobj_store.cpp	DObjGetContents; tests/d
 t6mp_msstore	1404A4850	matches	src/xanim/dobj_store.cpp	DObjGetBoneIndex; tests/differential/test_qcommon_store.py
 t6mp_msstore	1404A7670	matches	src/xanim/dobj_store.cpp	XAnimGetAnimDebugName; tests/differential/test_qcommon_store.py
 t6mp_msstore	1404B0D00	matches	src/xanim/dobj_store.cpp	XModelGetLodOutDist; tests/differential/test_qcommon_store.py
+t6mp_msstore	14049A490	matches	src/win32/win_syscon_store.cpp	Win_LocalizeRef; tests/differential/test_win32_store.py
 t6zm_msstore	1403E0E10	matches	src/server/sv_snapshot_send_store.cpp	SV_RateMsec; the same code as Store MP 1403E0CA0 (tools/match/twins.py)
