@@ -73,3 +73,14 @@ inline void ReadTaskResult(TaskResult *result, BdReferencable *reply)
 		++reply->count;
 	deserialize(result, &reply);
 }
+
+// bdReference<bdRemoteTask>, as a service's request returns it: gives its count back when it ends
+struct RemoteTaskRef  // name made up
+{
+	RemoteTask *m_ptr;
+	~RemoteTaskRef()
+	{
+		if (m_ptr)
+			m_ptr->reference.release();
+	}
+};

@@ -2,6 +2,7 @@
 #ifdef T6_STORE
 
 #include "bgame/bg_vehicle_store.h"
+#include "database/db_registry.h"
 
 unsigned int SND_FindAliasId(const char *name);
 int Key_StringToKeynum(LocalClientNum_t localClientNum, const char *str, bool translate);
@@ -39,5 +40,11 @@ void VehicleDef_PostLoadFixUp(VehicleDef *vehicleDef)
 		vehicleDef->engineOnload[i].alias = FindSound(vehicleDef->engineOnload[i].name);
 		vehicleDef->engineOffload[i].alias = FindSound(vehicleDef->engineOffload[i].name);
 	}
+}
+
+// 00962DB0  bg_vehicleinfo_load_obj.cpp:211 (140644260), with VehicleDef_Register_FastFile
+VehicleDef *VehicleDef_Register(const char *name)
+{
+	return static_cast<VehicleDef *>(DB_FindXAssetHeader(ASSET_TYPE_VEHICLEDEF, name, true, -1).data);
 }
 #endif

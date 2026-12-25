@@ -107,13 +107,36 @@ struct clientHeader_t
 	// netchan's prof .. predictedVehicle: not read yet
 };
 
+// What a client was sent (0x2A40 bytes in both builds).
+struct clientSnapshot_t
+{
+	unsigned char ps[0x2A08];  // playerState_s
+	int entityCount;
+	int clientCount;
+	int actorCount;
+	int matchStateIndex;
+	int firstEntityIndex;
+	int firstClientIndex;
+	int firstActorIndex;
+	int messageSent;
+	int messageAcked;
+	int messageSize;
+	int serverTime;
+	int physicsTime;
+	int timeDelta;
+	int baselineSnap;
+};
+static_assert(sizeof(clientSnapshot_t) == 0x2A40, "clientSnapshot_t");
+
 // server.h: a client of the server (0x4E100 bytes on the server, 0x4E380 in the Store), as far as reconstructed code
 // reads it: at the server PDB's offsets, or the Store revision's (SV_SendClientMessages 1403E0DB0)
 struct client_t
 {
 	clientHeader_t header;
 #ifdef T6_STORE
-	unsigned char unknownHeader[0x53A4 - sizeof(clientHeader_t)];
+	unsigned char unknownHeader[0x748 - sizeof(clientHeader_t)];
+	char userinfo[1024];
+	unsigned char unknownB48[0x53A4 - 0xB48];
 #else
 	unsigned char unknownHeader[0x5190 - sizeof(clientHeader_t)];
 #endif
@@ -131,7 +154,11 @@ struct client_t
 	int nextSnapshotTime;
 	int lastSnapshotTime;
 #ifdef T6_STORE
-	unsigned char unknown5814[0x4048C - 0x5814];
+	unsigned char unknown5814[0x5818 - 0x5814];
+	clientSnapshot_t frames[16];
+	unsigned char unknown2FC18[0x40480 - 0x2FC18];
+	int guid;  // SV_GetGuid 1403D19C0
+	unsigned char unknown40484[0x4048C - 0x40484];
 #else
 	unsigned char unknown55F8[0x40288 - 0x55F8];
 #endif
@@ -148,6 +175,9 @@ struct client_t
 };
 #ifdef T6_STORE
 static_assert(sizeof(client_t) == 0x4E380, "client_t");
+static_assert(__builtin_offsetof(client_t, userinfo) == 0x748, "client_t.userinfo");  // 1403CF230
+static_assert(__builtin_offsetof(client_t, frames) == 0x5818, "client_t.frames");  // 1403DB360
+static_assert(__builtin_offsetof(client_t, guid) == 0x40480, "client_t.guid");
 static_assert(__builtin_offsetof(client_t, header.netchan) == 0x18, "client_t.header.netchan");
 static_assert(__builtin_offsetof(client_t, header.netchan.remoteAddress.type) == 0x30, "client_t netchan type");
 static_assert(__builtin_offsetof(client_t, gentity) == 0x57A8, "client_t.gentity");
@@ -191,7 +221,11 @@ struct serverStatic_t
 	int snapFlagServerBit;
 	client_t *clients;
 #ifdef T6_STORE
-	unsigned char unknownBA0[0xC04 - 0xBA0];  // actors .. cachedSnapshotMatchStates
+	unsigned char unknownBA0[0xBC0 - 0xBA0];  // actors ..
+	int nextSnapshotMatchStates;
+	int nextSnapshotEntities;
+	int nextSnapshotClients;
+	unsigned char unknownBCC[0xC04 - 0xBCC];  // .. cachedSnapshotMatchStates
 	int nextCachedSnapshotMatchStates;
 	int nextCachedSnapshotEntities;
 	int nextCachedSnapshotClients;

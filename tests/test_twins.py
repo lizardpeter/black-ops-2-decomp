@@ -73,7 +73,7 @@ def main():
         p.other._parsed.clear()
         tried["code"] += 1
         # the reconstruction compiles to something else for this build
-        obj = Path(r["src"]).relative_to("src").with_suffix(".obj")
+        obj = recon.object_of(r, a)
         first, second, same = recon.load(obj)
         mine = next(f for f in first if real(REFERENCE, f) == a)
         changed = dict(second)

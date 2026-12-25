@@ -44,3 +44,23 @@ static_assert(__builtin_offsetof(migrateClientData_t, lasthostTimeMS) == 0x134,
               "migrateClientData_t.lasthostTimeMS");
 
 void PartyMigrate_ClientRead(PartyData_s *party, ControllerIndex_t localControllerIndex, msg_t *msg);
+
+#ifdef T6_STORE
+// What the host has of a client's test packets (16 bytes: the server's peerResults_t has the first two only).
+struct migrateHostPeerResults_t
+{
+	int receivedPacketCount;
+	int totalLatencyMS;
+	float unknown8;  // the third number of the client's heartbeat answer
+	int unknownC;
+};
+
+struct migrateHostData_t
+{
+	unsigned long long nominees[18];
+	migrateHostPeerResults_t peerResults[18];
+	ClientNum_t tokenHolder;
+	unsigned int missingPeerLimit;
+};
+static_assert(sizeof(migrateHostData_t) == 0x1B8, "migrateHostData_t (Store)");  // cleared by 1401CC160
+#endif

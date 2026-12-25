@@ -240,13 +240,16 @@ def _crt_atoi(mu):
     mu.reg_write(X.UC_X86_REG_RAX, max(-2**31, min(2**31 - 1, v)) & 0xFFFFFFFF)
 
 
-def _printf_format(mu, fmt: bytes, args: int) -> bytes:
+def _printf_format(mu, fmt: bytes, args) -> bytes:
     """printf's formatting over guest memory, for UCRT's vsprintf family: `args` is the va_list (x64: a pointer to
-    8-byte slots, a float passed as its double). Flags, width and precision (also `*`), the length modifiers (hh h l
+    8-byte slots, a float passed as its double), or a function that gives the next argument (a call that is only
+    observed: a string that can't be read is then shown as its address). Flags, width and precision (also `*`), the length modifiers (hh h l
     ll L I32 I64 z j t), and d i u o x X c s p f F e E g G a A %."""
     out, i, slot = bytearray(), 0, [args]
 
     def take():
+        if callable(args):
+            return args()
         v = struct.unpack("<Q", bytes(mu.mem_read(slot[0], 8)))[0]
         slot[0] += 8
         return v
@@ -305,7 +308,12 @@ def _printf_format(mu, fmt: bytes, args: int) -> bytes:
             out += bytes([take() & 0xFF])
         elif conv == "s":
             p = take()
-            s = b"(null)" if p == 0 else _crt_cstr(mu, p)
+            try:
+                s = b"(null)" if p == 0 else _crt_cstr(mu, p)
+            except UcError:
+                if not callable(args):
+                    raise
+                s = b"<%X>" % p
             out += ((spec + "s") % s.decode("latin1")).encode("latin1")
         elif conv == "p":
             out += b"%016X" % take()
@@ -566,8 +574,10 @@ class Machine:
             run(mu)
         spec = self._observe.get(address)
         if spec is not None:
-            # one letter per argument: b = bool/char (low byte), i = 32-bit integer, q = pointer-sized, f = float
-            # (its 32-bit pattern), s = C string pointer, x = not compared (e.g. a pointer into the caller's stack)
+            # one letter per argument: b = bool/char (low byte), h = short (low 16 bits), i = 32-bit integer,
+            # q = pointer-sized, f = float (its 32-bit pattern), s = C string pointer, a = netadr_t by value on x64 (a pointer to the caller's
+            # copy: what it holds, without its padding), t = the format string of a printf-like function on x64, which
+            # ends the list: the text it makes of the arguments after it, x = not compared (e.g. a pointer into the caller's stack)
             got = []
             for i, kind in enumerate(spec):
                 raw = self._arg(mu, i, kind)
@@ -575,8 +585,16 @@ class Machine:
                     got.append(None)
                 elif kind == "s":
                     got.append(self.read_cstr(raw))
+                elif kind == "t":
+                    rest = iter(range(i + 1, i + 64))
+                    fmt = self.read_cstr(raw)
+                    got.append(_printf_format(mu, fmt, lambda: self._arg(mu, next(rest), "q")) if isinstance(fmt, bytes)
+                               else fmt)
+                elif kind == "a":
+                    adr = bytes(mu.mem_read(raw, 0x12))
+                    got.append(adr[:6] + adr[8:])
                 else:
-                    got.append(raw & {"q": MASK64 if self.x64 else 0xFFFFFFFF, "b": 0xFF}.get(kind, 0xFFFFFFFF))
+                    got.append(raw & {"q": MASK64 if self.x64 else 0xFFFFFFFF, "b": 0xFF, "h": 0xFFFF}.get(kind, 0xFFFFFFFF))
             self.observed.append((address, *got))
         fn = self._fakes.get(address) or self._standing.get(address)
         if fn:

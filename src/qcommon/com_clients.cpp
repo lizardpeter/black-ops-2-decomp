@@ -6,6 +6,7 @@
 #define T6_ASSERT_FILE T6_ASSERT_DIR "com_clients.cpp"
 #define T6_SOURCE "qcommon/com_clients.cpp"
 
+#include "win32/win_gamepad.h"
 #include "t6_assert.h"
 #include "t6_static.h"
 #include "qcommon/qcommon.h"
@@ -34,6 +35,30 @@ ControllerIndex_t Com_LocalClient_GetControllerIndex(LocalClientNum_t localClien
 	if (clientGameStates[localClientNum].localClientNum != localClientNum)
 		return INVALID_CONTROLLER_PORT;
 	return clientGameStates[localClientNum].controllerIndex;
+}
+
+// 006B60F0  qcommon/com_clients.cpp:461
+LocalClientNum_t Com_ControllerIndex_GetLocalClientNum(ControllerIndex_t controllerIndex)
+{
+	bcassert_at(463, controllerIndex, MAX_GPAD_COUNT);
+	for (int i = 0; i < MAX_LOCAL_CLIENTS; ++i)
+	{
+		if (clientGameStates[i].controllerIndex == controllerIndex)
+			return clientGameStates[i].localClientNum;
+	}
+	return INVALID_LOCAL_CLIENT;
+}
+
+// 006B6160  qcommon/com_clients.cpp:489
+netsrc_t Com_ControllerIndex_GetNetworkID(ControllerIndex_t controllerIndex)
+{
+	bcassert_at(491, controllerIndex, MAX_GPAD_COUNT);
+	for (int i = 0; i < MAX_LOCAL_CLIENTS; ++i)
+	{
+		if (clientGameStates[i].controllerIndex == controllerIndex)
+			return clientGameStates[i].networkID;
+	}
+	return NS_PACKET;
 }
 
 // 006B5EC0  qcommon/com_clients.cpp:265

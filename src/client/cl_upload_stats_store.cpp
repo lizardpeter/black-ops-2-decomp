@@ -74,13 +74,11 @@ static_assert(__builtin_offsetof(eventAccumulator, matchCount) == 0x68);
 extern eventAccumulator g_eventAccumulator[];
 extern bool s_demoShutdownInProgress;
 extern const dvar_t *g_disablePostMatchEvents;
-extern int s_utcOffset;
 extern const char *const s_lastUploadTimeStat;  // "elitePostMatchRecordLastUploadTime"
 extern ddlState_t s_gamerProfileState;
-extern unsigned char s_gamerProfileBuffers[][0x7D3];
+extern unsigned char g_gamerProfiles[][0x7D3];
 int DDL_Lookup_MoveTo(const ddlState_t *searchState, const char *name, ddlState_t *resultState);
-void GamerProfile_SetUInt(int controllerIndex, ddlState_t *state, unsigned int value, unsigned char *buffer);
-extern "C" long long _time64(long long *);
+bool Store_SetProfileInt(ControllerIndex_t controllerIndex, ddlState_t *state, int value, unsigned char *buffer);
 
 void *dwGetTwitchService(int controllerIndex);
 int bdLobbyService_getStatus(void *service);
@@ -132,11 +130,11 @@ void CL_UploadStatsForController(ControllerIndex_t controllerIndex)
 		log.endMatch();
 		if (!Store_DvarGetBool(g_disablePostMatchEvents) && log.canFlush() && log.flush())
 		{  // GamerProfile_SetInt (inlined)
-			const int controller = log.controllerIndex;
-			const unsigned int now = int(_time64(nullptr)) + s_utcOffset;
+			const ControllerIndex_t controller = ControllerIndex_t(log.controllerIndex);
+			const unsigned int now = LiveStorage_GetUTC();
 			ddlState_t state;
 			if (DDL_Lookup_MoveTo(&s_gamerProfileState, s_lastUploadTimeStat, &state))
-				GamerProfile_SetUInt(controller, &state, now, s_gamerProfileBuffers[controller]);
+				Store_SetProfileInt(controller, &state, now, g_gamerProfiles[controller]);
 		}
 	}
 	if (LiveMetPlayer_UploadMetPlayerListNeeded(controllerIndex))

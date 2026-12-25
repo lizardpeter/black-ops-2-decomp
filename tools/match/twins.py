@@ -413,15 +413,18 @@ class Reconstruction:
                               text=True).stdout
         return {n for _, kind, n in (line.split(None, 2) for line in text.splitlines()) if kind in "rR"}
 
-    def check(self, record, a, b, used):
-        """None when the function's source does the same in both builds, else why that isn't shown."""
+    def object_of(self, record, a):
+        """The object file with the function's code; None when there is none."""
         if record["src"].startswith("include/"):
             # an inline function of a header: any object file that has a copy of it
-            obj = next((o for n, o in self.defined.items() if resolve(REFERENCE, n) == a), None)
-            if obj is None:
-                return "no object file has a copy of it"
-        else:
-            obj = Path(record["src"]).relative_to("src").with_suffix(".obj")
+            return next((o for n, o in self.defined.items() if resolve(REFERENCE, n) == a), None)
+        return Path(record["src"]).relative_to("src").with_suffix(".obj")
+
+    def check(self, record, a, b, used):
+        """None when the function's source does the same in both builds, else why that isn't shown."""
+        obj = self.object_of(record, a)
+        if obj is None:
+            return "no object file has a copy of it"
         if not all((d / obj).exists() for d in self.dirs):
             return f"{obj} is not built"
         mine = [f for f in self.load(obj)[0] if resolve(REFERENCE, f) == a]

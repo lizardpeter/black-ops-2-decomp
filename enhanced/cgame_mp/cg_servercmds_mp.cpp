@@ -263,12 +263,6 @@ static bool StoreDvarBool(const dvar_t *dvar)
 	return atoi(dvar->current.string) != 0;
 }
 
-// 004F0860  client_mp/cl_cgame_mp.cpp:998 (inlined, without its bound assert: B0187)
-static const char *CL_GetConfigString(int configStringIndex)
-{
-	return cls.gameState.stringData + cls.gameState.stringOffsets[configStringIndex];
-}
-
 // 006B7DC0  qcommon/com_gamemodes.cpp:119 (inlined): the Store's mode word, a bit per mode
 enum GameModes
 {

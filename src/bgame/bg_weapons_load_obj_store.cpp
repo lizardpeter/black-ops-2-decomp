@@ -130,4 +130,10 @@ WeaponVariantDef *BG_LoadDefaultWeaponVariantDef()
 {
 	return (WeaponVariantDef *)DB_FindXAssetHeader(ASSET_TYPE_WEAPON, "none", true, -1).data;
 }
+
+// 0040D9C0  bg_attachments_load_obj.cpp:396 (1400B1360), with BG_LoadDefaultWeaponAttachment_FastFile
+WeaponAttachment *BG_LoadDefaultWeaponAttachment()
+{
+	return static_cast<WeaponAttachment *>(DB_FindXAssetHeader(ASSET_TYPE_ATTACHMENT, "defaultattachment", true, -1).data);
+}
 #endif

@@ -55,14 +55,15 @@ jobs:
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
 
-  # The enhanced builds: every differential test on each of them, then their own tests. A job a build: with the tests
-  # above in one job they passed the six hours GitHub gives one.
+  # The enhanced builds: every differential test on each of them, then their own tests. A job for each, a build at a
+  # time: in one job with the tests above they passed the six hours GitHub gives one.
   enhanced:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         build: [CoDMPServer_PC, t6mp_msstore, t6zm_msstore]
+        tests: [differential, enhanced]
     env:
       T6_ORIGINALS: originals
     steps:
@@ -81,14 +82,16 @@ jobs:
       - name: Build
         run: python tools/build_recon.py --build ${{ matrix.build }} --enhanced
       - name: Differential tests
+        if: matrix.tests == 'differential'
         run: python tests/differential/run.py --build ${{ matrix.build }} --enhanced
       - name: Enhanced tests
+        if: matrix.tests == 'enhanced'
         run: python tests/enhanced/run.py --build ${{ matrix.build }}
       - name: Runtime package
-        if: matrix.build == 't6mp_msstore'
+        if: matrix.build == 't6mp_msstore' && matrix.tests == 'enhanced'
         run: python tools/build_runtime.py
       - uses: actions/upload-artifact@v4
-        if: matrix.build == 't6mp_msstore'
+        if: matrix.build == 't6mp_msstore' && matrix.tests == 'enhanced'
         with:
           name: enhanced-runtime
           path: |

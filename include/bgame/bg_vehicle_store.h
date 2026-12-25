@@ -6,6 +6,7 @@
 struct entityState_s;
 
 struct GraphFloat;
+struct Material;
 
 // A vehicle type's settings (vehicles/<name>, 0xDD8 bytes): the parts reconstructed code uses
 struct VehicleButton  // name made up: one of a vehicle's keys, by its name in the file and its number
@@ -56,7 +57,9 @@ struct VehicleDef
 	unsigned int sndIndices[2];
 	unsigned char unknown2D0[0x574 - 0x2D0];
 	float boostSpeedIncrease;
-	unsigned char unknown578[0x590 - 0x578];
+	unsigned char unknown578[0x580 - 0x578];
+	const char *compassIcon;
+	Material *compassIconMaterial;
 	VehicleButton gasButton;
 	VehicleButton reverseBrakeButton;
 	VehicleButton handBrakeButton;

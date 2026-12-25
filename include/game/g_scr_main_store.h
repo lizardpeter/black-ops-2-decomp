@@ -2,9 +2,13 @@
 // inlined at every use there.
 #pragma once
 #ifdef T6_STORE
+#include "ddl/ddl_state.h"
 #include "game/g_script_args_store.h"
 #include "game/g_script.h"
+#include "live/live_stats_store.h"
+#include "qcommon/com_gamemodes_store.h"
 #include "server/server.h"
+#include "universal/com_hash_store.h"
 #include "universal/dvar.h"
 
 Weapon BG_GetWeaponForFullName(const char *name, Weapon (*lookup)(const char *));
@@ -25,35 +29,11 @@ enum
 	SVF_BROADCAST = 0x8,        // entityShared_t.svFlags
 	TR_LINEAR = 3,
 	TR_GRAVITY = 6,
-	ET_GENERAL = 0,
-	ET_PLAYER_CORPSE = 2,
-	ET_ITEM = 3,
-	ET_PLAYER_INVISIBLE = 5,
-	ET_FX = 8,
-	ET_STREAMER_HINT = 0x13,
 	MAX_CLIENTS = 18,
 	CON_CONNECTED = 2,
 };
 
 extern const char *store_entityTypeNames[];  // name made up: G_GetEntityTypeName's table
-
-// qcommon/com_gamemodes.cpp (inlined)
-extern "C" unsigned int store_143ED8224;  // sGameModeState
-enum eGameModes
-{
-	GAMEMODE_LOCAL_SPLITSCREEN = 2,
-	GAMEMODE_LEAGUE_MATCH = 6,
-};
-inline bool Com_GameMode_IsMode(eGameModes mode)
-{
-	return (store_143ED8224 & (1u << mode)) != 0;
-}
-
-// live/live_stats.cpp:429 (inlined; the test for Zombies is gone from the multiplayer exe): a public online game
-inline bool LiveStats_ShouldSetStats()
-{
-	return Com_SessionMode_IsMode(SESSIONMODE_ONLINE) && !Com_SessionMode_IsMode(SESSIONMODE_PRIVATE);
-}
 
 // 00847450  clientscript/cscr_vm.cpp (inlined, without its asserts): room for one more returned value
 void Sys_Error(const char *error, ...);
@@ -154,20 +134,8 @@ static_assert(__builtin_offsetof(scr_data_t, gametype.list) == 0xCC, "scr_data_t
 static_assert(__builtin_offsetof(scr_data_t, playerCorpseInfo) == 0x5FA0, "scr_data_t.playerCorpseInfo");
 extern scr_data_t g_scr_data;
 
-// live/live_sessions.cpp: the session the server's players are in
-struct SessionUser
-{
-	bool registered;
-	unsigned __int64 xuid;
-	unsigned char unknown10[0x48 - 0x10];
-};
-struct SessionData
-{
-	unsigned char unknown0[0x68];
-	SessionUser users[19];
-};
-static_assert(sizeof(SessionUser) == 0x48, "SessionUser");
-extern SessionData g_serverSession;
+// live/live_sessions.cpp: the session the server's players are in (g_serverSession)
+#include "live/live_sessions.h"
 
 // live/live_stats.h: a stat's value and what is added to it
 union statValue_t
@@ -177,14 +145,6 @@ union statValue_t
 	long long integer64;
 	unsigned long long unsignedInt64;
 	float value;
-};
-union ddlValue_t
-{
-	int intValue;
-	unsigned int uintValue;
-	unsigned long long uint64Value;
-	float fixedPointValue;
-	const char *stringPtr;
 };
 // name made up: the player a view effect is for, -1 (every client) after the error
 inline ClientNum_t EffectClientNum(scr_entref_t entref, const char *error)
@@ -212,15 +172,6 @@ struct statAddValue_t
 };
 static_assert(sizeof(statAddValue_t) == 0x18, "statAddValue_t");
 
-// universal/q_shared.cpp's Com_HashString without a length (inlined)
-extern "C" int tolower(int c);
-inline int Com_HashString(const char *name)
-{
-	int hash = 0x1505;
-	for (; name && *name; ++name)
-		hash = 33 * hash + tolower(*name);
-	return name ? hash : 0;
-}
 // clientscript/cscr_variable.cpp's array access (inlined): keys are biased by MAX_ARRAYINDEX
 unsigned int GetVariable(scriptInstance_t inst, unsigned int parentId, unsigned int name);
 inline unsigned int GetArrayVariable(scriptInstance_t inst, unsigned int parentId, unsigned int index)

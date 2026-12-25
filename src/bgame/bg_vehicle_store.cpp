@@ -15,7 +15,6 @@ extern int g_num_client_trace_calls;
 
 enum
 {
-	ET_HELICOPTER = 0xC,  // entityState_s.eType (name descriptive)
 	TR_INTERPOLATE = 1,   // trajectory_t.trType
 };
 

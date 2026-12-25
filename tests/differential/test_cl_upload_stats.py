@@ -76,7 +76,7 @@ CALLS = {"va": "sq", "dwGetTwitchService": "i", "bdLobbyService_getStatus": "q",
          BEGIN: "q", CATEGORY: "qsqb",
          "LiveStats_CompareStatsVsStableBuffer": "ib", "LiveStorage_StatsReadyToWrite": "i",
          "LiveStorage_WritePlayerStats": "i", END: "q", CAN_FLUSH: "q",
-         FLUSH: "q", "DDL_Lookup_MoveTo": "qs", "GamerProfile_SetUInt": "i-iq",
+         FLUSH: "q", "DDL_Lookup_MoveTo": "qs", "Store_SetProfileInt": "i-iq",
          "LiveMetPlayer_UploadMetPlayerListNeeded": "i", "LiveMetPlayer_UploadMetPlayerList": "i"}
 FAKES = {name: answer(name) for name in CALLS}
 FAKES.update({"va": va, "dwGetTwitchService": lambda mu: 0x7000, "bdLobbyService_getStatus": lambda mu: state.get("service", 2),

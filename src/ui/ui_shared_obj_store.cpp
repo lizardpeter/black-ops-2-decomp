@@ -7,7 +7,7 @@
 #include "universal/q_shared.h"
 #include "ui/ui_shared.h"
 
-#define PC_ERROR(handle, ...) PC_SourceError(handle, const_cast<char *>(__VA_ARGS__))
+#define PC_ERROR(handle, format, ...) PC_SourceError(handle, const_cast<char *>(format), ##__VA_ARGS__)
 
 // The value after the token already read: a parenthesised expression, or a number with an optional minus sign.
 // 00738200  ui/ui_shared_obj.cpp:263 (140430D30)
@@ -1158,4 +1158,594 @@ int ItemParse_ui3dWindowId(itemDef_s *item, int handle)
 	return PC_Int_Parse(handle, &item->ui3dWindowId);
 }
 
+// botlib/l_precomp.h: a script file being read; only what is used here is named
+struct token_s
+{
+	char string[1024];
+	unsigned char unknown400[0x430 - 0x400];
+	token_s *next;
+};
+struct source_s
+{
+	unsigned char unknown0[0x90];
+	token_s *tokens;  // to read again before the file goes on
+	unsigned char unknown98[0xB8 - 0x98];
+	token_s token;    // the last one read
+};
+static_assert(offsetof(token_s, next) == 0x430 && offsetof(source_s, tokens) == 0x90 && offsetof(source_s, token) == 0xB8,
+              "source_s");
+enum { MAX_SOURCEFILES = 64 };
+extern source_s *sourceFiles[MAX_SOURCEFILES];
+token_s *PC_CopyToken(token_s *token);
+int PC_ReadLineHandle(int handle, pc_token_s *token);  // the next token, 0 at the end of the line
+
+// 004149E0  botlib/l_precomp.cpp:3164 (inlined, with PC_UnreadSourceToken)
+static inline void PC_UnreadLastTokenHandle(int handle)
+{
+	if (handle < 1 || handle >= MAX_SOURCEFILES)
+		return;
+	source_s *source = sourceFiles[handle];
+	if (!source)
+		return;
+	token_s *token = PC_CopyToken(&source->token);
+	token->next = source->tokens;
+	source->tokens = token;
+}
+
+// the lists of a multi: dvars' and profiles' have the same layout
+struct multiDef_s
+{
+	const char *dvarList[32];
+	const char *dvarStr[32];
+	float dvarValue[32];
+	int count;
+	int actionOnEnterPressOnly;
+	int strDef;
+};
+static_assert(sizeof(multiDef_s) == 0x290 && offsetof(multiDef_s, count) == 0x280, "multiDef_s");
+
+struct MenuCell
+{
+	int type;
+	int maxChars;
+	char *stringValue;
+};
+struct MenuRow
+{
+	MenuCell *cells;
+	char *eventName;
+	char *onFocusEventName;
+	bool disableArg;
+	int status;
+	int name;
+};
+static_assert(sizeof(MenuCell) == 0x10 && sizeof(MenuRow) == 0x28, "MenuRow");
+
+struct ItemKeywordHashEntry  // KeywordHashEntry<itemDef_s, 1024, 378>
+{
+	const char *keyword;
+	int (*func)(itemDef_s *item, int handle);
+};
+enum { ITEM_KEYWORD_HASH_SIZE = 1024, ITEM_KEYWORD_HASH_SEED = 378, MAX_MENUITEMS = 512, MAX_MULTI_CVARS = 32 };
+extern ItemKeywordHashEntry *itemParseKeywordHash[ITEM_KEYWORD_HASH_SIZE];
+extern animParamsDef_t *g_loadAnimStates[];  // g_load.animStates: an item's, while it is read
+
+extern "C" int tolower(int c);
+int Item_Parse(int handle, itemDef_s *item);
+void Item_PropertiesToAnimState(itemDef_s *item, animParamsDef_t *animParams);
+void Menu_FreeItemMemory(itemDef_s *item);
+
+// 00734360  ui/ui_shared_obj.cpp:370 (140430FD0)
+int PC_Int_ParseLine(int handle, int *i)
+{
+	pc_token_s token;
+	if (!PC_ReadLineHandle(handle, &token))
+		return 0;
+	bool negative = false;
+	if (token.string[0] == '-')
+	{
+		if (!PC_ReadLineHandle(handle, &token))
+			return 0;
+		negative = true;
+	}
+	if (token.type != PC_NUMBER)
+	{
+		PC_ERROR(handle, "expected integer but found %s\n", token.string);
+		return 0;
+	}
+	*i = negative ? -token.intvalue : token.intvalue;
+	return 1;
+}
+
+// 00734400  ui/ui_shared_obj.cpp:463 (1404312F0): a number, or nothing is read
+int PC_Flag_ParseOptional(int handle, int *flag)
+{
+	pc_token_s token;
+	if (!PC_ReadTokenHandle(handle, &token))
+		return 0;
+	if (token.type == PC_NUMBER)
+	{
+		*flag = token.intvalue;
+		return 1;
+	}
+	PC_UnreadLastTokenHandle(handle);
+	return 0;
+}
+
+// 00738490  ui/ui_shared_obj.cpp:549 (140431570): x y w h, then optional: the alignments, and which point x and y are of
+int PC_Rect_Parse(int handle, rectDef_s *r)
+{
+	if (!PC_Float_Parse(handle, &r->x) || !PC_Float_Parse(handle, &r->y) || !PC_Float_Parse(handle, &r->w) ||
+	    !PC_Float_Parse(handle, &r->h))
+		return 0;
+	if (!PC_Flag_ParseOptional(handle, &r->horzAlign))
+		r->horzAlign = 0;
+	if (!PC_Flag_ParseOptional(handle, &r->vertAlign))
+		r->vertAlign = 0;
+	int refPoint;
+	if (PC_Flag_ParseOptional(handle, &refPoint) && refPoint)
+	{
+		if (refPoint == 1)
+			r->x = r->x - r->w * 0.5f;
+		else if (refPoint == 2)
+			r->x = r->x - r->w;
+		else
+			PC_ERROR(handle, "invalid horizontal reference point\n");
+	}
+	if (PC_Flag_ParseOptional(handle, &refPoint) && refPoint)
+	{
+		if (refPoint == 1)
+			r->y = r->y - r->h * 0.5f;
+		else if (refPoint == 2)
+			r->y = r->y - r->h;
+		else
+			PC_ERROR(handle, "invalid vertical reference point\n");
+	}
+	return 1;
+}
+
+// 007346A0  ui/ui_shared_obj.cpp:635 (140431790): what stands between { and }, with one space after each token
+int PC_Script_Parse(int handle, const char **out)
+{
+	enum { PC_STRING = 1, PC_LITERAL = 2, PC_PUNCTUATION = 5, PC_SKIPPED = 6, P_REF = 0x1E };  // some names made up
+	char script[0x1400];
+	pc_token_s token;
+	memset(script, 0, sizeof(script));
+	if (!PC_ReadTokenHandle(handle, &token) || I_stricmp(token.string, "{"))
+		return 0;
+	while (PC_ReadTokenHandle(handle, &token))
+	{
+		if (!I_stricmp(token.string, "}"))
+		{
+			*out = String_Alloc(script);
+			return 1;
+		}
+		if (strlen(script) + strlen(token.string) > sizeof(script))
+			return 0;
+		if (token.type == PC_STRING || token.type == PC_LITERAL)
+			I_strncat(script, sizeof(script), va("\"%s\" ", token.string));
+		else if (token.type != PC_SKIPPED)
+		{
+			I_strncat(script, sizeof(script), token.string);
+			if (token.type != PC_PUNCTUATION || token.subtype != P_REF)
+				I_strncat(script, sizeof(script), " ");
+		}
+		if (strlen(script) + 1 > sizeof(script))  // never: I_strncat cuts
+			return 0;
+	}
+	return 0;
+}
+
+// 007385F0  ui/ui_shared_obj.cpp:1307 (140432A00): the sizes, then the sides that are drawn, or all
+int WindowParse_frame(windowDef_t *window, int handle)
+{
+	window->frameTexSize = 0.5f;
+	window->frameSize = 0.0f;
+	if (!PC_Float_Parse(handle, &window->frameSize) || !PC_Float_Parse(handle, &window->frameTexSize))
+		return 0;
+	pc_token_s token;
+	while (PC_ReadTokenHandle(handle, &token))
+	{
+		if (token.type != PC_NUMBER)
+		{
+			PC_UnreadLastTokenHandle(handle);
+			break;
+		}
+		if ((unsigned int)token.intvalue > 0xFF)
+		{
+			PC_ERROR(handle, "frame side value our of range '%d'\n", token.intvalue);
+			return 0;
+		}
+		window->frameSides |= token.intvalue;
+	}
+	if (!window->frameSides)
+		window->frameSides = 0xFF;
+	return 1;
+}
+
+// 0073AC00  ui/ui_shared_obj.cpp:1233 (140432880): a keyword that isn't known is only reported
+int Item_Parse(int handle, itemDef_s *item)
+{
+	pc_token_s token;
+	if (!PC_ReadTokenHandle(handle, &token) || token.string[0] != '{')
+		return 0;
+	while (true)
+	{
+		if (!PC_ReadTokenHandle(handle, &token))
+		{
+			PC_ERROR(handle, "end of file inside menu item\n");
+			return 0;
+		}
+		if (token.string[0] == '}')
+			return 1;
+		if (token.string[0] == ';')
+			continue;
+		int hash = 0;
+		for (int i = 0; token.string[i]; ++i)
+			hash += tolower(token.string[i]) * (i + ITEM_KEYWORD_HASH_SEED);
+		const ItemKeywordHashEntry *key =
+		    itemParseKeywordHash[(hash + (hash >> 8)) & (ITEM_KEYWORD_HASH_SIZE - 1)];
+		if (!key || I_stricmp(key->keyword, token.string))
+		{
+			PC_ERROR(handle, "unknown menu item keyword %s", token.string);
+			continue;
+		}
+		if (!key->func(item, handle))
+		{
+			PC_ERROR(handle, "couldn't parse menu item keyword %s", token.string);
+			return 0;
+		}
+	}
+}
+
+static inline void *UI_Alloc(int size) { return Hunk_AllocAlign(size, 4); }
+
+// 00735DF0  ui/ui_shared_obj.cpp:1788 (140433870): makes the data for an item's type, once
+void Item_ValidateTypeData(itemDef_s *item, int handle)
+{
+	const float DEFAULT_TEXT_SCALE = 0.55f;
+	const int type = item->type;
+	if (item->typeData.data)
+	{
+		if (item->dataType != type)
+			PC_ERROR(handle,
+			         "Attempting to change type from %d to %d.\nMove the type definition higher up in the itemDef.\n",
+			         item->dataType, type);
+		return;
+	}
+	item->dataType = type;
+	int focusDataSize = 0;
+	switch (type)
+	{
+	case 5: case 7: case 8: case 9: case 12: case 13: case 14: case 16: case 30:
+		focusDataSize = sizeof(editFieldDef_s);
+		break;
+	case 11:
+		focusDataSize = sizeof(enumDvarDef_s);
+		break;
+	case 10: case 22:
+		focusDataSize = sizeof(multiDef_s);
+		break;
+	case ITEM_TYPE_LISTBOX:
+		focusDataSize = sizeof(listBoxDef_s);
+		break;
+	case 2: case 6:
+		item->typeData.data = UI_Alloc(0x18);  // imageDef_s, ownerDrawDef_s
+		memset(item->typeData.data, 0, 0x18);
+		return;
+	case 1: case 18:
+		item->typeData.data = UI_Alloc(sizeof(textDef_s));
+		item->typeData.textDef->textscale = DEFAULT_TEXT_SCALE;
+		return;
+	case 3: case 20:
+		item->typeData.data = UI_Alloc(sizeof(textDef_s));
+		item->typeData.textDef->textTypeData.data = UI_Alloc(sizeof(focusItemDef_s));
+		item->typeData.textDef->textscale = DEFAULT_TEXT_SCALE;
+		return;
+	case 19: case ITEM_TYPE_BLANK_BUTTON:
+		item->typeData.data = UI_Alloc(sizeof(focusItemDef_s));
+		return;
+	case 15:
+		item->typeData.data = UI_Alloc(sizeof(textDef_s));
+		item->typeData.textDef->textTypeData.data = UI_Alloc(sizeof(gameMsgDef_s));
+		item->typeData.textDef->textscale = DEFAULT_TEXT_SCALE;
+		return;
+	default:
+		return;
+	}
+	item->typeData.data = UI_Alloc(sizeof(textDef_s));
+	item->typeData.textDef->textTypeData.data = UI_Alloc(sizeof(focusItemDef_s));
+	item->typeData.textDef->textTypeData.focusItemDef->focusTypeData.data = UI_Alloc(focusDataSize);
+	item->typeData.textDef->textscale = DEFAULT_TEXT_SCALE;
+	if (type == 5 || type == 7 || type == 13 || type == 14 || type == 30)
+	{
+		editFieldDef_s *editPtr = Item_GetEditFieldDef(item);
+		if (!editPtr->maxPaintChars)
+			editPtr->maxPaintChars = 256;
+	}
+}
+
+// 0073AD90  ui/ui_shared_obj.cpp:1878 (140433BF0)
+int MenuParse_itemDef(menuDef_t *menu, int handle)
+{
+	if (menu->itemCount >= MAX_MENUITEMS)
+	{
+		Com_Error(ERR_DROP, "\x15too many itemDefs for menu '%s'. MAX is %i \n", menu->window.name, MAX_MENUITEMS);
+		return 1;
+	}
+	itemDef_s *item = static_cast<itemDef_s *>(UI_Alloc(sizeof(itemDef_s)));
+	memset(item, 0, sizeof(*item));  // Item_Init (007353A0), inlined
+	item->imageTrack = menu->imageTrack;
+	item->ui3dWindowId = -1;
+	item->hideBits = ~0ull;
+	item->window.borderSize = 1.0f;
+	for (float &c : item->window.foreColor.v)
+		c = 1.0f;
+	Item_ValidateTypeData(item, handle);
+	if (!Item_Parse(handle, item))
+	{
+		Menu_FreeItemMemory(item);
+		return 0;
+	}
+	if (item->animInfo)  // Item_PostParse (00735430), inlined
+	{
+		const int size = item->animInfo->animStateCount * (int)sizeof(animParamsDef_t *);
+		item->animInfo->animStates = static_cast<animParamsDef_t **>(UI_Alloc(size));
+		memcpy(item->animInfo->animStates, g_loadAnimStates, size);
+	}
+	if (item->type == ITEM_TYPE_LISTBOX)
+	{
+		listBoxDef_s *listPtr = Item_GetListBoxDef(item);
+		listPtr->cursorPos[0] = 0;
+		listPtr->startPos[0] = 0;
+		listPtr->endPos[0] = 0;
+	}
+	item->parent = menu;
+	menu->items[menu->itemCount++] = item;
+	return 1;
+}
+
+// 1404336E0, not in the server
+int ItemParse_ownerdrawFlag(itemDef_s *item, int handle)
+{
+	int flag;
+	if (!PC_Int_Parse(handle, &flag))
+		return 0;
+	item->window.ownerDrawFlags |= flag;
+	return 1;
+}
+
+// 00738E30  ui/ui_shared_obj.cpp:2532 (140434F00): the first column's for all, then one for each of the others
+int ItemParse_elementtype(itemDef_s *item, int handle)
+{
+	Item_ValidateTypeData(item, handle);
+	if (!item->typeData.data)
+		return 0;
+	listBoxDef_s *listPtr = Item_GetListBoxDef(item);
+	if (!listPtr)
+		return 0;
+	PC_Int_Parse(handle, &listPtr->columnInfo[0].elementStyle);
+	for (int i = 1; i < 16; ++i)
+		listPtr->columnInfo[i].elementStyle = listPtr->columnInfo[0].elementStyle;
+	for (int i = 1; i < listPtr->numColumns; ++i)
+	{
+		listPtr->columnInfo[i].elementStyle = 0;
+		PC_Int_Parse(handle, &listPtr->columnInfo[i].elementStyle);
+	}
+	return 1;
+}
+
+// 00738ED0  ui/ui_shared_obj.cpp:2562 (140435050): how many, then a position, a width, how many characters and
+// optionally an alignment for each
+int ItemParse_columns(itemDef_s *item, int handle)
+{
+	Item_ValidateTypeData(item, handle);
+	if (!item->typeData.data)
+		return 0;
+	listBoxDef_s *listPtr = Item_GetListBoxDef(item);
+	int num;
+	if (!listPtr || !PC_Int_Parse(handle, &num))
+		return 0;
+	if (num > 16)
+		num = 16;
+	listPtr->numColumns = num;
+	for (int i = 0; i < num; ++i)
+	{
+		int pos;
+		int width;
+		int maxChars;
+		int align;
+		if (!PC_Int_Parse(handle, &pos) || !PC_Int_Parse(handle, &width) || !PC_Int_Parse(handle, &maxChars))
+			return 0;
+		listPtr->columnInfo[i].rect.x = (float)pos;
+		listPtr->columnInfo[i].rect.w = (float)width;
+		listPtr->columnInfo[i].rect.h = listPtr->elementHeight;
+		listPtr->columnInfo[i].maxChars = maxChars;
+		listPtr->columnInfo[i].rect.horzAlign = PC_Int_ParseLine(handle, &align) ? align : 0;
+	}
+	return 1;
+}
+
+// 007395F0  ui/ui_shared_obj.cpp:2768 (140435CC0): how many rows and columns, and each column's rectangle, characters,
+// alignments and type
+int ItemParse_menuarea(itemDef_s *item, int handle)
+{
+	Item_ValidateTypeData(item, handle);
+	if (!item->typeData.data)
+		return 0;
+	listBoxDef_s *listPtr = Item_GetListBoxDef(item);
+	if (!listPtr)
+		return 0;
+	if (!PC_Int_Parse(handle, &listPtr->maxRows) || !PC_Int_Parse(handle, &listPtr->numColumns))
+		return 1;
+	listPtr->rowCount = 0;
+	listPtr->rows = static_cast<MenuRow *>(UI_Alloc(listPtr->maxRows * (int)sizeof(MenuRow)));
+	for (int i = 0; i < listPtr->maxRows; ++i)
+		listPtr->rows[i].cells = static_cast<MenuCell *>(UI_Alloc(listPtr->numColumns * (int)sizeof(MenuCell)));
+	for (int i = 0; i < listPtr->numColumns; ++i)
+	{
+		columnInfo_s *column = &listPtr->columnInfo[i];
+		int type;
+		if (!PC_Float_Parse(handle, &column->rect.x) || !PC_Float_Parse(handle, &column->rect.y) ||
+		    !PC_Float_Parse(handle, &column->rect.w) || !PC_Float_Parse(handle, &column->rect.h) ||
+		    !PC_Int_Parse(handle, &column->maxChars) || !PC_Int_ParseLine(handle, &column->rect.horzAlign) ||
+		    !PC_Int_ParseLine(handle, &column->rect.vertAlign) || !PC_Int_ParseLine(handle, &type))
+			return 0;
+		for (int j = 0; j < listPtr->maxRows; ++j)
+		{
+			listPtr->rows[j].cells[i].maxChars = column->maxChars;
+			listPtr->rows[j].cells[i].stringValue = static_cast<char *>(UI_Alloc(column->maxChars));
+			listPtr->rows[j].cells[i].type = type;
+		}
+	}
+	return 1;
+}
+
+// { "Text"; "value"; .. } into a multi's lists
+static inline int ParseStrList(int handle, multiDef_s *multiPtr)
+{
+	pc_token_s token;
+	multiPtr->count = 0;
+	multiPtr->actionOnEnterPressOnly = 0;
+	multiPtr->strDef = 1;
+	if (!PC_ReadTokenHandle(handle, &token) || token.string[0] != '{')
+		return 0;
+	bool second = false;
+	while (PC_ReadTokenHandle(handle, &token))
+	{
+		if (token.string[0] == '}')
+			return 1;
+		if (token.string[0] == ',' || token.string[0] == ';')
+			continue;
+		if (!second)
+		{
+			multiPtr->dvarList[multiPtr->count] = String_Alloc(token.string);
+			second = true;
+			continue;
+		}
+		multiPtr->dvarStr[multiPtr->count] = String_Alloc(token.string);
+		second = false;
+		if (++multiPtr->count >= MAX_MULTI_CVARS)
+			return 0;
+	}
+	PC_ERROR(handle, "end of file inside menu item\n");
+	return 0;
+}
+static inline int ParseFloatList(int handle, multiDef_s *multiPtr)
+{
+	pc_token_s token;
+	multiPtr->count = 0;
+	multiPtr->actionOnEnterPressOnly = 0;
+	multiPtr->strDef = 0;
+	if (!PC_ReadTokenHandle(handle, &token) || token.string[0] != '{')
+		return 0;
+	while (PC_ReadTokenHandle(handle, &token))
+	{
+		if (token.string[0] == '}')
+			return 1;
+		if (token.string[0] == ',' || token.string[0] == ';')
+			continue;
+		multiPtr->dvarList[multiPtr->count] = String_Alloc(token.string);
+		if (!PC_Float_Parse(handle, &multiPtr->dvarValue[multiPtr->count]) || ++multiPtr->count >= MAX_MULTI_CVARS)
+			return 0;
+	}
+	PC_ERROR(handle, "end of file inside menu item\n");
+	return 0;
+}
+static inline multiDef_s *MultiOfType(itemDef_s *item, int handle, int type)
+{
+	Item_ValidateTypeData(item, handle);
+	if (!item->typeData.data || item->type != type)
+		return nullptr;
+	return item->typeData.textDef->textTypeData.focusItemDef->focusTypeData.multi;
+}
+
+// 007372D0  ui/ui_shared_obj.cpp:3669 (140438470)
+int ItemParse_dvarStrList(itemDef_s *item, int handle)
+{
+	multiDef_s *multiPtr = MultiOfType(item, handle, 10);
+	return multiPtr ? ParseStrList(handle, multiPtr) : 0;
+}
+
+// 00737460  ui/ui_shared_obj.cpp:3731 (140438590)
+int ItemParse_profileStrList(itemDef_s *item, int handle)
+{
+	multiDef_s *profileMultiPtr = MultiOfType(item, handle, 22);
+	return profileMultiPtr ? ParseStrList(handle, profileMultiPtr) : 0;
+}
+
+// 0073A500  ui/ui_shared_obj.cpp:3793 (1404386B0)
+int ItemParse_dvarFloatList(itemDef_s *item, int handle)
+{
+	multiDef_s *multiPtr = MultiOfType(item, handle, 10);
+	return multiPtr ? ParseFloatList(handle, multiPtr) : 0;
+}
+
+// 0073A670  ui/ui_shared_obj.cpp:3847 (1404387D0)
+int ItemParse_profileFloatList(itemDef_s *item, int handle)
+{
+	multiDef_s *profileMultiPtr = MultiOfType(item, handle, 22);
+	return profileMultiPtr ? ParseFloatList(handle, profileMultiPtr) : 0;
+}
+
+// 007375F0  ui/ui_shared_obj.cpp:3900 (1404388F0)
+int ItemParse_dvarEnumList(itemDef_s *item, int handle)
+{
+	Item_ValidateTypeData(item, handle);
+	enumDvarDef_s *enumDvarPtr =
+	    item->dataType == 11 ? item->typeData.textDef->textTypeData.focusItemDef->focusTypeData.enumDvar : nullptr;
+	if (item->type != 11)
+		return 0;
+	if (enumDvarPtr->enumDvarName)
+	{
+		PC_ERROR(handle, "enumDvarList already given");
+		return 0;
+	}
+	pc_token_s token;
+	if (!PC_ReadTokenHandle(handle, &token))
+		return 0;
+	enumDvarPtr->enumDvarName = String_Alloc(token.string);
+	return 1;
+}
+
+// 0073C390  ui/ui_utils.cpp:609 (inlined)
+static inline void Item_AnimStateToProperties(const animParamsDef_t *animParams, itemDef_s *item)
+{
+	item->window.name = animParams->name;
+	item->window.rectClient = animParams->rectClient;
+	item->window.borderSize = animParams->borderSize;
+	item->window.rotation = animParams->rotation;
+	item->window.foreColor = animParams->foreColor;
+	item->window.backColor = animParams->backColor;
+	item->window.borderColor = animParams->borderColor;
+	item->window.outlineColor = animParams->outlineColor;
+	if (textDef_s *textDef = Item_GetTextDef(item))
+		textDef->textscale = animParams->textScale;
+}
+
+// 0073AF60  ui/ui_shared_obj.cpp:4354 (140439AA0): a state holds what its keywords make of the item, which then gets
+// its own look back
+int ItemParse_state(itemDef_s *item, int handle)
+{
+	if (!item->animInfo)
+	{
+		item->animInfo = static_cast<UIAnimInfo *>(UI_Alloc(sizeof(UIAnimInfo)));
+		item->animInfo->animStates = g_loadAnimStates;
+		item->animInfo->animStates[0] = static_cast<animParamsDef_t *>(UI_Alloc(sizeof(animParamsDef_t)));
+		Item_PropertiesToAnimState(item, item->animInfo->animStates[0]);
+		item->animInfo->animStates[0]->name = String_Alloc("Default");
+		++item->animInfo->animStateCount;
+	}
+	item->animInfo->animStates[item->animInfo->animStateCount] =
+	    static_cast<animParamsDef_t *>(UI_Alloc(sizeof(animParamsDef_t)));
+	Item_PropertiesToAnimState(item, item->animInfo->animStates[item->animInfo->animStateCount]);
+	const int result = Item_Parse(handle, item);
+	if (!result)
+		PC_ERROR(handle, "Error parsing state!");
+	const animParamsDef_t tempState = *item->animInfo->animStates[item->animInfo->animStateCount];
+	Item_PropertiesToAnimState(item, item->animInfo->animStates[item->animInfo->animStateCount]);
+	Item_AnimStateToProperties(&tempState, item);
+	++item->animInfo->animStateCount;
+	return result;
+}
 #endif

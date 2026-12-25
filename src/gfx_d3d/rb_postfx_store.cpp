@@ -4,6 +4,7 @@
 #define T6_SOURCE "gfx_d3d/rb_postfx.cpp"
 #ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
+#include "gfx_d3d/r_dof_store.h"
 #include <math.h>
 
 void RB_SetVisionSetColorCorrection(const GfxViewInfo *viewInfo);  // 14075AF50
@@ -106,20 +107,6 @@ void RB_CreateVisionLut(const GfxViewInfo *viewInfo)
 // 1407607E0  gfx_d3d/rb_postfx.cpp (Xbox 360 client MAP: RB_GetSceneDepthOfFieldEquation 82CD35D8)
 void RB_GetSceneDepthOfFieldEquation(float nearStart,float nearEnd,float farStart,float farEnd,float *equation,float zNear);
 extern const dvar_t *store_r_txaa;
-
-// The server PDB's GfxDepthOfField, at the start of GfxPostFxInfo
-struct GfxDepthOfField {
-    float viewModelStart;
-    float viewModelEnd;
-    float nearStart;
-    float nearEnd;
-    float farStart;
-    float farEnd;
-    float nearBlur;
-    float farBlur;
-    bool useAltMaterial;
-};
-static_assert(sizeof(GfxDepthOfField)==0x24,"GfxDepthOfField");
 
 // 140760FA0  gfx_d3d/rb_postfx.cpp (name made up; PC only: the dof_hq materials have no console counterpart)
 // The high quality depth of field: the circle of confusion from the scene's and the view model's focus distances

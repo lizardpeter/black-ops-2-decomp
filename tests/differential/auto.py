@@ -16,7 +16,8 @@ original's code in the Store build under test (tests/differential/store_globals.
   that misses one needs `seeds`, `args` or `setup`, or a case written by hand.
 
 args: one letter per argument: i int, u small non-negative int, b bool, f float, q 64-bit integer, p pointer to made-up
-memory, s string (from `strings`), e scr_entref_t (what a script command is called on), 0 zero. ret: the return type (harness.Machine.call), read from the name when it has
+memory, s string (from `strings`), e scr_entref_t (what a script command is called on), 0 zero;
+in `calls` also a, a netadr_t passed by value. ret: the return type (harness.Machine.call), read from the name when it has
 one. keep: names of callees to run for real. builds: only for these (a test with one build's addresses in it). pointers: the
 share of made-up memory that is pointers (more for a function that follows several). setup(w, rnd) runs last and can place what a case needs.
 """
@@ -86,6 +87,8 @@ def prototype(symbol):
             if rest.startswith("Y"):  # an array: Y, dimension count, dimensions
                 rest = re.sub(r"^Y\d(?:\d|[A-P]+@)(?:\$\$C[ABCD])?", "", rest)
             return "q", one(rest)[1]
+        if s.startswith("Unetadr_t@@"):  # an address by value: a pointer to the caller's copy, compared by content
+            return "a", _name(s[1:])
         if c in "UVT":  # struct, class, union by name: by value, one that fits a register
             return "e" if s.startswith("Uscr_entref_t@@") else "i" if s.startswith("TWeapon@@") else "q", _name(s[1:])
         if c == "W":
@@ -190,7 +193,7 @@ def auto(name, args=None, ret=None, calls=None, keep=(), seeds=64, strings=("", 
     decorated = next((s for s, (v, k) in symbols.table(build).items() if v == va and s.startswith("?")), None)
     proto = prototype(decorated) if decorated else None
     if args is None:
-        args = "".join({"q": "p", "h": "i", "s": "s"}.get(c, c) for c in proto[1]) if proto else ""
+        args = "".join({"q": "p", "h": "i", "s": "s", "a": "p"}.get(c, c) for c in proto[1]) if proto else ""
     if ret is None:
         ret = {"v": "void", "b": "bool", "h": "short", "i": "int", "q": "uint64", "s": "uint64", "f": "float"}[proto[0]] if proto \
             else "void"
@@ -200,6 +203,8 @@ def auto(name, args=None, ret=None, calls=None, keep=(), seeds=64, strings=("", 
         if k == "function":
             names.setdefault(v, []).append(s)
             places.setdefault(symbols.scoped_name(s), set()).add(v)
+    reviewed = symbols.reviewed(build)  # where the matcher has another name for the address, the reviewed one counts
+    names = {v: sorted(ss, key=lambda s: s not in reviewed) for v, ss in names.items()}
     overloads = {n: len(vs) for n, vs in places.items()}
     pdata = {img.base + e.struct.BeginAddress: img.base + e.struct.EndAddress for e in _exceptions(img)}
     end = pdata.get(va)
@@ -207,7 +212,8 @@ def auto(name, args=None, ret=None, calls=None, keep=(), seeds=64, strings=("", 
         end = pdata[end]
     if end is None:  # a leaf without unwind data: up to the padding, or the next function
         k = va - img.base
-        while img.mapped[k] != 0xCC and (k == va - img.base or img.base + k not in names):
+        # (a lone CC is part of an instruction)
+        while img.mapped[k:(k | 15) + 1].strip(b"\xcc") and (k == va - img.base or img.base + k not in names):
             k += 1
         end = img.base + k
     code = Code(img, va, end - va)
@@ -258,6 +264,8 @@ def auto(name, args=None, ret=None, calls=None, keep=(), seeds=64, strings=("", 
     spec = dict(calls or {})
     for t in code.calls:
         known = names.get(t)
+        if known is None and img.mapped[t - img.base] == 0xE9:  # the linker's jump to a function: what it jumps to
+            known = names.get(t + 5 + struct.unpack_from("<i", img.mapped, t - img.base + 1)[0])
         if known is None and img.mapped[t - img.base:t - img.base + 2] == b"\xff\x25":
             continue  # the linker's jump to an import (memset, strchr): the harness models those
         if known is None:
@@ -272,7 +280,8 @@ def auto(name, args=None, ret=None, calls=None, keep=(), seeds=64, strings=("", 
             p = next((prototype(s) for s in known if prototype(s)), None)
             if p is None:
                 raise SystemExit(f"auto({name}): what {scoped} takes isn't in its name: calls={{'{scoped}': 'ret:args'}}")
-            r, a = p[0], p[1].rstrip(".")
+            # a printf-like function: the text its format makes of the arguments after it
+            r, a = p[0], re.sub(r"[sq]\.$", "t", p[1]).rstrip(".")
         # by its plain name, which also catches the reconstruction's copy, unless it has overloads
         key = scoped if overloads[scoped] == 1 else re.sub(r"(?<=[PQRSA])(?=[ABCD][A-Z_?])", "E", known[0]) \
             if "PE" not in known[0] and "AE" not in known[0] else known[0]

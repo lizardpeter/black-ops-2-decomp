@@ -34,7 +34,7 @@ struct LerpEntityState
 	int eFlags2;
 	trajectory_t pos;
 	trajectory_t apos;
-	union __attribute__((packed, aligned(2)))  // 0x26 bytes: the next field follows at 0x76
+	union __attribute__((packed, aligned(2)))  // 0x24 bytes
 	{
 		struct
 		{
@@ -49,16 +49,35 @@ struct LerpEntityState
 		} streamerHint;
 		struct
 		{
-			unsigned char unknown50[0x66 - 0x50];
+			int index;
+			int species;       // 0 a dog, 1 a big dog, 2 a zombie, 3 a zombie dog
+			unsigned char unknown58[0x66 - 0x58];
 			unsigned short aiType;
 		} actor;
 		struct
 		{
-			unsigned char unknown50[0x60 - 0x50];
+			unsigned char attachTagIndex[4];
+			int attachedTagIndex;
+			short attachModelIndex[4];
 			short animScriptedAnim;
-			unsigned char unknown62[0x6E - 0x62];
+			short attachedEntNum;                  // ENTITYNUM_NONE for none
+			int attachedEntTime;
+			short exploderIndex;
+			short scale;       // 65535 for 10
+			unsigned char unknown6C[0x6E - 0x6C];
 			unsigned short aiType;
 		} scriptMover;
+		struct
+		{
+			float scale;
+			float radius;
+			int duration;
+		} earthquake;
+		struct
+		{
+			unsigned char unknown50[0x54 - 0x50];
+			int species;
+		} actorSpecies;                        // actor
 		struct
 		{
 			float steerYaw;
@@ -68,10 +87,33 @@ struct LerpEntityState
 				short pitch;
 				short yaw;
 			} gunnerAngles[4];                     // or a quad rotor's arms
-			short bodyPitch;
+			union
+			{
+				short bodyPitch;
+				short throttle;                    // 32767 for all of it
+			};
 		} vehicle;
-		unsigned char unknown50[0x76 - 0x50];
+		struct
+		{
+			unsigned char colorAndExp[4];
+			float intensity;
+			float radius;
+			float cosHalfFovOuter;
+			float cosHalfFovInner;
+			unsigned int mixerIndex;               // 1 on, 0 for none: a client script's light mixer
+		} primaryLight;
+		struct
+		{
+			vec3_t gunAngles;
+			int ownerNum;
+			float heatVal;
+			int overheating;
+			float pivotOffset;
+			int flags;
+		} turret;
+		unsigned char unknown50[0x74 - 0x50];
 	} u;
+	short useCount;                        // which use of its number the entity is
 	short teamAndOwnerIndex;               // faction: the team in the low 4 bits
 	unsigned char unknown78[0x7C - 0x78];  // clientFields
 };
@@ -84,6 +126,29 @@ struct clientLinkInfo_t
 	unsigned char flags;
 };
 
+// entityState_s.eType
+enum
+{
+	ET_GENERAL = 0,
+	ET_PLAYER = 1,
+	ET_PLAYER_CORPSE = 2,
+	ET_ITEM = 3,
+	ET_MISSILE = 4,
+	ET_PLAYER_INVISIBLE = 5,
+	ET_SCRIPTMOVER = 6,
+	ET_FX = 8,
+	ET_LIGHT = 10,
+	ET_TURRET = 11,
+	ET_HELICOPTER = 12,
+	ET_PLANE = 13,
+	ET_VEHICLE = 14,
+	ET_VEHICLE_CORPSE = 15,
+	ET_ACTOR = 16,
+	ET_ACTOR_SPAWNER = 17,
+	ET_ACTOR_CORPSE = 18,
+	ET_STREAMER_HINT = 19,
+	ET_ZBARRIER = 20,
+};
 struct entityState_s
 {
 	int number;
@@ -101,6 +166,11 @@ struct entityState_s
 			unsigned char hintString;      // an index from CS_HINTSTRINGS on
 		} hardline;                        // un2.hardline: a script mover's hint
 		short animState;                   // un2.animState.state: a player's vehicle's flags
+		struct
+		{
+			short flags;
+			unsigned char defIndex;        // of bg_vehicleDefs
+		} vehicleState;                    // un2.vehicleState
 		struct
 		{
 			unsigned short state;
@@ -126,11 +196,13 @@ struct entityState_s
 	short otherEntityNum;
 	unsigned char unknownE0[0xE4 - 0xE0];
 	Weapon weapon;
-	unsigned char unknownE8[0xF0 - 0xE8];
+	unsigned char unknownE8[0xEE - 0xE8];
+	short loopSoundFade;
 	short eventSequence;
 	unsigned char surfType;
 	unsigned char clientNum;
-	unsigned char unknownF4[0xF6 - 0xF4];
+	unsigned char iHeadIcon;
+	unsigned char weaponModel;
 	unsigned char scale;                   // un1: a hint string's index, or an effect's
 	unsigned char unknownF7;
 };
@@ -182,19 +254,38 @@ static_assert(sizeof(sentient_t) == 0xA0, "sentient_t");
 struct VehicleParameter
 {
 	float m_speed_max;
-	// m_accel_max ..: not read yet
+	unsigned char unknown4[0x5C - 0x4];  // m_accel_max ..
+	float m_peel_out_max_speed;
+	// m_tire_damp_coast ..: not read yet
 };
 enum { NITROUS_BOOSTING = 0x10000 };  // NitrousVehicle.m_flags; descriptive, get_max_speed adds the boost's speed with it
 struct VehicleDef;
+enum { WHEEL_SLIDING = 2 };  // WheelState.m_state; descriptive, CScrCmd_IsWheelSliding asks for it
+struct WheelState
+{
+	int m_state;  // WheelEffectState
+	int m_last_state;
+	float m_state_time;
+	float m_rate;
+};
+struct rigid_body_constraint_wheel
+{
+	unsigned char unknown0[0xC0];
+	unsigned int m_flags;  // name made up; bit 0: it touches the ground
+};
 struct NitrousVehicle
 {
-	unsigned char unknown0[0x220];
+	void *m_phys_user_data;
+	WheelState m_wheel_state[6];
+	unsigned char unknown68[0x220 - 0x68];
 	const VehicleParameter *m_parameter;
-	unsigned char unknown228[0x22C - 0x228];
+	float m_throttle;
 	float m_brake;
 	float m_hand_brake;
 	float m_script_brake;
-	unsigned char unknown238[0x278 - 0x238];
+	unsigned char unknown238[0x240 - 0x238];
+	float m_forward_vel;
+	unsigned char unknown244[0x278 - 0x244];
 	const VehicleDef *m_vehicle_def;
 	struct XModel *m_xmodel;
 	unsigned char unknown288[0x298 - 0x288];
@@ -206,6 +297,10 @@ struct NitrousVehicle
 	float m_drivepath_scale;
 	unsigned char unknown408[0x430 - 0x408];
 	int refcount;
+	rigid_body_constraint_wheel *m_wheels[6];
+	unsigned char unknown468[0x480 - 0x468];
+	float m_steer_current_angle;
+	float m_steer_max_angle;
 	void start_path(int unknown);  // name of the parameter not known
 };
 static_assert(__builtin_offsetof(NitrousVehicle, m_parameter) == 0x220, "NitrousVehicle.m_parameter");
@@ -366,9 +461,10 @@ struct gentity_t
 	vehicle_t *vehicle;
 	unsigned short model;
 	unsigned char physicsObject;
-	unsigned char unknown18B[0x18E - 0x18B];
+	unsigned char takedamage;
+	unsigned char unknown18C[0x18E - 0x18C];
 	unsigned char handler;
-	unsigned char unknown18F[0x190 - 0x18F];
+	unsigned char team;
 	unsigned char avoidHandle;
 	unsigned char unknown191[0x192 - 0x191];
 	unsigned short classname;
@@ -393,7 +489,9 @@ struct gentity_t
 		int spawnerTeam;
 		struct
 		{
-			unsigned char unknown0[0xC];
+			int threshold;
+			int accumulate;
+			int timestamp;
 			int singleUserEntIndex;
 			unsigned char perk;
 			bool requireLookAt;
@@ -405,6 +503,12 @@ struct gentity_t
 			int team;
 			unsigned char flags;
 		} missile;
+		struct
+		{
+			vec3_t mins;
+			vec3_t maxs;
+			vec3_t velocity;
+		} slide;  // mover.slide
 		struct
 		{
 			unsigned char unknown0[4];  // team: spawnerTeam
@@ -483,12 +587,19 @@ struct gclient_t
 	unsigned char unknown54EC[0x54F0 - 0x54EC];
 	int clientIndex;             // sess.cs
 	int team;                    // sess.cs.team
-	unsigned char unknown54F8[0x5534 - 0x54F8];
+	int ffaTeam;                 // sess.cs
+	unsigned char unknown54FC[0x5534 - 0x54FC];
 	char name[32];               // sess.cs
 	unsigned char unknown5554[0x5558 - 0x5554];
 	int rank;                    // sess.cs
 	int prestige;                // sess.cs
-	unsigned char unknown5560[0x5680 - 0x5560];
+	unsigned char unknown5560[0x559C - 0x5560];
+	int voiceConnectivityBits;   // sess.cs
+	unsigned char unknown55A0[0x55C0 - 0x55A0];
+	int statusIcon;              // sess.cs.score.status_icon
+	unsigned char unknown55C4[0x5604 - 0x55C4];
+	int clientUIVisibilityFlags; // sess.cs
+	unsigned char unknown5608[0x5680 - 0x5608];
 	int spectatorClient;
 	int flags;
 	unsigned char unknown5688[0x568C - 0x5688];
@@ -513,6 +624,7 @@ struct gclient_t
 static_assert(sizeof(gclient_t) == 0x57F8, "gclient_t");
 static_assert(__builtin_offsetof(gclient_t, newnetname) == 0x54AC, "gclient_t.sess.newnetname");
 static_assert(__builtin_offsetof(gclient_t, rank) == 0x5558, "gclient_t.sess.cs.rank");
+static_assert(__builtin_offsetof(gclient_t, voiceConnectivityBits) == 0x559C, "gclient_t.sess.cs");  // 1401E8750
 static_assert(__builtin_offsetof(gclient_t, damage_blood) == 0x56B4, "gclient_t.damage_blood");
 static_assert(__builtin_offsetof(gclient_t, linkAnglesFrac) == 0x56FC, "gclient_t.linkAnglesFrac");
 // SpectatorThink 140259DB0
@@ -556,9 +668,17 @@ static_assert(__builtin_offsetof(actor_t, simulatedStateLevel) == 0xDC, "actor_t
 
 struct pathnode_t;
 // game/g_path.h: where an actor or a bot is going
+struct pathpoint_t
+{
+	vec3_t vOrigPoint;
+	vec2_t fDir2D;
+	float fOrigLength;
+	int iNodeNum;  // -1 for a point that is no node
+};
+static_assert(sizeof(pathpoint_t) == 0x1C, "pathpoint_t");
 struct path_t
 {
-	unsigned char pts[32][0x1C];
+	pathpoint_t pts[32];
 	short wPathLen;
 	unsigned char unknown382[0x3A8 - 0x382];
 	vec3_t lookaheadDir;
@@ -587,7 +707,13 @@ struct bot_t
 {
 	gentity_t *ent;
 	bot_goal_t goals[4];
-	unsigned char unknownA8[0xDC - 0xA8];  // aim, steering
+	struct
+	{
+		Weapon grenadeWeapon;  // none when no throw is under way
+		vec3_t grenadeOrigin;
+		int grenadeTime;       // no other throw before this
+	} aim;
+	unsigned char unknownBC[0xDC - 0xBC];  // steering
 	path_t path;
 	vec3_t vLookAt;
 	pathnode_t *failsafe;
@@ -599,7 +725,7 @@ struct bot_t
 };
 #ifdef T6_STORE
 static_assert(sizeof(bot_t) == 0x540, "bot_t");
-static_assert(__builtin_offsetof(bot_t, vLookAt) == 0x4F0, "bot_t.vLookAt");
+static_assert(__builtin_offsetof(bot_t, vLookAt) == 0x4F0 && __builtin_offsetof(bot_t, aim) == 0xA8, "bot_t.vLookAt");
 static_assert(__builtin_offsetof(bot_t, weapon) == 0x508, "bot_t.weapon");
 static_assert(__builtin_offsetof(bot_t, flags) == 0x538, "bot_t.flags");
 #endif
@@ -661,7 +787,9 @@ struct level_locals_t
 	int manualNameChange;
 	unsigned char unknown2D6C[0x31BC - 0x2D6C];
 	int bUpdateScoresForIntermission;
-	unsigned char unknown31C0[0x3280 - 0x31C0];
+	unsigned char unknown31C0[0x3208 - 0x31C0];
+	int bombTimer[2];            // matchState.archivedState: a bomb's end time, primary and secondary
+	unsigned char unknown3210[0x3280 - 0x3210];
 	int teamScores[10];
 	unsigned char unknown32A8[0x3B40 - 0x32A8];
 	sv_FxVisBlock_t fxVisibilityEnts[32];

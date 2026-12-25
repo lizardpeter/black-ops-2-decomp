@@ -8,13 +8,10 @@
 #include "ddl/ddl_state.h"
 #include "universal/q_shared.h"
 
-int DDL_WriteIntValueInternal(ddlState_t *state, int absoluteOffset, int valueToInsert, unsigned char *buffer);
-unsigned long long DDL_ReadInt64ValueInternal(ddlState_t *state, int absoluteOffset, unsigned char *buffer);
-int DDL_WriteInt64ValueInternal(ddlState_t *state, int absoluteOffset, unsigned long long valueToInsert,
-                                unsigned char *buffer);
+int Cmd_Argc();
+const char *Cmd_Argv(int argIndex);
+float DDL_ReadFixedPointValueInternal(ddlState_t *state, int absoluteOffset, unsigned char *buffer);
 int DDL_WriteFixedPointValueInternal(ddlState_t *state, int absoluteOffset, float valueToInsert, unsigned char *buffer);
-int DDL_WriteStringValueInternal(ddlState_t *state, int absoluteOffset, const char *valueToInsert, unsigned char *buffer);
-int DDL_SetValue(ddlState_t *searchState, const char *value, unsigned char *buffer);
 
 // The size in bits of one of the member's elements
 static int ElementSize(const ddlState_t *state)
@@ -112,5 +109,288 @@ unsigned long long DDL_ReadInt64ValueInternal(ddlState_t *state, int absoluteOff
 	const unsigned long long high = DDL_Buffer_ReadBits(buffer, absoluteOffset + 32, size);
 	state->returnCode = DDL_RC_SUCCESS;
 	return high << 32 | low;
+}
+
+// 00857B80  ddl/ddl_api.cpp:1233 (14051F4E0): the low half first, the high one always 32 bits on
+int DDL_WriteInt64ValueInternal(ddlState_t *state, int absoluteOffset, unsigned long long valueToInsert,
+                                unsigned char *buffer)
+{
+	const int size = ElementSize(state) / 2;
+	if (DDL_WriteUIntValueIfChanged(buffer, absoluteOffset, size, (unsigned int)valueToInsert) == DDL_INTVALUE_ERROR ||
+	    DDL_WriteUIntValueIfChanged(buffer, absoluteOffset + 32, size, (unsigned int)(valueToInsert >> 32)) ==
+	        DDL_INTVALUE_ERROR)
+	{
+		state->returnCode = DDL_RC_BUFFER_IO_ERROR;
+		return 0;
+	}
+	state->returnCode = DDL_RC_SUCCESS;
+	return 1;
+}
+
+// What one step of a fixed point member is worth: its rangeLimit is how many bits the fraction has
+static float FixedPointStep(const ddlState_t *state)
+{
+	return (float)(1.0 / (double)(1 << (state->member->rangeLimit & 31)));
+}
+
+// 00857D10  ddl/ddl_api.cpp:1278 (14051F580)
+int DDL_WriteFixedPointValueInternal(ddlState_t *state, int absoluteOffset, float valueToInsert, unsigned char *buffer)
+{
+	return WriteUIntValue(state, absoluteOffset, (unsigned int)(long long)(valueToInsert / FixedPointStep(state)), buffer);
+}
+
+// 00858D00  ddl/ddl_api.cpp:2059 (14051FEC0)
+float DDL_ReadFixedPointValueInternal(ddlState_t *state, int absoluteOffset, unsigned char *buffer)
+{
+	const int size = ElementSize(state);
+	if (absoluteOffset < 0 || (unsigned int)(size - 1) > 31)
+	{
+		state->returnCode = DDL_RC_BUFFER_IO_ERROR;
+		return 0.0f;
+	}
+	state->returnCode = DDL_RC_SUCCESS;
+	const unsigned int value = DDL_Buffer_ReadBits(buffer, absoluteOffset, size);
+	return FixedPointStep(state) * (float)value;
+}
+
+// 00857DE0  ddl/ddl_api.cpp:1292 (14051F600)
+// The null at the end is written only when there is room for it: a string that fills the member, or is cut to it, has none.
+int DDL_WriteStringValueInternal(ddlState_t *state, int absoluteOffset, const char *valueToInsert, unsigned char *buffer)
+{
+	unsigned int length = (unsigned int)strlen(valueToInsert);
+	const unsigned int maxLength = ElementSize(state) / 8;
+	if (maxLength < length)
+		length = maxLength;
+	else if (length < maxLength)
+		++length;
+	if (absoluteOffset < 0)
+	{
+		state->returnCode = DDL_RC_BUFFER_IO_ERROR;
+		return 0;
+	}
+	for (; length; --length)
+	{
+		DDL_Buffer_WriteBits(buffer, absoluteOffset, 8, (unsigned char)*valueToInsert++);
+		absoluteOffset += 8;
+	}
+	if (buffer)
+		buffer[8] |= 1;
+	state->returnCode = DDL_RC_SUCCESS;
+	return 1;
+}
+
+extern char s_ddlStringBuffers[64][65];  // DDL_ReadStringValueInternal's strings
+extern int s_ddlStringBufferIndex;
+// 008590A0  ddl/ddl_api.cpp:2189 (14051FF50): in one of 64 buffers taken in turn; more than 64 characters are cut
+const char *DDL_ReadStringValueInternal(ddlState_t *state, int absoluteOffset, unsigned char *buffer)
+{
+	const int index = s_ddlStringBufferIndex % 64;
+	char *string = s_ddlStringBuffers[index];
+	memset(string, 0, 64);
+	const int arraySize = state->member->arraySize;
+	int length = state->member->size / (arraySize > 1 ? arraySize : 1) / 8;
+	if (length > 64)
+		length = 64;
+	if (absoluteOffset < 0)
+	{
+		state->returnCode = DDL_RC_BUFFER_IO_ERROR;
+	}
+	else
+	{
+		for (int i = 0; i < length; ++i)
+		{
+			string[i] = (char)DDL_Buffer_ReadBits(buffer, absoluteOffset, 8);
+			absoluteOffset += 8;
+			if (!string[i])
+				break;
+		}
+		string[length] = 0;
+		state->returnCode = DDL_RC_SUCCESS;
+	}
+	s_ddlStringBufferIndex = index + 1;
+	return string;
+}
+
+// 00859330  ddl/ddl_api.cpp:2280 (140520070)
+// True for every type it knows, whether the value could be read or not (0 then, and the state's return code).
+int DDL_ReadValueInternal(ddlState_t *state, int absoluteOffset, ddlValue_t *result, unsigned char *buffer)
+{
+	if (!state->member)
+	{
+		state->returnCode = DDL_RC_MEMBER_NULL;
+		return 0;
+	}
+	if (state->member->type == DDL_STRUCT_TYPE || state->member->type == DDL_ENUM_TYPE)
+	{
+		state->returnCode = DDL_RC_MEMBER_INVALID;
+		return 0;
+	}
+	switch (state->member->type)
+	{
+	case DDL_BYTE_TYPE:
+	case DDL_SHORT_TYPE:
+	case DDL_UINT_TYPE:
+	case DDL_INT_TYPE:
+	case DDL_FLOAT_TYPE:
+	{
+		const int size = ElementSize(state);
+		if (absoluteOffset < 0 || (unsigned int)(size - 1) > 31)
+		{
+			result->uintValue = 0;
+			state->returnCode = DDL_RC_BUFFER_IO_ERROR;
+			return 1;
+		}
+		state->returnCode = DDL_RC_SUCCESS;
+		result->uintValue = DDL_Buffer_ReadBits(buffer, absoluteOffset, size);
+		if (state->member->type == DDL_INT_TYPE)
+		{
+			// the sign, from the size of the whole array: right only for a member that isn't one
+			const int unused = (32 - state->member->size) & 31;
+			result->intValue = result->intValue << unused >> unused;
+		}
+		return 1;
+	}
+	case DDL_INT64_TYPE:
+	{
+		const int size = ElementSize(state) / 2;
+		if (absoluteOffset < 0 || (unsigned int)(size - 1) > 31)
+		{
+			result->uint64Value = 0;
+			state->returnCode = DDL_RC_BUFFER_IO_ERROR;
+			return 1;
+		}
+		const unsigned long long high = DDL_Buffer_ReadBits(buffer, absoluteOffset + 32, size);
+		result->uint64Value = high << 32 | DDL_Buffer_ReadBits(buffer, absoluteOffset, size);
+		state->returnCode = DDL_RC_SUCCESS;
+		return 1;
+	}
+	case DDL_FIXEDPOINT_TYPE:
+		result->fixedPointValue = DDL_ReadFixedPointValueInternal(state, absoluteOffset, buffer);
+		return 1;
+	case DDL_STRING_TYPE:
+		result->stringPtr = DDL_ReadStringValueInternal(state, absoluteOffset, buffer);
+		return 1;
+	default:
+		return 0;
+	}
+}
+
+// 00858380  ddl/ddl_api.cpp (14051F780)
+int DDL_SetFloat(ddlState_t *searchState, float value, unsigned char *buffer)
+{
+	if (!buffer || !DDL_IsStateReadyForIO(searchState))
+		return 0;
+	unsigned int bits;
+	memcpy(&bits, &value, sizeof(bits));
+	return WriteUIntValue(searchState, searchState->absoluteOffset, bits, buffer);
+}
+
+// 008586F0  ddl/ddl_api.cpp:1709 (14051FBD0), DDL_Buffer_WriteBits inlined: this many bits cleared
+int DDL_SetBits(unsigned char *buffer, int bitOffset, int bitSize)
+{
+	for (int written = 0; written < bitSize;)
+	{
+		unsigned int size = bitSize - written;
+		if (size > 32)
+			size = 32;
+		DDL_Buffer_WriteBits(buffer, bitOffset, size, 0);
+		bitOffset += size;
+		written += size;
+	}
+	return 1;
+}
+
+// 00859720  ddl/ddl_api.cpp:687 (14051F160): clears the state's element, or the whole array when it is at none
+void DDL_ZeroState(ddlState_t *state, unsigned char *buffer)
+{
+	const ddlMemberDef_t *member = state->member;
+	const int bitOffset = state->absoluteOffset;
+	const int bitSize =
+	    member->arraySize > 1 && state->arrayIndex != -1 ? member->size / member->arraySize : member->size;
+	const int bitEnd = bitOffset + bitSize;
+	if (bitSize <= 0)
+		return;
+	int firstByte = bitOffset / 8;
+	if (bitOffset % 8)
+	{
+		const int toByte = 8 - bitOffset % 8;
+		DDL_SetBits(buffer, bitOffset, toByte <= bitSize ? toByte : bitSize);
+		++firstByte;
+	}
+	const int byteCount = bitEnd / 8 - firstByte;
+	if (byteCount > 0)
+		memset(buffer + 48 + firstByte, 0, byteCount);
+	const int lastBits = bitEnd % 8;
+	if (lastBits && bitOffset <= bitEnd - lastBits)
+		DDL_SetBits(buffer, bitEnd - lastBits, lastBits);
+}
+
+// 00856E20  ddl/ddl_api.cpp:253 (14051E550): down the names, or places in arrays, that are the command's arguments
+int DDL_GetStateForCmdPath(ddlState_t *state, int startArg, int endArg)
+{
+	if (!state)
+		return 0;
+	for (; startArg < endArg; ++startArg)
+	{
+		const ddlMemberDef_t *member = state->member;
+		if (member && member->arraySize >= 2 && member->enumIndex == -1 && state->arrayIndex == -1)
+		{
+			const int arrayIndex = atoi(Cmd_Argv(startArg));
+			state->arrayIndex = arrayIndex;
+			state->absoluteOffset += member->size / member->arraySize * arrayIndex;
+		}
+		else if (!DDL_Lookup_MoveTo(state, Cmd_Argv(startArg), state))
+		{
+			return 0;
+		}
+	}
+	return 1;
+}
+
+// 00857730  ddl/ddl_api.cpp:937 (14051F370)
+extern "C" int DDL_MoveTo(const ddlState_t *from, ddlState_t *to, int depth, ...)
+{
+	to->absoluteOffset = from->absoluteOffset;
+	to->arrayIndex = from->arrayIndex;
+	to->ddl = from->ddl;
+	to->member = from->member;
+	__builtin_va_list names;
+	__builtin_va_start(names, depth);
+	for (int i = 0; i < depth; ++i)
+	{
+		if (!DDL_Lookup_MoveTo(to, __builtin_va_arg(names, const char *), to))
+			return 0;
+	}
+	__builtin_va_end(names);
+	return 1;
+}
+
+// 008585C0  ddl/ddl_api.cpp:1654 (14051F830, DDL_WriteValueInternal 00857F10 inlined). A state with no member crashes,
+// as the other one's does.
+int DDL_SetValue(ddlState_t *searchState, ddlValue_t value, unsigned char *buffer)
+{
+	if (searchState->member->arraySize > 1 && searchState->arrayIndex == -1)
+		return 0;
+	if (!buffer || !DDL_IsStateReadyForIO(searchState))
+		return 0;
+	const int absoluteOffset = searchState->absoluteOffset;
+	switch (searchState->member->type)
+	{
+	case DDL_BYTE_TYPE:
+	case DDL_SHORT_TYPE:
+	case DDL_UINT_TYPE:
+	case DDL_FLOAT_TYPE:
+		return WriteUIntValue(searchState, absoluteOffset, value.uintValue, buffer);
+	case DDL_INT_TYPE:
+		return DDL_WriteIntValueInternal(searchState, absoluteOffset, value.intValue, buffer);
+	case DDL_INT64_TYPE:
+		return DDL_WriteInt64ValueInternal(searchState, absoluteOffset, value.uint64Value, buffer);
+	case DDL_FIXEDPOINT_TYPE:
+		return DDL_WriteFixedPointValueInternal(searchState, absoluteOffset, value.fixedPointValue, buffer);
+	case DDL_STRING_TYPE:
+		return DDL_WriteStringValueInternal(searchState, absoluteOffset, value.stringPtr, buffer);
+	default:
+		return 0;
+	}
 }
 #endif
