@@ -331,7 +331,7 @@ FOCUS = {"size": 0x30, 0x28: LEAF}
 ITEM = {"size": 0x158, "fields": ITEM_TYPE, 0xA8: LEAF, 0xE8: LEAF}
 CASES += [
     mark("Mark_XAnimParts", {"size": 0x98, 0x48: {"size": 2, "strings": (0,), "many": (0x25, "B")}, 0x88: {"size": 8, "strings": (0,), "many": (0x26, "B")}}),
-    mark("Mark_Material", {"size": 0x88, 0x60: LEAF, 0x68: {"size": 0x18, 0x10: LEAF, "many": (0x54, "B")}}, ("Mark_MaterialHandle",), also={"varMaterialHandle": 0x80}),
+    mark("Mark_Material", {"size": 0x88, 0x60: LEAF, 0x68: {"size": 0x18, 0x10: LEAF, "many": (0x54, "B")}}, ("Mark_MaterialHandle",), also={"varMaterialHandle": 0x40}),
     mark("Mark_MaterialHandle", {"size": 8, 0: LEAF}, (MATERIALS,), own="varMaterialHandle"),
     mark("Mark_MaterialHandleArray", {"size": 8, 0: LEAF}, (MATERIALS,), own="varMaterialHandle", count=5, args=(0, 1, 5, -1, 3)),
     mark("Mark_GfxLightDefPtr", {"size": 8, 0: {"size": 0x20, 8: LEAF}}),
@@ -400,7 +400,7 @@ CASES += [
     part("Load_SndDriverGlobals", (TEXT,), pointers=[p for p, _ in RAW], counts=[c for _, c in RAW]),
     part("Load_SndBank", (TEXT, "Load_SndAliasList", "Load_SndDuck", "Load_SndLoadedAssets"), pointers=(0x10, 0x18, 0x28, 0x38, 0x12C8),
          counts=(8, 0x20, 0x30, 0x12C0), size=0x12E0),
-    part("Load_Material", (TEXT, "Load_MaterialTechniqueSetPtr", IMAGE, MATERIAL), pointers=(0x68, 0x70, 0x78), size=0x88, also={"varMaterialHandle": 0x80},
+    part("Load_Material", (TEXT, "Load_MaterialTechniqueSetPtr", IMAGE, MATERIAL), pointers=(0x68, 0x70, 0x78), size=0x88, also={"varMaterialHandle": 0x40},
          fields={0x54: byte(0, 1, 2, 3), 0x55: byte(0, 1, 2), 0x56: byte(0, 1, 2, 3)}),
     part("Load_PathData", ("Load_pathnode_constant_t", "Load_pathnode_tree_info_t"), pointers=(8, 0x10, 0x20, 0x30, 0x40), counts=(0x18, 0x28, 0x38),
          fields={0: number("i", -128, -127, -125, -129)}),

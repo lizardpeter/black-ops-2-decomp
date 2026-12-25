@@ -5,6 +5,7 @@ a model of MT_AddMemoryNode, the hash table's rings through one of the table. Wh
 """
 import random
 import struct
+import zlib
 
 import test_dvar_store as dvars
 from harness import OBJECTS
@@ -259,9 +260,9 @@ class Strings:
             w.write(NODES + 24 * number, struct.pack("<HBB", count, users, len(word) + 1 & 0xFF) + word + b"\0")
 
 
-def text_case(name, args, ret="uint", fakes=None, seeds=400, before=None):
+def text_case(name, args, ret="uint", fakes=None, seeds=400, before=None, imports=IMPORTS):
     """args(rnd, strings): the arguments."""
-    case = one(name, seeds, None, lambda rnd: [], ret, fakes, imports=IMPORTS)
+    case = one(name, seeds, None, lambda rnd: [], ret, fakes, imports=imports)
     for i, inp in enumerate(case["inputs"]):
         rnd = random.Random(f"{name} {i} strings")
         strings = Strings(rnd)
@@ -309,6 +310,12 @@ def gone(w, rnd, strings):
 LONG = OBJECTS + 0x110000
 
 
+def quiet_tolower(m, mu):
+    """tolower without a record of each call: a long text has too many."""
+    c = argument(mu, 0) & 0xFFFFFFFF
+    mu.reg_write(X.UC_X86_REG_RAX, c + 32 if 65 <= c <= 90 else c)
+
+
 def long_text(w, rnd, strings):
     w.write(LONG, b"W" * 8192 + b"\0")
 
@@ -338,8 +345,13 @@ def replacing(w, rnd, strings):
         w.write(MISC + 0x20 * i, struct.pack("<HH", 0 if i == 2 else rnd.choice(numbers), 0xBEEF))
 
 
+def brief(data):
+    """Enough of a long text to compare it."""
+    return data if len(data) < 1000 else data[:32] + struct.pack("<II", len(data), zlib.crc32(data))
+
+
 FREES = {"SL_FreeString": called(b"free string", *"iqi")}
-GETS = {"SL_GetStringOfSize": lambda mu: (record(b"string", bytes(mu.mem_read(argument(mu, 0), 1 + (argument(mu, 2) & 0xFFFF))), argument(mu, 1) & 0xFFFFFFFF,
+GETS = {"SL_GetStringOfSize": lambda mu: (record(b"string", brief(bytes(mu.mem_read(argument(mu, 0), 1 + (argument(mu, 2) & 0xFFFF)))), argument(mu, 1) & 0xFFFFFFFF,
                                                  argument(mu, 2) & 0xFFFFFFFF), 77)[1]}
 
 
@@ -364,8 +376,8 @@ CASES += [
     text_case("GetHashCode", with_length()),
     text_case("SL_FindStringOfSize", with_length()),
     text_case("SL_FindLowercaseString", lambda rnd, strings: [rnd.choice((upper(rnd, strings) + b"\0", of_length(8190), of_length(8191), of_length(8192)))],
-              fakes={"SL_FindStringOfSize": lambda mu: (record(b"find", bytes(mu.mem_read(argument(mu, 0), 200)), argument(mu, 1) & 0xFFFFFFFF), 5)[1]}, seeds=60, before=long_text),
-    text_case("SL_GetLowercaseStringOfSize", with_users, fakes={**GETS, "Com_Error": fatal}, seeds=60, before=long_text),
+              fakes={"SL_FindStringOfSize": lambda mu: (record(b"find", bytes(mu.mem_read(argument(mu, 0), 200)), argument(mu, 1) & 0xFFFFFFFF), 5)[1]}, seeds=60, before=long_text, imports={**IMPORTS, "api-ms-win-crt-string-l1-1-0.dll!tolower": (quiet_tolower, 1)}),
+    text_case("SL_GetLowercaseStringOfSize", with_users, fakes={**GETS, "Com_Error": fatal}, seeds=60, before=long_text, imports={**IMPORTS, "api-ms-win-crt-string-l1-1-0.dll!tolower": (quiet_tolower, 1)}),
     text_case("SL_GetStringOfSize", with_length(lambda rnd: rnd.choice((0, 1, 2, 4))), fakes={
         "MT_AllocIndex": new_block, "Scr_DumpScriptVariables": called(b"dump", "i"), "Com_Error": fatal}, seeds=900),
     text_case("SL_FreeString", to_free, "void", {"MT_FreeIndex": called(b"free node", *"ii")}, seeds=700, before=gone),

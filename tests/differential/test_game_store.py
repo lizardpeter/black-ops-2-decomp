@@ -263,6 +263,7 @@ def rider(w, rnd):
     for n in range(3):
         w.u64(ENTITIES + 0x368 * n + 0x158, vehicles.CLIENT)
     w.write(vehicles.CLIENT + 0x56FA, bytes((rnd.randrange(2),)))
+    w.write(vehicles.CLIENT + 0x488, floats(rnd, 3, 1, 9))
 
 
 NAMES = [b"Player", b"  Two  spaces", b"^1Red^7Name", b"four    of them", b"     ", b"", b"^", b"^^", b"x" * 40, b"^1", b"a" * 31, b"a" * 30, b"a^", b" ^2 b"]
