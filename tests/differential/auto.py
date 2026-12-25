@@ -283,7 +283,7 @@ def auto(name, args=None, ret=None, calls=None, keep=(), seeds=64, strings=("", 
             # a printf-like function: the text its format makes of the arguments after it
             r, a = p[0], re.sub(r"[sq]\.$", "t", p[1]).rstrip(".")
         # by its plain name, which also catches the reconstruction's copy, unless it has overloads
-        key = scoped if overloads[scoped] == 1 else re.sub(r"(?<=[PQRSA])(?=[ABCD][A-Z_?])", "E", known[0]) \
+        key = scoped if overloads[scoped] == 1 else re.sub(r"(?<=[PQRSA])(?<!@@S)(?=[ABCD][A-Z_?])", "E", known[0]) \
             if "PE" not in known[0] and "AE" not in known[0] else known[0]
         case["fakes"][key] = stop if scoped in ENDS else fake(r)
         a = "".join("x" if i in UNREAD.get(scoped, ()) else c for i, c in enumerate(a))

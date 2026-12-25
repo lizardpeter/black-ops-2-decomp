@@ -209,7 +209,9 @@ struct playerState_s
 	int viewHeightLerpTime;    // when it started to change
 	int viewHeightLerpTarget;
 	int viewHeightLerpDown;
-	unsigned char unknown218[0x238 - 0x218];
+	vec2_t viewAngleClampBase;
+	vec2_t viewAngleClampRange;
+	unsigned char unknown228[0x238 - 0x228];
 	int stats[4];
 	PlayerHeldWeapon heldWeapons[15];
 	AmmoPool ammoNotInClip[15];
@@ -220,7 +222,7 @@ struct playerState_s
 	int vehiclePos;
 	unsigned char unknown47C[0x484 - 0x47C];
 	int linkFlags;
-	unsigned char unknown488[0x494 - 0x488];
+	vec3_t linkAngles;
 	int cursorHint;
 	int cursorHintString;
 	int cursorHintEntIndex;
@@ -482,7 +484,9 @@ struct WeaponDef
 	unsigned int dualWieldWeaponIndex;
 	unsigned char unknown680[T6_OFF(0x10, 0x10)];
 	int iShotsBeforeRechamber;
-	unsigned char unknown694[T6_OFF(0xA5, 0xED)];
+	unsigned char unknown694[T6_OFF(0x58, 0x60)];
+	int projExplosion;  // weapProjExposion_t
+	unsigned char unknown6F0[T6_OFF(0x49, 0x89)];
 	bool hasDetonator;
 	unsigned char unknown73A[T6_OFF(0x4, 0x4)];
 	bool holdButtonToThrow;
@@ -506,7 +510,12 @@ struct WeaponDef
 	unsigned char unknown80C[T6_OFF(0x1C, 0x1C)];
 	float fAdsViewKickCenterDuckedScale;
 	float fAdsViewKickCenterProneScale;
-	unsigned char unknown830[T6_OFF(0x160, 0x1D4)];
+	unsigned char unknown830[T6_OFF(0x48, 0x60)];
+	float leftArc;
+	float rightArc;
+	float topArc;
+	float bottomArc;
+	unsigned char unknown888[T6_OFF(0x108, 0x164)];
 };
 static_assert(sizeof(WeaponDef) == T6_OFF(0x990, 0xC40), "WeaponDef");
 static_assert(__builtin_offsetof(WeaponDef, penetrateType) == T6_OFF(0x24, 0x3C), "WeaponDef.penetrateType");
@@ -528,6 +537,8 @@ static_assert(__builtin_offsetof(WeaponDef, adsMoveSpeedScale) == T6_OFF(0x58C, 
 static_assert(__builtin_offsetof(WeaponDef, fAdsIdleAmount) == T6_OFF(0x5E4, 0x7B4), "WeaponDef.fAdsIdleAmount");
 static_assert(__builtin_offsetof(WeaponDef, fHipIdleAmount) == T6_OFF(0x5E8, 0x7B8), "WeaponDef.fHipIdleAmount");
 static_assert(__builtin_offsetof(WeaponDef, fGunMaxPitch) == T6_OFF(0x5FC, 0x7CC), "WeaponDef.fGunMaxPitch");
+static_assert(__builtin_offsetof(WeaponDef, projExplosion) == T6_OFF(0x6EC, 0x8D0), "WeaponDef.projExplosion");
+static_assert(__builtin_offsetof(WeaponDef, leftArc) == T6_OFF(0x878, 0xACC), "WeaponDef.leftArc");
 static_assert(__builtin_offsetof(WeaponDef, aimDownSight) == T6_OFF(0x638, 0x808), "WeaponDef.aimDownSight");
 static_assert(__builtin_offsetof(WeaponDef, fAdsGunKickAccel) == T6_OFF(0x7A8, 0x9E4), "WeaponDef.fAdsGunKickAccel");
 static_assert(__builtin_offsetof(WeaponDef, fHipGunKickAccel) == T6_OFF(0x7FC, 0xA38), "WeaponDef.fHipGunKickAccel");

@@ -29,30 +29,53 @@ struct VehicleEngineSound
 	float params[5];
 };
 
+// How far a seat's rider may turn the view
+struct view_limits_t
+{
+	float horizSpanLeft;
+	float horizSpanRight;
+	float vertSpanUp;
+	float vertSpanDown;
+	unsigned char unknown10[0x20 - 0x10];
+};
+static_assert(sizeof(view_limits_t) == 0x20, "view_limits_t");
+
 struct VehicleDef
 {
 	const char *name;
 	short type;
 	int remoteControl;
-	unsigned char unknown10[0xB8 - 0x10];
+	int bulletDamage;           // whether each kind of damage hurts it
+	int armorPiercingDamage;
+	int grenadeDamage;
+	int projectileDamage;
+	int projectileSplashDamage;
+	int heavyExplosiveDamage;
+	short cameraMode;
+	unsigned char unknown2A[0xB8 - 0x2A];
 	int isDrivable;
 	int numberOfSeats;
 	int numberOfGunners;
 	int seatSwitchOrder[11];
 	int driverControlledGunPos;
-	unsigned char unknownF4[0x118 - 0xF4];
+	float entryPointRadius[5];
+	unsigned char unknown108[0x118 - 0x108];
 	float maxSpeed;
 	unsigned char unknown11C[0x130 - 0x11C];
 	float maxBodyPitch;
 	float maxBodyRoll;
 	unsigned char unknown138[0x170 - 0x138];
 	const char *turretWeapon;
-	unsigned char unknown178[0x1A8 - 0x178];
+	view_limits_t turretViewLimits;
+	float turretRotRate;
+	int turretClampPlayerView;
+	unsigned char unknown1A0[0x1A8 - 0x1A0];
 	const char *gunnerWeapon[4];
 	unsigned short gunnerWeaponIndex[4];
 	float gunnerRotRate;
 	vec2_t gunnerRestAngles[4];
-	unsigned char unknown1F4[0x2B8 - 0x1F4];
+	view_limits_t passengerViewLimits[6];
+	unsigned char unknown2B4[0x2B8 - 0x2B4];
 	const char *sndNames[2];
 	unsigned int sndIndices[2];
 	unsigned char unknown2D0[0x574 - 0x2D0];
@@ -92,6 +115,9 @@ struct VehicleDef
 	VehicleEngineSound engineOffload[5];
 	unsigned char unknownD18[0xDD8 - 0xD18];
 };
+static_assert(__builtin_offsetof(VehicleDef, bulletDamage) == 0x10, "VehicleDef.bulletDamage");
+static_assert(__builtin_offsetof(VehicleDef, turretViewLimits) == 0x178, "VehicleDef.turretViewLimits");
+static_assert(__builtin_offsetof(VehicleDef, passengerViewLimits) == 0x1F4, "VehicleDef.passengerViewLimits");
 static_assert(sizeof(VehicleDef) == 0xDD8, "VehicleDef (the server PDB's, x64)");
 static_assert(__builtin_offsetof(VehicleDef, driverControlledGunPos) == 0xF0, "VehicleDef.driverControlledGunPos");
 static_assert(__builtin_offsetof(VehicleDef, gunnerRestAngles) == 0x1D4, "VehicleDef.gunnerRestAngles");

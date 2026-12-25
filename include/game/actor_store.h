@@ -93,7 +93,8 @@ struct ActorGoal
 	int codeGoalSrc;  // aiGoalSources
 	actor_goal_s scriptGoal;
 	EntHandle scriptGoalEnt;
-	// goalPosChanged ..: not read yet
+	unsigned char unknown6C[3];  // goalPosChanged ..
+	bool fixedNode;
 };
 
 struct sentient_info_t
@@ -120,12 +121,47 @@ struct actor_physics_t
 	float groundplaneSlope;
 	int iSurfaceType;
 	vec3_t vWishDelta;
-	unsigned char unknown38[0xF4 - 0x38];
+	int bIsAlive;
+	unsigned char unknown3C[0xF4 - 0x3C];
 	int iHitEntnum;
 	vec3_t vHitOrigin;
 	vec3_t vHitNormal;
 	// bStuck ..: not read yet
 };
+
+// An animation script: its functions, as the script VM numbers them, and its name
+struct scr_animscript_t
+{
+	unsigned __int64 func;
+	unsigned __int64 endFunc;
+	unsigned short name;
+};
+static_assert(sizeof(scr_animscript_t) == 0x18, "scr_animscript_t (Store)");
+struct AnimScriptList
+{
+	scr_animscript_t combat;
+	scr_animscript_t concealment_crouch;
+	scr_animscript_t concealment_prone;
+	scr_animscript_t concealment_stand;
+	scr_animscript_t cover_arrival;
+	scr_animscript_t cover_crouch;
+	scr_animscript_t cover_left;
+	scr_animscript_t cover_prone;
+	scr_animscript_t cover_right;
+	scr_animscript_t cover_stand;
+	scr_animscript_t death;
+	scr_animscript_t grenade_return_throw;
+	scr_animscript_t init;
+	scr_animscript_t pain;
+	scr_animscript_t react;
+	scr_animscript_t move;
+	scr_animscript_t scripted;
+	scr_animscript_t stop;
+	scr_animscript_t grenade_cower;
+	scr_animscript_t flashed;
+	// jump ..: not read yet
+};
+extern AnimScriptList *g_animScriptTable[];  // by species
 
 // The actor's fields these commands touch, at the Store's offsets
 struct StoreActor
@@ -145,11 +181,26 @@ struct StoreActor
 	ai_state_t eState[6];                       // state
 	int eSubState[6];
 	unsigned int stateLevel;
-	unsigned char unknown50[0x1A4 - 0x50];
+	int iStateTime;
+	int preThinkTime;
+	struct
+	{
+		int eTransition;                        // ai_state_transition_t
+		int eState;
+	} transitions[13];
+	unsigned int transitionCount;
+	unsigned char unknownC4[0x1A4 - 0xC4];
 	int allowPitchAngle;                        // orientation
-	unsigned char unknown1A8[0x1C0 - 0x1A8];
+	unsigned char unknown1A8[0x1B4 - 0x1A8];
+	unsigned char relativeDir;
+	unsigned char prevRelativeDir;
+	unsigned char unknown1B6;
+	bool gunBlockedByWall;
+	unsigned char unknown1B8[0x1C0 - 0x1B8];
 	ai_orient_t CodeOrient;
-	unsigned char unknown1D0[0x284 - 0x1D0];
+	unsigned char unknown1D0[0x204 - 0x1D0];
+	int deathContents;                          // painDeath
+	unsigned char unknown208[0x284 - 0x208];
 	ActorLookAtInfo lookAtInfo;
 	int arrivalNotifyRequested;                 // arrivalInfo
 	int animscriptOverrideRunTo;
@@ -161,15 +212,20 @@ struct StoreActor
 	int iPotentialReacquireNodeCount;
 	unsigned char unknown3A4[0x4D4 - 0x3A4];
 	vec3_t anglesToLikelyEnemyPath;             // sight
-	unsigned char unknown4E0[0x5C8 - 0x4E0];
+	int faceLikelyEnemyPathNeedCheckTime;
+	unsigned char unknown4E4[0x5C8 - 0x4E4];
 	int eAllowedStances;                        // anim: ai_stance_e
-	unsigned char unknown5CC[0x5E0 - 0x5CC];
+	unsigned short AnimScriptHandle;            // anim: the thread its animscript runs in
+	scr_animscript_t *pAnimScriptFunc;
+	scr_animscript_t *pPrevAnimScriptFunc;
 	unsigned __int64 animScriptFunc;            // anim.AnimScriptSpecific
 	unsigned __int64 animScriptEndFunc;
 	unsigned short animScriptName;
 	unsigned char unknown5F2[0x5F8 - 0x5F2];
 	ai_traverse_mode_t eTraverseMode;
-	unsigned char unknown5FC[0x600 - 0x5FC];
+	unsigned char unknown5FC[2];
+	bool prevAnimScriptTerminated;
+	unsigned char unknown5FF;
 	bool bUseGoalWeight;
 	unsigned char unknown601[0x604 - 0x601];
 	int eAnimMode;
@@ -177,9 +233,17 @@ struct StoreActor
 	unsigned char unknown60C[0x61C - 0x60C];
 	path_t Path;                                // navigation
 	path_trim_t TrimInfo;
-	unsigned char unknownA38[0xA98 - 0xA38];
+	unsigned char unknownA38[0xA58 - 0xA38];
+	struct actor_t *pPileUpActor;
+	gentity_t *pPileUpEnt;
+	unsigned char unknownA68[0xA7C - 0xA68];
+	vec3_t nodeOffsetPos;  // where at its claimed node it stands
+	unsigned char unknownA88[0xA94 - 0xA88];
+	EntHandle pCloseEnt;
 	int unknownA98;
-	unsigned char unknownA9C[0xAF0 - 0xA9C];
+	unsigned char unknownA9C[0xAA0 - 0xA9C];
+	int exposedStartTime;                       // combat
+	unsigned char unknownAA4[0xAF0 - 0xAA4];
 	int combatMode;                             // combat (CombatMode)
 	unsigned char unknownAF4[0xB00 - 0xAF4];
 	bool doingAmbush;
@@ -187,7 +251,9 @@ struct StoreActor
 	bool potentialThreatEnabled;                // potentialThreat
 	unsigned char unknownB4D[3];
 	float potentialThreatDir[2];
-	unsigned char unknownB58[0xC08 - 0xB58];
+	int threatUpdateTime;                       // threat
+	EntHandle pFavoriteEnemy;                   // a SentientHandle, whose layout is the same
+	unsigned char unknownB60[0xC08 - 0xB60];
 	int flashBanged;                            // flashBanged, flashBangedStrength, flashImmunity: descriptive
 	float flashBangedStrength;
 	int flashBangImmunity;
@@ -197,7 +263,14 @@ struct StoreActor
 	sentient_info_t sentientInfo[72];
 	unsigned char unknown1D70[0x1DF0 - 0x1D70];
 	actor_physics_t Physics;
+	unsigned char unknown1F00[0x3300 - 0x1F00];
 };
+static_assert(sizeof(StoreActor) == 0x3300, "actor_t (level.actors)");
+static_assert(__builtin_offsetof(StoreActor, transitionCount) == 0xC0 && __builtin_offsetof(StoreActor, gunBlockedByWall) == 0x1B7, "actor_t.state");
+static_assert(__builtin_offsetof(StoreActor, pAnimScriptFunc) == 0x5D0 && __builtin_offsetof(StoreActor, prevAnimScriptTerminated) == 0x5FE, "actor_t.anim");
+static_assert(__builtin_offsetof(StoreActor, pCloseEnt) == 0xA94 && __builtin_offsetof(StoreActor, exposedStartTime) == 0xAA0, "actor_t.navigation");
+static_assert(__builtin_offsetof(StoreActor, pFavoriteEnemy) == 0xB5C && __builtin_offsetof(StoreActor, goal.fixedNode) == 0xCAF, "actor_t.goal");
+static_assert(__builtin_offsetof(StoreActor, Physics.bIsAlive) == 0x1E28, "actor_t.Physics.bIsAlive");
 static_assert(__builtin_offsetof(StoreActor, CodeOrient) == 0x1C0, "actor_t.CodeOrient");
 static_assert(__builtin_offsetof(StoreActor, lookAtInfo) == 0x284, "actor_t.lookAtInfo");
 static_assert(__builtin_offsetof(StoreActor, eTraverseMode) == 0x5F8, "actor_t.anim.eTraverseMode");
