@@ -124,6 +124,7 @@ struct Image
 	uint32_t dynamic;               // a CPU-writable texture's slot in its TextureStore (vk_texture.h) plus one; 0 if not
 };
 
+enum : uint32_t { STAGING_ROW_ALIGNMENT = 1 };  // a staging texture's rows are packed
 constexpr VkImageViewType VIEW_2D = VK_IMAGE_VIEW_TYPE_2D, VIEW_2D_ARRAY = VK_IMAGE_VIEW_TYPE_2D_ARRAY,
                           VIEW_3D = VK_IMAGE_VIEW_TYPE_3D, VIEW_CUBE = VK_IMAGE_VIEW_TYPE_CUBE;
 

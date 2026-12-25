@@ -9,7 +9,7 @@
 - XINPUT1_4.dll: the loader (runtime/loader): forwards XInput to the system DLL, selects the enhanced DLL
   for the supported exe, and applies its redirects.
 
-With --all-renderers the DLL has the Direct3D 11 and the Vulkan renderer in it, and the settings menu picks one
+With --all-renderers the DLL has the Direct3D 11, the Vulkan and the Direct3D 12 renderer in it, and the settings menu picks one
 (tools/link_renderers.py, P0191; build/<build>/runtime-all/): the package for players.
 With --vulkan the DLL is the Vulkan renderer's build (build/<build>/runtime-vulkan/). Then the package is checked the way the loader will use it: the loader exports XInput's ordinals 2, 3 and 4,
 and the enhanced DLL's redirect table holds, for each replaced function, an RVA inside the exe,
@@ -94,9 +94,10 @@ def all_renderers(build, parser):
         parser.error("the campaign has the Vulkan build only (--vulkan)")
     out, dll_name = ROOT / "build" / build / "runtime-all", TARGETS[build]
     (out / "obj").mkdir(parents=True, exist_ok=True)
-    for renderer in ("--optimize", "--vulkan"):  # --optimize: the Direct3D 11 build as fast as the Vulkan one, which always is
+    for renderer in ("--optimize", "--vulkan", "--d3d12"):  # --optimize: the Direct3D 11 build as fast as the Vulkan one, which always is
         run(sys.executable, ROOT / "tools" / "build_recon.py", "--build", build, "--enhanced", renderer)
-    run(sys.executable, ROOT / "tools" / "link_renderers.py", "--build", build, out / dll_name)
+    run(sys.executable, ROOT / "tools" / "link_renderers.py", "--build", build,
+        "--renderers", "d3d11,vulkan,d3d12", out / dll_name)
     shutil.copyfile(ROOT / "assets/fonts/AGENCYB.TTF", out / "AGENCYB.TTF")  # the text's typeface (P0121)
     build_loader(out / "obj", out)
     print(f"{out}: XINPUT1_4.dll, {dll_name}, AGENCYB.TTF")

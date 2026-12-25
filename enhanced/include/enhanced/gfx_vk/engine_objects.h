@@ -133,7 +133,7 @@ inline void Vk_EndEventQuery(ID3D11Query *query)
 	gfx::Renderer *renderer = gfx::g_renderer;
 	gfx::CommandContext *context = gfx::RendererFrameContext(renderer);
 	if (context != nullptr)
-		gfx::EndQuery(&renderer->queries, reinterpret_cast<gfx::Query *>(query), context->commands[context->slot], renderer->device.frameNumber);
+		gfx::EndQuery(&renderer->queries, reinterpret_cast<gfx::Query *>(query), gfx::CurrentCommands(context), renderer->device.frameNumber);
 }
 // The Direct3D calls the draw and tess functions make, each as the renderer's (the porting of those functions replaces
 // a call to an ID3D11DeviceContext method by the function of the same name here, its arguments unchanged).
@@ -215,7 +215,7 @@ inline void Vk_Begin(ID3D11DeviceContext *device, ID3D11Query *query)
 	if (gfx::PassState *pass = Vk_Pass(device))
 	{
 		gfx::CommandContext *context = pass->context;
-		gfx::BeginQuery(&gfx::g_renderer->queries, reinterpret_cast<gfx::Query *>(query), context->commands[context->slot]);
+		gfx::BeginQuery(&gfx::g_renderer->queries, reinterpret_cast<gfx::Query *>(query), gfx::CurrentCommands(context));
 	}
 }
 
@@ -224,7 +224,7 @@ inline void Vk_End(ID3D11DeviceContext *device, ID3D11Query *query)
 	if (gfx::PassState *pass = Vk_Pass(device))
 	{
 		gfx::CommandContext *context = pass->context;
-		gfx::EndQuery(&gfx::g_renderer->queries, reinterpret_cast<gfx::Query *>(query), context->commands[context->slot],
+		gfx::EndQuery(&gfx::g_renderer->queries, reinterpret_cast<gfx::Query *>(query), gfx::CurrentCommands(context),
 			gfx::g_renderer->device.frameNumber);
 	}
 }

@@ -344,7 +344,7 @@ StagingTexture *MakeStagingTextureLocked(TextureStore *store, uint32_t width, ui
 	texture->height = height;
 	texture->depth = depth;
 	texture->dxgiFormat = dxgiFormat;
-	texture->rowPitch = width * info.bytesPerBlock;
+	texture->rowPitch = (width * info.bytesPerBlock + STAGING_ROW_ALIGNMENT - 1) / STAGING_ROW_ALIGNMENT * STAGING_ROW_ALIGNMENT;
 	texture->depthPitch = texture->rowPitch * height;
 	BufferDesc desc = {};
 	desc.size = static_cast<DeviceSize>(texture->depthPitch) * depth;

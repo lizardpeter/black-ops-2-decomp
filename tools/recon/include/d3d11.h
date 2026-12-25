@@ -21,6 +21,9 @@ struct IDXGIDevice1;
 struct ID3D11Device;
 struct ID3D11Buffer;
 
+#ifdef T6_D3D12  // the Direct3D 12 build has the SDK's own
+#include <d3dcommon.h>
+#else
 typedef enum D3D_FEATURE_LEVEL
 {
 	D3D_FEATURE_LEVEL_10_0 = 0xA000,
@@ -33,6 +36,8 @@ typedef enum D3D_DRIVER_TYPE
 	D3D_DRIVER_TYPE_UNKNOWN = 0,
 	D3D_DRIVER_TYPE_HARDWARE = 1,
 } D3D_DRIVER_TYPE;
+
+#endif
 
 #define D3D11_SDK_VERSION 7
 
