@@ -1174,4 +1174,27 @@ void CScr_SetAnimTime(scr_entref_t entref)
 		Scr_ParamError(SCRIPTINSTANCE_CLIENT, 1, "cannot set time 1 on looping animation");
 	XAnimSetTime(tree, animIndex, time, -1);
 }
+
+extern cent_field_s cent_customdynentfields[];  // name made up: CScr_AddFieldsForDynEntity's table
+void Scr_SetClassMap(scriptInstance_t inst, unsigned int classnum);
+void Scr_AddClassField(scriptInstance_t inst, unsigned int classnum, const char *name, unsigned int offset);
+void Scr_AddFields(scriptInstance_t inst, const char *path, const char *extension);
+void CScr_AddFieldsForEntity();
+
+enum
+{
+	CLASS_NUM_COUNT = 6,
+	CLASS_NUM_DYNENT = 4,  // descriptive
+};
+
+// 004A1590  cgame/cg_scr_main.cpp:16697 (1401493B0; CScr_AddFieldsForDynEntity inlined)
+void CScr_PostLoadScripts()
+{
+	for (unsigned int classnum = 0; classnum < CLASS_NUM_COUNT; ++classnum)
+		Scr_SetClassMap(SCRIPTINSTANCE_CLIENT, classnum);
+	CScr_AddFieldsForEntity();
+	for (const cent_field_s *f = cent_customdynentfields; f->name; ++f)
+		Scr_AddClassField(SCRIPTINSTANCE_CLIENT, CLASS_NUM_DYNENT, f->name, static_cast<unsigned short>(f - cent_customdynentfields));
+	Scr_AddFields(SCRIPTINSTANCE_CLIENT, "radiant", "txt");
+}
 #endif

@@ -8,6 +8,9 @@ void DynEntCl_LinkBrush(unsigned short dynEntId);
 void DynEntCl_Unlink(unsigned short dynEntId, int drawType);
 void Phys_ObjDestroy(void *physObjId);
 
+#include "bgame/hit_location_store.h"
+#include "game/g_scr_main_store.h"
+
 enum
 {
 	CONSTRAINT_LIGHT = 9,
@@ -78,5 +81,60 @@ bool DynEntCl_EventNeedsProcessed(LocalClientNum_t localClientNum, int sourceEnt
 		}
 	}
 	return localClientNum == first;
+}
+
+// 0056D250  DynEntity/DynEntity_client.cpp:2988 (140231B10): none for the gun and the torso's middle
+void MapHitLocationToRagdollBoneName(hitLocation_t hitLoc, unsigned int &boneName)
+{
+	boneName = 0;
+	switch (hitLoc)
+	{
+	case HITLOC_HELMET:
+	case HITLOC_HEAD:
+		boneName = SL_FindLowercaseString("j_head");
+		break;
+	case HITLOC_NECK:
+		boneName = SL_FindLowercaseString("j_neck");
+		break;
+	case HITLOC_TORSO_UPR:
+		boneName = SL_FindLowercaseString("j_spineupper");
+		break;
+	case HITLOC_TORSO_LWR:
+		boneName = SL_FindLowercaseString("j_spinelower");
+		break;
+	case HITLOC_R_ARM_UPR:
+		boneName = SL_FindLowercaseString("j_elbow_ri");
+		break;
+	case HITLOC_L_ARM_UPR:
+		boneName = SL_FindLowercaseString("j_elbow_le");
+		break;
+	case HITLOC_R_ARM_LWR:
+	case HITLOC_R_HAND:
+		boneName = SL_FindLowercaseString("j_wrist_ri");
+		break;
+	case HITLOC_L_ARM_LWR:
+	case HITLOC_L_HAND:
+		boneName = SL_FindLowercaseString("j_wrist_le");
+		break;
+	case HITLOC_R_LEG_UPR:
+		boneName = SL_FindLowercaseString("j_knee_ri");
+		break;
+	case HITLOC_L_LEG_UPR:
+		boneName = SL_FindLowercaseString("j_knee_le");
+		break;
+	case HITLOC_R_LEG_LWR:
+	case HITLOC_R_FOOT:
+		boneName = SL_FindLowercaseString("j_ankle_ri");
+		break;
+	case HITLOC_L_LEG_LWR:
+	case HITLOC_L_FOOT:
+		boneName = SL_FindLowercaseString("j_ankle_le");
+		break;
+	case HITLOC_SHIELD:
+		boneName = SL_FindLowercaseString("tag_weapon_left");
+		break;
+	default:
+		break;
+	}
 }
 #endif

@@ -57,6 +57,59 @@ void SND_CommandPush(SndCommand *cmd);
 // name made up: g_snd.init, the server's SndLocal field SND_Active returns (g_snd's Store base isn't mapped)
 extern "C" int g_snd_init;
 void SNDL_AddBank(SndBank *bank);
+
+// What the sound thread tells the game back
+enum SndNotifyType : int
+{
+	SND_NOTIFY_NOP = 0,
+	SND_NOTIFY_ENT_UPDATE = 1,
+	SND_NOTIFY_SUBTITLE = 2,
+	SND_NOTIFY_LENGTH = 3,
+	SND_NOTIFY_PLAYBACK_UPDATE = 4,
+	SND_NOTIFY_PLAYBACK_FREE = 5,
+	SND_NOTIFY_BANK_FREE = 6,
+};
+struct SndPlayback
+{
+	int id;  // -1 while it's free
+	float attenuation;
+	int lengthMs;
+	int playedMs;
+	unsigned int aliasId;
+	SndEntHandle entHandle;
+	SndPlayback *next;
+};
+static_assert(sizeof(SndPlayback) == 0x20, "SndPlayback (x64)");
+struct SndNotify
+{
+	SndNotify *next;
+	SndNotifyType type;
+	union alignas(8)  // SndNotifyContext
+	{
+		SndEntHandle ent_update;
+		struct
+		{
+			unsigned int lengthMs;
+			const char *subtitle;
+		} subtitle;
+		struct
+		{
+			unsigned int lengthMs;
+			unsigned int ent;
+		} length;
+		SndPlayback *playback_free;
+		struct
+		{
+			SndPlayback *playback;
+			float attenuation;
+			unsigned int lengthMs;
+			unsigned int playedMs;
+		} playback_update;
+	} context;
+};
+static_assert(sizeof(SndNotify) == 0x28 && __builtin_offsetof(SndNotify, context) == 0x10, "SndNotify (x64)");
+SndNotify *SND_GetNewNotify();
+void SND_NotifyPush(SndNotify *cmd);
 bool Com_IsDedicatedServer();
 extern bool win_noSound;          // name made up: no sound device, or "nosnd" on the command line (WinMain 14049BFC0)
 extern int g_snd_banksLoading;    // name made up: g_snd.banksLoading (g_snd's Store base isn't mapped)

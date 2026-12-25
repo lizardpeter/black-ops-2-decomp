@@ -86,36 +86,15 @@ void DynEntCl_TurnOffLight(DynEntityDef *dynEntDef);
 // name made up: one piece of DynEntPieces_SpawnPieces' loop, which the Store keeps out of line
 void DynEntPieces_SpawnPiece(LocalClientNum_t localClientNum, XModel *model, const vec3_t *offset,
                              const vec3_t *origin, const vec3_t *axis, const vec3_t *hitPos, const vec3_t *hitDir);
-void FX_PlayOrientedEffect(LocalClientNum_t localClientNum, const FxEffectDef *def, int startMsec,
-                           const vec3_t *origin, const vec3_t *axis);
+unsigned int FX_PlayOrientedEffect(LocalClientNum_t localClientNum, const FxEffectDef *def, int startMsec,
+                                   const vec3_t &origin, const vec3_t *const axis);
 void UnitQuatToAxis(const float *quat, float (*axis)[3]);
 bool CL_LocalClient_IsActive(LocalClientNum_t localClientNum);  // client/splitscreen.cpp
 // clientscript/cscr_vm.cpp
 unsigned short Scr_ExecThread(scriptInstance_t inst, unsigned __int64 handle, unsigned int paramcount);
 void Scr_FreeThread(scriptInstance_t inst, unsigned short handle);
 void Sys_Error(const char *error, ...);
-// cgame_mp/cg_scr_main_mp.cpp, cgame/cg_scr_main.cpp: the client scripts' callbacks (8 bytes each in the Store)
-struct cscr_mp_data_t
-{
-	unsigned __int64 airsupport;
-	unsigned __int64 demo_jump;
-	unsigned __int64 playerSwitch;
-	unsigned __int64 killcam_begin;
-	unsigned __int64 killcam_end;
-	unsigned __int64 activateexploder;
-	unsigned __int64 deactivateexploder;
-};
-struct cscr_data_t
-{
-	unsigned __int64 delete_;
-	unsigned __int64 initstructs;
-	unsigned __int64 createstruct;
-	unsigned __int64 findstruct;
-	unsigned __int64 levelscript;
-	unsigned __int64 clientsysstatechange;
-};
-extern cscr_mp_data_t cg_scr_mp_data;
-extern cscr_data_t cg_scr_data;
+#include "cgame/cg_scr_data_store.h"
 // live/
 void store_Live_GiveAchievement(const char *achievementName);  // name made up: the Store's, by name only
 int League_ApplyOutcome(ControllerIndex_t controllerIndex, int outcome, int teamScore);
@@ -308,7 +287,7 @@ static void DynEntCl_DestroyEvent(LocalClientNum_t localClientNum, unsigned shor
 	if (dynEntDef->destroyFx || dynEntDef->destroyPieces)
 		UnitQuatToAxis(pose->quat, (float (*)[3])axis);
 	if (dynEntDef->destroyFx && CL_LocalClient_IsActive(LOCAL_CLIENT_0))
-		FX_PlayOrientedEffect(LOCAL_CLIENT_0, dynEntDef->destroyFx, cgArray->time, (const vec3_t *)pose->origin, axis);
+		FX_PlayOrientedEffect(LOCAL_CLIENT_0, dynEntDef->destroyFx, cgArray->time, *(const vec3_t *)pose->origin, axis);
 	if (XModelPieces *pieces = dynEntDef->destroyPieces)
 	{
 		// DynEntPieces_SpawnPieces 005763F0 (inlined)

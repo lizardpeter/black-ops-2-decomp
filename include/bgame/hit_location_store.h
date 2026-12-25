@@ -1,0 +1,29 @@
+// bgame/bg_public.h, Store build: where a shot or a blow hits
+#pragma once
+#ifdef T6_STORE
+enum hitLocation_t : int
+{
+	HITLOC_NONE = 0,
+	HITLOC_HELMET = 1,
+	HITLOC_HEAD = 2,
+	HITLOC_NECK = 3,
+	HITLOC_TORSO_UPR = 4,
+	HITLOC_TORSO_MID = 5,
+	HITLOC_TORSO_LWR = 6,
+	HITLOC_R_ARM_UPR = 7,
+	HITLOC_L_ARM_UPR = 8,
+	HITLOC_R_ARM_LWR = 9,
+	HITLOC_L_ARM_LWR = 10,
+	HITLOC_R_HAND = 11,
+	HITLOC_L_HAND = 12,
+	HITLOC_R_LEG_UPR = 13,
+	HITLOC_L_LEG_UPR = 14,
+	HITLOC_R_LEG_LWR = 15,
+	HITLOC_L_LEG_LWR = 16,
+	HITLOC_R_FOOT = 17,
+	HITLOC_L_FOOT = 18,
+	HITLOC_GUN = 19,
+	HITLOC_SHIELD = 20,
+	HITLOC_NUM = 21,
+};
+#endif
