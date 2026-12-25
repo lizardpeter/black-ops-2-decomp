@@ -311,7 +311,8 @@ def main():
                 continue
             got = m.call(target, args, case["ret"], setup, fakes, observe,
                          convention=recon_convention(r["symbol"], len(args)))
-            if isinstance(got[0], str) and "UC_ERR_INSN_INVALID" in got[0] and trap_at(got[0]):
+            # the emulator reports the trap's invalid instruction, or just stops there
+            if isinstance(got[0], str) and trap_at(got[0]):
                 verdict = "blocked: reaches a function not identified in this build yet (a trap)"
                 break
             # the hooked function, and pointer-sized arguments (q), may be reconstructed code: map them back to the

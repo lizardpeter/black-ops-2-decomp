@@ -366,6 +366,155 @@ if MOTD and MOTD.DescriptorsDone and MOTD.GetImageFileID and not MOTD.T6Enhanced
 end
 )lua"
 #endif
+#if !defined(T6_STORE_ZM) && !defined(T6_STORE_SP)
+R"lua(
+-- P0190 (B0234): the leaderboards. The Store's functions for them do nothing; these are the original's over
+-- Engine.T6Leaderboard (enhanced/live/live_leaderboard_dw.cpp), whose answers are lines of text.
+if rawget(Engine, "T6Leaderboard") and not rawget(Engine, "T6EnhancedLeaderboards") then
+	Engine.T6EnhancedLeaderboards = true
+
+	local function ask(...)
+		local lines = {}
+		for line in string.gmatch(Engine.T6Leaderboard(...) or "", "([^\n]*)\n") do
+			lines[#lines + 1] = line
+		end
+		return lines
+	end
+
+	-- the page asks for each board whether to leave it out
+	Engine.IsLeaderboardHidden = function()
+		return false
+	end
+	Engine.LoadLeaderboard = function(name, track)
+		ask("load", 0, name, track)
+	end
+
+	-- the answers come later: the menus wait for an event
+	local waiting = {}
+	local function request(controller, group, filter, tell)
+		if waiting[group] then
+			waiting[group]:close()
+		end
+		-- the menus' root: a match leaves the HUD's, UIRoot0, in LUI.roots, and nothing runs its timers here
+		local root = LUI.roots.UIRootFull
+		local asked = ask("request", group, filter)[1] == "1"
+		local timer = LUI.UITimer.new(50, "t6_leaderboard_wait", false)
+		timer:registerEventHandler("t6_leaderboard_wait", function()
+			local answer = asked and ask("poll", group) or { "-1", "0" }
+			if answer[1] ~= nil then
+				timer:close()
+				waiting[group] = nil
+				local event = tell(answer)
+				event.controller = controller
+				root:processEvent(event)
+			end
+			return true
+		end)
+		waiting[group] = timer
+		root:addElement(timer)
+	end
+
+	-- what the menus say for a time
+	local function abbreviated(minutes, large, small, a, b)
+		return string.format("%02d%s %02d%s", math.floor(minutes / large), Engine.Localize("MENU_" .. a .. "_ABBREVIATION"),
+			math.floor(minutes % large / small), Engine.Localize("MENU_" .. b .. "_ABBREVIATION"))
+	end
+	local function time(seconds)
+		local minutes = math.floor(seconds / 60)
+		if minutes >= 1440 then
+			return string.format("%d%s ", math.floor(minutes / 1440), Engine.Localize("MENU_DAYS_ABBREVIATION")) ..
+				abbreviated(minutes % 1440, 60, 1, "HOURS", "MINUTES")
+		elseif minutes >= 60 then
+			return abbreviated(minutes, 60, 1, "HOURS", "MINUTES")
+		elseif minutes >= 1 then
+			return abbreviated(seconds, 60, 1, "MINUTES", "SECONDS")
+		end
+		return string.format("%.2f%s", seconds, Engine.Localize("MENU_SECONDS_ABBREVIATION"))
+	end
+
+	local function getHeaders(slot)
+		local headers = ask("headers", slot)
+		headers.count = #headers + 1
+		return headers
+	end
+	local function getRow(slot, index)
+		local row = ask("row", slot, index)
+		if row[1] == nil then
+			return nil
+		end
+		row.xuid = table.remove(row, 1)
+		row.prestige = 0
+		local rank = 0
+		for _, text in ipairs(row) do
+			row.prestige = tonumber(string.match(text, "^prestige:(%d+)$")) or row.prestige
+			rank = tonumber(string.match(text, "^level:(%d+)$")) or rank
+		end
+		for i, text in ipairs(row) do
+			local seconds = string.match(text, "^time:(%d+)$")
+			if seconds then
+				row[i] = time(tonumber(seconds))
+			elseif string.match(text, "^prestige:%d+$") then
+				row[i] = UIExpression.TableLookup(nil, "mp/rankIconTable.csv", 0, rank, row.prestige + 1)
+			elseif string.match(text, "^level:%d+$") then
+				row[i] = UIExpression.TableLookup(nil, "mp/rankTable.csv", 0, rank, 14)
+			end
+		end
+		return row
+	end
+
+	Engine.RequestLeaderboardData = function(controller, filter)
+		request(controller, 0, filter or 0, function(answer)
+			local event = { name = "leaderboardlist_update", error = answer[1] == "-1" }
+			if not event.error then
+				event.numresults = tonumber(answer[1])
+				event.totalresults = event.numresults
+				if answer[2] ~= "0" then
+					event.pivot = tonumber(answer[2])
+				end
+			end
+			return event
+		end)
+	end
+	Engine.GetLeaderboardHeaders = function()
+		return { lbheaders = getHeaders(0) }
+	end
+	Engine.GetLeaderboardRow = function(controller, index)
+		local row = getRow(0, index)
+		return row and { lbrow = row }
+	end
+
+	-- the first rows of up to five boards, or those around the player, among the friends
+	Engine.RequestMultiLeaderboardData = function(controller, kind, filter, boards)
+		for slot = 1, 5 do
+			local board = boards[slot]
+			ask("load", slot, board and board.lbDef, board and board.lbFilter)
+		end
+		request(controller, 1, filter or 1, function(answer)
+			local event = { name = "multi_read_update", error = false, leaderboards = {} }
+			for slot = 1, 5 do
+				local count, own = tonumber(answer[2 * slot - 1]) or -1, tonumber(answer[2 * slot]) or 0
+				if boards[slot] and count > 0 then
+					local rows = {}
+					local first = math.max(1, math.min(own - 1, count - 2))
+					for index = first, math.min(first + 2, count) do
+						rows[#rows + 1] = getRow(slot, index)
+					end
+					local columns = ask("columns", slot)
+					columns.count = #columns
+					event.leaderboards[#event.leaderboards + 1] = {
+						def = boards[slot].lbDef, filter = boards[slot].lbFilter, lbheaders = getHeaders(slot),
+						lbrowheaders = columns,
+						userrank = own, numranks = count, lbrows = rows
+					}
+				end
+			end
+			event.error = event.leaderboards[1] == nil
+			return event
+		end)
+	end
+end
+)lua"
+#endif
 #ifdef T6_STORE_ZM
 R"lua(
 -- P0151 (B0212, B0213): the game keeps the start locations of zm/gametypestable.csv in an array of 16, which its own table
@@ -501,6 +650,9 @@ bool s_enhancedFileRead;
 // src: Store MP 1406B1680 LUI_CoD_GetRawFile. Enhanced (P0024): the FFOTD script's name gives the enhanced build's Lua,
 // and the alias the real script. P0114 (B0052): no file has a name that doesn't fit the buffer, so such a name finds
 // none; the original wrote it past the buffer. Otherwise the original's.
+#if !defined(T6_STORE_ZM) && !defined(T6_STORE_SP)
+void LiveLeaderboard_RegisterLua();  // enhanced/live/live_leaderboard_dw.cpp
+#endif
 XAssetHeader LUI_CoD_GetRawFile(const char *filename)
 {
 	char lowered[1024];
@@ -516,6 +668,9 @@ XAssetHeader LUI_CoD_GetRawFile(const char *filename)
 	lowered[len] = 0;
 	if (!strcmp(lowered, s_ffotdName))
 	{
+#if !defined(T6_STORE_ZM) && !defined(T6_STORE_SP)
+		LiveLeaderboard_RegisterLua();  // the script uses it (P0190)
+#endif
 		s_enhancedFileRead = false;  // luaL_loadfile looks the file up just before reading it
 		XAssetHeader header;
 		header.rawfile = &s_enhancedFile;

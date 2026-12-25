@@ -439,7 +439,8 @@ CASES = [
      "inputs": [[("f", x)] for x in [0.0, 1.0, 0.8, 0.80000001, 0.9, 0.5, 1e-30, 0.99999994, -0.5, 1.5,
                                      float("nan"), float("inf")] + [rng.uniform(0, 1) for _ in range(200)]],
      "fakes": ASSERT_FAKE, "observe": ASSERT_SEEN},
-    {"name": "AddLeanToPosition", "ret": "void",
+    # the Store's is compiled for the roll and the distance it is always given, and takes neither
+    {"name": "AddLeanToPosition", "ret": "void", "builds": X86_ONLY,
      "inputs": [[vec(*rand_floats(3, 1000)), ("f", rng.uniform(-360, 360)), ("f", lean), ("f", rng.uniform(-30, 30)),
                  ("f", rng.uniform(0, 64))] for lean in [0.0, -0.0, 1.0, -1.0, 0.5, float("nan")] + rand_floats(60, 1.2)]},
     {"name": "OrientationConcatenate", "ret": "void",

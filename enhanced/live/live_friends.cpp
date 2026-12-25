@@ -79,4 +79,13 @@ extern "C" bool Live_UpdateFriendsList(int controllerIndex)
 	LiveFriends_NotifyMenus(controllerIndex);
 	return true;
 }
+
+// For the friends' leaderboards (live_leaderboard_dw.cpp): their user IDs
+extern "C" int LiveFriends_List(unsigned long long *ids, int most)
+{
+	int count = 0;
+	for (; count < s_xfriends.count && count < most; ++count)
+		ids[count] = s_xfriends.friends[count].xuid;
+	return count;
+}
 #endif
