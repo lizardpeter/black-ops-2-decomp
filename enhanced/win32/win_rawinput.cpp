@@ -33,7 +33,7 @@ void IN_RawInputAdd(const RAWMOUSE *mouse)
 		return;
 	const long long x = __atomic_add_fetch(&s_rawX, (long long)mouse->lLastX, __ATOMIC_RELAXED);
 	const long long y = __atomic_add_fetch(&s_rawY, (long long)mouse->lLastY, __ATOMIC_RELAXED);
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 	CameraLatch_MouseReported((int)x, (int)y);
 #else
 	(void)x;

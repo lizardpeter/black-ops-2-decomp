@@ -1,11 +1,12 @@
 // enhanced/gfx_vk/vk_pipeline.cpp: the pipeline layout, the state bits, the pipelines and their cache (vk_pipeline.h).
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_pipeline.h"
+#include "enhanced/gfx_vk/vk_shader.h"
 #include "enhanced/gfx_vk/vk_lock.h"
 
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 // The engine's state tables (include/gfx_d3d/r_store_local.h, read from the Store exe's state decoders): D3D11 enum
@@ -531,5 +532,61 @@ VkPipeline GetPipeline(PipelineTable *table, const PipelineDesc *desc)
 	return VK_NULL_HANDLE;
 }
 
-}  // namespace gfxvk
+bool CompileEngineShader(ShaderStore *store, const void *dxbc, size_t size, ShaderStage stage, Shader *shader)
+{
+	const Host &host = store->device->host;
+	store->arena.used = 0;
+	ShaderResult result;
+	if (!DxbcToSpirv(dxbc, size, PipelineShaderBindings(), store->arena, result))
+	{
+		if (host.message != nullptr)
+			host.message(result.error != nullptr ? result.error : "a shader could not be compiled");
+		return false;
+	}
+	if (result.info.stage != stage)
+	{
+		if (host.message != nullptr)
+			host.message("a shader is not the stage it was loaded as");
+		return false;
+	}
+	if (!CreateShaderModule(store->device, result.words, result.wordCount, &shader->module))
+		return false;
+	shader->info = result.info;
+	// Keep normal draws on their original module. Only shaders reading a placement can benefit.
+	if (SupportsModelVariant(shader->info))
+	{
+		store->arena.used = 0;
+		ShaderResult variant;
+		if (DxbcToSpirv(dxbc, size, PipelineShaderBindings(), store->arena, variant, true))
+		{
+			VkShaderModule module;
+			if (CreateShaderModule(store->device, variant.words, variant.wordCount, &module))
+				shader->modelModule = module;
+		}
+	}
+	return true;
+}
+
+void DestroyEngineShader(Device *device, Shader *shader)
+{
+	if (shader->module != VK_NULL_HANDLE)
+		device->vk.DestroyShaderModule(device->handle, shader->module, nullptr);
+	if (shader->modelModule != VK_NULL_HANDLE)
+		device->vk.DestroyShaderModule(device->handle, shader->modelModule, nullptr);
+}
+
+bool AddVertexAttribute(VertexLayout *layout, const SignatureElement &input, const VertexElement &element)
+{
+	FormatInfo format;
+	if (!DescribeDxgiFormat(element.dxgiFormat, &format) || format.blockSize != 1 || format.depth)
+		return false;
+	VkVertexInputAttributeDescription &attribute = layout->attributes[layout->attributeCount++];
+	attribute.location = input.reg;
+	attribute.binding = element.slot;
+	attribute.format = format.format;
+	attribute.offset = element.offset;
+	return true;
+}
+
+}  // namespace gfx
 #endif  // T6_VULKAN

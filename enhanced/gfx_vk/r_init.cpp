@@ -4,7 +4,7 @@
 // R_SetFullscreenOutput takes the display for exclusive fullscreen. The faithful versions are in src/gfx_d3d/r_init.cpp
 // and r_init_store.cpp; the bookkeeping they do on the engine's own state is kept here.
 #define T6_SOURCE "gfx_d3d/r_init.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/enhanced_files.h"
 #include "enhanced/gfx_vk/vk_renderer.h"
@@ -47,7 +47,7 @@ namespace {
 
 const size_t SHADER_ARENA_SIZE = 16u << 20;
 // a deferred context's first constant ring; it grows when a worker's pass needs more
-const VkDeviceSize DEFERRED_RING_SIZE = 64u << 10;
+const gfx::DeviceSize DEFERRED_RING_SIZE = 64u << 10;
 
 // t6_vulkan.log next to t6_enhanced.dll: what the renderer found and did at start-up and on every mode change, and why
 // it failed. Written from the first line on (made anew each run), so it is there even when the game stops with its
@@ -136,8 +136,8 @@ HMONITOR MonitorFor(int monitorIndex, HWND window, int *index)
 	return containing;
 }
 
-gfxvk::Win32FullScreenRequest s_fullScreenRequest;
-gfxvk::Win32FullScreenRequest s_borderlessRequest;  // what an exclusive swapchain the driver refuses is made with instead
+gfx::Win32FullScreenRequest s_fullScreenRequest;
+gfx::Win32FullScreenRequest s_borderlessRequest;  // what an exclusive swapchain the driver refuses is made with instead
 
 // The unique sizes of 800 x 600 or more among an output's modes, added to the list; at most `capacity` (the faithful
 // function has no bound, B0126)
@@ -219,7 +219,7 @@ HMONITOR GameMonitor()
 uint32_t FullscreenRefreshRate(HMONITOR monitor, uint32_t width, uint32_t height)
 {
 	uint32_t rates[64];
-	const uint32_t count = gfxvk::Win32_RefreshRates(monitor, width, height, rates, 64);
+	const uint32_t count = gfx::Win32_RefreshRates(monitor, width, height, rates, 64);
 	if (count == 0)
 		return 0;
 	const int wanted = r_refreshRate != nullptr ? Dvar_GetInt(r_refreshRate) : 0;
@@ -232,13 +232,13 @@ uint32_t FullscreenRefreshRate(HMONITOR monitor, uint32_t width, uint32_t height
 // The display put in `width` x `height` at FullscreenRefreshRate's rate
 void SetFullscreenDisplayMode(HMONITOR monitor, uint32_t width, uint32_t height)
 {
-	gfxvk::Win32_SetDisplayMode(monitor, width, height, FullscreenRefreshRate(monitor, width, height));
+	gfx::Win32_SetDisplayMode(monitor, width, height, FullscreenRefreshRate(monitor, width, height));
 }
 
 void UpdateDisplayRefreshRate()
 {
 	if (r_displayRefreshRate != nullptr)
-		Dvar_SetIntFromSource(r_displayRefreshRate, static_cast<int>(gfxvk::Win32_CurrentRefreshRate(GameMonitor())),
+		Dvar_SetIntFromSource(r_displayRefreshRate, static_cast<int>(gfx::Win32_CurrentRefreshRate(GameMonitor())),
 		                      DVAR_SOURCE_INTERNAL);
 }
 
@@ -260,7 +260,7 @@ void UpdateRefreshRateList()
 	if (width > 0 && height > 0)
 	{
 		uint32_t rates[64];
-		const uint32_t count = gfxvk::Win32_RefreshRates(GameMonitor(), width, height, rates, 64);
+		const uint32_t count = gfx::Win32_RefreshRates(GameMonitor(), width, height, rates, 64);
 		char *at = text;
 		for (uint32_t i = 0; i < count; ++i)
 			at += sprintf(at, i == 0 ? "%u" : " %u", rates[i]);
@@ -285,7 +285,7 @@ int NativeModeIndex(HMONITOR monitor, const int (*modes)[2], int modeCount)
 {
 	uint32_t width = 0, height = 0;
 	int index = -1;
-	if (gfxvk::Win32_NativeSize(monitor, &width, &height))
+	if (gfx::Win32_NativeSize(monitor, &width, &height))
 		index = FindMode(modes, modeCount, static_cast<int>(width), static_cast<int>(height));
 	if (index < 0)
 	{
@@ -368,15 +368,15 @@ void R_PreCreateWindow()
 	DX(adapterFullscreenWidth) = GetSystemMetrics(SM_CXSCREEN);
 	DX(adapterFullscreenHeight) = GetSystemMetrics(SM_CYSCREEN);
 	char adapterName[128];
-	DX(vendorId) = gfxvk::Win32_PrimaryAdapter(adapterName, sizeof(adapterName));
+	DX(vendorId) = gfx::Win32_PrimaryAdapter(adapterName, sizeof(adapterName));
 	MonitorList list = {};
 	EnumDisplayMonitors(nullptr, nullptr, CollectMonitor, reinterpret_cast<LPARAM>(&list));
-	static gfxvk::Win32DisplayMode listed[512];
+	static gfx::Win32DisplayMode listed[512];
 	HMONITOR outputMonitors[8] = {};  // each output's monitor
 	DX(monitorCount) = 0;
 	for (int monitor = 0; monitor < list.count && DX(monitorCount) < 8; ++monitor)
 	{
-		const uint32_t count = gfxvk::Win32_DisplayModes(list.monitors[monitor], listed, 512);
+		const uint32_t count = gfx::Win32_DisplayModes(list.monitors[monitor], listed, 512);
 		if (count == 0)
 			continue;  // gone since EnumDisplayMonitors
 		const unsigned int output = DX(monitorCount)++;
@@ -384,14 +384,14 @@ void R_PreCreateWindow()
 		DX(displayModeCount)[output] = count;
 		{
 			uint32_t nativeWidth = 0, nativeHeight = 0;
-			const bool native = gfxvk::Win32_NativeSize(list.monitors[monitor], &nativeWidth, &nativeHeight);
+			const bool native = gfx::Win32_NativeSize(list.monitors[monitor], &nativeWidth, &nativeHeight);
 			MONITORINFO info = {};
 			info.cbSize = sizeof(info);
 			GetMonitorInfoA(list.monitors[monitor], &info);
 			Log("monitor %u: %u modes kept, largest %ux%u, native %s%ux%u, desktop %ldx%ld at %u Hz", output + 1, count,
 			    listed[count - 1].width, listed[count - 1].height, native ? "" : "(not reported) ", nativeWidth, nativeHeight,
 			    info.rcMonitor.right - info.rcMonitor.left, info.rcMonitor.bottom - info.rcMonitor.top,
-			    gfxvk::Win32_CurrentRefreshRate(list.monitors[monitor]));
+			    gfx::Win32_CurrentRefreshRate(list.monitors[monitor]));
 		}
 		for (uint32_t i = 0; i < count; ++i)
 		{
@@ -499,41 +499,41 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 	DX(adapterFullscreenWidth) = GetSystemMetrics(SM_CXSCREEN);
 	DX(adapterFullscreenHeight) = GetSystemMetrics(SM_CYSCREEN);
 	Log("renderer for %ux%u, r_fullscreen %d, %d samples%s", swapChainDesc->BufferDesc.Width, swapChainDesc->BufferDesc.Height,
-	    Dvar_GetInt(r_fullscreen), DX(multiSampleType), gfxvk::g_renderer != nullptr ? " (kept)" : "");
-	if (gfxvk::g_renderer == nullptr)
+	    Dvar_GetInt(r_fullscreen), DX(multiSampleType), gfx::g_renderer != nullptr ? " (kept)" : "");
+	if (gfx::g_renderer == nullptr)
 	{
-		void *memory = VirtualAlloc(nullptr, sizeof(gfxvk::Renderer) + SHADER_ARENA_SIZE, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+		void *memory = VirtualAlloc(nullptr, sizeof(gfx::Renderer) + SHADER_ARENA_SIZE, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
 		if (memory == nullptr)
 		{
 			Report("Vulkan: no memory for the renderer");
 			return -1;
 		}
-		gfxvk::Renderer *renderer = static_cast<gfxvk::Renderer *>(memory);
-		static gfxvk::Host host;
-		if (!gfxvk::Win32_InitHost(&host, hwnd, Report))
+		gfx::Renderer *renderer = static_cast<gfx::Renderer *>(memory);
+		static gfx::Host host;
+		if (!gfx::Win32_InitHost(&host, hwnd, Report))
 			return -1;
 		int monitorIndex = 0;
 		const HMONITOR monitor = MonitorFor(Dvar_GetInt(r_monitor), hwnd, &monitorIndex);
-		gfxvk::RendererDesc desc = {};
+		gfx::RendererDesc desc = {};
 		desc.host = &host;
 		desc.swapchain.width = swapChainDesc->BufferDesc.Width;
 		desc.swapchain.height = swapChainDesc->BufferDesc.Height;
 		desc.swapchain.vsync = Dvar_GetBool(r_vsync);
-		desc.swapchain.next = gfxvk::Win32_FullScreenRequest(&s_fullScreenRequest, monitor, wndParms->fullscreen);
-		desc.swapchain.refusedNext = wndParms->fullscreen ? gfxvk::Win32_FullScreenRequest(&s_borderlessRequest, monitor, false) : nullptr;
+		desc.swapchain.next = gfx::Win32_FullScreenRequest(&s_fullScreenRequest, monitor, wndParms->fullscreen);
+		desc.swapchain.refusedNext = wndParms->fullscreen ? gfx::Win32_FullScreenRequest(&s_borderlessRequest, monitor, false) : nullptr;
 		desc.msaaSamples = DX(multiSampleType);
-		desc.shaderArena = static_cast<unsigned char *>(memory) + sizeof(gfxvk::Renderer);
+		desc.shaderArena = static_cast<unsigned char *>(memory) + sizeof(gfx::Renderer);
 		desc.shaderArenaSize = SHADER_ARENA_SIZE;
-		desc.deferredContexts = gfxvk::RENDERER_DEFERRED_CONTEXTS;
+		desc.deferredContexts = gfx::RENDERER_DEFERRED_CONTEXTS;
 		desc.deferredRingSize = DEFERRED_RING_SIZE;
-		if (!gfxvk::CreateRenderer(renderer, &desc))
+		if (!gfx::CreateRenderer(renderer, &desc))
 		{
 			Report("Vulkan: the renderer could not be made (the line before says why)");
 			VirtualFree(memory, 0, MEM_RELEASE);
 			return -1;
 		}
 		Log("renderer made: swapchain %ux%u", renderer->device.swapchain.extent.width, renderer->device.swapchain.extent.height);
-		gfxvk::g_renderer = renderer;
+		gfx::g_renderer = renderer;
 		R_VkInitLatency();  // P0165, P0166
 	}
 	// r_aaSamples as the device can take it: the engine picks its resolve shaders by DX(multiSampleType), so it is the
@@ -541,16 +541,16 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 	// doesn't gets the most it takes below it, as the Direct3D build falls back to 1 where NVAPI is missing.
 	{
 		const uint32_t wanted = DX(multiSampleType) != 0 ? DX(multiSampleType) : 1u;
-		const uint32_t samples = gfxvk::SupportedSamples(&gfxvk::g_renderer->device, wanted);
+		const uint32_t samples = gfx::SupportedSamples(&gfx::g_renderer->device, wanted);
 		DX(multiSampleType) = samples;
-		gfxvk::g_renderer->textures.msaaSamples = samples;
+		gfx::g_renderer->textures.msaaSamples = samples;
 	}
 	// the render thread's context where the Direct3D build keeps the immediate context, and the renderer's device where
 	// it keeps its device: every call made on either is replaced (docs/vulkan-renderer.md), and the exe's own code
 	// tests dx.device for whether there is a device (R_Init: a restart that kept the window only resets the device;
 	// DB_UnbindRenderState: the streams are cleared only with one). DX(swapChain) stays null.
-	DX(context) = reinterpret_cast<ID3D11DeviceContext *>(&gfxvk::g_renderer->immediate);
-	DX(device) = reinterpret_cast<ID3D11Device *>(&gfxvk::g_renderer->device);
+	DX(context) = reinterpret_cast<ID3D11DeviceContext *>(&gfx::g_renderer->immediate);
+	DX(device) = reinterpret_cast<ID3D11Device *>(&gfx::g_renderer->device);
 	// the native resolution: the monitor the window is on
 	MONITORINFO monitorInfo;
 	monitorInfo.cbSize = sizeof(monitorInfo);
@@ -566,7 +566,7 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 		DX(adapterNativeHeight) = GetSystemMetrics(SM_CYSCREEN);
 		DX(adapterNativeIsValid) = DX(adapterNativeWidth) > 0 && DX(adapterNativeHeight) > 0;
 	}
-	if (wndParms->fullscreen && !gfxvk::g_renderer->device.fullScreenExclusive)
+	if (wndParms->fullscreen && !gfx::g_renderer->device.fullScreenExclusive)
 	{
 		// a driver with no exclusive fullscreen at all can't do r_fullscreen 1 (docs/vulkan-renderer.md, "Decided"):
 		// said so, and the game is a borderless window covering the monitor (r_fullscreen 2, R_InitHardware sets the
@@ -579,7 +579,7 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 		borderless.integer = 2;
 		Dvar_SetVariant(const_cast<dvar_t *>(r_fullscreen), borderless, DVAR_SOURCE_INTERNAL);
 	}
-	else if (wndParms->fullscreen && gfxvk::g_renderer->device.exclusiveRefused)
+	else if (wndParms->fullscreen && gfx::g_renderer->device.exclusiveRefused)
 	{
 		// the driver has the extension but refused the exclusive swapchain (CreateSwapchain made a borderless one, and
 		// t6_vulkan.log has the VkResult): as above, a borderless window covering the monitor
@@ -593,7 +593,7 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 	else if (wndParms->fullscreen)
 	{
 		EnterExclusive();  // R_SetFullscreenOutput, made here: the device is being made on the thread that will own it
-		if (!gfxvk::g_renderer->device.exclusiveHeld)
+		if (!gfx::g_renderer->device.exclusiveHeld)
 		{
 			Report("Vulkan: exclusive fullscreen could not be had on this display (VK_EXT_full_screen_exclusive)");
 			ShowWindow(wndParms->hwnd, SW_MINIMIZE);
@@ -609,19 +609,19 @@ static volatile int s_fullscreenRequest;  // 0 nothing asked, 1 enter, 2 leave
 
 static void EnterExclusive()
 {
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
+	gfx::Renderer *renderer = gfx::g_renderer;
 	int monitorIndex = 0;
 	const HMONITOR monitor = MonitorFor(Dvar_GetInt(r_monitor), static_cast<HWND>(renderer->device.host.window), &monitorIndex);
 	// the display in the buffers' mode, and a swapchain made with the request for that monitor (one made for a window
 	// disallows exclusive fullscreen), then the display taken
 	// at r_refreshRate, or the highest rate the monitor lists at that size (B0131)
 	SetFullscreenDisplayMode(monitor, renderer->swapchainDesc.width, renderer->swapchainDesc.height);
-	renderer->swapchainDesc.next = gfxvk::Win32_FullScreenRequest(&s_fullScreenRequest, monitor, true);
-	renderer->swapchainDesc.refusedNext = gfxvk::Win32_FullScreenRequest(&s_borderlessRequest, monitor, false);
+	renderer->swapchainDesc.next = gfx::Win32_FullScreenRequest(&s_fullScreenRequest, monitor, true);
+	renderer->swapchainDesc.refusedNext = gfx::Win32_FullScreenRequest(&s_borderlessRequest, monitor, false);
 	if (!renderer->device.exclusiveRequested || renderer->device.swapchain.extent.width != renderer->swapchainDesc.width
 		|| renderer->device.swapchain.extent.height != renderer->swapchainDesc.height)
-		gfxvk::RendererRemakeSwapchain(renderer);
-	gfxvk::AcquireFullScreenExclusive(&renderer->device);
+		gfx::RendererRemakeSwapchain(renderer);
+	gfx::AcquireFullScreenExclusive(&renderer->device);
 	Dvar_SetIntFromSource(r_currentMonitor, monitorIndex, DVAR_SOURCE_INTERNAL);
 	RB_SetGammaRamp();
 	UpdateDisplayRefreshRate();
@@ -634,13 +634,13 @@ static void EnterExclusive()
 // made for a window.
 static void LeaveExclusive()
 {
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
-	gfxvk::ReleaseFullScreenExclusive(&renderer->device);
-	gfxvk::Win32_RestoreGammaRamp(static_cast<HWND>(renderer->device.host.window));
-	gfxvk::Win32_RestoreDisplayMode();
+	gfx::Renderer *renderer = gfx::g_renderer;
+	gfx::ReleaseFullScreenExclusive(&renderer->device);
+	gfx::Win32_RestoreGammaRamp(static_cast<HWND>(renderer->device.host.window));
+	gfx::Win32_RestoreDisplayMode();
 	int monitorIndex = 0;
 	const HMONITOR monitor = MonitorFor(Dvar_GetInt(r_monitor), static_cast<HWND>(renderer->device.host.window), &monitorIndex);
-	renderer->swapchainDesc.next = gfxvk::Win32_FullScreenRequest(&s_fullScreenRequest, monitor, false);
+	renderer->swapchainDesc.next = gfx::Win32_FullScreenRequest(&s_fullScreenRequest, monitor, false);
 	renderer->swapchainDesc.refusedNext = nullptr;
 	renderer->swapchainStale = true;
 	UpdateDisplayRefreshRate();
@@ -657,7 +657,7 @@ void R_VkRequestFullscreen(bool enter)
 void R_VkApplyFullscreenRequest()
 {
 	const int request = __atomic_exchange_n(&s_fullscreenRequest, 0, __ATOMIC_ACQ_REL);
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
+	gfx::Renderer *renderer = gfx::g_renderer;
 	if (request == 0 || renderer == nullptr || renderer->device.recording)
 	{
 		if (request != 0)
@@ -674,7 +674,7 @@ void R_VkApplyFullscreenRequest()
 // thread), r_currentMonitor set and the gamma ramp applied, as the faithful function does.
 void R_SetFullscreenOutput()
 {
-	if (gfxvk::g_renderer == nullptr)
+	if (gfx::g_renderer == nullptr)
 		return;
 	R_VkRequestFullscreen(true);
 }
@@ -685,7 +685,7 @@ void R_SetFullscreenOutput()
 void R_GetMonitorDimensions(int *x, int *y, int *width, int *height)
 {
 	const int monitorIdx = Dvar_GetInt(r_monitor);
-	if (gfxvk::g_renderer == nullptr)
+	if (gfx::g_renderer == nullptr)
 	{
 		*x = 0;
 		*y = 0;
@@ -727,7 +727,7 @@ bool R_InitHardware(const GfxWindowParms *wndParms)
 	R_SetupSwapChainDesc(&swapChainDesc, wndParms);
 	if (R_CreateDeviceInternal(hwnd, 0, &swapChainDesc, wndParms) < 0)
 		return false;
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
+	gfx::Renderer *renderer = gfx::g_renderer;
 	for (int type = 0; type < 4; ++type)
 		for (int i = 0; i < 33; ++i)
 			DX(cmdBuf)[type].context[i] = reinterpret_cast<ID3D11DeviceContext *>(&renderer->deferred[type * 33 + i]);
@@ -810,17 +810,17 @@ namespace {
 
 ID3D11Query *MakeQuery(uint32_t kind)
 {
-	return reinterpret_cast<ID3D11Query *>(gfxvk::CreateQuery(&gfxvk::g_renderer->queries, kind));
+	return reinterpret_cast<ID3D11Query *>(gfx::CreateQuery(&gfx::g_renderer->queries, kind));
 }
 
 void ReleaseQuery(ID3D11Query *query)
 {
-	gfxvk::ReleaseQuery(&gfxvk::g_renderer->queries, reinterpret_cast<gfxvk::Query *>(query), gfxvk::g_renderer->device.frameNumber);
+	gfx::ReleaseQuery(&gfx::g_renderer->queries, reinterpret_cast<gfx::Query *>(query), gfx::g_renderer->device.frameNumber);
 }
 
 void ReleaseBuffer(ID3D11Buffer *buffer)
 {
-	gfxvk::ReleaseEngineBuffer(&gfxvk::g_renderer->buffers, reinterpret_cast<gfxvk::EngineBuffer *>(buffer), gfxvk::g_renderer->device.frameNumber);
+	gfx::ReleaseEngineBuffer(&gfx::g_renderer->buffers, reinterpret_cast<gfx::EngineBuffer *>(buffer), gfx::g_renderer->device.frameNumber);
 }
 
 }  // namespace
@@ -830,7 +830,7 @@ void ReleaseBuffer(ID3D11Buffer *buffer)
 // event queries and the occlusion queries occlusion queries (vk_query.h).
 bool R_CreateForInitOrReset()
 {
-	gfxvk::Renderer *const renderer = gfxvk::g_renderer;
+	gfx::Renderer *const renderer = gfx::g_renderer;
 	R_InitRenderTargets();
 	RB_InitOcclusionQueries();
 	// RB_StreamInit
@@ -856,7 +856,7 @@ bool R_CreateForInitOrReset()
 		modelLightGlob.image = Image_AllocProg(0x19, 4, 1);
 		Store_ImageSetup(modelLightGlob.image, 0x200, static_cast<int>(modelLightGlob.imageHeight), 4, 10, 0x1c, nullptr);
 		for (int i = 0; i < 2; ++i)
-			modelLightGlob.stagingImages[i] = gfxvk::CreateStagingTexture(&renderer->textures, 0x200, modelLightGlob.imageHeight, 4, 0x1c);
+			modelLightGlob.stagingImages[i] = gfx::CreateStagingTexture(&renderer->textures, 0x200, modelLightGlob.imageHeight, 4, 0x1c);
 		modelLightGlob.currentImage = 0;
 	}
 	// R_CreateDynamicBuffers
@@ -868,18 +868,18 @@ bool R_CreateForInitOrReset()
 		store_dynamicIndexBufferPool[i].total = 0xC000;
 		if (store_r_loadForRenderer != nullptr && Dvar_GetBool(store_r_loadForRenderer))
 			store_dynamicIndexBufferPool[i].buffer = reinterpret_cast<ID3D11Buffer *>(
-				gfxvk::CreateEngineBuffer(&renderer->buffers, 0x18000, gfxvk::ENGINE_INDEX_BUFFER, true, nullptr));
+				gfx::CreateEngineBuffer(&renderer->buffers, 0x18000, gfx::ENGINE_INDEX_BUFFER, true, nullptr));
 	}
 	if (!g_allocateMinimalResources)
 		R_CreateParticleCloudBuffer();
 	// the fences: event queries
 	DX(nextFence) = 0;
-	DX(flushGpuQuery) = MakeQuery(gfxvk::QUERY_EVENT);
+	DX(flushGpuQuery) = MakeQuery(gfx::QUERY_EVENT);
 	if (DX(flushGpuQuery) == nullptr)
 		return false;
 	for (unsigned i = 0; i < 8; ++i)
 	{
-		DX(fencePool)[i] = MakeQuery(gfxvk::QUERY_EVENT);
+		DX(fencePool)[i] = MakeQuery(gfx::QUERY_EVENT);
 		if (DX(fencePool)[i] == nullptr)
 			return false;
 	}
@@ -889,7 +889,7 @@ bool R_CreateForInitOrReset()
 	{
 		for (int j = 0; j < 2; ++j)
 		{
-			s_occlusionQueries[i].query[j] = MakeQuery(gfxvk::QUERY_OCCLUSION);
+			s_occlusionQueries[i].query[j] = MakeQuery(gfx::QUERY_OCCLUSION);
 			s_occlusionQueries[i].issued[j] = false;
 		}
 	}
@@ -908,7 +908,7 @@ bool R_CreateForInitOrReset()
 		}
 		RB_ResetCoronas();
 		for (int i = 0; i < 4; ++i)
-			store_pixelCountQueries[i] = MakeQuery(gfxvk::QUERY_OCCLUSION);
+			store_pixelCountQueries[i] = MakeQuery(gfx::QUERY_OCCLUSION);
 	}
 	return true;
 }
@@ -919,7 +919,7 @@ bool R_CreateForInitOrReset()
 // version). dx.backBuffer is always null in the Vulkan build.
 void R_ReleaseDxResources()
 {
-	gfxvk::Renderer *const renderer = gfxvk::g_renderer;
+	gfx::Renderer *const renderer = gfx::g_renderer;
 	DX(backBuffer) = nullptr;
 	for (int i = 0; i < DX(windowCount); ++i)
 	{
@@ -933,7 +933,7 @@ void R_ReleaseDxResources()
 	}
 	for (int i = 0; i < 2; ++i)
 	{
-		gfxvk::ReleaseStagingTexture(&renderer->textures, static_cast<gfxvk::StagingTexture *>(modelLightGlob.stagingImages[i]), renderer->device.frameNumber);
+		gfx::ReleaseStagingTexture(&renderer->textures, static_cast<gfx::StagingTexture *>(modelLightGlob.stagingImages[i]), renderer->device.frameNumber);
 		modelLightGlob.stagingImages[i] = nullptr;
 	}
 	for (int i = 0; i < 2; ++i)
@@ -1042,7 +1042,7 @@ static void LeaveFullscreen()
 // swapchain follows at the next frame.
 static void ResizeTarget(const DXGI_MODE_DESC *mode)
 {
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
+	gfx::Renderer *renderer = gfx::g_renderer;
 	renderer->swapchainDesc.width = mode->Width;
 	renderer->swapchainDesc.height = mode->Height;
 	renderer->swapchainStale = true;
@@ -1188,14 +1188,14 @@ extern void *store_1427E6A98[];
 // The renderer destroyed (R_ShutdownInternal's release of the device): the display given back first.
 static void R_VkDestroyRenderer()
 {
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
+	gfx::Renderer *renderer = gfx::g_renderer;
 	if (renderer->device.exclusiveHeld)
-		gfxvk::ReleaseFullScreenExclusive(&renderer->device);
-	gfxvk::Win32_RestoreGammaRamp(static_cast<HWND>(renderer->device.host.window));
-	gfxvk::Win32_RestoreDisplayMode();
+		gfx::ReleaseFullScreenExclusive(&renderer->device);
+	gfx::Win32_RestoreGammaRamp(static_cast<HWND>(renderer->device.host.window));
+	gfx::Win32_RestoreDisplayMode();
 	R_VkShutdownLatency();
-	gfxvk::DestroyRenderer(renderer);
-	gfxvk::g_renderer = nullptr;
+	gfx::DestroyRenderer(renderer);
+	gfx::g_renderer = nullptr;
 	VirtualFree(renderer, 0, MEM_RELEASE);
 	DX(context) = nullptr;
 	DX(device) = nullptr;  // no device: the next R_Init makes the window and the renderer again
@@ -1215,7 +1215,7 @@ void R_ShutdownInternal()
     store_rendererInitialized=false;
     ResetEvent(store_144070008);
     r_glob.startedRenderThread=false;
-    if(gfxvk::g_renderer!=nullptr){
+    if(gfx::g_renderer!=nullptr){
         R_ClearAllStreamSources(&gfxCmdBufState.prim);
     }
     store_rendererRegistered=0;
@@ -1223,7 +1223,7 @@ void R_ShutdownInternal()
         R_ResetModelLighting();
     }
     // the world's vertex buffers (Load_VertexBuffer); without a renderer they went with it
-    if(gfxvk::g_renderer!=nullptr){
+    if(gfx::g_renderer!=nullptr){
         ReleaseBuffer(static_cast<ID3D11Buffer *>(store_worldVb0));
         ReleaseBuffer(static_cast<ID3D11Buffer *>(store_worldVb1));
     }
@@ -1258,7 +1258,7 @@ void R_ShutdownInternal()
             DX(windows)[DX(windowCount)].hwnd=nullptr;
         }
         Store_ReleaseStateObjects();
-        if(gfxvk::g_renderer!=nullptr){
+        if(gfx::g_renderer!=nullptr){
             // the device: the display's own mode and gamma ramp back first, then the renderer and its memory
             R_VkDestroyRenderer();
         }

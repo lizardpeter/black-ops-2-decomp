@@ -1,11 +1,11 @@
 // enhanced/gfx_vk/vk_shader.cpp: the engine's shaders and vertex declarations (vk_shader.h).
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_shader.h"
 #include "enhanced/gfx_vk/vk_lock.h"
 
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 uint32_t Read32(const uint8_t *p)
@@ -33,12 +33,6 @@ bool SameSemantic(const char *a, const char *b)
 		if (x == 0)
 			return true;
 	}
-}
-
-void Message(const ShaderStore *store, const char *text)
-{
-	if (store->device->host.message != nullptr)
-		store->device->host.message(text);
 }
 
 }  // namespace
@@ -111,10 +105,7 @@ void DestroyShaderStore(ShaderStore *store)
 		return;
 	for (uint32_t i = 0; i < SHADER_POOL_SIZE; ++i)
 	{
-		if (store->shaders[i].module != VK_NULL_HANDLE)
-			store->device->vk.DestroyShaderModule(store->device->handle, store->shaders[i].module, nullptr);
-		if (store->shaders[i].modelModule != VK_NULL_HANDLE)
-			store->device->vk.DestroyShaderModule(store->device->handle, store->shaders[i].modelModule, nullptr);
+		DestroyEngineShader(store->device, &store->shaders[i]);
 	}
 	memset(store, 0, sizeof(*store));
 }
@@ -124,42 +115,15 @@ Shader *CreateEngineShader(ShaderStore *store, const void *dxbc, size_t size, Sh
 	Lock lock(&store->lock);
 	if (store->freeShaderCount == 0)
 		return nullptr;
-	store->arena.used = 0;
-	ShaderResult result;
-	if (!DxbcToSpirv(dxbc, size, PipelineShaderBindings(), store->arena, result))
-	{
-		++store->failures;
-		Message(store, result.error != nullptr ? result.error : "a shader could not be compiled");
-		return nullptr;
-	}
-	if (result.info.stage != stage)
-	{
-		++store->failures;
-		Message(store, "a shader is not the stage it was loaded as");
-		return nullptr;
-	}
 	Shader *shader = &store->shaders[store->freeShaders[store->freeShaderCount - 1]];
 	memset(shader, 0, sizeof(*shader));
-	if (!CreateShaderModule(store->device, result.words, result.wordCount, &shader->module))
+	if (!CompileEngineShader(store, dxbc, size, stage, shader))
 	{
 		++store->failures;
-		shader->module = VK_NULL_HANDLE;
+		memset(shader, 0, sizeof(*shader));
 		return nullptr;
 	}
 	--store->freeShaderCount;
-	shader->info = result.info;
-	// Keep normal draws on their original module. Only shaders reading a placement can benefit.
-	if (SupportsModelVariant(shader->info))
-	{
-		store->arena.used = 0;
-		ShaderResult variant;
-		if (DxbcToSpirv(dxbc, size, PipelineShaderBindings(), store->arena, variant, true))
-		{
-			VkShaderModule module;
-			if (CreateShaderModule(store->device, variant.words, variant.wordCount, &module))
-				shader->modelModule = module;
-		}
-	}
 	if (stage == SHADER_STAGE_VERTEX && !ReadInputSignature(dxbc, size, shader->inputs, SIGNATURE_MAX, &shader->inputCount))
 		shader->inputCount = 0;  // a shader without inputs (it builds its vertices from SV_VertexID)
 	return shader;
@@ -170,9 +134,7 @@ void ReleaseEngineShader(ShaderStore *store, Shader *shader)
 	if (shader == nullptr)
 		return;
 	Lock lock(&store->lock);
-	if (shader->modelModule != VK_NULL_HANDLE)
-		store->device->vk.DestroyShaderModule(store->device->handle, shader->modelModule, nullptr);
-	store->device->vk.DestroyShaderModule(store->device->handle, shader->module, nullptr);
+	DestroyEngineShader(store->device, shader);
 	memset(shader, 0, sizeof(*shader));
 	store->freeShaders[store->freeShaderCount++] = static_cast<uint32_t>(shader - store->shaders);
 }
@@ -191,15 +153,8 @@ bool BuildVertexLayout(const VertexElement *elements, uint32_t count, const Shad
 				found = &elements[e];
 		if (found == nullptr)
 			return false;  // CreateInputLayout fails on an input the declaration doesn't supply
-		FormatInfo format;
-		if (!DescribeDxgiFormat(found->dxgiFormat, &format) || format.blockSize != 1 || format.depth
-			|| layout->attributeCount == PIPELINE_MAX_VERTEX_ATTRIBUTES)
+		if (layout->attributeCount == PIPELINE_MAX_VERTEX_ATTRIBUTES || !AddVertexAttribute(layout, input, *found))
 			return false;
-		VkVertexInputAttributeDescription &attribute = layout->attributes[layout->attributeCount++];
-		attribute.location = input.reg;
-		attribute.binding = found->slot;
-		attribute.format = format.format;
-		attribute.offset = found->offset;
 		// one binding per vertex buffer slot the declaration reads; the stride comes with the buffer
 		bool known = false;
 		for (uint32_t b = 0; b < layout->bindingCount; ++b)
@@ -208,10 +163,7 @@ bool BuildVertexLayout(const VertexElement *elements, uint32_t count, const Shad
 		{
 			if (layout->bindingCount == PIPELINE_MAX_VERTEX_BINDINGS)
 				return false;
-			VkVertexInputBindingDescription &binding = layout->bindings[layout->bindingCount++];
-			binding.binding = found->slot;
-			binding.stride = 0;
-			binding.inputRate = VK_VERTEX_INPUT_RATE_VERTEX;
+			layout->bindings[layout->bindingCount++].binding = found->slot;  // (its other fields 0: no stride, per vertex)
 		}
 	}
 	return true;
@@ -241,5 +193,5 @@ void ReleaseEngineVertexLayout(ShaderStore *store, VertexLayout *layout)
 	store->freeLayouts[store->freeLayoutCount++] = static_cast<uint32_t>(layout - store->layouts);
 }
 
-}  // namespace gfxvk
-#endif  // T6_VULKAN
+}  // namespace gfx
+#endif  // T6_EXPLICIT

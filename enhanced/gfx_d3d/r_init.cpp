@@ -73,7 +73,7 @@ static bool s_nvapiFallback;
 static bool s_deviceByNvAPI;
 static bool s_deviceSetUp;
 
-#ifndef T6_VULKAN  // the Vulkan renderer asks no DXGI factory (enhanced/gfx_vk/r_init.cpp)
+#ifndef T6_EXPLICIT  // the Vulkan renderer asks no DXGI factory (enhanced/gfx_vk/r_init.cpp)
 // Whether DXGI can present with tearing (IDXGIFactory5::CheckFeatureSupport(PRESENT_ALLOW_TEARING)); false with a
 // factory older than DXGI 1.5. Asked once.
 bool R_CheckTearingSupport()
@@ -97,7 +97,7 @@ bool R_CheckTearingSupport()
 	return r_allowTearing = allowTearing != FALSE;
 }
 
-#endif  // !T6_VULKAN
+#endif  // !T6_EXPLICIT
 
 // The next description down, from now on, after the system refused this one: without the waitable object first (before
 // Windows 8.1), then the original blit model.
@@ -122,7 +122,7 @@ void R_UseBlitModel(DXGI_SWAP_CHAIN_DESC *swapChainDesc)
 	swapChainDesc->Flags &= ~(UINT)(DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING | DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT);
 }
 
-#ifndef T6_VULKAN  // the Vulkan renderer's is its own (enhanced/gfx_vk/r_init.cpp)
+#ifndef T6_EXPLICIT  // the Vulkan renderer's is its own (enhanced/gfx_vk/r_init.cpp)
 static DXGI_RATIONAL R_FullscreenRefreshRate(UINT width, UINT height);  // P0034, below
 static void R_UpdateDisplayRefreshRate();
 
@@ -160,7 +160,7 @@ void R_SetupSwapChainDesc(DXGI_SWAP_CHAIN_DESC *swapChainDesc, const GfxWindowPa
 			swapChainDesc->Flags |= DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT;
 	}
 }
-#endif  // !T6_VULKAN
+#endif  // !T6_EXPLICIT
 
 // ---- P0007: the frame-latency waitable object ------------------------------------------------------------------------
 static HANDLE s_frameLatencyWaitable;        // the swap chain's waitable object, or 0 (no waits)
@@ -241,7 +241,7 @@ void R_WaitForFrameLatency()
 	}
 }
 
-#ifndef T6_VULKAN  // the Vulkan renderer makes its own device (enhanced/gfx_vk/r_init.cpp)
+#ifndef T6_EXPLICIT  // the Vulkan renderer makes its own device (enhanced/gfx_vk/r_init.cpp)
 // P0031: a device on the adapter R_PreCreateWindow chose (dx.adapterIndex), made as R_PreCreateWindow makes one (through
 // NVAPI on NVIDIA's, feature level 10_0 or above), for when dx has none (R_CreateDeviceInternal).
 static HRESULT R_CreateAdapterDevice()
@@ -455,8 +455,8 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int behaviorFlags, DXGI_SWAP_CHAIN_DES
 	ID3D11DeviceContext_PSSetConstantBuffers(DX(context), 0, 4, DX(constBuffer));
 	return hr;
 }
-#endif  // !T6_VULKAN
-#ifndef T6_VULKAN  // the Vulkan renderer lists the monitors' modes without DXGI (enhanced/gfx_vk/r_init.cpp)
+#endif  // !T6_EXPLICIT
+#ifndef T6_EXPLICIT  // the Vulkan renderer lists the monitors' modes without DXGI (enhanced/gfx_vk/r_init.cpp)
 // P0031: R_PreCreateWindow without its three bugs, and the device it chooses the adapter with kept as the renderer's.
 extern "C" const dvar_t *store_r_monitorCount;  // 1427E7008
 const dvar_t *_Dvar_RegisterEnum(const char *dvarName, const char **valueList, int defaultIndex, unsigned int flags);
@@ -1138,5 +1138,5 @@ void R_CheckAndApplyVidRestart()
 		DX(resolutionCallback)(false);
 	DX(vidRestart) = false;
 }
-#endif  // !T6_VULKAN
+#endif  // !T6_EXPLICIT
 #endif

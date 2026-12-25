@@ -1,9 +1,9 @@
 // Order-preserving static model runs. The caller fixes the mesh, material and pass for the whole list.
 #pragma once
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/dxbc_spirv.h"
 
-namespace gfxvk {
+namespace gfx {
 
 template<class Instance>
 inline uint32_t ModelRun(const Instance *models, const unsigned short *indices, uint32_t remaining,
@@ -41,5 +41,5 @@ inline void ModelPlacement(unsigned char *dst, const Instance &model, const floa
 	__builtin_memcpy(dst + 48, &last, sizeof(last));
 }
 
-} // namespace gfxvk
+} // namespace gfx
 #endif

@@ -1,7 +1,7 @@
 // enhanced/gfx_vk/rb_shade.cpp: gfx_d3d/rb_shade.cpp's stream binding for the Vulkan renderer. The faithful version is
 // in src/gfx_d3d/rb_shade_store.cpp.
 #define T6_SOURCE "gfx_d3d/rb_shade.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #define T6_GFX_ENGINE_HELPERS
 #include "enhanced/gfx_vk/engine_objects.h"
@@ -10,14 +10,14 @@
 // bound again.
 void R_SetStreamSource(GfxCmdBufPrimState *state, ID3D11Buffer *buffer, unsigned int vertexOffset, unsigned int stride)
 {
-	gfxvk::PassState *pass = gfxvk::RendererPass(gfxvk::g_renderer, state->device);
+	gfx::PassState *pass = gfx::RendererPass(gfx::g_renderer, state->device);
 	if (state->streams.vbs[0] != buffer || state->streams.offsets[0] != vertexOffset || state->streams.strides[0] != stride)
 	{
 		state->streams.vbs[0] = buffer;
 		state->streams.offsets[0] = vertexOffset;
 		state->streams.strides[0] = stride;
 		if (pass != nullptr)
-			gfxvk::SetVertexStream(pass, 0, reinterpret_cast<gfxvk::EngineBuffer *>(buffer), vertexOffset, stride);
+			gfx::SetVertexStream(pass, 0, reinterpret_cast<gfx::EngineBuffer *>(buffer), vertexOffset, stride);
 	}
 	for (int i = 1; i < 3; ++i)
 	{
@@ -27,7 +27,7 @@ void R_SetStreamSource(GfxCmdBufPrimState *state, ID3D11Buffer *buffer, unsigned
 			state->streams.offsets[i] = 0;
 			state->streams.strides[i] = 0;
 			if (pass != nullptr)
-				gfxvk::SetVertexStream(pass, static_cast<uint32_t>(i), nullptr, 0, 0);
+				gfx::SetVertexStream(pass, static_cast<uint32_t>(i), nullptr, 0, 0);
 		}
 	}
 }
@@ -35,8 +35,8 @@ namespace {
 
 void SetScissorRect(GfxCmdBufState *state, int left, int top, int right, int bottom)
 {
-	if (gfxvk::PassState *pass = gfxvk::RendererPass(gfxvk::g_renderer, state->prim.device))
-		gfxvk::SetScissor(pass, left, top, right, bottom);
+	if (gfx::PassState *pass = gfx::RendererPass(gfx::g_renderer, state->prim.device))
+		gfx::SetScissor(pass, left, top, right, bottom);
 }
 
 }  // namespace

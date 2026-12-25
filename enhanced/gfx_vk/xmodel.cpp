@@ -1,6 +1,6 @@
 // enhanced/gfx_vk/xmodel.cpp: xanim/xmodel.cpp's release of a model's surface buffers for the Vulkan renderer.
 #define T6_SOURCE "xanim/xmodel.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/gfx_vk/engine_objects.h"
 
@@ -10,15 +10,15 @@
 // renderer (it went with its buffers) the pointers are only forgotten.
 void XModelReleaseResources(XModel *model)
 {
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
+	gfx::Renderer *renderer = gfx::g_renderer;
 	for (unsigned int i = 0; i < model->numsurfs; ++i)
 	{
 		StoreXSurface *surf = &model->surfs[i];
 		if (surf->vb0 && renderer != nullptr)
-			gfxvk::ReleaseEngineBuffer(&renderer->buffers, reinterpret_cast<gfxvk::EngineBuffer *>(surf->vb0), gfxvk::ReleaseFrame());
+			gfx::ReleaseEngineBuffer(&renderer->buffers, reinterpret_cast<gfx::EngineBuffer *>(surf->vb0), gfx::ReleaseFrame());
 		surf->vb0 = nullptr;
 		if (surf->ib && renderer != nullptr)
-			gfxvk::ReleaseEngineBuffer(&renderer->buffers, reinterpret_cast<gfxvk::EngineBuffer *>(surf->ib), gfxvk::ReleaseFrame());
+			gfx::ReleaseEngineBuffer(&renderer->buffers, reinterpret_cast<gfx::EngineBuffer *>(surf->ib), gfx::ReleaseFrame());
 		surf->ib = nullptr;
 	}
 }

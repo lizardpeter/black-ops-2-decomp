@@ -162,7 +162,7 @@ void Com_Frame_Try_Block_Function()
 		}
 		long long start = FrameTiming_Now();
 		R_WaitForFrameLatency();  // P0007
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 		R_VkFrameStart();  // P0166: the low latency modes' wait (the Vulkan renderer's, in place of P0007's)
 #endif
 		FrameTiming_Add(FRAME_TIMING_WAIT_DISPLAY, start);

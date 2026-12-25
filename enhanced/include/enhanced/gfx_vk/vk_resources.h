@@ -12,11 +12,14 @@
 //
 // Freestanding: no C++ library and no allocation beyond the device's (vk_memory.h).
 #pragma once
+#ifdef T6_D3D12
+#include "enhanced/gfx_dx12/dx_resources.h"  // the Direct3D 12 renderer's
+#endif
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_memory.h"
 #include "enhanced/gfx_vk/vk_lock.h"
 
-namespace gfxvk {
+namespace gfx {
 
 // What a view shows of a one-channel or padded format.
 enum Swizzle : uint8_t
@@ -52,6 +55,8 @@ enum BufferKind : uint32_t
 	BUFFER_STAGING,   // host-visible, a copy's source
 	BUFFER_READBACK,  // host-visible (and cached where possible), a copy's destination
 };
+
+constexpr VkBufferUsageFlags BUFFER_USE_VERTICES = VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, BUFFER_USE_INDICES = VK_BUFFER_USAGE_INDEX_BUFFER_BIT;
 
 struct BufferDesc
 {
@@ -119,6 +124,9 @@ struct Image
 	uint32_t dynamic;               // a CPU-writable texture's slot in its TextureStore (vk_texture.h) plus one; 0 if not
 };
 
+constexpr VkImageViewType VIEW_2D = VK_IMAGE_VIEW_TYPE_2D, VIEW_2D_ARRAY = VK_IMAGE_VIEW_TYPE_2D_ARRAY,
+                          VIEW_3D = VK_IMAGE_VIEW_TYPE_3D, VIEW_CUBE = VK_IMAGE_VIEW_TYPE_CUBE;
+
 // A view of part of an image, as a Direct3D view description picks it: a format of the image's family, mips and the
 // aspect (a depth image is seen as its depth).
 struct ImageViewDesc
@@ -165,6 +173,18 @@ void DestroyImage(Resources *resources, Image *image);
 // A view of `image` (every layer), null on failure. The format must be the image's own, or of its family when the image
 // was made mutable (a *_TYPELESS format).
 VkImageView CreateImageView(Resources *resources, const Image *image, const ImageViewDesc *desc);
+// The same as an attachment, and the end of either.
+inline VkImageView CreateAttachmentView(Resources *resources, const Image *image, const ImageViewDesc *desc)
+{
+	return CreateImageView(resources, image, desc);
+}
+inline void DestroyView(const Device *device, VkImageView view)
+{
+	device->vk.DestroyImageView(device->handle, view, nullptr);
+}
+// The most samples the device's colour and depth targets both take that is no more than `wanted` (1 if none is):
+// Direct3D 11 hardware takes 2, 4 and 8 for the engine's formats, a Vulkan device may not (lavapipe takes 1 and 4).
+uint32_t SupportedSamples(const Device *device, uint32_t wanted);
 
 // Buffer contents. A static buffer is written through staging, in queue order, wherever its memory is; the other
 // kinds are copied straight into their mapped memory (keeping clear of what the GPU is reading is the caller's job).
@@ -184,5 +204,5 @@ void SubresourceSize(const Image *image, uint32_t mip, uint32_t *rowBytes, uint3
 // screenshots.
 bool ReadImage(Resources *resources, Image *image, uint32_t mip, uint32_t layer, void *out);
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

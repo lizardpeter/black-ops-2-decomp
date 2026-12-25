@@ -10,7 +10,7 @@
 #include <vector>
 #include <iostream>
 
-using gfxvk::Win32DisplayMode;
+using gfx::Win32DisplayMode;
 
 int main()
 {
@@ -32,9 +32,9 @@ int main()
 			mode.interlaced = got == 4 && scan == 'i';
 			modes.push_back(mode);
 		}
-		const uint32_t unique = gfxvk::DisplayModes_SortUnique(modes.data(), static_cast<uint32_t>(modes.size()));
+		const uint32_t unique = gfx::DisplayModes_SortUnique(modes.data(), static_cast<uint32_t>(modes.size()));
 		std::vector<Win32DisplayMode> kept(capacity + 1);
-		const uint32_t count = gfxvk::DisplayModes_Select(modes.data(), unique, kept.data(), capacity);
+		const uint32_t count = gfx::DisplayModes_Select(modes.data(), unique, kept.data(), capacity);
 		printf("kept:");
 		for (uint32_t i = 0; i < count; ++i)
 			printf(" %ux%u@%u%s", kept[i].width, kept[i].height, kept[i].refreshHz, kept[i].interlaced ? "i" : "");
@@ -44,7 +44,7 @@ int main()
 			if (i > 0 && modes[i].width == modes[i - 1].width && modes[i].height == modes[i - 1].height)
 				continue;
 			uint32_t rates[64];
-			const uint32_t n = gfxvk::DisplayModes_Rates(modes.data(), unique, modes[i].width, modes[i].height, rates, 64);
+			const uint32_t n = gfx::DisplayModes_Rates(modes.data(), unique, modes[i].width, modes[i].height, rates, 64);
 			printf("rates %ux%u:", modes[i].width, modes[i].height);
 			for (uint32_t r = 0; r < n; ++r)
 				printf(" %u", rates[r]);

@@ -3,7 +3,7 @@
 // with the three renderer-specific pieces it calls defined here: the frame's uploads, the swapchain's resize and
 // whether there is a swapchain. The faithful versions are in src/gfx_d3d/rb_backend.cpp.
 #define T6_SOURCE "gfx_d3d/rb_backend.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include <d3d11.h>
 #include "gfx_d3d/r_pipeline_state_store.h"  // GfxBackEndData
 #include "gfx_d3d/r_dx.h"
@@ -51,8 +51,8 @@ namespace {
 // Map with WRITE_DISCARD: the buffer's next copy, in the frame being recorded (vk_buffer.h).
 void *MapDiscard(ID3D11Buffer *buffer)
 {
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
-	return gfxvk::MapEngineBuffer(&renderer->buffers, reinterpret_cast<gfxvk::EngineBuffer *>(buffer), true, renderer->device.frameNumber);
+	gfx::Renderer *renderer = gfx::g_renderer;
+	return gfx::MapEngineBuffer(&renderer->buffers, reinterpret_cast<gfx::EngineBuffer *>(buffer), true, renderer->device.frameNumber);
 }
 
 }  // namespace
@@ -112,13 +112,13 @@ void RB_RenderThreadDrawFrame()
 
 bool R_HasSwapChain()
 {
-	return gfxvk::g_renderer != nullptr && gfxvk::g_renderer->device.swapchain.handle != VK_NULL_HANDLE;
+	return gfx::g_renderer != nullptr && gfx::SwapchainReady(&gfx::g_renderer->device);
 }
 
 // The window's new size: the targets made again around a swapchain made for it (the Direct3D build's ResizeBuffers).
 void RB_ResizeBuffers()
 {
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
+	gfx::Renderer *renderer = gfx::g_renderer;
 	R_ShutdownRenderTargets();
 	GfxWindowParms wndParms;
 	R_SetWndParms(&wndParms);
@@ -154,54 +154,54 @@ struct BackBufferRead
 {
 	HANDLE done;           // set once `result` is the copy, or null
 	volatile LONG state;   // 0 nothing asked, 1 asked, 2 being made by the render thread
-	gfxvk::StagingTexture *result;
+	gfx::StagingTexture *result;
 };
 BackBufferRead s_backBufferRead;
 
 // On the render thread, before the frame is presented: the copy, when one was asked for.
-gfxvk::Image *BeginBackBufferRead(gfxvk::Renderer *renderer, gfxvk::StagingTexture **readback)
+gfx::Image *BeginBackBufferRead(gfx::Renderer *renderer, gfx::StagingTexture **readback)
 {
 	*readback = nullptr;
 	if (_InterlockedCompareExchange(&s_backBufferRead.state, 2, 1) != 1)
 		return nullptr;
-	gfxvk::PassState *pass = gfxvk::RendererPass(renderer, DX(context));
-	const VkExtent2D extent = renderer->device.swapchain.extent;
+	gfx::PassState *pass = gfx::RendererPass(renderer, DX(context));
+	const auto extent = renderer->device.swapchain.extent;
 	if (pass == nullptr)
 		return nullptr;
 	// the back buffer is BGRA or RGBA as the surface has it: copied into an RGBA image (the Direct3D build's back
 	// buffer format) on the way
-	const gfxvk::ImageDesc desc = {gfxvk::IMAGE_2D, extent.width, extent.height, 1, 1, 0x1C, 1, gfxvk::IMAGE_SAMPLED};
-	gfxvk::Image *copy = gfxvk::CreateStoreImage(&renderer->textures, &desc);
-	*readback = gfxvk::CreateReadbackTexture(&renderer->textures, extent.width, extent.height, 0x1C);
+	const gfx::ImageDesc desc = {gfx::IMAGE_2D, extent.width, extent.height, 1, 1, 0x1C, 1, gfx::IMAGE_SAMPLED};
+	gfx::Image *copy = gfx::CreateStoreImage(&renderer->textures, &desc);
+	*readback = gfx::CreateReadbackTexture(&renderer->textures, extent.width, extent.height, 0x1C);
 	if (copy != nullptr && *readback != nullptr)
 	{
-		gfxvk::CopyBackBuffer(pass, copy);
-		gfxvk::CopyImageToStaging(pass, *readback, copy);
+		gfx::CopyBackBuffer(pass, copy);
+		gfx::CopyImageToStaging(pass, *readback, copy);
 	}
 	return copy;
 }
 
 // After it: the frame waited for and the copy handed over (null if the frame never reached the GPU).
-void EndBackBufferRead(gfxvk::Renderer *renderer, gfxvk::Image *copy, gfxvk::StagingTexture *readback, uint32_t framesBefore)
+void EndBackBufferRead(gfx::Renderer *renderer, gfx::Image *copy, gfx::StagingTexture *readback, uint32_t framesBefore)
 {
 	if (s_backBufferRead.state != 2)
 		return;
 	const bool submitted = renderer->device.frameNumber != framesBefore;
-	if (submitted && readback != nullptr && copy != nullptr && gfxvk::WaitFrame(&renderer->device, framesBefore))
+	if (submitted && readback != nullptr && copy != nullptr && gfx::WaitFrame(&renderer->device, framesBefore))
 		s_backBufferRead.result = readback;
 	else
 	{
 		s_backBufferRead.result = nullptr;
-		gfxvk::ReleaseStagingTexture(&renderer->textures, readback, gfxvk::ReleaseFrame());
+		gfx::ReleaseStagingTexture(&renderer->textures, readback, gfx::ReleaseFrame());
 	}
-	gfxvk::ReleaseEngineTexture(&renderer->textures, copy, gfxvk::ReleaseFrame());
+	gfx::ReleaseEngineTexture(&renderer->textures, copy, gfx::ReleaseFrame());
 	_InterlockedExchange(&s_backBufferRead.state, 0);
 	SetEvent(s_backBufferRead.done);
 }
 
 }  // namespace
 
-gfxvk::StagingTexture *R_VkReadBackBuffer()
+gfx::StagingTexture *R_VkReadBackBuffer()
 {
 	if (s_backBufferRead.done == nullptr)
 		s_backBufferRead.done = CreateEventA(nullptr, FALSE, FALSE, nullptr);
@@ -226,7 +226,7 @@ gfxvk::StagingTexture *R_VkReadBackBuffer()
 // frame draws on into the same swapchain image.
 void RB_SwapBuffers()
 {
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
+	gfx::Renderer *renderer = gfx::g_renderer;
 #ifndef T6_STORE_SP  // the campaign has no livestream
 	WebM_Capture_Frame();
 	if (store_1421E2467 && store_14421181E)
@@ -235,24 +235,24 @@ void RB_SwapBuffers()
 	if (s_frameIsHiResTile)  // P0133
 	{
 		Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
-		if (gfxvk::PassState *pass = gfxvk::RendererPass(renderer, DX(context)))
+		if (gfx::PassState *pass = gfx::RendererPass(renderer, DX(context)))
 		{
-			gfxvk::Image *tile = reinterpret_cast<gfxvk::Image *>(store_143063C70);
-			gfxvk::CopyBackBuffer(pass, tile);
-			gfxvk::CopyImageToStaging(pass, reinterpret_cast<gfxvk::StagingTexture *>(store_143063C78), tile);
+			gfx::Image *tile = reinterpret_cast<gfx::Image *>(store_143063C70);
+			gfx::CopyBackBuffer(pass, tile);
+			gfx::CopyImageToStaging(pass, reinterpret_cast<gfx::StagingTexture *>(store_143063C78), tile);
 		}
 		Sys_LeaveCriticalSection(CRITSECT_DXCONTEXT);
-		if (!gfxvk::RendererFinishUnpresented(renderer))
+		if (!gfx::RendererFinishUnpresented(renderer))
 			Com_Printf(8, "^3The Vulkan renderer could not finish a screenshot tile's frame.\n");
 		SetEvent(store_143063C80);
 	}
 	else
 	{
-		gfxvk::StagingTexture *readback;
+		gfx::StagingTexture *readback;
 		const uint32_t framesBefore = renderer->device.frameNumber;
-		gfxvk::Image *copy = BeginBackBufferRead(renderer, &readback);
+		gfx::Image *copy = BeginBackBufferRead(renderer, &readback);
 		const long long start = FrameTiming_Now();
-		gfxvk::RendererPresent(renderer, Dvar_GetBool(r_vsync) || Dvar_GetBool(r_loadingScreen));
+		gfx::RendererPresent(renderer, Dvar_GetBool(r_vsync) || Dvar_GetBool(r_loadingScreen));
 		FrameTiming_Add(FRAME_TIMING_VK_PRESENT, start);
 		FrameTiming_SubmitDrawStats(renderer->immediatePass.stats);
 		renderer->immediatePass.stats = {};
@@ -297,7 +297,7 @@ void RB_SwapBuffers()
 		ShowWindow(DX(windows)[0].hwnd, SW_MINIMIZE);
 	// the display's own gamma ramp back once exclusive fullscreen is gone (RB_SetGammaRamp set it while held)
 	if (!renderer->device.exclusiveHeld)
-		gfxvk::Win32_RestoreGammaRamp(static_cast<HWND>(renderer->device.host.window));
+		gfx::Win32_RestoreGammaRamp(static_cast<HWND>(renderer->device.host.window));
 	// (NVIDIA stereo: the Vulkan build has no stereo handle)
 	DX(nvStereoActivated) = false;
 }
@@ -306,32 +306,32 @@ void RB_SwapBuffers()
 // it does only for states not used yet).
 void R_HW_ForceSamplerState(ID3D11DeviceContext *device, unsigned int samplerIndex, unsigned int samplerState)
 {
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
-	if (gfxvk::PassState *pass = gfxvk::RendererPass(renderer, device))
-		gfxvk::SetSampler(pass, samplerIndex, gfxvk::GetSamplerIndex(&renderer->samplers, static_cast<uint32_t>(Dvar_GetInt(r_texFilterQuality)), samplerState));
+	gfx::Renderer *renderer = gfx::g_renderer;
+	if (gfx::PassState *pass = gfx::RendererPass(renderer, device))
+		gfx::SetSampler(pass, samplerIndex, gfx::GetSamplerIndex(&renderer->samplers, static_cast<uint32_t>(Dvar_GetInt(r_texFilterQuality)), samplerState));
 }
 
 // 14072B330 (MP; ZM 140728EE0, SP 1405CC400), Vulkan: each of the pass's three state objects (vk_state.h) bound when it
 // isn't the cached one, the depth-stencil state with stencil reference 0.
 void R_SetState(GfxCmdBufState *state, const GfxStateBits *stateBits)
 {
-	gfxvk::PassState *pass = gfxvk::RendererPass(gfxvk::g_renderer, state->prim.device);
+	gfx::PassState *pass = gfx::RendererPass(gfx::g_renderer, state->prim.device);
 	if (state->blendState != stateBits->blendState)
 	{
 		if (pass != nullptr)
-			gfxvk::BindState(pass, reinterpret_cast<const gfxvk::StateObject *>(stateBits->blendState), 0);
+			gfx::BindState(pass, reinterpret_cast<const gfx::StateObject *>(stateBits->blendState), 0);
 		state->blendState = stateBits->blendState;
 	}
 	if (state->depthStencilState != stateBits->depthStencilState)
 	{
 		if (pass != nullptr)
-			gfxvk::BindState(pass, reinterpret_cast<const gfxvk::StateObject *>(stateBits->depthStencilState), 0);
+			gfx::BindState(pass, reinterpret_cast<const gfx::StateObject *>(stateBits->depthStencilState), 0);
 		state->depthStencilState = stateBits->depthStencilState;
 	}
 	if (state->rasterizerState != stateBits->rasterizerState)
 	{
 		if (pass != nullptr)
-			gfxvk::BindState(pass, reinterpret_cast<const gfxvk::StateObject *>(stateBits->rasterizerState), 0);
+			gfx::BindState(pass, reinterpret_cast<const gfx::StateObject *>(stateBits->rasterizerState), 0);
 		state->rasterizerState = stateBits->rasterizerState;
 	}
 }

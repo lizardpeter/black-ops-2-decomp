@@ -4,7 +4,7 @@
 // the Direct3D work; the faithful versions are in src/gfx_d3d/r_image_create.cpp, r_image_upload_native.cpp and
 // r_image_release.cpp.
 #define T6_SOURCE "gfx_d3d/r_image.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_pipeline_state_store.h"
 #include "gfx_d3d/r_image_create.h"
@@ -21,8 +21,8 @@ extern unsigned store_imageLoadedBytes;
 
 namespace {
 
-using gfxvk::SetTexture;
-using gfxvk::TextureOf;
+using gfx::SetTexture;
+using gfx::TextureOf;
 
 void Create(GfxImage *image, unsigned mapType, unsigned w, unsigned h, unsigned d, unsigned levels, unsigned flags,
 	unsigned format, const void *data)
@@ -32,9 +32,9 @@ void Create(GfxImage *image, unsigned mapType, unsigned w, unsigned h, unsigned 
 	image->height = static_cast<unsigned short>(h);
 	image->depth = static_cast<unsigned short>(d);
 	image->mapType = static_cast<unsigned char>(mapType);
-	gfxvk::EngineTextureDesc desc = {mapType, w, h, d, levels, flags, format};
-	SetTexture(image, gfxvk::CreateEngineTexture(&gfxvk::g_renderer->textures, &desc,
-		static_cast<const gfxvk::SubresourceData *>(data)));
+	gfx::EngineTextureDesc desc = {mapType, w, h, d, levels, flags, format};
+	SetTexture(image, gfx::CreateEngineTexture(&gfx::g_renderer->textures, &desc,
+		static_cast<const gfx::SubresourceData *>(data)));
 }
 
 }  // namespace
@@ -42,33 +42,33 @@ void Create(GfxImage *image, unsigned mapType, unsigned w, unsigned h, unsigned 
 // Store_DescribeImage2D's target and multisample flags are honoured (vk_texture.cpp)
 void Image_Create2DTexture_PC(GfxImage *image, unsigned w, unsigned h, unsigned levels, unsigned flags, unsigned fmt, const void *data)
 {
-	Create(image, gfxvk::ENGINE_MAP_2D, w & 0xFFFF, h & 0xFFFF, 1, levels, flags, fmt, data);
+	Create(image, gfx::ENGINE_MAP_2D, w & 0xFFFF, h & 0xFFFF, 1, levels, flags, fmt, data);
 }
 
 void Image_Create3DTexture_PC(GfxImage *image, unsigned w, unsigned h, unsigned d, unsigned levels, unsigned, unsigned fmt, const void *data)
 {
-	Create(image, gfxvk::ENGINE_MAP_3D, w & 0xFFFF, h & 0xFFFF, d & 0xFFFF, levels, 0, fmt, data);
+	Create(image, gfx::ENGINE_MAP_3D, w & 0xFFFF, h & 0xFFFF, d & 0xFFFF, levels, 0, fmt, data);
 }
 
 void Image_CreateCubeTexture_PC(GfxImage *image, unsigned w, unsigned levels, unsigned fmt, const void *data)
 {
-	Create(image, gfxvk::ENGINE_MAP_CUBE, w & 0xFFFF, w & 0xFFFF, 1, levels, 0, fmt, data);
+	Create(image, gfx::ENGINE_MAP_CUBE, w & 0xFFFF, w & 0xFFFF, 1, levels, 0, fmt, data);
 }
 
 // The faithful upload maps the volume one slice at a time; here the whole mip goes up at once.
 extern "C" void Store_ImageUploadVolume(GfxImage *image, unsigned format, unsigned mip, const unsigned char *pixels)
 {
-	gfxvk::UploadEngineTexture(&gfxvk::g_renderer->textures, TextureOf(image), format, 0, mip, pixels);
+	gfx::UploadEngineTexture(&gfx::g_renderer->textures, TextureOf(image), format, 0, mip, pixels);
 }
 
 extern "C" void Store_ImageUploadData(GfxImage *image, unsigned format, int face, int mip, const unsigned char *pixels)
 {
-	if (image->mapType == gfxvk::ENGINE_MAP_3D)
+	if (image->mapType == gfx::ENGINE_MAP_3D)
 	{
 		Store_ImageUploadVolume(image, format, static_cast<unsigned>(mip), pixels);
 		return;
 	}
-	gfxvk::UploadEngineTexture(&gfxvk::g_renderer->textures, TextureOf(image), format, static_cast<unsigned>(face),
+	gfx::UploadEngineTexture(&gfx::g_renderer->textures, TextureOf(image), format, static_cast<unsigned>(face),
 		static_cast<unsigned>(mip), pixels);
 }
 
@@ -80,11 +80,11 @@ void Image_Release(GfxImage *image)
 		store_imageTotalMemory[0] -= static_cast<unsigned>(image->cardMemory.platform[0]);
 		store_imageTotalMemory[1] -= static_cast<unsigned>(image->cardMemory.platform[1]);
 	}
-	gfxvk::Image *texture = TextureOf(image);
+	gfx::Image *texture = TextureOf(image);
 	if (texture != nullptr)
 	{
-		gfxvk::Renderer *renderer = gfxvk::g_renderer;
-		gfxvk::ReleaseEngineTexture(&renderer->textures, texture, renderer->device.frameNumber);
+		gfx::Renderer *renderer = gfx::g_renderer;
+		gfx::ReleaseEngineTexture(&renderer->textures, texture, renderer->device.frameNumber);
 		SetTexture(image, nullptr);
 		memset(&image->cardMemory, 0, sizeof(image->cardMemory));
 	}

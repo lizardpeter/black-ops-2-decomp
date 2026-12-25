@@ -425,7 +425,7 @@ def main():
         if native_renderer:
             flags.append("-DT6_STORE_RENDERER_NATIVE")
         if vulkan:
-            flags += ["-DT6_VULKAN", f"-isystem{vulkan_headers(BUILD)}"]
+            flags += ["-DT6_VULKAN", "-DT6_EXPLICIT", f"-isystem{vulkan_headers(BUILD)}"]
         if build == "t6zm_msstore":
             flags.append("-DT6_STORE_ZM")
         if build == "t6sp_msstore":

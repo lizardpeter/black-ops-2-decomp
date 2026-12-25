@@ -2,7 +2,7 @@
 // functions (src/gfx_d3d/r_workercmds_store.cpp) without their constant buffer and topology binds (the renderer binds
 // constants per draw and topology is pipeline state), finishing their command lists as the renderer's (vk_pass.h).
 #define T6_SOURCE "gfx_d3d/r_workercmds.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #define T6_GFX_ENGINE_HELPERS
 #include "enhanced/gfx_vk/engine_objects.h"

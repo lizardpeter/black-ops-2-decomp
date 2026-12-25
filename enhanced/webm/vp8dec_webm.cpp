@@ -4,7 +4,7 @@
 // texture's pitch, and WebM_Clear's chroma is clamped where it should be (bugs.tsv B0088 to B0093).
 // The faithful file is src/webm/vp8dec_webm_store.cpp.
 #define T6_SOURCE "WebM/vp8dec_webm.cpp"
-#if defined(T6_STORE) && !defined(T6_VULKAN)  // the Vulkan renderer's are in enhanced/gfx_vk/vp8dec_webm.cpp
+#if defined(T6_STORE) && !defined(T6_EXPLICIT)  // the Vulkan renderer's are in enhanced/gfx_vk/vp8dec_webm.cpp
 #include "gfx_d3d/r_store_local.h"
 #include "t6_static.h"
 #include "webm/video_capture_store.h"

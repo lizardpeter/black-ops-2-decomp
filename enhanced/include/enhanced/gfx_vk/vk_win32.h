@@ -1,13 +1,13 @@
 // enhanced/include/enhanced/gfx_vk/vk_win32.h: the game's side of the Vulkan device layer on Windows: the loader
 // (vulkan-1.dll), the surface for the game's window, and the exclusive fullscreen request for a monitor.
 #pragma once
-#if defined(T6_VULKAN) && defined(_WIN32)
+#if defined(T6_EXPLICIT) && defined(_WIN32)
 #include <windows.h>
 #include "enhanced/gfx_vk/vk_device.h"
 #include "enhanced/gfx_vk/vk_display_modes.h"
 #include <vulkan/vulkan_win32.h>
 
-namespace gfxvk {
+namespace gfx {
 
 // Fills `host` for the game: loads vulkan-1.dll and finds its entry point, names the Win32 surface extensions and
 // sets the surface up for `window`. False, with a message, on a machine without a Vulkan loader.
@@ -61,5 +61,5 @@ uint32_t Win32_RefreshRates(HMONITOR monitor, uint32_t width, uint32_t height, u
 // PCI vendor id from the DeviceID's VEN_xxxx (0 when there is none or it isn't PCI).
 uint32_t Win32_PrimaryAdapter(char *description, size_t size);
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif

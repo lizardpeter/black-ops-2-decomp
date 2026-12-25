@@ -2,7 +2,7 @@
 // faithful file (src/gfx_d3d/jpeg_screenshot_store.cpp) with the staging copy's map the renderer's. Its original
 // functions that need no change are declared, not repeated.
 #define T6_SOURCE "gfx_d3d/jpeg_screenshot.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/jpeg_screenshot.h"
 #include "gfx_d3d/r_pipeline_state_store.h"  // GfxImage, for engine_objects.h
@@ -41,7 +41,7 @@ void HiResScreenshot_draw(int x,int y)
     EnterCriticalSection(&s_criticalSectionDxDevice);
     // Vulkan: the staging copy is mapped for its whole life, and the render thread waited for the copy's frame
     // before setting the event, so the Map (D3D11_MAP_READ, which waits for the copy) hands out its memory and pitch
-    const auto *const staging=reinterpret_cast<const gfxvk::StagingTexture *>(store_143063C78);
+    const auto *const staging=reinterpret_cast<const gfx::StagingTexture *>(store_143063C78);
     D3D11_MAPPED_SUBRESOURCE mapped={};
     mapped.pData=staging->buffer.memory.mapped;
     mapped.RowPitch=staging->rowPitch;

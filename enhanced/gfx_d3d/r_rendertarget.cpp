@@ -4,7 +4,7 @@
 // these targets, so the stop is the renderer's fatal start-up error (R_FatalInitError).
 // It also makes a target of its own for the bloom (P0124, B0205; include/enhanced/render_targets.h).
 #define T6_SOURCE "gfx_d3d/r_rendertarget.cpp"
-#if defined(T6_STORE) && !defined(T6_VULKAN)
+#if defined(T6_STORE) && !defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "gfx_d3d/r_extra_cam_targets.h"
 #include "gfx_d3d/r_image_create.h"

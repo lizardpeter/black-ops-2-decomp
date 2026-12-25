@@ -5,7 +5,7 @@
 // Release). The faithful versions are in src/gfx_d3d/r_rendertarget_store.cpp, r_render_target_create.cpp,
 // r_extra_cam_targets.cpp and r_image_release.cpp.
 #define T6_SOURCE "gfx_d3d/r_rendertarget.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "enhanced/render_targets.h"
 #include "gfx_d3d/r_store_local.h"
 #include "gfx_d3d/r_extra_cam_targets.h"
@@ -26,42 +26,42 @@ extern unsigned long long store_renderTargetShutdownState;
 
 namespace {
 
-gfxvk::Renderer *R() { return gfxvk::g_renderer; }
+gfx::Renderer *R() { return gfx::g_renderer; }
 
-gfxvk::TargetView *View(gfxvk::Image *image, unsigned format, unsigned mip)
+gfx::TargetView *View(gfx::Image *image, unsigned format, unsigned mip)
 {
-	return gfxvk::CreateTargetView(&R()->targets, image, format, mip);
+	return gfx::CreateTargetView(&R()->targets, image, format, mip);
 }
 
 void Retain(void *view)
 {
-	gfxvk::RetainTargetView(&R()->targets, gfxvk::TargetOf(view));
+	gfx::RetainTargetView(&R()->targets, gfx::TargetOf(view));
 }
 
 void Release(void *view)
 {
-	gfxvk::ReleaseTargetView(&R()->targets, gfxvk::TargetOf(view), gfxvk::ReleaseFrame());
+	gfx::ReleaseTargetView(&R()->targets, gfx::TargetOf(view), gfx::ReleaseFrame());
 }
 
 // The depth texture a sized target draws into (CreateTexture2D with no GfxImage): one mip, the typeless family's
 // resource format, depth-stencil and (`sampled`) shader resource.
-gfxvk::Image *DepthTexture(unsigned width, unsigned height, unsigned format, unsigned samples, bool sampled)
+gfx::Image *DepthTexture(unsigned width, unsigned height, unsigned format, unsigned samples, bool sampled)
 {
-	gfxvk::ImageDesc desc = {};
-	desc.type = gfxvk::IMAGE_2D;
+	gfx::ImageDesc desc = {};
+	desc.type = gfx::IMAGE_2D;
 	desc.width = width;
 	desc.height = height;
 	desc.depth = 1;
 	desc.mips = 1;
 	desc.dxgiFormat = format;
 	desc.samples = samples;
-	desc.usage = gfxvk::IMAGE_DEPTH_TARGET | (sampled ? gfxvk::IMAGE_SAMPLED : 0u);
-	return gfxvk::CreateStoreImage(&R()->textures, &desc);
+	desc.usage = gfx::IMAGE_DEPTH_TARGET | (sampled ? gfx::IMAGE_SAMPLED : 0u);
+	return gfx::CreateStoreImage(&R()->textures, &desc);
 }
 
-void ReleaseTexture(gfxvk::Image *image)
+void ReleaseTexture(gfx::Image *image)
 {
-	gfxvk::ReleaseEngineTexture(&R()->textures, image, gfxvk::ReleaseFrame());
+	gfx::ReleaseEngineTexture(&R()->textures, image, gfx::ReleaseFrame());
 }
 
 // The faithful R_ShutdownRenderTargets' and R_ShutdownExtraCamRenderTargets' release of one slot.
@@ -96,7 +96,7 @@ extern "C" void Store_ImageSetupRenderTarget(int index, unsigned width, unsigned
 	else if (!strcmp(name, "$ssao_csz") || !strcmp(name, "$dof_scene_fp16"))
 		flags = 0x30001;
 	Store_ImageSetup(image, width, height, 1, flags, format, nullptr);
-	gfxvk::Image *const texture = gfxvk::TextureOf(image);
+	gfx::Image *const texture = gfx::TextureOf(image);
 	if (!colorTarget)
 		target->depthView = texture != nullptr ? View(texture, format, 0) : nullptr;
 	else
@@ -117,7 +117,7 @@ static void MakeBloomSource(unsigned short width)
 	image.name = "$bloom_mip0";
 	image.category = 5;  // as Image_AllocProg gives the other targets
 	Store_ImageSetup(&image, width, BLOOM_SOURCE_LINES, 1, 0x20003, 0xa, nullptr);
-	gfxvk::Image *const texture = gfxvk::TextureOf(&image);
+	gfx::Image *const texture = gfx::TextureOf(&image);
 	if (texture == nullptr)
 		return;
 	target.colorView = View(texture, 0xa, 0);
@@ -131,7 +131,7 @@ extern "C" void Store_InitSizedTargetWithDepth(int index, int w, int h, unsigned
 {
 	Store_ImageSetupRenderTarget(index, static_cast<unsigned short>(w <= 1 ? 1 : w), static_cast<unsigned short>(h <= 1 ? 1 : h), format, 1, target);
 	const unsigned depthFormat = store_depthTextureFormat;
-	gfxvk::Image *const depth = DepthTexture(static_cast<unsigned>(w), static_cast<unsigned>(h), depthFormat, 1, false);
+	gfx::Image *const depth = DepthTexture(static_cast<unsigned>(w), static_cast<unsigned>(h), depthFormat, 1, false);
 	target->depthView = View(depth, depthFormat, 0);
 	ReleaseTexture(depth);
 }
@@ -162,7 +162,7 @@ void R_InitSizedRenderTargetImage(int imageProgType, int fullscreen, int picmip,
 			texFmt = 0x2Cu;
 		else if (depthFmt == 0x14u)
 			texFmt = 0x13u;
-		gfxvk::Image *const depth = DepthTexture(w, h, texFmt, useMsaa ? msType : 1u, true);
+		gfx::Image *const depth = DepthTexture(w, h, texFmt, useMsaa ? msType : 1u, true);
 		target->depthView = View(depth, depthFmt, 0);
 		ReleaseTexture(depth);
 	}
@@ -181,7 +181,7 @@ void R_InitSizedRenderTargetImage(int imageProgType, int fullscreen, int picmip,
 // 140752200, Vulkan: one of the 32 streaming scratch images, remade at the size asked for with `initialData` (rows
 // of width * 4 bytes, R8G8B8A8_UNORM). Only a texture made here is released (P0137, B0231): the image starts with the
 // default image's, which isn't its own.
-static gfxvk::Image *s_tempTargetTextures[32];
+static gfx::Image *s_tempTargetTextures[32];
 
 GfxImage *R_AllocateTempRenderTarget(unsigned short width, unsigned short height, const void *initialData)
 {
@@ -200,12 +200,12 @@ GfxImage *R_AllocateTempRenderTarget(unsigned short width, unsigned short height
 	GfxImage *image = s_tempRenderTargets[slot].image;
 	image->width = width;
 	image->height = height;
-	if (gfxvk::TextureOf(image) != nullptr && gfxvk::TextureOf(image) == s_tempTargetTextures[slot])
-		ReleaseTexture(gfxvk::TextureOf(image));
-	const gfxvk::EngineTextureDesc desc = {gfxvk::ENGINE_MAP_2D, image->width, image->height, 1, 1, 0, 28};
-	const gfxvk::SubresourceData data = {initialData, static_cast<uint32_t>(width) * 4u, 0};
-	gfxvk::SetTexture(image, gfxvk::CreateEngineTexture(&R()->textures, &desc, initialData != nullptr ? &data : nullptr));
-	s_tempTargetTextures[slot] = gfxvk::TextureOf(image);
+	if (gfx::TextureOf(image) != nullptr && gfx::TextureOf(image) == s_tempTargetTextures[slot])
+		ReleaseTexture(gfx::TextureOf(image));
+	const gfx::EngineTextureDesc desc = {gfx::ENGINE_MAP_2D, image->width, image->height, 1, 1, 0, 28};
+	const gfx::SubresourceData data = {initialData, static_cast<uint32_t>(width) * 4u, 0};
+	gfx::SetTexture(image, gfx::CreateEngineTexture(&R()->textures, &desc, initialData != nullptr ? &data : nullptr));
+	s_tempTargetTextures[slot] = gfx::TextureOf(image);
 	return image;
 }
 
@@ -218,16 +218,16 @@ void R_ShareRenderTargetMip(int imageProgType, StoreRenderTarget *target, GfxIma
 	target->image = Image_AllocProg(imageProgType, 5, 0);
 	target->width = w;
 	target->height = h;
-	gfxvk::Image *const source = gfxvk::TextureOf(sourceImage);
+	gfx::Image *const source = gfx::TextureOf(sourceImage);
 	target->colorView = View(source, format, mipLevel);
-	gfxvk::SetTexture(target->image, gfxvk::CreateEngineTextureView(&R()->textures, source, format, mipLevel, 1));
+	gfx::SetTexture(target->image, gfx::CreateEngineTextureView(&R()->textures, source, format, mipLevel, 1));
 }
 
 // 1407529A0, Vulkan: the target's depth buffer, every mip, as a texture.
 GfxImage *R_CreateDepthReadImage(int imageProgType, StoreRenderTarget *target)
 {
 	GfxImage *image = Image_AllocProg(imageProgType, 5, 0);
-	gfxvk::TargetView *const depth = gfxvk::TargetOf(target->depthView);
+	gfx::TargetView *const depth = gfx::TargetOf(target->depthView);
 	unsigned srvFmt = depth != nullptr ? depth->dxgiFormat : 0u;
 	if (srvFmt == 0x28u)
 		srvFmt = 0x29u;
@@ -235,7 +235,7 @@ GfxImage *R_CreateDepthReadImage(int imageProgType, StoreRenderTarget *target)
 		srvFmt = 0x2Eu;
 	else if (srvFmt == 0x14u)
 		srvFmt = 0x15u;
-	gfxvk::SetTexture(image, depth != nullptr ? gfxvk::CreateEngineTextureView(&R()->textures, depth->image, srvFmt, 0, 0) : nullptr);
+	gfx::SetTexture(image, depth != nullptr ? gfx::CreateEngineTextureView(&R()->textures, depth->image, srvFmt, 0, 0) : nullptr);
 	image->width = target->width;
 	image->height = target->height;
 	image->depth = 1;
@@ -249,9 +249,9 @@ void R_InitRenderTargets()
 {
 	store_renderTargets[2].width = static_cast<unsigned short>(vidConfig.displayWidth);
 	store_renderTargets[2].height = static_cast<unsigned short>(vidConfig.displayHeight);
-	gfxvk::Renderer *const renderer = R();
+	gfx::Renderer *const renderer = R();
 	DX(windows)[0].swapChain = DX(swapChain);
-	store_renderTargets[2].colorView = gfxvk::CreateBackBufferView(&renderer->targets, vidConfig.displayWidth,
+	store_renderTargets[2].colorView = gfx::CreateBackBufferView(&renderer->targets, vidConfig.displayWidth,
 		vidConfig.displayHeight, renderer->device.swapchain.format);
 	DX(windows)[0].view = static_cast<ID3D11View *>(store_renderTargets[2].colorView);
 	if (g_allocateMinimalResources)
@@ -261,7 +261,7 @@ void R_InitRenderTargets()
 	else
 	{
 		// R24G8_TYPELESS, one sample, a depth-stencil target, seen as D24_UNORM_S8_UINT
-		gfxvk::Image *const texture = DepthTexture(vidConfig.displayWidth, vidConfig.displayHeight, 0x2Cu, 1, false);
+		gfx::Image *const texture = DepthTexture(vidConfig.displayWidth, vidConfig.displayHeight, 0x2Cu, 1, false);
 		store_renderTargets[2].depthView = View(texture, 0x2Du, 0);
 		ReleaseTexture(texture);
 	}
@@ -313,8 +313,8 @@ void R_InitRenderTargets()
 	{
 		// the scene target read as sRGB, every mip
 		GfxImage *const image = Image_AllocProg(24, 5, 0);
-		gfxvk::TargetView *const scene = gfxvk::TargetOf(store_renderTargets[4].colorView);
-		gfxvk::SetTexture(image, scene != nullptr ? gfxvk::CreateEngineTextureView(&renderer->textures, scene->image, 0x1Du, 0, 0) : nullptr);
+		gfx::TargetView *const scene = gfx::TargetOf(store_renderTargets[4].colorView);
+		gfx::SetTexture(image, scene != nullptr ? gfx::CreateEngineTextureView(&renderer->textures, scene->image, 0x1Du, 0, 0) : nullptr);
 		image->width = store_renderTargets[4].width;
 		image->height = store_renderTargets[4].height;
 		image->depth = 1;

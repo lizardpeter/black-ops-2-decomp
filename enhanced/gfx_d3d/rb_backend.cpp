@@ -55,7 +55,7 @@ extern HANDLE store_143063C80;
 
 static bool s_frameIsHiResTile;  // P0133 (B0181): the render thread's frame draws a high-resolution screenshot's tile
 
-#ifndef T6_VULKAN  // the Vulkan renderer presents through its own device (enhanced/gfx_vk/rb_backend.cpp)
+#ifndef T6_EXPLICIT  // the Vulkan renderer presents through its own device (enhanced/gfx_vk/rb_backend.cpp)
 // Presents the frame (P0005): tearing allowed when the swap chain allows it (a flip-model one), without v-sync, in a
 // window; the render targets bound before a flip-model present are bound again after it.
 HRESULT R_Present(IDXGISwapChain *swapChain, UINT syncInterval)
@@ -169,7 +169,7 @@ void RB_SwapBuffers()
 	DX(nvStereoActivated) = false;
 }
 
-#endif  // !T6_VULKAN
+#endif  // !T6_EXPLICIT
 
 // ---- the render thread ---------------------------------------------------------------------------------------------
 extern HANDLE store_144070008;
@@ -200,7 +200,7 @@ static bool s_frameSignalled;
 
 // The frame's uploads before it is drawn, and the swap chain's resize: the renderer's own (the Vulkan renderer's are in
 // enhanced/gfx_vk/rb_backend.cpp); the loop below is shared.
-#ifndef T6_VULKAN
+#ifndef T6_EXPLICIT
 bool R_HasSwapChain()
 {
 	return DX(swapChain) != 0;
@@ -275,7 +275,7 @@ void RB_ResizeBuffers()
 	DX(doResizeBuffers) = false;
 }
 
-#endif  // !T6_VULKAN
+#endif  // !T6_EXPLICIT
 
 // src: Store 140736CD0 RB_RenderThread. Enhanced: its resize (RB_ResizeBuffers above), and with nothing to do it
 // blocks in Sys_RendererWaitForWork (P0008) where the original yielded with Sleep(0) and polled again.

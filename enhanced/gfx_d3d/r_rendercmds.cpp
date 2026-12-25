@@ -94,11 +94,11 @@ bool R_HandedHiResTile()
 void R_ToggleSmpFrameCmd(unsigned int type)
 {
 	long long start = FrameTiming_Now();
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 	R_VkHandOffWaits(false);
 #endif
 	Sys_WaitRenderer();
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 	R_VkHandOffWaits(true);
 #endif
 	FrameTiming_Add(FRAME_TIMING_WAIT_RENDERER, start);
@@ -107,19 +107,19 @@ void R_ToggleSmpFrameCmd(unsigned int type)
 	FrameTiming_Add(FRAME_TIMING_WAIT_JOBS, start);
 	R_UpdateSkinCacheUsage();
 	// the render thread holds this through its present call
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 	start = FrameTiming_Now();
 	R_VkHandOffWaits(false);
 #endif
 	Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 	R_VkHandOffWaits(true);
 	FrameTiming_Add(FRAME_TIMING_WAIT_RENDERER, start);
 #endif
 	GfxBackEndData *data = frontEndDataOut;
 	s_handedHiResTile = s_hiResShot.active;
 	R_ToggleSmpFrame();
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 	R_VkFrameHandedOver();  // P0166
 #endif
 	Sys_WakeRenderer(data);

@@ -15,7 +15,7 @@
 #include "qcommon/qcommon.h"
 #include "client/client.h"
 #include "t6_static.h"
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_renderer.h"
 #endif
 
@@ -72,7 +72,7 @@ void Com_Quit_f();                          // 1403A5EE0
 void Cbuf_AddText(LocalClientNum_t localClientNum,const char *text);  // 140391460
 extern "C" int _snprintf(char *buffer,size_t count,const char *format,...);  // 140101390
 void R_SetFullscreenOutput();               // 140720E00
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 void R_VkRequestFullscreen(bool enter);     // enhanced/gfx_vk/r_init.cpp
 #endif
 void R_CheckVidRestartDvars();              // 140720F70
@@ -142,11 +142,11 @@ LRESULT WINAPI MainWndProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPARAM lParam)
             GetClientRect(hWnd,&client);
             if(client.top!=0 || client.bottom!=0){
                 BOOL inFullscreen;
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
                 // the display not held (IDXGISwapChain::GetFullscreenState's answer): taken again
                 (void)inFullscreen;
-                if(fullscreen==1 && store_rendererInitialized && gfxvk::g_renderer!=nullptr && !DX(ignoreResize)
-                    && !gfxvk::g_renderer->device.exclusiveHeld
+                if(fullscreen==1 && store_rendererInitialized && gfx::g_renderer!=nullptr && !DX(ignoreResize)
+                    && !gfx::g_renderer->device.exclusiveHeld
                     && r_fullscreen!=nullptr && Dvar_GetInt(r_fullscreen)==1)
                     R_SetFullscreenOutput();
 #else
@@ -180,10 +180,10 @@ LRESULT WINAPI MainWndProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPARAM lParam)
             GfxWindowParms wndParms;
             R_SetWndParms(&wndParms);
             wndParms.hwnd=DX(windows)[0].hwnd;
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
             // SetFullscreenState(FALSE): asked of the render thread, which owns the swapchain (made before its next
             // frame). With no renderer there is nothing to leave (the faithful call has no check: B0110).
-            if(gfxvk::g_renderer!=nullptr)
+            if(gfx::g_renderer!=nullptr)
                 R_VkRequestFullscreen(false);
 #else
             // P0038 (B0110): only a swap chain that exists leaves fullscreen (before it is made, or after

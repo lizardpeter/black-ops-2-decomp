@@ -6,11 +6,14 @@
 // - CAMERA_LATCH_GPU: by a one-invocation compute shader recorded just ahead of the view (BeginLatch), which reads the
 //   mouse's totals from memory the raw input thread keeps writing after the frame was submitted.
 #pragma once
+#ifdef T6_D3D12
+#include "enhanced/gfx_dx12/dx_latch.h"  // the Direct3D 12 renderer's
+#endif
 #ifdef T6_VULKAN
 #include "enhanced/camera_latch.h"
 #include "enhanced/gfx_vk/vk_resources.h"
 
-namespace gfxvk {
+namespace gfx {
 
 struct CameraLatch
 {
@@ -39,5 +42,5 @@ void FinishLatch(CameraLatch *latch, uint32_t slot);
 // What a draw's camera block is, for CameraLatchMode `mode` (CAMERA_LATCH_OFF: the identity) in frame slot `slot`.
 VkDescriptorBufferInfo LatchBinding(const CameraLatch *latch, uint32_t slot, uint32_t mode);
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

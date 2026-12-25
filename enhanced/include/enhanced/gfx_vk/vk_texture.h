@@ -14,10 +14,10 @@
 //
 // Freestanding: no C++ library, no allocation beyond the device's.
 #pragma once
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_resources.h"
 
-namespace gfxvk {
+namespace gfx {
 
 enum : uint32_t { TEXTURE_POOL_SIZE = 32768, TEXTURE_RELEASE_QUEUE = 8192 };
 
@@ -102,9 +102,6 @@ struct TextureStore
 };
 
 void InitTextureStore(TextureStore *store, Resources *resources, uint32_t msaaSamples);
-// The most samples the device's colour and depth targets both take that is no more than `wanted` (1 if none is):
-// Direct3D 11 hardware takes 2, 4 and 8 for the engine's formats, a Vulkan device may not (lavapipe takes 1 and 4).
-uint32_t SupportedSamples(const Device *device, uint32_t wanted);
 // The GPU must be idle: destroys every image still alive.
 void DestroyTextureStore(TextureStore *store);
 
@@ -168,5 +165,5 @@ uint32_t TakeDynamicUploads(TextureStore *store, DynamicUpload *uploads, uint32_
 // until then. Safe from any thread.
 void ReleaseStagingTexture(TextureStore *store, StagingTexture *texture, uint32_t frame);
 
-}  // namespace gfxvk
-#endif  // T6_VULKAN
+}  // namespace gfx
+#endif  // T6_EXPLICIT

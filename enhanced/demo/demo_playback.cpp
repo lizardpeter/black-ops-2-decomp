@@ -21,7 +21,7 @@
 #include "cgame_mp/cg_local_mp.h"
 #include "demo/demo.h"
 #include "ui/ui.h"
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "gfx_d3d/r_pipeline_state_store.h"  // GfxImage, for engine_objects.h
 #include "enhanced/gfx_vk/vk_renderer.h"
 #include "enhanced/gfx_vk/engine_objects.h"
@@ -196,15 +196,15 @@ bool Demo_HiResScreenshotInternal(LocalClientNum_t localClientNum,int height,int
                 const float progress=static_cast<float>(tileIndex)*invTileCount;
                 ++tileIndex;
                 if(store_143063C78==nullptr){
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
                     // Vulkan: the tile the frame is copied into (R8G8B8A8_UNORM, render target 2's size) and the
                     // staging texture it is read back through
-                    gfxvk::TextureStore *const textures=&gfxvk::g_renderer->textures;
-                    const gfxvk::ImageDesc desc={gfxvk::IMAGE_2D,store_renderTargets[2].width,store_renderTargets[2].height,
-                        1,1,0x1C,1,gfxvk::IMAGE_SAMPLED};
-                    store_143063C70=reinterpret_cast<ID3D11Resource *>(gfxvk::CreateStoreImage(textures,&desc));
+                    gfx::TextureStore *const textures=&gfx::g_renderer->textures;
+                    const gfx::ImageDesc desc={gfx::IMAGE_2D,store_renderTargets[2].width,store_renderTargets[2].height,
+                        1,1,0x1C,1,gfx::IMAGE_SAMPLED};
+                    store_143063C70=reinterpret_cast<ID3D11Resource *>(gfx::CreateStoreImage(textures,&desc));
                     store_143063C78=reinterpret_cast<ID3D11Resource *>(
-                        gfxvk::CreateReadbackTexture(textures,desc.width,desc.height,0x1C));
+                        gfx::CreateReadbackTexture(textures,desc.width,desc.height,0x1C));
 #else
                     D3D11_TEXTURE2D_DESC desc;
                     desc.Width=store_renderTargets[2].width;
@@ -278,15 +278,15 @@ bool Demo_HiResScreenshotInternal(LocalClientNum_t localClientNum,int height,int
             }
         }
         // jpeg_screenshot_done
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
         // Vulkan: both given back once the frame that last copied into them has finished
         if(store_143063C70!=nullptr)
-            gfxvk::ReleaseEngineTexture(&gfxvk::g_renderer->textures,
-                reinterpret_cast<gfxvk::Image *>(store_143063C70),gfxvk::ReleaseFrame());
+            gfx::ReleaseEngineTexture(&gfx::g_renderer->textures,
+                reinterpret_cast<gfx::Image *>(store_143063C70),gfx::ReleaseFrame());
         store_143063C70=nullptr;
         if(store_143063C78!=nullptr)
-            gfxvk::ReleaseStagingTexture(&gfxvk::g_renderer->textures,
-                reinterpret_cast<gfxvk::StagingTexture *>(store_143063C78),gfxvk::ReleaseFrame());
+            gfx::ReleaseStagingTexture(&gfx::g_renderer->textures,
+                reinterpret_cast<gfx::StagingTexture *>(store_143063C78),gfx::ReleaseFrame());
         store_143063C78=nullptr;
 #else
         if(store_143063C70!=nullptr)

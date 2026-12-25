@@ -6,7 +6,7 @@
 //   original has 2.875 for two of the four rows.
 // - B0205: above 720 lines the scene is brought to 720 first, so the first pass misses no pixel and glows don't flicker.
 // The rest is src/gfx_d3d/rb_postfx_store.cpp. The Vulkan renderer's is in enhanced/gfx_vk/rb_postfx.cpp.
-#if defined(T6_STORE) && !defined(T6_VULKAN)
+#if defined(T6_STORE) && !defined(T6_EXPLICIT)
 #define T6_SOURCE "gfx_d3d/rb_postfx.cpp"
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/render_targets.h"

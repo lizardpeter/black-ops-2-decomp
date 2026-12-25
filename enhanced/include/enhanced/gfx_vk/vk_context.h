@@ -13,10 +13,13 @@
 //
 // A context belongs to the one thread recording it. Freestanding: no C++ library.
 #pragma once
+#ifdef T6_D3D12
+#include "enhanced/gfx_dx12/dx_context.h"  // the Direct3D 12 renderer's
+#endif
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_resources.h"
 
-namespace gfxvk {
+namespace gfx {
 
 enum ContextKind : uint32_t
 {
@@ -69,6 +72,14 @@ void DestroyContext(CommandContext *context);
 // passes null. The immediate context ignores `pass`. Null on failure.
 VkCommandBuffer BeginContext(CommandContext *context, uint32_t slot, const PassFormats *pass);
 bool EndContext(CommandContext *context);
+// What an ended immediate context recorded, in the order to submit it.
+inline const VkCommandBuffer *ContextCommands(const CommandContext *context, uint32_t *count)
+{
+	*count = 1;
+	return &context->commands[context->slot];
+}
+// The command buffer being recorded.
+inline VkCommandBuffer CurrentCommands(const CommandContext *context) { return context->commands[context->slot]; }
 
 // `size` bytes of constant memory for this frame: where to write them, and the buffer and offset to bind.
 struct Constants
@@ -79,5 +90,5 @@ struct Constants
 };
 bool AllocateConstants(CommandContext *context, VkDeviceSize size, Constants *constants);
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

@@ -8,7 +8,7 @@
 // - B0056: a restart of the renderer keeps the brightness;
 // - B0082, B0083: the shutdown checks what it releases, and forgets what it frees.
 // The Vulkan renderer's are in enhanced/gfx_vk/r_init.cpp.
-#if defined(T6_STORE) && !defined(T6_VULKAN)
+#if defined(T6_STORE) && !defined(T6_EXPLICIT)
 #define T6_SOURCE "gfx_d3d/r_init.cpp"
 
 #include "gfx_d3d/r_dx.h"

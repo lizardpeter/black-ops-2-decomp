@@ -16,10 +16,14 @@
 // Shaders and layouts come from fixed pools; compiling uses one arena under the store's lock (the engine loads zones
 // on several threads). Freestanding: no C++ library, no allocation beyond the arena the caller gives.
 #pragma once
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_pipeline.h"
 
-namespace gfxvk {
+namespace gfx {
+
+struct Shader;
+struct ShaderStore;
+struct VertexElement;
 
 enum : uint32_t { SHADER_POOL_SIZE = 16384, LAYOUT_POOL_SIZE = 16384, SIGNATURE_MAX = 32 };
 
@@ -34,13 +38,19 @@ struct SignatureElement
 	uint8_t mask;
 };
 
+// The API's part: the shader made from its bytecode (`info` and the handles), and the handles' end.
+bool CompileEngineShader(ShaderStore *store, const void *dxbc, size_t size, ShaderStage stage, Shader *shader);
+void DestroyEngineShader(Device *device, Shader *shader);
+// One attribute of a layout: a shader input fed from a declaration's element. False for a format it can't have.
+bool AddVertexAttribute(VertexLayout *layout, const SignatureElement &input, const VertexElement &element);
+
 // Reads a DXBC container's input signature. False when the container has none or is malformed.
 bool ReadInputSignature(const void *dxbc, size_t size, SignatureElement *elements, uint32_t max, uint32_t *count);
 
 struct Shader
 {
-	VkShaderModule module;
-	VkShaderModule modelModule;  // optional vertex variant, indexed by InstanceIndex
+	ShaderHandle module;
+	ShaderHandle modelModule;  // optional vertex variant, indexed by InstanceIndex
 	ShaderInterface info;
 	uint32_t inputCount;                       // vertex shaders: the input signature
 	SignatureElement inputs[SIGNATURE_MAX];
@@ -88,5 +98,5 @@ bool BuildVertexLayout(const VertexElement *elements, uint32_t count, const Shad
 VertexLayout *CreateEngineVertexLayout(ShaderStore *store, const VertexElement *elements, uint32_t count, const Shader *vertexShader);
 void ReleaseEngineVertexLayout(ShaderStore *store, VertexLayout *layout);
 
-}  // namespace gfxvk
-#endif  // T6_VULKAN
+}  // namespace gfx
+#endif  // T6_EXPLICIT

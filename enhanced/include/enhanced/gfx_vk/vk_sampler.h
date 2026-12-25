@@ -10,10 +10,13 @@
 //
 // Freestanding: no C++ library, no allocation.
 #pragma once
+#ifdef T6_D3D12
+#include "enhanced/gfx_dx12/dx_pipeline.h"  // the Direct3D 12 renderer's
+#endif
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_device.h"
 
-namespace gfxvk {
+namespace gfx {
 
 enum : uint32_t { SAMPLER_QUALITIES = 3, SAMPLER_STATES = 256, SAMPLER_MAX_UNIQUE = 64 };
 
@@ -45,5 +48,5 @@ inline VkSampler GetSampler(const SamplerTable *table, uint32_t quality, uint32_
 	return table->unique[GetSamplerIndex(table, quality, samplerState)];
 }
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

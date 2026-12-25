@@ -1,7 +1,7 @@
 // WebM/WebM_camera_pc.cpp, Store build, enhanced (Direct3D; the Vulkan renderer's copy is
 // enhanced/gfx_vk/webm_camera_pc.cpp): turning the camera on.
 #define T6_SOURCE "WebM/WebM_camera_pc.cpp"
-#if defined(T6_STORE) && !defined(T6_VULKAN)
+#if defined(T6_STORE) && !defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "webm/video_capture_store.h"
 #include <stddef.h>

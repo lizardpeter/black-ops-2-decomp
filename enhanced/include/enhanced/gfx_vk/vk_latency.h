@@ -12,13 +12,16 @@
 // Frames are named by numbers the caller counts up, one per LatencySleep. The game's own frame is the one passed to
 // LatencyMark from its thread; the frame the render thread is drawing, submitting and presenting is Latency::drawn.
 #pragma once
+#ifdef T6_D3D12
+#include "enhanced/gfx_dx12/dx_device.h"  // the Direct3D 12 renderer's
+#endif
 #ifdef T6_VULKAN
 #ifndef VK_NO_PROTOTYPES
 #define VK_NO_PROTOTYPES
 #endif
 #include <vulkan/vulkan_core.h>
 
-namespace gfxvk {
+namespace gfx {
 
 struct Device;
 
@@ -132,5 +135,5 @@ struct LatencyPresent
 void LatencyBeforePresent(Device *device, LatencyPresent *chain, VkPresentInfoKHR *present);
 void LatencyAfterPresent(Device *device);
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

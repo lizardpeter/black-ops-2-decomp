@@ -5,7 +5,7 @@
 
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 enum : uint32_t { MAX_BARRIERS = 64 };
@@ -877,5 +877,5 @@ void ExecuteCommandList(PassState *immediate, PassState *worker)
 	worker->localOverflow = 0;
 }
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

@@ -6,7 +6,7 @@
 
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 const VkDeviceSize DEFAULT_BLOCK_SIZE = 64ull << 20;
@@ -252,5 +252,5 @@ void Free(Allocator *allocator, Allocation *allocation)
 	}
 }
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

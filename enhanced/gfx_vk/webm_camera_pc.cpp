@@ -2,7 +2,7 @@
 // file (src/webm/webm_camera_pc_store.cpp) with the texture the renderer's CPU-writable one (vk_texture.h); its
 // DirectShow calls are unchanged. Its original functions that need no change are declared, not repeated.
 #define T6_SOURCE "WebM/WebM_camera_pc.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "gfx_d3d/r_pipeline_state_store.h"  // GfxImage, for engine_objects.h
 #include "enhanced/gfx_vk/vk_renderer.h"

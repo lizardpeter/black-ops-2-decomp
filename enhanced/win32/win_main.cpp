@@ -17,7 +17,7 @@ int Sys_PhysicalMemoryMB(unsigned long long totalPhys)
 	return mb > 0x7FFFFFFF ? 0x7FFFFFFF : static_cast<int>(mb);
 }
 
-#ifndef T6_VULKAN  // the Vulkan renderer's Sys_FindInfo names the card without DXGI (enhanced/gfx_vk/win_main.cpp)
+#ifndef T6_EXPLICIT  // the Vulkan renderer's Sys_FindInfo names the card without DXGI (enhanced/gfx_vk/win_main.cpp)
 #include <dxgi.h>
 #include <d3d11.h>
 #include <stdlib.h>
@@ -94,5 +94,5 @@ void Sys_FindInfo()
 	else
 		sys_info.configureGHz = 6.0;
 }
-#endif  // !T6_VULKAN
+#endif  // !T6_EXPLICIT
 #endif

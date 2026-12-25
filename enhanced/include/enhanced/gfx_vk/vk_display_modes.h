@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 
 // A display mode Windows lists for a monitor, at 32 bits per pixel.
 struct Win32DisplayMode
@@ -84,4 +84,4 @@ inline uint32_t DisplayModes_Rates(const Win32DisplayMode *all, uint32_t count, 
 	return found;
 }
 
-}  // namespace gfxvk
+}  // namespace gfx

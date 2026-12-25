@@ -149,7 +149,7 @@ void CL_MouseMove(LocalClientNum_t localClientNum, usercmd_s *command, float fra
 	void *ps = &At<char>(cl, CL_PS);
 	if (!frame_msec)
 	{
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 		CameraLatch_MouseHeld();
 #endif
 		return;  // the movement waits for the next frame (B0017)
@@ -177,7 +177,7 @@ void CL_MouseMove(LocalClientNum_t localClientNum, usercmd_s *command, float fra
 	const float pitchCap = At<float>(cl, CL_MAX_PITCH_SPEED);
 	const kbutton_t *kb = playersKb[localClientNum];
 	const bool looks = kb[KB_MLOOK].active || Dvar_GetBool(cl_freelook);
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 	{
 		const bool follows = g_wv.recenterMouse && !(pmFlags & PMF_FROZEN) && !deployed && !viewLocked &&
 			!(otherFlags & POF_NO_MOVE_INPUT) && pmType == PM_NORMAL && !kb[KB_STRAFE].active && looks &&

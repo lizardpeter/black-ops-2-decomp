@@ -131,7 +131,7 @@ static void CL_WrapViewYaw(clientActive_t *cl)
 static void CL_PublishMouseView(const clientActive_t *cl, LocalClientNum_t localClientNum, float countsX, float countsY,
                                 float sensitivity)
 {
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 	const playerState_s &ps = cl->snap.ps;
 	const kbutton_t *kb = playersKb[localClientNum];
 	const bool follows = g_wv.recenterMouse && !(ps.pm_flags & PMF_FROZEN) && ps.weaponstate != WEAPON_DEPLOYED &&
@@ -154,7 +154,7 @@ void CL_MouseMove(LocalClientNum_t localClientNum, usercmd_s *cmd, float frameti
 	float oldPitch = cl->viewangles.x;
 	if (!frame_msec)
 	{
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 		CameraLatch_MouseHeld();
 #endif
 		return;  // the movement waits for the next frame (B0017)

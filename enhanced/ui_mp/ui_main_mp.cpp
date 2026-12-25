@@ -3,7 +3,7 @@
 // a failed inflate set-up is noticed (B0109), and every point and cell counts (B0108). The faithful file is
 // src/ui_mp/ui_main_mp_store.cpp.
 #define T6_SOURCE "ui_mp/ui_main_mp.cpp"
-#if defined(T6_STORE) && !defined(T6_VULKAN)  // the Vulkan renderer's are in enhanced/gfx_vk/ui_main_mp.cpp
+#if defined(T6_STORE) && !defined(T6_EXPLICIT)  // the Vulkan renderer's are in enhanced/gfx_vk/ui_main_mp.cpp
 #include "gfx_d3d/r_store_local.h"
 #include "universal/mem_largelocal.h"
 #include "universal/win_common.h"

@@ -16,7 +16,7 @@ enum FrameTimingStage
 	FRAME_TIMING_WAIT_JOBS,      // main: the hand-off's wait for the front end's jobs (B0028)
 	FRAME_TIMING_RENDER_FRAME,   // render: uploading, the back end and the present
 	FRAME_TIMING_RENDER_IDLE,    // render: waiting for work (P0008)
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 	FRAME_TIMING_VK_PRESENT,     // render: ending, submitting and presenting a frame
 	FRAME_TIMING_VK_LIGHTING,    // render: model-lighting volume update
 #endif
@@ -30,7 +30,7 @@ void FrameTiming_Add(FrameTimingStage stage, long long start);
 // The main thread, once at the end of each frame: follows com_frameTiming and writes a line each second.
 void FrameTiming_EndFrame();
 
-#ifdef T6_VULKAN
-namespace gfxvk { struct DrawStats; }
-void FrameTiming_SubmitDrawStats(const gfxvk::DrawStats &stats);
+#ifdef T6_EXPLICIT
+namespace gfx { struct DrawStats; }
+void FrameTiming_SubmitDrawStats(const gfx::DrawStats &stats);
 #endif

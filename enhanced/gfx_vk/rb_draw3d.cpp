@@ -2,7 +2,7 @@
 // (src/gfx_d3d/rb_draw3d_store.cpp) with the workers' command lists executed as the renderer's (vk_pass.h
 // ExecuteCommandList), the frame's fence an event query and the sonar target's clears the renderer's.
 #define T6_SOURCE "gfx_d3d/rb_draw3d.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #define T6_GFX_ENGINE_HELPERS
 #include "enhanced/gfx_vk/engine_objects.h"
@@ -21,16 +21,16 @@ void RB_SonarRenderToTexture(const GfxBackEndData *data,const GfxViewInfo *viewI
     gfxCmdBufSourceState.viewportBehavior=1;
     StoreCmdBufContext ctx=gfxCmdBufContext;
     R_SetRenderTarget(&ctx,0x39);
-    gfxvk::PassState *pass=gfxvk::RendererPass(gfxvk::g_renderer,gfxCmdBufState.prim.device);
+    gfx::PassState *pass=gfx::RendererPass(gfx::g_renderer,gfxCmdBufState.prim.device);
     unsigned char rtId=gfxCmdBufState.renderTargetId;
     if(store_renderTargets[rtId].colorView!=nullptr){
         static const float colorBlackBlank[4]={0.0f,0.0f,0.0f,0.0f};
         if(pass!=nullptr)
-            gfxvk::ClearColor(pass,gfxvk::TargetOf(store_renderTargets[rtId].colorView),colorBlackBlank);
+            gfx::ClearColor(pass,gfx::TargetOf(store_renderTargets[rtId].colorView),colorBlackBlank);
         rtId=gfxCmdBufState.renderTargetId;
     }
     if(pass!=nullptr)
-        gfxvk::ClearDepthStencil(pass,gfxvk::TargetOf(store_renderTargets[rtId].depthView),3u,0.0f,0);
+        gfx::ClearDepthStencil(pass,gfx::TargetOf(store_renderTargets[rtId].depthView),3u,0.0f,0);
     LeaveCriticalSection(&s_criticalSectionDxDevice);
     if(viewInfo->drawList[6].drawSurfCount!=0){
         GfxWorkerData *workerData=const_cast<GfxWorkerData *>(&data->workerData[viewInfo->viewInfoIndex]);
@@ -162,10 +162,10 @@ static void Vk_BeginSceneLatch(const GfxBackEndData *data,const GfxViewInfo *vie
     if(params==nullptr)
         return;
     EnterCriticalSection(&s_criticalSectionDxDevice);
-    if(gfxvk::PassState *pass=gfxvk::RendererPass(gfxvk::g_renderer,DX(context))){
-        gfxvk::EndPass(pass);
-        const gfxvk::CommandContext *context=pass->context;
-        gfxvk::BeginLatch(&gfxvk::g_renderer->latch,context->commands[context->slot],context->slot,mode,*params);
+    if(gfx::PassState *pass=gfx::RendererPass(gfx::g_renderer,DX(context))){
+        gfx::EndPass(pass);
+        const gfx::CommandContext *context=pass->context;
+        gfx::BeginLatch(&gfx::g_renderer->latch,gfx::CurrentCommands(context),context->slot,mode,*params);
     }
     LeaveCriticalSection(&s_criticalSectionDxDevice);
 }
