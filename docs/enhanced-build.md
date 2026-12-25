@@ -429,6 +429,15 @@ reached only the host and LAN players: the original keeps everyone else in an on
 pings are bad. The host's upload grows with the rate. Store MP and ZM (`docs/tick-rate.md`,
 `tests/enhanced/test_snapshot_send.py`).
 
+**P0190, leaderboards** (`enhanced/live/live_leaderboard_dw.cpp`). The Store left the game's leaderboard code out: nothing
+was written after a match, and the page was gone from the Barracks (B0234). The boards are still in the zones, with what
+each column holds, so after an online match the enhanced build works out the player's rows from the stats as they were
+before and after it, and the Barracks have Leaderboards again: career, each game mode with its hardcore boards, all time,
+this month and this week, everyone, friends or the lobby. Like the original, it leaves out matches with bots (Combat
+Training) and custom games. The rows are kept with the rest of the player's data, and with an online server everyone's
+are shown (`docs/online-server.md`). A new week starts on Monday and a new month on the 1st, at midnight UTC. Store
+Multiplayer. Not there: the party games' boards (B0291) and Zombies' (`tests/enhanced/test_leaderboards.py`).
+
 **P0024, the enhanced build's options in the settings menu** (`enhanced/lui/lui_cod_fileio.cpp`). LUI's menus are
 compiled Lua in the fastfiles, loaded through `LUI_CoD_GetRawFile`. After the menus, `LUI_CoD_Init` requires
 Treyarch's "fastfile of the day" script (`ui_mp/t6/ffotdmp.lua`); for that name the enhanced build hands LUI a file of
@@ -1148,7 +1157,7 @@ A loopback Wine run of the multiplayer client at the main menu, the services nam
 | 21/04 | bdYouTube uploadVideo (Theater's Render Video, once the film is in its slot) | the video moves to `save\videos` |
 | 1F/03 | bdTwitch isLinked (every 10 to 20 s) | no |
 | 43/05 | bdEventLog recordEventsMixed | acknowledged |
-| 04/01, 04/03, 04/04 | bdStats writeStats, readStatsByEntityID, readStatsByRank (board 60000) | the rows, kept; the Store has no other leaderboards (B0234) |
+| 04/01, 04/03, 04/04 | bdStats writeStats, readStatsByEntityID, readStatsByRank (board 60000) | the rows, kept; the boards' own (P0190) and the emblems' (60000) |
 | 15/05 | bdMatchMaking findSessions (Find Match) | no sessions |
 | 32/0E, 32/01 | bdContentStreaming listFilesByOwners, getFileMetaDataByID | the local player's files |
 | 32/05, 32/06 | bdContentStreaming preUpload, postUpload (Custom Games' Save) | a URL, then the file's ID |

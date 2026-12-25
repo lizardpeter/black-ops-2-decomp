@@ -11,6 +11,7 @@
 enum statsLocation
 {
 	STATS_LOCATION_NORMAL = 0,
+	STATS_LOCATION_STABLE = 3,  // as the match started
 	STATS_LOCATION_OTHERPLAYER = 4,
 };
 

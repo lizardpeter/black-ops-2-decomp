@@ -4167,3 +4167,4 @@ t6mp_msstore	1403DBE50	matches	src/server/sv_snapshot_send_store.cpp	SV_SendMess
 t6zm_msstore	1403DBFD0	matches	src/server/sv_snapshot_send_store.cpp	SV_SendMessageToClient; the same code as Store MP 1403DBE50 (tools/match/twins.py)
 t6mp_msstore	1403E0CA0	matches	src/server/sv_snapshot_send_store.cpp	SV_RateMsec; tests/differential/test_sv_snapshot_send.py
 t6zm_msstore	1403E0E10	matches	src/server/sv_snapshot_send_store.cpp	SV_RateMsec; the same code as Store MP 1403E0CA0 (tools/match/twins.py)
+t6mp_msstore	1401B35B0	matches	src/client/cl_upload_stats_store.cpp	CL_UploadStatsForController; tests/differential/test_cl_upload_stats.py

@@ -952,6 +952,20 @@ def check_leaderboards(svc, key):
         status, count, results = task(3, u32(board) + u64(0x9000000000001) + u64(me))
         assert status == 0, status
         return rows(results, count, columns)[0]
+    # P0190: a row of a week, a month or a day (board + 1000, 2000, 6000 by its track) is gone in the next one, UTC
+    def days_later(when, then):
+        svc.p.unix = when
+        boards = [31234 + 1000 * track for track in range(-1, 7)]
+        assert task(1, b"".join(row(board, me, 0, 5, [1] * 10) for board in boards))[0] == 0
+        assert all(read(board) for board in boards)
+        svc.p.unix = then
+        return [track + 1 for track, board in enumerate(boards, -1) if read(board)]
+    before = svc.p.unix
+    sunday, new_year = 1735516799, 1735689600  # the last second of Sunday 29 December 2024, and 1 January 2025
+    assert days_later(sunday - 3600, sunday) == list(range(8))
+    assert days_later(sunday, sunday + 1) == [0, 2, 3, 5], "a new week"  # tracks 1 and 4 are a week's, 6 and 7 a day's
+    assert days_later(new_year - 1, new_year) == [0, 1, 3, 4], "a new month"
+    svc.p.unix = before
     a, b = [5, -3, 7, 0, 0, 0, 0, 0, 0, 9], [2, 4, 9, 0, 0, 0, 0, 0, 0, -1]
     assert read(7) == [], "a row nobody wrote"
     # one write of eight boards, as many as there are bdWriteType values, then another over them, 60 seconds later
@@ -1031,7 +1045,7 @@ def check_leaderboards(svc, key):
     assert vote(1, u64(game) + b"\x03\x0b")[0] != 0 and vote(1, b"")[0] != 0
     save(401)
     assert likes(game) is None, "the file saved over it kept its vote"
-    print("leaderboards: rows merged each way, read by player, rank and pairs; votes: likes, history, gone with the file")
+    print("leaderboards: rows merged each way, gone with their week, month or day, read by player, rank and pairs; votes: likes, history, gone with the file")
 
 
 def check_profiles(svc, key):

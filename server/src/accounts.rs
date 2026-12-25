@@ -53,6 +53,8 @@ const MESSAGES_A_MINUTE: u32 = 60;
 /// The game's files the server also reads (enhanced/demonware/local_leaderboards.cpp, local_profiles.cpp)
 const LEADERBOARDS: &str = "fileshare/leaderboards";
 const PUBLIC_PROFILE: &str = "fileshare/publicprofile";
+/// Multiplayer's first leaderboard
+const FIRST_BOARD: i64 = 30000;
 const ROW: usize = 96;
 
 /// Why a request isn't answered, as an HTTP status
@@ -347,9 +349,14 @@ impl Accounts {
                 self.send_message(request, reach, now)
             }
             (ACCOUNT, LIST_FRIENDS) => self.friends(request.user, request.payload, now)?,
-            (STATS, 3) => self.rows_of(&mut r)?,
-            (STATS, 4) => self.rows_by_rank(&mut r)?,
-            (STATS, 0x0B) => self.rows_by_pairs(&mut r)?,
+            (STATS, 3 | 4 | 0x0B) => {
+                self.drop_old_rows(now_unix())?;
+                match request.task {
+                    3 => self.rows_of(&mut r)?,
+                    4 => self.rows_by_rank(&mut r)?,
+                    _ => self.rows_by_pairs(&mut r)?,
+                }
+            }
             (PROFILES, 1) => match self.profiles(&mut r)? {
                 Some(answer) if answer.count == 0 => return Ok(Err(NO_PROFILE)),
                 other => other,
@@ -489,6 +496,21 @@ impl Accounts {
             put_i32(out, i32::from_le_bytes(*column));
         }
         Ok(true)
+    }
+
+    /// Drops the rows of the weekly, monthly and daily boards whose period is over: Demonware's leaderboards started
+    /// again on Mondays, on the first of the month and each day (UTC). The boards are Multiplayer's, 30000 to 37999:
+    /// a thousand for each track (the game's PeriodOver, enhanced/demonware/local_leaderboards.cpp).
+    fn drop_old_rows(&self, now: i64) -> rusqlite::Result<()> {
+        let day = now.div_euclid(86400) * 86400;
+        let week = day - (now.div_euclid(86400) + 3).rem_euclid(7) * 86400;
+        let month: i64 =
+            self.store.query_row("SELECT unixepoch(?1, 'unixepoch', 'start of month')", [now], |r| r.get(0))?;
+        let mut drop = self.store.prepare_cached("DELETE FROM rows WHERE board >= ?1 AND board < ?1 + 1000 AND written < ?2")?;
+        for (track, start) in [(1, week), (2, month), (4, week), (5, month), (6, day), (7, day)] {
+            drop.execute([FIRST_BOARD + track * 1000, start])?;
+        }
+        Ok(())
     }
 
     fn rows_of(&self, r: &mut Reader) -> rusqlite::Result<Option<Answer>> {
@@ -817,6 +839,29 @@ mod tests {
         assert_eq!(t.put(ALICE, 1, 8, 1, "big", &vec![0; FILE + 1]), Err(Refusal::Malformed));
         assert_eq!(t.put(ALICE, 1, 8, 3, "odd", b""), Err(Refusal::Malformed));
         assert_eq!(t.put(ALICE, 1, 8, 1, "", b""), Err(Refusal::Malformed));
+    }
+
+    #[test]
+    fn leaderboards_start_again() {
+        let mut t = Test::new();
+        t.sign_in(ALICE, 1, "Alice").unwrap();
+        // all time, weekly, monthly, the prestige ones, daily; a board of another game's numbers
+        let boards = [30001, 31001, 32001, 33001, 34001, 35001, 36001, 37001, 38001, 1001];
+        let file = leaderboards(ALICE, &boards.map(|b| (b, 1, &[][..])));
+        t.put(ALICE, 1, 1, 0, LEADERBOARDS, &file).unwrap();
+        // written Wednesday, 30 December 2026, 12:00
+        t.a.store.execute("UPDATE rows SET written = 1798632000", []).unwrap();
+        let left = |now: i64| -> Vec<u32> {
+            t.a.drop_old_rows(now).unwrap();
+            let mut query = t.a.store.prepare("SELECT board FROM rows ORDER BY board").unwrap();
+            query.query_map([], |r| r.get(0)).unwrap().collect::<Result<_, _>>().unwrap()
+        };
+        let day = 86400;
+        assert_eq!(left(1798632000 + day / 2 - 1).len(), 10);
+        assert_eq!(left(1798632000 + day / 2), [1001, 30001, 31001, 32001, 33001, 34001, 35001, 38001]); // Thursday
+        assert_eq!(left(1798632000 + day / 2 + day), [1001, 30001, 31001, 33001, 34001, 38001]); // January
+        assert_eq!(left(1798632000 + day / 2 + 4 * day - 1), [1001, 30001, 31001, 33001, 34001, 38001]); // Sunday
+        assert_eq!(left(1798632000 + day / 2 + 4 * day), [1001, 30001, 33001, 38001]); // Monday
     }
 
     #[test]

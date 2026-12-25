@@ -200,7 +200,7 @@ The [patch ledger](records/patches.tsv) lists the affected builds, functions and
 </details>
 
 <details>
-<summary><b>Local play, profile storage and services</b> · 11 patches</summary>
+<summary><b>Local play, profile storage and services</b> · 12 patches</summary>
 
 | Test | Area | What changed |
 | --- | --- | --- |
@@ -210,6 +210,7 @@ The [patch ledger](records/patches.tsv) lists the affected builds, functions and
 | [P0014](tests/enhanced/test_local_demonware_auth.py) | **Local profile** | Provide the offline profile response in process and supply a default for the Zombies map selector. |
 | [P0015](tests/enhanced/test_net_start.py) | **Network startup** | Use loopback for the local service and turn off automatic UPnP discovery. |
 | [P0016](tests/enhanced/test_xcurl_provider.py) | **XCurl** | Return the offline result before the provider probes Gaming Services. |
+| [P0190](tests/enhanced/test_leaderboards.py) | **Leaderboards** | Write the player's rows after online matches and bring the Leaderboards page back to the Barracks: career, game modes, hardcore, all time, this month and this week. Not for the party games or Zombies yet. |
 | [P0019](tests/enhanced/test_dlc.py) | **Installed content** | Recognize local map packs and personalization content from the game folder. |
 | [P0022](tests/enhanced/test_local_demonware_auth.py) | **Offline menus** | Resolve communications and user-created content checks for the local player so the menus no longer report unavailable content by default. |
 | [P0025](tests/enhanced/test_offline_name.py) | **Player name** | Save the offline name with the `name` setting, defaulting to `Player`. |
