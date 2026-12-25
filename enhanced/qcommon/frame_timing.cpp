@@ -18,7 +18,7 @@
 #include "universal/dvar.h"
 
 #include <windows.h>
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_pass.h"
 #endif
 
@@ -53,11 +53,11 @@ static long long s_firstLine;
 static HANDLE s_log = INVALID_HANDLE_VALUE;
 static bool s_logFailed;
 
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 // Only the render thread submits, including completed secondary command lists. Sample at presentation, never per draw.
 static unsigned long long s_drawCounts[9];
 static const char *const s_drawLabels[] = {"frames", "attempts", "pipelines", "samplers", "dynamic", "vertex", "index", "model batches", "batched models"};
-void FrameTiming_SubmitDrawStats(const gfxvk::DrawStats &stats)
+void FrameTiming_SubmitDrawStats(const gfx::DrawStats &stats)
 {
 	if (!s_timingOn)
 		return;
@@ -159,7 +159,7 @@ static bool FrameTiming_OpenLog()
 
 static const char *const s_stageNames[FRAME_TIMING_COUNT] = {"main", "wait renderer", "wait display", "wait jobs",
                                                              "render frame", "render idle",
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
                                                              "vk present", "vk lighting",
 #endif
 };
@@ -197,7 +197,7 @@ static void FrameTiming_WriteLine(long long now)
 		line.AddNumber(max[i] * toHundredthsMs / s_frequency);
 		line.Add(")");
 	}
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 	const auto frames = __atomic_exchange_n(&s_drawCounts[0], 0, __ATOMIC_RELAXED);
 	line.Add(" | vk per present");
 	for (unsigned i = 1; i < 9; ++i)
@@ -236,7 +236,7 @@ void FrameTiming_EndFrame()
 	if (!s_timingOn || !s_lastLine)
 	{
 		// starting: the totals so far don't count
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 		for (auto &counter : s_drawCounts)
 			__atomic_store_n(&counter, 0, __ATOMIC_RELAXED);
 #endif

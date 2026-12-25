@@ -6,7 +6,7 @@
 
 #include <stdio.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 const uint32_t MAX_PHYSICAL_DEVICES = 16;
@@ -894,5 +894,41 @@ FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands, uint32_t c
 	return presented == VK_SUCCESS ? FRAME_OK : FRAME_FAILED;
 }
 
-}  // namespace gfxvk
+bool CreateOcclusionPool(Device *device, uint32_t count, VkQueryPool *pool)
+{
+	VkQueryPoolCreateInfo info = {};
+	info.sType = VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO;
+	info.queryType = VK_QUERY_TYPE_OCCLUSION;
+	info.queryCount = count;
+	if (device->vk.CreateQueryPool(device->handle, &info, nullptr, pool) == VK_SUCCESS)
+		return true;
+	*pool = VK_NULL_HANDLE;
+	return false;
+}
+
+void DestroyOcclusionPool(Device *device, VkQueryPool pool)
+{
+	if (pool != VK_NULL_HANDLE)
+		device->vk.DestroyQueryPool(device->handle, pool, nullptr);
+}
+
+void BeginOcclusion(Device *device, VkCommandBuffer commands, VkQueryPool pool, uint32_t slot)
+{
+	// a slot starts unavailable and is reset before every use
+	device->vk.ResetQueryPool(device->handle, pool, slot, 1);
+	device->vk.CmdBeginQuery(commands, pool, slot, device->occlusionQueryPrecise ? VK_QUERY_CONTROL_PRECISE_BIT : 0);
+}
+
+void EndOcclusion(Device *device, VkCommandBuffer commands, VkQueryPool pool, uint32_t slot)
+{
+	device->vk.CmdEndQuery(commands, pool, slot);
+}
+
+bool ReadOcclusion(const Device *device, VkQueryPool pool, uint32_t slot, uint64_t *samples)
+{
+	return device->vk.GetQueryPoolResults(device->handle, pool, slot, 1, sizeof(*samples), samples, sizeof(*samples),
+	                                      VK_QUERY_RESULT_64_BIT) == VK_SUCCESS;
+}
+
+}  // namespace gfx
 #endif  // T6_VULKAN

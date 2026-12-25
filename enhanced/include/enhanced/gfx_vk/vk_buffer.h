@@ -13,10 +13,10 @@
 //
 // Releases are deferred to the end of the frame they happen in, as for textures. Freestanding: no C++ library.
 #pragma once
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_resources.h"
 
-namespace gfxvk {
+namespace gfx {
 
 enum : uint32_t { BUFFER_POOL_SIZE = 65536, BUFFER_RELEASE_QUEUE = 8192, DYNAMIC_REGIONS = 8 };
 
@@ -67,14 +67,14 @@ EngineBuffer *CreateEngineBuffer(BufferStore *store, uint32_t size, EngineBuffer
 // null when that copy may still be in use, or for a static buffer.
 void *MapEngineBuffer(BufferStore *store, EngineBuffer *buffer, bool discard, uint32_t frame);
 // Where the current copy starts in the VkBuffer: the offset to bind it at.
-inline VkDeviceSize EngineBufferOffset(const EngineBuffer *buffer)
+inline DeviceSize EngineBufferOffset(const EngineBuffer *buffer)
 {
-	return static_cast<VkDeviceSize>(buffer->region) * buffer->size;
+	return static_cast<DeviceSize>(buffer->region) * buffer->size;
 }
 
 void ReleaseEngineBuffer(BufferStore *store, EngineBuffer *buffer, uint32_t frame);
 void CollectReleasedBuffers(BufferStore *store, uint32_t finishedFrame);
 uint32_t LiveBufferCount(const BufferStore *store);
 
-}  // namespace gfxvk
-#endif  // T6_VULKAN
+}  // namespace gfx
+#endif  // T6_EXPLICIT

@@ -8,10 +8,10 @@
 // once the frame that last ended it has finished. GetData reads the slot last ended without waiting, as D3D11's
 // GetData does. Queries are counted as COM objects are and go once the frame they were released in has finished.
 #pragma once
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_device.h"
 
-namespace gfxvk {
+namespace gfx {
 
 enum : uint32_t
 {
@@ -63,7 +63,7 @@ struct ReleasedQuery
 struct QueryStore
 {
 	Device *device;
-	VkQueryPool pool;
+	QueryPoolHandle pool;
 	volatile int lock;
 	Query queries[QUERY_POOL_SIZE];
 	uint32_t freeQueries[QUERY_POOL_SIZE];
@@ -86,13 +86,13 @@ void ReleaseQuery(QueryStore *store, Query *query, uint32_t frame);
 void CollectReleasedQueries(QueryStore *store, uint32_t finishedFrame);
 
 // ID3D11DeviceContext::Begin (occlusion queries only; an event query has no begin), recorded into `commands`.
-void BeginQuery(QueryStore *store, Query *query, VkCommandBuffer commands);
+void BeginQuery(QueryStore *store, Query *query, Commands commands);
 // ID3D11DeviceContext::End: an occlusion query stops counting; an event query marks frame `frame`.
-void EndQuery(QueryStore *store, Query *query, VkCommandBuffer commands, uint32_t frame);
+void EndQuery(QueryStore *store, Query *query, Commands commands, uint32_t frame);
 // ID3D11DeviceContext::GetData without waiting: the sample count (an occlusion query) or TRUE (an event).
 QueryData GetQueryData(QueryStore *store, Query *query, uint64_t *data);
 
 uint32_t LiveQueryCount(const QueryStore *store);
 
-}  // namespace gfxvk
-#endif  // T6_VULKAN
+}  // namespace gfx
+#endif  // T6_EXPLICIT

@@ -1,11 +1,11 @@
 // enhanced/gfx_vk/vk_target.cpp: the views the engine draws into (vk_target.h).
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_target.h"
 #include "enhanced/gfx_vk/vk_lock.h"
 
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 TargetView *TakeView(TargetStore *store)
@@ -22,10 +22,10 @@ TargetView *TakeView(TargetStore *store)
 // then: the view was its last user unless the engine holds it elsewhere).
 void GiveBack(TargetStore *store, TargetView *view, uint32_t frame)
 {
-	if (view->view != VK_NULL_HANDLE)
+	if (view->view != ViewHandle{})
 	{
 		const Device *device = store->textures->resources->device;
-		device->vk.DestroyImageView(device->handle, view->view, nullptr);
+		DestroyView(device, view->view);
 	}
 	Image *const image = view->image;
 	memset(view, 0, sizeof(*view));
@@ -78,7 +78,7 @@ TargetView *CreateTargetView(TargetStore *store, Image *image, uint32_t dxgiForm
 		return nullptr;
 	// a depth view is the image's depth format with its stencil; a colour view the image's format, or one of its
 	// family when the image is mutable
-	VkFormat format = owner->format;
+	PixelFormat format = owner->format;
 	if (!info.depth && info.format != owner->format)
 	{
 		if (!owner->info.typeless || info.bytesPerBlock != owner->info.bytesPerBlock || info.blockSize != owner->info.blockSize)
@@ -86,14 +86,14 @@ TargetView *CreateTargetView(TargetStore *store, Image *image, uint32_t dxgiForm
 		format = info.format;
 	}
 	ImageViewDesc desc = {};
-	desc.type = owner->layers > 1 ? VK_IMAGE_VIEW_TYPE_2D_ARRAY : VK_IMAGE_VIEW_TYPE_2D;
+	desc.type = owner->layers > 1 ? VIEW_2D_ARRAY : VIEW_2D;
 	desc.format = format;
 	desc.aspect = owner->aspect;
 	desc.baseMip = mip;
 	desc.mips = 1;
 	desc.swizzle = SWIZZLE_IDENTITY;
-	const VkImageView handle = CreateImageView(store->textures->resources, owner, &desc);
-	if (handle == VK_NULL_HANDLE)
+	const ViewHandle handle = CreateAttachmentView(store->textures->resources, owner, &desc);
+	if (handle == ViewHandle{})
 		return nullptr;
 	TargetView *view;
 	{
@@ -117,14 +117,14 @@ TargetView *CreateTargetView(TargetStore *store, Image *image, uint32_t dxgiForm
 	if (view == nullptr)
 	{
 		const Device *device = store->textures->resources->device;
-		device->vk.DestroyImageView(device->handle, handle, nullptr);
+		DestroyView(device, handle);
 		return nullptr;
 	}
 	RetainEngineTexture(store->textures, owner);
 	return view;
 }
 
-TargetView *CreateBackBufferView(TargetStore *store, uint32_t width, uint32_t height, VkFormat format)
+TargetView *CreateBackBufferView(TargetStore *store, uint32_t width, uint32_t height, PixelFormat format)
 {
 	Lock lock(&store->lock);
 	TargetView *view = TakeView(store);
@@ -134,7 +134,7 @@ TargetView *CreateBackBufferView(TargetStore *store, uint32_t width, uint32_t he
 	view->kind = TARGET_BACK_BUFFER;
 	view->format = format;
 	view->dxgiFormat = 28;  // the swap chain's R8G8B8A8_UNORM (R_SetupSwapChainDesc)
-	view->aspect = VK_IMAGE_ASPECT_COLOR_BIT;
+	view->aspect = ASPECT_COLOR;
 	view->width = width != 0 ? width : 1;
 	view->height = height != 0 ? height : 1;
 	view->samples = 1;
@@ -202,5 +202,5 @@ uint32_t LiveTargetCount(const TargetStore *store)
 	return TARGET_POOL_SIZE - store->freeCount;
 }
 
-}  // namespace gfxvk
-#endif  // T6_VULKAN
+}  // namespace gfx
+#endif  // T6_EXPLICIT

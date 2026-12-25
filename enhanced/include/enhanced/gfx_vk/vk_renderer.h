@@ -2,7 +2,7 @@
 // (their Vulkan versions under enhanced/gfx_vk/, in files named after the original source files) work through. Made by
 // the Vulkan R_CreateDeviceInternal, destroyed by the Vulkan R_Shutdown path.
 #pragma once
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_device.h"
 #include "enhanced/gfx_vk/vk_memory.h"
 #include "enhanced/gfx_vk/vk_resources.h"
@@ -16,7 +16,7 @@
 #include "enhanced/gfx_vk/vk_pass.h"
 #include "enhanced/gfx_vk/vk_state.h"
 
-namespace gfxvk {
+namespace gfx {
 
 // The engine's deferred contexts: 4 command buffer types x 33 (dx.cmdBuf, R_InitHardware).
 enum : uint32_t { RENDERER_DEFERRED_CONTEXTS = 4 * 33 };
@@ -59,7 +59,7 @@ struct RendererDesc
 	const void *pipelineCacheData;   // last run's pipeline cache, or null
 	size_t pipelineCacheSize;
 	uint32_t deferredContexts;       // up to RENDERER_DEFERRED_CONTEXTS
-	VkDeviceSize deferredRingSize;   // each deferred context's first constant ring (they grow when they fill)
+	DeviceSize deferredRingSize;   // each deferred context's first constant ring (they grow when they fill)
 };
 
 // Everything in order: the device, the swapchain, memory and uploads, samplers, the pipeline layout and cache, the
@@ -92,5 +92,5 @@ bool RendererRemakeSwapchain(Renderer *renderer);
 
 extern Renderer *g_renderer;
 
-}  // namespace gfxvk
-#endif  // T6_VULKAN
+}  // namespace gfx
+#endif  // T6_EXPLICIT

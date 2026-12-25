@@ -53,7 +53,7 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
     runner = work / "device_runner"
     subprocess.run(["clang++", "-std=c++17", "-O1", "-Wall", "-Wextra", "-Werror", "-Wno-missing-field-initializers",
-                    "-DT6_VULKAN", f"-I{ROOT / 'enhanced' / 'include'}", ROOT / "tests" / "vulkan" / "device_runner.cpp",
+                    "-DT6_VULKAN", "-DT6_EXPLICIT", f"-I{ROOT / 'enhanced' / 'include'}", ROOT / "tests" / "vulkan" / "device_runner.cpp",
                     ROOT / "enhanced" / "gfx_vk" / "vk_device.cpp", ROOT / "enhanced" / "gfx_vk" / "vk_memory.cpp",
                     ROOT / "enhanced" / "gfx_vk" / "vk_resources.cpp", ROOT / "enhanced" / "gfx_vk" / "vk_sampler.cpp",
                     ROOT / "enhanced" / "gfx_vk" / "vk_context.cpp", ROOT / "enhanced" / "gfx_vk" / "vk_pipeline.cpp",

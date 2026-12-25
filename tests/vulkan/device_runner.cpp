@@ -37,7 +37,7 @@
 
 extern "C" VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL vkGetInstanceProcAddr(VkInstance instance, const char *name);
 
-using namespace gfxvk;
+using namespace gfx;
 
 static int g_validationMessages = 0;
 static int g_failures = 0;

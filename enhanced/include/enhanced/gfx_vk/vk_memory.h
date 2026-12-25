@@ -9,7 +9,7 @@
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_device.h"
 
-namespace gfxvk {
+namespace gfx {
 
 enum : uint32_t { MEMORY_MAX_BLOCKS = 512, MEMORY_MAX_RANGES = 1u << 16, MEMORY_NO_RANGE = 0xFFFFFFFFu };
 
@@ -73,5 +73,5 @@ void DestroyAllocator(Allocator *allocator);
 bool Allocate(Allocator *allocator, const VkMemoryRequirements *requirements, VkMemoryPropertyFlags flags, Allocation *allocation);
 void Free(Allocator *allocator, Allocation *allocation);
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

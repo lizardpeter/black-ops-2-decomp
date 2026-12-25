@@ -3,7 +3,7 @@
 // buffers are engine buffers mapped as Direct3D maps them (vk_buffer.h). The faithful versions are in
 // src/gfx_d3d/r_shade_store.cpp.
 #define T6_SOURCE "gfx_d3d/r_shade.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "enhanced/material_lookup.h"
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/gfx_vk/engine_objects.h"
@@ -13,16 +13,16 @@ void R_SetVertexShaderConstantFromCode(const StoreCmdBufContext *context, const 
 
 namespace {
 
-gfxvk::PassState *PassOf(GfxCmdBufState *state)
+gfx::PassState *PassOf(GfxCmdBufState *state)
 {
-	return gfxvk::RendererPass(gfxvk::g_renderer, state->prim.device);
+	return gfx::RendererPass(gfx::g_renderer, state->prim.device);
 }
 
 // Map with WRITE_NO_OVERWRITE (`used` non-zero: the copy being filled) or WRITE_DISCARD (the next copy).
 void *Map(ID3D11Buffer *buffer, int used)
 {
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
-	return gfxvk::MapEngineBuffer(&renderer->buffers, reinterpret_cast<gfxvk::EngineBuffer *>(buffer), used == 0, renderer->device.frameNumber);
+	gfx::Renderer *renderer = gfx::g_renderer;
+	return gfx::MapEngineBuffer(&renderer->buffers, reinterpret_cast<gfx::EngineBuffer *>(buffer), used == 0, renderer->device.frameNumber);
 }
 
 // The inlined R_SetSampler (r_store_local.h's BindSampler): a texture register and a sampler register, each bound only
@@ -32,8 +32,8 @@ void BindTexture(GfxCmdBufState *state, unsigned textureIndex, unsigned samplerI
 	if (state->samplerTexture[textureIndex] != image)
 	{
 		state->samplerTexture[textureIndex] = image;
-		if (gfxvk::PassState *pass = PassOf(state))
-			gfxvk::SetShaderResource(pass, textureIndex, image != nullptr ? gfxvk::TextureOf(image) : nullptr);
+		if (gfx::PassState *pass = PassOf(state))
+			gfx::SetShaderResource(pass, textureIndex, image != nullptr ? gfx::TextureOf(image) : nullptr);
 	}
 	if (state->refSamplerState[samplerIndex] != samplerState)
 	{
@@ -202,8 +202,8 @@ int R_SetIndexDataIndexCount(GfxCmdBufState *state, const unsigned short *indice
 	if (state->prim.indexBuffer != buffer)
 	{
 		state->prim.indexBuffer = buffer;
-		if (gfxvk::PassState *pass = PassOf(state))
-			gfxvk::SetIndexBuffer(pass, reinterpret_cast<gfxvk::EngineBuffer *>(buffer), 0);
+		if (gfx::PassState *pass = PassOf(state))
+			gfx::SetIndexBuffer(pass, reinterpret_cast<gfx::EngineBuffer *>(buffer), 0);
 	}
 	if (dest != nullptr)
 		ib->used += indexCount;
@@ -217,12 +217,12 @@ void R_UpdateVertexDecl(GfxCmdBufState *state)
 	const MaterialPass *pass = state->pass;
 	const MaterialVertexDeclaration *decl = pass->vertexDecl;
 	const MaterialVertexShader *shader = pass->vertexShader;
-	gfxvk::PassState *bound = PassOf(state);
+	gfx::PassState *bound = PassOf(state);
 	ID3D11InputLayout *layout = decl ? decl->routing.decl[state->prim.vertDeclType] : nullptr;
 	if (state->prim.vertexDecl != layout)
 	{
 		if (bound != nullptr)
-			gfxvk::SetVertexLayout(bound, reinterpret_cast<const gfxvk::VertexLayout *>(layout));
+			gfx::SetVertexLayout(bound, reinterpret_cast<const gfx::VertexLayout *>(layout));
 		state->prim.vertexDecl = layout;
 		decl = pass->vertexDecl;
 	}
@@ -234,7 +234,7 @@ void R_UpdateVertexDecl(GfxCmdBufState *state)
 	if (state->vertexShader != shader)
 	{
 		if (bound != nullptr)
-			bound->vertexShader = shader ? reinterpret_cast<const gfxvk::Shader *>(shader->vs) : nullptr;
+			bound->vertexShader = shader ? reinterpret_cast<const gfx::Shader *>(shader->vs) : nullptr;
 		state->vertexShader = shader;
 	}
 }
@@ -251,8 +251,8 @@ void R_SetupPass(const StoreCmdBufContext *context, unsigned int passIndex)
 	const MaterialPixelShader *pixelShader = pass->pixelShader;
 	if (state->pixelShader != pixelShader)
 	{
-		if (gfxvk::PassState *bound = PassOf(state))
-			bound->pixelShader = pixelShader ? reinterpret_cast<const gfxvk::Shader *>(pixelShader->ps) : nullptr;
+		if (gfx::PassState *bound = PassOf(state))
+			bound->pixelShader = pixelShader ? reinterpret_cast<const gfx::Shader *>(pixelShader->ps) : nullptr;
 		state->pixelShader = pixelShader;
 	}
 	if (pass->stableArgCount != 0)

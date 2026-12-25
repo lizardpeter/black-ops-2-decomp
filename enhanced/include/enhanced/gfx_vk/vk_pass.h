@@ -11,6 +11,9 @@
 //   frame.
 // Bound state outlives the frame, as Direct3D's does; a pass never does. Freestanding, like the rest.
 #pragma once
+#ifdef T6_D3D12
+#include "enhanced/gfx_dx12/dx_pass.h"  // the Direct3D 12 renderer's
+#endif
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_context.h"
 #include "enhanced/gfx_vk/vk_target.h"
@@ -19,7 +22,7 @@
 #include "enhanced/gfx_vk/vk_buffer.h"
 #include "enhanced/gfx_vk/vk_state.h"
 
-namespace gfxvk {
+namespace gfx {
 
 enum : uint32_t { PASS_SHADER_RESOURCES = 16, PASS_LOCAL_LAYOUTS = 512 };
 
@@ -251,5 +254,5 @@ void ExecuteCommandList(PassState *immediate, PassState *worker);
 // The view's image as an attachment (the swapchain image for the back buffer).
 VkImageView AttachmentView(const PassState *state, const TargetView *view);
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

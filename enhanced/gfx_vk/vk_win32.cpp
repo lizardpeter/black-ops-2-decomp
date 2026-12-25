@@ -1,13 +1,13 @@
 // enhanced/gfx_vk/vk_win32.cpp: the game's side of the Vulkan device layer on Windows
 // (enhanced/include/enhanced/gfx_vk/vk_win32.h, docs/vulkan-renderer.md).
-#if defined(T6_VULKAN) && defined(_WIN32)
+#if defined(T6_EXPLICIT) && defined(_WIN32)
 #include "enhanced/gfx_vk/vk_win32.h"
 #include "enhanced/win_display.h"
 
 #include <stdlib.h>
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 // The surface extension for the window system, the query that takes a fullscreen request, and the plain surface
@@ -283,5 +283,5 @@ uint32_t Win32_PrimaryAdapter(char *description, size_t size)
 	return 0;
 }
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif

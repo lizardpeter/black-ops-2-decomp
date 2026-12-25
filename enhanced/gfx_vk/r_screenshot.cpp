@@ -2,7 +2,7 @@
 // faithful file (src/gfx_d3d/r_screenshot_store.cpp) with the copy into a staging texture made by the render thread.
 // Its original functions that need no change are declared, not repeated.
 #define T6_SOURCE "gfx_d3d/r_screenshot.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "gfx_d3d/r_pipeline_state_store.h"  // GfxImage, for engine_objects.h
 #include "enhanced/gfx_vk/vk_renderer.h"
@@ -17,7 +17,7 @@ bool R_GetBackBufferData(int x,int y,int width,int height,int bytesPerPixel,unsi
     (void)bytesPerPixel;
     // Vulkan: the back buffer copied by the render thread at the end of its next frame into a staging texture (the
     // swapchain is never multisampled, so there is no resolve), which stays mapped (R_VkReadBackBuffer)
-    gfxvk::StagingTexture *stagingTex=R_VkReadBackBuffer();
+    gfx::StagingTexture *stagingTex=R_VkReadBackBuffer();
     if(stagingTex==nullptr){
         return false;
     }
@@ -28,7 +28,7 @@ bool R_GetBackBufferData(int x,int y,int width,int height,int bytesPerPixel,unsi
     // the copy is the swapchain's size; one smaller than the picture asked for (a resize under way) would be read
     // past its end, so there is no picture
     if(width>static_cast<int>(stagingTex->width)||height>static_cast<int>(stagingTex->height)){
-        gfxvk::ReleaseStagingTexture(&gfxvk::g_renderer->textures,stagingTex,gfxvk::ReleaseFrame());
+        gfx::ReleaseStagingTexture(&gfx::g_renderer->textures,stagingTex,gfx::ReleaseFrame());
         return false;
     }
     const auto *srcBytes=static_cast<const unsigned char *>(mapped.pData);
@@ -46,7 +46,7 @@ bool R_GetBackBufferData(int x,int y,int width,int height,int bytesPerPixel,unsi
             srcBytes+=rowStep;
         }
     }
-    gfxvk::ReleaseStagingTexture(&gfxvk::g_renderer->textures,stagingTex,gfxvk::ReleaseFrame());
+    gfx::ReleaseStagingTexture(&gfx::g_renderer->textures,stagingTex,gfx::ReleaseFrame());
     return true;
 }
 

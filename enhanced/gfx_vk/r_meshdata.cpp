@@ -3,7 +3,7 @@
 // full-scene quad once, into a new buffer (WRITE_DISCARD); a later call would map WRITE_NO_OVERWRITE and write the same
 // four vertices at the start again (used stays 128), as the faithful function does.
 #define T6_SOURCE "gfx_d3d/r_meshdata.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/gfx_vk/engine_objects.h"
 
@@ -23,8 +23,8 @@ void R_SetQuadMeshData(GfxMeshData *mesh,float x,float y,float w,float h)
     unsigned int mapType=(mesh->vb.used!=0)?5u:4u;
     ID3D11Buffer *vb=mesh->vb.buffer;
     EnterCriticalSection(&s_criticalSectionDxDevice);
-    gfxvk::Renderer *renderer=gfxvk::g_renderer;
-    mesh->vb.verts=static_cast<unsigned char *>(gfxvk::MapEngineBuffer(&renderer->buffers,reinterpret_cast<gfxvk::EngineBuffer *>(vb),
+    gfx::Renderer *renderer=gfx::g_renderer;
+    mesh->vb.verts=static_cast<unsigned char *>(gfx::MapEngineBuffer(&renderer->buffers,reinterpret_cast<gfx::EngineBuffer *>(vb),
         mapType==4u,renderer->device.frameNumber));
     LeaveCriticalSection(&s_criticalSectionDxDevice);
     unsigned int *idxWords=reinterpret_cast<unsigned int *>(mesh->indices);

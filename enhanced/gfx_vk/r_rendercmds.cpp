@@ -1,7 +1,7 @@
 // enhanced/gfx_vk/r_rendercmds.cpp: gfx_d3d/r_rendercmds.cpp's release of the frame's meshes for the Vulkan renderer.
 // The faithful version is in src/gfx_d3d/r_rendercmds_store.cpp.
 #define T6_SOURCE "gfx_d3d/r_rendercmds.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/gfx_vk/engine_objects.h"
 
@@ -10,7 +10,7 @@ namespace {
 void ReleaseBuffer(ID3D11Buffer *&buffer)
 {
 	if (buffer != nullptr)
-		gfxvk::ReleaseEngineBuffer(&gfxvk::g_renderer->buffers, reinterpret_cast<gfxvk::EngineBuffer *>(buffer), gfxvk::ReleaseFrame());
+		gfx::ReleaseEngineBuffer(&gfx::g_renderer->buffers, reinterpret_cast<gfx::EngineBuffer *>(buffer), gfx::ReleaseFrame());
 	buffer = nullptr;
 }
 

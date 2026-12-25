@@ -1,6 +1,6 @@
 // Vulkan static models. Each list shares an XSurface. Keep the Store's order and split at any resource change.
 #define T6_SOURCE "gfx_d3d/r_draw_staticmodel.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #define T6_GFX_ENGINE_HELPERS
 #include "enhanced/gfx_vk/engine_objects.h"
@@ -10,11 +10,11 @@ extern const dvar_t *r_vkModelInstancing;
 
 namespace {
 
-static_assert(sizeof(float) * gfxvk::MODEL_ROWS * 4 == gfxvk::MODEL_BYTES, "Model cb3 layout");
+static_assert(sizeof(float) * gfx::MODEL_ROWS * 4 == gfx::MODEL_BYTES, "Model cb3 layout");
 
 void SetModel(unsigned char *dst, const GfxStaticModelDrawInst &inst, const float *ref, bool lit)
 {
-	gfxvk::ModelPlacement(dst, inst, ref);
+	gfx::ModelPlacement(dst, inst, ref);
 	if (lit)
 	{
 		float sh[4][4];
@@ -25,17 +25,17 @@ void SetModel(unsigned char *dst, const GfxStaticModelDrawInst &inst, const floa
 
 // The renderer owns the allocation until the GPU finishes this recording. After a batch the engine's copy is
 // the last model in the run, marked dirty so a subsequent regular draw always uploads the single-record value.
-bool TryBatch(GfxCmdBufPrimState &prim, gfxvk::PassState *pass, const GfxStaticModelDrawInst *models,
+bool TryBatch(GfxCmdBufPrimState &prim, gfx::PassState *pass, const GfxStaticModelDrawInst *models,
               const unsigned short *indices, unsigned count, const float *ref, bool lit, unsigned indexCount)
 {
-	gfxvk::Constants allocation;
-	if (!gfxvk::AllocateConstants(pass->context, count * gfxvk::MODEL_BYTES, &allocation))
+	gfx::Constants allocation;
+	if (!gfx::AllocateConstants(pass->context, count * gfx::MODEL_BYTES, &allocation))
 		return false;
 	for (unsigned slot = 0; slot < 3; ++slot)
 	{
 		if (!prim.constantsDirty[slot])
 			continue;
-		if (!gfxvk::SetConstants(pass, slot, prim.constants[slot], s_constantBufferSize[slot]))
+		if (!gfx::SetConstants(pass, slot, prim.constants[slot], s_constantBufferSize[slot]))
 			return false;
 		prim.constantsDirty[slot] = false;
 	}
@@ -43,11 +43,11 @@ bool TryBatch(GfxCmdBufPrimState &prim, gfxvk::PassState *pass, const GfxStaticM
 	for (unsigned i = 0; i < count; ++i)
 	{
 		SetModel(prim.constants[3], models[indices[i]], ref, lit);
-		__builtin_memcpy(out + i * gfxvk::MODEL_BYTES, prim.constants[3], gfxvk::MODEL_BYTES);
+		__builtin_memcpy(out + i * gfx::MODEL_BYTES, prim.constants[3], gfx::MODEL_BYTES);
 	}
 	prim.constantsDirty[3] = true;
 	R_VkSetDrawCamera(pass);
-	return gfxvk::DrawModelBatch(pass, &gfxvk::g_renderer->pipelines, indexCount, 0, 0, allocation, count, lit);
+	return gfx::DrawModelBatch(pass, &gfx::g_renderer->pipelines, indexCount, 0, 0, allocation, count, lit);
 }
 
 void DrawModels(const StoreStaticModelDrawSurf *list, const StoreCmdBufContext *context, bool lit,
@@ -65,10 +65,10 @@ void DrawModels(const StoreStaticModelDrawSurf *list, const StoreCmdBufContext *
 	const float zero[3] = {};
 	const float *ref = list->cullDist != 0.0f ? list->lightingOrigin : zero;
 	const auto *models = store_world->dpvs.smodelDrawInsts;
-	gfxvk::PassState *pass = nullptr;
+	gfx::PassState *pass = nullptr;
 	if (list->instCount > 1 && r_vkModelInstancing && Dvar_GetBool(r_vkModelInstancing))
 		pass = Vk_Pass(prim.device);
-	bool batch = gfxvk::CanInstanceModels(pass, lit);
+	bool batch = gfx::CanInstanceModels(pass, lit);
 	for (unsigned i = 0; i < list->instCount;)
 	{
 		const auto *indices = list->instIndices + i;
@@ -93,7 +93,7 @@ void DrawModels(const StoreStaticModelDrawSurf *list, const StoreCmdBufContext *
 		}
 		if (batch)
 		{
-			const unsigned count = gfxvk::ModelRun(models, indices, list->instCount - i, probeState != nullptr, lod);
+			const unsigned count = gfx::ModelRun(models, indices, list->instCount - i, probeState != nullptr, lod);
 			if (count >= 2)
 			{
 				if (TryBatch(prim, pass, models, indices, count, ref, lit, static_cast<unsigned>(args.triCount) * 3))

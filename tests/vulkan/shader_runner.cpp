@@ -330,17 +330,17 @@ bool Run(const Case &c, Result &result)
 		dxbc.insert(dxbc.end(), chunk, chunk + n);
 	fclose(f);
 
-	gfxvk::Arena arena = {arenaMemory.data(), arenaMemory.size(), 0};
-	const gfxvk::ShaderBindings bindings = {0, 0, 1, 0, 1, 32, 20};
-	gfxvk::ShaderResult shader;
-	if (!gfxvk::DxbcToSpirv(dxbc.data(), dxbc.size(), bindings, arena, shader))
+	gfx::Arena arena = {arenaMemory.data(), arenaMemory.size(), 0};
+	const gfx::ShaderBindings bindings = {0, 0, 1, 0, 1, 32, 20};
+	gfx::ShaderResult shader;
+	if (!gfx::DxbcToSpirv(dxbc.data(), dxbc.size(), bindings, arena, shader))
 	{
 		fprintf(stderr, "%s: %s at token %u\n", c.path.c_str(), shader.error, shader.errorToken);
 		result.status = 1;
 		return false;
 	}
-	const gfxvk::ShaderInterface &info = shader.info;
-	const bool vertex = info.stage == gfxvk::SHADER_STAGE_VERTEX;
+	const gfx::ShaderInterface &info = shader.info;
+	const bool vertex = info.stage == gfx::SHADER_STAGE_VERTEX;
 	if (info.inputRegisters >> 16 || info.outputRegisters >> (vertex ? 16 : 8))
 	{
 		fprintf(stderr, "%s: more registers than the runner provides\n", c.path.c_str());
@@ -418,8 +418,8 @@ bool Run(const Case &c, Result &result)
 		{
 			const bool depth = (info.compareTextures >> i) & 1;
 			const uint8_t dim = info.textureDim[i];
-			const bool cube = dim == gfxvk::SHADER_TEX_CUBE, volume = dim == gfxvk::SHADER_TEX_3D;
-			const bool multisampled = dim == gfxvk::SHADER_TEX_2DMS;
+			const bool cube = dim == gfx::SHADER_TEX_CUBE, volume = dim == gfx::SHADER_TEX_3D;
+			const bool multisampled = dim == gfx::SHADER_TEX_2DMS;
 			const VkFormat format = depth ? VK_FORMAT_D32_SFLOAT : VK_FORMAT_R32G32B32A32_SFLOAT;
 			const VkImageAspectFlags aspect = depth ? VK_IMAGE_ASPECT_DEPTH_BIT : VK_IMAGE_ASPECT_COLOR_BIT;
 			const uint32_t layers = cube ? 6 : 1;

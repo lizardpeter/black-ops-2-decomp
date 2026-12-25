@@ -4,7 +4,7 @@
 
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 // R_HW_ForceSamplerState's D3D11_FILTER table: a row of 12 per r_texFilterQuality, (filter * 2 + mip filter) within it
@@ -122,5 +122,5 @@ void DestroySamplers(SamplerTable *table)
 	memset(table, 0, sizeof(*table));
 }
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

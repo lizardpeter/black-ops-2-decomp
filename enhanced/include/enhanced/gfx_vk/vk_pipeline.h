@@ -18,13 +18,16 @@
 //
 // Freestanding: no C++ library.
 #pragma once
+#ifdef T6_D3D12
+#include "enhanced/gfx_dx12/dx_pipeline.h"  // the Direct3D 12 renderer's
+#endif
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_context.h"
 #include "enhanced/gfx_vk/vk_sampler.h"
 #include "enhanced/gfx_vk/vk_latch.h"
 #include "enhanced/gfx_vk/dxbc_spirv.h"
 
-namespace gfxvk {
+namespace gfx {
 
 enum : uint32_t
 {
@@ -92,6 +95,8 @@ struct StateDescription
 };
 bool DescribeState(uint32_t stateBits0, uint32_t stateBits1, StateDescription *state);
 
+using ShaderHandle = VkShaderModule;
+
 enum : uint32_t { PIPELINE_MAX_VERTEX_BINDINGS = 4, PIPELINE_MAX_VERTEX_ATTRIBUTES = 16 };
 
 // A vertex declaration: streams and their elements (the engine's MaterialVertexDeclaration, vk_shader.h). Strides
@@ -158,5 +163,5 @@ void DestroyPipelineTable(PipelineTable *table);
 // The pipeline for `desc`, made now if it is new; null when it can't be made or the table is full.
 VkPipeline GetPipeline(PipelineTable *table, const PipelineDesc *desc);
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

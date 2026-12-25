@@ -71,7 +71,7 @@ void R_SetPassPixelShaderStableArguments(const StoreCmdBufContext *context,unsig
     }
 }
 
-#ifndef T6_VULKAN
+#ifndef T6_EXPLICIT
 // src: Store MP 140774090, ZM 140771BD0
 void R_SetPassShaderStableArguments(const StoreCmdBufContext *context,unsigned int argCount,const MaterialShaderArgument *arg) {
     const Material *material=context->state->material;
@@ -174,5 +174,5 @@ int R_SetVertexData(GfxCmdBufState *state,const void *data,int vertexCount) {
     Sys_LeaveCriticalSection(CRITSECT_DXCONTEXT);
     return offset;
 }
-#endif  // !T6_VULKAN
+#endif  // !T6_EXPLICIT
 #endif  // T6_STORE

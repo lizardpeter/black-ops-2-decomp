@@ -2,7 +2,7 @@
 // Vulkan renderer. The faithful versions are in src/gfx_d3d/r_state_utils_store.cpp; the engine-side state is kept
 // field for field.
 #define T6_SOURCE "gfx_d3d/r_state_utils.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/gfx_vk/engine_objects.h"
 
@@ -38,10 +38,10 @@ void R_InitCmdBufState(GfxCmdBufState *state, const GfxBackEndData *backEndData)
 	state->depthRangeNear = 1.0f;
 	state->depthRangeFar = 0.0f;
 	state->renderTargetId = 0;
-	if (gfxvk::PassState *pass = gfxvk::RendererPass(gfxvk::g_renderer, dev))
+	if (gfx::PassState *pass = gfx::RendererPass(gfx::g_renderer, dev))
 	{
-		gfxvk::SetScissor(pass, 0, 0, 8192, 8192);
-		gfxvk::ResetStates(pass);
+		gfx::SetScissor(pass, 0, 0, 8192, 8192);
+		gfx::ResetStates(pass);
 	}
 	for (unsigned i = 0; i < 16; ++i)
 	{
@@ -57,19 +57,19 @@ void R_InitCmdBufState(GfxCmdBufState *state, const GfxBackEndData *backEndData)
 // 140717650 (MP; ZM 140715200, SP 1405BE240), Vulkan: the index buffer, streams and textures unbound.
 void R_ShutdownCmdBufState(GfxCmdBufState *state)
 {
-	gfxvk::PassState *pass = gfxvk::RendererPass(gfxvk::g_renderer, state->prim.device);
+	gfx::PassState *pass = gfx::RendererPass(gfx::g_renderer, state->prim.device);
 	if (state->prim.indexBuffer != nullptr)
 	{
 		state->prim.indexBuffer = nullptr;
 		if (pass != nullptr)
-			gfxvk::SetIndexBuffer(pass, nullptr, 0);
+			gfx::SetIndexBuffer(pass, nullptr, 0);
 	}
 	R_ClearAllStreamSources(&state->prim);
 	for (unsigned i = 0; i < store_shaderImageSlotCount; ++i)
 	{
 		state->samplerTexture[i] = nullptr;
 		if (pass != nullptr)
-			gfxvk::SetShaderResource(pass, i, nullptr);
+			gfx::SetShaderResource(pass, i, nullptr);
 	}
 	memset(state->prim.constants[3] + 0xb0, 0, 8);
 	state->prim.constantsDirty[3] = true;

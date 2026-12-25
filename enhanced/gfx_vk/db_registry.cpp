@@ -1,6 +1,6 @@
 // enhanced/gfx_vk/db_registry.cpp: database/db_registry.cpp's DB_UnbindRenderState for the Vulkan renderer.
 #define T6_SOURCE "database/db_registry.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "qcommon/threads.h"
 #include "enhanced/gfx_vk/vk_renderer.h"
@@ -26,8 +26,8 @@ void DB_UnbindRenderState()
 	R_SyncRenderThread();
 	if (DX(device))
 		R_ClearAllStreamSources(&gfxCmdBufState.prim);
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
-	gfxvk::PassState *bound = renderer != nullptr
+	gfx::Renderer *renderer = gfx::g_renderer;
+	gfx::PassState *bound = renderer != nullptr
 		&& gfxCmdBufState.prim.device == reinterpret_cast<ID3D11DeviceContext *>(&renderer->immediate)
 		? &renderer->immediatePass : nullptr;
 	if (gfxCmdBufState.pixelShader && bound != nullptr)
@@ -39,7 +39,7 @@ void DB_UnbindRenderState()
 	if (gfxCmdBufState.prim.vertexDecl)
 	{
 		if (bound != nullptr)
-			gfxvk::SetVertexLayout(bound, nullptr);
+			gfx::SetVertexLayout(bound, nullptr);
 		gfxCmdBufState.prim.vertexDecl = nullptr;
 	}
 	if (Sys_IsMainThread())

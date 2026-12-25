@@ -2,7 +2,7 @@
 // can't be made, leaves the emulator stopped instead of crashing (B0102), and the picture is copied row by row, and only
 // into a texture that could be mapped (B0104). The faithful file is src/vcs/vcs_hooks_store.cpp.
 #define T6_SOURCE "vcs/vcs_hooks.cpp"
-#if defined(T6_STORE) && !defined(T6_VULKAN)  // the Vulkan renderer's are in enhanced/gfx_vk/vcs_hooks.cpp
+#if defined(T6_STORE) && !defined(T6_EXPLICIT)  // the Vulkan renderer's are in enhanced/gfx_vk/vcs_hooks.cpp
 #include "gfx_d3d/r_store_local.h"
 #include "database/db_registry.h"
 #include "universal/win_common.h"

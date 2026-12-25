@@ -4,21 +4,21 @@
 // three state objects are the renderer's (vk_state.h), which carry the state bits that select the pipeline. The faithful versions are in
 // src/gfx_d3d/r_material_store.cpp; each keeps its bookkeeping here.
 #define T6_SOURCE "gfx_d3d/r_material.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/gfx_vk/vk_renderer.h"
 
 namespace {
 
-gfxvk::ShaderStore *Shaders()
+gfx::ShaderStore *Shaders()
 {
-	return &gfxvk::g_renderer->shaders;
+	return &gfx::g_renderer->shaders;
 }
 
 template <typename T>
-gfxvk::Shader *ShaderOf(T *engineShader)
+gfx::Shader *ShaderOf(T *engineShader)
 {
-	return reinterpret_cast<gfxvk::Shader *>(engineShader);
+	return reinterpret_cast<gfx::Shader *>(engineShader);
 }
 
 }  // namespace
@@ -33,7 +33,7 @@ void Load_CreateStateBits()
 		stateBits->depthStencilState = nullptr;
 		return;
 	}
-	gfxvk::StateStore *states = &gfxvk::g_renderer->states;
+	gfx::StateStore *states = &gfx::g_renderer->states;
 	const unsigned bits0 = stateBits->loadBits[0], bits1 = stateBits->loadBits[1];
 	// the rasterizer's depth bias as the faithful function computes it: the shadow maps' (offset 3) from the dvars when
 	// the material loads, negated for reversed depth
@@ -49,7 +49,7 @@ void Load_CreateStateBits()
 		bias = static_cast<float>(static_cast<int>(polygonOffset << 8));
 		slope = static_cast<float>(polygonOffset);
 	}
-	stateBits->rasterizerState = reinterpret_cast<ID3D11RasterizerState *>(const_cast<gfxvk::StateObject *>(gfxvk::RasterState(states, bits0, bits1, bias, slope)));
+	stateBits->rasterizerState = reinterpret_cast<ID3D11RasterizerState *>(const_cast<gfx::StateObject *>(gfx::RasterState(states, bits0, bits1, bias, slope)));
 	stateBits->blendState = R_HW_CreateBlendState(bits0);
 	stateBits->depthStencilState = R_HW_CreateDepthStencilState(bits1, 0xff);
 }
@@ -71,7 +71,7 @@ void Load_CreateMaterialPixelShader(GfxPixelShaderLoadDef *loadDef, MaterialPixe
 		return;
 	}
 	mtlShader->ps = reinterpret_cast<ID3D11PixelShader *>(
-		gfxvk::CreateEngineShader(Shaders(), loadDef->program, loadDef->programSize, gfxvk::SHADER_STAGE_PIXEL));
+		gfx::CreateEngineShader(Shaders(), loadDef->program, loadDef->programSize, gfx::SHADER_STAGE_PIXEL));
 	__atomic_fetch_add(&store_totalExternalBytes, 10000, __ATOMIC_SEQ_CST);
 }
 
@@ -83,7 +83,7 @@ void Load_CreateMaterialVertexShader(GfxVertexShaderLoadDef *loadDef, MaterialVe
 		return;
 	}
 	mtlShader->vs = reinterpret_cast<ID3D11VertexShader *>(
-		gfxvk::CreateEngineShader(Shaders(), loadDef->program, loadDef->programSize, gfxvk::SHADER_STAGE_VERTEX));
+		gfx::CreateEngineShader(Shaders(), loadDef->program, loadDef->programSize, gfx::SHADER_STAGE_VERTEX));
 	__atomic_fetch_add(&store_totalExternalBytes, 10000, __ATOMIC_SEQ_CST);
 }
 
@@ -92,7 +92,7 @@ void Load_CreateMaterialVertexShader(GfxVertexShaderLoadDef *loadDef, MaterialVe
 ID3D11InputLayout *Material_BuildVertexDecl(const MaterialStreamRouting *routingData, int streamCount, const unsigned char *sourceTable,
 	const void *program, unsigned int programSize)
 {
-	gfxvk::VertexElement elements[16];
+	gfx::VertexElement elements[16];
 	unsigned count = 0;
 	for (int i = 0; i < streamCount && count < 16; ++i)
 	{
@@ -105,12 +105,12 @@ ID3D11InputLayout *Material_BuildVertexDecl(const MaterialStreamRouting *routing
 		const StreamDestInfo &dest = s_streamDestInfo[routingData[i].dest];
 		elements[count++] = {dest.semanticName, dest.semanticIndex, srcInfo[2], streamIndex, srcInfo[1]};
 	}
-	if (gfxvk::g_renderer == nullptr)
+	if (gfx::g_renderer == nullptr)
 		return nullptr;
-	gfxvk::Shader signature = {};
-	if (!gfxvk::ReadInputSignature(program, programSize, signature.inputs, gfxvk::SIGNATURE_MAX, &signature.inputCount))
+	gfx::Shader signature = {};
+	if (!gfx::ReadInputSignature(program, programSize, signature.inputs, gfx::SIGNATURE_MAX, &signature.inputCount))
 		signature.inputCount = 0;
-	return reinterpret_cast<ID3D11InputLayout *>(gfxvk::CreateEngineVertexLayout(Shaders(), elements, count, &signature));
+	return reinterpret_cast<ID3D11InputLayout *>(gfx::CreateEngineVertexLayout(Shaders(), elements, count, &signature));
 }
 
 void Material_ReleaseTechniqueSetResources(MaterialTechniqueSet *techniqueSet)
@@ -125,12 +125,12 @@ void Material_ReleaseTechniqueSetResources(MaterialTechniqueSet *techniqueSet)
 			MaterialPass &pass = technique->passArray[passIndex];
 			if (pass.pixelShader->ps != nullptr)
 			{
-				gfxvk::ReleaseEngineShader(Shaders(), ShaderOf(pass.pixelShader->ps));
+				gfx::ReleaseEngineShader(Shaders(), ShaderOf(pass.pixelShader->ps));
 				pass.pixelShader->ps = nullptr;
 			}
 			if (pass.vertexShader->vs != nullptr)
 			{
-				gfxvk::ReleaseEngineShader(Shaders(), ShaderOf(pass.vertexShader->vs));
+				gfx::ReleaseEngineShader(Shaders(), ShaderOf(pass.vertexShader->vs));
 				pass.vertexShader->vs = nullptr;
 			}
 			MaterialVertexDeclaration *decl = pass.vertexDecl;
@@ -141,7 +141,7 @@ void Material_ReleaseTechniqueSetResources(MaterialTechniqueSet *techniqueSet)
 				{
 					if (decl->routing.decl[declIndex] != nullptr)
 					{
-						gfxvk::ReleaseEngineVertexLayout(Shaders(), reinterpret_cast<gfxvk::VertexLayout *>(decl->routing.decl[declIndex]));
+						gfx::ReleaseEngineVertexLayout(Shaders(), reinterpret_cast<gfx::VertexLayout *>(decl->routing.decl[declIndex]));
 						decl->routing.decl[declIndex] = nullptr;
 					}
 				}

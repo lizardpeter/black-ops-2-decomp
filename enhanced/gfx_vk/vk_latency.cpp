@@ -3,7 +3,7 @@
 #include "enhanced/gfx_vk/vk_device.h"
 #include "enhanced/gfx_vk/vk_lock.h"
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 // Longest wait for a driver to say a frame may start: past it the frame starts anyway (a driver that never answers must
@@ -293,5 +293,5 @@ void LatencyAfterPresent(Device *device)
 	device->latency.drawn = 0;
 }
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

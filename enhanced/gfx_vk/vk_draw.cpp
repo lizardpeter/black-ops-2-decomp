@@ -4,7 +4,7 @@
 
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 Image *Owner(Image *image)
@@ -450,5 +450,5 @@ void RestoreBindings(PassState *state, const PassBindings *bindings)
 	state->indexOffset = bindings->indexOffset;
 }
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

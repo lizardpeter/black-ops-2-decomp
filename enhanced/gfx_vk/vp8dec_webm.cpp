@@ -3,7 +3,7 @@
 // Unmap the renderer's, and with P0105's fixes (enhanced/webm/vp8dec_webm.cpp has them for Direct3D). Its original
 // functions that need no change are declared, not repeated.
 #define T6_SOURCE "WebM/vp8dec_webm.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "gfx_d3d/r_pipeline_state_store.h"  // GfxImage, for engine_objects.h
 #include "enhanced/gfx_vk/vk_renderer.h"

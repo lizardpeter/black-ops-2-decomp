@@ -2,20 +2,20 @@
 // the faithful functions (src/gfx_d3d/r_ui3d_store.cpp) with their view releases, clear and scissor rectangles the
 // renderer's.
 #define T6_SOURCE "gfx_d3d/r_ui3d.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/gfx_vk/engine_objects.h"
 
 namespace {
 
-gfxvk::PassState *PassOf()
+gfx::PassState *PassOf()
 {
-	return gfxvk::RendererPass(gfxvk::g_renderer, gfxCmdBufState.prim.device);
+	return gfx::RendererPass(gfx::g_renderer, gfxCmdBufState.prim.device);
 }
 
 void ReleaseView(void *view)
 {
-	gfxvk::ReleaseTargetView(&gfxvk::g_renderer->targets, gfxvk::TargetOf(view), gfxvk::ReleaseFrame());
+	gfx::ReleaseTargetView(&gfx::g_renderer->targets, gfx::TargetOf(view), gfx::ReleaseFrame());
 }
 
 }  // namespace
@@ -92,8 +92,8 @@ void RB_UI3D_RenderToTexture(const void *cmds,const GfxUI3DBackend *rbUI3D,GfxCm
     unsigned char curRt=gfxCmdBufState.renderTargetId;
     if(store_renderTargets[curRt].colorView!=nullptr){
         float zeroColor[4]={0.0f,0.0f,0.0f,0.0f};
-        if(gfxvk::PassState *pass=PassOf())
-            gfxvk::ClearColor(pass,gfxvk::TargetOf(store_renderTargets[curRt].colorView),zeroColor);
+        if(gfx::PassState *pass=PassOf())
+            gfx::ClearColor(pass,gfx::TargetOf(store_renderTargets[curRt].colorView),zeroColor);
     }
     // the Store's code-image slots: 40 the arrow, 8 the blur source (142C47EB0, 142C47DB0)
     for(int i=0;i<validCount;++i){
@@ -101,8 +101,8 @@ void RB_UI3D_RenderToTexture(const void *cmds,const GfxUI3DBackend *rbUI3D,GfxCm
         gfxCmdBufSourceState.input.codeImages[40]=(store_ui3dArrowImage!=nullptr)?store_ui3dArrowImage:store_whiteImage;
         gfxCmdBufState.scissorEnabled=1;
         const GfxViewport &vp=rbUI3D->viewport[wIdx];
-        if(gfxvk::PassState *pass=PassOf())
-            gfxvk::SetScissor(pass,vp.x,vp.y,vp.x+vp.width,vp.y+vp.height);
+        if(gfx::PassState *pass=PassOf())
+            gfx::SetScissor(pass,vp.x,vp.y,vp.x+vp.width,vp.y+vp.height);
         gfxCmdBufSourceState.sceneViewport=vp;
         gfxCmdBufSourceState.viewMode=VIEW_MODE_NONE;
         gfxCmdBufSourceState.viewportIsDirty=true;
@@ -111,8 +111,8 @@ void RB_UI3D_RenderToTexture(const void *cmds,const GfxUI3DBackend *rbUI3D,GfxCm
         RB_ExecuteRenderCommandsLoop(cmds,&windowArg);
     }
     gfxCmdBufState.scissorEnabled=0;
-    if(gfxvk::PassState *pass=PassOf())
-        gfxvk::SetScissor(pass,0,0,8192,8192);
+    if(gfx::PassState *pass=PassOf())
+        gfx::SetScissor(pass,0,0,8192,8192);
     R_ShutdownCmdBufState(&gfxCmdBufState);
     float blurRadius=rbUI3D->blurRadius;
     if(blurRadius>0.0f&&store_renderTargets[18].image!=nullptr&&

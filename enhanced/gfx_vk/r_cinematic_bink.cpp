@@ -4,27 +4,27 @@
 // A staging texture stays mapped for its whole life, so locking is handing out its memory and unlocking has nothing to
 // unmap. The faithful versions are in src/gfx_d3d/r_cinematic_bink_store.cpp.
 #define T6_SOURCE "gfx_d3d/r_cinematic_bink.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/gfx_vk/engine_objects.h"
 
 namespace {
 
-gfxvk::StagingTexture *StagingOf(ID3D11Texture2D *texture)
+gfx::StagingTexture *StagingOf(ID3D11Texture2D *texture)
 {
-	return reinterpret_cast<gfxvk::StagingTexture *>(texture);
+	return reinterpret_cast<gfx::StagingTexture *>(texture);
 }
 
-gfxvk::Image *ImageOf(ID3D11Texture2D *texture)
+gfx::Image *ImageOf(ID3D11Texture2D *texture)
 {
-	return reinterpret_cast<gfxvk::Image *>(texture);
+	return reinterpret_cast<gfx::Image *>(texture);
 }
 
 // CopyResource on the render thread's context
 void Copy(ID3D11Texture2D *destination, ID3D11Texture2D *source)
 {
-	if (gfxvk::PassState *pass = gfxvk::RendererPass(gfxvk::g_renderer, &gfxvk::g_renderer->immediate))
-		gfxvk::CopyStagingToImage(pass, StagingOf(source), ImageOf(destination));
+	if (gfx::PassState *pass = gfx::RendererPass(gfx::g_renderer, &gfx::g_renderer->immediate))
+		gfx::CopyStagingToImage(pass, StagingOf(source), ImageOf(destination));
 }
 
 }  // namespace
@@ -36,14 +36,14 @@ void BinkMoviePlayer::R_Cinematic_ReleaseImages(CinematicTextureSet *textureSet)
 	Image_Release(&textureSet->drawImageCr);
 	Image_Release(&textureSet->drawImageCb);
 	Image_Release(&textureSet->drawImageA);
-	gfxvk::TextureStore *textures = &gfxvk::g_renderer->textures;
+	gfx::TextureStore *textures = &gfx::g_renderer->textures;
 	for (int i = 0; i < cinematicBinkGlob.binkTextureSet.bink_buffers.TotalFrames; ++i)
 	{
 		BINKFRAMETEXTURES *tex = &cinematicBinkGlob.binkTextureSet.textures[i];
-		gfxvk::ReleaseStagingTexture(textures, StagingOf(tex->Ytexture), gfxvk::ReleaseFrame());
-		gfxvk::ReleaseStagingTexture(textures, StagingOf(tex->cRtexture), gfxvk::ReleaseFrame());
-		gfxvk::ReleaseStagingTexture(textures, StagingOf(tex->cBtexture), gfxvk::ReleaseFrame());
-		gfxvk::ReleaseStagingTexture(textures, StagingOf(tex->Atexture), gfxvk::ReleaseFrame());
+		gfx::ReleaseStagingTexture(textures, StagingOf(tex->Ytexture), gfx::ReleaseFrame());
+		gfx::ReleaseStagingTexture(textures, StagingOf(tex->cRtexture), gfx::ReleaseFrame());
+		gfx::ReleaseStagingTexture(textures, StagingOf(tex->cBtexture), gfx::ReleaseFrame());
+		gfx::ReleaseStagingTexture(textures, StagingOf(tex->Atexture), gfx::ReleaseFrame());
 	}
 }
 
@@ -55,10 +55,10 @@ int BinkMoviePlayer::MakeBinkTexturePC(unsigned int width, unsigned int height, 
 {
 	(void)format;
 	(void)bytesPerPixel;
-	gfxvk::TextureStore *textures = &gfxvk::g_renderer->textures;
+	gfx::TextureStore *textures = &gfx::g_renderer->textures;
 	if (sysMem != 0)
 	{
-		gfxvk::StagingTexture *staging = gfxvk::CreateStagingTexture(textures, width, height, 1, 0x3D);
+		gfx::StagingTexture *staging = gfx::CreateStagingTexture(textures, width, height, 1, 0x3D);
 		if (staging == nullptr)
 			return 0;
 		*texture = reinterpret_cast<ID3D11Texture2D *>(staging);
@@ -70,8 +70,8 @@ int BinkMoviePlayer::MakeBinkTexturePC(unsigned int width, unsigned int height, 
 		}
 		return 1;
 	}
-	gfxvk::ImageDesc desc = {gfxvk::IMAGE_2D, width, height, 1, 1, 0x3D, 1, gfxvk::IMAGE_SAMPLED};
-	gfxvk::Image *image = gfxvk::CreateStoreImage(textures, &desc);
+	gfx::ImageDesc desc = {gfx::IMAGE_2D, width, height, 1, 1, 0x3D, 1, gfx::IMAGE_SAMPLED};
+	gfx::Image *image = gfx::CreateStoreImage(textures, &desc);
 	if (image == nullptr)
 		return 0;
 	*texture = reinterpret_cast<ID3D11Texture2D *>(image);
@@ -96,15 +96,15 @@ void BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures()
 	td.cRtexture = nullptr;
 	td.cBtexture = nullptr;
 	td.Ytexture = nullptr;
-	gfxvk::SetTexture(&ts.drawImageY, nullptr);
-	gfxvk::SetTexture(&ts.drawImageCr, nullptr);
-	gfxvk::SetTexture(&ts.drawImageCb, nullptr);
-	gfxvk::SetTexture(&ts.drawImageA, nullptr);
+	gfx::SetTexture(&ts.drawImageY, nullptr);
+	gfx::SetTexture(&ts.drawImageCr, nullptr);
+	gfx::SetTexture(&ts.drawImageCb, nullptr);
+	gfx::SetTexture(&ts.drawImageA, nullptr);
 	auto createDrawPlane = [&](int allocate, unsigned int w, unsigned int h, ID3D11Texture2D **outTex, unsigned int *outSize, GfxImage *img) {
 		if (allocate == 0)
 			return;
-		gfxvk::ImageDesc desc = {gfxvk::IMAGE_2D, w, h, 1, 1, 0x3D, 1, gfxvk::IMAGE_SAMPLED};
-		gfxvk::Image *image = gfxvk::CreateStoreImage(&gfxvk::g_renderer->textures, &desc);
+		gfx::ImageDesc desc = {gfx::IMAGE_2D, w, h, 1, 1, 0x3D, 1, gfx::IMAGE_SAMPLED};
+		gfx::Image *image = gfx::CreateStoreImage(&gfx::g_renderer->textures, &desc);
 		if (image != nullptr)
 		{
 			*outTex = reinterpret_cast<ID3D11Texture2D *>(image);
@@ -114,7 +114,7 @@ void BinkMoviePlayer::R_Cinematic_MakeBinkDrawTextures()
 		img->height = static_cast<unsigned short>(h);
 		img->depth = 1;
 		img->mapType = 3;
-		gfxvk::SetTexture(img, image);
+		gfx::SetTexture(img, image);
 	};
 	createDrawPlane(bb.Frames[0].YPlane.Allocate, bb.YABufferWidth, bb.YABufferHeight, &td.Ytexture, &td.Ysize, &ts.drawImageY);
 	createDrawPlane(bb.Frames[0].cRPlane.Allocate, bb.cRcBBufferWidth, bb.cRcBBufferHeight, &td.cRtexture, &td.cRsize, &ts.drawImageCr);
@@ -162,7 +162,7 @@ void BinkMoviePlayer::R_Cinematic_Lock_textures()
 		BINKFRAMETEXTURES *tex = &cinematicBinkGlob.binkTextureSet.textures[i];
 		BINKFRAMEPLANESET *planes = &cinematicBinkGlob.binkTextureSet.bink_buffers.Frames[i];
 		auto lock = [](ID3D11Texture2D *texture, auto &plane) {
-			if (gfxvk::StagingTexture *staging = StagingOf(texture))
+			if (gfx::StagingTexture *staging = StagingOf(texture))
 			{
 				plane.Buffer = staging->buffer.memory.mapped;
 				plane.BufferPitch = staging->rowPitch;

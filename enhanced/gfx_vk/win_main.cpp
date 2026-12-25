@@ -1,6 +1,6 @@
 // enhanced/gfx_vk/win_main.cpp: win32/win_main.cpp's Sys_FindInfo for the Vulkan renderer, without DXGI.
 #define T6_SOURCE "win32/win_main.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "win32/win_local.h"
 #include "enhanced/gfx_vk/vk_win32.h"
 #include "enhanced/sys_memory.h"
@@ -17,7 +17,7 @@ void Sys_NormalExit();
 
 // 14049AF90, Vulkan: as the faithful Sys_FindInfo (src/win32/win_main_store.cpp), with the memory size of the enhanced
 // build's (P0030, enhanced/win32/win_main.cpp) and the video card's name from
-// Windows' primary display adapter (EnumDisplayDevicesA's description, gfxvk::Win32_PrimaryAdapter) instead of the
+// Windows' primary display adapter (EnumDisplayDevicesA's description, gfx::Win32_PrimaryAdapter) instead of the
 // first DXGI adapter's: the two are the same card where the primary display is on DXGI's first adapter, which is how
 // DXGI orders them. Without an adapter it stays "Unknown video card", as the faithful one's does without DXGI.
 void Sys_FindInfo()
@@ -59,7 +59,7 @@ void Sys_FindInfo()
 	sys_info.sysMB = Sys_PhysicalMemoryMB(totalPhys);  // no 4 GB cap (P0030, B0125)
 
 	memcpy(sys_info.gpuDescription, "Unknown video card", 19);
-	gfxvk::Win32_PrimaryAdapter(sys_info.gpuDescription, sizeof(sys_info.gpuDescription));
+	gfx::Win32_PrimaryAdapter(sys_info.gpuDescription, sizeof(sys_info.gpuDescription));
 	Sys_DetectCpuVendorAndName(sys_info.cpuVendor, sys_info.cpuName);
 	Sys_GetPhysicalCpuCount(&sys_info);
 	if (sys_info.physicalCpuCount == 1)
