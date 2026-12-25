@@ -211,6 +211,86 @@ def cycling(w, rnd):
     w.u64(CG + 0x30, SNAPSHOT)
 
 
+AIM = OBJECTS + 0x74000
+
+
+def targets(w, rnd):
+    w.write(AIM + 0x68, struct.pack("<i", 0))
+    w.write(AIM + 0x1270, struct.pack("<i", rnd.choice((0, 1, 4))))
+    for i in range(4):
+        near = rnd.uniform(-1, 0.3), rnd.uniform(-1, 0.3)
+        w.write(AIM + 0x170 + 0x44 * i, struct.pack("<i4f", rnd.randrange(4), *near, near[0] + rnd.random(), near[1] + rnd.random()))
+        w.write(AIM + 0x170 + 0x44 * i + 0x38, struct.pack("<f", rnd.choice((100.0, 10000.0, 90000.0, 250000.0, 1e9))))
+
+
+def asset_types(w, rnd):
+    """The types' names, among them footsteptable or not."""
+    names = [w.cstr(b) for b in ("xmodelpieces", "footsteptable", "other")]
+    place = rnd.choice((0, 5, 59, 60))
+    for i in range(60):
+        w.u64(0x1408E7DE0 + 8 * i, names[1] if i == place else names[2 * (i & 1)])
+
+
+def solids(w, rnd):
+    w.u64(0x1428383F8, POOL + 0x4000)
+    w.u64(POOL + 0x4000 + 0x320, POOL + 0x5000)
+    for ent in ALL:
+        w.write(ent + 0x27C, struct.pack("<I", rnd.choice((0xFFFFFF, 0xFFFFFF, 0, 0x1234))))
+        w.write(ent + 0x2D0, struct.pack("<h", rnd.randrange(4)))
+    for i in range(4):
+        w.write(POOL + 0x5000 + 0x40 * i, struct.pack("<16f", *(rnd.uniform(-500, 500) for _ in range(16))))
+
+
+def sounded(mu):
+    """What plays a sound: the place it is given."""
+    at, = struct.unpack("<Q", bytes(mu.mem_read(mu.reg_read(X.UC_X86_REG_RSP) + 0x28, 8)))
+    log(mu.mem_read(at, 12))
+    return made["rnd"].randrange(100)
+
+
+def models(w, rnd):
+    w.write(CG, struct.pack("<i", rnd.randrange(3)))
+    w.write(CG + PS + 0x18, struct.pack("<I", rnd.choice((0, 2, 2))))
+    w.write(CG + PS + 0x1A0, struct.pack("<i", rnd.randrange(4)))
+    w.write(CG + 0x6B818, struct.pack("<i", rnd.choice((0, 0, 1))))
+    for i in range(4):
+        w.write(CG + 0x6B9B4 + 0x870 * i, struct.pack("<i", rnd.randrange(4)))
+    for i in range(4):
+        at = ENTITIES + ENTITY_SIZE * i
+        w.u64(at + 0x310, rnd.choice((0, 0, 0, POOL + 0x4000)))
+        w.write(at + 0x3D0, struct.pack("<I", rnd.choice((0, 0, 4))))
+        w.write(at + 0x26E, struct.pack("<h", rnd.randrange(4) | rnd.randrange(4) << 4))
+        w.write(at + 0x2D0, struct.pack("<hhh", rnd.randrange(3), 0, rnd.choice((0, 40, 41))))
+    for i in (0, 1, 2, 40, 41):
+        w.u64(client.CGS + 0x2D0 + 8 * i, POOL + 0x1000 * i)
+
+
+def font(w, rnd):
+    w.write(POOL + 0x88, struct.pack("<i", rnd.choice((0, 12, 17, 24))))
+
+
+def dynent_world(w, rnd):
+    world = POOL + 0x4000
+    w.u64(0x1428383F8, world)
+    w.write(world + 0x1F0, struct.pack("<i", rnd.choice((0, 1, 3))))
+    w.write(world + 0x510, struct.pack("<II", 2, 2))
+    w.write(world + 0x128, struct.pack("<II", 1, rnd.choice((0, 2, 5))))
+    for i in range(2):
+        w.u64(world + 0x520 + 8 * i, POOL + 0x5000 + 0x400 * i)
+        w.u64(world + 0x428 + 8 * i, POOL + 0x6000 + 0x400 * i)
+        w.write(POOL + 0x5000 + 0x400 * i, b"\xff" * 0x100)
+        w.write(POOL + 0x6000 + 0x400 * i, b"\xff" * 0x100)
+
+
+def locked_view(w, rnd):
+    weapons(w, rnd)
+    w.write(CG + PS + 0x100, struct.pack("<I", rnd.choice((0x10000000, 0x10000000, 0x10000000, 0))))
+    w.write(CG + PS + 0x474, struct.pack("<h", rnd.choice((0, 1, 2, 3, 0x3FF))))
+    w.write(server.WEAPON_DEF + 0x9A4, struct.pack("<i", rnd.choice((2, 2, 1))))
+    for ent in ALL:
+        w.write(ent + 0x2D8, struct.pack("<I", rnd.choice((5, 5, 5, 0, 0x100))))
+
+
 CASES = [
     case("SND_GetNewCommand", setup=commands, fakes={"SND_UpdateWait": sound_update, "Com_Error": lambda mu: None}),
     case("SND_GetNewNotify", setup=notifies, fakes={"Com_Error": lambda mu: None}),
@@ -237,4 +317,20 @@ CASES = [
     fixed("CG_ClientHasPerk", [0, one_of(0, 1, 2, 3), one_of(0, 1, 31, 32, 33, 62)], setup=perks, seeds=200),
     fixed("WeaponCycleAllowed", [("q", CG)], setup=cycling, seeds=400),
     fixed("MapHitLocationToRagdollBoneName", [one_of(*range(-1, 22)), P], seeds=300),
+
+    fixed("AimAssist_GetBestTarget", [("q", AIM), one_of(("f", 100.0), ("f", 500.0)), one_of(("f", 0.1), ("f", 0.5)), one_of(("f", 0.1), ("f", 0.5))], setup=targets,
+          ret="uint64", seeds=300),
+    fixed("CG_SetupSplitscreenDvars", [one_of(0, 1)], setup=lambda w, rnd: dvars(w, rnd, 0x1427E6E50), seeds=30),
+    case("CScr_GetPlayerFootstepTables", keep=("I_stricmp",), fakes={"Com_Error": stop}, setup=asset_types, seeds=60),
+    *(fixed(n, [0, one_of(0, 1, 2, 3), one_of(0, 0, ("q", POOL + 0x100)), one_of(0, 500), one_of(0, 1), "f", one_of(0, 77, 78)], setup=solids, observe={
+        # CG_PlaySoundWithHandle leaves what the Store's SND_PlaybackBundle doesn't read as it was on the stack
+        "SND_PlaybackBundle": "iifixxxbxxxx", "SND_PlayInternal": "iifixqbqbbffff"}, fakes={
+        "SND_PlaybackBundle": sounded, "SND_PlayInternal": sounded}, seeds=200) for n in ("CG_PlaySound", "CG_PlaySoundWithHandle")),
+    fixed("CG_ScriptMover_GetDObj", [0, one_of(*(("q", ENTITIES + ENTITY_SIZE * i) for i in range(4)))], setup=models, seeds=400),
+    fixed("CG_DrawDevString", [0, P, "f", "f", "f", "f", one_of(b"text\0"), ("q", POOL + 0x40), one_of(*range(16)), ("q", POOL + 0x80)], setup=font, seeds=250,
+          calls={"R_TextWidth": "i:iqiq"}),
+    fixed("CG_CornerDebugPrint", [0, P, "f", "f", "f", one_of(b"text\0"), one_of(b"label\0"), ("q", POOL + 0x40), ("q", POOL + 0x80)], setup=font,
+          fakes={"CG_DrawDevString": lambda mu: made["rnd"].randrange(40)}),
+    fixed("DynEntCl_Unlink", [one_of(0, 1, 31, 32, 40), one_of(0, 1)], setup=dynent_world, seeds=200),
+    fixed("CG_ViewLockedToGuidedMissile", [0], setup=locked_view, seeds=300),
 ]

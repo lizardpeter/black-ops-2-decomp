@@ -13,18 +13,6 @@ void FX_DelRefToEffect(const FxSystem *system, FxEffect *effect, unsigned int st
 void FX_StopEffect(const FxSystem *system, FxEffect *effect);
 void FX_KillEffect(const FxSystem *system, FxEffect *effect, FxEffect *remoteEffect, const FxEffectDef *remoteDef);
 
-// EffectsCore/fx_unique_handle.cpp's UniqueHandleToEffect (inlined): null for one that is over
-static inline FxEffect *UniqueHandleToEffect(const FxSystem *system, unsigned int handle)
-{
-	if (!handle || !system->uniqueHandleDb)
-		return nullptr;
-	const FxUniqueHandleNode &node = system->uniqueHandleDb->nodes[(handle >> 16) - 1];
-	if (node.handle != handle || node.effect == 0xFFFF)
-		return nullptr;
-	FxEffect *effect = reinterpret_cast<FxEffect *>(reinterpret_cast<unsigned char *>(system->effects) + 16 * node.effect);
-	return effect->uniqueHandle == handle ? effect : nullptr;
-}
-
 // 0057F5D0  EffectsCore/fx_system.h:772 (140238190): its lock is counted in the status's upper bits
 void FX_AcquireEffectLock(FxEffect *effect)
 {

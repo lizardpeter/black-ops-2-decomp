@@ -75,4 +75,25 @@ void FX_EffectRemoveBaseRefByHandle(const FxSystem *system, unsigned int handle)
 unsigned int FX_SpawnBoltedEffect(LocalClientNum_t localClientNum, const FxEffectDef *remoteDef, int startMsec, int dobjHandle, int boneIndex);
 unsigned int FX_PlayOrientedEffect(LocalClientNum_t localClientNum, const FxEffectDef *def, int startMsec, const vec3_t &origin, const vec3_t *const axis);
 void FX_ThroughWithEffect(const FxSystem *system, FxEffect *effect, bool forcekill);
+
+// EffectsCore/fx_unique_handle.cpp's UniqueHandleToEffect (inlined): null for one that is over
+inline FxEffect *UniqueHandleToEffect(const FxSystem *system, unsigned int handle)
+{
+	if (!handle || !system->uniqueHandleDb)
+		return nullptr;
+	const FxUniqueHandleNode &node = system->uniqueHandleDb->nodes[(handle >> 16) - 1];
+	if (node.handle != handle || node.effect == 0xFFFF)
+		return nullptr;
+	FxEffect *effect = reinterpret_cast<FxEffect *>(reinterpret_cast<unsigned char *>(system->effects) + 16 * node.effect);
+	return effect->uniqueHandle == handle ? effect : nullptr;
+}
+
+// name made up: FX_ThroughWithEffect of a local client and a handle (inlined)
+inline void FX_ThroughWithEffectHandle(const FxSystem *system, unsigned int handle, bool forcekill)
+{
+	if (!system->isInitialized)
+		return;
+	if (FxEffect *effect = UniqueHandleToEffect(system, handle))
+		FX_ThroughWithEffect(system, effect, forcekill);
+}
 #endif

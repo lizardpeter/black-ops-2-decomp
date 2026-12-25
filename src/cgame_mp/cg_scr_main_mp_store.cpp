@@ -4,10 +4,15 @@
 #define T6_SOURCE "cgame_mp/cg_scr_main_mp.cpp"
 #ifdef T6_STORE
 #include "bgame/bg_actor_store.h"
-#include "cgame/cg_script_store.h"
+#include "cgame/cg_scr_commands_store.h"
+#include "EffectsCore/fx_system_store.h"
+#include "bgame/bg_pmove_store.h"
 #include "clientscript/cscr_internal_store.h"
+#include "demo/demo.h"
 
 #include "game/g_scr_main_store.h"
+
+#include <xmmintrin.h>
 
 // A field of a dynamic entity that scripts read and write by name
 struct dynent_field_s
@@ -687,6 +692,23 @@ void CScrCmd_ShellShock(scr_entref_t entref)
 	              name));
 }
 
+static void SetTeamFlagAway(LocalClientNum_t localClientNum, int team, int away)  // name made up
+{
+	// Com_LocalClient_GetControllerIndex, inlined
+	const LocalClientSlot &slot = reinterpret_cast<const LocalClientSlot *>(&store_chatPlacementSplit)[localClientNum];
+	const int controllerIndex = slot.localClientNum == localClientNum ? slot.controllerIndex : -1;
+	switch (team)
+	{
+	case 1:
+		cgArray->alliesFlagAway = away != 0;
+		break;
+	case 2:
+		cgArray->axisFlagAway = away != 0;
+		break;
+	}
+	store_LUI_UpdateScoreInfo(controllerIndex, true);
+}
+
 // 004AA630  cgame_mp/cg_scr_main_mp.cpp:3848 (140150CB0)
 void CScr_SetFlagAsAway(scr_entref_t entref)
 {
@@ -698,18 +720,473 @@ void CScr_SetFlagAsAway(scr_entref_t entref)
 	}
 	const LocalClientNum_t localClientNum = CScr_GetLocalClientNum(0);
 	const int away = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 1);
-	// Com_LocalClient_GetControllerIndex, inlined
-	const LocalClientSlot &slot = reinterpret_cast<const LocalClientSlot *>(&store_chatPlacementSplit)[localClientNum];
-	const int controllerIndex = slot.localClientNum == localClientNum ? slot.controllerIndex : -1;
-	switch (cent->nextState.lerp.teamAndOwnerIndex & 0xF)
+	SetTeamFlagAway(localClientNum, cent->nextState.lerp.teamAndOwnerIndex & 0xF, away);
+}
+
+// 004A9A80  cgame_mp/cg_scr_main_mp.cpp:3165 (14014F7D0)
+void CScr_SetTeamFlagAsAway()
+{
+	const LocalClientNum_t localClientNum = CScr_GetLocalClientNum(0);
+	const int team = Scr_GetTeam(SCRIPTINSTANCE_CLIENT, 1);
+	const int away = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 2);
+	SetTeamFlagAway(localClientNum, team, away);
+}
+
+// ---- the shorter commands ---------------------------------------------------------------------------------------------
+
+scr_animtree_t Scr_GetAnimTree(scriptInstance_t inst, unsigned int index, unsigned int user);
+void BG_AnimStateDef_Precache(int aiIndex, scr_animtree_t animtree, unsigned short animStateDefName);
+
+// 004A8E50  cgame_mp/cg_scr_main_mp.cpp:2582 (14014E2A0): the tree itself isn't used
+void CScr_ScriptMoversUseAnimTree()
+{
+	Scr_GetAnimTree(SCRIPTINSTANCE_CLIENT, 0, 0);
+}
+// 004A8E00  cgame_mp/cg_scr_main_mp.cpp:2554 (14014E210): only for a client whose server is another's
+void CScr_PrecacheAnimStateDef()
+{
+	if (Store_DvarGetBool(sv_running))
+		return;
+	const int aiIndex = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 0);
+	const scr_animtree_t animtree = Scr_GetAnimTree(SCRIPTINSTANCE_CLIENT, 1, 0);
+	BG_AnimStateDef_Precache(aiIndex, animtree, static_cast<unsigned short>(Scr_GetConstString(SCRIPTINSTANCE_CLIENT, 2)));
+}
+
+// 004A65A0  cgame_mp/cg_scr_main_mp.cpp:970 (14014B6B0)
+void CScr_GetCurrentWeapon()
+{
+	CScr_GetLocalClientNum(0);
+	Scr_AddString(SCRIPTINSTANCE_CLIENT, bg_weaponVariantDefs[cgArray->predictedPlayerState.weapon.weaponIdx]->szInternalName);
+}
+// 004A66B0  cgame_mp/cg_scr_main_mp.cpp:999 (14014B720)
+void CScr_GetCurrentWeaponIncludingMelee()
+{
+	CScr_GetLocalClientNum(0);
+	const playerState_s *ps = &cgArray->predictedPlayerState;
+	const bool isMeleeing = ps->weaponstate >= WEAPONSTATE_MELEE_INIT && ps->weaponstate <= WEAPONSTATE_MELEE_END;
+	const Weapon weapon = isMeleeing ? ps->meleeWeapon : ps->weapon;
+	Scr_AddString(SCRIPTINSTANCE_CLIENT, bg_weaponVariantDefs[weapon.weaponIdx]->szInternalName);
+}
+
+// 004A6910  cgame_mp/cg_scr_main_mp.cpp:1068 (14014B910)
+void CScr_SetLocalRadarEnabled()
+{
+	CScr_GetLocalClientNum(0);
+	cg_t *cgameGlob = cgArray;
+	cgameGlob->hasLocalRadar = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 1) != 0;
+}
+// 004A69A0  cgame_mp/cg_scr_main_mp.cpp:1094 (14014B980)
+void CScr_SetLocalRadarPosition()
+{
+	CScr_GetLocalClientNum(0);
+	cg_t *cgameGlob = cgArray;
+	vec3_t origin;
+	Scr_GetVector(SCRIPTINSTANCE_CLIENT, 1, origin);
+	cgameGlob->localRadarPos.x = origin.x;
+	cgameGlob->localRadarPos.y = origin.y;
+}
+// 004A6B10  cgame_mp/cg_scr_main_mp.cpp:1145 (14014BAC0)
+void CScr_SetExtraCamActive()
+{
+	CScr_GetLocalClientNum(0);
+	cg_t *cgameGlob = cgArray;
+	cgameGlob->extraCamActive = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 1) != 0;
+}
+// 004A6C50  cgame_mp/cg_scr_main_mp.cpp:1198 (14014BC20)
+void CScr_SetExtraCamStatic()
+{
+	CScr_GetLocalClientNum(0);
+	cg_t *cgameGlob = cgArray;
+	cgameGlob->extraCamStatic = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 1) != 0;
+}
+// 004A6CF0  cgame_mp/cg_scr_main_mp.cpp:1228 (14014BCA0)
+void CScr_SetExtraCamOrigin()
+{
+	CScr_GetLocalClientNum(0);
+	cg_t *cgameGlob = cgArray;
+	vec3_t origin;
+	Scr_GetVector(SCRIPTINSTANCE_CLIENT, 1, origin);
+	cgameGlob->extraCamOrigin = origin;
+}
+// 004A6DC0  cgame_mp/cg_scr_main_mp.cpp:1251 (14014BD30)
+void CScr_SetExtraCamAngles()
+{
+	CScr_GetLocalClientNum(0);
+	cg_t *cgameGlob = cgArray;
+	vec3_t angles;
+	Scr_GetVector(SCRIPTINSTANCE_CLIENT, 1, angles);
+	cgameGlob->extraCamAngles = angles;
+}
+// 004AADC0  cgame_mp/cg_scr_main_mp.cpp:4387 (1401518E0)
+void CScr_SetMultiExtraCamActive(scr_entref_t)
+{
+	cgArray->cameraData.scriptExtraCam.multiCamRequest = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 0) != 0;
+}
+
+// 004A7060  cgame_mp/cg_scr_main_mp.cpp:1385 (14014C050)
+void CScr_InitClientObjectives()
+{
+	CScr_GetLocalClientNum(0);
+	for (objective_t &objective : cgArray->clientObjectives)
 	{
-	case 1:
-		cgArray->alliesFlagAway = away != 0;
-		break;
-	case 2:
-		cgArray->axisFlagAway = away != 0;
-		break;
+		objective.state = 0;  // OBJST_EMPTY
+		objective.origin.x = 0.0f;  // the Store clears eight bytes, the server only the state
 	}
-	store_LUI_UpdateScoreInfo(controllerIndex, true);
+}
+
+void DynEntCl_Launch(unsigned short dynEntId, const vec3_t &force, const vec3_t *const hitp);
+// 004A8990  cgame_mp/cg_scr_main_mp.cpp:2294 (14014DA80)
+void CScr_LaunchDynEnt()
+{
+	const scr_entref_t entref = Scr_GetEntityRef(SCRIPTINSTANCE_CLIENT, 0);
+	vec3_t force;
+	Scr_GetVector(SCRIPTINSTANCE_CLIENT, 1, force);
+	if (Scr_GetNumParam(SCRIPTINSTANCE_CLIENT) > 2)
+	{
+		vec3_t hitp;
+		Scr_GetVector(SCRIPTINSTANCE_CLIENT, 2, hitp);
+		DynEntCl_Launch(entref.entnum, force, &hitp);
+	}
+	else
+	{
+		DynEntCl_Launch(entref.entnum, force, nullptr);
+	}
+}
+
+extern Material *store_clientTeamReviveWaypoint[];  // name made up: cgMedia.clientTeamReviveWaypoint, by team
+extern Material *store_defaultMaterial;             // name made up: rgp.defaultMaterial
+Material *Material_RegisterHandle(const char *name, int imageTrack, bool errorIfMissing, int waitTime);
+// 004A8CA0  cgame_mp/cg_scr_main_mp.cpp:2474 (14014DE30)
+void CScr_setTeamReviveIcon()
+{
+	const int team = Scr_GetTeam(SCRIPTINSTANCE_CLIENT, 0);
+	const char *name = CScr_GetString(1);
+	store_clientTeamReviveWaypoint[team] = *name ? Material_RegisterHandle(name, 7, false, 0) : store_defaultMaterial;
+}
+
+// 004A8E70  cgame_mp/cg_scr_main_mp.cpp:2600 (14014E320)
+void CScr_SetLutVolumeActiveBank()
+{
+	CScr_GetLocalClientNum(0);
+	cgArray->refdef.lutBankMask = static_cast<unsigned short>(Scr_GetInt(SCRIPTINSTANCE_CLIENT, 1) & 7);
+}
+// 004A8EC0  cgame_mp/cg_scr_main_mp.cpp:2614 (14014E380)
+void CScr_SetLutScriptIndex()
+{
+	CScr_GetLocalClientNum(0);
+	cgArray->refdef.lutScriptIndex = static_cast<short>(Scr_GetInt(SCRIPTINSTANCE_CLIENT, 1) - 1);
+}
+// 004A8F10  cgame_mp/cg_scr_main_mp.cpp:2629 (14014E3E0)
+void CScr_SetWorldFogActiveBank()
+{
+	CScr_GetLocalClientNum(0);
+	cgArray->refdef.worldFogMode = static_cast<unsigned short>(Scr_GetInt(SCRIPTINSTANCE_CLIENT, 1));
+}
+// 14014E2B0, name made up: the command enabledarkness, which the server hasn't
+void CScr_EnableDarkness()
+{
+	CScr_GetLocalClientNum(0);
+	cgArray->refdef.darkness = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 1) > 0;
+}
+
+extern int store_serverHighestClientFieldVersion;  // name made up: what CG_GetServerHighestClientFieldVersion returns
+// 004A9620  cgame_mp/cg_scr_main_mp.cpp:2989 (14014F050)
+void CScr_GetServerHighestClientFieldVersion()
+{
+	Scr_AddInt(SCRIPTINSTANCE_CLIENT, store_serverHighestClientFieldVersion);
+}
+// 004A9640  cgame_mp/cg_scr_main_mp.cpp:2994 (14014F0B0)
+void CScr_ResetZombieBoxWeapons()
+{
+	memset(zombieBoxWeapons, 0, sizeof(zombieBoxWeapons));
+	gNumZombieWeaponsInBox = 0;
+}
+// 004A9720  cgame_mp/cg_scr_main_mp.cpp:3041 (14014F260)
+void CScr_SetMapLatLong()
+{
+	cg_level.mapLatLongOrigin.x = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 0);
+	cg_level.mapLatLongOrigin.y = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 1);
+	cg_level.mapLatLong.x = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 2);
+	cg_level.mapLatLong.y = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 3);
+}
+
+// ---- radar scramblers
+
+// 004A9FD0  cgame_mp/cg_scr_main_mp.cpp:3501 (1401505C0)
+void CScr_SetEnemyGlobalScrambler(scr_entref_t)
+{
+	cg_t *cgameGlob = cgArray;
+	cgameGlob->globalScramblerActive = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 0);
+}
+// name made up: from 0 to 1. The original raises the error in the server's scripts, not in the client's that asked (B0420)
+static float CScr_GetScramblerAmount()
+{
+	const float amount = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 0);
+	if (!(amount >= 0.0f) || amount > 1.0f)
+		Scr_Error(SCRIPTINSTANCE_SERVER, "float value must be between 0 and 1");
+	return amount;
+}
+// 004AA030  cgame_mp/cg_scr_main_mp.cpp:3525 (1401505F0)
+void CScr_SetEnemyScramblerAmount(scr_entref_t)
+{
+	cg_t *cgameGlob = cgArray;
+	cgameGlob->scramblerEnemyAlpha = CScr_GetScramblerAmount();
+}
+// 004AA0C0  cgame_mp/cg_scr_main_mp.cpp:3552 (140150650)
+void CScr_SetFriendlyScramblerAmount(scr_entref_t)
+{
+	cg_t *cgameGlob = cgArray;
+	cgameGlob->scramblerFriendlyAlpha = CScr_GetScramblerAmount();
+}
+// 004AA150  cgame_mp/cg_scr_main_mp.cpp:3577 (1401506B0)
+void CScr_GetFriendlyScramblerAmount(scr_entref_t)
+{
+	Scr_AddFloat(SCRIPTINSTANCE_CLIENT, cgArray->scramblerFriendlyAlpha);
+}
+// 004AA1B0  cgame_mp/cg_scr_main_mp.cpp:3595 (140150720)
+void CScr_GetEnemyScramblerAmount(scr_entref_t)
+{
+	Scr_AddFloat(SCRIPTINSTANCE_CLIENT, cgArray->scramblerEnemyAlpha);
+}
+// 004AA210  cgame_mp/cg_scr_main_mp.cpp:3613 (140150790)
+void CScr_IsScrambled(scr_entref_t)
+{
+	Scr_AddBool(SCRIPTINSTANCE_CLIENT, cgArray->scramblerEnemyAlpha > 0.01f);
+}
+// 004AA280  cgame_mp/cg_scr_main_mp.cpp:3637 (140150810)
+void CScr_SetNearestEnemyScrambler(scr_entref_t)
+{
+	centity_t *cent = CScr_GetAnyEntity(Scr_GetEntityRef(SCRIPTINSTANCE_CLIENT, 0));
+	cgArray->closestEnemyScrambler = cent;
+}
+// 004AA2B0  cgame_mp/cg_scr_main_mp.cpp:3657 (140150870)
+void CScr_ClearNearestEnemyScrambler(scr_entref_t)
+{
+	cgArray->closestEnemyScrambler = nullptr;
+}
+void CG_AddFriendlyScrambler(LocalClientNum_t localClientNum, float x, float y, int handle);
+// 004AA2D0  cgame_mp/cg_scr_main_mp.cpp:3677 (140150890)
+void CScr_AddFriendlyScrambler(scr_entref_t entref)
+{
+	const float x = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 0);
+	const float y = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 1);
+	const int handle = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 2);
+	CG_AddFriendlyScrambler(static_cast<LocalClientNum_t>(entref.client), x, y, handle);
+}
+// 004AA330  cgame_mp/cg_scr_main_mp.cpp:3703 (1401508F0; CG_RemoveFriendlyScrambler inlined)
+void CScr_RemoveFriendlyScrambler(scr_entref_t)
+{
+	const int handle = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 0);
+	for (CompassScrambler &scrambler : cgArray->compassScrambler)
+	{
+		if (scrambler.handle == handle)
+		{
+			scrambler.startTime = 0;
+			scrambler.handle = 0;
+			return;
+		}
+	}
+}
+// 004AA350  cgame_mp/cg_scr_main_mp.cpp:3723 (140150950; CG_RemoveAllFriendlyScramblers inlined)
+void CScr_RemoveAllFriendlyScramblers(scr_entref_t)
+{
+	for (CompassScrambler &scrambler : cgArray->compassScrambler)
+	{
+		scrambler.startTime = 0;
+		scrambler.handle = 0;
+	}
+}
+
+// How the names over the players' heads come and go (cgame/cg_draw_names.cpp)
+struct OverheadFade
+{
+	int nextCheckTime;
+	int lastTime;
+	int startTime;
+	bool visible;
+	float alphaScale;
+};
+static_assert(sizeof(OverheadFade) == 0x14, "OverheadFade");
+extern OverheadFade overheadFade[1][18];
+// 004AA950  cgame_mp/cg_scr_main_mp.cpp:4107 (140151560)
+void CScr_SetAlphaFadeForName(scr_entref_t entref)
+{
+	const float alphaScale = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 0);
+	overheadFade[entref.client][entref.entnum].alphaScale = alphaScale;
+}
+
+// 004A58B0  cgame_mp/cg_scr_main_mp.cpp:517 (14014A2B0)
+void CScr_IsDemoPlaying()
+{
+	Scr_AddInt(SCRIPTINSTANCE_CLIENT, demo.state == DEMO_STATE_PLAYING ? 1 : 0);
+}
+// 004A64D0  cgame_mp/cg_scr_main_mp.cpp:948 (14014B610)
+void CScr_IsADS()
+{
+	CScr_GetLocalClientNum(0);
+	Scr_AddBool(SCRIPTINSTANCE_CLIENT, !(cgArray->predictedPlayerState.fWeaponPosFrac <= 0.0f)); // true for a NaN too
+}
+// 004A6BB0  cgame_mp/cg_scr_main_mp.cpp:1174 (14014BB40)
+void CScr_GetExtraCamStatic()
+{
+	CScr_GetLocalClientNum(0);
+	Scr_AddInt(SCRIPTINSTANCE_CLIENT, cgArray->extraCamStatic ? 1 : 0);
+}
+// 004A6E90  cgame_mp/cg_scr_main_mp.cpp:1274 (14014BDC0)
+void CScr_IsCameraSpikeToggled()
+{
+	enum { PWF_CAMERA_SPIKE = 0x800000 };  // descriptive
+	CScr_GetLocalClientNum(0);
+	Scr_AddInt(SCRIPTINSTANCE_CLIENT, cgArray->predictedPlayerState.weapFlags & PWF_CAMERA_SPIKE ? 1 : 0);
+}
+// 004A7DC0  cgame_mp/cg_scr_main_mp.cpp:1861 (14014CEE0)
+void CScr_GetServerVolumetricFogDensity()
+{
+	CScr_GetLocalClientNum(0);
+	Scr_AddFloat(SCRIPTINSTANCE_CLIENT, cgArray->serverFogSettings.density);
+}
+// 004A6A60  cgame_mp/cg_scr_main_mp.cpp:1117 (14014BA00): undefined for none
+void CScr_SetExtraCamEntity()
+{
+	CScr_GetLocalClientNum(0);
+	cg_t *cgameGlob = cgArray;
+	if (Scr_GetType(SCRIPTINSTANCE_CLIENT, 1) != VAR_UNDEFINED)
+		cgameGlob->extraCamEntity = Scr_GetEntityRef(SCRIPTINSTANCE_CLIENT, 1).entnum;
+	else
+		cgameGlob->extraCamEntity = ENTITYNUM_NONE;
+}
+// 004A6FB0  cgame_mp/cg_scr_main_mp.cpp:1308 (14014BF80)
+void CScr_GetLocalPlayerTeam()
+{
+	const LocalClientNum_t localClientNum = CScr_GetLocalClientNum(0);
+	if (LocalClientIsActive(localClientNum))
+		Scr_AddTeam(SCRIPTINSTANCE_CLIENT, cgArray->bgs.clientinfo[cgArray->predictedPlayerState.clientNum].team);
+	else
+		Scr_AddUndefined(SCRIPTINSTANCE_CLIENT);
+}
+static void CScr_AddPlayer(int localClientNum, int entnum)  // name made up: CScr_AddEntity
+{
+	Scr_AddObject(SCRIPTINSTANCE_CLIENT, Scr_GetEntityId(SCRIPTINSTANCE_CLIENT, entnum, 0, static_cast<LocalClientNum_t>(localClientNum)));
+}
+// 004A5AB0  cgame_mp/cg_scr_main_mp.cpp:626 (14014A640): the local player while he watches nobody
+void CScr_PlayerBeingSpectated()
+{
+	const LocalClientNum_t localClientNum = CScr_GetLocalClientNum(0);
+	const cg_t *cgameGlob = cgArray;
+	if (cgameGlob->predictedPlayerState.otherFlags & 0x1A)
+		CScr_AddPlayer(localClientNum, CG_GetEntity(localClientNum, cgameGlob->predictedPlayerState.clientNum)->nextState.number);
+	else
+		CScr_AddPlayer(localClientNum, cgameGlob->predictedPlayerEntity.nextState.number);
+}
+centity_t *CG_EntGetLinkToParent(LocalClientNum_t localClientNum, centity_t *cent);
+// 004AA790  cgame_mp/cg_scr_main_mp.cpp:3891 (140150E50)
+void CScr_GetParentEntity(scr_entref_t entref)
+{
+	const centity_t *parent = CG_EntGetLinkToParent(static_cast<LocalClientNum_t>(entref.client), CScr_GetAnyEntity(entref));
+	if (parent)
+		CScr_AddPlayer(entref.client, parent->nextState.number);
+	else
+		Scr_AddUndefined(SCRIPTINSTANCE_CLIENT);
+}
+static void SetEntityBit(scr_entref_t entref, int bit)  // name made up: one of centity_t's bits from the argument's lowest
+{
+	centity_t *cent = CScr_GetEntity(entref);
+	const unsigned int value = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 0);
+	cent->packed_bits[1] &= ~(1u << bit);
+	cent->packed_bits[1] |= (value & 1) << bit;
+}
+// 004A6180  cgame_mp/cg_scr_main_mp.cpp:847 (14014AF00)
+void CScrCmd_SetRenderInThirdPersonSpectate(scr_entref_t entref)
+{
+	SetEntityBit(entref, 6);
+}
+// 004A5D50  cgame_mp/cg_scr_main_mp.cpp:702 (14014A930)
+void CScrCmd_OverrideLightingOrigin(scr_entref_t entref)
+{
+	SetEntityBit(entref, 7);
+}
+// 004AAE30  cgame_mp/cg_scr_main_mp.cpp:4409 (140151910)
+void CScr_SetSonarAttachmentEnabled(scr_entref_t entref)
+{
+	CScr_GetEntity(entref);
+	cg_t *cgameGlob = cgArray;
+	cgameGlob->sonarAttachmentFullscreenOn = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 0) != 0;
+}
+// 004A5800  cgame_mp/cg_scr_main_mp.cpp:490 (14014A200; CG_StopWaterSheetFX inlined)
+void CScr_StopWaterSheetFX()
+{
+	CScr_GetLocalClientNum(0);
+	float duration = 0.0f;
+	if (Scr_GetNumParam(SCRIPTINSTANCE_CLIENT) > 1)
+		duration = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 1);
+	const int msec = _mm_cvttss_si32(_mm_set_ss(duration * 1000.0f));
+	cg_t *cgameGlob = cgArray;
+	ScreenFx &fx = cgameGlob->refdef.waterSheetingFx;
+	if (msec > 0)
+	{
+		if (!fx.startMSec)
+		{
+			fx.duration = msec;
+			fx.startMSec = cgameGlob->time;
+		}
+	}
+	else
+	{
+		fx.enabled = false;
+		fx.duration = 0;
+		fx.blurRadius = 0.0f;
+	}
+}
+int Sys_Milliseconds();
+// 004A8D10  cgame_mp/cg_scr_main_mp.cpp:2522 (14014E140): a gump's change of screen, at once in its colour
+void CScr_setHideGumpAlpha()
+{
+	CScr_GetLocalClientNum(0);
+	cg_t *cgameGlob = cgArray;
+	cgameGlob->gumpTransitionState = 1;
+	cgameGlob->gumpTransitionAlpha = 1.0f;
+	cgameGlob->gumpTransitionTime = demo.state == DEMO_STATE_PLAYING ? Sys_Milliseconds() : cgameGlob->time;
+	if (Scr_GetNumParam(SCRIPTINSTANCE_CLIENT) > 1)
+		Scr_GetVector(SCRIPTINSTANCE_CLIENT, 1, cgameGlob->gumpTransitionColor);
+}
+unsigned int BG_GetClientFieldVersion(const char *pSetName, const char *pFieldName);
+// 004A95F0  cgame_mp/cg_scr_main_mp.cpp:2972 (14014EF90)
+void CScr_GetClientFieldVersion()
+{
+	const char *pSetName = CScr_GetString(0);
+	const char *pFieldName = CScr_GetString(1);
+	Scr_AddInt(SCRIPTINSTANCE_CLIENT, BG_GetClientFieldVersion(pSetName, pFieldName));
+}
+// 004A9A60  cgame_mp/cg_scr_main_mp.cpp:3145 (14014F720; GetRopeIndex inlined): its number among the map's, -1 for none
+void CScr_GetRope()
+{
+	enum { CONSTRAINT_ROPE = 8 };
+	const unsigned int targetname = Scr_GetConstString(SCRIPTINSTANCE_CLIENT, 0);
+	int ropeIndex = 0;
+	for (int i = 0;; ++i)
+	{
+		if (i >= cm.num_constraints)
+		{
+			ropeIndex = -1;
+			break;
+		}
+		if (cm.constraints[i].type != CONSTRAINT_ROPE)
+			continue;
+		if (cm.constraints[i].targetname == targetname)
+			break;
+		++ropeIndex;
+	}
+	Scr_AddInt(SCRIPTINSTANCE_CLIENT, ropeIndex);
+}
+// 004A4D90  cgame_mp/cg_scr_main_mp.cpp:157 (140149460): at once, unless the third argument says 0
+void CScr_DeleteFX()
+{
+	const int numParams = Scr_GetNumParam(SCRIPTINSTANCE_CLIENT);
+	CScr_GetLocalClientNum(0);
+	const unsigned int handle = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 1);
+	bool forcekill = true;
+	if (numParams > 2)
+		forcekill = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 2) != 0;
+	FX_ThroughWithEffectHandle(fx_systemPool, handle, forcekill);
 }
 #endif

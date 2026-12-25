@@ -1,6 +1,8 @@
 // sound/snd_public_async.cpp, Store build: the commands the game gives the sound thread.
 #pragma once
 #ifdef T6_STORE
+#include "universal/q_shared.h"
+
 struct SndBank;
 struct SndPatch;
 struct SndDriverGlobals;
@@ -12,8 +14,15 @@ enum SndCommandType : int  // the ones used here so far
 	SND_COMMAND_SET_PLAYBACK_ATTENUATION_RATE = 0xF,
 	SND_COMMAND_SET_PLAYBACK_PITCH = 0x10,
 	SND_COMMAND_SET_PLAYBACK_PITCH_RATE = 0x11,
+	SND_COMMAND_STOP_PLAYBACK = 0x12,
+	SND_COMMAND_PLAY_LOOP_AT = 0x17,
+	SND_COMMAND_STOP_LOOP_AT = 0x18,
+	SND_COMMAND_PLAY_LINE_AT = 0x19,
+	SND_COMMAND_STOP_LINE_AT = 0x1A,
+	SND_COMMAND_SCRIPT_TIMESCALE = 0x1E,
 	SND_COMMAND_LOAD_PATCH = 0x22,
 	SND_COMMAND_LOAD_GLOBALS = 0x24,
+	SND_COMMAND_SET_MUSIC_STATE = 0x29,
 	SND_COMMAND_SET_LOOP_STATE = 0x2E,
 };
 union SndEntHandle  // snd.h
@@ -45,6 +54,13 @@ struct SndCommand
 			float pitch;
 			float pitch_rate;
 		} loop_state;
+		struct
+		{
+			unsigned int id;
+			vec3_t origin[2];  // a loop has only the first
+		} emitter;         // name made up: loop_at and line_at
+		unsigned int id;   // name made up: a playback's, a music state's
+		float timescale;  // script_timescale
 		SndPatch *patch;
 		SndDriverGlobals *globals;
 		unsigned char unknown[0x90];
@@ -108,6 +124,7 @@ struct SndNotify
 	} context;
 };
 static_assert(sizeof(SndNotify) == 0x28 && __builtin_offsetof(SndNotify, context) == 0x10, "SndNotify (x64)");
+extern SndPlayback g_snd_playbacks[272];  // g_snd.playbacks
 SndNotify *SND_GetNewNotify();
 void SND_NotifyPush(SndNotify *cmd);
 bool Com_IsDedicatedServer();
