@@ -306,6 +306,7 @@ network snapshots and Theater playback.
 | [P0065](tests/enhanced/test_voice_incoming.py) | **Voice data** | Validate the speaker index before accessing per-player audio buffers. |
 | [P0066](tests/enhanced/test_dynentity_gamestate.py) | **Dynamic entities** | Check model and brush identifiers against the loaded map before applying state changes. |
 | [P0067](tests/enhanced/test_live_stats.py) | **Stat updates** | Reject fields larger than the receiving buffer in Multiplayer and Zombies. |
+| [P0189](tests/enhanced/test_party_senders.py) | **Lobby messages** | Take rejoin, profile, voice and local-join messages only from the lobby's host. |
 
 ## Performance
 

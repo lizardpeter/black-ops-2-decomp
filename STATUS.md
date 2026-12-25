@@ -54,17 +54,17 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 
 | status | functions | reached |
 |---|---:|---|
-| located | 14,139 | ████████████████████ 100.00% |
-| named | 1,026 | ███░░░░░░░░░░░░░░░░░ 17.28% |
-| typed | 0 | ██░░░░░░░░░░░░░░░░░░ 11.28% |
-| decompiled | 3 | ██░░░░░░░░░░░░░░░░░░ 11.28% |
-| compiles | 0 | ██░░░░░░░░░░░░░░░░░░ 11.26% |
-| matches | 1,925 | ██░░░░░░░░░░░░░░░░░░ 11.26% |
+| located | 14,137 | ████████████████████ 100.00% |
+| named | 1,026 | ███░░░░░░░░░░░░░░░░░ 17.29% |
+| typed | 0 | ██░░░░░░░░░░░░░░░░░░ 11.29% |
+| decompiled | 3 | ██░░░░░░░░░░░░░░░░░░ 11.29% |
+| compiles | 0 | ██░░░░░░░░░░░░░░░░░░ 11.27% |
+| matches | 1,927 | ██░░░░░░░░░░░░░░░░░░ 11.27% |
 | integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
 
-17,093 functions known. Reconstructed (decompiled or better): 1,928.
+17,093 functions known. Reconstructed (decompiled or better): 1,930.
 
-**Source known: 3,549 functions, 20.8% (16.4% of the code).** That adds the 1,621 functions shown to be from the open-source libraries in `external/` ([how](docs/external-libraries.md#how-much-of-the-exes-is-theirs)). Nobody has to decompile those, but the exe's copies aren't tested against that source yet, so they aren't in the table.
+**Source known: 3,551 functions, 20.8% (16.4% of the code).** That adds the 1,621 functions shown to be from the open-source libraries in `external/` ([how](docs/external-libraries.md#how-much-of-the-exes-is-theirs)). Nobody has to decompile those, but the exe's copies aren't tested against that source yet, so they aren't in the table.
 
 ## t6sp_msstore
 
