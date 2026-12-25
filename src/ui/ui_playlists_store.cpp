@@ -8,6 +8,7 @@
 #include "client_mp/party.h"
 #include "live/live_stats_store.h"
 #include "qcommon/com_gamemodes_store.h"
+#include "ui/ui_playlists_store.h"
 #include "universal/q_parse_store.h"
 #include "universal/q_shared.h"
 
@@ -31,39 +32,14 @@ struct playlistEntry
 };
 static_assert(sizeof(playlistEntry) == 0x28, "playlistEntry");
 
-struct playlistInfo  // only what is used here is named
-{
-	const char *name;
-	const char *description;
-	const char *lockdescription;
-	const char *iconName;
-	const char *rules;
-	int category;
-	int baseEntry;  // its first in playlistEntries
-	int numEntries;
-	unsigned char unknown34[0x78 - 0x34];
-};
-static_assert(sizeof(playlistInfo) == 0x78, "playlistInfo");
-
-struct liveMapInfo_t  // name made up
-{
-	const char *name;
-	int unknown8;
-	unsigned int mapSource;  // a bit of the content pack it is in
-	unsigned char unknown10[8];
-};
-static_assert(sizeof(liveMapInfo_t) == 0x18, "liveMapInfo_t");
-
-enum { MAX_PLAYLISTS = 200, MAX_PLAYLIST_GAMETYPES = 64, PLAYLIST_RULE_BUFFER_SIZE = 0x4000, LIVE_MAP_COUNT = 40 };
+enum { MAX_PLAYLIST_GAMETYPES = 64, PLAYLIST_RULE_BUFFER_SIZE = 0x4000 };
 enum { MAX_PLAYLIST_HISTORY = 8 };
-extern playlistInfo playlists[MAX_PLAYLISTS];
 extern playlistEntry playlistEntries[];
 extern playlistEntry s_defaultPlaylistEntry;  // name made up: what an entry that isn't there reads as
 extern playlistGametype gametypes[MAX_PLAYLIST_GAMETYPES];
 extern char s_playlistRuleBuffer[PLAYLIST_RULE_BUFFER_SIZE];
 extern int s_playlistRuleBufferUsed;
 extern int s_playlistRuleBufferBase;
-extern const liveMapInfo_t s_liveMaps[LIVE_MAP_COUNT];  // name made up
 extern PartyData_s g_lobbyData;
 
 extern const dvar_t *playlist_allowdevmaps;
@@ -72,6 +48,7 @@ extern const dvar_t *party_linearMapCycleRandom;
 
 extern "C" int rand(void);
 int Live_GetMapIndex(const char *mapname);
+void UI_OpenMenu(LocalClientNum_t localClientNum, const char *menuName);  // here the Store calls it
 int Playlist_GetCurrentId();
 void Playlist_UpdateIgnoredEntries(int playlistId, PartyData_s *party);  // name made up: by the players' number
 
@@ -279,5 +256,28 @@ void Playlist_RegisterDvars()
 	playlist_allowdevmaps = _Dvar_RegisterBool("playlist_allowdevmaps", false, 0x20000, "");
 	tu2_partyCheckRulesAlways = _Dvar_RegisterBool("tu2_partyCheckRulesAlways", true, 0x20000, "");
 	tu2_partyCheckRulesOnSetup = _Dvar_RegisterBool("tu2_partyCheckRulesOnSetup", true, 0x20000, "");
+}
+
+// 0071AEF0  ui/ui_playlists.cpp:3048 (140413220): the first playlist there is, when the one chosen isn't
+int Playlist_GetCurrentId()
+{
+	const int playlistId = s_currentPlaylistId;
+	if (!s_havePlaylists)
+	{
+		if (!Com_SessionMode_IsMode(SESSIONMODE_SYSTEMLINK))
+			UI_OpenMenu(primaryLocalClient, "popup_gettingdata");
+		return playlistId;
+	}
+	if ((unsigned int)playlistId < MAX_PLAYLISTS && playlists[playlistId].numEntries)
+		return playlistId;
+	for (int i = 0; i < MAX_PLAYLISTS; ++i)
+	{
+		if (playlists[i].category != -1 && playlists[i].numEntries)
+		{
+			s_currentPlaylistId = i;
+			return i;
+		}
+	}
+	return playlistId;
 }
 #endif

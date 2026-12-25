@@ -131,10 +131,18 @@ struct objective_t
 	vec3_t origin;
 	short entNum;
 	vec2_t size;
-	unsigned char unknown1C[0x30 - 0x1C];  // icon ..
+	int icon;
+	short ownerNum;
+	unsigned short name;
+	short teamMask;
+	unsigned char progress;
+	int clientUseMask[1];
+	unsigned char gamemodeFlags;
+	unsigned char flags;
+	unsigned char teamNum;
 };
 static_assert(sizeof(objective_t) == 0x30, "objective_t");
-static_assert(__builtin_offsetof(objective_t, size) == 0x14, "objective_t.size");
+static_assert(__builtin_offsetof(objective_t, size) == 0x14 && __builtin_offsetof(objective_t, teamNum) == 0x2E, "objective_t.size");
 
 struct playerState_s
 {
@@ -415,7 +423,8 @@ struct WeaponDef
 	weapFireType_t fireType;
 	unsigned char unknown34[T6_OFF(0x10, 0x14)];
 	int iJamFireTime;
-	unsigned char unknown48[T6_OFF(0x18, 0x18)];
+	int overheatWeapon;
+	unsigned char unknown4C[T6_OFF(0x14, 0x14)];
 	int offhandClass;  // OFFHAND_CLASS_NONE (0) for a weapon that isn't an offhand
 	int offhandSlot;   // OffhandSlot: 3 equipment, 4 a specific use
 	unsigned char unknown68[T6_OFF(0x210, 0x36C)];
@@ -426,7 +435,9 @@ struct WeaponDef
 	unsigned char unknown2A0[T6_OFF(0x48, 0x48)];
 	vec2_t vDtpBob;
 	float fDtpCycleScale;
-	unsigned char unknown2F4[T6_OFF(0xEC, 0x124)];
+	unsigned char unknown2F4[T6_OFF(0xd8, 0x108)];
+	int iMaxAmmo;
+	unsigned char unknown3D0[T6_OFF(0x10, 0x18)];
 	bool unlimitedAmmo;
 	unsigned char unknown3E1[T6_OFF(0x1B, 0x1B)];
 	float damageRange[6];
@@ -536,6 +547,7 @@ static_assert(__builtin_offsetof(WeaponDef, playerAnimType) == T6_OFF(0x18, 0x30
 static_assert(__builtin_offsetof(WeaponDef, guidedMissileType) == T6_OFF(0x76C, 0x9A4), "WeaponDef.guidedMissileType");
 static_assert(__builtin_offsetof(WeaponDef, fuseTime) == T6_OFF(0x54C, 0x718), "WeaponDef.fuseTime");
 static_assert(__builtin_offsetof(WeaponDef, weapType) == T6_OFF(0x1C, 0x34), "WeaponDef.weapType");
+static_assert(__builtin_offsetof(WeaponDef, iMaxAmmo) == T6_OFF(0x3CC, 0x574), "WeaponDef.iMaxAmmo");
 static_assert(__builtin_offsetof(WeaponDef, unlimitedAmmo) == T6_OFF(0x3E0, 0x590), "WeaponDef.unlimitedAmmo");
 static_assert(__builtin_offsetof(WeaponDef, damageRange) == T6_OFF(0x3FC, 0x5AC), "WeaponDef.damageRange");
 static_assert(__builtin_offsetof(WeaponDef, quickDropTime) == T6_OFF(0x4C4, 0x690), "WeaponDef.quickDropTime");

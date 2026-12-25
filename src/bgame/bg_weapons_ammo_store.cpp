@@ -135,4 +135,11 @@ int PM_WeaponClipEmpty(playerState_s *ps)
 {
 	return !BG_GetWeaponDef(ps->weapon)->unlimitedAmmo && !PM_WeaponAmmoAvailable(ps);
 }
+
+// 00971A90  bg_weapons_ammo.cpp:758 (140652D70)
+int BG_WeaponAmmo(const playerState_s *ps, Weapon weapon)
+{
+	const int notInClip = BG_GetAmmoNotInClip(ps, weapon);
+	return BG_GetAmmoInClip(ps, weapon) + notInClip;
+}
 #endif

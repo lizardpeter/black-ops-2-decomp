@@ -134,9 +134,12 @@ struct PartyMember
 	bool isGuest;
 	bool isSplitscreenClient;
 #ifdef T6_STORE
-	unsigned char unknown2C[8];  // which of these 12 bytes natType is isn't known yet
+	unsigned char unknown2C[4];
 #endif
-	int natType;
+	int natType;  // Store: +0x30, IsMatchMakingImpactedDueToParty 1406D3D10
+#ifdef T6_STORE
+	unsigned char unknown34[4];
+#endif
 	unsigned long long player;
 	char gamertag[32];
 	ControllerIndex_t localControllerIndex;
@@ -280,7 +283,9 @@ struct PartyHostData
 #ifdef T6_STORE
 	unsigned char votePossible;
 	bool readyToStart;  // IsServerRunning 1405B27D0; on the server the sixth of these seven
-	bool unknown2A[5];  // the server's other five flags, their order here not known
+	bool unknown2A[3];  // the server's other flags, their order here not known
+	bool startToggled;  // name made up: PartyHostToggleStart 1406B9B50 turns it over, PartyHostIsReadyToStart reads it
+	bool fullyAwake;    // name made up: PartyHostFullyAwake 1406BA2C0 returns it
 #else
 	unsigned char votePossible;
 	bool preloadingMap;
@@ -366,11 +371,11 @@ struct PartyData_s
 	int gameStartTime;
 	int interEndTime;
 	int partyTimer;
+#ifdef T6_STORE
+	int unknownA118;  // not in the server's PDB
+#endif
 	int restartMatchmakingTimer;
 	int goResumeTime;
-#ifdef T6_STORE
-	int unknownA120;  // not in the server's PDB
-#endif
 	int hostTimeouts;
 	unsigned char lobbyFlags;
 	PartyData_s *partyToNotify;
@@ -411,6 +416,7 @@ static_assert(__builtin_offsetof(PartyData_s, partyId) == 0xA0CC, "PartyData_s (
 static_assert(__builtin_offsetof(PartyData_s, mapPackFlags) == 0xA0D8, "PartyData_s (Store)");  // 1401C8EF0
 static_assert(__builtin_offsetof(PartyData_s, gameStartTime) == 0xA10C, "PartyData_s (Store)");  // 1401CC160
 static_assert(__builtin_offsetof(PartyData_s, partyTimer) == 0xA114, "PartyData_s (Store)");  // 1401CC160
+static_assert(__builtin_offsetof(PartyData_s, restartMatchmakingTimer) == 0xA11C, "PartyData_s (Store)");  // 1406B9AD0
 static_assert(__builtin_offsetof(PartyData_s, lobbyFlags) == 0xA128, "PartyData_s (Store)");  // 1401CC160
 static_assert(__builtin_offsetof(PartyData_s, partyToNotify) == 0xA130, "PartyData_s (Store)");  // 1401E49D0
 static_assert(__builtin_offsetof(PartyData_s, rejoining) == 0xA139, "PartyData_s (Store)");  // 1401CC160
