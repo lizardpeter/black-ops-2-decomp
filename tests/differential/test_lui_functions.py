@@ -92,6 +92,16 @@ def parties(w, rnd):
             w.write(party + 0x210 + 0x148 * i + 0x30, struct.pack("<iiQ", rnd.choice((0, 1, 2, 7)), rnd.choice((0, 1, 1, 1, 1, 2, -1)), rnd.choice((12, 77, 1 << 62))))
 
 
+def one_strict(w, rnd):
+    """The party, often with a single member, whose connection may be strict"""
+    parties(w, rnd)
+    if rnd.random() < 0.6:
+        one = rnd.choice((0, 1, 17))
+        for i in range(18):
+            w.write(PARTY + 0x210 + 0x148 * i, bytes([rnd.choice((2, 3, 3)) if i == one else 0]))
+            w.u32(PARTY + 0x210 + 0x148 * i + 0x30, rnd.choice((1, 2, 2)))
+
+
 def modes(w, rnd):
     w.u32(SESSION_MODES, rnd.choice((rnd.randrange(32), 4, 4, 0x80000000, 0xFFFFFFFF)))
     w.u32(GAME_MODES, rnd.choice((rnd.randrange(128), 0x80000000, 0xFFFFFFFF)))
@@ -230,8 +240,8 @@ CASES = [
     # the party and the lobby
     *(L(n, more=also(parties, modes), seeds=120) for n in (
         "PartyShowTeams", "PartyIsPostGame", "PartyHostToggleStart", "PartyHostIsReadyToStart", "PartyGetHostUIState", "PartyIsReadyToStart",
-        "PartyIsWaiting", "PartyConnectingToDedicated", "PartyHostFullyAwake", "IsPartyLobbyRunning", "IsGameLobbyRunning", "IsJoiningAnotherParty",
-        "IsMatchMakingImpactedDueToParty")),
+        "PartyIsWaiting", "PartyConnectingToDedicated", "PartyHostFullyAwake", "IsPartyLobbyRunning", "IsGameLobbyRunning", "IsJoiningAnotherParty")),
+    L("IsMatchMakingImpactedDueToParty", more=one_strict, seeds=200),
     L("LocalPlayerPartyNextTeam", calls={"Party_SendChangeTeamMsg": "v:ixb"}),
     L("LocalPlayerPartyPrevTeam", calls={"Party_SendChangeTeamMsg": "v:ixb"}),
     L("PartyHostReassignTeams", more=parties, calls={"PartyHost_ReassignTeams": "v:x"}),
@@ -328,7 +338,7 @@ CASES = [
     L("IsSplitscreen", more=dvars(0x1427E6E50)),
     L("GetActiveLocalClientsCount", more=clients),
     L("GetCountUsedAndSignedInLocalClients", more=users),
-    L("IsInGame", more=clients),
+    L("IsInGame", more=also(clients, filled(CLIENT_UI - 0x458, 4))),
     L("CurrentGameTime", more=CG_THERE),
     L("InKillcam", more=CG_THERE),
     L("GetClientNum", more=CG_THERE, ints=(0, 0, 1)),

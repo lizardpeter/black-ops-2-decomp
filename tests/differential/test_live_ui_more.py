@@ -138,9 +138,13 @@ CASES += [
 # ---- live --------------------------------------------------------------------------------------------------------------
 QUEUE, UNIFIED, XFRIENDS, SETS = 0x14430A7F0, 0x144270A50, 0x143033640, 0x143039A20
 
+CELLS = OBJECTS + 0x5900  # the texts of test_live_small.py's table
+
 
 def tracker(w, rnd):
     table(w, rnd)
+    for i in range(9):
+        w.write(CELLS + 8 * i, rnd.choice((b"0", b"1", b"3", b"4", b"-1", b"199", b"200", b"x", b"")) + b"\0")
     w.u64(0x1421615E8, rnd.choice((0, OBJECTS + 0x5000, OBJECTS + 0x5000)))
 
 
@@ -150,6 +154,8 @@ def queue(w, rnd):
     for i in range(96):
         ent = rnd.choice((7, 8, 1 << 33)) if full or rnd.random() < 0.1 else 0
         w.write(QUEUE + 0x18 * i, struct.pack("<h6xQii", rnd.choice((3, 4, 198, 199)), ent, rnd.randrange(20), rnd.randrange(4)))
+    if full and rnd.random() < 0.5:
+        w.write(QUEUE + 0x18 * 95, struct.pack("<h6xQii", 3, 0, 0, 1))
     w.write(QUEUE + 0x900, struct.pack("<BxxxI", rnd.randrange(2), 77))
 
 
@@ -237,7 +243,7 @@ CASES += [
     stat("LiveTracker_SetItem", **NONE, more=queue, seeds=300, imports=CLOCK, fakes={"LiveTracker_GetColType": some(0xFFFFFFFF, 0, 1, 2, 3)},
          inputs=lambda rnd, a: [rnd.choice((-1, 0, 5, 95, 96)), rnd.choice((-1, 0, 5, 199, 200)), ("q", 77), rnd.randrange(20)]),
     stat("LiveTracker_WriteByID", **NONE, more=queue, seeds=300, fakes={"LiveTracker_SetItem": some(0, 1, 1)},
-         inputs=lambda rnd, a: [rnd.choice((3, 4, 198, 199)), ENT(rnd), 5]),
+         inputs=lambda rnd, a: [rnd.choice((3, 4, 198, 199)), rnd.choice((ENT(rnd), ("q", 9))), 5]),
     stat("FriendsUnified_UpdateList", **NONE, more=friends, seeds=60, inputs=lambda rnd, a: [rnd.randrange(2)]),
     stat("FriendsUnified_SortList", **NONE, more=friends, seeds=100, imports={"api-ms-win-crt-utility-l1-1-0.dll!qsort": (sort, 0)}, inputs=lambda rnd, a: [rnd.randrange(2)]),
     stat("LiveGroups_GetGroupID", **NONE, ret="bool", more=group_sets, seeds=300, keep=("I_strnicmp", "I_stricmp"),

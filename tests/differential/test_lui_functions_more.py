@@ -43,6 +43,7 @@ def gun_levels(w, rnd):
         w.write(0x1443BCAFC + 8 * i, bytes(rnd.randrange(256) for _ in range(8)) if i < 40 else b"")
     for i in range(12):
         at = U.ITEMS + 8 + 0x98 * i
+        w.write(at + 0x34, bytes([rnd.choice((0, 1, 2, 5, 30))]))
         w.write(at + 0x3A, bytes(rnd.choice((0, 3, 0xFF)) for _ in range(30)))
         w.write(at + 0x58, struct.pack("<30H", *(rnd.randrange(40) for _ in range(30))))
         w.u32(at + 0x14, rnd.choice((-1, 0, 5, 36, 37, 38, 39, 40, 43, 44)) & 0xFFFFFFFF)
@@ -107,7 +108,7 @@ def jammed(w, rnd):
 
 
 def error_text(w, rnd):
-    w.write(0x1443C56E0, b"x" * rnd.choice((0, 5, 0x3FF0, 0x3FF8, 0x3FFD)) + b"\0")
+    w.write(0x1443C56E0, b"x" * rnd.choice((0, 5, 0x3FF0, 0x3FF5, 0x3FF6, 0x3FF8, 0x3FFD)) + b"\0")
 
 
 def player_name(mu):
@@ -119,6 +120,9 @@ def player_name(mu):
 
 def languages(w, rnd):
     dvars(0x142121178)(w, rnd)
+    if rnd.random() < 0.5:
+        w.u32(U.DVARS + 0x118, 6)
+        w.u64(U.DVARS + 0x120, rnd.choice((0, 3, 14, 15, 16, 0xFFFFFFFF)))
     for i in range(16):
         w.u64(0x140A6AA20 + 0x18 * i, 0 if rnd.random() < 0.2 else U.STRINGS + 0x20 * i)
         w.write(U.STRINGS + 0x20 * i, b"language %d\0" % i)
@@ -166,7 +170,7 @@ CASES = [
     L("GetLanguage", more=languages, seeds=100),
     L("GetNumTextLines", **{**TOUCH, "calls": {**TOUCH["calls"], "UI_GetNumTextLines": "i:xsqff"}}),
     # 1406D0919: I_strncpyz's test for no source, after the text's length was counted
-    L("AddToErrorString", more=error_text, strings=("", "an error", "y" * 40)),
+    L("AddToErrorString", more=error_text, seeds=200, strings=("", "an error", "y" * 40)),
     L("SetUI3DWindows"),
     L("SelectWeapon", more=jammed, ints=(0, 1, 2, 77, 255, 256, 0x1203)),
     *(L(n, more=CG0, ints=(0, 1, 2, 31), seeds=100) for n in (

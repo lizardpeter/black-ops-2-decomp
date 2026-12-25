@@ -50,6 +50,8 @@ def layers(w, rnd):
         w.write(EMBLEM + 0x2C * i, bytes(rnd.randrange(256) for _ in range(0x2C)))
         if empty or rnd.random() < 0.6:
             w.write(EMBLEM + 0x2C * i, b"\xff\xff")
+    if empty and rnd.random() < 0.5:
+        w.write(EMBLEM + 0x2C * rnd.choice((0, 31)), b"\0\0")
     w.u32(0x144093E4C, rnd.randrange(3))
     w.u32(0x1440A25A4, rnd.choice((-1, 0, 7)) & 0xFFFFFFFF)
 
