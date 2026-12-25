@@ -1,14 +1,18 @@
-// win32/win_voice.cpp, groupvoice/record_dsound.cpp and play_dsound.cpp, enhanced (P0103, B0195): voice chat records
-// and plays at 48 kHz, and starts playing sooner.
+// win32/win_voice.cpp, groupvoice/record_dsound.cpp and play_dsound.cpp, enhanced (P0103, B0195; P0191): voice chat
+// records and plays at 48 kHz, starts playing sooner, and goes through WASAPI instead of DirectSound.
 //
 // The original opens the microphone and every player's playback buffer at 16 kHz, and lets a player's sound build up to
-// 187 ms before it starts (B0195). These are the functions that name the format or those amounts: Voice_Init and
-// Voice_GetLocalVoiceData, which the Store inlined the capture into, and Sound_SampleFrame. The rest of the back end
-// (Sound_UpdateSample, Voice_Shutdown) works in bytes and stays the exe's.
+// 187 ms before it starts (B0195). These are the functions that name the format or those amounts, or call DirectSound:
+// Voice_Init and Voice_GetLocalVoiceData, which the Store inlined the capture into, and Sound_SampleFrame. The sound
+// itself is voice_mixer.cpp's and voice_wasapi.cpp's.
+//
+// What stays the exe's only ever stops or releases DirectSound's objects: Voice_Shutdown, and the sound command that
+// stops everything (Store MP 14056E5E1). It finds objects of ours there, which do that to our own streams.
 #ifdef T6_STORE
 #include "groupvoice/dsound_voice.h"
 #include "groupvoice/groupvoice.h"
 #include "groupvoice/voice_codec.h"
+#include "groupvoice/voice_stream.h"
 #include "t6_static.h"
 #include "universal/dvar.h"
 #include "win32/win_shared.h"
@@ -41,47 +45,87 @@ extern float voice_current_scaler;
 bool Com_IsDedicatedServer();
 // 14034D670 (name made up): whether the signed-in user has an Xbox privilege; *denied is 0 when so
 bool Live_CheckPrivilege(void *, int privilege, int *denied);
-extern "C" int DirectSoundCaptureCreate(const void *guid, CaptureDevice **device, void *outer);
-extern "C" int DirectSoundCreate8(const void *guid, SoundDevice **device, void *outer);
 
 namespace {
 
 enum
 {
-	MAX_CLIENTS = 18,
 	PRIVILEGE_COMMUNICATIONS = 252,
-	NO_DRIVER = static_cast<int>(0x88780078),  // DSERR_NODRIVER
-
-	SAMPLE_BYTES = 2,
-	BYTES_PER_MS = VOICE_SAMPLE_RATE / 1000 * SAMPLE_BYTES,
-	BUFFER_BYTES = 1000 * BYTES_PER_MS,
-
-	// How much of a player's sound waits to be played. The original's, in its own 16 kHz: 187, 10 and 312 ms.
-	START_BYTES = 80 * BYTES_PER_MS,   // playing starts, and what is aimed for
-	LOW_BYTES = 40 * BYTES_PER_MS,     // play slower below this
-	HIGH_BYTES = 160 * BYTES_PER_MS,   // and faster above this
-	MOST_BYTES = 400 * BYTES_PER_MS,   // sound that would wait longer is dropped (after a hitch, say)
-	SILENCE_BYTES = 100 * BYTES_PER_MS,  // kept after the newest sound: more than a game frame
+	NOT_IMPLEMENTED = static_cast<int>(0x80004001),  // E_NOTIMPL
 };
 
-enum PlayMode : unsigned char
+// A player's playback, as the exe's own code sees it: every call but Release, Stop and SetCurrentPosition is unused
+struct TalkerBuffer final : SoundBuffer
 {
-	PLAY_FASTER,
-	PLAY_SLOWER,
-	PLAY_NORMAL,
+	int talker = 0;  // set, so that the object needs no constructor run: nothing runs one in this DLL
+
+	int QueryInterface(const void *, void **) override { return NOT_IMPLEMENTED; }
+	unsigned int AddRef() override { return 1; }
+	unsigned int Release() override
+	{
+		VoiceMixer_StopTalker(talker);
+		return 0;
+	}
+	int GetCaps(void *) override { return NOT_IMPLEMENTED; }
+	int GetCurrentPosition(unsigned int *, unsigned int *) override { return NOT_IMPLEMENTED; }
+	int GetFormat(void *, unsigned int, unsigned int *) override { return NOT_IMPLEMENTED; }
+	int GetVolume(int *) override { return NOT_IMPLEMENTED; }
+	int GetPan(int *) override { return NOT_IMPLEMENTED; }
+	int GetFrequency(unsigned int *) override { return NOT_IMPLEMENTED; }
+	int GetStatus(unsigned int *) override { return NOT_IMPLEMENTED; }
+	int Initialize(void *, const void *) override { return NOT_IMPLEMENTED; }
+	int Lock(unsigned int, unsigned int, void **, unsigned int *, void **, unsigned int *, unsigned int) override
+	{
+		return NOT_IMPLEMENTED;
+	}
+	int Play(unsigned int, unsigned int, unsigned int) override { return NOT_IMPLEMENTED; }
+	int SetCurrentPosition(unsigned int) override { return 0; }
+	int SetFormat(const void *) override { return NOT_IMPLEMENTED; }
+	int SetVolume(int hundredthsOfDecibel) override
+	{
+		VoiceMixer_SetVolume(talker, hundredthsOfDecibel);
+		return 0;
+	}
+	int SetPan(int) override { return NOT_IMPLEMENTED; }
+	int SetFrequency(unsigned int) override { return NOT_IMPLEMENTED; }
+	int Stop() override
+	{
+		VoiceMixer_StopTalker(talker);
+		return 0;
+	}
+	int Unlock(void *, unsigned int, void *, unsigned int) override { return NOT_IMPLEMENTED; }
 };
 
-WaveFormat VoiceFormat()
+struct Playback final : SoundDevice
 {
-	WaveFormat format = {};
-	format.tag = 1;  // PCM
-	format.channels = 1;
-	format.samplesPerSecond = VOICE_SAMPLE_RATE;
-	format.bytesPerSecond = VOICE_SAMPLE_RATE * SAMPLE_BYTES;
-	format.blockAlign = SAMPLE_BYTES;
-	format.bitsPerSample = 16;
-	return format;
-}
+	int QueryInterface(const void *, void **) override { return NOT_IMPLEMENTED; }
+	unsigned int AddRef() override { return 1; }
+	unsigned int Release() override
+	{
+		VoicePlayback_Stop();
+		return 0;
+	}
+	int CreateSoundBuffer(const SoundBufferDesc *, SoundBuffer **, void *) override { return NOT_IMPLEMENTED; }
+	int GetCaps(void *) override { return NOT_IMPLEMENTED; }
+	int DuplicateSoundBuffer(SoundBuffer *, SoundBuffer **) override { return NOT_IMPLEMENTED; }
+	int SetCooperativeLevel(void *, unsigned int) override { return NOT_IMPLEMENTED; }
+};
+
+struct Microphone final : CaptureDevice
+{
+	int QueryInterface(const void *, void **) override { return NOT_IMPLEMENTED; }
+	unsigned int AddRef() override { return 1; }
+	unsigned int Release() override
+	{
+		VoiceCapture_Stop();
+		return 0;
+	}
+	int CreateCaptureBuffer(const CaptureBufferDesc *, CaptureBuffer **, void *) override { return NOT_IMPLEMENTED; }
+};
+
+TalkerBuffer s_talkerBuffers[VOICE_TALKERS];
+Playback s_playbackDevice;
+Microphone s_microphone;
 
 // DSOUNDRecord_NewSample: the next of the 20, for a player's playback or the microphone
 dsound_sample_t *NewSample()
@@ -95,65 +139,28 @@ dsound_sample_t *NewSample()
 	sample->pan = 128;
 	sample->channels = 1;
 	sample->stopPosition = -1;
-	sample->playMode = PLAY_NORMAL;
 	return sample;
 }
 
-dsound_sample_t *NewPlaybackSample()
-{
-	dsound_sample_t *const sample = NewSample();
-	if (!sample)
-		return nullptr;
-	WaveFormat format = VoiceFormat();
-	SoundBufferDesc desc = {};
-	desc.size = sizeof(desc);
-	desc.flags = 0x80E8;  // global focus; volume, pan and frequency control; software
-	desc.bufferBytes = BUFFER_BYTES;
-	desc.format = &format;
-	sample->dwBufferSize = BUFFER_BYTES;
-	if (lpds->CreateSoundBuffer(&desc, &sample->DSB, nullptr) < 0)
-	{
-		sample->DSB = nullptr;
-		return nullptr;
-	}
-	return sample;
-}
-
+// The microphone is opened the first time the game asks for its sound, as in the original
 void StartRecording()
 {
-	currentRecordingSample = NewSample();
-	recording = true;
-	if (!g_recording_initialized || !currentRecordingSample)
+	VoiceMic_Clear();
+	if (!VoiceCapture_Start())
 		return;
-	WaveFormat format = VoiceFormat();
-	CaptureBufferDesc desc = {};
-	desc.size = sizeof(desc);
-	desc.bufferBytes = BUFFER_BYTES;
-	desc.format = &format;
-	dsound_sample_t *const sample = currentRecordingSample;
-	if (g_pDSCaptureInstance->CreateCaptureBuffer(&desc, &sample->DSCB, nullptr) < 0)
-	{
-		sample->DSCB = nullptr;
-		return;
-	}
-	sample->dwBufferSize = BUFFER_BYTES;
-	sample->dwCaptureOffset = 0;
-	if (sample->DSCB->Start(1) >= 0)  // looping
-	{
-		g_current_sample = sample;
-		g_currently_recording = true;
-	}
+	currentRecordingSample = NewSample();  // Voice_Shutdown looks into it: it has no capture buffer to release
+	g_current_sample = currentRecordingSample;
+	recording = currentRecordingSample != nullptr;
+	g_currently_recording = recording;
 }
 
-void QueueCaptured(void *buffer, unsigned int bytes)
+void QueueCaptured(short *samples, int count)
 {
-	if (!buffer || bytes == 0)
-		return;
 	audioSample_t block = {};
-	block.buffer = static_cast<unsigned char *>(buffer);
-	block.lengthInBytes = static_cast<int>(bytes);
-	block.lengthInSamples = static_cast<int>(bytes / SAMPLE_BYTES);
-	block.bytesPerSample = SAMPLE_BYTES;
+	block.buffer = reinterpret_cast<unsigned char *>(samples);
+	block.lengthInBytes = count * static_cast<int>(sizeof(short));
+	block.lengthInSamples = count;
+	block.bytesPerSample = sizeof(short);
 	block.frequency = VOICE_SAMPLE_RATE;
 	block.channels = 1;
 	Record_QueueAudioDataForEncoding(&block);
@@ -184,29 +191,30 @@ bool Voice_Init()
 
 	Mixer_InitWaveInLineInfo();
 	g_current_bandwidth_setting = 0;
-	void *const window = GetDesktopWindow();
-	g_recording_initialized = false;
 	s_recordingSamplePtr = s_recordingSamples;
-	if (DirectSoundCaptureCreate(nullptr, &g_pDSCaptureInstance, nullptr) >= 0)
-	{
-		g_recording_initialized = true;
-		g_voice_record_initialized = 1;
-	}
+	g_pDSCaptureInstance = &s_microphone;
+	g_recording_initialized = true;
+	g_voice_record_initialized = 0;  // once the microphone is open: Voice_GetLocalVoiceData
 	Decode_Init(g_current_bandwidth_setting);
 	Encode_Init(g_current_bandwidth_setting);
 	memset(s_clientTalkTime, 0, sizeof(s_clientTalkTime));
 	if (!dsoundplay_initialized)
 	{
-		if (DirectSoundCreate8(nullptr, &lpds, nullptr) < 0 || lpds->SetCooperativeLevel(window, 2) < 0)
+		if (!VoicePlayback_Start())
 			return true;
+		lpds = &s_playbackDevice;
 		dsoundplay_initialized = true;
 	}
 	g_voice_initialized = 1;
-	for (dsound_sample_t *&sample : s_clientSamples)
+	for (int i = 0; i < VOICE_TALKERS; ++i)
 	{
-		sample = NewPlaybackSample();
-		if (sample)  // the original sets the volume of a buffer that couldn't be made too: a null pointer (B0196)
-			Sound_SetVolume(sample, Dvar_GetInt(voice_level));
+		dsound_sample_t *const sample = s_clientSamples[i] = NewSample();
+		if (!sample)  // the original sets the volume of a buffer that couldn't be made too: a null pointer (B0196)
+			continue;
+		s_talkerBuffers[i].talker = i;
+		sample->DSB = &s_talkerBuffers[i];
+		VoiceMixer_StopTalker(i);
+		Sound_SetVolume(sample, Dvar_GetInt(voice_level));
 	}
 	return true;
 }
@@ -227,130 +235,35 @@ void Sound_SetVolume(dsound_sample_t *sample, int volume)
 // go out from there.
 int Voice_GetLocalVoiceData(SessionData *, LocalClientNum_t, ClientVoicePacket_s *)
 {
-	if (!g_voice_record_initialized || !g_voice_initialized || Com_IsDedicatedServer())
+	if (!g_voice_initialized || Com_IsDedicatedServer())
 		return 0;
 	if (!recording)
 		StartRecording();
+	// Without a microphone the player can't be shown as talking. One plugged in later works from then on, where the
+	// original only looked when the sound started.
+	g_voice_record_initialized = VoiceCapture_IsOpen();
 
 	const float gain = Dvar_GetFloat(voice_mic_scaler);
 	voice_current_scaler = gain < 0.5f ? 0.5f : gain > 1.5f ? 1.5f : gain;
 
-	dsound_sample_t *const sample = g_current_sample;
-	if (!g_recording_initialized || !g_currently_recording || !sample)
-		return 0;
-	unsigned int capture = 0, read = 0;
-	const int result = sample->DSCB->GetCurrentPosition(&capture, &read);
-	if (result == NO_DRIVER)
-	{
-		if (g_pDSCaptureInstance)
-			g_pDSCaptureInstance->Release();
-		g_pDSCaptureInstance = nullptr;
-		g_recording_initialized = false;
-		return 0;
-	}
-	if (result < 0)  // the original goes on with a position it wasn't given
-		return 0;
-	unsigned int bytes = read - sample->dwCaptureOffset;
-	if (read < sample->dwCaptureOffset)
-		bytes += sample->dwBufferSize;
-	bytes &= ~3u;
-	if (bytes == 0)
-		return 0;
-	void *first = nullptr, *second = nullptr;
-	unsigned int firstBytes = 0, secondBytes = 0;
-	if (sample->DSCB->Lock(sample->dwCaptureOffset, bytes, &first, &firstBytes, &second, &secondBytes, 0) < 0)
-		return 0;
-	QueueCaptured(first, firstBytes);
-	QueueCaptured(second, secondBytes);
-	sample->dwCaptureOffset = (sample->dwCaptureOffset + firstBytes + secondBytes) % sample->dwBufferSize;
-	sample->DSCB->Unlock(first, firstBytes, second, secondBytes);
+	static short samples[VOICE_SAMPLE_RATE];  // all at once: a block's packets share as few messages as they fit in
+	while (const int count = VoiceMic_Read(samples, sizeof(samples) / sizeof(samples[0])))
+		QueueCaptured(samples, count);
 	return 0;
 }
 
-// The buffer loops, and the game looks at it once a frame: a player whose sound runs out was heard repeating what the
-// buffer held a second before, until that look (B0197). So silence always follows the newest sound.
 void VoicePlayback_Write(dsound_sample_t *sample, short *samples, int count)
 {
-	const int bytes = count * SAMPLE_BYTES;
-	if (!sample->DSB || bytes <= 0 || sample->bytesBuffered + bytes > MOST_BYTES)
-		return;
-	if (Sound_UpdateSample(sample, reinterpret_cast<char *>(samples), bytes) <= 0)
-		return;
-	void *first = nullptr, *second = nullptr;
-	unsigned int firstBytes = 0, secondBytes = 0;
-	if (sample->DSB->Lock(sample->currentOffset, SILENCE_BYTES, &first, &firstBytes, &second, &secondBytes, 0) < 0)
-		return;
-	if (first)
-		memset(first, 0, firstBytes);
-	if (second)
-		memset(second, 0, secondBytes);
-	sample->DSB->Unlock(first, firstBytes, second, secondBytes);
+	if (sample->DSB)
+		VoiceMixer_Write(static_cast<TalkerBuffer *>(sample->DSB)->talker, samples, count);
 }
 
-// 0068B550  groupvoice/play.cpp:114 (Store MP 14034BF50, ZM 14034C700): one player's playback, every client frame
+// 0068B550  groupvoice/play.cpp:114 (Store MP 14034BF50, ZM 14034C700): one player's playback, every client frame. The
+// sound plays by itself, however long the frame takes; the game only keeps whether it does, which the sound command
+// that stops everything asks.
 void Sound_SampleFrame(dsound_sample_t *sample)
 {
-	if (!sample || !sample->DSB)
-		return;
-	SoundBuffer *const buffer = sample->DSB;
-	const int waiting = sample->bytesBuffered;
-	if (!sample->playing)
-	{
-		if (waiting < START_BYTES)
-			return;
-		if (buffer->Play(0, 0, 1) < 0)  // looping
-			return;
-		buffer->SetCurrentPosition(sample->lastPlayPos);
-		sample->playing = true;
-		sample->playMode = PLAY_NORMAL;
-	}
-	unsigned int play = 0, write = 0;
-	if (buffer->GetCurrentPosition(&play, &write) < 0)
-		return;
-	const int stop = sample->stopPosition;
-	if (stop >= 0)
-	{
-		const int last = static_cast<int>(sample->lastPlayPos), now = static_cast<int>(play);
-		if (now < last ? (last <= stop || stop <= now) : (last < stop && stop <= now))
-		{
-			// DSound_StopSample
-			buffer->Stop();
-			sample->stopPosition = -1;
-			sample->channel = -1;
-			sample->playing = false;
-			buffer->SetCurrentPosition(0);
-			return;
-		}
-	}
-
-	// DSound_AdjustSamplePlayback: a little faster or slower until what waits is back at what is aimed for
-	if (waiting < LOW_BYTES)
-		sample->playMode = PLAY_SLOWER;
-	else if (waiting > HIGH_BYTES)
-		sample->playMode = PLAY_FASTER;
-	else if ((sample->playMode == PLAY_FASTER && waiting <= START_BYTES) ||
-	         (sample->playMode == PLAY_SLOWER && waiting >= START_BYTES))
-		sample->playMode = PLAY_NORMAL;
-	const int percent = sample->playMode == PLAY_FASTER ? 102 : sample->playMode == PLAY_SLOWER ? 99 : 100;
-	buffer->SetFrequency(sample->frequency / 100 * percent);
-
-	int played = static_cast<int>(play - sample->lastPlayPos);
-	if (played < 0)
-		played += sample->dwBufferSize;
-	sample->bytesBuffered -= played;
-	if (sample->bytesBuffered > 0)
-	{
-		sample->lastPlayPos = play;
-		return;
-	}
-	// DSound_HandleBufferUnderrun: everything has been played; the next sound starts over
-	buffer->Stop();
-	buffer->SetCurrentPosition(0);
-	sample->currentBufferLength = 0;
-	sample->currentOffset = 0;
-	sample->lastOffset = 0;
-	sample->lastPlayPos = 0;
-	sample->playing = false;
-	sample->bytesBuffered = 0;
+	if (sample && sample->DSB)
+		sample->playing = VoiceMixer_IsPlaying(static_cast<TalkerBuffer *>(sample->DSB)->talker);
 }
 #endif
