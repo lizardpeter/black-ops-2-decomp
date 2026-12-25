@@ -72,6 +72,16 @@ def load_cases(files="test_*.py"):
     return cases
 
 
+def case_for(cases, symbol, name, build):
+    """The case that tests a function in this build: the one with its decorated name, which tells overloads apart, or
+    else the one with its plain name. One written for other builds doesn't hide the other (the server's
+    Sys_IsMainThread and the Store's have a case each)."""
+    for case in (cases.get(symbol), cases.get(name)):
+        if case and (not case.get("builds") or build in case["builds"]):
+            return case
+    return None
+
+
 class Canon:
     """Make addresses from the two images comparable: a reconstructed function -> the original it stands for, a
     hybrid-link thunk -> its target (x86 `push va; ret`, x64 `jmp [rip+slot]`), a string literal -> its text."""
@@ -263,12 +273,12 @@ def main():
             results.append([build, r["va"], r["symbol"], 0, "patched: tests/enhanced"])
             print(f"patched    {r['va']} {name}  ({r['source']}: tests/enhanced)")
             continue
-        case = cases.get(r["symbol"]) or cases.get(name)  # a decorated case name tells overloads apart
+        case = case_for(cases, r["symbol"], name, build)
         if case and build in case.get("by_build", {}):
             # per-build overrides: what a build inlined can't be faked or observed there
             case = dict(case, **case["by_build"][build])
         va, target = int(r["va"], 16), recon.exports.get(export_name(r["symbol"]))
-        if case is None or (case.get("builds") and build not in case["builds"]):
+        if case is None:
             results.append([build, r["va"], r["symbol"], 0, "untested: no case"])
             print(f"untested   {r['va']} {name}")
             continue

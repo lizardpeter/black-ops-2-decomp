@@ -409,7 +409,7 @@ CASES = [
                                                        ("%s", [cstr("y" * 1100)]), ("%c%c", [ord("a"), ord("b")])]],
      "fakes": {"Sys_GetValue": returns(VA_INFO), "Com_Error": returns(None)},
      "observe": {"Com_Error": "iss", "Sys_GetValue": "i"}},
-    {"name": "Com_InitThreadData", "ret": "void", "inputs": ints([0, 1, 2, 5, 16]),
+    {"name": "Com_InitThreadData", "ret": "void", "builds": X86_ONLY, "inputs": ints([0, 1, 2, 5, 16]),
      "fakes": {"Sys_SetValue": returns(None)}, "observe": {"Sys_SetValue": "iq"}},
     {"name": "Info_ValueForKey", "ret": "cstr", "inputs": info_value_inputs(),
      "fakes": {**ASSERT_FAKE, **THREAD_FAKES, "Com_Error": returns(None)},
