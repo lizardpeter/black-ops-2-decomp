@@ -1,10 +1,13 @@
 """P0102 and P0103 (B0194 to B0197): voice chat is Opus at 48 kHz, with a decoder for each player and less delay.
 
-A driver plays the game's part around the whole voice path, frame by frame on one clock: Voice_Init, the microphone
-(a DirectSound capture buffer it fills), Voice_GetLocalVoiceData, and on the other side Voice_IncomingVoiceData_Platform
-and Sound_SampleFrame with a DirectSound playback buffer per player, whose cursor it moves and whose sound it keeps.
-Only CL_WriteVoicePacket is stood in for: it hands over the messages. The same driver runs the original's path (its own
-Speex, at its own 16 kHz), so the faults and the delay the patches are about are measured, not assumed.
+A driver plays the game's part around the whole voice path, frame by frame on one clock: Voice_Init, the microphone,
+Voice_GetLocalVoiceData, and on the other side Voice_IncomingVoiceData_Platform and Sound_SampleFrame. In the enhanced
+build (P0191) the driver is the sound devices' threads too: it hands VoiceMic_Capture what the microphone hears and
+keeps what VoiceMixer_Render plays, 2 ms at a time (the threads themselves: test_voice_wasapi.py). For the original it
+stands in for DirectSound: a capture buffer it fills, and a playback buffer per player, whose cursor it moves and whose
+sound it keeps. Only CL_WriteVoicePacket is stood in for: it hands over the messages. The same driver runs the
+original's path (its own Speex, at its own 16 kHz), so the faults and the delay the patches are about are measured, not
+assumed.
 """
 import functools
 import math
@@ -36,6 +39,10 @@ struct Job {
     int captureRate, playbackRate, hitchMs, returned; void *vtbl[24]; struct { void **vtbl; Job *job; } device;
     Buffer buffers[20]; int made;
 };
+typedef struct { int format, channels, rate; } Device;
+typedef struct { void (*playOpen)(int); void (*render)(void *, int, Device *);
+                 void (*micOpen)(int); void (*capture)(void *, int, Device *);
+                 void (*shutdown)(void); } Threads;  /* none: DirectSound */
 static u32 Nothing(void) { return 0; }
 static u32 Lock(Buffer *b, u32 at, u32 n, void **p1, u32 *n1, void **p2, u32 *n2, u32 flags) {
     if (at >= b->bytes || n == 0 || n > b->bytes) return 0x80070057;
@@ -71,10 +78,13 @@ int Run(Job *j) {
     sound[3] = Make; capture[3] = MakeCapture;
     u64 *devices = (u64 *)(j->ring + 0x30000 * 19 + 0x400);
     devices[0] = (u64)sound; devices[1] = (u64)j; devices[2] = (u64)capture; devices[3] = (u64)j;
+    Threads *own = (Threads *)((u8 *)j + 0x8000); Device device = {2, 1, 48000}; s64 spoken = 0;
+    if (!own->render) own = 0;
+    if (own) { own->playOpen(48000); own->micOpen(48000); j->captureRate = j->playbackRate = 48000; }
     j->init();
     Buffer *mic = 0; u8 *at = j->schedule; int next = 0; s64 heard = 0;
     if (j->mode == 0) j->local(0, 0, 0);
-    if (j->mode == 0) mic = &j->buffers[j->made - 1];
+    if (j->mode == 0 && !own) mic = &j->buffers[j->made - 1];
     for (int f = 0; f < j->frames; f++) {
         int ms = j->frameMs + (f == j->hitchAt ? j->hitchMs : 0);
         if (mic) {
@@ -84,7 +94,14 @@ int Run(Job *j) {
                 mic->cursor = (mic->cursor + 2) % mic->bytes;
             }
         }
-        for (int t = 0; t < j->talkers; t++) {
+        for (int i = 0; own && i < ms; i += 2) {
+            s16 block[96];
+            for (int k = 0; k < 96; k++, spoken++) block[k] = spoken < j->micCount ? j->mic[spoken] : 0;
+            if (j->mode == 0) own->capture(block, 96, &device);
+            if (i < j->frameMs) own->render(j->out + (u64)(f * j->frameMs + i) * 48, 96, &device);
+            else own->render(block, 96, &device);
+        }
+        for (int t = 0; !own && t < j->talkers; t++) {
             Buffer *b = &j->buffers[t]; s16 *out = b->out + (u64)f * j->frameMs * 48;
             for (int i = 0; b->playing && i < j->frameMs * 48; i++) {
                 out[i] = *(s16 *)(b->data + b->cursor);
@@ -93,10 +110,15 @@ int Run(Job *j) {
             }
         }
         j->now += ms;
-        if (mic) j->local(0, 0, 0);
+        if (j->mode == 0) j->local(0, 0, 0);
         for (; next < j->packets && *(int *)at <= j->now; next++, at += 268)
             j->returned += j->incoming(0, *(int *)(at + 4), at + 12, *(int *)(at + 8));
         for (int t = 0; t < j->talkers; t++) j->sample(j->samples[t]);
+    }
+    if (own && own->shutdown) {  /* the sound restarted, as snd_restart does */
+        own->shutdown();
+        own->shutdown();  /* it has nothing left to do */
+        j->init(); j->local(0, 0, 0);
     }
     return j->made;
 }
@@ -128,7 +150,8 @@ def real(function, count=1):
 
 
 class Run:
-    def __init__(self, ctx, enhanced, mic=None, schedule=(), talkers=1, ms=1000, talk=1, hitch=(-1, 0), quality=3):
+    def __init__(self, ctx, enhanced, mic=None, schedule=(), talkers=1, ms=1000, talk=1, hitch=(-1, 0), quality=3,
+                 restart=False):
         mu = ctx.m.mu
         if not any(low <= AREA <= high for low, high, _ in mu.mem_regions()):
             mu.mem_map(AREA, AREA_SIZE)
@@ -180,7 +203,18 @@ class Run:
         def nothing(m, mu):
             mu.reg_write(X.UC_X86_REG_RAX, 0)
         crt = "api-ms-win-crt-"
+        def thread(m, mu):
+            mu.reg_write(X.UC_X86_REG_RAX, 0x1230)  # a handle; the driver does the thread's work
+            self.threads += 1
+
+        def wait(m, mu):
+            self.stopped += 1  # for a thread to end: it has
+            mu.reg_write(X.UC_X86_REG_RAX, 0)
+        self.threads = self.stopped = 0
         ctx.imports({
+            "kernel32.dll!CreateThread": (thread, 6), "kernel32.dll!WaitForSingleObject": (wait, 2),
+            **{f"kernel32.dll!{n}": (lambda m, mu: mu.reg_write(X.UC_X86_REG_RAX, 0x1230), c) for n, c in (
+                ("CreateEventA", 4), ("ResetEvent", 1), ("SetEvent", 1), ("CloseHandle", 1))},
             crt + "heap-l1-1-0.dll!malloc": (malloc, 1), crt + "heap-l1-1-0.dll!free": (free, 1),
             crt + "heap-l1-1-0.dll!calloc": (lambda m, mu: self.calloc(mu), 2),
             "winmm.dll!timeGetTime": (now, 0), "user32.dll!GetDesktopWindow": (nothing, 0),
@@ -213,13 +247,16 @@ class Run:
         mu.mem_write(JOB, struct.pack(JOB_FORMAT, int(mic is None), frames, FRAME_MS, 1000, *(find(f) for f in FUNCTIONS),
                                       va("t6s@win32/win_voice.cpp@@s_clientSamples"), talkers, len(schedule), SCHEDULE,
                                       MIC, len(mic_data) // 2, hitch[0], OUT, RINGS, 0, 0, hitch[1], 0))
+        mu.mem_write(JOB + 0x8000, struct.pack("<4Q", *(ctx.enhanced(f) for f in (
+            "VoiceMixer_Open", "VoiceMixer_Render", "VoiceMic_Open", "VoiceMic_Capture"))) if enhanced else bytes(32))
+        mu.mem_write(JOB + 0x8020, struct.pack("<Q", ctx.original("Voice_Shutdown") if restart else 0))
         self.result = ctx.m.call(OBJECTS + entry, [JOB], "int", setup, fakes, limit=0)
         assert not isinstance(self.result[0], str), self.result[0]
         tail = struct.unpack(JOB_FORMAT, mu.mem_read(JOB, struct.calcsize(JOB_FORMAT)))
         self.capture_rate, self.playback_rate, _, self.returned = tail[-4:]
         count = frames * FRAME_MS * 48
         self.out = [np.frombuffer(bytes(mu.mem_read(OUT + 2 * count * t, 2 * count)), "<i2").astype(float)
-                    for t in range(talkers)]
+                    for t in range(1 if enhanced else talkers)]  # the enhanced build mixes the players itself
 
     def calloc(self, mu):
         size = arg(mu, 0) * arg(mu, 1)
@@ -342,10 +379,12 @@ def check_players_talking_at_once(ctx):
         alone = Run(ctx, enhanced, schedule=a, ms=MS + 320).out[0]
         both = sorted(a + b, key=lambda p: p[0])
         together = Run(ctx, enhanced, schedule=both, talkers=2, ms=MS + 320).out
-        assert together[1].any()
         if enhanced:
-            assert np.array_equal(together[0], alone)
+            other = Run(ctx, enhanced, schedule=b, talkers=2, ms=MS + 320).out[0]
+            assert np.abs(other).max() > 5000
+            assert np.abs(together[0] - (alone + other)).max() <= 1.5, "not the sum of what each said"
         else:
+            assert together[1].any()
             assert np.abs(alone).max() > 5000
             _, match = delay_and_match(alone, together[0])
             assert match < 0.7, f"the original kept them apart ({match}): no test"
@@ -360,7 +399,8 @@ def check_long_frames_fit_the_message(ctx):
     assert len(run.packets()) == (MS + 700) // 20, len(run.packets())
     heard = Run(ctx, True, schedule=run.packets(), ms=MS + 1024).out[0]
     # and what came in late doesn't leave the player behind for good
-    assert np.flatnonzero(heard)[-1] / 48 < MS + 700 + 450
+    last = np.flatnonzero(heard)[-1] / 48
+    assert last < MS + 700 + 450, last
 
 
 def check_nothing_sent_without_the_key(ctx):
@@ -388,6 +428,12 @@ def check_bad_packets(ctx):
     assert run.returned == sum(len(p) for _, _, p in bad)  # each was taken, none crashed
 
 
+def check_the_sound_restarts(ctx):
+    """The exe's own Voice_Shutdown finds our objects where it expects DirectSound's, and stops both threads."""
+    run = Run(ctx, True, mic=speech(MS), ms=160, restart=True)
+    assert (run.threads, run.stopped) == (4, 2), (run.threads, run.stopped)
+
+
 CHECKS = [check_sent_at_once_at_64_kbit, check_heard_clearly_and_sooner, check_silence_after_the_last_word,
           check_lost_packets_are_made_up_for, check_players_talking_at_once, check_long_frames_fit_the_message,
-          check_nothing_sent_without_the_key, check_bad_packets]
+          check_nothing_sent_without_the_key, check_bad_packets, check_the_sound_restarts]

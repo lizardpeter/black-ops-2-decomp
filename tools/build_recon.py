@@ -458,6 +458,9 @@ def main():
             # one section per function: the src/ copies an exe-first thunk replaces are dropped from the DLL
             # (tools/runtime_link.py), not left as unnamed code
             flags.append("-ffunction-sections")
+        if tree == "enhanced":
+            # type information points at the exe's std::type_info, which data here can't; no class of ours needs any
+            flags.append("-fno-rtti")
         # Intrinsics expand into many spills at -O0. Test the same enhanced SIMD units the runtime uses.
         simd_units = {"gfx_d3d/r_dpvs_static_simd.cpp", "gfx_d3d/r_model_lighting_simd.cpp",
                       "gfx_d3d/r_model_skin_simd.cpp", "qcommon/cm_trace_simd.cpp"}
