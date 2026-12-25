@@ -15,6 +15,7 @@
 #endif
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_device.h"
+#include "enhanced/gfx_vk/state_tables.h"
 
 namespace gfx {
 
@@ -29,8 +30,6 @@ struct SamplerTable
 	uint32_t uniqueCount;
 };
 
-// The D3D11_FILTER value the engine's table gives a state at a quality (clamped to 0-2).
-uint32_t SamplerFilter(uint32_t quality, uint32_t samplerState);
 // The Vulkan sampler that does what the engine's D3D11 sampler for the state does at the quality. Anisotropy is
 // limited to the device's maximum, and off where the device has no anisotropic filtering.
 void DescribeSampler(const Device *device, uint32_t quality, uint32_t samplerState, VkSamplerCreateInfo *info);

@@ -10,6 +10,7 @@
 namespace gfx {
 namespace {
 
+#ifdef T6_VULKAN
 // The surface extension for the window system, the query that takes a fullscreen request, and the plain surface
 // extension both build on.
 const char *const s_instanceExtensions[] = {
@@ -29,6 +30,7 @@ VkResult CreateWin32Surface(const Host *host, VkInstance instance, VkSurfaceKHR 
 	info.hwnd = static_cast<HWND>(host->window);
 	return create(instance, &info, nullptr, surface);
 }
+#endif
 
 bool ClientSize(const Host *host, uint32_t *width, uint32_t *height)
 {
@@ -42,6 +44,7 @@ bool ClientSize(const Host *host, uint32_t *width, uint32_t *height)
 
 }  // namespace
 
+#ifdef T6_VULKAN
 bool Win32_InitHost(Host *host, HWND window, void (*message)(const char *text))
 {
 	*host = {};
@@ -78,6 +81,36 @@ const void *Win32_FullScreenRequest(Win32FullScreenRequest *request, HMONITOR mo
 	}
 	return &request->info;
 }
+#endif  // T6_VULKAN
+
+#ifdef T6_D3D12
+bool Win32_InitHost(Host *host, HWND window, void (*message)(const char *text))
+{
+	*host = {};
+	host->message = message;
+	host->window = window;
+	host->windowSize = ClientSize;
+	const HMODULE d3d12 = LoadLibraryA("d3d12.dll"), dxgi = LoadLibraryA("dxgi.dll");
+	if (d3d12 != nullptr && dxgi != nullptr)
+	{
+		host->createDevice = reinterpret_cast<PFN_D3D12_CREATE_DEVICE>(reinterpret_cast<void *>(GetProcAddress(d3d12, "D3D12CreateDevice")));
+		host->serializeRootSignature = reinterpret_cast<PFN_D3D12_SERIALIZE_ROOT_SIGNATURE>(reinterpret_cast<void *>(GetProcAddress(d3d12, "D3D12SerializeRootSignature")));
+		host->getDebugInterface = reinterpret_cast<PFN_D3D12_GET_DEBUG_INTERFACE>(reinterpret_cast<void *>(GetProcAddress(d3d12, "D3D12GetDebugInterface")));
+		host->createFactory = reinterpret_cast<CreateDXGIFactory2Function>(reinterpret_cast<void *>(GetProcAddress(dxgi, "CreateDXGIFactory2")));
+	}
+	if (host->createDevice != nullptr && host->serializeRootSignature != nullptr && host->createFactory != nullptr)
+		return true;
+	if (message != nullptr)
+		message("Direct3D 12: this Windows doesn't have it (Windows 10 or later is needed)");
+	return false;
+}
+
+const void *Win32_FullScreenRequest(Win32FullScreenRequest *request, HMONITOR monitor, bool exclusive)
+{
+	*request = {exclusive, monitor};
+	return request;
+}
+#endif  // T6_D3D12
 
 namespace {
 

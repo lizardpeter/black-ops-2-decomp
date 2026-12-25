@@ -2,6 +2,7 @@
 // docs/vulkan-renderer.md).
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_device.h"
+#include "enhanced/gfx_vk/vk_memory.h"
 #include "enhanced/gfx_vk/vk_lock.h"
 
 #include <stdio.h>
@@ -928,6 +929,48 @@ bool ReadOcclusion(const Device *device, VkQueryPool pool, uint32_t slot, uint64
 {
 	return device->vk.GetQueryPoolResults(device->handle, pool, slot, 1, sizeof(*samples), samples, sizeof(*samples),
 	                                      VK_QUERY_RESULT_64_BIT) == VK_SUCCESS;
+}
+
+bool MakeMemoryBlock(Device *device, uint32_t type, VkDeviceSize size, VkDeviceMemory *memory, void **mapped)
+{
+	VkMemoryAllocateInfo info = {};
+	info.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
+	info.allocationSize = size;
+	info.memoryTypeIndex = type;
+	if (device->vk.AllocateMemory(device->handle, &info, nullptr, memory) != VK_SUCCESS)
+		return false;
+	if ((device->memory.memoryTypes[type].propertyFlags & VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT) != 0 &&
+		device->vk.MapMemory(device->handle, *memory, 0, VK_WHOLE_SIZE, 0, mapped) != VK_SUCCESS)
+	{
+		device->vk.FreeMemory(device->handle, *memory, nullptr);
+		return false;
+	}
+	return true;
+}
+
+void FreeMemoryBlock(Device *device, VkDeviceMemory memory)
+{
+	device->vk.FreeMemory(device->handle, memory, nullptr);  // freeing mapped memory unmaps it
+}
+
+VkDeviceSize SharedBlockSize(const Device *device)
+{
+	// 64 MiB, but at most an eighth of the smallest heap, so a small heap still holds several
+	VkDeviceSize size = 64ull << 20;
+	for (uint32_t i = 0; i < device->memory.memoryHeapCount; ++i)
+		if (device->memory.memoryHeaps[i].size / 8 < size)
+			size = device->memory.memoryHeaps[i].size / 8;
+	return size < (1ull << 20) ? 1ull << 20 : size;
+}
+
+bool Allocate(Allocator *allocator, const VkMemoryRequirements *requirements, VkMemoryPropertyFlags flags, Allocation *allocation)
+{
+	const uint32_t type = FindMemoryType(allocator->device, requirements->memoryTypeBits, flags);
+	if (type != UINT32_MAX)
+		return Allocate(allocator, type, requirements->size, requirements->alignment, allocation);
+	*allocation = {};
+	allocation->range = MEMORY_NO_RANGE;
+	return false;
 }
 
 }  // namespace gfx

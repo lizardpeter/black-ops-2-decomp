@@ -1,6 +1,6 @@
 // enhanced/gfx_vk/vk_memory.cpp: device memory for the Vulkan renderer's buffers and images
 // (enhanced/include/enhanced/gfx_vk/vk_memory.h).
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_memory.h"
 #include "enhanced/gfx_vk/vk_lock.h"
 
@@ -8,9 +8,6 @@
 
 namespace gfx {
 namespace {
-
-const VkDeviceSize DEFAULT_BLOCK_SIZE = 64ull << 20;
-
 
 uint32_t TakeRange(Allocator *allocator)
 {
@@ -26,40 +23,28 @@ void ReturnRange(Allocator *allocator, uint32_t index)
 	allocator->freeRange = index;
 }
 
-VkDeviceSize AlignUp(VkDeviceSize value, VkDeviceSize alignment)
+DeviceSize AlignUp(DeviceSize value, DeviceSize alignment)
 {
 	return alignment <= 1 ? value : (value + alignment - 1) / alignment * alignment;
 }
 
 // A new block of `size` bytes in memory type `type`, as one free range. MEMORY_MAX_BLOCKS when it can't be made.
-uint32_t AddBlock(Allocator *allocator, uint32_t type, VkDeviceSize size, bool dedicated)
+uint32_t AddBlock(Allocator *allocator, uint32_t type, DeviceSize size, bool dedicated)
 {
 	uint32_t index = 0;
-	while (index < MEMORY_MAX_BLOCKS && allocator->blocks[index].memory != VK_NULL_HANDLE)
+	while (index < MEMORY_MAX_BLOCKS && allocator->blocks[index].memory != nullptr)
 		++index;
 	if (index == MEMORY_MAX_BLOCKS)
 		return MEMORY_MAX_BLOCKS;
 	const uint32_t range = TakeRange(allocator);
 	if (range == MEMORY_NO_RANGE)
 		return MEMORY_MAX_BLOCKS;
-	Device *const device = allocator->device;
-	VkMemoryAllocateInfo info = {};
-	info.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
-	info.allocationSize = size;
-	info.memoryTypeIndex = type;
 	MemoryBlock *const block = &allocator->blocks[index];
-	if (device->vk.AllocateMemory(device->handle, &info, nullptr, &block->memory) != VK_SUCCESS)
-	{
-		block->memory = VK_NULL_HANDLE;
-		ReturnRange(allocator, range);
-		return MEMORY_MAX_BLOCKS;
-	}
+	block->memory = nullptr;
 	block->mapped = nullptr;
-	if ((device->memory.memoryTypes[type].propertyFlags & VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT) != 0 &&
-		device->vk.MapMemory(device->handle, block->memory, 0, VK_WHOLE_SIZE, 0, &block->mapped) != VK_SUCCESS)
+	if (!MakeMemoryBlock(allocator->device, type, size, &block->memory, &block->mapped))
 	{
-		device->vk.FreeMemory(device->handle, block->memory, nullptr);
-		block->memory = VK_NULL_HANDLE;
+		block->memory = nullptr;
 		ReturnRange(allocator, range);
 		return MEMORY_MAX_BLOCKS;
 	}
@@ -83,8 +68,7 @@ void RemoveBlock(Allocator *allocator, uint32_t index)
 		ReturnRange(allocator, range);
 		range = next;
 	}
-	// freeing mapped memory unmaps it
-	allocator->device->vk.FreeMemory(allocator->device->handle, block->memory, nullptr);
+	FreeMemoryBlock(allocator->device, block->memory);
 	--allocator->stats.blocks;
 	allocator->stats.reserved -= block->size;
 	*block = {};
@@ -92,7 +76,7 @@ void RemoveBlock(Allocator *allocator, uint32_t index)
 
 // Cuts `size` bytes at `alignment` out of a free range of the block: the first that fits. The padding in front stays
 // with the range before it (or becomes a free range of its own at the block's start).
-bool AllocateFromBlock(Allocator *allocator, uint32_t blockIndex, VkDeviceSize size, VkDeviceSize alignment, Allocation *allocation)
+bool AllocateFromBlock(Allocator *allocator, uint32_t blockIndex, DeviceSize size, DeviceSize alignment, Allocation *allocation)
 {
 	MemoryBlock *const block = &allocator->blocks[blockIndex];
 	for (uint32_t index = block->first; index != MEMORY_NO_RANGE; index = allocator->ranges[index].next)
@@ -100,7 +84,7 @@ bool AllocateFromBlock(Allocator *allocator, uint32_t blockIndex, VkDeviceSize s
 		MemoryRange *range = &allocator->ranges[index];
 		if (!range->free)
 			continue;
-		const VkDeviceSize start = AlignUp(range->offset, alignment);
+		const DeviceSize start = AlignUp(range->offset, alignment);
 		if (start + size > range->offset + range->size || start + size < start)
 			continue;
 		uint32_t chosen = index;
@@ -149,25 +133,13 @@ bool AllocateFromBlock(Allocator *allocator, uint32_t blockIndex, VkDeviceSize s
 
 }  // namespace
 
-void InitAllocator(Allocator *allocator, Device *device, VkDeviceSize blockSize)
+void InitAllocator(Allocator *allocator, Device *device, DeviceSize blockSize)
 {
 	// memset, not `*allocator = {}`: the allocator is 1.5 MB, and an unoptimised build makes the value-initialised
 	// temporary on the stack first, past the end of the render thread's (Wine hung there probing the stack)
 	memset(allocator, 0, sizeof(*allocator));
 	allocator->device = device;
-	if (blockSize == 0)
-	{
-		// a block is at most an eighth of the smallest heap, so a small heap still holds several
-		blockSize = DEFAULT_BLOCK_SIZE;
-		for (uint32_t i = 0; i < device->memory.memoryHeapCount; ++i)
-		{
-			if (device->memory.memoryHeaps[i].size / 8 < blockSize)
-				blockSize = device->memory.memoryHeaps[i].size / 8;
-		}
-		if (blockSize < (1ull << 20))
-			blockSize = 1ull << 20;
-	}
-	allocator->blockSize = blockSize;
+	allocator->blockSize = blockSize != 0 ? blockSize : SharedBlockSize(device);
 	for (uint32_t i = 0; i < MEMORY_MAX_RANGES; ++i)
 		allocator->ranges[i].next = i + 1 < MEMORY_MAX_RANGES ? i + 1 : MEMORY_NO_RANGE;
 	allocator->freeRange = 0;
@@ -179,35 +151,34 @@ void DestroyAllocator(Allocator *allocator)
 		return;
 	for (uint32_t i = 0; i < MEMORY_MAX_BLOCKS; ++i)
 	{
-		if (allocator->blocks[i].memory != VK_NULL_HANDLE)
-			allocator->device->vk.FreeMemory(allocator->device->handle, allocator->blocks[i].memory, nullptr);
+		if (allocator->blocks[i].memory != nullptr)
+			FreeMemoryBlock(allocator->device, allocator->blocks[i].memory);
 	}
 	memset(allocator, 0, sizeof(*allocator));  // as in InitAllocator
 }
 
-bool Allocate(Allocator *allocator, const VkMemoryRequirements *requirements, VkMemoryPropertyFlags flags, Allocation *allocation)
+bool Allocate(Allocator *allocator, uint32_t type, DeviceSize size, DeviceSize alignment, Allocation *allocation)
 {
 	*allocation = {};
 	allocation->range = MEMORY_NO_RANGE;
-	const uint32_t type = FindMemoryType(allocator->device, requirements->memoryTypeBits, flags);
-	if (type == UINT32_MAX || requirements->size == 0)
+	if (size == 0)
 		return false;
 	const Lock lock(&allocator->lock);
 	// too big to share a block: one of its own, exactly its size
-	if (requirements->size > allocator->blockSize / 2)
+	if (size > allocator->blockSize / 2)
 	{
-		const uint32_t block = AddBlock(allocator, type, requirements->size, true);
-		return block != MEMORY_MAX_BLOCKS && AllocateFromBlock(allocator, block, requirements->size, 1, allocation);
+		const uint32_t block = AddBlock(allocator, type, size, true);
+		return block != MEMORY_MAX_BLOCKS && AllocateFromBlock(allocator, block, size, 1, allocation);
 	}
 	for (uint32_t i = 0; i < MEMORY_MAX_BLOCKS; ++i)
 	{
 		const MemoryBlock *const block = &allocator->blocks[i];
-		if (block->memory != VK_NULL_HANDLE && block->type == type && !block->dedicated &&
-			AllocateFromBlock(allocator, i, requirements->size, requirements->alignment, allocation))
+		if (block->memory != nullptr && block->type == type && !block->dedicated &&
+			AllocateFromBlock(allocator, i, size, alignment, allocation))
 			return true;
 	}
 	const uint32_t block = AddBlock(allocator, type, allocator->blockSize, false);
-	return block != MEMORY_MAX_BLOCKS && AllocateFromBlock(allocator, block, requirements->size, requirements->alignment, allocation);
+	return block != MEMORY_MAX_BLOCKS && AllocateFromBlock(allocator, block, size, alignment, allocation);
 }
 
 void Free(Allocator *allocator, Allocation *allocation)
@@ -253,4 +224,4 @@ void Free(Allocator *allocator, Allocation *allocation)
 }
 
 }  // namespace gfx
-#endif  // T6_VULKAN
+#endif  // T6_EXPLICIT

@@ -67,7 +67,7 @@ void LogLine(const char *text)
 		}
 		while (n != 0 && path[n - 1] != L'\\' && path[n - 1] != L'/')
 			--n;
-		const wchar_t *name = T6_VULKAN_LOG;
+		const wchar_t *name = T6_RENDERER_LOG;
 		for (int i = 0; name[i] != 0; ++i)
 			path[n++] = name[i];
 		path[n] = 0;
@@ -505,7 +505,7 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 		void *memory = VirtualAlloc(nullptr, sizeof(gfx::Renderer) + SHADER_ARENA_SIZE, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
 		if (memory == nullptr)
 		{
-			Report("Vulkan: no memory for the renderer");
+			Report(API_NAME ": no memory for the renderer");
 			return -1;
 		}
 		gfx::Renderer *renderer = static_cast<gfx::Renderer *>(memory);
@@ -528,7 +528,7 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 		desc.deferredRingSize = DEFERRED_RING_SIZE;
 		if (!gfx::CreateRenderer(renderer, &desc))
 		{
-			Report("Vulkan: the renderer could not be made (the line before says why)");
+			Report(API_NAME ": the renderer could not be made (the line before says why)");
 			VirtualFree(memory, 0, MEM_RELEASE);
 			return -1;
 		}
@@ -572,7 +572,7 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 		// said so, and the game is a borderless window covering the monitor (r_fullscreen 2, R_InitHardware sets the
 		// mode and the window up just after this returns), rather than minimized for good, which is what failing to
 		// take the display does (and would do again every frame, RB_SwapBuffers)
-		Report("Vulkan: this graphics driver has no exclusive fullscreen (VK_EXT_full_screen_exclusive): r_fullscreen 1 "
+		Report(API_NAME ": this graphics driver has no exclusive fullscreen (VK_EXT_full_screen_exclusive): r_fullscreen 1 "
 		       "is not available with it, so the game runs in a borderless window covering the monitor (r_fullscreen 2)");
 		s_borderlessFallback = true;
 		DvarValue borderless;
@@ -583,7 +583,7 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 	{
 		// the driver has the extension but refused the exclusive swapchain (CreateSwapchain made a borderless one, and
 		// t6_vulkan.log has the VkResult): as above, a borderless window covering the monitor
-		Report("Vulkan: exclusive fullscreen was refused by the driver for this window: the game runs in a borderless "
+		Report(API_NAME ": exclusive fullscreen was refused by the driver for this window: the game runs in a borderless "
 		       "window covering the monitor (r_fullscreen 2)");
 		s_borderlessFallback = true;
 		DvarValue borderless;
@@ -595,7 +595,7 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 		EnterExclusive();  // R_SetFullscreenOutput, made here: the device is being made on the thread that will own it
 		if (!gfx::g_renderer->device.exclusiveHeld)
 		{
-			Report("Vulkan: exclusive fullscreen could not be had on this display (VK_EXT_full_screen_exclusive)");
+			Report(API_NAME ": exclusive fullscreen could not be had on this display (VK_EXT_full_screen_exclusive)");
 			ShowWindow(wndParms->hwnd, SW_MINIMIZE);
 		}
 	}

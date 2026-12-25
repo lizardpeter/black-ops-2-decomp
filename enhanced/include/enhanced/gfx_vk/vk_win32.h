@@ -5,7 +5,9 @@
 #include <windows.h>
 #include "enhanced/gfx_vk/vk_device.h"
 #include "enhanced/gfx_vk/vk_display_modes.h"
+#ifdef T6_VULKAN
 #include <vulkan/vulkan_win32.h>
+#endif
 
 namespace gfx {
 
@@ -16,11 +18,15 @@ bool Win32_InitHost(Host *host, HWND window, void (*message)(const char *text));
 // The fullscreen request for SwapchainDesc::next. `exclusive` asks for application-controlled exclusive fullscreen on
 // `monitor` (r_fullscreen 1 on r_monitor's output); otherwise exclusive fullscreen is disallowed, so a borderless
 // window covering the screen (r_fullscreen 2) is never promoted to it behind the game's back.
+#ifdef T6_VULKAN
 struct Win32FullScreenRequest
 {
 	VkSurfaceFullScreenExclusiveInfoEXT info;
 	VkSurfaceFullScreenExclusiveWin32InfoEXT win32;
 };
+#else
+using Win32FullScreenRequest = FullScreenRequest;
+#endif
 const void *Win32_FullScreenRequest(Win32FullScreenRequest *request, HMONITOR monitor, bool exclusive);
 
 // The display's gamma ramp (3 x 256 entries, red, green, blue) for the window's monitor, the display's own ramp saved

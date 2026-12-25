@@ -20,6 +20,9 @@ GetLocalTime
 MoveFileExW
 GetFileSizeEx
 DeleteFileW
+GetProcessHeap
+HeapAlloc
+HeapFree
 SwitchToThread
 GetUserGeoID
 GetGeoInfoW
