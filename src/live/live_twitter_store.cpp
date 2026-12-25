@@ -4,21 +4,9 @@
 
 #include <string.h>
 
+#include "live/live_accounts_store.h"
 #include "universal/com_tasks_store.h"
 
-struct twitterUser_t  // name made up
-{
-	unsigned long long xuid;
-	void *accountVtable;
-	unsigned long long accountID;
-	char accountName[0x80];
-	bool registered;  // these two: the server has status, retryCount and nextRetryTime
-	unsigned char unknown99[7];
-	int status;
-	int unknownA4;
-};
-static_assert(sizeof(twitterUser_t) == 0xA8, "twitterUser_t");
-extern twitterUser_t s_twitter[1];
 
 struct dwTwitterSearchTask
 {
@@ -43,8 +31,9 @@ static inline void LiveTwitter_ClearAccount(ControllerIndex_t controllerIndex)
 {
 	twitterUser_t *user = &s_twitter[controllerIndex];
 	user->xuid = 0;
-	memset(&user->registered, 0, 8);
 	user->status = 0;
+	user->retryCount = 0;
+	user->nextRetryTime = 0;
 	user->accountID = 0;
 	memset(user->accountName, 0, sizeof(user->accountName));
 }

@@ -22,7 +22,8 @@ enum { FILESHARE_STATS_PER_FETCH = 100, FSH_STATS_VIEWS = 0, FSH_STATS_VOTES = 1
 
 struct fileshareStats_t
 {
-	unsigned char unknown0[0x32000];  // ustats, ustatsInfo, ustatsInfoPtr
+	unsigned char unknown0[0x32000 - 800 * 8];  // ustats, ustatsInfo
+	void *infoPtrs[800];
 	int count;
 	int padding;
 };
@@ -37,7 +38,10 @@ struct fileshareData_t  // only what is used here is named
 	fileshareStats_t stats[2];
 	int viewOffset;
 	int voteOffset;
+	unsigned char unknownE2F90[0xE35D0 - 0xE2F90];
+	bdFileMetaData *managedDescriptors[200];
 };
+static_assert(__builtin_offsetof(fileshareData_t, managedDescriptors) == 0xE35D0, "fileshareData_t.managedDescriptors");
 static_assert(__builtin_offsetof(fileshareData_t, viewOffset) == 0xE2F88, "fileshareData_t.viewOffset");
 extern fileshareData_t *s_fileshareData;
 
@@ -184,5 +188,72 @@ void LiveFileshare_CopyFileCmd()
 	                               &s_fileshareCopy.numDescriptors, true, LiveFileshare_Copy_DownloadDescriptorSuccess,
 	                               LiveFileshare_Copy_DownloadDescriptorFailure);
 	bdFileID_destroy(&file);
+}
+
+bool LiveFileshare_Copy_UpdateDescriptorUser(ControllerIndex_t controllerIndex);
+bool LiveFileshare_Copy_UpdateDescriptorPooled(ControllerIndex_t controllerIndex);
+
+// 008CE670  live/live_fileshare.cpp:982 (14057E740)
+void LiveFileshare_GetVoteStats(ControllerIndex_t controllerIndex, int offset)
+{
+	const unsigned int lbIDs[4] = {0xEE6B2802, 0xEE6B2803, 0xEE6B2805, 0xEE6B2801};
+	s_fileShareRowColumnCount = 2;
+	s_fileshareData->voteOffset = offset;
+	LiveFileshare_GetStats(controllerIndex, FSH_STATS_VOTES, offset, lbIDs, 4, &task_liveFileshareGetVoteStats,
+	                       FILESHARE_STATE_VOTES_FETCHED);
+}
+
+void LUI_FileshareCopyFailed(ControllerIndex_t controllerIndex);  // name made up (140396200)
+
+// 008CFA60  live/live_fileshare.cpp:1396 (14057F2A0)
+void LiveFileshare_Copy_DownloadDescriptorSuccess(ControllerIndex_t controllerIndex)
+{
+	if (s_fileshareCopy.numDescriptors > 0 && s_fileshareCopy.descriptor.m_fileID)
+	{
+		const bool started = s_fileshareCopy.location == FILESHARE_LOCATION_USERSTORAGE
+		    ? LiveFileshare_Copy_UpdateDescriptorUser(controllerIndex)
+		    : LiveFileshare_Copy_UpdateDescriptorPooled(controllerIndex);
+		if (started)
+			return;
+	}
+	LUI_FileshareCopyFailed(controllerIndex);
+}
+
+enum { FILESHARE_STATE_FETCHING_STATS = 1, FILESHARE_MAX_DESCRIPTORS = 200 };  // names made up
+TaskRecord *dwReadStatsForUsersFromLbs(ControllerIndex_t controllerIndex, const unsigned int *lbIDs, int numLbIDs,
+                                       const unsigned long long *entityIDs, int numEntityIDs, void **results);
+
+// 008CE360  live/live_fileshare.cpp:908 (14057E5E0): of up to 100 files, from offset on
+void LiveFileshare_GetStats(ControllerIndex_t controllerIndex, int type, int offset, const unsigned int *lbIDs,
+                            int, const TaskDefinition *definition, fileshareState_e doneState)
+{
+	unsigned long long entityIDs[FILESHARE_MAX_DESCRIPTORS];
+	int count = 0;
+	fileshareData_t *data = s_fileshareData;
+	int end = data->numManagedDescriptors;
+	if (end >= offset + FILESHARE_STATS_PER_FETCH)
+		end = offset + FILESHARE_STATS_PER_FETCH;
+	for (int i = offset; i < end; ++i)
+	{
+		if (i < FILESHARE_MAX_DESCRIPTORS)
+			entityIDs[count++] = data->managedDescriptors[i]->m_fileID;
+	}
+	if (offset == 0)
+		data->stats[type].count = 0;
+	if (count == 0)
+	{
+		data->state = doneState;
+		return;
+	}
+	TaskRecord *nestedTask =
+	    dwReadStatsForUsersFromLbs(controllerIndex, lbIDs, 4, entityIDs, count, &data->stats[type].infoPtrs[offset]);
+	if (!nestedTask)
+	{
+		s_fileshareData->state = doneState;
+		return;
+	}
+	if (TaskRecord *task = TaskManager2_CreateTask(definition, controllerIndex, nestedTask, 0))
+		TaskManager2_StartTask(task);
+	s_fileshareData->state = (fileshareState_e)FILESHARE_STATE_FETCHING_STATS;
 }
 #endif

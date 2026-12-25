@@ -155,8 +155,8 @@ void DynEntCl_TurnOffLight(DynEntityDef *dynEntDef);
 // name made up: one piece of DynEntPieces_SpawnPieces' loop, which the Store keeps out of line
 void DynEntPieces_SpawnPiece(LocalClientNum_t localClientNum, XModel *model, const vec3_t *offset,
                              const vec3_t *origin, const vec3_t *axis, const vec3_t *hitPos, const vec3_t *hitDir);
-void FX_PlayOrientedEffect(LocalClientNum_t localClientNum, const FxEffectDef *def, int startMsec,
-                           const vec3_t *origin, const vec3_t *axis);
+unsigned int FX_PlayOrientedEffect(LocalClientNum_t localClientNum, const FxEffectDef *def, int startMsec,
+                                   const vec3_t &origin, const vec3_t *const axis);
 void UnitQuatToAxis(const float *quat, float (*axis)[3]);
 bool CL_LocalClient_IsActive(LocalClientNum_t localClientNum);  // client/splitscreen.cpp
 // clientscript/cscr_vm.cpp: the Store's VM state per instance (0x4440 bytes; a value is 8 bytes there)
@@ -433,7 +433,7 @@ static void DynEntCl_DestroyEvent(LocalClientNum_t localClientNum, unsigned shor
 	if (dynEntDef->destroyFx || dynEntDef->destroyPieces)
 		UnitQuatToAxis(pose->quat, (float (*)[3])axis);
 	if (dynEntDef->destroyFx && CL_LocalClient_IsActive(LOCAL_CLIENT_0))
-		FX_PlayOrientedEffect(LOCAL_CLIENT_0, dynEntDef->destroyFx, cgArray->time, (const vec3_t *)pose->origin, axis);
+		FX_PlayOrientedEffect(LOCAL_CLIENT_0, dynEntDef->destroyFx, cgArray->time, *(const vec3_t *)pose->origin, axis);
 	if (XModelPieces *pieces = dynEntDef->destroyPieces)
 	{
 		// DynEntPieces_SpawnPieces 005763F0 (inlined)

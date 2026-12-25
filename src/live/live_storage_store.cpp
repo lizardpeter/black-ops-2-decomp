@@ -419,8 +419,11 @@ static void LiveStorage_ResetFileInfo(dwFileOperationInfo *fileInfo)
 	fileInfo->retryInfo.lastAttemptInterval = 0;
 	fileInfo->retryInfo.retryCount = 0;
 	fileInfo->taskType = 0;
+	fileInfo->bufferSize = 0;
 	fileInfo->decompressedSize = 0;
 	fileInfo->writeCompleted = false;
+	fileInfo->isCompressedFile = false;
+	fileInfo->fileBuffer = nullptr;
 	fileInfo->fileNotFoundFunction = nullptr;
 	fileInfo->fileOperationSucessFunction = nullptr;
 	fileInfo->alreadyUploaded = nullptr;
@@ -537,21 +540,6 @@ TaskRecord *LiveStorage_FileShare_ReadListing(ControllerIndex_t controllerIndex,
 	TaskRecord *task = dwFileShareGetListing(controllerIndex, fsTask);
 	return LiveStorage_SetupNestedTask(&task_LiveFileShareGetListing, controllerIndex, task, fsTask);
 }
-
-struct fileShareWriteSummaryInfo
-{
-	unsigned long long fileID;
-	int location;
-	const void *summaryData;
-	unsigned int summaryDataSize;
-	const void *metaData;
-	unsigned int metaDataSize;
-	unsigned int numTags;
-	bdTag *tags;
-	void (*successCallback)(ControllerIndex_t controllerIndex, unsigned long long fileID);
-	void (*failureCallback)(ControllerIndex_t controllerIndex);
-};
-static_assert(sizeof(fileShareWriteSummaryInfo) == 0x48, "fileShareWriteSummaryInfo");
 
 // 0076B760  universal/com_shared.cpp:223 (inlined)
 static void Com_RealTime(qtime_s *qtime, bool local) { Com_RealTimeFromTime((int)_time64(nullptr), qtime, local); }
@@ -762,5 +750,29 @@ TaskRecord *LiveStorage_FetchFFOTDChunk(ControllerIndex_t controllerIndex, int p
 	s_ffotdChunkInfo.fileNotFoundFunction = LiveStorage_PublisherStorageFetchFFOTDNotFound;
 	TaskRecord *task = LiveStorage_ReadDWFile(controllerIndex, &s_ffotdChunkInfo);
 	return task ? LiveStorage_SetupNestedTask(&task_LiveFetchFFOTD, controllerIndex, task, &s_ffotdChunkInfo) : nullptr;
+}
+
+extern bool s_completedFFOTD;
+void LiveCounter_Init();  // name made up (140579AF0): reads mp/globalcounters.csv
+extern "C" int store_uiRefresh_versionPatch;  // s_ffotdVersion
+
+// 008EB7A0  live/live_storage_pub.cpp:938 (1405AFD00): the game goes on without it
+taskCompleteResults LiveStorage_PublisherStorageFetchFFOTDNotFound(ControllerIndex_t, void *)
+{
+	store_uiRefresh_versionPatch = -1;
+	s_completedFFOTD = true;
+	memset(&s_ffotdInfo, 0, sizeof(s_ffotdInfo));
+	s_ffotdInfo.downloadComplete = true;
+	LiveCounter_Init();
+	return TASK_ERROR;
+}
+
+extern dwFileOperationInfo fileops[];
+
+// 008EC810  live/live_storage_win.cpp:291 (1405B02E0): the index isn't checked
+void SV_FreeFileOp()
+{
+	dwFileOperationInfo *fileInfo = &fileops[atoi(Cmd_Argv(1))];
+	LiveStorage_ResetFileInfo(fileInfo);
 }
 #endif

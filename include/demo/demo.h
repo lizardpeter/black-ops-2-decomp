@@ -78,16 +78,53 @@ struct demoDollyCameraMarker
 static_assert(sizeof(demoDollyCameraMarker) == 0x60, "demoDollyCameraMarker");
 
 
+// The players a film or a clip's segment shows (server PDB; the Store's is the same).
+struct demoTaggedPlayers
+{
+	int count;
+	int playerIndex[30];
+};
+
+// A piece of the clip being made (server PDB; the Store's is the same: 1405E24D0, 1405DCE50).
+struct clipSegment
+{
+	char name[48];
+	int clipBufferIndex;
+	int size;
+	int transition;  // demoClipTransition
+	int duration;
+	int thumbnailImageSize;
+	unsigned char thumbnailImageBuf[65536];
+	int highlightReelPriority;
+	unsigned int bookmarks[79];
+	demoTaggedPlayers taggedPlayers;
+};
+static_assert(sizeof(clipSegment) == 0x10200, "clipSegment");
+
 // Demo playback's state (0x26A980 bytes on the server); only the fields reconstructed code reads. The Store's
 // revision has the free camera's lock 0x80 bytes further on (its CL_CreateCmd 140194E20).
 struct demoPlayback
 {
 	bool overridePause;
-	unsigned char unknown1[0x13 - 1];
+	float timeScale;
+	float fov;
+	int highlightReelPriority;
+	bool jumpTimeFlag;
+	bool switchedPlayers;
+	bool forceKeyframe;
 	bool waitingForDownloadData;
 	bool requestedForScreenshotCapture;
 #if defined(_WIN64)
-	unsigned char unknown15[0x63578 - 0x15];
+	unsigned char unknown15[0x64 - 0x15];
+	int thumbnailImageSize;  // Demo_SaveScreenshotSuccessful 1405DC910
+	unsigned char thumbnailImageBuf[65536];
+	unsigned char unknown10068[0x60580 - 0x10068];
+	unsigned char *keyframeBuf;  // Demo_ShouldGenerateKeyFrameSnapshot 1405E4730
+	unsigned char unknown60588[0x63468 - 0x60588];
+	msg_t keyframeMsg;  // Demo_GenerateKeyFrameSnapshot 1405E4830
+	unsigned char unknown634A0[0x634AC - 0x634A0];
+	bool keyframeGenerated;
+	unsigned char unknown634AD[0x63578 - 0x634AD];
 	bool completed;  // the Store's hide flags are 0x10 further on (Demo_HiResScreenshotInternal)
 #else
 	unsigned char unknown15[0x63569 - 0x15];
@@ -103,7 +140,10 @@ struct demoPlayback
 	demoCameraMode cameraMode;
 #if defined(_WIN64)
 	int dollyCameraMode;  // demoDollyCameraMode: 1 is edit, 2 is play
-	unsigned char unknownD4C08[0xEBD34 - 0xD4C08];
+	unsigned char unknownD4C08[0xEBCF0 - 0xD4C08];
+	vec3_t freeCameraOrigin;  // Demo_FreeCameraCalcView 1405CEFF0
+	vec3_t freeCameraAngles;
+	unsigned char unknownEBD08[0xEBD34 - 0xEBD08];
 #else
 	unsigned char unknownD4C04[0xEBCB4 - 0xD4C04];
 #endif
@@ -115,7 +155,11 @@ struct demoPlayback
 	unsigned int ghostDollyCameraHeadFxHandle;
 	unsigned int ghostDollyCameraGlowFxHandle;
 	int dollyCamMarkerCount;  // Demo_GetTimeScaleModeNameForDollyCamMarker 1405F6F10
-	unsigned char unknownEE794[0xEE7F0 - 0xEE794];
+	unsigned char unknownEE794[0xEE7A0 - 0xEE794];
+	int gameExtraCamActiveState;
+	vec3_t gameExtraCamOrigin;
+	vec3_t gameExtraCamAngles;
+	unsigned char unknownEE7BC[0xEE7F0 - 0xEE7BC];
 	bool clipPausedState;
 	unsigned char unknownEE7F1[0xEE828 - 0xEE7F1];
 	msg_t clipRecordingMsg;  // Demo_ReadPacketEntities 1405EB2A0 writes the clip being recorded here
@@ -123,17 +167,26 @@ struct demoPlayback
 	int clipRecordBufIndex;
 	unsigned char *mainClipRecordingBuf;  // Demo_Load 1405DF421 reads a previewed clip from it
 	unsigned char *clipMergeBuf;
-	unsigned char unknownEE878[0x1017A4 - 0xEE878];  // subClipRecordingBuf .. forceWriteClipCommands
+	unsigned char unknownEE878[0x101298 - 0xEE878];  // subClipRecordingBuf .. clipHudHidden
+	demoTaggedPlayers clipTaggedPlayers;  // the first member of clipRecordInfo, the clip's demoDefaultMetaInfo
+	unsigned char unknown101314[0x1017A0 - 0x101314];
+	bool forceWriteClipCommands;
 	int clipState;           // demoClipState: 2 is DEMO_CLIP_RECORD_CONTINUOUS
 	int clipTime;
 	int clipServerTime;
 	int prevClipTime;
 	int originalFilmTime;    // Demo_ParseSnapshot 1405ED55A
-	unsigned char unknown1017B8[0x243FC0 - 0x1017B8];  // clipModified .. segments
+	bool clipModified;
+	bool pendingSegmentSave;
+	bool previewAllSegments;
+	bool cancelPreview;
+	bool forceTeleportClipCamera;
+	clipSegment segments[20];
 	int segmentCount;
 	int segmentGameStateSize;
 	int clipPreviewBufferIndex;  // Demo_Load 1405DF41A
-	unsigned char unknown243FCC[0x26A998 - 0x243FCC];
+	int clipPreviewSegmentNumber;
+	unsigned char unknown243FD0[0x26A998 - 0x243FD0];
 	bool creatingHighlightReelKillcam;  // CG_PredictPlayerState_Internal 140123B22
 #endif
 };
@@ -166,11 +219,6 @@ struct demoHeader
 static_assert(sizeof(demoHeader) == 0x18, "demoHeader");
 
 // demo/demo_playback.cpp: what a film's footer says about it (server PDB; the Store lays it out the same).
-struct demoTaggedPlayers
-{
-	int count;
-	int playerIndex[30];
-};
 static_assert(sizeof(demoTaggedPlayers) == 0x7C, "demoTaggedPlayers");
 
 struct demoDefaultMetaInfo
@@ -289,7 +337,9 @@ struct demoMain
 	demoFooter footer;  // 1425C3378
 	unsigned char unknown2AEC0[0x2AEE8 - 0x2AEC0];
 	bool shutdownInProgress;  // Demo_IsTimeStopped 1405E07E0
-	unsigned char unknown2AEE9[0x2AF80 - 0x2AEE9];
+	unsigned char unknown2AEE9[0x2AEF0 - 0x2AEE9];
+	int lastProcessedTime;    // Demo_ShouldGenerateKeyFrameSnapshot 1405E4730
+	unsigned char unknown2AEF4[0x2AF80 - 0x2AEF4];
 #else
 	unsigned char unknown88[0x200C8 - 0x88];
 	demoHeader header;
@@ -325,6 +375,13 @@ static_assert(__builtin_offsetof(demoMain, snapshot) == 0x2AF80, "demoMain.snaps
 static_assert(__builtin_offsetof(demoMain, prevNumParsedEntities) == 0x9C600, "demoMain.prevNumParsedEntities (Store)");
 static_assert(__builtin_offsetof(demoMain, spawnDebugBufferPos) == 0xA0674, "demoMain.spawnDebugBufferPos (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipRecordingMsg) == 0xEE828, "demoPlayback.clipRecordingMsg (Store)");
+static_assert(__builtin_offsetof(demoPlayback, thumbnailImageSize) == 0x64, "demoPlayback (Store)");
+static_assert(__builtin_offsetof(demoPlayback, keyframeBuf) == 0x60580, "demoPlayback (Store)");
+static_assert(__builtin_offsetof(demoPlayback, keyframeMsg) == 0x63468, "demoPlayback (Store)");
+static_assert(__builtin_offsetof(demoPlayback, freeCameraAngles) == 0xEBCFC, "demoPlayback (Store)");
+static_assert(__builtin_offsetof(demoPlayback, gameExtraCamActiveState) == 0xEE7A0, "demoPlayback (Store)");
+static_assert(__builtin_offsetof(demoPlayback, clipTaggedPlayers) == 0x101298, "demoPlayback (Store)");
+static_assert(__builtin_offsetof(demoPlayback, segments) == 0x1017C0, "demoPlayback (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipState) == 0x1017A4, "demoPlayback.clipState (Store)");
 static_assert(__builtin_offsetof(demoPlayback, dollyCamMarkerCount) == 0xEE790, "demoPlayback (Store)");
 static_assert(__builtin_offsetof(demoPlayback, completed) == 0x63578, "demoPlayback (Store)");

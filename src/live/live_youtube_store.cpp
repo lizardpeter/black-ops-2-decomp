@@ -4,20 +4,8 @@
 
 #include <string.h>
 
+#include "live/live_accounts_store.h"
 #include "universal/com_tasks_store.h"
-
-struct youTubeUser_t  // name made up; only what is used here is named
-{
-	unsigned long long xuid;
-	int status;
-	int retryCount;
-	unsigned char token;  // the account's name follows
-	unsigned char unknown11[0x18E0 - 0x11];
-	bool registered;
-	unsigned char unknown18E1[7];
-};
-static_assert(sizeof(youTubeUser_t) == 0x18E8, "youTubeUser_t");
-extern youTubeUser_t s_youTube[1];
 
 void LUI_YouTubeUnlinkComplete(ControllerIndex_t controllerIndex, bool error);  // name made up, after its event
 

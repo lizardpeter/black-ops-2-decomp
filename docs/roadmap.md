@@ -105,7 +105,7 @@ First: `cgame_mp/cg_draw_net_mp.cpp`, `client/cl_input.cpp`, `client_mp/cl_input
 - **WASAPI, low latency.** The game mixes through XAudio2 (`XAudio2_9.dll`), which runs on WASAPI in shared mode
   with the system's default buffer (typically 10 ms). Output through our own WASAPI path instead:
   `IAudioClient3` low-latency shared mode (the smallest period the driver allows, often about 3 ms), with exclusive
-  mode as an option. Voice chat capture and playback (DirectSound and WINMM in the original) move to WASAPI too.
+  mode as an option. Voice chat capture and playback (DirectSound in the original): done, P0191.
 - **Leave the system microphone alone (B0002): done, P0001.** The original sets every Windows recording device's level
   to 100% and its mute state when voice starts, and only restores them on a clean exit. The enhanced build never
   touches device settings; `winvoice_mic_mute` mutes the game's own capture. Still to do: map

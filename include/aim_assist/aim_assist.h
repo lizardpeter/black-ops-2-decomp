@@ -46,6 +46,21 @@ struct AimAssistPlayerState
 	unsigned char unknown54[0x68 - 0x54];
 };
 
+// What the assist may aim at, as it lies on the screen
+struct AimScreenTarget
+{
+	int entIndex;
+	vec2_t clipMins;
+	vec2_t clipMaxs;
+	vec3_t aimPos;
+	vec3_t velocity;
+	vec3_t origin;
+	float distSqr;
+	float crosshairDistSqr;
+	bool aimPosValid;
+};
+static_assert(sizeof(AimScreenTarget) == 0x44, "AimScreenTarget");
+
 // One local client's aim assist (0x12D0 bytes on the server); only the fields reconstructed code uses. The Store
 // build has the same offsets (CL_MouseMove's inlined AimAssist_UpdateMouseInput).
 struct AimAssistGlobals
@@ -58,13 +73,18 @@ struct AimAssistGlobals
 	unsigned char unknownD8[0xE0 - 0xD8];
 	float screenWidth;   // the view's real size (AimAssist_Setup: realViewportSize)
 	float screenHeight;
-	unsigned char unknownE8[0x12B0 - 0xE8];
+	unsigned char unknownE8[0x170 - 0xE8];  // screenMtx, invScreenMtx
+	AimScreenTarget screenTargets[64];
+	int screenTargetCount;
+	unsigned char unknown1274[0x12B0 - 0x1274];  // autoAimTargetEnt ..
 	bitarray<64> prev_button_bits;
 	unsigned char unknown12B8[0x12D0 - 0x12B8];
 };
 static_assert(__builtin_offsetof(AimAssistGlobals, initialized) == 0x6C, "AimAssistGlobals.initialized");
 static_assert(__builtin_offsetof(AimAssistGlobals, screenWidth) == 0xE0, "AimAssistGlobals.screenWidth");
 static_assert(__builtin_offsetof(AimAssistGlobals, prev_button_bits) == 0x12B0, "AimAssistGlobals.prev_button_bits");
+static_assert(__builtin_offsetof(AimAssistGlobals, screenTargets) == 0x170 && __builtin_offsetof(AimAssistGlobals, screenTargetCount) == 0x1270,
+              "AimAssistGlobals.screenTargets");
 static_assert(sizeof(AimAssistGlobals) == 0x12D0, "AimAssistGlobals");
 
 extern AimAssistGlobals aaGlobArray[MAX_LOCAL_CLIENTS];

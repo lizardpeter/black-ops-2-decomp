@@ -213,7 +213,7 @@ unsigned int Party_GetMapPacks(const PartyData_s *party);
 void UI_OpenErrorPopup(LocalClientNum_t localClientNum, const char *name);
 void UI_ReplaceConversions(const char *source, const StoreConversionArguments *arguments, char *dest, int size);
 void *lua_newtableobject(lua_State *s, int arraySize, int hashSize);
-void lua_pushlstring(lua_State *s, const char *text, size_t length);
+void hksi_lua_pushlstring(lua_State *s, const char *text, size_t length);
 void lua_setfield(lua_State *s, int index, const char *k);
 void lua_settable(lua_State *s, int index);
 Material *Material_RegisterHandle(const char *name, int imageTrack, bool errorIfMissing, int waitTime);
@@ -256,7 +256,7 @@ void PushTable(lua_State *s)
 void SetString(lua_State *s, const char *key, const char *text)
 {
 	if (text)
-		lua_pushlstring(s, text, strlen(text));
+		hksi_lua_pushlstring(s, text, strlen(text));
 	else
 		(s->top++)->t = TNIL;
 	lua_setfield(s, -2, key);
@@ -392,7 +392,7 @@ void Playlist_PushCategories(int supercategory, lua_State *s)
 		}
 		SetBoolean(LUI_luaVM, "partyMissingDLC",
 		           category.directToStoreIfMissingDlc && (category.dlc & ~Party_GetMapPacks(&g_partyData)));
-		lua_pushlstring(s, "playlists", 9);
+		hksi_lua_pushlstring(s, "playlists", 9);
 		PushTable(s);
 		Playlist_PushPlaylists(i, s);
 		lua_settable(s, -3);

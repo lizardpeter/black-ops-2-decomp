@@ -130,7 +130,8 @@ struct sharedUiInfo_t
 #ifdef T6_STORE
 	unsigned char unknownB0[0x57C - 0xB0];
 	int numGameTypes;
-	unsigned char unknown580[0x3184 - 0x580];
+	gameTypeInfo gameTypes[32];
+	unsigned char unknown1380[0x3184 - 0x1380];
 	int numCustomMatchGameTypes;
 	gameTypeInfo customMatchGameTypes[32];
 	unsigned char unknown3F88[0xB48C - 0x3F88];

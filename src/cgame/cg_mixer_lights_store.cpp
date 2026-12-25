@@ -217,4 +217,85 @@ void CScr_SetMixerParam(scr_entref_t entref)
 	}
 	GetLogicParam(1, mixer->p + param, "Mixer logic parameter specified is of an invalid type.");
 }
+
+// 0049D190  cgame/cg_scr_main.cpp:14521 (1401447C0)
+void CScr_ActivateMixer(scr_entref_t entref)
+{
+	_mixerLight_t *mixer = CScr_GetMixerLight(entref);
+	if (!mixer || mixer->bActive)
+		return;
+	mixer->bActive = true;
+	mixer->startCrossfadeTime = cgArray->time;
+}
+// 0049D980  cgame/cg_scr_main.cpp:14772 (140145210)
+void CScr_SetMixerExploderId(scr_entref_t entref)
+{
+	if (_mixerLight_t *mixer = CScr_GetMixerLight(entref))
+		mixer->exploderID = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 0);
+}
+static float CScr_GetNotNegative(unsigned int index)  // name made up; what isn't a number becomes 0
+{
+	const float value = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, index);
+	return value > 0.0f ? value : 0.0f;
+}
+// 0049E000  cgame/cg_scr_main.cpp:14915 (1401458F0)
+void CScr_SetMixerL2RRampSpeed(scr_entref_t entref)
+{
+	if (_mixerLight_t *mixer = CScr_GetMixerLight(entref))
+		mixer->ltrRampTime = CScr_GetNotNegative(0);
+}
+// 0049E140  cgame/cg_scr_main.cpp:14941 (140145A00)
+void CScr_SetMixerR2LRampSpeed(scr_entref_t entref)
+{
+	if (_mixerLight_t *mixer = CScr_GetMixerLight(entref))
+		mixer->rtlRampTime = CScr_GetNotNegative(0);
+}
+// 0049E280  cgame/cg_scr_main.cpp:14955 (140145B10)
+void CScr_SetMixerLightRotateTime(scr_entref_t entref)
+{
+	if (_mixerLight_t *mixer = CScr_GetMixerLight(entref))
+		mixer->rotateTime = Scr_GetFloat(SCRIPTINSTANCE_CLIENT, 0);
+}
+// 0049E3A0  cgame/cg_scr_main.cpp:14982 (140145C20)
+void CScr_SetMixerLightIntensity(scr_entref_t entref)
+{
+	_mixerLight_t *mixer = CScr_GetMixerLight(entref);
+	if (!mixer)
+		return;
+	const int side = CG_GetMixerLightSide(0);
+	mixer->lightChannel[side].intensity = CScr_GetNotNegative(1);
+}
+// 0049E500  cgame/cg_scr_main.cpp:14998 (140145D40)
+void CScr_SetMixerLightColor(scr_entref_t entref)
+{
+	_mixerLight_t *mixer = CScr_GetMixerLight(entref);
+	if (!mixer)
+		return;
+	const int side = CG_GetMixerLightSide(0);
+	vec3_t color;
+	Scr_GetVector(SCRIPTINSTANCE_CLIENT, 1, color);
+	for (int i = 0; i < 3; ++i)
+		mixer->lightChannel[side].color.v[i] = color.v[i];
+}
+// 0049E690  cgame/cg_scr_main.cpp:15022 (140145E90)
+void CScr_SetMixerLightExponent(scr_entref_t entref)
+{
+	_mixerLight_t *mixer = CScr_GetMixerLight(entref);
+	if (!mixer)
+		return;
+	const int side = CG_GetMixerLightSide(0);
+	int exponent = Scr_GetInt(SCRIPTINSTANCE_CLIENT, 1);
+	exponent = exponent > 100 ? 100 : exponent;
+	exponent = exponent < 0 ? 0 : exponent;
+	mixer->lightChannel[side].color.v[3] = static_cast<float>(exponent);
+}
+// 0049E7E0  cgame/cg_scr_main.cpp:15042 (140145FE0)
+void CScr_SetMixerLightRadius(scr_entref_t entref)
+{
+	_mixerLight_t *mixer = CScr_GetMixerLight(entref);
+	if (!mixer)
+		return;
+	const int side = CG_GetMixerLightSide(0);
+	mixer->lightChannel[side].radius = CScr_GetNotNegative(1);
+}
 #endif

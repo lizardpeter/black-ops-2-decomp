@@ -2,11 +2,7 @@
 // command to the next (CoDMPServer_PC's types), Store x64 layout; only the parts reconstructed code uses.
 #pragma once
 #include "bgame/bg_collision_store.h"
-
-struct phys_vec3
-{
-	float x, y, z, w;
-};
+#include "game_mp/g_local_mp.h"
 
 template <class KEY, class T, class ACCESSOR>
 class phys_inplace_avl_tree
