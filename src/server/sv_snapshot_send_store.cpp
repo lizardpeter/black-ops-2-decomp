@@ -32,20 +32,7 @@ namespace
 constexpr int SESSION_SYSTEMLINK = 2, SESSION_ONLINE = 4;
 constexpr int CS_ZOMBIE_TO_PRIMED = 3, CS_CLIENT_ACTIVE = 5;
 
-// client_t.frames (0x5818): what a sent snapshot is kept as, as far as this file uses it
-struct clientSnapshot_t
-{
-	unsigned char unknown0[0x2A14];  // ps ..
-	int first[3];                    // where its records start in the snapshot rings
-	int unknown2A20;
-	int messageSent;
-	int messageAcked;
-	int messageSize;
-	unsigned char unknown2A30[0x10];
-};
-static_assert(sizeof(clientSnapshot_t) == 0x2A40, "clientSnapshot_t");
-static_assert(__builtin_offsetof(clientSnapshot_t, messageSent) == 0x2A24, "clientSnapshot_t.messageSent");
-
+// client_t.frames (0x5818)
 clientSnapshot_t &FrameFor(client_t *client)
 {
 	auto *const frames = reinterpret_cast<clientSnapshot_t *>(reinterpret_cast<unsigned char *>(client) + 0x5818);
@@ -58,10 +45,6 @@ const char *DropReason(const client_t *client)
 int Rate(const client_t *client)
 {
 	return *reinterpret_cast<const int *>(reinterpret_cast<const unsigned char *>(client) + 0x2FC28);
-}
-const int *NextRecords()  // svs + 0xBC0: the snapshot rings' next records, as clientSnapshot_t.first
-{
-	return reinterpret_cast<const int *>(reinterpret_cast<const unsigned char *>(&svs) + 0xBC0);
 }
 
 // 006F6DD0  SV_AdjustRateForClient (inlined in the Store): how long until the next one. Only a LAN session's players and
@@ -152,8 +135,9 @@ void SV_SendMessageToClient(msg_t *msg, client_t *client, bool reliable)
 	{
 		clientSnapshot_t &frame = FrameFor(client);
 		memset(&frame, 0, sizeof(frame));
-		for (int i = 0; i < 3; ++i)
-			frame.first[i] = NextRecords()[i];
+		frame.matchStateIndex = svs.nextSnapshotMatchStates;
+		frame.firstEntityIndex = svs.nextSnapshotEntities;
+		frame.firstClientIndex = svs.nextSnapshotClients;
 	}
 	if (msg->flush && chan->unsentFragments)
 	{

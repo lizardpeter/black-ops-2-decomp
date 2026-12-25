@@ -53,13 +53,51 @@ static_assert(sizeof(ddlMemberDef_t) == 0x30, "ddlMemberDef_t");
 static_assert(__builtin_offsetof(ddlMemberDef_t, type) == 0x10, "ddlMemberDef_t.type");
 static_assert(__builtin_offsetof(ddlMemberDef_t, arraySize) == 0x24, "ddlMemberDef_t.arraySize");
 
+struct ddlHash_t  // sorted by the hash
+{
+	int hash;
+	int index;
+};
+
+struct ddlStructDef_t
+{
+	const char *name;
+	int size;
+	int memberCount;
+	ddlMemberDef_t *members;
+	ddlHash_t *hashTable;
+};
+static_assert(sizeof(ddlStructDef_t) == 0x20, "ddlStructDef_t");
+
+struct ddlEnumDef_t
+{
+	const char *name;
+	int memberCount;
+	const char **members;
+	ddlHash_t *hashTable;
+};
+static_assert(sizeof(ddlEnumDef_t) == 0x20, "ddlEnumDef_t");
+
 struct ddlDef_t
 {
 	int version;
 	int size;  // in bits
-	// structList .. next: not read here
+	ddlStructDef_t *structList;
+	int structCount;
+	ddlEnumDef_t *enumList;
+	int enumCount;
+	ddlDef_t *next;  // another version
 };
-static_assert(__builtin_offsetof(ddlDef_t, size) == 4, "ddlDef_t.size");
+static_assert(sizeof(ddlDef_t) == 0x30, "ddlDef_t");
+
+union ddlValue_t
+{
+	int intValue;
+	unsigned int uintValue;
+	unsigned long long uint64Value;
+	float fixedPointValue;
+	const char *stringPtr;
+};
 
 struct ddlState_t
 {
@@ -77,6 +115,20 @@ static_assert(__builtin_offsetof(ddlState_t, returnCode) == 0x18, "ddlState_t.re
 // ddl_state.cpp: moves `to` from `from` down `depth` names (members, or array elements by index); 0 if one is missing.
 extern "C" int DDL_MoveTo(const ddlState_t *from, ddlState_t *to, int depth, ...);
 extern "C" int DDL_SetInt(ddlState_t *searchState, int value, unsigned char *buffer);
+int DDL_SetFloat(ddlState_t *searchState, float value, unsigned char *buffer);
+int DDL_SetValue(ddlState_t *searchState, const char *value, unsigned char *buffer);
+int DDL_SetValue(ddlState_t *searchState, ddlValue_t value, unsigned char *buffer);
+int DDL_ReadValueInternal(ddlState_t *state, int absoluteOffset, ddlValue_t *result, unsigned char *buffer);
+unsigned long long DDL_ReadInt64ValueInternal(ddlState_t *state, int absoluteOffset, unsigned char *buffer);
+const char *DDL_ReadStringValueInternal(ddlState_t *state, int absoluteOffset, unsigned char *buffer);
+int DDL_WriteIntValueInternal(ddlState_t *state, int absoluteOffset, int valueToInsert, unsigned char *buffer);
+int DDL_WriteInt64ValueInternal(ddlState_t *state, int absoluteOffset, unsigned long long valueToInsert,
+                                unsigned char *buffer);
+int DDL_WriteStringValueInternal(ddlState_t *state, int absoluteOffset, const char *valueToInsert,
+                                 unsigned char *buffer);
+int DDL_GetStateForCmdPath(ddlState_t *state, int startArg, int endArg);
+// ddl_lookup.cpp: one step of DDL_MoveTo
+int DDL_Lookup_MoveTo(const ddlState_t *searchState, const char *name, ddlState_t *resultState);
 int DDL_BitwiseCopy(ddlState_t *fromState, ddlState_t *toState, unsigned char *fromBuffer, unsigned char *toBuffer);
 ddlIntValueChanged_e DDL_WriteUIntValueIfChanged(unsigned char *buffer, int offset, int size, unsigned int value);
 extern "C" unsigned int DDL_Buffer_ReadBits(unsigned char *buffer, int offset, int size);
@@ -130,5 +182,63 @@ static inline int DDL_SetUInt(ddlState_t *searchState, unsigned int value, unsig
 	}
 	searchState->returnCode = DDL_RC_SUCCESS;
 	return 1;
+}
+
+// 00859480  ddl/ddl_api.cpp:2330 (inlined): the value as its member's type has it
+static inline int DDL_GetValue(ddlState_t *searchState, ddlValue_t *result, unsigned char *buffer)
+{
+	if (!buffer || !DDL_IsStateReadyForIO(searchState))
+		return 0;
+	return DDL_ReadValueInternal(searchState, searchState->absoluteOffset, result, buffer);
+}
+
+// 00858AF0  ddl/ddl_api.cpp:1983 (inlined)
+static inline unsigned long long DDL_GetInt64(ddlState_t *searchState, unsigned char *buffer)
+{
+	if (!buffer || !DDL_IsStateReadyForIO(searchState))
+		return 0;
+	return DDL_ReadInt64ValueInternal(searchState, searchState->absoluteOffset, buffer);
+}
+
+// 00859200  ddl/ddl_api.cpp:2261 (inlined)
+static inline const char *DDL_GetString(ddlState_t *searchState, unsigned char *buffer)
+{
+	if (!buffer || !DDL_IsStateReadyForIO(searchState))
+		return "";
+	return DDL_ReadStringValueInternal(searchState, searchState->absoluteOffset, buffer);
+}
+
+// 008582F0  ddl/ddl_api.cpp:1530 (inlined)
+static inline int DDL_SetInt64(ddlState_t *searchState, unsigned long long value, unsigned char *buffer)
+{
+	if (!buffer || !DDL_IsStateReadyForIO(searchState))
+		return 0;
+	return DDL_WriteInt64ValueInternal(searchState, searchState->absoluteOffset, value, buffer);
+}
+
+// 00858540  ddl/ddl_api.cpp:1637 (inlined)
+static inline int DDL_SetString(ddlState_t *searchState, const char *value, unsigned char *buffer)
+{
+	if (!buffer || !DDL_IsStateReadyForIO(searchState))
+		return 0;
+	return DDL_WriteStringValueInternal(searchState, searchState->absoluteOffset, value, buffer);
+}
+
+// 008581F0  ddl/ddl_api.cpp:1491 (inlined). name made up: the server's DDL_SetInt, which cuts the value to the
+// member's size. The Store's out-of-line DDL_SetInt (14051F6D0) doesn't: it is the server's DDL_SetUInt.
+static inline int DDL_SetIntMasked(ddlState_t *searchState, int value, unsigned char *buffer)
+{
+	if (!buffer || !DDL_IsStateReadyForIO(searchState))
+		return 0;
+	return DDL_WriteIntValueInternal(searchState, searchState->absoluteOffset, value, buffer);
+}
+
+// 00857710  ddl/ddl_state.cpp:19 (inlined): to the start of a definition
+static inline void DDL_Reset(ddlState_t *state, const ddlDef_t *ddl)
+{
+	state->member = nullptr;
+	state->absoluteOffset = 0;
+	state->arrayIndex = -1;
+	state->ddl = ddl;
 }
 #endif

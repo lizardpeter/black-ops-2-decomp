@@ -153,6 +153,12 @@ def table(build: str) -> dict:
 
 
 @lru_cache(maxsize=None)
+def reviewed(build: str) -> frozenset:
+    """The symbols of the build that records/names.tsv names, against the matcher's."""
+    return frozenset(r["symbol"] or r["name"] for r in read_tsv(ROOT / "records" / "names.tsv") if r["build"] == build)
+
+
+@lru_cache(maxsize=None)
 def conventions(build: str) -> dict:
     """{va: [location per argument]} for the build's functions with a custom calling convention
     (records/conventions.tsv): link-time code generation passes some arguments of functions it sees all callers of in

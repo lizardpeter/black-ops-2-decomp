@@ -37,7 +37,7 @@ struct GlassesClient
 
 extern GlassesClient *clGlasses;
 extern bool store_extraCamInitialized;
-void CL_FlushGumps(int slot);
+void DB_FlushGump(int slot);
 void PMem_Free(const char *name);
 void R_FreeGlassRenderBuffers();
 void R_UI3D_Shutdown();
@@ -82,10 +82,10 @@ void GlassCl_FreeMemory()
 void Com_ShutdownDynamicMemorySystems()
 {
 #ifdef T6_STORE_SP
-	CL_FlushGumps(0);
+	DB_FlushGump(0);
 #else
 	for (int slot = 0; slot < 4; ++slot)
-		CL_FlushGumps(slot);
+		DB_FlushGump(slot);
 	// Demo_DeallocatePlaybackMemory, inlined
 	if (store_1425A330D)
 	{

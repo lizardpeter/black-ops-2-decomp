@@ -1,6 +1,7 @@
 // bgame/bg_unlockable_items.cpp (Store builds): the unlock tokens and the custom classes' loadouts.
 #ifdef T6_STORE
 
+#include "qcommon/com_gamemodes_store.h"
 #include "bgame/bg_unlockables_store.h"
 #include "live/live_stats_store.h"
 
@@ -30,5 +31,122 @@ void BG_UnlockablesEquipClassToSlot(const CACRoot &cacRoot, loadoutClass_t custo
 		BG_UnlockablesSetLoadoutItem(cacRoot, customClass, loadoutSlot, itemIndex);
 		BG_UnlockablesEquipClassSpecialPropertiesToSlot(cacRoot, customClass, itemIndex, loadoutName);
 	}
+}
+
+// The name of a loadout slot, null for one past the last
+static const char *LoadoutName(unsigned int loadoutSlot, unsigned int count)
+{
+	return loadoutSlot < count ? s_loadoutNames[loadoutSlot] : nullptr;
+}
+
+// 00410AF0, 00410BB0, 00410D10, 00410E00  bgame/bg_unlockable_items.cpp:230, 257, 308, 339 (inlined): to a slot of one class, or one that all share
+static int MoveToLoadoutSlot(const CACRoot &cacRoot, ddlState_t *searchState, int customClass, int loadoutSlot)
+{
+	if (!cacRoot.rootState)
+		return 0;
+	return DDL_MoveTo(cacRoot.rootState, searchState, 3, "customClass", va("%d", customClass),
+	                  LoadoutName(loadoutSlot, LOADOUTSLOT_COUNT));
+}
+static int MoveToGlobalSlot(const CACRoot &cacRoot, ddlState_t *searchState, int loadoutSlot)
+{
+	if (!cacRoot.rootState)
+		return 0;
+	return DDL_MoveTo(cacRoot.rootState, searchState, 1, LoadoutName(loadoutSlot, LOADOUTSLOT_COUNT + 1));
+}
+static bool IsGlobalSlot(int loadoutSlot)
+{
+	return (unsigned int)(loadoutSlot - LOADOUTSLOT_GLOBAL_FIRST) < LOADOUTSLOT_GLOBAL_COUNT;
+}
+
+// 00410CA0  bgame/bg_unlockable_items.cpp:281 (1400B4250)
+void BG_UnlockablesSetLoadoutItem(const CACRoot &cacRoot, int customClass, int loadoutSlot, int itemIndex)
+{
+	if ((unsigned int)(customClass + 1) > CUSTOM_CLASS_COUNT || (unsigned int)(loadoutSlot + 1) > LOADOUTSLOT_COUNT ||
+	    !cacRoot.buffer)
+		return;
+	ddlState_t searchState;
+	if (IsGlobalSlot(loadoutSlot) ? MoveToGlobalSlot(cacRoot, &searchState, loadoutSlot)
+	                              : MoveToLoadoutSlot(cacRoot, &searchState, customClass, loadoutSlot))
+		DDL_SetInt(&searchState, itemIndex, cacRoot.buffer);
+}
+
+// 00410EC0  bgame/bg_unlockable_items.cpp:359 (1400B4340)
+int BG_UnlockablesGetLoadoutItem(const CACRoot &cacRoot, int customClass, int loadoutSlot)
+{
+	if (!cacRoot.buffer)
+		return -1;
+	ddlState_t searchState;
+	if (IsGlobalSlot(loadoutSlot))
+	{
+		if (!MoveToGlobalSlot(cacRoot, &searchState, loadoutSlot))
+			return -1;
+		return DDL_GetUInt(&searchState, cacRoot.buffer);
+	}
+	if (customClass >= DEFAULT_CLASS_FIRST && customClass < TOTAL_CLASS_COUNT)
+		customClass -= DEFAULT_CLASS_FIRST;
+	if ((unsigned int)(loadoutSlot + 1) > LOADOUTSLOT_COUNT ||
+	    !MoveToLoadoutSlot(cacRoot, &searchState, customClass, loadoutSlot))
+		return -1;
+	return DDL_GetUInt(&searchState, cacRoot.buffer);
+}
+
+extern unsigned char s_currentGametypeSettings[];
+extern ddlState_t s_gametypeSettingsCacStates[];  // name made up: the preset classes of each team
+extern int s_currentPresetClassTeam;              // 10: no team's, the player's own classes are changed
+extern ddlState_t g_gamerProfileCacState;         // names made up: the classes in the profile on this machine
+extern unsigned char g_gamerProfiles[][0x7D3];
+enum GameTypeSettingsType : int;
+unsigned int Com_GametypeSettings_GetUInt(GameTypeSettingsType setting);
+struct cg_t;
+extern cg_t *cgArray;
+
+// 00410F90  bgame/bg_unlockable_items.cpp:411 (1400B45D0): where a player's classes are, or the match's preset ones
+const CACRoot BG_UnlockablesGetLocalCACRoot(ControllerIndex_t controllerIndex, loadoutClass_t customClass)
+{
+	enum
+	{
+		TEAM_NUM_TEAMS = 10,
+		CLASS_PRESET_FIRST = 10,
+		CLASS_PRESET_COUNT = 5,
+		SETTING_TEAM_COUNT = 4,
+		SETTING_PRESET_CLASSES_PER_TEAM = 5,
+	};
+	CACRoot root;
+	int team = 0;
+	if ((unsigned int)(customClass - CLASS_PRESET_FIRST) < CLASS_PRESET_COUNT)
+	{
+		if (Com_GametypeSettings_GetUInt((GameTypeSettingsType)SETTING_TEAM_COUNT) > 1 &&
+		    Com_GametypeSettings_GetUInt((GameTypeSettingsType)SETTING_PRESET_CLASSES_PER_TEAM))
+		{
+			// cg_t's clientNum and bgs.clientinfo[].team
+			const char *cg = reinterpret_cast<const char *>(cgArray);
+			team = *reinterpret_cast<const int *>(cg + 0x6B988 + 0x870 * *reinterpret_cast<const int *>(cg) + 0x2C);
+		}
+	}
+	else
+	{
+		team = s_currentPresetClassTeam;  // Com_GametypeSettings_GetCurrentPresetClassTeam, inlined
+		if (team == TEAM_NUM_TEAMS)
+		{
+			if (Com_SessionMode_IsMode(SESSIONMODE_SYSTEMLINK) || Com_GameMode_IsMode(GAMEMODE_LOCAL_SPLITSCREEN))
+			{
+				root.buffer = g_gamerProfiles[controllerIndex];
+				root.rootState = &g_gamerProfileCacState;
+				return root;
+			}
+			// LiveStats_GetCACRoot, inlined
+			ddlState_t *state = Com_GameMode_IsMode(GAMEMODE_LEAGUE_MATCH)    ? &g_statsLeagueCacState
+			                    : Com_GameMode_IsMode(GAMEMODE_PRIVATE_MATCH) ? &g_statsCustomMatchCacState
+			                                                                  : &g_statsCacState;
+			root.buffer = Store_GetStatsBuffer(controllerIndex,
+			                                   "d:\\workspace\\outrun\\t6\\pc\\dev\\code\\src\\live\\live_stats.cpp",
+			                                   "LiveStats_GetCACRoot", 0x1FB9, STATS_LOCATION_NORMAL);
+			root.rootState = state;
+			return root;
+		}
+	}
+	root.buffer = s_currentGametypeSettings;
+	root.rootState = &s_gametypeSettingsCacStates[team];
+	return root;
 }
 #endif

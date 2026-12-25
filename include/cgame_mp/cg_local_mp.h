@@ -5,10 +5,32 @@
 #include "t6_assert.h"
 #include "bgame/bg_public.h"
 #include "universal/q_shared.h"
+#ifdef T6_STORE
+#include "bgame/bg_animation_store.h"
+#include "cgame/cg_local.h"
+#endif
 
 // Only the fields reconstructed code uses, at each build's offsets: the Store revision's cg_t is laid out
 // differently past predictedPlayerState (its offsets from the Store code named beside the static_asserts).
 #ifdef T6_STORE
+// An effect over the whole screen: the server PDB's GfxCompositeFx (named otherwise here, since
+// gfx_d3d/r_pipeline_state_store.h defines it for the renderer)
+struct ScreenFx
+{
+	vec2_t distortionScale;
+	float blurRadius;
+	float distortionMagnitude;
+	float frameRate;
+	int lastUpdate;
+	int frame;
+	int startMSec;
+	int currentTime;
+	int duration;
+	bool enabled;
+	bool scriptEnabled;
+};
+static_assert(sizeof(ScreenFx) == 0x2C, "GfxCompositeFx");
+
 // The scene the cgame renders this frame (0x170E0 bytes in the server PDB's x64 layout); only its fog bank.
 struct refdef_t
 {
@@ -16,12 +38,85 @@ struct refdef_t
 	vec3_t vieworg;
 	unsigned char unknown40[0x44 - 0x40];
 	vec3_t viewaxis[3];
-	unsigned char unknown68[0x16E22 - 0x68];
+	unsigned char unknown68[0x258 - 0x68];
+	float blurRadius;
+	unsigned char unknown25C[0x280 - 0x25C];
+	float rimIntensity;
+	vec4_t genericSceneVector[4];  // genericSceneVector0 .. genericSceneVector3
+	unsigned char unknown2C4[0x2F0 - 0x2C4];
+	ScreenFx flameFx;
+	unsigned char unknown31C[0xE90 - 0x31C];
+	ScreenFx electrifiedFx;
+	unsigned char unknownEBC[0x16E22 - 0xEBC];
 	unsigned short worldFogMode;
 	unsigned char unknown16E24[0x170E0 - 0x16E24];
 };
 static_assert(sizeof(refdef_t) == 0x170E0, "refdef_t (x64)");
 static_assert(__builtin_offsetof(refdef_t, worldFogMode) == 0x16E22, "refdef_t.worldFogMode (x64)");
+static_assert(__builtin_offsetof(refdef_t, flameFx) == 0x2F0 && __builtin_offsetof(refdef_t, electrifiedFx) == 0xE90, "refdef_t.flameFx");
+static_assert(__builtin_offsetof(refdef_t, rimIntensity) == 0x280, "refdef_t.rimIntensity (x64)");
+static_assert(__builtin_offsetof(refdef_t, genericSceneVector) == 0x284, "refdef_t.genericSceneVector0 (x64)");
+
+struct Material;
+// The views of the cameras a script places (cg_t's cameraData.scriptExtraCam)
+struct ScriptExtraCam
+{
+	vec3_t origin[4];
+	vec3_t angles[4];
+	int entNum[4];
+	float fov[4];
+	int curCameraIndex;
+	bool multiCamEnabled;
+	bool multiCamRequest;
+};
+static_assert(sizeof(ScriptExtraCam) == 0x88, "ScriptExtraCam");
+// The view's last place, and the one it moves from to a new one (cg_t's cameraData up to scriptCam)
+struct Camera
+{
+	vec3_t lastViewOrg;
+	vec3_t lastViewAngles;
+	float lastFOV;
+	int lastViewInputTime;
+	float lastSpringOffset;
+	float lastViewTraceFraction;
+	int lastTime;
+	int lastClientNum;
+	vec3_t tweenStartOrg;
+	vec3_t tweenStartAngles;
+	float tweenStartFOV;
+	int tweenStartTime;
+	float tweenDuration;
+	int lastCamMode;  // CameraMode
+	int lastVehicleDefIndex;
+	int lastVehicleSeatPos;
+	vec3_t missileViewAngles;
+	bool missileWasKillCam;
+	unsigned char scriptCam[0x30];
+	ScriptExtraCam scriptExtraCam;
+	bool useTagCamera;
+	bool bWasRemoteTurretCam;
+};
+static_assert(sizeof(Camera) == 0x12C && __builtin_offsetof(Camera, tweenStartTime) == 0x4C, "Camera (Store)");  // 1400BF890
+struct shellshock_parms_t;
+struct shellshock_t
+{
+	const shellshock_parms_t *parms;
+	int startTime;
+	int duration;
+	int loopEndTime;
+	float sensitivity;
+	vec2_t viewDelta;
+	int hasSavedScreen;
+	int visionSetStarted;
+};
+static_assert(sizeof(shellshock_t) == 0x28, "shellshock_t (Store)");
+struct objectiveMapInfo_t
+{
+	Material *icon;
+	float iconSize;
+	unsigned char flags;  // a bit field in the server PDB: ignoreEntity, rotateWithEntity, flipMaterial, clipToMap, colorMaterialInCode, ..
+};
+static_assert(sizeof(objectiveMapInfo_t) == 0x10, "objectiveMapInfo_t (Store)");
 #endif
 
 // A snapshot from the server (0x24000 bytes on the server); only its head.
@@ -32,11 +127,23 @@ struct snapshot_s
 	int serverTime;
 	int physicsTime;
 	playerState_s ps;
+#ifdef T6_STORE
+	int numEntities;
+	int numClients;
+	int numActors;
+	entityState_s entities[512];
+	// clients ..: not read yet
+#endif
 };
+#ifdef T6_STORE
+static_assert(__builtin_offsetof(snapshot_s, numEntities) == 0x2A18 && __builtin_offsetof(snapshot_s, entities) == 0x2A24,
+              "snapshot_s.entities (Store)");  // CG_BuildItemList 140122A90
+#endif
 
 struct cg_t
 {
-	unsigned char unknown0[0x8];
+	int clientNum;       // ClientNum_t
+	int localClientNum;  // LocalClientNum_t
 	int demoType;  // DemoType: 0 is DEMO_TYPE_NONE
 	unsigned char unknownC[0x14 - 0xC];
 	int renderScreen;  // the server PDB's; Demo_HiResScreenshotInternal 1405DF940 sets it around the capture
@@ -56,20 +163,32 @@ struct cg_t
 #endif
 	int time;
 	int oldTime;
-	unsigned char unknown48094[0x480A8 - 0x48094];
+	int physicsTime;
+	int mapRestart;
+	bool bThirdPerson;
+	int renderingThirdPerson;  // thirdPersonType
 	playerState_s predictedPlayerState;
 #ifdef T6_STORE
 	int lastPlayerStateOverride;
-	unsigned char unknown4AAB4[0x4AEC0 - 0x4AAB4];
+	centity_t predictedPlayerEntity;  // 0x4AAB8
+	unsigned char unknown4AE90[0x4AEC0 - 0x4AE90];  // playerEntity
 	int predictedErrorTime;  // 0x4AEC0, CG_PredictPlayerState_Internal 140123A90
 	vec3_t predictedError;
 	unsigned char unknown4AED0[0x4D8F0 - 0x4AED0];
 	refdef_t refdef;  // 0x4D8F0
-	unsigned char unknown649D0[0x64B54 - 0x649D0];
+	vec3_t refdefViewAngles;  // 0x649D0
+	Camera cameraData;         // 0x649DC
+	unsigned char unknown64B08[0x64B54 - 0x64B08];
 	vec3_t damageKickAngles;
-	unsigned char unknown64B60[0x6A53C - 0x64B60];
+	unsigned char unknown64B60[0x69FAD - 0x64B60];
+	char objectiveText[0x400];  // 0x69FAD, CG_SetClientDvarFromServer 140155270
+	unsigned char unknown6A3AD[0x6A434 - 0x6A3AD];
+	char scriptMainMenu[0x100];  // 0x6A434, there too
+	unsigned char unknown6A534[0x6A53C - 0x6A534];
 	int teamScores[10];  // 0x6A53C
-	unsigned char unknown6A564[0x6B440 - 0x6A564];
+	unsigned char unknown6A564[0x6A640 - 0x6A564];
+	objectiveMapInfo_t objectiveMapInfo[64][2];  // 0x6A640: the server's objectives, then the client scripts' 32
+	objective_t clientObjectives[32];            // 0x6AE40
 	int bombTimer[2];  // 0x6B440, GetBombTime 1404489C0
 	unsigned char unknown6B448[0x6B554 - 0x6B448];
 	Weapon weaponSelect;
@@ -77,19 +196,44 @@ struct cg_t
 	bool weaponForcedSelect;
 	unsigned char unknown6B55D[3];
 	Weapon weaponLatestPrimary;  // 0x6B560
-	unsigned char unknown6B564[0x6B664 - 0x6B564];  // lastWeaponForAlt ..
+	unsigned char unknown6B564[0x6B5AC - 0x6B564];  // lastWeaponForAlt ..
+	Weapon equippedOffHand;                         // 0x6B5AC
+	unsigned char unknown6B5B0[0x6B664 - 0x6B5B0];  // directionalHitIndicator ..
 	int waterDropCount;  // 0x6B664
 	int waterDropStartTime;
 	int waterDropStopTime;
 	unsigned char unknown6B670[0x6B69C - 0x6B670];  // weaponIdleTime ..
 	vec3_t kickAVel;    // 0x6B69C, CG_KickAngles 14016B0A2: degrees a second
 	vec3_t kickAngles;  // 0x6B6A8, 14016B189: the view's kick, part of the commands' angles
-	unsigned char unknown6B6B4[0x6B7AC - 0x6B6B4];  // offsetAngles .. weaponLaserOff
+	unsigned char unknown6B6B4[0x6B714 - 0x6B6B4];  // offsetAngles .. viewModelAxis
+	float rumbleScale;                              // 0x6B714, CG_ShakeCamera 1400C7540
+	unsigned char unknown6B718[0x6B75C - 0x6B718];  // compassNorthYaw .. healthFadeTime
+	int ammoFadeTime;                               // 0x6B75C
+	int stanceFadeTime;
+	int sprintFadeTime;
+	int offhandFadeTime;
+	unsigned char unknown6B76C[0x6B778 - 0x6B76C];  // offhandFlashTime ..
+	shellshock_t shellshock;                        // 0x6B778
+	struct
+	{
+		int time;
+		int duration;
+	} testShock;  // 0x6B7A0, CG_ShellShock_f 1400CF0B0
+	int shellshockSoundActive;
 	int holdBreathTime;  // 0x6B7AC
 	int holdBreathInTime;
 	int holdBreathDelay;
 	float holdBreathFrac;
-	unsigned char unknown6B7BC[0x83484 - 0x6B7BC];
+	unsigned char unknown6B7BC[0x6B818 - 0x6B7BC];
+	int inKillCam;  // 0x6B818
+	int wasInKillCam;
+	bool killCamFirstFrameRan;
+	int killCamEntity;  // 0x6B824, ENTITYNUM_NONE for none
+	unsigned char unknown6B828[0x6B8B8 - 0x6B828];
+	bgs_t bgs;  // 0x6B8B8, as far as it is known
+	unsigned char unknownAfterBgs[0x83474 - 0x6B8B8 - sizeof(bgs_t)];
+	int extraButton_bits[2];  // a bitarray<64>: buttons the next command holds down
+	unsigned char unknown8347C[0x83484 - 0x8347C];
 	bool playerTeleported;  // 0x83484, CG_PredictPlayerState_Internal 140123A90 (the server PDB's fields, 0x2138 on)
 	float flareRatioLastFrame;
 	int stepViewStart;
@@ -98,9 +242,30 @@ struct cg_t
 	int oldCommandTime;  // the last frame's predicted commandTime, origin and view angles
 	vec3_t oldOrigin;
 	vec3_t oldViewangles;
-	unsigned char unknown834B4[0x882B4 - 0x834B4];
+	unsigned char unknown834B4[0x83A70 - 0x834B4];
+	Material *genericMaterialMap[64];  // 0x83A70: what the scripts' filters and overlays draw with, by map_material
+	bool genericFilterPassEnabled[8][4];
+	Material *genericFilterPassMaterial[8][4];
+	int genericFilterPassTarget[8][4];
+	int genericFilterPassSampler0[8][4];
+	int genericFilterPassSampler1[8][4];
+	float genericFilterPassParam[8][4][16];
+	int genericFilterPassQuads[8][4];
+	int genericFilterBitFlag[8];
+	bool genericOverlayEnabled[3];
+	Material *genericOverlayMaterial[3];
+	float genericOverlayParam[3][16];
+	int genericOverlaySortIndex[3];
+	unsigned char unknown8489C[0x84A48 - 0x8489C];  // genericOverlayParamADS ..
+	int alliesFlagAway;                             // 0x84A48
+	int axisFlagAway;
+	unsigned char unknown84A50[0x88124 - 0x84A50];
+	bool useAlternateAimAssistParams;  // 0x88124
+	bool useFlashLight;
+	unsigned char unknown88126[0x882B4 - 0x88126];
 	int movers[64];  // 0x882B4: the entities the player may stand on, RestoreMovers 1406F522B
 	int moversCount;
+	unsigned char unknown883B8[0x8B480 - 0x883B8];
 #else
 	unsigned char unknown4AAB0[0x64A74 - 0x4AAB0];
 	vec3_t damageKickAngles;
@@ -127,6 +292,32 @@ static_assert(__builtin_offsetof(cg_t, playerTeleported) == 0x83484, "cg_t.playe
 static_assert(__builtin_offsetof(cg_t, oldCommandTime) == 0x83498, "cg_t.oldCommandTime");
 static_assert(__builtin_offsetof(cg_t, oldViewangles) == 0x834A8, "cg_t.oldViewangles");
 static_assert(__builtin_offsetof(cg_t, moversCount) == 0x883B4, "cg_t.moversCount");
+// the client scripts' commands (cg_scr_main_store.cpp, cg_scr_main_mp_store.cpp)
+static_assert(sizeof(cg_t) == 0x8B480, "cg_t (Store)");  // CScr_GetVehicleHealth 14014AB60: cgArray's stride
+static_assert(__builtin_offsetof(cg_t, predictedPlayerEntity) == 0x4AAB8, "cg_t.predictedPlayerEntity");
+static_assert(__builtin_offsetof(cg_t, refdef.rimIntensity) == 0x4DB70, "cg_t.refdef.rimIntensity");  // 140149540
+static_assert(__builtin_offsetof(cg_t, rumbleScale) == 0x6B714, "cg_t.rumbleScale");
+static_assert(__builtin_offsetof(cg_t, testShock) == 0x6B7A0, "cg_t.testShock");
+static_assert(__builtin_offsetof(cg_t, scriptMainMenu) == 0x6A434, "cg_t.scriptMainMenu");
+static_assert(__builtin_offsetof(cg_t, refdefViewAngles) == 0x649D0, "cg_t.refdefViewAngles");        // 140140000
+static_assert(__builtin_offsetof(cg_t, cameraData.scriptExtraCam.entNum) == 0x64ADC, "cg_t.cameraData.scriptExtraCam.entNum");  // 1401519B0
+static_assert(__builtin_offsetof(cg_t, objectiveMapInfo[32][0].flags) == 0x6AA4C, "cg_t.objectiveMapInfo");           // 14014C670
+static_assert(__builtin_offsetof(cg_t, clientObjectives[0].entNum) == 0x6AE50, "cg_t.clientObjectives");
+static_assert(__builtin_offsetof(cg_t, shellshock.duration) == 0x6B784, "cg_t.shellshock");  // 1401503C0
+static_assert(__builtin_offsetof(cg_t, equippedOffHand) == 0x6B5AC, "cg_t.equippedOffHand");  // 140192550
+static_assert(__builtin_offsetof(cg_t, ammoFadeTime) == 0x6B75C && __builtin_offsetof(cg_t, offhandFadeTime) == 0x6B768, "cg_t.ammoFadeTime");  // 140192550
+static_assert(__builtin_offsetof(cg_t, killCamEntity) == 0x6B824, "cg_t.killCamEntity");  // 1400FCCF0
+static_assert(__builtin_offsetof(cg_t, bgs.time) == 0x6B8D8, "cg_t.bgs.time");               // 14013F1F0
+static_assert(__builtin_offsetof(cg_t, bgs.clientinfo[0].attachedVehEntNum) == 0x6BF9C, "clientInfo_t.attachedVehEntNum");  // 140135450
+static_assert(__builtin_offsetof(cg_t, genericFilterPassMaterial) == 0x83C90, "cg_t.genericFilterPassMaterial");  // 140143230
+static_assert(__builtin_offsetof(cg_t, genericFilterPassParam) == 0x83F10, "cg_t.genericFilterPassParam");        // 140143580
+static_assert(__builtin_offsetof(cg_t, genericFilterPassQuads) == 0x84710, "cg_t.genericFilterPassQuads");        // 140143470
+static_assert(__builtin_offsetof(cg_t, genericFilterBitFlag) == 0x84790, "cg_t.genericFilterBitFlag");            // 1401436C0
+static_assert(__builtin_offsetof(cg_t, genericOverlayEnabled) == 0x847B0, "cg_t.genericOverlayEnabled");          // 140143C00
+static_assert(__builtin_offsetof(cg_t, genericOverlayParam) == 0x847D0, "cg_t.genericOverlayParam");              // 140143900
+static_assert(__builtin_offsetof(cg_t, genericOverlaySortIndex) == 0x84890, "cg_t.genericOverlaySortIndex");      // 1401437E0
+static_assert(__builtin_offsetof(cg_t, alliesFlagAway) == 0x84A48, "cg_t.alliesFlagAway");                        // 140150CB0
+static_assert(__builtin_offsetof(cg_t, useAlternateAimAssistParams) == 0x88124, "cg_t.useAlternateAimAssistParams");  // 1401515A0
 static_assert(__builtin_offsetof(snapshot_s, ps) == 0x10, "snapshot_s.ps");
 // CL_CreateCmd 140194E20 (CL_CopyDamageKickAngles inlined)
 static_assert(__builtin_offsetof(cg_t, damageKickAngles) == 0x64B54, "cg_t.damageKickAngles");

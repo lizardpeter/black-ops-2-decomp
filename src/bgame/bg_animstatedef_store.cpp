@@ -50,7 +50,7 @@ void BG_AnimStateDef_ParseError(const char *filename, const char *msg, ...)
 	va_start(va, msg);
 	_vsnprintf(text, sizeof(text), msg, va);
 	va_end(va);
-	Com_Error(ERR_DROP, "\x15%s: (file %s, line %i)", text, filename, Com_GetCurrentParseLine());
+	Com_Error(ERR_DROP, "\x15%s: (file %s, line %i)", text, filename, Com_GetCurrentParseLine() + 1);
 }
 
 // 1400B0500  the Xbox 360 client's BG_AnimStateDef_GetNextToken (the server inlines it: 0040C1D0, 0040C340)
@@ -125,6 +125,26 @@ void BG_AnimStateDef_Load_Internal(AnimStateDef *def, void *(*Alloc)(int))
 			to->subStates[i].animIndex = from->subStates[i].animIndex;
 			to->subStates[i].alias = from->subStates[i].alias;
 		}
+	}
+}
+
+struct AnimStateDefProperty  // name made up
+{
+	const char *name;
+	int flag;
+	void *parse[2];
+};
+extern const AnimStateDefProperty animStateDefProperties[];
+
+// 0040C130  bgame/bg_animstatedef.cpp:144 (1400B05C0)
+void BG_AnimStateDef_ValidateAgainstPropertyNames(const char *token, const char *filename)
+{
+	for (const AnimStateDefProperty *property = animStateDefProperties; property->name; ++property)
+	{
+		if (!I_strcmp(token, property->name))
+			BG_AnimStateDef_ParseError(filename,
+			                           "BG_AnimStateDef_Parse: invalid %s '%s', cannot be the same as a property name",
+			                           "state name", token);
 	}
 }
 #endif

@@ -5,10 +5,15 @@
 #define T6_SOURCE "bgame/bg_animation.cpp"
 
 #include "bgame/bg_animation_store.h"
+#include "universal/q_parse_store.h"
+#include "demo/demo.h"
 #include "game_mp/g_local_mp.h"
 #include "universal/dvar.h"
 #include "xanim/xanim_store.h"
 #include <ctype.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <string.h>
 
 extern const dvar_t *player_runThreshhold;
 extern const dvar_t *player_moveThreshhold;
@@ -188,5 +193,102 @@ void BG_LocalEvalMoveStatus(pmove_t *pm)
 			status = ANIM_MOVESTATUS_MOVING;
 	}
 	BG_SetConditionBit(ps->clientNum, ANIM_COND_MOVESTATUS, status);
+}
+
+struct animScriptItem_t
+{
+	int numConditions;
+	unsigned char conditions[4][8];  // animScriptCondition_t
+	int numCommands;
+	animScriptCommand_t commands[8];
+};
+static_assert(sizeof(animScriptItem_t) == 0x128, "animScriptItem_t (Store)");
+struct animScript_t
+{
+	int numItems;
+	animScriptItem_t *items[128];
+};
+static_assert(sizeof(animScript_t) == 0x408, "animScript_t (Store)");
+
+animScriptItem_t *BG_FirstValidItem(int client, animScript_t *script);
+int BG_PlayAnim(playerState_s *ps, int animNum, int bodyPart, int forceDuration, int setTimer, int isContinue, int force);
+
+extern animStringItem_t weaponStrings[256];
+extern const char *s_playerWeaponNames[];     // names made up: what BG_LoadWeaponStrings reads the names from
+extern unsigned int s_numPlayerWeaponNames;
+
+// 00925BE0  bg_animation.cpp:668 (1406045E0): old recordings use another script
+void BG_AnimParseError(const char *msg, ...)
+{
+	char text[1024];
+	va_list va;
+	va_start(va, msg);
+	_vsnprintf(text, sizeof(text), msg, va);
+	va_end(va);
+	const int line = Com_GetCurrentParseLine() + 1;
+	Com_Error(ERR_DROP, "\x15%s: (%s, line %i)", text,
+	          demo.state == DEMO_STATE_PLAYING && demo.header.version <= 9 ? "mp/playeranim_v1.script"
+	                                                                       : "mp/playeranim.script",
+	          line);
+}
+
+// 00925FF0  bg_animation.cpp:885 (140604980), with BG_LoadWeaponStrings
+void BG_InitWeaponStrings()
+{
+	memset(weaponStrings, 0, sizeof(weaponStrings));
+	for (unsigned int i = 0; i < s_numPlayerWeaponNames; ++i)
+	{
+		weaponStrings[i].string = s_playerWeaponNames[i];
+		weaponStrings[i].hash = BG_StringHashValue(s_playerWeaponNames[i]);
+	}
+}
+
+// 00927C60  bg_animation.cpp:3482 (14060ACC0): one of an event's commands by chance; the dead only have their death's
+animScriptCommand_t *BG_AnimScriptEventGetCommand(playerState_s *ps, scriptAnimEventTypes_t event, unsigned int *holdrand)
+{
+	enum { ANIM_ET_DEATH = 1, PM_TYPE_FIRST_DEAD = 10, SCRIPT_EVENTS = 0x2BDC0 };  // animScriptData_t's scriptEvents
+	if (event != ANIM_ET_DEATH && ps->pm_type >= PM_TYPE_FIRST_DEAD)
+		return nullptr;
+	animScript_t *script = reinterpret_cast<animScript_t *>(reinterpret_cast<char *>(bgs->animData) + SCRIPT_EVENTS) + event;
+	if (!script->numItems)
+		return nullptr;
+	animScriptItem_t *item = BG_FirstValidItem(ps->clientNum, script);
+	if (!item || !item->numCommands)
+		return nullptr;
+	*holdrand = *holdrand * 214013 + 2531011;  // BG_rand, inlined
+	return &item->commands[(int)(*holdrand >> 17) % item->numCommands];
+}
+
+// 0092CEE0  bg_animation.cpp:3341 (14060AA10): the time the animation of the legs or both takes, -1 when none does.
+// The second part's time is the first one's animation's, and whether it counts goes by the first part: as the server's.
+int BG_ExecuteCommand(playerState_s *ps, animScriptCommand_t *scriptCommand, int setTimer, int isContinue, int force)
+{
+	enum { ANIMFL_OWN_DURATION = 0x1000, PLAY_SOUND_ALIAS = 0xD1240 };  // names made up
+	typedef void (*playSoundAlias_t)(int clientNum, const void *soundAlias);
+	if (demo.state == DEMO_STATE_PLAYING)
+		return -1;
+	int duration = -1;
+	bool playedLegsAnim = false;
+	const short first = scriptCommand->bodyPart[0];
+	if (first)
+	{
+		const animation_s *anim = &bgs->animData->animations[scriptCommand->animIndex[0]];
+		duration = ((anim->flags & ANIMFL_OWN_DURATION) ? anim->duration : scriptCommand->animDuration[0]) + 50;
+		const int result = BG_PlayAnim(ps, scriptCommand->animIndex[0], first, duration, setTimer, isContinue, force);
+		playedLegsAnim = (first == 1 || first == 3) && result >= 0;
+	}
+	if (scriptCommand->bodyPart[1])
+	{
+		const animation_s *anim = &bgs->animData->animations[scriptCommand->animIndex[0]];
+		duration = ((anim->flags & ANIMFL_OWN_DURATION) ? anim->duration : scriptCommand->animDuration[0]) + 50;
+		const int result = BG_PlayAnim(ps, scriptCommand->animIndex[1], scriptCommand->bodyPart[1], duration, setTimer,
+		                               isContinue, force);
+		if (scriptCommand->bodyPart[0] == 1 || scriptCommand->bodyPart[0] == 3)
+			playedLegsAnim = result >= 0;
+	}
+	if (scriptCommand->soundAlias)
+		(*reinterpret_cast<playSoundAlias_t *>(reinterpret_cast<char *>(bgs->animData) + PLAY_SOUND_ALIAS))(
+		    ps->clientNum, scriptCommand->soundAlias);
+	return playedLegsAnim ? duration : -1;
 }
 #endif

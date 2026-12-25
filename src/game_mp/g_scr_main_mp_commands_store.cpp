@@ -4,6 +4,7 @@
 #ifdef T6_STORE
 #include "clientscript/cscr_internal_store.h"
 #include "game/g_scr_main_store.h"
+#include "qcommon/content_store.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -387,7 +388,7 @@ static int SV_GetAssignedTeam(int clientNum)
 {
 	if (svs.clients[clientNum].bIsTestClient)
 		return 0;
-	const SessionUser &user = g_serverSession.users[clientNum];
+	const SessionUser &user = g_serverSession.dyn.users[clientNum];
 	if (!user.registered || !user.xuid)
 		return 0;
 	return Party_GetAssignedTeam(&g_lobbyData, user.xuid);
@@ -1205,13 +1206,6 @@ void GScr_SetPlayerStatsForMatchRecording()
 extern ddlState_t s_ddlStateRestrictedItems;
 extern unsigned char s_currentGametypeSettings[];
 extern const dvar_t *tu11_AddMapPackFlagsUserInfo;
-// name made up: the downloadable content packs, by an item's dlcIndex; the flag a player who has it carries
-struct ContentPackInfo
-{
-	unsigned int flags;
-	unsigned char unknown4[0x98 - 4];
-};
-extern ContentPackInfo store_contentPacks[];
 
 // 00624C20  game_mp/g_scr_main_mp.cpp:12362 (1402E79F0): switched off by the game type's settings, or from a map pack
 // the player doesn't have
@@ -1649,14 +1643,14 @@ static void G_AddEvent(gentity_t *ent, int event, unsigned int eventParm)
 // 00616250  game_mp/g_scr_main_mp.cpp:1917 (1402D1DE0): the pieces to blow off, each 0 to 7, and how, in one event
 void GScr_GibEnt(scr_entref_t entref)
 {
-	enum { EV_GIB = 0xE9, GIB_UP = 0x100, GIB_LIVEUPDATE = 0x200 };  // descriptive
+	enum { EV_GIB = 0xE9, GIB_FREEZE = 0x100, GIB_UP = 0x200 };  // descriptive
 	gentity_t *ent = GetEntity(entref);
 	unsigned int params = 0;
 	unsigned int how = Scr_GetConstString(SCRIPTINSTANCE_SERVER, 0);
-	if (how == scr_const.up)
+	if (how == scr_const.freeze)
+		params = GIB_FREEZE;
+	else if (how == scr_const.up)
 		params = GIB_UP;
-	else if (how == scr_const.liveupdate)
-		params = GIB_LIVEUPDATE;
 	if (Scr_GetPointerType(SCRIPTINSTANCE_SERVER, 1) != VAR_ARRAY)
 	{
 		Scr_ParamError(SCRIPTINSTANCE_SERVER, 1,

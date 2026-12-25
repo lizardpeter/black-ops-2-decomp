@@ -134,9 +134,16 @@ enum csParseFieldType_t
 struct cspField_t
 {
 	const char *szName;
+#ifdef T6_STORE
+	long long iOffset;  // 1404728F0 reads 8 bytes
+#else
 	int iOffset;
+#endif
 	int iFieldType;
 };
+#ifdef T6_STORE
+static_assert(sizeof(cspField_t) == 0x18, "cspField_t (Store)");
+#endif
 
 struct va_info_t
 {

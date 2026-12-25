@@ -737,7 +737,7 @@ CASES += [
     with_entity("ScrCmd_SetVisionSetForPlayer"),
     case("GScr_printChannelSet", setup=channels, seeds=500),
     case("Com_DevhostSystemForName", strings=(None, "", "entinfo", "EntInfo", "animscript", "animscripts", "codestate", "CODESTATE", "zzz")),
-    case("GScr_LogPrint", setup=lambda w, rnd: long_words(w, rnd), observe={"G_LogPrintf": "s"}),
+    case("GScr_LogPrint", setup=lambda w, rnd: long_words(w, rnd), observe={"G_LogPrintf": "t"}),
     case("ScrCmd_SetPhysParams", setup=lambda w, rnd: w.write(at(0x143ED9A14), struct.pack("<I", rnd.choice((0x10, 0x10, 4))))),
     case("GScr_SetMode", ask=(0x314, 0x316, 0x318, 0x31A)),
     case("GScr_SetConvergenceTime", seeds=300),

@@ -15,12 +15,14 @@
 #include "t6_static.h"
 #include "bgame/bg_public.h"
 #include "cgame_mp/cg_local_mp.h"
+#include "cgame_mp/cg_draw_mp_store.h"
 #include "client/client.h"
 #include "client/cl_parse.h"
 #include "clientscript/cscr_stringlist.h"
 #include "clientscript/cscr_vm.h"
 #include "live/live.h"
 #include "qcommon/qcommon.h"
+#include "sound/snd_public_async_store.h"
 #include "ui/ui.h"
 #include "universal/dvar.h"
 #include "universal/q_shared.h"
@@ -51,75 +53,9 @@ void CG_ScrCamera(LocalClientNum_t localClientNum, int cameraMode);
 // name made up: the Store's in-game menu opener (its "open_ingame_menu" LUI event), a command the server lacks
 void store_UI_OpenInGameMenu(LocalClientNum_t localClientNum);
 // cgame/cg_sound.cpp
-union SndEntHandle  // snd.h
-{
-	unsigned int handle;
-};
 SndEntHandle CG_SndEntHandle(LocalClientNum_t localClientNum, int entityNum);
 void CG_PlaySound(LocalClientNum_t localClientNum, int entitynum, const vec3_t *origin, int fadeMs, bool doNotify,
                   float attenuation, unsigned int id);
-// sound/snd_public_async.cpp
-struct SndCommand
-{
-	SndCommand *next;
-	int type;  // SndCommandType
-	union alignas(8)  // SndCommandContext (holds pointers)
-	{
-		struct
-		{
-			SndEntHandle ent;
-			unsigned int alias_name;
-		} stop_alias;
-		unsigned char unknown[0x90];
-	} context;
-};
-static_assert(__builtin_offsetof(SndCommand, type) == 8 && __builtin_offsetof(SndCommand, context) == 0x10,
-              "SndCommand (x64)");
-enum
-{
-	SND_COMMAND_STOP_ALIAS = 3,
-};
-SndCommand *SND_GetNewCommand();
-void SND_CommandPush(SndCommand *cmd);
-// name made up: g_snd.init, the server's SndLocal field SND_Active returns (g_snd's Store base isn't mapped)
-extern "C" int g_snd_init;
-// cgame_mp/cg_draw_mp.cpp
-enum BlurTime
-{
-	BLUR_TIME_RELATIVE = 0,
-	BLUR_TIME_ABSOLUTE = 1,
-};
-enum BlurPriority
-{
-	BLUR_PRIORITY_NONE = 0,
-	BLUR_PRIORITY_SCRIPT = 1,
-};
-struct ScreenBlur
-{
-	BlurPriority priority;
-	BlurTime time;
-	int timeStart;
-	int timeEnd;
-	float start;
-	float end;
-	float radius;
-};
-static_assert(sizeof(ScreenBlur) == 0x1C, "ScreenBlur");
-struct ScreenBurn  // also each client's electrified state
-{
-	int startTime;
-	int endTime;
-	LocalClientNum_t localClientNum;
-};
-static_assert(sizeof(ScreenBurn) == 0xC, "ScreenBurn");
-T6_STATIC ScreenBurn s_screenBurn[1] T6_AT("", "s_screenBurn");
-T6_STATIC ScreenBurn s_screenElectrified[1] T6_AT("", "s_screenElectrified");
-T6_STATIC ScreenBlur s_screenBlur[1] T6_AT("", "s_screenBlur");
-void CG_Blur(LocalClientNum_t localClientNum, int time, float endBlur, BlurTime timeType, BlurPriority priority);
-void CG_ClearBurn(LocalClientNum_t localClientNum);
-void CG_ClearElectrified(LocalClientNum_t localClientNum);
-void CG_SetupFlameFX(LocalClientNum_t localClientNum, int enable);
-void CG_SetupElectrifiedFX(LocalClientNum_t localClientNum, int enable);
 // cgame/cg_view.cpp, cgame/cg_main.cpp
 float CG_GetDefaultFovForView(LocalClientNum_t localClientNum);
 extern const dvar_t *cg_fov;
@@ -218,12 +154,6 @@ static bool StoreDvarBool(const dvar_t *dvar)
 	if (dvar->type == DVAR_TYPE_BOOL)
 		return dvar->current.enabled;
 	return atoi(dvar->current.string) != 0;
-}
-
-// 004F0860  client_mp/cl_cgame_mp.cpp:998 (inlined, without its bound assert: B0187)
-static const char *CL_GetConfigString(int configStringIndex)
-{
-	return cls.gameState.stringData + cls.gameState.stringOffsets[configStringIndex];
 }
 
 // 006B7DC0  qcommon/com_gamemodes.cpp:119 (inlined): the Store's mode word, a bit per mode
