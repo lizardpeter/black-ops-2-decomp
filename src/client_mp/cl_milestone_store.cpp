@@ -246,4 +246,28 @@ void ParseChallengeExceptions(challengeTableRow_t *challengeRow)
 	}
 	Com_EndParseSession();
 }
+
+itemGroup_t BG_UnlockablesGetItemGroupEnum(int itemIndex);
+
+// 0050A9B0  client_mp/cl_milestone.cpp:781 (1401B7D00): the first challenge whose reward is this option of this weapon
+// (not excluded for it)
+challengeTableRow_t *CL_FindChallegeRowForWeaponOption(int itemIndex, int unlockItem)
+{
+	int group = -1;
+	for (unsigned int i = 0; i < s_challengeTableInfo.challengeCount; ++i)
+	{
+		challengeTableRow_t *row = &s_challengeTableInfo.challengeTable[i];
+		if (row->unlockItem != unlockItem)
+			continue;
+		if (row->type == MILESTONE_WEAPON || row->type == MILESTONE_GROUP)
+			group = BG_UnlockablesGetItemGroupEnum(itemIndex);
+		const bool ofGroup = row->type == MILESTONE_WEAPON && row->group == group;
+		if ((ofGroup || row->type == MILESTONE_GLOBAL || row->type == MILESTONE_ATTACHMENTS) &&
+			!Com_BitCheck(row->excludeItemsMask, itemIndex))
+			return row;
+		if (row->type == MILESTONE_GROUP && !Com_BitCheck(row->excludeItemsMask, group))
+			return row;
+	}
+	return nullptr;
+}
 #endif

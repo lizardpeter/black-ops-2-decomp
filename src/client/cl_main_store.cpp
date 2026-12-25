@@ -8,7 +8,10 @@
 #include "win32/win_launch_store.h"
 #include "client/cl_main_store.h"
 #include "client_mp/party_local.h"
+#include "live/live_stats_store.h"
+#include "sound/snd_public_async_store.h"
 #include "t6_static.h"
+#include "ui/ui_main_store.h"
 #include "universal/q_shared.h"
 
 extern bool s_dontUnlockControllers;  // com_clients.cpp
@@ -207,5 +210,107 @@ void CL_ResetStats_f()
 	StoreLiveStatsReset(CONTROLLER_INDEX_0, false, 3);  // STATSRESET_EXEC_RESET_COMMAND
 	LiveStorage_WriteBackupStats(CONTROLLER_INDEX_0);
 	Com_Error(ERR_DROP, "MENU_STATS_RESET");
+}
+
+extern const dvar_t *sv_running;
+extern const dvar_t *sd_xa2_device_guid;
+extern const dvar_t *sd_xa2_device_name;
+extern const dvar_t *ui_mapname;
+extern const dvar_t *ui_gametype;
+extern const dvar_t *party_mapname;
+extern const dvar_t *party_maxplayers;
+extern SessionData g_partySession;
+extern UiContext cgDC[1];
+void Voice_Shutdown();
+bool Voice_Init();
+void Com_SyncThreads();
+void CG_SndGameReset();
+int CL_GetUserMaxPlayerSetting(ControllerIndex_t controllerIndex);
+void PartyHost_DropPlayersToMatchSlots(PartyData_s *party, int publicSlots, int privateSlots);
+const char *UI_GetMapDisplayName(const char *mapName);
+void Dvar_SetString(const dvar_t *dvar, const char *value);
+
+// database/db_registry.cpp: the zones by number
+enum XZoneState
+{
+	XZONE_LOADED = 2,    // name made up
+	XZONE_COMPLETE = 3,  // name made up
+};
+struct XZoneName
+{
+	char name[64];
+	int flags;
+	int fileSize;
+	XZoneState state;
+};
+extern XZoneName g_zoneNames[65];
+
+// 005512B0  database/db_registry.cpp:5721 (inlined)
+static inline bool DB_IsZoneTypeLoaded(int zoneType)
+{
+	for (int i = 1; i <= 64; ++i)
+	{
+		if (g_zoneNames[i].flags == zoneType &&
+			(g_zoneNames[i].state == XZONE_LOADED || g_zoneNames[i].state == XZONE_COMPLETE))
+			return true;
+	}
+	return false;
+}
+
+// 00501C70  client/cl_main.cpp:859 (1401A8160)
+void CL_Snd_Restart_f()
+{
+	if (Store_DvarGetBool(sv_running) && !DB_IsZoneTypeLoaded(0x2000000))  // Com_IsMenuLevel(nullptr)
+		return;
+	Dvar_SetInt(sd_xa2_device_guid, Store_DvarGetInt(sd_xa2_device_name));
+	Voice_Shutdown();
+	if (g_snd_init)  // SND_RestartDriver
+	{
+		if (SndCommand *cmd = SND_GetNewCommand())
+		{
+			cmd->type = SND_COMMAND_RESTART_DRIVER;
+			SND_CommandPush(cmd);
+		}
+	}
+	Com_SyncThreads();
+	Voice_Init();
+	CG_SndGameReset();
+}
+
+// 00502560  client/cl_main.cpp:1596 (inlined): the session gets as many places as the lobby's setting has. The Store's
+// callers leave PartyHost_DropPlayersToMatchSlots' unread private slots unset.
+static inline void CL_UpdateSession(PartyData_s *party, const SessionData *session, int maxPlayers)
+{
+	if (!(session->dyn.flags & 0x400) && (session->dyn.privateSlots || session->dyn.publicSlots != maxPlayers))
+		PartyHost_DropPlayersToMatchSlots(party, maxPlayers, 0);
+}
+
+// 00502640  client/cl_main.cpp:1631 (1401A9120)
+void CL_Live_SessionUpdate()
+{
+	const bool isPublic = Com_SessionMode_IsPublicOnlineGame();
+	PartyData_s *party = isPublic ? &g_partyData : &g_lobbyData;
+	const int maxPlayers = CL_GetUserMaxPlayerSetting(CONTROLLER_INDEX_0);
+	Dvar_SetInt(party_maxplayers, maxPlayers);
+	CL_UpdateSession(party, isPublic ? &g_partySession : &g_serverSession, maxPlayers);
+	if (isPublic)
+		CL_UpdateSession(party, &g_partyPresenceSession, maxPlayers);
+	Dvar_SetString(party_mapname, UI_GetMapDisplayName(Store_DvarGetString(ui_mapname)));
+	Party_SetGameTypeName(Store_DvarGetString(ui_gametype));
+}
+
+// 005026F0  client/cl_main.cpp:1675 (1401A9280): "animateui <menu> <item> <state> <milliseconds> [reverse]"
+void CL_AnimateUI_f()
+{
+	const char *menuName = Cmd_Argv(1);
+	const char *itemName = Cmd_Argv(2);
+	const char *newStateName = Cmd_Argv(3);
+	const int milliseconds = atoi(Cmd_Argv(4));
+	const bool reverse = atoi(Cmd_Argv(5)) > 0;
+	UiContext *dc = &store_uiRefresh_info.uiDC;
+	UI_AnimateItemInternal(LOCAL_CLIENT_0, dc, Menus_FindByName(dc, menuName), itemName, newStateName, milliseconds,
+		reverse);
+	UI_AnimateItemInternal(LOCAL_CLIENT_0, cgDC, Menus_FindByName(cgDC, menuName), itemName, newStateName, milliseconds,
+		reverse);
 }
 #endif
