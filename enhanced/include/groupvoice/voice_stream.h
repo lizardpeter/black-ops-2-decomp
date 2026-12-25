@@ -1,28 +1,13 @@
-// Voice chat's own sound path (P0191): voice_mixer.cpp mixes what the players say and takes what the microphone hears,
+// Voice chat's own sound path (P0193): voice_mixer.cpp mixes what the players say and takes what the microphone hears,
 // both at the device's rate on an audio thread; voice_wasapi.cpp has the threads and the devices.
 #pragma once
+#include "enhanced/audio_format.h"
 #include "groupvoice/voice_codec.h"
 
 enum
 {
 	VOICE_TALKERS = 18,
 	VOICE_PER_MS = VOICE_SAMPLE_RATE / 1000,
-};
-
-enum VoiceDeviceFormat
-{
-	VOICE_FORMAT_NONE,
-	VOICE_FORMAT_FLOAT,
-	VOICE_FORMAT_INT16,
-	VOICE_FORMAT_INT24,
-	VOICE_FORMAT_INT32,
-};
-
-struct VoiceDevice
-{
-	VoiceDeviceFormat format;
-	int channels;
-	int rate;
 };
 
 // The game's thread
@@ -35,9 +20,9 @@ void VoiceMic_Clear();
 
 // The audio threads
 void VoiceMixer_Open(int rate);  // before the first Render at another rate
-void VoiceMixer_Render(void *out, int frames, const VoiceDevice *device);
+void VoiceMixer_Render(void *out, int frames, const AudioDevice *device);
 void VoiceMic_Open(int rate);
-void VoiceMic_Capture(const void *in, int frames, const VoiceDevice *device);  // null: silence
+void VoiceMic_Capture(const void *in, int frames, const AudioDevice *device);  // null: silence
 
 // The devices (voice_wasapi.cpp). Each opens on a thread of its own, and opens again when the device goes away or
 // another becomes the default one.
