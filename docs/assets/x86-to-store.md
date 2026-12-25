@@ -59,6 +59,8 @@ added ones go through the same loaders, and take no part in the x86 positions th
   assets of eight types whose data did not change (all 404 materials, the path nodes, lights, barriers...) are equal
   field for field. By hand, the world, collision, models, animations and effects differ only where the builds do:
   rounding in rebuilt collision trees, script string ids, and rebalanced weapons and effects.
+- **Copied assets.** `tests/assets/test_store_assets.py` (CI) puts assets of the Store's TranZit into another converted
+  zone (tools/assets/store_assets.py). They are the original's field for field, shaders included.
 - **Added scripts.** The same test adds a script to TranZit and changes one. The Store's loaders read both, and the 435
   assets are still equal.
 - **Scripts.** `tests/assets/test_script_to_store.py` (CI) converts the 606 scripts Steam and the Store both have in

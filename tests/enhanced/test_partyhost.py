@@ -17,6 +17,8 @@ PartyHost_AttemptJoinParty faked, the replies observed with the text va() made o
 from store_globals import at  # Store MP globals at the build under test
 import struct
 
+from unicorn import x86_const as x86
+
 import test_partyhost as T  # tests/differential is on sys.path (tests/enhanced/run.py adds it)
 
 PATCH = "P0032"
@@ -118,6 +120,14 @@ def check_well_formed_requests_unchanged(ctx):
     inputs = [{"args": [T.PARTY, 0, *T.netadr_args(T.STORE, adr), T.MSG], "setup": T.setup(data, **options)}
               for data, options, adr in T.request_inputs() if data[HEADER - 1] < 18]
     assert len(inputs) >= 15
+    # the game's own function copies the address it is passed with movaps, so the copy has to be aligned (B0254)
+    attempt = ctx.original("PartyHost_AttemptJoinParty")
+    accept, addresses = fakes[attempt], []
+
+    def aligned(mu):
+        addresses.append(mu.reg_read(x86.UC_X86_REG_R8))
+        return accept(mu)
+    fakes[attempt] = aligned
     for k, inp in enumerate(inputs):
         want = ctx.m.call(ctx.original(NAME), inp["args"], "void", inp["setup"], fakes, observe)
         got = ctx.m.call(ctx.enhanced(NAME), inp["args"], "void", inp["setup"], fakes, observe)
@@ -127,6 +137,7 @@ def check_well_formed_requests_unchanged(ctx):
         assert want[1] == got[1], f"input {k}: buffers differ"
         assert ctx.canon.writes(want[2]) == ctx.canon.writes(got[2]), f"input {k}: writes differ"
         assert want[3] == got_calls, f"input {k}: calls differ\n  original {want[3]}\n  enhanced {got_calls}"
+    assert addresses and not any(a % 16 for a in addresses), [hex(a) for a in addresses if a % 16]
 
 
 CHECKS = [

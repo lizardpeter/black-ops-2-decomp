@@ -1,17 +1,18 @@
-"""P0018 and P0020: dvar registration with the enhanced build's settings (Store builds).
+"""P0018, P0020 and P0169: dvar registration with the enhanced build's settings (Store builds).
 
 Dvar_RegisterNew and Dvar_Reregister are run in the original and the enhanced build on the same dvar state; every byte
 they write to the exe's globals, and every call they make, is compared. The enhanced run differs only where the
 patches say: cg_fov and cg_fovScale (any letter case) lose DVAR_CHEAT (0x80) and gain DVAR_ARCHIVE (1) on every
-registration, and so aren't put back to their default while cheats are off and are saved; r_vsync (bool) defaults to false and cg_fovScale (float) to 1.6, as the
-new dvar's current, latched and reset values, or as the default Dvar_MakeExplicitType gets for a dvar a config file
+registration, and so aren't put back to their default while cheats are off and are saved; r_vsync (bool) defaults to
+false cg_fovScale (float) to 1.6 and cl_connectionAttempts (int) to 40, as the new dvar's current, latched and reset
+values, or as the default Dvar_MakeExplicitType gets for a dvar a config file
 made first. Other names, and the same names with another type, register exactly as in the original.
 """
 import struct
 
 from unicorn import x86_const as x86
 
-PATCH = "P0018, P0020"
+PATCH = "P0018, P0020, P0169"
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
 DVAR_CHEAT, DVAR_ARCHIVE = 0x80, 0x1
 STRING_IDS = 0x31000000  # the fake string table: id n is at mt_buffer + 4 + 24 n
@@ -107,6 +108,8 @@ NEW_CASES = [  # name, type, original value, enhanced value or None, unlocked
     (b"cg_fovScaleX", 2, F(1.0), None, False),
     (b"cg_fo", 2, F(1.0), None, False),
     (b"r_vsync_", 1, b"\x01", None, False),
+    (b"cl_connectionAttempts", 6, b"\x0a\0\0\0", b"\x28\0\0\0", False),
+    (b"cl_connectionAttempts", 2, F(10.0), None, False),
     (b"com_maxfps", 6, b"\x55\0\0\0", None, False),
 ]
 

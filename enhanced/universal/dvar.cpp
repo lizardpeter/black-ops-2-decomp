@@ -10,6 +10,7 @@
 //   registration, so re-registering (each map load) doesn't bring the cheat flag back.
 // - P0020: different defaults. A dvar's default is its reset value, and its value until something sets it (the gamer
 //   profile, a config file, the console); a value already set is kept, as for any default.
+// - P0169: the same for cl_connectionAttempts.
 // A rule applies only to its own name (compared without case, as the game's lookup does) and type; everything else
 // about the registration is the original's (the bodies below are src/universal/dvar.cpp's).
 #ifdef T6_STORE
@@ -40,11 +41,14 @@ struct EnhancedDefault
 {
 	const char *name;
 	dvarType_t type;
-	float value;  // DVAR_TYPE_FLOAT: the value; DVAR_TYPE_BOOL: zero for false
+	float value;  // DVAR_TYPE_FLOAT and DVAR_TYPE_INT: the value; DVAR_TYPE_BOOL: zero for false
 };
 const EnhancedDefault s_enhancedDefaults[] = {
 	{"r_vsync", DVAR_TYPE_BOOL, 0.0f},        // frame rate not tied to the display's refresh (original: on)
 	{"cg_fovScale", DVAR_TYPE_FLOAT, 1.6f},  // a wider view (original: 1, range 0.2 to 2)
+	// P0169: a host answers nobody while it loads the map. The game asks it every three seconds and gave up on it after
+	// ten times (B0256); this is two minutes.
+	{"cl_connectionAttempts", DVAR_TYPE_INT, 40.0f},
 };
 
 bool SameDvarName(const char *a, const char *b)
@@ -75,6 +79,8 @@ void Dvar_EnhancedRegistration(const char *dvarName, dvarType_t type, unsigned i
 			continue;
 		if (type == DVAR_TYPE_BOOL)
 			value->enabled = d.value != 0.0f;
+		else if (type == DVAR_TYPE_INT)
+			value->integer = (int)d.value;
 		else
 			value->value = d.value;
 	}

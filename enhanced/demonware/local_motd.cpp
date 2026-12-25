@@ -25,5 +25,11 @@ extern const char motd[] =
 	R"("You're connected to the local online service. Public Match hosts a lobby of your own, and your stats )"
 	R"(and classes are saved on this PC. Playing with other people needs an online server, which isn't here )"
 	R"(yet.","image":"motd_local"}}]})";
+extern const char motdOnline[] =
+	R"({"version":3,"motdVersion":3,"singleView":true,"expiration":2147483647,"imageCategory":0,)"
+	R"("data":[{"vis":"MOTD_ShowDefaultMsg","motd":{"title":"Welcome to Black Ops II","message":)"
+	R"("You're connected to an online server. Public Match finds the other players on it, and the leaderboards )"
+	R"(are everyone's. Your stats and classes are saved on this PC, and the server keeps a copy.",)"
+	R"("image":"motd_local"}}]})";
 }  // namespace LocalService
 #endif

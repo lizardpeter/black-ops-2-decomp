@@ -44,6 +44,17 @@ jobs:
       - run: python3 tools/external/check.py
       - run: python3 tools/external/extent.py
 
+  # The online server (docs/online-server.md)
+  online-server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+
   # The enhanced builds: every differential test on each of them, then their own tests. A job for each, a build at a
   # time: in one job with the tests above they passed the six hours GitHub gives one.
   enhanced:
@@ -380,6 +391,8 @@ jobs:
         run: |
           python -m pip install -q pycryptodome
           python tests/assets/test_x86_to_store.py originals/t6mp_msstore.exe /tmp/zones-tranzit
+      - name: Assets copied from one Store zone into another (tests/assets/test_store_assets.py)
+        run: python tests/assets/test_store_assets.py originals/t6mp_msstore.exe /tmp/zones-tranzit
       - name: Steam's compiled scripts converted to the Store's form, against the Store's (tests/assets/test_script_to_store.py)
         run: python tests/assets/test_script_to_store.py /tmp/zones-scripts
       - name: The script compiler on the game's own scripts (tests/assets/test_gsc.py)

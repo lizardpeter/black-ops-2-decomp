@@ -27,6 +27,7 @@
 
 #include "game_mp/g_local_mp.h"
 #include "client/cl_parse.h"
+#include "enhanced/zombies_players.h"
 #include "server/server.h"
 #include "t6_static.h"
 #include "universal/dvar.h"
@@ -334,6 +335,9 @@ void SV_GameTick_InitGame(int levelTime, int randomSeed, int restart, int regist
 	if (want != steps.on)
 		SwitchSteps(want);
 	memset(told, 0, sizeof(told));
+#ifdef T6_STORE_ZM
+	ZombiesPlayers_MapStart();  // P0188
+#endif
 	reinterpret_cast<void (*)(int, int, int, int, int)>(Exe(G_INIT_GAME))(levelTime, randomSeed, restart, registerDvars, savegame);
 }
 

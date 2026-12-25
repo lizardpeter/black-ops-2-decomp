@@ -58,7 +58,7 @@ extern "C" unsigned long long bdDatagramsSent;
 static constexpr char socketSource[] =
 	"d:\\workspace\\outrun\\t6\\pc\\dev\\code\\DemonWareGDK\\bdPlatform\\bdPlatformSocket\\bdPlatformSocket-xboxone.cpp";
 
-extern "C" unsigned BdGetHostByName(const char *name, BdSocketAddress *addresses, unsigned capacity)
+unsigned BdGetHostByNameImpl(const char *name, BdSocketAddress *addresses, unsigned capacity)
 {
 	AddressInfo hints{};
 	hints.family = ipv4;
@@ -90,6 +90,11 @@ extern "C" unsigned BdGetHostByName(const char *name, BdSocketAddress *addresses
 	return count;
 }
 
+extern "C" unsigned BdGetHostByName(const char *name, BdSocketAddress *addresses, unsigned capacity)
+{
+	return BdGetHostByNameImpl(name, addresses, capacity);
+}
+
 static int SendError(int error, bool v6)
 {
 	switch (error)
@@ -107,8 +112,7 @@ static int SendError(int error, bool v6)
 	}
 }
 
-extern "C" int BdSendTo(int socket, const BdSocketAddress *destination, unsigned short port,
-                        const char *data, int size)
+int BdSendToImpl(int socket, const BdSocketAddress *destination, unsigned short port, const char *data, int size)
 {
 	if (socket == -1)
 		return -10;
@@ -146,5 +150,10 @@ extern "C" int BdSendTo(int socket, const BdSocketAddress *destination, unsigned
 	bdDatagramBytesSent += static_cast<int>(static_cast<unsigned>(sent) + overhead);
 	++bdDatagramsSent;
 	return sent;
+}
+
+extern "C" int BdSendTo(int socket, const BdSocketAddress *destination, unsigned short port, const char *data, int size)
+{
+	return BdSendToImpl(socket, destination, port, data, size);
 }
 #endif

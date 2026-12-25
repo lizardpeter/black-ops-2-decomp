@@ -1,0 +1,15 @@
+[package]
+name = "t6-server"
+version = "0.1.0"
+edition = "2021"
+description = "The online server for the enhanced Black Ops II builds: who has a lobby open, and where"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "time"] }
+getrandom = "0.3"
+p256 = { version = "0.14.0", default-features = false, features = ["ecdsa"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+
+[profile.release]
+strip = true

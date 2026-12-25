@@ -286,22 +286,36 @@ void GetProfileFile(const u8 *p, unsigned n, Reply &r)
 	// The owner is 0 when the client reads its own files (its file operations set m_ownerID to 0) and a user ID when it
 	// reads a player's by name
 	const u64 user = U64(owner + 1);
-	if (user && !IsLocalUser(user))
-	{
-		r.status = BD_NO_FILE;
-		return;
-	}
+	const bool own = !user || IsLocalUser(user);
 	u8 *data = static_cast<u8 *>(Allocate(maxStorageFile));
 	if (!data)
 	{
 		r.status = BD_SERVICE_NOT_AVAILABLE;
 		return;
 	}
-	Lock();
-	const int size = ReadProfileFile(name, data, maxStorageFile);
-	if (size >= 0 && !KnownProfileFile(name) && s_profileCount < maxProfileFiles)
-		strcpy(s_profileNames[s_profileCount++], name);
-	Unlock();
+	int size = -1;
+	if (own)
+	{
+		bool first = false;
+		Lock();
+		size = ReadProfileFile(name, data, maxStorageFile);
+		if (size >= 0 && !KnownProfileFile(name) && s_profileCount < maxProfileFiles)
+			strcpy(s_profileNames[s_profileCount++], name), first = true;
+		Unlock();
+		if (first)
+			OnlineFileChanged(profileFiles, name, 2);
+	}
+	if (size < 0)
+	{
+		// The online server has the other players' files, and the player's own for a PC that doesn't
+		size = OnlineFileFetch(own ? 0 : user, profileFiles, name, data, maxStorageFile);
+		if (size >= 0 && own)
+		{
+			Lock();
+			WriteProfileFile(name, data, unsigned(size));
+			Unlock();
+		}
+	}
 	if (size < 0)
 		r.status = BD_NO_FILE;
 	else
@@ -346,6 +360,8 @@ void UploadProfileFile(const u8 *p, unsigned n, Reply &r)
 	else if (!known)
 		strcpy(s_profileNames[s_profileCount++], name);
 	Unlock();
+	if (!r.status)
+		OnlineFileChanged(profileFiles, name, !body[1]);  // (the flag is set for a private file)
 }
 
 // zlib's stored (uncompressed) form, which any inflater reads (one block: under 64 KB)
@@ -387,7 +403,7 @@ unsigned Bundle(u8 *buffer, unsigned capacity, const char *playlist)
 	// (local_motd.cpp), and the COD TV menu tree (local_codtv.cpp)
 	const char *const texts[] = {mp ? playlistsMp : playlistsZm,
 	                             "{\"version\":1,\"leagues\":[{\"name\":\"Local\"}],\"divisions\":[{\"name\":\"Local\"}]}",
-	                             motd, codtv};
+	                             OnlineServer() ? motdOnline : motd, codtv};
 	constexpr unsigned headerSize = 16, entrySize = 44, entries = 4;
 	if (capacity < headerSize + entries * entrySize)
 		return 0;
@@ -628,6 +644,7 @@ void CreateSession(Reply &r)
 		return;
 	}
 	r.results.Byte(19);
+	r.results.Byte(core::typeUInt32);
 	r.results.U32(sizeof(id));
 	r.results.Bytes(id, sizeof(id));
 	r.count = 1;
@@ -640,9 +657,24 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 	if (service == 0x43 && task == 5)
 		return;  // the event log (the publisher's telemetry): acknowledged, not kept
 	if (service == 0x44 && task == 1)
+	{
 		r.status = UpdatePresence(p, n);
+		Reply online = r;
+		if (!r.status)
+			AccountTask(service, task, p, n, online);
+	}
 	else if (service == 0x44 && task == 2)
+	{
+		if (AccountTask(service, task, p, n, r) && !r.status)
+			return;
+		r.status = BD_NO_ERROR, r.count = 0, r.results.size = 0;
 		QueryPresence(p, n, r);
+	}
+	else if (service == 0x06 && task == 0x12)
+	{
+		if (!AccountTask(service, task, p, n, r))
+			r.status = BD_SERVICE_NOT_AVAILABLE;
+	}
 	else if (service == 0x51 && (task == 2 || task == 6 || task == 8))
 		return;  // the local profile has no league teams or team members. Its solo team's ID (task 1) is refused below:
 		         // the client then keeps 0, no team, where an empty answer would have it fetch that team's data
@@ -669,6 +701,8 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 	}
 	else if (service == 0x04)
 		core::StatsTask(task, p, n, r);  // leaderboards (local_leaderboards.cpp)
+	else if (service == 0x15 && OnlineTask(service, task, p, n, r))
+		return;  // matchmaking, with an online server
 	else if (service == 0x15 && task == 5)
 		return;  // findSessions: there are no other sessions, so the client hosts its own
 	else if (service == 0x15 && task == 1)
@@ -694,9 +728,19 @@ void HandleTask(u8 service, u8 task, const u8 *p, unsigned n, Reply &r)
 		r.count = 1;
 	}
 	else if (service == 0x1C && task == 1)
+	{
 		r.status = SetGroups(p, n);
+		Reply online = r;
+		if (!r.status)
+			OnlineTask(service, task, p, n, online);
+	}
 	else if (service == 0x1C && task == 4)
+	{
+		if (OnlineTask(service, task, p, n, r) && !r.status)
+			return;
+		r.status = BD_NO_ERROR, r.count = 0, r.results.size = 0;
 		GroupCounts(p, n, r);
+	}
 	else if (service == 0x1B && task == 3)
 	{
 		// bdDMLHierarchicalInfo: four location strings, two float32 coordinates, five uint32 hierarchy fields
@@ -719,6 +763,24 @@ void Iv8(const u8 seed[4], u8 iv[8])
 	u8 full[24];
 	InitialVector(U32(seed), full);
 	memcpy(iv, full, 8);
+}
+
+// Encrypts what out has written from frame + 9 on, with the head of a frame before it: the frame's size, or -1
+int Seal(const Session &session, u8 *frame, Out &out)
+{
+	u8 seed[4], iv[8];
+	while (out.ok && out.size % 8)
+		out.Byte(0);
+	if (!out.ok || !Random(seed, 4))
+		return -1;
+	Iv8(seed, iv);
+	if (!TripleDesCbc(true, session.key, iv, frame + 9, out.size))
+		return -1;
+	Out head{frame, 0, 9};
+	head.U32(5 + out.size);
+	head.Byte(1);
+	head.Bytes(seed, 4);
+	return int(9 + out.size);
 }
 }  // namespace
 
@@ -845,12 +907,6 @@ int HandleFrame(Session &session, const u8 *frame, unsigned size, u8 *reply)
 
 	// The reply: the magic word, a typed transaction ID and status, the task, then the results' count (twice,
 	// typed) and the results
-	u8 seed[4];
-	if (!Random(seed, 4))
-	{
-		Free(results);
-		return -1;
-	}
 	Lock();
 	const u64 transaction = ++s_nextTransaction;
 	Unlock();
@@ -885,17 +941,9 @@ int HandleFrame(Session &session, const u8 *frame, unsigned size, u8 *reply)
 		}
 	}
 	Free(results);
-	while (out.ok && out.size % 8)
-		out.Byte(0);
-	if (!out.ok)
+	const int frameSize = Seal(session, reply, out);
+	if (frameSize < 0)
 		return -1;
-	Iv8(seed, iv);
-	if (!TripleDesCbc(true, session.key, iv, reply + 9, out.size))
-		return -1;
-	Out head{reply, 0, 9};
-	head.U32(5 + out.size);
-	head.Byte(1);
-	head.Bytes(seed, 4);
 	char event[96] = "T6 Demonware: lobby task ";
 	static const char hex[] = "0123456789abcdef";
 	char *e = event + strlen(event);
@@ -903,7 +951,31 @@ int HandleFrame(Session &session, const u8 *frame, unsigned size, u8 *reply)
 	*e++ = hex[id >> 4], *e++ = hex[id & 15];
 	strcpy(e, r.status ? " failed\n" : " answered\n");
 	Trace(event);
-	return int(9 + out.size);
+	return frameSize;
+}
+
+int PushFrame(Session &session, u8 *frame)
+{
+	PlayerMessage message;
+	if (!TakePlayerMessage(message))
+		return 0;
+	// a push message (2) of the kind onGlobalInstantMessage: the sender's user ID and name, and the message
+	Out out{frame + 9, 0, frameLimit - 5};
+	out.U32(0xDEADBEEF);
+	out.Byte(2);
+	out.Byte(core::typeUInt32);
+	out.U32(0x15);
+	out.Byte(10);
+	out.U64(message.sender);
+	out.Byte(16);
+	out.Text(message.name);
+	out.Byte(0);
+	out.Byte(19);
+	out.Byte(core::typeUInt32);
+	out.U32(sizeof(message.data));
+	out.Bytes(message.data, sizeof(message.data));
+	Trace("T6 Demonware: a message from another player\n");
+	return Seal(session, frame, out);
 }
 }  // namespace LocalService
 #endif

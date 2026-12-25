@@ -133,9 +133,19 @@ static_assert(sizeof(DynEntityPose) == 0x20, "DynEntityPose (Store)");
 static_assert(__builtin_offsetof(DynEntityPose, origin) == 0x10, "DynEntityPose.origin");
 static_assert(__builtin_offsetof(DynEntityPose, radius) == 0x1C, "DynEntityPose.radius");
 
+// The map's entities as text
+struct MapEnts
+{
+	const char *name;
+	const char *entityString;
+	int numEntityChars;
+};
+
 struct clipMap_t
 {
-	unsigned char unknown0[0x1B0];
+	unsigned char unknown0[0x148];
+	MapEnts *mapEnts;
+	unsigned char unknown150[0x1B0 - 0x150];
 	unsigned short originalDynEntCount;
 	unsigned short dynEntCount[4];
 	unsigned char unknown1BA[0x1C0 - 0x1BA];
@@ -149,6 +159,7 @@ struct clipMap_t
 	void *ropes;
 	unsigned int checksum;
 };
+static_assert(__builtin_offsetof(clipMap_t, mapEnts) == 0x148, "clipMap_t.mapEnts (Store)");
 static_assert(__builtin_offsetof(clipMap_t, originalDynEntCount) == 0x1B0, "clipMap_t.originalDynEntCount (Store)");
 static_assert(__builtin_offsetof(clipMap_t, dynEntCount) == 0x1B2, "clipMap_t.dynEntCount (Store)");
 static_assert(__builtin_offsetof(clipMap_t, dynEntDefList) == 0x1C0, "clipMap_t.dynEntDefList (Store)");

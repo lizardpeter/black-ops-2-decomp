@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tools/assets/zombies_dlc5.py: the pack's list of image files under the zone's new name, on a made-up zone.
+"""tools/assets/zombies_dlc5.py: the pack's list of image files under the zone's new name, on a made-up x86 zone.
 
     python tests/assets/test_zombies_dlc5.py
 """
@@ -18,8 +18,8 @@ KEY = 0x1234567
 def zone(name, key, body=b'other assets'):
     """A zone that ends with a KeyValuePairs: its name, count and pairs (key, zone name's hash, value), all in place."""
     text = name.encode() + b'\0'
-    pairs = b''.join(struct.pack('<IIQ', KEY + i, key, IN_PLACE) for i in range(len(FILES)))
-    rest = body + struct.pack('<QIIQ', IN_PLACE, len(FILES), 0, IN_PLACE) + text + pairs + b''.join(
+    pairs = b''.join(struct.pack('<3I', KEY + i, key, IN_PLACE) for i in range(len(FILES)))
+    rest = body + struct.pack('<3I', IN_PLACE, len(FILES), IN_PLACE) + text + pairs + b''.join(
         f.encode() + b'\0' for f in FILES)
     blocks = [0, 7, 0, 0, 0, 100 + (len(text) + 3 & ~3), 9, 0]
     return struct.pack('<II8I', len(rest), 5, *blocks) + rest

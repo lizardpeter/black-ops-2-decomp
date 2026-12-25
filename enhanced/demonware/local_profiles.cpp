@@ -11,6 +11,7 @@
 //   (2) IDs, answered with every ID and its total, 0 for one nobody has counted. The game asks for all of its counters.
 //
 // Both are kept with the fileshare's files, as `publicprofile` and `counters`. The players here are the local one.
+// An online server (P0181) gets a copy of the profile and has the other players'.
 #if defined(T6_STORE) || defined(T6_HOST_TEST)
 #include "enhanced/local_service_core.h"
 
@@ -157,9 +158,27 @@ unsigned Totals(In in, Reply &r)
 }
 }  // namespace
 
+// Whether only the player's own profile is asked for. That is never the server's to answer: with "none", the client
+// would start a new one.
+bool OnlyOwn(In in)
+{
+	while (in.ok && in.n && *in.p == typeUInt64)
+		if (!IsLocalUser(in.UInt64()))
+			return false;
+	return true;
+}
+
+void ReloadProfile() { s_loaded = false; }
+
 void ProfileTask(u8 task, const u8 *p, unsigned n, Reply &r)
 {
 	const In in{p, n};
+	if (task == 1 && !OnlyOwn(in))
+	{
+		if (AccountTask(8, task, p, n, r) && r.status == BD_NO_ERROR)
+			return;
+		r.status = BD_NO_ERROR, r.count = 0, r.results.size = 0;
+	}
 	Lock();
 	Load();
 	switch (task)
@@ -169,6 +188,8 @@ void ProfileTask(u8 task, const u8 *p, unsigned n, Reply &r)
 	default: r.status = BD_SERVICE_NOT_AVAILABLE;
 	}
 	Unlock();
+	if (task == 3 && !r.status)
+		OnlineFileChanged(fileshareFiles, profileName, 0);
 	if (r.status)
 		r.count = 0;
 }

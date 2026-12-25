@@ -1,6 +1,7 @@
 // tests/demonware: the local Demonware service's protocol core (enhanced/demonware/local_service.cpp) built for the
 // host, with its platform functions supplied by test_local_service.py through these callbacks.
 #include "enhanced/local_service.h"
+#include "enhanced/local_service_core.h"
 
 #include <cstdlib>
 #include <cstring>
@@ -35,6 +36,8 @@ static FolderFn s_folder;
 static LocationFn s_location;
 static AccountWriteFn s_writeAccount;
 static NameFn s_name;
+static bool s_online;  // an online server that answers
+static std::string s_asked, s_answer;
 
 extern "C" void Setup(DesFn des, HmacFn hmac, IvFn iv, RandomFn random, ClockFn clock, TraceFn trace, ReadFn read,
                       WriteFn write, FolderFn folder, LocationFn location, AccountWriteFn writeAccount, NameFn name)
@@ -52,6 +55,29 @@ bool TripleDesCbc(bool encrypt, const u8 key[keySize], const u8 iv[8], u8 *data,
 }
 bool HmacSha1(const u8 *key, unsigned n, const u8 *data, unsigned size, u8 out[20]) { return s_hmac(key, n, data, size, out); }
 void InitialVector(unsigned seed, u8 iv[24]) { s_iv(seed, iv); }
+// no online server unless TestOnline says so; the account's tasks are in tests/enhanced/test_online_account.py
+bool OnlineTask(u8 service, u8 task, const u8 *p, unsigned n, core::Reply &r)
+{
+	if (!s_online)
+		return false;
+	s_asked = std::string{char(service), char(task)} + std::string(reinterpret_cast<const char *>(p), n);
+	memcpy(&r.status, s_answer.data(), 4);
+	memcpy(&r.count, s_answer.data() + 4, 4);
+	r.results.Bytes(s_answer.data() + 8, unsigned(s_answer.size() - 8));
+	return true;
+}
+bool AccountTask(u8, u8, const u8 *, unsigned, core::Reply &) { return false; }
+bool OnlineServer() { return false; }
+static PlayerMessage s_message;  // the one that waits, when it has a sender
+bool TakePlayerMessage(PlayerMessage &message)
+{
+	message = s_message;
+	s_message.sender = 0;
+	return message.sender != 0;
+}
+void OnlineFileChanged(const char *, const char *, u8) {}
+void OnlineFileFlush(const char *, const char *) {}
+int OnlineFileFetch(u64, const char *, const char *, u8 *, unsigned) { return -1; }
 bool Random(u8 *out, unsigned size) { return s_random(out, size); }
 u64 UnixTime() { return s_clock(0); }
 u64 MonotonicMs() { return s_clock(1); }
@@ -150,6 +176,14 @@ extern "C" unsigned TestFileshareHttp(const char *url, const u8 *body, unsigned 
 extern "C" unsigned long long TestAccountUserId() { return LocalService::AccountUserId(); }
 extern "C" void TestForgetAccount() { LocalService::ForgetAccount(); }
 
+// from here on an online server answers this (its status, count and results), or with none there is no server
+extern "C" void TestOnline(const char *answer, unsigned size)
+{
+	s_online = answer != nullptr;
+	s_answer.assign(answer ? answer : "", answer ? size : 0);
+}
+extern "C" unsigned TestOnlineAsked(char *out, unsigned capacity) { return unsigned(s_asked.copy(out, capacity)); }
+
 extern "C" unsigned TestMotdImage(u8 *out, unsigned capacity) { return LocalService::MotdImage(out, capacity); }
 
 // a fileshare file's size (copied to out when it fits), or -1 when there is none
@@ -171,4 +205,11 @@ extern "C" int TestHandshake(const u8 *hello, const u8 *frame, unsigned size, Lo
 extern "C" int TestHandleFrame(LocalService::Session *session, const u8 *frame, unsigned size, u8 *reply)
 {
 	return LocalService::HandleFrame(*session, frame, size, reply);
+}
+
+extern "C" int TestPushFrame(LocalService::Session *session, const LocalService::PlayerMessage *message, u8 *frame)
+{
+	if (message)
+		LocalService::s_message = *message;
+	return LocalService::PushFrame(*session, frame);
 }

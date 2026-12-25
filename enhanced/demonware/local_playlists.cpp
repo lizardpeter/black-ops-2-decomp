@@ -37,6 +37,18 @@
 // some member lacks are passed over (1404115C0, 1404116E0), so in multiplayer they are in the one map list, and a
 // lobby without them plays the 14 launch maps. In Zombies a map is a menu item: `dlc N` asks for the pack 2 << N, and
 // `hideifmissingdlc` leaves out what the player doesn't have.
+//
+// The unreleased Zombies maps (docs/enhanced-build.md) are pack 256, `dlc 7`. With them there are 37 categories, more
+// than the original has room for (32, B0215): enhanced/ui/ui_playlists.cpp makes it 64, and 32 supercategories. Their
+// Public Match playlists start with one player too (`rule party_minplayers 1`): this service knows no other sessions,
+// so a lobby that needs a second player never starts.
+//
+// Zombies' last playlists are for up to eight players (P0185): a second entry, "..., 8 Players", behind each map's
+// own, which stays at four (the two longest names are cut: the menu would wrap them into the description). `rule
+// party_maxplayers 8` is all that asks for it; the game takes the match's room from it. A search names its playlist,
+// and players on another version of this file don't match, so everyone in a match has the same number. They keep the
+// default of two players at least. Mob of the Dead and Origins have none: their scripts count more than the others'
+// to four, and have not been checked.
 #if defined(T6_STORE) || defined(T6_HOST_TEST)
 #include "enhanced/local_service.h"
 
@@ -407,7 +419,7 @@ base,dm,1
 
 )";
 
-extern const char playlistsZm[] = R"(version 3
+extern const char playlistsZm[] = R"(version 6
 
 settings
 setdvar tu8_mtx_enabled 1
@@ -508,6 +520,132 @@ dlc 6
 hideifmissingdlc
 name english "Excavation Site 64"
 description english "Excavation Site 64"
+
+supercategory zm_prototype
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Berlin, Germany"
+description english "Berlin, Germany"
+
+supercategory zm_prototype_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Berlin, Germany"
+description english "Berlin, Germany"
+
+supercategory zm_asylum
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Berlin, Germany"
+description english "Berlin, Germany"
+
+supercategory zm_asylum_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Berlin, Germany"
+description english "Berlin, Germany"
+
+supercategory zm_sumpf
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Pacific"
+description english "Pacific"
+
+supercategory zm_sumpf_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Pacific"
+description english "Pacific"
+
+supercategory zm_factory
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Breslau"
+description english "Breslau"
+
+supercategory zm_factory_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Breslau"
+description english "Breslau"
+
+supercategory zm_theater
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Berlin, Germany"
+description english "Berlin, Germany"
+
+supercategory zm_theater_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Berlin, Germany"
+description english "Berlin, Germany"
+
+supercategory zm_pentagon
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Washington, D.C."
+description english "Washington, D.C."
+
+supercategory zm_pentagon_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Washington, D.C."
+description english "Washington, D.C."
+
+supercategory zm_cosmodrome
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Kazakhstan"
+description english "Kazakhstan"
+
+supercategory zm_cosmodrome_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Kazakhstan"
+description english "Kazakhstan"
+
+supercategory zm_temple
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Himalayas"
+description english "Himalayas"
+
+supercategory zm_temple_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Himalayas"
+description english "Himalayas"
+
+supercategory zm_moon
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Area 51 and the Moon"
+description english "Area 51 and the Moon"
+
+supercategory zm_moon_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Area 51 and the Moon"
+description english "Area 51 and the Moon"
 
 category transit
 supercategory zm_transit
@@ -648,6 +786,150 @@ dlc 6
 hideifmissingdlc
 name english "Origins"
 description english "Four soldiers meet the undead at the Excavation Site in 1918."
+
+category default
+supercategory zm_prototype
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Nacht der Untoten"
+description english "A lone bunker, four windows and no way out."
+
+category default_solo
+supercategory zm_prototype_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Nacht der Untoten"
+description english "A lone bunker, four windows and no way out."
+
+category asylum
+supercategory zm_asylum
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Verruckt"
+description english "Two halves of an asylum, and the power to join them."
+
+category asylum_solo
+supercategory zm_asylum_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Verruckt"
+description english "Two halves of an asylum, and the power to join them."
+
+category sumpf
+supercategory zm_sumpf
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Shi No Numa"
+description english "Four huts in a Japanese swamp, and the hounds that hunt in it."
+
+category sumpf_solo
+supercategory zm_sumpf_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Shi No Numa"
+description english "Four huts in a Japanese swamp, and the hounds that hunt in it."
+
+category factory
+supercategory zm_factory
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Der Riese"
+description english "The factory where the teleporters and the Pack-a-Punch were built."
+
+category factory_solo
+supercategory zm_factory_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Der Riese"
+description english "The factory where the teleporters and the Pack-a-Punch were built."
+
+category theater
+supercategory zm_theater
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Kino der Toten"
+description english "An abandoned theater with a teleporter behind the screen."
+
+category theater_solo
+supercategory zm_theater_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Kino der Toten"
+description english "An abandoned theater with a teleporter behind the screen."
+
+category pentagon
+supercategory zm_pentagon
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Five"
+description english "The undead reach the war room under the Pentagon."
+
+category pentagon_solo
+supercategory zm_pentagon_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Five"
+description english "The undead reach the war room under the Pentagon."
+
+category cosmodrome
+supercategory zm_cosmodrome
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Ascension"
+description english "A Soviet launch site, its landers and its gravity."
+
+category cosmodrome_solo
+supercategory zm_cosmodrome_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Ascension"
+description english "A Soviet launch site, its landers and its gravity."
+
+category temple
+supercategory zm_temple
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Shangri-La"
+description english "A shrine in the jungle, full of traps, and not only for the undead."
+
+category temple_solo
+supercategory zm_temple_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Shangri-La"
+description english "A shrine in the jungle, full of traps, and not only for the undead."
+
+category moon
+supercategory zm_moon
+filter playermatch
+dlc 7
+hideifmissingdlc
+name english "Moon"
+description english "From Area 51 to a base without air."
+
+category moon_solo
+supercategory zm_moon_solo
+filter solomatch
+dlc 7
+hideifmissingdlc
+name english "Moon"
+description english "From Area 51 to a base without air."
 
 playlist 1
 name english "TranZit"
@@ -901,6 +1183,390 @@ maxparty 1
 rule party_maxplayers 1
 rule party_minplayers 1
 zm_tomb,zclassic,tomb,1
+
+playlist 29
+name english "Nacht der Untoten"
+description english "A lone bunker, four windows and no way out."
+category default_solo
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_prototype,zclassic,default,1
+
+playlist 30
+name english "Verruckt"
+description english "Two halves of an asylum, and the power to join them."
+category asylum_solo
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_asylum,zclassic,asylum,1
+
+playlist 31
+name english "Shi No Numa"
+description english "Four huts in a Japanese swamp, and the hounds that hunt in it."
+category sumpf_solo
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_sumpf,zclassic,sumpf,1
+
+playlist 32
+name english "Der Riese"
+description english "The factory where the teleporters and the Pack-a-Punch were built."
+category factory_solo
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_factory,zclassic,factory,1
+
+playlist 33
+name english "Kino der Toten"
+description english "An abandoned theater with a teleporter behind the screen."
+category theater_solo
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_theater,zclassic,theater,1
+
+playlist 34
+name english "Five"
+description english "The undead reach the war room under the Pentagon."
+category pentagon_solo
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_pentagon,zclassic,pentagon,1
+
+playlist 35
+name english "Ascension"
+description english "A Soviet launch site, its landers and its gravity."
+category cosmodrome_solo
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_cosmodrome,zclassic,cosmodrome,1
+
+playlist 36
+name english "Shangri-La"
+description english "A shrine in the jungle, full of traps, and not only for the undead."
+category temple_solo
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_temple,zclassic,temple,1
+
+playlist 37
+name english "Moon"
+description english "From Area 51 to a base without air."
+category moon_solo
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 1
+rule party_maxplayers 1
+rule party_minplayers 1
+zm_moon,zclassic,moon,1
+
+playlist 40
+name english "Nacht der Untoten"
+description english "A lone bunker, four windows and no way out."
+category default
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_prototype,zclassic,default,1
+
+playlist 41
+name english "Verruckt"
+description english "Two halves of an asylum, and the power to join them."
+category asylum
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_asylum,zclassic,asylum,1
+
+playlist 42
+name english "Shi No Numa"
+description english "Four huts in a Japanese swamp, and the hounds that hunt in it."
+category sumpf
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_sumpf,zclassic,sumpf,1
+
+playlist 43
+name english "Der Riese"
+description english "The factory where the teleporters and the Pack-a-Punch were built."
+category factory
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_factory,zclassic,factory,1
+
+playlist 44
+name english "Kino der Toten"
+description english "An abandoned theater with a teleporter behind the screen."
+category theater
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_theater,zclassic,theater,1
+
+playlist 45
+name english "Five"
+description english "The undead reach the war room under the Pentagon."
+category pentagon
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_pentagon,zclassic,pentagon,1
+
+playlist 46
+name english "Ascension"
+description english "A Soviet launch site, its landers and its gravity."
+category cosmodrome
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_cosmodrome,zclassic,cosmodrome,1
+
+playlist 47
+name english "Shangri-La"
+description english "A shrine in the jungle, full of traps, and not only for the undead."
+category temple
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_temple,zclassic,temple,1
+
+playlist 48
+name english "Moon"
+description english "From Area 51 to a base without air."
+category moon
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 4
+rule party_maxplayers 4
+rule party_minplayers 1
+zm_moon,zclassic,moon,1
+
+playlist 60
+name english "TranZit, 8 Players"
+description english "Up to eight players in one team. Characters appear twice."
+category transit
+ranked
+maxparty 8
+rule party_maxplayers 8
+zm_transit,zclassic,transit,1
+
+playlist 61
+name english "Survival, 8 Players"
+description english "Up to eight players in one team. Characters appear twice."
+category transit
+ranked
+maxparty 8
+rule party_maxplayers 8
+zm_transit,zstandard,transit,1
+
+playlist 62
+name english "Survival, 8 Players"
+description english "Up to eight players in one team. Characters appear twice."
+category town
+ranked
+maxparty 8
+rule party_maxplayers 8
+zm_transit,zstandard,town,1
+
+playlist 63
+name english "Survival, 8 Players"
+description english "Up to eight players in one team. Characters appear twice."
+category farm
+ranked
+maxparty 8
+rule party_maxplayers 8
+zm_transit,zstandard,farm,1
+
+playlist 64
+name english "Survival, 8 Players"
+description english "Up to eight players in one team. Characters appear twice."
+category nuked
+ranked
+dlc 2
+hideifmissingdlc
+maxparty 8
+rule party_maxplayers 8
+zm_nuked,zstandard,nuked,1
+
+playlist 65
+name english "Die Rise, 8 Players"
+description english "Up to eight players in one team. Characters appear twice."
+category rooftop
+ranked
+dlc 3
+hideifmissingdlc
+maxparty 8
+rule party_maxplayers 8
+zm_highrise,zclassic,rooftop,1
+
+playlist 66
+name english "Buried, 8 Players"
+description english "Up to eight players in one team. Characters appear twice."
+category processing
+ranked
+dlc 5
+hideifmissingdlc
+maxparty 8
+rule party_maxplayers 8
+zm_buried,zclassic,processing,1
+
+playlist 67
+name english "Nacht, 8 Players"
+description english "Up to eight players in one team. Characters appear twice."
+category default
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 8
+rule party_maxplayers 8
+zm_prototype,zclassic,default,1
+
+playlist 68
+name english "Verruckt, 8 Players"
+description english "Up to eight players in one team. Characters appear twice."
+category asylum
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 8
+rule party_maxplayers 8
+zm_asylum,zclassic,asylum,1
+
+playlist 69
+name english "Shi No Numa, 8 Players"
+description english "Up to eight players in one team. Characters appear twice."
+category sumpf
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 8
+rule party_maxplayers 8
+zm_sumpf,zclassic,sumpf,1
+
+playlist 70
+name english "Der Riese, 8 Players"
+description english "Up to eight players in one team. Characters appear twice."
+category factory
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 8
+rule party_maxplayers 8
+zm_factory,zclassic,factory,1
+
+playlist 71
+name english "Kino, 8 Players"
+description english "Up to eight players in one team. Characters appear twice."
+category theater
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 8
+rule party_maxplayers 8
+zm_theater,zclassic,theater,1
+
+playlist 72
+name english "Five, 8 Players"
+description english "Up to eight players in one team. Characters appear twice."
+category pentagon
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 8
+rule party_maxplayers 8
+zm_pentagon,zclassic,pentagon,1
+
+playlist 73
+name english "Ascension, 8 Players"
+description english "Up to eight players in one team. Characters appear twice."
+category cosmodrome
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 8
+rule party_maxplayers 8
+zm_cosmodrome,zclassic,cosmodrome,1
+
+playlist 74
+name english "Shangri-La, 8 Players"
+description english "Up to eight players in one team. Characters appear twice."
+category temple
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 8
+rule party_maxplayers 8
+zm_temple,zclassic,temple,1
+
+playlist 75
+name english "Moon, 8 Players"
+description english "Up to eight players in one team. Characters appear twice."
+category moon
+ranked
+dlc 7
+hideifmissingdlc
+maxparty 8
+rule party_maxplayers 8
+zm_moon,zclassic,moon,1
 )";
 }  // namespace LocalService
 #endif
