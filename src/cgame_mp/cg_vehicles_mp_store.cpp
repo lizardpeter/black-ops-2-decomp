@@ -52,4 +52,13 @@ void CG_BuildItemList(LocalClientNum_t localClientNum, const snapshot_s *nextSna
 			cg_itemEntities[cg_itemEntityCount++] = cent;
 	}
 }
+
+// 004C0910  cgame_mp/cg_vehicles_mp.cpp:39 (140169A80): of a player's entity, in the game this thread works on
+clientInfo_t *ClientInfoForEntity(LocalClientNum_t localClientNum, int entNum)
+{
+	const centity_t *cent = CG_GetEntity(localClientNum, entNum);
+	if (cent->nextState.eType != ET_PLAYER)
+		return nullptr;
+	return &bgs->clientinfo[cent->nextState.clientNum];
+}
 #endif

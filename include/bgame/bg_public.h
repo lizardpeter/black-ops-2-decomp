@@ -247,7 +247,8 @@ struct playerState_s
 	int meleeChargeTime;
 	unsigned char unknown53C[0x548 - 0x53C];
 	unsigned int perks[2];
-	unsigned char unknown550[0x570 - 0x550];
+	int actionSlotType[4];  // ActionSlotType: 1 a weapon (actionSlotParam), 2 the weapon's other mode, 3 night vision
+	int actionSlotParam[4];  // ActionSlotParam: a Weapon
 	Weapon inventoryWeapon;
 	unsigned char unknown574[0x580 - 0x574];
 	int weapAnim;

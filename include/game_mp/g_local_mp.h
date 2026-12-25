@@ -155,7 +155,8 @@ struct entityState_s
 	LerpEntityState lerp;
 	int time2;
 	unsigned int loopSoundId;
-	unsigned char unknown88[0x90 - 0x88];  // solid, renderOptions
+	int solid;                       // its box in three bytes, 0xFFFFFF for a brush model
+	unsigned char unknown8C[0x90 - 0x8C];  // renderOptions
 	union
 	{
 		unsigned char hardlineTeam;        // un2.hardline.team; a script mover's killcam field of view
@@ -194,7 +195,8 @@ struct entityState_s
 	short groundEntityNum;
 	short index;
 	short otherEntityNum;
-	unsigned char unknownE0[0xE4 - 0xE0];
+	unsigned char unknownE0[0xE2 - 0xE0];
+	short enemyModel;  // of cgs_t.gameModels
 	Weapon weapon;
 	unsigned char unknownE8[0xEE - 0xE8];
 	short loopSoundFade;

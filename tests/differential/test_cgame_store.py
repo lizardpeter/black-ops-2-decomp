@@ -312,7 +312,8 @@ CASES = [
     *(fixed(n, [0], setup=screen) for n in ("CG_ClearBurn", "CG_ClearElectrified")),
     fixed("CG_Blur", [0, one_of(0, 500), "f", one_of(0, 1), one_of(0, 1, 2)], setup=screen, imports={"winmm.dll!timeGetTime": (clock, 0)}),
     fixed("DynEntCl_TurnOffLight", [P], setup=constraints),
-    fixed("DynEntCl_Enable", [one_of(0, 1, 5, 0x103, 0x104, 0x108), one_of(0, 1)], setup=dynent_lists),
+    fixed("DynEntCl_Enable", [one_of(0, 1, 5, 0x103, 0x104, 0x108), one_of(0, 1)], setup=dynent_lists,
+          observe={"DynEntCl_Unlink": "hi"}),  # an unsigned short: the callee reads cx
     fixed("DynEntCl_EventNeedsProcessed", [one_of(0, 0, 1, -1), one_of(0, 1, 2, 3)], setup=events),
     fixed("SND_CommandPush", [P], setup=queue, imports=with_sections()),
     fixed("SND_FindAliasId", [one_of(b"mpl_kill_alert\0", b"\0", b"A\0", b"wpn_AK47 \0", 0)]),

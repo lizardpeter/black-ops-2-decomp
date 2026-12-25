@@ -5,7 +5,7 @@
 // the original's too, however odd it reads. Where a comparison is written !(a >= b), a number that isn't one counts as less.
 #define T6_SOURCE "cgame/cg_scr_main.cpp"
 #ifdef T6_STORE
-#include "cgame/cg_script_store.h"
+#include "cgame/cg_scr_commands_store.h"
 #include "clientscript/cscr_internal_store.h"
 
 #include "game/g_scr_main_store.h"
@@ -48,13 +48,6 @@ enum msgLocErrType_t
 const char *SEH_LocalizeTextMessage(const char *pszInputBuffer, const char *pszMessageType, msgLocErrType_t errType);
 bool SEH_ReplaceDirective(LocalClientNum_t localClientNum, unsigned int *searchPos, unsigned int *dstLen, char *const dstString,
                           unsigned int size);
-struct surfaceName_t  // name made up: what a surface type is called, and what the map's compiler makes of it
-{
-	const char *name;
-	unsigned int unknown8[4];
-};
-static_assert(sizeof(surfaceName_t) == 0x18, "surfaceName_t (Store)");
-extern surfaceName_t store_surfaceNames[];  // name made up; the first type, 0, has no entry
 
 // universal/com_math.cpp's random numbers, as the client's scripts draw them (the server's have their own holdrand)
 extern unsigned int com_math_holdrand __asm__("t6s@universal/com_math.cpp@@holdrand");
@@ -1173,5 +1166,28 @@ void CScr_SetAnimTime(scr_entref_t entref)
 	if (time == 1.0f && (entry->numAnims ? (entry->animParent.flags & 1) != 0 : entry->parts->bLoop))  // XAnimIsLooped, inlined
 		Scr_ParamError(SCRIPTINSTANCE_CLIENT, 1, "cannot set time 1 on looping animation");
 	XAnimSetTime(tree, animIndex, time, -1);
+}
+
+extern cent_field_s cent_customdynentfields[];  // name made up: CScr_AddFieldsForDynEntity's table
+void Scr_SetClassMap(scriptInstance_t inst, unsigned int classnum);
+void Scr_AddClassField(scriptInstance_t inst, unsigned int classnum, const char *name, unsigned int offset);
+void Scr_AddFields(scriptInstance_t inst, const char *path, const char *extension);
+void CScr_AddFieldsForEntity();
+
+enum
+{
+	CLASS_NUM_COUNT = 6,
+	CLASS_NUM_DYNENT = 4,  // descriptive
+};
+
+// 004A1590  cgame/cg_scr_main.cpp:16697 (1401493B0; CScr_AddFieldsForDynEntity inlined)
+void CScr_PostLoadScripts()
+{
+	for (unsigned int classnum = 0; classnum < CLASS_NUM_COUNT; ++classnum)
+		Scr_SetClassMap(SCRIPTINSTANCE_CLIENT, classnum);
+	CScr_AddFieldsForEntity();
+	for (const cent_field_s *f = cent_customdynentfields; f->name; ++f)
+		Scr_AddClassField(SCRIPTINSTANCE_CLIENT, CLASS_NUM_DYNENT, f->name, static_cast<unsigned short>(f - cent_customdynentfields));
+	Scr_AddFields(SCRIPTINSTANCE_CLIENT, "radiant", "txt");
 }
 #endif

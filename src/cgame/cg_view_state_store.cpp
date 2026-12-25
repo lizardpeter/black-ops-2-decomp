@@ -70,4 +70,17 @@ SndEntHandle CG_SndEntHandle(LocalClientNum_t localClientNum, int entIndex)
 	             (cent->nextState.lerp.useCount & 0x1F) << 12 | (static_cast<unsigned int>(entIndex) & 0xFFF);
 	return ent;
 }
+
+// 14018E600, name made up: whether what the view is locked to is a weapon of guidedMissileType 2, not
+// CG_RenderPlayerFromMissilePOV as the matcher has it
+bool CG_ViewLockedToGuidedMissile(LocalClientNum_t localClientNum)
+{
+	const playerState_s *ps = &cgArray->predictedPlayerState;
+	if (!(ps->eFlags2 & 0x10000000) || ps->viewlocked_entNum == ENTITYNUM_NONE)
+		return false;
+	const centity_t *cent = CG_GetEntity(localClientNum, ps->viewlocked_entNum);
+	if (!(cent->packed_bits[0] & 2) || !cent->nextState.weapon.weaponData || !cent->nextState.weapon.weaponIdx)
+		return false;
+	return bg_weaponVariantDefs[cent->nextState.weapon.weaponIdx]->weapDef->guidedMissileType == 2;
+}
 #endif
