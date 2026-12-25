@@ -58,6 +58,20 @@ The plan, on the decoupled tick loop (commands at 5 ms whatever the frame rate):
 - `sv_clientFpsLimit` stays honoured: it is the server's rule. With fixed 5 ms commands its reason (frame-rate
   physics) no longer applies, so it can be applied to rendering only, or left for server owners to drop.
 
+## 100 ticks a second as the default (P0163; still to do)
+
+The whole game runs on one 100 Hz tick when the host sets `sv_snapshotRate 100` ([tick-rate.md](tick-rate.md)). It is off
+by default, 20, until these are done:
+
+- [ ] **Play the newest main at 100.** The last build played at 100 is `df1947fd`. Online parties, accounts and
+  eight-player Zombies were merged after it; Multiplayer and Zombies, on both renderers, have to be played with them.
+- [ ] **Eight players in Zombies at 100:** the host's cost was measured with one player (1.4 ms of each 10 ms tick at
+  round 20, on a slow test machine).
+- [ ] **A person playing on a real graphics card.** So far scripts and bots played, at a few frames a second.
+- [ ] **An online match between two PCs,** both with P0171 (the client keeps 128 snapshots).
+- [ ] **A fresh package** from that main.
+- [ ] Then make 100 the default.
+
 ## The "connection interrupted" warning (B0001)
 
 Found and recorded: the warning counts commands, not time. `CG_DrawDisconnect` shows it when the usercmd from 127

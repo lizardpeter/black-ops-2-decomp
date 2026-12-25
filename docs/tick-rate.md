@@ -211,6 +211,8 @@ Still to do before 100 can be the default:
 - **People playing it.** The matches above were played by scripts and bots, on a software renderer at a few frames a
   second. How it feels, and two machines over the internet, are untested.
 
+The whole list is in [roadmap.md](roadmap.md#100-ticks-a-second-as-the-default-p0163-still-to-do).
+
 ## The other players of an online session (P0170)
 
 P0060's rounds skip a player whose `nextSnapshotTime` hasn't come. For anyone but the host of an online session, three
