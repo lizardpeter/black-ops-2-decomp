@@ -351,7 +351,7 @@ def brief(data):
 
 
 FREES = {"SL_FreeString": called(b"free string", *"iqi")}
-GETS = {"SL_GetStringOfSize": lambda mu: (record(b"string", brief(bytes(mu.mem_read(argument(mu, 0), 1 + (argument(mu, 2) & 0xFFFF)))), argument(mu, 1) & 0xFFFFFFFF,
+GETS = {"SL_GetStringOfSize": lambda mu: (record(b"string", brief(bytes(mu.mem_read(argument(mu, 0), argument(mu, 2) & 0xFFFF))), argument(mu, 1) & 0xFFFFFFFF,
                                                  argument(mu, 2) & 0xFFFFFFFF), 77)[1]}
 
 
