@@ -1,4 +1,4 @@
-// win32/win_voice.cpp, groupvoice/record_dsound.cpp and play_dsound.cpp, enhanced (P0103, B0195; P0193): voice chat
+// win32/win_voice.cpp, groupvoice/record_dsound.cpp and play_dsound.cpp, enhanced (P0103, B0195; P0195): voice chat
 // records and plays at 48 kHz, starts playing sooner, and goes through WASAPI instead of DirectSound.
 //
 // The original opens the microphone and every player's playback buffer at 16 kHz, and lets a player's sound build up to

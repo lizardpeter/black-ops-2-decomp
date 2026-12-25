@@ -2,7 +2,7 @@
 
 A driver plays the game's part around the whole voice path, frame by frame on one clock: Voice_Init, the microphone,
 Voice_GetLocalVoiceData, and on the other side Voice_IncomingVoiceData_Platform and Sound_SampleFrame. In the enhanced
-build (P0191) the driver is the sound devices' threads too: it hands VoiceMic_Capture what the microphone hears and
+build (P0195) the driver is the sound devices' threads too: it hands VoiceMic_Capture what the microphone hears and
 keeps what VoiceMixer_Render plays, 2 ms at a time (the threads themselves: test_voice_wasapi.py). For the original it
 stands in for DirectSound: a capture buffer it fills, and a playback buffer per player, whose cursor it moves and whose
 sound it keeps. Only CL_WriteVoicePacket is stood in for: it hands over the messages. The same driver runs the

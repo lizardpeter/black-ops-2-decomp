@@ -283,7 +283,7 @@ The [patch ledger](records/patches.tsv) lists the affected builds, functions and
 | [P0102](tests/enhanced/test_voice_path.py) | **Voice codec** | Opus at 48 kHz and 64 kbit/s instead of Speex, with a decoder for each player and lost packets made up for. |
 | [P0103](tests/enhanced/test_voice_path.py) | **Voice delay** | Send each frame at once and buffer less: 86 ms from microphone to speaker in the test instead of 229, before the network. |
 | [P0194](tests/enhanced/test_sound_output.py) | **Sound through WASAPI** | Give the game's mixed sound to `IAudioClient3` instead of XAudio2, with 11 ms waiting instead of up to 32, and follow device changes. |
-| [P0193](tests/enhanced/test_voice_wasapi.py) | **Voice through WASAPI** | Play and record with `IAudioClient3`'s shortest buffer instead of DirectSound, on threads of its own. |
+| [P0195](tests/enhanced/test_voice_wasapi.py) | **Voice through WASAPI** | Play and record with `IAudioClient3`'s shortest buffer instead of DirectSound, on threads of its own. |
 | [P0104](tests/enhanced/test_flac.py) | **Streamed sound** | Decode music and other streamed sounds with FLAC 1.5.0 instead of 1.2.1, sample for sample the same. |
 | [P0141](tests/enhanced/test_vpx.py) | **Movies and video stream** | Play and encode VP8 with libvpx 1.17.0 instead of 1.1.0: the same pictures, and faster encoding. |
 | [P0142](tests/enhanced/test_jpeg.py) | **JPEG pictures** | Read and write JPEG with libjpeg-turbo 3.2.2: progressive pictures load, and odd widths are no longer slanted. |
@@ -395,7 +395,7 @@ These are development goals. The [full roadmap](docs/roadmap.md) separates plann
 | **In progress** | [Profiles](docs/roadmap.md#player-profile-in-progress) | Connect local storage to rank, XP, prestige, calling cards, emblems and clan tags. |
 | **Planned** | [Security](docs/security.md) | Add validation and regression tests for the remaining snapshot and Theater readers. |
 | **Planned** | [Input and timing](docs/roadmap.md#latency-and-presentation) | Sample mouse rotation closer to submission across the world, weapon and post-processing views. Check movement, physics and effects across frame rates. |
-| **Planned** | [Audio](docs/roadmap.md#audio) | Exclusive playback as an option (shared low-latency WASAPI is in: P0193, P0194). |
+| **Planned** | [Audio](docs/roadmap.md#audio) | Exclusive playback as an option (shared low-latency WASAPI is in: P0195, P0194). |
 | **Planned** | [CPU scheduling](docs/roadmap.md#threading) | Profile main-thread stalls and worker utilization before scaling worker counts with CPU cores. |
 | **Long term** | [Networking](docs/tick-rate.md) | Evaluate a lower interpolation margin and a higher simulation rate while preserving script and replay timing. |
 | **Long term** | [Game modules](docs/roadmap.md#one-executable-for-mp-zm-and-campaign-open) | Reconstruct Multiplayer, Zombies and Campaign behind one executable. Explore a [subsystem-by-subsystem Rust port](docs/roadmap.md#rust-rewrite) against the verified C++ implementation. |

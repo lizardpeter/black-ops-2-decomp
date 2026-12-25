@@ -354,7 +354,7 @@ game sends to directly, headers included.
 of 229: frames are sent as they are made instead of ten at a time, and playback starts with 80 ms waiting instead of 187.
 The old sound the original repeated for a moment when a voice ran out is gone.
 
-**P0191, voice goes through WASAPI.** The original plays and records voice with DirectSound, which Windows has passed on
+**P0195, voice goes through WASAPI.** The original plays and records voice with DirectSound, which Windows has passed on
 to WASAPI since Vista with a buffer of its own in between. The enhanced build opens the devices itself, with
 `IAudioClient3` and the shortest period the driver has (often 2.67 ms), or `IAudioClient`'s usual 10 ms where there is
 none. Playback and the microphone have a thread each, so a slow frame no longer interrupts a voice. Changing the default
