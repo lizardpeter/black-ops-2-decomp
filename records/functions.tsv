@@ -5586,4 +5586,34 @@ t6zm_msstore	140490A10	matches	src/webm/webm_stream_store.cpp	WebMRTEnc_DisableA
 t6mp_msstore	1403DBE50	matches	src/server/sv_snapshot_send_store.cpp	SV_SendMessageToClient; tests/differential/test_sv_snapshot_send.py
 t6zm_msstore	1403DBFD0	matches	src/server/sv_snapshot_send_store.cpp	SV_SendMessageToClient; the same code as Store MP 1403DBE50 (tools/match/twins.py)
 t6mp_msstore	1403E0CA0	matches	src/server/sv_snapshot_send_store.cpp	SV_RateMsec; tests/differential/test_sv_snapshot_send.py
+t6mp_msstore	1401A2C30	matches	src/client/cl_gamepad_store.cpp	CL_GamepadAxisValue; tests/differential/test_client_party_store.py
+t6mp_msstore	1401A3350	matches	src/client_mp/cl_input_mp_store.cpp	CL_FinishMove; tests/differential/test_client_party_store.py
+t6mp_msstore	1401A4DF0	matches	src/client/cl_keys_store.cpp	Message_Key; tests/differential/test_client_party_store.py
+t6mp_msstore	1401A4F30	matches	src/client/cl_keys_store.cpp	Key_StringToKeynum; tests/differential/test_client_party_store.py
+t6mp_msstore	1401A8160	matches	src/client/cl_main_store.cpp	CL_Snd_Restart_f; tests/differential/test_client_party_store.py
+t6mp_msstore	1401A9120	matches	src/client/cl_main_store.cpp	CL_Live_SessionUpdate; tests/differential/test_client_party_store.py
+t6mp_msstore	1401A9280	matches	src/client/cl_main_store.cpp	CL_AnimateUI_f; tests/differential/test_client_party_store.py
+t6mp_msstore	1401B50B0	matches	src/client_mp/cl_main_mp_store.cpp	CL_ShouldAllowInGameMenu; tests/differential/test_client_party_store.py
+t6mp_msstore	1401B5120	matches	src/client_mp/cl_main_mp_store.cpp	CL_ToggleMenu; tests/differential/test_client_party_store.py
+t6mp_msstore	1401B6400	matches	src/client/cl_migration_store.cpp	SendToHost; tests/differential/test_client_party_store.py
+t6mp_msstore	1401B6B00	matches	src/client/cl_migration_store.cpp	HandleSaveDataMsg; tests/differential/test_client_party_store.py
+t6mp_msstore	1401B6BF0	matches	src/client/cl_migration_store.cpp	HandlePingMsg; tests/differential/test_client_party_store.py
+t6mp_msstore	1401B6DF0	matches	src/client/cl_migration_store.cpp	HandlePingAckMsg; tests/differential/test_client_party_store.py
+t6mp_msstore	1401B6EB0	matches	src/client/cl_migration_store.cpp	HandleHeaderMsg; tests/differential/test_client_party_store.py
+t6mp_msstore	1401B7D00	matches	src/client_mp/cl_milestone_store.cpp	CL_FindChallegeRowForWeaponOption; tests/differential/test_client_party_store.py
+t6mp_msstore	1401B91F0	matches	src/client_mp/cl_parse_mp.cpp	CL_CopyOldEntity; tests/differential/test_client_party_store.py
+t6mp_msstore	1401BA0C0	matches	src/client/cl_parse.cpp	StoreConfigString; tests/differential/test_client_party_store.py
+t6mp_msstore	1401BB110	matches	src/client_mp/cl_parse_mp.cpp	CL_DeltaEntity; tests/differential/test_client_party_store.py
+t6mp_msstore	1401BFC10	matches	src/client_mp/cl_voice_store.cpp	Session_GetUsersAtAddress; tests/differential/test_client_party_store.py
+t6mp_msstore	1401C0080	matches	src/client_mp/cl_voice_store.cpp	Session_GetLocalhostUsers; tests/differential/test_client_party_store.py
+t6mp_msstore	1401C0380	matches	src/client_mp/cl_voice_store.cpp	Party_SetVoiceConnectivityBits; tests/differential/test_client_party_store.py
+t6mp_msstore	1401C28B0	matches	src/client_mp/cl_voice_store.cpp	CL_VoiceTransmit; tests/differential/test_client_party_store.py
+t6mp_msstore	1401C39B0	matches	src/client/con_channels_store.cpp	Con_OpenChannel; tests/differential/test_client_party_store.py
+t6mp_msstore	1401C3CD0	matches	src/client/con_channels_store.cpp	Con_InitChannelsForDestFromList; tests/differential/test_client_party_store.py
+t6mp_msstore	1401C3F10	matches	src/client/con_channels_store.cpp	Con_InitGameMsgChannels; tests/differential/test_client_party_store.py
+t6mp_msstore	1401C6940	matches	src/client_mp/party_store.cpp	Party_ReAddAllPlayers; tests/differential/test_client_party_store.py
+t6mp_msstore	1401C85F0	matches	src/client_mp/party_store.cpp	Party_FindMember; tests/differential/test_client_party_store.py
+t6mp_msstore	1401C86B0	matches	src/client_mp/party_store.cpp	Party_FindMember; tests/differential/test_client_party_store.py
+t6mp_msstore	1401C8E60	matches	src/client_mp/party_store.cpp	Party_SetGameTypeName; tests/differential/test_client_party_store.py
+t6mp_msstore	1401EC610	matches	src/client_mp/partymigrate.cpp	PartyMigrate_IsEnabled; tests/differential/test_client_party_store.py
 t6zm_msstore	1403E0E10	matches	src/server/sv_snapshot_send_store.cpp	SV_RateMsec; the same code as Store MP 1403E0CA0 (tools/match/twins.py)

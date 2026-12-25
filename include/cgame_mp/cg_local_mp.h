@@ -45,7 +45,10 @@ struct refdef_t
 	vec4_t genericSceneVector[4];  // genericSceneVector0 .. genericSceneVector3
 	unsigned char unknown2C4[0x2F0 - 0x2C4];
 	ScreenFx flameFx;
-	unsigned char unknown31C[0xE90 - 0x31C];
+	ScreenFx waterSheetingFx;
+	unsigned char unknown348[0xE88 - 0x348];
+	float poisonCurAmountTarget;  // GfxPoison poisonFx: curAmountTarget, curAmount
+	float poisonCurAmount;
 	ScreenFx electrifiedFx;
 	unsigned char unknownEBC[0x16E22 - 0xEBC];
 	unsigned short worldFogMode;
@@ -186,7 +189,9 @@ struct cg_t
 	char scriptMainMenu[0x100];  // 0x6A434, there too
 	unsigned char unknown6A534[0x6A53C - 0x6A534];
 	int teamScores[10];  // 0x6A53C
-	unsigned char unknown6A564[0x6A640 - 0x6A564];
+	unsigned char unknown6A564[0x6A638 - 0x6A564];
+	int matchUIVisibilityFlags;                  // 0x6A638 (CL_ShouldAllowInGameMenu 1401B50B0)
+	unsigned int talkFlags;
 	objectiveMapInfo_t objectiveMapInfo[64][2];  // 0x6A640: the server's objectives, then the client scripts' 32
 	objective_t clientObjectives[32];            // 0x6AE40
 	int bombTimer[2];  // 0x6B440, GetBombTime 1404489C0
@@ -202,7 +207,9 @@ struct cg_t
 	int waterDropCount;  // 0x6B664
 	int waterDropStartTime;
 	int waterDropStopTime;
-	unsigned char unknown6B670[0x6B69C - 0x6B670];  // weaponIdleTime ..
+	unsigned char unknown6B670[0x6B67C - 0x6B670];  // weaponIdleTime ..
+	int v_dmg_time;     // Demo_SetupForPlayerSwitch 1405E09F0
+	unsigned char unknown6B680[0x6B69C - 0x6B680];
 	vec3_t kickAVel;    // 0x6B69C, CG_KickAngles 14016B0A2: degrees a second
 	vec3_t kickAngles;  // 0x6B6A8, 14016B189: the view's kick, part of the commands' angles
 	unsigned char unknown6B6B4[0x6B714 - 0x6B6B4];  // offsetAngles .. viewModelAxis

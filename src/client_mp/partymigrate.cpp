@@ -144,4 +144,14 @@ void PartyMigrate_CheckBeforeContinuingToHost(PartyData_s *party)
 	LUI_ClosePopup(localClientNum, "popup_xboxlive_lobbyended");
 	UI_OpenMenu(localClientNum, "popup_xboxlive_partyended");
 }
+
+extern const dvar_t *party_dedicatedOnly;
+extern const dvar_t *partymigrate_disabled;
+
+// 0052EC20  client_mp/partymigrate.cpp:257 (1401EC610): in a public match's game lobby
+bool PartyMigrate_IsEnabled(PartyData_s *party)
+{
+	return Com_SessionMode_IsPublicOnlineGame() && party->partyId != 1 && !Store_DvarGetBool(party_dedicatedOnly) &&
+		!Store_DvarGetBool(partymigrate_disabled);
+}
 #endif

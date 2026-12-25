@@ -14,6 +14,7 @@ enum SndCommandType : int  // the ones used here so far
 	SND_COMMAND_SET_PLAYBACK_PITCH_RATE = 0x11,
 	SND_COMMAND_LOAD_PATCH = 0x22,
 	SND_COMMAND_LOAD_GLOBALS = 0x24,
+	SND_COMMAND_RESTART_DRIVER = 0x27,
 	SND_COMMAND_SET_LOOP_STATE = 0x2E,
 };
 union SndEntHandle  // snd.h

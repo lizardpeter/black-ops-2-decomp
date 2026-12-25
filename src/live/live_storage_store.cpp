@@ -538,21 +538,6 @@ TaskRecord *LiveStorage_FileShare_ReadListing(ControllerIndex_t controllerIndex,
 	return LiveStorage_SetupNestedTask(&task_LiveFileShareGetListing, controllerIndex, task, fsTask);
 }
 
-struct fileShareWriteSummaryInfo
-{
-	unsigned long long fileID;
-	int location;
-	const void *summaryData;
-	unsigned int summaryDataSize;
-	const void *metaData;
-	unsigned int metaDataSize;
-	unsigned int numTags;
-	bdTag *tags;
-	void (*successCallback)(ControllerIndex_t controllerIndex, unsigned long long fileID);
-	void (*failureCallback)(ControllerIndex_t controllerIndex);
-};
-static_assert(sizeof(fileShareWriteSummaryInfo) == 0x48, "fileShareWriteSummaryInfo");
-
 // 0076B760  universal/com_shared.cpp:223 (inlined)
 static void Com_RealTime(qtime_s *qtime, bool local) { Com_RealTimeFromTime((int)_time64(nullptr), qtime, local); }
 
