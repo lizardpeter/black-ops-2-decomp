@@ -25,7 +25,10 @@
 // Both are kept with the fileshare's files, as `leaderboards` and `votes`. The players here are the local one, so it
 // is first on every board it has a row on, and a file's votes are its own. An online server (P0181) gets a copy of the
 // first after every write, and answers the reads of the game's own boards with everyone's rows.
+//
+// The rows of a weekly, monthly or daily board go when its period is over (PeriodOver); the server does the same.
 #if defined(T6_STORE) || defined(T6_HOST_TEST)
+#include "enhanced/leaderboards.h"
 #include "enhanced/local_service_core.h"
 
 namespace LocalService
@@ -102,6 +105,17 @@ void Load()
 	for (unsigned i = 0; i < s_file.count; ++i)
 		if (s_file.rows[i].columnCount > maxColumns)
 			s_file.rows[i].columnCount = maxColumns;
+}
+
+// Drops the rows whose week, month or day is over. After Load()
+void DropOld()
+{
+	const u64 now = UnixTime();
+	unsigned kept = 0;
+	for (unsigned i = 0; i < s_file.count; ++i)
+		if (!Leaderboards::PeriodOver(s_file.rows[i].board, s_file.rows[i].written, now))
+			s_file.rows[kept++] = s_file.rows[i];
+	s_file.count = kept;
 }
 
 Row *Find(unsigned board, u64 entity)
@@ -391,6 +405,7 @@ void StatsTask(u8 task, const u8 *p, unsigned n, Reply &r)
 	const In in{p, n};
 	Lock();
 	Load();
+	DropOld();
 	switch (task)
 	{
 	case 1: r.status = Write(in); break;
@@ -435,4 +450,125 @@ void VoteTask(u8 task, const u8 *p, unsigned n, Reply &r)
 }
 }  // namespace core
 }  // namespace LocalService
+
+namespace Leaderboards
+{
+namespace core = LocalService::core;
+
+namespace
+{
+u64 DayMonth(u64 day)  // months since the year 0, from days since 1970 (the civil calendar)
+{
+	const u64 z = day + 719468, era = z / 146097, doe = z - era * 146097;
+	const u64 yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365, doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+	const u64 mp = (5 * doy + 2) / 153, month = mp < 10 ? mp + 3 : mp - 9;
+	return (yoe + era * 400 + (month <= 2)) * 12 + month;
+}
+}  // namespace
+
+bool PeriodOver(unsigned board, u64 written, u64 now)
+{
+	if (board < firstBoard || board >= firstBoard + trackCount * trackStep)
+		return false;
+	const u64 then = written / 86400, today = now / 86400;
+	switch ((board - firstBoard) / trackStep)
+	{
+	case 1:
+	case 4: return (then + 3) / 7 != (today + 3) / 7;  // 1970 began on a Thursday
+	case 2:
+	case 5: return DayMonth(then) != DayMonth(today);
+	case 6:
+	case 7: return then != today;
+	default: return false;
+	}
+}
+
+bool OwnRow(unsigned board, Row &row)
+{
+	row = {};
+	const u64 user = LocalService::AccountUserId();
+	LocalService::Lock();
+	core::Load();
+	core::DropOld();
+	const core::Row *kept = user ? core::Find(board, user) : nullptr;
+	if (kept)
+	{
+		row.entity = kept->entity, row.rating = kept->rating, row.rank = 1;
+		for (unsigned i = 0; i < kept->columnCount && i < unsigned(columnCount); ++i)
+			row.columns[i] = kept->columns[i];
+	}
+	LocalService::Unlock();
+	return kept;
+}
+
+bool KeepRows(const unsigned *boards, const Row *rows, int count)
+{
+	const u64 user = LocalService::AccountUserId();
+	constexpr unsigned rowSize = 5 + 9 + 2 + 9 + columnCount * 5;
+	if (!user || count <= 0)
+		return false;
+	u8 *data = static_cast<u8 *>(LocalService::Allocate(unsigned(count) * rowSize));
+	if (!data)
+		return false;
+	core::Out out{data, 0, unsigned(count) * rowSize};
+	for (int i = 0; i < count; ++i)
+	{
+		core::PutUInt32(out, boards[i]);
+		core::PutUInt64(out, user);
+		out.Byte(core::typeUByte), out.Byte(0);  // they are merged already
+		out.Byte(core::typeInt64), out.U64(u64(rows[i].rating));
+		for (int column : rows[i].columns)
+			out.Byte(core::typeInt32), out.U32(unsigned(column));
+	}
+	core::Reply reply{};
+	if (out.ok)
+		core::StatsTask(1, data, out.size, reply);
+	LocalService::Free(data);
+	return out.ok && !reply.status;
+}
+
+int ReadBoard(unsigned board, Row *rows, int most)
+{
+	constexpr unsigned page = 100, capacity = 64 * 1024;
+	u8 *data = static_cast<u8 *>(LocalService::Allocate(capacity));
+	if (!data)
+		return -1;
+	int count = 0;
+	bool ok = true;
+	for (unsigned got = page; ok && got == page && count < most;)
+	{
+		u8 ask[32];
+		core::Out out{ask, 0, sizeof(ask)};
+		core::PutUInt32(out, board);
+		core::PutUInt64(out, u64(count) + 1);
+		core::PutUInt32(out, page);
+		core::Reply reply{};
+		reply.results = core::Out{data, 0, capacity};
+		core::StatsTask(4, ask, out.size, reply);
+		ok = !reply.status && reply.results.ok;
+		got = reply.count;
+		core::In in{data, reply.results.size};
+		for (unsigned i = 0; ok && i < got && count < most; ++i)
+		{
+			Row &row = rows[count++] = {};
+			row.entity = in.UInt64();
+			const u8 *b = in.Type(core::typeInt64) ? in.Take(8) : nullptr;
+			row.rating = b ? (long long)core::U64(b) : 0;
+			row.rank = in.UInt64();
+			in.String(row.name, sizeof(row.name));
+			in.UInt32();
+			for (int column = 0; in.ok && in.n && *in.p == core::typeInt32; ++column)
+			{
+				in.Type(core::typeInt32);
+				b = in.Take(4);
+				if (b && column < columnCount)
+					row.columns[column] = int(core::U32(b));
+			}
+			ok = in.ok;
+		}
+	}
+	LocalService::Free(data);
+	return ok ? count : -1;
+}
+}  // namespace Leaderboards
 #endif

@@ -103,7 +103,8 @@ only those. There is no asking and accepting: it is meant for a server among fri
 the player cards are the game's own.
 
 **The leaderboards** show everyone on the server. The rows are what the players' games sent, and the server can't check
-that they were really played for.
+that they were really played for. Multiplayer's menus show them from P0190 on. The rows of a week, a month or a day end
+with it: weeks start on Monday, all at midnight UTC.
 
 **The message of the day** is another one with a server than without.
 
