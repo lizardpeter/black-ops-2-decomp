@@ -851,7 +851,14 @@ struct XModel {
     StoreXSurface *surfs;
     Material **materialHandles;
     XModelLodInfo lodInfo[4];
+    unsigned char unknownC0[0x110 - 0xC0];  // collSurfs .. bad
+    struct PhysPreset *physPreset;
+    unsigned char numCollmaps;
+    void *collmaps;
+    struct PhysConstraints *physConstraints;
+    unsigned char unknown130[0x140 - 0x130];
 };
+static_assert(sizeof(XModel)==0x140 && offsetof(XModel,physConstraints)==0x128,"Store XModel");
 static_assert(offsetof(XModel,numsurfs)==0xa && offsetof(XModel,surfs)==0x40 && offsetof(XModel,lodInfo)==0x50,"Store XModel");
 
 

@@ -1192,35 +1192,6 @@ static inline void PC_UnreadLastTokenHandle(int handle)
 	source->tokens = token;
 }
 
-// the lists of a multi: dvars' and profiles' have the same layout
-struct multiDef_s
-{
-	const char *dvarList[32];
-	const char *dvarStr[32];
-	float dvarValue[32];
-	int count;
-	int actionOnEnterPressOnly;
-	int strDef;
-};
-static_assert(sizeof(multiDef_s) == 0x290 && offsetof(multiDef_s, count) == 0x280, "multiDef_s");
-
-struct MenuCell
-{
-	int type;
-	int maxChars;
-	char *stringValue;
-};
-struct MenuRow
-{
-	MenuCell *cells;
-	char *eventName;
-	char *onFocusEventName;
-	bool disableArg;
-	int status;
-	int name;
-};
-static_assert(sizeof(MenuCell) == 0x10 && sizeof(MenuRow) == 0x28, "MenuRow");
-
 struct ItemKeywordHashEntry  // KeywordHashEntry<itemDef_s, 1024, 378>
 {
 	const char *keyword;
