@@ -145,6 +145,7 @@ EFFECT = one_of(*(("q", EFFECTS + 0x110 * i) for i in range(3)))
 
 def busy(mu):
     """Sleep(0): another thread lets go of the effect."""
+    log(struct.pack("<I", mu.reg_read(X.UC_X86_REG_ECX)))
     made["sleeps"] = made.get("sleeps", 0) + 1
     if made["sleeps"] > 1:
         for i in range(3):
@@ -258,7 +259,7 @@ def models(w, rnd):
     for i in range(4):
         at = ENTITIES + ENTITY_SIZE * i
         w.u64(at + 0x310, rnd.choice((0, 0, 0, POOL + 0x4000)))
-        w.write(at + 0x3D0, struct.pack("<I", rnd.choice((0, 0, 4))))
+        w.write(at + 0x3D0, struct.pack("<I", rnd.choice((0, 3, 4))))
         w.write(at + 0x26E, struct.pack("<h", rnd.randrange(4) | rnd.randrange(4) << 4))
         w.write(at + 0x2D0, struct.pack("<hhh", rnd.randrange(3), 0, rnd.choice((0, 40, 41))))
     for i in (0, 1, 2, 40, 41):

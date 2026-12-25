@@ -17,7 +17,7 @@ import test_cgame_parts_store as parts
 import test_script_functions as server
 from auto import POOL
 from test_cg_script_functions import CG, CLIENT, CLIENT_UI, COMMAND, ENTITIES, ENTITY_SIZE, NO_CLIENT, arguments, entity, number
-from test_cgame_store import dvars
+from test_cgame_store import PS, dvars
 from test_script_functions import log, made, numbers
 
 
@@ -112,6 +112,11 @@ def free_camera(w, rnd):
     w.write(0x142653908, bytes([rnd.random() < 0.8]))
     w.u64(0x142653900, client.CG - 0x100000)
     w.write(client.CG - 0x100000 + 0xD4C00, struct.pack("<ii", rnd.choice((2, 2, 2, 0, 1)), rnd.randrange(3)))
+
+
+def eye(w, rnd):
+    w.u64(CG + 0x30, client.SNAPSHOT)
+    w.write(client.SNAPSHOT + 0x10 + 0x208, struct.pack("<f", rnd.choice((60.0, 40.0, 11.0))))
 
 
 def snapshot_values(w, rnd):
@@ -273,7 +278,7 @@ CASES = [
                         "CScrCmd_GetEntNum", "CScr_Show", "CScr_Hide", "CScr_SetForceNotSimple", "CScr_ClearMaterialOverride",
                         "CScr_SetStepTriggerSound", "CScr_ClearStepTriggerSound", "CScr_SetAmbientTrigger")),
     case("CScrCmd_SetViewModelRenderFlag", seeds=150),
-    case("CScrCmd_GetEyeApprox", setup=lambda w, rnd: w.u64(CG + 0x30, client.SNAPSHOT)),
+    case("CScrCmd_GetEyeApprox", setup=eye),
     case("CScr_SetMaterialOverride", fakes={"Com_SurfaceTypeFromName": lambda mu: made["rnd"].choice((-1, 0, 5, 31))}),
     *(case(n, setup=world_models, fakes=arguments(ints=((0, 1, 2, 3),))) for n in ("CScr_HideStaticModel", "CScr_UnhideStaticModel")),
     entity("CScr_SetSonarEnabled"),
@@ -289,7 +294,7 @@ CASES = [
 
     *(case(n, setup=client.sound, fakes=COMMAND) for n in ("CScr_SoundSetMusicState", "CScr_SoundTimescale", "CScr_StopSound")),
     *(case(n, fakes={"Scr_GetFloat": number}) for n in ("CScr_SetHealthSnapshot", "CScr_SetLevelFadeSnapshot")),
-    *(case(n, setup=playbacks, fakes=arguments(ints=((3, 4, 5, 6),))) for n in ("CScr_GetPlaybackTime", "CScr_GetKnownLength")),
+    *(case(n, setup=playbacks, fakes=arguments(ints=((3, 4, 5, 6, 0x12345),))) for n in ("CScr_GetPlaybackTime", "CScr_GetKnownLength")),
 
     *(case(n, **ONE, observe={"Scr_AddVector": "ix"}) for n in ("CScr_GetLocalClientPos", "CScr_GetLocalClientAngles", "CScrCmd_GetCamPosByLocalClientNum",
                                                               "CScrCmd_GetCamAnglesByLocalClientNum")),
@@ -320,8 +325,9 @@ CASES = [
     case("CScr_ArrayRemoveValue", **params(1, 2, 3, 3), fakes={"Scr_GetPointerType": lambda mu: 0x15}),
     case("CScr_ArrayCopy", fakes={"Scr_GetPointerType": lambda mu: 0x15, "AllocVariable": lambda mu: (mu.mem_write(mu.reg_read(X.UC_X86_REG_RDX), struct.pack("<I", 0x1234)), POOL + 0x6000)[1]},
          observe={"AllocVariable": "ix"}),
-    *(case(n, **ONE) for n in ("CScr_ClientHasSnapShot", "CScr_GetServerTime", "CScrCmd_GetWeaponPosFrac", "CScr_AimingAtFriendly", "CScr_IsOnTurret", "CScr_GetLocalPlayer",
+    *(case(n, **ONE) for n in ("CScr_ClientHasSnapShot", "CScr_GetServerTime", "CScrCmd_GetWeaponPosFrac", "CScr_IsOnTurret", "CScr_GetLocalPlayer",
                                "CScr_GetServerVolumetricFogDensity")),
+    case("CScr_AimingAtFriendly", setup=lambda w, rnd: w.write(CG + PS + 0x10, struct.pack("<I", rnd.getrandbits(5))), **ONE),
     case("CScr_ShowUI", setup=menus, fakes=arguments(ints=((0,), (0,), (0, 1)))),
     *(case(n, setup=dvar_names, fakes={"Dvar_ValueToString": value_text, "Dvar_FindMalleableVar": lambda mu: made["rnd"].choice((0, POOL + 0x7000, POOL + 0x7100))},
            observe={"Dvar_ValueToString": "qx"}) for n in ("CScr_GetDebugDvar", "CScr_GetDebugDvarInt", "CScr_GetDebugDvarFloat")),
