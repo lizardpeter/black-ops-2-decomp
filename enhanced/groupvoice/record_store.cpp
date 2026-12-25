@@ -52,7 +52,6 @@ T6_GLOBAL const dvar_t *const sv_voiceQuality;
 T6_GLOBAL float voice_current_voicelevel;  // the last block's average level, for the voice meter
 T6_GLOBAL float voice_current_scaler;      // winvoice_mic_scaler's value, kept by Voice_GetLocalVoiceData
 T6_GLOBAL int g_encoder_quality;
-T6_GLOBAL short partial_audio_buffer[0x1000];
 T6_GLOBAL int samples_in_partial_audio_buffer;
 extern kbutton_t playersKb[1][NUM_BUTTONS] __asm__("t6s@client/cl_input.cpp@@playersKb");
 extern WebMStream *store_webmStream;  // 1441FC9E0 (names made up): the running stream, if any
@@ -82,6 +81,11 @@ static int Record_DvarInt(const dvar_t *dvar)
 }
 
 namespace {
+
+// The samples of an unfinished frame. Not in the exe's partial_audio_buffer: that has room for the original's frames,
+// not Opus's 960 samples. In Zombies the exe's next variables begin 704 samples in, a dvar pointer among them, and
+// talking there could crash the game (P0102, until December 2026).
+short s_partialFrame[VOICE_FRAME_SAMPLES];
 
 enum
 {
@@ -155,7 +159,7 @@ void SendQueued()
 // 0068BDA0  groupvoice/record.cpp:52 (Store MP 14034C1B0, ZM 14034C960, the capture callback)
 // Scales the block by voice_current_scaler and takes its average level; hands it to a running WebM stream; then, with
 // cl_voice on and the talk key held, encodes it a frame at a time (a frame's worth of samples left over waits in
-// partial_audio_buffer for the next block) and sends the packets. Not held, any packets still queued are sent. Returns
+// s_partialFrame for the next block) and sends the packets. Not held, any packets still queued are sent. Returns
 // the bytes encoded.
 // Enhanced: P0055 (B0029), winvoice_mic_mute mutes the microphone here, in the game's own capture. The original mute
 // set the Windows recording devices' mute state, which P0001 (no device changes) leaves alone, so nothing muted the
@@ -236,14 +240,14 @@ int Record_QueueAudioDataForEncoding(audioSample_t *sample)
 		int copied = VOICE_FRAME_SAMPLES - partial;
 		if (copied > length - offset)
 			copied = length - offset;
-		memcpy(partial_audio_buffer + partial, samples + offset, copied * sizeof(short));
+		memcpy(s_partialFrame + partial, samples + offset, copied * sizeof(short));
 		offset += copied;
 		partial += copied;
 		if (partial < VOICE_FRAME_SAMPLES)
 			break;
 		partial = 0;
 		unsigned char packet[VOICE_MAX_PACKET];
-		const int encoded = VoiceCodec_Encode(partial_audio_buffer, packet, sizeof(packet));
+		const int encoded = VoiceCodec_Encode(s_partialFrame, packet, sizeof(packet));
 		if (encoded <= 0)
 			continue;
 		if (queued + encoded + 1 > MESSAGE_BYTES || voiceOut.voicePacketCount >= MESSAGE_PACKETS)

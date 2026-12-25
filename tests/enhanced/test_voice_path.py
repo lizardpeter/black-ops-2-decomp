@@ -293,6 +293,14 @@ def check_sent_at_once_at_64_kbit(ctx):
         assert 0 <= when - 1000 - 20 * (i + 1) < FRAME_MS, (i, when)
 
 
+def check_frames_stay_out_of_the_exes_buffer(ctx):
+    """partial_audio_buffer has room for the original's frames only: in Zombies a dvar pointer is 704 samples in."""
+    buffer = symbols.resolve(ctx.build, "?partial_audio_buffer@@3PAFA")[0]
+    written = lambda run: [a for a in run.result[2] if buffer <= a < buffer + 2 * 960]
+    assert not written(sending(ctx, True)), "Opus's frames are written over what follows the buffer"
+    assert written(sending(ctx, False)), "the original doesn't use it either: no test"
+
+
 def check_heard_clearly_and_sooner(ctx):
     sent = speech(MS)
     run = Run(ctx, True, schedule=sending(ctx, True).packets(), ms=MS + 320)
@@ -388,6 +396,6 @@ def check_bad_packets(ctx):
     assert run.returned == sum(len(p) for _, _, p in bad)  # each was taken, none crashed
 
 
-CHECKS = [check_sent_at_once_at_64_kbit, check_heard_clearly_and_sooner, check_silence_after_the_last_word,
+CHECKS = [check_sent_at_once_at_64_kbit, check_frames_stay_out_of_the_exes_buffer, check_heard_clearly_and_sooner, check_silence_after_the_last_word,
           check_lost_packets_are_made_up_for, check_players_talking_at_once, check_long_frames_fit_the_message,
           check_nothing_sent_without_the_key, check_bad_packets]
