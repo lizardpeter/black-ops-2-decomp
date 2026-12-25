@@ -54,17 +54,17 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 
 | status | functions | reached |
 |---|---:|---|
-| located | 14,137 | ████████████████████ 100.00% |
-| named | 1,026 | ███░░░░░░░░░░░░░░░░░ 17.29% |
-| typed | 0 | ██░░░░░░░░░░░░░░░░░░ 11.29% |
-| decompiled | 3 | ██░░░░░░░░░░░░░░░░░░ 11.29% |
-| compiles | 0 | ██░░░░░░░░░░░░░░░░░░ 11.27% |
-| matches | 1,927 | ██░░░░░░░░░░░░░░░░░░ 11.27% |
+| located | 13,223 | ████████████████████ 100.00% |
+| named | 1,117 | █████░░░░░░░░░░░░░░░ 23.01% |
+| typed | 0 | ███░░░░░░░░░░░░░░░░░ 16.51% |
+| decompiled | 3 | ███░░░░░░░░░░░░░░░░░ 16.51% |
+| compiles | 0 | ███░░░░░░░░░░░░░░░░░ 16.49% |
+| matches | 2,832 | ███░░░░░░░░░░░░░░░░░ 16.49% |
 | integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
 
-17,093 functions known. Reconstructed (decompiled or better): 1,930.
+17,175 functions known. Reconstructed (decompiled or better): 2,835.
 
-**Source known: 3,551 functions, 20.8% (16.4% of the code).** That adds the 1,621 functions shown to be from the open-source libraries in `external/` ([how](docs/external-libraries.md#how-much-of-the-exes-is-theirs)). Nobody has to decompile those, but the exe's copies aren't tested against that source yet, so they aren't in the table.
+**Source known: 4,456 functions, 25.9% (18.6% of the code).** That adds the 1,621 functions shown to be from the open-source libraries in `external/` ([how](docs/external-libraries.md#how-much-of-the-exes-is-theirs)). Nobody has to decompile those, but the exe's copies aren't tested against that source yet, so they aren't in the table.
 
 ## t6sp_msstore
 
@@ -72,17 +72,17 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 
 | status | functions | reached |
 |---|---:|---|
-| located | 12,633 | ████████████████████ 100.00% |
-| named | 728 | ██░░░░░░░░░░░░░░░░░░ 11.56% |
-| typed | 0 | █░░░░░░░░░░░░░░░░░░░ 6.47% |
-| decompiled | 6 | █░░░░░░░░░░░░░░░░░░░ 6.47% |
-| compiles | 0 | █░░░░░░░░░░░░░░░░░░░ 6.43% |
-| matches | 918 | █░░░░░░░░░░░░░░░░░░░ 6.43% |
+| located | 12,233 | ████████████████████ 100.00% |
+| named | 787 | ███░░░░░░░░░░░░░░░░░ 14.66% |
+| typed | 0 | ██░░░░░░░░░░░░░░░░░░ 9.17% |
+| decompiled | 5 | ██░░░░░░░░░░░░░░░░░░ 9.17% |
+| compiles | 0 | ██░░░░░░░░░░░░░░░░░░ 9.14% |
+| matches | 1,310 | ██░░░░░░░░░░░░░░░░░░ 9.14% |
 | integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
 
-14,285 functions known. Reconstructed (decompiled or better): 924.
+14,335 functions known. Reconstructed (decompiled or better): 1,315.
 
-**Source known: 2,151 functions, 15.1% (11.6% of the code).** That adds the 1,227 functions shown to be from the open-source libraries in `external/` ([how](docs/external-libraries.md#how-much-of-the-exes-is-theirs)). Nobody has to decompile those, but the exe's copies aren't tested against that source yet, so they aren't in the table.
+**Source known: 2,541 functions, 17.7% (12.8% of the code).** That adds the 1,226 functions shown to be from the open-source libraries in `external/` ([how](docs/external-libraries.md#how-much-of-the-exes-is-theirs)). Nobody has to decompile those, but the exe's copies aren't tested against that source yet, so they aren't in the table.
 
 ## CoDMPServer_PC
 
