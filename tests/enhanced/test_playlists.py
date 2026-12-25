@@ -204,7 +204,7 @@ def menu(ctx, name, args, world, state):
             "UIPLS_PLAYLIST_NOTVISIBLE_DESC")}
         s["level"] = w.cstr("until a level")
     fakes = ctx.hooks({
-        "lua_newtableobject": new_table, "lua_pushlstring": push_string, "lua_setfield": set_field,
+        "lua_newtableobject": new_table, "hksi_lua_pushlstring": push_string, "lua_setfield": set_field,
         "lua_settable": set_table, "UI_SafeTranslateString": strings("~"),
         "UI_ReplaceConversions": replace, "Playlist_PushPlaylists": playlists, "Playlist_GetCategoryLockState": lock,
         "Playlist_GetUnlockLevelText": lambda mu: calls.append(("level", mu.reg_read(RDX))) or s["level"],

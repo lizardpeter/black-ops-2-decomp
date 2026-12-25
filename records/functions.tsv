@@ -7900,3 +7900,4 @@ t6zm_msstore	1406D12A0	matches	src/lui/lui_cod_functions_store.cpp	LUI_CoD_LuaCa
 t6zm_msstore	1406D1320	matches	src/lui/lui_cod_functions_store.cpp	LUI_CoD_LuaCall_SetCurrentClassSetIndex@LUI; the same code as Store MP 1406D4030 (tools/match/twins.py)
 t6zm_msstore	1406D1BF0	matches	src/lui/lui_cod_functions_online_store.cpp	LUI_CoD_LuaCall_IsFeatureBanned@LUI; the same code as Store MP 1406D4900 (tools/match/twins.py)
 t6zm_msstore	1407CE4D0	matches	src/demonware/bd_platform_socket.cpp	BdGetHostByName; the same code as Store MP 1407D0990 (tools/match/twins.py)
+t6mp_msstore	1401B35B0	matches	src/client/cl_upload_stats_store.cpp	CL_UploadStatsForController; tests/differential/test_cl_upload_stats.py
