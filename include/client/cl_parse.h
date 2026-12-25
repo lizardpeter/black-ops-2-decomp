@@ -143,7 +143,12 @@ struct MapEnts
 
 struct clipMap_t
 {
-	unsigned char unknown0[0x148];
+	const char *name;
+	int isInUse;
+	unsigned char unknownC[0x120 - 0xC];
+	unsigned int numSubModels;  // CM_LoadAddonMapEnts_FastFile 140382F60
+	struct cmodel_t *cmodels;
+	unsigned char unknown130[0x148 - 0x130];
 	MapEnts *mapEnts;
 	unsigned char unknown150[0x1B0 - 0x150];
 	unsigned short originalDynEntCount;

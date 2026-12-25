@@ -182,7 +182,8 @@ AS_CALLED = {"Party_StopParty": "qb", "PartyMigrate_ClientRead": "qxq", "LiveTra
 def party(name, args="PCam", fields={}, dvars={}, words=(), more=None, seeds=200, strings=(b"reason", b"", None), **kw):
     """args: a letter each: P one of the parties, L or G always g_lobbyData or g_partyData, C a controller, a an address,
     m a message, n a member, i a small number, b a bool, s a text, l a local client or
-    none, T a time, N a place for a result or none, M and E a message and an entity that `more` made."""
+    none, T a time, N a place for a result or none, M and E a message and an entity that `more`
+    made, k a small number out of a table's range too, z a size, F a scale."""
     case = auto(name, setup=base(fields, dvars, words, more), seeds=seeds, imports=IMPORTS, **kw)
     if "va" in case.get("fakes", {}):
         case["fakes"]["va"] = va
@@ -195,7 +196,8 @@ def party(name, args="PCam", fields={}, dvars={}, words=(), more=None, seeds=200
                 "i": lambda: rnd.choice((0, 0, 1, 2, 3, 5)), "b": lambda: rnd.randrange(2),
                 "l": lambda: rnd.choice((0, 0, 0, 0, 0xFFFFFFFF)), "T": lambda: rnd.choice((0, 1000, 5000, 9000, rnd.randrange(12000))),
                 "N": lambda: ("q", rnd.choice((POOL + 0x200, POOL + 0x200, 0))), "M": lambda: ("q", OBJECTS + 0x1D0000),
-                "E": lambda: ("q", OBJECTS + 0x1C0000),
+                "E": lambda: ("q", OBJECTS + 0x1C0000), "k": lambda: rnd.choice((0, 1, 2, 3, 4, 5, 7, 8, 21, 22, 30, 0xFFFFFFFF)),
+                "z": lambda: rnd.choice((0, 1, 3, 12, 48)), "F": lambda: ("f", rnd.choice((1.0, 1.0, 0.5, 0.25, 2.0))),
                 "0": lambda: 0, "x": lambda: ("q", rnd.choice(XUIDS)), "q": lambda: rnd.randrange(1 << 32),
                 "s": lambda: (lambda t: 0 if t is None else t + b"\0")(rnd.choice(strings))}
         one["args"] = [make[c]() for c in args]

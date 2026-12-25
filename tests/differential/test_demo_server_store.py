@@ -34,7 +34,7 @@ def demo(w, rnd):
     w.u8(PLAYBACK + 0x1017BA, rnd.randrange(2))
     w.u32(PLAYBACK + 0x101800, rnd.randrange(9999))
     w.u32(PLAYBACK + 0x243FC0, rnd.choice((0, 1, 5)))
-    w.ptr(0x140E53A20, CG)
+    w.u64(0x140E53A20, CG if not S.get("no_cgame") or rnd.random() < 0.9 else 0)
     w.u64(CG + 0x30, rnd.choice((0, POOL, POOL)))
     for at in (0x4DC04, 0x4DC30, 0x4E778, 0x4E7A4):
         w.write(CG + at, struct.pack("<2i", 0x5A5A, 0x01010101))
@@ -198,6 +198,11 @@ MAPS = (b"maps/mp/mp_raid.d3dbsp", b"mp_raid", b"MAPS/MP/a%b%.d3dBSP", b"maps/mp
 ADDON = (b"so_mp_raid", b"zo_zm_town", b"so_abc_mp_dig", b"SO_raid", b"mp_so_raid", b"so_", b"zo_x_", b"zo_ZM", b"so_m_p", b"", b"zo_mp_")
 
 
+def addon_maps(w, rnd):
+    """g_addonMapDefs, as the exe has it."""
+    w.write(0x140A6C0A0, struct.pack("<QIIQII", w.cstr("so_"), 3, 1, w.cstr("zo_"), 3, 1))
+
+
 def base_name(mu):
     """Com_IsAddonMap: the name it's given, or another."""
     if S["rnd"].random() < 0.5:
@@ -253,7 +258,8 @@ CASES = [
     one("Demo_SetupForPlayerSwitch", "0", more=demo),
     one("Demo_GetInterpolatedTimeScaleForDollyCamMarker", "0n", more=markers, seeds=600),
     one("Demo_PopulateClipPlayerTags", more=tagged),
-    one("Demo_ShouldGenerateKeyFrameSnapshot", "0T", more=demo, dvars={0x142656548: P.INT}, seeds=800, fakes={
+    one("Demo_ShouldGenerateKeyFrameSnapshot", "0T", more=lambda w, rnd: (S.update(no_cgame=True), demo(w, rnd),
+        S.update(no_cgame=False)), dvars={0x142656548: P.INT}, seeds=800, fakes={
         "Demo_IsEnabled": some(1, 1, 1, 0)}),
     # the two messages it makes are the caller's local and a member of the playback
     one("Demo_GenerateKeyFrameSnapshot", "0m", more=lambda w, rnd: (demo(w, rnd), w.u32(0x143FCE19C, rnd.randrange(2))),
@@ -263,10 +269,11 @@ CASES = [
     one("Demo_WriteHeader", "Mb", more=message, seeds=100),
     players("SV_SetAssignedTeam", "nt", seeds=400),
     players("SV_CacheClientStatChange", "nD", more=changed, seeds=400),
-    players("SV_DoISuckAsHost", "", dvars={0x141F04878: ((6, 5), (6, 5), (6, 5), (6, 3), (6, 0), (1, 1), (2, 5.0), (8, "4"), (7, 5))},
+    players("SV_DoISuckAsHost", "", dvars={0x141F04878: (None, (6, 5), (6, 5), (6, 5), (6, 3), (6, 0), (1, 1), (2, 5.0), (8, "4"), (7, 5))},
             seeds=600),
     # 1403CA17A: the stats are a member of the client, never null
     players("SV_GetClientStat", "nDV", more=stat, seeds=600, fakes={"DDL_AssociateBuffer": some(0, 1, 1)}),
+    # 1403D194B: an empty path, which the format never makes
     one("SV_MapExists", "s", strings=MAPS, fakes={"Com_sprintf": path, "Com_IsAddonMap": base_name, "FS_FOpenFileReadForThread": opened,
         "FS_GetMapBaseName": lambda mu: S["w"].cstr("mp_raid"), "FS_GetCurrentThread": some(0, 4, 6)},
         calls={"Com_sprintf": "i:xiss", "Com_IsAddonMap": "b:sx", "FS_FOpenFileReadForThread": "i:sxi"}),
@@ -275,7 +282,7 @@ CASES = [
             calls={"MSG_WriteString": "v:xs", "SendToClient": "b:ixi"}, seeds=40),
     players("SV_BeginClientSnapshot", "cMBz", more=lambda w, rnd: (message(w, rnd), clients(w, rnd), w.u32(0x143FCE19C, rnd.randrange(2))),
             seeds=400),
-    # a name shorter than seven letters that ends in "bsp" is copied with a negative length (B0440)
+    # 1403ABAB6: a name's end that is null; a name shorter than seven letters that ends in "bsp" is copied with a negative length (B0440)
     one("FS_GetMapBaseName", "s", ret="cstr", strings=MAPS, keep=("I_strnicmp", "I_stricmp")),
-    one("Com_IsAddonMap", "sN", strings=ADDON, keep=("I_strnicmp",), seeds=300),
+    one("Com_IsAddonMap", "sN", strings=ADDON, keep=("I_strnicmp",), seeds=300, more=addon_maps),
 ]
