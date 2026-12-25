@@ -18,7 +18,8 @@
 //   display runs at; disabled outside exclusive fullscreen; a change asks for Apply and restarts the renderer like a
 //   resolution change);
 // - Graphics gains Late Latch (r_lateLatch, P0165) and Low Latency Mode (r_lowLatency, P0166: the modes this GPU has),
-//   where the renderer registered them (the Vulkan build).
+//   where the renderer registered them (the Vulkan build);
+// - Graphics gains Renderer (r_renderer, P0191), where the DLL has more than one; a change waits for the next start.
 // The message of the day's menu shows no spinner for a picture there isn't (P0162).
 // Zombies also gets the menus' side of map packs with more start locations than the game has room for (P0151)
 // and the scores of more than four players (P0187).
@@ -282,6 +283,25 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 		end
 	end
 
+	-- Renderer (P0191): the ones this DLL has (r_renderers: their numbers); with one there is no row. The loader picks it
+	-- as the game starts, so a change waits for the next start.
+	local rendererNames = { [0] = "DIRECTX 11", "VULKAN", "DIRECTX 12" }
+
+	local function addRendererRow(list, controller)
+		local ok, listed = pcall(UIExpression.DvarString, nil, "r_renderers")
+		if not ok or type(listed) ~= "string" or #listed < 2 or not (list and list.addDvarLeftRightSelector) then
+			return
+		end
+		local running = tonumber(UIExpression.DvarString(nil, "r_rendererRunning"))
+		local selector = list:addDvarLeftRightSelector(controller, "RENDERER", "r_renderer",
+			"Restart the game to change it. Running now: " .. (rendererNames[running] or "") .. ".")
+		if selector then
+			for number in string.gmatch(listed, "%d+") do
+				selector:addChoice(controller, rendererNames[tonumber(number)], tonumber(number))
+			end
+		end
+	end
+
 	local createGraphicsTab = OptionsSettings.CreateGraphicsTab
 	OptionsSettings.CreateGraphicsTab = function(menu, controller)
 		pendingGraphicsTab = { menu = menu, controller = controller }
@@ -317,6 +337,7 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 				slider:setStepValue(0.05)
 			end
 		end
+		addRendererRow(list, controller)
 		addLatencyRows(list, controller)
 		return tab
 	end

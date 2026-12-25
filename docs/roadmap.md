@@ -105,7 +105,7 @@ First: `cgame_mp/cg_draw_net_mp.cpp`, `client/cl_input.cpp`, `client_mp/cl_input
 - **WASAPI, low latency.** The game mixes through XAudio2 (`XAudio2_9.dll`), which runs on WASAPI in shared mode
   with the system's default buffer (typically 10 ms). Output through our own WASAPI path instead:
   `IAudioClient3` low-latency shared mode (the smallest period the driver allows, often about 3 ms), with exclusive
-  mode as an option. Voice chat capture and playback (DirectSound in the original): done, P0191.
+  mode as an option. Voice chat capture and playback (DirectSound in the original): done, P0193.
 - **Leave the system microphone alone (B0002): done, P0001.** The original sets every Windows recording device's level
   to 100% and its mute state when voice starts, and only restores them on a clean exit. The enhanced build never
   touches device settings; `winvoice_mic_mute` mutes the game's own capture. Still to do: map
@@ -227,18 +227,25 @@ functions make good early decomp targets).
 - **To play through:** only Pyrrhic Victory's first part has been played. The other missions use features multiplayer doesn't
   (the campaign's own post effects, Strike Force's overhead view, picture-in-picture, drones), and movies between them.
 
-## Direct3D 12 renderer (possible, after the campaign)
+## One DLL with every renderer, Direct3D 12 and HDR (P0174 onwards; started)
 
-A third renderer beside D3D11 and Vulkan. Not started, and not decided.
+Decided: one enhanced DLL holds the Direct3D 11, Vulkan and Direct3D 12 renderers, the graphics menu picks one, and the
+choice takes effect when the game starts again. The loader reads the saved choice before the game runs and writes only
+that renderer's redirects, so nothing asks which renderer it is while drawing.
 
-- **Why:** Intel XeLL is Direct3D 12 only; Reflex and Anti-Lag 2 have D3D12 versions too. No higher frame rate than
-  Vulkan is expected.
-- **Reused:** the engine side of `enhanced/gfx_vk/` (about 10,000 lines, 9 of which name Vulkan) and the frame pacer.
-- **To write:** the counterpart of the `vk_*` files (about 8,800 lines): device, swap chain, descriptors, root
-  signatures, pipelines, barriers, uploads, queries. D3D12 takes the game's shader model 5 bytecode as it is, so
-  `dxbc_spirv.cpp` has no counterpart.
-- **To decide first:** the GPU late latch, which today is added while shaders are translated to SPIR-V. D3D12 needs
-  either a DXBC patch or constants the GPU writes before the frame reads them.
+- [x] **One DLL** (P0191: Direct3D 11 and Vulkan so far; multiplayer and Zombies). Each renderer's build of `enhanced/` is linked into one DLL with its symbols kept apart; one
+  redirect table per renderer. A renderer that fails to start falls back to one that works.
+- [x] **The menu setting** (Graphics > Renderer). Still to add: a button that restarts the game.
+- [ ] **Direct3D 12.** The engine side of `enhanced/gfx_vk/` is shared; the counterpart of the `vk_*` files is new:
+  device, swap chain, descriptors, root signature, pipelines, barriers, uploads, queries.
+  - Shaders go in as the game ships them (shader model 4 DXBC), with b0-b3 as root constant buffer views and tables for
+    t0-t15 and s0-s15. Checked on Microsoft's runtime by `tests/d3d12/shader_probe.cpp`
+    (`.github/workflows/d3d12-renderer.yml`) and on vkd3d-proton.
+  - Still to settle: the GPU late latch, which the Vulkan renderer adds while translating shaders. Direct3D 12 needs
+    either a DXBC patch or constants the GPU writes before the frame reads them.
+  - Intel XeLL, Reflex and Anti-Lag 2 have Direct3D 12 versions. No higher frame rate than Vulkan is expected.
+- [ ] **HDR** in every renderer (see "HDR" above): the bright detail kept, a final brightness step for the display's
+  peak, and the HUD and menus at a set brightness. How it looks has to be judged on a real HDR display.
 
 ## One executable for MP, ZM and campaign (open)
 
