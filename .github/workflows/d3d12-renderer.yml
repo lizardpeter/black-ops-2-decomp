@@ -1,0 +1,28 @@
+name: Direct3D 12 renderer
+# docs/roadmap.md, "Direct3D 12 renderer": Microsoft's own Direct3D 12 (WARP, the software adapter of the Windows runner) takes every
+# shader of the test zones as the game ships it (tests/d3d12/shader_probe.cpp).
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tests/d3d12/**'
+      - 'tools/shaders/extract.py'
+      - '.github/workflows/d3d12-renderer.yml'
+permissions:
+  contents: read
+jobs:
+  shaders:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install capstone==5.0.6 pefile==2024.8.26 numpy==2.2.1
+      - run: clang++ -std=c++20 -O2 -Wall -Werror -D_CRT_SECURE_NO_WARNINGS tests/d3d12/shader_probe.cpp -o shader_probe.exe -ld3d12 -ldxgi
+      - run: python tools/shaders/extract.py zones dxbc
+      - name: Multiplayer's shaders
+        run: ./shader_probe.exe dxbc --warp
+      - run: python tools/shaders/extract.py zones_zm dxbc_zm --build t6zm_msstore
+      - name: Zombies' shaders
+        run: ./shader_probe.exe dxbc_zm --warp
