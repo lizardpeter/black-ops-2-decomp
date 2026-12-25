@@ -11,6 +11,7 @@
 
 #include <string.h>
 
+#include "client_mp/party_local.h"
 #include "client_mp/partymigrate.h"
 #include "qcommon/qcommon.h"
 #include "t6_static.h"
@@ -55,4 +56,20 @@ void PartyMigrate_ClientRead(PartyData_s *party, ControllerIndex_t localControll
 		received[count] = ownXuid;
 	for (int i = 0; i < 18; ++i)
 		s_migrateClientData.nominees[i] = received[i];
+}
+
+// 0052F390  client_mp/partymigrate.cpp:986 (inlined in the original): as the original's, for party.cpp's rejoin (P0189)
+void Party_SetMigrateActive(PartyData_s *party, bool state)
+{
+	if (party->partyId)
+		return;
+	if (state)
+	{
+		s_migrateClientData.migrateStartMs = Sys_Milliseconds();
+		party->migrateData.startTime = Sys_Milliseconds();
+		s_migrateClientData.clientState = MIGRATE_ACTIVE;
+		return;
+	}
+	s_migrateClientData.currentNominee = 0;
+	s_migrateClientData.clientState = MIGRATE_CLIENT_IDLE;
 }

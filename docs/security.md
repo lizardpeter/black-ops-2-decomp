@@ -128,6 +128,14 @@ override dropping them, and every well-formed request handled the same.
   the list without committing it; 0..18 nominees are committed byte-for-byte as the original (18 skips the local XUID
   append). The Store and server reconstructions match 27 differential cases; the enhanced test shows the original
   overrunning at 19/20/25 and hanging on cut packets while the override drops them.
+- **B0323, B0324, B0325 - lobby messages from anyone (`PartyClient_HandleReconnect`, `PartyClient_HandleProfilesMsg`,
+  `Party_HandleVoiceFailMsg`, `PartyClient_HandleLocalJoinFailed`, Store MP and Zombies).** A player's game acts on
+  "rejoin", "profiles", "voicefail" and "localJoinFailed" without looking at who sent them, so anyone who could reach the
+  player could end their lobby and move them to a session of the sender's choice, overwrite the members' profiles, stop
+  voice to a member, or take a local player out. **Fixed by P0189**: the sender has to be the lobby's host or the host of
+  the party being joined, the test the original makes for "partyprivacy". A host sends "rejoin" only to answer a
+  "memberJoin", which players only send to the host they are joining, so rejoining works as before. The enhanced test
+  gives the four handlers every differential input: from a host they do what the original does, from anyone else nothing.
 - **B0145 - gamestate destructible list overflow and truncation hang (`CL_ParseGamestate`, Store MP and Zombies).** The
   `svc_destructiblestate` reader inlined into the Store's gamestate parser (1401BA390) resets
   `s_num_destructible_gamestates[localClientNum]` to 0 and increments it for every non-terminator entity id, writing

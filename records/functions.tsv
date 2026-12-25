@@ -5587,3 +5587,5 @@ t6mp_msstore	1403DBE50	matches	src/server/sv_snapshot_send_store.cpp	SV_SendMess
 t6zm_msstore	1403DBFD0	matches	src/server/sv_snapshot_send_store.cpp	SV_SendMessageToClient; the same code as Store MP 1403DBE50 (tools/match/twins.py)
 t6mp_msstore	1403E0CA0	matches	src/server/sv_snapshot_send_store.cpp	SV_RateMsec; tests/differential/test_sv_snapshot_send.py
 t6zm_msstore	1403E0E10	matches	src/server/sv_snapshot_send_store.cpp	SV_RateMsec; the same code as Store MP 1403E0CA0 (tools/match/twins.py)
+t6zm_msstore	1401D0A10	matches	src/client_mp/party_store.cpp	PartyClient_HandleReconnect; the same code as Store MP 1401CECB0 (tools/match/twins.py)
+t6zm_msstore	1401CA4F0	matches	src/client_mp/party_store.cpp	PartyClient_HandleLocalJoinFailed; the same code as Store MP 1401C8A60 (tools/match/twins.py)
