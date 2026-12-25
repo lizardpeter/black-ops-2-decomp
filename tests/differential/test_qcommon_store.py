@@ -301,7 +301,7 @@ CASES = [
         "DDL_MoveTo": found_state, "BG_GetAttachmentIndex": some(30, 0, 5, 29), "DDL_WriteUIntValueIfChanged": some(0, 1, 2)}),
     # 140395508, 140395546: Cmd_Argv(2)'s own test of the count, which was asked already
     one("Com_GametypeSettings_GametypeSetting_f", words=((b"timelimit",), P.NUMBERS + (b"2.5",)), seeds=400, fakes={
-        "Com_GametypeSettings_GetSettingType": some(0xFFFFFFFF, 0, 2, 3, 4, 5, 6, 7)}),
+        "Com_GametypeSettings_GetDDLMemberTypeForSetting": some(0xFFFFFFFF, 0, 2, 3, 4, 5, 6, 7)}),
     one("?GraphFloat_Load@@YAPEAUGraphFloat@@PEBD@Z", "s", more=graphs, keep=("I_stricmp",), ret="uint64",
         strings=(b"view.graph", b"B.GRAPH", b"new.graph", b"", None), calls={"GraphFloat_Load": "v:qs"}),
     one("?GraphFloat_Load@@YAXPEAUGraphFloat@@PEBD@Z", "ms", more=graphs, strings=(b"view.graph",), fakes={

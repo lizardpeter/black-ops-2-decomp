@@ -63,6 +63,7 @@ enum
 {
 	KEYCATCH_CONSOLE = 0x1,
 	KEYCATCH_UI = 0x8,
+	KEYCATCH_LUI = 0x10,  // name made up
 	KEYCATCH_MESSAGE = 0x20,  // the chat line
 };
 

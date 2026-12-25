@@ -1620,4 +1620,40 @@ void Item_ListBox_SetCursorPos(LocalClientNum_t localClientNum, UIContextIndex_t
 	if (item->parent->window.name && Menu_IsMenuOpenAndVisible(localClientNum, item->parent->window.name))
 		Item_RunEventScript(localClientNum, dc, item, "onListboxSelectionChange");
 }
+
+// 007274D0  ui/ui_shared.cpp:10704 (14042E120)
+int Menus_AnyFullScreenVisible(UiContext *dc)
+{
+	for (int i = dc->openMenuCount - 1; i >= 0; --i)
+	{
+		const menuDef_t *menu = dc->menuStack[i].menu;
+		if ((menu->window.dynamicFlags[dc->contextIndex] & WINDOW_VISIBLE) && menu->fullScreen)
+			return 1;
+	}
+	return 0;
+}
+
+// 0072C7A0  ui/ui_shared.cpp:2047 (14041A1D0)
+void Menus_CloseAll(LocalClientNum_t localClientNum, UiContext *dc)
+{
+	dc->enableSlideAndFadeEffectForMenu = false;
+	for (int i = 0; i < dc->menuCount; ++i)
+		Menus_Close(localClientNum, dc, dc->Menus[i].menu);
+	dc->blurMenuStackIndex = -1;
+}
+
+// 0073C290  ui/ui_utils.cpp:595 (14043A460)
+void Item_PropertiesToAnimState(itemDef_s *item, animParamsDef_t *animParams)
+{
+	animParams->name = item->window.name;
+	animParams->rectClient = item->window.rectClient;
+	animParams->borderSize = item->window.borderSize;
+	animParams->rotation = item->window.rotation;
+	animParams->foreColor = item->window.foreColor;
+	animParams->backColor = item->window.backColor;
+	animParams->borderColor = item->window.borderColor;
+	animParams->outlineColor = item->window.outlineColor;
+	if (const textDef_s *textDef = Item_GetTextDef(item))
+		animParams->textScale = textDef->textscale;
+}
 #endif

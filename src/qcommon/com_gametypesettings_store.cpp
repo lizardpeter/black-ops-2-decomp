@@ -32,9 +32,9 @@ T6_STATIC GametypeSettingsUploadInfo s_uploadInfo T6_AT("", "s_uploadInfo");
 
 int BG_UnlockablesGetItemIndexFromRef(const char *itemName);
 eAttachment BG_GetAttachmentIndex(const char *name);
-int Com_GametypeSettings_GetSettingType(const char *settingName);  // name made up: the DDL's type, -1 for no such one
-void Com_GametypeSettings_SetUInt(const char *settingName, unsigned int value);
-void Com_GametypeSettings_SetFloat(const char *settingName, float value);
+ddlPrimitiveTypes_e Com_GametypeSettings_GetDDLMemberTypeForSetting(const char *settingName);  // -1 for no such one
+bool Com_GametypeSettings_SetUInt(const char *settingName, unsigned int value);
+bool Com_GametypeSettings_SetFloat(const char *settingName, float value);
 
 // qcommon/com_gametypesettings.cpp (1403950E0). The server's looks a setting up by its name.
 unsigned int Com_GametypeSettings_GetUInt(GameTypeSettingsType setting)
@@ -79,7 +79,7 @@ void Com_GametypeSettings_GametypeSetting_f()
 	if (argc < 2)
 		return;
 	const char *settingName = Cmd_Argv(1);
-	const int type = Com_GametypeSettings_GetSettingType(settingName);
+	const int type = Com_GametypeSettings_GetDDLMemberTypeForSetting(settingName);
 	if (type == -1 || argc < 3)
 		return;
 	if (type == 5 || type == 6)  // DDL_FLOAT_TYPE, DDL_FIXEDPOINT_TYPE
