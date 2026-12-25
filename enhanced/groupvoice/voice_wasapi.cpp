@@ -3,8 +3,8 @@
 //
 // Playback and the microphone each have a thread that opens the default device in shared mode and then sleeps until
 // the device wants or has sound. IAudioClient3 (Windows 10) gives the shortest period the driver allows, often 2.67 ms;
-// where it can't, IAudioClient gives the usual 10 ms. A device that goes away, or another becoming the default one,
-// opens a new stream: the original stayed silent until the sound was restarted.
+// where it can't, IAudioClient gives the usual 10 ms. When a device goes away, or another becomes the default one, a new
+// stream is opened.
 #ifdef T6_STORE
 #include "groupvoice/voice_stream.h"
 
