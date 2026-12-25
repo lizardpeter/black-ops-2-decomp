@@ -262,8 +262,12 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 			"Turns the camera by the newest mouse movement after a frame is built. GPU does it latest.")
 		if latch then
 			latch:addChoice(controller, "OFF", 0)
-			latch:addChoice(controller, "CPU", 1)
-			latch:addChoice(controller, "GPU", 2)
+			if UIExpression.DvarString(nil, "r_rendererRunning") == "2" then
+				latch:addChoice(controller, "CPU", 2)  -- Direct3D 12 has the one way; GPU, the default, means it there
+			else
+				latch:addChoice(controller, "CPU", 1)
+				latch:addChoice(controller, "GPU", 2)
+			end
 		end
 		local names = { [0] = "OFF", "BUILT-IN", "NVIDIA REFLEX", "NVIDIA REFLEX + BOOST", "AMD ANTI-LAG 2" }
 		local automatic = modes[2] and 2 or modes[4] and 4 or 1

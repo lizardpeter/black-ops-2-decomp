@@ -30,17 +30,17 @@ def table(path, start):
 
 
 def tables_agree():
-    """The Vulkan renderer's copies of the engine's state tables (vk_sampler.cpp, vk_pipeline.cpp) are the faithful
+    """The Vulkan renderer's copies of the engine's state tables (state_tables.h) are the faithful
     source's (include/gfx_d3d/r_store_local.h): (faithful name, Vulkan file, Vulkan name, length)."""
     faithful = ROOT / "include" / "gfx_d3d" / "r_store_local.h"
-    vk = ROOT / "enhanced" / "gfx_vk"
-    pairs = [("s_samplerFilterTable[36]", vk / "vk_sampler.cpp", "FILTERS[SAMPLER_QUALITIES][12]", 36),
-             ("s_cullTable[4]", vk / "vk_pipeline.cpp", "CULL_TABLE[4]", 4),
-             ("s_blendTable[16]", vk / "vk_pipeline.cpp", "BLEND_TABLE[16]", 16),
-             ("s_blendOpTable[8]", vk / "vk_pipeline.cpp", "BLEND_OP_TABLE[8]", 8),
-             ("s_depthTestTable[4]", vk / "vk_pipeline.cpp", "DEPTH_TEST_TABLE[4]", 4),
-             ("s_stencilOpTable[8]", vk / "vk_pipeline.cpp", "STENCIL_OP_TABLE[8]", 8),
-             ("s_stencilFuncTable[8]", vk / "vk_pipeline.cpp", "STENCIL_FUNC_TABLE[8]", 8)]
+    tables = ROOT / "enhanced" / "include" / "enhanced" / "gfx_vk" / "state_tables.h"
+    pairs = [("s_samplerFilterTable[36]", tables, "FILTERS[3][12]", 36),
+             ("s_cullTable[4]", tables, "CULL_TABLE[4]", 4),
+             ("s_blendTable[16]", tables, "BLEND_TABLE[16]", 16),
+             ("s_blendOpTable[8]", tables, "BLEND_OP_TABLE[8]", 8),
+             ("s_depthTestTable[4]", tables, "DEPTH_TEST_TABLE[4]", 4),
+             ("s_stencilOpTable[8]", tables, "STENCIL_OP_TABLE[8]", 8),
+             ("s_stencilFuncTable[8]", tables, "STENCIL_FUNC_TABLE[8]", 8)]
     return all(len(table(faithful, a)) == n and table(faithful, a) == table(path, b) for a, path, b, n in pairs)
 
 
@@ -63,7 +63,7 @@ def main():
                     ROOT / "enhanced" / "gfx_vk" / "vk_target.cpp",
                     ROOT / "enhanced" / "gfx_vk" / "vk_query.cpp",
                     ROOT / "enhanced" / "gfx_vk" / "vk_pass.cpp",
-                    ROOT / "enhanced" / "gfx_vk" / "vk_draw.cpp",
+                    ROOT / "enhanced" / "gfx_vk" / "vk_draw.cpp", ROOT / "enhanced" / "gfx_vk" / "vk_bindings.cpp",
                     ROOT / "enhanced" / "gfx_vk" / "vk_state.cpp",
                     ROOT / "enhanced" / "gfx_vk" / "vk_latch.cpp",
                     ROOT / "enhanced" / "gfx_vk" / "vk_latency.cpp", "-lvulkan",

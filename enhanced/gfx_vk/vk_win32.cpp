@@ -175,6 +175,31 @@ bool Win32_SetDisplayMode(HMONITOR monitor, uint32_t width, uint32_t height, uin
 	return true;
 }
 
+bool Win32_SetExclusiveMode(Device *device, HMONITOR monitor, uint32_t width, uint32_t height, uint32_t refreshHz)
+{
+#ifdef T6_D3D12
+	(void)monitor;
+	if (!device->exclusiveHeld)
+		return true;
+	DXGI_MODE_DESC mode = {};
+	mode.Width = width;
+	mode.Height = height;
+	mode.RefreshRate = {refreshHz, 1};  // 0/1: whatever rate the mode has
+	mode.Format = device->swapchain.format;
+	device->swapchain.resize = true;
+	return SUCCEEDED(device->swapchain.handle->ResizeTarget(&mode));
+#else
+	if (!Win32_SetDisplayMode(monitor, width, height, refreshHz))
+		return false;
+	MONITORINFO info = {};
+	info.cbSize = sizeof(info);
+	if (device->exclusiveHeld && GetMonitorInfoA(monitor, &info))
+		SetWindowPos(static_cast<HWND>(device->host.window), nullptr, info.rcMonitor.left, info.rcMonitor.top, static_cast<int>(width),
+		             static_cast<int>(height), SWP_NOZORDER | SWP_NOACTIVATE);
+	return true;
+#endif
+}
+
 void Win32_RestoreDisplayMode()
 {
 	if (!s_modeChanged)

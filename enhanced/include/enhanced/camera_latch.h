@@ -124,6 +124,20 @@ inline void CameraLatch_Matrices(const CameraLatchParams &p, int x, int y, Camer
 		}
 }
 
+// The four rows of a matrix a shader takes dot products with, turned: of one that ends in clip space (row j gives clip j)
+// or, `fromClip`, of one that starts there. For a renderer that turns what the shaders read (enhanced/gfx_dx12/dx_latch.cpp).
+inline void CameraLatch_TurnRows(const CameraLatchMatrices &turn, bool fromClip, const float rows[4][4], float out[4][4])
+{
+	for (int j = 0; j < 4; ++j)
+		for (int c = 0; c < 4; ++c)
+		{
+			float sum = 0.0f;
+			for (int k = 0; k < 4; ++k)
+				sum += fromClip ? turn.inverseClip[c][k] * rows[j][k] : turn.clip[j][k] * rows[k][c];
+			out[j][c] = sum;
+		}
+}
+
 // The projection scales a culling frustum needs to hold every view the latch can turn to (at most p.maxTurn each way):
 // the corners of the turned views, seen from the frame's.
 inline void CameraLatch_WidenedScales(const CameraLatchParams &p, float *scaleX, float *scaleY)
