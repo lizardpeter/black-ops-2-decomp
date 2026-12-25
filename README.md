@@ -211,6 +211,8 @@ The [patch ledger](records/patches.tsv) lists the affected builds, functions and
 | [P0015](tests/enhanced/test_net_start.py) | **Network startup** | Use loopback for the local service and turn off automatic UPnP discovery. |
 | [P0016](tests/enhanced/test_xcurl_provider.py) | **XCurl** | Return the offline result before the provider probes Gaming Services. |
 | [P0190](tests/enhanced/test_leaderboards.py) | **Leaderboards** | Write the player's rows after online matches and bring the Leaderboards page back to the Barracks: career, game modes, hardcore, all time, this month and this week. Not for the party games or Zombies yet. |
+| [P0191](tests/loader/renderer_choice_test.c) | **Renderer choice** | One DLL with the Direct3D 11 and the Vulkan renderer, picked in the graphics settings; no cost while playing. |
+| [P0192](tests/enhanced/test_dual_play_hud.py) | **Field of view scale** | Keep the scale and the grenade icons' sizes the player set; the original put them back to its own at every start. |
 | [P0019](tests/enhanced/test_dlc.py) | **Installed content** | Recognize local map packs and personalization content from the game folder. |
 | [P0022](tests/enhanced/test_local_demonware_auth.py) | **Offline menus** | Resolve communications and user-created content checks for the local player so the menus no longer report unavailable content by default. |
 | [P0025](tests/enhanced/test_offline_name.py) | **Player name** | Save the offline name with the `name` setting, defaulting to `Player`. |
@@ -408,6 +410,8 @@ The tools check their SHA-256 hashes against [target.toml](target.toml).
 python3 -m pip install -r tests/differential/requirements.txt
 python3 tools/build_runtime.py --build t6mp_msstore
 python3 tools/build_runtime.py --build t6zm_msstore
+# every renderer in one DLL, picked in the settings menu (Graphics > Renderer)
+python3 tools/build_runtime.py --build t6mp_msstore --all-renderers
 ```
 
 Add `--vulkan` to either build command for the Vulkan build. The runtime goes to `build/<build>/runtime/` or

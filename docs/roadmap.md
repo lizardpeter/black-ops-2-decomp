@@ -233,9 +233,9 @@ Decided: one enhanced DLL holds the Direct3D 11, Vulkan and Direct3D 12 renderer
 choice takes effect when the game starts again. The loader reads the saved choice before the game runs and writes only
 that renderer's redirects, so nothing asks which renderer it is while drawing.
 
-- [ ] **One DLL.** Each renderer's build of `enhanced/` is linked into one DLL with its symbols kept apart; one
+- [x] **One DLL** (P0191: Direct3D 11 and Vulkan so far; multiplayer and Zombies). Each renderer's build of `enhanced/` is linked into one DLL with its symbols kept apart; one
   redirect table per renderer. A renderer that fails to start falls back to one that works.
-- [ ] **The menu setting,** with a prompt to restart.
+- [x] **The menu setting** (Graphics > Renderer). Still to add: a button that restarts the game.
 - [ ] **Direct3D 12.** The engine side of `enhanced/gfx_vk/` is shared; the counterpart of the `vk_*` files is new:
   device, swap chain, descriptors, root signature, pipelines, barriers, uploads, queries.
   - Shaders go in as the game ships them (shader model 4 DXBC), with b0-b3 as root constant buffer views and tables for

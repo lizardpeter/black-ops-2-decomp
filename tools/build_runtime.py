@@ -9,6 +9,8 @@
 - XINPUT1_4.dll: the loader (runtime/loader): forwards XInput to the system DLL, selects the enhanced DLL
   for the supported exe, and applies its redirects.
 
+With --all-renderers the DLL has the Direct3D 11 and the Vulkan renderer in it, and the settings menu picks one
+(tools/link_renderers.py, P0191; build/<build>/runtime-all/): the package for players.
 With --vulkan the DLL is the Vulkan renderer's build (build/<build>/runtime-vulkan/). Then the package is checked the way the loader will use it: the loader exports XInput's ordinals 2, 3 and 4,
 and the enhanced DLL's redirect table holds, for each replaced function, an RVA inside the exe,
 the exe's own first bytes there, and the address of an export of the same name. Installing is in
@@ -87,6 +89,19 @@ def check(exe, out, dll_name):
     return lines
 
 
+def all_renderers(build, parser):
+    if build == "t6sp_msstore":
+        parser.error("the campaign has the Vulkan build only (--vulkan)")
+    out, dll_name = ROOT / "build" / build / "runtime-all", TARGETS[build]
+    (out / "obj").mkdir(parents=True, exist_ok=True)
+    for renderer in ("--optimize", "--vulkan"):  # --optimize: the Direct3D 11 build as fast as the Vulkan one, which always is
+        run(sys.executable, ROOT / "tools" / "build_recon.py", "--build", build, "--enhanced", renderer)
+    run(sys.executable, ROOT / "tools" / "link_renderers.py", "--build", build, out / dll_name)
+    shutil.copyfile(ROOT / "assets/fonts/AGENCYB.TTF", out / "AGENCYB.TTF")  # the text's typeface (P0121)
+    build_loader(out / "obj", out)
+    print(f"{out}: XINPUT1_4.dll, {dll_name}, AGENCYB.TTF")
+
+
 def main():
     import pefile
     from harness import original_exe
@@ -95,8 +110,12 @@ def main():
     parser.add_argument("--renderer-native", action="store_true", help="opt-in complete Store MP renderer registration replacement")
     parser.add_argument("--vulkan", action="store_true",
                         help="the Vulkan renderer's build (docs/vulkan-renderer.md), into build/<build>/runtime-vulkan/")
+    parser.add_argument("--all-renderers", action="store_true",
+                        help="every renderer in one DLL, chosen in the settings menu, into build/<build>/runtime-all/")
     args = parser.parse_args()
     build = args.build
+    if args.all_renderers:
+        return all_renderers(build, parser)
     if args.renderer_native and build != "t6mp_msstore":
         parser.error("--renderer-native is only available for t6mp_msstore")
     if build == "t6sp_msstore" and not args.vulkan:

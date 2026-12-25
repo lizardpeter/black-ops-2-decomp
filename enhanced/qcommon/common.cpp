@@ -21,6 +21,7 @@
 #ifdef T6_STORE
 #define T6_SOURCE "qcommon/common.cpp"
 
+#include "enhanced/renderer_choice.h"
 #include "enhanced/dxgi_flip.h"
 #include "enhanced/frame_timing.h"
 #include "enhanced/gfx_vk/r_latency.h"
@@ -169,6 +170,7 @@ void Com_Frame_Try_Block_Function()
 	}
 	FrameTiming_Add(FRAME_TIMING_MAIN_FRAME, frameStart);
 	FrameTiming_EndFrame();
+	Renderer_FrameDone();  // P0191
 }
 #endif
 #include "database/db_registry.h"
@@ -216,6 +218,7 @@ void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configF
 #ifndef T6_STORE_SP  // no names, snapshots, Theater or unlocks in the campaign
 	OfflinePlayerName_Register();  // P0025, so the file can set it
 	SV_SnapshotRate_Register();  // P0060, likewise
+	Renderer_RegisterChoice();   // P0191, likewise
 	OnlineService_Register();  // P0167, likewise
 	_Dvar_RegisterString("t6_videosFolder", LocalDemonware_VideosFolder(), 0);  // P0139, for Theater's message
 #ifndef T6_STORE_ZM
