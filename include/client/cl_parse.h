@@ -8,6 +8,7 @@
 #include "demo/demo.h"
 #include "live/live.h"
 #include "physics/destructible.h"
+#include "qcommon/cm_types_store.h"
 #include "universal/dvar.h"
 
 enum
@@ -55,66 +56,10 @@ struct FactionData
 static_assert(sizeof(FactionData) == 0x7C, "FactionData");
 static_assert(__builtin_offsetof(FactionData, initialized) == 0x78, "FactionData.initialized");
 
-// physics/rope_gamestate.cpp's PhysConstraint at the Store's x64 layout (the fields Rope_ReadGameState inlines);
-// the Store's array stride is 0xC8, so the rest is padded. clipMap_t's constraints fields are what the Store's
-// inlined Rope_ReadGameState reads through `cm`.
-struct PhysConstraint
-{
-	unsigned short targetname;
-	int type;
-	int attach_point_type1;
-	int target_index1;
-	unsigned char unknown10[0x20 - 0x10];  // target_ent1 .. attach_point_type2's preceding padding
-	int attach_point_type2;
-	int target_index2;
-	unsigned char unknown28[0xB4 - 0x28];
-	int centity_num[4];  // by local client: a light's entity, -1 for none
-	unsigned char unknownC4[0xC8 - 0xC4];
-};
-static_assert(sizeof(PhysConstraint) == 0xC8, "PhysConstraint (Store)");
-static_assert(__builtin_offsetof(PhysConstraint, type) == 0x4, "PhysConstraint.type");
-static_assert(__builtin_offsetof(PhysConstraint, attach_point_type1) == 0x8, "PhysConstraint.attach_point_type1");
-static_assert(__builtin_offsetof(PhysConstraint, target_index1) == 0xC, "PhysConstraint.target_index1");
-static_assert(__builtin_offsetof(PhysConstraint, attach_point_type2) == 0x20, "PhysConstraint.attach_point_type2");
-static_assert(__builtin_offsetof(PhysConstraint, target_index2) == 0x24, "PhysConstraint.target_index2");
-
 // DynEntity/DynEntity_read.h: the Store's x64 layouts the inlined DynEnt_ReadGameState helpers use (the pose is
 // written inline: quat at +0, origin at +0x10, radius at +0x1C), and the destroy event the server's "7" command
 // runs (CG_DeployServerCommand 140155C50 reads the def's destroyFx +0x38, destroySound +0x40, destroyPieces +0x48,
 // and clears bit 1 of the client's flags at +8): the server PDB's fields at their x64 offsets.
-struct FxEffectDef;
-struct XModel;
-struct XModelPiece
-{
-	XModel *model;
-	vec3_t offset;
-};
-static_assert(sizeof(XModelPiece) == 0x18 && __builtin_offsetof(XModelPiece, offset) == 8, "XModelPiece (x64)");
-struct XModelPieces
-{
-	const char *name;
-	int numpieces;
-	XModelPiece *pieces;
-};
-static_assert(__builtin_offsetof(XModelPieces, numpieces) == 8 && __builtin_offsetof(XModelPieces, pieces) == 0x10,
-              "XModelPieces (x64)");
-struct DynEntityDef
-{
-	unsigned char unknown0[0x38];  // type, pose, xModel, destroyedxModel, brushModel, physicsBrushModel
-	const FxEffectDef *destroyFx;
-	unsigned int destroySound;
-	XModelPieces *destroyPieces;
-	void *physPreset;
-	short physConstraints[4];  // indices of cm.constraints, 0x1FF for none
-	unsigned char unknown60[0x6C - 0x60];  // health, flags, contents
-	unsigned short targetname;             // script strings
-	unsigned short target;
-};
-static_assert(sizeof(DynEntityDef) == 0x70, "DynEntityDef (Store)");
-static_assert(__builtin_offsetof(DynEntityDef, physConstraints) == 0x58, "DynEntityDef.physConstraints (Store)");  // 14022EB20
-static_assert(__builtin_offsetof(DynEntityDef, destroyFx) == 0x38, "DynEntityDef.destroyFx (Store)");
-static_assert(__builtin_offsetof(DynEntityDef, destroySound) == 0x40, "DynEntityDef.destroySound (Store)");
-static_assert(__builtin_offsetof(DynEntityDef, destroyPieces) == 0x48, "DynEntityDef.destroyPieces (Store)");
 struct DynEntityClient
 {
 	void *physObjId;
@@ -133,37 +78,6 @@ static_assert(sizeof(DynEntityPose) == 0x20, "DynEntityPose (Store)");
 static_assert(__builtin_offsetof(DynEntityPose, origin) == 0x10, "DynEntityPose.origin");
 static_assert(__builtin_offsetof(DynEntityPose, radius) == 0x1C, "DynEntityPose.radius");
 
-// The map's entities as text
-struct MapEnts
-{
-	const char *name;
-	const char *entityString;
-	int numEntityChars;
-};
-
-struct clipMap_t
-{
-	const char *name;
-	int isInUse;
-	unsigned char unknownC[0x120 - 0xC];
-	unsigned int numSubModels;  // CM_LoadAddonMapEnts_FastFile 140382F60
-	struct cmodel_t *cmodels;
-	unsigned char unknown130[0x148 - 0x130];
-	MapEnts *mapEnts;
-	unsigned char unknown150[0x1B0 - 0x150];
-	unsigned short originalDynEntCount;
-	unsigned short dynEntCount[4];
-	unsigned char unknown1BA[0x1C0 - 0x1BA];
-	DynEntityDef *dynEntDefList[2];
-	DynEntityPose *dynEntPoseList[2];
-	DynEntityClient *dynEntClientList[2];
-	unsigned char unknown1F0[0x220 - 0x1F0];
-	int num_constraints;
-	PhysConstraint *constraints;
-	int max_ropes;
-	void *ropes;
-	unsigned int checksum;
-};
 static_assert(__builtin_offsetof(clipMap_t, mapEnts) == 0x148, "clipMap_t.mapEnts (Store)");
 static_assert(__builtin_offsetof(clipMap_t, originalDynEntCount) == 0x1B0, "clipMap_t.originalDynEntCount (Store)");
 static_assert(__builtin_offsetof(clipMap_t, dynEntCount) == 0x1B2, "clipMap_t.dynEntCount (Store)");

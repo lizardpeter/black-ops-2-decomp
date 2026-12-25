@@ -6,7 +6,8 @@
 void DynEntCl_LinkModel(unsigned short dynEntId);
 void DynEntCl_LinkBrush(unsigned short dynEntId);
 void DynEntCl_Unlink(unsigned short dynEntId, int drawType);
-void Phys_ObjDestroy(void *physObjId);
+struct PhysObjUserData;
+void Phys_ObjDestroy(PhysObjUserData *id);
 
 #include "bgame/hit_location_store.h"
 #include "game/g_scr_main_store.h"
@@ -53,7 +54,7 @@ void DynEntCl_Enable(unsigned short absId, bool enable)
 	dynEntClient->flags &= ~3;
 	if (dynEntClient->physObjId)
 	{
-		Phys_ObjDestroy(dynEntClient->physObjId);
+		Phys_ObjDestroy((PhysObjUserData *)dynEntClient->physObjId);
 		dynEntClient->physObjId = nullptr;
 	}
 	DynEntCl_Unlink(dynEntId, drawType);

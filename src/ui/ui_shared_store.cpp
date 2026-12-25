@@ -1474,24 +1474,6 @@ extern const dvar_t *ui_listboxIndex;
 bool Menu_IsMenuOpenAndVisible(LocalClientNum_t localClientNum, const char *menuName);
 void Item_RunEventScript(LocalClientNum_t localClientNum, UiContext *dc, itemDef_s *item, const char *name);
 
-struct MenuRow  // ui/ui_shared.h; only what is used here is named
-{
-	void *cells;
-	char *eventName;
-	char *onFocusEventName;
-	unsigned char unknown18[0x10];
-};
-static_assert(sizeof(MenuRow) == 0x28, "MenuRow");
-
-struct rectData_s
-{
-	ExpressionStatement rectXExp;
-	ExpressionStatement rectYExp;
-	ExpressionStatement rectWExp;
-	ExpressionStatement rectHExp;
-};
-static_assert(sizeof(rectData_s) == 0x60, "rectData_s");
-
 enum { FEEDER_DYNAMIC_MENU = 54 };  // name made up: a list whose rows a script filled in
 
 // 0071DEE0  ui/ui_shared.cpp:349 (140416D70)

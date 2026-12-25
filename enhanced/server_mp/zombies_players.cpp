@@ -140,7 +140,7 @@ constexpr Places added[] = {
 // The map's text with more places in it, and whose text it stands in for
 char *s_text;
 MapEnts *s_changed;
-const char *s_original;
+char *s_original;
 int s_originalChars;
 
 // maps/mp/<map>.d3dbsp

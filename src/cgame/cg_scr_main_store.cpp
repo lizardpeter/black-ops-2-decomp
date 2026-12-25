@@ -12,6 +12,7 @@
 #include "sound/snd_public_async_store.h"
 #include "ui/ui.h"
 #include "ui/ui_shared.h"
+#include "universal/surfaceflags_store.h"
 #include "xanim/xanim_store.h"
 
 #include <string.h>
@@ -941,14 +942,6 @@ static int CScr_GetWheel()
 	return 0;
 }
 
-// 00791050  universal/surfaceflags.cpp (inlined)
-static const char *Com_SurfaceTypeToName(int surfaceType)
-{
-	if (surfaceType < 1 || surfaceType > 31)
-		return "default";
-	return store_surfaceNames[surfaceType - 1].name;
-}
-
 // 00491A70  cgame/cg_scr_main.cpp:6202 (140135C10)
 void CScrCmd_GetWheelSurface(scr_entref_t entref)
 {
@@ -980,7 +973,7 @@ void CScrCmd_IsWheelColliding(scr_entref_t entref)
 		CSCR_ERROR("IsWheelColliding not called on a wheeled vehicle.");
 	const int index = CScr_GetWheel();
 	const rigid_body_constraint_wheel *wheel = cent->nitrousVeh ? cent->nitrousVeh->m_wheels[index] : nullptr;
-	Scr_AddInt(SCRIPTINSTANCE_CLIENT, wheel && (wheel->m_flags & 1));
+	Scr_AddInt(SCRIPTINSTANCE_CLIENT, wheel && (wheel->m_wheel_flags & 1));
 }
 
 // 00496120  cgame/cg_scr_main.cpp:10449 (14013C190): a model that isn't precached is left out without a word

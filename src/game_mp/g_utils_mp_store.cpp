@@ -249,4 +249,22 @@ void ScrCmd_PlaySoundWithNotify(scr_entref_t entref)
 	if (ent && alias)
 		G_PlaySoundAliasWithNotify(ent, alias, notifyString, 0);
 }
+void AnglesToAxis(const vec3_t &angles, vec3_t *const axis);
+
+// 00641B90  game_mp/g_utils_mp.cpp:364 (140307E60): the middle of an entity's box, in the world
+void G_EntityCentroid(const gentity_t *ent, vec3_t &centroid)
+{
+	vec3_t axis[3];
+	AnglesToAxis(ent->currentAngles, axis);
+	vec3_t offset;
+	offset.x = (ent->mins.x + ent->maxs.x) * 0.5f;
+	offset.y = (ent->mins.y + ent->maxs.y) * 0.5f;
+	offset.z = (ent->mins.z + ent->maxs.z) * 0.5f;
+	centroid.x = offset.y * axis[1].x + offset.x * axis[0].x + offset.z * axis[2].x;
+	centroid.y = offset.x * axis[0].y + offset.y * axis[1].y + offset.z * axis[2].y;
+	centroid.z = offset.x * axis[0].z + offset.y * axis[1].z + offset.z * axis[2].z;
+	centroid.x += ent->currentOrigin.x;
+	centroid.y += ent->currentOrigin.y;
+	centroid.z += ent->currentOrigin.z;
+}
 #endif

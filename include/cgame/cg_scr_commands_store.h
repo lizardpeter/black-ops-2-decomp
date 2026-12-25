@@ -1,6 +1,7 @@
 // cgame/cg_scr_main.cpp and cgame_mp/cg_scr_main_mp.cpp, Store build: what the client scripts' shorter commands share
 #pragma once
 #ifdef T6_STORE
+#include "universal/surfaceflags_store.h"
 #include "cgame/cg_script_store.h"
 #include "client/cl_parse.h"
 #include "clientscript/cscr_internal_store.h"
@@ -9,13 +10,6 @@
 #include "game/g_scr_main_store.h"
 #include "sound/snd_public_async_store.h"
 
-struct surfaceName_t  // name made up: what a surface type is called, and what the map's compiler makes of it
-{
-	const char *name;
-	unsigned int unknown8[4];
-};
-static_assert(sizeof(surfaceName_t) == 0x18, "surfaceName_t (Store)");
-extern surfaceName_t store_surfaceNames[];  // name made up; the first type, 0, has no entry
 enum { SURFACE_TYPE_COUNT = 0x20 };  // Com_SurfaceTypeToName's
 
 enum SndDuckCategoryType : int

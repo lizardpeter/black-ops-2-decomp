@@ -8,7 +8,8 @@ extern VehicleDef *bg_vehicleDefs[32];
 extern int bg_numVehicleDefs;
 enum
 {
-	VEHICLE_PLANE = 3,       // VehicleDef.type; descriptive, setmaxpitchroll takes these two
+	VEHICLE_PLANE = 3,       // VehicleDef.type; descriptive, setmaxpitchroll takes the first and the last
+	VEHICLE_BOAT = 4,
 	VEHICLE_HELICOPTER = 6,
 	MAX_SEATS = 11,
 	VEH_USED = 0x1,          // entityState_s.animState: a player is aboard
@@ -38,6 +39,8 @@ bool VEH_IsSeatOccupied(gentity_t *ent, int seatIndex);
 int VEH_GetSeatToEnter(gentity_t *ent, gentity_t *player, bool scriptUse, int *entryPoint);
 void VEH_SetLinkAngleClamps(const VehicleDef *info, gentity_t *player, int seatIndex, vec3_t &playerAngles);
 float VEH_GetRadius(vehicle_physic_t *phys);
+bool VEH_IsOccupied(gentity_t *ent);
+void VEH_SetPlayerVehicle(gentity_t *ent, bool enable);
 void G_FreeVehicle(gentity_t *ent);
 void G_SpawnVehicle(gentity_t *ent, const char *typeName, int load);
 #endif
