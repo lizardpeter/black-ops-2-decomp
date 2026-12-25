@@ -11,7 +11,8 @@
 // 1401D9B00 with potentialHost while joiningAnotherParty is set); "localJoinFailed" answers "localJoin", sent to the
 // current host (1401C8BDC); the other two go from a host to its members. "profiles" is sent again until it's
 // acknowledged, so one that arrives while the lobby changes hosts isn't lost.
-// The bodies are src/client_mp/party_store.cpp's.
+// The bodies are src/client_mp/party_store.cpp's. The Store builds only: the reference server plays no one's client.
+#ifdef T6_STORE
 #define T6_SOURCE "client_mp/party.cpp"
 
 #include <stdlib.h>
@@ -104,3 +105,4 @@ void PartyClient_HandleProfilesMsg(PartyData_s *party, ControllerIndex_t localCo
 	const char *message = va("%iprofilesack %d %d", party->partyId, updateTime, received);
 	NET_OutOfBandPrint(Com_ControllerIndex_GetNetworkID(localControllerIndex), party->currentHost.addr, message);
 }
+#endif  // T6_STORE
