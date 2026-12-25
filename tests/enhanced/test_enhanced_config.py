@@ -132,7 +132,7 @@ def startup(ctx, fn, inp, file):
         w.write(NAME_DVAR, bytes(0x68))
         w.write(RATE_DVAR, bytes(0x68))
     fakes = dict(cs.FAKES, _Dvar_RegisterString=lambda mu: NAME_DVAR, _Dvar_RegisterInt=lambda mu: RATE_DVAR,
-                 SV_GameTick_Install=lambda mu: 0, CL_KeepMoreSnapshots=lambda mu: 0)  # P0163 has its own tests (test_game_tick.py)
+                 SV_GameTick_Install=lambda mu: 0, CL_KeepMoreSnapshots=lambda mu: 0, Renderer_RegisterChoice=lambda mu: 0)  # P0163 has its own tests (test_game_tick.py)
     got = ctx.m.call(fn, inp["args"], "void", setup, ctx.hooks(fakes), ctx.hooks(cs.SEEN))
     assert not isinstance(got[0], str), got[0]
     return got

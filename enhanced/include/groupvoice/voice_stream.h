@@ -1,4 +1,4 @@
-// Voice chat's own sound path (P0191): voice_mixer.cpp mixes what the players say and takes what the microphone hears,
+// Voice chat's own sound path (P0193): voice_mixer.cpp mixes what the players say and takes what the microphone hears,
 // both at the device's rate on an audio thread; voice_wasapi.cpp has the threads and the devices.
 #pragma once
 #include "groupvoice/voice_codec.h"

@@ -10,6 +10,11 @@
 // stop if their enhanced build cannot be installed. Other executables only get forwarding.
 // Nothing on disk is changed; deleting the two DLLs restores the game.
 //
+// A DLL with several renderers in it (tools/link_renderers.py, P0191) has a redirect table for each and says which it
+// has in t6_renderers. The one saved in the enhanced build's settings (r_renderer in t6_enhanced.cfg) is written, once,
+// here: the game then runs that renderer's code and none of the others'. A renderer that was started last time and never
+// got as far as drawing (it leaves t6_enhanced.starting behind) is passed over for another.
+//
 // What happened is written to t6_enhanced.log next to the DLL.
 #include "ui_build_default.h"
 
@@ -27,7 +32,9 @@ typedef void (*FARPROC)(void);
 #define WINAPI __stdcall
 #define DLL_PROCESS_ATTACH 1
 #define PAGE_EXECUTE_READWRITE 0x40
+#define GENERIC_READ 0x80000000
 #define GENERIC_WRITE 0x40000000
+#define OPEN_EXISTING 3
 #define CREATE_ALWAYS 2
 #define FILE_ATTRIBUTE_NORMAL 0x80
 #define INVALID_FILE_ATTRIBUTES ((DWORD)-1)
@@ -49,6 +56,7 @@ __declspec(dllimport) BOOL WINAPI DisableThreadLibraryCalls(HMODULE module);
 __declspec(dllimport) HANDLE WINAPI CreateFileW(const WCHAR *name, DWORD access, DWORD share, void *security,
                                                DWORD disposition, DWORD flags, HANDLE templ);
 __declspec(dllimport) BOOL WINAPI WriteFile(HANDLE file, const void *data, DWORD size, DWORD *written, void *overlapped);
+__declspec(dllimport) BOOL WINAPI ReadFile(HANDLE file, void *data, DWORD size, DWORD *got, void *overlapped);
 __declspec(dllimport) BOOL WINAPI CloseHandle(HANDLE handle);
 __declspec(dllimport) DWORD WINAPI GetFileAttributesW(const WCHAR *name);
 __declspec(dllimport) DWORD WINAPI GetLastError(void);
@@ -125,6 +133,91 @@ static BOOL Fail(const char *message)
 	// Terminate even if the proxy was loaded dynamically or some jumps were already written.
 	TerminateProcess(GetCurrentProcess(), 1114);  // ERROR_DLL_INIT_FAILED
 	return 0;
+}
+
+// -- the renderers a DLL can have, by r_renderer's value (enhanced/qcommon/renderer_choice.cpp)
+enum { RENDERERS = 3 };
+struct Renderer
+{
+	const char *redirects;
+	const char *identity;
+	const char *log;
+};
+static const struct Renderer s_renderers[RENDERERS] = {
+	{"t6_redirects_d3d11", "t6_redirects_identity_d3d11", "renderer: Direct3D 11\r\n"},
+	{"t6_redirects_vulkan", "t6_redirects_identity_vulkan", "renderer: Vulkan\r\n"},
+	{"t6_redirects_d3d12", "t6_redirects_identity_d3d12", "renderer: Direct3D 12\r\n"},
+};
+
+// A file next to this DLL: `name`'s stem with `extension` in place of ".dll".
+static void Sibling(WCHAR *path, DWORD folder, const char *dllName, const char *extension)
+{
+	DWORD i = 0;
+	for (; dllName[i] != '.'; ++i)
+		path[folder + i] = (WCHAR)dllName[i];
+	for (DWORD e = 0;; ++e)
+	{
+		path[folder + i + e] = (WCHAR)extension[e];
+		if (!extension[e])
+			break;
+	}
+}
+
+// The start of a small text file; its length, 0 when there is none.
+static DWORD ReadText(const WCHAR *path, char *text, DWORD size)
+{
+	DWORD got = 0;
+	HANDLE file = CreateFileW(path, GENERIC_READ, 1, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+	if (file == INVALID_HANDLE_VALUE)
+		return 0;
+	if (!ReadFile(file, text, size, &got, 0))
+		got = 0;
+	CloseHandle(file);
+	return got;
+}
+
+// `seta r_renderer "N"` in the settings file: N, or 0 (the setting's default, which the file leaves out).
+static int SavedRenderer(const char *text, DWORD length)
+{
+	static const char line[] = "seta r_renderer \"";
+	const DWORD size = sizeof(line) - 1;
+	for (DWORD at = 0; at + size < length; ++at)
+	{
+		DWORD n = 0;
+		while (n < size && text[at + n] == line[n])
+			++n;
+		if (n == size && (!at || text[at - 1] == '\n'))
+			return text[at + size] - '0';
+	}
+	return 0;
+}
+
+// Which of the renderers in `available` (a bit each) to start.
+static int ChooseRenderer(WCHAR *path, DWORD folder, const char *dllName, DWORD available)
+{
+	static char text[0x10000];
+	Sibling(path, folder, dllName, ".cfg");
+	int chosen = SavedRenderer(text, ReadText(path, text, sizeof(text)));
+	Sibling(path, folder, dllName, ".starting");
+	int failed = ReadText(path, text, sizeof(text)) ? text[0] - '0' : -1;
+	if (chosen < 0 || chosen >= RENDERERS || !(available >> chosen & 1) || (chosen == failed && (available & ~(1u << failed))))
+	{
+		if (chosen == failed)
+			Log("the chosen renderer did not start last time: using another\r\n");
+		chosen = 0;
+		while (!(available >> chosen & 1) || chosen == failed)
+			++chosen;
+	}
+	// deleted once frames are drawn
+	HANDLE file = CreateFileW(path, GENERIC_WRITE, 0, 0, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
+	if (file != INVALID_HANDLE_VALUE)
+	{
+		const char digit = (char)('0' + chosen);
+		DWORD written;
+		WriteFile(file, &digit, 1, &written, 0);
+		CloseHandle(file);
+	}
+	return chosen;
 }
 
 static BOOL SameName(const WCHAR *path, const char *name)
@@ -219,9 +312,20 @@ static BOOL Install(HMODULE self)
 	HMODULE enhanced = LoadLibraryW(path);
 	if (!enhanced)
 		return Fail("T6 loader: could not load the enhanced DLL.\r\n");
-	const struct Redirects *table = (const struct Redirects *)GetProcAddress(enhanced, "t6_redirects");
-	const struct RedirectIdentity *identity =
-		(const struct RedirectIdentity *)GetProcAddress(enhanced, "t6_redirects_identity");
+	const char *tableName = "t6_redirects";
+	const char *identityName = "t6_redirects_identity";
+	const DWORD *available = (const DWORD *)GetProcAddress(enhanced, "t6_renderers");
+	if (available)
+	{
+		if (!(*available & ((1u << RENDERERS) - 1)))
+			return Fail("T6 loader: the enhanced DLL has no renderer.\r\n");
+		const struct Renderer *renderer = &s_renderers[ChooseRenderer(path, n, dllName, *available & ((1u << RENDERERS) - 1))];
+		tableName = renderer->redirects;
+		identityName = renderer->identity;
+		Log(renderer->log);
+	}
+	const struct Redirects *table = (const struct Redirects *)GetProcAddress(enhanced, tableName);
+	const struct RedirectIdentity *identity = (const struct RedirectIdentity *)GetProcAddress(enhanced, identityName);
 	if (!table || !identity)
 		return Fail("T6 loader: the enhanced DLL has no compatible redirect table.\r\n");
 
