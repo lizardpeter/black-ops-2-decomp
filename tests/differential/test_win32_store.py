@@ -1,5 +1,6 @@
 """win32/ (win_main.cpp, win_syscon.cpp, win_net.cpp, win_wndproc.cpp, ...) and qcommon/threads.cpp's small functions in the
 Store, with auto() (its docstring has the method).
+(A decorated name is a function whose plain name is a server case in another file.)
 """
 import random
 import struct
@@ -116,7 +117,7 @@ CASES = [
     one("Sys_RequestQuit", more=threads),
     one("Sys_CheckQuitRequest", more=threads),
     one("Sys_SyncDatabase", more=waiting, seeds=30, fakes={"Com_IsAddonMap": lambda mu: 0}, observe={"Com_IsAddonMap": ""}),
-    one("Sys_IsMainThread", more=threads),
-    one("Sys_IsServerThread", more=threads),
-    one("Com_InitThreadData", "n", more=tables, seeds=60),
+    one("?Sys_IsMainThread@@YA_NXZ", more=threads),
+    one("?Sys_IsServerThread@@YA_NXZ", more=threads),
+    one("?Com_InitThreadData@@YAXH@Z", "n", more=tables, seeds=60),
 ]
