@@ -293,7 +293,7 @@ CASES = [
     one("CM_LoadAddonMapEnts", "s", strings=(b"so_mp_raid", b"zo_town", b"SO_X_Y", b"mp_raid", b"zo_a_b", b"so_"), more=lambda w, rnd: (map_ents(w, rnd), D.addon_maps(w, rnd)),
         keep=("I_strnicmp",), fakes={"sprintf": K.put}, calls={"sprintf": "i:xss"}),
     one("Com_GametypeSettings_ClearUploadInfo_f", seeds=5, more=lambda w, rnd: w.write(0x142FF69B0, b"\x5a" * 0x160)),
-    one("Com_GametypeSettings_GetUInt", "k", more=settings, seeds=600, calls={"DDL_Buffer_ReadBits": "i:qii"}),
+    one("?Com_GametypeSettings_GetUInt@@YAIW4GameTypeSettingsType@@@Z", "k", more=settings, seeds=600, calls={"DDL_Buffer_ReadBits": "i:qii"}),
     one("Com_GametypeSettings_RestrictItem_f", words=((b"weapon_x",),), more=settings, seeds=400, calls={"DDL_MoveTo": "i:qxi"}, fakes={
         "DDL_MoveTo": found_state, "BG_UnlockablesGetItemIndexFromRef": some(0xFFFFFFFF, 0, 5, 77),
         "DDL_WriteUIntValueIfChanged": some(0, 1, 2)}),
