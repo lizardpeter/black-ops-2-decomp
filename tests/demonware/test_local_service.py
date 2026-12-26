@@ -12,6 +12,7 @@ import ctypes as C
 import hashlib
 import hmac
 import json
+import shutil
 import struct
 import subprocess
 import sys
@@ -27,6 +28,9 @@ import vectors as traffic
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "tools" / "assets"))
+import wad  # noqa: E402
+
 # the account the test platform keeps (any user ID an account file holds; the recorded client traffic carries this one)
 LOCAL_USER = 0x2100000000000001
 U8P = C.POINTER(C.c_ubyte)
@@ -444,6 +448,61 @@ def check_motd_image(svc, key):
     assert lib.TestFileshareHttp(b"https://fileshare.demonware.local/publisher/2", None, 0, out, len(out),
                                  C.byref(got)) == 404
     print(f"motd image: a 256 x 256 RGBA PNG of {size} bytes, listed, its URL, served")
+
+
+def check_online_motd(tmp):
+    """The online server's message of the day and its image, each in a run of its own: the server's text goes into the
+    WAD as it is, asked for once however often the game asks for the file (a file that changed would close the
+    player's lobby), its image is listed under the name the text gives and served once; a server with no message, or
+    one the game has no room for, leaves the service's own; a name that isn't one, or an image that doesn't come,
+    leaves no image."""
+    key = traffic.KEY
+    own = traffic.motd(online=True)
+
+    def text(image, body="One\n\nTwo's"):
+        return ('{"version":3,"motdVersion":1797465600,"singleView":true,"expiration":2147483647,"imageCategory":0,'
+                '"data":[{"vis":"MOTD_ShowDefaultMsg","motd":{"title":"T","message":"%s"%s}}]}'
+                % (body, "" if image is None else ',"image":"%s"' % image))
+    picture = bytes(range(256)) * 400
+    long_name = "motd_" + "a" * 26
+    for i, (given, name, data, want, listed, asked) in enumerate((
+            (text("motd_holidays-2012"), "motd_holidays-2012", picture, None, "motd_holidays-2012", 2),
+            (text(long_name), long_name, picture, None, long_name, 2),
+            (text("motd_local"), "", b"", None, "motd_local", 1),
+            (text(None), "", b"", None, None, 1),
+            (text("motd_gone"), "motd_other", picture, None, None, 2),
+            (text("../../v1/time"), "../../v1/time", picture, None, None, 1),
+            (text(long_name + "a"), long_name + "a", picture, None, None, 1),
+            ("", "", b"", own, "motd_local", 1),
+            (text("motd_a", "b" * 3000), "motd_a", picture, own, "motd_local", 1))):
+        so = Path(tmp) / f"online_motd_{i}.so"  # a run of the game: nothing kept from the one before
+        shutil.copy(Path(tmp) / "local_service.so", so)
+        lib = C.CDLL(str(so))
+        svc = Service(lib, Platform(BOXES))
+        lib.TestMotdServer(given.encode(), name.encode(), data, len(data))
+        wads = []
+        for _ in range(2):
+            for mode in ("mp", "zm"):
+                status, _, results = lobby_task(svc, key, bytes([0x0A, 3, 7, 16]) +
+                                                f"online_tu17_{mode}_english.wad".encode() + b"\0")
+                assert status == 0, status
+                size = struct.unpack_from("<I", results, 2)[0]
+                header, files = wad.read(results[6:6 + size])
+                assert files[f"motd-{mode}-english.json"].decode() == (want or given), (i, mode)
+                wads.append(results[6:6 + size])
+        assert wads[:2] == wads[2:], i
+        ask = bytes([0x32, 3, 3, 8, 0, 0, 0, 0, 6, 10, 0, 6, 0, 0, 6, 0, 0, 0])
+        for _ in range(2):
+            status, count, results = lobby_task(svc, key, ask)
+            assert (status, count) == (0, 1 if listed else 0), (i, status, count)
+            if listed:
+                meta = Typed(results).metadata()
+                assert meta["name"] == listed, (i, meta)
+                out, got = C.create_string_buffer(0x20000), C.c_uint(0)
+                assert lib.TestFileshareHttp(meta["url"].encode(), None, 0, out, len(out), C.byref(got)) == 200
+                assert got.value == meta["size"] and (listed == "motd_local" or out.raw[:got.value] == picture), i
+        assert lib.TestMotdAsked() == asked, (i, lib.TestMotdAsked())
+    print("online message of the day: the server's text and image, asked for once; the service's own without one")
 
 
 def check_codtv():
@@ -1276,6 +1335,7 @@ def main(exe, write=False):
         check_profiles(svc, traffic.KEY)
         check_videos(svc, traffic.KEY)
         check_motd_image(svc, traffic.KEY)
+        check_online_motd(tmp)
         check_account_owner(svc, traffic.KEY)
         check_account(svc)
         assert svc.p.profile.get("a b/../c:d") == bytes([4]), "a profile file's name wasn't kept as given"

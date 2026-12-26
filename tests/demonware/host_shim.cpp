@@ -38,6 +38,10 @@ static AccountWriteFn s_writeAccount;
 static NameFn s_name;
 static bool s_online;  // an online server that answers
 static std::string s_asked, s_answer;
+// the online server's message of the day: "" for a server without one, and none at all with s_motdServer off
+static bool s_motdServer;
+static std::string s_motdText, s_motdImageName, s_motdImageData;
+static unsigned s_motdAsked;
 
 extern "C" void Setup(DesFn des, HmacFn hmac, IvFn iv, RandomFn random, ClockFn clock, TraceFn trace, ReadFn read,
                       WriteFn write, FolderFn folder, LocationFn location, AccountWriteFn writeAccount, NameFn name)
@@ -67,7 +71,21 @@ bool OnlineTask(u8 service, u8 task, const u8 *p, unsigned n, core::Reply &r)
 	return true;
 }
 bool AccountTask(u8, u8, const u8 *, unsigned, core::Reply &) { return false; }
-bool OnlineServer() { return false; }
+bool OnlineServer() { return s_motdServer; }
+int OnlineMotd(u8 *out, unsigned capacity)
+{
+	++s_motdAsked;
+	if (s_motdText.empty() || s_motdText.size() >= capacity)
+		return -1;
+	return int(s_motdText.copy(reinterpret_cast<char *>(out), capacity));
+}
+int OnlineMotdImage(const char *name, u8 *out, unsigned capacity)
+{
+	++s_motdAsked;
+	if (name != s_motdImageName || s_motdImageData.size() >= capacity)
+		return -1;
+	return int(s_motdImageData.copy(reinterpret_cast<char *>(out), capacity));
+}
 static PlayerMessage s_message;  // the one that waits, when it has a sender
 bool TakePlayerMessage(PlayerMessage &message)
 {
@@ -183,6 +201,16 @@ extern "C" void TestOnline(const char *answer, unsigned size)
 	s_answer.assign(answer ? answer : "", answer ? size : 0);
 }
 extern "C" unsigned TestOnlineAsked(char *out, unsigned capacity) { return unsigned(s_asked.copy(out, capacity)); }
+
+// an online server with this message of the day and image; how often it was asked for them
+extern "C" void TestMotdServer(const char *text, const char *imageName, const char *image, unsigned size)
+{
+	s_motdServer = true;
+	s_motdText = text, s_motdImageName = imageName;
+	s_motdImageData.assign(image, size);
+}
+extern "C" unsigned TestMotdAsked() { return s_motdAsked; }
+extern "C" const char *TestMotd() { return LocalService::MessageOfTheDay(); }
 
 extern "C" unsigned TestMotdImage(u8 *out, unsigned capacity) { return LocalService::MotdImage(out, capacity); }
 

@@ -1,0 +1,16 @@
+title: BANHAMMER WARNING
+games: mp
+source: Treyarch, 2013-02-27 (motd-mp-french.json, online_tu8_mp_french.wad), in English there too
+
+You look like a legit player. We like you.
+
+We do not like cheaters though.
+We have a zero tolerance policy on cheating so legit players like you can have more fun. If we catch someone cheating in any way their account will be permanently banned.
+
+This includes but is not limited to aimbots, wallhacks, ESP, trainers, crosshair hacks, scope hacks, recoil hacks, ammo hacks, token hacks, stats hacks, texture hacks, leaderboard hacks, or any deliberate modification of game data on disk or in memory.
+
+Cheater bans are permanent and will not be lifted.
+
+I am glad we had this talk. Have fun!
+
+For the latest PC info follow @pcdev on Twitter: http://twitter.com/pcdev

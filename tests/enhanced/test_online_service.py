@@ -187,6 +187,29 @@ def check_with_a_server(ctx):
         assert game.sent == [(b"test", struct.pack("<H", 2) + struct.pack(">H", 3074) + ADDRESS)], game.sent
 
 
+def check_message_of_the_day(ctx):
+    """What the local service asks the server for its message of the day and the image it names: this game's, and only
+    a server that has answered."""
+    game_name = "zm" if ctx.build == "t6zm_msstore" else "mp"
+    text, image = ctx.enhanced("OnlineMotd@LocalService"), ctx.enhanced("OnlineMotdImage@LocalService")
+    none = 0xFFFFFFFF
+    game = Game(ctx, "")
+    game.register()
+    assert game.start() == LOOPBACK
+    assert game.call(text, [bytes(64), 64], "uint")[0] == none and not game.asked
+    assert game.call(image, [b"motd_a\0" + bytes(32), bytes(64), 64], "uint")[0] == none and not game.asked
+    game = Game(ctx, "http://203.0.113.1:3080")
+    game.register()
+    assert game.start() == ADDRESS
+    del game.asked[:]
+    got = game.call(text, [bytes(64), 64], "uint")
+    assert got[0] == len(ANSWER) and got[1][0][:len(ANSWER)] == ANSWER, got[:2]
+    name = b"motd_" + b"a" * 26
+    assert game.call(image, [name + b"\0", bytes(64), 64], "uint")[0] == len(ANSWER)
+    assert game.call(image, [name + b"a\0", bytes(64), 64], "uint")[0] == none, "a name longer than the game's"
+    assert [a[1] for a in game.asked] == [f"/v1/motd/{game_name}", "/v1/motd/image/" + name.decode()], game.asked
+
+
 def check_introductions(ctx):
     """Its UDP side answers: the game's networking asks it for the rest."""
     for url, answer, host in (("http://t6.example:3080", ANSWER, "t6.example"),
@@ -220,4 +243,5 @@ def check_no_introductions(ctx):
         assert len(game.questions) == questions, game.questions
 
 
-CHECKS = [check_without_a_server, check_with_a_server, check_introductions, check_no_introductions]
+CHECKS = [check_without_a_server, check_with_a_server, check_introductions, check_no_introductions,
+          check_message_of_the_day]

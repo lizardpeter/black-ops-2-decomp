@@ -106,7 +106,53 @@ the player cards are the game's own.
 that they were really played for. Multiplayer's menus show them from P0190 on. The rows of a week, a month or a day end
 with it: weeks start on Monday, all at midnight UTC.
 
-**The message of the day** is another one with a server than without.
+## The message of the day
+
+P0220. `server/motd/` is a library of messages, a text file each; `--motd <folder>` names another folder. The server
+sees a change to it within seconds and needs no restart.
+
+```
+title: Happy Holidays!
+every year: 12-17 to 01-02
+image: holidays.png
+source: Treyarch, December 2012
+
+Let's talk Christmas Noobs. ...
+
+A second paragraph.
+```
+
+The file's name is the message's (small letters, digits, `-` and `_`, up to 26). Settings come first, then an empty line,
+then the message. A line that starts with `#` is a note.
+
+| Setting | |
+|---|---|
+| `title` | up to 63 bytes. The only one a message needs |
+| `from`, `until` | when it is shown: `2026-12-17` or `2026-12-17 18:30`, in UTC. A last day is shown to its end. Without `until` it stays |
+| `every year` | instead of those: `12-17 to 01-02`, both days included |
+| `games` | `mp`, `zm` or `mp zm`; both without it |
+| `image` | a file in the folder's `images`: a PNG of 256 x 256, 8-bit RGBA, under 128 KB; or `globe`, the picture the game makes itself. Without it the place stays empty |
+| `source` | where it is from, for whoever reads the file |
+
+- **A message without dates is kept but not shown.** That is what Treyarch's other originals are here: give one dates to
+  bring it back.
+- When several could be shown, it is the one whose showing began last. Each showing is seen once by each player, also
+  the welcome when it comes back after the holidays.
+- The message has up to 1,023 bytes, and no double quotes or backslashes: the game takes text as it is written.
+- `t6-server --list-motd` prints every message, when it is shown, which is on now, and what is wrong with a file it
+  can't use. A running server keeps the last good version of a file with a mistake, and says so.
+
+**A new message is seen at the next start of the game.** The game does ask now and then whether its online file has
+changed, but when it has, it closes the player's lobby and party before it reads it again
+(LiveStorage_GetOnlineWADTimestampSuccess), so the local service asks the server only once in a run.
+
+`GET /v1/motd/mp` and `/v1/motd/zm` give the message as MOTD_Parse reads it, or 404: the game then has its own.
+`GET /v1/motd/image/<name>` is the picture a message names. A message's version is the minute its showing began, counted
+from 2025: the menu hands it back as text made from a 32-bit float (`%0.8g`, hks_obj_tolstring), which is exact up to
+16,777,216. With a higher one the game never learned that the message had been seen, and opened it again at once.
+
+The originals are Treyarch's text: the holiday one from a photo of the screen, the others from the online files in
+[assets/server-files.md](assets/server-files.md). None has its picture; those weren't in the files.
 
 ## The requests
 
@@ -248,6 +294,9 @@ type Moderate, the direct packets were dropped, and one introduction from the se
   Multiplayer's search leaves out hosts with a high ping: with both games drawn in software, at a frame a second, they
   saw each other's lobbies and stayed apart.
 
+- **The message of the day:** in Multiplayer under Wine the holiday message came up with the photo's line breaks and a
+  test picture, Enter closed it, the next start didn't show it, and one added since then did come up. In Zombies it came
+  up without a picture.
 - **Accounts:** `cargo test` has the signing, replayed and changed requests, another's key, names, limits, files of
   several PCs, leaderboards, profiles and presence; `tests/enhanced/test_online_account.py` the game's side. In the two
   Zombies clients both signed in and sent their stats and public profiles, and Alpha's friends list showed Bravo with
