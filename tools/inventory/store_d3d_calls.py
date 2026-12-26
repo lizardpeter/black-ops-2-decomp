@@ -451,6 +451,8 @@ def main():
                 for line in difflib.unified_diff(before, after, "a/" + rel, "b/" + rel, n=2, lineterm=""):
                     print(line)
                 print(f"{rel} generated sha256 {hashlib.sha256((out / name).read_bytes()).hexdigest()}")
+            # Keep the stderr failure message out of the last buffered diff hunk in CI.
+            sys.stdout.flush()
             sys.exit(f"{build}: stale {', '.join(stale)}. Run without --check and commit the generated tables.")
         print("the committed tables match")
     done = sum(1 for fn in per if status.get(int(fn, 16), "located") in ("matches", "integrated"))
