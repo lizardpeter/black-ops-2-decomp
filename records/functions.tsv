@@ -5694,3 +5694,9 @@ t6mp_msstore	140418070	matches	src/ui/ui_menu_stack_store.cpp	Menu_RunLeaveFocus
 t6mp_msstore	140419CF0	matches	src/ui/ui_menu_stack_store.cpp	Menu_CallOnFocusDueToOpen; tests/replay/verify_ui_menu_stack.py
 t6mp_msstore	140419E30	matches	src/ui/ui_menu_stack_store.cpp	Menus_Close; tests/replay/verify_ui_menu_stack.py
 t6mp_msstore	14041A1D0	matches	src/ui/ui_menu_stack_store.cpp	Menus_CloseAll; tests/replay/verify_ui_menu_stack.py
+t6mp_msstore	1403EC480	matches	src/ui/ui_codtv_folder_store.cpp	UI_Codtv_ReadFolder; tests/replay/verify_ui_codtv.py
+t6mp_msstore	1403EC300	matches	src/ui/ui_codtv_folder_store.cpp	UI_Codtv_ReadFolderImage; tests/replay/verify_ui_codtv.py
+t6mp_msstore	1403EBF10	matches	src/ui/ui_codtv_folder_store.cpp	UI_Codtv_ReadFolderContentVideo; tests/replay/verify_ui_codtv.py
+t6zm_msstore	1403EC630	matches	src/ui/ui_codtv_folder_store.cpp	UI_Codtv_ReadFolder; tests/replay/verify_ui_codtv.py
+t6zm_msstore	1403EC4B0	matches	src/ui/ui_codtv_folder_store.cpp	UI_Codtv_ReadFolderImage; tests/replay/verify_ui_codtv.py
+t6zm_msstore	1403EC0C0	matches	src/ui/ui_codtv_folder_store.cpp	UI_Codtv_ReadFolderContentVideo; tests/replay/verify_ui_codtv.py
