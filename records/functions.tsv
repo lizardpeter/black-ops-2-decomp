@@ -6213,3 +6213,17 @@ t6zm_msstore	140461F10	matches	src/universal/com_geometry_store.cpp	PointToLineS
 t6zm_msstore	140462020	matches	src/universal/com_geometry_store.cpp	PointToLineSegmentDistSq; tests/replay/verify_store_geometry.py
 t6zm_msstore	1404621A0	matches	src/universal/com_geometry_store.cpp	BoxInPlanes; tests/replay/verify_store_geometry.py
 t6zm_msstore	1404623A0	matches	src/universal/com_geometry_store.cpp	SphereInPlanes; tests/replay/verify_store_geometry.py
+t6mp_msstore	140513540	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_IsTrue; tests/replay/verify_cscr_vm_dvars.py
+t6mp_msstore	140513600	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarInt; tests/replay/verify_cscr_vm_dvars.py
+t6mp_msstore	140513740	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarFloat; tests/replay/verify_cscr_vm_dvars.py
+t6mp_msstore	140513A50	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorRed; tests/replay/verify_cscr_vm_dvars.py
+t6mp_msstore	140513BD0	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorGreen; tests/replay/verify_cscr_vm_dvars.py
+t6mp_msstore	140513D50	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorBlue; tests/replay/verify_cscr_vm_dvars.py
+t6mp_msstore	140513ED0	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorAlpha; tests/replay/verify_cscr_vm_dvars.py
+t6zm_msstore	1405146D0	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_IsTrue; tests/replay/verify_cscr_vm_dvars.py
+t6zm_msstore	140514790	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarInt; tests/replay/verify_cscr_vm_dvars.py
+t6zm_msstore	1405148D0	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarFloat; tests/replay/verify_cscr_vm_dvars.py
+t6zm_msstore	140514BE0	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorRed; tests/replay/verify_cscr_vm_dvars.py
+t6zm_msstore	140514D60	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorGreen; tests/replay/verify_cscr_vm_dvars.py
+t6zm_msstore	140514EE0	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorBlue; tests/replay/verify_cscr_vm_dvars.py
+t6zm_msstore	140515060	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorAlpha; tests/replay/verify_cscr_vm_dvars.py
