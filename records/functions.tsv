@@ -5728,3 +5728,6 @@ t6zm_msstore	140161C90	matches	src/cgame/cg_sound_loops_store.cpp	CG_PlayAnimScr
 t6sp_msstore	14015A950	matches	src/cgame/cg_sound_loops_store.cpp	CG_FlushLoops; tests/replay/verify_cg_sound_loops.py via tests/verify_store_cg_sound.py
 t6sp_msstore	14015AA00	matches	src/cgame/cg_sound_loops_store.cpp	CG_PumpEntityLoopSound; tests/replay/verify_cg_sound_loops.py via tests/verify_store_cg_sound.py
 t6sp_msstore	14015AAB0	matches	src/cgame/cg_sound_loops_store.cpp	CG_PlayAnimScriptSoundAlias; tests/replay/verify_cg_sound_loops.py via tests/verify_store_cg_sound.py
+t6mp_msstore	14056F790	matches	src/sound/snd_notify_store.cpp	SND_NotifyProcess; tests/replay/verify_snd_notify.py
+t6zm_msstore	140570AF0	matches	src/sound/snd_notify_store.cpp	SND_NotifyProcess; tests/replay/verify_snd_notify.py
+t6sp_msstore	1404F95F0	matches	src/sound/snd_notify_store.cpp	SND_NotifyProcess; tests/replay/verify_snd_notify.py
