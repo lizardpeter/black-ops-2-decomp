@@ -6095,3 +6095,5 @@ t6zm_msstore	140506C10	matches	src/clientscript/cscr_memorytree_store.cpp	MT_Get
 t6zm_msstore	140506C80	matches	src/clientscript/cscr_memorytree_store.cpp	MT_AllocIndex; tests/replay/verify_cscr_memorytree.py
 t6zm_msstore	140506D50	matches	src/clientscript/cscr_memorytree_store.cpp	MT_FreeIndex; tests/replay/verify_cscr_memorytree.py
 t6zm_msstore	140506DD0	matches	src/clientscript/cscr_memorytree_store.cpp	MT_Free; tests/replay/verify_cscr_memorytree.py
+t6mp_msstore	1405059C0	matches	src/clientscript/cscr_memorytree_error_store.cpp	MT_AllocationError; tests/replay/verify_cscr_memorytree_error.py
+t6zm_msstore	140506B50	matches	src/clientscript/cscr_memorytree_error_store.cpp	MT_AllocationError; tests/replay/verify_cscr_memorytree_error.py
