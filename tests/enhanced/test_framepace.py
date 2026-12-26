@@ -98,7 +98,7 @@ def after_wait(mu):
 # (type 1 at +0x18, the value at +0x20, as the Store's Dvar_GetBool 14046B910 reads them) with the value DVARS gives.
 # These checks keep the original's overlap of the main and render threads (r_renderOverlap 1) and no timing;
 # test_onecpu.py covers the rest. The DLL caches the pointers, so each setup clears them (reset_dvars).
-DVARS = {"r_renderOverlap": 1, "com_frameTiming": 0, "com_submillisecondFrames": 0, "cl_fixedMovement": 1}
+DVARS = {"com_busyWait": 0, "r_renderOverlap": 1, "com_frameTiming": 0, "com_submillisecondFrames": 0, "cl_fixedMovement": 1}
 DVAR_FAKES = 0x31000000 + 0x1F8000  # in the harness's OBJECTS region
 
 
@@ -253,6 +253,29 @@ def check_rest_of_frame_is_the_original(ctx):
     assert ran > 100, ran
 
 
+def check_busy_wait(ctx):
+    ctx.imports(IMPORTS)
+    fk, ob = ctx.hooks(FAKES), ctx.hooks(cf.SEEN_ALL)
+    dll = _map(ctx)
+    for busy in (0, 1):
+        p = base_params(240, 4999, 5_000_000)
+        base = setup_for(ctx, p, 5_004_166, 1, 1)
+
+        def setup(w):
+            base(w)
+            ptr = DVAR_FAKES + 0x40 * sorted(DVARS).index("com_busyWait")
+            w.u64(dll["com_busyWait"], ptr)
+            w.u8(ptr + 0x18, 1)
+            w.u8(ptr + 0x20, busy)
+
+        got = ctx.m.call(ctx.enhanced("Com_Frame_Try_Block_Function"), [], "void", setup, fk, ob)
+        assert not isinstance(got[0], str), got[0]
+        assert 5_004_166 <= T["end"] <= 5_004_169
+        assert any(e[0] == "wait" for e in T["log"]) == (not busy)
+        events = [t for kind, t, *_ in T["log"] if kind == "events"]
+        assert max(b - a for a, b in zip(events, events[1:])) <= 1010
+
+
 def check_subframe_guards(ctx):
     """A due QPC deadline alone must never run an extra game tick."""
     ctx.imports(IMPORTS)
@@ -296,4 +319,4 @@ def check_rollover(ctx):
             assert struct.unpack("<i", raw)[0] == (index + 1) % 3
 
 
-CHECKS = [check_subframe_guards, check_rollover, check_wait_ends_at_its_deadline, check_rest_of_frame_is_the_original]
+CHECKS = [check_busy_wait, check_subframe_guards, check_rollover, check_wait_ends_at_its_deadline, check_rest_of_frame_is_the_original]

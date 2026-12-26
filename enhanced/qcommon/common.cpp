@@ -39,8 +39,8 @@
 #ifndef T6_STORE_SP
 #include "demo/demo.h"
 #include "enhanced/fixed_movement.h"
-#include "universal/dvar.h"
 #endif
+#include "universal/dvar.h"
 #include <windows.h>
 
 T6_STATIC int com_lastFrameIndex T6_AT("", "com_lastFrameIndex");
@@ -52,7 +52,9 @@ bool Com_FrameAfterWait(LocalClientNum_t localClientNum, int minMsec, int index,
 
 static long long s_qpcFrequency;    // performance counter ticks per second (0 until the first frame)
 static long long s_nextFrame;       // the counter when the next frame may start
-static HANDLE s_frameTimer;         // a high-resolution waitable timer, or 0 (then Sleep)
+static HANDLE s_frameTimer;         // a high-resolution waitable timer, or 0 (then spin)
+
+static const dvar_t *com_busyWait;
 
 static long long Com_Qpc()
 {
@@ -61,31 +63,22 @@ static long long Com_Qpc()
 	return now.QuadPart;
 }
 
-// Sleeps until about `ticks` from now: on the timer for all but the last half millisecond, which is spun through.
-// Without the timer (before Windows 10 1803), Sleep(1) while a millisecond or more is left beyond that.
-static void Com_SleepTicks(long long ticks)
+// Keep the hybrid limiter's existing relative spin. In the comparison mode,
+// spin to the sampled deadline. Keep pumping events in both modes. Busy waiting affects only the CPU limiter, never GPU queue waits.
+static void Com_SleepTicks(long long sampled, long long ticks, bool busy)
 {
-	long long spin = s_qpcFrequency / 2000;
-	if (ticks > spin)
+	const long long spin = s_qpcFrequency / 2000;
+	if (!busy && s_frameTimer && ticks > spin)
 	{
-		long long sleep100ns = (ticks - spin) * 10000000 / s_qpcFrequency;
-		if (s_frameTimer)
+		LARGE_INTEGER due;
+		due.QuadPart = -((ticks - spin) * 10000000 / s_qpcFrequency);
+		if (due.QuadPart < 0 && SetWaitableTimer(s_frameTimer, &due, 0, 0, 0, FALSE))
 		{
-			LARGE_INTEGER due;
-			due.QuadPart = -sleep100ns;  // relative
-			if (SetWaitableTimer(s_frameTimer, &due, 0, 0, 0, FALSE))
-			{
-				WaitForSingleObject(s_frameTimer, INFINITE);
-				return;
-			}
-		}
-		if (sleep100ns >= 10000)
-		{
-			Sleep(1);
+			WaitForSingleObject(s_frameTimer, INFINITE);
 			return;
 		}
 	}
-	long long end = Com_Qpc() + ticks;
+	const long long end = (busy ? sampled : Com_Qpc()) + ticks;
 	while (Com_Qpc() < end)
 		;
 }
@@ -127,6 +120,8 @@ int Com_FrameWaitPrecise(int maxFps)
 	}
 	long long period = maxFps > 0 ? s_qpcFrequency / maxFps : 0;
 	long long millisecond = s_qpcFrequency / 1000;
+	// With no cap there is no timer sleep to replace.
+	const bool busy = period && com_busyWait && Dvar_GetBool(com_busyWait);
 	// Switching to uncapped must not serve out the previous cap's outstanding deadline.
 	if (!period)
 		s_nextFrame = 0;
@@ -164,7 +159,7 @@ int Com_FrameWaitPrecise(int maxFps)
 			wait = millisecond / 20;
 		if (wait > millisecond)
 			wait = millisecond;  // the event loop at least once a millisecond
-		Com_SleepTicks(wait);
+		Com_SleepTicks(qpc, wait, busy);
 	}
 }
 
@@ -377,6 +372,9 @@ void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configF
 #endif
 	Cbuf_AddText(localClientNum, va("updateMustHaveBindings\n"));
 	Renderer_RegisterChoice();  // P0191, before the mode-specific settings file is executed
+	if (!com_busyWait)
+		com_busyWait = _Dvar_RegisterBool("com_busyWait", false, 0,
+		    "Spin instead of sleeping at the CPU frame cap (higher CPU use, for timing comparisons)");
 #ifndef T6_STORE_SP  // no names, snapshots, Theater or unlocks in the campaign
 	Com_RegisterSubframes();
 	OfflinePlayerName_Register();  // P0025, so the file can set it
