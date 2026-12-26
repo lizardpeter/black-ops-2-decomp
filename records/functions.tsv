@@ -5649,3 +5649,7 @@ t6mp_msstore	1405E4960	matches	src/demo/demo_keyframe_index_store.cpp	Demo_Write
 t6zm_msstore	1405E4870	matches	src/demo/demo_keyframe_index_store.cpp	Demo_WriteKeyFrameInformation; tests/replay/verify_demo_keyframe_index.py
 t6mp_msstore	1405F2230	matches	src/demo/demo_record_players.cpp	Demo_WritePlayerStates; tests/replay/verify_demo_read_players.py
 t6zm_msstore	1405F2130	matches	src/demo/demo_record_players.cpp	Demo_WritePlayerStates; tests/replay/verify_demo_read_players.py
+t6mp_msstore	1405E0F10	matches	src/demo/demo_keyframe_seek_store.cpp	Demo_GetKeyFrameForJumpBack; tests/replay/verify_demo_keyframe_seek.py
+t6mp_msstore	1405E1280	matches	src/demo/demo_keyframe_seek_store.cpp	Demo_GetKeyFrameForJumpForward; tests/replay/verify_demo_keyframe_seek.py
+t6zm_msstore	1405E0670	matches	src/demo/demo_keyframe_seek_store.cpp	Demo_GetKeyFrameForJumpBack; tests/replay/verify_demo_keyframe_seek.py
+t6zm_msstore	1405E09E0	matches	src/demo/demo_keyframe_seek_store.cpp	Demo_GetKeyFrameForJumpForward; tests/replay/verify_demo_keyframe_seek.py
