@@ -76,8 +76,8 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 | named | 727 | ██░░░░░░░░░░░░░░░░░░ 11.63% |
 | typed | 0 | █░░░░░░░░░░░░░░░░░░░ 6.55% |
 | decompiled | 6 | █░░░░░░░░░░░░░░░░░░░ 6.55% |
-| compiles | 1 | █░░░░░░░░░░░░░░░░░░░ 6.50% |
-| matches | 928 | █░░░░░░░░░░░░░░░░░░░ 6.50% |
+| compiles | 0 | █░░░░░░░░░░░░░░░░░░░ 6.50% |
+| matches | 929 | █░░░░░░░░░░░░░░░░░░░ 6.50% |
 | integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
 
 14,285 functions known. Reconstructed (decompiled or better): 935.

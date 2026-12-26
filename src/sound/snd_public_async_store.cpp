@@ -6,7 +6,7 @@
 
 #include <string.h>
 
-#include "gfx_d3d/r_dx.h"
+#include <windows.h>
 #include "qcommon/qcommon.h"
 #include "t6_static.h"
 #include "win32/win_shared.h"
@@ -15,8 +15,8 @@ extern "C" int tolower(int c);
 
 struct jqWorkerCmd;
 extern jqWorkerCmd updatesound_workerWorkerCmd;
-T6_STATIC volatile long snd_update_fence T6_AT("", "snd_update_fence");
-T6_STATIC volatile long snd_update_start T6_AT("", "snd_update_start");
+T6_STATIC volatile LONG snd_update_fence T6_AT("", "snd_update_fence");
+T6_STATIC volatile LONG snd_update_start T6_AT("", "snd_update_start");
 extern "C" int g_snd_magic;  // name made up: SndLocal::magic, just before init
 
 // Sys_AddWorkerCmdInternal, called here with two arguments. Keep the existing hybrid name shared with UI_Refresh.
@@ -31,7 +31,7 @@ static void SND_ErrorIfSoundGlobalsTrashed()
 
 static bool SND_TryBeginUpdate()
 {
-	long expected = 0;
+	LONG expected = 0;
 	return __atomic_compare_exchange_n(&snd_update_fence, &expected, 1, false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
 }
 

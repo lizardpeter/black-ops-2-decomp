@@ -5596,9 +5596,9 @@ t6zm_msstore	140161850	matches	src/cgame/cg_sound_store.cpp	CG_PlaySound; tests/
 t6zm_msstore	1401619F0	matches	src/cgame/cg_sound_store.cpp	CG_PlaySoundWithHandle; tests/replay/verify_cg_sound.py
 t6sp_msstore	14015A6B0	matches	src/cgame/cg_sound_store.cpp	CG_PlaySound; tests/replay/verify_cg_sound.py via tests/verify_store_cg_sound.py
 t6sp_msstore	14015A820	matches	src/cgame/cg_sound_store.cpp	CG_PlaySoundWithHandle; tests/replay/verify_cg_sound.py via tests/verify_store_cg_sound.py
-t6mp_msstore	14056DF00	matches	src/sound/snd_public_async_store.cpp	SND_PossiblyUpdate; tests/differential/test_snd_public_async.py
-t6zm_msstore	14056F260	matches	src/sound/snd_public_async_store.cpp	SND_PossiblyUpdate; tests/differential/test_snd_public_async.py
-t6sp_msstore	1404F7ED0	compiles	src/sound/snd_public_async_store.cpp	SND_PossiblyUpdate; tests/differential/test_snd_public_async.py
+t6mp_msstore	14056DF00	matches	src/sound/snd_public_async_store.cpp	SND_PossiblyUpdate; tests/differential/test_snd_public_async.py and tests/replay/verify_snd_async.py
+t6zm_msstore	14056F260	matches	src/sound/snd_public_async_store.cpp	SND_PossiblyUpdate; tests/differential/test_snd_public_async.py and tests/replay/verify_snd_async.py
+t6sp_msstore	1404F7ED0	matches	src/sound/snd_public_async_store.cpp	SND_PossiblyUpdate; tests/differential/test_snd_public_async.py and tests/replay/verify_snd_async.py
 t6mp_msstore	140561F90	matches	src/sound/snd_bank_store.cpp	SNDL_AddBank; tests/differential/test_snd_bank.py
 t6mp_msstore	140562230	matches	src/sound/snd_bank_store.cpp	SND_AliasCount; tests/differential/test_snd_bank.py
 t6mp_msstore	140562440	matches	src/sound/snd_bank_store.cpp	SND_BankAliasLookup; tests/differential/test_snd_bank.py
