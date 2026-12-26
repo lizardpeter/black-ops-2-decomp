@@ -6,6 +6,7 @@
 #define T6_SOURCE "gfx_d3d/r_material.cpp"
 #if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
+#include "enhanced/hdr.h"
 #include "enhanced/gfx_vk/vk_renderer.h"
 
 namespace {
@@ -70,8 +71,9 @@ void Load_CreateMaterialPixelShader(GfxPixelShaderLoadDef *loadDef, MaterialPixe
 		mtlShader->ps = nullptr;
 		return;
 	}
-	mtlShader->ps = reinterpret_cast<ID3D11PixelShader *>(
-		gfx::CreateEngineShader(Shaders(), loadDef->program, loadDef->programSize, gfx::SHADER_STAGE_PIXEL));
+	unsigned int size = loadDef->programSize;
+	const void *const program = Hdr_PixelShader(loadDef->program, &size);  // P0194
+	mtlShader->ps = reinterpret_cast<ID3D11PixelShader *>(gfx::CreateEngineShader(Shaders(), program, size, gfx::SHADER_STAGE_PIXEL));
 	__atomic_fetch_add(&store_totalExternalBytes, 10000, __ATOMIC_SEQ_CST);
 }
 

@@ -180,7 +180,7 @@ streaming budgets.
   (NVIDIA only enables it for games in its profile list). Under our Vulkan renderer we can use it directly: upload
   dynamic buffers and streamed textures straight into memory that is both device-local and CPU-visible, instead of
   copying through staging buffers.
-- **HDR:** scRGB or HDR10 swap chain, tone mapping in post, and UI composited at a set paper white.
+- **HDR:** done for every renderer (P0194, docs/hdr.md); to be judged on an HDR display.
 - **Optimisations** from profiling and the bug ledger's `performance` rows.
 
 ## Platform, services and external DLLs
@@ -242,8 +242,8 @@ that renderer's redirects, so nothing asks which renderer it is while drawing.
     t0-t15 and s0-s15. Checked on Microsoft's runtime by `tests/d3d12/shader_probe.cpp`
     (`.github/workflows/d3d12-renderer.yml`) and on vkd3d-proton.
   - Intel XeLL, Reflex and Anti-Lag 2 have Direct3D 12 versions. No higher frame rate than Vulkan is expected.
-- [ ] **HDR** in every renderer (see "HDR" above): the bright detail kept, a final brightness step for the display's
-  peak, and the HUD and menus at a set brightness. How it looks has to be judged on a real HDR display.
+- [x] **HDR** in every renderer (P0194, docs/hdr.md): the bright detail the game already draws, rolled off at the display's peak, the HUD
+  and menus at a set white. Still to do: see it on a real HDR display.
 
 ## One executable for MP, ZM and campaign (open)
 

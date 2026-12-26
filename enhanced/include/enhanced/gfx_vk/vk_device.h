@@ -28,7 +28,7 @@ using Commands = VkCommandBuffer;
 using QueryPoolHandle = VkQueryPool;
 using MemoryHandle = VkDeviceMemory;
 using DrawTopology = VkPrimitiveTopology;
-constexpr DrawTopology TOPOLOGY_TRIANGLE_STRIP = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP;
+constexpr DrawTopology TOPOLOGY_TRIANGLE_LIST = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST, TOPOLOGY_TRIANGLE_STRIP = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP;
 constexpr AspectFlags ASPECT_COLOR = VK_IMAGE_ASPECT_COLOR_BIT, ASPECT_DEPTH = VK_IMAGE_ASPECT_DEPTH_BIT;
 
 // The instance-level functions the renderer uses (found with vkGetInstanceProcAddr).
@@ -162,6 +162,7 @@ struct DeviceFunctions
 	// null without VK_EXT_full_screen_exclusive
 	FullScreenExclusiveFunction AcquireFullScreenExclusiveModeEXT;
 	FullScreenExclusiveFunction ReleaseFullScreenExclusiveModeEXT;
+	PFN_vkSetHdrMetadataEXT SetHdrMetadataEXT;  // null without VK_EXT_hdr_metadata
 };
 
 // What the program around the renderer supplies: the game on Windows, a test on a machine without a display.
@@ -189,6 +190,7 @@ struct Swapchain
 	VkSwapchainKHR handle;
 	VkFormat format;
 	VkColorSpaceKHR colorSpace;
+	bool hdr;  // the HDR10 signal (P0194): the image takes hdr.hlsl's present_ps and nothing else
 	VkExtent2D extent;
 	VkPresentModeKHR presentMode;
 	VkImageUsageFlags usage;
@@ -257,6 +259,7 @@ struct SwapchainDesc
 	// When `next` asks for exclusive fullscreen: the request to make the swapchain with if the driver refuses that one
 	// (a borderless window's), or null to fail instead. CreateSwapchain then sets Device::exclusiveRefused.
 	const void *refusedNext;
+	float hdrPeak;           // above 0: the HDR10 signal if the surface has it, for a display with this peak in nits
 };
 
 enum FrameStatus : uint32_t

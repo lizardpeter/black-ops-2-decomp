@@ -14,11 +14,14 @@
 #include "universal/dvar.h"
 #include "universal/win_common.h"
 #include "win32/win_local.h"
+#include "enhanced/hdr.h"
 #include "enhanced/gfx_vk/engine_objects.h"
 #include "enhanced/frame_timing.h"
 #include "enhanced/gfx_vk/vk_win32.h"
 #include "enhanced/gfx_vk/r_latency.h"
 #include <string.h>
+
+void Hdr_CopyFrame(gfx::PassState *pass, gfx::Image *destination);  // enhanced/gfx_vk/hdr_frame.cpp
 
 extern const dvar_t *r_vsync;
 extern const dvar_t *r_loadingScreen;
@@ -175,7 +178,10 @@ gfx::Image *BeginBackBufferRead(gfx::Renderer *renderer, gfx::StagingTexture **r
 	*readback = gfx::CreateReadbackTexture(&renderer->textures, extent.width, extent.height, 0x1C);
 	if (copy != nullptr && *readback != nullptr)
 	{
-		gfx::CopyBackBuffer(pass, copy);
+		if (g_hdr)
+			Hdr_CopyFrame(pass, copy);
+		else
+			gfx::CopyBackBuffer(pass, copy);
 		gfx::CopyImageToStaging(pass, *readback, copy);
 	}
 	return copy;
@@ -228,6 +234,8 @@ void RB_SwapBuffers()
 {
 	gfx::Renderer *renderer = gfx::g_renderer;
 #ifndef T6_STORE_SP  // the campaign has no livestream
+	if (g_hdr)  // the capture copies the frame into target 7's image
+		Hdr_UseFrameCopy();
 	WebM_Capture_Frame();
 	if (store_1421E2467 && store_14421181E)
 		store_1407362F0();
@@ -238,7 +246,10 @@ void RB_SwapBuffers()
 		if (gfx::PassState *pass = gfx::RendererPass(renderer, DX(context)))
 		{
 			gfx::Image *tile = reinterpret_cast<gfx::Image *>(store_143063C70);
-			gfx::CopyBackBuffer(pass, tile);
+			if (g_hdr)
+				Hdr_CopyFrame(pass, tile);
+			else
+				gfx::CopyBackBuffer(pass, tile);
 			gfx::CopyImageToStaging(pass, reinterpret_cast<gfx::StagingTexture *>(store_143063C78), tile);
 		}
 		Sys_LeaveCriticalSection(CRITSECT_DXCONTEXT);
@@ -251,6 +262,12 @@ void RB_SwapBuffers()
 		gfx::StagingTexture *readback;
 		const uint32_t framesBefore = renderer->device.frameNumber;
 		gfx::Image *copy = BeginBackBufferRead(renderer, &readback);
+		if (g_hdr)  // P0194
+		{
+			Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
+			Hdr_ShowFrame();
+			Sys_LeaveCriticalSection(CRITSECT_DXCONTEXT);
+		}
 		const long long start = FrameTiming_Now();
 		gfx::RendererPresent(renderer, Dvar_GetBool(r_vsync) || Dvar_GetBool(r_loadingScreen));
 		FrameTiming_Add(FRAME_TIMING_VK_PRESENT, start);

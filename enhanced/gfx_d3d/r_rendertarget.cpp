@@ -9,6 +9,7 @@
 #include "gfx_d3d/r_extra_cam_targets.h"
 #include "gfx_d3d/r_image_create.h"
 #include "enhanced/render_targets.h"
+#include "enhanced/hdr.h"
 
 [[noreturn]] void R_FatalInitError();  // 14071E350
 void Com_Printf(int channel, const char *fmt, ...);
@@ -147,6 +148,9 @@ void R_InitRenderTargets()
             DX(backBuffer),nullptr,&store_renderTargets[2].colorView);
         R_TargetCheck(hr,store_renderTargets[2].colorView,"the back buffer's render target view");
     }
+    if(g_hdr){  // P0194
+        Hdr_MakeFrame();
+    }
     // no reference of its own: nothing releases it here
     DX(windows)[0].view=static_cast<ID3D11View *>(store_renderTargets[2].colorView);
     if(g_allocateMinimalResources){
@@ -170,11 +174,11 @@ void R_InitRenderTargets()
         }
         IUnknown_Release(texture);
     }
-    R_InitSizedRenderTargetImage(9,0,0,0x1b,0,&store_renderTargets[4],true);
+    R_InitSizedRenderTargetImage(9,0,0,Hdr_SceneFormat(0x1b),0,&store_renderTargets[4],true);
     if(g_allocateMinimalResources){
         return;
     }
-    R_InitSizedRenderTargetImage(8,0,0,0x1c,0,&store_renderTargets[7],false);
+    R_InitSizedRenderTargetImage(8,0,0,Hdr_SceneFormat(0x1c),0,&store_renderTargets[7],false);
     if(g_allocateMinimalResources){
         return;
     }
@@ -187,7 +191,10 @@ void R_InitRenderTargets()
     store_renderTargets[6]=store_renderTargets[7];
     Store_AddRef(store_renderTargets[7].colorView);
     Store_AddRef(store_renderTargets[6].depthView);
-    R_InitSizedRenderTargetImage(10,0,0,0x1c,0,&store_renderTargets[1],false);
+    if(g_hdr){
+        Hdr_SetFrameCopy(store_renderTargets[HDR_FRAME_COPY_TARGET].image);
+    }
+    R_InitSizedRenderTargetImage(10,0,0,g_hdr?static_cast<unsigned int>(HDR_FRAME_FORMAT):0x1cu,0,&store_renderTargets[1],false);
     store_renderTargets[5]=store_renderTargets[4];
     store_renderTargets[5].colorView=nullptr;
     Store_AddRef(store_renderTargets[4].depthView);
@@ -234,7 +241,7 @@ void R_InitRenderTargets()
             dimension=rtvDesc[1]==6u?6u:0u;
         }
         // D3D11_SHADER_RESOURCE_VIEW_DESC: R8G8B8A8_UNORM_SRGB, every mip
-        unsigned int srvDesc[6]={0x1Du,dimension,0u,0xFFFFFFFFu,0u,0u};
+        unsigned int srvDesc[6]={Hdr_SceneFormat(0x1Du),dimension,0u,0xFFFFFFFFu,0u,0u};
         {
             image->texture.basemap=nullptr;  // so a call that succeeds without an object is seen
             const HRESULT hr=T6_COM_CALL(DX(device),7,HRESULT(WINAPI *)(ID3D11Device *,ID3D11Resource *,const unsigned int *,

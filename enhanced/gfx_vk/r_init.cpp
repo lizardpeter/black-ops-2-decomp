@@ -7,6 +7,7 @@
 #if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/enhanced_files.h"
+#include "enhanced/hdr.h"
 #include "enhanced/gfx_vk/vk_renderer.h"
 #include "enhanced/gfx_vk/vk_win32.h"
 #include "enhanced/gfx_vk/r_latency.h"
@@ -519,6 +520,7 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 		desc.swapchain.width = swapChainDesc->BufferDesc.Width;
 		desc.swapchain.height = swapChainDesc->BufferDesc.Height;
 		desc.swapchain.vsync = Dvar_GetBool(r_vsync);
+		desc.swapchain.hdrPeak = Hdr_Wanted(monitor) ? Hdr_Peak() : 0.0f;  // P0194
 		desc.swapchain.next = gfx::Win32_FullScreenRequest(&s_fullScreenRequest, monitor, wndParms->fullscreen);
 		desc.swapchain.refusedNext = wndParms->fullscreen ? gfx::Win32_FullScreenRequest(&s_borderlessRequest, monitor, false) : nullptr;
 		desc.msaaSamples = DX(multiSampleType);
@@ -534,6 +536,9 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDe
 		}
 		Log("renderer made: swapchain %ux%u", renderer->device.swapchain.extent.width, renderer->device.swapchain.extent.height);
 		gfx::g_renderer = renderer;
+		if (desc.swapchain.hdrPeak > 0.0f)
+			Hdr_Settled(renderer->device.swapchain.hdr);
+		Log("HDR: r_hdr picture %s, peak %d nits", g_hdr ? "on" : "off", static_cast<int>(Hdr_Peak()));
 		R_VkInitLatency();  // P0165, P0166
 	}
 	// r_aaSamples as the device can take it: the engine picks its resolve shaders by DX(multiSampleType), so it is the

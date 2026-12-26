@@ -17,7 +17,22 @@ const char *const s_instanceExtensions[] = {
 	VK_KHR_SURFACE_EXTENSION_NAME,
 	VK_KHR_WIN32_SURFACE_EXTENSION_NAME,
 	VK_KHR_GET_SURFACE_CAPABILITIES_2_EXTENSION_NAME,
+	VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME,  // last: left out where the loader lacks it (without it no HDR surface is listed)
 };
+
+bool LoaderHas(PFN_vkGetInstanceProcAddr getInstanceProcAddr, const char *extension)
+{
+	static VkExtensionProperties listed[64];
+	uint32_t count = 64;
+	const PFN_vkEnumerateInstanceExtensionProperties list = reinterpret_cast<PFN_vkEnumerateInstanceExtensionProperties>(
+		getInstanceProcAddr(nullptr, "vkEnumerateInstanceExtensionProperties"));
+	if (list == nullptr || list(nullptr, &count, listed) < 0)
+		return false;
+	for (uint32_t i = 0; i < count; ++i)
+		if (strcmp(listed[i].extensionName, extension) == 0)
+			return true;
+	return false;
+}
 
 VkResult CreateWin32Surface(const Host *host, VkInstance instance, VkSurfaceKHR *surface)
 {
@@ -61,6 +76,8 @@ bool Win32_InitHost(Host *host, HWND window, void (*message)(const char *text))
 	}
 	host->instanceExtensions = s_instanceExtensions;
 	host->instanceExtensionCount = sizeof(s_instanceExtensions) / sizeof(s_instanceExtensions[0]);
+	if (!LoaderHas(host->getInstanceProcAddr, VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME))
+		--host->instanceExtensionCount;
 	host->createSurface = CreateWin32Surface;
 	host->window = window;
 	host->windowSize = ClientSize;

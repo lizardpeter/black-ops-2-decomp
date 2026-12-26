@@ -11,6 +11,7 @@
 #if defined(T6_STORE) && !defined(T6_EXPLICIT)
 #define T6_SOURCE "gfx_d3d/r_init.cpp"
 
+#include "enhanced/hdr.h"
 #include "gfx_d3d/r_dx.h"
 #include "qcommon/qcommon.h"
 #include "universal/dvar.h"
@@ -265,6 +266,9 @@ void R_ReleaseDxResources()
             DX(windows)[i].swapChain=nullptr;
             if(!retry)break;
         }while(true);
+    }
+    if(g_hdr){  // P0194
+        Hdr_ReleaseFrame();
     }
     R_ShutdownRenderTargets();
     if(modelLightGlob.image!=nullptr){

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The Direct3D 12 renderer's own shaders (tools/shaders/*.hlsl) compiled into headers under
-enhanced/include/enhanced/gfx_dx12/.
+"""The renderers' own shaders written in HLSL (tools/shaders/*.hlsl) compiled into headers: the Direct3D 12 renderer's
+under enhanced/include/enhanced/gfx_dx12/, the HDR picture's (every renderer's) in enhanced/include/enhanced/.
 
     python tools/shaders/compile_d3d12.py                on Windows, with its d3dcompiler_47.dll: writes the headers
     python3 tools/shaders/compile_d3d12.py --from DIR    from DIR/<file>.<entry>.dxbc, compiled elsewhere
@@ -16,9 +16,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ROOT / "tools" / "shaders"
-HEADERS = ROOT / "enhanced" / "include" / "enhanced" / "gfx_dx12"
-# source: its entry points, with their profiles and the arrays' names
-SHADERS = {"mips": [("vs_main", "vs_4_0", "MIPS_VS"), ("ps_main", "ps_4_0", "MIPS_PS")]}
+HEADERS = ROOT / "enhanced" / "include" / "enhanced"
+# source: its header's folder and its entry points, with their profiles and the arrays' names
+SHADERS = {"mips": ("gfx_dx12", [("vs_main", "vs_4_0", "MIPS_VS"), ("ps_main", "ps_4_0", "MIPS_PS")]),
+           "hdr": (".", [("apply_ps", "ps_4_0", "HDR_APPLY_PS"), ("apply_hq_ps", "ps_4_0", "HDR_APPLY_HQ_PS"),
+                         ("screen_vs", "vs_4_0", "HDR_SCREEN_VS"), ("present_ps", "ps_4_0", "HDR_PRESENT_PS"),
+                         ("sdr_ps", "ps_4_0", "HDR_SDR_PS")])}
 
 
 def compile_windows(source, entry, profile):
@@ -37,8 +40,8 @@ def compile_windows(source, entry, profile):
 
 
 def main():
-    for name, entries in SHADERS.items():
-        source, header = SOURCES / f"{name}.hlsl", HEADERS / f"{name}_dxbc.h"
+    for name, (folder, entries) in SHADERS.items():
+        source, header = SOURCES / f"{name}.hlsl", HEADERS / folder / f"{name}_dxbc.h"
         digest = hashlib.sha256(source.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         if "--check" in sys.argv:
             if f"sha256 {digest}" not in header.read_text():
@@ -54,7 +57,7 @@ def main():
             lines += ["", f"const uint8_t {array}[] = {{"]
             lines += ["\t" + " ".join(f"{b}," for b in code[i:i + 24]) for i in range(0, len(code), 24)] + ["};"]
         header.write_text("\n".join(lines + [""]))
-    print("the Direct3D 12 renderer's shaders:", "up to date" if "--check" in sys.argv else "written")
+    print("the renderers' own shaders:", "up to date" if "--check" in sys.argv else "written")
 
 
 if __name__ == "__main__":

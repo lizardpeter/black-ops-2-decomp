@@ -5,3 +5,7 @@
 // P0124 (B0205): the scene on 720 lines, what the bloom starts from. Empty when the scene has no more lines than that.
 enum : unsigned char { BLOOM_SOURCE_TARGET = 71 };
 enum { BLOOM_SOURCE_LINES = 720 };
+
+// P0194: the HDR picture's frame, which stands in for the back buffer, and the image of its size that the passes after the
+// bloom read the frame back from. Empty without HDR.
+enum : unsigned char { HDR_FRAME_TARGET = 70, HDR_FRAME_COPY_TARGET = 69 };

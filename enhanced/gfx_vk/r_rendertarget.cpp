@@ -7,6 +7,7 @@
 #define T6_SOURCE "gfx_d3d/r_rendertarget.cpp"
 #if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "enhanced/render_targets.h"
+#include "enhanced/hdr.h"
 #include "gfx_d3d/r_store_local.h"
 #include "gfx_d3d/r_extra_cam_targets.h"
 #include "gfx_d3d/r_image_release.h"
@@ -253,6 +254,8 @@ void R_InitRenderTargets()
 	DX(windows)[0].swapChain = DX(swapChain);
 	store_renderTargets[2].colorView = gfx::CreateBackBufferView(&renderer->targets, vidConfig.displayWidth,
 		vidConfig.displayHeight, renderer->device.swapchain.format);
+	if (g_hdr)  // P0194
+		Hdr_MakeFrame();
 	DX(windows)[0].view = static_cast<ID3D11View *>(store_renderTargets[2].colorView);
 	if (g_allocateMinimalResources)
 	{
@@ -265,10 +268,10 @@ void R_InitRenderTargets()
 		store_renderTargets[2].depthView = View(texture, 0x2Du, 0);
 		ReleaseTexture(texture);
 	}
-	R_InitSizedRenderTargetImage(9, 0, 0, 0x1b, 0, &store_renderTargets[4], true);
+	R_InitSizedRenderTargetImage(9, 0, 0, Hdr_SceneFormat(0x1b), 0, &store_renderTargets[4], true);
 	if (g_allocateMinimalResources)
 		return;
-	R_InitSizedRenderTargetImage(8, 0, 0, 0x1c, 0, &store_renderTargets[7], false);
+	R_InitSizedRenderTargetImage(8, 0, 0, Hdr_SceneFormat(0x1c), 0, &store_renderTargets[7], false);
 	if (g_allocateMinimalResources)
 		return;
 	R_CreateDepthReadImage(11, &store_renderTargets[4]);
@@ -280,7 +283,9 @@ void R_InitRenderTargets()
 	store_renderTargets[6] = store_renderTargets[7];
 	Retain(store_renderTargets[7].colorView);
 	Retain(store_renderTargets[6].depthView);
-	R_InitSizedRenderTargetImage(10, 0, 0, 0x1c, 0, &store_renderTargets[1], false);
+	if (g_hdr)
+		Hdr_SetFrameCopy(store_renderTargets[HDR_FRAME_COPY_TARGET].image);
+	R_InitSizedRenderTargetImage(10, 0, 0, g_hdr ? static_cast<unsigned>(HDR_FRAME_FORMAT) : 0x1cu, 0, &store_renderTargets[1], false);
 	store_renderTargets[5] = store_renderTargets[4];
 	store_renderTargets[5].colorView = nullptr;
 	Retain(store_renderTargets[4].depthView);
@@ -314,7 +319,7 @@ void R_InitRenderTargets()
 		// the scene target read as sRGB, every mip
 		GfxImage *const image = Image_AllocProg(24, 5, 0);
 		gfx::TargetView *const scene = gfx::TargetOf(store_renderTargets[4].colorView);
-		gfx::SetTexture(image, scene != nullptr ? gfx::CreateEngineTextureView(&renderer->textures, scene->image, 0x1Du, 0, 0) : nullptr);
+		gfx::SetTexture(image, scene != nullptr ? gfx::CreateEngineTextureView(&renderer->textures, scene->image, Hdr_SceneFormat(0x1Du), 0, 0) : nullptr);
 		image->width = store_renderTargets[4].width;
 		image->height = store_renderTargets[4].height;
 		image->depth = 1;
@@ -357,6 +362,8 @@ void R_InitRenderTargets()
 // 140753660 (MP; ZM 1407511A0, SP 1405F9F80), Vulkan.
 void R_ShutdownRenderTargets()
 {
+	if (g_hdr)
+		Hdr_ReleaseFrame();
 	for (StoreRenderTarget &t : store_renderTargets)
 		ReleaseTarget(t);
 	// three of the program images (the server's Image_GetProg(24), (11) and (37)), in this order

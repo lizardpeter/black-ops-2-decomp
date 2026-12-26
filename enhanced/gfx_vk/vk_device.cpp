@@ -69,6 +69,7 @@ bool LoadDeviceFunctions(Device *device)
 		device->fullScreenExclusive = device->vk.AcquireFullScreenExclusiveModeEXT != nullptr && device->vk.ReleaseFullScreenExclusiveModeEXT != nullptr &&
 			device->vki.GetPhysicalDeviceSurfaceCapabilities2KHR != nullptr && device->vki.GetPhysicalDeviceSurfacePresentModes2EXT != nullptr;
 	}
+	device->vk.SetHdrMetadataEXT = reinterpret_cast<PFN_vkSetHdrMetadataEXT>(device->vki.GetDeviceProcAddr(device->handle, "vkSetHdrMetadataEXT"));  // null without it
 	return all;
 }
 
@@ -436,6 +437,8 @@ bool CreateDevice(Device *device, const Host *host)
 	const uint32_t offered = ReadDeviceExtensions(device, device->physical);
 	robustness2.pNext = LatencyRequest(device, [](const void *context, const char *name) { return HasExtension(*static_cast<const uint32_t *>(context), name); },
 	                                   &offered, &latencyFeatures, extensions, &extensionCount, nullptr);
+	if (HasExtension(offered, VK_EXT_HDR_METADATA_EXTENSION_NAME))
+		extensions[extensionCount++] = VK_EXT_HDR_METADATA_EXTENSION_NAME;
 	VkPhysicalDeviceFeatures2 query = {};
 	query.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
 	device->vki.GetPhysicalDeviceFeatures2(device->physical, &query);
@@ -597,6 +600,14 @@ bool CreateSwapchain(Device *device, const SwapchainDesc *desc)
 		return false;
 	}
 	const VkSurfaceFormatKHR *chosen = nullptr;
+	// P0194: ten bits of the HDR10 signal, which a driver lists while the display is in HDR
+	for (uint32_t i = 0; i < formatCount && chosen == nullptr && desc->hdrPeak > 0.0f; ++i)
+	{
+		if ((s_surfaceFormats[i].format == VK_FORMAT_A2B10G10R10_UNORM_PACK32 || s_surfaceFormats[i].format == VK_FORMAT_A2R10G10B10_UNORM_PACK32) &&
+		    s_surfaceFormats[i].colorSpace == VK_COLOR_SPACE_HDR10_ST2084_EXT)
+			chosen = &s_surfaceFormats[i];
+	}
+	const bool hdr = chosen != nullptr;
 	for (uint32_t i = 0; i < formatCount && chosen == nullptr; ++i)
 	{
 		if (s_surfaceFormats[i].format == VK_FORMAT_R8G8B8A8_UNORM && s_surfaceFormats[i].colorSpace == VK_COLOR_SPACE_SRGB_NONLINEAR_KHR)
@@ -728,6 +739,21 @@ bool CreateSwapchain(Device *device, const SwapchainDesc *desc)
 	swapchain->handle = handle;
 	swapchain->format = info.imageFormat;
 	swapchain->colorSpace = info.imageColorSpace;
+	swapchain->hdr = hdr;
+	if (hdr && device->vk.SetHdrMetadataEXT != nullptr)
+	{
+		// the picture is rolled off for this display already, so a television has nothing left to map
+		VkHdrMetadataEXT metadata = {};
+		metadata.sType = VK_STRUCTURE_TYPE_HDR_METADATA_EXT;
+		metadata.displayPrimaryRed = {0.708f, 0.292f};  // Rec. 2020 and D65
+		metadata.displayPrimaryGreen = {0.170f, 0.797f};
+		metadata.displayPrimaryBlue = {0.131f, 0.046f};
+		metadata.whitePoint = {0.3127f, 0.3290f};
+		metadata.maxLuminance = metadata.maxContentLightLevel = desc->hdrPeak;
+		metadata.minLuminance = 0.0001f;
+		metadata.maxFrameAverageLightLevel = desc->hdrPeak * 0.5f;
+		device->vk.SetHdrMetadataEXT(device->handle, 1, &handle, &metadata);
+	}
 	swapchain->extent = extent;
 	swapchain->presentMode = presentMode;
 	swapchain->usage = info.imageUsage;

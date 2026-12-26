@@ -5,7 +5,8 @@
 #if defined(T6_STORE) && defined(_WIN32)
 #include "enhanced/win_display.h"
 
-bool Sys_MonitorNativeSize(HMONITOR monitor, uint32_t *width, uint32_t *height)
+// `monitor`'s active display path: false when Windows doesn't list one
+static bool MonitorPath(HMONITOR monitor, DISPLAYCONFIG_PATH_INFO *path)
 {
 	MONITORINFOEXA info = {};
 	info.info.cbSize = sizeof(info);
@@ -39,21 +40,46 @@ bool Sys_MonitorNativeSize(HMONITOR monitor, uint32_t *width, uint32_t *height)
 				++c;
 			if (c == 32 || info.szDevice[c] != 0 || source.viewGdiDeviceName[c] != 0)
 				continue;
-			DISPLAYCONFIG_TARGET_PREFERRED_MODE preferred = {};
-			preferred.header.type = DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_PREFERRED_MODE;
-			preferred.header.size = sizeof(preferred);
-			preferred.header.adapterId = paths[i].targetInfo.adapterId;
-			preferred.header.id = paths[i].targetInfo.id;
-			if (DisplayConfigGetDeviceInfo(&preferred.header) == 0 && preferred.width != 0 && preferred.height != 0)
-			{
-				*width = preferred.width;
-				*height = preferred.height;
-				found = true;
-			}
+			*path = paths[i];
+			found = true;
 		}
 	}
 	VirtualFree(memory, 0, MEM_RELEASE);
 	return found;
+}
+
+bool Sys_MonitorNativeSize(HMONITOR monitor, uint32_t *width, uint32_t *height)
+{
+	DISPLAYCONFIG_PATH_INFO path;
+	if (!MonitorPath(monitor, &path))
+		return false;
+	DISPLAYCONFIG_TARGET_PREFERRED_MODE preferred = {};
+	preferred.header.type = DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_PREFERRED_MODE;
+	preferred.header.size = sizeof(preferred);
+	preferred.header.adapterId = path.targetInfo.adapterId;
+	preferred.header.id = path.targetInfo.id;
+	if (DisplayConfigGetDeviceInfo(&preferred.header) != 0 || preferred.width == 0 || preferred.height == 0)
+		return false;
+	*width = preferred.width;
+	*height = preferred.height;
+	return true;
+}
+
+float Sys_MonitorSdrWhite(HMONITOR monitor)
+{
+	DISPLAYCONFIG_PATH_INFO path;
+	if (!MonitorPath(monitor, &path))
+		return 0;
+	struct
+	{
+		DISPLAYCONFIG_DEVICE_INFO_HEADER header;
+		uint32_t level;  // thousandths of 80 nits
+	} white = {};  // DISPLAYCONFIG_SDR_WHITE_LEVEL
+	white.header.type = static_cast<decltype(white.header.type)>(11);  // DISPLAYCONFIG_DEVICE_INFO_GET_SDR_WHITE_LEVEL
+	white.header.size = sizeof(white);
+	white.header.adapterId = path.targetInfo.adapterId;
+	white.header.id = path.targetInfo.id;
+	return DisplayConfigGetDeviceInfo(&white.header) == 0 ? static_cast<float>(white.level) * 0.08f : 0.0f;
 }
 
 // The rate `monitor` is running at (EnumDisplaySettings' current mode), 0 when Windows gives only its default (0 or 1).

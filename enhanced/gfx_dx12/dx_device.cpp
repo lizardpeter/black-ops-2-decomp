@@ -117,6 +117,26 @@ bool TakeBackBuffers(Device *device)
 	return true;
 }
 
+// The swap chain's buffers are the HDR10 signal (SMPTE ST 2084, Rec. 2020) from now on, made for a display with this peak.
+// False when the output can't take it.
+bool SetHdr10(IDXGISwapChain4 *swapchain, float peak)
+{
+	const DXGI_COLOR_SPACE_TYPE HDR10 = DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020;
+	UINT support = 0;
+	if (FAILED(swapchain->CheckColorSpaceSupport(HDR10, &support)) || !(support & 1) || FAILED(swapchain->SetColorSpace1(HDR10)))
+		return false;
+	// DXGI_HDR_METADATA_HDR10: Rec. 2020's primaries and D65 in 50000ths, brightness in nits (the darkest in 10000ths). The
+	// picture is rolled off for this display already, so a television has nothing left to map.
+	struct
+	{
+		UINT16 red[2], green[2], blue[2], white[2];
+		UINT brightest, darkest;
+		UINT16 brightestContent, brightestAverage;
+	} metadata = {{35400, 14600}, {8500, 39850}, {6550, 2300}, {15635, 16450}, static_cast<UINT>(peak), 1, static_cast<UINT16>(peak), static_cast<UINT16>(peak * 0.5f)};
+	swapchain->SetHDRMetaData(1, sizeof(metadata), &metadata);
+	return true;
+}
+
 // The buffers made again at `width` x `height` (0: the window's). The GPU must be done with them.
 bool ResizeBackBuffers(Device *device, uint32_t width, uint32_t height)
 {
@@ -305,7 +325,7 @@ bool CreateSwapchain(Device *device, const SwapchainDesc *desc)
 			ReleaseFullScreenExclusive(device);
 		return ResizeBackBuffers(device, desc->width, desc->height);
 	}
-	swapchain.format = DXGI_FORMAT_R8G8B8A8_UNORM;  // the engine's own (R_SetupSwapChainDesc)
+	swapchain.format = desc->hdrPeak > 0.0f ? DXGI_FORMAT_R10G10B10A2_UNORM : DXGI_FORMAT_R8G8B8A8_UNORM;  // the latter the engine's own (R_SetupSwapChainDesc)
 	swapchain.imageCount = MAX_SWAPCHAIN_IMAGES;
 	swapchain.flags = (device->tearing ? DXGI_SWAP_CHAIN_TEARING : 0u) | DXGI_SWAP_CHAIN_WAITABLE | DXGI_SWAP_CHAIN_MODE_SWITCH;
 	DXGI_SWAP_CHAIN_DESC1 info = {};
@@ -334,6 +354,15 @@ bool CreateSwapchain(Device *device, const SwapchainDesc *desc)
 	device->factory->MakeWindowAssociation(window, DXGI_MWA_NO_WINDOW_CHANGES | DXGI_MWA_NO_ALT_ENTER);
 	swapchain.handle->SetMaximumFrameLatency(1);  // as in the Direct3D 11 build (P0005): at most one frame waits to be shown
 	swapchain.ready = swapchain.handle->GetFrameLatencyWaitableObject();
+	if (desc->hdrPeak > 0.0f)
+	{
+		swapchain.hdr = SetHdr10(swapchain.handle, desc->hdrPeak);
+		if (!swapchain.hdr)
+		{
+			swapchain.format = DXGI_FORMAT_R8G8B8A8_UNORM;
+			return ResizeBackBuffers(device, desc->width, desc->height);
+		}
+	}
 	return TakeBackBuffers(device);
 }
 

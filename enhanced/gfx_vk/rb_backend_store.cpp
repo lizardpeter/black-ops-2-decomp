@@ -6,6 +6,7 @@
 #include "gfx_d3d/r_store_local.h"
 #define T6_GFX_ENGINE_HELPERS
 #include "enhanced/gfx_vk/engine_objects.h"
+#include "enhanced/hdr.h"
 #include "enhanced/gfx_vk/vk_win32.h"
 
 extern const dvar_t *r_brightness;
@@ -125,7 +126,7 @@ void RB_SetUIStencilState(bool stencilWrite, unsigned char stencilIndex, unsigne
 void RB_SetGammaRamp()
 {
 	gfx::Renderer *renderer = gfx::g_renderer;
-	if (renderer == nullptr || !renderer->device.exclusiveHeld)
+	if (renderer == nullptr || !renderer->device.exclusiveHeld || g_hdr)  // (HDR: Hdr_ShowConstants has the curve)
 		return;
 	float brightness = Dvar_GetFloat(r_brightness);
 	if (brightness > 1.0f)
@@ -689,6 +690,8 @@ void R_DrawSurfsDepthOnly(const StoreCmdBufContext *context,const GfxDrawSurfLis
 // Vulkan: the bound target's image resolved into the image's when it is multisampled, or copied when it is not (the
 // whole images, as GetResource gives them); the back buffer is copied from the frame's swapchain image.
 void R_Resolve(const StoreCmdBufContext *context,GfxImage *image) {
+    if(g_hdr)  // P0194
+        image=Hdr_ResolveDestination(image,context->state->renderTargetId==2||context->state->renderTargetId==3);
     gfx::PassState *pass=Vk_Pass(context->state->prim.device);
     gfx::TargetView *source=gfx::TargetOf(store_renderTargets[context->state->renderTargetId].colorView);
     gfx::Image *destination=gfx::TextureOf(image);

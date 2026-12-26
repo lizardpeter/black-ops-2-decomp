@@ -41,4 +41,3 @@ Everything is chosen when compiling. No code asks which renderer it is.
 - Batches of static models (P0170's kind) are drawn one by one.
 - Reflex, Anti-Lag 2 and Intel XeLL (the built-in low latency mode works).
 - Pipelines of unloaded maps are kept until the game ends (B0410, the Vulkan renderer too).
-- HDR (docs/roadmap.md).

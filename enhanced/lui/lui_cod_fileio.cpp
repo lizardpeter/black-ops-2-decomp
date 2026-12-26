@@ -20,6 +20,7 @@
 // - Graphics gains Late Latch (r_lateLatch, P0165) and Low Latency Mode (r_lowLatency, P0166: the modes this GPU has),
 //   where the renderer registered them (the Vulkan build);
 // - Graphics gains Renderer (r_renderer, P0191), where the DLL has more than one; a change waits for the next start.
+// - Advanced gains HDR (r_hdr, P0194), and while it is on the brightness of white and the display's peak.
 // The message of the day's menu shows no spinner for a picture there isn't (P0162).
 // Zombies also gets the menus' side of map packs with more start locations than the game has room for (P0151)
 // and the scores of more than four players (P0187).
@@ -93,9 +94,76 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 			Engine.GetHardwareProfileValueAsString("com_maxfps"))
 	end
 
+	-- HDR (P0194), under Advanced. r_hdrState: 0 the display isn't in HDR, 1 it is, 2 the picture is too, 3 the driver refused.
+	local function hdrState()
+		local ok, state = pcall(UIExpression.DvarString, nil, "r_hdrState")
+		return ok and tonumber(state) or nil
+	end
+
+	local function addHdrRows(list, controller)
+		local state = hdrState()
+		if not state or not (list and list.addDvarLeftRightSelector) then
+			return
+		end
+		local hints = {
+			[0] = "This display isn't in HDR. Turn on HDR in Windows' display settings, then restart the game.",
+			"Shows highlights brighter than white. Restart the game to change it.",
+			"Shows highlights brighter than white. Restart the game to change it. On now.",
+			"The graphics driver has no HDR for this display. Restart the game to try again.",
+		}
+		local selector = list:addDvarLeftRightSelector(controller, "HDR", "r_hdr", hints[state])
+		if selector then
+			selector:addChoice(controller, "OFF", 0)
+			selector:addChoice(controller, "ON", 1)
+		end
+		if state ~= 2 then
+			return
+		end
+		local function addNits(label, dvar, hint, choices)
+			local row = list:addDvarLeftRightSelector(controller, label, dvar, hint)
+			if row then
+				row:addChoice(controller, "AUTO", 0)
+				for _, nits in ipairs(choices) do
+					row:addChoice(controller, nits .. " NITS", nits)
+				end
+			end
+		end
+		addNits("HDR WHITE", "r_hdrWhite", "How bright menus and the HUD are. Auto: as bright as Windows shows other programs.",
+			{ 100, 150, 200, 250, 300, 400, 500 })
+		addNits("HDR PEAK", "r_hdrPeak", "The brightest your display gets. Auto: what the display says.",
+			{ 400, 600, 800, 1000, 1500, 2000, 3000, 4000 })
+	end
+
+	-- a tab made by the original's function with the gaps between its groups `height` high (nil: as they are): room for the
+	-- rows added to it
+	local function createWithGaps(height, create, menu, controller)
+		local options, createButtonList = CoD.Options, nil
+		if height and options and options.CreateButtonList then
+			createButtonList = options.CreateButtonList
+			options.CreateButtonList = function(...)
+				local list = createButtonList(...)
+				local addSpacer = list and list.addSpacer
+				if addSpacer then
+					list.addSpacer = function(self, _, ...)
+						return addSpacer(self, height, ...)
+					end
+				end
+				return list
+			end
+		end
+		local ok, tab = pcall(create, menu, controller)
+		if createButtonList then
+			options.CreateButtonList = createButtonList
+		end
+		return ok, tab
+	end
+
 	local createAdvancedTab = OptionsSettings.CreateAdvancedTab
 	OptionsSettings.CreateAdvancedTab = function(menu, controller)
-		local tab = createAdvancedTab(menu, controller)
+		local ok, tab = createWithGaps(hdrState() == 2 and 2 or nil, createAdvancedTab, menu, controller)
+		if not ok then
+			error(tab, 0)
+		end
 		local list = menu and menu.buttonList
 		if list and list.addDvarLeftRightSelector then
 			local rows = {
@@ -111,6 +179,7 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 				end
 			end
 		end
+		addHdrRows(list, controller)
 		return tab
 	end
 
@@ -310,24 +379,7 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 	OptionsSettings.CreateGraphicsTab = function(menu, controller)
 		pendingGraphicsTab = { menu = menu, controller = controller }
 		-- room for the latency rows: the gaps between the tab's groups halved
-		local options, createButtonList = CoD.Options, nil
-		if latencyModes() and options and options.CreateButtonList then
-			createButtonList = options.CreateButtonList
-			options.CreateButtonList = function(...)
-				local list = createButtonList(...)
-				local addSpacer = list and list.addSpacer
-				if addSpacer then
-					list.addSpacer = function(self, height, ...)
-						return addSpacer(self, 8, ...)
-					end
-				end
-				return list
-			end
-		end
-		local ok, tab = pcall(createGraphicsTab, menu, controller)
-		if createButtonList then
-			options.CreateButtonList = createButtonList
-		end
+		local ok, tab = createWithGaps(latencyModes() and 8 or nil, createGraphicsTab, menu, controller)
 		pendingGraphicsTab = nil
 		if not ok then
 			error(tab, 0)

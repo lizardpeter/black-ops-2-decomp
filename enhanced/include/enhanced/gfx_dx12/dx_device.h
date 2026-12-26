@@ -126,6 +126,7 @@ struct Swapchain
 	HANDLE ready;   // signalled when it can take another frame
 	UINT flags;
 	bool vsync;
+	bool hdr;       // the HDR10 signal (P0194): the back buffer takes hdr.hlsl's present_ps and nothing else
 	bool resize;    // its buffers no longer go with its state: made again before the next frame
 };
 
@@ -173,6 +174,7 @@ struct SwapchainDesc
 	bool vsync;
 	const void *next;         // a FullScreenRequest
 	const void *refusedNext;  // what to ask for instead if the first is refused
+	float hdrPeak;            // above 0: HDR10 if it can be had, for a display with this peak in nits
 };
 
 enum FrameStatus : uint32_t

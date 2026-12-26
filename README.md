@@ -213,6 +213,7 @@ The [patch ledger](records/patches.tsv) lists the affected builds, functions and
 | [P0190](tests/enhanced/test_leaderboards.py) | **Leaderboards** | Write the player's rows after online matches and bring the Leaderboards page back to the Barracks: career, game modes, hardcore, all time, this month and this week. Not for the party games or Zombies yet. |
 | [P0191](tests/loader/renderer_choice_test.c) | **Renderer choice** | One DLL with the Direct3D 11 and the Vulkan renderer, picked in the graphics settings; no cost while playing. |
 | [P0193](docs/d3d12-renderer.md) | **Direct3D 12** | A native Direct3D 12 renderer that draws with the game's own shaders. New: not played on a real graphics card yet. |
+| [P0194](docs/hdr.md) | **HDR** | Highlights brighter than white on an HDR display, in every renderer. Off until turned on in Settings > Advanced. New: not seen on an HDR display yet. |
 | [P0192](tests/enhanced/test_dual_play_hud.py) | **Field of view scale** | Keep the scale and the grenade icons' sizes the player set; the original put them back to its own at every start. |
 | [P0019](tests/enhanced/test_dlc.py) | **Installed content** | Recognize local map packs and personalization content from the game folder. |
 | [P0022](tests/enhanced/test_local_demonware_auth.py) | **Offline menus** | Resolve communications and user-created content checks for the local player so the menus no longer report unavailable content by default. |
