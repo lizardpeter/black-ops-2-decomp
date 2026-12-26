@@ -397,6 +397,28 @@ def check_hitches_and_clock_changes(ctx):
     assert g.shown[-1]["time"] == 2016
 
 
+def check_final_clock_steps(ctx):
+    # Exercise the real command builder and packet selection without asking the
+    # synthetic movement model to round an unrepresentable prediction boundary.
+    g = Game(ctx, Script(), start=2147483640)
+    for now in (2147483640, 2147483644, 2147483645, 2147483646, 2147483647, 2147483647):
+        g.call("CL_CreateNewCommands", now)
+        g.call("CL_SendCmd", now)
+    times = [t for t, *_ in g.commands()]
+    assert times == list(range(2147483640 - 23 * 5, 2147483646, 5)), times
+    g.call("CL_CreateNewCommands", -2147483648)
+    g.call("CL_SendCmd", -2147483648)
+    assert g.commands()[-1][0] == -2147483648
+    # An acknowledgement alone is due after 33 ms, across the sign transition.
+    g.realtime = 2147483640
+    g.call("CL_SendCmd", -2147483648)
+    sent = len(g.packets)
+    for delta in (32, 33):
+        g.realtime = 2147483640 + delta - 2**32
+        g.call("CL_SendCmd", -2147483648)
+        assert len(g.packets) == sent + int(delta >= 33)
+
+
 def off(mu):
     return DVAR
 
@@ -423,4 +445,4 @@ def check_off_is_the_original(ctx):
 
 CHECKS = [check_same_movement_at_any_frame_rate, check_partial_steps_are_never_sent,
           check_short_presses_and_the_aim_of_a_shot, check_frames_faster_than_the_clock, check_snapshots_and_corrections,
-          check_a_stair_is_climbed_once, check_hitches_and_clock_changes, check_off_is_the_original]
+          check_a_stair_is_climbed_once, check_hitches_and_clock_changes, check_final_clock_steps, check_off_is_the_original]

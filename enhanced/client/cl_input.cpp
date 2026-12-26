@@ -347,7 +347,7 @@ static void CL_CreateFrameCommand(LocalClientNum_t localClientNum)
 	if (CL_GetLocalClientConnectionState(localClientNum) == CA_ACTIVE && cmd.serverTime == last->serverTime)
 	{
 		const clientConnection_t *clc = CL_GetLocalClientConnection(localClientNum);
-		const int sentUpTo = cl->outPackets[(clc->netchan.outgoingSequence - 1) & cl->packetBackupMask].p_cmdNumber;
+		const int sentUpTo = cl->outPackets[((unsigned)clc->netchan.outgoingSequence - 1u) & cl->packetBackupMask].p_cmdNumber;
 		bool keepsPresses = true;
 		for (int i = 0; i < 2; ++i)
 			if ((unsigned int)last->button_bits.array[i] & ~(unsigned int)cmd.button_bits.array[i] & ~stanceButtons[i])
@@ -442,15 +442,19 @@ static void CL_CreateSteps(LocalClientNum_t localClientNum)
 		first.button_bits.array[i] = (int)((unsigned int)cmd.button_bits.array[i] | s_steps.pressed[i]);
 	}
 
-	int last = cl->cmds[cl->cmdNumber & 0x7F].serverTime;
+	// B0908: widen the reset test, first boundary and loop increment. The step after
+	// 2147483645 must compare greater than newest, never wrap back into the loop.
+	long long last = cl->cmds[cl->cmdNumber & 0x7F].serverTime;
 	// the server's clock was set back (a new round, a new map): start from it. A step back of a few milliseconds is only
 	// the clock being nudged, and nothing new is due until it has caught up
-	if (last > now + 1000)
-		last = now - STEP_MSEC;
+	if (last > (long long)now + 1000)
+		last = (long long)now - STEP_MSEC;
 	const int newest = now >= 0 ? now / STEP_MSEC * STEP_MSEC : now;
-	int time = CL_StepTime(last + 1);
+	long long time = last < 0 ? last + 1 : ((long long)((int)last / STEP_MSEC) + 1) * STEP_MSEC;
+	if (time < -2147483648LL)
+		time = now;  // first representable command after the signed clock boundary
 	if (newest - time > (STEPS_PER_FRAME - 1) * STEP_MSEC)
-		time = newest - (STEPS_PER_FRAME - 1) * STEP_MSEC;
+		time = (long long)newest - (STEPS_PER_FRAME - 1) * STEP_MSEC;
 	bool stepped = false;
 	for (; time <= newest; time += STEP_MSEC)
 	{
@@ -458,7 +462,7 @@ static void CL_CreateSteps(LocalClientNum_t localClientNum)
 		if (!stepped && s_steps.fired)
 			for (int i = 0; i < 3; ++i)
 				step.angles[i] = s_steps.firedAngles[i];
-		AddCommand(cl, &step, time);
+		AddCommand(cl, &step, (int)time);
 		stepped = true;
 	}
 	if (stepped)
@@ -497,6 +501,12 @@ void CL_CreateNewCommands(LocalClientNum_t localClientNum)
 // commands of its 8 ms and, again, those of the packet before (cl_packetdup 1), and CL_WritePacket keeps the newest
 // 32: with one command a millisecond (P0059, CL_CreateNewCommands) that is about 16, at any frame rate. At 30 a second
 // the original cut a packet's own commands above about 970 FPS. Otherwise as the original.
+static inline int CL_PacketElapsed(int now, int then)
+{
+	// B0908: signed modular delta retains the short backwards-clock guard.
+	return (int)((unsigned)now - (unsigned)then);
+}
+
 static inline int CL_ReadyToSendPacket(LocalClientNum_t localClientNum)
 {
 	clientConnection_t *clc = CL_GetLocalClientConnection(localClientNum);
@@ -507,22 +517,22 @@ static inline int CL_ReadyToSendPacket(LocalClientNum_t localClientNum)
 		return 0;
 	if (CL_GetLocalClientMigrationState(localClientNum) == CMSTATE_LIMBO)
 		return 0;
-	if (state != CA_ACTIVE && state != CA_PRIMED && cls.realtime - clc->lastPacketSentTime < 1000)
+	if (state != CA_ACTIVE && state != CA_PRIMED && CL_PacketElapsed(cls.realtime, clc->lastPacketSentTime) < 1000)
 		return 0;
 	// P0095: a step goes out with the frame that made it, and nothing is sent between steps but an acknowledgement
 	// when the server's clock stands still
 	if (state == CA_ACTIVE && CL_FixedMovement())
 	{
 		clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
-		const outPacket_t *sent = &cl->outPackets[(clc->netchan.outgoingSequence - 1) & cl->packetBackupMask];
+		const outPacket_t *sent = &cl->outPackets[((unsigned)clc->netchan.outgoingSequence - 1u) & cl->packetBackupMask];
 		const int steps = (int)((unsigned int)cl->cmdNumber - (s_steps.partial ? 1u : 0u));
-		return steps != sent->p_cmdNumber || cls.realtime - sent->p_realtime >= 1000 / 30;
+		return steps != sent->p_cmdNumber || CL_PacketElapsed(cls.realtime, sent->p_realtime) >= 1000 / 30;
 	}
 	if (clc->netchan.remoteAddress.type == NA_LOOPBACK || Sys_IsLANAddress(clc->netchan.remoteAddress))
 		return 1;
 	clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
-	int oldPacketNum = (clc->netchan.outgoingSequence - 1) & cl->packetBackupMask;
-	return cls.realtime - cl->outPackets[oldPacketNum].p_realtime >= 1000 / 125;
+	int oldPacketNum = ((unsigned)clc->netchan.outgoingSequence - 1u) & cl->packetBackupMask;
+	return CL_PacketElapsed(cls.realtime, cl->outPackets[oldPacketNum].p_realtime) >= 1000 / 125;
 }
 
 // The packet of a frame with a partial step: without it, and with the predicted state of the last step (its time names

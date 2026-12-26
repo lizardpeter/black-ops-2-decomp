@@ -25,7 +25,11 @@ bool CL_HasPartialStep();
 // The time of the step a time falls in: what happens during a partial step has the time it will have in the step.
 inline int CL_StepTime(int time)
 {
-	return time <= 0 ? time : (time + STEP_MSEC - 1) / STEP_MSEC * STEP_MSEC;
+	// B0908: a prediction beyond the final complete step has no representable
+	// next boundary. Keep its actual time until the server clock restarts.
+	if (time <= 0 || time > 2147483647 / STEP_MSEC * STEP_MSEC)
+		return time;
+	return ((time - 1) / STEP_MSEC + 1) * STEP_MSEC;
 }
 
 // The angles (short, as commands hold them) the newest frame looks at. A step can hold others: the ones the trigger was
