@@ -415,7 +415,9 @@ struct WeaponDef
 	weapFireType_t fireType;
 	unsigned char unknown34[T6_OFF(0x10, 0x14)];
 	int iJamFireTime;
-	unsigned char unknown48[T6_OFF(0x18, 0x18)];
+	unsigned char unknown48[T6_OFF(0x11, 0x11)];
+	bool fuelTankWeapon;
+	unsigned char unknown5A[T6_OFF(0x6, 0x6)];
 	int offhandClass;  // OFFHAND_CLASS_NONE (0) for a weapon that isn't an offhand
 	int offhandSlot;   // OffhandSlot: 3 equipment, 4 a specific use
 	unsigned char unknown68[T6_OFF(0x210, 0x36C)];
@@ -528,6 +530,7 @@ struct WeaponDef
 	float fAdsViewKickCenterProneScale;
 	unsigned char unknown830[T6_OFF(0x160, 0x1D4)];
 };
+static_assert(__builtin_offsetof(WeaponDef, fuelTankWeapon) == T6_OFF(0x59, 0x75), "WeaponDef.fuelTankWeapon");
 static_assert(__builtin_offsetof(WeaponDef, bSegmentedReload) == T6_OFF(0x66A, 0x83E), "WeaponDef.bSegmentedReload");
 static_assert(__builtin_offsetof(WeaponDef, iReloadAmmoAdd) == T6_OFF(0x66C, 0x840), "WeaponDef.iReloadAmmoAdd");
 static_assert(__builtin_offsetof(WeaponDef, iReloadStartAdd) == T6_OFF(0x670, 0x844), "WeaponDef.iReloadStartAdd");

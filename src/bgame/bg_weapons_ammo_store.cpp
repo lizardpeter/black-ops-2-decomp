@@ -280,6 +280,66 @@ int BG_WeaponAmmo(const playerState_s *ps, Weapon weapon)
 	return reserve + BG_GetAmmoInClip(ps, weapon);
 }
 
+// 00971AC0  bg_weapons_ammo.cpp:763 (140652E20)
+void PM_ReloadClip(playerState_s *ps)
+{
+	const Weapon weapon = ps->bRunLeftGun ? BG_GetDualWieldWeapon(ps->weapon) : ps->weapon;
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	const int state = ps->bRunLeftGun ? ps->weaponstateLeft : ps->weaponstate;
+	const bool startingOrEnding = state >= WEAPON_RELOAD_START && state <= WEAPON_RELOAD_END;
+	const int startAdd = BG_GetReloadStartAdd(weapon);
+	if (startingOrEnding && !startAdd)
+		return;
+
+	const int reserve = BG_GetAmmoNotInClip(ps, weapon);
+	const int slot = AmmoSlot(ps, BG_GetWeaponForAmmoClip(weapon));
+	// B0521: as in PM_WeaponUseAmmo, writing the clip assumes the weapon is held.
+	AmmoClip *clip = slot >= 0 ? &ps->ammoInClip[slot] : nullptr;
+	if (def->fuelTankWeapon)
+		clip->count = 0;
+	const int size = BG_GetClipSize(weapon);
+	int amount = size - (clip ? clip->count : 0);
+	if (amount > reserve)
+		amount = reserve;
+	if (startingOrEnding)
+	{
+		if (startAdd < size && startAdd < amount)
+			amount = startAdd;
+	}
+	else
+	{
+		const int add = BG_GetReloadAmmoAdd(weapon);
+		if (add && add < size && add < amount && !BG_WeaponUsedOnVehicle(ps->eFlags))
+			amount = add;
+	}
+
+	// B0526: even negative amounts transfer rounds if a clip is above its current capacity.
+	if (!amount)
+		return;
+	const int pool = AmmoSlot(ps, BG_GetWeaponForAmmoPool(weapon));
+	if (pool >= 0)
+	{
+		int &count = ps->ammoNotInClip[pool].count;
+		count -= amount;
+		if (count < 0)
+			count = 0;
+	}
+	clip->count += amount;
+	if (clip->count < 0)
+		clip->count = 0;
+	ps->eFlags2 &= ~0x400;
+	if (def->fuelTankWeapon && ps->weapon.weaponIdx)
+	{
+		int held = AmmoSlot(ps, ps->weapon);
+		if (held >= 0)
+			ps->heldWeapons[held].fuelTankTime = 0;
+	}
+	const int event = ps->predictableEventSequence & 3;
+	ps->predictableEvents[event] = EV_RELOAD_ADDAMMO;
+	ps->predictableEventParms[event] = 0;
+	ps->predictableEventSequence = (ps->predictableEventSequence + 1) & 0xFF;
+}
+
 // 00971C10  bg_weapons_ammo.cpp:887 (1406531D0)
 int PM_WeaponUseAmmo(playerState_s *ps, Weapon weapon, int amount)
 {

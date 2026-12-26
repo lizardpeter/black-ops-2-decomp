@@ -16,6 +16,8 @@ enum
 	NUM_PENETRATE_TYPES = 4,
 
 	// playerState_s.weaponstate, further states (see bg_pmove_store.h)
+	WEAPON_RELOAD_START = 0xD,
+	WEAPON_RELOAD_END = 0xF,
 	WEAPONSTATE_OFFHAND_START = 0x18,    // as PM_Weapon_OffHandStart leaves it
 	WEAPONSTATE_OFFHAND_HOLDUSE = 0x1B,  // as PM_Weapon_OffHand_HoldUse leaves it
 	WEAPONSTATE_OFFHAND_END = 0x1D,      // as PM_Weapon_OffHandEnd leaves it
@@ -61,6 +63,7 @@ enum
 	SMOKE_COLOR_NONE = 0x37,
 
 	OFFHAND_CLASS_SMOKE_GRENADE = 2,  // WeaponDef.offhandClass (OffhandClass)
+	EV_RELOAD_ADDAMMO = 0x17,
 	EV_CANNOTPLANT = 0xD5,            // entity_event_t
 	PMF_PRONE = 0x1,                  // playerState_s.pm_flags
 	PMF_THROWING = 0x200,             // descriptive: PM_Weapon_OffHandEnd clears it
@@ -143,6 +146,7 @@ int BG_GetAmmoPlayerMax(const playerState_s *ps, Weapon weapon, Weapon weaponToS
 int BG_GetMaxPickupableAmmo(const playerState_s *ps, Weapon weapon);
 int BG_GetTotalAmmoReserve(const playerState_s *ps, Weapon weapon);
 int BG_WeaponAmmo(const playerState_s *ps, Weapon weapon);
+void PM_ReloadClip(playerState_s *ps);
 int PM_WeaponUseAmmo(playerState_s *ps, Weapon weapon, int amount);
 int BG_GetClipSize(Weapon weapon);
 int PM_WeaponAmmoAvailable(playerState_s *ps);

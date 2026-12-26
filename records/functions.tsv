@@ -5981,3 +5981,5 @@ t6mp_msstore	140504F70	matches	src/clientscript/cscr_main_store.cpp	Scr_GetGener
 t6mp_msstore	140505280	matches	src/clientscript/cscr_main_store.cpp	Scr_SetGenericField; tests/replay/verify_cscr_main.py
 t6zm_msstore	140506100	matches	src/clientscript/cscr_main_store.cpp	Scr_GetGenericField; tests/replay/verify_cscr_main.py
 t6zm_msstore	140506410	matches	src/clientscript/cscr_main_store.cpp	Scr_SetGenericField; tests/replay/verify_cscr_main.py
+t6mp_msstore	140652E20	matches	src/bgame/bg_weapons_ammo_store.cpp	PM_ReloadClip; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140650640	matches	src/bgame/bg_weapons_ammo_store.cpp	PM_ReloadClip; tests/replay/verify_weapon_reload.py
