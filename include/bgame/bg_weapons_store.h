@@ -137,6 +137,11 @@ int Dtp_CanMove(pmove_t *pm);
 // bg_weapons_ammo.cpp
 const Weapon BG_GetWeaponForAmmoClip(Weapon weapon);
 const Weapon BG_GetWeaponForAmmoPool(Weapon weapon);
+int BG_GetAmmoPlayerMax(const playerState_s *ps, Weapon weapon, Weapon weaponToSkip);
+int BG_GetMaxPickupableAmmo(const playerState_s *ps, Weapon weapon);
+int BG_GetTotalAmmoReserve(const playerState_s *ps, Weapon weapon);
+int BG_WeaponAmmo(const playerState_s *ps, Weapon weapon);
+int PM_WeaponUseAmmo(playerState_s *ps, Weapon weapon, int amount);
 int BG_GetClipSize(Weapon weapon);
 int PM_WeaponAmmoAvailable(playerState_s *ps);
 void BG_ClearWeaponDefAmmo();  // inlined in the Store

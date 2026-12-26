@@ -124,6 +124,123 @@ int BG_GetAmmoNotInClip(const playerState_s *ps, Weapon weapon)
 	return 0;
 }
 
+// 00971670  bg_weapons_ammo.cpp:550 (140652700)
+int BG_GetAmmoPlayerMax(const playerState_s *ps, Weapon weapon, Weapon weaponToSkip)
+{
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	const Weapon pool = BG_GetWeaponForAmmoPool(weapon);
+	if (def->iSharedAmmoCapIndex >= 0)
+		return bg_sharedAmmoCaps[def->iSharedAmmoCapIndex]->iSharedAmmoCap;
+	if (def->bClipOnly)
+		return BG_GetClipSize(weapon);
+
+	int total = 0;
+	for (const PlayerHeldWeapon &held : ps->heldWeapons)
+	{
+		const Weapon other = held.weapon;
+		if (other.weaponData == weaponToSkip.weaponData)
+			continue;
+		const WeaponDef *otherDef = BG_GetWeaponDef(other);
+		if (BG_GetWeaponForAmmoPool(other).weaponData != pool.weaponData)
+			continue;
+		if (otherDef->inventoryType == WEAPINVENTORY_ALTMODE && weaponToSkip.weaponIdx
+		    && BG_GetAltWeapon(other).weaponIdx == weaponToSkip.weaponIdx)
+			continue;
+		if (otherDef->iSharedAmmoCapIndex >= 0)
+			return bg_sharedAmmoCaps[otherDef->iSharedAmmoCapIndex]->iSharedAmmoCap;
+		total += otherDef->iMaxAmmo * (otherDef->ammoCountClipRelative ? BG_GetClipSize(other) : 1);
+	}
+	return total;
+}
+
+static int AmmoSlot(const playerState_s *ps, Weapon weapon)
+{
+	for (int i = 0; i < NUM_HELD_WEAPONS; ++i)
+		if (ps->heldWeapons[i].weapon.weaponData == weapon.weaponData)
+			return i;
+	return -1;
+}
+
+// Both shared-cap paths count the same reserve, once per clip or pool. Slot zero already appears to have
+// been counted because the two arrays use zero for a vacant entry (B0520).
+static int SharedAmmoReserve(const playerState_s *ps, int capIndex)
+{
+	int pools[NUM_HELD_WEAPONS] = {};
+	int clips[NUM_HELD_WEAPONS] = {};
+	int total = 0;
+	for (const PlayerHeldWeapon &held : ps->heldWeapons)
+	{
+		const Weapon weapon = held.weapon;
+		if (!weapon.weaponIdx)
+			continue;
+		const WeaponDef *def = BG_GetWeaponDef(weapon);
+		if (def->iSharedAmmoCapIndex != capIndex)
+			continue;
+		const bool clip = def->bClipOnly;
+		const int slot = AmmoSlot(ps, clip ? BG_GetWeaponForAmmoClip(weapon) : BG_GetWeaponForAmmoPool(weapon));
+		int *seen = clip ? clips : pools;
+		int i = 0;
+		while (i < NUM_HELD_WEAPONS && seen[i] != slot)
+			++i;
+		if (i != NUM_HELD_WEAPONS)
+			continue;
+		for (i = 0; i < NUM_HELD_WEAPONS; ++i)
+		{
+			if (!seen[i])
+			{
+				seen[i] = slot;
+				break;
+			}
+		}
+		if (slot >= 0)
+			total += clip ? ps->ammoInClip[slot].count : ps->ammoNotInClip[slot].count;
+	}
+	return total;
+}
+
+// 00971770  bg_weapons_ammo.cpp:622 (140652860)
+int BG_GetMaxPickupableAmmo(const playerState_s *ps, Weapon weapon)
+{
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	if (def->iSharedAmmoCapIndex >= 0)
+		return bg_sharedAmmoCaps[def->iSharedAmmoCapIndex]->iSharedAmmoCap - SharedAmmoReserve(ps, def->iSharedAmmoCapIndex);
+	if (def->bClipOnly)
+	{
+		int rounds = BG_GetAmmoInClip(ps, weapon);
+		return BG_GetClipSize(weapon) - rounds;
+	}
+	int maxAmmo = BG_GetAmmoPlayerMax(ps, weapon, Weapon{});
+	return maxAmmo - BG_GetAmmoNotInClip(ps, weapon);
+}
+
+// 00971910  bg_weapons_ammo.cpp:689 (140652B10)
+int BG_GetTotalAmmoReserve(const playerState_s *ps, Weapon weapon)
+{
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	if (def->iSharedAmmoCapIndex >= 0)
+		return SharedAmmoReserve(ps, def->iSharedAmmoCapIndex);
+	return def->bClipOnly ? BG_GetAmmoInClip(ps, weapon) : BG_GetAmmoNotInClip(ps, weapon);
+}
+
+// 00971A90  bg_weapons_ammo.cpp:758 (140652D70)
+int BG_WeaponAmmo(const playerState_s *ps, Weapon weapon)
+{
+	const int reserve = BG_GetAmmoNotInClip(ps, weapon);
+	return reserve + BG_GetAmmoInClip(ps, weapon);
+}
+
+// 00971C10  bg_weapons_ammo.cpp:887 (1406531D0)
+int PM_WeaponUseAmmo(playerState_s *ps, Weapon weapon, int amount)
+{
+	// B0521: no player_sustainAmmo check in the Store. BG_AddAmmoToClip assumes a held clip.
+	const int slot = AmmoSlot(ps, BG_GetWeaponForAmmoClip(weapon));
+	AmmoClip *clip = slot >= 0 ? &ps->ammoInClip[slot] : nullptr;
+	const int available = clip ? clip->count : 0;
+	const int remaining = available - (amount <= available ? amount : available);
+	clip->count = remaining > 0 ? remaining : 0;
+	return clip->count;
+}
+
 // 00971C60  bg_weapons_ammo.cpp:898 (140653280)
 int PM_WeaponAmmoAvailable(playerState_s *ps)
 {

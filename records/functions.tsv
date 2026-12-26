@@ -5807,3 +5807,13 @@ t6mp_msstore	140746780	matches	src/gfx_d3d/r_model_lighting_sample.cpp	R_Convert
 t6zm_msstore	1400F47A0	matches	src/gfx_d3d/r_utils_store.cpp	R_ConvertColorToBytes; tests/replay/verify_renderer_packing.py
 t6zm_msstore	14075E320	matches	src/gfx_d3d/rb_dof_equation_store.cpp	RB_GetSceneDepthOfFieldEquation; tests/replay/verify_renderer_packing.py
 t6zm_msstore	1407442C0	matches	src/gfx_d3d/r_model_lighting_sample.cpp	R_ConvertModelLightingSample; tests/replay/verify_renderer_packing.py
+t6mp_msstore	140652700	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetAmmoPlayerMax; tests/replay/verify_weapon_ammo.py
+t6mp_msstore	140652860	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetMaxPickupableAmmo; tests/replay/verify_weapon_ammo.py
+t6mp_msstore	140652B10	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetTotalAmmoReserve; tests/replay/verify_weapon_ammo.py
+t6mp_msstore	140652D70	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_WeaponAmmo; tests/replay/verify_weapon_ammo.py
+t6mp_msstore	1406531D0	matches	src/bgame/bg_weapons_ammo_store.cpp	PM_WeaponUseAmmo; tests/replay/verify_weapon_ammo.py
+t6zm_msstore	14064FF20	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetAmmoPlayerMax; tests/replay/verify_weapon_ammo.py
+t6zm_msstore	140650080	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetMaxPickupableAmmo; tests/replay/verify_weapon_ammo.py
+t6zm_msstore	140650330	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetTotalAmmoReserve; tests/replay/verify_weapon_ammo.py
+t6zm_msstore	140650590	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_WeaponAmmo; tests/replay/verify_weapon_ammo.py
+t6zm_msstore	1406509F0	matches	src/bgame/bg_weapons_ammo_store.cpp	PM_WeaponUseAmmo; tests/replay/verify_weapon_ammo.py
