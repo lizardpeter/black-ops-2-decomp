@@ -6265,3 +6265,9 @@ t6zm_msstore	140462740	matches	src/universal/com_matrix_store.cpp	MatrixMultiply
 t6zm_msstore	1404629A0	matches	src/universal/com_matrix_store.cpp	MatrixMultiply43; tests/replay/verify_store_matrix.py
 t6zm_msstore	140462BC0	matches	src/universal/com_matrix_store.cpp	MatrixInverse; tests/replay/verify_store_matrix.py
 t6zm_msstore	140462D70	matches	src/universal/com_matrix_store.cpp	MatrixInverseOrthogonal43; tests/replay/verify_store_matrix.py
+t6mp_msstore	1404622D0	matches	src/universal/com_spotlight_store.cpp	QuatSlerp; tests/replay/verify_spotlight.py
+t6mp_msstore	1404624B0	matches	src/universal/com_spotlight_store.cpp	SpotLightViewMatrix; tests/replay/verify_spotlight.py
+t6mp_msstore	140462800	matches	src/universal/com_spotlight_store.cpp	SpotLightViewMatrixDir3; tests/replay/verify_spotlight.py
+t6zm_msstore	140462FC0	matches	src/universal/com_spotlight_store.cpp	QuatSlerp; tests/replay/verify_spotlight.py
+t6zm_msstore	1404631A0	matches	src/universal/com_spotlight_store.cpp	SpotLightViewMatrix; tests/replay/verify_spotlight.py
+t6zm_msstore	1404634F0	matches	src/universal/com_spotlight_store.cpp	SpotLightViewMatrixDir3; tests/replay/verify_spotlight.py
