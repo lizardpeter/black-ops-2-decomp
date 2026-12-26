@@ -1,4 +1,4 @@
-// Windows' sound devices, for the enhanced build's own streams (P0195 voice chat, P0196 the game's sound): WASAPI's
+// Windows' sound devices, for the enhanced build's own streams (P0200 voice chat, P0201 the game's sound): WASAPI's
 // interfaces as far as they are used, and opening a shared-mode stream with the shortest delay the driver allows.
 //
 // IAudioClient3 (Windows 10) gives the shortest period, often 2.67 ms; where it can't, IAudioClient gives the usual 10 ms.

@@ -1,4 +1,4 @@
-// The game's sound device (P0196): WASAPI, on a thread of its own, where the original goes through XAudio2.
+// The game's sound device (P0201): WASAPI, on a thread of its own, where the original goes through XAudio2.
 //
 // The thread opens the device in shared mode with the shortest period its driver allows and sleeps until the device
 // wants sound, or the mixer has some it was waiting for. A device that goes away, or a change of the default device
