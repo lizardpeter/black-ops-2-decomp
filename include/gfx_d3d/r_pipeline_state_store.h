@@ -1036,14 +1036,16 @@ struct cplane_s {
 };
 static_assert(offsetof(cplane_s, dist) == 0xC && sizeof(cplane_s) == 0x14, "Store cplane_s");
 
-struct GfxWorldDpvsPlanes {
+// Store prefix distinguishes the full layout from DynEntity's local cellCount-only view.
+struct StoreGfxWorldDpvsPlanes {
     int cellCount;
     cplane_s *planes;
     unsigned short *nodes;
     unsigned int *sceneEntCellBits;
 };
-static_assert(offsetof(GfxWorldDpvsPlanes, planes) == 8 && offsetof(GfxWorldDpvsPlanes, nodes) == 0x10 &&
-              sizeof(GfxWorldDpvsPlanes) == 0x20, "Store GfxWorldDpvsPlanes");
+static_assert(offsetof(StoreGfxWorldDpvsPlanes, cellCount) == 0 &&
+              offsetof(StoreGfxWorldDpvsPlanes, planes) == 8 && offsetof(StoreGfxWorldDpvsPlanes, nodes) == 0x10 &&
+              sizeof(StoreGfxWorldDpvsPlanes) == 0x20, "StoreGfxWorldDpvsPlanes");
 struct BModelDrawInfo
 {
     unsigned short surfId;
@@ -1248,7 +1250,7 @@ struct GfxWorld {
     unsigned char pad_1d4[0x4];
     GfxVolumePlane *lutVolumePlanes;
     unsigned char skyDynIntensity[0x10];  // GfxSkyDynamicIntensity
-    GfxWorldDpvsPlanes dpvsPlanes;
+    StoreGfxWorldDpvsPlanes dpvsPlanes;
     int cellBitsCount;
     unsigned char pad_214[0x4];
     GfxCell *cells;
