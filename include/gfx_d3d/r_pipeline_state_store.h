@@ -1447,7 +1447,22 @@ struct GfxPoison {
 
 struct GfxPostFxInfo {
     unsigned char dof[0x24];        // GfxDepthOfField
-    unsigned char filmStart[0xe4];  // GfxFilm up to lutA
+    // GfxFilm fields through sunFlareTint.
+    bool filmEnabled;
+    float visColorRangeS[4];
+    float visColorRangeE[4];
+    float visColorShadowMatrixR[4];
+    float visColorShadowMatrixG[4];
+    float visColorShadowMatrixB[4];
+    float visColorMidtoneMatrixR[4];
+    float visColorMidtoneMatrixG[4];
+    float visColorMidtoneMatrixB[4];
+    float visColorHilightMatrixR[4];
+    float visColorHilightMatrixG[4];
+    float visColorHilightMatrixB[4];
+    float visColorFinalGamma[4];
+    float visColorFinalSaturation[4];
+    float visColorFinalBlend[4];
     short lutA;
     short lutB;
     short lutC;
@@ -1468,8 +1483,17 @@ struct GfxPostFxInfo {
     float bloomExpansionXpos;
     float bloomExpansionYpos;
     float blurRadius;
-    unsigned char rest[0xe98-0xe70];
+    float exposureValue;
+    float exposureRemap;
+    bool useColorControl;
+    float colorSaturation;
+    float colorTemp;
+    float colorHue;
+    float colorScale[3];
 };
+static_assert(offsetof(GfxPostFxInfo,visColorRangeS)==0x28&&offsetof(GfxPostFxInfo,visColorShadowMatrixR)==0x48&&offsetof(GfxPostFxInfo,visColorHilightMatrixB)==0xc8,"Store vision matrices");
+static_assert(offsetof(GfxPostFxInfo,visColorFinalGamma)==0xd8&&offsetof(GfxPostFxInfo,visColorFinalBlend)==0xf8,"Store vision blend");
+static_assert(offsetof(GfxPostFxInfo,useColorControl)==0xe78&&offsetof(GfxPostFxInfo,colorScale)==0xe88,"Store colour control");
 static_assert(offsetof(GfxPostFxInfo,flameFx)==0x134&&offsetof(GfxPostFxInfo,reviveFx)==0x160&&offsetof(GfxPostFxInfo,genericFilter)==0x1e0,"Store post effects");
 static_assert(offsetof(GfxPostFxInfo,poisonFx)==0xd20&&offsetof(GfxPostFxInfo,electrifiedFx)==0xd28&&offsetof(GfxPostFxInfo,transportedFx)==0xd54,"Store composite effects");
 static_assert(sizeof(GfxPostFxInfo)==0xe98&&offsetof(GfxPostFxInfo,lutA)==0x108&&offsetof(GfxPostFxInfo,lutBlendWeights)==0x110&&offsetof(GfxPostFxInfo,bloom)==0xdd4,"Store GfxPostFxInfo");
