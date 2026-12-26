@@ -17,7 +17,7 @@ import test_com_frame as cf
 import test_framepace as fp
 import test_r_init as ri
 import test_rb_backend as rb
-from test_display_modes import NO_MONITOR
+from test_display_modes import NO_MONITOR, device_fakes
 from test_mouse import _map, read
 
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
@@ -102,7 +102,7 @@ def check_swap_chain_waitable_acquired(ctx):
     ri.D3D[("IUnknown", 33 * 8)] = ""
     ctx.imports(dict(ri.DEVICE_IMPORTS, **{"kernel32.dll!CloseHandle": (lambda m, mu: cf.result(mu, 1), 1)},
                      **NO_MONITOR))
-    fk, ob = ctx.hooks(ri.DEVICE_FAKES), ctx.hooks(ri.DEVICE_SEEN)
+    fk, ob = device_fakes(ctx), ctx.hooks(ri.DEVICE_SEEN)
     v = dll_vars(ctx)
     ran = 0
     for i, p in enumerate(ri.device_inputs(40, seed=11)):
