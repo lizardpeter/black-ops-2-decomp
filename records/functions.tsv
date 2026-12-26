@@ -6046,3 +6046,10 @@ t6zm_msstore	1407ED950	matches	src/demonware/bd_event_log.cpp	BdDeleteEventInfo;
 t6zm_msstore	1401F8730	matches	src/demonware/bd_event_log.cpp	BdEventInfoSizeOf; tests/replay/verify_bd_event_info.py
 t6zm_msstore	1407ED9B0	matches	src/demonware/bd_event_log.cpp	BdEventInfoDeserialize; tests/replay/verify_bd_event_info.py
 t6zm_msstore	1407EDA50	matches	src/demonware/bd_event_log.cpp	BdEventInfoSerialize; tests/replay/verify_bd_event_info.py
+t6sp_msstore	14010F700	matches	src/gfx_d3d/r_utils_store.cpp	R_ConvertColorToBytes; the same code as Store MP 1400F2040 (tools/match/twins.py)
+t6sp_msstore	1404D0A90	matches	src/clientscript/cscr_stringlist_store.cpp	SL_FindLowercaseString; the same code as Store MP 14050AB10 (tools/match/twins.py)
+t6sp_msstore	1404D14C0	matches	src/clientscript/cscr_stringlist_store.cpp	Scr_SetString; the same code as Store MP 14050B540 (tools/match/twins.py)
+t6sp_msstore	1404D1620	matches	src/clientscript/cscr_stringlist_store.cpp	SL_GetStringForInt; the same code as Store MP 14050B6A0 (tools/match/twins.py)
+t6sp_msstore	1404D16E0	matches	src/clientscript/cscr_stringlist_store.cpp	SL_GetStringForVector; the same code as Store MP 14050B760 (tools/match/twins.py)
+t6sp_msstore	1405EB1F0	matches	src/gfx_d3d/r_model_lighting_sample.cpp	R_ConvertModelLightingSample; the same code as Store MP 140746780 (tools/match/twins.py)
+t6sp_msstore	1406053B0	matches	src/gfx_d3d/rb_dof_equation_store.cpp	RB_GetSceneDepthOfFieldEquation; the same code as Store MP 1407607E0 (tools/match/twins.py)
