@@ -6067,3 +6067,5 @@ t6zm_msstore	1406581E0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetOverrid
 t6zm_msstore	140658380	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetOverriddenEffect; tests/replay/verify_weapon_overrides.py
 t6zm_msstore	14065A370	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetLeftHandIK; tests/replay/verify_weapon_overrides.py
 t6zm_msstore	14065A480	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetLeftHandProneIK; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14050C180	matches	src/clientscript/cscr_variable_pool_store.cpp	Scr_AllocVariablePool; tests/replay/verify_cscr_variable_pool.py
+t6zm_msstore	14050D310	matches	src/clientscript/cscr_variable_pool_store.cpp	Scr_AllocVariablePool; tests/replay/verify_cscr_variable_pool.py
