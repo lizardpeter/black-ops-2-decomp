@@ -54,6 +54,7 @@ static_assert(sizeof(SndCommand) == 0xA0 && __builtin_offsetof(SndCommand, conte
 
 SndCommand *SND_GetNewCommand();
 void SND_CommandPush(SndCommand *cmd);
+void SND_PossiblyUpdate(int minUpdateMs);
 // name made up: g_snd.init, the server's SndLocal field SND_Active returns (g_snd's Store base isn't mapped)
 extern "C" int g_snd_init;
 void SNDL_AddBank(SndBank *bank);
