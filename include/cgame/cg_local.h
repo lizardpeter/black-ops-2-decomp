@@ -221,7 +221,9 @@ struct cgs_t
 	int viewHeight;
 	float viewAspect;
 #ifdef T6_STORE
-	unsigned char unknown14[0x2D0 - 0x14];
+	unsigned char unknown14[0x28 - 0x14];
+	int processedSnapshotNum;  // Demo_UpdateCurrentSnapshot 1405EF067
+	unsigned char unknown2C[0x2D0 - 0x2C];
 	XModel *gameModels[512];
 	const FxEffectDef *fxs[196];
 	unsigned char unknown18F0[0x1C54 - 0x18F0];
@@ -235,6 +237,7 @@ struct cgs_t
 #endif
 };
 #ifdef T6_STORE
+static_assert(__builtin_offsetof(cgs_t, processedSnapshotNum) == 0x28, "cgs_t.processedSnapshotNum (Store)");
 static_assert(__builtin_offsetof(cgs_t, clientFpsLimit) == 0x1C54, "cgs_t (Store)");
 static_assert(__builtin_offsetof(cgs_t, gameModels) == 0x2D0, "cgs_t.gameModels (Store)");  // CScr_Attach 14013C190
 static_assert(__builtin_offsetof(cgs_t, fxs) == 0x12D0, "cgs_t.fxs (Store)");                // CScr_PlayFXOnTag 140149C80

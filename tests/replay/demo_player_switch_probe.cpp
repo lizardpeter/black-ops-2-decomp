@@ -11,7 +11,9 @@
 #define MS __attribute__((ms_abi))
 
 float Demo_GetInterpolatedTimeScaleForDollyCamMarker(LocalClientNum_t localClientNum, int marker);
+void Demo_UpdateCurrentSnapshot(LocalClientNum_t localClientNum, playerState_s *ps);
 demoMain demo;
+cgs_t *cgsArray;
 cg_t *cgArray;
 centity_t *cg_entitiesArray[1];
 clientActive_t *clients;
@@ -24,6 +26,9 @@ namespace
 struct Result
 {
 	cg_t cg;
+	cgs_t cgs;
+	clSnapshot_t snap;
+	clSnapshot_t ring[8];
 	demoPlayback playback;
 	playerState_s ps;
 	float speed;
@@ -36,6 +41,7 @@ Result original, reconstructed;
 Result *out;
 centity_t entities[18];
 clientActive_t active;
+snapshot_s frames[2];
 dvar_t followed, fov;
 
 void Log(int value)
@@ -97,13 +103,14 @@ static bool MS Dedicated() { return Com_IsDedicatedServer(); }
 static void MS SetInt(const dvar_t *dvar, int value, DvarSetSource source) { Dvar_SetIntFromSource(dvar, value, source); }
 static void MS Menu(LocalClientNum_t lc, int menu) { CG_MenuShowNotify(lc, menu); }
 static void MS Tag(LocalClientNum_t lc, demoTaggedPlayers *players) { Demo_TagPlayers(lc, players); }
+static void *MS Copy(void *dest, const void *src, size_t len) { return std::memcpy(dest, src, len); }
 static int MS Atoi(const char *s) { return std::atoi(s); }
 static double MS Atof(const char *s) { return std::atof(s); }
 
 extern "C" void *SwitchHook(int i)
 {
 	void *hooks[] = {(void *)Shock, (void *)Overlay, (void *)Dedicated, (void *)SetInt,
-	                 (void *)Menu, (void *)Tag, (void *)Atoi, (void *)Atof};
+	                 (void *)Menu, (void *)Tag, (void *)Copy, (void *)Atoi, (void *)Atof};
 	return hooks[i];
 }
 
@@ -182,6 +189,26 @@ static void InitPlayback(unsigned seed, bool direct)
 	active.snap.ps.weapon.weaponData = 7;
 }
 
+static void InitUpdate(unsigned seed)
+{
+	followed.type = seed % 3 ? DVAR_TYPE_INT : DVAR_TYPE_STRING;
+	if (followed.type == DVAR_TYPE_STRING)
+		followed.current.string = "5";
+	else
+		followed.current.integer = seed % 18;
+	demo_client = seed % 4 ? &followed : nullptr;
+	active.snapshots = out->ring;
+	active.packetBackupMask = (1 << (seed % 4)) - 1;
+	active.snap.messageNum = 13 + seed / 4;
+	active.snap.ping = seed + 90;
+	active.snap.serverCommandNum = 240 + seed;
+	active.snap.ps.commandTime = -1;
+	out->cg.snap = &frames[0];
+	out->cg.nextSnap = seed % 5 ? &frames[1] : nullptr;
+	out->cgs.processedSnapshotNum = seed % 9;
+	std::memset(out->ring, 0x67, sizeof(out->ring));
+}
+
 static void Run(unsigned char *image, const unsigned *offsets, void *fn, unsigned op, unsigned seed)
 {
 	out = image ? &original : &reconstructed;
@@ -190,6 +217,7 @@ static void Run(unsigned char *image, const unsigned *offsets, void *fn, unsigne
 	demo.playback = &out->playback;
 	demo.playbackInited = (seed & 2) != 0;
 	cgArray = &out->cg;
+	cgsArray = &out->cgs;
 	cgArray->v_dmg_time = -17;
 	std::memset(&cgArray->refdef, 0x35, sizeof(cgArray->refdef));
 	cgArray->refdef.worldFogSnapTransition = false;
@@ -202,7 +230,15 @@ static void Run(unsigned char *image, const unsigned *offsets, void *fn, unsigne
 		out->playback.switchedPlayers = op == 0 && (seed & 1);
 	}
 	else
+	{
+		// Different starting patterns expose short copies and selection of the wrong ring slot.
+		std::memset(&active.snap, 0, sizeof(active.snap));
+		if (op == 4)
+			std::memset(&out->ps, 0x2A, sizeof(out->ps));
 		InitPlayback(seed, op == 3);
+		if (op == 4)
+			InitUpdate(seed);
+	}
 	if (image)
 	{
 		std::memcpy(image + offsets[0], &demo, sizeof(demo));
@@ -213,6 +249,7 @@ static void Run(unsigned char *image, const unsigned *offsets, void *fn, unsigne
 		std::memcpy(image + offsets[5], &clients, 8);
 		std::memcpy(image + offsets[6], &cl_maxLocalClients, 4);
 		std::memcpy(image + offsets[7], &com_codeTimeScale, 4);
+		std::memcpy(image + offsets[8], &cgsArray, 8);
 	}
 	const LocalClientNum_t lc = LOCAL_CLIENT_0;
 	switch (op)
@@ -245,6 +282,13 @@ static void Run(unsigned char *image, const unsigned *offsets, void *fn, unsigne
 		                   : Demo_GetInterpolatedTimeScaleForDollyCamMarker(lc, marker);
 		break;
 	}
+	case 4:
+		if (image)
+			((void (MS *)(LocalClientNum_t, playerState_s *))fn)(lc, &out->ps);
+		else
+			Demo_UpdateCurrentSnapshot(lc, &out->ps);
+		std::memcpy(&out->snap, &active.snap, sizeof(active.snap));
+		break;
 	}
 	out->codeTimeScale = com_codeTimeScale;
 	if (image)
@@ -259,6 +303,10 @@ extern "C" const char *SwitchRun(unsigned char *image, const unsigned *offsets, 
 		return "B0850: no selection, but success and a fog snap";
 	if (op == 3 && seed == 5 && original.speed != -__builtin_inff())
 		return "B0851: coincident marker times";
+	if (op == 4 && !(seed & 1) && ((original.snap.ps.pm_flags & PMF_FROZEN) ||
+	    !(original.cg.predictedPlayerState.pm_flags & PMF_FROZEN) ||
+	    !(original.ring[original.snap.messageNum & active.packetBackupMask].ps.pm_flags & PMF_FROZEN)))
+		return "B0857: PMF_FROZEN in predicted state and ring only";
 	Run(nullptr, offsets, fn, op, seed);
 	if (std::memcmp(&original, &reconstructed, sizeof(Result)))
 	{

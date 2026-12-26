@@ -1,5 +1,7 @@
 // demo/demo_playback.cpp (CoDMPServer_PC: demo_playback.obj), Store playback and player switching.
 #ifdef T6_STORE
+#include <string.h>
+
 #include "t6_static.h"
 #include "cgame_mp/cg_local_mp.h"
 #include "client/client.h"
@@ -125,5 +127,29 @@ void Demo_SetupPlaybackForClient(LocalClientNum_t localClientNum, playerState_s 
 	}
 	if (demo.playbackInited && demo.playback->clipState == DEMO_CLIP_RECORD_CONTINUOUS)
 		Demo_TagPlayers(localClientNum, &demo.playback->segments[demo.playback->segmentCount].taggedPlayers);
+}
+
+// 00917EE0  demo/demo_playback.cpp:8157 (MP 1405EEF60, ZM 1405EEE70)
+// A switch during pause replays the current snapshot for the new player. The copies precede playback setup:
+// the ring and predicted state still contain the incoming PMF_FROZEN bit (records/bugs.tsv B0857).
+void Demo_UpdateCurrentSnapshot(LocalClientNum_t localClientNum, playerState_s *ps)
+{
+	clientActive_t *cl = CL_GetLocalClientGlobals(localClientNum);
+	cg_t *cgameGlob = CG_GetLocalClientGlobals(localClientNum);
+	cgs_t *cgameStatic = cgsArray;
+	(void)Dvar_GetInt(demo_client);
+	if (ps->weapon.weaponData && ps->weapon.weaponIdx)
+		cgameGlob->weaponSelect = ps->weapon;
+	if (cl->snap.ps.weapon.weaponData != ps->weapon.weaponData)
+	{
+		cgameGlob->weaponSelectTime = cgameGlob->time;
+		CG_MenuShowNotify(localClientNum, 1);
+	}
+	memcpy(&cl->snap.ps, ps, sizeof(*ps));
+	memcpy(&cgameGlob->predictedPlayerState, ps, sizeof(*ps));
+	memcpy(&cl->snapshots[cl->snap.messageNum & cl->packetBackupMask], &cl->snap, sizeof(cl->snap));
+	cgameGlob->snap = cgameGlob->nextSnap;
+	--cgameStatic->processedSnapshotNum;
+	Demo_SetupPlaybackForClient(localClientNum, &cl->snap.ps);
 }
 #endif
