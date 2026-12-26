@@ -11,6 +11,7 @@
 #include "enhanced/dxgi_flip.h"
 #include "enhanced/enhanced_config.h"
 #include "enhanced/frame_timing.h"
+#include "enhanced/renderer_choice.h"
 #include "enhanced/gfx_vk/r_latency.h"
 
 #include "client/client.h"
@@ -283,6 +284,7 @@ void Com_Frame_Try_Block_Function()
 		Sleep(1);
 	FrameTiming_Add(FRAME_TIMING_MAIN_FRAME, frameStart);
 	FrameTiming_EndFrame();
+	Renderer_FrameDone();  // Retire the startup marker after 30 frames, as in MP and Zombies.
 }
 
 // R_VkFrameStart waits after the server frame here, where Store MP's enhanced frame waits just after IN_Frame: the

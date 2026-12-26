@@ -215,10 +215,10 @@ void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configF
 	Cbuf_AddText(localClientNum, va("binds %s\n", "bindings_mp.bdg"));
 #endif
 	Cbuf_AddText(localClientNum, va("updateMustHaveBindings\n"));
+	Renderer_RegisterChoice();  // P0191, before the mode-specific settings file is executed
 #ifndef T6_STORE_SP  // no names, snapshots, Theater or unlocks in the campaign
 	OfflinePlayerName_Register();  // P0025, so the file can set it
 	SV_SnapshotRate_Register();  // P0060, likewise
-	Renderer_RegisterChoice();   // P0191, likewise
 	OnlineService_Register();  // P0167, likewise
 	_Dvar_RegisterString("t6_videosFolder", LocalDemonware_VideosFolder(), 0);  // P0139, for Theater's message
 #ifndef T6_STORE_ZM

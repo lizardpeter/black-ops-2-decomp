@@ -661,7 +661,15 @@ def main():
                     hybrid.append(f"{u}\texe-first\t{hit[0]:08X}")
             redirects = [(where(u)[0], u) for u in sorted(enhanced_defs) if where(u) and where(u)[1] == "function"]
             if port:
-                runtime_link.check_same_code(build, redirects, port["reviewed"])
+                reviewed = port["reviewed"]
+                if not (vulkan or d3d12):
+                    # DX11 leaves many explicit renderer functions in the executable.
+                    # The full review list is still checked in both explicit builds.
+                    active = {symbols.scoped_name(sym) for _, sym in redirects}
+                    renderer_names = ("R_", "RB_", "r_draw_", "Store_ImageUpload", "Com_ShutdownDynamicMemorySystems")
+                    reviewed = {name: why for name, why in reviewed.items()
+                                if name in active or not name.startswith(renderer_names)}
+                runtime_link.check_same_code(build, redirects, reviewed)
             runtime_link.check_targets(build, exe_path, pe, redirects)
             asm += runtime_link.redirect_asm(pe, redirects)
             asm += ["\t.text"]

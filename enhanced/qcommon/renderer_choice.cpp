@@ -74,7 +74,13 @@ void Renderer_RegisterChoice()
 		}
 	}
 	listed[n] = 0;
-	choice.renderer = _Dvar_RegisterInt("r_renderer", RENDERER_D3D11, 0, 2, 1,
+	// The config writer omits default values. Keep this in sync with the loader.
+#ifdef T6_STORE_SP
+	const int initial = RENDERER_VULKAN;
+#else
+	const int initial = RENDERER_D3D11;
+#endif
+	choice.renderer = _Dvar_RegisterInt("r_renderer", initial, 0, 2, 1,
 	                                    "Renderer the game starts with: 0 Direct3D 11, 1 Vulkan, 2 Direct3D 12. Takes effect "
 	                                    "when the game starts again");
 	_Dvar_RegisterString("r_renderers", listed, 0x40);

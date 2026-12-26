@@ -10,7 +10,7 @@
 #include "../../runtime/loader/xinput_proxy.c"
 
 static char s_config[512], s_starting[8];
-static int s_hasConfig, s_hasStarting;
+static int s_hasConfig, s_hasStarting, campaign;
 
 static int Ends(const WCHAR *path, const char *end)
 {
@@ -25,8 +25,8 @@ static int Ends(const WCHAR *path, const char *end)
 
 HANDLE CreateFileW(const WCHAR *name, DWORD access, DWORD share, void *security, DWORD disposition, DWORD flags, HANDLE templ)
 {
-	const int starting = Ends(name, "\\t6_enhanced_zm.starting");
-	assert(starting || Ends(name, "\\t6_enhanced_zm.cfg"));
+	const int starting = Ends(name, campaign ? "\\t6_enhanced_sp.starting" : "\\t6_enhanced_zm.starting");
+	assert(starting || Ends(name, campaign ? "\\t6_enhanced_sp.cfg" : "\\t6_enhanced_zm.cfg"));
 	if (access == GENERIC_WRITE)
 	{
 		assert(starting && disposition == CREATE_ALWAYS);
@@ -74,7 +74,7 @@ static int Start(const char *config, const char *starting, DWORD available)
 	s_hasStarting = starting != 0;
 	strcpy(s_config, config ? config : "");
 	strcpy(s_starting, starting ? starting : "");
-	const int chosen = ChooseRenderer(path, 8, "t6_enhanced_zm.dll", available);
+	const int chosen = ChooseRenderer(path, 8, campaign ? "t6_enhanced_sp.dll" : "t6_enhanced_zm.dll", available, campaign);
 	// what is started is marked, so that a start that fails is known next time
 	assert(s_hasStarting && s_starting[0] == '0' + chosen && !s_starting[1]);
 	return chosen;
@@ -101,6 +101,16 @@ int main(void)
 	assert(Start("seta r_renderer \"1\"\r\n", "1", VK) == 1);
 	assert(Start("seta r_renderer \"1\"\r\n", "0", ALL) == 1);
 	assert(Start("seta r_renderer \"2\"\r\n", "2", DX11 | VK) == 0);
+	campaign = 1;
+	assert(Start(0, 0, ALL) == 1);
+	assert(Start("seta r_renderer \"0\"\r\n", 0, ALL) == 0);
+	assert(Start("seta r_renderer \"2\"\r\n", 0, ALL) == 2);
+	assert(Start("seta r_renderer \"2\"\r\n", "2", ALL) == 1);
+	assert(Start(0, "1", ALL) == 0);
+	assert(Start(0, "1", VK | DX12) == 2);
+	assert(Start(0, "1", VK) == 1);
+	assert(Start(0, "2", DX12) == 2);
+	assert(Start("seta r_renderer \"9\"\r\n", "1", VK) == 1);
 	puts("the loader's choice of renderer: ok");
 	return 0;
 }

@@ -4,16 +4,16 @@ The enhanced Store build loads into the original Store 1.1.8.0 executables. Mult
 `t6_enhanced.dll`, Zombies uses `t6_enhanced_zm.dll` and the campaign uses `t6_enhanced_sp.dll`. All three use the same
 `XINPUT1_4.dll` loader.
 
-## Shared MP and Zombies UI enhancement (P0017)
+## Shared Store UI enhancement (P0017)
 
-The enhanced loader changes the inlined `ui_drawBuildNumber` registration default from true to false, before game initialization. It checks the supported PE identity and all 19 original instruction bytes before applying the single-byte change in memory. The underlying dvar and drawing behavior are retained, so setting it to 1 still enables the overlay. Internal build/protocol metadata is unchanged. Campaign is not supported by this loader. This is an interim enhanced-only patch, not a complete reconstruction of `UI_Refresh` or UI dvar registration.
+The enhanced loader changes the inlined `ui_drawBuildNumber` registration default from true to false, before game initialization. It checks the supported PE identity and all 19 original instruction bytes before applying the single-byte change in memory. The underlying dvar and drawing behavior are retained, so setting it to 1 still enables the overlay. Internal build/protocol metadata is unchanged. This is an interim enhanced-only patch, not a complete reconstruction of `UI_Refresh` or UI dvar registration.
 
 ## Renderers: one DLL, chosen in the menu (P0191)
 
-`python3 tools/build_runtime.py --build t6mp_msstore --all-renderers` (or `t6zm_msstore`) makes one enhanced DLL with the
-Direct3D 11 and the Vulkan renderer in it, in `build/<build>/runtime-all/`. Settings > Graphics > Renderer picks one
-(`r_renderer`, kept in `t6_enhanced.cfg`: 0 Direct3D 11, the default; 1 Vulkan; 2 Direct3D 12, once there is one), from
-the next start of the game.
+Use `python3 tools/build_runtime.py --build t6mp_msstore --all-renderers` for Multiplayer.
+Use `t6zm_msstore` for Zombies or `t6sp_msstore` for Campaign. The package in `build/<build>/runtime-all/`
+includes DX11, Vulkan and DX12. Settings > Graphics > Renderer saves `r_renderer` for the next start.
+The values are 0 for DX11, 1 for Vulkan and 2 for DX12. Each mode has its own config file.
 
 - **No cost while playing.** The enhanced code is compiled once per renderer, and `tools/link_renderers.py` links the
   copies into one DLL with each renderer's name on its symbols, so they can't reach each other. The loader reads the
@@ -23,7 +23,7 @@ the next start of the game.
   then that the one DLL's redirects are the same functions, byte for byte the same places in the exe.
 - **A renderer that doesn't start.** The loader writes `t6_enhanced.starting`, which goes after 30 frames. If it is
   still there at the next start, another renderer is used and the setting follows to it (`t6_enhanced.log` says so).
-- Multiplayer and Zombies each keep their own setting. The campaign has the Vulkan renderer only, and no row.
+- Multiplayer and Zombies default to DX11. Campaign defaults to Vulkan. A single-renderer package hides the selector.
 
 ## Multiplayer enhancements
 
@@ -696,10 +696,11 @@ Limits:
 
 ## The campaign
 
-P0173, in `t6_enhanced_sp.dll`. Vulkan only: there is no Direct3D enhanced build of it. It has the Vulkan renderer and its
+P0173 uses `t6_enhanced_sp.dll`. Campaign shares the AVX2 requirement and startup check with Multiplayer and Zombies.
+The new DX11 and DX12 paths need Windows gameplay validation. Campaign retains the Vulkan renderer and its
 display modes, raw mouse input with `m_sens` (P0002, P0003), the precise frame cap and the input latency work (P0006, P0007,
 P0009), the settings menu's rows (P0024) with the late latch (P0165) and low latency modes (P0166). Its settings are in
-`t6_enhanced_sp.cfg`, its logs `t6_enhanced_sp.log`, `t6_vulkan_sp.log` and `t6_frame_timing_sp.log`.
+`t6_enhanced_sp.cfg`, its logs `t6_enhanced_sp.log`, `t6_frame_timing_sp.log` and either `t6_vulkan_sp.log` or `t6_d3d12_sp.log` for the explicit renderers.
 
 - **How it is built.** The files are the ones multiplayer uses. A replacement goes in when the campaign's function is the same
   code as multiplayer's, or when it was read against the campaign's (`reviewed` in `enhanced/t6sp_msstore.tsv`); the build
@@ -730,7 +731,11 @@ reconstructed (`records/bugs.tsv` B0029).
 3. Start multiplayer as usual. `t6_enhanced.log` appears next to the DLLs and should end with
    `enhanced build active`.
 
-The campaign: `python3 tools/build_runtime.py --build t6sp_msstore --vulkan` writes `XINPUT1_4.dll`, `t6_enhanced_sp.dll` and
+For the Campaign package with the selector, build with `python3 tools/build_runtime.py --build t6sp_msstore --all-renderers`.
+Copy the DLLs, font and XeLL license from `build/t6sp_msstore/runtime-all/` next to `t6sp.exe`.
+For DX12 alone use `--d3d12` and `runtime-d3d12/`. Omitting renderer flags builds DX11 in `runtime/`.
+
+`python3 tools/build_runtime.py --build t6sp_msstore --vulkan` writes `XINPUT1_4.dll`, `t6_enhanced_sp.dll` and
 `AGENCYB.TTF` to `build/t6sp_msstore/runtime-vulkan/`. Copy them next to `t6sp.exe`; its log is `t6_enhanced_sp.log`. The
 loader is the same file for all three modes, so keep the newest.
 

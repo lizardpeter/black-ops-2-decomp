@@ -178,7 +178,7 @@ static DWORD ReadText(const WCHAR *path, char *text, DWORD size)
 }
 
 // `seta r_renderer "N"` in the settings file: N, or 0 (the setting's default, which the file leaves out).
-static int SavedRenderer(const char *text, DWORD length)
+static int SavedRenderer(const char *text, DWORD length, int initial)
 {
 	static const char line[] = "seta r_renderer \"";
 	const DWORD size = sizeof(line) - 1;
@@ -190,23 +190,28 @@ static int SavedRenderer(const char *text, DWORD length)
 		if (n == size && (!at || text[at - 1] == '\n'))
 			return text[at + size] - '0';
 	}
-	return 0;
+	return initial;
 }
 
 // Which of the renderers in `available` (a bit each) to start.
-static int ChooseRenderer(WCHAR *path, DWORD folder, const char *dllName, DWORD available)
+static int ChooseRenderer(WCHAR *path, DWORD folder, const char *dllName, DWORD available, int initial)
 {
 	static char text[0x10000];
 	Sibling(path, folder, dllName, ".cfg");
-	int chosen = SavedRenderer(text, ReadText(path, text, sizeof(text)));
+	int chosen = SavedRenderer(text, ReadText(path, text, sizeof(text)), initial);
 	Sibling(path, folder, dllName, ".starting");
 	int failed = ReadText(path, text, sizeof(text)) ? text[0] - '0' : -1;
 	if (chosen < 0 || chosen >= RENDERERS || !(available >> chosen & 1) || (chosen == failed && (available & ~(1u << failed))))
 	{
 		if (chosen == failed)
 			Log("the chosen renderer did not start last time: using another\r\n");
-		chosen = 0;
-		while (!(available >> chosen & 1) || chosen == failed)
+		// If the saved choice disappeared, prefer this mode's default. A
+		// single remaining renderer must be retried even after a failed start.
+		DWORD candidates = available;
+		if (failed >= 0 && failed < RENDERERS && (available & ~(1u << failed)))
+			candidates &= ~(1u << failed);
+		chosen = (candidates & (1u << initial)) ? initial : 0;
+		while (!(candidates >> chosen & 1))
 			++chosen;
 	}
 	// deleted once frames are drawn
@@ -322,7 +327,7 @@ static BOOL Install(HMODULE self)
 	{
 		if (!(*available & ((1u << RENDERERS) - 1)))
 			return Fail("T6 loader: the enhanced DLL has no renderer.\r\n");
-		const struct Renderer *renderer = &s_renderers[ChooseRenderer(path, n, dllName, *available & ((1u << RENDERERS) - 1))];
+		const struct Renderer *renderer = &s_renderers[ChooseRenderer(path, n, dllName, *available & ((1u << RENDERERS) - 1), campaign ? 1 : 0)];
 		tableName = renderer->redirects;
 		identityName = renderer->identity;
 		Log(renderer->log);

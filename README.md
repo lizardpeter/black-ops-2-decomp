@@ -15,7 +15,7 @@
 
 We're reconstructing **Call of Duty: Black Ops II** in C++ and using that work to improve how it plays on modern PCs.
 The project targets the **[Microsoft Store 1.1.8.0 release](docs/store-build.md)**. Multiplayer, Zombies and the campaign run
-with the enhanced DLLs today; the campaign's is Vulkan only.
+with the enhanced DLLs today. Campaign defaults to Vulkan. Its new DX11 and DX12 paths still need Windows gameplay validation.
 
 | Build | What it does |
 | --- | --- |

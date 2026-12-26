@@ -110,11 +110,13 @@ HRESULT R_Present(IDXGISwapChain *swapChain, UINT syncInterval)
 // src: Store 140735BC0 RB_SwapBuffers. Enhanced: the present goes through R_Present.
 void RB_SwapBuffers()
 {
+#ifndef T6_STORE_SP  // Campaign has no livestream capture.
 	if (g_hdr)  // the capture copies the frame into target 7's image
 		Hdr_UseFrameCopy();
 	WebM_Capture_Frame();
 	if (store_1421E2467 && store_14421181E)
 		store_1407362F0();
+#endif
 	if (s_frameIsHiResTile)  // P0133
 	{
 		Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);

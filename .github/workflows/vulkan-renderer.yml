@@ -11,6 +11,10 @@ on:
     paths:
       - .github/actions/llvm/**
       - 'enhanced/gfx_vk/**'
+      - 'enhanced/gfx_dx12/**'
+      - 'enhanced/gfx_d3d/**'
+      - 'enhanced/qcommon/renderer_choice.cpp'
+      - 'enhanced/simd*.h'
       - 'enhanced/include/enhanced/gfx_vk/**'
       - 'enhanced/include/enhanced/camera_latch.h'
       - 'enhanced/include/enhanced/frame_pacer.h'
@@ -142,6 +146,10 @@ jobs:
       - name: The campaign's runtime package (Windows x64), which fails on code the campaign's exe has otherwise
         run: python tools/build_runtime.py --build t6sp_msstore --vulkan
       - run: python tests/vulkan/test_latch_campaign.py
+      - name: Campaign standalone Direct3D 12 package and executable checks
+        run: python tools/build_runtime.py --build t6sp_msstore --d3d12
+      - name: Campaign merged renderer tables against all three standalone links
+        run: python tools/build_runtime.py --build t6sp_msstore --all-renderers
       - name: The loader's change to ui_drawBuildNumber in the three exes
         run: |
           mkdir -p /tmp/exes

@@ -3,8 +3,10 @@
 
     python3 tools/build_runtime.py --build t6mp_msstore
     python3 tools/build_runtime.py --build t6zm_msstore
+    python3 tools/build_runtime.py --build t6sp_msstore --all-renderers
+    python3 tools/build_runtime.py --build t6sp_msstore --d3d12
 
-- t6_enhanced.dll (MP), t6_enhanced_zm.dll (ZM) or t6_enhanced_sp.dll (campaign, --vulkan only), with the runtime
+- t6_enhanced.dll (MP), t6_enhanced_zm.dll (ZM) or t6_enhanced_sp.dll (Campaign), with the runtime
   link's exe-first thunks, redirect table and checks (tools/runtime_link.py).
 - XINPUT1_4.dll: the loader (runtime/loader): forwards XInput to the system DLL, selects the enhanced DLL
   for the supported exe, and applies its redirects.
@@ -89,9 +91,7 @@ def check(exe, out, dll_name):
     return lines
 
 
-def all_renderers(build, parser):
-    if build == "t6sp_msstore":
-        parser.error("the campaign has the Vulkan build only (--vulkan)")
+def all_renderers(build):
     out, dll_name = ROOT / "build" / build / "runtime-all", TARGETS[build]
     (out / "obj").mkdir(parents=True, exist_ok=True)
     for renderer in ("--optimize", "--vulkan", "--d3d12"):  # --optimize: the Direct3D 11 build as fast as the Vulkan one, which always is
@@ -110,32 +110,36 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", choices=TARGETS, default="t6mp_msstore")
     parser.add_argument("--renderer-native", action="store_true", help="opt-in complete Store MP renderer registration replacement")
-    parser.add_argument("--vulkan", action="store_true",
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--d3d12", action="store_true", help="build the Direct3D 12 runtime package")
+    modes.add_argument("--vulkan", action="store_true",
                         help="the Vulkan renderer's build (docs/vulkan-renderer.md), into build/<build>/runtime-vulkan/")
-    parser.add_argument("--all-renderers", action="store_true",
+    modes.add_argument("--all-renderers", action="store_true",
                         help="every renderer in one DLL, chosen in the settings menu, into build/<build>/runtime-all/")
     args = parser.parse_args()
     build = args.build
     if args.all_renderers:
-        return all_renderers(build, parser)
+        return all_renderers(build)
     if args.renderer_native and build != "t6mp_msstore":
         parser.error("--renderer-native is only available for t6mp_msstore")
-    if build == "t6sp_msstore" and not args.vulkan:
-        parser.error("the campaign has the Vulkan build only (--vulkan)")
+    renderer = "d3d12" if args.d3d12 else "vulkan" if args.vulkan else ""
+    suffix = f"-{renderer}" if renderer else ""
     exe = pefile.PE(str(original_exe(build)), fast_load=True)
-    out = ROOT / "build" / build / ("runtime-vulkan" if args.vulkan else "runtime")
+    out = ROOT / "build" / build / ("runtime" + suffix)
     dll_name = TARGETS[build]
     run(sys.executable, ROOT / "tools" / "build_recon.py", "--build", build, "--enhanced", "--runtime-avx2",
-        *(["--renderer-native"] if args.renderer_native else []), *(["--vulkan"] if args.vulkan else []))
+        *(["--renderer-native"] if args.renderer_native else []), *([f"--{renderer}"] if renderer else []))
     out.mkdir(parents=True, exist_ok=True)
     work = out / "obj"
     work.mkdir(exist_ok=True)
-    shutil.copyfile(ROOT / "build" / build / ("enhanced-vulkan" if args.vulkan else "enhanced") / "recon.dll", out / dll_name)
+    shutil.copyfile(ROOT / "build" / build / ("enhanced" + suffix) / "recon.dll", out / dll_name)
     shutil.copyfile(ROOT / "assets/fonts/AGENCYB.TTF", out / "AGENCYB.TTF")  # the text's typeface (P0121)
+    if args.d3d12:
+        run(sys.executable, ROOT / "tools" / "fetch_xell.py", out)
     build_loader(work, out)
     for line in check(exe, out, dll_name):
         print("redirect", line)
-    print(f"{out}: XINPUT1_4.dll, {dll_name}, AGENCYB.TTF")
+    print(f"{out}: XINPUT1_4.dll, {dll_name}, AGENCYB.TTF" + (", libxell.dll, libxell-LICENSE.txt" if args.d3d12 else ""))
 
 
 if __name__ == "__main__":
