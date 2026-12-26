@@ -6510,3 +6510,7 @@ t6zm_msstore	140643080	matches	src/bgame/bg_weapons_store.cpp	PM_UpdateScopeZoom
 t6zm_msstore	140646000	matches	src/bgame/bg_weapons_store.cpp	BG_SwitchWeaponsIfEmpty; tests/replay/verify_weapon_reload.py
 t6zm_msstore	140646B60	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_AllowReload; tests/replay/verify_weapon_reload.py
 t6zm_msstore	14064F0C0	matches	src/bgame/bg_weapons_store.cpp	BG_CalcVehicleTurretWeaponPosOffset; tests/replay/verify_weapon_reload.py
+t6mp_msstore	14071E160	matches	src/gfx_d3d/r_remote_screen.cpp	R_BeginRemoteScreenUpdate; tests/replay/verify_remote_screen.py
+t6mp_msstore	14071E200	matches	src/gfx_d3d/r_remote_screen.cpp	R_EndRemoteScreenUpdate; tests/replay/verify_remote_screen.py
+t6zm_msstore	14071BD10	matches	src/gfx_d3d/r_remote_screen.cpp	R_BeginRemoteScreenUpdate; tests/replay/verify_remote_screen.py
+t6zm_msstore	14071BDB0	matches	src/gfx_d3d/r_remote_screen.cpp	R_EndRemoteScreenUpdate; tests/replay/verify_remote_screen.py
