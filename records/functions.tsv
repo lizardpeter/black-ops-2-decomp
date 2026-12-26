@@ -6633,3 +6633,7 @@ t6mp_msstore	14050E260	matches	src/clientscript/cscr_variable_equality_store.cpp
 t6zm_msstore	14050F3F0	matches	src/clientscript/cscr_variable_equality_store.cpp	Scr_EvalEquality; tests/replay/verify_cscr_variable_equality.py
 t6mp_msstore	14076BCD0	matches	src/gfx_d3d/r_cmds.cpp	R_UnregisterCmds; tests/replay/verify_unregister_renderer.py
 t6zm_msstore	140769810	matches	src/gfx_d3d/r_cmds.cpp	R_UnregisterCmds; tests/replay/verify_unregister_renderer.py
+t6mp_msstore	1405121E0	matches	src/clientscript/cscr_variable_insert_store.cpp	Scr_AllocGameVariable; tests/replay/verify_cscr_variable_insert.py
+t6mp_msstore	140512290	matches	src/clientscript/cscr_variable_insert_store.cpp	ArrayInsertVariable; tests/replay/verify_cscr_variable_insert.py
+t6zm_msstore	140513370	matches	src/clientscript/cscr_variable_insert_store.cpp	Scr_AllocGameVariable; tests/replay/verify_cscr_variable_insert.py
+t6zm_msstore	140513420	matches	src/clientscript/cscr_variable_insert_store.cpp	ArrayInsertVariable; tests/replay/verify_cscr_variable_insert.py
