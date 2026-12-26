@@ -5627,3 +5627,5 @@ t6mp_msstore	1405E4C60	matches	src/demo/demo_adjust_time.cpp	Demo_AdjustTimeForP
 t6zm_msstore	1405E4B70	matches	src/demo/demo_adjust_time.cpp	Demo_AdjustTimeForPlayerStateHudElement; tests/replay/verify_demo_adjust_time.py
 t6mp_msstore	1405D9F80	matches	src/demo/demo_frame.cpp	Demo_Frame; tests/replay/verify_demo_frame.py
 t6zm_msstore	1405D95F0	matches	src/demo/demo_frame.cpp	Demo_Frame; tests/replay/verify_demo_frame.py
+t6mp_msstore	1405D9D10	matches	src/demo/demo_enabled_store.cpp	Demo_IsEnabled; tests/replay/verify_demo_enabled.py
+t6zm_msstore	1405D9380	matches	src/demo/demo_enabled_store.cpp	Demo_IsEnabled; tests/replay/verify_demo_enabled.py
