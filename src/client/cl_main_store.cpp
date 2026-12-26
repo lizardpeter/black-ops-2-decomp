@@ -30,11 +30,6 @@ bool LiveStats_SetClanTagText(ControllerIndex_t controllerIndex, const char *cla
 extern "C" void StoreLiveStatsReset(ControllerIndex_t controllerIndex, bool resetPrestige, int reason);
 void LiveStorage_WriteBackupStats(ControllerIndex_t controllerIndex);
 
-static inline bool Com_LocalClient_IsPrimary(LocalClientNum_t localClientNum)
-{
-	return primaryLocalClient == localClientNum;
-}
-
 // 00501920  client/cl_main.cpp:462 (1401A79B0)
 void CL_Command_DisableAllButPrimaryClients()
 {

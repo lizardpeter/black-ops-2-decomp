@@ -325,6 +325,12 @@ static_assert(sizeof(ClientGameState) == 0x18, "ClientGameState");
 extern ClientGameState clientGameStates[MAX_LOCAL_CLIENTS];
 extern LocalClientNum_t primaryLocalClient;
 
+#ifdef T6_STORE
+netsrc_t Com_LocalClient_GetNetworkID(LocalClientNum_t localClientNum);
+bool Com_LocalClient_IsPrimary(LocalClientNum_t localClientNum);
+bool Com_LocalClients_NoneBeingUsed();
+ControllerIndex_t Com_ControllerIndexes_GetPrimary();
+#endif
 LocalClientNum_t Com_LocalClients_GetPrimary();
 LocalClientNum_t Com_ControllerIndex_GetLocalClientNum(ControllerIndex_t controllerIndex);
 ControllerIndex_t Com_LocalClient_GetControllerIndex(LocalClientNum_t localClientNum);

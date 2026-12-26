@@ -6,6 +6,7 @@
 #include "gfx_d3d/r_store_local.h"
 #include "universal/mem_largelocal.h"
 #include "universal/win_common.h"
+#include "zlib/z_stream_store.h"
 #include <string.h>
 
 // A player position on the 1024 x 1024 map, and how many players are there
@@ -16,25 +17,7 @@ struct GeoPoint {
 };
 static_assert(sizeof(GeoPoint)==6,"GeoPoint");
 
-// zlib 1.2.3's z_stream and the three fields of its inflate_state that inflateInit2_ sets, x64 layout
-struct z_stream_s {
-    unsigned char *next_in;
-    unsigned int avail_in;
-    unsigned int total_in;
-    unsigned char *next_out;
-    unsigned int avail_out;
-    unsigned int total_out;
-    char *msg;
-    struct inflate_state *state;
-    unsigned char *(*zalloc)(unsigned char *opaque,unsigned int items,unsigned int size);
-    void (*zfree)(unsigned char *opaque,unsigned char *address);
-    unsigned char *opaque;
-    int data_type;
-    unsigned int adler;
-    unsigned int reserved;
-};
-static_assert(offsetof(z_stream_s,next_out)==0x10 && offsetof(z_stream_s,state)==0x28 && offsetof(z_stream_s,zalloc)==0x30
-    && offsetof(z_stream_s,opaque)==0x40 && sizeof(z_stream_s)==0x58,"Store z_stream_s");
+// zlib 1.2.3: the three fields of its inflate_state that inflateInit2_ sets, x64 layout
 struct inflate_state {
     int mode;
     int last;

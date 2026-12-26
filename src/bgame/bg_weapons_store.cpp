@@ -6,12 +6,15 @@
 #define T6_SOURCE "bgame/bg_weapons.cpp"
 
 #include "bgame/bg_weapons_store.h"
+#include "bgame/bg_vehicle_store.h"
+#include <math.h>
 #include "database/db_registry.h"
 #include "t6_static.h"
 
 #include <emmintrin.h>
 #include <string.h>
 
+extern const dvar_t *perk_sprintRecoveryMultiplier;
 extern const dvar_t *perk_weapReloadMultiplier;
 extern const dvar_t *perk_weapRateMultiplier;
 extern const dvar_t *perk_weapSwitchMultiplier;
@@ -21,6 +24,13 @@ extern const dvar_t *perk_weapEquipmentUseMultiplier;
 extern const dvar_t *perk_weapMeleeMultiplier;
 #endif
 
+extern const dvar_t *bg_chargeShotFireWhenQueueReachesMax;
+extern const dvar_t *bg_chargeShotMaxBulletsInQueue;
+extern const dvar_t *bg_chargeShotAutoFireDelay;
+extern const dvar_t *bg_chargeShotQueueTime;
+extern const dvar_t *tu12_zm_stop_firing_when_overheated;
+
+extern const dvar_t *bg_weaponOffscreenReloadScale;
 extern float penetrationDepthTable[NUM_PENETRATE_TYPES][NUM_SURFACE_TYPES];
 enum
 {
@@ -197,17 +207,185 @@ int PM_Weapon_WeaponTimeAdjust(pmove_t *pm, pml_t *pml)
 	return 0;
 }
 
-// Inlined: what the player holds of that weapon, or null.
 static PlayerHeldWeapon *BG_GetHeldWeapon(playerState_s *ps, Weapon weapon)
 {
-	if (!weapon.weaponData || !weapon.weaponIdx)
-		return nullptr;
+	return const_cast<PlayerHeldWeapon *>(BG_GetHeldWeaponConst(ps, weapon));
+}
+
+// 009631D0  bg_weapons.cpp:197 (1401250D0), folded with other string-copy callbacks.
+// B0530: the callback takes no destination size.
+void BG_StringCopy(unsigned char *member, const char *keyValue)
+{
+	do
+	{
+		*member++ = (unsigned char)*keyValue;
+	} while (*keyValue++);
+}
+
+// 00963400  bg_weapons.cpp:248 (140644790)
+bool BG_AdvanceTrace(BulletFireParams *bp, BulletTraceResults *br, float dist)
+{
+	// Trace_GetEntityHitId: dynamic models, brushes and glass all use the world entity.
+	const trace_t &trace = br->trace;
+	enum { WORLD = 0x3FE };
+	if (trace.hitType >= 2 && trace.hitType <= 4)
+		bp->ignoreEntIndex = WORLD;
+	else
+		bp->ignoreEntIndex = trace.hitType == 1 ? trace.hitId : ENTITYNUM_NONE;
+
+	if (bp->ignoreEntIndex != WORLD || !(dist > 0.0f))
+	{
+		bp->start = br->hitPos;
+		return true;
+	}
+
+	const float dot = bp->dir.y * trace.normal[1] + bp->dir.x * trace.normal[0] + bp->dir.z * trace.normal[2];
+	const bool grazing = dot > -0.125f;
+	const float advance = grazing ? dist * 8.0f : (-1.0f / dot) * dist;
+	for (int i = 0; i < 3; ++i)
+		bp->start[i] = bp->dir[i] * advance + br->hitPos[i];
+	return !grazing;
+}
+
+// 00963170  bg_weapons.h:566 (140644470)
+int BG_PlayerWeaponQuickReload(const playerState_s *ps, Weapon weapon)
+{
+	const PlayerHeldWeapon *held = BG_GetHeldWeaponConst(ps, weapon);
+	return held && held->quickReload && BG_IsDualMag(weapon);
+}
+
+// 0096ECB0  bg_weapons.cpp:381 (140644930)
+Weapon BG_GetFirstAvailableOffhand(const playerState_s *ps, int offhandSlot)
+{
+	enum { LETHAL = 1, TACTICAL = 2, EQUIPMENT = 3 };
+#ifndef T6_STORE_ZM
+	int skip = offhandSlot == TACTICAL ? 1 : 0;
+#endif
+	for (const PlayerHeldWeapon &held : ps->heldWeapons)
+	{
+		const Weapon weapon = held.weapon;
+		if (!weapon.weaponIdx)
+			continue;
+		const WeaponDef *def = BG_GetWeaponDef(weapon);
+		if (def->offhandSlot < LETHAL || def->offhandSlot > EQUIPMENT)
+			continue;
+#ifdef T6_STORE_ZM
+		if (offhandSlot != def->offhandSlot)
+			continue;
+#else
+		// B0531: MP selects by order, even if the slot numbers differ.
+		if (skip)
+		{
+			--skip;
+			continue;
+		}
+#endif
+		if (BG_WeaponAmmo(ps, weapon) > 0 || def->hasDetonator || (offhandSlot == LETHAL && ps->throwBackGrenadeTimeLeft > 0))
+			return weapon;
+		break;
+	}
+	return Weapon{};
+}
+
+// 00963960  bg_weapons.cpp:635 (140644AC0)
+void BG_TakeHeldWeapon(playerState_s *ps, Weapon weapon)
+{
+	// B0533: clear the first matching clip and pool but every duplicate weapon entry.
+	const Weapon clip = BG_GetWeaponForAmmoClip(weapon);
 	for (int i = 0; i < NUM_HELD_WEAPONS; ++i)
 	{
-		if (ps->heldWeapons[i].weapon.weaponData == weapon.weaponData)
-			return &ps->heldWeapons[i];
+		if (ps->heldWeapons[i].weapon.weaponData == clip.weaponData)
+		{
+			ps->ammoInClip[i].count = 0;
+			break;
+		}
 	}
-	return nullptr;
+	const Weapon pool = BG_GetWeaponForAmmoPool(weapon);
+	for (int i = 0; i < NUM_HELD_WEAPONS; ++i)
+	{
+		if (ps->heldWeapons[i].weapon.weaponData == pool.weaponData)
+		{
+			ps->ammoNotInClip[i].count = 0;
+			break;
+		}
+	}
+	for (PlayerHeldWeapon &held : ps->heldWeapons)
+		if (held.weapon.weaponData == weapon.weaponData)
+			held.weapon.weaponData = 0;
+}
+
+// 00963E80  bg_weapons.cpp:1695 (140646920)
+int BG_UsingVariableZoomWeapon(const playerState_s *ps)
+{
+	const WeaponVariantDef *variant = BG_GetWeaponVariantDef(ps->weapon);
+	if (!variant)
+		return 0;
+	float fov1 = variant->fAdsZoomFov1;
+	float fov2 = variant->fAdsZoomFov2;
+	float fov3 = variant->fAdsZoomFov3;
+	WeaponAttachment *attachments[MAX_WEAPON_ATTACHMENTS];
+	BG_GetWeaponAttachments(ps->weapon, attachments);
+	for (int i = 0; i < MAX_WEAPON_ATTACHMENTS && attachments[i]; ++i)
+	{
+		const WeaponAttachment *attachment = attachments[i];
+		if (attachment->fAdsZoomFov1 != bg_weaponAttachmentDefault->fAdsZoomFov1)
+			fov1 = attachment->fAdsZoomFov1;
+		if (attachment->fAdsZoomFov2 != bg_weaponAttachmentDefault->fAdsZoomFov2)
+			fov2 = attachment->fAdsZoomFov2;
+		if (attachment->fAdsZoomFov3 != bg_weaponAttachmentDefault->fAdsZoomFov3)
+			fov3 = attachment->fAdsZoomFov3;
+	}
+	return fov1 != fov2 || fov2 != fov3;
+}
+
+// 00964360  bg_weapons.cpp:1911 (140646F40)
+int PM_GetWeaponOnVehicleReloadTime(playerState_s *ps)
+{
+	const Weapon weapon = ps->bRunLeftGun ? BG_GetDualWieldWeapon(ps->weapon) : ps->weapon;
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	const int reload = BG_GetReloadTime(weapon);
+	const float scaled = (float)(reload - def->iRaiseTime - def->iDropTime) * Dvar_GetFloat(bg_weaponOffscreenReloadScale);
+	int time = _mm_cvttss_si32(_mm_set_ss(scaled));
+	if (time < 0)
+		time = reload;
+	if (time < 500)
+		time = 500;
+	if (BG_IsSegmentedReload(weapon) && time < 2000)
+		time = 2000;
+	return time;
+}
+
+// 00964510  bg_weapons.cpp:2238 (140647C10)
+bool BG_IsQuickSwitch(Weapon oldWeapon, Weapon newWeapon, int weaponState)
+{
+	const WeaponDef *from = BG_GetWeaponDef(oldWeapon);
+	const WeaponDef *to = BG_GetWeaponDef(newWeapon);
+	if (weaponState == WEAPONSTATE_DROPPING_QUICK || (!oldWeapon.weaponIdx && to->weapType == WEAPTYPE_PROJECTILE))
+		return true;
+	if (from->bCanUseInVehicle || to->bCanUseInVehicle || from->offhandSlot || to->offhandSlot)
+		return true;
+	return newWeapon.weaponIdx && (to->weapClass == WEAPCLASS_PISTOL || to->weapClass == WEAPCLASS_PISTOL_SPREAD ||
+	                               to->weapClass == WEAPCLASS_MELEE);
+}
+
+// 14064F2E0: the shared speed calculation from bg_weapons.cpp:7304 and :7319 (descriptive name).
+float BG_GetWeaponIdleSpeed(const playerState_s *ps)
+{
+	const WeaponDef *def = BG_GetWeaponDef(BG_GetViewmodelWeaponIndex(ps));
+	if (!def->aimDownSight)
+		return def->hipIdleSpeed;
+	return (def->adsIdleSpeed - def->hipIdleSpeed) * ps->fWeaponPosFrac + def->hipIdleSpeed;
+}
+
+// 0096E1C0  bg_weapons.cpp:7319 (14064F340)
+void BG_IncrementWeaponMovementIdleTime(const playerState_s *ps, float frametime, int *weaponIdleTime)
+{
+	const float speed = BG_GetWeaponIdleSpeed(ps);
+	float scale = ps->holdBreathScale;
+	if (scale > 1.0f)
+		scale = (scale - 1.0f) * 0.5f + 1.0f;
+	// B0532: fractions of a millisecond are lost on each call.
+	*weaponIdleTime += _mm_cvttss_si32(_mm_set_ss(scale * frametime * 1000.0f * speed));
 }
 
 // Inlined: a grenade or a mine.
@@ -239,6 +417,156 @@ static void BG_AddPredictableEventToPlayerstate(int newEvent, unsigned int event
 	ps->predictableEvents[slot] = newEvent;
 	ps->predictableEventParms[slot] = eventParm;
 	ps->predictableEventSequence = (ps->predictableEventSequence + 1) & 0xFF;
+}
+
+extern const dvar_t *cg_useWeaponBasedVariableZoom;
+
+// 009639C0  bg_weapons.cpp:779 (140645230)
+bool PM_IsAdsAllowed(pmove_t *pm, pml_t *pml)
+{
+	playerState_s *ps = pm->ps;
+	switch (ps->pm_type)
+	{
+	case 1:
+		if (ps->linkFlags & 4)
+			return true;
+		if (pml->almostGroundPlane)
+			return false;
+		break;
+	case 5:
+	case 6:
+	case 10:
+	case 11:
+		if (ps->linkFlags & 4)
+			return true;
+		if (!(ps->eFlags & EF_VEHICLE_DRIVER) || !(ps->eFlags2 & 0x10000000))
+			return false;
+		break;
+	}
+	if (!(ps->otherFlags & 4))
+		return false;
+	const Weapon weapon = pmoveHandlers[pm->handler].getPlayerWeapon(ps, (LocalClientNum_t)pm->localClientNum);
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	if (!def->aimDownSight || (ps->waterlevel >= 4 && ps->pm_type != 1))
+		return false;
+	const int state = ps->weaponstate;
+	if ((state >= WEAPONSTATE_OFFHAND_FIRST && state <= 0x22) || state == WEAPONSTATE_RAISING ||
+	    state == WEAPONSTATE_DROPPING || state == WEAPONSTATE_DROPPING_QUICK)
+		return false;
+	if ((state == WEAPONSTATE_RAISING_ALT || state == WEAPONSTATE_DROPPING_ALT) && !BG_IsAltWeaponAdsOnly(weapon))
+		return false;
+	if ((state >= WEAPONSTATE_DTP_FIRST && state <= WEAPONSTATE_DTP_LAST) || ps->pm_flags & 4 || ps->weapFlags & 0x20)
+		return false;
+	return !def->noAdsWhenMagEmpty || BG_GetAmmoInClip(ps, weapon);
+}
+
+// 009680F0  bg_weapons.cpp:872 (1406453C0)
+void PM_UpdateAimDownSightFlag(pmove_t *pm, pml_t *pml)
+{
+	playerState_s *ps = pm->ps;
+	ps->pm_flags &= ~0x10;
+	bool allowed = PM_IsAdsAllowed(pm, pml);
+	const auto &buttons = pm->cmd.button_bits;
+	if (buttons.testBit(1) && !buttons.testBit(24) && (!BG_GetOverlayReticle(ps->weapon) || !buttons.testBit(13)))
+	{
+		BG_AddPredictableEventToPlayerstate(EV_RESET_ADS, 0, ps);
+		ps->pm_flags &= ~0x10;
+		allowed = false;
+	}
+	if (!buttons.testBit(11) || !allowed)
+		return;
+	if ((ps->pm_flags & PMF_PRONE) && !(BG_GetOverlayReticle(ps->weapon) && ps->fWeaponPosFrac >= 1.0f))
+	{
+		if (pm->oldcmd.button_bits.testBit(11) && (pm->cmd.forwardmove || pm->cmd.rightmove))
+			return;
+		ps->pm_flags |= PMF_THROWING;
+	}
+	ps->pm_flags |= 0x10;
+}
+
+// 00968240  bg_weapons.cpp:930 (1406454E0)
+void PM_UpdateScopeZoom(pmove_t *pm, pml_t *pml)
+{
+	playerState_s *ps = pm->ps;
+	const Weapon weapon = ps->weapon;
+	const WeaponVariantDef *variant = BG_GetWeaponVariantDef(weapon);
+	const bool builtIn = !variant->attachments[0] && (variant->iAttachments & (1u << ATTACHMENT_VZOOM));
+	if (!builtIn && weapon.attachment1 != ATTACHMENT_VZOOM && weapon.attachment2 != ATTACHMENT_VZOOM &&
+	    weapon.attachment3 != ATTACHMENT_VZOOM)
+		return;
+	const int time = pm->cmd.serverTime;
+	if (time - ps->adsZoomLatchTime <= 40)
+		return;
+	if (pm->cmd.button_bits.testBit(2))
+	{
+		if (ps->adsZoomLatchState || ps->fWeaponPosFrac < 1.0f)
+			return;
+		PlayerHeldWeapon *held = BG_GetHeldWeapon(ps, weapon);
+		// B0538: previous selection and time change even if the per-weapon update below fails.
+		ps->adsPrevZoomSelect = held ? held->adsZoomSelect : 0;
+		ps->adsPrevZoomSelectTime = time;
+		if (Dvar_GetBool(cg_useWeaponBasedVariableZoom))
+		{
+			if (!held)
+				return;
+			held->adsZoomSelect = (held->adsZoomSelect + 1) % 2;
+		}
+		else
+			++ps->adsZoomSelect;
+		ps->adsZoomLatchState = true;
+		ps->adsZoomLatchTime = time;
+		BG_AddPredictableEventToPlayerstate(EV_SCOPE_ZOOM, 0, ps);
+	}
+	else if (BG_GetOverlayReticle(weapon) && !(ps->fWeaponPosFrac < 1.0f))
+	{
+		ps->adsZoomLatchState = false;
+		ps->adsZoomLatchTime = time;
+	}
+}
+
+// 00964C00  bg_weapons.cpp:2504 (140648400)
+void BG_SwitchWeaponsIfEmpty(playerState_s *ps)
+{
+	const Weapon weapon = ps->weapon;
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	if (def->unlimitedAmmo || ps->weapFlags & 0x200)
+		return;
+	if (BG_GetAmmoInClip(ps, weapon) || BG_GetAmmoNotInClip(ps, weapon))
+		return;
+	if (BG_GetAmmoInClip(ps, weapon) || BG_GetAmmoInClip(ps, BG_GetDualWieldWeapon(weapon)))
+		return;
+	if (!def->hasDetonator && def->guidedMissileType != 5 && def->guidedMissileType != 6)
+		BG_AddPredictableEventToPlayerstate(EV_NOAMMO, 0, ps);
+}
+
+// 009697B0  bg_weapons.cpp:2858 (140648FC0)
+int PM_Weapon_AllowReload(playerState_s *ps)
+{
+	const Weapon weapon = ps->bRunLeftGun ? BG_GetDualWieldWeapon(ps->weapon) : ps->weapon;
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	const PlayerHeldWeapon *held = def->fuelTankWeapon ? BG_GetHeldWeaponConst(ps, weapon) : nullptr;
+	const bool fuel = held && held->fuelTankTime > 0;
+	const int clip = BG_GetAmmoInClip(ps, weapon);
+	if (!BG_GetAmmoNotInClip(ps, weapon) || (clip >= BG_GetClipSize(weapon) && !fuel))
+		return 0;
+	if (!def->bNoPartialReload)
+		return 1;
+	const int add = BG_GetReloadAmmoAdd(weapon);
+	if (add && add < BG_GetClipSize(weapon))
+		return BG_GetClipSize(weapon) - clip >= add;
+	return !clip;
+}
+
+// 00967810  bg_weapons.cpp:8213 (1406518A0)
+void BG_CalcVehicleTurretWeaponPosOffset(float positionFrac, const WeaponDef *weapDef, vec3_t &outOffset)
+{
+	const float fraction = (sinf(positionFrac * 3.1415927f - 1.5707964f) + 1.0f) * 0.5f;
+	const vec3_t offset = weapDef->vProneOfs;
+	const vec3_t ads = weapDef->vDuckedOfs;
+	outOffset.x = (ads.x - offset.x) * fraction + offset.x;
+	outOffset.y = (ads.y - offset.y) * fraction + offset.y;
+	const float height = ads.z - offset.z;
+	outOffset.z = powf(fraction, height >= 0.0f ? 0.2f : 5.0f) * height + offset.z;
 }
 
 // Inlined, from qcommon/com_loadutils.cpp: the text of an info file after its identifier. Com_LoadInfoString_FastFile,
@@ -425,6 +753,118 @@ bool BurstFirePending(playerState_s *ps)
 	return !ShotLimitReached(ps, weapon);
 }
 
+// 009688B0  bg_weapons.cpp:1170 (140645DC0)
+bool ShouldFireChargeShotWeapon(playerState_s *ps, pmove_t *pm)
+{
+	const bool autoFire = Dvar_GetBool(bg_chargeShotFireWhenQueueReachesMax);
+	const unsigned int limit = Dvar_GetInt(bg_chargeShotMaxBulletsInQueue);
+	const unsigned int delay = Dvar_GetInt(bg_chargeShotAutoFireDelay);
+	const bool released = !pm->cmd.button_bits.testBit(FIRE_BUTTON) && pm->oldcmd.button_bits.testBit(FIRE_BUTTON);
+	const unsigned int interval = Dvar_GetInt(bg_chargeShotQueueTime);
+	const unsigned int level = ps->chargeShotLevel;
+	// B0527: the elapsed time comparison is unsigned, including when the queue interval changes.
+	const bool timedOut = level > 1 && autoFire && limit <= level && delay < ps->chargeShotTimer - (level - 1) * interval;
+	return (released || timedOut) && (ps->weapFlags & PWF_CHARGING_SHOT);
+}
+
+// B0528: MP and the server check the argument's definition but read heat on the currently equipped
+// weapon. Zombies reads the specified weapon throughout.
+static const PlayerHeldWeapon *OverheatWeapon(const playerState_s *ps, Weapon weapon)
+{
+	if (!BG_GetWeaponDef(weapon)->overheatWeapon)
+		return nullptr;
+#ifndef T6_STORE_ZM
+	weapon = ps->weapon;
+#endif
+	return BG_GetHeldWeaponConst(ps, weapon);
+}
+
+// 00963F50  bg_weapons.cpp:1757 (140646A40)
+bool BG_PlayerWeaponOverheating(const playerState_s *ps, Weapon weapon)
+{
+	const PlayerHeldWeapon *held = OverheatWeapon(ps, weapon);
+	return held && (held->overHeating || !(held->heatPercent < 100.0f));
+}
+
+// 00963FA0  bg_weapons.cpp:1768 (140646AC0)
+float BG_PlayerWeaponOverheatPercent(const playerState_s *ps, Weapon weapon)
+{
+	const PlayerHeldWeapon *held = OverheatWeapon(ps, weapon);
+	return held ? held->heatPercent : 0.0f;
+}
+
+// 00963FE0  bg_weapons.cpp:1779 (140646B30)
+void BG_PlayerWeaponOverheatUpdate(playerState_s *ps, Weapon weapon, float amount)
+{
+	PlayerHeldWeapon *held = BG_GetHeldWeapon(ps, weapon);
+	// B0528: this path uses the specified weapon and assumes it is held.
+	held->heatPercent += amount;
+	if (held->heatPercent >= 100.0f)
+	{
+		held->heatPercent = 100.0f;
+		held->overHeating = true;
+	}
+	else if (!(held->heatPercent >= 0.0f))
+		held->heatPercent = 0.0f;
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	if (!(held->heatPercent > def->overheatEndVal) || !def->overheatWeapon)
+		held->overHeating = false;
+}
+
+// 0096B650  bg_weapons.cpp:4065 (14064B480)
+int PM_Weapon_ShouldBeFiring(pmove_t *pm, int delayedAction, bool checkOnly, bool runLeftGun)
+{
+	playerState_s *ps = pm->ps;
+	if ((ps->eFlags2 & 0x10000000) || ps->vehicleState.entity != ENTITYNUM_NONE)
+		return 0;
+	const Weapon weapon = ps->weapon;
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	if (def->weapType == WEAPTYPE_RIOTSHIELD)
+		return 0;
+
+#ifdef T6_STORE_ZM
+	// B0529: the Zombies inline copy always uses the other trigger for a throwable with a detonator.
+	const int button = BG_IsThrown(def) && def->hasDetonator ? FIRE_BUTTON_LEFT : PM_GetWeaponFireButton(weapon, pm, runLeftGun);
+#else
+	const int button = PM_GetWeaponFireButton(weapon, pm, runLeftGun);
+#endif
+	bool trigger = pm->cmd.button_bits.testBit(button);
+	if ((def->freezeMovementWhenFiring && ps->groundEntityNum == ENTITYNUM_NONE) || def->bCanUseInVehicle)
+		trigger = false;
+	bool mustContinue = delayedAction || BurstFirePending(ps);
+	const weapFireType_t fireType = BG_GetFireType(weapon);
+	if (fireType == WEAPON_FIRETYPE_MINIGUN)
+		trigger = trigger && !(ps->weaponSpinLerp < 1.0f);
+	else if (fireType == WEAPON_FIRETYPE_CHARGESHOT)
+		trigger = ShouldFireChargeShotWeapon(ps, pm);
+	if (def->bBoltAction && def->iShotsBeforeRechamber)
+	{
+		const PlayerHeldWeapon *held = BG_GetHeldWeaponConst(ps, weapon);
+		if (held && held->needsRechamber)
+			trigger = mustContinue = false;
+	}
+	if (!(Dvar_GetBool(tu12_zm_stop_firing_when_overheated) && BG_PlayerWeaponOverheating(ps, weapon))
+	    && (trigger || mustContinue))
+		return 1;
+
+	if (!checkOnly)
+	{
+		const bool left = runLeftGun && def->bDualWield;
+		int &state = left ? ps->weaponstateLeft : ps->weaponstate;
+		if (state == WEAPONSTATE_FIRING && (left || !Mantle_IsWeaponEquipped(ps)))
+		{
+			const int current = ps->bRunLeftGun ? ps->weapAnimLeft : ps->weapAnim;
+			if ((current & ~WEAPANIM_TOGGLE) && ps->pm_type < PM_TYPE_DEAD_FIRST)
+			{
+				int &anim = left ? ps->weapAnimLeft : ps->weapAnim;
+				anim = ~anim & WEAPANIM_TOGGLE;
+			}
+		}
+		state = WEAPONSTATE_READY;
+	}
+	return 0;
+}
+
 // 0096A750  bg_weapons.cpp:3674 (14064A7D0)
 bool PM_Weapon_BurstFireWaitingForTriggerRelease(pmove_t *pm, const WeaponDef *weapDef, Weapon weapon, int weaponstate)
 {
@@ -587,6 +1027,211 @@ static bool IsShootingOrMelee(int weaponstate)
 	       weaponstate == WEAPONSTATE_CONTINUOUS_FIRE;
 }
 
+// 009665B0 and 0096C3E0 both inline PM_Weapon_Idle.
+static void PM_Weapon_Idle(playerState_s *ps)
+{
+	ps->weapFlags &= ~(long long)PWF_USING_OFFHAND;
+	ps->pm_flags &= ~PMF_THROWING;
+	ps->weaponTime = ps->weaponDelay = ps->weaponTimeLeft = ps->weaponDelayLeft = 0;
+	ps->weaponstate = ps->weaponstateLeft = WEAPONSTATE_READY;
+	PM_StartWeaponAnimBothGuns(ps, 0);
+}
+
+// 0096C3E0  bg_weapons.cpp:4975 (14064CCA0)
+void PM_Weapon_MeleeEnd(playerState_s *ps, int leftGun)
+{
+	const WeaponDef *def = BG_GetWeaponDef(ps->weapon);
+	if (!BG_IsUseAsMeleeWeapon(ps->weapon) && def != BG_GetWeaponDef(ps->meleeWeapon))
+	{
+		(leftGun ? ps->weaponstateLeft : ps->weaponstate) = WEAPONSTATE_MELEE_END;
+		(leftGun ? ps->weaponTimeLeft : ps->weaponTime) = def->quickRaiseTime;
+		(leftGun ? ps->weaponDelayLeft : ps->weaponDelay) = 0;
+		if (ps->waterlevel < 4)
+			PM_StartWeaponAnim(ps, WEAP_QUICK_RAISE);
+		if (ps->pm_flags & PMF_PRONE)
+			ps->pm_flags |= PMF_THROWING;
+	}
+	else if (BG_IsDualWield(ps->weapon))
+	{
+		(leftGun ? ps->weaponstateLeft : ps->weaponstate) = WEAPONSTATE_READY;
+		(leftGun ? ps->weaponTimeLeft : ps->weaponTime) = 0;
+		(leftGun ? ps->weaponDelayLeft : ps->weaponDelay) = 0;
+		int &anim = leftGun ? ps->weapAnimLeft : ps->weapAnim;
+		if (ps->pm_type < PM_TYPE_DEAD_FIRST)
+			anim = ~anim & WEAPANIM_TOGGLE;
+	}
+	else
+		PM_Weapon_Idle(ps);
+}
+
+// 0096CB90  bg_weapons.cpp:5517 (14064D740), including PM_Weapon_RiotshieldPrepare 00966000.
+void PM_Weapon_CheckForDeployRiotshield(pmove_t *pm, pml_t *pml)
+{
+	playerState_s *ps = pm->ps;
+	if (BG_GetWeaponDef(ps->weapon)->weapType != WEAPTYPE_RIOTSHIELD || ps->waterlevel >= 4 ||
+	    ps->eFlags & 0x300 || ps->weapFlags & 0x180 || BG_UsingVehicleWeapon(ps) ||
+	    ps->eFlags & EF_VEHICLE_DRIVER || ps->pm_flags & 0x8000 || PM_Weapon_IsHoldingGrenade(pm))
+		return;
+	const int state = ps->weaponstate;
+	if ((state >= WEAPONSTATE_DROPPING && state <= WEAPONSTATE_DROPPING_ALT) ||
+	    (state >= WEAPONSTATE_OFFHAND_FIRST && state < 0x22) ||
+	    (state >= WEAPONSTATE_DTP_FIRST && state <= WEAPONSTATE_DTP_LAST) || (state >= 0x38 && state <= 0x3A))
+		return;
+	if (ps->eFlags2 & 0x10000000 || ps->weapFlags & 0x200000 ||
+	    !pm->cmd.button_bits.testBit(FIRE_BUTTON) || pm->oldcmd.button_bits.testBit(FIRE_BUTTON))
+		return;
+	ps->weaponstate = WEAPONSTATE_RIOTSHIELD_PREPARE;
+	ps->weaponTime = BG_GetWeaponDef(ps->weapon)->iHoldFireTime;
+	ps->weaponDelay = 0;
+	BG_AddPredictableEventToPlayerstate(EV_PREP_RIOTSHIELD, ps->weapon.weaponData, ps);
+	PM_StartWeaponAnimBothGuns(ps, WEAP_HOLD_FIRE);
+	if (ps->pm_flags & PMF_PRONE)
+		ps->pm_flags |= PMF_THROWING;
+}
+
+// 0096CCE0  bg_weapons.cpp:5622 (14064D9A0)
+void PM_Weapon_OffHandPrepare(pmove_t *pm, pml_t *pml)
+{
+	playerState_s *ps = pm->ps;
+	if (ps->waterlevel >= 4 || ps->weapon.weaponIdx)
+		return;
+	const WeaponDef *def = BG_GetWeaponDef(ps->offHandWeapon);
+	ps->weaponstate = WEAPONSTATE_OFFHAND_PREPARE;
+	ps->weaponTime = def->iHoldFireTime;
+	ps->weaponDelay = 0;
+	ps->weapFlags = (ps->weapFlags & ~(long long)PWF_IGNORE_TRIGGER_RELEASE) | PWF_USING_OFFHAND;
+	if (ps->throwBackGrenadeOwner != ENTITYNUM_NONE)
+		PM_StartWeaponAnim(ps, WEAP_ALTSWITCHTO);
+	else if (def->hasDetonator && !BG_WeaponAmmo(ps, ps->offHandWeapon))
+	{
+		ps->weaponstate = WEAPONSTATE_OFFHAND_DETONATE;
+		ps->weaponTime = def->iDetonateTime;
+		ps->weaponDelay = def->iDetonateDelay;
+		PM_StartWeaponAnim(ps, WEAP_DETONATE);
+	}
+	else
+	{
+		BG_AddPredictableEventToPlayerstate(EV_PREP_OFFHAND, ps->offHandWeapon.weaponData, ps);
+		PM_StartWeaponAnimBothGuns(ps, WEAP_HOLD_FIRE);
+		if (!ps->weapon.weaponIdx)
+		{
+			const auto event = def->offhandClass == OFFHAND_CLASS_GEAR ? ANIM_ET_RAISEWEAPON : ANIM_ET_PRIME_GRENADE;
+			BG_AnimScriptEvent(pm, event, 1, 1, &pml->holdrand);
+		}
+	}
+	if (ps->pm_flags & PMF_PRONE)
+		ps->pm_flags |= PMF_THROWING;
+}
+
+// 0096D6E0  bg_weapons.cpp:6170 (14064E330)
+void PM_Weapon_CheckForGrenadeThrowCancel(pmove_t *pm)
+{
+	playerState_s *ps = pm->ps;
+	const auto &buttons = pm->cmd.button_bits;
+	const bool cancel = buttons.testBit(OFFHAND_CANCEL_BUTTON);
+	if (ps->weaponstate == WEAPONSTATE_OFFHAND_PREPARE)
+	{
+		const WeaponDef *def = BG_GetWeaponDef(ps->offHandWeapon);
+		if (def->holdButtonToThrow)
+		{
+			if (buttons.testBit(OFFHAND_BUTTON_FIRST) || buttons.testBit(OFFHAND_BUTTON_LAST))
+				return;
+		}
+		else if (!def->offhandHoldIsCancelable || !cancel)
+			return;
+		PM_Weapon_OffHandEnd(ps);
+	}
+	else if (ps->weaponstate == WEAPONSTATE_OFFHAND_FIRST && BG_GetWeaponDef(ps->offHandWeapon)->offhandHoldIsCancelable)
+	{
+		if (cancel)
+			PM_Weapon_OffHandEnd(ps);
+		return;
+	}
+	const bool offhand = ps->weaponstate >= WEAPONSTATE_OFFHAND_FIRST && ps->weaponstate <= WEAPONSTATE_OFFHAND_LAST;
+	const WeaponDef *def = BG_GetWeaponDef(offhand ? ps->offHandWeapon : ps->weapon);
+	if (!BG_IsThrown(def) || buttons.testBit(FIRE_BUTTON) || def->offhandSlot == OFFHAND_SLOT_EQUIPMENT)
+		return;
+	if (def->offhandHoldIsCancelable ? !cancel :
+	    !(ps->weapon.weaponIdx && IsShootingOrMelee(ps->weaponstate) && def->holdButtonToThrow))
+		return;
+	PM_Weapon_Idle(ps);
+	PM_StartWeaponAnim(ps, WEAP_FORCE_IDLE);
+}
+
+// 009665B0  bg_weapons.cpp:6250 (14064E4E0)
+void PM_Detonate(playerState_s *ps, int delayedAction)
+{
+	if (!delayedAction)
+		PM_Weapon_Idle(ps);
+	else if ((ps->weapFlags & PWF_USING_OFFHAND ? ps->offHandWeapon : ps->weapon).weaponIdx)
+		BG_AddPredictableEventToPlayerstate(EV_DETONATE, 0, ps);
+}
+
+// 009667E0  bg_weapons.cpp:6382 (14064E590)
+void Sprint_State_Raise(playerState_s *ps)
+{
+	ps->weaponstate = WEAPONSTATE_SPRINT_IN;
+	ps->weaponTime = BG_GetWeaponDef(ps->weapon)->sprintInTime;
+	ps->weaponDelay = 0;
+	PM_StartWeaponAnimBothGuns(ps, PM_WeaponClipEmpty(ps) ? WEAP_SPRINT_EMPTY_IN : WEAP_SPRINT_IN);
+}
+
+// 0096FB90  bg_weapons.cpp:6426 (14064E6A0)
+void Sprint_State_Drop(playerState_s *ps)
+{
+	const WeaponDef *def = BG_GetWeaponDef(ps->weapon);
+	ps->weaponstate = WEAPONSTATE_SPRINT_OUT;
+	ps->weaponTime = def->sprintOutTime;
+	if (HasPerk(ps->perks, PERK_SPRINTRECOVERY) || BG_WeaponHasPerk(BG_GetViewmodelWeaponIndex(ps), PERK_SPRINTRECOVERY))
+		ps->weaponTime = _mm_cvttss_si32(_mm_set_ss((float)def->sprintOutTime * Dvar_GetFloat(perk_sprintRecoveryMultiplier)));
+	ps->weaponDelay = 0;
+	PM_StartWeaponAnimBothGuns(ps, PM_WeaponClipEmpty(ps) ? WEAP_SPRINT_EMPTY_OUT : WEAP_SPRINT_OUT);
+}
+
+// 0096D9B0  bg_weapons.cpp:6516 (14064EA10)
+bool Crawl_Set_Direction(pmove_t *pm, int delayedAction)
+{
+	playerState_s *ps = pm->ps;
+	if (PM_Weapon_ShouldBeFiring(pm, delayedAction, true, ps->bRunLeftGun) && !ShotLimitReached(ps, ps->weapon))
+	{
+		Crawl_State_Out(ps, true);
+		return true;
+	}
+	const bool empty = PM_WeaponClipEmpty(ps);
+	const int forward = pm->cmd.forwardmove;
+	const int right = pm->cmd.rightmove;
+	int direction;
+	if (right * right < 4 * forward * forward)
+		direction = forward > 0 ? 0 : 1;
+	else
+		direction = right > 0 ? 2 : 3;
+	if (ps->weaponstate != WEAPONSTATE_CRAWL_FORWARD + direction)
+	{
+		ps->weaponstate = WEAPONSTATE_CRAWL_FORWARD + direction;
+		ps->weaponTime = ps->weaponDelay = 0;
+		PM_StartWeaponAnimBothGuns(ps, (empty ? WEAP_CRAWL_EMPTY_IN : WEAP_CRAWL_IN) + 1 + direction);
+	}
+	return false;
+}
+
+// 00966FA0  bg_weapons.cpp:6738 (14064EED0)
+void Dtp_State_Loop(playerState_s *ps)
+{
+	ps->weaponstate = ps->weaponstateLeft = WEAPONSTATE_DTP_LOOP;
+	ps->weaponTime = ps->weaponDelay = 0;
+	const int anim = PM_WeaponClipEmpty(ps) ? WEAP_DTP_EMPTY_LOOP : WEAP_DTP_LOOP;
+	// B0534: each hand rechecks the running hand's animation, even after the first write.
+	for (int hand = 0; hand < 2; ++hand)
+	{
+		const int current = ps->bRunLeftGun ? ps->weapAnimLeft : ps->weapAnim;
+		if ((current & ~WEAPANIM_TOGGLE) != anim && ps->pm_type < PM_TYPE_DEAD_FIRST)
+		{
+			int &target = hand ? ps->weapAnimLeft : ps->weapAnim;
+			target = (~target & WEAPANIM_TOGGLE) | anim;
+		}
+	}
+}
+
 static bool IsCrawling(int weaponstate)
 {
 	return weaponstate >= WEAPONSTATE_CRAWL_IN && weaponstate <= WEAPONSTATE_CRAWL_OUT;
@@ -684,7 +1329,6 @@ struct surfaceTypeInfo_t  // names made up: the material tools' parameters, of w
 };
 extern const surfaceTypeInfo_t surfaceTypes[NUM_SURFACE_TYPES - 1];
 const char *Info_ValueForKey(const char *s, const char *key);
-void BG_StringCopy(unsigned char *member, const char *keyValue);
 
 // universal/surfaceflags.cpp (inlined)
 static inline const char *Com_SurfaceTypeToName(int iTypeIndex)

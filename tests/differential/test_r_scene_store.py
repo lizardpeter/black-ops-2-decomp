@@ -19,7 +19,7 @@ def qsort(m, mu):
     base, num, width = (mu.reg_read(r) for r in (X.UC_X86_REG_RCX, X.UC_X86_REG_RDX, X.UC_X86_REG_R8))
     assert width == 4 and num <= 512, (num, width)
     cells = struct.unpack(f"<{num}I", bytes(mu.mem_read(base, num * 4)))
-    m.program_write(base, struct.pack(f"<{num}I", *sorted(cells, key=lambda c: (c & 0x3FF, c >> 10 & 0xFFF, c >> 27))))
+    m.program_write(base, struct.pack(f"<{num}I", *sorted(cells, key=lambda c: (c & 0x3FF, c >> 10 & 0xFFF, -(c >> 27)))))
 
 
 _walk = {"cells": []}

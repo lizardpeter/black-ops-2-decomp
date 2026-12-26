@@ -41,8 +41,12 @@ static inline int StringTable_HashString(const char *string)
 }
 
 int CellCompare(const void *a, const void *b);
+#ifdef T6_REPLAY
+#include <stdlib.h>
+#else
 extern "C" void qsort(void *base, unsigned long long count, unsigned long long size,
                       int(__cdecl *compare)(const void *, const void *));
+#endif
 extern const StringTable *s_sortTable __asm__("t6s@universal/com_stringtable.cpp@@s_sortTable");
 // 0076C480  universal/com_stringtable.cpp:532 (inlined): the cells' order by hash, then column
 static inline void StringTable_ResortHashTable(StringTable *table)

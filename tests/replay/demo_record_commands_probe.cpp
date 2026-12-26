@@ -3,10 +3,7 @@
 
 #include "demo/demo.h"
 #include "server/server.h"
-// com_stringtable_store.h declares the Windows qsort with a different size_t from the host.
-#define qsort WindowsQsort
 #include "universal/q_parse_store.h"
-#undef qsort
 
 #define MS __attribute__((ms_abi))
 demoMain demo;

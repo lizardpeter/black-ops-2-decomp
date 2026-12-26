@@ -3,20 +3,7 @@
 #define T6_SOURCE "gfx_d3d/r_model_skin.cpp"
 #if defined(T6_STORE) && !defined(T6_STORE_SP)
 #include <emmintrin.h>
-#include <stddef.h>
-
-struct StoreSkinRow
-{
-	float xyz[3];
-	unsigned int padding;
-};
-struct StoreSkinMatrix
-{
-	StoreSkinRow axes[3];
-	StoreSkinRow origin;
-};
-static_assert(sizeof(StoreSkinRow) == 16 && offsetof(StoreSkinRow, padding) == 12, "Store skinning row");
-static_assert(offsetof(StoreSkinMatrix, origin) == 48 && sizeof(StoreSkinMatrix) == 64, "Store skinning matrix");
+#include "gfx_d3d/r_model_skin_store.h"
 
 namespace {
 
@@ -51,15 +38,6 @@ extern "C" void Store_ComposeSkinMatrix(const StoreSkinMatrix *base, const Store
 	const __m128 translated = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(v[2]), z), XYZ(pose->origin));
 	WriteXYZ(out->origin, _mm_add_ps(xy, translated));
 }
-
-// Store MP 140241470 / 1402415D0. The fourth translation word is the quaternion multiplier.
-struct StoreAnimTransform
-{
-	float quat[4];
-	float translation[3];
-	float transWeight;
-};
-static_assert(sizeof(StoreAnimTransform) == 32 && offsetof(StoreAnimTransform, transWeight) == 28, "Store pose");
 
 namespace {
 

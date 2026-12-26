@@ -6,6 +6,7 @@
 
 #include <stdarg.h>
 #include <stdio.h>
+#include <string.h>
 
 // 00415670  botlib/l_script.cpp:142 (1400B8910): the text is made and thrown away; the server prints it
 void ScriptError(script_s *script, const char *str, ...)
@@ -246,13 +247,13 @@ int PS_ReadString(script_s *script, token_s *token, int quote)
 // 00415CA0  botlib/l_script.cpp:523 (1400B9000): what a number token says. Nothing checks that a digit follows a point:
 // "1." takes its end for one, so it is 1 - 48 / 10, and goes on reading what is behind the end. With a second point the
 // integer stays 0.
-void NumberValue(char *string, int subtype, unsigned long *intvalue, long double *floatvalue)
+void NumberValue(char *string, int subtype, tokenInt *intvalue, tokenFloat *floatvalue)
 {
 	*intvalue = 0;
 	*floatvalue = 0.0;
 	if (subtype & TT_FLOAT)
 	{
-		unsigned long dotfound = 0;
+		tokenInt dotfound = 0;
 		while (*string)
 		{
 			if (*string == '.')
@@ -264,14 +265,14 @@ void NumberValue(char *string, int subtype, unsigned long *intvalue, long double
 			}
 			if (dotfound)
 			{
-				*floatvalue = *floatvalue + static_cast<long double>(*string - '0') / static_cast<long double>(dotfound);
+				*floatvalue = *floatvalue + static_cast<tokenFloat>(*string - '0') / static_cast<tokenFloat>(dotfound);
 				dotfound *= 10;
 			}
 			else
-				*floatvalue = *floatvalue * 10.0 + static_cast<long double>(*string - '0');
+				*floatvalue = *floatvalue * 10.0 + static_cast<tokenFloat>(*string - '0');
 			++string;
 		}
-		*intvalue = static_cast<unsigned long>(static_cast<long long>(*floatvalue));
+		*intvalue = static_cast<tokenInt>(static_cast<long long>(*floatvalue));
 	}
 	else if (subtype & TT_DECIMAL)
 	{
@@ -390,6 +391,99 @@ int PS_ReadNumber(script_s *script, token_s *token)
 	NumberValue(token->string, token->subtype, &token->intvalue, &token->floatvalue);
 	if (!(token->subtype & TT_FLOAT))
 		token->subtype |= TT_INTEGER;
+	return 1;
+}
+
+// 004160F0  botlib/l_script.cpp:758 (inlined)
+static int PS_ReadPunctuation(script_s *script, token_s *token)
+{
+	for (punctuation_s *p = script->punctuationtable[(unsigned char)*script->script_p]; p; p = p->next)
+	{
+		const int length = (int)strlen(p->p);
+		if (script->script_p + length <= script->end_p && !strncmp(script->script_p, p->p, length))
+		{
+			strncpy(token->string, p->p, MAX_TOKEN);
+			script->script_p += length;
+			token->type = TT_PUNCTUATION;
+			token->subtype = p->n;
+			return 1;
+		}
+	}
+	ScriptError(script, "can't read token");
+	return 0;
+}
+
+static bool NameStart(char c)
+{
+	return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_';
+}
+
+// 00416200  botlib/l_script.cpp:821 (1400B94C0)
+int PS_ReadToken(script_s *script, token_s *token)
+{
+	if (script->tokenavailable)
+	{
+		script->tokenavailable = 0;
+		*token = script->token;
+		return 1;
+	}
+	script->lastscript_p = script->script_p;
+	script->lastline = script->line;
+	memset(token, 0, sizeof(*token));
+	token->whitespace_p = script->whitespace_p = script->script_p;
+	if (!PS_ReadWhiteSpace(script))
+		return 0;
+	token->endwhitespace_p = script->endwhitespace_p = script->script_p;
+	token->line = script->line;
+	token->linescrossed = script->line - script->lastline;
+
+	const char c = *script->script_p;
+	if (c == '"' || c == '\'' || (c == '#' && script->script_p[1] == '"'))
+	{
+		if (!PS_ReadString(script, token, c))
+			return 0;
+	}
+	else if ((c >= '0' && c <= '9') || (c == '.' && script->script_p[1] >= '0' && script->script_p[1] <= '9'))
+	{
+		if (!PS_ReadNumber(script, token))
+			return 0;
+	}
+	else if (script->flags & SCFL_PRIMITIVE)
+	{
+		// 00416190 (inlined). B0443: a semicolon gives a successful empty token without advancing.
+		int len = 0;
+		while (*script->script_p > ' ' && *script->script_p != ';')
+		{
+			if (len >= MAX_TOKEN)
+			{
+				ScriptError(script, "primitive token longer than MAX_TOKEN = %d", MAX_TOKEN);
+				return 0;
+			}
+			token->string[len++] = *script->script_p++;
+		}
+		// At exactly MAX_TOKEN the terminating byte is the first byte of the already cleared type.
+		if (len < MAX_TOKEN)
+			token->string[len] = 0;
+	}
+	else if (NameStart(c))
+	{
+		token->type = TT_NAME;
+		int len = 0;
+		do
+		{
+			token->string[len++] = *script->script_p++;
+			if (len >= MAX_TOKEN)
+			{
+				ScriptError(script, "name longer than MAX_TOKEN = %d", MAX_TOKEN);
+				return 0;
+			}
+		} while (NameStart(*script->script_p) || (*script->script_p >= '0' && *script->script_p <= '9'));
+		token->string[len] = 0;
+		token->subtype = len;
+	}
+	else if (!PS_ReadPunctuation(script, token))
+		return 0;
+	script->token = *token;
 	return 1;
 }
 #endif

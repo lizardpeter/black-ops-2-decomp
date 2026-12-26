@@ -9,6 +9,7 @@
 #include <string.h>
 
 #include "qcommon/qcommon.h"
+#include "t6_static.h"
 #include "universal/q_shared.h"
 #include "ui/ui_shared.h"
 
@@ -160,6 +161,29 @@ static int PC_NameHash(const char *name)
 	return (hash ^ hash >> 10 ^ hash >> 20) & (DEFINEHASHSIZE - 1);
 }
 
+// 00411AE0  botlib/l_precomp.cpp:454 (1400B4E70)
+define_s *PC_FindHashedDefine(define_s **definehash, char *name)
+{
+	for (define_s *define = definehash[PC_NameHash(name)]; define; define = define->hashnext)
+		if (!strcmp(define->name, name))
+			return define;
+	return nullptr;
+}
+
+// 00411BD0  botlib/l_precomp.cpp:517 (1400B4F10)
+void PC_FreeDefine(define_s *define)
+{
+	token_s *lists[] = {define->parms, define->tokens};
+	for (token_s *list : lists)
+		while (list)
+		{
+			token_s *next = list->next;
+			PC_FreeToken(list);
+			list = next;
+		}
+	FreeMemory(define);
+}
+
 // 00412610  botlib/l_precomp.cpp:997 (1400B5B50)
 int PC_Directive_undef(source_s *source)
 {
@@ -212,9 +236,7 @@ int PC_Directive_if_def(source_s *source, int type)
 		SourceError(source, "expected name after #ifdef, found %s", token.string);
 		return 0;
 	}
-	const define_s *define = source->definehash[PC_NameHash(token.string)];  // PC_FindHashedDefine, 00411AE0 (inlined)
-	while (define && strcmp(define->name, token.string))
-		define = define->hashnext;
+	const define_s *define = PC_FindHashedDefine(source->definehash, token.string);
 	PC_PushIndent(source, type, static_cast<parseSkip_t>((type == INDENT_IFDEF) == (define == nullptr)));
 	return 1;
 }
@@ -310,6 +332,19 @@ int PC_Directive_pragma(source_s *source)
 	return 1;
 }
 
+// 004140C0  botlib/l_precomp.cpp:2383 (1400B7D10)
+void UnreadSignToken(source_s *source)
+{
+	token_s sign;
+	sign.line = source->scriptstack->line;
+	sign.whitespace_p = sign.endwhitespace_p = source->scriptstack->script_p;
+	sign.linescrossed = 0;
+	strcpy(sign.string, "-");
+	sign.type = TT_PUNCTUATION;
+	sign.subtype = P_SUB;
+	PC_UnreadSourceToken(source, &sign);
+}
+
 // name made up: a number the two below put in front of what is still to be read
 static void SetNumberToken(source_s *source, token_s *token)
 {
@@ -370,13 +405,8 @@ static void StripDoubleQuotes(char *string)
 		*last = '\0';
 }
 
-// 00414D40  botlib/l_precomp.cpp:3114 (1400B85E0)
-int PC_ReadTokenHandle(int handle, pc_token_s *pc_token)
+static void CopyPublicToken(pc_token_s *pc_token, const token_s &token)
 {
-	if (handle < 1 || handle >= MAX_SOURCEFILES || !sourceFiles[handle])
-		return 0;
-	token_s token;
-	const int read = PC_ReadToken(sourceFiles[handle], &token);
 	for (int i = 0; (pc_token->string[i] = token.string[i]) != '\0'; ++i)
 		;
 	pc_token->type = token.type;
@@ -385,6 +415,140 @@ int PC_ReadTokenHandle(int handle, pc_token_s *pc_token)
 	pc_token->floatvalue = static_cast<float>(token.floatvalue);
 	if (pc_token->type == TT_STRING)
 		StripDoubleQuotes(pc_token->string);
+}
+
+// 00414D40  botlib/l_precomp.cpp:3114 (1400B85E0)
+int PC_ReadTokenHandle(int handle, pc_token_s *pc_token)
+{
+	if (handle < 1 || handle >= MAX_SOURCEFILES || !sourceFiles[handle])
+		return 0;
+	token_s token;
+	const int read = PC_ReadToken(sourceFiles[handle], &token);
+	CopyPublicToken(pc_token, token);
 	return read;
+}
+
+static int ExpandIntoSource(source_s *source, token_s *token, define_s *define)
+{
+	token_s *first, *last;
+	if (!PC_ExpandDefine(source, token, define, &first, &last))
+		return 0;
+	if (first && last)
+	{
+		last->next = source->tokens;
+		source->tokens = first;
+	}
+	return 1;
+}
+
+// 00414930  botlib/l_precomp.cpp:3143 (1400B86F0). PC_ReadLine with expansion enabled.
+int PC_ReadLineHandle(int handle, pc_token_s *pc_token)
+{
+	if (handle < 1 || handle >= MAX_SOURCEFILES || !sourceFiles[handle])
+		return 0;
+	source_s *source = sourceFiles[handle];
+	token_s token;
+	int crossline = 0;
+	int read = 0;
+	while (PC_ReadSourceToken(source, &token))
+	{
+		if (token.linescrossed > crossline)
+		{
+			PC_UnreadSourceToken(source, &token);
+			break;
+		}
+		if (token.type == TT_NAME)
+		{
+			if (define_s *define = PC_FindHashedDefine(source->definehash, token.string))
+			{
+				if (!ExpandIntoSource(source, &token, define))
+					break;
+				continue;
+			}
+		}
+		if (strcmp(token.string, "\\"))
+		{
+			read = 1;
+			break;
+		}
+		crossline = 1;
+	}
+	CopyPublicToken(pc_token, token);  // B0441: even the token pushed back for the next line
+	return read;
+}
+
+T6_STATIC const directive_s directives[] T6_AT("", "directives");
+extern directive_s dollardirectives[];
+
+// 004142C0 and 004145C0, both inlined. Only the dollar form unreads an unknown directive.
+static int ReadDirective(source_s *source, bool dollar)
+{
+	token_s token;
+	if (!PC_ReadSourceToken(source, &token))
+	{
+		SourceError(source, const_cast<char *>(dollar ? "found $ without name" : "found # without name"));
+		return 0;
+	}
+	if (token.linescrossed > 0)
+	{
+		PC_UnreadSourceToken(source, &token);
+		SourceError(source, const_cast<char *>(dollar ? "found $ at end of line" : "found # at end of line"));
+		return 0;
+	}
+	if (token.type == TT_NAME)
+		for (const directive_s *d = dollar ? dollardirectives : directives; d->name; ++d)
+			if (!strcmp(d->name, token.string))
+				return d->func(source);
+	if (dollar)
+		PC_UnreadSourceToken(source, &token);
+	SourceError(source, "unknown precompiler directive %s", token.string);
+	return 0;
+}
+
+// 00414A80  botlib/l_precomp.cpp (1400B8170)
+int PC_ReadToken(source_s *source, token_s *token)
+{
+	while (PC_ReadSourceToken(source, token))
+	{
+		if (token->type == TT_PUNCTUATION && (!strcmp(token->string, "#") || token->string[0] == '$'))
+		{
+			if (!ReadDirective(source, token->string[0] == '$'))
+				return 0;
+			continue;
+		}
+		if (source->skip)
+			continue;
+		if (token->type == TT_STRING)
+		{
+			token_s next;
+			if (PC_ReadToken(source, &next))
+			{
+				if (next.type == TT_STRING)
+				{
+					token->string[strlen(token->string) - 1] = 0;
+					if (strlen(token->string) + strlen(next.string + 1) + 1 >= MAX_TOKEN)
+					{
+						SourceError(source, "string longer than MAX_TOKEN %d\n", MAX_TOKEN);
+						return 0;
+					}
+					strcat(token->string, next.string + 1);  // B0442: the subtype keeps the first length
+				}
+				else
+					PC_UnreadSourceToken(source, &next);
+			}
+		}
+		if (token->type == TT_NAME)
+		{
+			if (define_s *define = PC_FindHashedDefine(source->definehash, token->string))
+			{
+				if (!ExpandIntoSource(source, token, define))
+					return 0;
+				continue;
+			}
+		}
+		source->token = *token;
+		return 1;
+	}
+	return 0;
 }
 #endif

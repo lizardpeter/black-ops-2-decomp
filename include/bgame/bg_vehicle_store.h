@@ -34,13 +34,21 @@ struct VehicleDef
 	const char *name;
 	short type;
 	int remoteControl;
-	unsigned char unknown10[0xB8 - 0x10];
+	int bulletDamage;
+	int armorPiercingDamage;
+	int grenadeDamage;
+	int projectileDamage;
+	int projectileSplashDamage;
+	int heavyExplosiveDamage;
+	short cameraMode;
+	unsigned char unknown2A[0xB8 - 0x2A];
 	int isDrivable;
 	int numberOfSeats;
 	int numberOfGunners;
 	int seatSwitchOrder[11];
 	int driverControlledGunPos;
-	unsigned char unknownF4[0x118 - 0xF4];
+	float entryPointRadius[5];
+	unsigned char unknown108[0x118 - 0x108];
 	float maxSpeed;
 	unsigned char unknown11C[0x130 - 0x11C];
 	float maxBodyPitch;
@@ -93,6 +101,10 @@ struct VehicleDef
 	unsigned char unknownD18[0xDD8 - 0xD18];
 };
 static_assert(sizeof(VehicleDef) == 0xDD8, "VehicleDef (the server PDB's, x64)");
+static_assert(__builtin_offsetof(VehicleDef, bulletDamage) == 0x10 && __builtin_offsetof(VehicleDef, cameraMode) == 0x28,
+              "VehicleDef damage flags");
+static_assert(__builtin_offsetof(VehicleDef, seatSwitchOrder) == 0xC4, "VehicleDef.seatSwitchOrder");
+static_assert(__builtin_offsetof(VehicleDef, entryPointRadius) == 0xF4, "VehicleDef.entryPointRadius");
 static_assert(__builtin_offsetof(VehicleDef, driverControlledGunPos) == 0xF0, "VehicleDef.driverControlledGunPos");
 static_assert(__builtin_offsetof(VehicleDef, gunnerRestAngles) == 0x1D4, "VehicleDef.gunnerRestAngles");
 static_assert(__builtin_offsetof(VehicleDef, sndNames) == 0x2B8, "VehicleDef.sndNames");
@@ -155,7 +167,10 @@ struct pmoveHandler_t
 {
 	void (*trace)(trace_t *results, const vec3_t &start, const vec3_t &mins, const vec3_t &maxs, const vec3_t &end,
 	              int passEntityNum, int contentMask, col_context_t &context);
-	void (*unknown8[8])();  // playerEvent .. isEntWalkable
+	void (*playerEvent)(int clientNum, int event);
+	void (*unknown10[4])();  // getEntityOriginAngles .. entityLinkFromPMove
+	Weapon (*getPlayerWeapon)(playerState_s *ps, LocalClientNum_t localClientNum);
+	void (*unknown38[2])();  // setVehDriverInputs .. isEntWalkable
 };
 static_assert(sizeof(pmoveHandler_t) == 0x48, "pmoveHandler_t (Store)");  // 140640349
 extern pmoveHandler_t pmoveHandlers[2];

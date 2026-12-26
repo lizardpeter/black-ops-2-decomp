@@ -827,34 +827,7 @@ struct GfxStaticModelId {
 };
 static_assert(sizeof(GfxStaticModelId)==0x4,"Store GfxStaticModelId");
 
-struct XModelLodInfo {
-    float dist;
-    unsigned short numsurfs;
-    unsigned short surfIndex;
-    int partBits[5];
-};
-static_assert(offsetof(XModelLodInfo,numsurfs)==0x4 && offsetof(XModelLodInfo,surfIndex)==0x6 && sizeof(XModelLodInfo)==0x1c,"Store XModelLodInfo");
-
-struct XModel {
-    const char *name;
-    unsigned char numBones;
-    unsigned char numRootBones;
-    unsigned char numsurfs;
-    unsigned char lodRampType;
-    unsigned char pad0[4];
-    unsigned short *boneNames;
-    unsigned char *parentList;
-    short *quats;
-    float *trans;
-    unsigned char *partClassification;
-    void *baseMat;
-    StoreXSurface *surfs;
-    Material **materialHandles;
-    XModelLodInfo lodInfo[4];
-};
-static_assert(offsetof(XModel,numsurfs)==0xa && offsetof(XModel,surfs)==0x40 && offsetof(XModel,lodInfo)==0x50,"Store XModel");
-
-
+#include "xanim/xmodel_store.h"
 
 // The server PDB's GfxScene up to the draw surface lists (the same offsets on x64: a GfxDrawSurf is 8 bytes), then
 // the three lists that follow drawSurfs, 200 bytes later than on the server for the 50 wider pointers.
@@ -1391,9 +1364,8 @@ struct GfxBloom {
 };
 static_assert(sizeof(GfxBloom)==0x90,"GfxBloom");
 
-// The server PDB's GfxPostFxInfo: the fields the reconstructed passes read. Something between doubleVision and
-// saveScreenFx is 0x80 longer in the Store, so saveScreenFx and what follows are 0x80 further on than in the server.
-// longer, so everything after it is 0x80 further on than in the server.
+// The Store's GfxPostFxInfo follows the server PDB. Widening the 32 material pointers in
+// GfxGenericFilter moves poisonFx and later fields by 0x80.
 // The server PDB's GfxCompositeFx and the save-screen parameters
 struct GfxCompositeFx {
     float distortionScale[2];
@@ -1443,9 +1415,54 @@ struct GfxSaveScreenFx {
 };
 static_assert(sizeof(GfxSaveScreenFx)==0x54&&offsetof(GfxSaveScreenFx,blendBlurredParam)==0x18&&offsetof(GfxSaveScreenFx,blendFlashedParam)==0x34,"GfxSaveScreenFx");
 
+struct GfxReviveFx {
+    bool enabled;
+    float reviveEdgeColorTemp;
+    float reviveEdgeSaturation;
+    float reviveEdgeScale[3];
+    float reviveEdgeContrast[3];
+    float reviveEdgeOffset[3];
+    float reviveEdgeMaskAdjust;
+    float reviveEdgeAmount;
+};
+static_assert(sizeof(GfxReviveFx)==0x38&&offsetof(GfxReviveFx,reviveEdgeMaskAdjust)==0x30,"Store GfxReviveFx");
+
+struct GfxGenericFilter {
+    bool passEnabled[8][4];
+    Material *passMaterial[8][4];
+    int passTarget[8][4];
+    int passSampler0[8][4];
+    int passSampler1[8][4];
+    float passParam[8][4][16];
+    int passQuads[8][4];
+    int bitFlag[8];
+};
+static_assert(sizeof(GfxGenericFilter)==0xb40&&offsetof(GfxGenericFilter,passMaterial)==0x20&&offsetof(GfxGenericFilter,passParam)==0x2a0,"Store GfxGenericFilter");
+static_assert(offsetof(GfxGenericFilter,passQuads)==0xaa0&&offsetof(GfxGenericFilter,bitFlag)==0xb20,"Store generic filter flags");
+
+struct GfxPoison {
+    float curAmountTarget;
+    float curAmount;
+};
+
 struct GfxPostFxInfo {
     unsigned char dof[0x24];        // GfxDepthOfField
-    unsigned char filmStart[0xe4];  // GfxFilm up to lutA
+    // GfxFilm fields through sunFlareTint.
+    bool filmEnabled;
+    float visColorRangeS[4];
+    float visColorRangeE[4];
+    float visColorShadowMatrixR[4];
+    float visColorShadowMatrixG[4];
+    float visColorShadowMatrixB[4];
+    float visColorMidtoneMatrixR[4];
+    float visColorMidtoneMatrixG[4];
+    float visColorMidtoneMatrixB[4];
+    float visColorHilightMatrixR[4];
+    float visColorHilightMatrixG[4];
+    float visColorHilightMatrixB[4];
+    float visColorFinalGamma[4];
+    float visColorFinalSaturation[4];
+    float visColorFinalBlend[4];
     short lutA;
     short lutB;
     short lutC;
@@ -1454,16 +1471,31 @@ struct GfxPostFxInfo {
     float filmLut;
     float sunFlareTint[4];          // the end of GfxFilm
     GfxCompositeFx flameFx;
-    unsigned char reviveFx[0x38];   // GfxReviveFx
+    GfxReviveFx reviveFx;
     GfxCompositeFx waterSheetingFx;
-    unsigned char effects[0xd80-0x1c4];  // doubleVision, genericFilter, poisonFx, electrifiedFx, transportedFx
+    unsigned char doubleVision[0x1c];
+    GfxGenericFilter genericFilter;
+    GfxPoison poisonFx;
+    GfxCompositeFx electrifiedFx;
+    GfxCompositeFx transportedFx;
     GfxSaveScreenFx saveScreenFx;
     GfxBloom bloom;
     float bloomExpansionXpos;
     float bloomExpansionYpos;
     float blurRadius;
-    unsigned char rest[0xe98-0xe70];
+    float exposureValue;
+    float exposureRemap;
+    bool useColorControl;
+    float colorSaturation;
+    float colorTemp;
+    float colorHue;
+    float colorScale[3];
 };
+static_assert(offsetof(GfxPostFxInfo,visColorRangeS)==0x28&&offsetof(GfxPostFxInfo,visColorShadowMatrixR)==0x48&&offsetof(GfxPostFxInfo,visColorHilightMatrixB)==0xc8,"Store vision matrices");
+static_assert(offsetof(GfxPostFxInfo,visColorFinalGamma)==0xd8&&offsetof(GfxPostFxInfo,visColorFinalBlend)==0xf8,"Store vision blend");
+static_assert(offsetof(GfxPostFxInfo,useColorControl)==0xe78&&offsetof(GfxPostFxInfo,colorScale)==0xe88,"Store colour control");
+static_assert(offsetof(GfxPostFxInfo,flameFx)==0x134&&offsetof(GfxPostFxInfo,reviveFx)==0x160&&offsetof(GfxPostFxInfo,genericFilter)==0x1e0,"Store post effects");
+static_assert(offsetof(GfxPostFxInfo,poisonFx)==0xd20&&offsetof(GfxPostFxInfo,electrifiedFx)==0xd28&&offsetof(GfxPostFxInfo,transportedFx)==0xd54,"Store composite effects");
 static_assert(sizeof(GfxPostFxInfo)==0xe98&&offsetof(GfxPostFxInfo,lutA)==0x108&&offsetof(GfxPostFxInfo,lutBlendWeights)==0x110&&offsetof(GfxPostFxInfo,bloom)==0xdd4,"Store GfxPostFxInfo");
 static_assert(offsetof(GfxPostFxInfo,sunFlareTint)==0x124&&offsetof(GfxPostFxInfo,waterSheetingFx)==0x198&&offsetof(GfxPostFxInfo,saveScreenFx)==0xd80&&offsetof(GfxPostFxInfo,blurRadius)==0xe6c,"Store GfxPostFxInfo");
 

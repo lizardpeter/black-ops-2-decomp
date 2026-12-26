@@ -8,7 +8,7 @@ struct scrMemTreePub_t
 };
 extern scrMemTreePub_t scrMemTreePub;
 
-// 00835C00  clientscript/cscr_stringlist.cpp (inlined in the Store)
+// 00835C00  clientscript/cscr_stringlist.cpp (Store MP 14050A910, ZM 14050BAA0)
 inline const char *SL_ConvertToString(unsigned int stringValue)
 {
 	return stringValue ? scrMemTreePub.mt_buffer + 24 * stringValue + 4 : nullptr;

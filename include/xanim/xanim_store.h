@@ -54,6 +54,17 @@ struct XAnimTree_s
 };
 static_assert(sizeof(XAnimTree_s) == 0x10, "XAnimTree_s (Store)");
 
+struct DObj
+{
+	XAnimTree_s *tree;
+	unsigned char unknown8[0xd - 8];
+	unsigned char numModels;
+	unsigned char unknownE[0x88 - 0xe];
+	struct XModel **models;
+};
+static_assert(sizeof(DObj) == 0x90 && __builtin_offsetof(DObj, numModels) == 0xd &&
+              __builtin_offsetof(DObj, models) == 0x88, "DObj (Store)");
+
 struct XAnimState
 {
 	float currentAnimTime;

@@ -2,7 +2,7 @@
 // values that cscr_vm_store.cpp hasn't.
 #define T6_SOURCE "clientscript/cscr_vm.cpp"
 #ifdef T6_STORE
-#include "clientscript/cscr_internal_store.h"
+#include "clientscript/cscr_vm_internal_store.h"
 
 #include <ctype.h>
 #include <string.h>
@@ -12,43 +12,12 @@
 #include "scr_const.h"
 #include "win32/win_shared.h"
 
-struct scrVmGlob_t
-{
-	VariableValue eval_stack[2];
-	const char *dialog_error_message;
-	int loading;
-	int starttime;
-	unsigned int localVarsStack[2048];
-};
-static_assert(sizeof(scrVmGlob_t) == 0x2020, "scrVmGlob_t (Store)");
-struct scrCompilePub_t
-{
-	bool script_loading;
-	unsigned char unknown1[0x48 - 1];
-};
-struct function_stack_t
-{
-	unsigned char *pos;
-	VariableValue *top;
-	unsigned int localId;
-	unsigned int localVarCount;
-	VariableValue *startTop;
-};
-static_assert(sizeof(function_stack_t) == 0x20, "function_stack_t (x64)");
-extern scrVmGlob_t gScrVmGlob[SCRIPT_INSTANCE_MAX];
-extern scrCompilePub_t gScrCompilePub[SCRIPT_INSTANCE_MAX];
-extern function_stack_t gFs[SCRIPT_INSTANCE_MAX];
-extern unsigned char g_script_error[SCRIPT_INSTANCE_MAX][33][0x100];  // jmp_bufs
-extern int g_script_error_level[SCRIPT_INSTANCE_MAX];
 extern unsigned int store_scriptTimeEnd[SCRIPT_INSTANCE_MAX];    // names made up: when the scripts last ran, and
 extern unsigned int store_scriptTimeTotal[SCRIPT_INSTANCE_MAX];  // for how long this frame, in milliseconds
 extern "C" [[noreturn]] void longjmp(void *env, int value);
 
 void Sys_Error(const char *error, ...);
-void RuntimeError(scriptInstance_t inst, unsigned char *pos, unsigned int index, const char *msg,
-                  const char *dialogMessage);
 dvar_t *Dvar_FindMalleableVar(long hash);
-unsigned int VM_Execute(scriptInstance_t inst, unsigned int localId, unsigned long long pos, unsigned int paramcount);
 void VM_Resume(scriptInstance_t inst, unsigned int timeId);
 void VM_Notify(scriptInstance_t inst, unsigned int notifyListOwnerId, unsigned int stringValue, VariableValue *top);
 void VM_SetTime(scriptInstance_t inst);

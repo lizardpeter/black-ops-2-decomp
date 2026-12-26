@@ -38,6 +38,24 @@ struct LerpEntityState
 	{
 		struct
 		{
+			float leanf;
+			int movementDir;
+			int moveType;
+			Weapon primaryWeapon;
+			Weapon stowedWeapon;
+			Weapon offhandWeapon;
+			Weapon meleeWeapon;
+			unsigned char meleeWeaponCamo;
+			unsigned char meleeWeaponModel;
+			unsigned char vehicleType;
+			unsigned char vehicleAnimBoneIndex;
+			unsigned char vehicleSeat;
+			unsigned char stowedWeaponCamo;
+			unsigned char weaponHeat;
+			unsigned char proneLegsAngle;
+		} player;
+		struct
+		{
 			int launchTime;
 			int parentClientNum;
 			int fuseTime;
@@ -216,6 +234,7 @@ static_assert(__builtin_offsetof(entityState_s, lerp.u.anonymous.data) == 0x54, 
 static_assert(__builtin_offsetof(entityState_s, lerp.u.missile.launchTime) == 0x54, "entityState_s.lerp.u.missile.launchTime");
 static_assert(__builtin_offsetof(entityState_s, lerp.u.missile.fuseTime) == 0x5C, "entityState_s.lerp.u.missile.fuseTime");
 static_assert(__builtin_offsetof(entityState_s, time2) == 0x80, "entityState_s.time2");
+static_assert(__builtin_offsetof(entityState_s, lerp.u.player.movementDir) == 0x58, "entityState_s.movementDir");
 static_assert(__builtin_offsetof(entityState_s, eType) == 0xD8, "entityState_s.eType");
 static_assert(__builtin_offsetof(entityState_s, loopSoundId) == 0x84, "entityState_s.loopSoundId");
 static_assert(__builtin_offsetof(entityState_s, clientMask) == 0xBC, "entityState_s.clientMask");
@@ -383,11 +402,15 @@ struct vehicle_physic_t
 	vec3_t maxAngleVel;
 	float yawAccel;
 	float yawDecel;
-	unsigned char unknown44[0x8C - 0x44];
+	vec3_t mins;
+	vec3_t maxs;
+	unsigned char unknown5C[0x8C - 0x5C];
 	float maxPitchAngle;
 	float maxRollAngle;
 	unsigned char unknown94[0x118 - 0x94];
 };
+static_assert(__builtin_offsetof(vehicle_physic_t, mins) == 0x44 && __builtin_offsetof(vehicle_physic_t, maxs) == 0x50,
+              "vehicle_physic_t bounds");
 static_assert(sizeof(vehicle_physic_t) == 0x118, "vehicle_physic_t");
 
 struct vehicle_t
@@ -434,7 +457,9 @@ struct vehicle_t
 	unsigned char unknown66C[0x684 - 0x66C];  // boneIndex
 	int flashTags[4];
 	vehicle_gunner_tags_t gunnerTags[4];
-	unsigned char unknown6D4[0x730 - 0x6D4];
+	unsigned char unknown6D4[0x718 - 0x6D4];
+	int entryPoints[5];  // boneIndex.entryPoints
+	unsigned char unknown72C[4];
 	int riders[11];  // entity numbers
 	unsigned char unknown75C[0x778 - 0x75C];
 	NitrousVehicle *nitrousVehicle;
@@ -443,6 +468,7 @@ static_assert(__builtin_offsetof(vehicle_t, phys) == 0x1BC, "vehicle_t.phys");
 static_assert(__builtin_offsetof(vehicle_t, flags) == 0x2DC, "vehicle_t.flags");
 static_assert(__builtin_offsetof(vehicle_t, lookAtEnt) == 0x528, "vehicle_t.lookAtEnt");
 static_assert(__builtin_offsetof(vehicle_t, gunnerTargets) == 0x5A0, "vehicle_t.gunnerTargets");
+static_assert(__builtin_offsetof(vehicle_t, entryPoints) == 0x718, "vehicle_t.entryPoints");
 static_assert(__builtin_offsetof(vehicle_t, riders) == 0x730, "vehicle_t.seats");
 static_assert(__builtin_offsetof(vehicle_t, nearGoalNotifyDist) == 0x650, "vehicle_t.nearGoalNotifyDist");
 static_assert(__builtin_offsetof(vehicle_t, nitrousVehicle) == 0x778, "vehicle_t.nitrousVehicle");

@@ -1,22 +1,6 @@
 #ifdef T6_STORE
-#include "demonware/bd_reference.h"
+#include "demonware/bd_lobby_service_store.h"
 #include <string.h>
-
-namespace
-{
-struct LobbyService
-{
-	unsigned char beforeConnection[0x408];
-	BdReferencable *connection;
-	unsigned char connectionReady;
-	unsigned char beforeAuth[3];
-	unsigned char auth[0xa0];
-	unsigned char flags;
-};
-
-static_assert(__builtin_offsetof(LobbyService, auth) == 0x414);
-static_assert(__builtin_offsetof(LobbyService, flags) == 0x4b4);
-}
 
 extern "C" void BdPlatformLog(int, const char *, const char *, const char *, const char *, int, const char *, ...);
 extern "C" void *BdAllocate(__SIZE_TYPE__);

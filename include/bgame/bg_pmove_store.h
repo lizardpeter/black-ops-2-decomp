@@ -60,9 +60,13 @@ struct pml_t
 	vec3_t up;
 	float frametime;  // the step in seconds
 	int msec;
-	unsigned char unknown2C[0x9C - 0x2C];  // walking .. previous_velocity
+	int walking;
+	int groundPlane;
+	int almostGroundPlane;
+	unsigned char unknown38[0x9C - 0x38];  // groundTrace .. previous_velocity
 	unsigned int holdrand;
 };
+static_assert(__builtin_offsetof(pml_t, almostGroundPlane) == 0x34, "pml_t.almostGroundPlane");
 static_assert(__builtin_offsetof(pml_t, holdrand) == 0x9C, "pml_t.holdrand");  // 14064DD4B
 static_assert(__builtin_offsetof(pml_t, msec) == 0x28, "pml_t.msec");
 

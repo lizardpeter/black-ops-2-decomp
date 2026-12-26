@@ -5590,6 +5590,1086 @@ t6zm_msstore	1403E0E10	matches	src/server/sv_snapshot_send_store.cpp	SV_RateMsec
 t6zm_msstore	1401D0A10	matches	src/client_mp/party_store.cpp	PartyClient_HandleReconnect; the same code as Store MP 1401CECB0 (tools/match/twins.py)
 t6zm_msstore	1401CA4F0	matches	src/client_mp/party_store.cpp	PartyClient_HandleLocalJoinFailed; the same code as Store MP 1401C8A60 (tools/match/twins.py)
 t6mp_msstore	1401B35B0	matches	src/client/cl_upload_stats_store.cpp	CL_UploadStatsForController; tests/differential/test_cl_upload_stats.py
+t6mp_msstore	1403EBDB0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterAll; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBDC0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterSelf; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBDD0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterOtherPlayer; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBDE0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterFriends; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBDF0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterPooled; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBE00	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterUser; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBE10	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterFilms; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBE20	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterClips; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBE30	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterScreenshots; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBE40	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterCustomGames; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBE50	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterEmblems; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBE60	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterBookmarked; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBE70	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterVictories; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBE80	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterHighestRated; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBEA0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterTrending; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBEC0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterStaffPick; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBED0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterClan; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBEE0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterLeagueTeam; tests/differential/test_ui_codtv.py
+t6mp_msstore	1403EBEF0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterIngameStore; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EBF60	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterAll; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EBF70	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterSelf; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EBF80	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterOtherPlayer; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EBF90	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterFriends; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EBFA0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterPooled; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EBFB0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterUser; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EBFC0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterFilms; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EBFD0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterClips; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EBFE0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterScreenshots; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EBFF0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterCustomGames; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EC000	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterEmblems; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EC010	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterBookmarked; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EC020	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterVictories; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EC030	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterHighestRated; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EC050	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterTrending; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EC070	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterStaffPick; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EC080	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterClan; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EC090	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterLeagueTeam; tests/differential/test_ui_codtv.py
+t6zm_msstore	1403EC0A0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterIngameStore; tests/differential/test_ui_codtv.py
+t6mp_msstore	1404A2A50	matches	src/xanim/dobj_store.cpp	DObjGetContents; tests/replay/verify_xanim_queries.py
+t6mp_msstore	1404A7670	matches	src/xanim/xanim_tree_store.cpp	XAnimGetAnimDebugName; tests/replay/verify_xanim_queries.py
+t6mp_msstore	1404AF740	matches	src/xanim/xmodel_query_store.cpp	XModelPrecache; tests/replay/verify_xanim_queries.py
+t6mp_msstore	1404B0D00	matches	src/xanim/xmodel_query_store.cpp	XModelGetLodOutDist; tests/replay/verify_xanim_queries.py
+t6mp_msstore	14046A3E0	matches	src/universal/dvar_conversion_store.cpp	Dvar_IsValidName; tests/replay/verify_dvar_conversion.py
+t6mp_msstore	14046A890	matches	src/universal/dvar_conversion_store.cpp	Dvar_StringToEnum; tests/replay/verify_dvar_conversion.py
+t6mp_msstore	14046ABD0	matches	src/universal/dvar_conversion_store.cpp	Dvar_StringToValue; tests/replay/verify_dvar_conversion.py
+t6mp_msstore	14046D040	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetVec2; tests/replay/verify_dvar_conversion.py
+t6mp_msstore	14046D180	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetString; tests/replay/verify_dvar_conversion.py
+t6mp_msstore	14046D230	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetColor; tests/replay/verify_dvar_conversion.py
+t6mp_msstore	14046D3E0	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetFromStringFromSource; tests/replay/verify_dvar_conversion.py
+t6mp_msstore	14051E680	matches	src/ddl/ddl_buffers_store.cpp	DDL_LoadAssetWithVersion; tests/replay/verify_ddl_buffers.py
+t6mp_msstore	14051E6F0	matches	src/ddl/ddl_buffers_store.cpp	DDL_FixBufferVersion; tests/replay/verify_ddl_buffers.py
+t6mp_msstore	14051E810	matches	src/ddl/ddl_buffers_store.cpp	DDL_ValidateHeader; tests/replay/verify_ddl_buffers.py
+t6mp_msstore	14051EA00	matches	src/ddl/ddl_buffers_store.cpp	DDL_AssociateBufferNonDestructive; tests/replay/verify_ddl_buffers.py
+t6mp_msstore	14051EB10	matches	src/ddl/ddl_buffers_store.cpp	DDL_AssociateBuffer; tests/replay/verify_ddl_buffers.py
+t6mp_msstore	14051EBA0	matches	src/ddl/ddl_buffers_store.cpp	DDL_ResetAndAssociateBuffer; tests/replay/verify_ddl_buffers.py
+t6mp_msstore	14051EC60	matches	src/ddl/ddl_buffers_store.cpp	DDL_BitwiseCopy; tests/replay/verify_ddl_buffers.py
+t6mp_msstore	14051F240	matches	src/ddl/ddl_buffers_store.cpp	DDL_AreStateValuesSame; tests/replay/verify_ddl_buffers.py
+t6mp_msstore	1407EBC60	matches	src/demonware/bd_task_results.cpp	bdRemoteTask_getErrorCode; tests/replay/verify_bd_task_results.py
+t6mp_msstore	1407EBC70	matches	src/demonware/bd_task_results.cpp	bdRemoteTask_getNumResults; tests/replay/verify_bd_task_results.py
+t6mp_msstore	1407EBD40	matches	src/demonware/bd_task_results.cpp	bdRemoteTask_getTotalNumResults; tests/replay/verify_bd_task_results.py
+t6mp_msstore	1407EBD50	matches	src/demonware/bd_task_results.cpp	bdRemoteTask_getTransactionID; tests/replay/verify_bd_task_results.py
+t6mp_msstore	1407EBC80	matches	src/demonware/bd_task_results.cpp	bdRemoteTask_getStatus; tests/replay/verify_bd_task_results.py
+t6mp_msstore	140800B60	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestClient_getErrorCode; tests/replay/verify_bd_task_results.py
+t6mp_msstore	140800B70	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestClient_getStatus; tests/replay/verify_bd_task_results.py
+t6mp_msstore	1407D3D70	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestClient_getUploadResults; tests/replay/verify_bd_task_results.py
+t6mp_msstore	140803070	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestResults_getBandwidth; tests/replay/verify_bd_task_results.py
+t6zm_msstore	1407E97A0	matches	src/demonware/bd_task_results.cpp	bdRemoteTask_getErrorCode; tests/replay/verify_bd_task_results.py
+t6zm_msstore	1407E97B0	matches	src/demonware/bd_task_results.cpp	bdRemoteTask_getNumResults; tests/replay/verify_bd_task_results.py
+t6zm_msstore	1407E9880	matches	src/demonware/bd_task_results.cpp	bdRemoteTask_getTotalNumResults; tests/replay/verify_bd_task_results.py
+t6zm_msstore	1407E9890	matches	src/demonware/bd_task_results.cpp	bdRemoteTask_getTransactionID; tests/replay/verify_bd_task_results.py
+t6zm_msstore	1407E97C0	matches	src/demonware/bd_task_results.cpp	bdRemoteTask_getStatus; tests/replay/verify_bd_task_results.py
+t6zm_msstore	1407FE6A0	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestClient_getErrorCode; tests/replay/verify_bd_task_results.py
+t6zm_msstore	1407FE6B0	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestClient_getStatus; tests/replay/verify_bd_task_results.py
+t6zm_msstore	1407D18B0	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestClient_getUploadResults; tests/replay/verify_bd_task_results.py
+t6zm_msstore	140800BB0	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestResults_getBandwidth; tests/replay/verify_bd_task_results.py
+t6mp_msstore	140464D00	matches	src/universal/com_rotation_store.cpp	AnglesToAxis; tests/replay/verify_rotation.py
+t6mp_msstore	140462D70	matches	src/universal/com_rotation_store.cpp	AxisToAngles; tests/replay/verify_rotation.py
+t6mp_msstore	140463190	matches	src/universal/com_rotation_store.cpp	AxisToQuat; tests/replay/verify_rotation.py
+t6mp_msstore	140241470	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_QuatToSkinMatrix; tests/replay/verify_rotation.py
+t6mp_msstore	1402415D0	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_QuatToInverseSkinMatrix; tests/replay/verify_rotation.py
+t6mp_msstore	140778D90	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_ComposeSkinMatrix; tests/replay/verify_rotation.py
+t6mp_msstore	14031B9C0	matches	src/game/g_vehicle_store.cpp	VEH_GetNextSeat; tests/replay/verify_vehicle_seats.py
+t6mp_msstore	14031D570	matches	src/game/g_vehicle_store.cpp	VEH_GetRadius; tests/replay/verify_vehicle_seats.py
+t6mp_msstore	140327BB0	matches	src/game/g_vehicle_script_cmd_store.cpp	VEH_IsImmune; tests/replay/verify_vehicle_seats.py
+t6mp_msstore	14031CD30	matches	src/game/g_vehicle_store.cpp	VEH_IsSeatOccupied; tests/replay/verify_vehicle_seats.py
+t6mp_msstore	14031CEC0	matches	src/game/g_vehicle_store.cpp	VEH_GetSeatToEnter; tests/replay/verify_vehicle_seats.py
+t6zm_msstore	14031C090	matches	src/game/g_vehicle_store.cpp	VEH_GetNextSeat; tests/replay/verify_vehicle_seats.py
+t6zm_msstore	14031DC40	matches	src/game/g_vehicle_store.cpp	VEH_GetRadius; tests/replay/verify_vehicle_seats.py
+t6zm_msstore	140328280	matches	src/game/g_vehicle_script_cmd_store.cpp	VEH_IsImmune; tests/replay/verify_vehicle_seats.py
+t6zm_msstore	14031D400	matches	src/game/g_vehicle_store.cpp	VEH_IsSeatOccupied; tests/replay/verify_vehicle_seats.py
+t6zm_msstore	14031D590	matches	src/game/g_vehicle_store.cpp	VEH_GetSeatToEnter; tests/replay/verify_vehicle_seats.py
+t6mp_msstore	140471A70	matches	src/universal/q_shared.cpp	ShortNoSwap; tests/differential/test_q_shared.py
+t6zm_msstore	140472760	matches	src/universal/q_shared.cpp	ShortNoSwap; tests/differential/test_q_shared.py
+t6mp_msstore	140471A80	matches	src/universal/q_shared.cpp	LongNoSwap; tests/differential/test_q_shared.py
+t6zm_msstore	140472770	matches	src/universal/q_shared.cpp	LongNoSwap; tests/differential/test_q_shared.py
+t6mp_msstore	1400DEAB0	matches	src/universal/q_shared.cpp	Long64NoSwap; tests/differential/test_q_shared.py
+t6zm_msstore	1400E0AA0	matches	src/universal/q_shared.cpp	Long64NoSwap; tests/differential/test_q_shared.py
+t6mp_msstore	1404199C0	matches	src/ui/ui_menu_stack_store.cpp	Menus_RemoveFromStack; tests/replay/verify_ui_menu_stack.py
+t6mp_msstore	14042E120	matches	src/ui/ui_menu_stack_store.cpp	Menus_AnyFullScreenVisible; tests/replay/verify_ui_menu_stack.py
+t6mp_msstore	140418FA0	matches	src/ui/ui_menu_stack_store.cpp	Item_UpdateAnimation; tests/replay/verify_ui_menu_stack.py
+t6mp_msstore	140418070	matches	src/ui/ui_menu_stack_store.cpp	Menu_RunLeaveFocusScript; tests/replay/verify_ui_menu_stack.py
+t6mp_msstore	140419CF0	matches	src/ui/ui_menu_stack_store.cpp	Menu_CallOnFocusDueToOpen; tests/replay/verify_ui_menu_stack.py
+t6mp_msstore	140419E30	matches	src/ui/ui_menu_stack_store.cpp	Menus_Close; tests/replay/verify_ui_menu_stack.py
+t6mp_msstore	14041A1D0	matches	src/ui/ui_menu_stack_store.cpp	Menus_CloseAll; tests/replay/verify_ui_menu_stack.py
+t6mp_msstore	1403EC480	matches	src/ui/ui_codtv_folder_store.cpp	UI_Codtv_ReadFolder; tests/replay/verify_ui_codtv.py
+t6mp_msstore	1403EC300	matches	src/ui/ui_codtv_folder_store.cpp	UI_Codtv_ReadFolderImage; tests/replay/verify_ui_codtv.py
+t6mp_msstore	1403EBF10	matches	src/ui/ui_codtv_folder_store.cpp	UI_Codtv_ReadFolderContentVideo; tests/replay/verify_ui_codtv.py
+t6zm_msstore	1403EC630	matches	src/ui/ui_codtv_folder_store.cpp	UI_Codtv_ReadFolder; tests/replay/verify_ui_codtv.py
+t6zm_msstore	1403EC4B0	matches	src/ui/ui_codtv_folder_store.cpp	UI_Codtv_ReadFolderImage; tests/replay/verify_ui_codtv.py
+t6zm_msstore	1403EC0C0	matches	src/ui/ui_codtv_folder_store.cpp	UI_Codtv_ReadFolderContentVideo; tests/replay/verify_ui_codtv.py
+t6mp_msstore	1400B4E70	matches	src/botlib/l_precomp_store.cpp	PC_FindHashedDefine; tests/replay/verify_precomp.py
+t6mp_msstore	1400B4F10	matches	src/botlib/l_precomp_store.cpp	PC_FreeDefine; tests/replay/verify_precomp.py
+t6mp_msstore	1400B7D10	matches	src/botlib/l_precomp_store.cpp	UnreadSignToken; tests/replay/verify_precomp.py
+t6mp_msstore	1400B94C0	matches	src/botlib/l_script_store.cpp	PS_ReadToken; tests/replay/verify_precomp.py
+t6mp_msstore	1400B8170	matches	src/botlib/l_precomp_store.cpp	PC_ReadToken; tests/replay/verify_precomp.py
+t6mp_msstore	1400B86F0	matches	src/botlib/l_precomp_store.cpp	PC_ReadLineHandle; tests/replay/verify_precomp.py
+t6zm_msstore	1400B5630	matches	src/botlib/l_precomp_store.cpp	PC_FindHashedDefine; tests/replay/verify_precomp.py
+t6zm_msstore	1400B56D0	matches	src/botlib/l_precomp_store.cpp	PC_FreeDefine; tests/replay/verify_precomp.py
+t6zm_msstore	1400B84D0	matches	src/botlib/l_precomp_store.cpp	UnreadSignToken; tests/replay/verify_precomp.py
+t6zm_msstore	1400B9C80	matches	src/botlib/l_script_store.cpp	PS_ReadToken; tests/replay/verify_precomp.py
+t6zm_msstore	1400B8930	matches	src/botlib/l_precomp_store.cpp	PC_ReadToken; tests/replay/verify_precomp.py
+t6zm_msstore	1400B8EB0	matches	src/botlib/l_precomp_store.cpp	PC_ReadLineHandle; tests/replay/verify_precomp.py
+t6mp_msstore	1403942B0	matches	src/qcommon/com_clients.cpp	Com_LocalClient_GetControllerIndex; tests/replay/verify_client_gamepad.py
+t6mp_msstore	1403942D0	matches	src/qcommon/com_clients.cpp	Com_LocalClient_GetNetworkID; tests/replay/verify_client_gamepad.py
+t6mp_msstore	1403942F0	matches	src/qcommon/com_clients.cpp	Com_LocalClients_GetPrimary; tests/replay/verify_client_gamepad.py
+t6mp_msstore	140394300	matches	src/qcommon/com_clients.cpp	Com_LocalClient_IsPrimary; tests/replay/verify_client_gamepad.py
+t6mp_msstore	1403945F0	matches	src/qcommon/com_clients.cpp	Com_LocalClients_NoneBeingUsed; tests/replay/verify_client_gamepad.py
+t6mp_msstore	140394630	matches	src/qcommon/com_clients.cpp	Com_ControllerIndex_GetLocalClientNum; tests/replay/verify_client_gamepad.py
+t6mp_msstore	140394670	matches	src/qcommon/com_clients.cpp	Com_ControllerIndexes_GetPrimary; tests/replay/verify_client_gamepad.py
+t6mp_msstore	1401A2C30	matches	src/client/cl_gamepad_store.cpp	CL_GamepadAxisValue; tests/replay/verify_client_gamepad.py
+t6mp_msstore	1401A29B0	matches	src/client/cl_gamepad_store.cpp	CL_GamepadGenerateAPad; tests/replay/verify_client_gamepad.py
+t6mp_msstore	1401A2B50	matches	src/client/cl_gamepad_store.cpp	CL_GamepadEvent; tests/replay/verify_client_gamepad.py
+t6zm_msstore	140394680	matches	src/qcommon/com_clients.cpp	Com_LocalClient_GetControllerIndex; tests/replay/verify_client_gamepad.py
+t6zm_msstore	1403946A0	matches	src/qcommon/com_clients.cpp	Com_LocalClient_GetNetworkID; tests/replay/verify_client_gamepad.py
+t6zm_msstore	1403946C0	matches	src/qcommon/com_clients.cpp	Com_LocalClients_GetPrimary; tests/replay/verify_client_gamepad.py
+t6zm_msstore	1403946D0	matches	src/qcommon/com_clients.cpp	Com_LocalClient_IsPrimary; tests/replay/verify_client_gamepad.py
+t6zm_msstore	1403949C0	matches	src/qcommon/com_clients.cpp	Com_LocalClients_NoneBeingUsed; tests/replay/verify_client_gamepad.py
+t6zm_msstore	140394A00	matches	src/qcommon/com_clients.cpp	Com_ControllerIndex_GetLocalClientNum; tests/replay/verify_client_gamepad.py
+t6zm_msstore	140394A40	matches	src/qcommon/com_clients.cpp	Com_ControllerIndexes_GetPrimary; tests/replay/verify_client_gamepad.py
+t6zm_msstore	1401A5AA0	matches	src/client/cl_gamepad_store.cpp	CL_GamepadAxisValue; tests/replay/verify_client_gamepad.py
+t6zm_msstore	1401A5820	matches	src/client/cl_gamepad_store.cpp	CL_GamepadGenerateAPad; tests/replay/verify_client_gamepad.py
+t6zm_msstore	1401A59C0	matches	src/client/cl_gamepad_store.cpp	CL_GamepadEvent; tests/replay/verify_client_gamepad.py
+t6mp_msstore	14071A4E0	matches	src/database/db_asset_registration_store.cpp	Material_RegisterHandle; tests/replay/verify_asset_registration.py
+t6mp_msstore	140725760	matches	src/database/db_asset_registration_store.cpp	R_RegisterLightDef; tests/replay/verify_asset_registration.py
+t6mp_msstore	140109920	matches	src/database/db_asset_registration_store.cpp	Hunk_AllocXModelPrecache; tests/replay/verify_asset_registration.py
+t6mp_msstore	1404A4C40	matches	src/database/db_asset_registration_store.cpp	Hunk_AllocXAnimTreePrecache; tests/replay/verify_asset_registration.py
+t6mp_msstore	1400DE950	matches	src/database/db_asset_registration_store.cpp	CG_RegisterImpactEffects_FastFile; tests/replay/verify_asset_registration.py
+t6mp_msstore	140382E60	matches	src/database/db_asset_registration_store.cpp	CM_LoadMapData_FastFile; tests/replay/verify_asset_registration.py
+t6mp_msstore	140393DE0	matches	src/database/db_asset_registration_store.cpp	Com_LoadWorld_FastFile; tests/replay/verify_asset_registration.py
+t6mp_msstore	140439D60	matches	src/database/db_asset_registration_store.cpp	UI_LoadMenus_FastFile; tests/replay/verify_asset_registration.py
+t6mp_msstore	1404BD5D0	matches	src/database/db_asset_registration_store.cpp	DestructibleDefPrecache_FastFile; tests/replay/verify_asset_registration.py
+t6mp_msstore	1404DB8C0	matches	src/database/db_asset_registration_store.cpp	PhysPreset_Register_FastFile; tests/replay/verify_asset_registration.py
+t6mp_msstore	1404E8F10	matches	src/database/db_asset_registration_store.cpp	Tracer_Register_FastFile; tests/replay/verify_asset_registration.py
+t6mp_msstore	140651A00	matches	src/database/db_asset_registration_store.cpp	BG_LoadWeaponVariantDef_FastFile; tests/replay/verify_asset_registration.py
+t6zm_msstore	140718090	matches	src/database/db_asset_registration_store.cpp	Material_RegisterHandle; tests/replay/verify_asset_registration.py
+t6zm_msstore	140723310	matches	src/database/db_asset_registration_store.cpp	R_RegisterLightDef; tests/replay/verify_asset_registration.py
+t6zm_msstore	14010C0D0	matches	src/database/db_asset_registration_store.cpp	Hunk_AllocXModelPrecache; tests/replay/verify_asset_registration.py
+t6zm_msstore	1404A58D0	matches	src/database/db_asset_registration_store.cpp	Hunk_AllocXAnimTreePrecache; tests/replay/verify_asset_registration.py
+t6zm_msstore	1400E0940	matches	src/database/db_asset_registration_store.cpp	CG_RegisterImpactEffects_FastFile; tests/replay/verify_asset_registration.py
+t6zm_msstore	140383230	matches	src/database/db_asset_registration_store.cpp	CM_LoadMapData_FastFile; tests/replay/verify_asset_registration.py
+t6zm_msstore	1403941B0	matches	src/database/db_asset_registration_store.cpp	Com_LoadWorld_FastFile; tests/replay/verify_asset_registration.py
+t6zm_msstore	14043B110	matches	src/database/db_asset_registration_store.cpp	UI_LoadMenus_FastFile; tests/replay/verify_asset_registration.py
+t6zm_msstore	1404BE2D0	matches	src/database/db_asset_registration_store.cpp	DestructibleDefPrecache_FastFile; tests/replay/verify_asset_registration.py
+t6zm_msstore	1404DC5B0	matches	src/database/db_asset_registration_store.cpp	PhysPreset_Register_FastFile; tests/replay/verify_asset_registration.py
+t6zm_msstore	1404E9CB0	matches	src/database/db_asset_registration_store.cpp	Tracer_Register_FastFile; tests/replay/verify_asset_registration.py
+t6zm_msstore	14064F220	matches	src/database/db_asset_registration_store.cpp	BG_LoadWeaponVariantDef_FastFile; tests/replay/verify_asset_registration.py
+t6mp_msstore	14057E5E0	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetStats; tests/replay/verify_live_fileshare.py
+t6mp_msstore	14057E740	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetVoteStats; tests/replay/verify_live_fileshare.py
+t6mp_msstore	14057E4E0	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetVoteStatsFailure; tests/replay/verify_live_fileshare.py
+t6mp_msstore	14057E5C0	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetViewStatsFailure; tests/replay/verify_live_fileshare.py
+t6mp_msstore	14057E7B0	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetSlotDataSuccess; tests/replay/verify_live_fileshare.py
+t6mp_msstore	14057E810	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetSlotDataFailure; tests/replay/verify_live_fileshare.py
+t6mp_msstore	14057E830	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetSlotData; tests/replay/verify_live_fileshare.py
+t6zm_msstore	14057F790	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetStats; tests/replay/verify_live_fileshare.py
+t6zm_msstore	14057F8F0	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetVoteStats; tests/replay/verify_live_fileshare.py
+t6zm_msstore	14057F690	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetVoteStatsFailure; tests/replay/verify_live_fileshare.py
+t6zm_msstore	14057F770	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetViewStatsFailure; tests/replay/verify_live_fileshare.py
+t6zm_msstore	14057F960	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetSlotDataSuccess; tests/replay/verify_live_fileshare.py
+t6zm_msstore	14057F9C0	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetSlotDataFailure; tests/replay/verify_live_fileshare.py
+t6zm_msstore	14057F9E0	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetSlotData; tests/replay/verify_live_fileshare.py
+t6zm_msstore	14057F6B0	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetViewStatsSuccess; tests/replay/verify_live_fileshare.py
+t6zm_msstore	14041ACE0	matches	src/ui/ui_menu_stack_store.cpp	Menus_RemoveFromStack; tests/replay/verify_ui_menu_stack.py
+t6zm_msstore	14042F440	matches	src/ui/ui_menu_stack_store.cpp	Menus_AnyFullScreenVisible; tests/replay/verify_ui_menu_stack.py
+t6zm_msstore	14041A2C0	matches	src/ui/ui_menu_stack_store.cpp	Item_UpdateAnimation; tests/replay/verify_ui_menu_stack.py
+t6zm_msstore	140419390	matches	src/ui/ui_menu_stack_store.cpp	Menu_RunLeaveFocusScript; tests/replay/verify_ui_menu_stack.py
+t6zm_msstore	14041B010	matches	src/ui/ui_menu_stack_store.cpp	Menu_CallOnFocusDueToOpen; tests/replay/verify_ui_menu_stack.py
+t6zm_msstore	14041B150	matches	src/ui/ui_menu_stack_store.cpp	Menus_Close; tests/replay/verify_ui_menu_stack.py
+t6zm_msstore	14041B4F0	matches	src/ui/ui_menu_stack_store.cpp	Menus_CloseAll; tests/replay/verify_ui_menu_stack.py
+t6zm_msstore	1404659F0	matches	src/universal/com_rotation_store.cpp	AnglesToAxis; tests/replay/verify_rotation.py
+t6zm_msstore	140463A60	matches	src/universal/com_rotation_store.cpp	AxisToAngles; tests/replay/verify_rotation.py
+t6zm_msstore	140463E80	matches	src/universal/com_rotation_store.cpp	AxisToQuat; tests/replay/verify_rotation.py
+t6zm_msstore	14023FC40	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_QuatToSkinMatrix; tests/replay/verify_rotation.py
+t6zm_msstore	14023FDA0	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_QuatToInverseSkinMatrix; tests/replay/verify_rotation.py
+t6zm_msstore	1407768D0	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_ComposeSkinMatrix; tests/replay/verify_rotation.py
+t6zm_msstore	14046B0D0	matches	src/universal/dvar_conversion_store.cpp	Dvar_IsValidName; tests/replay/verify_dvar_conversion.py
+t6zm_msstore	14046B580	matches	src/universal/dvar_conversion_store.cpp	Dvar_StringToEnum; tests/replay/verify_dvar_conversion.py
+t6zm_msstore	14046B8C0	matches	src/universal/dvar_conversion_store.cpp	Dvar_StringToValue; tests/replay/verify_dvar_conversion.py
+t6zm_msstore	14046DE70	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetString; tests/replay/verify_dvar_conversion.py
+t6zm_msstore	14046E0D0	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetFromStringFromSource; tests/replay/verify_dvar_conversion.py
+t6zm_msstore	14046DD30	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetVec2; tests/replay/verify_dvar_conversion.py
+t6zm_msstore	14046DF20	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetColor; tests/replay/verify_dvar_conversion.py
+t6mp_msstore	14050AB10	matches	src/clientscript/cscr_stringlist_store.cpp	SL_FindLowercaseString; tests/replay/verify_cscr_stringlist.py
+t6mp_msstore	14050B540	matches	src/clientscript/cscr_stringlist_store.cpp	Scr_SetString; tests/replay/verify_cscr_stringlist.py
+t6mp_msstore	14050B5F0	matches	src/clientscript/cscr_stringlist_store.cpp	Scr_SetStringFromCharString; tests/replay/verify_cscr_stringlist.py
+t6mp_msstore	14050B6A0	matches	src/clientscript/cscr_stringlist_store.cpp	SL_GetStringForInt; tests/replay/verify_cscr_stringlist.py
+t6mp_msstore	14050B760	matches	src/clientscript/cscr_stringlist_store.cpp	SL_GetStringForVector; tests/replay/verify_cscr_stringlist.py
+t6zm_msstore	14050BCA0	matches	src/clientscript/cscr_stringlist_store.cpp	SL_FindLowercaseString; tests/replay/verify_cscr_stringlist.py
+t6zm_msstore	14050C6D0	matches	src/clientscript/cscr_stringlist_store.cpp	Scr_SetString; tests/replay/verify_cscr_stringlist.py
+t6zm_msstore	14050C780	matches	src/clientscript/cscr_stringlist_store.cpp	Scr_SetStringFromCharString; tests/replay/verify_cscr_stringlist.py
+t6zm_msstore	14050C830	matches	src/clientscript/cscr_stringlist_store.cpp	SL_GetStringForInt; tests/replay/verify_cscr_stringlist.py
+t6zm_msstore	14050C8F0	matches	src/clientscript/cscr_stringlist_store.cpp	SL_GetStringForVector; tests/replay/verify_cscr_stringlist.py
+t6mp_msstore	1400F2040	matches	src/gfx_d3d/r_utils_store.cpp	R_ConvertColorToBytes; tests/replay/verify_renderer_packing.py
+t6mp_msstore	1407607E0	matches	src/gfx_d3d/rb_dof_equation_store.cpp	RB_GetSceneDepthOfFieldEquation; tests/replay/verify_renderer_packing.py
+t6mp_msstore	140746780	matches	src/gfx_d3d/r_model_lighting_sample.cpp	R_ConvertModelLightingSample; tests/replay/verify_renderer_packing.py
+t6zm_msstore	1400F47A0	matches	src/gfx_d3d/r_utils_store.cpp	R_ConvertColorToBytes; tests/replay/verify_renderer_packing.py
+t6zm_msstore	14075E320	matches	src/gfx_d3d/rb_dof_equation_store.cpp	RB_GetSceneDepthOfFieldEquation; tests/replay/verify_renderer_packing.py
+t6zm_msstore	1407442C0	matches	src/gfx_d3d/r_model_lighting_sample.cpp	R_ConvertModelLightingSample; tests/replay/verify_renderer_packing.py
+t6mp_msstore	140652700	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetAmmoPlayerMax; tests/replay/verify_weapon_ammo.py
+t6mp_msstore	140652860	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetMaxPickupableAmmo; tests/replay/verify_weapon_ammo.py
+t6mp_msstore	140652B10	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetTotalAmmoReserve; tests/replay/verify_weapon_ammo.py
+t6mp_msstore	140652D70	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_WeaponAmmo; tests/replay/verify_weapon_ammo.py
+t6mp_msstore	1406531D0	matches	src/bgame/bg_weapons_ammo_store.cpp	PM_WeaponUseAmmo; tests/replay/verify_weapon_ammo.py
+t6zm_msstore	14064FF20	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetAmmoPlayerMax; tests/replay/verify_weapon_ammo.py
+t6zm_msstore	140650080	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetMaxPickupableAmmo; tests/replay/verify_weapon_ammo.py
+t6zm_msstore	140650330	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetTotalAmmoReserve; tests/replay/verify_weapon_ammo.py
+t6zm_msstore	140650590	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_WeaponAmmo; tests/replay/verify_weapon_ammo.py
+t6zm_msstore	1406509F0	matches	src/bgame/bg_weapons_ammo_store.cpp	PM_WeaponUseAmmo; tests/replay/verify_weapon_ammo.py
+t6zm_msstore	1404A36E0	matches	src/xanim/dobj_store.cpp	DObjGetContents; the same code as Store MP 1404A2A50 (tools/match/twins.py)
+t6zm_msstore	1404A8300	matches	src/xanim/xanim_tree_store.cpp	XAnimGetAnimDebugName; the same code as Store MP 1404A7670 (tools/match/twins.py)
+t6zm_msstore	1404B03D0	matches	src/xanim/xmodel_query_store.cpp	XModelPrecache; the same code as Store MP 1404AF740 (tools/match/twins.py)
+t6zm_msstore	14051F810	matches	src/ddl/ddl_buffers_store.cpp	DDL_LoadAssetWithVersion; the same code as Store MP 14051E680 (tools/match/twins.py)
+t6zm_msstore	14051F880	matches	src/ddl/ddl_buffers_store.cpp	DDL_FixBufferVersion; the same code as Store MP 14051E6F0 (tools/match/twins.py)
+t6zm_msstore	14051F9A0	matches	src/ddl/ddl_buffers_store.cpp	DDL_ValidateHeader; the same code as Store MP 14051E810 (tools/match/twins.py)
+t6zm_msstore	14051FB90	matches	src/ddl/ddl_buffers_store.cpp	DDL_AssociateBufferNonDestructive; the same code as Store MP 14051EA00 (tools/match/twins.py)
+t6zm_msstore	14051FCA0	matches	src/ddl/ddl_buffers_store.cpp	DDL_AssociateBuffer; the same code as Store MP 14051EB10 (tools/match/twins.py)
+t6zm_msstore	14051FD30	matches	src/ddl/ddl_buffers_store.cpp	DDL_ResetAndAssociateBuffer; the same code as Store MP 14051EBA0 (tools/match/twins.py)
+t6zm_msstore	14051FDF0	matches	src/ddl/ddl_buffers_store.cpp	DDL_BitwiseCopy; the same code as Store MP 14051EC60 (tools/match/twins.py)
+t6zm_msstore	1405203D0	matches	src/ddl/ddl_buffers_store.cpp	DDL_AreStateValuesSame; the same code as Store MP 14051F240 (tools/match/twins.py)
+t6zm_msstore	1407CE4D0	matches	src/demonware/bd_platform_socket.cpp	BdGetHostByName; the same code as Store MP 1407D0990 (tools/match/twins.py)
+t6mp_msstore	14050C380	matches	src/clientscript/cscr_variable_lookup_store.cpp	FindVariable; tests/replay/verify_cscr_variable_lookup.py
+t6mp_msstore	14050C750	matches	src/clientscript/cscr_variable_lookup_store.cpp	GetNewVariableIndexReverseInternal; tests/replay/verify_cscr_variable_lookup.py
+t6mp_msstore	14050C830	matches	src/clientscript/cscr_variable_lookup_store.cpp	GetVariable; tests/replay/verify_cscr_variable_lookup.py
+t6mp_msstore	140510420	matches	src/clientscript/cscr_variable_lookup_store.cpp	FindEntityId; tests/replay/verify_cscr_variable_lookup.py
+t6zm_msstore	14050D510	matches	src/clientscript/cscr_variable_lookup_store.cpp	FindVariable; tests/replay/verify_cscr_variable_lookup.py
+t6zm_msstore	14050D8E0	matches	src/clientscript/cscr_variable_lookup_store.cpp	GetNewVariableIndexReverseInternal; tests/replay/verify_cscr_variable_lookup.py
+t6zm_msstore	14050D9C0	matches	src/clientscript/cscr_variable_lookup_store.cpp	GetVariable; tests/replay/verify_cscr_variable_lookup.py
+t6zm_msstore	1405115B0	matches	src/clientscript/cscr_variable_lookup_store.cpp	FindEntityId; tests/replay/verify_cscr_variable_lookup.py
+t6sp_msstore	1400D2A80	matches	src/botlib/l_precomp_store.cpp	PC_FindHashedDefine; the same code as Store MP 1400B4E70 (tools/match/twins.py)
+t6sp_msstore	1400D2B20	matches	src/botlib/l_precomp_store.cpp	PC_FreeDefine; the same code as Store MP 1400B4F10 (tools/match/twins.py)
+t6sp_msstore	1400D5920	matches	src/botlib/l_precomp_store.cpp	UnreadSignToken; the same code as Store MP 1400B7D10 (tools/match/twins.py)
+t6sp_msstore	1400D5D80	matches	src/botlib/l_precomp_store.cpp	PC_ReadToken; the same code as Store MP 1400B8170 (tools/match/twins.py)
+t6sp_msstore	1400D6300	matches	src/botlib/l_precomp_store.cpp	PC_ReadLineHandle; the same code as Store MP 1400B86F0 (tools/match/twins.py)
+t6sp_msstore	1400D70D0	matches	src/botlib/l_script_store.cpp	PS_ReadToken; the same code as Store MP 1400B94C0 (tools/match/twins.py)
+t6sp_msstore	1400FCE70	matches	src/database/db_asset_registration_store.cpp	CG_RegisterImpactEffects_FastFile; the same code as Store MP 1400DE950 (tools/match/twins.py)
+t6sp_msstore	140095270	matches	src/universal/q_shared.cpp	Long64NoSwap; the same code as Store MP 1400DEAB0 (tools/match/twins.py)
+t6sp_msstore	1401F17F0	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_QuatToSkinMatrix; the same code as Store MP 140241470 (tools/match/twins.py)
+t6sp_msstore	1401F1950	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_QuatToInverseSkinMatrix; the same code as Store MP 1402415D0 (tools/match/twins.py)
+t6sp_msstore	1402D20A0	matches	src/game/g_vehicle_store.cpp	VEH_GetNextSeat; the same code as Store MP 14031B9C0 (tools/match/twins.py)
+t6sp_msstore	14034DB50	matches	src/database/db_asset_registration_store.cpp	CM_LoadMapData_FastFile; the same code as Store MP 140382E60 (tools/match/twins.py)
+t6sp_msstore	14035EA40	matches	src/database/db_asset_registration_store.cpp	Com_LoadWorld_FastFile; the same code as Store MP 140393DE0 (tools/match/twins.py)
+t6sp_msstore	14035ED80	matches	src/qcommon/com_clients.cpp	Com_LocalClient_GetControllerIndex; the same code as Store MP 1403942B0 (tools/match/twins.py)
+t6sp_msstore	1403A9740	matches	src/ui/ui_menu_stack_store.cpp	Menu_RunLeaveFocusScript; the same code as Store MP 140418070 (tools/match/twins.py)
+t6sp_msstore	1403AA670	matches	src/ui/ui_menu_stack_store.cpp	Item_UpdateAnimation; the same code as Store MP 140418FA0 (tools/match/twins.py)
+t6sp_msstore	1403AADE0	matches	src/ui/ui_menu_stack_store.cpp	Menus_RemoveFromStack; the same code as Store MP 1404199C0 (tools/match/twins.py)
+t6sp_msstore	1403AB270	matches	src/ui/ui_menu_stack_store.cpp	Menus_Close; the same code as Store MP 140419E30 (tools/match/twins.py)
+t6sp_msstore	1403CD490	matches	src/database/db_asset_registration_store.cpp	UI_LoadMenus_FastFile; the same code as Store MP 140439D60 (tools/match/twins.py)
+t6sp_msstore	1403F2590	matches	src/universal/com_rotation_store.cpp	AxisToAngles; the same code as Store MP 140462D70 (tools/match/twins.py)
+t6sp_msstore	1403F29B0	matches	src/universal/com_rotation_store.cpp	AxisToQuat; the same code as Store MP 140463190 (tools/match/twins.py)
+t6sp_msstore	1403F4520	matches	src/universal/com_rotation_store.cpp	AnglesToAxis; the same code as Store MP 140464D00 (tools/match/twins.py)
+t6sp_msstore	1403F9FF0	matches	src/universal/dvar_conversion_store.cpp	Dvar_StringToEnum; the same code as Store MP 14046A890 (tools/match/twins.py)
+t6sp_msstore	1403FC1E0	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetString; the same code as Store MP 14046D180 (tools/match/twins.py)
+t6sp_msstore	1403FC4B0	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetFromStringFromSource; the same code as Store MP 14046D3E0 (tools/match/twins.py)
+t6sp_msstore	140400EA0	matches	src/universal/q_shared.cpp	ShortNoSwap; the same code as Store MP 140471A70 (tools/match/twins.py)
+t6sp_msstore	140400EB0	matches	src/universal/q_shared.cpp	LongNoSwap; the same code as Store MP 140471A80 (tools/match/twins.py)
+t6sp_msstore	14040AF30	matches	src/win32/win_main_store.cpp	Sys_FindInfo; the same code as Store MP 14049AF90 (tools/match/twins.py)
+t6sp_msstore	140420890	matches	src/xanim/dobj_store.cpp	DObjGetContents; the same code as Store MP 1404A2A50 (tools/match/twins.py)
+t6sp_msstore	1404229C0	matches	src/database/db_asset_registration_store.cpp	Hunk_AllocXAnimTreePrecache; the same code as Store MP 1404A4C40 (tools/match/twins.py)
+t6sp_msstore	140425700	matches	src/xanim/xanim_tree_store.cpp	XAnimGetAnimDebugName; the same code as Store MP 1404A7670 (tools/match/twins.py)
+t6sp_msstore	14042DCE0	matches	src/xanim/xmodel_query_store.cpp	XModelPrecache; the same code as Store MP 1404AF740 (tools/match/twins.py)
+t6sp_msstore	1403219B0	matches	src/database/db_asset_registration_store.cpp	DestructibleDefPrecache_FastFile; the same code as Store MP 1404BD5D0 (tools/match/twins.py)
+t6sp_msstore	140347BA0	matches	src/database/db_asset_registration_store.cpp	PhysPreset_Register_FastFile; the same code as Store MP 1404DB8C0 (tools/match/twins.py)
+t6sp_msstore	14059AD00	matches	src/database/db_asset_registration_store.cpp	Tracer_Register_FastFile; the same code as Store MP 1404E8F10 (tools/match/twins.py)
+t6sp_msstore	140529000	matches	src/ddl/ddl_buffers_store.cpp	DDL_LoadAssetWithVersion; the same code as Store MP 14051E680 (tools/match/twins.py)
+t6sp_msstore	140529070	matches	src/ddl/ddl_buffers_store.cpp	DDL_FixBufferVersion; the same code as Store MP 14051E6F0 (tools/match/twins.py)
+t6sp_msstore	140529190	matches	src/ddl/ddl_buffers_store.cpp	DDL_ValidateHeader; the same code as Store MP 14051E810 (tools/match/twins.py)
+t6sp_msstore	140529380	matches	src/ddl/ddl_buffers_store.cpp	DDL_AssociateBufferNonDestructive; the same code as Store MP 14051EA00 (tools/match/twins.py)
+t6sp_msstore	140529490	matches	src/ddl/ddl_buffers_store.cpp	DDL_AssociateBuffer; the same code as Store MP 14051EB10 (tools/match/twins.py)
+t6sp_msstore	140529520	matches	src/ddl/ddl_buffers_store.cpp	DDL_ResetAndAssociateBuffer; the same code as Store MP 14051EBA0 (tools/match/twins.py)
+t6sp_msstore	140529670	matches	src/ddl/ddl_buffers_store.cpp	DDL_BitwiseCopy; the same code as Store MP 14051EC60 (tools/match/twins.py)
+t6sp_msstore	1400C2B20	matches	src/database/db_asset_registration_store.cpp	BG_LoadWeaponVariantDef_FastFile; the same code as Store MP 140651A00 (tools/match/twins.py)
+t6sp_msstore	1405BE6F0	matches	src/gfx_d3d/rb_draw3d_store.cpp	R_DrawEmissiveFX; the same code as Store MP 140717A30 (tools/match/twins.py)
+t6sp_msstore	1405BE9F0	matches	src/gfx_d3d/rb_draw3d_store.cpp	RB_SonarRenderToTexture; the same code as Store MP 140717D30 (tools/match/twins.py)
+t6sp_msstore	1405BEDD0	matches	src/gfx_d3d/rb_draw3d_store.cpp	RB_DrawWaypoints; the same code as Store MP 140718220 (tools/match/twins.py)
+t6sp_msstore	1405BFF00	matches	src/gfx_d3d/rb_draw3d_store.cpp	R_SetAndClearSceneTarget; the same code as Store MP 140719390 (tools/match/twins.py)
+t6sp_msstore	1405C1050	matches	src/database/db_asset_registration_store.cpp	Material_RegisterHandle; the same code as Store MP 14071A4E0 (tools/match/twins.py)
+t6sp_msstore	1405C3090	matches	src/gfx_d3d/r_rendercmds_store.cpp	R_FreeRenderBuffers; the same code as Store MP 14071B610 (tools/match/twins.py)
+t6sp_msstore	1405C3300	matches	src/gfx_d3d/r_rendercmds.cpp	R_ToggleSmpFrameCmd; the same code as Store MP 14071B880 (tools/match/twins.py)
+t6sp_msstore	1405E3E80	matches	src/database/db_asset_registration_store.cpp	R_RegisterLightDef; the same code as Store MP 140725760 (tools/match/twins.py)
+t6sp_msstore	14061E9F0	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_ComposeSkinMatrix; the same code as Store MP 140778D90 (tools/match/twins.py)
+t6sp_msstore	140675DF0	matches	src/demonware/bd_platform_socket.cpp	BdGetHostByName; the same code as Store MP 1407D0990 (tools/match/twins.py)
+t6sp_msstore	140679050	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestClient_getUploadResults; the same code as Store MP 1407D3D70 (tools/match/twins.py)
+t6sp_msstore	140691450	matches	src/demonware/bd_task_results.cpp	bdRemoteTask_getErrorCode; the same code as Store MP 1407EBC60 (tools/match/twins.py)
+t6sp_msstore	140691460	matches	src/demonware/bd_task_results.cpp	bdRemoteTask_getNumResults; the same code as Store MP 1407EBC70 (tools/match/twins.py)
+t6sp_msstore	140691470	matches	src/demonware/bd_task_results.cpp	bdRemoteTask_getStatus; the same code as Store MP 1407EBC80 (tools/match/twins.py)
+t6sp_msstore	140691530	matches	src/demonware/bd_task_results.cpp	bdRemoteTask_getTotalNumResults; the same code as Store MP 1407EBD40 (tools/match/twins.py)
+t6sp_msstore	140691540	matches	src/demonware/bd_task_results.cpp	bdRemoteTask_getTransactionID; the same code as Store MP 1407EBD50 (tools/match/twins.py)
+t6sp_msstore	140698F20	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestClient_getErrorCode; the same code as Store MP 140800B60 (tools/match/twins.py)
+t6sp_msstore	140698F30	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestClient_getStatus; the same code as Store MP 140800B70 (tools/match/twins.py)
+t6sp_msstore	14069B430	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestResults_getBandwidth; the same code as Store MP 140803070 (tools/match/twins.py)
+t6mp_msstore	140510120	matches	src/clientscript/cscr_variable_class_store.cpp	Scr_RemoveClassMap; tests/replay/verify_cscr_variable_class.py
+t6mp_msstore	1405101C0	matches	src/clientscript/cscr_variable_class_store.cpp	Scr_AddClassField; tests/replay/verify_cscr_variable_class.py
+t6mp_msstore	140510300	matches	src/clientscript/cscr_variable_class_store.cpp	Scr_GetOffset; tests/replay/verify_cscr_variable_class.py
+t6zm_msstore	1405112B0	matches	src/clientscript/cscr_variable_class_store.cpp	Scr_RemoveClassMap; tests/replay/verify_cscr_variable_class.py
+t6zm_msstore	140511350	matches	src/clientscript/cscr_variable_class_store.cpp	Scr_AddClassField; tests/replay/verify_cscr_variable_class.py
+t6zm_msstore	140511490	matches	src/clientscript/cscr_variable_class_store.cpp	Scr_GetOffset; tests/replay/verify_cscr_variable_class.py
+t6mp_msstore	14061F900	matches	src/bgame/bg_misc_store.cpp	BG_EvaluateTrajectory; tests/replay/verify_trajectory.py
+t6mp_msstore	14061FE80	matches	src/bgame/bg_misc_store.cpp	BG_EvaluateTrajectoryDelta; tests/replay/verify_trajectory.py
+t6mp_msstore	140620160	matches	src/bgame/bg_misc_store.cpp	BG_ValidateOrigin; tests/replay/verify_trajectory.py
+t6zm_msstore	14061F160	matches	src/bgame/bg_misc_store.cpp	BG_EvaluateTrajectory; tests/replay/verify_trajectory.py
+t6zm_msstore	14061F6E0	matches	src/bgame/bg_misc_store.cpp	BG_EvaluateTrajectoryDelta; tests/replay/verify_trajectory.py
+t6zm_msstore	14061F9C0	matches	src/bgame/bg_misc_store.cpp	BG_ValidateOrigin; tests/replay/verify_trajectory.py
+t6mp_msstore	14057B8F0	matches	src/live/live_eventaccumulator_store.cpp	jsonWriter::beginObject; tests/replay/verify_event_writer.py
+t6mp_msstore	14057B960	matches	src/live/live_eventaccumulator_store.cpp	jsonWriter::terminate; tests/replay/verify_event_writer.py
+t6mp_msstore	14057BA00	matches	src/live/live_eventaccumulator_store.cpp	jsonWriter::checkJSON; tests/replay/verify_event_writer.py
+t6mp_msstore	14057BA80	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::validConfig; tests/replay/verify_event_writer.py
+t6mp_msstore	14057BB00	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::writeCategoryValue; tests/replay/verify_event_writer.py
+t6mp_msstore	140760070	matches	src/gfx_d3d/rb_compositefx.cpp	RB_FlameFX; tests/replay/verify_compositefx.py
+t6mp_msstore	140760360	matches	src/gfx_d3d/rb_compositefx.cpp	RB_ElectrifiedFX; tests/replay/verify_compositefx.py
+t6mp_msstore	1407605A0	matches	src/gfx_d3d/rb_compositefx.cpp	RB_TransportedFX; tests/replay/verify_compositefx.py
+t6mp_msstore	14075F5A0	matches	src/gfx_d3d/rb_compositefx.cpp	RB_PoisonFX; tests/replay/verify_compositefx.py
+t6zm_msstore	14075DBB0	matches	src/gfx_d3d/rb_compositefx.cpp	RB_FlameFX; tests/replay/verify_compositefx.py
+t6zm_msstore	14075DEA0	matches	src/gfx_d3d/rb_compositefx.cpp	RB_ElectrifiedFX; tests/replay/verify_compositefx.py
+t6zm_msstore	14075E0E0	matches	src/gfx_d3d/rb_compositefx.cpp	RB_TransportedFX; tests/replay/verify_compositefx.py
+t6zm_msstore	14075D0E0	matches	src/gfx_d3d/rb_compositefx.cpp	RB_PoisonFX; tests/replay/verify_compositefx.py
+t6mp_msstore	140129C40	matches	src/clientscript/cscr_variable_remove_store.cpp	RemoveRefToValue; tests/replay/verify_cscr_variable_remove.py
+t6mp_msstore	14050C920	matches	src/clientscript/cscr_variable_remove_store.cpp	FreeChildValuePart1; tests/replay/verify_cscr_variable_remove.py
+t6mp_msstore	14050CAB0	matches	src/clientscript/cscr_variable_remove_store.cpp	RemoveVariableValue; tests/replay/verify_cscr_variable_remove.py
+t6mp_msstore	14050CBB0	matches	src/clientscript/cscr_variable_remove_store.cpp	ClearObjectInternal; tests/replay/verify_cscr_variable_remove.py
+t6mp_msstore	14050CCA0	matches	src/clientscript/cscr_variable_remove_store.cpp	ClearObject; tests/replay/verify_cscr_variable_remove.py
+t6zm_msstore	14012C570	matches	src/clientscript/cscr_variable_remove_store.cpp	RemoveRefToValue; tests/replay/verify_cscr_variable_remove.py
+t6zm_msstore	14050DAB0	matches	src/clientscript/cscr_variable_remove_store.cpp	FreeChildValuePart1; tests/replay/verify_cscr_variable_remove.py
+t6zm_msstore	14050DC40	matches	src/clientscript/cscr_variable_remove_store.cpp	RemoveVariableValue; tests/replay/verify_cscr_variable_remove.py
+t6zm_msstore	14050DD40	matches	src/clientscript/cscr_variable_remove_store.cpp	ClearObjectInternal; tests/replay/verify_cscr_variable_remove.py
+t6zm_msstore	14050DE30	matches	src/clientscript/cscr_variable_remove_store.cpp	ClearObject; tests/replay/verify_cscr_variable_remove.py
+t6mp_msstore	140651E10	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_SetupWeaponAttachmentsAmmoIndexes; tests/replay/verify_weapon_ammo.py
+t6mp_msstore	1406522E0	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_SetupWeaponAttachmentsClipIndexes; tests/replay/verify_weapon_ammo.py
+t6zm_msstore	14064F630	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_SetupWeaponAttachmentsAmmoIndexes; tests/replay/verify_weapon_ammo.py
+t6zm_msstore	14064FB00	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_SetupWeaponAttachmentsClipIndexes; tests/replay/verify_weapon_ammo.py
+t6mp_msstore	14057BC20	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::endMatch; tests/replay/verify_event_writer.py
+t6mp_msstore	14057BD80	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::endCategory; tests/replay/verify_event_writer.py
+t6mp_msstore	140463BB0	matches	src/universal/com_math_color_store.cpp	colorTempToXYZ; tests/replay/verify_color_matrix.py
+t6mp_msstore	140463D50	matches	src/universal/com_math_color_store.cpp	colorTempMatrix; tests/replay/verify_color_matrix.py
+t6mp_msstore	1404645C0	matches	src/universal/com_math_color_store.cpp	colorHueMatrix; tests/replay/verify_color_matrix.py
+t6zm_msstore	1404648A0	matches	src/universal/com_math_color_store.cpp	colorTempToXYZ; tests/replay/verify_color_matrix.py
+t6zm_msstore	140464A40	matches	src/universal/com_math_color_store.cpp	colorTempMatrix; tests/replay/verify_color_matrix.py
+t6zm_msstore	1404652B0	matches	src/universal/com_math_color_store.cpp	colorHueMatrix; tests/replay/verify_color_matrix.py
+t6mp_msstore	14065A6E0	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsSharedAmmo; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065A7C0	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsSegmentedReload; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065A8D0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetMMSMaxDist; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065B8C0	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsAltWeaponAdsOnly; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065BA60	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetADSTransTimeScales; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065C170	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetFirstRaiseTime; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065C350	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetAltDropTime; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065C440	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetReloadAmmoAdd; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065C600	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetOverlayMaterial; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065C900	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsBaseWeaponAttachmentDisabled; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065C9E0	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsBaseWeaponClipAttachmentDisabled; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065CAC0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetClipWorldModel; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065CBA0	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsOverridingBaseWeaponAttachmentOffsets; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	140657DD0	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsSharedAmmo; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	140657EB0	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsSegmentedReload; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	140657FC0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetMMSMaxDist; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	140658FB0	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsAltWeaponAdsOnly; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	140659150	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetADSTransTimeScales; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	140659860	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetFirstRaiseTime; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	140659A40	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetAltDropTime; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	140659B30	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetReloadAmmoAdd; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	140659CF0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetOverlayMaterial; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	140659FF0	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsBaseWeaponAttachmentDisabled; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	14065A0D0	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsBaseWeaponClipAttachmentDisabled; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	14065A1B0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetClipWorldModel; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	14065A290	matches	src/bgame/bg_weapons_util_store.cpp	BG_IsOverridingBaseWeaponAttachmentOffsets; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	140465D00	matches	src/clientscript/cscr_variable_pointer_store.cpp	Store_ScriptPointerIndex; tests/replay/verify_cscr_variable_pointer.py
+t6mp_msstore	140129A70	matches	src/clientscript/cscr_variable_pointer_store.cpp	AddRefToValue; tests/replay/verify_cscr_variable_pointer.py
+t6zm_msstore	1404669F0	matches	src/clientscript/cscr_variable_pointer_store.cpp	Store_ScriptPointerIndex; tests/replay/verify_cscr_variable_pointer.py
+t6zm_msstore	14012C3A0	matches	src/clientscript/cscr_variable_pointer_store.cpp	AddRefToValue; tests/replay/verify_cscr_variable_pointer.py
+t6mp_msstore	14057C1A0	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::canFlush; tests/replay/verify_event_flush.py
+t6mp_msstore	140504F70	matches	src/clientscript/cscr_main_store.cpp	Scr_GetGenericField; tests/replay/verify_cscr_main.py
+t6mp_msstore	140505280	matches	src/clientscript/cscr_main_store.cpp	Scr_SetGenericField; tests/replay/verify_cscr_main.py
+t6zm_msstore	140506100	matches	src/clientscript/cscr_main_store.cpp	Scr_GetGenericField; tests/replay/verify_cscr_main.py
+t6zm_msstore	140506410	matches	src/clientscript/cscr_main_store.cpp	Scr_SetGenericField; tests/replay/verify_cscr_main.py
+t6mp_msstore	140652E20	matches	src/bgame/bg_weapons_ammo_store.cpp	PM_ReloadClip; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140650640	matches	src/bgame/bg_weapons_ammo_store.cpp	PM_ReloadClip; tests/replay/verify_weapon_reload.py
+t6mp_msstore	14075AF50	matches	src/gfx_d3d/rb_vision.cpp	RB_SetVisionSetColorCorrection; tests/replay/verify_vision.py
+t6mp_msstore	140761540	matches	src/gfx_d3d/rb_vision.cpp	RB_ReviveFX; tests/replay/verify_vision.py
+t6zm_msstore	140758A90	matches	src/gfx_d3d/rb_vision.cpp	RB_SetVisionSetColorCorrection; tests/replay/verify_vision.py
+t6zm_msstore	14075F080	matches	src/gfx_d3d/rb_vision.cpp	RB_ReviveFX; tests/replay/verify_vision.py
+t6mp_msstore	14057BEC0	matches	src/live/live_event_flush_store.cpp	eventAccumulator::flush; tests/replay/verify_event_writer.py
+t6mp_msstore	14050A910	matches	include/clientscript/cscr_memorytree.h	SL_ConvertToString; tests/replay/verify_cscr_stringtable.py
+t6mp_msstore	14050A930	matches	src/clientscript/cscr_stringtable_store.cpp	GetHashCode; tests/replay/verify_cscr_stringtable.py
+t6mp_msstore	14050A9A0	matches	src/clientscript/cscr_stringtable_store.cpp	SL_Shutdown; tests/replay/verify_cscr_stringtable.py
+t6mp_msstore	14050A9B0	matches	src/clientscript/cscr_stringtable_store.cpp	SL_FindStringOfSize; tests/replay/verify_cscr_stringtable.py
+t6mp_msstore	14050ABE0	matches	src/clientscript/cscr_stringtable_store.cpp	SL_GetStringOfSize; tests/replay/verify_cscr_stringtable.py
+t6mp_msstore	14050B120	matches	src/clientscript/cscr_stringtable_store.cpp	SL_FreeString; tests/replay/verify_cscr_stringtable.py
+t6zm_msstore	14050BAA0	matches	include/clientscript/cscr_memorytree.h	SL_ConvertToString; tests/replay/verify_cscr_stringtable.py
+t6zm_msstore	14050BAC0	matches	src/clientscript/cscr_stringtable_store.cpp	GetHashCode; tests/replay/verify_cscr_stringtable.py
+t6zm_msstore	14050BB30	matches	src/clientscript/cscr_stringtable_store.cpp	SL_Shutdown; tests/replay/verify_cscr_stringtable.py
+t6zm_msstore	14050BB40	matches	src/clientscript/cscr_stringtable_store.cpp	SL_FindStringOfSize; tests/replay/verify_cscr_stringtable.py
+t6zm_msstore	14050BD70	matches	src/clientscript/cscr_stringtable_store.cpp	SL_GetStringOfSize; tests/replay/verify_cscr_stringtable.py
+t6zm_msstore	14050C2B0	matches	src/clientscript/cscr_stringtable_store.cpp	SL_FreeString; tests/replay/verify_cscr_stringtable.py
+t6mp_msstore	140769980	matches	src/gfx_d3d/rb_gaussian.cpp	RB_GenerateGaussianFilterChain; tests/replay/verify_gaussian.py
+t6mp_msstore	14076A080	matches	src/gfx_d3d/rb_gaussian.cpp	RB_GaussianFilter; tests/replay/verify_gaussian.py
+t6zm_msstore	1407674C0	matches	src/gfx_d3d/rb_gaussian.cpp	RB_GenerateGaussianFilterChain; tests/replay/verify_gaussian.py
+t6zm_msstore	140767BC0	matches	src/gfx_d3d/rb_gaussian.cpp	RB_GaussianFilter; tests/replay/verify_gaussian.py
+t6mp_msstore	140645DC0	matches	src/bgame/bg_weapons_store.cpp	ShouldFireChargeShotWeapon; tests/replay/verify_weapon_firing.py
+t6mp_msstore	140646A40	matches	src/bgame/bg_weapons_store.cpp	BG_PlayerWeaponOverheating; tests/replay/verify_weapon_firing.py
+t6mp_msstore	140646AC0	matches	src/bgame/bg_weapons_store.cpp	BG_PlayerWeaponOverheatPercent; tests/replay/verify_weapon_firing.py
+t6mp_msstore	140646B30	matches	src/bgame/bg_weapons_store.cpp	BG_PlayerWeaponOverheatUpdate; tests/replay/verify_weapon_firing.py
+t6mp_msstore	14064B480	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_ShouldBeFiring; tests/replay/verify_weapon_firing.py
+t6zm_msstore	1406439A0	matches	src/bgame/bg_weapons_store.cpp	ShouldFireChargeShotWeapon; tests/replay/verify_weapon_firing.py
+t6zm_msstore	140644640	matches	src/bgame/bg_weapons_store.cpp	BG_PlayerWeaponOverheating; tests/replay/verify_weapon_firing.py
+t6zm_msstore	1406446C0	matches	src/bgame/bg_weapons_store.cpp	BG_PlayerWeaponOverheatPercent; tests/replay/verify_weapon_firing.py
+t6zm_msstore	140644730	matches	src/bgame/bg_weapons_store.cpp	BG_PlayerWeaponOverheatUpdate; tests/replay/verify_weapon_firing.py
+t6zm_msstore	140649040	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_ShouldBeFiring; tests/replay/verify_weapon_firing.py
+t6mp_msstore	14061B8C0	matches	src/bgame/bg_mantle_store.cpp	Mantle_IsWeaponEquipped; tests/replay/verify_weapon_firing.py
+t6zm_msstore	14061B110	matches	src/bgame/bg_mantle_store.cpp	Mantle_IsWeaponEquipped; tests/replay/verify_weapon_firing.py
+t6mp_msstore	14050AF10	matches	src/clientscript/cscr_stringlist_users_store.cpp	SL_GetLowercaseStringOfSize; tests/replay/verify_cscr_stringlist_users.py
+t6mp_msstore	14050AFD0	matches	src/clientscript/cscr_stringlist_users_store.cpp	SL_ConvertToLowercase; tests/replay/verify_cscr_stringlist_users.py
+t6mp_msstore	14050B230	matches	src/clientscript/cscr_stringlist_users_store.cpp	Scr_SetStringLiveUpdateSafe; tests/replay/verify_cscr_stringlist_users.py
+t6mp_msstore	14050B7E0	matches	src/clientscript/cscr_stringlist_users_store.cpp	SL_ShutdownSystem; tests/replay/verify_cscr_stringlist_users.py
+t6mp_msstore	14050B910	matches	src/clientscript/cscr_stringlist_users_store.cpp	Scr_CreateCanonicalFilename; tests/replay/verify_cscr_stringlist_users.py
+t6zm_msstore	14050C0A0	matches	src/clientscript/cscr_stringlist_users_store.cpp	SL_GetLowercaseStringOfSize; tests/replay/verify_cscr_stringlist_users.py
+t6zm_msstore	14050C160	matches	src/clientscript/cscr_stringlist_users_store.cpp	SL_ConvertToLowercase; tests/replay/verify_cscr_stringlist_users.py
+t6zm_msstore	14050C3C0	matches	src/clientscript/cscr_stringlist_users_store.cpp	Scr_SetStringLiveUpdateSafe; tests/replay/verify_cscr_stringlist_users.py
+t6zm_msstore	14050C970	matches	src/clientscript/cscr_stringlist_users_store.cpp	SL_ShutdownSystem; tests/replay/verify_cscr_stringlist_users.py
+t6zm_msstore	14050CAA0	matches	src/clientscript/cscr_stringlist_users_store.cpp	Scr_CreateCanonicalFilename; tests/replay/verify_cscr_stringlist_users.py
+t6mp_msstore	14075F9C0	matches	src/gfx_d3d/rb_generic_filter.cpp	RB_GenericFilterFX; tests/replay/verify_generic_filter.py
+t6zm_msstore	14075D500	matches	src/gfx_d3d/rb_generic_filter.cpp	RB_GenericFilterFX; tests/replay/verify_generic_filter.py
+t6mp_msstore	1407EB260	matches	src/demonware/bd_event_log.cpp	BdConstructTaskResult; tests/replay/verify_bd_event_info.py
+t6mp_msstore	1407EB270	matches	src/demonware/bd_event_log.cpp	BdDestroyTaskResult; tests/replay/verify_bd_event_info.py
+t6mp_msstore	1407EAB20	matches	src/demonware/bd_event_log.cpp	BdConstructEventLog; tests/replay/verify_bd_event_info.py
+t6mp_msstore	1407EFDD0	matches	src/demonware/bd_event_log.cpp	BdConstructEventInfo; tests/replay/verify_bd_event_info.py
+t6mp_msstore	1407EFE00	matches	src/demonware/bd_event_log.cpp	BdDestroyEventInfo; tests/replay/verify_bd_event_info.py
+t6mp_msstore	1407EFE10	matches	src/demonware/bd_event_log.cpp	BdDeleteEventInfo; tests/replay/verify_bd_event_info.py
+t6mp_msstore	1401F6AE0	matches	src/demonware/bd_event_log.cpp	BdEventInfoSizeOf; tests/replay/verify_bd_event_info.py
+t6mp_msstore	1407EFE70	matches	src/demonware/bd_event_log.cpp	BdEventInfoDeserialize; tests/replay/verify_bd_event_info.py
+t6mp_msstore	1407EFF10	matches	src/demonware/bd_event_log.cpp	BdEventInfoSerialize; tests/replay/verify_bd_event_info.py
+t6zm_msstore	1407E8DA0	matches	src/demonware/bd_event_log.cpp	BdConstructTaskResult; tests/replay/verify_bd_event_info.py
+t6zm_msstore	1407E8DB0	matches	src/demonware/bd_event_log.cpp	BdDestroyTaskResult; tests/replay/verify_bd_event_info.py
+t6zm_msstore	1407E8660	matches	src/demonware/bd_event_log.cpp	BdConstructEventLog; tests/replay/verify_bd_event_info.py
+t6zm_msstore	1407ED910	matches	src/demonware/bd_event_log.cpp	BdConstructEventInfo; tests/replay/verify_bd_event_info.py
+t6zm_msstore	1407ED940	matches	src/demonware/bd_event_log.cpp	BdDestroyEventInfo; tests/replay/verify_bd_event_info.py
+t6zm_msstore	1407ED950	matches	src/demonware/bd_event_log.cpp	BdDeleteEventInfo; tests/replay/verify_bd_event_info.py
+t6zm_msstore	1401F8730	matches	src/demonware/bd_event_log.cpp	BdEventInfoSizeOf; tests/replay/verify_bd_event_info.py
+t6zm_msstore	1407ED9B0	matches	src/demonware/bd_event_log.cpp	BdEventInfoDeserialize; tests/replay/verify_bd_event_info.py
+t6zm_msstore	1407EDA50	matches	src/demonware/bd_event_log.cpp	BdEventInfoSerialize; tests/replay/verify_bd_event_info.py
+t6sp_msstore	14010F700	matches	src/gfx_d3d/r_utils_store.cpp	R_ConvertColorToBytes; the same code as Store MP 1400F2040 (tools/match/twins.py)
+t6sp_msstore	1404D0A90	matches	src/clientscript/cscr_stringlist_store.cpp	SL_FindLowercaseString; the same code as Store MP 14050AB10 (tools/match/twins.py)
+t6sp_msstore	1404D14C0	matches	src/clientscript/cscr_stringlist_store.cpp	Scr_SetString; the same code as Store MP 14050B540 (tools/match/twins.py)
+t6sp_msstore	1404D1620	matches	src/clientscript/cscr_stringlist_store.cpp	SL_GetStringForInt; the same code as Store MP 14050B6A0 (tools/match/twins.py)
+t6sp_msstore	1404D16E0	matches	src/clientscript/cscr_stringlist_store.cpp	SL_GetStringForVector; the same code as Store MP 14050B760 (tools/match/twins.py)
+t6sp_msstore	1405EB1F0	matches	src/gfx_d3d/r_model_lighting_sample.cpp	R_ConvertModelLightingSample; the same code as Store MP 140746780 (tools/match/twins.py)
+t6sp_msstore	1406053B0	matches	src/gfx_d3d/rb_dof_equation_store.cpp	RB_GetSceneDepthOfFieldEquation; the same code as Store MP 1407607E0 (tools/match/twins.py)
+t6mp_msstore	140659940	matches	src/bgame/bg_weapons_util_store.cpp	BG_TracerType; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	140659A60	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetAttachmentAnimationOverrideMask; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065A9B0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetADSDofStartEnd; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065AAF0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetOverriddenSound; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065AC90	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetOverriddenEffect; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065CC80	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetLeftHandIK; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065CD90	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetLeftHandProneIK; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	140657030	matches	src/bgame/bg_weapons_util_store.cpp	BG_TracerType; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	140657150	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetAttachmentAnimationOverrideMask; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	1406580A0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetADSDofStartEnd; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	1406581E0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetOverriddenSound; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	140658380	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetOverriddenEffect; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	14065A370	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetLeftHandIK; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	14065A480	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetLeftHandProneIK; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14050C180	matches	src/clientscript/cscr_variable_pool_store.cpp	Scr_AllocVariablePool; tests/replay/verify_cscr_variable_pool.py
+t6zm_msstore	14050D310	matches	src/clientscript/cscr_variable_pool_store.cpp	Scr_AllocVariablePool; tests/replay/verify_cscr_variable_pool.py
+t6mp_msstore	1404633E0	matches	src/universal/com_quat_lerp_store.cpp	QuatLerp; tests/replay/verify_signed_rotation.py
+t6mp_msstore	140464B70	matches	src/universal/com_anglevectors_store.cpp	AngleVectors; tests/replay/verify_signed_rotation.py
+t6mp_msstore	140464E60	matches	src/universal/com_anglevectors_store.cpp	QuatToAxis; tests/replay/verify_signed_rotation.py
+t6mp_msstore	140464FE0	matches	src/universal/com_anglevectors_store.cpp	AxisToSignedAngles; tests/replay/verify_signed_rotation.py
+t6mp_msstore	140465130	matches	src/universal/com_anglevectors_store.cpp	vectosignedangles; tests/replay/verify_signed_rotation.py
+t6mp_msstore	140465200	matches	src/universal/com_anglevectors_store.cpp	vectosignedpitch; tests/replay/verify_signed_rotation.py
+t6zm_msstore	1404640D0	matches	src/universal/com_quat_lerp_store.cpp	QuatLerp; tests/replay/verify_signed_rotation.py
+t6zm_msstore	140465860	matches	src/universal/com_anglevectors_store.cpp	AngleVectors; tests/replay/verify_signed_rotation.py
+t6zm_msstore	140465B50	matches	src/universal/com_anglevectors_store.cpp	QuatToAxis; tests/replay/verify_signed_rotation.py
+t6zm_msstore	140465CD0	matches	src/universal/com_anglevectors_store.cpp	AxisToSignedAngles; tests/replay/verify_signed_rotation.py
+t6zm_msstore	140465E20	matches	src/universal/com_anglevectors_store.cpp	vectosignedangles; tests/replay/verify_signed_rotation.py
+t6zm_msstore	140465EF0	matches	src/universal/com_anglevectors_store.cpp	vectosignedpitch; tests/replay/verify_signed_rotation.py
+t6mp_msstore	140505450	matches	src/clientscript/cscr_memorytree_store.cpp	MT_AddMemoryNode; tests/replay/verify_cscr_memorytree.py
+t6mp_msstore	140505630	matches	src/clientscript/cscr_memorytree_store.cpp	MT_RemoveMemoryNode; tests/replay/verify_cscr_memorytree.py
+t6mp_msstore	140505820	matches	src/clientscript/cscr_memorytree_store.cpp	MT_RemoveHeadMemoryNode; tests/replay/verify_cscr_memorytree.py
+t6mp_msstore	140505A80	matches	src/clientscript/cscr_memorytree_store.cpp	MT_GetSize; tests/replay/verify_cscr_memorytree.py
+t6mp_msstore	140505AF0	matches	src/clientscript/cscr_memorytree_store.cpp	MT_AllocIndex; tests/replay/verify_cscr_memorytree.py
+t6mp_msstore	140505BC0	matches	src/clientscript/cscr_memorytree_store.cpp	MT_FreeIndex; tests/replay/verify_cscr_memorytree.py
+t6mp_msstore	140505C40	matches	src/clientscript/cscr_memorytree_store.cpp	MT_Free; tests/replay/verify_cscr_memorytree.py
+t6zm_msstore	1405065E0	matches	src/clientscript/cscr_memorytree_store.cpp	MT_AddMemoryNode; tests/replay/verify_cscr_memorytree.py
+t6zm_msstore	1405067C0	matches	src/clientscript/cscr_memorytree_store.cpp	MT_RemoveMemoryNode; tests/replay/verify_cscr_memorytree.py
+t6zm_msstore	1405069B0	matches	src/clientscript/cscr_memorytree_store.cpp	MT_RemoveHeadMemoryNode; tests/replay/verify_cscr_memorytree.py
+t6zm_msstore	140506C10	matches	src/clientscript/cscr_memorytree_store.cpp	MT_GetSize; tests/replay/verify_cscr_memorytree.py
+t6zm_msstore	140506C80	matches	src/clientscript/cscr_memorytree_store.cpp	MT_AllocIndex; tests/replay/verify_cscr_memorytree.py
+t6zm_msstore	140506D50	matches	src/clientscript/cscr_memorytree_store.cpp	MT_FreeIndex; tests/replay/verify_cscr_memorytree.py
+t6zm_msstore	140506DD0	matches	src/clientscript/cscr_memorytree_store.cpp	MT_Free; tests/replay/verify_cscr_memorytree.py
+t6mp_msstore	1405059C0	matches	src/clientscript/cscr_memorytree_error_store.cpp	MT_AllocationError; tests/replay/verify_cscr_memorytree_error.py
+t6zm_msstore	140506B50	matches	src/clientscript/cscr_memorytree_error_store.cpp	MT_AllocationError; tests/replay/verify_cscr_memorytree_error.py
+t6mp_msstore	1401250D0	matches	src/bgame/bg_weapons_store.cpp	BG_StringCopy; tests/replay/verify_weapon_reload.py
+t6mp_msstore	140644790	matches	src/bgame/bg_weapons_store.cpp	BG_AdvanceTrace; tests/replay/verify_weapon_reload.py
+t6mp_msstore	140644470	matches	src/bgame/bg_weapons_store.cpp	BG_PlayerWeaponQuickReload; tests/replay/verify_weapon_reload.py
+t6mp_msstore	140644930	matches	src/bgame/bg_weapons_store.cpp	BG_GetFirstAvailableOffhand; tests/replay/verify_weapon_reload.py
+t6mp_msstore	140644AC0	matches	src/bgame/bg_weapons_store.cpp	BG_TakeHeldWeapon; tests/replay/verify_weapon_reload.py
+t6mp_msstore	140646920	matches	src/bgame/bg_weapons_store.cpp	BG_UsingVariableZoomWeapon; tests/replay/verify_weapon_reload.py
+t6mp_msstore	140646F40	matches	src/bgame/bg_weapons_store.cpp	PM_GetWeaponOnVehicleReloadTime; tests/replay/verify_weapon_reload.py
+t6mp_msstore	140647C10	matches	src/bgame/bg_weapons_store.cpp	BG_IsQuickSwitch; tests/replay/verify_weapon_reload.py
+t6mp_msstore	14064F2E0	matches	src/bgame/bg_weapons_store.cpp	BG_GetWeaponIdleSpeed; tests/replay/verify_weapon_reload.py
+t6mp_msstore	14064F340	matches	src/bgame/bg_weapons_store.cpp	BG_IncrementWeaponMovementIdleTime; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140127710	matches	src/bgame/bg_weapons_store.cpp	BG_StringCopy; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140642340	matches	src/bgame/bg_weapons_store.cpp	BG_AdvanceTrace; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140642020	matches	src/bgame/bg_weapons_store.cpp	BG_PlayerWeaponQuickReload; tests/replay/verify_weapon_reload.py
+t6zm_msstore	1406424E0	matches	src/bgame/bg_weapons_store.cpp	BG_GetFirstAvailableOffhand; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140642660	matches	src/bgame/bg_weapons_store.cpp	BG_TakeHeldWeapon; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140644520	matches	src/bgame/bg_weapons_store.cpp	BG_UsingVariableZoomWeapon; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140644B40	matches	src/bgame/bg_weapons_store.cpp	PM_GetWeaponOnVehicleReloadTime; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140645810	matches	src/bgame/bg_weapons_store.cpp	BG_IsQuickSwitch; tests/replay/verify_weapon_reload.py
+t6zm_msstore	14064CBD0	matches	src/bgame/bg_weapons_store.cpp	BG_GetWeaponIdleSpeed; tests/replay/verify_weapon_reload.py
+t6zm_msstore	14064CC30	matches	src/bgame/bg_weapons_store.cpp	BG_IncrementWeaponMovementIdleTime; tests/replay/verify_weapon_reload.py
+t6mp_msstore	1405107A0	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_FindArrayIndex2; tests/replay/verify_cscr_variable_keys.py
+t6mp_msstore	140511290	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddArrayKeys; tests/replay/verify_cscr_variable_keys.py
+t6mp_msstore	140511450	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddFirstArrayKey; tests/replay/verify_cscr_variable_keys.py
+t6mp_msstore	140511560	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddNextArrayKey; tests/replay/verify_cscr_variable_keys.py
+t6mp_msstore	1405116B0	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddLastArrayKey; tests/replay/verify_cscr_variable_keys.py
+t6mp_msstore	1405117C0	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddPrevArrayKey; tests/replay/verify_cscr_variable_keys.py
+t6zm_msstore	140511930	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_FindArrayIndex2; tests/replay/verify_cscr_variable_keys.py
+t6zm_msstore	140512420	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddArrayKeys; tests/replay/verify_cscr_variable_keys.py
+t6zm_msstore	1405125E0	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddFirstArrayKey; tests/replay/verify_cscr_variable_keys.py
+t6zm_msstore	1405126F0	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddNextArrayKey; tests/replay/verify_cscr_variable_keys.py
+t6zm_msstore	140512840	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddLastArrayKey; tests/replay/verify_cscr_variable_keys.py
+t6zm_msstore	140512950	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddPrevArrayKey; tests/replay/verify_cscr_variable_keys.py
+t6mp_msstore	140463530	matches	src/universal/com_cull_store.cpp	CullBoxFromCone; tests/replay/verify_cone_cull.py
+t6mp_msstore	140463790	matches	src/universal/com_cull_store.cpp	CullBoxFromConicSectionOfSphere; tests/replay/verify_cone_cull.py
+t6mp_msstore	140463AB0	matches	src/universal/com_cull_store.cpp	CullSphereFromCone; tests/replay/verify_cone_cull.py
+t6zm_msstore	140464220	matches	src/universal/com_cull_store.cpp	CullBoxFromCone; tests/replay/verify_cone_cull.py
+t6zm_msstore	140464480	matches	src/universal/com_cull_store.cpp	CullBoxFromConicSectionOfSphere; tests/replay/verify_cone_cull.py
+t6zm_msstore	1404647A0	matches	src/universal/com_cull_store.cpp	CullSphereFromCone; tests/replay/verify_cone_cull.py
+t6mp_msstore	1407ECE90	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetAntiCheat; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ECF40	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetContentStreaming; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ECFF0	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetCounter; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ED0A0	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetDML; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ED150	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetEventLog; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ED200	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetGroup; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ED2B0	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetKeyArchive; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ED360	matches	src/demonware/bd_lobby_getters_store.cpp	bdLobbyService_getLeague; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ED410	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetMatchMaking; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ED4C0	matches	src/demonware/bd_lobby_getters_store.cpp	bdLobbyService_getMessaging; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ED570	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetPooledStorage; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ED620	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetProfiles; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ED6D0	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetRichPresence; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ED780	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetStats; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ED870	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetStorage; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ED920	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetTags; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ED9D0	matches	src/demonware/bd_lobby_getters_store.cpp	bdLobbyService_getTitleUtilities; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407EDB40	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetTwitch; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407EDBE0	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetTwitter; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407EDC90	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetVoteRank; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407EDD40	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetYouTube; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407ED830	matches	src/demonware/bd_lobby_getters_store.cpp	bdLobbyService_getStatus; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	140803EF0	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyConnectionGetStatus; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407F4F40	matches	src/demonware/bd_lobby_getters_store.cpp	BdConstructTitleUtilities; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	1407E29D0	matches	src/demonware/bd_lobby_getters_store.cpp	BdTitleUtilitiesSetEventLog; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EA9D0	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetAntiCheat; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EAA80	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetContentStreaming; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EAB30	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetCounter; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EABE0	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetDML; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EAC90	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetEventLog; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EAD40	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetGroup; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EADF0	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetKeyArchive; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EAEA0	matches	src/demonware/bd_lobby_getters_store.cpp	bdLobbyService_getLeague; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EAF50	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetMatchMaking; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EB000	matches	src/demonware/bd_lobby_getters_store.cpp	bdLobbyService_getMessaging; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EB0B0	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetPooledStorage; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EB160	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetProfiles; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EB210	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetRichPresence; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EB2C0	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetStats; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EB3B0	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetStorage; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EB460	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetTags; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EB510	matches	src/demonware/bd_lobby_getters_store.cpp	bdLobbyService_getTitleUtilities; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EB680	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetTwitch; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EB720	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetTwitter; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EB7D0	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetVoteRank; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EB880	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetYouTube; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407EB370	matches	src/demonware/bd_lobby_getters_store.cpp	bdLobbyService_getStatus; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	140801A30	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyConnectionGetStatus; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407F2A80	matches	src/demonware/bd_lobby_getters_store.cpp	BdConstructTitleUtilities; tests/replay/verify_bd_lobby_getters.py
+t6zm_msstore	1407E0510	matches	src/demonware/bd_lobby_getters_store.cpp	BdTitleUtilitiesSetEventLog; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	140460A10	matches	src/universal/com_math_view_store.cpp	LinearTrackAngle; tests/replay/verify_view_math.py
+t6mp_msstore	140462AC0	matches	src/universal/com_math_view_store.cpp	MatrixForViewer; tests/replay/verify_view_math.py
+t6mp_msstore	140462D20	matches	src/universal/com_math.cpp	AngleDelta; tests/replay/verify_view_math.py
+t6mp_msstore	140462EC0	matches	src/universal/com_math_view_store.cpp	Axis4ToAngles; tests/replay/verify_view_math.py
+t6mp_msstore	140463010	matches	src/universal/com_math_view_store.cpp	IsPosInsideArc; tests/replay/verify_view_math.py
+t6zm_msstore	140461700	matches	src/universal/com_math_view_store.cpp	LinearTrackAngle; tests/replay/verify_view_math.py
+t6zm_msstore	1404637B0	matches	src/universal/com_math_view_store.cpp	MatrixForViewer; tests/replay/verify_view_math.py
+t6zm_msstore	140463A10	matches	src/universal/com_math.cpp	AngleDelta; tests/replay/verify_view_math.py
+t6zm_msstore	140463BB0	matches	src/universal/com_math_view_store.cpp	Axis4ToAngles; tests/replay/verify_view_math.py
+t6zm_msstore	140463D00	matches	src/universal/com_math_view_store.cpp	IsPosInsideArc; tests/replay/verify_view_math.py
+t6mp_msstore	14061F520	matches	src/bgame/bg_misc_store.cpp	BG_PlayerTouchesItem; tests/replay/verify_pickup.py
+t6mp_msstore	14061F5E0	matches	src/bgame/bg_misc_store.cpp	WeaponEntCanBeGrabbed; tests/replay/verify_pickup.py
+t6mp_msstore	14061F870	matches	src/bgame/bg_misc_store.cpp	BG_CanItemBeGrabbed; tests/replay/verify_pickup.py
+t6zm_msstore	14061ED80	matches	src/bgame/bg_misc_store.cpp	BG_PlayerTouchesItem; tests/replay/verify_pickup.py
+t6zm_msstore	14061EE40	matches	src/bgame/bg_misc_store.cpp	WeaponEntCanBeGrabbed; tests/replay/verify_pickup.py
+t6zm_msstore	14061F0D0	matches	src/bgame/bg_misc_store.cpp	BG_CanItemBeGrabbed; tests/replay/verify_pickup.py
+t6mp_msstore	1407EFBC0	matches	src/demonware/bd_record_events.cpp	BdRecordEventsMixed; tests/replay/verify_bd_record_events.py
+t6zm_msstore	1407ED700	matches	src/demonware/bd_record_events.cpp	BdRecordEventsMixed; tests/replay/verify_bd_record_events.py
+t6mp_msstore	140461120	matches	src/universal/com_geometry_store.cpp	PerpendicularVector; tests/replay/verify_store_geometry.py
+t6mp_msstore	140461220	matches	src/universal/com_geometry_store.cpp	PointToLineSegmentDistSq2D; tests/replay/verify_store_geometry.py
+t6mp_msstore	140461330	matches	src/universal/com_geometry_store.cpp	PointToLineSegmentDistSq; tests/replay/verify_store_geometry.py
+t6mp_msstore	1404614B0	matches	src/universal/com_geometry_store.cpp	BoxInPlanes; tests/replay/verify_store_geometry.py
+t6mp_msstore	1404616B0	matches	src/universal/com_geometry_store.cpp	SphereInPlanes; tests/replay/verify_store_geometry.py
+t6zm_msstore	140461E10	matches	src/universal/com_geometry_store.cpp	PerpendicularVector; tests/replay/verify_store_geometry.py
+t6zm_msstore	140461F10	matches	src/universal/com_geometry_store.cpp	PointToLineSegmentDistSq2D; tests/replay/verify_store_geometry.py
+t6zm_msstore	140462020	matches	src/universal/com_geometry_store.cpp	PointToLineSegmentDistSq; tests/replay/verify_store_geometry.py
+t6zm_msstore	1404621A0	matches	src/universal/com_geometry_store.cpp	BoxInPlanes; tests/replay/verify_store_geometry.py
+t6zm_msstore	1404623A0	matches	src/universal/com_geometry_store.cpp	SphereInPlanes; tests/replay/verify_store_geometry.py
+t6mp_msstore	140513540	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_IsTrue; tests/replay/verify_cscr_vm_dvars.py
+t6mp_msstore	140513600	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarInt; tests/replay/verify_cscr_vm_dvars.py
+t6mp_msstore	140513740	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarFloat; tests/replay/verify_cscr_vm_dvars.py
+t6mp_msstore	140513A50	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorRed; tests/replay/verify_cscr_vm_dvars.py
+t6mp_msstore	140513BD0	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorGreen; tests/replay/verify_cscr_vm_dvars.py
+t6mp_msstore	140513D50	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorBlue; tests/replay/verify_cscr_vm_dvars.py
+t6mp_msstore	140513ED0	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorAlpha; tests/replay/verify_cscr_vm_dvars.py
+t6zm_msstore	1405146D0	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_IsTrue; tests/replay/verify_cscr_vm_dvars.py
+t6zm_msstore	140514790	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarInt; tests/replay/verify_cscr_vm_dvars.py
+t6zm_msstore	1405148D0	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarFloat; tests/replay/verify_cscr_vm_dvars.py
+t6zm_msstore	140514BE0	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorRed; tests/replay/verify_cscr_vm_dvars.py
+t6zm_msstore	140514D60	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorGreen; tests/replay/verify_cscr_vm_dvars.py
+t6zm_msstore	140514EE0	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorBlue; tests/replay/verify_cscr_vm_dvars.py
+t6zm_msstore	140515060	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorAlpha; tests/replay/verify_cscr_vm_dvars.py
+t6mp_msstore	14051BE40	matches	src/clientscript/cscr_vm_execute_store.cpp	VM_Execute; tests/replay/verify_cscr_vm_execute.py
+t6mp_msstore	14051C200	matches	src/clientscript/cscr_vm_execute_store.cpp	Scr_ExecEntThreadNum; tests/replay/verify_cscr_vm_execute.py
+t6mp_msstore	14051C330	matches	src/clientscript/cscr_vm_execute_store.cpp	Scr_AddExecThread; tests/replay/verify_cscr_vm_execute.py
+t6mp_msstore	14051C430	matches	src/clientscript/cscr_vm_execute_store.cpp	Scr_InitSystem; tests/replay/verify_cscr_vm_execute.py
+t6zm_msstore	14051CFD0	matches	src/clientscript/cscr_vm_execute_store.cpp	VM_Execute; tests/replay/verify_cscr_vm_execute.py
+t6zm_msstore	14051D390	matches	src/clientscript/cscr_vm_execute_store.cpp	Scr_ExecEntThreadNum; tests/replay/verify_cscr_vm_execute.py
+t6zm_msstore	14051D4C0	matches	src/clientscript/cscr_vm_execute_store.cpp	Scr_AddExecThread; tests/replay/verify_cscr_vm_execute.py
+t6zm_msstore	14051D5C0	matches	src/clientscript/cscr_vm_execute_store.cpp	Scr_InitSystem; tests/replay/verify_cscr_vm_execute.py
+t6mp_msstore	14064CCA0	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_MeleeEnd; tests/replay/verify_weapon_firing.py
+t6mp_msstore	14064D740	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_CheckForDeployRiotshield; tests/replay/verify_weapon_firing.py
+t6mp_msstore	14064D9A0	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_OffHandPrepare; tests/replay/verify_weapon_firing.py
+t6mp_msstore	14064E330	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_CheckForGrenadeThrowCancel; tests/replay/verify_weapon_firing.py
+t6mp_msstore	14064E4E0	matches	src/bgame/bg_weapons_store.cpp	PM_Detonate; tests/replay/verify_weapon_firing.py
+t6mp_msstore	14064E590	matches	src/bgame/bg_weapons_store.cpp	Sprint_State_Raise; tests/replay/verify_weapon_firing.py
+t6mp_msstore	14064E6A0	matches	src/bgame/bg_weapons_store.cpp	Sprint_State_Drop; tests/replay/verify_weapon_firing.py
+t6mp_msstore	14064EA10	matches	src/bgame/bg_weapons_store.cpp	Crawl_Set_Direction; tests/replay/verify_weapon_firing.py
+t6mp_msstore	14064EED0	matches	src/bgame/bg_weapons_store.cpp	Dtp_State_Loop; tests/replay/verify_weapon_firing.py
+t6zm_msstore	14064A3F0	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_MeleeEnd; tests/replay/verify_weapon_firing.py
+t6zm_msstore	14064AE80	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_CheckForDeployRiotshield; tests/replay/verify_weapon_firing.py
+t6zm_msstore	14064B0E0	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_OffHandPrepare; tests/replay/verify_weapon_firing.py
+t6zm_msstore	14064BC20	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_CheckForGrenadeThrowCancel; tests/replay/verify_weapon_firing.py
+t6zm_msstore	14064BDD0	matches	src/bgame/bg_weapons_store.cpp	PM_Detonate; tests/replay/verify_weapon_firing.py
+t6zm_msstore	14064BE80	matches	src/bgame/bg_weapons_store.cpp	Sprint_State_Raise; tests/replay/verify_weapon_firing.py
+t6zm_msstore	14064BF90	matches	src/bgame/bg_weapons_store.cpp	Sprint_State_Drop; tests/replay/verify_weapon_firing.py
+t6zm_msstore	14064C300	matches	src/bgame/bg_weapons_store.cpp	Crawl_Set_Direction; tests/replay/verify_weapon_firing.py
+t6zm_msstore	14064C7C0	matches	src/bgame/bg_weapons_store.cpp	Dtp_State_Loop; tests/replay/verify_weapon_firing.py
+t6mp_msstore	140461740	matches	src/universal/com_matrix_store.cpp	MatrixMultiply; tests/replay/verify_store_matrix.py
+t6mp_msstore	1404618D0	matches	src/universal/com_matrix_store.cpp	MatrixVecMultiplyProject; tests/replay/verify_store_matrix.py
+t6mp_msstore	140461A50	matches	src/universal/com_matrix_store.cpp	MatrixMultiplyEquals; tests/replay/verify_store_matrix.py
+t6mp_msstore	140461CB0	matches	src/universal/com_matrix_store.cpp	MatrixMultiply43; tests/replay/verify_store_matrix.py
+t6mp_msstore	140461ED0	matches	src/universal/com_matrix_store.cpp	MatrixInverse; tests/replay/verify_store_matrix.py
+t6mp_msstore	140462080	matches	src/universal/com_matrix_store.cpp	MatrixInverseOrthogonal43; tests/replay/verify_store_matrix.py
+t6zm_msstore	140462430	matches	src/universal/com_matrix_store.cpp	MatrixMultiply; tests/replay/verify_store_matrix.py
+t6zm_msstore	1404625C0	matches	src/universal/com_matrix_store.cpp	MatrixVecMultiplyProject; tests/replay/verify_store_matrix.py
+t6zm_msstore	140462740	matches	src/universal/com_matrix_store.cpp	MatrixMultiplyEquals; tests/replay/verify_store_matrix.py
+t6zm_msstore	1404629A0	matches	src/universal/com_matrix_store.cpp	MatrixMultiply43; tests/replay/verify_store_matrix.py
+t6zm_msstore	140462BC0	matches	src/universal/com_matrix_store.cpp	MatrixInverse; tests/replay/verify_store_matrix.py
+t6zm_msstore	140462D70	matches	src/universal/com_matrix_store.cpp	MatrixInverseOrthogonal43; tests/replay/verify_store_matrix.py
+t6mp_msstore	1404622D0	matches	src/universal/com_spotlight_store.cpp	QuatSlerp; tests/replay/verify_spotlight.py
+t6mp_msstore	1404624B0	matches	src/universal/com_spotlight_store.cpp	SpotLightViewMatrix; tests/replay/verify_spotlight.py
+t6mp_msstore	140462800	matches	src/universal/com_spotlight_store.cpp	SpotLightViewMatrixDir3; tests/replay/verify_spotlight.py
+t6zm_msstore	140462FC0	matches	src/universal/com_spotlight_store.cpp	QuatSlerp; tests/replay/verify_spotlight.py
+t6zm_msstore	1404631A0	matches	src/universal/com_spotlight_store.cpp	SpotLightViewMatrix; tests/replay/verify_spotlight.py
+t6zm_msstore	1404634F0	matches	src/universal/com_spotlight_store.cpp	SpotLightViewMatrixDir3; tests/replay/verify_spotlight.py
+t6mp_msstore	14080FA70	matches	src/demonware/bd_byte_buffer_write.cpp	BdBytePackerAppendBuffer; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14080DFB0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWrite; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14080E1F0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteDataType; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14080E4A0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteNAN; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14080E500	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteNoType; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14080E150	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteBool; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14080E6B0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteUByte8; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14080E750	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteUInt16; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14080E7F0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteUInt32; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14080E8A0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteUInt64; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14080E330	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteInt32; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14080E3E0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteInt64; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14080E270	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteFloat32; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14080E0E0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteBlob; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14080E560	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteString; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14080E010	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteArrayStart; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14080D450	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferArrayEnd; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080D560	matches	src/demonware/bd_byte_buffer_write.cpp	BdBytePackerAppendBuffer; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080BAF0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWrite; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080BD30	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteDataType; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080BFE0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteNAN; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080C040	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteNoType; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080BC90	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteBool; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080C1F0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteUByte8; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080C290	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteUInt16; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080C330	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteUInt32; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080C3E0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteUInt64; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080BE70	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteInt32; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080BF20	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteInt64; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080BDB0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteFloat32; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080BC20	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteBlob; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080C0A0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteString; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080BB50	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteArrayStart; tests/replay/verify_bd_byte_buffer_write.py
+t6zm_msstore	14080AF90	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferArrayEnd; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14050CD30	matches	src/clientscript/cscr_variable_threads_store.cpp	Scr_KillThread; tests/replay/verify_cscr_variable_threads.py
+t6mp_msstore	14050FEE0	matches	src/clientscript/cscr_variable_threads_store.cpp	Scr_FreeEntityNum; tests/replay/verify_cscr_variable_threads.py
+t6mp_msstore	14050FFE0	matches	src/clientscript/cscr_variable_threads_store.cpp	Scr_FreeEntityList; tests/replay/verify_cscr_variable_threads.py
+t6zm_msstore	14050DEC0	matches	src/clientscript/cscr_variable_threads_store.cpp	Scr_KillThread; tests/replay/verify_cscr_variable_threads.py
+t6zm_msstore	140511070	matches	src/clientscript/cscr_variable_threads_store.cpp	Scr_FreeEntityNum; tests/replay/verify_cscr_variable_threads.py
+t6zm_msstore	140511170	matches	src/clientscript/cscr_variable_threads_store.cpp	Scr_FreeEntityList; tests/replay/verify_cscr_variable_threads.py
+t6sp_msstore	140132180	matches	src/clientscript/cscr_variable_pointer_store.cpp	AddRefToValue; the same code as Store MP 140129A70 (tools/match/twins.py)
+t6sp_msstore	140132350	matches	src/clientscript/cscr_variable_remove_store.cpp	RemoveRefToValue; the same code as Store MP 140129C40 (tools/match/twins.py)
+t6sp_msstore	1401B3010	matches	src/demonware/bd_event_log.cpp	BdEventInfoSizeOf; the same code as Store MP 1401F6AE0 (tools/match/twins.py)
+t6sp_msstore	1403F2C00	matches	src/universal/com_quat_lerp_store.cpp	QuatLerp; the same code as Store MP 1404633E0 (tools/match/twins.py)
+t6sp_msstore	1403F4390	matches	src/universal/com_anglevectors_store.cpp	AngleVectors; the same code as Store MP 140464B70 (tools/match/twins.py)
+t6sp_msstore	1403F4680	matches	src/universal/com_anglevectors_store.cpp	QuatToAxis; the same code as Store MP 140464E60 (tools/match/twins.py)
+t6sp_msstore	1403F4950	matches	src/universal/com_anglevectors_store.cpp	vectosignedangles; the same code as Store MP 140465130 (tools/match/twins.py)
+t6sp_msstore	1403266C0	matches	src/clientscript/cscr_variable_pointer_store.cpp	Store_ScriptPointerIndex; the same code as Store MP 140465D00 (tools/match/twins.py)
+t6sp_msstore	1404CB1B0	matches	src/clientscript/cscr_memorytree_store.cpp	MT_AddMemoryNode; the same code as Store MP 140505450 (tools/match/twins.py)
+t6sp_msstore	1404CB390	matches	src/clientscript/cscr_memorytree_store.cpp	MT_RemoveMemoryNode; the same code as Store MP 140505630 (tools/match/twins.py)
+t6sp_msstore	1404CB580	matches	src/clientscript/cscr_memorytree_store.cpp	MT_RemoveHeadMemoryNode; the same code as Store MP 140505820 (tools/match/twins.py)
+t6sp_msstore	1404CB7E0	matches	src/clientscript/cscr_memorytree_store.cpp	MT_GetSize; the same code as Store MP 140505A80 (tools/match/twins.py)
+t6sp_msstore	1404CB850	matches	src/clientscript/cscr_memorytree_store.cpp	MT_AllocIndex; the same code as Store MP 140505AF0 (tools/match/twins.py)
+t6sp_msstore	1404CB920	matches	src/clientscript/cscr_memorytree_store.cpp	MT_FreeIndex; the same code as Store MP 140505BC0 (tools/match/twins.py)
+t6sp_msstore	1404D0890	matches	include/clientscript/cscr_memorytree.h	SL_ConvertToString; the same code as Store MP 14050A910 (tools/match/twins.py)
+t6sp_msstore	1404D08B0	matches	src/clientscript/cscr_stringtable_store.cpp	GetHashCode; the same code as Store MP 14050A930 (tools/match/twins.py)
+t6sp_msstore	1404D0920	matches	src/clientscript/cscr_stringtable_store.cpp	SL_Shutdown; the same code as Store MP 14050A9A0 (tools/match/twins.py)
+t6sp_msstore	1404D0930	matches	src/clientscript/cscr_stringtable_store.cpp	SL_FindStringOfSize; the same code as Store MP 14050A9B0 (tools/match/twins.py)
+t6sp_msstore	1404D0B60	matches	src/clientscript/cscr_stringtable_store.cpp	SL_GetStringOfSize; the same code as Store MP 14050ABE0 (tools/match/twins.py)
+t6sp_msstore	1404D0E90	matches	src/clientscript/cscr_stringlist_users_store.cpp	SL_GetLowercaseStringOfSize; the same code as Store MP 14050AF10 (tools/match/twins.py)
+t6sp_msstore	1404D0F50	matches	src/clientscript/cscr_stringlist_users_store.cpp	SL_ConvertToLowercase; the same code as Store MP 14050AFD0 (tools/match/twins.py)
+t6sp_msstore	1404D10A0	matches	src/clientscript/cscr_stringtable_store.cpp	SL_FreeString; the same code as Store MP 14050B120 (tools/match/twins.py)
+t6sp_msstore	1404D11B0	matches	src/clientscript/cscr_stringlist_users_store.cpp	Scr_SetStringLiveUpdateSafe; the same code as Store MP 14050B230 (tools/match/twins.py)
+t6sp_msstore	1404D1570	matches	src/clientscript/cscr_stringlist_store.cpp	Scr_SetStringFromCharString; the same code as Store MP 14050B5F0 (tools/match/twins.py)
+t6sp_msstore	1404D1760	matches	src/clientscript/cscr_stringlist_users_store.cpp	SL_ShutdownSystem; the same code as Store MP 14050B7E0 (tools/match/twins.py)
+t6sp_msstore	1404D1890	matches	src/clientscript/cscr_stringlist_users_store.cpp	Scr_CreateCanonicalFilename; the same code as Store MP 14050B910 (tools/match/twins.py)
+t6sp_msstore	1404D2CA0	matches	src/clientscript/cscr_variable_remove_store.cpp	ClearObject; the same code as Store MP 14050CCA0 (tools/match/twins.py)
+t6sp_msstore	1400C2F20	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_SetupWeaponAttachmentsAmmoIndexes; the same code as Store MP 140651E10 (tools/match/twins.py)
+t6sp_msstore	1400C33F0	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_SetupWeaponAttachmentsClipIndexes; the same code as Store MP 1406522E0 (tools/match/twins.py)
+t6sp_msstore	140600040	matches	src/gfx_d3d/rb_vision.cpp	RB_SetVisionSetColorCorrection; the same code as Store MP 14075AF50 (tools/match/twins.py)
+t6sp_msstore	14060F7A0	matches	src/gfx_d3d/rb_gaussian.cpp	RB_GenerateGaussianFilterChain; the same code as Store MP 140769980 (tools/match/twins.py)
+t6sp_msstore	14060FEA0	matches	src/gfx_d3d/rb_gaussian.cpp	RB_GaussianFilter; the same code as Store MP 14076A080 (tools/match/twins.py)
+t6sp_msstore	140690040	matches	src/demonware/bd_event_log.cpp	BdConstructEventLog; the same code as Store MP 1407EAB20 (tools/match/twins.py)
+t6sp_msstore	1406908B0	matches	src/demonware/bd_event_log.cpp	BdConstructTaskResult; the same code as Store MP 1407EB260 (tools/match/twins.py)
+t6sp_msstore	1406908C0	matches	src/demonware/bd_event_log.cpp	BdDestroyTaskResult; the same code as Store MP 1407EB270 (tools/match/twins.py)
+t6sp_msstore	140694830	matches	src/demonware/bd_event_log.cpp	BdConstructEventInfo; the same code as Store MP 1407EFDD0 (tools/match/twins.py)
+t6sp_msstore	140694860	matches	src/demonware/bd_event_log.cpp	BdDestroyEventInfo; the same code as Store MP 1407EFE00 (tools/match/twins.py)
+t6sp_msstore	1406948D0	matches	src/demonware/bd_event_log.cpp	BdEventInfoDeserialize; the same code as Store MP 1407EFE70 (tools/match/twins.py)
+t6sp_msstore	140694970	matches	src/demonware/bd_event_log.cpp	BdEventInfoSerialize; the same code as Store MP 1407EFF10 (tools/match/twins.py)
+t6zm_msstore	1401B63E0	matches	src/client/cl_upload_stats_store.cpp	CL_UploadStatsForController; the same code as Store MP 1401B35B0 (tools/match/twins.py)
+t6zm_msstore	14057CAA0	matches	src/live/live_eventaccumulator_store.cpp	jsonWriter::beginObject; the same code as Store MP 14057B8F0 (tools/match/twins.py)
+t6zm_msstore	14057CB10	matches	src/live/live_eventaccumulator_store.cpp	jsonWriter::terminate; the same code as Store MP 14057B960 (tools/match/twins.py)
+t6zm_msstore	14057CBB0	matches	src/live/live_eventaccumulator_store.cpp	jsonWriter::checkJSON; the same code as Store MP 14057BA00 (tools/match/twins.py)
+t6zm_msstore	14057CC30	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::validConfig; the same code as Store MP 14057BA80 (tools/match/twins.py)
+t6zm_msstore	14057CCB0	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::writeCategoryValue; the same code as Store MP 14057BB00 (tools/match/twins.py)
+t6zm_msstore	14057CDD0	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::endMatch; the same code as Store MP 14057BC20 (tools/match/twins.py)
+t6zm_msstore	14057CF30	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::endCategory; the same code as Store MP 14057BD80 (tools/match/twins.py)
+t6zm_msstore	14057D070	matches	src/live/live_event_flush_store.cpp	eventAccumulator::flush; the same code as Store MP 14057BEC0 (tools/match/twins.py)
+t6zm_msstore	14057D350	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::canFlush; the same code as Store MP 14057C1A0 (tools/match/twins.py)
+t6mp_msstore	140460930	matches	src/universal/com_direction_store.cpp	I_fnormCDF; tests/replay/verify_direction.py
+t6mp_msstore	140460C30	matches	src/universal/com_direction_store.cpp	DirToByte; tests/replay/verify_direction.py
+t6mp_msstore	140460CD0	matches	src/universal/com_direction_store.cpp	RotatePointAroundVector; tests/replay/verify_direction.py
+t6zm_msstore	140461620	matches	src/universal/com_direction_store.cpp	I_fnormCDF; tests/replay/verify_direction.py
+t6zm_msstore	140461920	matches	src/universal/com_direction_store.cpp	DirToByte; tests/replay/verify_direction.py
+t6zm_msstore	1404619C0	matches	src/universal/com_direction_store.cpp	RotatePointAroundVector; tests/replay/verify_direction.py
+t6mp_msstore	140519EF0	matches	src/clientscript/cscr_vm_cancel_store.cpp	VM_CancelNotifyInternal; tests/replay/verify_cscr_vm_cancel.py
+t6mp_msstore	14051A020	matches	src/clientscript/cscr_vm_cancel_store.cpp	VM_CancelNotify; tests/replay/verify_cscr_vm_cancel.py
+t6mp_msstore	14051A9B0	matches	src/clientscript/cscr_vm_cancel_store.cpp	Scr_CancelWaittill; tests/replay/verify_cscr_vm_cancel.py
+t6mp_msstore	14051B860	matches	src/clientscript/cscr_vm_cancel_store.cpp	Scr_CancelNotifyList; tests/replay/verify_cscr_vm_cancel.py
+t6zm_msstore	14051B080	matches	src/clientscript/cscr_vm_cancel_store.cpp	VM_CancelNotifyInternal; tests/replay/verify_cscr_vm_cancel.py
+t6zm_msstore	14051B1B0	matches	src/clientscript/cscr_vm_cancel_store.cpp	VM_CancelNotify; tests/replay/verify_cscr_vm_cancel.py
+t6zm_msstore	14051BB40	matches	src/clientscript/cscr_vm_cancel_store.cpp	Scr_CancelWaittill; tests/replay/verify_cscr_vm_cancel.py
+t6zm_msstore	14051C9F0	matches	src/clientscript/cscr_vm_cancel_store.cpp	Scr_CancelNotifyList; tests/replay/verify_cscr_vm_cancel.py
+t6mp_msstore	140621FE0	matches	src/bgame/bg_misc_store.cpp	BG_SetShellShockParmsFromDvars; tests/replay/verify_shellshock.py
+t6mp_msstore	140622AA0	matches	src/bgame/bg_misc_store.cpp	BG_GetMaxSprintTime; tests/replay/verify_shellshock.py
+t6mp_msstore	140622EC0	matches	src/bgame/bg_misc_store.cpp	EncodeShieldPosToSegment; tests/replay/verify_shellshock.py
+t6zm_msstore	140621840	matches	src/bgame/bg_misc_store.cpp	BG_SetShellShockParmsFromDvars; tests/replay/verify_shellshock.py
+t6zm_msstore	140622300	matches	src/bgame/bg_misc_store.cpp	BG_GetMaxSprintTime; tests/replay/verify_shellshock.py
+t6zm_msstore	140622720	matches	src/bgame/bg_misc_store.cpp	EncodeShieldPosToSegment; tests/replay/verify_shellshock.py
+t6mp_msstore	14051A0D0	matches	src/clientscript/cscr_vm_archive_store.cpp	VM_ArchiveStack; tests/replay/verify_cscr_vm_archive.py
+t6mp_msstore	14051A260	matches	src/clientscript/cscr_vm_archive_store.cpp	Scr_AddLocalVars; tests/replay/verify_cscr_vm_archive.py
+t6mp_msstore	14051A2F0	matches	src/clientscript/cscr_vm_archive_store.cpp	VM_UnarchiveStack; tests/replay/verify_cscr_vm_archive.py
+t6zm_msstore	14051B260	matches	src/clientscript/cscr_vm_archive_store.cpp	VM_ArchiveStack; tests/replay/verify_cscr_vm_archive.py
+t6zm_msstore	14051B3F0	matches	src/clientscript/cscr_vm_archive_store.cpp	Scr_AddLocalVars; tests/replay/verify_cscr_vm_archive.py
+t6zm_msstore	14051B480	matches	src/clientscript/cscr_vm_archive_store.cpp	VM_UnarchiveStack; tests/replay/verify_cscr_vm_archive.py
+t6mp_msstore	14071D1D0	matches	src/gfx_d3d/r_command_list.cpp	R_AddCmdSetCustomConstantInternal; tests/replay/verify_command_list.py
+t6mp_msstore	14071D290	matches	src/gfx_d3d/r_command_list.cpp	R_AddCmdBeginViewInternal; tests/replay/verify_command_list.py
+t6mp_msstore	14071D340	matches	src/gfx_d3d/r_command_list.cpp	R_AddCmdSetViewportValuesInternal; tests/replay/verify_command_list.py
+t6mp_msstore	14071D400	matches	src/gfx_d3d/r_command_list.cpp	R_AddCmdSetScissorValuesInternal; tests/replay/verify_command_list.py
+t6mp_msstore	14071DC60	matches	src/gfx_d3d/r_command_list.cpp	R_AddCmdClearScreenInternal; tests/replay/verify_command_list.py
+t6mp_msstore	14071DFB0	matches	src/gfx_d3d/r_command_list.cpp	R_AddCmdProjectionSet2DInternal; tests/replay/verify_command_list.py
+t6zm_msstore	14071AD80	matches	src/gfx_d3d/r_command_list.cpp	R_AddCmdSetCustomConstantInternal; tests/replay/verify_command_list.py
+t6zm_msstore	14071AE40	matches	src/gfx_d3d/r_command_list.cpp	R_AddCmdBeginViewInternal; tests/replay/verify_command_list.py
+t6zm_msstore	14071AEF0	matches	src/gfx_d3d/r_command_list.cpp	R_AddCmdSetViewportValuesInternal; tests/replay/verify_command_list.py
+t6zm_msstore	14071AFB0	matches	src/gfx_d3d/r_command_list.cpp	R_AddCmdSetScissorValuesInternal; tests/replay/verify_command_list.py
+t6zm_msstore	14071B810	matches	src/gfx_d3d/r_command_list.cpp	R_AddCmdClearScreenInternal; tests/replay/verify_command_list.py
+t6zm_msstore	14071BB60	matches	src/gfx_d3d/r_command_list.cpp	R_AddCmdProjectionSet2DInternal; tests/replay/verify_command_list.py
+t6mp_msstore	14080D750	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadDataType; tests/replay/verify_bd_byte_buffer_read.py
+t6mp_msstore	14080D680	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadBool; tests/replay/verify_bd_byte_buffer_read.py
+t6mp_msstore	14080DC70	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadUByte8; tests/replay/verify_bd_byte_buffer_read.py
+t6mp_msstore	14080DD40	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadUInt16; tests/replay/verify_bd_byte_buffer_read.py
+t6mp_msstore	14080DE10	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadUInt32; tests/replay/verify_bd_byte_buffer_read.py
+t6mp_msstore	14080DEE0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadUInt64; tests/replay/verify_bd_byte_buffer_read.py
+t6mp_msstore	14080D9A0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadInt32; tests/replay/verify_bd_byte_buffer_read.py
+t6mp_msstore	14080DA70	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadInt64; tests/replay/verify_bd_byte_buffer_read.py
+t6mp_msstore	14080D8D0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadFloat32; tests/replay/verify_bd_byte_buffer_read.py
+t6mp_msstore	14080D5A0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadBlob; tests/replay/verify_bd_byte_buffer_read.py
+t6mp_msstore	14080DB40	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadString; tests/replay/verify_bd_byte_buffer_read.py
+t6mp_msstore	14080D3B0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadAndAllocateBlob; tests/replay/verify_bd_byte_buffer_read.py
+t6mp_msstore	14080D460	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadArrayStart; tests/replay/verify_bd_byte_buffer_read.py
+t6zm_msstore	14080B290	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadDataType; tests/replay/verify_bd_byte_buffer_read.py
+t6zm_msstore	14080B1C0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadBool; tests/replay/verify_bd_byte_buffer_read.py
+t6zm_msstore	14080B7B0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadUByte8; tests/replay/verify_bd_byte_buffer_read.py
+t6zm_msstore	14080B880	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadUInt16; tests/replay/verify_bd_byte_buffer_read.py
+t6zm_msstore	14080B950	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadUInt32; tests/replay/verify_bd_byte_buffer_read.py
+t6zm_msstore	14080BA20	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadUInt64; tests/replay/verify_bd_byte_buffer_read.py
+t6zm_msstore	14080B4E0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadInt32; tests/replay/verify_bd_byte_buffer_read.py
+t6zm_msstore	14080B5B0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadInt64; tests/replay/verify_bd_byte_buffer_read.py
+t6zm_msstore	14080B410	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadFloat32; tests/replay/verify_bd_byte_buffer_read.py
+t6zm_msstore	14080B0E0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadBlob; tests/replay/verify_bd_byte_buffer_read.py
+t6zm_msstore	14080B680	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadString; tests/replay/verify_bd_byte_buffer_read.py
+t6zm_msstore	14080AEF0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadAndAllocateBlob; tests/replay/verify_bd_byte_buffer_read.py
+t6zm_msstore	14080AFA0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadArrayStart; tests/replay/verify_bd_byte_buffer_read.py
+t6mp_msstore	14051A540	matches	src/clientscript/cscr_vm_trim_store.cpp	VM_TerminateStack; tests/replay/verify_cscr_vm_trim.py
+t6mp_msstore	14051A740	matches	src/clientscript/cscr_vm_trim_store.cpp	VM_TrimStack; tests/replay/verify_cscr_vm_trim.py
+t6mp_msstore	14050D750	matches	src/clientscript/cscr_variable_array_store.cpp	GetArray; tests/replay/verify_cscr_vm_trim.py
+t6zm_msstore	14051B6D0	matches	src/clientscript/cscr_vm_trim_store.cpp	VM_TerminateStack; tests/replay/verify_cscr_vm_trim.py
+t6zm_msstore	14051B8D0	matches	src/clientscript/cscr_vm_trim_store.cpp	VM_TrimStack; tests/replay/verify_cscr_vm_trim.py
+t6zm_msstore	14050E8E0	matches	src/clientscript/cscr_variable_array_store.cpp	GetArray; tests/replay/verify_cscr_vm_trim.py
+t6mp_msstore	140622F30	matches	src/bgame/bg_misc_store.cpp	BG_ClipCameraToHeliPatch; tests/replay/verify_heli_patch.py
+t6mp_msstore	140622B70	matches	src/bgame/bg_misc_store.cpp	BG_UpdateClientControlledMissile; tests/replay/verify_heli_patch.py
+t6zm_msstore	140622790	matches	src/bgame/bg_misc_store.cpp	BG_ClipCameraToHeliPatch; tests/replay/verify_heli_patch.py
+t6zm_msstore	1406223D0	matches	src/bgame/bg_misc_store.cpp	BG_UpdateClientControlledMissile; tests/replay/verify_heli_patch.py
+t6mp_msstore	14038F000	matches	src/qcommon/cm_trace_store.cpp	CM_GetHeliHeight; tests/replay/verify_heli_patch.py
+t6zm_msstore	14038F3D0	matches	src/qcommon/cm_trace_store.cpp	CM_GetHeliHeight; tests/replay/verify_heli_patch.py
+t6mp_msstore	14071C4B0	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawStretchCompositeInternal; tests/replay/verify_draw_commands.py
+t6mp_msstore	14071C5F0	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawStretchPicWInternal; tests/replay/verify_draw_commands.py
+t6mp_msstore	14071C740	matches	src/gfx_d3d/r_draw_commands.cpp	store_R_AddCmdDrawStretchPicRotateXYInternal; tests/replay/verify_draw_commands.py
+t6mp_msstore	14071D0D0	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawQuadPicWInternal; tests/replay/verify_draw_commands.py
+t6mp_msstore	14071DD30	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawUIQuadsInternal; tests/replay/verify_draw_commands.py
+t6mp_msstore	14071DEE0	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawQuadList2DInternal; tests/replay/verify_draw_commands.py
+t6mp_msstore	14071E060	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdSetShaderConstantSetInternal; tests/replay/verify_draw_commands.py
+t6zm_msstore	14071A060	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawStretchCompositeInternal; tests/replay/verify_draw_commands.py
+t6zm_msstore	14071A1A0	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawStretchPicWInternal; tests/replay/verify_draw_commands.py
+t6zm_msstore	14071A2F0	matches	src/gfx_d3d/r_draw_commands.cpp	store_R_AddCmdDrawStretchPicRotateXYInternal; tests/replay/verify_draw_commands.py
+t6zm_msstore	14071AC80	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawQuadPicWInternal; tests/replay/verify_draw_commands.py
+t6zm_msstore	14071B8E0	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawUIQuadsInternal; tests/replay/verify_draw_commands.py
+t6zm_msstore	14071BA90	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawQuadList2DInternal; tests/replay/verify_draw_commands.py
+t6zm_msstore	14071BC10	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdSetShaderConstantSetInternal; tests/replay/verify_draw_commands.py
+t6mp_msstore	14051AAC0	matches	src/clientscript/cscr_vm_terminate_store.cpp	Scr_TerminateWaittillThread; tests/replay/verify_cscr_vm_terminate.py
+t6mp_msstore	14051AD00	matches	src/clientscript/cscr_vm_terminate_store.cpp	Scr_TerminateThread; tests/replay/verify_cscr_vm_terminate.py
+t6zm_msstore	14051BC50	matches	src/clientscript/cscr_vm_terminate_store.cpp	Scr_TerminateWaittillThread; tests/replay/verify_cscr_vm_terminate.py
+t6zm_msstore	14051BE90	matches	src/clientscript/cscr_vm_terminate_store.cpp	Scr_TerminateThread; tests/replay/verify_cscr_vm_terminate.py
+t6mp_msstore	140811A70	matches	src/demonware/bd_bit_buffer.cpp	BdBitBufferTypeToString; tests/replay/verify_bd_bit_buffer.py
+t6zm_msstore	14080F560	matches	src/demonware/bd_bit_buffer.cpp	BdBitBufferTypeToString; tests/replay/verify_bd_bit_buffer.py
+t6mp_msstore	14071C880	matches	src/gfx_d3d/r_text_commands.cpp	R_AddCmdDrawTextWithCursorInternal; tests/replay/verify_text_commands.py
+t6mp_msstore	14071CAA0	matches	src/gfx_d3d/r_text_commands.cpp	R_AddCmdDrawTextWithEffectsInternal; tests/replay/verify_text_commands.py
+t6mp_msstore	14071CC10	matches	src/gfx_d3d/r_text_commands.cpp	R_AddCmdDrawTextWithCOD7TypeWriterEffectsInternal; tests/replay/verify_text_commands.py
+t6mp_msstore	14071CD70	matches	src/gfx_d3d/r_text_commands.cpp	R_AddCmdDrawTextWithRedactEffectsInternal; tests/replay/verify_text_commands.py
+t6mp_msstore	14071CEF0	matches	src/gfx_d3d/r_text_commands.cpp	R_AddCmdDrawConsoleTextInternal; tests/replay/verify_text_commands.py
+t6zm_msstore	14071A430	matches	src/gfx_d3d/r_text_commands.cpp	R_AddCmdDrawTextWithCursorInternal; tests/replay/verify_text_commands.py
+t6zm_msstore	14071A650	matches	src/gfx_d3d/r_text_commands.cpp	R_AddCmdDrawTextWithEffectsInternal; tests/replay/verify_text_commands.py
+t6zm_msstore	14071A7C0	matches	src/gfx_d3d/r_text_commands.cpp	R_AddCmdDrawTextWithCOD7TypeWriterEffectsInternal; tests/replay/verify_text_commands.py
+t6zm_msstore	14071A920	matches	src/gfx_d3d/r_text_commands.cpp	R_AddCmdDrawTextWithRedactEffectsInternal; tests/replay/verify_text_commands.py
+t6zm_msstore	14071AAA0	matches	src/gfx_d3d/r_text_commands.cpp	R_AddCmdDrawConsoleTextInternal; tests/replay/verify_text_commands.py
+t6mp_msstore	140621AA0	matches	src/bgame/bg_misc_store.cpp	BG_GetPlayerViewOrigin; tests/replay/verify_player_view.py
+t6mp_msstore	140621C10	matches	src/bgame/bg_misc_store.cpp	BG_ApplyLinkAngles; tests/replay/verify_player_view.py
+t6mp_msstore	140620760	matches	src/bgame/bg_misc_store.cpp	BG_PlayerToEntitySetTrajectory; tests/replay/verify_player_view.py
+t6mp_msstore	1406201F0	matches	src/bgame/bg_misc_store.cpp	BG_PlayerToEntityProcessEvents_Internal; tests/replay/verify_player_view.py
+t6zm_msstore	140621300	matches	src/bgame/bg_misc_store.cpp	BG_GetPlayerViewOrigin; tests/replay/verify_player_view.py
+t6zm_msstore	140621470	matches	src/bgame/bg_misc_store.cpp	BG_ApplyLinkAngles; tests/replay/verify_player_view.py
+t6zm_msstore	14061FFC0	matches	src/bgame/bg_misc_store.cpp	BG_PlayerToEntitySetTrajectory; tests/replay/verify_player_view.py
+t6zm_msstore	14061FA50	matches	src/bgame/bg_misc_store.cpp	BG_PlayerToEntityProcessEvents_Internal; tests/replay/verify_player_view.py
+t6mp_msstore	1406602A0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateViewMovement_VerticalBobFactor; tests/replay/verify_player_view.py
+t6mp_msstore	140660470	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateViewMovement_HorizontalBobFactor; tests/replay/verify_player_view.py
+t6zm_msstore	14065D990	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateViewMovement_VerticalBobFactor; tests/replay/verify_player_view.py
+t6zm_msstore	14065DB60	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateViewMovement_HorizontalBobFactor; tests/replay/verify_player_view.py
+t6mp_msstore	14051BAC0	matches	src/clientscript/cscr_vm_resume_store.cpp	VM_Resume; tests/replay/verify_cscr_vm_resume.py
+t6zm_msstore	14051CC50	matches	src/clientscript/cscr_vm_resume_store.cpp	VM_Resume; tests/replay/verify_cscr_vm_resume.py
+t6mp_msstore	14051AF60	matches	src/clientscript/cscr_vm_notify_store.cpp	VM_Notify; tests/replay/verify_cscr_vm_notify.py
+t6zm_msstore	14051C0F0	matches	src/clientscript/cscr_vm_notify_store.cpp	VM_Notify; tests/replay/verify_cscr_vm_notify.py
+t6mp_msstore	140757D70	matches	src/gfx_d3d/r_draw_method.cpp	R_SetDefaultLitTechTypes; tests/replay/verify_draw_method.py
+t6mp_msstore	1406F6170	matches	src/gfx_d3d/r_cached_cell.cpp	DpvsCachedCell::Compare; tests/replay/verify_draw_method.py
+t6zm_msstore	1407558B0	matches	src/gfx_d3d/r_draw_method.cpp	R_SetDefaultLitTechTypes; tests/replay/verify_draw_method.py
+t6zm_msstore	1406F3770	matches	src/gfx_d3d/r_cached_cell.cpp	DpvsCachedCell::Compare; tests/replay/verify_draw_method.py
+t6mp_msstore	14080FF40	matches	src/demonware/bd_byte_buffer.cpp	BdDestroyReferencable; tests/replay/verify_bd_buffer_lifetime.py
+t6mp_msstore	1407DA5D0	matches	src/demonware/bd_byte_buffer.cpp	BdDeleteReferencable; tests/replay/verify_bd_buffer_lifetime.py
+t6mp_msstore	14080D230	matches	src/demonware/bd_byte_buffer.cpp	BdDestroyByteBuffer; tests/replay/verify_bd_buffer_lifetime.py
+t6mp_msstore	1407EC5B0	matches	src/demonware/bd_byte_buffer.cpp	BdDeleteByteBuffer; tests/replay/verify_bd_buffer_lifetime.py
+t6mp_msstore	14080D280	matches	src/demonware/bd_byte_buffer.cpp	BdByteBufferAllocateBuffer; tests/replay/verify_bd_buffer_lifetime.py
+t6mp_msstore	14080D300	matches	src/demonware/bd_byte_buffer.cpp	BdByteBufferGetDataSize; tests/replay/verify_bd_buffer_lifetime.py
+t6zm_msstore	14080DA30	matches	src/demonware/bd_byte_buffer.cpp	BdDestroyReferencable; tests/replay/verify_bd_buffer_lifetime.py
+t6zm_msstore	1407D8110	matches	src/demonware/bd_byte_buffer.cpp	BdDeleteReferencable; tests/replay/verify_bd_buffer_lifetime.py
+t6zm_msstore	14080AD70	matches	src/demonware/bd_byte_buffer.cpp	BdDestroyByteBuffer; tests/replay/verify_bd_buffer_lifetime.py
+t6zm_msstore	1407EA0F0	matches	src/demonware/bd_byte_buffer.cpp	BdDeleteByteBuffer; tests/replay/verify_bd_buffer_lifetime.py
+t6zm_msstore	14080ADC0	matches	src/demonware/bd_byte_buffer.cpp	BdByteBufferAllocateBuffer; tests/replay/verify_bd_buffer_lifetime.py
+t6zm_msstore	14080AE40	matches	src/demonware/bd_byte_buffer.cpp	BdByteBufferGetDataSize; tests/replay/verify_bd_buffer_lifetime.py
+t6mp_msstore	140645230	matches	src/bgame/bg_weapons_store.cpp	PM_IsAdsAllowed; tests/replay/verify_weapon_reload.py
+t6mp_msstore	1406453C0	matches	src/bgame/bg_weapons_store.cpp	PM_UpdateAimDownSightFlag; tests/replay/verify_weapon_reload.py
+t6mp_msstore	1406454E0	matches	src/bgame/bg_weapons_store.cpp	PM_UpdateScopeZoom; tests/replay/verify_weapon_reload.py
+t6mp_msstore	140648400	matches	src/bgame/bg_weapons_store.cpp	BG_SwitchWeaponsIfEmpty; tests/replay/verify_weapon_reload.py
+t6mp_msstore	140648FC0	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_AllowReload; tests/replay/verify_weapon_reload.py
+t6mp_msstore	1406518A0	matches	src/bgame/bg_weapons_store.cpp	BG_CalcVehicleTurretWeaponPosOffset; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140642DD0	matches	src/bgame/bg_weapons_store.cpp	PM_IsAdsAllowed; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140642F60	matches	src/bgame/bg_weapons_store.cpp	PM_UpdateAimDownSightFlag; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140643080	matches	src/bgame/bg_weapons_store.cpp	PM_UpdateScopeZoom; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140646000	matches	src/bgame/bg_weapons_store.cpp	BG_SwitchWeaponsIfEmpty; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140646B60	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_AllowReload; tests/replay/verify_weapon_reload.py
+t6zm_msstore	14064F0C0	matches	src/bgame/bg_weapons_store.cpp	BG_CalcVehicleTurretWeaponPosOffset; tests/replay/verify_weapon_reload.py
+t6mp_msstore	14071E160	matches	src/gfx_d3d/r_remote_screen.cpp	R_BeginRemoteScreenUpdate; tests/replay/verify_remote_screen.py
+t6mp_msstore	14071E200	matches	src/gfx_d3d/r_remote_screen.cpp	R_EndRemoteScreenUpdate; tests/replay/verify_remote_screen.py
+t6zm_msstore	14071BD10	matches	src/gfx_d3d/r_remote_screen.cpp	R_BeginRemoteScreenUpdate; tests/replay/verify_remote_screen.py
+t6zm_msstore	14071BDB0	matches	src/gfx_d3d/r_remote_screen.cpp	R_EndRemoteScreenUpdate; tests/replay/verify_remote_screen.py
+t6mp_msstore	14080FB30	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerAppendEncodedUInt16; tests/replay/verify_bd_byte_packer.py
+t6mp_msstore	14080FD70	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerRemoveEncodedUInt16; tests/replay/verify_bd_byte_packer.py
+t6mp_msstore	14080FEB0	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerRewindBytes; tests/replay/verify_bd_byte_packer.py
+t6mp_msstore	14080FED0	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerSkipBytes; tests/replay/verify_bd_byte_packer.py
+t6zm_msstore	14080D620	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerAppendEncodedUInt16; tests/replay/verify_bd_byte_packer.py
+t6zm_msstore	14080D860	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerRemoveEncodedUInt16; tests/replay/verify_bd_byte_packer.py
+t6zm_msstore	14080D9A0	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerRewindBytes; tests/replay/verify_bd_byte_packer.py
+t6zm_msstore	14080D9C0	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerSkipBytes; tests/replay/verify_bd_byte_packer.py
+t6mp_msstore	14050BAA0	matches	src/clientscript/cscr_variable_usage_store.cpp	ThreadInfoCompare; tests/replay/verify_cscr_variable_usage.py
+t6mp_msstore	140511910	matches	src/clientscript/cscr_variable_usage_store.cpp	Scr_GetEndonUsage; tests/replay/verify_cscr_variable_usage.py
+t6mp_msstore	1405119B0	matches	src/clientscript/cscr_variable_usage_store.cpp	Scr_GetObjectUsage; tests/replay/verify_cscr_variable_usage.py
+t6mp_msstore	1405120A0	matches	src/clientscript/cscr_variable_usage_store.cpp	Scr_MakeValuePrimitive; tests/replay/verify_cscr_variable_usage.py
+t6zm_msstore	14050CC30	matches	src/clientscript/cscr_variable_usage_store.cpp	ThreadInfoCompare; tests/replay/verify_cscr_variable_usage.py
+t6zm_msstore	140512AA0	matches	src/clientscript/cscr_variable_usage_store.cpp	Scr_GetEndonUsage; tests/replay/verify_cscr_variable_usage.py
+t6zm_msstore	140512B40	matches	src/clientscript/cscr_variable_usage_store.cpp	Scr_GetObjectUsage; tests/replay/verify_cscr_variable_usage.py
+t6zm_msstore	140513230	matches	src/clientscript/cscr_variable_usage_store.cpp	Scr_MakeValuePrimitive; tests/replay/verify_cscr_variable_usage.py
+t6mp_msstore	140724330	matches	src/gfx_d3d/rb_corona_billboard.cpp	RB_SetTessQuad; tests/replay/verify_corona_billboard.py
+t6mp_msstore	140724430	matches	src/gfx_d3d/rb_corona_billboard.cpp	RB_TessCoronaBillboard; tests/replay/verify_corona_billboard.py
+t6zm_msstore	140721EE0	matches	src/gfx_d3d/rb_corona_billboard.cpp	RB_SetTessQuad; tests/replay/verify_corona_billboard.py
+t6zm_msstore	140721FE0	matches	src/gfx_d3d/rb_corona_billboard.cpp	RB_TessCoronaBillboard; tests/replay/verify_corona_billboard.py
+t6mp_msstore	14051C510	matches	src/clientscript/cscr_vm_shutdown_store.cpp	Scr_ShutdownSystem; tests/replay/verify_cscr_vm_shutdown.py
+t6zm_msstore	14051D6A0	matches	src/clientscript/cscr_vm_shutdown_store.cpp	Scr_ShutdownSystem; tests/replay/verify_cscr_vm_shutdown.py
+t6mp_msstore	14050DBE0	matches	src/clientscript/cscr_variable_compare_store.cpp	Scr_CastWeakerPair2; tests/replay/verify_cscr_variable_compare.py
+t6mp_msstore	14050E7B0	matches	src/clientscript/cscr_variable_compare_store.cpp	Scr_EvalLess; tests/replay/verify_cscr_variable_compare.py
+t6mp_msstore	14050E9C0	matches	src/clientscript/cscr_variable_compare_store.cpp	Scr_EvalGreater; tests/replay/verify_cscr_variable_compare.py
+t6zm_msstore	14050ED70	matches	src/clientscript/cscr_variable_compare_store.cpp	Scr_CastWeakerPair2; tests/replay/verify_cscr_variable_compare.py
+t6zm_msstore	14050F940	matches	src/clientscript/cscr_variable_compare_store.cpp	Scr_EvalLess; tests/replay/verify_cscr_variable_compare.py
+t6zm_msstore	14050FB50	matches	src/clientscript/cscr_variable_compare_store.cpp	Scr_EvalGreater; tests/replay/verify_cscr_variable_compare.py
+t6mp_msstore	140724AC0	matches	src/gfx_d3d/rb_corona_draw.cpp	RB_DrawCorona; tests/replay/verify_corona_draw.py
+t6mp_msstore	140724C80	matches	src/gfx_d3d/rb_corona_draw.cpp	RB_DrawCoronas; tests/replay/verify_corona_draw.py
+t6zm_msstore	140722670	matches	src/gfx_d3d/rb_corona_draw.cpp	RB_DrawCorona; tests/replay/verify_corona_draw.py
+t6zm_msstore	140722830	matches	src/gfx_d3d/rb_corona_draw.cpp	RB_DrawCoronas; tests/replay/verify_corona_draw.py
+t6sp_msstore	1400B51D0	matches	src/bgame/bg_weapons_store.cpp	BG_StringCopy; the same code as Store MP 1401250D0 (tools/match/twins.py)
+t6sp_msstore	1403F04F0	matches	src/universal/com_direction_store.cpp	I_fnormCDF; the same code as Store MP 140460930 (tools/match/twins.py)
+t6sp_msstore	1403F05D0	matches	src/universal/com_math_view_store.cpp	LinearTrackAngle; the same code as Store MP 140460A10 (tools/match/twins.py)
+t6sp_msstore	1403F06E0	matches	src/universal/com_math.cpp	DiffTrackAngle; the same code as Store MP 140460B20 (tools/match/twins.py)
+t6sp_msstore	1403F0860	matches	src/universal/com_direction_store.cpp	DirToByte; the same code as Store MP 140460C30 (tools/match/twins.py)
+t6sp_msstore	1403F0900	matches	src/universal/com_direction_store.cpp	RotatePointAroundVector; the same code as Store MP 140460CD0 (tools/match/twins.py)
+t6sp_msstore	1403F0D50	matches	src/universal/com_geometry_store.cpp	PerpendicularVector; the same code as Store MP 140461120 (tools/match/twins.py)
+t6sp_msstore	1403F0E50	matches	src/universal/com_geometry_store.cpp	PointToLineSegmentDistSq2D; the same code as Store MP 140461220 (tools/match/twins.py)
+t6sp_msstore	1403F0F60	matches	src/universal/com_geometry_store.cpp	PointToLineSegmentDistSq; the same code as Store MP 140461330 (tools/match/twins.py)
+t6sp_msstore	1403F10E0	matches	src/universal/com_geometry_store.cpp	BoxInPlanes; the same code as Store MP 1404614B0 (tools/match/twins.py)
+t6sp_msstore	1403F12E0	matches	src/universal/com_geometry_store.cpp	SphereInPlanes; the same code as Store MP 1404616B0 (tools/match/twins.py)
+t6sp_msstore	1403F1370	matches	src/universal/com_matrix_store.cpp	MatrixMultiply; the same code as Store MP 140461740 (tools/match/twins.py)
+t6sp_msstore	1403F1500	matches	src/universal/com_matrix_store.cpp	MatrixVecMultiplyProject; the same code as Store MP 1404618D0 (tools/match/twins.py)
+t6sp_msstore	1403F1680	matches	src/universal/com_matrix_store.cpp	MatrixMultiply43; the same code as Store MP 140461CB0 (tools/match/twins.py)
+t6sp_msstore	1403F18A0	matches	src/universal/com_matrix_store.cpp	MatrixInverseOrthogonal43; the same code as Store MP 140462080 (tools/match/twins.py)
+t6sp_msstore	1403F1AF0	matches	src/universal/com_spotlight_store.cpp	QuatSlerp; the same code as Store MP 1404622D0 (tools/match/twins.py)
+t6sp_msstore	1403F1CD0	matches	src/universal/com_spotlight_store.cpp	SpotLightViewMatrix; the same code as Store MP 1404624B0 (tools/match/twins.py)
+t6sp_msstore	1403F2020	matches	src/universal/com_spotlight_store.cpp	SpotLightViewMatrixDir3; the same code as Store MP 140462800 (tools/match/twins.py)
+t6sp_msstore	1403F22E0	matches	src/universal/com_math_view_store.cpp	MatrixForViewer; the same code as Store MP 140462AC0 (tools/match/twins.py)
+t6sp_msstore	1403F23D0	matches	src/universal/com_math.cpp	AnglesSubtract; the same code as Store MP 140462BB0 (tools/match/twins.py)
+t6sp_msstore	1403F26E0	matches	src/universal/com_math_view_store.cpp	Axis4ToAngles; the same code as Store MP 140462EC0 (tools/match/twins.py)
+t6sp_msstore	1403F2830	matches	src/universal/com_math_view_store.cpp	IsPosInsideArc; the same code as Store MP 140463010 (tools/match/twins.py)
+t6sp_msstore	1403F2D50	matches	src/universal/com_cull_store.cpp	CullBoxFromCone; the same code as Store MP 140463530 (tools/match/twins.py)
+t6sp_msstore	1403F32D0	matches	src/universal/com_cull_store.cpp	CullSphereFromCone; the same code as Store MP 140463AB0 (tools/match/twins.py)
+t6sp_msstore	1404CB720	matches	src/clientscript/cscr_memorytree_error_store.cpp	MT_AllocationError; the same code as Store MP 1405059C0 (tools/match/twins.py)
+t6sp_msstore	1405C3F30	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawStretchPicWInternal; the same code as Store MP 14071C5F0 (tools/match/twins.py)
+t6sp_msstore	1405C4AF0	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawQuadPicWInternal; the same code as Store MP 14071D0D0 (tools/match/twins.py)
+t6sp_msstore	1405C4CB0	matches	src/gfx_d3d/r_command_list.cpp	R_AddCmdBeginViewInternal; the same code as Store MP 14071D290 (tools/match/twins.py)
+t6sp_msstore	1405C4D60	matches	src/gfx_d3d/r_command_list.cpp	R_AddCmdSetViewportValuesInternal; the same code as Store MP 14071D340 (tools/match/twins.py)
+t6sp_msstore	1405C4E20	matches	src/gfx_d3d/r_command_list.cpp	R_AddCmdSetScissorValuesInternal; the same code as Store MP 14071D400 (tools/match/twins.py)
+t6sp_msstore	1405C5680	matches	src/gfx_d3d/r_command_list.cpp	R_AddCmdClearScreenInternal; the same code as Store MP 14071DC60 (tools/match/twins.py)
+t6sp_msstore	1405C5750	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawUIQuadsInternal; the same code as Store MP 14071DD30 (tools/match/twins.py)
+t6sp_msstore	1405C5900	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawQuadList2DInternal; the same code as Store MP 14071DEE0 (tools/match/twins.py)
+t6sp_msstore	140687DD0	matches	src/demonware/bd_lobby_getters_store.cpp	BdTitleUtilitiesSetEventLog; the same code as Store MP 1407E29D0 (tools/match/twins.py)
+t6sp_msstore	140692670	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetAntiCheat; the same code as Store MP 1407ECE90 (tools/match/twins.py)
+t6sp_msstore	140692720	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetCounter; the same code as Store MP 1407ECFF0 (tools/match/twins.py)
+t6sp_msstore	1406927D0	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetEventLog; the same code as Store MP 1407ED150 (tools/match/twins.py)
+t6sp_msstore	140692880	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetGroup; the same code as Store MP 1407ED200 (tools/match/twins.py)
+t6sp_msstore	140692930	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetMatchMaking; the same code as Store MP 1407ED410 (tools/match/twins.py)
+t6sp_msstore	1406929E0	matches	src/demonware/bd_lobby_getters_store.cpp	bdLobbyService_getMessaging; the same code as Store MP 1407ED4C0 (tools/match/twins.py)
+t6sp_msstore	140692A90	matches	src/demonware/bd_lobby_getters_store.cpp	bdLobbyService_getStatus; the same code as Store MP 1407ED830 (tools/match/twins.py)
+t6sp_msstore	140692AD0	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyGetStorage; the same code as Store MP 1407ED870 (tools/match/twins.py)
+t6sp_msstore	140692B80	matches	src/demonware/bd_lobby_getters_store.cpp	bdLobbyService_getTitleUtilities; the same code as Store MP 1407ED9D0 (tools/match/twins.py)
+t6sp_msstore	140694620	matches	src/demonware/bd_record_events.cpp	BdRecordEventsMixed; the same code as Store MP 1407EFBC0 (tools/match/twins.py)
+t6sp_msstore	140694B90	matches	src/demonware/bd_lobby_getters_store.cpp	BdConstructTitleUtilities; the same code as Store MP 1407F4F40 (tools/match/twins.py)
+t6sp_msstore	14069C2B0	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyConnectionGetStatus; the same code as Store MP 140803EF0 (tools/match/twins.py)
+t6sp_msstore	1406A4540	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadAndAllocateBlob; the same code as Store MP 14080D3B0 (tools/match/twins.py)
+t6sp_msstore	1406A5050	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferArrayEnd; the same code as Store MP 14080D450 (tools/match/twins.py)
+t6sp_msstore	1406A45E0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadBlob; the same code as Store MP 14080D5A0 (tools/match/twins.py)
+t6sp_msstore	1406A46C0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadBool; the same code as Store MP 14080D680 (tools/match/twins.py)
+t6sp_msstore	1406A4790	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadDataType; the same code as Store MP 14080D750 (tools/match/twins.py)
+t6sp_msstore	1406A4910	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadFloat32; the same code as Store MP 14080D8D0 (tools/match/twins.py)
+t6sp_msstore	1406A49E0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadInt32; the same code as Store MP 14080D9A0 (tools/match/twins.py)
+t6sp_msstore	1406A4AB0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadInt64; the same code as Store MP 14080DA70 (tools/match/twins.py)
+t6sp_msstore	1406A4B80	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadString; the same code as Store MP 14080DB40 (tools/match/twins.py)
+t6sp_msstore	1406A4CB0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadUByte8; the same code as Store MP 14080DC70 (tools/match/twins.py)
+t6sp_msstore	1406A4D80	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadUInt16; the same code as Store MP 14080DD40 (tools/match/twins.py)
+t6sp_msstore	1406A4E50	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadUInt32; the same code as Store MP 14080DE10 (tools/match/twins.py)
+t6sp_msstore	1406A4F20	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadUInt64; the same code as Store MP 14080DEE0 (tools/match/twins.py)
+t6sp_msstore	1406A4FF0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWrite; the same code as Store MP 14080DFB0 (tools/match/twins.py)
+t6sp_msstore	1406A5060	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteArrayStart; the same code as Store MP 14080E010 (tools/match/twins.py)
+t6sp_msstore	1406A5130	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteBlob; the same code as Store MP 14080E0E0 (tools/match/twins.py)
+t6sp_msstore	1406A51A0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteBool; the same code as Store MP 14080E150 (tools/match/twins.py)
+t6sp_msstore	1406A5240	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteDataType; the same code as Store MP 14080E1F0 (tools/match/twins.py)
+t6sp_msstore	1406A52C0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteFloat32; the same code as Store MP 14080E270 (tools/match/twins.py)
+t6sp_msstore	1406A5380	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteInt32; the same code as Store MP 14080E330 (tools/match/twins.py)
+t6sp_msstore	1406A5430	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteInt64; the same code as Store MP 14080E3E0 (tools/match/twins.py)
+t6sp_msstore	1406A54F0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteNAN; the same code as Store MP 14080E4A0 (tools/match/twins.py)
+t6sp_msstore	1406A5550	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteNoType; the same code as Store MP 14080E500 (tools/match/twins.py)
+t6sp_msstore	1406A55B0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteString; the same code as Store MP 14080E560 (tools/match/twins.py)
+t6sp_msstore	1406A5700	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteUByte8; the same code as Store MP 14080E6B0 (tools/match/twins.py)
+t6sp_msstore	1406A57A0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteUInt16; the same code as Store MP 14080E750 (tools/match/twins.py)
+t6sp_msstore	1406A5840	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteUInt32; the same code as Store MP 14080E7F0 (tools/match/twins.py)
+t6sp_msstore	1406A58F0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteUInt64; the same code as Store MP 14080E8A0 (tools/match/twins.py)
+t6sp_msstore	1406A68D0	matches	src/demonware/bd_byte_buffer_write.cpp	BdBytePackerAppendBuffer; the same code as Store MP 14080FA70 (tools/match/twins.py)
+t6mp_msstore	14065E7C0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Base_Internal_WeaponState; tests/replay/verify_weapon_motion.py
+t6mp_msstore	14065EAD0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Base_Internal_Movement; tests/replay/verify_weapon_motion.py
+t6mp_msstore	14065EF00	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Base; tests/replay/verify_weapon_motion.py
+t6mp_msstore	14065F300	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Sway; tests/replay/verify_weapon_motion.py
+t6zm_msstore	14065BEB0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Base_Internal_WeaponState; tests/replay/verify_weapon_motion.py
+t6zm_msstore	14065C1C0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Base_Internal_Movement; tests/replay/verify_weapon_motion.py
+t6zm_msstore	14065C5F0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Base; tests/replay/verify_weapon_motion.py
+t6zm_msstore	14065C9F0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Sway; tests/replay/verify_weapon_motion.py
+t6mp_msstore	14050E260	matches	src/clientscript/cscr_variable_equality_store.cpp	Scr_EvalEquality; tests/replay/verify_cscr_variable_equality.py
+t6zm_msstore	14050F3F0	matches	src/clientscript/cscr_variable_equality_store.cpp	Scr_EvalEquality; tests/replay/verify_cscr_variable_equality.py
+t6mp_msstore	14076BCD0	matches	src/gfx_d3d/r_cmds.cpp	R_UnregisterCmds; tests/replay/verify_unregister_renderer.py
+t6zm_msstore	140769810	matches	src/gfx_d3d/r_cmds.cpp	R_UnregisterCmds; tests/replay/verify_unregister_renderer.py
+t6mp_msstore	1405121E0	matches	src/clientscript/cscr_variable_insert_store.cpp	Scr_AllocGameVariable; tests/replay/verify_cscr_variable_insert.py
+t6mp_msstore	140512290	matches	src/clientscript/cscr_variable_insert_store.cpp	ArrayInsertVariable; tests/replay/verify_cscr_variable_insert.py
+t6zm_msstore	140513370	matches	src/clientscript/cscr_variable_insert_store.cpp	Scr_AllocGameVariable; tests/replay/verify_cscr_variable_insert.py
+t6zm_msstore	140513420	matches	src/clientscript/cscr_variable_insert_store.cpp	ArrayInsertVariable; tests/replay/verify_cscr_variable_insert.py
+t6mp_msstore	14061B920	matches	src/bgame/bg_mantle_store.cpp	Mantle_DoAnim; tests/replay/verify_mantle_weapon.py
+t6mp_msstore	14061BA40	matches	src/bgame/bg_mantle_store.cpp	Mount_CanPlayerDeployTurret; tests/replay/verify_mantle_weapon.py
+t6zm_msstore	14061B170	matches	src/bgame/bg_mantle_store.cpp	Mantle_DoAnim; tests/replay/verify_mantle_weapon.py
+t6zm_msstore	14061B290	matches	src/bgame/bg_mantle_store.cpp	Mount_CanPlayerDeployTurret; tests/replay/verify_mantle_weapon.py
+t6sp_msstore	1403596F0	matches	src/qcommon/cm_trace_store.cpp	CM_GetHeliHeight; the same code as Store MP 14038F000 (tools/match/twins.py)
+t6sp_msstore	1404CB9A0	matches	src/clientscript/cscr_memorytree_store.cpp	MT_Free; the same code as Store MP 140505C40 (tools/match/twins.py)
+t6sp_msstore	1404D9570	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_IsTrue; the same code as Store MP 140513540 (tools/match/twins.py)
+t6sp_msstore	1404D9630	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarInt; the same code as Store MP 140513600 (tools/match/twins.py)
+t6sp_msstore	1404D9770	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarFloat; the same code as Store MP 140513740 (tools/match/twins.py)
+t6sp_msstore	1404D9A80	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorRed; the same code as Store MP 140513A50 (tools/match/twins.py)
+t6sp_msstore	1404D9C00	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorGreen; the same code as Store MP 140513BD0 (tools/match/twins.py)
+t6sp_msstore	1404D9D80	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorBlue; the same code as Store MP 140513D50 (tools/match/twins.py)
+t6sp_msstore	1404D9F00	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorAlpha; the same code as Store MP 140513ED0 (tools/match/twins.py)
+t6sp_msstore	1400B54A0	matches	src/bgame/bg_weapons_store.cpp	BG_AdvanceTrace; the same code as Store MP 140644790 (tools/match/twins.py)
+t6sp_msstore	1405B3D50	matches	src/gfx_d3d/r_cached_cell.cpp	DpvsCachedCell::Compare; the same code as Store MP 1406F6170 (tools/match/twins.py)
+t6sp_msstore	1405C4260	matches	src/gfx_d3d/r_text_commands.cpp	R_AddCmdDrawTextWithCursorInternal; the same code as Store MP 14071C880 (tools/match/twins.py)
+t6sp_msstore	1405C4910	matches	src/gfx_d3d/r_text_commands.cpp	R_AddCmdDrawConsoleTextInternal; the same code as Store MP 14071CEF0 (tools/match/twins.py)
+t6sp_msstore	1405C5A80	matches	src/gfx_d3d/r_remote_screen.cpp	R_BeginRemoteScreenUpdate; the same code as Store MP 14071E160 (tools/match/twins.py)
+t6sp_msstore	1405C5B20	matches	src/gfx_d3d/r_remote_screen.cpp	R_EndRemoteScreenUpdate; the same code as Store MP 14071E200 (tools/match/twins.py)
+t6sp_msstore	1405CAD20	matches	src/gfx_d3d/rb_corona_billboard.cpp	RB_SetTessQuad; the same code as Store MP 140724330 (tools/match/twins.py)
+t6sp_msstore	1405CAE20	matches	src/gfx_d3d/rb_corona_billboard.cpp	RB_TessCoronaBillboard; the same code as Store MP 140724430 (tools/match/twins.py)
+t6sp_msstore	1405CB670	matches	src/gfx_d3d/rb_corona_draw.cpp	RB_DrawCoronas; the same code as Store MP 140724C80 (tools/match/twins.py)
+t6sp_msstore	1405FA3C0	matches	src/gfx_d3d/r_draw_method.cpp	R_SetDefaultLitTechTypes; the same code as Store MP 140757D70 (tools/match/twins.py)
+t6sp_msstore	140611AF0	matches	src/gfx_d3d/r_cmds.cpp	R_UnregisterCmds; the same code as Store MP 14076BCD0 (tools/match/twins.py)
+t6sp_msstore	1406A43C0	matches	src/demonware/bd_byte_buffer.cpp	BdDestroyByteBuffer; the same code as Store MP 14080D230 (tools/match/twins.py)
+t6sp_msstore	1406A4410	matches	src/demonware/bd_byte_buffer.cpp	BdByteBufferAllocateBuffer; the same code as Store MP 14080D280 (tools/match/twins.py)
+t6sp_msstore	1406A4490	matches	src/demonware/bd_byte_buffer.cpp	BdByteBufferGetDataSize; the same code as Store MP 14080D300 (tools/match/twins.py)
+t6sp_msstore	1406A6990	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerAppendEncodedUInt16; the same code as Store MP 14080FB30 (tools/match/twins.py)
+t6sp_msstore	1406A6BD0	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerRemoveEncodedUInt16; the same code as Store MP 14080FD70 (tools/match/twins.py)
+t6sp_msstore	1406A6D10	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerRewindBytes; the same code as Store MP 14080FEB0 (tools/match/twins.py)
+t6sp_msstore	1406A6D30	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerSkipBytes; the same code as Store MP 14080FED0 (tools/match/twins.py)
+t6sp_msstore	1406A6DA0	matches	src/demonware/bd_byte_buffer.cpp	BdDestroyReferencable; the same code as Store MP 14080FF40 (tools/match/twins.py)
+t6sp_msstore	1406A88D0	matches	src/demonware/bd_bit_buffer.cpp	BdBitBufferTypeToString; the same code as Store MP 140811A70 (tools/match/twins.py)
 t6mp_msstore	1405E5220	matches	src/demo/demo_adjust_time.cpp	Demo_AdjustTimeForEntityState; tests/replay/verify_demo_adjust_time.py
 t6zm_msstore	1405E5130	matches	src/demo/demo_adjust_time.cpp	Demo_AdjustTimeForEntityState; tests/replay/verify_demo_adjust_time.py
 t6mp_msstore	1405E4730	matches	src/demo/demo_keyframe_store.cpp	Demo_ShouldGenerateKeyFrameSnapshot; tests/replay/verify_demo_keyframe.py

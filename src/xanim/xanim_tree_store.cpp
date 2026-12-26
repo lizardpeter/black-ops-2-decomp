@@ -10,7 +10,6 @@
 #include "universal/q_shared.h"
 #include "xanim/xanim_store.h"
 
-struct DObj;  // its first member is its tree
 struct XAnimRotPos
 {
 	vec4_t rot;
@@ -179,10 +178,24 @@ unsigned int XAnimGetInfoIndex(const XAnimTree_s *tree, unsigned int animIndex)
 	return index[depth];
 }
 
+bool DB_IsXAssetDefault(XAssetType type, const char *name);
+
+// 007AB040  xanim/xanim.cpp:3197 (1404A7670). A blend has no asset name to fall back on.
+const char *XAnimGetAnimDebugName(const XAnim_s *anims, unsigned int animIndex)
+{
+	const XAnimEntry *entry = &anims->entries[animIndex];
+	if (!anims->debugAnimNames)
+		return entry->numAnims ? va("%i", (int)animIndex) : entry->parts->name;
+	const char *name = anims->debugAnimNames[animIndex];
+	if (!entry->numAnims && DB_IsXAssetDefault(ASSET_TYPE_XANIMPARTS, entry->parts->name))
+		return va("^3%s (missing)", name);
+	return name;
+}
+
 // 007AEF40  xanim/xanim.cpp:3526 (1404A7D00). The size given isn't used: it is always taken to be 2048.
 void DObjDisplayAnimToBuffer(const DObj *obj, const char *header, char *buffer, int)
 {
-	const XAnimTree_s *tree = *(const XAnimTree_s *const *)obj;
+	const XAnimTree_s *tree = obj->tree;
 	if (!tree)
 	{
 		Com_sprintf(buffer, 2048, "%sNO TREE\n\n", header);
@@ -263,7 +276,7 @@ int XAnimSetCompleteGoalWeight(DObj *obj, unsigned int animIndex, float goalWeig
 {
 	if (!(goalWeight >= 0.001f))  // < 0.001, compiled so that a NaN counts as less
 		goalWeight = 0.0f;
-	XAnimTree_s *tree = *(XAnimTree_s **)obj;
+	XAnimTree_s *tree = obj->tree;
 	unsigned int infoIndex = XAnimGetInfoIndex(tree, animIndex);
 	if (!infoIndex)
 	{
