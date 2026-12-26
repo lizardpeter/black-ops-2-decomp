@@ -27,12 +27,13 @@ def check_cull_box_leaf(ctx):
         compare(visible)
         compare([[rng.uniform(-10, 10) for _ in range(4)] for _ in range(count)])
         if count:
-            for index in {0, count // 2, count - 1}:
+            for index in range(count):
                 planes = visible.copy()
                 planes[index] = (-1, 0, 0, -2)  # exactly touching the plane rejects
                 compare(planes)
     for offset in (0.0, -0.0, -4.9999995, -5.0000005, float("nan")):
-        compare([(1, 0, 0, offset)] * 4)
+        for count in (4, 8, 12, 16):
+            compare([(1, 0, 0, offset)] * count)
 
 
 CHECKS = [check_cull_box_leaf]
