@@ -32,7 +32,7 @@ enum ClientNum_t
 	CLIENT_INDEX_COUNT = 18,
 };
 
-// q_shared.h: a client's and an actor's networked state (server PDB sizes); only the index each starts with is named.
+// q_shared.h: a client's and an actor's networked state (server PDB sizes); only fields read by the reconstruction are named.
 struct alignas(8) clientState_s  // 8-aligned: it holds 64-bit fields (demoSnapshotData.client at 0x6F598)
 {
 	int clientIndex;  // ClientNum_t (9999 ends a frame's list in the parse ring)

@@ -142,8 +142,8 @@ extern "C" void EndRun(uintptr_t *addresses, int test, int *result)
 	num_heli_height_lock_patches = 28;
 	com_codeTimeScale = 0.5f;
 	primaryLocalClient = LOCAL_CLIENT_0;
-	clientGameStates[0].localClientNum = seed & 16 ? LOCAL_CLIENT_0 : (LocalClientNum_t)1;
-	clientGameStates[0].controllerIndex = (ControllerIndex_t)3;
+	clientGameStates[0].localClientNum = seed & 16 ? LOCAL_CLIENT_0 : INVALID_LOCAL_CLIENT;
+	clientGameStates[0].controllerIndex = CONTROLLER_INDEX_0;
 	svs.time = 34917;
 	s_demoFileBuffer.readPos = 12345;
 	auto &stream = s_contentServerDownloadFileStream;

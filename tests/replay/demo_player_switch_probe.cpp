@@ -11,6 +11,7 @@
 #define MS __attribute__((ms_abi))
 
 float Demo_GetInterpolatedTimeScaleForDollyCamMarker(LocalClientNum_t localClientNum, int marker);
+void Demo_SwitchPlayer(LocalClientNum_t localClientNum, bool anticlockwise, int clientNum);
 void Demo_UpdateCurrentSnapshot(LocalClientNum_t localClientNum, playerState_s *ps);
 demoMain demo;
 cgs_t *cgsArray;
@@ -18,7 +19,7 @@ cg_t *cgArray;
 centity_t *cg_entitiesArray[1];
 clientActive_t *clients;
 int cl_maxLocalClients = 1;
-const dvar_t *demo_client, *cg_fov;
+const dvar_t *demo_client, *cg_fov, *demo_pause;
 float com_codeTimeScale;
 
 namespace
@@ -34,6 +35,7 @@ struct Result
 	float speed;
 	float codeTimeScale;
 	bool changed;
+	int followedClient;
 	int trace[96];
 	int calls;
 };
@@ -42,7 +44,7 @@ Result *out;
 centity_t entities[18];
 clientActive_t active;
 snapshot_s frames[2];
-dvar_t followed, fov;
+dvar_t followed, fov, pauseDvar;
 
 void Log(int value)
 {
@@ -79,6 +81,8 @@ void Dvar_SetIntFromSource(const dvar_t *dvar, int value, DvarSetSource source)
 	Log(source);
 	Log(out->cg.refdef.worldFogSnapTransition);
 	Log(out->playback.switchedPlayers);
+	if (dvar == &followed && dvar->type == DVAR_TYPE_INT)
+		followed.current.integer = value;
 }
 
 void CG_MenuShowNotify(LocalClientNum_t lc, int menu)
@@ -90,11 +94,12 @@ void CG_MenuShowNotify(LocalClientNum_t lc, int menu)
 	Log(out->cg.bThirdPerson);
 }
 
-void Demo_TagPlayers(LocalClientNum_t lc, demoTaggedPlayers *players)
+bool CG_CanSeeFriendlyHead(LocalClientNum_t lc, const centity_t *cent)
 {
 	Log(6);
 	Log(lc);
-	Log(players == &out->playback.segments[out->playback.segmentCount].taggedPlayers);
+	Log((int)(cent - entities));
+	return cent == &entities[0];
 }
 
 static void MS Shock(LocalClientNum_t lc) { EndShellShock(lc); }
@@ -102,7 +107,7 @@ static void MS Overlay(cg_t *cg) { CG_ResetLowHealthOverlay(cg); }
 static bool MS Dedicated() { return Com_IsDedicatedServer(); }
 static void MS SetInt(const dvar_t *dvar, int value, DvarSetSource source) { Dvar_SetIntFromSource(dvar, value, source); }
 static void MS Menu(LocalClientNum_t lc, int menu) { CG_MenuShowNotify(lc, menu); }
-static void MS Tag(LocalClientNum_t lc, demoTaggedPlayers *players) { Demo_TagPlayers(lc, players); }
+static bool MS Visible(LocalClientNum_t lc, const centity_t *cent) { return CG_CanSeeFriendlyHead(lc, cent); }
 static void *MS Copy(void *dest, const void *src, size_t len) { return std::memcpy(dest, src, len); }
 static int MS Atoi(const char *s) { return std::atoi(s); }
 static double MS Atof(const char *s) { return std::atof(s); }
@@ -110,7 +115,7 @@ static double MS Atof(const char *s) { return std::atof(s); }
 extern "C" void *SwitchHook(int i)
 {
 	void *hooks[] = {(void *)Shock, (void *)Overlay, (void *)Dedicated, (void *)SetInt,
-	                 (void *)Menu, (void *)Tag, (void *)Copy, (void *)Atoi, (void *)Atof};
+	                 (void *)Menu, (void *)Visible, (void *)Copy, (void *)Atoi, (void *)Atof};
 	return hooks[i];
 }
 
@@ -183,6 +188,9 @@ static void InitPlayback(unsigned seed, bool direct)
 	out->cg.bThirdPerson = true;
 	out->cg.weaponSelectTime = -5;
 	out->ps.clientNum = seed % 18;
+	demo.footer.numConnectedPlayers = 1;
+	demo.footer.connectedPlayers[0].clientNum = (ClientNum_t)out->ps.clientNum;
+	demo.footer.connectedPlayers[0].disconnectTime = 500;
 	out->ps.pm_flags = seed & 1 ? 0x12AB : 0x1AAB;
 	const unsigned weapons[] = {0, 0x100, 0x107, 7, 0x302};
 	out->ps.weapon.weaponData = weapons[seed % 5];
@@ -207,6 +215,44 @@ static void InitUpdate(unsigned seed)
 	out->cg.nextSnap = seed % 5 ? &frames[1] : nullptr;
 	out->cgs.processedSnapshotNum = seed % 9;
 	std::memset(out->ring, 0x67, sizeof(out->ring));
+}
+
+// Select a player through Demo_SwitchPlayer. A paused switch uses the changed dvar to select the incoming
+// state, refresh the current snapshot and (when recording) append the new player and any visible players.
+static void InitFlow(unsigned seed)
+{
+	InitUpdate(seed);
+	const unsigned variant = seed / 8;
+	demoPlayback &p = out->playback;
+	demo.playbackInited = variant != 1;
+	demo.state = variant == 2 ? DEMO_STATE_IDLE : DEMO_STATE_PLAYING;
+	demo.header.isDemoClip = variant == 3;
+	demo.shutdownInProgress = variant == 4;
+	p.completed = variant == 4 || variant == 5;
+	p.cameraMode = variant == 6 ? DEMO_CAMERA_MODE_FREECAM : DEMO_CAMERA_MODE_THIRDPERSON;
+	p.clipState = variant == 7 ? DEMO_CLIP_PREVIEW : variant == 8 ? DEMO_CLIP_IDLE : DEMO_CLIP_RECORD_CONTINUOUS;
+	p.segmentCount = 2;
+	p.overridePause = variant == 9;
+	demo_pause = &pauseDvar;
+	pauseDvar.type = DVAR_TYPE_BOOL;
+	pauseDvar.current.enabled = variant != 10;
+	demo_client = &followed;
+	followed.type = DVAR_TYPE_INT;
+	followed.current.integer = (seed & 4) ? 3 : 0;
+	demo.header.maxClients = demo.footer.numConnectedPlayers = 4;
+	for (int i = 0; i < 4; ++i)
+	{
+		demoConnectedPlayers &player = demo.footer.connectedPlayers[3 - i];
+		player.clientNum = (ClientNum_t)i;
+		player.disconnectTime = 500;
+		entities[i].packed_bits[0] = 2;
+		demo.snapshot.client[i].clientIndex = i == 1 && variant != 11 ? -1 : i;
+		playerState_s &ps = demo.snapshot.ps[i];
+		ps.clientNum = i;
+		ps.commandTime = i == 2 && variant != 11 ? 0 : i + 200;
+		ps.pm_flags = PMF_FROZEN;
+		ps.weapon.weaponData = i + 7;
+	}
 }
 
 static void Run(unsigned char *image, const unsigned *offsets, void *fn, unsigned op, unsigned seed)
@@ -238,6 +284,8 @@ static void Run(unsigned char *image, const unsigned *offsets, void *fn, unsigne
 		InitPlayback(seed, op == 3);
 		if (op == 4)
 			InitUpdate(seed);
+		if (op == 5)
+			InitFlow(seed);
 	}
 	if (image)
 	{
@@ -250,6 +298,7 @@ static void Run(unsigned char *image, const unsigned *offsets, void *fn, unsigne
 		std::memcpy(image + offsets[6], &cl_maxLocalClients, 4);
 		std::memcpy(image + offsets[7], &com_codeTimeScale, 4);
 		std::memcpy(image + offsets[8], &cgsArray, 8);
+		std::memcpy(image + offsets[9], &demo_pause, 8);
 	}
 	const LocalClientNum_t lc = LOCAL_CLIENT_0;
 	switch (op)
@@ -289,6 +338,17 @@ static void Run(unsigned char *image, const unsigned *offsets, void *fn, unsigne
 			Demo_UpdateCurrentSnapshot(lc, &out->ps);
 		std::memcpy(&out->snap, &active.snap, sizeof(active.snap));
 		break;
+	case 5:
+	{
+		const int target = seed & 2 ? int(seed & 1) : -1;
+		if (image)
+			((void (MS *)(LocalClientNum_t, bool, int))fn)(lc, seed & 1, target);
+		else
+			Demo_SwitchPlayer(lc, seed & 1, target);
+		std::memcpy(&out->snap, &active.snap, sizeof(active.snap));
+		out->followedClient = followed.current.integer;
+		break;
+	}
 	}
 	out->codeTimeScale = com_codeTimeScale;
 	if (image)
@@ -298,7 +358,14 @@ static void Run(unsigned char *image, const unsigned *offsets, void *fn, unsigne
 extern "C" const char *SwitchRun(unsigned char *image, const unsigned *offsets, void *fn, unsigned op, unsigned seed)
 {
 	Run(image, offsets, fn, op, seed);
-	// Explicitly pin the two unusual results recorded in bugs.tsv.
+	// Pin a paused switch with two skipped candidates and tags in footer order, plus the quirks in bugs.tsv.
+	if (op == 5 && seed == 0)
+	{
+		const demoTaggedPlayers &tags = original.playback.segments[2].taggedPlayers;
+		if (original.followedClient != 3 || original.snap.ps.commandTime != 203 || original.cg.clientNum != 3 ||
+		    tags.count != 2 || tags.playerIndex[0] != 0 || tags.playerIndex[1] != 3)
+			return "paused switch from 0 to 3 and continuous recording";
+	}
 	if (op == 1 && seed == 76 && (!original.changed || !original.cg.refdef.worldFogSnapTransition || original.calls))
 		return "B0850: no selection, but success and a fog snap";
 	if (op == 3 && seed == 5 && original.speed != -__builtin_inff())

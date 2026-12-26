@@ -84,8 +84,8 @@ extern "C" void FrameRun(uintptr_t *addresses, int test, int *result)
 	};
 	com_codeTimeScale = 0.25f;
 	primaryLocalClient = LOCAL_CLIENT_0;
-	cg.localClientNum = next(3) ? LOCAL_CLIENT_0 : (L)1;
-	cg.controllerIndex = (C)3;
+	cg.localClientNum = next(3) ? LOCAL_CLIENT_0 : INVALID_LOCAL_CLIENT;
+	cg.controllerIndex = CONTROLLER_INDEX_0;
 	pauseVar.type = DVAR_TYPE_BOOL;
 	pauseVar.current.enabled = next(2);
 	if (next(3) == 0)
@@ -123,10 +123,10 @@ extern "C" void FrameRun(uintptr_t *addresses, int test, int *result)
 	g_lobbyData.demoFileId = next(3) ? 0x12345678aabbccddULL : 0;
 	g_lobbyData.demoFileSize = 524288;
 	g_lobbyData.demoIsUserFile = next(2);
-	s_demoFileShareTaskHandle = {true, (C)2, 987};
+	s_demoFileShareTaskHandle = {true, CONTROLLER_INDEX_0, 987};
 	s_demoFileBuffer = {next(4) ? demo.msgBuf0 : nullptr, 131072, 4096};
 	auto &stream = s_contentServerDownloadFileStream;
-	stream.controllerIndex = (C)1;
+	stream.controllerIndex = CONTROLLER_INDEX_0;
 	stream.currentPhase = next(7);
 	stream.streamBuffer.writer = next(4) ? 65536 + 4096 - next(2) : 0;
 	stream.fileInfo.fileSize = next(4) ? 524288 : 65536;
