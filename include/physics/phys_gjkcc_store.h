@@ -120,7 +120,7 @@ struct gjkcc_info
 	alignas(16) unsigned char unknown0[0x78];  // m_cg_to_world_xform .. m_maxs
 	phys_heap_gjk_cache_system_avl_tree m_gjk_cache;
 	gjk_query_output m_gjk_query_output;
-	volatile long m_active;                    // a lock: between a prolog and its epilog
+	volatile int m_active;                     // a lock: between a prolog and its epilog
 	bool m_is_server_thread;
 	void *m_cg_;                               // gjk_base_t
 	vec3_t m_last_origin;
@@ -140,7 +140,7 @@ static_assert(__builtin_offsetof(generic_avl_map_node_t, m_avl_node_info) == 0x1
 struct gjkcc_info_database_t
 {
 	phys_inplace_avl_tree<unsigned int, generic_avl_map_node_t, generic_avl_map_node_t> m_map;
-	volatile long m_token;  // a lock
+	volatile int m_token;  // a lock
 	int m_gcci_count;
 	bool m_is_server_thread;
 };

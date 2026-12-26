@@ -19,14 +19,14 @@ gjkcc_info *create_gjkcc_info(const void *unused, const gjkcc_input_t &gjkcc_in,
 
 // gjkcc_info_database_t's and gjkcc_info's Lock and Unlock, inlined. Neither waits: the server asserts that the lock
 // was free, the Store goes on without it.
-static void Lock(volatile long *token)
+static void Lock(volatile int *token)
 {
-	_InterlockedCompareExchange(token, 1, 0);
+	_InterlockedCompareExchange(reinterpret_cast<volatile long *>(token), 1, 0);
 }
 
-static void Unlock(volatile long *token)
+static void Unlock(volatile int *token)
 {
-	_InterlockedCompareExchange(token, 0, 1);
+	_InterlockedCompareExchange(reinterpret_cast<volatile long *>(token), 0, 1);
 }
 
 static generic_avl_map_node_t *FindNode(const gjkcc_info_database_t *database, unsigned int gjkcc_id)  // name made up
