@@ -6514,3 +6514,11 @@ t6mp_msstore	14071E160	matches	src/gfx_d3d/r_remote_screen.cpp	R_BeginRemoteScre
 t6mp_msstore	14071E200	matches	src/gfx_d3d/r_remote_screen.cpp	R_EndRemoteScreenUpdate; tests/replay/verify_remote_screen.py
 t6zm_msstore	14071BD10	matches	src/gfx_d3d/r_remote_screen.cpp	R_BeginRemoteScreenUpdate; tests/replay/verify_remote_screen.py
 t6zm_msstore	14071BDB0	matches	src/gfx_d3d/r_remote_screen.cpp	R_EndRemoteScreenUpdate; tests/replay/verify_remote_screen.py
+t6mp_msstore	14080FB30	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerAppendEncodedUInt16; tests/replay/verify_bd_byte_packer.py
+t6mp_msstore	14080FD70	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerRemoveEncodedUInt16; tests/replay/verify_bd_byte_packer.py
+t6mp_msstore	14080FEB0	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerRewindBytes; tests/replay/verify_bd_byte_packer.py
+t6mp_msstore	14080FED0	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerSkipBytes; tests/replay/verify_bd_byte_packer.py
+t6zm_msstore	14080D620	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerAppendEncodedUInt16; tests/replay/verify_bd_byte_packer.py
+t6zm_msstore	14080D860	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerRemoveEncodedUInt16; tests/replay/verify_bd_byte_packer.py
+t6zm_msstore	14080D9A0	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerRewindBytes; tests/replay/verify_bd_byte_packer.py
+t6zm_msstore	14080D9C0	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerSkipBytes; tests/replay/verify_bd_byte_packer.py
