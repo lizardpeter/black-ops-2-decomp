@@ -4,7 +4,7 @@
 #include "demonware/bd_event_log_store.h"
 
 extern "C" TaskResult::Methods BdTaskResultVtable;
-extern "C" TaskResult::Methods BdEventInfoVtable;
+extern "C" bdEventInfo::Methods BdEventInfoVtable;
 extern "C" void BdFree(void *);
 extern "C" bool BdByteBufferReadBool(ByteBuffer *, bool *);
 extern "C" bool BdByteBufferReadBlob(ByteBuffer *, unsigned char *, unsigned *);

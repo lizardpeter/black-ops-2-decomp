@@ -6,7 +6,8 @@
 #define MS __attribute__((ms_abi))
 extern "C"
 {
-TaskResult::Methods BdTaskResultVtable, BdEventInfoVtable;
+TaskResult::Methods BdTaskResultVtable;
+bdEventInfo::Methods BdEventInfoVtable;
 TaskResult *BdConstructTaskResult(TaskResult *);
 void BdDestroyTaskResult(TaskResult *);
 bdEventLog *BdConstructEventLog(bdEventLog *, void *);

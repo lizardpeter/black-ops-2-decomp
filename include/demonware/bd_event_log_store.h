@@ -4,12 +4,17 @@
 
 struct bdEventInfo
 {
+	struct Methods : TaskResult::Methods
+	{
+		void (*serialize)(const bdEventInfo *, BdReferencable *);
+	};
 	TaskResult base;
 	bool m_isBinary;
 	unsigned m_category;
 	unsigned m_length;
 	unsigned char *m_eventDesc;
 };
+static_assert(sizeof(bdEventInfo::Methods) == 0x20);
 static_assert(sizeof(bdEventInfo) == 0x20);
 static_assert(__builtin_offsetof(bdEventInfo, m_isBinary) == 8);
 static_assert(__builtin_offsetof(bdEventInfo, m_category) == 0xC);

@@ -6201,3 +6201,5 @@ t6mp_msstore	14061F870	matches	src/bgame/bg_misc_store.cpp	BG_CanItemBeGrabbed; 
 t6zm_msstore	14061ED80	matches	src/bgame/bg_misc_store.cpp	BG_PlayerTouchesItem; tests/replay/verify_pickup.py
 t6zm_msstore	14061EE40	matches	src/bgame/bg_misc_store.cpp	WeaponEntCanBeGrabbed; tests/replay/verify_pickup.py
 t6zm_msstore	14061F0D0	matches	src/bgame/bg_misc_store.cpp	BG_CanItemBeGrabbed; tests/replay/verify_pickup.py
+t6mp_msstore	1407EFBC0	matches	src/demonware/bd_record_events.cpp	BdRecordEventsMixed; tests/replay/verify_bd_record_events.py
+t6zm_msstore	1407ED700	matches	src/demonware/bd_record_events.cpp	BdRecordEventsMixed; tests/replay/verify_bd_record_events.py
