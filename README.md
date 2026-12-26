@@ -62,13 +62,15 @@ and collision (P0074). Vulkan also reuses draw state (P0068) and batches compati
 
 ### CPU vectorization
 
+Packaged enhanced Multiplayer and Zombies require AVX2 and OS support for YMM registers on DX11, Vulkan and DX12. The loader checks once at startup. The game uses compile-time SIMD selection. Campaign keeps its existing CPU requirements.
+
 | Hot path | What runs in parallel | What the tests check |
 | --- | --- | --- |
-| [Model lighting](enhanced/gfx_d3d/r_model_lighting_simd.cpp) | SSE2 packs four light samples per loop iteration. AVX2 packs eight when the CPU and OS support it. SSE2 also quantizes spherical harmonic coefficients. | [Output bytes, padding and all eight interior texels](tests/enhanced/test_model_lighting_simd.py) |
-| [Visibility](enhanced/gfx_d3d/r_dpvs_static_simd.cpp) | SSE2 tests a bounding box against four clipping planes at once. Smaller groups stay scalar. | [Plane counts from 0 through 16, boundary decisions and unchanged inputs](tests/enhanced/test_dpvs_simd.py) |
+| [Model lighting](enhanced/gfx_d3d/r_model_lighting_simd.cpp) | AVX2 packs eight light samples per iteration. The baseline test build packs four. SSE2 also quantizes spherical harmonic coefficients. | [Output bytes, padding and all eight interior texels](tests/enhanced/test_model_lighting_simd.py) |
+| [Visibility](enhanced/gfx_d3d/r_dpvs_static_simd.cpp) | AVX2 tests eight planes at once, with four-plane SSE2 groups and scalar remainders. | [Plane counts from 0 through 16, boundary decisions and unchanged inputs](tests/enhanced/test_dpvs_simd.py) |
 | [Bone matrices](enhanced/gfx_d3d/r_model_skin_simd.cpp) | SSE2 computes three components of each row together when combining bone transforms. | [Rounding and all 16 matrix entries, including the four the caller owns](tests/enhanced/test_skin_matrix.py) |
 | [Pose conversion](enhanced/gfx_d3d/r_model_skin_simd.cpp) | SSE2 converts quaternions to forward and inverse transforms for mesh skinning. | [Signed zero, translation weights and inverse translations](tests/enhanced/test_skin_matrix.py) |
-| [Brush collision](enhanced/qcommon/cm_trace_simd.cpp) | SSE2 sweeps along the three box axes together. Angled faces still use scalar clipping in the original order. | [104 trace cases per executable, including which face wins a tie](tests/enhanced/test_brush_simd.py) |
+| [Brush collision](enhanced/qcommon/cm_trace_simd.cpp) | SSE2 sweeps along the three box axes together. AVX2 tests eight angled faces at once and resolves crossings in order. | [104 trace cases per executable, including which face wins a tie](tests/enhanced/test_brush_simd.py) |
 
 ### Measured CPU cost of model lighting
 

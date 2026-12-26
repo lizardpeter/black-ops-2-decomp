@@ -776,8 +776,9 @@ The player walks, turns, fires and strafes in the Vulkan build, and the match ru
 ## Shared renderer SIMD (Store MP and Zombies)
 
 P0069 and P0070 run in the enhanced Direct3D and Vulkan builds. The faithful reconstruction stays separate.
-The lighting converter packs the 56 exterior samples of each 4×4×4 volume with SSE2 or, when the CPU and OS
-support it, AVX2. The eight interior texels are cleared. SH encoding and four-plane box tests use SSE2. A group of fewer than four planes stays scalar.
+Packaged MP and Zombies use AVX2 for the 56 exterior light samples and eight-plane visibility groups.
+The loader checks CPU and OS support once. The baseline emulator build uses SSE2. Both clear the eight
+interior texels. SH encoding and four-plane box tests use SSE2. Fewer than four planes stay scalar.
 The overrides use -O2 with floating-point contraction disabled for the multiply/add sequences.
 
 Run `python tests/enhanced/run.py --build t6mp_msstore -k P0069` after an enhanced build for the native lighting

@@ -95,7 +95,7 @@ def all_renderers(build, parser):
     out, dll_name = ROOT / "build" / build / "runtime-all", TARGETS[build]
     (out / "obj").mkdir(parents=True, exist_ok=True)
     for renderer in ("--optimize", "--vulkan", "--d3d12"):  # --optimize: the Direct3D 11 build as fast as the Vulkan one, which always is
-        run(sys.executable, ROOT / "tools" / "build_recon.py", "--build", build, "--enhanced", renderer)
+        run(sys.executable, ROOT / "tools" / "build_recon.py", "--build", build, "--enhanced", "--runtime-avx2", renderer)
     run(sys.executable, ROOT / "tools" / "link_renderers.py", "--build", build,
         "--renderers", "d3d11,vulkan,d3d12", out / dll_name)
     shutil.copyfile(ROOT / "assets/fonts/AGENCYB.TTF", out / "AGENCYB.TTF")  # the text's typeface (P0121)
@@ -125,7 +125,7 @@ def main():
     exe = pefile.PE(str(original_exe(build)), fast_load=True)
     out = ROOT / "build" / build / ("runtime-vulkan" if args.vulkan else "runtime")
     dll_name = TARGETS[build]
-    run(sys.executable, ROOT / "tools" / "build_recon.py", "--build", build, "--enhanced",
+    run(sys.executable, ROOT / "tools" / "build_recon.py", "--build", build, "--enhanced", "--runtime-avx2",
         *(["--renderer-native"] if args.renderer_native else []), *(["--vulkan"] if args.vulkan else []))
     out.mkdir(parents=True, exist_ok=True)
     work = out / "obj"

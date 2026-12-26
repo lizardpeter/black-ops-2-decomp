@@ -212,6 +212,8 @@ def compile_unit(src, obj, arch, extra=()):
     else:
         run("clang++", "-std=c++17", *flags, "-S", src, "-o", asm)
     for line in asm.read_text().splitlines():
+        if "-mavx2" in extra and re.match(r"\s*(?:cpuid|xgetbv)\b", line, re.I):
+            sys.exit(f"{asm}: CPU feature probe in AVX2 game code. Check capabilities in the loader.")
         if re.match(r"\s*\.(?:quad|long)\s+[.\w$@?\"]+\s*-\s*[.\w$@?\"]+\s*$", line):
             sys.exit(f"{asm}: a label-difference table ({line.strip()}): truncated to 32 bits across COFF sections")
     run("clang", ARCH[arch]["triple"], "-c", asm, "-o", obj)
@@ -421,6 +423,9 @@ def main():
     # structures through casts the way MSVC allows). The Vulkan build is always: its renderer is the game's hottest
     # code. --optimize does the same for any build (the tests run the Direct3D enhanced build both ways).
     optimize = vulkan or d3d12 or "--optimize" in sys.argv
+    # The package loader checks once before loading MP/ZM. Unpackaged recon builds
+    # target the baseline instruction set used by the differential emulator.
+    runtime_avx2 = "--runtime-avx2" in sys.argv and build in ("t6mp_msstore", "t6zm_msstore")
     BUILD = out_dir(build, enhanced, vulkan, d3d12)
     BUILD.mkdir(parents=True, exist_ok=True)
 
@@ -462,8 +467,11 @@ def main():
             # type information points at the exe's std::type_info, which data here can't; no class of ours needs any
             flags.append("-fno-rtti")
         # Intrinsics expand into many spills at -O0. Test the same enhanced SIMD units the runtime uses.
-        simd_units = {"gfx_d3d/r_dpvs_static_simd.cpp", "gfx_d3d/r_model_lighting_simd.cpp",
-                      "gfx_d3d/r_model_skin_simd.cpp", "qcommon/cm_trace_simd.cpp"}
+        avx2_units = {"gfx_d3d/r_dpvs_static_simd.cpp", "gfx_d3d/r_model_lighting_simd.cpp",
+                      "qcommon/cm_trace_simd.cpp", "xanim/dobj_simd.cpp", "gfx_vk/r_draw_staticmodel.cpp"}
+        simd_units = avx2_units | {"gfx_d3d/r_model_skin_simd.cpp"}
+        if runtime_avx2 and tree == "enhanced" and rel.as_posix() in avx2_units:
+            flags += ["-mavx2", "-mno-fma"]
         if optimize or (tree == "enhanced" and rel.as_posix() in simd_units):
             flags += ["-O2", "-fno-strict-aliasing"]  # after COMMON's -O0, so it wins
         compile_unit(src, obj, arch, flags)

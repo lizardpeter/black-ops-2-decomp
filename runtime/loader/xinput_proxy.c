@@ -17,6 +17,7 @@
 //
 // What happened is written to t6_enhanced.log next to the DLL.
 #include "ui_build_default.h"
+#include "../../enhanced/simd_cpu.h"
 
 typedef unsigned char BYTE;
 typedef unsigned short WORD;
@@ -302,6 +303,8 @@ static BOOL Install(HMODULE self)
 	}
 	s_log = CreateFileW(path, GENERIC_WRITE, 1, 0, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
 	Log(banner);
+	if (!campaign && !HasAVX2())
+		return Fail("T6 loader: enhanced MP and Zombies require AVX2 and OS support for YMM registers.\r\n");
 
 	for (DWORD i = 0; ; ++i)
 	{
