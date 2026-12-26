@@ -175,7 +175,7 @@ CASES = [
     L("SelectWeapon", more=jammed, ints=(0, 1, 2, 77, 255, 256, 0x1203)),
     *(L(n, more=CG0, ints=(0, 1, 2, 31), seeds=100) for n in (
         "SetObjectiveIgnoreEntity", "SetObjectiveRotateWithEntity", "SetObjectiveClipToMap", "SetObjectiveColorMaterialInCode", "SetObjectiveStencilToPartialMap")),
-    # 1406C3509: no snapshot, which it doesn't test for (B0881)
+    # 1406C3509: no snapshot, which it doesn't test for (B0893)
     L("GetObjectiveName", more=objective_names, ints=range(32), seeds=100),
     L("GetObjectiveEntity", more=objectives, ints=range(32), seeds=200),
     L("GetObjectivePosition", more=CG0, ints=range(32), seeds=100),

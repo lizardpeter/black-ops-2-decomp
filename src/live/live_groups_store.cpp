@@ -12,7 +12,7 @@ extern GroupSet s_groupSets[];
 extern int s_groupSetCount;
 
 // 008D16C0  live/live_groups_dw.cpp:503 (140585580): "set" or "set/group", the group by its name, or by its number in a
-// set without names. A number one past the last is taken (B0883), and one below 0.
+// set without names. A number one past the last is taken (B0895), and one below 0.
 bool LiveGroups_GetGroupID(const char *path, int *offset, GroupSet **groupSet)
 {
 	const char *groupName = nullptr;

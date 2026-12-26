@@ -20,7 +20,7 @@ void ClientCleanName(const char *in, char *out, int)
 			continue;
 		if (ch == '^')
 		{
-			++in;  // the colour; what a name ends with isn't looked at, so one with a ^ at its end is read past it (B0885)
+			++in;  // the colour; what a name ends with isn't looked at, so one with a ^ at its end is read past it (B0897)
 			continue;
 		}
 		if (ch == ' ')

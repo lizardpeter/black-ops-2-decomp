@@ -895,7 +895,7 @@ void CScrCmd_GetCamAnglesByLocalClientNum()
 	Scr_AddVector(SCRIPTINSTANCE_CLIENT, cgArray->refdefViewAngles);
 }
 void CG_SetThirdPerson(LocalClientNum_t localClientNum, bool thirdPerson);
-// 0048F910  cgame/cg_scr_main.cpp:5004 (140132C00): one argument for both the client and the setting (B0880)
+// 0048F910  cgame/cg_scr_main.cpp:5004 (140132C00): one argument for both the client and the setting (B0892)
 void CScr_SetThirdPerson()
 {
 	if (!Scr_GetNumParam(SCRIPTINSTANCE_CLIENT))
@@ -1390,7 +1390,7 @@ void CScr_SetDvarInt()
 		_Dvar_RegisterInt(name, value, INT_LOWEST, INT_HIGHEST, DVAR_EXTERNAL, "");
 }
 // 0048D820  cgame/cg_scr_main.cpp:2397 (14012D7D0; Dvar_SetFloatByName inlined): for a new dvar the least value is
-// FLT_MIN, the smallest positive one, where the most negative was meant (B0879)
+// FLT_MIN, the smallest positive one, where the most negative was meant (B0891)
 void CScr_SetDvarFloat()
 {
 	const char *name = CScr_GetString(0);

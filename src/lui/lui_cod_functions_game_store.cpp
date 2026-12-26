@@ -502,7 +502,7 @@ luiReturnCount_e LUI_CoD_LuaCall_GetTeamID(lua_State *luaVM)
 	return LUI_RETURN_1;
 }
 
-// 1406CBBE0  "GetSpectatingTeamID" (controller, not looked at): client -1's team is what is before the first's (B0882)
+// 1406CBBE0  "GetSpectatingTeamID" (controller, not looked at): client -1's team is what is before the first's (B0894)
 luiReturnCount_e LUI_CoD_LuaCall_GetSpectatingTeamID(lua_State *luaVM)
 {
 	lua_tointeger(luaVM, 1);
@@ -576,7 +576,7 @@ static inline const objective_t *LUI_CoD_GetObjective(ControllerIndex_t, int ind
 	return CG_HasSnapshot() ? &cgArray->predictedPlayerState.objective[index] : nullptr;
 }
 
-// 1406C3440  "GetObjectiveState" (controller, objective): unlike the others, without a test for no snapshot (B0881)
+// 1406C3440  "GetObjectiveState" (controller, objective): unlike the others, without a test for no snapshot (B0893)
 luiReturnCount_e LUI_CoD_LuaCall_GetObjectiveState(lua_State *luaVM)
 {
 	const ControllerIndex_t controllerIndex = LUI_ToController(luaVM, 1);
@@ -893,7 +893,7 @@ luiReturnCount_e LUI_CoD_LuaCall_SetObjectiveStencilToPartialMap(lua_State *luaV
 	return LUI_RETURN_0;
 }
 
-// 1406C34C0  "GetObjectiveName" (controller, objective): without a test for no snapshot too (B0881)
+// 1406C34C0  "GetObjectiveName" (controller, objective): without a test for no snapshot too (B0893)
 luiReturnCount_e LUI_CoD_LuaCall_GetObjectiveName(lua_State *luaVM)
 {
 	const ControllerIndex_t controllerIndex = LUI_ToController(luaVM, 1);
@@ -1115,7 +1115,7 @@ luiReturnCount_e LUI_CoD_LuaCall_GetPlayerNameForClientNum(lua_State *luaVM)
 }
 
 // 1406BCCC0  "IsInputLocked" (controller), with LUI_CoD_IsInputLocked inlined: the answer is left on the stack, but
-// not returned (B0884)
+// not returned (B0896)
 luiReturnCount_e LUI_CoD_LuaCall_IsInputLocked(lua_State *luaVM)
 {
 	const LocalClientNum_t localClientNum = ControllerIndex_GetLocalClientNumInline(LUI_ToController(luaVM, 1));

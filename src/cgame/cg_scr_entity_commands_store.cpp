@@ -276,7 +276,7 @@ void CScr_GetWeaponAmmoClip()
 }
 bool CG_VisionSetStartLerp_To(LocalClientNum_t localClientNum, int mode, int style, const char *nameTo, int duration);
 // 0049C510  cgame/cg_scr_main.cpp:14075 (140143A00): copied without a bound over the 64 bytes there are for it
-// (B0878)
+// (B0890)
 void CScr_SetInfraredVisionset(scr_entref_t entref)
 {
 	enum { VISIONSETMODE_INFRARED = 4, VISIONSETLERP_TO_SMOOTH = 6 };  // descriptive
