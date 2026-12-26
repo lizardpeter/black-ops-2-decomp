@@ -5791,3 +5791,13 @@ t6zm_msstore	14046DE70	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetS
 t6zm_msstore	14046E0D0	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetFromStringFromSource; tests/replay/verify_dvar_conversion.py
 t6zm_msstore	14046DD30	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetVec2; tests/replay/verify_dvar_conversion.py
 t6zm_msstore	14046DF20	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetColor; tests/replay/verify_dvar_conversion.py
+t6mp_msstore	14050AB10	matches	src/clientscript/cscr_stringlist_store.cpp	SL_FindLowercaseString; tests/replay/verify_cscr_stringlist.py
+t6mp_msstore	14050B540	matches	src/clientscript/cscr_stringlist_store.cpp	Scr_SetString; tests/replay/verify_cscr_stringlist.py
+t6mp_msstore	14050B5F0	matches	src/clientscript/cscr_stringlist_store.cpp	Scr_SetStringFromCharString; tests/replay/verify_cscr_stringlist.py
+t6mp_msstore	14050B6A0	matches	src/clientscript/cscr_stringlist_store.cpp	SL_GetStringForInt; tests/replay/verify_cscr_stringlist.py
+t6mp_msstore	14050B760	matches	src/clientscript/cscr_stringlist_store.cpp	SL_GetStringForVector; tests/replay/verify_cscr_stringlist.py
+t6zm_msstore	14050BCA0	matches	src/clientscript/cscr_stringlist_store.cpp	SL_FindLowercaseString; tests/replay/verify_cscr_stringlist.py
+t6zm_msstore	14050C6D0	matches	src/clientscript/cscr_stringlist_store.cpp	Scr_SetString; tests/replay/verify_cscr_stringlist.py
+t6zm_msstore	14050C780	matches	src/clientscript/cscr_stringlist_store.cpp	Scr_SetStringFromCharString; tests/replay/verify_cscr_stringlist.py
+t6zm_msstore	14050C830	matches	src/clientscript/cscr_stringlist_store.cpp	SL_GetStringForInt; tests/replay/verify_cscr_stringlist.py
+t6zm_msstore	14050C8F0	matches	src/clientscript/cscr_stringlist_store.cpp	SL_GetStringForVector; tests/replay/verify_cscr_stringlist.py
