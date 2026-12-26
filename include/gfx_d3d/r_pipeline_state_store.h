@@ -205,10 +205,14 @@ struct GfxLightingSH {
     float V1[4];
     float V2[4];
 };
+#ifdef T6_DB_WORLD_LAYOUT
+struct GfxReflectionProbeVolumeData;
+#else
 struct GfxReflectionProbeVolumeData {
     float volumePlanes[6][4];
 };
 static_assert(sizeof(GfxReflectionProbeVolumeData) == 0x60, "Store reflection probe volume");
+#endif
 
 struct GfxReflectionProbe {
     float origin[3];
@@ -1013,6 +1017,9 @@ static_assert(offsetof(sunflare_t,flareMaterial)==0x10 && offsetof(sunflare_t,fl
 struct GfxBrushModel;
 struct GfxAabbTree;
 struct GfxPortal;
+#ifdef T6_DB_WORLD_LAYOUT
+struct GfxCell;
+#else
 struct GfxCell {
     float mins[3];
     float maxs[3];
@@ -1046,6 +1053,7 @@ struct StoreGfxWorldDpvsPlanes {
 static_assert(offsetof(StoreGfxWorldDpvsPlanes, cellCount) == 0 &&
               offsetof(StoreGfxWorldDpvsPlanes, planes) == 8 && offsetof(StoreGfxWorldDpvsPlanes, nodes) == 0x10 &&
               sizeof(StoreGfxWorldDpvsPlanes) == 0x20, "StoreGfxWorldDpvsPlanes");
+#endif
 struct BModelDrawInfo
 {
     unsigned short surfId;
@@ -1066,6 +1074,9 @@ struct GfxLutVolume;
 struct GfxOutdoorBounds;
 struct GfxSceneDynBrush;
 struct GfxSceneDynModel;
+#ifdef T6_DB_WORLD_LAYOUT
+struct GfxShadowGeometry;
+#else
 struct GfxShadowGeometry {
     unsigned short surfaceCount;
     unsigned short smodelCount;
@@ -1074,6 +1085,7 @@ struct GfxShadowGeometry {
 };
 static_assert(offsetof(GfxShadowGeometry, sortedSurfIndex) == 8 && offsetof(GfxShadowGeometry, smodelIndex) == 0x10 &&
               sizeof(GfxShadowGeometry) == 0x18, "Store GfxShadowGeometry");
+#endif
 struct GfxShadowMapVolume;
 struct GfxStaticModelDrawInst;
 struct GfxStaticModelInst;
@@ -1134,6 +1146,7 @@ struct GfxBrushModel {
     unsigned int startSurfIndex;
 };
 static_assert(offsetof(GfxBrushModel,surfaceCount)==0x38 && sizeof(GfxBrushModel)==0x40,"Store GfxBrushModel");
+#ifndef T6_DB_WORLD_LAYOUT
 struct GfxLightGridEntry {
     unsigned short colorsIndex;
     unsigned char primaryLightIndex;
@@ -1181,6 +1194,7 @@ static_assert(offsetof(GfxLightGrid, rowDataStart) == 0x20 && offsetof(GfxLightG
               offsetof(GfxLightGrid, entries) == 0x40 && offsetof(GfxLightGrid, colors) == 0x50 &&
               offsetof(GfxLightGrid, coeffs) == 0x60 && offsetof(GfxLightGrid, skyGridVolumes) == 0x70 &&
               sizeof(GfxLightGrid) == 0x78, "Store GfxLightGrid");
+#endif
 enum GfxModelLightExtrapolation {
     GFX_MODELLIGHT_EXTRAPOLATE = 0,
     GFX_MODELLIGHT_SHOW_MISSING = 1
@@ -1250,12 +1264,20 @@ struct GfxWorld {
     unsigned char pad_1d4[0x4];
     GfxVolumePlane *lutVolumePlanes;
     unsigned char skyDynIntensity[0x10];  // GfxSkyDynamicIntensity
+#ifdef T6_DB_WORLD_LAYOUT
+    alignas(8) unsigned char dpvsPlanes[0x20];
+#else
     StoreGfxWorldDpvsPlanes dpvsPlanes;
+#endif
     int cellBitsCount;
     unsigned char pad_214[0x4];
     GfxCell *cells;
     GfxWorldDraw draw;
+#ifdef T6_DB_WORLD_LAYOUT
+    alignas(8) unsigned char lightGrid[0x78];
+#else
     GfxLightGrid lightGrid;
+#endif
     int modelCount;
     unsigned char pad_31c[0x4];
     GfxBrushModel *models;

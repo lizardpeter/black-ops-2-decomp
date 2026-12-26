@@ -7,7 +7,10 @@
 #include "EffectsCore/fx_load_obj.h"
 #include "database/db_load_store.h"
 #include "ddl/ddl_state.h"
+// db_load_world_store.cpp defines its own streaming views of these records.
+#define T6_DB_WORLD_LAYOUT
 #include "gfx_d3d/r_pipeline_state_store.h"
+#undef T6_DB_WORLD_LAYOUT
 #include "qcommon/cm_types_store.h"
 #include "qcommon/keyvaluepairs_store.h"
 #include "universal/com_stringtable_store.h"
