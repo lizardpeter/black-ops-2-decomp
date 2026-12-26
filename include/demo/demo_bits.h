@@ -87,7 +87,9 @@ inline void MSG_WriteLongInline(msg_t *msg, int c)
 		msg->overflowed = 1;
 		return;
 	}
-	*(int *)&msg->data[msg->cursize] = BigLong(c);
+	// A command byte or a partial bit byte can leave the cursor unaligned.
+	int value = BigLong(c);
+	memcpy(&msg->data[msg->cursize], &value, sizeof(value));
 	msg->cursize = newsize;
 }
 

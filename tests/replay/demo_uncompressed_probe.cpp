@@ -1,5 +1,6 @@
 // Keep the original network field tables and bit-level delta writers on both sides. Drive the full
-// reconstructed snapshot through its custom information writer with no local player models.
+// reconstructed snapshot through the custom information and config string writers. Also exercise
+// generation, embedding and indexing together, without local player models or registered dvars.
 #include <string.h>
 #include "client/client.h"
 #include "client/cl_parse.h"
@@ -15,6 +16,12 @@ SnapshotInfo_s demo_defaultSnapInfo;
 playerState_s demo_defaultPlayerState;
 const dvar_t *demo_client;
 clientActive_t *clients;
+clientConnection_t *clientConnections;
+int msgInit;
+const void *configStringTable;
+int g_dvarCount;
+dvar_t *s_sortedDvars[1];
+char info2[0x5000];
 int cl_maxLocalClients;
 clientStatic_t cls;
 serverStatic_t svs;
@@ -36,6 +43,9 @@ struct Result
 	vec3_t mapCenter;
 	int frames, matchStates, clients, actors, entities, archived;
 	int order;
+	demoKeyFrame frame;
+	int index, cursor, lastCmd, lastTime;
+	bool generated, force, writeCommands;
 	unsigned char data[65536];
 };
 static Result *out;
@@ -43,7 +53,8 @@ static Result *out;
 extern "C" void *MS SnapshotCopy(void *dest, const void *src, size_t n) { return memcpy(dest, src, n); }
 extern "C" void *MS SnapshotSet(void *dest, int c, size_t n) { return memset(dest, c, n); }
 extern "C" int MS SnapshotCompare(const void *a, const void *b, size_t n) { return memcmp(a, b, n); }
-int BigLong(int value) { return value; }
+int LongNoSwap(int value);
+int (*_BigLong)(int) = LongNoSwap;
 
 int Dvar_GetInt(const dvar_t *dvar)
 {
@@ -85,7 +96,7 @@ void MSG_WriteEntityIndex(const SnapshotInfo_s *info, msg_t *msg, int index, int
 }
 
 bool Com_IsDedicatedServer() { return false; }
-void SV_SetServerStaticHeader() { out->order = 1; }
+void SV_SetServerStaticHeader() { out->order = out->order * 10 + 1; }
 void GlassCl_WriteDemoSnapshot(int, msg_t *msg)
 {
 	out->order = out->order * 10 + 2;
@@ -96,16 +107,47 @@ void Demo_Destructible_WriteGameState(msg_t &msg, LocalClientNum_t clientNum)
 	out->order = out->order * 10 + 3 + clientNum;
 	MSG_WriteBitsInline(&msg, 0x3FF, 16);
 }
-void Demo_WriteConfigStrings(LocalClientNum_t, msg_t *msg)
+void Dvar_Sort() { out->order = out->order * 10 + 4; }
+
+void MSG_WriteExpGolomb0(msg_t *msg, unsigned int value)
 {
-	out->order = out->order * 10 + 4;
-	MSG_WriteByteInline(msg, 2);
+	using F = void (MS *)(msg_t *, unsigned int);
+	reinterpret_cast<F>(image + addr[19])(msg, value);
 }
+
+void MSG_WriteBigString(msg_t *msg, const char *s)
+{
+	using F = void (MS *)(msg_t *, const char *);
+	reinterpret_cast<F>(image + addr[20])(msg, s);
+}
+
+int CCS_FindConfigStringRow(const char *s, int previousRow)
+{
+	using F = int (MS *)(const char *, int);
+	return reinterpret_cast<F>(image + addr[21])(s, previousRow);
+}
+
+void MSG_Embed(msg_t *dest, msg_t *src)
+{
+	using F = void (MS *)(msg_t *, msg_t *);
+	reinterpret_cast<F>(image + addr[22])(dest, src);
+}
+
+void Demo_WriteClipCommandsInternal(LocalClientNum_t, msg_t *msg, bool)
+{
+	out->order = 5;
+	MSG_WriteBitsInline(msg, 13, 5);
+}
+
 extern "C" bool MS SnapshotDedicated() { return Com_IsDedicatedServer(); }
 extern "C" void MS SnapshotHeader() { SV_SetServerStaticHeader(); }
 extern "C" void MS SnapshotGlass(int unused, msg_t *msg) { GlassCl_WriteDemoSnapshot(unused, msg); }
 extern "C" void MS SnapshotDestructible(msg_t &msg, LocalClientNum_t n) { Demo_Destructible_WriteGameState(msg, n); }
-extern "C" void MS SnapshotConfig(int, msg_t *msg) { Demo_WriteConfigStrings(LOCAL_CLIENT_0, msg); }
+extern "C" void MS SnapshotSort() { Dvar_Sort(); }
+extern "C" void MS SnapshotClip(LocalClientNum_t n, msg_t *msg, bool params)
+{
+	Demo_WriteClipCommandsInternal(n, msg, params);
+}
 
 static void setupStates(demoSnapshotData &snap, int flags, int seed)
 {
@@ -158,6 +200,61 @@ static void setupStates(demoSnapshotData &snap, int flags, int seed)
 	}
 }
 
+void Demo_WriteKeyFrameInformation(LocalClientNum_t localClientNum);
+
+static void runKeyFrame(demoMain &d, bool original, int flags, int seed)
+{
+	static demoPlayback playback;
+	static clientConnection_t clc;
+	static unsigned char ring[0x500000];
+	clientConnections = &clc;
+	*reinterpret_cast<clientConnection_t **>(image + addr[23]) = clientConnections;
+	msgInit = 1;
+	*reinterpret_cast<int *>(image + addr[24]) = msgInit;
+	client.serverTime = d.snapshot.serverTime;
+	clc.serverCommandSequence = d.snapshot.serverCommandNum;
+	d.header.isDemoClip = flags & 2;
+	d.playbackInited = true;
+	d.playback = &playback;
+	d.msg.data = d.msgBuf0;
+	d.msg.bit = seed;
+	d.msg.data[seed >> 3] = seed;
+	d.totalSize = 99999;
+	d.memBlock.compressedSize = seed;
+	memset(playback.keyFrame, 0, sizeof(playback.keyFrame));
+	playback.clipServerTime = 7000 + seed;
+	playback.clipTime = 6000 + seed;
+	playback.keyframeIndex = seed % 250;
+	playback.keyframeBufferIndex = (flags & 4) ? 0x500000 : 20;
+	playback.keyframeBuf = ring;
+	playback.lastProcessedCmd = 123;
+	playback.forceWriteClipCommands = false;
+	playback.forceKeyframe = true;
+	memset(ring, 0xCC, sizeof(out->data) + 20);
+	if (original)
+	{
+		using Generate = void (MS *)(LocalClientNum_t, demoSnapshotData *);
+		using Write = void (MS *)(LocalClientNum_t);
+		reinterpret_cast<Generate>(image + addr[25])(LOCAL_CLIENT_0, &d.snapshot);
+		reinterpret_cast<Write>(image + addr[26])(LOCAL_CLIENT_0);
+	}
+	else
+	{
+		Demo_GenerateKeyFrameSnapshot(LOCAL_CLIENT_0, &d.snapshot);
+		Demo_WriteKeyFrameInformation(LOCAL_CLIENT_0);
+	}
+	out->message = playback.keyframeMsg;
+	out->frame = playback.keyFrame[playback.keyframeIndex];
+	out->index = playback.keyframeIndex;
+	out->cursor = playback.keyframeBufferIndex;
+	out->lastTime = d.lastProcessedTime;
+	out->lastCmd = playback.lastProcessedCmd;
+	out->generated = playback.keyframeGenerated;
+	out->force = playback.forceKeyframe;
+	out->writeCommands = playback.forceWriteClipCommands;
+	memcpy(out->data, ring + out->frame.keyframeBufferStart, sizeof(out->data));
+}
+
 extern "C" unsigned int UncompressedSize() { return sizeof(Result); }
 
 extern "C" void UncompressedRun(char *base, const unsigned int *rva, bool original, int flags, int seed,
@@ -203,7 +300,13 @@ extern "C" void UncompressedRun(char *base, const unsigned int *rva, bool origin
 		cls.mapCenter[i] = 10.0f * i + seed;
 		server.mapCenter[i] = -1.0f;
 	}
-	reinterpret_cast<clientStatic_t *>(base + rva[7])->mapCenter = cls.mapCenter;
+	clientStatic_t &mappedCls = *reinterpret_cast<clientStatic_t *>(base + rva[7]);
+	mappedCls.mapCenter = cls.mapCenter;
+	// No table installed. Include an early literal and a nonempty final config string.
+	gameState_t &state = original ? mappedCls.gameState : cls.gameState;
+	strcpy(state.stringData + 1, "demo");
+	state.stringOffsets[0] = flags & 1;
+	state.stringOffsets[2804] = (flags >> 3) & 1;
 	header.nextCachedSnapshotFrames = 10 + seed;
 	header.nextCachedSnapshotMatchStates = 20 + seed;
 	header.nextCachedSnapshotClients = 30 + seed;
@@ -219,7 +322,9 @@ extern "C" void UncompressedRun(char *base, const unsigned int *rva, bool origin
 	msg.bit = start;
 	msg.lastEntityRef = 99;
 	out->data[0] = (1 << start) - 1;
-	if (original)
+	if (capacity < 0)
+		runKeyFrame(original ? mapped : demo, original, flags, seed);
+	else if (original)
 	{
 		using F = void (MS *)(LocalClientNum_t, msg_t *, demoSnapshotData *, bool);
 		reinterpret_cast<F>(base + rva[0])(LOCAL_CLIENT_0, &msg, &snap, flags & 2);
