@@ -143,11 +143,11 @@ def redirect_asm(pe, redirects):
 # streams. Check the entire bodies through their final RET, normalising only the four RIP displacements
 # for the SH constants, whose values are checked separately. Keep the branch-interior scan for every entry.
 _LEAVES = {
-    "Store_ComposeSkinMatrix": ({"t6mp_msstore": 0x140778D90, "t6zm_msstore": 0x1407768D0}, 536,
+    "Store_ComposeSkinMatrix": ({"t6mp_msstore": 0x140778D90, "t6zm_msstore": 0x1407768D0, "t6sp_msstore": 0x14061E9F0}, 536,
                                 "55d33e999fe1084dd58099d299228df6f591a0cb79f23ccdda0a205cb4fc78be"),
-    "R_CullBoxLeaf": ({"t6mp_msstore": 0x140756090, "t6zm_msstore": 0x140753BD0}, 149,
+    "R_CullBoxLeaf": ({"t6mp_msstore": 0x140756090, "t6zm_msstore": 0x140753BD0, "t6sp_msstore": 0x140609680}, 149,
                       "33b199127e539ff76377e6267525cb7d76c235bf18f330c1ff389d167133f616"),
-    "R_EncodeLightingSH": ({"t6mp_msstore": 0x140755480, "t6zm_msstore": 0x140752FC0}, 545,
+    "R_EncodeLightingSH": ({"t6mp_msstore": 0x140755480, "t6zm_msstore": 0x140752FC0, "t6sp_msstore": 0x1405F8130}, 545,
                            "5e4510339a9056a007b72189d6c9923f65906e7f8364db0835aea4a443abd1a6"),
     "inflateReset": ({"t6mp_msstore": 0x1404B3410, "t6zm_msstore": 0x1404B3FE0, "t6sp_msstore": 0x140430BB0}, 95,
                      "24f13697f6ce0c173ce5f7732a29241ef9f5b5ccc6ff3b08a89d017034d5302f"),
@@ -171,9 +171,9 @@ _DATA_REFS = {
 # The conversions have unwind records. Additionally require byte identity with the reviewed MP math,
 # including the referenced 1.0 and negative-zero constants, on both builds.
 _POSE_CONVERSIONS = {
-    "Store_QuatToSkinMatrix": ({"t6mp_msstore": 0x140241470, "t6zm_msstore": 0x14023FC40}, 350,
+    "Store_QuatToSkinMatrix": ({"t6mp_msstore": 0x140241470, "t6zm_msstore": 0x14023FC40, "t6sp_msstore": 0x1401F17F0}, 350,
                                "46320e3797217b229f3736b67a0b049c036040e60348c65738a7ef691cbc3d1e"),
-    "Store_QuatToInverseSkinMatrix": ({"t6mp_msstore": 0x1402415D0, "t6zm_msstore": 0x14023FDA0}, 490,
+    "Store_QuatToInverseSkinMatrix": ({"t6mp_msstore": 0x1402415D0, "t6zm_msstore": 0x14023FDA0, "t6sp_msstore": 0x1401F1950}, 490,
                                       "be5ac78811a8a053c82b333e99a1b512e9294e83926c64028726f7c7e490e1e3"),
 }
 _FLOAT_REFS = {
@@ -216,7 +216,7 @@ def verified_render_body(build, pe, sizes, va, sym):
 
 def verified_brush_trace(build, pe, va, length):
     """Match the entire MP sweep, allowing only the four RIP-relative constants to move."""
-    entries = {"t6mp_msstore": 0x140386BA0, "t6zm_msstore": 0x140386F70}
+    entries = {"t6mp_msstore": 0x140386BA0, "t6zm_msstore": 0x140386F70, "t6sp_msstore": 0x140351BA0}
     if entries.get(build) != va or length != 1002:
         return False
     rva = va - pe.OPTIONAL_HEADER.ImageBase

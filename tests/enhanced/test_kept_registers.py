@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "recon"))
 from harness import OBJECTS, original_exe  # noqa: E402
 
 PATCH = "P0070"
-BUILDS = ["t6mp_msstore", "t6zm_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore", "t6sp_msstore"]
 NAMES = {"R_CullBoxLeaf": {"r11", "rcx"}, "Store_QuatToSkinMatrix": {"r8", "r9", "r10", "r11"},
          "Store_QuatToInverseSkinMatrix": {"rcx", "r8", "r9", "r10"}}
 CODE, OUT, ARGS = OBJECTS + 0x1000, OBJECTS + 0x2000, OBJECTS + 0x3000

@@ -1,6 +1,6 @@
 // P0198. Store MP 1404A4850. Preserve the cached-index shortcut and search order.
 #define T6_SOURCE "xanim/dobj.cpp"
-#if defined(T6_STORE) && !defined(T6_STORE_SP)
+#ifdef T6_STORE
 #include "xanim/xmodel_store.h"
 #include "xanim/xanim_store.h"
 #include "../simd_cpu.h"

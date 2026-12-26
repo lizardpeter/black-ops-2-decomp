@@ -62,7 +62,7 @@ and collision (P0074). Vulkan also reuses draw state (P0068) and batches compati
 
 ### CPU vectorization
 
-Packaged enhanced Multiplayer and Zombies require AVX2 and OS support for YMM registers on DX11, Vulkan and DX12. The loader checks once at startup. The game uses compile-time SIMD selection. Campaign keeps its existing CPU requirements.
+Packaged enhanced Multiplayer, Zombies and Campaign require AVX2 and OS support for YMM registers. The loader checks once at startup. The game uses compile-time SIMD selection.
 
 | Hot path | What runs in parallel | What the tests check |
 | --- | --- | --- |

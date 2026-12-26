@@ -1,6 +1,6 @@
 // Enhanced Store brush sweep. MP 140386BA0, Zombies 140386F70. Only the fields used here are mapped.
 #define T6_SOURCE "qcommon/cm_trace.cpp"
-#if defined(T6_STORE) && !defined(T6_STORE_SP)
+#ifdef T6_STORE
 #include "../simd_planes.h"
 #include <stddef.h>
 

@@ -1,6 +1,6 @@
 // Enhanced Store model lighting (P0069). Both renderers use the same 56-sample shell and pitches.
 #define T6_SOURCE "gfx_d3d/r_model_lighting.cpp"
-#if defined(T6_STORE) && !defined(T6_STORE_SP)
+#ifdef T6_STORE
 #include "../simd_cpu.h"
 #include <d3d11.h>
 #include "gfx_d3d/r_pipeline_state_store.h"

@@ -2,7 +2,7 @@
 import random
 import struct
 
-BUILDS = ["t6mp_msstore", "t6zm_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore", "t6sp_msstore"]
 PATCH = "P0070"
 
 

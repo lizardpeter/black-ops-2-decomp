@@ -133,6 +133,12 @@ jobs:
         run: python tools/build_recon.py --build t6zm_msstore --enhanced --vulkan
       - run: python tests/vulkan/test_latch_scene.py --build t6zm_msstore
       - run: python tools/fetch_originals.py t6sp_msstore originals --only exe
+      - name: Campaign SIMD against the Store executable (baseline ISA for the emulator)
+        run: |
+          python tools/build_recon.py --build t6sp_msstore --enhanced --vulkan
+          for patch in P0069 P0070 P0072 P0074; do
+            python tests/enhanced/run.py --build t6sp_msstore --vulkan -k "$patch"
+          done
       - name: The campaign's runtime package (Windows x64), which fails on code the campaign's exe has otherwise
         run: python tools/build_runtime.py --build t6sp_msstore --vulkan
       - run: python tests/vulkan/test_latch_campaign.py

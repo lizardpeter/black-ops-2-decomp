@@ -423,9 +423,9 @@ def main():
     # structures through casts the way MSVC allows). The Vulkan build is always: its renderer is the game's hottest
     # code. --optimize does the same for any build (the tests run the Direct3D enhanced build both ways).
     optimize = vulkan or d3d12 or "--optimize" in sys.argv
-    # The package loader checks once before loading MP/ZM. Unpackaged recon builds
+    # The package loader checks once before loading each Store mode. Unpackaged recon builds
     # target the baseline instruction set used by the differential emulator.
-    runtime_avx2 = "--runtime-avx2" in sys.argv and build in ("t6mp_msstore", "t6zm_msstore")
+    runtime_avx2 = "--runtime-avx2" in sys.argv and build in ("t6mp_msstore", "t6zm_msstore", "t6sp_msstore")
     BUILD = out_dir(build, enhanced, vulkan, d3d12)
     BUILD.mkdir(parents=True, exist_ok=True)
 

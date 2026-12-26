@@ -6,7 +6,7 @@ import struct
 import subprocess
 import tempfile
 
-BUILDS = ["t6mp_msstore", "t6zm_msstore"]
+BUILDS = ["t6mp_msstore", "t6zm_msstore", "t6sp_msstore"]
 PATCH = "P0069"
 
 

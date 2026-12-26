@@ -1,7 +1,7 @@
 // P0072. Matrix composition in the bone loop of R_SkinXModelCmd. The Store's only caller uses two
 // independent temporaries and a separate output palette. It fills the fourth column after this call.
 #define T6_SOURCE "gfx_d3d/r_model_skin.cpp"
-#if defined(T6_STORE) && !defined(T6_STORE_SP)
+#ifdef T6_STORE
 #include <emmintrin.h>
 #include "gfx_d3d/r_model_skin_store.h"
 

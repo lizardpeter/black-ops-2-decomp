@@ -1,6 +1,6 @@
 // Store MP 140756090 and ZM 140753BD0. Test independent clipping planes without changing the caller's box order.
 #define T6_SOURCE "gfx_d3d/r_dpvs_static.cpp"
-#if defined(T6_STORE) && !defined(T6_STORE_SP)
+#ifdef T6_STORE
 #include "../simd_planes.h"
 #include <d3d11.h>
 #include "gfx_d3d/r_pipeline_state_store.h"
