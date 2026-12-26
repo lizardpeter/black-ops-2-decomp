@@ -5643,3 +5643,15 @@ t6zm_msstore	14056E070	matches	src/sound/snd_playback_store.cpp	SND_Playback; te
 t6zm_msstore	14056DF20	matches	src/sound/snd_playback_store.cpp	SND_PlaybackBundle; tests/replay/verify_snd_playback.py
 t6sp_msstore	1404F6F90	matches	src/sound/snd_playback_store.cpp	SND_Playback; tests/replay/verify_snd_playback.py via tests/verify_store_snd_playback.py
 t6sp_msstore	1404F6E40	matches	src/sound/snd_playback_store.cpp	SND_PlaybackBundle; tests/replay/verify_snd_playback.py via tests/verify_store_snd_playback.py
+t6mp_msstore	14056E000	matches	src/sound/snd_public_async_store.cpp	SND_UpdateWait; tests/differential/test_snd_public_async.py
+t6mp_msstore	14056E100	matches	src/sound/snd_public_async_store.cpp	SND_Shutdown; tests/differential/test_snd_public_async.py
+t6mp_msstore	14056E140	matches	src/sound/snd_public_async_store.cpp	SND_GetNewCommand; tests/differential/test_snd_public_async.py
+t6mp_msstore	14056E230	matches	src/sound/snd_public_async_store.cpp	SND_CommandPeek; tests/differential/test_snd_public_async.py
+t6zm_msstore	14056F360	matches	src/sound/snd_public_async_store.cpp	SND_UpdateWait; tests/differential/test_snd_public_async.py
+t6zm_msstore	14056F460	matches	src/sound/snd_public_async_store.cpp	SND_Shutdown; tests/differential/test_snd_public_async.py
+t6zm_msstore	14056F4A0	matches	src/sound/snd_public_async_store.cpp	SND_GetNewCommand; tests/differential/test_snd_public_async.py
+t6zm_msstore	14056F590	matches	src/sound/snd_public_async_store.cpp	SND_CommandPeek; tests/differential/test_snd_public_async.py
+t6sp_msstore	1404F7FC0	matches	src/sound/snd_public_async_store.cpp	SND_UpdateWait; the same code as Store MP 14056E000 (tools/match/twins.py)
+t6sp_msstore	1404F80C0	matches	src/sound/snd_public_async_store.cpp	SND_Shutdown; the same code as Store MP 14056E100 (tools/match/twins.py)
+t6sp_msstore	1404F8100	matches	src/sound/snd_public_async_store.cpp	SND_GetNewCommand; the same code as Store MP 14056E140 (tools/match/twins.py)
+t6sp_msstore	1404F81F0	matches	src/sound/snd_public_async_store.cpp	SND_CommandPeek; tests/verify_store_snd_async.py

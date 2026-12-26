@@ -13,6 +13,9 @@ BUILDS = {
                      0x402F5DC, 0x402F5D8, 0x1D55FD8, 0x4138A84, 0x8A51E0),
 }
 FUNCTIONS = [(b, f"{0x140000000 + row[0]:X}", "SND_PossiblyUpdate") for b, row in BUILDS.items()]
+COMMANDS = {"t6mp_msstore": (0x56E230, 0x24E6DB8), "t6zm_msstore": (0x56F590, 0x24E4E38),
+            "t6sp_msstore": (0x4F81F0, 0x21554B8)}
+FUNCTIONS += [(b, f"{0x140000000 + row[0]:X}", "SND_CommandPeek") for b, row in COMMANDS.items()]
 HASHES = {**replay.STORE_SHA256, "t6sp_msstore": "0404f79cb36394b14cfc3321b7aa126a08518531564fa042fc14b82debe45c89"}
 
 
@@ -35,3 +38,6 @@ def main(exe, build=None):
                 for gap in (-0x80000000, -1, 0, 1, 14, 15, 16, 0x7FFFFFFF):
                     if lib.compare(state, ct.c_void_p(mem.addr + entry), flags, minimum, ct.c_uint(200 + gap), 100):
                         raise AssertionError(f"{build}: {flags=} {minimum=} {gap=}")
+        peek, queue = COMMANDS[build]
+        if lib.peek_commands(ct.c_void_p(mem.addr + peek), ct.c_void_p(mem.addr + queue)):
+            raise AssertionError(f"{build}: SND_CommandPeek")

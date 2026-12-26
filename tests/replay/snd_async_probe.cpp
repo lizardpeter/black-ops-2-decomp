@@ -1,5 +1,5 @@
 // Native scheduling probe. Both sides see the same advancing timeGetTime and worker submission boundary.
-#include "sound/snd_public_async_store.h"
+#include "sound/snd_queue_store.h"
 #include "qcommon/qcommon.h"
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_pipeline_state_store.h"
@@ -104,4 +104,25 @@ extern "C" int compare(State *original, void *entry, int flags, int minimum, uns
 		result[i].start = *current->start;
 	}
 	return std::memcmp(&result[0], &result[1], sizeof(Trace));
+}
+
+SndCommandQueue store_sndCommandQueue;
+
+extern "C" int peek_commands(void *entry, SndCommandQueue *queue)
+{
+	auto peek = reinterpret_cast<SndCommand *(MS *)()>(entry);
+	SndCommand first = {}, last = {};
+	for (unsigned int tail = 0; tail < COMMAND_QUEUE_SIZE; ++tail)
+	{
+		for (unsigned int n = 0; n < 3; ++n)
+		{
+			unsigned int head = (tail + n) % COMMAND_QUEUE_SIZE;
+			queue->command_q_head = store_sndCommandQueue.command_q_head = head;
+			queue->command_q_tail = store_sndCommandQueue.command_q_tail = tail;
+			queue->command_q[tail] = store_sndCommandQueue.command_q[tail] = tail % 2 ? &first : &last;
+			if (peek() != SND_CommandPeek() || std::memcmp(queue, &store_sndCommandQueue, sizeof(*queue)))
+				return 1;
+		}
+	}
+	return 0;
 }

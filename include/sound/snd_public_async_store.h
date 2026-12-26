@@ -7,6 +7,7 @@ struct SndDriverGlobals;
 
 enum SndCommandType : int  // the ones used here so far
 {
+	SND_COMMAND_NOP = 0,
 	SND_COMMAND_STOP_ALIAS = 3,
 	SND_COMMAND_SET_PLAYBACK_ATTENUATION = 0xE,
 	SND_COMMAND_SET_PLAYBACK_ATTENUATION_RATE = 0xF,
@@ -15,6 +16,7 @@ enum SndCommandType : int  // the ones used here so far
 	SND_COMMAND_LOAD_PATCH = 0x22,
 	SND_COMMAND_LOAD_GLOBALS = 0x24,
 	SND_COMMAND_SET_LOOP_STATE = 0x2E,
+	SND_COMMAND_SHUTDOWN = 0x30,
 };
 union SndEntHandle  // snd.h
 {
@@ -53,8 +55,12 @@ struct SndCommand
 static_assert(sizeof(SndCommand) == 0xA0 && __builtin_offsetof(SndCommand, context) == 0x10, "SndCommand (x64)");
 
 SndCommand *SND_GetNewCommand();
+SndCommand *SND_CommandPeek();
 void SND_CommandPush(SndCommand *cmd);
 void SND_PossiblyUpdate(int minUpdateMs);
+void SND_UpdateWait();
+void SND_Shutdown();
+void SND_NotifyPump();
 // name made up: g_snd.init, the server's SndLocal field SND_Active returns (g_snd's Store base isn't mapped)
 extern "C" int g_snd_init;
 void SNDL_AddBank(SndBank *bank);
