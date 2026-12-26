@@ -418,9 +418,12 @@ struct demoMain
 	demoFooter footer;  // 1425C3378
 	unsigned char unknown2AEC0[0x2AEE8 - 0x2AEC0];
 	bool shutdownInProgress;  // Demo_IsTimeStopped 1405E07E0
-	unsigned char unknown2AEE9[0x2AEF0 - 0x2AEE9];
+	unsigned char unknown2AEE9[0x2AEEC - 0x2AEE9];
+	int gameStateMessageSequence;
 	int lastProcessedTime;
-	unsigned char unknown2AEF4[0x2AF80 - 0x2AEF4];
+	int lastProcessedMsgNum;
+	int lastReliableCommandRecorded[18];
+	unsigned char unknown2AF40[0x2AF80 - 0x2AF40];
 #else
 	unsigned char unknown88[0x200C8 - 0x88];
 	demoHeader header;
@@ -464,6 +467,9 @@ static_assert(__builtin_offsetof(demoMain, footer) == 0x200F8, "demoMain.footer 
 static_assert(__builtin_offsetof(demoMain, memBlock) == 0xA0678, "demoMain.memBlock (Store)");
 static_assert(__builtin_offsetof(demoHeader, version) == 0, "demoHeader.version");
 static_assert(__builtin_offsetof(demoMain, playbackInited) == 0xB0688, "demoMain.playbackInited (Store)");
+static_assert(__builtin_offsetof(demoMain, gameStateMessageSequence) == 0x2AEEC, "demoMain.gameStateMessageSequence");
+static_assert(__builtin_offsetof(demoMain, lastProcessedMsgNum) == 0x2AEF4, "demoMain.lastProcessedMsgNum");
+static_assert(__builtin_offsetof(demoMain, lastReliableCommandRecorded) == 0x2AEF8, "demoMain.lastReliableCommandRecorded");
 static_assert(__builtin_offsetof(demoMain, snapshot) == 0x2AF80, "demoMain.snapshot (Store)");  // ent at 1425FD790
 static_assert(__builtin_offsetof(demoMain, prevNumParsedEntities) == 0x9C600, "demoMain.prevNumParsedEntities (Store)");
 static_assert(__builtin_offsetof(demoMain, spawnDebugBufferPos) == 0xA0674, "demoMain.spawnDebugBufferPos (Store)");

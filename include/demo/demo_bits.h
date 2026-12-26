@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "qcommon/qcommon.h"
+#include "universal/q_shared.h"
 
 #ifdef T6_REPLAY
 extern int msgInit;
@@ -65,4 +66,27 @@ inline void MSG_WriteBitInline(msg_t *msg, bool set)
 	if (set)
 		msg->data[bit >> 3] |= (unsigned char)(1 << (bit & 7));
 	msg->bit = bit + 1;
+}
+
+inline void MSG_WriteByteInline(msg_t *msg, int c)
+{
+	if (msg->cursize >= msg->maxsize)
+	{
+		msg->overflowed = 1;
+		return;
+	}
+	msg->data[msg->cursize] = (unsigned char)c;
+	++msg->cursize;
+}
+
+inline void MSG_WriteLongInline(msg_t *msg, int c)
+{
+	int newsize = msg->cursize + 4;
+	if (newsize > msg->maxsize)
+	{
+		msg->overflowed = 1;
+		return;
+	}
+	*(int *)&msg->data[msg->cursize] = BigLong(c);
+	msg->cursize = newsize;
 }

@@ -182,29 +182,6 @@ static bool Demo_IsPlayingDemoClip()
 	return demo.state == DEMO_STATE_PLAYING && demo.header.isDemoClip;
 }
 
-static void MSG_WriteByteInline(msg_t *msg, int c)
-{
-	if (msg->cursize >= msg->maxsize)
-	{
-		msg->overflowed = 1;
-		return;
-	}
-	msg->data[msg->cursize] = (unsigned char)c;
-	++msg->cursize;
-}
-
-static void MSG_WriteLongInline(msg_t *msg, int c)
-{
-	int newsize = msg->cursize + 4;
-	if (newsize > msg->maxsize)
-	{
-		msg->overflowed = 1;
-		return;
-	}
-	*(int *)&msg->data[msg->cursize] = BigLong(c);
-	msg->cursize = newsize;
-}
-
 // 009151A0  demo/demo_playback.cpp:7531 (inlined in the Store build)
 static void Demo_ParseClientPackets(msg_t *msg)  // B0165: -1 past the end continues the list
 {
@@ -699,8 +676,6 @@ int Demo_ReadPacketClients(LocalClientNum_t localClientNum, msg_t *msg, int time
 	}
 	return numClients;
 }
-
-static void MSG_WriteLongInline(msg_t *msg, int c);
 
 // 1405ECB80  demo/demo_playback.cpp:7129 (Demo_ReadPacketActors, without its Demo_Printf; it inlines
 // MSG_ReadEntityIndex(msg, 5), the clip writes and the removal path's MSG_WriteDeltaActor). Merges the recorded
