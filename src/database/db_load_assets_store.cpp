@@ -4,6 +4,7 @@
 #define T6_SOURCE "database/db_load.cpp"
 #ifdef T6_STORE
 #include "database/db_load_store.h"
+#include "ddl/ddl_state.h"
 #include <d3d11.h>
 
 #include "gfx_d3d/r_pipeline_state_store.h"
@@ -56,12 +57,6 @@ struct Slug
 	const char *name;
 	int len;
 	unsigned char *buffer;
-};
-struct ddlDef_t;
-struct ddlRoot_t
-{
-	const char *name;
-	ddlDef_t *ddlDef;
 };
 struct gump_info_t
 {

@@ -5639,3 +5639,11 @@ t6mp_msstore	14046D040	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetV
 t6mp_msstore	14046D180	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetString; tests/replay/verify_dvar_conversion.py
 t6mp_msstore	14046D230	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetColor; tests/replay/verify_dvar_conversion.py
 t6mp_msstore	14046D3E0	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetFromStringFromSource; tests/replay/verify_dvar_conversion.py
+t6mp_msstore	14051E680	matches	src/ddl/ddl_buffers_store.cpp	DDL_LoadAssetWithVersion; tests/replay/verify_ddl_buffers.py
+t6mp_msstore	14051E6F0	matches	src/ddl/ddl_buffers_store.cpp	DDL_FixBufferVersion; tests/replay/verify_ddl_buffers.py
+t6mp_msstore	14051E810	matches	src/ddl/ddl_buffers_store.cpp	DDL_ValidateHeader; tests/replay/verify_ddl_buffers.py
+t6mp_msstore	14051EA00	matches	src/ddl/ddl_buffers_store.cpp	DDL_AssociateBufferNonDestructive; tests/replay/verify_ddl_buffers.py
+t6mp_msstore	14051EB10	matches	src/ddl/ddl_buffers_store.cpp	DDL_AssociateBuffer; tests/replay/verify_ddl_buffers.py
+t6mp_msstore	14051EBA0	matches	src/ddl/ddl_buffers_store.cpp	DDL_ResetAndAssociateBuffer; tests/replay/verify_ddl_buffers.py
+t6mp_msstore	14051EC60	matches	src/ddl/ddl_buffers_store.cpp	DDL_BitwiseCopy; tests/replay/verify_ddl_buffers.py
+t6mp_msstore	14051F240	matches	src/ddl/ddl_buffers_store.cpp	DDL_AreStateValuesSame; tests/replay/verify_ddl_buffers.py
