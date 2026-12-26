@@ -54,8 +54,8 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 
 | status | functions | reached |
 |---|---:|---|
-| located | 14,134 | ████████████████████ 100.00% |
-| named | 1,022 | ███░░░░░░░░░░░░░░░░░ 17.41% |
+| located | 14,126 | ████████████████████ 100.00% |
+| named | 1,030 | ███░░░░░░░░░░░░░░░░░ 17.46% |
 | typed | 0 | ██░░░░░░░░░░░░░░░░░░ 11.44% |
 | decompiled | 3 | ██░░░░░░░░░░░░░░░░░░ 11.44% |
 | compiles | 0 | ██░░░░░░░░░░░░░░░░░░ 11.42% |
@@ -72,15 +72,15 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 
 | status | functions | reached |
 |---|---:|---|
-| located | 12,633 | ████████████████████ 100.00% |
-| named | 729 | ██░░░░░░░░░░░░░░░░░░ 11.57% |
+| located | 12,625 | ████████████████████ 100.00% |
+| named | 739 | ██░░░░░░░░░░░░░░░░░░ 11.64% |
 | typed | 0 | █░░░░░░░░░░░░░░░░░░░ 6.47% |
 | decompiled | 6 | █░░░░░░░░░░░░░░░░░░░ 6.47% |
-| compiles | 0 | █░░░░░░░░░░░░░░░░░░░ 6.43% |
-| matches | 918 | █░░░░░░░░░░░░░░░░░░░ 6.43% |
+| compiles | 0 | █░░░░░░░░░░░░░░░░░░░ 6.42% |
+| matches | 918 | █░░░░░░░░░░░░░░░░░░░ 6.42% |
 | integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
 
-14,286 functions known. Reconstructed (decompiled or better): 924.
+14,288 functions known. Reconstructed (decompiled or better): 924.
 
 **Source known: 2,151 functions, 15.1% (11.6% of the code).** That adds the 1,227 functions shown to be from the open-source libraries in `external/` ([how](docs/external-libraries.md#how-much-of-the-exes-is-theirs)). Nobody has to decompile those, but the exe's copies aren't tested against that source yet, so they aren't in the table.
 
