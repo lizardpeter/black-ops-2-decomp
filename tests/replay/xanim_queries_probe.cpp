@@ -24,11 +24,24 @@ const char modelName[] = "model";
 bool missing;
 struct Result
 {
-	int type, wait, count;
+	int type, wait, count, allocations;
 	bool expectedName, error;
 	const void *returned;
 	char text[64];
 } result;
+
+// The hand viewmodel path passes the same Hunk allocator in both slots.
+// Catch unexpected use on both a hit and a miss, even if both versions do it.
+void *CountAllocation(int)
+{
+	++result.allocations;
+	return nullptr;
+}
+
+void *MS CountOriginalAllocation(int size)
+{
+	return CountAllocation(size);
+}
 
 bool SameResult(const Result &expected)
 {
@@ -113,11 +126,15 @@ extern "C" int RunQueries(unsigned char *base, unsigned int seed)
 
 	missing = seed & 1;
 	result = {};
-	result.returned = ((XModel *(MS *)(const char *))(base + 0x4AF740))(modelName);
+	using Allocator = void *(MS *)(int);
+	using Precache = XModel *(MS *)(const char *, Allocator, Allocator);
+	result.returned = reinterpret_cast<Precache>(base + 0x4AF740)(modelName, CountOriginalAllocation, CountOriginalAllocation);
 	Result expected = result;
 	result = {};
-	result.returned = XModelPrecache(modelName, nullptr, nullptr);
-	if (!SameResult(expected))
+	result.returned = XModelPrecache(modelName, CountAllocation, CountAllocation);
+	if (expected.allocations || result.allocations || result.count != 1 || !result.expectedName ||
+	    result.type != ASSET_TYPE_XMODEL || !result.error || result.wait != -1 ||
+	    result.returned != (missing ? nullptr : &models[0]) || !SameResult(expected))
 		return 3;
 
 	struct { XAnim_s anims; XAnimEntry extra[3]; } tree = {};
