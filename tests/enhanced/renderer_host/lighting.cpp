@@ -8,6 +8,44 @@
 #include <random>
 #include "enhanced/gfx_d3d/r_model_lighting_simd.cpp"
 
+GfxModelLightGlob modelLightGlob;
+
+static void CheckDecode(bool avx)
+{
+	modelLightGlob.invImageHeight = 1.0f / 512;
+	for (unsigned i = 0; i < 65536; ++i)
+	{
+		GfxLightingSHQuantized sh;
+		float expected[4][6] = {}, actual[4][6] = {};
+		const unsigned index = i - 1;
+		expected[0][1] = ((index & 127) * 4 + 2) / 512.0f;
+		expected[0][2] = ((index >> 7) * 4 + 2) * modelLightGlob.invImageHeight;
+		expected[0][3] = 0.5f;
+		expected[0][4] = (i & 255) * (1.0f / 255);
+		unsigned r = 1;
+		for (auto *row : {sh.V0, sh.V1, sh.V2})
+		{
+			for (unsigned c = 0; c < 4; ++c)
+			{
+				row[c] = static_cast<unsigned short>(i + 5003 * (4 * r + c));
+				expected[r][1 + c] = (row[c] * (1.0f / 65535)) * 32 - 16;
+			}
+			++r;
+		}
+		float *x = actual[1] + 1, *y = actual[2] + 1, *z = actual[3] + 1;
+		R_SetStaticModelLightingConsts(i, i & 255, &sh, actual[0] + 1, x, y, z);
+		assert(!memcmp(expected, actual, sizeof(actual)));
+		for (auto fn : {DecodeSH4, DecodeSH8})
+		{
+			if (fn == DecodeSH8 && !avx)
+				continue;
+			memset(actual + 1, 0, sizeof(actual) - sizeof(actual[0]));
+			fn(sh, x, y, z);
+			assert(!memcmp(expected, actual, sizeof(actual)));
+		}
+	}
+}
+
 unsigned int s_modelLightingRowPitch, s_modelLightingDepthDelta;
 
 static unsigned char Byte(float v)
@@ -47,6 +85,7 @@ int main()
 	unsigned char out[4096], ref[4096];
 	GfxDecodedLightGridColors colors{};
 	const bool avx = HasAVX2();
+	CheckDecode(avx);
 	for (unsigned k = 0; k < 20000; ++k)
 	{
 		const unsigned row = 16 + 4 * (rng() % 32), delta = row + 4 * (rng() % 32);
