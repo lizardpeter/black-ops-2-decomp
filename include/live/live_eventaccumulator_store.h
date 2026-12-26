@@ -74,6 +74,7 @@ struct eventAccumulator
 	bool canFlush();
 	bool flush();
 	void startMatch();
+	void reset();
 };
 static_assert(sizeof(eventAccumulator) == 0x80);
 static_assert(__builtin_offsetof(eventAccumulator, writer) == 8);

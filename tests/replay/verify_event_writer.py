@@ -9,13 +9,21 @@ import replay
 ENTRIES = [(0x57B8F0, "jsonWriter::beginObject"), (0x57B960, "jsonWriter::terminate"),
            (0x57BA00, "jsonWriter::checkJSON"), (0x57BA80, "eventAccumulator::validConfig"),
            (0x57BB00, "eventAccumulator::writeCategoryValue"),
-           (0x57BC20, "eventAccumulator::endMatch"), (0x57BD80, "eventAccumulator::endCategory")]
+           (0x57BC20, "eventAccumulator::endMatch"), (0x57BD80, "eventAccumulator::endCategory"),
+           (0x57BEC0, "eventAccumulator::flush")]
 FUNCTIONS = [("t6mp_msstore", f"{0x140000000 + addr:X}", name) for addr, name in ENTRIES]
+
+
+class SendResult(C.Structure):
+    _fields_ = [("trace", C.c_char * 32)] + [(name, C.c_uint) for name in
+                ("inputLength", "capacity", "category", "length", "references")] + [
+                ("sent", C.c_bool), ("input", C.c_char * 64), ("payload", C.c_ubyte * 8)]
 
 
 def main(exe):
     with replay.tempdir() as tmp, replay.map_image(exe) as mem:
-        lib = replay.build("event_writer_probe.cpp", tmp, ["live/live_eventaccumulator_store.cpp", "json/json.cpp"])
+        lib = replay.build("event_writer_probe.cpp", tmp, ["live/live_eventaccumulator_store.cpp",
+                                                        "live/live_event_flush_store.cpp", "json/json.cpp"])
         lib.WriterRun.argtypes = [C.c_void_p, C.c_int, C.c_void_p, C.c_void_p, C.c_char_p, C.c_int, C.c_bool]
         lib.WriterRun.restype = C.c_int
         replay.hook(mem, 0x471EC0, C.cast(lib.PrintHook, C.c_void_p).value)
@@ -78,6 +86,34 @@ def main(exe):
             for extra in (0, 1, 2):
                 check(op, text=text, ok=ok, arg=items, depth=op - 4 + extra, pos=len(text),
                       size=len(text) + room)
+        for pos, hook in ((0x7EFDD0, lib.ConstructHook), (0x7EFE00, lib.DestroyHook),
+                          (0x222480, lib.ServiceHook), (0x7ED150, lib.LogHook), (0x7EFBC0, lib.RecordHook),
+                          (0x4B1E80, lib.InitHook), (0x4B2250, lib.DeflateHook), (0x4B2530, lib.EndHook)):
+            replay.hook(mem, pos, C.cast(hook, C.c_void_p).value)
+        lib.SendRun.argtypes = [C.c_void_p, C.c_void_p, C.c_int, C.c_void_p, C.POINTER(SendResult)]
+        lib.SendRun.restype = None
+        for (text, depth), matches, disabled, ok, mode in itertools.product(
+                ((b'{"k":3', 1), (b'{"k":3}', 0), (b"{", 1), (b"a\0b", 0), (b"", 0), (b"{", 3)),
+                (0, 1), (False, True), (False, True), range(10)):
+            # A complete object with nothing to close retains its existing terminateStatus.
+            dvar_ptr = C.addressof(dvar) if disabled else 0
+            struct.pack_into("<i4xQ", dvar, 24, 1, 1)
+            replay.set_pointer(mem, 0x2581770, dvar_ptr)
+            results = []
+            for fn in (replay.base_of(mem) + ENTRIES[7][0], None):
+                buf.raw = text + bytes(128 - len(text)) + b"\x79" * (len(buf) - 128)
+                C.memset(log, 0x11, len(log))
+                struct.pack_into("<i", log, 0, 2)
+                struct.pack_into("<Qi4xQQiii???", log, 8, addr, 128, addr + len(text), addr + 123, depth,
+                                 1, 2, True, ok, True)
+                struct.pack_into("<i4xQi", log, 0x68, matches, 12345, 217)
+                res = SendResult()
+                lib.SendRun(fn, log, mode, dvar_ptr, C.byref(res))
+                results.append((bytes(res), log.raw, buf.raw))
+            assert results[0] == results[1], (text, depth, matches, disabled, ok, mode, [r[0] for r in results])
+            if matches and not disabled and text == b'{"k":3':
+                assert res.sent == (mode in (0, 9)), (mode, res.trace)
+            cases += 1
         print(f"{cases} event writer cases passed")
 
 

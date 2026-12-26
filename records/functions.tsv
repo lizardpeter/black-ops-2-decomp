@@ -5987,3 +5987,4 @@ t6mp_msstore	14075AF50	matches	src/gfx_d3d/rb_vision.cpp	RB_SetVisionSetColorCor
 t6mp_msstore	140761540	matches	src/gfx_d3d/rb_vision.cpp	RB_ReviveFX; tests/replay/verify_vision.py
 t6zm_msstore	140758A90	matches	src/gfx_d3d/rb_vision.cpp	RB_SetVisionSetColorCorrection; tests/replay/verify_vision.py
 t6zm_msstore	14075F080	matches	src/gfx_d3d/rb_vision.cpp	RB_ReviveFX; tests/replay/verify_vision.py
+t6mp_msstore	14057BEC0	matches	src/live/live_event_flush_store.cpp	eventAccumulator::flush; tests/replay/verify_event_writer.py
