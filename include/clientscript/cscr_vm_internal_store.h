@@ -33,4 +33,6 @@ unsigned short Scr_ExecEntThreadNum(scriptInstance_t inst, int entnum, unsigned 
 void Scr_AddExecThread(scriptInstance_t inst, unsigned long long handle, unsigned int paramcount);
 void Scr_InitSystem(scriptInstance_t inst, int sys);
 void Scr_KillThread(scriptInstance_t inst, unsigned int parentId);
+void Scr_TerminateWaittillThread(scriptInstance_t inst, unsigned int localId, unsigned int startLocalId);
+void Scr_TerminateThread(scriptInstance_t inst, unsigned int localId);
 #endif
