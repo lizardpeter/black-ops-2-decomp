@@ -13,6 +13,7 @@
 // Com_Printf is compiled out). Off, the timing costs a branch per stage. Store build only.
 #ifdef T6_STORE
 #include "enhanced/frame_timing.h"
+#include "client/client.h"
 #include "enhanced/enhanced_files.h"
 
 #include "universal/dvar.h"
@@ -214,6 +215,27 @@ struct FrameIntervals
 };
 static FrameIntervals s_intervals;
 
+// Sample the primary client's state at main-frame boundaries. This measures only the
+// observed loading-to-active interval, including any network waits, not FastFile I/O.
+extern int store_140E61798;
+static long long s_loadingStart;
+static long long s_completedLoad;
+
+static void FrameTiming_Load(int state, long long now)
+{
+	if (state == CA_LOADING)
+	{
+		if (!s_loadingStart)
+			s_loadingStart = now;
+	}
+	else if (state != CA_PRIMED)
+	{
+		if (state == CA_ACTIVE && s_loadingStart && now > s_loadingStart)
+			s_completedLoad = now - s_loadingStart;
+		s_loadingStart = 0;  // disconnect or return to menus abandons the measurement
+	}
+}
+
 static void FrameTiming_WriteLine(long long now)
 {
 	long long counts[FRAME_TIMING_COUNT], ticks[FRAME_TIMING_COUNT], max[FRAME_TIMING_COUNT];
@@ -260,6 +282,12 @@ static void FrameTiming_WriteLine(long long now)
 	}
 #endif
 	s_intervals.Finish(&line);
+	if (s_completedLoad)
+	{
+		line.Add(" | loading to active ms ");
+		line.AddNumber(s_completedLoad * toHundredthsMs / s_frequency);
+		s_completedLoad = 0;
+	}
 	line.Add("\r\n");
 	DWORD written;
 	WriteFile(s_log, line.text, (DWORD)line.length, &written, 0);
@@ -300,11 +328,13 @@ void FrameTiming_EndFrame()
 		}
 		s_intervals.Finish(nullptr);
 		s_intervals.previous = now;
+		s_loadingStart = s_completedLoad = 0;  // discard previous timing sessions
 		s_lastLine = now;
 		if (!s_firstLine)
 			s_firstLine = now;
 		return;
 	}
+	FrameTiming_Load(store_140E61798, now);
 	s_intervals.Record(now);
 	if (now - s_lastLine < s_frequency)
 		return;

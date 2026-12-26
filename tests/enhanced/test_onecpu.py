@@ -215,6 +215,9 @@ def timing_state(ctx, st):
         w.write(d["s_firstLine"], struct.pack("<q", st["firstLine"]))
         w.write(d["s_log"], struct.pack("<q", st["log"]))
         w.write(d["s_logFailed"], bytes([st["logFailed"]]))
+        w.u32(cf.G["store_140E61798"], st.get("state", 0))
+        w.write(d["s_loadingStart"], struct.pack("<q", st.get("loadingStart", 0)))
+        w.write(d["s_completedLoad"], bytes(8))
         fp.reset_dvars(ctx, w)
     return run
 
@@ -304,6 +307,19 @@ def check_timing_lines(ctx):
         assert len(IO["writes"]) == 1 and IO["writes"][0][0] == LOG_HANDLE, IO["writes"]
         want = expected_line(st)
         assert IO["writes"][0][1] == want, f"input {k}:\n {want!r}\n {IO['writes'][0][1]!r}"
+
+
+def check_load_intervals(ctx):
+    st = base_state(random.Random(157))
+    start = st["now"] - FREQ // 4
+    for state, previous, expected in ((8, 0, st["now"]), (8, start, start), (9, start, start),
+                                      (0, start, 0), (10, 0, 0), (10, start, 0)):
+        st.update(state=state, loadingStart=previous)
+        writes = end_frame(ctx, st, 1)
+        raw = fp.read(writes, _map(ctx)["s_loadingStart"], 8, struct.pack("<q", previous))
+        assert struct.unpack("<q", raw)[0] == expected
+        suffix = " | loading to active ms 250.00" if state == 10 and previous else ""
+        assert IO["writes"][0][1] == expected_line(st).rstrip() + suffix + "\r\n"
 
 
 def check_timing_opens_its_log_once(ctx):
@@ -397,5 +413,5 @@ def check_timing_add(ctx):
 
 
 CHECKS = [check_frame_waits_for_the_renderer_before_input, check_renderer_wait_is_on_render_completed,
-          check_handoff_is_the_original_when_untimed, check_timing_add, check_timing_lines,
+          check_handoff_is_the_original_when_untimed, check_timing_add, check_timing_lines, check_load_intervals,
           check_timing_opens_its_log_once, check_timing_turns_on_and_off]
