@@ -72,8 +72,8 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 
 | status | functions | reached |
 |---|---:|---|
-| located | 12,513 | ████████████████████ 100.00% |
-| named | 782 | ███░░░░░░░░░░░░░░░░░ 12.66% |
+| located | 12,511 | ████████████████████ 100.00% |
+| named | 784 | ███░░░░░░░░░░░░░░░░░ 12.68% |
 | typed | 0 | █░░░░░░░░░░░░░░░░░░░ 7.20% |
 | decompiled | 6 | █░░░░░░░░░░░░░░░░░░░ 7.20% |
 | compiles | 0 | █░░░░░░░░░░░░░░░░░░░ 7.16% |

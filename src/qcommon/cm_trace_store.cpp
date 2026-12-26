@@ -1,5 +1,5 @@
 // qcommon/cm_trace.cpp (CoDMPServer_PC: cm_trace.obj), Store builds.
-#if defined(T6_STORE) && !defined(T6_STORE_SP)
+#ifdef T6_STORE
 #include "bgame/bg_collision_store.h"
 #include "demo/demo.h"
 #include <math.h>
