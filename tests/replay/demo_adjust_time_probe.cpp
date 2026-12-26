@@ -9,3 +9,24 @@ extern "C" void AdjustEntity(void *original, int time, int clipServerTime, entit
 	else
 		Demo_AdjustTimeForEntityState(time, clipServerTime, es);
 }
+
+void Demo_AdjustTimeForPlayerStateHudElement(int time, int clipServerTime, int index, hudelem_s *elem);
+void Demo_AdjustTimeForPlayerState(int time, int clipServerTime, playerState_s *ps);
+
+extern "C" void AdjustHud(void *original, int time, int clipServerTime, int index, hudelem_s *elem)
+{
+	using Function = void (__attribute__((ms_abi)) *)(int, int, int, hudelem_s *);
+	if (original)
+		((Function)original)(time, clipServerTime, index, elem);
+	else
+		Demo_AdjustTimeForPlayerStateHudElement(time, clipServerTime, index, elem);
+}
+
+extern "C" void AdjustPlayer(void *original, int time, int clipServerTime, playerState_s *ps)
+{
+	using Function = void (__attribute__((ms_abi)) *)(int, int, playerState_s *);
+	if (original)
+		((Function)original)(time, clipServerTime, ps);
+	else
+		Demo_AdjustTimeForPlayerState(time, clipServerTime, ps);
+}

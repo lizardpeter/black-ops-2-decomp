@@ -5621,3 +5621,7 @@ t6mp_msstore	1405E2CD0	matches	src/demo/demo_custom_snapshot_store.cpp	Demo_Writ
 t6zm_msstore	1405E2E10	matches	src/demo/demo_custom_snapshot_store.cpp	Demo_ReadCustomSnapshotInformation; tests/replay/verify_demo_custom_snapshot.py
 t6zm_msstore	1405E2AE0	matches	src/demo/demo_custom_snapshot_store.cpp	Demo_WriteCustomSnapshotInformation; tests/replay/verify_demo_custom_snapshot.py
 t6zm_msstore	1405E2430	matches	src/demo/demo_custom_snapshot_store.cpp	Demo_WriteCustomSnapshotInformation_Actors; tests/replay/verify_demo_custom_snapshot.py
+t6mp_msstore	1405E5110	matches	src/demo/demo_adjust_time.cpp	Demo_AdjustTimeForPlayerState; tests/replay/verify_demo_adjust_time.py
+t6zm_msstore	1405E5020	matches	src/demo/demo_adjust_time.cpp	Demo_AdjustTimeForPlayerState; tests/replay/verify_demo_adjust_time.py
+t6mp_msstore	1405E4C60	matches	src/demo/demo_adjust_time.cpp	Demo_AdjustTimeForPlayerStateHudElement; tests/replay/verify_demo_adjust_time.py
+t6zm_msstore	1405E4B70	matches	src/demo/demo_adjust_time.cpp	Demo_AdjustTimeForPlayerStateHudElement; tests/replay/verify_demo_adjust_time.py

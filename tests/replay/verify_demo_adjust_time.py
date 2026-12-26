@@ -8,7 +8,11 @@ import sys
 import replay
 
 FUNCTIONS = [("t6mp_msstore", "1405E5220", "Demo_AdjustTimeForEntityState"),
-             ("t6zm_msstore", "1405E5130", "Demo_AdjustTimeForEntityState")]
+             ("t6zm_msstore", "1405E5130", "Demo_AdjustTimeForEntityState"),
+             ("t6mp_msstore", "1405E4C60", "Demo_AdjustTimeForPlayerStateHudElement"),
+             ("t6zm_msstore", "1405E4B70", "Demo_AdjustTimeForPlayerStateHudElement"),
+             ("t6mp_msstore", "1405E5110", "Demo_AdjustTimeForPlayerState"),
+             ("t6zm_msstore", "1405E5020", "Demo_AdjustTimeForPlayerState")]
 
 
 def check_entities(lib, original):
@@ -38,13 +42,70 @@ def check_entities(lib, original):
                 assert struct.unpack_from("<i", a.raw, 0x10)[0] == -2**31  # B0800
 
 
+def hud_cases(rng):
+    for start in (0, 500, 749, 750, 751, 800, 899, 900, 901, 950, 990, 1000, 1001, 1250):
+        for clip in (0, 10, 250, 2000):
+            # With film time 1000 these cases span pending, fading and expired effects and both sides of
+            # shifted birth zero. All five transitions begin together, but each type consults different ones.
+            elem = bytearray(rng.randbytes(0x7C))
+            for offset in (0x14, 0x20, 0x24, 0x30, 0x34, 0x48):
+                struct.pack_into("<i", elem, offset, start)
+            for offset in (0x52, 0x54, 0x60, 0x62):
+                struct.pack_into("<h", elem, offset, 100)
+            struct.pack_into("<HH", elem, 0x68, 100, 150)
+            yield 1000, clip, elem
+    for _ in range(256):
+        time, clip = struct.unpack("<ii", rng.randbytes(8))
+        yield time, clip, bytearray(rng.randbytes(0x7C))
+
+
+def check_hud(lib, original):
+    lib.AdjustHud.argtypes = [C.c_void_p, C.c_int, C.c_int, C.c_int, C.c_void_p]
+    lib.AdjustHud.restype = None
+    rng = random.Random(0x5E4C60)
+    for time, clip, elem in hud_cases(rng):
+        for kind in (*range(17), 255):
+            elem[0x70] = kind
+            index = rng.randrange(31)
+            a, b = (C.create_string_buffer(bytes(elem), len(elem)) for _ in range(2))
+            lib.AdjustHud(original, time, clip, index, a)
+            lib.AdjustHud(None, time, clip, index, b)
+            assert a.raw == b.raw, (time, clip, kind, next(i for i, (x, y) in enumerate(zip(a.raw, b.raw)) if x != y))
+            if time == 1000 and clip == 10:
+                if kind == 1 and struct.unpack_from("<i", elem, 0x14)[0] == 1001:
+                    assert struct.unpack_from("<i", a.raw, 0x14)[0] == 0  # B0803
+                if kind == 2 and struct.unpack_from("<i", elem, 0x48)[0] == 950:
+                    assert struct.unpack_from("<H", a.raw, 0x68)[0] == 65536 - 40  # B0804
+
+
+def check_players(lib, original):
+    lib.AdjustPlayer.argtypes = [C.c_void_p, C.c_int, C.c_int, C.c_void_p]
+    lib.AdjustPlayer.restype = None
+    rng = random.Random(0x5E5110)
+    for i in range(300):
+        ps = bytearray(rng.randbytes(0x2A08))
+        for j in range(62):
+            ps[0xBFC + j * 0x7C + 0x70] = (i + j) % 17
+        if i < 120:
+            time, clip = 1000, (i % 4) * 10
+            struct.pack_into("<ii", ps, 0x590, (0, 999, 1000, 1001, 960, 810)[i // 4 % 6], (i // 24) * 25)
+        else:
+            time, clip = struct.unpack("<ii", rng.randbytes(8))
+        a, b = (C.create_string_buffer(bytes(ps), len(ps)) for _ in range(2))
+        lib.AdjustPlayer(original, time, clip, a)
+        lib.AdjustPlayer(None, time, clip, b)
+        assert a.raw == b.raw, (i, time, clip, next(j for j, (x, y) in enumerate(zip(a.raw, b.raw)) if x != y))
+
+
 def main(exe):
     build = pathlib.Path(exe).stem
     with replay.tempdir() as tmp, replay.map_image(exe, replay.STORE_SHA256[build]) as mem:
         lib = replay.build("demo_adjust_time_probe.cpp", tmp, ["demo/demo_adjust_time.cpp"],
                            defines=("T6_STORE", "_WIN64", "__int64=long long"))
-        entity, = [int(va, 16) for b, va, _ in FUNCTIONS if b == build]
-        check_entities(lib, entity)
+        entries = {name: int(va, 16) for b, va, name in FUNCTIONS if b == build}
+        check_entities(lib, entries["Demo_AdjustTimeForEntityState"])
+        check_hud(lib, entries["Demo_AdjustTimeForPlayerStateHudElement"])
+        check_players(lib, entries["Demo_AdjustTimeForPlayerState"])
 
 
 if __name__ == "__main__":

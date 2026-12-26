@@ -78,6 +78,18 @@ struct hudelem_s
 	char ui3dWindow;
 };
 static_assert(sizeof(hudelem_s) == 0x7C, "hudelem_s");
+static_assert(__builtin_offsetof(hudelem_s, fontScaleStartTime) == 0x14, "hudelem_s.fontScaleStartTime");
+static_assert(__builtin_offsetof(hudelem_s, fadeStartTime) == 0x20, "hudelem_s.fadeStartTime");
+static_assert(__builtin_offsetof(hudelem_s, scaleStartTime) == 0x24, "hudelem_s.scaleStartTime");
+static_assert(__builtin_offsetof(hudelem_s, moveStartTime) == 0x30, "hudelem_s.moveStartTime");
+static_assert(__builtin_offsetof(hudelem_s, time) == 0x34, "hudelem_s.time");
+static_assert(__builtin_offsetof(hudelem_s, fxBirthTime) == 0x48, "hudelem_s.fxBirthTime");
+static_assert(__builtin_offsetof(hudelem_s, flags) == 0x4C, "hudelem_s.flags");
+static_assert(__builtin_offsetof(hudelem_s, fontScaleTime) == 0x52, "hudelem_s.fontScaleTime");
+static_assert(__builtin_offsetof(hudelem_s, scaleTime) == 0x60, "hudelem_s.scaleTime");
+static_assert(__builtin_offsetof(hudelem_s, moveTime) == 0x62, "hudelem_s.moveTime");
+static_assert(__builtin_offsetof(hudelem_s, fxDecayStartTime) == 0x68, "hudelem_s.fxDecayStartTime");
+static_assert(__builtin_offsetof(hudelem_s, fxDecayDuration) == 0x6A, "hudelem_s.fxDecayDuration");
 static_assert(__builtin_offsetof(hudelem_s, type) == 0x70, "hudelem_s.type");
 static_assert(__builtin_offsetof(hudelem_s, fadeTime) == 0x54, "hudelem_s.fadeTime");
 
@@ -255,7 +267,10 @@ struct playerState_s
 	unsigned char unknown574[0x580 - 0x574];
 	int weapAnim;
 	int weapAnimLeft;
-	unsigned char unknown588[0x5B0 - 0x588];
+	unsigned char unknown588[0x590 - 0x588];
+	int shellshockTime;
+	int shellshockDuration;
+	unsigned char unknown598[0x5B0 - 0x598];
 	float dofViewmodelStart;
 	float dofViewmodelEnd;
 	int waterlevel;
@@ -286,6 +301,8 @@ static_assert(__builtin_offsetof(playerState_s, weaponShotCountLeft) == 0x1DC, "
 static_assert(__builtin_offsetof(playerState_s, fWeaponPosFrac) == 0x1E0, "playerState_s.fWeaponPosFrac");
 static_assert(__builtin_offsetof(playerState_s, perks) == 0x548, "playerState_s.perks");
 static_assert(__builtin_offsetof(playerState_s, weapAnim) == 0x580, "playerState_s.weapAnim");
+static_assert(__builtin_offsetof(playerState_s, shellshockTime) == 0x590, "playerState_s.shellshockTime");
+static_assert(__builtin_offsetof(playerState_s, shellshockDuration) == 0x594, "playerState_s.shellshockDuration");
 static_assert(__builtin_offsetof(playerState_s, deltaTime) == 0xBEC, "playerState_s.deltaTime");
 static_assert(__builtin_offsetof(playerState_s, jumpTime) == 0xC0, "playerState_s.jumpTime");
 static_assert(__builtin_offsetof(playerState_s, lastDtpEnd) == 0x4D4, "playerState_s.lastDtpEnd");
