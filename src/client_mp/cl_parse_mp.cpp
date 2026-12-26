@@ -17,6 +17,31 @@ static entityState_s *OldFrameEntity(clientActive_t *cl, const clSnapshot_t *old
 	return &cl->parseEntitiesBuf[(oldframe->parseEntitiesIndex + index) % cl->numParseEntities];
 }
 
+// client_mp/cl_parse_mp.cpp (1401B91F0): an entity the message leaves out is as it was. Only the parse-entity ring gets
+// it, even in a frame without a delta base (whose own buffer never holds copied ones).
+void CL_CopyOldEntity(clientActive_t *cl, clSnapshot_t *frame, entityState_s *old)
+{
+	cl->parseEntitiesBuf[cl->parseEntitiesIndex % cl->numParseEntities] = *old;
+	++cl->parseEntitiesIndex;
+	++frame->numEntities;
+}
+
+// client_mp/cl_parse_mp.cpp (1401BB110): reads an entity as a delta from old. -1 when it was removed, else its type.
+// B0164: no bound on the no-delta buffer.
+int CL_DeltaEntity(clientActive_t *cl, msg_t *msg, int time, clSnapshot_t *frame, int newnum, entityState_s *old)
+{
+	entityState_s *state = (frame->snapFlags & 0x10) ? &cls.noDeltaEntities[cls.nextNoDeltaEntity]
+	                                                 : &cl->parseEntitiesBuf[cl->parseEntitiesIndex % cl->numParseEntities];
+	if (MSG_ReadDeltaEntity(msg, time, old, state, newnum))
+		return -1;
+	if (frame->snapFlags & 0x10)
+		++cls.nextNoDeltaEntity;
+	else
+		++cl->parseEntitiesIndex;
+	++frame->numEntities;
+	return state->eType;
+}
+
 // 1401BB1D0  client_mp/cl_parse_mp.cpp:124 (the Store's five-argument form, without shownet, dumpEnts or
 // clientNum; it inlines MSG_ReadEntityIndex(msg, 10) and, for entities read from the baseline, CL_DeltaEntity).
 // Merges the old frame's entities with the message's: entities the message skips are copied, the ones it names are

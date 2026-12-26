@@ -851,7 +851,20 @@ struct XModel {
     StoreXSurface *surfs;
     Material **materialHandles;
     XModelLodInfo lodInfo[4];
+    void *collSurfs;  // XModelCollSurf_s
+    int numCollSurfs;
+    int contents;  // DObjGetContents 1404A2A50
+    unsigned char unknownD0[0xF4-0xD0];
+    short numLods;  // XModelGetLodOutDist 1404B0D00
+    unsigned char unknownF6[0x110-0xF6];
+    struct PhysPreset *physPreset;
+    unsigned char numCollmaps;
+    struct Collmap *collmaps;
+    struct PhysConstraints *physConstraints;
+    unsigned char unknown130[0x140 - 0x130];
 };
+static_assert(offsetof(XModel,contents)==0xcc && offsetof(XModel,numLods)==0xf4 && offsetof(XModel,collmaps)==0x120,"Store XModel");
+static_assert(sizeof(XModel)==0x140 && offsetof(XModel,physConstraints)==0x128,"Store XModel");
 static_assert(offsetof(XModel,numsurfs)==0xa && offsetof(XModel,surfs)==0x40 && offsetof(XModel,lodInfo)==0x50,"Store XModel");
 
 

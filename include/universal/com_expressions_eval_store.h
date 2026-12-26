@@ -19,15 +19,16 @@ enum
 	RPN_END = 3,
 };
 typedef void (*OperatorFunction)(LocalClientNum_t localClientNum, itemDef_s *item, OperandStack *dataStack);
+union expressionRpnDataUnion
+{
+	Operand constant;
+	OperatorFunction cmd;
+	int cmdIdx;
+};
 struct expressionRpn
 {
 	int type;
-	union
-	{
-		Operand constant;
-		OperatorFunction cmd;
-		int cmdIdx;
-	} data;
+	expressionRpnDataUnion data;
 };
 static_assert(sizeof(expressionRpn) == 0x18 && __builtin_offsetof(expressionRpn, data) == 8, "expressionRpn (Store)");
 

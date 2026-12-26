@@ -1192,35 +1192,6 @@ static inline void PC_UnreadLastTokenHandle(int handle)
 	source->tokens = token;
 }
 
-// the lists of a multi: dvars' and profiles' have the same layout
-struct multiDef_s
-{
-	const char *dvarList[32];
-	const char *dvarStr[32];
-	float dvarValue[32];
-	int count;
-	int actionOnEnterPressOnly;
-	int strDef;
-};
-static_assert(sizeof(multiDef_s) == 0x290 && offsetof(multiDef_s, count) == 0x280, "multiDef_s");
-
-struct MenuCell
-{
-	int type;
-	int maxChars;
-	char *stringValue;
-};
-struct MenuRow
-{
-	MenuCell *cells;
-	char *eventName;
-	char *onFocusEventName;
-	bool disableArg;
-	int status;
-	int name;
-};
-static_assert(sizeof(MenuCell) == 0x10 && sizeof(MenuRow) == 0x28, "MenuRow");
-
 struct ItemKeywordHashEntry  // KeywordHashEntry<itemDef_s, 1024, 378>
 {
 	const char *keyword;
@@ -1747,5 +1718,21 @@ int ItemParse_state(itemDef_s *item, int handle)
 	Item_AnimStateToProperties(&tempState, item);
 	++item->animInfo->animStateCount;
 	return result;
+}
+
+extern "C" int __stdio_common_vsprintf(unsigned long long options, char *buffer, size_t count, const char *format,
+                                       void *locale, __builtin_va_list args);
+extern "C" unsigned long long *__local_stdio_printf_options();
+
+extern char s_sourceErrorText[4096];  // name made up: a static of the function below
+
+// 007340F0  ui/ui_shared_obj.cpp:244 (140430CD0): the Store no longer reports it
+void PC_SourceError(int, char *format, ...)
+{
+	__builtin_va_list args;
+	__builtin_va_start(args, format);
+	__stdio_common_vsprintf(*__local_stdio_printf_options() | 1, s_sourceErrorText, sizeof(s_sourceErrorText), format,
+	                        nullptr, args);
+	__builtin_va_end(args);
 }
 #endif

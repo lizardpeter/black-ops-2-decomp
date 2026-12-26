@@ -1,12 +1,7 @@
 // bgame/bg_animstatedef.h, Store build: the AI's animation states, from animstatedefs/<name>.asd text files.
 #pragma once
 #ifdef T6_STORE
-struct XAnim_s;
-
-struct scr_animtree_t
-{
-	XAnim_s *anims;
-};
+#include "clientscript/cscr_animtree.h"
 
 struct AnimSubState
 {

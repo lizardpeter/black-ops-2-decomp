@@ -365,4 +365,21 @@ static inline persistentStats *LiveStorage_GetPersStatsBuffer(ControllerIndex_t 
 {
 	return reinterpret_cast<persistentStats *>(LiveStorage_GetStatsBufferWithCaller(controllerIndex, location, create));
 }
+
+// What LiveStorage_FileShare_WriteSummary uploads (demo/demo_contentserver.cpp makes them)
+struct fileShareWriteSummaryInfo
+{
+	unsigned long long fileID;
+	int location;
+	const void *summaryData;
+	unsigned int summaryDataSize;
+	const void *metaData;
+	unsigned int metaDataSize;
+	unsigned int numTags;
+	bdTag *tags;
+	void (*successCallback)(ControllerIndex_t controllerIndex, unsigned long long fileID);
+	void (*failureCallback)(ControllerIndex_t controllerIndex);
+};
+static_assert(sizeof(fileShareWriteSummaryInfo) == 0x48, "fileShareWriteSummaryInfo");
+TaskRecord *LiveStorage_FileShare_WriteSummary(ControllerIndex_t controllerIndex, fileShareWriteSummaryInfo *info);
 #endif

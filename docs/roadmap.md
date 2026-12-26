@@ -102,16 +102,16 @@ First: `cgame_mp/cg_draw_net_mp.cpp`, `client/cl_input.cpp`, `client_mp/cl_input
 
 ## Audio
 
-- **WASAPI, low latency.** The game mixes through XAudio2 (`XAudio2_9.dll`), which runs on WASAPI in shared mode
-  with the system's default buffer (typically 10 ms). Output through our own WASAPI path instead:
-  `IAudioClient3` low-latency shared mode (the smallest period the driver allows, often about 3 ms), with exclusive
-  mode as an option. Voice chat capture and playback (DirectSound and WINMM in the original) move to WASAPI too.
+- [x] **WASAPI, low latency** (P0194). The game mixes its sound itself and only handed the result to XAudio2, up to
+  32 ms ahead. It goes to `IAudioClient3` instead, with the smallest period the driver allows, in all three games.
+  Voice chat capture and playback (DirectSound in the original): P0195.
+- [ ] **Exclusive mode** as an option on top of that: the device to the game alone, past Windows' own mixer.
 - **Leave the system microphone alone (B0002): done, P0001.** The original sets every Windows recording device's level
   to 100% and its mute state when voice starts, and only restores them on a clean exit. The enhanced build never
   touches device settings; `winvoice_mic_mute` mutes the game's own capture. Still to do: map
   `winvoice_mic_reclevel` onto the capture gain once `groupvoice/record.cpp` is reconstructed.
 
-First: the sound back end (`snd_*`, XAudio2 driver layer).
+First: the mixer's thread (Store MP 140565AC0) and `snd_*`.
 
 ## Threading
 

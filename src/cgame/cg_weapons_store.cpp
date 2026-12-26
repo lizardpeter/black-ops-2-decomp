@@ -4,7 +4,9 @@
 #ifdef T6_STORE
 #include "bgame/bg_public.h"
 #include "cgame_mp/cg_local_mp.h"
+#include "bgame/bg_pmove_store.h"
 #include "client/client.h"
+#include "demo/demo.h"
 
 bool WeaponCycleAllowed(cg_t *cgameGlob);
 bool CycleWeapPrimary(LocalClientNum_t localClientNum, int cycleForward, int bIgnoreEmpty);
@@ -125,6 +127,27 @@ static bool CG_CancelOffhand(cg_t *cgameGlob)
 		return false;
 	cgameGlob->extraButton_bits[BUTTON_CANCEL_OFFHAND / 32] |= 0x80000000 >> BUTTON_CANCEL_OFFHAND % 32;
 	return true;
+}
+
+// 004E0E20  cgame/cg_weapons.cpp:7371 (1401872F0; Demo_IsPlaying inlined). cg_weaponCycleDelay is a constant 0 here.
+bool WeaponCycleAllowed(cg_t *cgameGlob)
+{
+	const playerState_s *ps = &cgameGlob->predictedPlayerState;
+	if (demo.state == DEMO_STATE_PLAYING)
+		return false;
+	if (ps->pm_flags & (PMF_FROZEN | 0x400) || ps->weaponstate == 0x2C)
+		return false;
+	if (ps->otherFlags & POF_NO_MOVE_INPUT || ps->pm_type == 7 || ps->pm_type == 8)
+		return false;
+	if (ps->weapFlags & 0x80 || ps->weapFlags & 0x200 || ps->otherFlags & 0x2000)
+		return false;
+	if (cgameGlob->time - cgameGlob->weaponSelectTime < 0)
+		return false;
+	if (ps->waterlevel >= 4 || ps->pm_flags & 4 || ps->pm_flags & PMF_DTP)
+		return false;
+	if (!(cgameGlob->nextSnap->ps.otherFlags & 4) || cgameGlob->weaponForcedSelect)
+		return false;
+	return !CG_CancelOffhand(cgameGlob);
 }
 
 // 004E15F0  cgame/cg_weapons.cpp:7815 (140188010)

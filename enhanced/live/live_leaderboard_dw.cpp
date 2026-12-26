@@ -45,7 +45,7 @@ const dvar_t *Dvar_FindVar(const char *dvarName);
 const char *UI_SafeTranslateString(const char *reference);
 extern PartyData_s g_lobbyData, g_partyData;
 extern "C" int LiveFriends_List(unsigned long long *ids, int most);  // live_friends.cpp
-void lua_pushlstring(lua_State *s, const char *text, size_t length);
+void hksi_lua_pushlstring(lua_State *s, const char *text, size_t length);
 extern lua_State *LUI_luaVM;
 // 1406D4C90 (the name is made up): Engine.<name> = function
 void LUI_CoD_RegisterEngineFunction(const char *name, int (*function)(lua_State *));
@@ -431,7 +431,7 @@ int T6Leaderboard(lua_State *luaVM)
 			out.Add(column->name);
 	else if (!strcmp(what, "row"))
 		ShowRow(n, lua_tointeger(luaVM, 3), out);
-	lua_pushlstring(luaVM, out.text, out.size);
+	hksi_lua_pushlstring(luaVM, out.text, out.size);
 	return 1;
 }
 }  // namespace

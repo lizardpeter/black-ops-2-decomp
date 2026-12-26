@@ -1,6 +1,8 @@
 // sound/snd_public_async.cpp, Store build: the commands the game gives the sound thread.
 #pragma once
 #ifdef T6_STORE
+#include "universal/q_shared.h"
+
 struct SndBank;
 struct SndPatch;
 struct SndDriverGlobals;
@@ -12,8 +14,16 @@ enum SndCommandType : int  // the ones used here so far
 	SND_COMMAND_SET_PLAYBACK_ATTENUATION_RATE = 0xF,
 	SND_COMMAND_SET_PLAYBACK_PITCH = 0x10,
 	SND_COMMAND_SET_PLAYBACK_PITCH_RATE = 0x11,
+	SND_COMMAND_STOP_PLAYBACK = 0x12,
+	SND_COMMAND_PLAY_LOOP_AT = 0x17,
+	SND_COMMAND_STOP_LOOP_AT = 0x18,
+	SND_COMMAND_PLAY_LINE_AT = 0x19,
+	SND_COMMAND_STOP_LINE_AT = 0x1A,
+	SND_COMMAND_SCRIPT_TIMESCALE = 0x1E,
 	SND_COMMAND_LOAD_PATCH = 0x22,
 	SND_COMMAND_LOAD_GLOBALS = 0x24,
+	SND_COMMAND_RESTART_DRIVER = 0x27,
+	SND_COMMAND_SET_MUSIC_STATE = 0x29,
 	SND_COMMAND_SET_LOOP_STATE = 0x2E,
 };
 union SndEntHandle  // snd.h
@@ -45,6 +55,13 @@ struct SndCommand
 			float pitch;
 			float pitch_rate;
 		} loop_state;
+		struct
+		{
+			unsigned int id;
+			vec3_t origin[2];  // a loop has only the first
+		} emitter;         // name made up: loop_at and line_at
+		unsigned int id;   // name made up: a playback's, a music state's
+		float timescale;  // script_timescale
 		SndPatch *patch;
 		SndDriverGlobals *globals;
 		unsigned char unknown[0x90];
@@ -57,6 +74,60 @@ void SND_CommandPush(SndCommand *cmd);
 // name made up: g_snd.init, the server's SndLocal field SND_Active returns (g_snd's Store base isn't mapped)
 extern "C" int g_snd_init;
 void SNDL_AddBank(SndBank *bank);
+
+// What the sound thread tells the game back
+enum SndNotifyType : int
+{
+	SND_NOTIFY_NOP = 0,
+	SND_NOTIFY_ENT_UPDATE = 1,
+	SND_NOTIFY_SUBTITLE = 2,
+	SND_NOTIFY_LENGTH = 3,
+	SND_NOTIFY_PLAYBACK_UPDATE = 4,
+	SND_NOTIFY_PLAYBACK_FREE = 5,
+	SND_NOTIFY_BANK_FREE = 6,
+};
+struct SndPlayback
+{
+	int id;  // -1 while it's free
+	float attenuation;
+	int lengthMs;
+	int playedMs;
+	unsigned int aliasId;
+	SndEntHandle entHandle;
+	SndPlayback *next;
+};
+static_assert(sizeof(SndPlayback) == 0x20, "SndPlayback (x64)");
+struct SndNotify
+{
+	SndNotify *next;
+	SndNotifyType type;
+	union alignas(8)  // SndNotifyContext
+	{
+		SndEntHandle ent_update;
+		struct
+		{
+			unsigned int lengthMs;
+			const char *subtitle;
+		} subtitle;
+		struct
+		{
+			unsigned int lengthMs;
+			unsigned int ent;
+		} length;
+		SndPlayback *playback_free;
+		struct
+		{
+			SndPlayback *playback;
+			float attenuation;
+			unsigned int lengthMs;
+			unsigned int playedMs;
+		} playback_update;
+	} context;
+};
+static_assert(sizeof(SndNotify) == 0x28 && __builtin_offsetof(SndNotify, context) == 0x10, "SndNotify (x64)");
+extern SndPlayback g_snd_playbacks[272];  // g_snd.playbacks
+SndNotify *SND_GetNewNotify();
+void SND_NotifyPush(SndNotify *cmd);
 bool Com_IsDedicatedServer();
 extern bool win_noSound;          // name made up: no sound device, or "nosnd" on the command line (WinMain 14049BFC0)
 extern int g_snd_banksLoading;    // name made up: g_snd.banksLoading (g_snd's Store base isn't mapped)

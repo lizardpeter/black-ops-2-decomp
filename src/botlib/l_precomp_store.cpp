@@ -387,4 +387,40 @@ int PC_ReadTokenHandle(int handle, pc_token_s *pc_token)
 		StripDoubleQuotes(pc_token->string);
 	return read;
 }
+// 004140C0  botlib/l_precomp.cpp:2383 (1400B7D10): a minus of its own, as if it was read here
+void UnreadSignToken(source_s *source)
+{
+	token_s token;
+	token.line = source->scriptstack->line;
+	token.whitespace_p = source->scriptstack->script_p;
+	token.endwhitespace_p = token.whitespace_p;
+	token.linescrossed = 0;
+	token.string[0] = '-';
+	token.string[1] = '\0';
+	token.type = TT_PUNCTUATION;
+	token.subtype = P_SUB;
+	// PC_UnreadSourceToken
+	token_s *t = PC_CopyToken(&token);
+	t->next = source->tokens;
+	source->tokens = t;
+}
+
+// 00411BD0  botlib/l_precomp.cpp:517 (1400B4F10)
+void PC_FreeDefine(define_s *define)
+{
+	token_s *next;
+	for (token_s *t = define->parms; t; t = next)
+	{
+		next = t->next;
+		FreeMemory(t);  // PC_FreeToken
+		--numtokens;
+	}
+	for (token_s *t = define->tokens; t; t = next)
+	{
+		next = t->next;
+		FreeMemory(t);
+		--numtokens;
+	}
+	FreeMemory(define);
+}
 #endif

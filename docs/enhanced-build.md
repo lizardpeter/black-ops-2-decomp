@@ -354,6 +354,27 @@ game sends to directly, headers included.
 of 229: frames are sent as they are made instead of ten at a time, and playback starts with 80 ms waiting instead of 187.
 The old sound the original repeated for a moment when a voice ran out is gone.
 
+**P0195, voice goes through WASAPI.** The original plays and records voice with DirectSound, which Windows has passed on
+to WASAPI since Vista with a buffer of its own in between. The enhanced build opens the devices itself, with
+`IAudioClient3` and the shortest period the driver has (often 2.67 ms), or `IAudioClient`'s usual 10 ms where there is
+none. Playback and the microphone have a thread each, so a slow frame no longer interrupts a voice. Changing the default
+device, unplugging one and plugging in a microphone later all work without restarting the sound. The 80 ms that wait
+before a voice starts (P0103) are there for the network and stay.
+
+**P0194, the game's sound goes through WASAPI (all three games).** The game mixes its own sound, in 5.1 at 48 kHz, and
+used XAudio2 only to carry the result to Windows. The enhanced build opens the device itself, as for voice.
+
+- **Less delay.** Up to six blocks of 5.3 ms waited for XAudio2, 32 ms; now two do, 10.7 ms, and the device's own buffer
+  is two of its shortest periods. If the mixer turns out too slow for that on some PC, it is given one more block at a
+  time, up to the original's six.
+- **Devices.** With the default device chosen, the sound follows Windows' default as it changes. A chosen device that is
+  unplugged is replaced by the default until it is back. The game can start with no device and plays once there is one.
+  The options list devices plugged in since the start after the sound restarts.
+- **The same sound.** 48 kHz devices with six channels get the mixer's samples untouched. On stereo and other speakers the
+  channels are shared out as XAudio2 did it (its own table), so the balance and loudness should stay as they were.
+
+`sd_xa2_device_guid` and `sd_xa2_device_name` keep their names and meaning, so a config's chosen device still counts.
+
 **P0104, streamed sounds.** Music and other streamed sounds are decoded by FLAC 1.5.0 instead of 1.2.1 from 2007. They
 sound exactly the same: FLAC is lossless. [Details](external-libraries.md#current-releases-in-the-enhanced-build).
 

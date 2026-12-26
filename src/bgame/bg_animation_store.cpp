@@ -195,10 +195,15 @@ void BG_LocalEvalMoveStatus(pmove_t *pm)
 	BG_SetConditionBit(ps->clientNum, ANIM_COND_MOVESTATUS, status);
 }
 
+struct animScriptCondition_t
+{
+	int index;
+	int value;
+};
 struct animScriptItem_t
 {
 	int numConditions;
-	unsigned char conditions[4][8];  // animScriptCondition_t
+	animScriptCondition_t conditions[4];
 	int numCommands;
 	animScriptCommand_t commands[8];
 };
@@ -290,5 +295,47 @@ int BG_ExecuteCommand(playerState_s *ps, animScriptCommand_t *scriptCommand, int
 		(*reinterpret_cast<playSoundAlias_t *>(reinterpret_cast<char *>(bgs->animData) + PLAY_SOUND_ALIAS))(
 		    ps->clientNum, scriptCommand->soundAlias);
 	return playedLegsAnim ? duration : -1;
+}
+
+enum animScriptConditionTypes_t
+{
+	ANIM_CONDTYPE_BITFLAGS = 0,
+	ANIM_CONDTYPE_VALUE = 1,  // these two after the server's, which has more of them
+	ANIM_CONDTYPE_VALUE2 = 2,
+	ANIM_CONDTYPE_VALUE3 = 3,
+};
+struct animConditionTable_t
+{
+	int type;
+	unsigned char unknown4[0x18 - 4];
+};
+static_assert(sizeof(animConditionTable_t) == 0x18, "animConditionTable_t");
+extern const animConditionTable_t animConditionsTable[];
+// 00927AA0  bgame/bg_animation.cpp:3021 (14060A480): the first item of a script whose conditions a client meets
+animScriptItem_t *BG_FirstValidItem(int client, animScript_t *script)
+{
+	const clientInfo_t *ci = &bgs->clientinfo[client];
+	const int numItems = script->numItems;
+	for (int i = 0; i < numItems; ++i)
+	{
+		animScriptItem_t *item = script->items[i];
+		int met = 0;
+		for (; met < item->numConditions; ++met)
+		{
+			const animScriptCondition_t &condition = item->conditions[met];
+			const unsigned int value = ci->clientConditions[condition.index];
+			const int type = animConditionsTable[condition.index].type;
+			if (type == ANIM_CONDTYPE_BITFLAGS)
+			{
+				if (!(condition.value & value))
+					break;
+			}
+			else if (type >= ANIM_CONDTYPE_VALUE && type <= ANIM_CONDTYPE_VALUE3 && value != (unsigned int)condition.value)
+				break;
+		}
+		if (met >= item->numConditions)
+			return item;
+	}
+	return nullptr;
 }
 #endif

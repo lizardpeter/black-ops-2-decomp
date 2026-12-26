@@ -45,18 +45,34 @@ struct refdef_t
 	vec4_t genericSceneVector[4];  // genericSceneVector0 .. genericSceneVector3
 	unsigned char unknown2C4[0x2F0 - 0x2C4];
 	ScreenFx flameFx;
-	unsigned char unknown31C[0xE90 - 0x31C];
+	ScreenFx waterSheetingFx;
+	unsigned char unknown348[0xE88 - 0x348];
+	float poisonCurAmountTarget;  // GfxPoison poisonFx: curAmountTarget, curAmount
+	float poisonCurAmount;
 	ScreenFx electrifiedFx;
 	unsigned char unknownEBC[0x16E22 - 0xEBC];
 	unsigned short worldFogMode;
-	unsigned char unknown16E24[0x170E0 - 0x16E24];
+	unsigned char unknown16E24[0x16F08 - 0x16E24];
+	unsigned short lutBankMask;
+	short lutScriptIndex;
+	unsigned char unknown16F0C[0x170D8 - 0x16F0C];
+	bool darkness;  // name made up: the client scripts' enabledarkness (14014E2B0)
+	unsigned char unknown170D9[0x170E0 - 0x170D9];
 };
 static_assert(sizeof(refdef_t) == 0x170E0, "refdef_t (x64)");
 static_assert(__builtin_offsetof(refdef_t, worldFogMode) == 0x16E22, "refdef_t.worldFogMode (x64)");
+static_assert(__builtin_offsetof(refdef_t, lutBankMask) == 0x16F08 && __builtin_offsetof(refdef_t, darkness) == 0x170D8, "refdef_t.lutBankMask (x64)");
 static_assert(__builtin_offsetof(refdef_t, flameFx) == 0x2F0 && __builtin_offsetof(refdef_t, electrifiedFx) == 0xE90, "refdef_t.flameFx");
 static_assert(__builtin_offsetof(refdef_t, rimIntensity) == 0x280, "refdef_t.rimIntensity (x64)");
 static_assert(__builtin_offsetof(refdef_t, genericSceneVector) == 0x284, "refdef_t.genericSceneVector0 (x64)");
 
+// A friend's radar scrambler on the compass
+struct CompassScrambler
+{
+	vec2_t pos;
+	int startTime;
+	int handle;
+};
 struct Material;
 // The views of the cameras a script places (cg_t's cameraData.scriptExtraCam)
 struct ScriptExtraCam
@@ -186,7 +202,9 @@ struct cg_t
 	char scriptMainMenu[0x100];  // 0x6A434, there too
 	unsigned char unknown6A534[0x6A53C - 0x6A534];
 	int teamScores[10];  // 0x6A53C
-	unsigned char unknown6A564[0x6A640 - 0x6A564];
+	unsigned char unknown6A564[0x6A638 - 0x6A564];
+	int matchUIVisibilityFlags;                  // 0x6A638 (CL_ShouldAllowInGameMenu 1401B50B0)
+	unsigned int talkFlags;
 	objectiveMapInfo_t objectiveMapInfo[64][2];  // 0x6A640: the server's objectives, then the client scripts' 32
 	objective_t clientObjectives[32];            // 0x6AE40
 	int bombTimer[2];  // 0x6B440, GetBombTime 1404489C0
@@ -202,7 +220,9 @@ struct cg_t
 	int waterDropCount;  // 0x6B664
 	int waterDropStartTime;
 	int waterDropStopTime;
-	unsigned char unknown6B670[0x6B69C - 0x6B670];  // weaponIdleTime ..
+	unsigned char unknown6B670[0x6B67C - 0x6B670];  // weaponIdleTime ..
+	int v_dmg_time;     // Demo_SetupForPlayerSwitch 1405E09F0
+	unsigned char unknown6B680[0x6B69C - 0x6B680];
 	vec3_t kickAVel;    // 0x6B69C, CG_KickAngles 14016B0A2: degrees a second
 	vec3_t kickAngles;  // 0x6B6A8, 14016B189: the view's kick, part of the commands' angles
 	unsigned char unknown6B6B4[0x6B714 - 0x6B6B4];  // offsetAngles .. viewModelAxis
@@ -231,7 +251,11 @@ struct cg_t
 	int killCamEntity;  // 0x6B824, ENTITYNUM_NONE for none
 	unsigned char unknown6B828[0x6B8B8 - 0x6B828];
 	bgs_t bgs;  // 0x6B8B8, as far as it is known
-	unsigned char unknownAfterBgs[0x83474 - 0x6B8B8 - sizeof(bgs_t)];
+	unsigned char unknownAfterBgs[0x832B0 - 0x6B8B8 - sizeof(bgs_t)];
+	char visionNameNaked[64];  // 0x832B0, CScr_GetVisionSetNaked 14013A090
+	unsigned char unknown832F0[0x833B0 - 0x832F0];  // visionNameNight ..
+	char visionNameInfrared[64];                    // 0x833B0
+	unsigned char unknown833F0[0x83474 - 0x833F0];  // visionNameTvguided ..
 	int extraButton_bits[2];  // a bitarray<64>: buttons the next command holds down
 	unsigned char unknown8347C[0x83484 - 0x8347C];
 	bool playerTeleported;  // 0x83484, CG_PredictPlayerState_Internal 140123A90 (the server PDB's fields, 0x2138 on)
@@ -242,7 +266,8 @@ struct cg_t
 	int oldCommandTime;  // the last frame's predicted commandTime, origin and view angles
 	vec3_t oldOrigin;
 	vec3_t oldViewangles;
-	unsigned char unknown834B4[0x83A70 - 0x834B4];
+	unsigned char unknown834B4[0x83A68 - 0x834B4];
+	int poisoned;  // 0x83A68
 	Material *genericMaterialMap[64];  // 0x83A70: what the scripts' filters and overlays draw with, by map_material
 	bool genericFilterPassEnabled[8][4];
 	Material *genericFilterPassMaterial[8][4];
@@ -256,16 +281,65 @@ struct cg_t
 	Material *genericOverlayMaterial[3];
 	float genericOverlayParam[3][16];
 	int genericOverlaySortIndex[3];
-	unsigned char unknown8489C[0x84A48 - 0x8489C];  // genericOverlayParamADS ..
+	unsigned char unknown8489C[0x848F0 - 0x8489C];  // genericOverlayParamADS ..
+	int extraCamEntity;                             // 0x848F0
+	int extraCamActive;
+	int extraCamStatic;
+	vec3_t extraCamOrigin;
+	vec3_t extraCamAngles;
+	int hasLocalRadar;
+	vec2_t localRadarPos;
+	float localRadarProgress;
+	int globalScramblerActive;
+	float scramblerEnemyAlpha;
+	float scramblerFriendlyAlpha;
+	unsigned char unknown84930[0x8493C - 0x84930];  // popUpSwayStartTime ..
+	CompassScrambler compassScrambler[16];  // 0x8493C
+	unsigned char unknown84A3C[4];
+	centity_t *closestEnemyScrambler;
 	int alliesFlagAway;                             // 0x84A48
 	int axisFlagAway;
-	unsigned char unknown84A50[0x88124 - 0x84A50];
+	unsigned char unknown84A50[0x84AB0 - 0x84A50];  // resetWeaponStateFlag ..
+	struct FogSettings
+	{
+		float start;
+		float r;
+		float g;
+		float b;
+		float density;
+		float heightDensity;
+		float baseHeight;
+		float fogColorScale;
+		float sunFogColorR;
+		float sunFogColorG;
+		float sunFogColorB;
+		float sunFogDirX;
+		float sunFogDirY;
+		float sunFogDirZ;
+		float sunFogStartAng;
+		float sunFogEndAng;
+		float fogMaxOpacity;
+	} serverFogSettings;                   // 0x84AB0
+	bool forceInfraredMaterialsStreaming;  // 0x84AF4
+	bool sonarAttachmentOn;
+	bool hudOutlineOn;
+	bool sonarAttachmentFullscreenOn;
+	unsigned char unknown84AF8[0x88124 - 0x84AF8];  // droppedWeaponDobjInfo ..
 	bool useAlternateAimAssistParams;  // 0x88124
 	bool useFlashLight;
 	unsigned char unknown88126[0x882B4 - 0x88126];
 	int movers[64];  // 0x882B4: the entities the player may stand on, RestoreMovers 1406F522B
 	int moversCount;
-	unsigned char unknown883B8[0x8B480 - 0x883B8];
+	unsigned char unknown883B8[0x8B3B8 - 0x883B8];  // hit_infos ..
+	unsigned int ambientRoomOverride;               // 0x8B3B8, an alias' id
+	unsigned int ambientPackageOverride;
+	int shoutcastListenInBits;
+	Weapon selectedClassWeapon;
+	int gumpTransitionState;  // 0x8B3C8
+	vec3_t gumpTransitionColor;
+	float gumpTransitionAlpha;
+	int gumpTransitionTime;
+	unsigned char unknown8B3E0[0x8B480 - 0x8B3E0];  // hudDpadShown ..
 #else
 	unsigned char unknown4AAB0[0x64A74 - 0x4AAB0];
 	vec3_t damageKickAngles;
@@ -316,6 +390,12 @@ static_assert(__builtin_offsetof(cg_t, genericFilterBitFlag) == 0x84790, "cg_t.g
 static_assert(__builtin_offsetof(cg_t, genericOverlayEnabled) == 0x847B0, "cg_t.genericOverlayEnabled");          // 140143C00
 static_assert(__builtin_offsetof(cg_t, genericOverlayParam) == 0x847D0, "cg_t.genericOverlayParam");              // 140143900
 static_assert(__builtin_offsetof(cg_t, genericOverlaySortIndex) == 0x84890, "cg_t.genericOverlaySortIndex");      // 1401437E0
+static_assert(__builtin_offsetof(cg_t, extraCamActive) == 0x848F4 && __builtin_offsetof(cg_t, globalScramblerActive) == 0x84924 &&
+              __builtin_offsetof(cg_t, compassScrambler) == 0x8493C && __builtin_offsetof(cg_t, closestEnemyScrambler) == 0x84A40,
+              "cg_t.extraCamActive .. closestEnemyScrambler");  // 14014BAC0, 1401505C0, 1401508F0, 140150810
+static_assert(__builtin_offsetof(cg_t, serverFogSettings) == 0x84AB0 && __builtin_offsetof(cg_t, sonarAttachmentFullscreenOn) == 0x84AF7 &&
+              __builtin_offsetof(cg_t, ambientRoomOverride) == 0x8B3B8 && __builtin_offsetof(cg_t, gumpTransitionTime) == 0x8B3DC,
+              "cg_t.serverFogSettings .. gumpTransitionTime");  // 14014CEE0, 140151910, 14013B0C0, 14014E140
 static_assert(__builtin_offsetof(cg_t, alliesFlagAway) == 0x84A48, "cg_t.alliesFlagAway");                        // 140150CB0
 static_assert(__builtin_offsetof(cg_t, useAlternateAimAssistParams) == 0x88124, "cg_t.useAlternateAimAssistParams");  // 1401515A0
 static_assert(__builtin_offsetof(snapshot_s, ps) == 0x10, "snapshot_s.ps");

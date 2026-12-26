@@ -4,6 +4,7 @@
 #ifdef T6_STORE
 #include <string.h>
 
+#include "clientscript/cscr_animtree.h"
 #include "clientscript/cscr_memorytree.h"
 #include "clientscript/cscr_stringlist.h"
 #include "clientscript/cscr_vm.h"
@@ -34,12 +35,28 @@ struct scr_classStruct_t
 static_assert(sizeof(scr_classStruct_t) == 0x18, "scr_classStruct_t (Store)");
 extern scr_classStruct_t *gScrClassMap[SCRIPT_INSTANCE_MAX];
 
-struct scr_anim_s;
-struct XAnim_s;
-struct scr_animtree_t
+// What the scripts' compiler leaves for the rest of the VM (server scrCompilePub_t, x64)
+struct scrCompilePub_t
 {
-	XAnim_s *anims;
+	int value_count;
+	int far_function_count;
+	unsigned int loadedscripts;  // arrays, while scripts load
+	unsigned int scriptsPos;
+	unsigned int scriptsCount;
+	unsigned int builtinFunc;
+	unsigned int builtinMeth;
+	const char *in_ptr;
+	const char *parseBuf;
+	bool script_loading;
+	bool allowedBreakpoint;
+	int developer_statement;
+	unsigned char *opcodePos;
+	unsigned int programLen;
 };
+static_assert(sizeof(scrCompilePub_t) == 0x48 && __builtin_offsetof(scrCompilePub_t, script_loading) == 0x30, "scrCompilePub_t (x64)");
+extern scrCompilePub_t gScrCompilePub[SCRIPT_INSTANCE_MAX];
+
+struct scr_anim_s;
 struct scrAnimPub_t
 {
 	unsigned int animtrees;
@@ -56,6 +73,7 @@ extern scrAnimPub_t gScrAnimPub[SCRIPT_INSTANCE_MAX];
 // clientscript/cscr_variable.cpp
 void AddRefToValue(scriptInstance_t inst, int type, unsigned int value);
 void RemoveRefToValue(scriptInstance_t inst, int type, unsigned int value);
+void RemoveRefToValue(scriptInstance_t inst, VariableValue *value);
 void FreeChildValue(scriptInstance_t inst, ChildVariableValue *value, unsigned int id);
 unsigned int FindVariable(scriptInstance_t inst, unsigned int parentId, unsigned int name);
 unsigned int GetVariable(scriptInstance_t inst, unsigned int parentId, unsigned int name);
@@ -68,6 +86,7 @@ unsigned int Scr_GetVariableFieldIndex(scriptInstance_t inst, unsigned int paren
 void SetVariableEntityFieldValue(scriptInstance_t inst, unsigned int entId, unsigned int fieldName, VariableValue *value);
 void CopyArray(scriptInstance_t inst, unsigned int parentId, unsigned int newParentId);
 void Scr_CastDebugString(scriptInstance_t inst, VariableValue *value);
+void RemoveRefToObject(scriptInstance_t inst, unsigned int id);
 void Scr_DumpScriptVariables(scriptInstance_t inst);
 // clientscript/cscr_vm.cpp
 void Scr_FreeThread(scriptInstance_t inst, unsigned short handle);
@@ -87,9 +106,19 @@ struct RefString
 	char str[4];
 };
 static_assert(sizeof(RefString) == 8, "RefString");
+// name made up: a string another user holds too
+inline void SL_AddUserInternal(RefString *refStr, unsigned int user)
+{
+	if (refStr->u.s.user & user)
+		return;
+	__atomic_fetch_or(&refStr->u.data, static_cast<int>(user << 16), __ATOMIC_SEQ_CST);
+	__atomic_fetch_add(&refStr->u.data, 1, __ATOMIC_SEQ_CST);
+}
 void SL_FreeString(unsigned int stringValue, RefString *refStr, unsigned int len);
 unsigned int SL_GetStringForInt(int value);
 unsigned int SL_GetStringForVector(const float *value);
+unsigned int SL_GetLowercaseStringOfSize(const char *str, unsigned int user, unsigned int len);
+void SL_ShutdownSystem(unsigned int user);
 unsigned int MT_AllocIndex(int numBytes);
 void MT_FreeIndex(unsigned int nodeNum, int numBytes);
 
@@ -180,6 +209,16 @@ inline unsigned int Scr_AllocVector(const float *v)
 	vec[1] = v[1];
 	vec[2] = v[2];
 	return Store_ScriptPointerIndex(vec);
+}
+// 00847FD0  clientscript/cscr_vm.cpp:6480 (inlined): an error the script can't catch, after a dump of its variables
+inline void Scr_TerminalError(scriptInstance_t inst, const char *error)
+{
+	Scr_SetErrorMessage(inst, error);
+	Scr_DumpScriptVariables(inst);
+	gScrVmPub[inst].terminal_error = true;
+	Scr_SetErrorMessage(inst, scr_errorMessage);
+	gScrVmPub[inst].terminal_error = true;
+	Scr_ErrorInternal(inst);
 }
 // name made up: a value's reference dropped and the value left undefined
 inline void ClearValue(scriptInstance_t inst, VariableValue *value)

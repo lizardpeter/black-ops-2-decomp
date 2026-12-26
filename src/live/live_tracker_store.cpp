@@ -39,4 +39,128 @@ int LiveTracker_WriteForAllLocalUsers(int col, int)
 		result = 0;
 	return result;
 }
+
+enum { TRACKER_QUEUE_SIZE = 96 };
+enum trackerColType_e
+{
+	TRACKER_COLTYPE_INVALID = -1,
+	TRACKER_COLTYPE_AUTOTIMESTAMP = 0,  // the names of the values are made up, but this one
+	TRACKER_COLTYPE_SET = 1,
+	TRACKER_COLTYPE_ADD = 2,
+	TRACKER_COLTYPE_MAX = 3,
+};
+struct trackerItem_s
+{
+	short col;
+	unsigned long long ent;
+	int val;
+	int writeType;
+};
+static_assert(sizeof(trackerItem_s) == 0x18, "trackerItem_s");
+struct trackerQueue_s
+{
+	trackerItem_s items[TRACKER_QUEUE_SIZE];
+	bool pending;  // these two names made up
+	int pendingSince;
+};
+extern trackerQueue_s s_trackerQueue;
+char *va(const char *format, ...);
+int Sys_Milliseconds();
+
+static inline const StringTable *LiveTracker_GetColumns()  // name made up: written out at each use
+{
+	if (!s_trackerColumns)
+		StringTable_GetAsset("mp/trackercolumns.csv", &s_trackerColumns);
+	return s_trackerColumns;
+}
+
+// 008EC8F0  live/live_tracker.cpp:70 (1405B03B0)
+trackerColType_e LiveTracker_GetColType(int col)
+{
+	const StringTable *table = LiveTracker_GetColumns();
+	if (!table)
+		return TRACKER_COLTYPE_INVALID;
+	const char *cell = StringTable_Lookup(table, 0, va("%d", col), 2);
+	if (!*cell)
+		return TRACKER_COLTYPE_INVALID;
+	const int type = atoi(cell);
+	return (unsigned int)type < 4 ? (trackerColType_e)type : TRACKER_COLTYPE_INVALID;
+}
+
+// 008EC970  live/live_tracker.cpp:98 (1405B0450)
+int LiveTracker_SetItem(int queuePos, int col, unsigned long long entityID, int val)
+{
+	if ((unsigned int)col >= TRACKER_MAX_COLS || (unsigned int)queuePos >= TRACKER_QUEUE_SIZE)
+		return 0;
+	const trackerColType_e type = LiveTracker_GetColType(col);
+	if (type == TRACKER_COLTYPE_INVALID)
+		return 0;
+	trackerItem_s *item = &s_trackerQueue.items[queuePos];
+	switch (type)
+	{
+	case TRACKER_COLTYPE_ADD:
+		item->val += val;
+		item->writeType = 2;
+		break;
+	case TRACKER_COLTYPE_MAX:
+		item->writeType = 3;
+		if (val > item->val)
+			item->val = val;
+		break;
+	default:
+		item->writeType = 1;
+		item->val = val;
+		break;
+	}
+	item->col = (short)col;
+	item->ent = entityID;
+	if (!s_trackerQueue.pending)
+		s_trackerQueue.pendingSince = Sys_Milliseconds();
+	s_trackerQueue.pending = true;
+	return 1;
+}
+
+// 008ECB10  live/live_tracker.cpp:145 (1405B0550)
+int LiveTracker_GetColumnByName(const char *name)
+{
+	const StringTable *table = LiveTracker_GetColumns();
+	if (!table)
+		return -1;
+	const char *cell = StringTable_Lookup(table, 1, name, 0);
+	if (!*cell)
+		return -1;
+	const int col = atoi(cell);
+	return (unsigned int)col < TRACKER_MAX_COLS ? col : -1;
+}
+
+// 008ECBD0  live/live_tracker.cpp:175 (1405B05E0): over the same column's earlier value, else in the first free place
+int LiveTracker_WriteByID(int col, unsigned long long entityID, int val)
+{
+	if (!entityID)
+		return 0;
+	int freeLoc = -1;
+	int result = 0;
+	for (int i = 0; i < TRACKER_QUEUE_SIZE; ++i)
+	{
+		const trackerItem_s &item = s_trackerQueue.items[i];
+		if (item.ent == entityID && item.col == col)
+		{
+			result = LiveTracker_SetItem(i, col, entityID, val);
+			break;
+		}
+		if (freeLoc == -1 && !item.ent)
+			freeLoc = i;
+	}
+	if (!result)
+	{
+		if (freeLoc == -1)
+			return 0;
+		result = LiveTracker_SetItem(freeLoc, col, entityID, val);
+		if (!result)
+			return 0;
+	}
+	if (col < TRACKER_MAX_COLS - 1)
+		LiveTracker_GetColType(col + 1);  // the server reports a time stamp's column after it
+	return result;
+}
 #endif

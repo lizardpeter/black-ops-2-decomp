@@ -33,8 +33,12 @@ extern winUserData_t s_winUserData[4];
 struct LiveSystemUi
 {
 	bool active;
-	unsigned char unknown1[0x24 - 1];
+	bool uiActive;  // LUI_CoD_SetUIActive's
+	float blur;     // LUI_CoD_BlurWorld's
+	int keyCatcherSubscribers;  // LUI_CoD_AddKeyCatcherSubscriber's
+	unsigned char unknownC[0x24 - 0xC];
 };
+static_assert(sizeof(LiveSystemUi) == 0x24 && __builtin_offsetof(LiveSystemUi, blur) == 4, "LiveSystemUi");
 bool Live_IsSystemUiActive(ControllerIndex_t controllerIndex);
 #else
 bool Live_IsSystemUiActive();

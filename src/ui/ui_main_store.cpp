@@ -312,4 +312,92 @@ void CL_SelectStringTableEntryInDvar_f()
 	else
 		_Dvar_RegisterString(dvarName, value, DVAR_EXTERNAL);
 }
+
+// 007135D0  ui/ui_main.cpp:1590 (1403FD730): the map's own name for one that isn't in the list
+const char *UI_GetMapDisplayName(const char *pszMap)
+{
+	const int mapCount = sharedUiInfo.mapCount;
+	for (int i = 0; i < mapCount; ++i)
+	{
+		if (I_stricmp(pszMap, sharedUiInfo.mapList[i].mapLoadName) == 0)
+			return UI_SafeTranslateString(sharedUiInfo.mapList[i].mapName);
+	}
+	return pszMap;
+}
+
+// ui/ui_main.cpp's CheckCurrentChar (inlined)
+static inline bool CheckCurrentChar(char c, const char *allowed)
+{
+	for (; *allowed; ++allowed)
+	{
+		if (*allowed == c)
+			return true;
+	}
+	return false;
+}
+
+// 007119C0  ui/ui_main.cpp:3089 (1403FFF00): a tag that reads as "3arc" or begins like "COD", in any of the letters and
+// signs that look like it
+bool UI_CheckCODClanTag(const char *clanTag)
+{
+	if (!clanTag || strlen(clanTag) < 3)
+		return false;
+	if (strlen(clanTag) == 4 && I_stricmp("3arc", clanTag) == 0)
+		return true;
+	return CheckCurrentChar(clanTag[0], "Cc\xC7\xE7([{") &&
+	       CheckCurrentChar(clanTag[1], "Oo0\xF3\xF3\xF4\xF5\xF6\xF8\xD2\xD3\xD4\xD5\xD6\xD8") &&
+	       CheckCurrentChar(clanTag[2], "Dd");
+}
+
+// 0070DD70  ui/ui_keyboard.cpp:453 (1403F8EE0): whether a text can be an e-mail address: words, or texts in quotation
+// marks, with dots between; an @; and a domain with a dot
+int UI_Keyboard_ParseEmail(const char *address)
+{
+	static const char *const specials = "()<>@,;:\\\"[]";
+	int count = 0;
+	const char *c = address;
+	for (; *c; ++c)
+	{
+		if (*c == '"' && (c == address || c[-1] == '.' || c[-1] == '"'))
+		{
+			while (*++c)
+			{
+				if (*c == '"')
+					break;
+				if (*c == '\\' && *++c == ' ')
+					continue;
+				if (*c < ' ' || *c > '~')
+					return 0;
+			}
+			if (!*c++)
+				return 0;
+			if (*c == '@')
+				break;
+			if (*c != '.')
+				return 0;
+			continue;
+		}
+		if (*c == '@')
+			break;
+		if (*c <= ' ' || *c > '~' || strchr(specials, *c))
+			return 0;
+	}
+	if (c == address || c[-1] == '.')
+		return 0;
+	const char *domain = ++c;
+	if (!*c)
+		return 0;
+	do
+	{
+		if (*c == '.')
+		{
+			if (c == domain || c[-1] == '.')
+				return 0;
+			++count;
+		}
+		if (*c <= ' ' || *c > '~' || strchr(specials, *c))
+			return 0;
+	} while (*++c);
+	return count >= 1;
+}
 #endif

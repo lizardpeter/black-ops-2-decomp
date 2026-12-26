@@ -9,6 +9,9 @@
 
 #include "qcommon/qcommon.h"
 #include "universal/com_memory.h"
+#include "universal/q_shared.h"
+
+#include <ctype.h>
 
 struct StoreQueuedCall
 {
@@ -162,5 +165,55 @@ void Dvar_SetVariant(dvar_t *dvar, DvarValue value, DvarSetSource source)
 		}
 		call->pending = true;  // the original stores through null when there is none
 	}
+}
+
+DvarValue Dvar_StringToValue(dvarType_t type, DvarLimits domain, const char *string);
+enum { DVAR_INVALID_ENUM_INDEX = -1337 };
+int Dvar_StringToEnum(const DvarLimits *domain, const char *string);
+
+// universal/dvar.cpp (14046A3E0): letters, digits and underscores
+bool Dvar_IsValidName(const char *dvarName)
+{
+	if (!dvarName)
+		return false;
+	for (; *dvarName; ++dvarName)
+	{
+		if (!isalnum(*dvarName) && *dvarName != '_')
+			return false;
+	}
+	return true;
+}
+
+// universal/dvar.cpp (14046D180): a text dvar takes a copy of at most 1023 letters, any other the number of the choice
+// with that name
+void Dvar_SetString(const dvar_t *dvar, const char *value)
+{
+	if (!dvar || !dvar->name)
+		return;
+	char string[1024];
+	DvarValue newValue;
+	if (dvar->type == DVAR_TYPE_STRING)
+	{
+		I_strncpyz(string, value, sizeof(string));
+		newValue.string = string;
+	}
+	else
+	{
+		newValue.integer = Dvar_StringToEnum(&dvar->domain, value);
+	}
+	Dvar_SetVariant(const_cast<dvar_t *>(dvar), newValue, DVAR_SOURCE_INTERNAL);
+}
+
+// universal/dvar.cpp (14046D3E0): the value a text means for the dvar's type, or its default for a choice it hasn't
+void Dvar_SetFromStringFromSource(const dvar_t *dvar, const char *string, DvarSetSource source)
+{
+	if (!dvar || !dvar->name)
+		return;
+	char buf[1024];
+	I_strncpyz(buf, string, sizeof(buf));
+	DvarValue newValue = Dvar_StringToValue(dvar->type, dvar->domain, buf);
+	if (dvar->type == DVAR_TYPE_ENUM && newValue.integer == DVAR_INVALID_ENUM_INDEX)
+		newValue = dvar->reset;
+	Dvar_SetVariant(const_cast<dvar_t *>(dvar), newValue, source);
 }
 #endif
