@@ -102,7 +102,7 @@ First: `cgame_mp/cg_draw_net_mp.cpp`, `client/cl_input.cpp`, `client_mp/cl_input
 
 ## Audio
 
-- [x] **WASAPI, low latency** (P0194). The game mixes its sound itself and only handed the result to XAudio2, up to
+- [x] **WASAPI, low latency** (P0196). The game mixes its sound itself and only handed the result to XAudio2, up to
   32 ms ahead. It goes to `IAudioClient3` instead, with the smallest period the driver allows, in all three games.
   Voice chat capture and playback (DirectSound in the original): P0195.
 - [ ] **Exclusive mode** as an option on top of that: the device to the game alone, past Windows' own mixer.

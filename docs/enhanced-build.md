@@ -361,7 +361,7 @@ none. Playback and the microphone have a thread each, so a slow frame no longer 
 device, unplugging one and plugging in a microphone later all work without restarting the sound. The 80 ms that wait
 before a voice starts (P0103) are there for the network and stay.
 
-**P0194, the game's sound goes through WASAPI (all three games).** The game mixes its own sound, in 5.1 at 48 kHz, and
+**P0196, the game's sound goes through WASAPI (all three games).** The game mixes its own sound, in 5.1 at 48 kHz, and
 used XAudio2 only to carry the result to Windows. The enhanced build opens the device itself, as for voice.
 
 - **Less delay.** Up to six blocks of 5.3 ms waited for XAudio2, 32 ms; now two do, 10.7 ms, and the device's own buffer

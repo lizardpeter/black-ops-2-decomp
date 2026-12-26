@@ -1,4 +1,4 @@
-// What the enhanced build's sound streams share (P0195 voice chat, P0194 the game's sound): the formats Windows' sound
+// What the enhanced build's sound streams share (P0195 voice chat, P0196 the game's sound): the formats Windows' sound
 // devices take, and a filter for playing a sound at another rate than its own. No Windows calls: enhanced/wasapi.h has
 // those.
 #pragma once

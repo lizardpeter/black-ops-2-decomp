@@ -1,4 +1,4 @@
-"""P0194: the game's sound through WASAPI (enhanced/sound/sd_output.cpp, sound_queue.cpp, sound_wasapi.cpp).
+"""P0196: the game's sound through WASAPI (enhanced/sound/sd_output.cpp, sound_queue.cpp, sound_wasapi.cpp).
 
 A driver compiled into the emulated machine is the world around the enhanced code, on one clock: Windows' devices
 (IMMDeviceEnumerator down to IAudioRenderClient), the events and WaitForMultipleObjects, and the game's mixer, which
@@ -21,7 +21,7 @@ import x64_driver
 from harness import OBJECTS
 
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
-PATCH = "P0194"
+PATCH = "P0196"
 
 DRIVER_SOURCE = r"""
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; typedef unsigned long long u64; typedef long long s64;

@@ -1,4 +1,4 @@
-// Between the game's mixer and the sound device (P0194). No Windows calls, no locks and no allocation: neither thread
+// Between the game's mixer and the sound device (P0196). No Windows calls, no locks and no allocation: neither thread
 // ever waits for the other here.
 //
 // XAudio2 was given up to six blocks ahead, 32 ms, whatever the device. Here two wait, 10.7 ms: one being played and
