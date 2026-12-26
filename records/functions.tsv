@@ -5771,3 +5771,10 @@ t6zm_msstore	14057F960	matches	src/live/live_fileshare_store.cpp	LiveFileshare_G
 t6zm_msstore	14057F9C0	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetSlotDataFailure; tests/replay/verify_live_fileshare.py
 t6zm_msstore	14057F9E0	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetSlotData; tests/replay/verify_live_fileshare.py
 t6zm_msstore	14057F6B0	matches	src/live/live_fileshare_store.cpp	LiveFileshare_GetViewStatsSuccess; tests/replay/verify_live_fileshare.py
+t6zm_msstore	14041ACE0	matches	src/ui/ui_menu_stack_store.cpp	Menus_RemoveFromStack; tests/replay/verify_ui_menu_stack.py
+t6zm_msstore	14042F440	matches	src/ui/ui_menu_stack_store.cpp	Menus_AnyFullScreenVisible; tests/replay/verify_ui_menu_stack.py
+t6zm_msstore	14041A2C0	matches	src/ui/ui_menu_stack_store.cpp	Item_UpdateAnimation; tests/replay/verify_ui_menu_stack.py
+t6zm_msstore	140419390	matches	src/ui/ui_menu_stack_store.cpp	Menu_RunLeaveFocusScript; tests/replay/verify_ui_menu_stack.py
+t6zm_msstore	14041B010	matches	src/ui/ui_menu_stack_store.cpp	Menu_CallOnFocusDueToOpen; tests/replay/verify_ui_menu_stack.py
+t6zm_msstore	14041B150	matches	src/ui/ui_menu_stack_store.cpp	Menus_Close; tests/replay/verify_ui_menu_stack.py
+t6zm_msstore	14041B4F0	matches	src/ui/ui_menu_stack_store.cpp	Menus_CloseAll; tests/replay/verify_ui_menu_stack.py

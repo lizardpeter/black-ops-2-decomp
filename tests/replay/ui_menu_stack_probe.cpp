@@ -66,9 +66,9 @@ void Item_RunSingleEventScript(LocalClientNum_t client, UiContext *dc, itemDef_s
 
 extern "C" void *MenuHook(int i) { return i == 0 ? (void *)Clock : i == 1 ? (void *)Lerp : (void *)Script; }
 
-extern "C" int RunMenu(unsigned char *base, unsigned op, unsigned seed)
+extern "C" int RunMenu(unsigned char *base, unsigned eventRva, unsigned targetRva, unsigned op, unsigned seed)
 {
-	runEvent = reinterpret_cast<decltype(runEvent)>(base + 0x41E770);
+	runEvent = reinterpret_cast<decltype(runEvent)>(base + eventRva);
 	for (int pass = 0; pass < 2; ++pass)
 	{
 		unsigned state = seed;
@@ -119,13 +119,13 @@ extern "C" int RunMenu(unsigned char *base, unsigned op, unsigned seed)
 			using Menu = void(MS *)(LocalClientNum_t, UiContext *, menuDef_t *);
 			switch (op)
 			{
-			case 0: s.result = ((int(MS *)(LocalClientNum_t, UiContext *, menuDef_t *))(base + 0x4199C0))(c, dc, m); break;
-			case 1: s.result = ((int(MS *)(UiContext *))(base + 0x42E120))(dc); break;
-			case 2: ((void(MS *)(LocalClientNum_t, UiContext *, itemDef_s *))(base + 0x418FA0))(c, dc, *m->items); break;
-			case 3: ((Menu)(base + 0x418070))(c, dc, m); break;
-			case 4: ((Menu)(base + 0x419CF0))(c, dc, m); break;
-			case 5: ((Menu)(base + 0x419E30))(c, dc, m); break;
-			case 6: ((void(MS *)(LocalClientNum_t, UiContext *))(base + 0x41A1D0))(c, dc); break;
+			case 0: s.result = ((int(MS *)(LocalClientNum_t, UiContext *, menuDef_t *))(base + targetRva))(c, dc, m); break;
+			case 1: s.result = ((int(MS *)(UiContext *))(base + targetRva))(dc); break;
+			case 2: ((void(MS *)(LocalClientNum_t, UiContext *, itemDef_s *))(base + targetRva))(c, dc, *m->items); break;
+			case 3: ((Menu)(base + targetRva))(c, dc, m); break;
+			case 4: ((Menu)(base + targetRva))(c, dc, m); break;
+			case 5: ((Menu)(base + targetRva))(c, dc, m); break;
+			case 6: ((void(MS *)(LocalClientNum_t, UiContext *))(base + targetRva))(c, dc); break;
 			}
 			std::memcpy(&expected, &s, sizeof(s));
 		}
