@@ -134,4 +134,10 @@ void Mantle_Check(pmove_t *pm, pml_t *pml)
 	if (!Mantle_CheckLedge(pm, pml, &results, 60.0f) && !Mantle_CheckLedge(pm, pml, &results, 40.0f))
 		Mantle_CheckLedge(pm, pml, &results, 20.0f);
 }
+
+// 00936DB0  bg_mantle.cpp:1478 (14061B8C0), with Mantle_IsWeaponInactive inlined.
+bool Mantle_IsWeaponEquipped(const playerState_s *ps)
+{
+	return (ps->pm_flags & 4) && (!Dvar_GetBool(mantle_enable) || (ps->mantleFlags & 0x40));
+}
 #endif

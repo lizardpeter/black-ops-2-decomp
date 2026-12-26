@@ -108,7 +108,14 @@ extern const dvar_t *player_clipSizeMultiplier;
 // universal/com_memory.cpp
 void *Hunk_AllocLowAlign(int size, int alignment);
 
+// bg_mantle.cpp
+bool Mantle_IsWeaponEquipped(const playerState_s *ps);
+
 // bg_weapons.cpp
+bool ShouldFireChargeShotWeapon(playerState_s *ps, pmove_t *pm);
+bool BG_PlayerWeaponOverheating(const playerState_s *ps, Weapon weapon);
+float BG_PlayerWeaponOverheatPercent(const playerState_s *ps, Weapon weapon);
+void BG_PlayerWeaponOverheatUpdate(playerState_s *ps, Weapon weapon, float amount);
 int BG_WeaponUsedOnVehicle(int eFlags);
 int BG_UsingVehicleWeapon(const playerState_s *ps);
 Weapon BG_GetViewmodelWeaponIndex(const playerState_s *ps);

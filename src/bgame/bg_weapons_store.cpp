@@ -21,6 +21,12 @@ extern const dvar_t *perk_weapEquipmentUseMultiplier;
 extern const dvar_t *perk_weapMeleeMultiplier;
 #endif
 
+extern const dvar_t *bg_chargeShotFireWhenQueueReachesMax;
+extern const dvar_t *bg_chargeShotMaxBulletsInQueue;
+extern const dvar_t *bg_chargeShotAutoFireDelay;
+extern const dvar_t *bg_chargeShotQueueTime;
+extern const dvar_t *tu12_zm_stop_firing_when_overheated;
+
 extern float penetrationDepthTable[NUM_PENETRATE_TYPES][NUM_SURFACE_TYPES];
 enum
 {
@@ -198,7 +204,7 @@ int PM_Weapon_WeaponTimeAdjust(pmove_t *pm, pml_t *pml)
 }
 
 // Inlined: what the player holds of that weapon, or null.
-static PlayerHeldWeapon *BG_GetHeldWeapon(playerState_s *ps, Weapon weapon)
+static const PlayerHeldWeapon *BG_GetHeldWeaponConst(const playerState_s *ps, Weapon weapon)
 {
 	if (!weapon.weaponData || !weapon.weaponIdx)
 		return nullptr;
@@ -208,6 +214,11 @@ static PlayerHeldWeapon *BG_GetHeldWeapon(playerState_s *ps, Weapon weapon)
 			return &ps->heldWeapons[i];
 	}
 	return nullptr;
+}
+
+static PlayerHeldWeapon *BG_GetHeldWeapon(playerState_s *ps, Weapon weapon)
+{
+	return const_cast<PlayerHeldWeapon *>(BG_GetHeldWeaponConst(ps, weapon));
 }
 
 // Inlined: a grenade or a mine.
@@ -423,6 +434,118 @@ bool BurstFirePending(playerState_s *ps)
 	if (!BG_GetAmmoNotInClip(ps, weapon) && !BG_GetAmmoInClip(ps, weapon))
 		return false;
 	return !ShotLimitReached(ps, weapon);
+}
+
+// 009688B0  bg_weapons.cpp:1170 (140645DC0)
+bool ShouldFireChargeShotWeapon(playerState_s *ps, pmove_t *pm)
+{
+	const bool autoFire = Dvar_GetBool(bg_chargeShotFireWhenQueueReachesMax);
+	const unsigned int limit = Dvar_GetInt(bg_chargeShotMaxBulletsInQueue);
+	const unsigned int delay = Dvar_GetInt(bg_chargeShotAutoFireDelay);
+	const bool released = !pm->cmd.button_bits.testBit(FIRE_BUTTON) && pm->oldcmd.button_bits.testBit(FIRE_BUTTON);
+	const unsigned int interval = Dvar_GetInt(bg_chargeShotQueueTime);
+	const unsigned int level = ps->chargeShotLevel;
+	// B0527: the elapsed time comparison is unsigned, including when the queue interval changes.
+	const bool timedOut = level > 1 && autoFire && limit <= level && delay < ps->chargeShotTimer - (level - 1) * interval;
+	return (released || timedOut) && (ps->weapFlags & PWF_CHARGING_SHOT);
+}
+
+// B0528: MP and the server check the argument's definition but read heat on the currently equipped
+// weapon. Zombies reads the specified weapon throughout.
+static const PlayerHeldWeapon *OverheatWeapon(const playerState_s *ps, Weapon weapon)
+{
+	if (!BG_GetWeaponDef(weapon)->overheatWeapon)
+		return nullptr;
+#ifndef T6_STORE_ZM
+	weapon = ps->weapon;
+#endif
+	return BG_GetHeldWeaponConst(ps, weapon);
+}
+
+// 00963F50  bg_weapons.cpp:1757 (140646A40)
+bool BG_PlayerWeaponOverheating(const playerState_s *ps, Weapon weapon)
+{
+	const PlayerHeldWeapon *held = OverheatWeapon(ps, weapon);
+	return held && (held->overHeating || !(held->heatPercent < 100.0f));
+}
+
+// 00963FA0  bg_weapons.cpp:1768 (140646AC0)
+float BG_PlayerWeaponOverheatPercent(const playerState_s *ps, Weapon weapon)
+{
+	const PlayerHeldWeapon *held = OverheatWeapon(ps, weapon);
+	return held ? held->heatPercent : 0.0f;
+}
+
+// 00963FE0  bg_weapons.cpp:1779 (140646B30)
+void BG_PlayerWeaponOverheatUpdate(playerState_s *ps, Weapon weapon, float amount)
+{
+	PlayerHeldWeapon *held = BG_GetHeldWeapon(ps, weapon);
+	// B0528: this path uses the specified weapon and assumes it is held.
+	held->heatPercent += amount;
+	if (held->heatPercent >= 100.0f)
+	{
+		held->heatPercent = 100.0f;
+		held->overHeating = true;
+	}
+	else if (!(held->heatPercent >= 0.0f))
+		held->heatPercent = 0.0f;
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	if (!(held->heatPercent > def->overheatEndVal) || !def->overheatWeapon)
+		held->overHeating = false;
+}
+
+// 0096B650  bg_weapons.cpp:4065 (14064B480)
+int PM_Weapon_ShouldBeFiring(pmove_t *pm, int delayedAction, bool checkOnly, bool runLeftGun)
+{
+	playerState_s *ps = pm->ps;
+	if ((ps->eFlags2 & 0x10000000) || ps->vehicleState.entity != ENTITYNUM_NONE)
+		return 0;
+	const Weapon weapon = ps->weapon;
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	if (def->weapType == WEAPTYPE_RIOTSHIELD)
+		return 0;
+
+#ifdef T6_STORE_ZM
+	// B0529: the Zombies inline copy always uses the other trigger for a throwable with a detonator.
+	const int button = BG_IsThrown(def) && def->hasDetonator ? FIRE_BUTTON_LEFT : PM_GetWeaponFireButton(weapon, pm, runLeftGun);
+#else
+	const int button = PM_GetWeaponFireButton(weapon, pm, runLeftGun);
+#endif
+	bool trigger = pm->cmd.button_bits.testBit(button);
+	if ((def->freezeMovementWhenFiring && ps->groundEntityNum == ENTITYNUM_NONE) || def->bCanUseInVehicle)
+		trigger = false;
+	bool mustContinue = delayedAction || BurstFirePending(ps);
+	const weapFireType_t fireType = BG_GetFireType(weapon);
+	if (fireType == WEAPON_FIRETYPE_MINIGUN)
+		trigger = trigger && !(ps->weaponSpinLerp < 1.0f);
+	else if (fireType == WEAPON_FIRETYPE_CHARGESHOT)
+		trigger = ShouldFireChargeShotWeapon(ps, pm);
+	if (def->bBoltAction && def->iShotsBeforeRechamber)
+	{
+		const PlayerHeldWeapon *held = BG_GetHeldWeaponConst(ps, weapon);
+		if (held && held->needsRechamber)
+			trigger = mustContinue = false;
+	}
+	if (!(Dvar_GetBool(tu12_zm_stop_firing_when_overheated) && BG_PlayerWeaponOverheating(ps, weapon))
+	    && (trigger || mustContinue))
+		return 1;
+
+	if (!checkOnly)
+	{
+		const bool left = runLeftGun && def->bDualWield;
+		int &state = left ? ps->weaponstateLeft : ps->weaponstate;
+		if (state == WEAPONSTATE_FIRING && (left || !Mantle_IsWeaponEquipped(ps)))
+		{
+			const int current = ps->bRunLeftGun ? ps->weapAnimLeft : ps->weapAnim;
+			if ((current & ~WEAPANIM_TOGGLE) && ps->pm_type < PM_TYPE_DEAD_FIRST)
+			{
+				int &anim = left ? ps->weapAnimLeft : ps->weapAnim;
+				anim = ~anim & WEAPANIM_TOGGLE;
+			}
+		}
+		state = WEAPONSTATE_READY;
+	}
+	return 0;
 }
 
 // 0096A750  bg_weapons.cpp:3674 (14064A7D0)

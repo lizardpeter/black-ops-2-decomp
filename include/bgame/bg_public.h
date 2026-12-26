@@ -201,7 +201,7 @@ struct playerState_s
 	unsigned char unknown1E4[0x1E8 - 0x1E4];
 	int spreadOverride;
 	int spreadOverrideState;
-	unsigned char unknown1F0[0x1F4 - 0x1F0];
+	float weaponSpinLerp;
 	int viewmodelIndex;
 	vec3_t viewangles;
 	int viewHeightTarget;
@@ -296,6 +296,7 @@ static_assert(__builtin_offsetof(playerState_s, weapon) == 0x1B8, "playerState_s
 static_assert(__builtin_offsetof(playerState_s, clientNum) == 0x1A0, "playerState_s.clientNum");
 static_assert(__builtin_offsetof(playerState_s, viewHeightCurrent) == 0x208, "playerState_s.viewHeightCurrent");
 static_assert(__builtin_offsetof(playerState_s, inventoryWeapon) == 0x570, "playerState_s.inventoryWeapon");
+static_assert(__builtin_offsetof(playerState_s, weaponSpinLerp) == 0x1F0, "playerState_s.weaponSpinLerp");
 static_assert(__builtin_offsetof(playerState_s, weaponstate) == 0x1D0, "playerState_s.weaponstate");
 static_assert(__builtin_offsetof(playerState_s, linkFlags) == 0x484, "playerState_s.linkFlags");
 static_assert(__builtin_offsetof(playerState_s, origin) == 0x28, "playerState_s.origin");
@@ -415,7 +416,11 @@ struct WeaponDef
 	weapFireType_t fireType;
 	unsigned char unknown34[T6_OFF(0x10, 0x14)];
 	int iJamFireTime;
-	unsigned char unknown48[T6_OFF(0x11, 0x11)];
+	int overheatWeapon;
+	float overheatRate;
+	float cooldownRate;
+	float overheatEndVal;
+	bool coolWhileFiring;
 	bool fuelTankWeapon;
 	unsigned char unknown5A[T6_OFF(0x6, 0x6)];
 	int offhandClass;  // OFFHAND_CLASS_NONE (0) for a weapon that isn't an offhand
@@ -485,7 +490,8 @@ struct WeaponDef
 	bool aimDownSight;
 	unsigned char unknown639[T6_OFF(0xC, 0xC)];
 	bool bClipOnly;
-	unsigned char unknown646[T6_OFF(0x5, 0x5)];
+	bool bCanUseInVehicle;
+	unsigned char unknown647[T6_OFF(0x4, 0x4)];
 	bool laserSight;
 	unsigned char unknown64C[T6_OFF(0x2, 0x2)];
 	bool bHasBayonet;
@@ -509,7 +515,8 @@ struct WeaponDef
 	unsigned char unknown73A[T6_OFF(0x4, 0x4)];
 	bool holdButtonToThrow;
 	bool offhandHoldIsCancelable;
-	unsigned char unknown740[T6_OFF(0x10, 0x10)];
+	bool freezeMovementWhenFiring;
+	unsigned char unknown741[T6_OFF(0xF, 0xF)];
 	bool bUseAsMelee;
 	unsigned char unknown751[T6_OFF(0x3, 0x3)];
 	bool isHoldUseGrenade;
@@ -530,6 +537,13 @@ struct WeaponDef
 	float fAdsViewKickCenterProneScale;
 	unsigned char unknown830[T6_OFF(0x160, 0x1D4)];
 };
+static_assert(__builtin_offsetof(WeaponDef, freezeMovementWhenFiring) == T6_OFF(0x740, 0x964), "WeaponDef.freezeMovementWhenFiring");
+static_assert(__builtin_offsetof(WeaponDef, bCanUseInVehicle) == T6_OFF(0x646, 0x816), "WeaponDef.bCanUseInVehicle");
+static_assert(__builtin_offsetof(WeaponDef, overheatWeapon) == T6_OFF(0x48, 0x64), "WeaponDef.overheatWeapon");
+static_assert(__builtin_offsetof(WeaponDef, overheatRate) == T6_OFF(0x4C, 0x68), "WeaponDef.overheatRate");
+static_assert(__builtin_offsetof(WeaponDef, cooldownRate) == T6_OFF(0x50, 0x6C), "WeaponDef.cooldownRate");
+static_assert(__builtin_offsetof(WeaponDef, overheatEndVal) == T6_OFF(0x54, 0x70), "WeaponDef.overheatEndVal");
+static_assert(__builtin_offsetof(WeaponDef, coolWhileFiring) == T6_OFF(0x58, 0x74), "WeaponDef.coolWhileFiring");
 static_assert(__builtin_offsetof(WeaponDef, fuelTankWeapon) == T6_OFF(0x59, 0x75), "WeaponDef.fuelTankWeapon");
 static_assert(__builtin_offsetof(WeaponDef, bSegmentedReload) == T6_OFF(0x66A, 0x83E), "WeaponDef.bSegmentedReload");
 static_assert(__builtin_offsetof(WeaponDef, iReloadAmmoAdd) == T6_OFF(0x66C, 0x840), "WeaponDef.iReloadAmmoAdd");

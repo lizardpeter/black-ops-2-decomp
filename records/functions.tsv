@@ -6004,3 +6004,15 @@ t6mp_msstore	140769980	matches	src/gfx_d3d/rb_gaussian.cpp	RB_GenerateGaussianFi
 t6mp_msstore	14076A080	matches	src/gfx_d3d/rb_gaussian.cpp	RB_GaussianFilter; tests/replay/verify_gaussian.py
 t6zm_msstore	1407674C0	matches	src/gfx_d3d/rb_gaussian.cpp	RB_GenerateGaussianFilterChain; tests/replay/verify_gaussian.py
 t6zm_msstore	140767BC0	matches	src/gfx_d3d/rb_gaussian.cpp	RB_GaussianFilter; tests/replay/verify_gaussian.py
+t6mp_msstore	140645DC0	matches	src/bgame/bg_weapons_store.cpp	ShouldFireChargeShotWeapon; tests/replay/verify_weapon_firing.py
+t6mp_msstore	140646A40	matches	src/bgame/bg_weapons_store.cpp	BG_PlayerWeaponOverheating; tests/replay/verify_weapon_firing.py
+t6mp_msstore	140646AC0	matches	src/bgame/bg_weapons_store.cpp	BG_PlayerWeaponOverheatPercent; tests/replay/verify_weapon_firing.py
+t6mp_msstore	140646B30	matches	src/bgame/bg_weapons_store.cpp	BG_PlayerWeaponOverheatUpdate; tests/replay/verify_weapon_firing.py
+t6mp_msstore	14064B480	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_ShouldBeFiring; tests/replay/verify_weapon_firing.py
+t6zm_msstore	1406439A0	matches	src/bgame/bg_weapons_store.cpp	ShouldFireChargeShotWeapon; tests/replay/verify_weapon_firing.py
+t6zm_msstore	140644640	matches	src/bgame/bg_weapons_store.cpp	BG_PlayerWeaponOverheating; tests/replay/verify_weapon_firing.py
+t6zm_msstore	1406446C0	matches	src/bgame/bg_weapons_store.cpp	BG_PlayerWeaponOverheatPercent; tests/replay/verify_weapon_firing.py
+t6zm_msstore	140644730	matches	src/bgame/bg_weapons_store.cpp	BG_PlayerWeaponOverheatUpdate; tests/replay/verify_weapon_firing.py
+t6zm_msstore	140649040	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_ShouldBeFiring; tests/replay/verify_weapon_firing.py
+t6mp_msstore	14061B8C0	matches	src/bgame/bg_mantle_store.cpp	Mantle_IsWeaponEquipped; tests/replay/verify_weapon_firing.py
+t6zm_msstore	14061B110	matches	src/bgame/bg_mantle_store.cpp	Mantle_IsWeaponEquipped; tests/replay/verify_weapon_firing.py
