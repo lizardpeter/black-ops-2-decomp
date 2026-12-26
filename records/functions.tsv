@@ -5615,16 +5615,25 @@ t6zm_msstore	140563920	matches	src/sound/snd_bank_store.cpp	SND_FindAlias; tests
 t6zm_msstore	140563B20	matches	src/sound/snd_bank_store.cpp	SND_GetRadverb; tests/differential/test_snd_bank.py
 t6zm_msstore	140563BE0	matches	src/sound/snd_bank_store.cpp	SND_GetDuckById; tests/differential/test_snd_bank.py
 t6zm_msstore	140563DC0	matches	src/sound/snd_bank_store.cpp	SND_FindRowRadverb; tests/differential/test_snd_bank.py
-t6sp_msstore	1404EC270	matches	src/sound/snd_bank_store.cpp	SNDL_AddBank; tests/differential/test_snd_bank.py
-t6sp_msstore	1404EC510	matches	src/sound/snd_bank_store.cpp	SND_AliasCount; tests/differential/test_snd_bank.py
-t6sp_msstore	1404EC720	matches	src/sound/snd_bank_store.cpp	SND_BankAliasLookup; tests/differential/test_snd_bank.py
-t6sp_msstore	1404EC800	matches	src/sound/snd_bank_store.cpp	SND_BankAliasLookupCache; tests/differential/test_snd_bank.py
-t6sp_msstore	1404EC8A0	matches	src/sound/snd_bank_store.cpp	SND_FindAlias; tests/differential/test_snd_bank.py
-t6sp_msstore	1404EC8F0	matches	src/sound/snd_bank_store.cpp	SND_GetRadverb; tests/differential/test_snd_bank.py
-t6sp_msstore	1404EC9B0	matches	src/sound/snd_bank_store.cpp	SND_GetDuckById; tests/differential/test_snd_bank.py
-t6sp_msstore	1404ECB90	matches	src/sound/snd_bank_store.cpp	SND_FindRowRadverb; tests/differential/test_snd_bank.py
+t6sp_msstore	1404EC270	matches	src/sound/snd_bank_store.cpp	SNDL_AddBank; the same code as Store MP 140561F90 (tools/match/twins.py)
+t6sp_msstore	1404EC510	matches	src/sound/snd_bank_store.cpp	SND_AliasCount; the same code as Store MP 140562230 (tools/match/twins.py)
+t6sp_msstore	1404EC720	matches	src/sound/snd_bank_store.cpp	SND_BankAliasLookup; the same code as Store MP 140562440 (tools/match/twins.py)
+t6sp_msstore	1404EC800	matches	src/sound/snd_bank_store.cpp	SND_BankAliasLookupCache; the same code as Store MP 140562520 (tools/match/twins.py)
+t6sp_msstore	1404EC8A0	matches	src/sound/snd_bank_store.cpp	SND_FindAlias; the same code as Store MP 1405625C0 (tools/match/twins.py)
+t6sp_msstore	1404EC8F0	matches	src/sound/snd_bank_store.cpp	SND_GetRadverb; the same code as Store MP 1405627C0 (tools/match/twins.py)
+t6sp_msstore	1404EC9B0	matches	src/sound/snd_bank_store.cpp	SND_GetDuckById; the same code as Store MP 140562880 (tools/match/twins.py)
+t6sp_msstore	1404ECB90	matches	src/sound/snd_bank_store.cpp	SND_FindRowRadverb; the same code as Store MP 140562A60 (tools/match/twins.py)
 t6mp_msstore	14015ED50	matches	src/cgame/cg_sound_spatial_store.cpp	CG_SoundEntInUse; tests/replay/verify_cg_sound_spatial.py
 t6mp_msstore	14015EE00	matches	src/cgame/cg_sound_spatial_store.cpp	CG_GetSoundEntityOrientation; tests/replay/verify_cg_sound_spatial.py
 t6zm_msstore	140161ED0	matches	src/cgame/cg_sound_spatial_store.cpp	CG_SoundEntInUse; tests/replay/verify_cg_sound_spatial.py
 t6zm_msstore	140161F80	matches	src/cgame/cg_sound_spatial_store.cpp	CG_GetSoundEntityOrientation; tests/replay/verify_cg_sound_spatial.py
 t6sp_msstore	14015AB00	matches	src/cgame/cg_sound_spatial_store.cpp	CG_GetSoundEntityOrientation; tests/replay/verify_cg_sound_spatial.py via tests/verify_store_cg_sound.py
+t6mp_msstore	140559FE0	matches	src/sound/snd_mix_store.cpp	SND_FaderUpdate; tests/differential/test_snd_mix_store.py
+t6mp_msstore	140571CB0	matches	src/sound/snd_mix_store.cpp	Snd_DistanceCurveEval; tests/differential/test_snd_mix_store.py
+t6zm_msstore	14055B340	matches	src/sound/snd_mix_store.cpp	SND_FaderUpdate; tests/differential/test_snd_mix_store.py
+t6zm_msstore	140573010	matches	src/sound/snd_mix_store.cpp	Snd_DistanceCurveEval; tests/differential/test_snd_mix_store.py
+t6sp_msstore	1404E4360	matches	src/sound/snd_mix_store.cpp	SND_FaderUpdate; the same code as Store MP 140559FE0 (tools/match/twins.py)
+t6sp_msstore	1404FBBC0	matches	src/sound/snd_mix_store.cpp	Snd_DistanceCurveEval; the same code as Store MP 140571CB0 (tools/match/twins.py)
+t6mp_msstore	140571C10	matches	src/sound/snd_mix_store.cpp	Snd_GetGlobalPriority; tests/differential/test_snd_mix_store.py
+t6zm_msstore	140572F70	matches	src/sound/snd_mix_store.cpp	Snd_GetGlobalPriority; tests/differential/test_snd_mix_store.py
+t6sp_msstore	1404FBB20	matches	src/sound/snd_mix_store.cpp	Snd_GetGlobalPriority; the same code as Store MP 140571C10 (tools/match/twins.py)
