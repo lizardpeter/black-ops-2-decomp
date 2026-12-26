@@ -55,9 +55,15 @@ def check_zone_priorities(ctx):
         assert priorities(ctx, enhanced, zones) == want, zones
     got = priorities(ctx, enhanced, pack)
     assert got[0x80] > PATCH_PRIORITY and got == {**want, 0x80: got[0x80]}, got
+    # Prefix collisions, short names, case changes and suffixed map variants must
+    # not inherit the priority of the selected candidate.
+    for name in ("", "z", "zm", "zm_", "zm_p", "zm_t", "zm_pr", "zm_th", "zm_Moon", "zm_moon_load",
+                 "zm_pentagon2", "zm_theatre", "zm_temples", "mp_moon", "zm_prototyp"):
+        assert priorities(ctx, enhanced, game + [(name, 0x8000)]) == want, name
     for name in MAPS:
         got = priorities(ctx, enhanced, pack + [(name, 0x8000)])
         assert got[0x8000] > PATCH_PRIORITY and got == {**want, 0x8000: got[0x8000]}, (name, got)
+        assert priorities(ctx, enhanced, pack + [(name, 0xC0008000)]) == got, name
 
 
 WEAPONS, UNIQUES = 8, 95

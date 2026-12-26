@@ -102,12 +102,21 @@ void Content_RegisterMapPack(unsigned int flag)
 
 bool Content_IsUnreleasedMap(const char *name)
 {
-	static const char *const maps[] = {"zm_prototype", "zm_asylum", "zm_sumpf", "zm_factory", "zm_theater",
-	                                   "zm_pentagon", "zm_cosmodrome", "zm_temple", "zm_moon"};
-	for (const char *map : maps)
-		if (!strcmp(name, map))
-			return true;
-	return false;
+	// This runs during zone priority checks as assets are linked. Official maps
+	// share the prefix, so select the candidate by the first letter after it.
+	if (name[0] != 'z' || name[1] != 'm' || name[2] != '_')
+		return false;
+	switch (name[3])
+	{
+	case 'a': return !strcmp(name, "zm_asylum");
+	case 'c': return !strcmp(name, "zm_cosmodrome");
+	case 'f': return !strcmp(name, "zm_factory");
+	case 'm': return !strcmp(name, "zm_moon");
+	case 'p': return !strcmp(name, name[4] == 'r' ? "zm_prototype" : "zm_pentagon");
+	case 's': return !strcmp(name, "zm_sumpf");
+	case 't': return !strcmp(name, name[4] == 'h' ? "zm_theater" : "zm_temple");
+	default: return false;
+	}
 }
 
 // Every frame (enhanced/qcommon/common.cpp). The game loads the packs' zones once common_zm is loaded, and the map menu
