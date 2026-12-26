@@ -449,7 +449,10 @@ struct WeaponDef
 	unsigned char unknown5A[T6_OFF(0x6, 0x6)];
 	int offhandClass;  // OFFHAND_CLASS_NONE (0) for a weapon that isn't an offhand
 	int offhandSlot;   // OffhandSlot: 3 equipment, 4 a specific use
-	unsigned char unknown68[T6_OFF(0x1C0, 0x31C)];
+	unsigned char unknown68[T6_OFF(0x88, 0xF4)];
+	const char *crackSound;
+	const char *whizbySound;
+	unsigned char unknownF8[T6_OFF(0x130, 0x218)];
 	vec3_t vStandMove;
 	vec3_t vStandRot;
 	vec3_t vDuckedOfs;
@@ -707,6 +710,8 @@ static_assert(__builtin_offsetof(WeaponDef, inventoryType) == T6_OFF(0x2C, 0x44)
 static_assert(__builtin_offsetof(WeaponDef, fireType) == T6_OFF(0x30, 0x48), "WeaponDef.fireType");
 static_assert(__builtin_offsetof(WeaponDef, iJamFireTime) == T6_OFF(0x44, 0x60), "WeaponDef.iJamFireTime");
 static_assert(__builtin_offsetof(WeaponDef, offhandClass) == T6_OFF(0x60, 0x7C), "WeaponDef.offhandClass");
+static_assert(__builtin_offsetof(WeaponDef, crackSound) == T6_OFF(0xF0, 0x178), "WeaponDef.crackSound");
+static_assert(__builtin_offsetof(WeaponDef, whizbySound) == T6_OFF(0xF4, 0x180), "WeaponDef.whizbySound");
 static_assert(__builtin_offsetof(WeaponDef, fDuckedSprintCycleScale) == T6_OFF(0x278, 0x3F0), "WeaponDef.fDuckedSprintCycleScale");
 static_assert(__builtin_offsetof(WeaponDef, fSprintCycleScale) == T6_OFF(0x29C, 0x414), "WeaponDef.fSprintCycleScale");
 static_assert(__builtin_offsetof(WeaponDef, fDtpCycleScale) == T6_OFF(0x2F0, 0x468), "WeaponDef.fDtpCycleScale");

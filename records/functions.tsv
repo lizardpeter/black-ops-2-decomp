@@ -6670,3 +6670,185 @@ t6sp_msstore	1406A6D10	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerRewi
 t6sp_msstore	1406A6D30	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerSkipBytes; the same code as Store MP 14080FED0 (tools/match/twins.py)
 t6sp_msstore	1406A6DA0	matches	src/demonware/bd_byte_buffer.cpp	BdDestroyReferencable; the same code as Store MP 14080FF40 (tools/match/twins.py)
 t6sp_msstore	1406A88D0	matches	src/demonware/bd_bit_buffer.cpp	BdBitBufferTypeToString; the same code as Store MP 140811A70 (tools/match/twins.py)
+t6mp_msstore	14015E6D0	matches	src/cgame/cg_sound_store.cpp	CG_PlaySound; tests/replay/verify_cg_sound.py
+t6mp_msstore	14015E870	matches	src/cgame/cg_sound_store.cpp	CG_PlaySoundWithHandle; tests/replay/verify_cg_sound.py
+t6zm_msstore	140161850	matches	src/cgame/cg_sound_store.cpp	CG_PlaySound; tests/replay/verify_cg_sound.py
+t6zm_msstore	1401619F0	matches	src/cgame/cg_sound_store.cpp	CG_PlaySoundWithHandle; tests/replay/verify_cg_sound.py
+t6sp_msstore	14015A6B0	matches	src/cgame/cg_sound_store.cpp	CG_PlaySound; tests/replay/verify_cg_sound.py via tests/verify_store_cg_sound.py
+t6sp_msstore	14015A820	matches	src/cgame/cg_sound_store.cpp	CG_PlaySoundWithHandle; tests/replay/verify_cg_sound.py via tests/verify_store_cg_sound.py
+t6mp_msstore	14056DF00	matches	src/sound/snd_public_async_store.cpp	SND_PossiblyUpdate; tests/differential/test_snd_public_async.py and tests/replay/verify_snd_async.py
+t6zm_msstore	14056F260	matches	src/sound/snd_public_async_store.cpp	SND_PossiblyUpdate; tests/differential/test_snd_public_async.py and tests/replay/verify_snd_async.py
+t6sp_msstore	1404F7ED0	matches	src/sound/snd_public_async_store.cpp	SND_PossiblyUpdate; tests/differential/test_snd_public_async.py and tests/replay/verify_snd_async.py
+t6mp_msstore	140561F90	matches	src/sound/snd_bank_store.cpp	SNDL_AddBank; tests/differential/test_snd_bank.py
+t6mp_msstore	140562230	matches	src/sound/snd_bank_store.cpp	SND_AliasCount; tests/differential/test_snd_bank.py
+t6mp_msstore	140562440	matches	src/sound/snd_bank_store.cpp	SND_BankAliasLookup; tests/differential/test_snd_bank.py
+t6mp_msstore	140562520	matches	src/sound/snd_bank_store.cpp	SND_BankAliasLookupCache; tests/differential/test_snd_bank.py
+t6mp_msstore	1405625C0	matches	src/sound/snd_bank_store.cpp	SND_FindAlias; tests/differential/test_snd_bank.py
+t6mp_msstore	1405627C0	matches	src/sound/snd_bank_store.cpp	SND_GetRadverb; tests/differential/test_snd_bank.py
+t6mp_msstore	140562880	matches	src/sound/snd_bank_store.cpp	SND_GetDuckById; tests/differential/test_snd_bank.py
+t6mp_msstore	140562A60	matches	src/sound/snd_bank_store.cpp	SND_FindRowRadverb; tests/differential/test_snd_bank.py
+t6zm_msstore	1405632F0	matches	src/sound/snd_bank_store.cpp	SNDL_AddBank; tests/differential/test_snd_bank.py
+t6zm_msstore	140563590	matches	src/sound/snd_bank_store.cpp	SND_AliasCount; tests/differential/test_snd_bank.py
+t6zm_msstore	1405637A0	matches	src/sound/snd_bank_store.cpp	SND_BankAliasLookup; tests/differential/test_snd_bank.py
+t6zm_msstore	140563880	matches	src/sound/snd_bank_store.cpp	SND_BankAliasLookupCache; tests/differential/test_snd_bank.py
+t6zm_msstore	140563920	matches	src/sound/snd_bank_store.cpp	SND_FindAlias; tests/differential/test_snd_bank.py
+t6zm_msstore	140563B20	matches	src/sound/snd_bank_store.cpp	SND_GetRadverb; tests/differential/test_snd_bank.py
+t6zm_msstore	140563BE0	matches	src/sound/snd_bank_store.cpp	SND_GetDuckById; tests/differential/test_snd_bank.py
+t6zm_msstore	140563DC0	matches	src/sound/snd_bank_store.cpp	SND_FindRowRadverb; tests/differential/test_snd_bank.py
+t6sp_msstore	1404EC270	matches	src/sound/snd_bank_store.cpp	SNDL_AddBank; the same code as Store MP 140561F90 (tools/match/twins.py)
+t6sp_msstore	1404EC510	matches	src/sound/snd_bank_store.cpp	SND_AliasCount; the same code as Store MP 140562230 (tools/match/twins.py)
+t6sp_msstore	1404EC720	matches	src/sound/snd_bank_store.cpp	SND_BankAliasLookup; the same code as Store MP 140562440 (tools/match/twins.py)
+t6sp_msstore	1404EC800	matches	src/sound/snd_bank_store.cpp	SND_BankAliasLookupCache; the same code as Store MP 140562520 (tools/match/twins.py)
+t6sp_msstore	1404EC8A0	matches	src/sound/snd_bank_store.cpp	SND_FindAlias; the same code as Store MP 1405625C0 (tools/match/twins.py)
+t6sp_msstore	1404EC8F0	matches	src/sound/snd_bank_store.cpp	SND_GetRadverb; the same code as Store MP 1405627C0 (tools/match/twins.py)
+t6sp_msstore	1404EC9B0	matches	src/sound/snd_bank_store.cpp	SND_GetDuckById; the same code as Store MP 140562880 (tools/match/twins.py)
+t6sp_msstore	1404ECB90	matches	src/sound/snd_bank_store.cpp	SND_FindRowRadverb; the same code as Store MP 140562A60 (tools/match/twins.py)
+t6mp_msstore	14015ED50	matches	src/cgame/cg_sound_spatial_store.cpp	CG_SoundEntInUse; tests/replay/verify_cg_sound_spatial.py
+t6mp_msstore	14015EE00	matches	src/cgame/cg_sound_spatial_store.cpp	CG_GetSoundEntityOrientation; tests/replay/verify_cg_sound_spatial.py
+t6zm_msstore	140161ED0	matches	src/cgame/cg_sound_spatial_store.cpp	CG_SoundEntInUse; tests/replay/verify_cg_sound_spatial.py
+t6zm_msstore	140161F80	matches	src/cgame/cg_sound_spatial_store.cpp	CG_GetSoundEntityOrientation; tests/replay/verify_cg_sound_spatial.py
+t6sp_msstore	14015AB00	matches	src/cgame/cg_sound_spatial_store.cpp	CG_GetSoundEntityOrientation; tests/replay/verify_cg_sound_spatial.py via tests/verify_store_cg_sound.py
+t6mp_msstore	140559FE0	matches	src/sound/snd_mix_store.cpp	SND_FaderUpdate; tests/differential/test_snd_mix_store.py
+t6mp_msstore	140571CB0	matches	src/sound/snd_mix_store.cpp	Snd_DistanceCurveEval; tests/differential/test_snd_mix_store.py
+t6zm_msstore	14055B340	matches	src/sound/snd_mix_store.cpp	SND_FaderUpdate; tests/differential/test_snd_mix_store.py
+t6zm_msstore	140573010	matches	src/sound/snd_mix_store.cpp	Snd_DistanceCurveEval; tests/differential/test_snd_mix_store.py
+t6sp_msstore	1404E4360	matches	src/sound/snd_mix_store.cpp	SND_FaderUpdate; the same code as Store MP 140559FE0 (tools/match/twins.py)
+t6sp_msstore	1404FBBC0	matches	src/sound/snd_mix_store.cpp	Snd_DistanceCurveEval; the same code as Store MP 140571CB0 (tools/match/twins.py)
+t6mp_msstore	140571C10	matches	src/sound/snd_mix_store.cpp	Snd_GetGlobalPriority; tests/differential/test_snd_mix_store.py
+t6zm_msstore	140572F70	matches	src/sound/snd_mix_store.cpp	Snd_GetGlobalPriority; tests/differential/test_snd_mix_store.py
+t6sp_msstore	1404FBB20	matches	src/sound/snd_mix_store.cpp	Snd_GetGlobalPriority; the same code as Store MP 140571C10 (tools/match/twins.py)
+t6mp_msstore	14056CD10	matches	src/sound/snd_playback_store.cpp	SND_Playback; tests/replay/verify_snd_playback.py
+t6mp_msstore	14056CBC0	matches	src/sound/snd_playback_store.cpp	SND_PlaybackBundle; tests/replay/verify_snd_playback.py
+t6zm_msstore	14056E070	matches	src/sound/snd_playback_store.cpp	SND_Playback; tests/replay/verify_snd_playback.py
+t6zm_msstore	14056DF20	matches	src/sound/snd_playback_store.cpp	SND_PlaybackBundle; tests/replay/verify_snd_playback.py
+t6sp_msstore	1404F6F90	matches	src/sound/snd_playback_store.cpp	SND_Playback; tests/replay/verify_snd_playback.py via tests/verify_store_snd_playback.py
+t6sp_msstore	1404F6E40	matches	src/sound/snd_playback_store.cpp	SND_PlaybackBundle; tests/replay/verify_snd_playback.py via tests/verify_store_snd_playback.py
+t6mp_msstore	14056E000	matches	src/sound/snd_public_async_store.cpp	SND_UpdateWait; tests/differential/test_snd_public_async.py
+t6mp_msstore	14056E100	matches	src/sound/snd_public_async_store.cpp	SND_Shutdown; tests/differential/test_snd_public_async.py
+t6mp_msstore	14056E140	matches	src/sound/snd_public_async_store.cpp	SND_GetNewCommand; tests/differential/test_snd_public_async.py
+t6mp_msstore	14056E230	matches	src/sound/snd_public_async_store.cpp	SND_CommandPeek; tests/differential/test_snd_public_async.py
+t6zm_msstore	14056F360	matches	src/sound/snd_public_async_store.cpp	SND_UpdateWait; tests/differential/test_snd_public_async.py
+t6zm_msstore	14056F460	matches	src/sound/snd_public_async_store.cpp	SND_Shutdown; tests/differential/test_snd_public_async.py
+t6zm_msstore	14056F4A0	matches	src/sound/snd_public_async_store.cpp	SND_GetNewCommand; tests/differential/test_snd_public_async.py
+t6zm_msstore	14056F590	matches	src/sound/snd_public_async_store.cpp	SND_CommandPeek; tests/differential/test_snd_public_async.py
+t6sp_msstore	1404F7FC0	matches	src/sound/snd_public_async_store.cpp	SND_UpdateWait; the same code as Store MP 14056E000 (tools/match/twins.py)
+t6sp_msstore	1404F80C0	matches	src/sound/snd_public_async_store.cpp	SND_Shutdown; the same code as Store MP 14056E100 (tools/match/twins.py)
+t6sp_msstore	1404F8100	matches	src/sound/snd_public_async_store.cpp	SND_GetNewCommand; the same code as Store MP 14056E140 (tools/match/twins.py)
+t6sp_msstore	1404F81F0	matches	src/sound/snd_public_async_store.cpp	SND_CommandPeek; tests/verify_store_snd_async.py
+t6mp_msstore	140561610	matches	src/sound/snd_bank_store.cpp	SND_AssetBankGetFrameRate; tests/differential/test_snd_bank.py
+t6mp_msstore	140561E70	matches	src/sound/snd_bank_store.cpp	SND_AssetBankFindEntry; tests/differential/test_snd_bank.py
+t6mp_msstore	140562610	matches	src/sound/snd_bank_store.cpp	SND_GetPlaybackTime; tests/differential/test_snd_bank.py
+t6zm_msstore	140562970	matches	src/sound/snd_bank_store.cpp	SND_AssetBankGetFrameRate; tests/differential/test_snd_bank.py
+t6zm_msstore	1405631D0	matches	src/sound/snd_bank_store.cpp	SND_AssetBankFindEntry; tests/differential/test_snd_bank.py
+t6zm_msstore	140563970	matches	src/sound/snd_bank_store.cpp	SND_GetPlaybackTime; tests/differential/test_snd_bank.py
+t6sp_msstore	1404EB8F0	matches	src/sound/snd_bank_store.cpp	SND_AssetBankGetFrameRate; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404EC150	matches	src/sound/snd_bank_store.cpp	SND_AssetBankFindEntry; the same code as Store MP 140561E70 (tools/match/twins.py)
+t6mp_msstore	14056C8F0	matches	src/sound/snd_play_internal_store.cpp	SND_PlayInternal; tests/replay/verify_snd_play_internal.py
+t6zm_msstore	14056DC50	matches	src/sound/snd_play_internal_store.cpp	SND_PlayInternal; tests/replay/verify_snd_play_internal.py
+t6sp_msstore	1404F6B30	matches	src/sound/snd_play_internal_store.cpp	SND_PlayInternal; tests/replay/verify_snd_play_internal.py via tests/verify_store_snd_playback.py
+t6mp_msstore	14056F720	matches	src/sound/snd_public_async_store.cpp	SND_GetNewNotify; tests/differential/test_snd_public_async.py
+t6mp_msstore	14056FA10	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPush; tests/differential/test_snd_public_async.py
+t6mp_msstore	14056FA70	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPeek; tests/differential/test_snd_public_async.py
+t6mp_msstore	14056FA90	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPump; tests/differential/test_snd_public_async.py
+t6zm_msstore	140570A80	matches	src/sound/snd_public_async_store.cpp	SND_GetNewNotify; tests/differential/test_snd_public_async.py
+t6zm_msstore	140570D70	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPush; tests/differential/test_snd_public_async.py
+t6zm_msstore	140570DD0	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPeek; tests/differential/test_snd_public_async.py
+t6zm_msstore	140570DF0	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPump; tests/differential/test_snd_public_async.py
+t6sp_msstore	1404F9580	matches	src/sound/snd_public_async_store.cpp	SND_GetNewNotify; the same code as Store MP 14056F720 (tools/match/twins.py)
+t6sp_msstore	1404F9920	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPush; the same code as Store MP 14056FA10 (tools/match/twins.py)
+t6sp_msstore	1404F9980	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPeek; tests/verify_store_snd_async.py
+t6sp_msstore	1404F99A0	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPump; the same code as Store MP 14056FA90 (tools/match/twins.py)
+t6mp_msstore	14015EB60	matches	src/cgame/cg_sound_subtitle_store.cpp	CG_SubtitleSndLengthNotify; tests/replay/verify_cg_sound_subtitle.py
+t6zm_msstore	140161CE0	matches	src/cgame/cg_sound_subtitle_store.cpp	CG_SubtitleSndLengthNotify; tests/replay/verify_cg_sound_subtitle.py
+t6mp_msstore	140561600	matches	src/sound/snd_bank_load_store.cpp	SND_EntryCompare; tests/replay/verify_snd_bank.py
+t6mp_msstore	140561690	matches	src/sound/snd_bank_load_store.cpp	SND_CompareAssetLoads; tests/replay/verify_snd_bank.py
+t6mp_msstore	1405616C0	matches	src/sound/snd_bank_load_store.cpp	SND_FindNextAssetToLoad; tests/replay/verify_snd_bank.py
+t6mp_msstore	140561710	matches	src/sound/snd_bank_load_store.cpp	SND_LoadAssetCallback; tests/replay/verify_snd_bank.py
+t6mp_msstore	140562EF0	matches	src/sound/snd_bank_load_store.cpp	SND_BankReadCallback; tests/replay/verify_snd_bank.py
+t6mp_msstore	1405635E0	matches	src/sound/snd_bank_load_store.cpp	SND_TocCheck; tests/replay/verify_snd_bank.py
+t6zm_msstore	140562960	matches	src/sound/snd_bank_load_store.cpp	SND_EntryCompare; tests/replay/verify_snd_bank.py
+t6zm_msstore	1405629F0	matches	src/sound/snd_bank_load_store.cpp	SND_CompareAssetLoads; tests/replay/verify_snd_bank.py
+t6zm_msstore	140562A20	matches	src/sound/snd_bank_load_store.cpp	SND_FindNextAssetToLoad; tests/replay/verify_snd_bank.py
+t6zm_msstore	140562A70	matches	src/sound/snd_bank_load_store.cpp	SND_LoadAssetCallback; tests/replay/verify_snd_bank.py
+t6zm_msstore	140564250	matches	src/sound/snd_bank_load_store.cpp	SND_BankReadCallback; tests/replay/verify_snd_bank.py
+t6zm_msstore	140564940	matches	src/sound/snd_bank_load_store.cpp	SND_TocCheck; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404EB8E0	matches	src/sound/snd_bank_load_store.cpp	SND_EntryCompare; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404EB970	matches	src/sound/snd_bank_load_store.cpp	SND_CompareAssetLoads; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404EB9A0	matches	src/sound/snd_bank_load_store.cpp	SND_FindNextAssetToLoad; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404EB9F0	matches	src/sound/snd_bank_load_store.cpp	SND_LoadAssetCallback; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404ED020	matches	src/sound/snd_bank_load_store.cpp	SND_BankReadCallback; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404ED6D0	matches	src/sound/snd_bank_load_store.cpp	SND_TocCheck; tests/replay/verify_snd_bank.py
+t6mp_msstore	14056DCC0	matches	src/sound/snd_update_store.cpp	updatesound_workerCallback; tests/replay/verify_snd_update.py and tests/differential/test_snd_update.py
+t6zm_msstore	14056F020	matches	src/sound/snd_update_store.cpp	updatesound_workerCallback; tests/replay/verify_snd_update.py and tests/differential/test_snd_update.py
+t6sp_msstore	1404F7D50	matches	src/sound/snd_update_store.cpp	updatesound_workerCallback; tests/replay/verify_snd_update.py and tests/differential/test_snd_update.py
+t6mp_msstore	14056A170	matches	src/sound/snd_globals_store.cpp	SND_GetMaster; tests/replay/verify_snd_globals.py
+t6mp_msstore	14056A1D0	matches	src/sound/snd_globals_store.cpp	SND_GetVoiceDuck; tests/replay/verify_snd_globals.py
+t6mp_msstore	14056A220	matches	src/sound/snd_globals_store.cpp	SND_GetFutz; tests/replay/verify_snd_globals.py
+t6zm_msstore	14056B4D0	matches	src/sound/snd_globals_store.cpp	SND_GetMaster; tests/replay/verify_snd_globals.py
+t6zm_msstore	14056B530	matches	src/sound/snd_globals_store.cpp	SND_GetVoiceDuck; tests/replay/verify_snd_globals.py
+t6zm_msstore	14056B580	matches	src/sound/snd_globals_store.cpp	SND_GetFutz; tests/replay/verify_snd_globals.py
+t6sp_msstore	1404F4000	matches	src/sound/snd_globals_store.cpp	SND_GetMaster; tests/replay/verify_snd_globals.py
+t6sp_msstore	1404F4060	matches	src/sound/snd_globals_store.cpp	SND_GetVoiceDuck; tests/replay/verify_snd_globals.py
+t6sp_msstore	1404F40B0	matches	src/sound/snd_globals_store.cpp	SND_GetFutz; tests/replay/verify_snd_globals.py
+t6mp_msstore	140561760	matches	src/sound/snd_bank_load_store.cpp	SND_AllocateEntries; tests/replay/verify_snd_bank_io.py
+t6mp_msstore	140563510	matches	src/sound/snd_bank_load_store.cpp	SND_StartTocRead; tests/replay/verify_snd_bank_io.py
+t6mp_msstore	140563680	matches	src/sound/snd_bank_load_store.cpp	SND_BankLoadError; tests/replay/verify_snd_bank_io.py
+t6zm_msstore	140562AC0	matches	src/sound/snd_bank_load_store.cpp	SND_AllocateEntries; tests/replay/verify_snd_bank_io.py
+t6zm_msstore	140564870	matches	src/sound/snd_bank_load_store.cpp	SND_StartTocRead; tests/replay/verify_snd_bank_io.py
+t6zm_msstore	1405649E0	matches	src/sound/snd_bank_load_store.cpp	SND_BankLoadError; tests/replay/verify_snd_bank_io.py
+t6sp_msstore	1404EBA40	matches	src/sound/snd_bank_load_store.cpp	SND_AllocateEntries; tests/replay/verify_snd_bank_io.py
+t6sp_msstore	1404ED600	matches	src/sound/snd_bank_load_store.cpp	SND_StartTocRead; tests/replay/verify_snd_bank_io.py
+t6sp_msstore	1404ED770	matches	src/sound/snd_bank_load_store.cpp	SND_BankLoadError; tests/replay/verify_snd_bank_io.py
+t6mp_msstore	14015E9C0	matches	src/cgame/cg_sound_loops_store.cpp	CG_FlushLoops; tests/replay/verify_cg_sound_loops.py
+t6mp_msstore	14015EA70	matches	src/cgame/cg_sound_loops_store.cpp	CG_PumpEntityLoopSound; tests/replay/verify_cg_sound_loops.py
+t6mp_msstore	14015EB10	matches	src/cgame/cg_sound_loops_store.cpp	CG_PlayAnimScriptSoundAlias; tests/replay/verify_cg_sound_loops.py
+t6zm_msstore	140161B40	matches	src/cgame/cg_sound_loops_store.cpp	CG_FlushLoops; tests/replay/verify_cg_sound_loops.py
+t6zm_msstore	140161BF0	matches	src/cgame/cg_sound_loops_store.cpp	CG_PumpEntityLoopSound; tests/replay/verify_cg_sound_loops.py
+t6zm_msstore	140161C90	matches	src/cgame/cg_sound_loops_store.cpp	CG_PlayAnimScriptSoundAlias; tests/replay/verify_cg_sound_loops.py
+t6sp_msstore	14015A950	matches	src/cgame/cg_sound_loops_store.cpp	CG_FlushLoops; tests/replay/verify_cg_sound_loops.py via tests/verify_store_cg_sound.py
+t6sp_msstore	14015AA00	matches	src/cgame/cg_sound_loops_store.cpp	CG_PumpEntityLoopSound; tests/replay/verify_cg_sound_loops.py via tests/verify_store_cg_sound.py
+t6sp_msstore	14015AAB0	matches	src/cgame/cg_sound_loops_store.cpp	CG_PlayAnimScriptSoundAlias; tests/replay/verify_cg_sound_loops.py via tests/verify_store_cg_sound.py
+t6mp_msstore	14056F790	matches	src/sound/snd_notify_store.cpp	SND_NotifyProcess; tests/replay/verify_snd_notify.py
+t6zm_msstore	140570AF0	matches	src/sound/snd_notify_store.cpp	SND_NotifyProcess; tests/replay/verify_snd_notify.py
+t6sp_msstore	1404F95F0	matches	src/sound/snd_notify_store.cpp	SND_NotifyProcess; tests/replay/verify_snd_notify.py
+t6mp_msstore	14015F030	matches	src/cgame/cg_sound_whizby_store.cpp	CG_SoundWhizby; tests/replay/verify_cg_sound_whizby.py
+t6mp_msstore	14056D530	matches	src/sound/snd_whizby_store.cpp	SND_Whizby; tests/replay/verify_cg_sound_whizby.py
+t6mp_msstore	14056D1D0	matches	src/sound/snd_whizby_path_store.cpp	SND_WhizbyPath; tests/replay/verify_cg_sound_whizby.py
+t6zm_msstore	1401621B0	matches	src/cgame/cg_sound_whizby_store.cpp	CG_SoundWhizby; tests/replay/verify_cg_sound_whizby.py
+t6zm_msstore	14056E890	matches	src/sound/snd_whizby_store.cpp	SND_Whizby; tests/replay/verify_cg_sound_whizby.py
+t6zm_msstore	14056E530	matches	src/sound/snd_whizby_path_store.cpp	SND_WhizbyPath; tests/replay/verify_cg_sound_whizby.py
+t6sp_msstore	14015AD30	matches	src/cgame/cg_sound_whizby_store.cpp	CG_SoundWhizby; tests/replay/verify_cg_sound_whizby.py via tests/verify_store_cg_sound.py
+t6sp_msstore	1404F77A0	matches	src/sound/snd_whizby_store.cpp	SND_Whizby; tests/replay/verify_cg_sound_whizby.py via tests/verify_store_cg_sound.py
+t6sp_msstore	1404F7440	matches	src/sound/snd_whizby_path_store.cpp	SND_WhizbyPath; tests/replay/verify_cg_sound_whizby.py via tests/verify_store_cg_sound.py
+t6mp_msstore	140562F40	matches	src/sound/snd_bank_load_store.cpp	SND_StartHeaderRead; tests/replay/verify_snd_bank_io.py
+t6mp_msstore	140563190	matches	src/sound/snd_bank_load_store.cpp	SND_HeaderCheck; tests/replay/verify_snd_bank_io.py
+t6zm_msstore	1405642A0	matches	src/sound/snd_bank_load_store.cpp	SND_StartHeaderRead; tests/replay/verify_snd_bank_io.py
+t6zm_msstore	1405644F0	matches	src/sound/snd_bank_load_store.cpp	SND_HeaderCheck; tests/replay/verify_snd_bank_io.py
+t6sp_msstore	1404ED070	matches	src/sound/snd_bank_load_store.cpp	SND_StartHeaderRead; tests/replay/verify_snd_bank_io.py
+t6sp_msstore	1404ED280	matches	src/sound/snd_bank_load_store.cpp	SND_HeaderCheck; tests/replay/verify_snd_bank_io.py
+t6mp_msstore	14056D810	matches	src/sound/snd_entstate_store.cpp	SND_FindEntState; tests/differential/test_snd_entstate.py
+t6mp_msstore	14056D920	matches	src/sound/snd_entstate_store.cpp	SND_GetEntPosition; tests/differential/test_snd_entstate.py
+t6mp_msstore	14056DA40	matches	src/sound/snd_entstate_store.cpp	SNDL_SetEntState; tests/differential/test_snd_entstate.py
+t6mp_msstore	14056DAE0	matches	src/sound/snd_entstate_store.cpp	SND_EntStateFrame; tests/differential/test_snd_entstate.py
+t6zm_msstore	14056EB70	matches	src/sound/snd_entstate_store.cpp	SND_FindEntState; tests/differential/test_snd_entstate.py
+t6zm_msstore	14056EC80	matches	src/sound/snd_entstate_store.cpp	SND_GetEntPosition; tests/differential/test_snd_entstate.py
+t6zm_msstore	14056EDA0	matches	src/sound/snd_entstate_store.cpp	SNDL_SetEntState; tests/differential/test_snd_entstate.py
+t6zm_msstore	14056EE40	matches	src/sound/snd_entstate_store.cpp	SND_EntStateFrame; tests/differential/test_snd_entstate.py
+t6sp_msstore	1404F7A80	matches	src/sound/snd_entstate_store.cpp	SND_FindEntState; tests/replay/verify_snd_entstate.py
+t6sp_msstore	1404F7B90	matches	src/sound/snd_entstate_store.cpp	SND_GetEntPosition; tests/replay/verify_snd_entstate.py
+t6sp_msstore	1404F7CB0	matches	src/sound/snd_entstate_store.cpp	SNDL_SetEntState; tests/replay/verify_snd_entstate.py
+t6mp_msstore	140561A00	matches	src/sound/snd_bank_store.cpp	SND_EnqueueLoadedAssets; tests/replay/verify_snd_bank.py
+t6mp_msstore	140563A00	matches	src/sound/snd_bank_store.cpp	SND_HasLoadingBanks; tests/replay/verify_snd_bank.py
+t6zm_msstore	140562D60	matches	src/sound/snd_bank_store.cpp	SND_EnqueueLoadedAssets; tests/replay/verify_snd_bank.py
+t6zm_msstore	140564D60	matches	src/sound/snd_bank_store.cpp	SND_HasLoadingBanks; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404EBCE0	matches	src/sound/snd_bank_store.cpp	SND_EnqueueLoadedAssets; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404EDAF0	matches	src/sound/snd_bank_store.cpp	SND_HasLoadingBanks; tests/replay/verify_snd_bank.py
+t6mp_msstore	14015F2F0	matches	src/cgame/cg_sound_listener_store.cpp	CG_SoundUpdateListeners; tests/replay/verify_cg_sound_listener.py
+t6mp_msstore	14056CF80	matches	src/sound/snd_context_store.cpp	SND_SetContext; tests/replay/verify_cg_sound_listener.py
+t6zm_msstore	140162470	matches	src/cgame/cg_sound_listener_store.cpp	CG_SoundUpdateListeners; tests/replay/verify_cg_sound_listener.py
+t6zm_msstore	14056E2E0	matches	src/sound/snd_context_store.cpp	SND_SetContext; tests/replay/verify_cg_sound_listener.py
+t6sp_msstore	14015B020	matches	src/cgame/cg_sound_listener_store.cpp	CG_SoundUpdateListeners; tests/replay/verify_cg_sound_listener.py via tests/verify_store_cg_sound.py
+t6sp_msstore	1404F7200	matches	src/sound/snd_context_store.cpp	SND_SetContext; tests/replay/verify_cg_sound_listener.py via tests/verify_store_cg_sound.py
+t6mp_msstore	14056B6B0	matches	src/sound/snd_entstate_store.cpp	SNDL_UpdateLoopingSounds; tests/differential/test_snd_entstate.py
+t6zm_msstore	14056CA10	matches	src/sound/snd_entstate_store.cpp	SNDL_UpdateLoopingSounds; tests/differential/test_snd_entstate.py
+t6sp_msstore	1404F57A0	matches	src/sound/snd_entstate_store.cpp	SNDL_UpdateLoopingSounds; tests/replay/verify_snd_entstate.py
