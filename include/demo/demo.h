@@ -205,7 +205,8 @@ struct demoPlayback
 	bool overridePause;
 	float timeScale;
 	float fov;
-	unsigned char unknownC[0x11 - 0xC];
+	int highlightReelPriority;
+	bool jumpTimeFlag;
 	bool switchedPlayers;
 	bool forceKeyframe;
 	bool waitingForDownloadData;
@@ -215,7 +216,10 @@ struct demoPlayback
 	int informationScreenActivateTime;
 	bool informationScreenActive;
 	buttonHoldCmd holdCmd;
-	unsigned char unknown30[0x60580 - 0x30];
+	unsigned char unknown30[0x64 - 0x30];
+	int thumbnailImageSize;  // Demo_SaveScreenshotSuccessful 1405DC910
+	unsigned char thumbnailImageBuf[65536];
+	unsigned char unknown10068[0x60580 - 0x10068];
 	unsigned char *keyframeBuf;
 	demoKeyFrame keyFrame[250];
 	msg_t keyframeMsg;
@@ -287,12 +291,17 @@ struct demoPlayback
 	int clipServerTime;
 	int prevClipTime;
 	int originalFilmTime;    // Demo_ParseSnapshot 1405ED55A
-	unsigned char unknown1017B8[8];
+	bool clipModified;
+	bool pendingSegmentSave;
+	bool previewAllSegments;
+	bool cancelPreview;
+	bool forceTeleportClipCamera;
 	clipSegment segments[20];
 	int segmentCount;
 	int segmentGameStateSize;
 	int clipPreviewBufferIndex;  // Demo_Load 1405DF41A
-	unsigned char unknown243FCC[0x26A998 - 0x243FCC];
+	int clipPreviewSegmentNumber;
+	unsigned char unknown243FD0[0x26A998 - 0x243FD0];
 	bool creatingHighlightReelKillcam;  // CG_PredictPlayerState_Internal 140123B22
 #endif
 };
@@ -488,6 +497,11 @@ static_assert(__builtin_offsetof(demoMain, prevNumParsedEntities) == 0x9C600, "d
 static_assert(__builtin_offsetof(demoMain, spawnDebugBufferPos) == 0xA0674, "demoMain.spawnDebugBufferPos (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipRecordPS) == 0xFE878, "demoPlayback.clipRecordPS (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipRecordingMsg) == 0xEE828, "demoPlayback.clipRecordingMsg (Store)");
+static_assert(__builtin_offsetof(demoPlayback, thumbnailImageSize) == 0x64, "demoPlayback (Store)");
+static_assert(__builtin_offsetof(demoPlayback, keyframeBuf) == 0x60580, "demoPlayback (Store)");
+static_assert(__builtin_offsetof(demoPlayback, keyframeMsg) == 0x63468, "demoPlayback (Store)");
+static_assert(__builtin_offsetof(demoPlayback, freeCameraAngles) == 0xEBCFC, "demoPlayback (Store)");
+static_assert(__builtin_offsetof(demoPlayback, gameExtraCamActiveState) == 0xEE7A0, "demoPlayback (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipRecordInfo) == 0x101298, "demoPlayback.clipRecordInfo (Store)");
 static_assert(__builtin_offsetof(demoPlayback, segments) == 0x1017C0, "demoPlayback.segments (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipState) == 0x1017A4, "demoPlayback.clipState (Store)");

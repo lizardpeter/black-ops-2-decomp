@@ -156,17 +156,34 @@ def sprintf(mu):
     return 4
 
 
+# the two that drop a value's reference, told apart by what they take
+DROP = "?RemoveRefToValue@@YAXW4scriptInstance_t@@HI@Z"
+DROP_POINTED = "?RemoveRefToValue@@YAXW4scriptInstance_t@@PEAUVariableValue@@@Z"
+
+
+def dropped(mu):
+    """The value is on the caller's stack."""
+    record(b"drop pointed", argument(mu, 0) & 0xFFFFFFFF, bytes(mu.mem_read(argument(mu, 1), 8)))
+
+
 # Seven of the lowest bits: the values a script's type can have
 NEW = some(0x41, 0x42, 0x43)
 FAKES = {
     "va": va, "sprintf": sprintf, "Scr_ErrorInternal": error, "Sys_Error": fatal(b"Sys_Error"), "Com_Error": fatal(b"Com_Error"),
     "Scr_SetErrorMessage": lambda mu: record(b"message", argument(mu, 0) & 0xFFFFFFFF, text(mu, argument(mu, 1))),
-    "RemoveRefToValue": called(b"drop", *"iii"), "AddRefToValue": called(b"add", *"iii"),
+    DROP: called(b"drop", *"iii"), DROP_POINTED: dropped, "AddRefToValue": called(b"add", *"iii"),
     "AllocVariable": alloc_variable, "AllocChildVariable": alloc_child,
     "GetNewVariableIndexInternal3": called(b"new3", *"iiiqi", result=NEW), "GetNewVariableIndexInternal2": called(b"new2", *"iiiqi", result=NEW),
     "GetNewVariableIndexReverseInternal": called(b"newlast", *"iii", result=NEW),
     "FindVariable": called(b"find", *"iii", result=some(0, 5, 9, 33)), "GetVariable": called(b"get", *"iii", result=some(5, 9, 33)),
     "RemoveVariableValue": called(b"remove", *"iii"), "ClearObject": called(b"clear", *"ii"),
+    "ClearObjectInternal": called(b"clear inside", *"ii"), "FreeChildValuePart1": called(b"free part 1", *"iqiq"),
+    "FreeChildValue": called(b"free child", *"iqi"), "RemoveRefToObject": called(b"drop object", *"ii"),
+    "SL_ShutdownSystem": called(b"shutdown", "i"), "SL_GetLowercaseStringOfSize": called(b"lowercase", *"sii", result=some(1, 5, 11)),
+    "Scr_LoadAnimTreeAtIndex": called(b"load tree", *"iiqib"[:4]),
+    "Scr_UsingTreeInternal": lambda mu: (record(b"using", argument(mu, 0) & 0xFFFFFFFF, text(mu, argument(mu, 1)), argument(mu, 3) & 0xFFFFFFFF),
+                                         state["rnd"].choice((3, 77)))[1],
+    "Scr_EmitAnimationInternal": called(b"emit", *"iqii"),
     "SL_GetStringOfSize": called(b"string", *"sii", result=some(1, 5, 11)), "SL_FreeString": called(b"free string", *"iqi"),
     "SL_GetStringForInt": called(b"int string", "i", result=some(1, 5)), "SL_GetStringForVector": called(b"vector string", "q", result=some(1, 5)),
     "MT_AllocIndex": called(b"node", "i", result=some(50, 51, 0x10034)), "MT_FreeIndex": called(b"free node", *"ii"),
@@ -244,7 +261,7 @@ constant = lambda x: lambda rnd: x
 
 def errors(w, rnd):
     for inst in (0, 1):
-        w.write(at(0x14226B5B0) + 0x48 * inst, bytes([rnd.choice((0, 0, 0, 1))]))
+        w.write(at(0x14226B580) + 0x30 + 0x48 * inst, bytes([rnd.choice((0, 0, 0, 1))]))
         w.write(at(0x14248C770) + 0x2020 * inst + 0x18, struct.pack("<i", rnd.randrange(2)))
         w.u32(at(0x1424239E0) + 4 * inst, rnd.randrange(33))
         w.u64(at(0x1424239A0) + 0x20 * inst, 0x1234 + inst)
@@ -254,6 +271,60 @@ def vector(w, rnd):
     w.write(MISC + 0x300, struct.pack("<3f", *(rnd.choice(FLOATS + (2.0, 3.0, 4.0, 5.0)) for _ in "xyz")))
 
 
+# ---- objects with children that share buckets
+NAMES = (5, 0x10007, 0x800009, 0x17FFF, 0x18000, 0x123456)
+
+
+def make_family(rnd):
+    """Objects 1 to 6, some arrays, with up to four children each. An object's names are the next one's and 101, so that
+    their children are in the same buckets. What to write, and (object, child, name) of each child."""
+    index, chains, writes, family = 1, {}, [], []
+    for parent in range(1, 9):
+        count = rnd.randrange(5) if parent < 7 else 0
+        children = list(range(index, index + count))
+        names = rnd.sample(NAMES, count)
+        kind = rnd.choice((0x14, 0x15))
+        writes.append((OBJECTPOOL + 8 * parent, struct.pack("<HHI", rnd.randrange(3), rnd.randrange(1, 9),
+                                                            rnd.randrange(6) << 8 | kind | (0x80 if count else 0))))
+        writes.append((CHILDREN + 8 * parent, struct.pack("<II", children[0] if count else 0, children[-1] if count else 0)))
+        for i, child in enumerate(children):
+            full = names[i] + 101 * (6 - parent)
+            chains.setdefault(parent * 101 + full & 0x1FFFF, []).append(child)
+            kind = rnd.choice((1, 2, 4, 6, 7))
+            writes.append((CHILDPOOL + 0x1C * child, struct.pack(
+                "<IIIBBHIII", payload(rnd, kind), 0, 0, kind, full & 0xFF, 0, parent << 16 | full >> 8,
+                children[i + 1] if i + 1 < count else 0, children[i - 1] if i else 0)))
+            family.append((parent, child, full))
+        index += count
+    for bucket, chain in chains.items():
+        rnd.shuffle(chain)
+        writes.append((BUCKETS + 4 * bucket, struct.pack("<I", chain[0])))
+        for one_child, following in zip(chain, chain[1:] + [0]):
+            writes.append((CHILDPOOL + 0x1C * one_child + 8, struct.pack("<I", following)))
+    writes.append((CHILDPOOL, struct.pack("<II", 44, 40)))
+    return writes, family
+
+
+def canonical(w, rnd):
+    names = rnd.choice(((), (b"axis",), (b"allies", b"axis", b"none"), (b"none", b"allies", b"axis")))
+    w.write(at(0x142269D0C), struct.pack("<I", rnd.choice((len(names) + 1,) * 5 + (0, 13500)) if names else 1))
+    w.write(at(0x142409300), struct.pack("<Q", MISC) * 8)
+    for i, one_name in enumerate(names):
+        w.u64(at(0x142409300) + 8 * (i + 1), w.cstr(one_name.decode()))
+    if struct.unpack("<I", w.m.mu.mem_read(at(0x142269D0C), 4))[0] == 13500:  # full of one other name
+        w.write(at(0x142409300), struct.pack("<Q", MISC) * 13500)
+
+
+def compiled(w, rnd):
+    for inst in (0, 1):
+        w.write(at(0x14226B580) + 0x48 * inst, struct.pack("<7I", *(rnd.randrange(1, 40) for _ in range(7))) + bytes(20) + b"\1\1")
+
+
+def trees(w, rnd):
+    for inst in (0, 1):
+        w.write(at(0x14226A540) + 0x820 * inst + 0x810, struct.pack("<II", rnd.randrange(4), rnd.randrange(4)))
+
+
 CASES = [
     # the variables
     script("AllocChildVariable", [lambda rnd: ("q", MISC + 0x400)], "uint64", free=True, returns=True),
@@ -261,13 +332,13 @@ CASES = [
     script("GetNewVariableIndexInternal3", [small, name, lambda rnd: ("q", BUCKETS + 0x40), lambda rnd: rnd.getrandbits(32)], "uint"),
     script("GetNewVariableIndexInternal2", [small, name, lambda rnd: ("q", BUCKETS + 0x40), lambda rnd: rnd.getrandbits(32)], "uint"),
     script("FreeChildValue", [lambda rnd: ("q", CHILDPOOL + 0x1C * 45), constant(45)]),
-    script("Scr_NewTempObject", [], "uint", fakes={"RemoveRefToValue": lambda mu: (FAKES["RemoveRefToValue"](mu), again())[0]}),
+    script("Scr_NewTempObject", [], "uint", fakes={DROP: lambda mu: (FAKES[DROP](mu), again())[0]}),
     script("Scr_SetClassMap", [lambda rnd: rnd.randrange(4)]),
     script("Scr_GetEntityId", [lambda rnd: rnd.randrange(0x400), lambda rnd: rnd.randrange(4), lambda rnd: rnd.randrange(4)], "uint"),
     script("Scr_GetVariableFieldIndex", [small, name], "uint", returns=True),
     script("SetVariableEntityFieldValue", [small, name, value]),
     script("CopyArray", [small, small]),
-    script("RemoveRefToValue", [lambda rnd: 0, lambda rnd: 0]),
+    script(DROP, [lambda rnd: 0, lambda rnd: 0]),
     script("Scr_EvalSizeValue", [value], returns=True, kinds=VALUES + (2,) * 12),
     script("Scr_CastString", [value], "bool"),
     script("Scr_CastDebugString", [value]),
@@ -278,7 +349,7 @@ CASES = [
     script("Scr_GetDvarVector", [value]),
     script("Scr_NotifyId", [lambda rnd: 0, lambda rnd: rnd.randrange(3), small, lambda rnd: rnd.randrange(5)]),
     script("Scr_ExecThread", [lambda rnd: ("q", MISC + 0x500), lambda rnd: rnd.randrange(5)], "ushort"),
-    script("Scr_FreeThread", [small], seeds=600),
+    script("Scr_FreeThread", [small], seeds=600, keep=("RemoveRefToObject",)),
     script("VM_SetTime", []),
     script("Scr_GetAnim", [index, lambda rnd: 0], "uint64"),
     script("Scr_GetAnimTree", [index, lambda rnd: rnd.randrange(2)], "uint64", returns=True, kinds=(7, 7, 7, 7, 1, 2, 4)),
@@ -289,9 +360,37 @@ CASES = [
     script("Scr_AddVectorValue", [lambda rnd: ("q", MISC + 0x300)], more=vector),
     script("Scr_AddVector", [lambda rnd: ("q", MISC + 0x300)], more=vector),
     script("Scr_SetStructField", [small, name]),
+    # one by one, in buckets that hold several objects' children
+    script("FindVariable", [lambda rnd: rnd.randrange(1, 7), lambda rnd: 0], "uint", seeds=400),
+    script("GetVariable", [lambda rnd: rnd.randrange(1, 7), lambda rnd: 0], "uint", seeds=400),
+    script("GetNewVariableIndexReverseInternal", [lambda rnd: rnd.randrange(1, 7), name], "uint",
+           fakes={"GetNewVariableIndexInternal3": called(b"new3", *"iiiqi", result=some(50, 51))}),
+    script("FreeChildValuePart1", [lambda rnd: 0, lambda rnd: 0, lambda rnd: 0], seeds=400),
+    script("RemoveVariableValue", [lambda rnd: 0, lambda rnd: 0], seeds=400),
+    script("ClearObjectInternal", [lambda rnd: rnd.randrange(1, 9)], keep=("FreeChildValue",)),
+    script("ClearObject", [small], fakes={"ClearObjectInternal": lambda mu: cleared(mu)}),
+    script("AddRefToValue", [lambda rnd: 0, lambda rnd: 0]),
+    script(DROP_POINTED, [value], keep=(DROP,)),
+    script("FindEntityId", [lambda rnd: rnd.randrange(0x400), lambda rnd: rnd.randrange(4), lambda rnd: rnd.randrange(4)], "uint"),
+    script("Scr_GetOffset", [lambda rnd: rnd.randrange(4), lambda rnd: rnd.choice((b"axis\0", b"axi\0", b"allies\0", b"\0", b"none\0", b"new\0"))],
+           more=canonical, ret="int"),
+    script("Scr_EndLoadScripts", [], more=compiled),
+    script("Scr_PrecacheAnimTrees", [lambda rnd: ("q", 0x1234), lambda rnd: rnd.randrange(2), lambda rnd: rnd.randrange(2)], more=trees),
+    script("Scr_FindAnim", [lambda rnd: b"tree\0", lambda rnd: rnd.choice((b"Anim\0", b"\0", b"a_longer_name\0")), lambda rnd: ("q", MISC + 0x600),
+                            lambda rnd: rnd.randrange(2)]),
     dvars.one("Scr_GetSourceFile_FastFile", 40, lambda w, rnd: (world(w, rnd), w.write(MISC + 0x200, struct.pack("<QQQ", 0, 5, MISC))),
               lambda rnd: [("q", dvars.NAMES + 0x100 * rnd.randrange(8))], "uint64", {k: FAKES[k] for k in ("DB_FindXAssetHeader", "Com_Error")}),
 ]
+
+
+def cleared(mu):
+    """ClearObjectInternal, which may drop a reference the object had to itself."""
+    record(b"clear inside", argument(mu, 0) & 0xFFFFFFFF, argument(mu, 1) & 0xFFFFFFFF)
+    if state["rnd"].random() < 0.5:
+        at_ = OBJECTPOOL + 8 * (argument(mu, 1) & 0xFFFFFFFF)
+        count = struct.unpack("<H", bytes(mu.mem_read(at_, 2)))[0]
+        if count:
+            state["m"].program_write(at_, struct.pack("<H", 0))
 
 
 def again():
@@ -303,11 +402,39 @@ def again():
 
 # every kind of value, by its own number
 for case_ in CASES:
-    if case_["name"] == "RemoveRefToValue":
+    if case_["name"] in (DROP, "AddRefToValue"):
         for i, inp in enumerate(case_["inputs"]):
             rnd = random.Random(i)
             kind = VALUES[i % len(VALUES)]
             inp["args"][1:] = [kind, payload(rnd, kind)]
+
+def missing_name(rnd):
+    return rnd.randrange(1, 7), 50, NAMES[rnd.randrange(6)] + 101 * rnd.randrange(6)
+
+
+FAMILY = {"FindVariable": lambda child, inst: [child[0], child[2]], "GetVariable": lambda child, inst: [child[0], child[2]],
+          "FreeChildValuePart1": lambda child, inst: [("q", CHILDPOOL + 0x1C * child[1]), child[1], ("q", OBJECTPOOL + 8 * child[0])],
+          "RemoveVariableValue": lambda child, inst: [child[0], child[1]], "ClearObjectInternal": None,
+          "GetNewVariableIndexReverseInternal": None}
+for case_ in CASES:
+    if case_["name"] not in FAMILY:
+        continue
+    for i, inp in enumerate(case_["inputs"]):
+        rnd = random.Random(f"family {i}")
+        writes, family = make_family(rnd)
+        while not family:
+            writes, family = make_family(rnd)
+        pick = FAMILY[case_["name"]]
+        if pick:
+            searches = case_["name"] in ("FindVariable", "GetVariable")
+            inp["args"][1:] = pick(missing_name(rnd) if searches and rnd.random() < 0.3 else rnd.choice(family), 0)
+
+        def run(w, setup=inp["setup"], writes=writes):
+            setup(w)
+            for address, data in writes:
+                w.write(address, data)
+        inp["setup"] = run
+
 
 for _case in CASES:  # some of the globals above are only identified in Store MP
     _case["builds"] = ["t6mp_msstore"]

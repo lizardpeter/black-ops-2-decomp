@@ -6,6 +6,7 @@
 
 #include "ddl/ddl.h"
 #include "ddl/ddl_state.h"
+#include "live/live_stats_store.h"
 #include "universal/q_shared.h"
 
 int Cmd_Argc();
@@ -393,4 +394,53 @@ int DDL_SetValue(ddlState_t *searchState, ddlValue_t value, unsigned char *buffe
 		return 0;
 	}
 }
+
+extern const dvar_t *tu3_resetStatsOnFailedValidate;
+int DDL_ValidateHeader(unsigned char *buffer, int bufferSize, const ddlDef_t *ddl, const char *ddlFileName,
+                       const char *unknown);
+
+struct ddlBufferHeader  // name made up: the 48 bytes before a buffer's bits; what is there is big-endian
+{
+	int checksum;
+	unsigned int version;
+	unsigned char flags;
+	unsigned char unknown9;
+	unsigned short headerVersion;
+	unsigned short magic;
+	unsigned char unknownE[0x30 - 0xE];
+};
+static_assert(sizeof(ddlBufferHeader) == 0x30, "ddlBufferHeader");
+
+static inline int DDL_GetBufferSize(const ddlDef_t *ddl)
+{
+	if (!ddl)
+		return 0;
+	const int bits = ddl->size + 8 * (int)sizeof(ddlBufferHeader);
+	return bits % 8 ? bits / 8 + 1 : bits / 8;
+}
+
+static inline void DDL_ResetBufferInternal(unsigned char *buffer, int bufferSize, const ddlDef_t *ddl)
+{
+	if (!buffer || !ddl)
+		return;
+	memset(buffer, 0, bufferSize);
+	ddlBufferHeader *header = reinterpret_cast<ddlBufferHeader *>(buffer);
+	header->version = __builtin_bswap32(ddl->version);
+	header->checksum = 0;
+	header->headerVersion = __builtin_bswap16(2);
+	header->magic = __builtin_bswap16(0xBEEF);
+	header->flags = 0;
+}
+
+static inline void DDL_CheckBufferSize(int bufferSize, const ddlDef_t *ddl)  // name made up
+{
+	const int required = DDL_GetBufferSize(ddl);
+	if (bufferSize < required)
+	{
+		Com_Error(ERR_DROP,
+		          "DDL: Buffer validation error - buffer is not large enough to accommodate this DDL. %d bytes required.\n",
+		          required);
+	}
+}
+
 #endif

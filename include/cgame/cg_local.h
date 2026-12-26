@@ -15,6 +15,7 @@ struct cgVehicle_t;
 struct FxEffectDef;
 struct XModel;
 
+struct Material;
 struct cLinkInfo_s;  // an entity's link to another, 0x48 bytes on the script's heap
 #ifdef T6_STORE
 // What the client keeps of a vehicle (cgVehicle_t): the parts reconstructed code uses
@@ -38,7 +39,9 @@ struct centity_t
 	unsigned char unknown5[0x40 - 0x5];
 	vec3_t poseOrigin;  // pose.origin, pose.angles
 	vec3_t poseAngles;
-	unsigned char unknown58[0x178 - 0x58];
+	unsigned char unknown58[0x80 - 0x58];
+	int poseTriggerTime;  // pose.fx.triggerTime, which a trigger keeps flags in
+	unsigned char unknown84[0x178 - 0x84];
 	LerpEntityState prevState;
 	union
 	{
@@ -64,7 +67,12 @@ struct centity_t
 	NitrousVehicle *nitrousVeh;
 	cLinkInfo_s *linkInfo;
 	cgVehicle_t *vehicle;
-	unsigned char unknown330[0x3CC - 0x330];  // clientTagCache ..
+	unsigned char unknown330[0x368 - 0x330];  // clientTagCache ..
+	Material *compassMaterial;                // 0x368
+	unsigned char unknown370[0x3BC - 0x370];  // lastTrailTime ..
+	unsigned int stepSound;                   // an alias' id
+	unsigned char footstepSurfaceOverride;
+	unsigned char unknown3C1[0x3CC - 0x3C1];  // deployedRiotshieldHits
 	unsigned int packed_bits[2];  // bit 1: nextValid
 	unsigned char unknown3D4[0x3D8 - 0x3D4];
 #else
@@ -85,6 +93,8 @@ static_assert(sizeof(centity_t) == 0x3D8, "centity_t (Store)");
 static_assert(__builtin_offsetof(centity_t, poseOrigin) == 0x40, "centity_t.pose.origin (Store)");  // RestoreMovers 1406F5265
 static_assert(__builtin_offsetof(centity_t, eType) == 0x2CC, "centity_t.eType (Store)");
 static_assert(__builtin_offsetof(centity_t, packed_bits) == 0x3CC, "centity_t.packed_bits (Store)");
+static_assert(__builtin_offsetof(centity_t, poseTriggerTime) == 0x80 && __builtin_offsetof(centity_t, stepSound) == 0x3BC, "centity_t (Store: 140146A50, 1401465D0)");
+static_assert(__builtin_offsetof(centity_t, compassMaterial) == 0x368, "centity_t.compassMaterial (Store)");  // 1401428D0
 static_assert(__builtin_offsetof(centity_t, nextState) == 0x1F4, "centity_t.nextState (Store)");
 static_assert(__builtin_offsetof(centity_t, attachModelNames) == 0x2FC, "centity_t.attachModelNames (Store)");  // CScr_Attach 14013C190
 static_assert(__builtin_offsetof(centity_t, tree) == 0x308, "centity_t.tree (Store)");              // CScr_UseAnimTree 140140180
@@ -187,7 +197,8 @@ struct cg_level_locals_t
 	FootstepTableDef *defaultAi;
 	FootstepTableDef *dogSteps;
 	FootstepFXTableDef *defaultFootstepFX;
-	unsigned char unknown5058[0x5068 - 0x5058];  // mapLatLong, mapLatLongOrigin
+	vec2_t mapLatLong;
+	vec2_t mapLatLongOrigin;
 #else
 	unsigned char unknown0[0x3E1C];
 	AITypeScript *aiTypes[255];

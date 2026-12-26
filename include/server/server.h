@@ -169,7 +169,8 @@ struct client_t
 #ifdef T6_STORE
 	unsigned char unknown5814[0x5818 - 0x5814];
 	clientSnapshot_t frames[16];
-	unsigned char unknown2FC18[0x40480 - 0x2FC18];
+	int ping;  // SV_DoISuckAsHost 1403D7C70
+	unsigned char unknown2FC1C[0x40480 - 0x2FC1C];
 	int guid;  // SV_GetGuid 1403D19C0
 	unsigned char unknown40484[0x4048C - 0x40484];
 #else
@@ -181,7 +182,13 @@ struct client_t
 	unsigned char stats[0xC400];             // the player's stats, in stats.ddl's layout
 	unsigned char unknown4C898[0x4C9B8 - 0x4C898];
 	unsigned char bonusCardsActive[10];      // a bit a bonus card, by custom class
-	unsigned char unknown4C9C2[0x4E380 - 0x4C9C2];
+	// a bit a byte of the stats that changed, in words that start at an odd half word (SV_CacheClientStatChange)
+	unsigned char modifiedStatBytes[sizeof(stats) / 8];
+	unsigned char unknown4E242[0x4E248 - 0x4E242];
+	int statsModified;
+	unsigned long long statPacketsReceived;  // a bit a packet: all 41 are there at STAT_PACKETS_ALL
+	int statsValidated;                      // SV_GetClientStat 1403CA0E0
+	unsigned char unknown4E25C[0x4E380 - 0x4E25C];
 #else
 	unsigned char unknown4028C[0x4E100 - 0x4028C];
 #endif

@@ -2,18 +2,9 @@
 #pragma once
 #ifdef T6_STORE
 #include "sound/snd_public_async_store.h"
+#include "sound/snd_public_async_store.h"
 #include "universal/q_shared.h"
 
-struct SndPlayback
-{
-	int id;
-	float attenuation;
-	int lengthMs;
-	int playedMs;
-	unsigned int aliasId;
-	SndEntHandle entHandle;
-	SndPlayback *next;
-};
 static_assert(sizeof(SndPlayback) == 0x20 && __builtin_offsetof(SndPlayback, aliasId) == 0x10 &&
               __builtin_offsetof(SndPlayback, next) == 0x18, "SndPlayback (Store)");
 

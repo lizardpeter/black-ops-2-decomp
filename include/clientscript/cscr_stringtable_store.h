@@ -4,8 +4,6 @@
 #ifdef T6_STORE
 #include "universal/win_common.h"
 
-constexpr CriticalSection CRITSECT_SCRIPT_STRING = (CriticalSection)0x1E;  // 1441FB858, s_criticalSection + 30 * 40
-
 enum
 {
 	HASH_STAT_FREE = 0,

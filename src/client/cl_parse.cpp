@@ -60,7 +60,7 @@ static void EndGamestate(msg_t *msg)
 }
 
 // 1401BA0C0  client/cl_parse.cpp:210 (StoreConfigString): stores one parsed config string in cls.gameState.
-static void StoreConfigString(int index, const char *s)
+void StoreConfigString(int index, const char *s)
 {
 	int len = 0;
 	while (s[len] != '\0')

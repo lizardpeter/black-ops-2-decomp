@@ -363,4 +363,5 @@ int PM_WeaponClipEmpty(playerState_s *ps)
 {
 	return !BG_GetWeaponDef(ps->weapon)->unlimitedAmmo && !PM_WeaponAmmoAvailable(ps);
 }
+
 #endif

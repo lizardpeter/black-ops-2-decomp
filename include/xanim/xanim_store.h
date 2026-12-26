@@ -2,16 +2,55 @@
 #pragma once
 #include "t6_static.h"
 
+struct XAnimNotifyInfo
+{
+	unsigned short name;  // a script string
+	float time;
+};
+union XAnimIndices
+{
+	unsigned char *_1;  // of an animation with fewer than 256 frames
+	unsigned short *_2;
+	void *data;
+};
+struct XAnimDeltaPart;
 struct XAnimParts
 {
 	const char *name;
-	unsigned char unknown8[0x14 - 8];
+	unsigned short dataByteCount;
+	unsigned short dataShortCount;
+	unsigned short dataIntCount;
+	unsigned short randomDataByteCount;
+	unsigned short randomDataIntCount;
+	unsigned short numframes;
 	bool bLoop;
 	bool bDelta;    // it moves the model: along the ground and around its up axis, or
 	bool bDelta3D;  // any way
 	unsigned char unknown17;
-	// streamedFileSize ..
+	unsigned int streamedFileSize;
+	unsigned char boneCount[10];  // by how they move; the last is all of them
+	unsigned char notifyCount;
+	unsigned char assetType;
+	bool isDefault;
+	unsigned int randomDataShortCount;
+	unsigned int indexCount;
+	float framerate;
+	float frequency;
+	float primedLength;
+	float loopEntryTime;
+	unsigned short *names;  // the bones', script strings
+	unsigned char *dataByte;
+	short *dataShort;
+	int *dataInt;
+	short *randomDataShort;
+	unsigned char *randomDataByte;
+	int *randomDataInt;
+	XAnimIndices indices;
+	XAnimNotifyInfo *notify;
+	XAnimDeltaPart *deltaPart;
 };
+static_assert(__builtin_offsetof(XAnimParts, names) == 0x48 && __builtin_offsetof(XAnimParts, notify) == 0x88 &&
+              sizeof(XAnimParts) == 0x98, "XAnimParts (Store)");
 static_assert(__builtin_offsetof(XAnimParts, bDelta3D) == 0x16, "XAnimParts.bDelta3D (Store)");  // 1404A5516
 
 struct XAnimParent
@@ -57,9 +96,20 @@ static_assert(sizeof(XAnimTree_s) == 0x10, "XAnimTree_s (Store)");
 struct DObj
 {
 	XAnimTree_s *tree;
-	unsigned char unknown8[0xd - 8];
+	unsigned short duplicateParts;
+	unsigned short entnum;
+	unsigned char duplicatePartsSize;
 	unsigned char numModels;
-	unsigned char unknownE[0x88 - 0xe];
+	unsigned char numBones;
+	unsigned int ignoreCollision;
+	volatile int locked;
+	unsigned char skel[0x60 - 0x18];  // DSkel
+	float radius;
+	unsigned int hidePartBits[5];
+	char localClientIndex;
+	unsigned char flags;
+	unsigned char numRootAdjustMats;
+	unsigned char *ikState;
 	struct XModel **models;
 };
 static_assert(sizeof(DObj) == 0x90 && __builtin_offsetof(DObj, numModels) == 0xd &&

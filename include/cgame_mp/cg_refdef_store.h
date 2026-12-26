@@ -48,10 +48,16 @@ struct refdef_t
 	unsigned char unknown16E24[0x16E3C - 0x16E24];
 	bool worldFogSnapTransition;
 	bool worldFogUseSystemTime;
-	unsigned char unknown16E3E[0x170E0 - 0x16E3E];
+	unsigned char unknown16E3E[0x16F08 - 0x16E3E];
+	unsigned short lutBankMask;
+	short lutScriptIndex;
+	unsigned char unknown16F0C[0x170D8 - 0x16F0C];
+	bool darkness;  // name made up: the client scripts' enabledarkness (14014E2B0)
+	unsigned char unknown170D9[0x170E0 - 0x170D9];
 };
 static_assert(sizeof(refdef_t) == 0x170E0, "refdef_t (x64)");
 static_assert(__builtin_offsetof(refdef_t, worldFogMode) == 0x16E22, "refdef_t.worldFogMode (x64)");
 static_assert(__builtin_offsetof(refdef_t, flameFx) == 0x2F0 && __builtin_offsetof(refdef_t, electrifiedFx) == 0xE90, "refdef_t.flameFx");
 static_assert(__builtin_offsetof(refdef_t, rimIntensity) == 0x280, "refdef_t.rimIntensity (x64)");
 static_assert(__builtin_offsetof(refdef_t, genericSceneVector) == 0x284, "refdef_t.genericSceneVector0 (x64)");
+static_assert(__builtin_offsetof(refdef_t, lutBankMask) == 0x16F08 && __builtin_offsetof(refdef_t, darkness) == 0x170D8, "refdef_t.lutBankMask (x64)");

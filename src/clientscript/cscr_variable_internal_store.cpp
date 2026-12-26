@@ -18,6 +18,8 @@ extern unsigned short store_lastObjectVariable[SCRIPT_INSTANCE_MAX];
 
 ChildVariableValue *AllocChildVariable(scriptInstance_t inst, unsigned int &index);
 void Scr_SetClassMap(scriptInstance_t inst, unsigned int classnum);
+void ClearObjectInternal(scriptInstance_t inst, unsigned int parentId);
+void FreeChildValuePart1(scriptInstance_t inst, ChildVariableValue *entry, unsigned int index, ObjectVariableValue *parentValue);
 unsigned int Scr_NewTempObject(scriptInstance_t inst);
 void Scr_EvalSizeValue(scriptInstance_t inst, VariableValue *value);
 void Scr_UnmatchingTypesError(scriptInstance_t inst, VariableValue *value1, VariableValue *value2);
@@ -54,12 +56,7 @@ unsigned int ObjectType(scriptInstance_t inst, unsigned int id)
 // The end of both Alloc functions when there is nothing left: the variables are dumped, and the error is terminal
 void OutOfVariables(scriptInstance_t inst, const char *format)
 {
-	Scr_SetErrorMessage(inst, va(format, inst == SCRIPTINSTANCE_SERVER ? "server" : "client"));
-	Scr_DumpScriptVariables(inst);
-	gScrVmPub[inst].terminal_error = true;
-	Scr_SetErrorMessage(inst, scr_errorMessage);
-	gScrVmPub[inst].terminal_error = true;
-	Scr_ErrorInternal(inst);
+	Scr_TerminalError(inst, va(format, inst == SCRIPTINSTANCE_SERVER ? "server" : "client"));
 }
 }  // namespace
 
@@ -311,24 +308,6 @@ void CopyArray(scriptInstance_t inst, unsigned int parentId, unsigned int newPar
 	}
 }
 
-// 0048AEA0  clientscript/scr_variable.h (140129B10)
-void RemoveRefToValue(scriptInstance_t inst, int type, unsigned int value)
-{
-	switch (type)
-	{
-	case VAR_POINTER:
-		Scr_FreeThread(inst, (unsigned short)value);  // RemoveRefToObject: the same code (14050D080)
-		break;
-	case VAR_STRING:
-	case VAR_ISTRING:
-		SL_RemoveRefToString(value);
-		break;
-	case VAR_VECTOR:
-		RemoveRefToVector((const float *)Store_ScriptPointer(value));
-		break;
-	}
-}
-
 // 00840430  clientscript/cscr_variable.cpp:3089 (14050D5A0): `.size`: an array's elements, a string's characters, 1
 // for any other object
 void Scr_EvalSizeValue(scriptInstance_t inst, VariableValue *value)
@@ -451,4 +430,65 @@ const char *Scr_GetSourceFile_FastFile(const char *filename)
 		Com_Error(ERR_DROP, "\x15" "cannot find '%s'", filename);
 	return rawfile->buffer;
 }
+// 00838BD0  clientscript/cscr_variable.cpp:1150 (inlined): a child's index, 0 without one. One found below its bucket's first
+// goes to the front.
+static unsigned int FindVariableIndexInternal2(scriptInstance_t inst, unsigned int *bucket, unsigned int k)
+{
+	ChildVariableValue *variables = gScrVarGlob[inst].childVariableValue;
+	unsigned int first = *bucket;
+	if (!first)
+		return 0;
+	if (variables[first].k == k)
+		return first;
+	ChildVariableValue *prev = &variables[first];
+	for (unsigned int index = prev->next; index; index = prev->next)
+	{
+		ChildVariableValue *entry = &variables[index];
+		if (entry->k == k)
+		{
+			prev->next = entry->next;
+			entry->next = first;
+			*bucket = index;
+			return index;
+		}
+		prev = entry;
+	}
+	return 0;
+}
+
+// 0048AEA0  clientscript/scr_variable.h (140129B10)
+void RemoveRefToValue(scriptInstance_t inst, int type, unsigned int value)
+{
+	switch (type)
+	{
+	case VAR_POINTER:
+		Scr_FreeThread(inst, (unsigned short)value);  // RemoveRefToObject: the same code (14050D080)
+		break;
+	case VAR_STRING:
+	case VAR_ISTRING:
+		SL_RemoveRefToString(value);
+		break;
+	case VAR_VECTOR:
+		RemoveRefToVector((const float *)Store_ScriptPointer(value));
+		break;
+	}
+}
+
+// 00830010  clientscript/cscr_obj_compiler.cpp:766 (inlined): the number of a name the compiled scripts use, a new one's when
+// it has none
+extern const char *gCanonicalStringTable[13500];
+extern unsigned int gCanonicalStringTableCount;
+static unsigned int SL_GetCanonicalString(const char *string)
+{
+	for (unsigned int i = 1; i < gCanonicalStringTableCount; i = static_cast<unsigned short>(i) + 1)
+	{
+		if (!strcmp(string, gCanonicalStringTable[i]))
+			return static_cast<unsigned short>(i);
+	}
+	if (gCanonicalStringTableCount >= 13500)
+		Com_Error(ERR_FATAL, "Exceeded canonical string table limits\n");
+	gCanonicalStringTable[gCanonicalStringTableCount] = string;
+	return gCanonicalStringTableCount++;
+}
+
 #endif

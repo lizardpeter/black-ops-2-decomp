@@ -1,6 +1,7 @@
 // game/pathnode.cpp, Store build: the nodes AI finds its way by, and the links between them.
 #pragma once
 #ifdef T6_STORE
+#include "game/enthandle_store.h"
 #include "game_mp/g_local_mp.h"
 
 struct pathlink_s
@@ -32,7 +33,7 @@ struct pathnode_t
 	short wOverlapNode[2];
 	unsigned short totalLinkCount;
 	pathlink_s *Links;
-	EntHandle pOwner;       // dynamic; a SentientHandle, whose layout is the same
+	SentientHandle pOwner;  // dynamic
 	int iFreeTime;
 	int iValidTime[3];
 	int dangerousNodeTime;  // four bits a team: how often it was marked dangerous
@@ -81,6 +82,7 @@ extern PathGlobals g_path;
 enum nodeType
 {
 	NODE_BADNODE = 0,
+	NODE_PATHNODE = 1,
 	NODE_TURRET = 0x13,
 };
 enum

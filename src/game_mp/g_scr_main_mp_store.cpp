@@ -2,6 +2,7 @@
 // the Store MP's.
 #define T6_SOURCE "game_mp/g_scr_main_mp.cpp"
 #ifdef T6_STORE
+#include "game/g_scr_main_store.h"
 #include "game/g_script.h"
 
 int G_ModelIndex(const char *name);
@@ -410,5 +411,86 @@ void Helicopter_Think(gentity_t *ent)
 {
 	Scr_Vehicle_Think(ent);
 	ent->nextthink = level.time + 50;
+}
+// 0062E340  game_mp/g_scr_main_mp.cpp:20662 (1402F5810)
+void GScr_AddEntity(gentity_t *pEnt)
+{
+	if (pEnt)
+		Scr_AddEntity(pEnt);
+	else
+		Scr_AddUndefined(SCRIPTINSTANCE_SERVER);
+}
+
+// 006236A0  game_mp/g_scr_main_mp.cpp:11034 (1402E5270, with game/g_main_common.cpp's ExitLevel inlined): the argument says
+// whether the scripts' persistent data stays
+void SV_MatchEnd();
+void G_LogPrintf(const char *fmt, ...);
+void GScr_ExitLevel()
+{
+	if (level.finished)
+		SCR_ERROR(level.finished == 1 ? "map_restart already called" : "exitlevel already called");
+	level.finished = 3;
+	level.savepersist = 0;
+	if (Scr_GetNumParam(SCRIPTINSTANCE_SERVER))
+		level.savepersist = Scr_GetInt(SCRIPTINSTANCE_SERVER, 0);
+	SV_MatchEnd();
+	for (int i = 0; i < level.maxclients; ++i)
+	{
+		if (level.clients[i].connected == CON_CONNECTED)
+			level.clients[i].connected = 1;  // connecting
+	}
+	G_LogPrintf("ExitLevel: executed\n");
+}
+
+// 0062AE90  game_mp/g_scr_main_mp.cpp:17494 (1402F1520): which set of client fields an entity has, and its values: nothing
+// for a kind without any
+void GScr_GetFieldSetForEntityType(gentity_t *pEnt, int *fieldSetIndex, void **fieldData)
+{
+	switch (pEnt->s.eType)
+	{
+	case ET_PLAYER:
+		break;
+	case ET_PLAYER_INVISIBLE:
+		if (!pEnt->client)
+			return;
+		break;
+	case ET_MISSILE:
+		*fieldSetIndex = 10;
+		*fieldData = &pEnt->s.lerp;
+		return;
+	case ET_SCRIPTMOVER:
+		*fieldSetIndex = 6;
+		*fieldData = &pEnt->s.lerp;
+		return;
+	case ET_TURRET:
+		*fieldSetIndex = 9;
+		*fieldData = &pEnt->s.lerp;
+		return;
+	case ET_HELICOPTER:
+		*fieldSetIndex = 7;
+		*fieldData = &pEnt->s.lerp;
+		return;
+	case ET_PLANE:
+		*fieldSetIndex = 8;
+		*fieldData = &pEnt->s.lerp;
+		return;
+	case ET_VEHICLE:
+		*fieldSetIndex = 2;
+		*fieldData = &pEnt->s.lerp;
+		return;
+	case ET_ACTOR:
+	case ET_ACTOR_CORPSE:
+		*fieldSetIndex = 1;
+		*fieldData = &pEnt->s.lerp;
+		return;
+	case ET_ZBARRIER:
+		*fieldSetIndex = 11;
+		*fieldData = &pEnt->s.lerp;
+		return;
+	default:
+		return;
+	}
+	*fieldData = pEnt->client;
+	*fieldSetIndex = 4;
 }
 #endif

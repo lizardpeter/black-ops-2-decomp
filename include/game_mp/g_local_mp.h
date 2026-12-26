@@ -176,8 +176,8 @@ struct entityState_s
 	LerpEntityState lerp;
 	int time2;
 	unsigned int loopSoundId;
-	int solid;
-	unsigned char unknown8C[4];  // renderOptions
+	int solid;                       // its box in three bytes, 0xFFFFFF for a brush model
+	unsigned char unknown8C[0x90 - 0x8C];  // renderOptions
 	union
 	{
 		unsigned char hardlineTeam;        // un2.hardline.team; a script mover's killcam field of view
@@ -216,7 +216,8 @@ struct entityState_s
 	short groundEntityNum;
 	short index;
 	short otherEntityNum;
-	unsigned char unknownE0[0xE4 - 0xE0];
+	unsigned char unknownE0[0xE2 - 0xE0];
+	short enemyModel;  // of cgs_t.gameModels
 	Weapon weapon;
 	unsigned char unknownE8[0xEE - 0xE8];
 	short loopSoundFade;
@@ -270,9 +271,17 @@ struct sentient_t
 	gentity_t *ent;
 	int eTeam;
 #ifdef T6_STORE
-	unsigned char unknownC[0x40 - 0xC];
+	unsigned char unknownC[0x3C - 0xC];
+	EntHandle syncedMeleeEnt;
 	EntHandle targetEnt;
-	unsigned char unknown44[0xA0 - 0x44];
+	unsigned char unknown44[0x68 - 0x44];
+	struct pathnode_t *pClaimedNode;
+	struct pathnode_t *pPrevClaimedNode;
+	struct pathnode_t *pNearestNode;
+	unsigned char bNearestNodeValid;
+	unsigned char unknown81[0x94 - 0x81];
+	int banNodeTime;
+	unsigned char unknown98[0xA0 - 0x98];
 #endif
 };
 #ifdef T6_STORE
@@ -283,11 +292,24 @@ static_assert(sizeof(sentient_t) == 0xA0, "sentient_t");
 struct VehicleParameter
 {
 	float m_speed_max;
-	unsigned char unknown4[0x5C - 0x4];  // m_accel_max ..
+	unsigned char unknown4[0x18 - 0x4];  // m_accel_max ..
+	float m_wheel_radius;
+	unsigned char unknown1C[0x5C - 0x1C];
 	float m_peel_out_max_speed;
-	// m_tire_damp_coast ..: not read yet
+	unsigned char unknown60[0xF8 - 0x60];
+	bool m_drive_on_walls;
+	// m_linear_drag_scale ..: not read yet
 };
-enum { NITROUS_BOOSTING = 0x10000 };  // NitrousVehicle.m_flags; descriptive, get_max_speed adds the boost's speed with it
+enum
+{
+	// NitrousVehicle.m_flags; descriptive
+	NITROUS_PAUSED = 0x1,           // is_physics_paused
+	NITROUS_PLAYER = 0x40,          // a player drives it (VEH_SetPlayerVehicle)
+	NITROUS_ON_PATH_RAIL = 0x80,    // start_path(0): the path holds its body
+	NITROUS_ON_PATH = 0x100,        // start_path(1): it drives along the path
+	NITROUS_NO_UPRIGHT = 0x800,     // _update_orientation_constraint takes nothing to right it
+	NITROUS_BOOSTING = 0x10000,     // get_max_speed adds the boost's speed with it
+};
 struct VehicleDef;
 enum { WHEEL_SLIDING = 2 };  // WheelState.m_state; descriptive, CScrCmd_IsWheelSliding asks for it
 struct WheelState
@@ -299,12 +321,29 @@ struct WheelState
 };
 struct rigid_body_constraint_wheel
 {
-	unsigned char unknown0[0xC0];
-	unsigned int m_flags;  // name made up; bit 0: it touches the ground
+	unsigned char unknown0[0x70];
+	float m_wheel_radius;
+	float m_fwd_fric_k;
+	float m_side_fric_k;
+	unsigned char unknown7C[0x8C - 0x7C];
+	float m_roll_stability_factor;
+	float m_pitch_stability_factor;
+	unsigned char unknown94[0xC0 - 0x94];
+	unsigned int m_wheel_flags;  // bit 0: it touches the ground
 };
+// The physics library's vectors and matrices
+struct alignas(16) phys_vec3
+{
+	float x, y, z, w;
+};
+struct phys_mat44
+{
+	phys_vec3 x, y, z, w;  // the axis, then the origin; each fourth number is unused
+};
+static_assert(sizeof(phys_mat44) == 0x40, "phys_mat44");
 struct NitrousVehicle
 {
-	void *m_phys_user_data;
+	struct PhysObjUserData *m_phys_user_data;
 	WheelState m_wheel_state[6];
 	unsigned char unknown68[0x220 - 0x68];
 	const VehicleParameter *m_parameter;
@@ -314,25 +353,41 @@ struct NitrousVehicle
 	float m_script_brake;
 	unsigned char unknown238[0x240 - 0x238];
 	float m_forward_vel;
-	unsigned char unknown244[0x278 - 0x244];
+	unsigned char unknown244[0x268 - 0x244];
+	gentity_t *m_owner;
+	int m_entnum;
 	const VehicleDef *m_vehicle_def;
 	struct XModel *m_xmodel;
-	unsigned char unknown288[0x298 - 0x288];
+	class rigid_body_constraint_custom_orientation *m_orientation_constraint;
+	class rigid_body_constraint_custom_path *m_vpc;
 	int m_flags;
-	unsigned char unknown29C[0x324 - 0x29C];
+	unsigned char unknown29C[0x2D0 - 0x29C];
+	phys_mat44 m_mat;  // where it is while it has no body
+	unsigned char unknown310[0x324 - 0x310];
 	float m_script_goal_speed;  // mVehicleController
-	unsigned char unknown328[0x400 - 0x328];
+	unsigned char unknown328[0x3C4 - 0x328];
+	int m_num_colliding_wheels;
+	unsigned char unknown3C8[0x400 - 0x3C8];
 	float m_speed_scale;
 	float m_drivepath_scale;
-	unsigned char unknown408[0x430 - 0x408];
+	unsigned char unknown408[0x428 - 0x408];
+	volatile int m_mutex;       // minspec_mutex: a lock
+	int id;
 	int refcount;
 	rigid_body_constraint_wheel *m_wheels[6];
 	unsigned char unknown468[0x480 - 0x468];
 	float m_steer_current_angle;
 	float m_steer_max_angle;
-	void start_path(int unknown);  // name of the parameter not known
+	void start_path(int attach_mode);
+	void end_path();
+	void pause_physics(bool shutdown);
+	void destructible_damage(const char *notifyLabel, int value);
+	void _update_orientation_constraint();
+	static NitrousVehicle *add_vehicle(int id);
 };
 static_assert(__builtin_offsetof(NitrousVehicle, m_parameter) == 0x220, "NitrousVehicle.m_parameter");
+static_assert(__builtin_offsetof(NitrousVehicle, m_mat) == 0x2D0 && __builtin_offsetof(NitrousVehicle, m_wheels) == 0x438, "NitrousVehicle.m_mat");
+static_assert(__builtin_offsetof(NitrousVehicle, m_num_colliding_wheels) == 0x3C4 && __builtin_offsetof(NitrousVehicle, m_mutex) == 0x428, "NitrousVehicle.m_mutex");
 static_assert(__builtin_offsetof(NitrousVehicle, m_flags) == 0x298, "NitrousVehicle.m_flags");
 static_assert(__builtin_offsetof(NitrousVehicle, m_drivepath_scale) == 0x404, "NitrousVehicle.m_drivepath_scale");
 static_assert(__builtin_offsetof(NitrousVehicle, m_xmodel) == 0x280, "NitrousVehicle.m_xmodel");
@@ -385,12 +440,19 @@ static_assert(sizeof(vehicle_gunner_tags_t) == 0x10, "VehicleGunnerTags");
 struct vehicle_pathpos_t
 {
 	short nodeIdx;
-	unsigned char unknown2[0x28 - 2];
+	short prevIdx;
+	short endOfPath;
+	unsigned char unknown6[0x28 - 6];
 	vec3_t origin;
 	vec3_t angles;
-	unsigned char unknown40[0x138 - 0x40];
+	unsigned char unknown40[0x114 - 0x40];
+	int flags;
+	struct vehicle_custom_path_t *customPath;
+	unsigned char unknown120[0x130 - 0x120];
+	struct path_t *aiPath;
 	int path_type;
-	unsigned char unknown13C[0x150 - 0x13C];
+	short startNodeIdx;
+	unsigned char unknown13E[0x150 - 0x13E];
 };
 static_assert(__builtin_offsetof(vehicle_pathpos_t, path_type) == 0x138, "vehicle_pathpos_t.path_type");
 
@@ -408,7 +470,9 @@ struct vehicle_physic_t
 	unsigned char unknown5C[0x8C - 0x5C];
 	float maxPitchAngle;
 	float maxRollAngle;
-	unsigned char unknown94[0x118 - 0x94];
+	unsigned char unknown94[0xC4 - 0x94];
+	int wheelSurfType[6];
+	unsigned char unknownDC[0x118 - 0xDC];
 };
 static_assert(__builtin_offsetof(vehicle_physic_t, mins) == 0x44 && __builtin_offsetof(vehicle_physic_t, maxs) == 0x50,
               "vehicle_physic_t bounds");
@@ -436,7 +500,10 @@ struct vehicle_t
 	float manualDecel;
 	float speed;
 	float maxSpeedOverride;
-	unsigned char unknown508[0x528 - 0x508];
+	unsigned char unknown508[0x51C - 0x508];
+	int stopAtGoal;
+	int stopping;
+	unsigned char unknown524[0x528 - 0x524];
 	EntHandle lookAtEnt;
 	vec3_t targetOrigin;
 	vec3_t targetOffset;
@@ -459,8 +526,8 @@ struct vehicle_t
 	int flashTags[4];
 	vehicle_gunner_tags_t gunnerTags[4];
 	unsigned char unknown6D4[0x718 - 0x6D4];
-	int entryPoints[5];  // boneIndex.entryPoints
-	unsigned char unknown72C[4];
+	int entryPoints[5];  // boneIndex
+	unsigned char unknown72C[0x730 - 0x72C];
 	int riders[11];  // entity numbers
 	unsigned char unknown75C[0x778 - 0x75C];
 	NitrousVehicle *nitrousVehicle;
@@ -512,7 +579,8 @@ struct gentity_t
 	int flags;
 	int eventTime;
 	int freeAfterEvent;
-	unsigned char unknown1B0[0x1B8 - 0x1B0];
+	unsigned char unknown1B0[0x1B4 - 0x1B0];
+	int clipmask;
 	int processedFrame;          // the level.framenum it last ran in (G_RunFrameForEntity)
 	EntHandle parent;
 	int nextthink;
@@ -539,6 +607,11 @@ struct gentity_t
 			int team;
 			unsigned char flags;
 		} missile;
+		struct
+		{
+			unsigned char unknown0[0x2A4 - 0x258];
+			int mode;  // 1 flies straight, 0 in from above
+		} missileFlight;  // missile: name made up
 		struct
 		{
 			vec3_t mins;
@@ -604,6 +677,24 @@ static_assert(__builtin_offsetof(gentity_t, eventTime) == 0x18C, "gentity_t.even
 static_assert(__builtin_offsetof(gentity_t, nextFree) == 0x30C, "gentity_t.nextFree");
 #endif
 
+// How far a player linked to something may turn away from it: where the limits were, are and go to
+struct viewClamp
+{
+	vec2_t start;
+	vec2_t current;
+	vec2_t goal;
+};
+struct viewClampState
+{
+	viewClamp min;
+	viewClamp max;
+	float accelTime;
+	float decelTime;
+	float totalTime;
+	float startTime;
+};
+static_assert(sizeof(viewClampState) == 0x40, "viewClampState");
+
 struct gclient_t
 {
 	playerState_s ps;
@@ -635,7 +726,14 @@ struct gclient_t
 	int voiceConnectivityBits;   // sess.cs
 	unsigned char unknown55A0[0x55C0 - 0x55A0];
 	int statusIcon;              // sess.cs.score.status_icon
-	unsigned char unknown55C4[0x5604 - 0x55C4];
+	int place;                   // sess.cs.score: among the connected players, from 1
+	int score;
+	int kills;
+	int assists;
+	int deaths;
+	int wagerWinnings;
+	int scoreboardColumns[5];
+	unsigned char unknown55F0[0x5604 - 0x55F0];
 	int clientUIVisibilityFlags; // sess.cs
 	unsigned char unknown5608[0x5680 - 0x5608];
 	int spectatorClient;
@@ -650,10 +748,12 @@ struct gclient_t
 	vec3_t damage_from;
 	unsigned char unknown56C4[0x56D8 - 0x56C4];
 	int switchSeatTime;
-	unsigned char unknown56DC[0x56FB - 0x56DC];
+	unsigned char unknown56DC[0x56FA - 0x56DC];
+	bool link_useTagAnglesForViewAngles;
 	bool link_useBaseAnglesForViewClamp;
 	float linkAnglesFrac;
-	unsigned char unknown5700[0x57F8 - 0x5700];
+	viewClampState link_viewClamp;
+	unsigned char unknown5740[0x57F8 - 0x5740];
 #else
 	unsigned char unknown2A08[0x5808 - 0x2A08];
 #endif
@@ -667,6 +767,7 @@ static_assert(__builtin_offsetof(gclient_t, newnetname) == 0x54AC, "gclient_t.se
 static_assert(__builtin_offsetof(gclient_t, rank) == 0x5558, "gclient_t.sess.cs.rank");
 static_assert(__builtin_offsetof(gclient_t, voiceConnectivityBits) == 0x559C, "gclient_t.sess.cs");  // 1401E8750
 static_assert(__builtin_offsetof(gclient_t, damage_blood) == 0x56B4, "gclient_t.damage_blood");
+static_assert(__builtin_offsetof(gclient_t, link_viewClamp) == 0x5700, "gclient_t.link_viewClamp");
 static_assert(__builtin_offsetof(gclient_t, linkAnglesFrac) == 0x56FC, "gclient_t.linkAnglesFrac");
 // SpectatorThink 140259DB0
 static_assert(__builtin_offsetof(gclient_t, cmd) == 0x542C, "gclient_t.sess.cmd");
@@ -721,13 +822,21 @@ struct path_t
 {
 	pathpoint_t pts[32];
 	short wPathLen;
-	unsigned char unknown382[0x3A8 - 0x382];
+	short wOrigPathLen;
+	short wDodgeCount;
+	short wNegotiationStartNode;  // the point of the path a negotiation starts from, 0 for none
+	short lookaheadNextNode;
+	short pathChangeNotifyNode;
+	short wDodgeEntity;
+	unsigned char unknown38E[0x3A8 - 0x38E];
 	vec3_t lookaheadDir;
 	vec3_t lookaheadPos;
 	float fLookaheadDist;
 	unsigned char unknown3C4[0x3D8 - 0x3C4];
 	int iPathClearedTime;
-	unsigned char unknown3DC[0x414 - 0x3DC];
+	unsigned char unknown3DC[0x3F9 - 0x3DC];
+	bool lookaheadHitsStairs;
+	unsigned char unknown3FA[0x414 - 0x3FA];
 };
 static_assert(sizeof(path_t) == 0x414, "path_t");
 
@@ -817,7 +926,8 @@ struct level_locals_t
 	int savepersist;
 	unsigned char unknown1474[0x1484 - 0x1474];
 	int currentEntityThink;      // the entity number G_RunFrame is at, -1 outside its loop
-	unsigned char unknown1488[0x1494 - 0x1488];
+	int registerWeapons;
+	unsigned char unknown148C[0x1494 - 0x148C];
 	cached_tag_mat_t cachedTagMat;
 	unsigned char unknown14D0[0x2D48 - 0x14D0];
 	int scriptPrintChannel;
@@ -826,11 +936,16 @@ struct level_locals_t
 	unsigned char unknown2D5C[0x2D64 - 0x2D5C];
 	int finished;                // 1: exitLevel was called, 2: map_restart (GScr_MapRestart)
 	int manualNameChange;
-	unsigned char unknown2D6C[0x31BC - 0x2D6C];
+	unsigned char unknown2D6C[0x3170 - 0x2D6C];
+	int numConnectedClients;
+	int sortedClients[18];       // client numbers, best first
 	int bUpdateScoresForIntermission;
-	unsigned char unknown31C0[0x3208 - 0x31C0];
+	int numVotingClients;
+	unsigned char unknown31C4[0x3208 - 0x31C4];
 	int bombTimer[2];            // matchState.archivedState: a bomb's end time, primary and secondary
-	unsigned char unknown3210[0x3280 - 0x3210];
+	unsigned char unknown3210[0x325C - 0x3210];
+	int scoreboardColumnTypes[5];  // matchState.unarchivedState: scoreboardColumnType_t
+	unsigned char unknown3270[0x3280 - 0x3270];
 	int teamScores[10];
 	unsigned char unknown32A8[0x3B40 - 0x32A8];
 	sv_FxVisBlock_t fxVisibilityEnts[32];

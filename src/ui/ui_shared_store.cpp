@@ -1462,24 +1462,6 @@ extern const dvar_t *ui_listboxIndex;
 bool Menu_IsMenuOpenAndVisible(LocalClientNum_t localClientNum, const char *menuName);
 void Item_RunEventScript(LocalClientNum_t localClientNum, UiContext *dc, itemDef_s *item, const char *name);
 
-struct MenuRow  // ui/ui_shared.h; only what is used here is named
-{
-	void *cells;
-	char *eventName;
-	char *onFocusEventName;
-	unsigned char unknown18[0x10];
-};
-static_assert(sizeof(MenuRow) == 0x28, "MenuRow");
-
-struct rectData_s
-{
-	ExpressionStatement rectXExp;
-	ExpressionStatement rectYExp;
-	ExpressionStatement rectWExp;
-	ExpressionStatement rectHExp;
-};
-static_assert(sizeof(rectData_s) == 0x60, "rectData_s");
-
 enum { FEEDER_DYNAMIC_MENU = 54 };  // name made up: a list whose rows a script filled in
 
 // 0071DEE0  ui/ui_shared.cpp:349 (140416D70)
@@ -1607,5 +1589,20 @@ void Item_ListBox_SetCursorPos(LocalClientNum_t localClientNum, UIContextIndex_t
 	}
 	if (item->parent->window.name && Menu_IsMenuOpenAndVisible(localClientNum, item->parent->window.name))
 		Item_RunEventScript(localClientNum, dc, item, "onListboxSelectionChange");
+}
+
+// 0073C290  ui/ui_utils.cpp:595 (14043A460)
+void Item_PropertiesToAnimState(itemDef_s *item, animParamsDef_t *animParams)
+{
+	animParams->name = item->window.name;
+	animParams->rectClient = item->window.rectClient;
+	animParams->borderSize = item->window.borderSize;
+	animParams->rotation = item->window.rotation;
+	animParams->foreColor = item->window.foreColor;
+	animParams->backColor = item->window.backColor;
+	animParams->borderColor = item->window.borderColor;
+	animParams->outlineColor = item->window.outlineColor;
+	if (const textDef_s *textDef = Item_GetTextDef(item))
+		animParams->textScale = textDef->textscale;
 }
 #endif

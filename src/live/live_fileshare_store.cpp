@@ -252,4 +252,22 @@ void LiveFileshare_CopyFileCmd()
 	                               LiveFileshare_Copy_DownloadDescriptorFailure);
 	bdFileID_destroy(&file);
 }
+
+bool LiveFileshare_Copy_UpdateDescriptorUser(ControllerIndex_t controllerIndex);
+bool LiveFileshare_Copy_UpdateDescriptorPooled(ControllerIndex_t controllerIndex);
+void LUI_FileshareCopyFailed(ControllerIndex_t controllerIndex);  // name made up (140396200)
+
+// 008CFA60  live/live_fileshare.cpp:1396 (14057F2A0)
+void LiveFileshare_Copy_DownloadDescriptorSuccess(ControllerIndex_t controllerIndex)
+{
+	if (s_fileshareCopy.numDescriptors > 0 && s_fileshareCopy.descriptor.m_fileID)
+	{
+		const bool started = s_fileshareCopy.location == FILESHARE_LOCATION_USERSTORAGE
+		    ? LiveFileshare_Copy_UpdateDescriptorUser(controllerIndex)
+		    : LiveFileshare_Copy_UpdateDescriptorPooled(controllerIndex);
+		if (started)
+			return;
+	}
+	LUI_FileshareCopyFailed(controllerIndex);
+}
 #endif

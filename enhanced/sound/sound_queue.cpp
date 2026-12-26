@@ -1,0 +1,225 @@
+// Between the game's mixer and the sound device (P0201). No Windows calls, no locks and no allocation: neither thread
+// ever waits for the other here.
+//
+// XAudio2 was given up to six blocks ahead, 32 ms, whatever the device. Here two wait, 10.7 ms: one being played and
+// one ready. If the mixer turns out not to keep up with that (a gap in the sound), one more is allowed for as long as
+// this device is open, up to the original's six.
+#ifdef T6_STORE
+#include "sound/sound_output.h"
+
+namespace {
+
+enum
+{
+	FRAMES = 16 * SOUND_BLOCK,  // room for what waits, what the filter still needs, and to spare
+	ROOM = FRAMES - 2 * SOUND_BLOCK,
+	RAMP = 128,         // frames over which sound comes back after a gap
+	HITCH = 2400,       // frames, 50 ms: a longer gap is the game standing still, which no queue would have helped
+	OUT_CHANNELS = 32,
+};
+
+float s_frames[FRAMES][SOUND_CHANNELS];
+volatile unsigned int s_written;  // frames, counting on for good: the mixer's thread's
+volatile unsigned int s_read;     // the device's thread's, as all below but s_wanted
+volatile unsigned int s_wanted;
+double s_fraction;
+double s_step;  // 48 kHz frames to one of the device's
+SincFilter s_filter;
+int s_blocks = SOUND_BLOCKS_LEAST;  // how many may wait
+int s_gap;       // frames since the mixer was late; -1: there was no sound before it
+float s_level;   // 0 after a gap, 1 when the sound is all back
+float s_last[SOUND_CHANNELS];
+float s_gains[OUT_CHANNELS][SOUND_CHANNELS];
+bool s_straight;  // the device takes the channels as they are
+
+inline unsigned int Load(const volatile unsigned int &value)
+{
+	return __atomic_load_n(&value, __ATOMIC_ACQUIRE);
+}
+
+inline void Store(volatile unsigned int &value, unsigned int to)
+{
+	__atomic_store_n(&value, to, __ATOMIC_RELEASE);
+}
+
+// XAudio2's own shares for 5.1 sound on fewer or more speakers, by the device's channels (read out of it: FAudio's
+// src/matrix_defaults.inl); for eight, the ones the game gave it, which play the back speakers at the sides too.
+const float s_shares[8][8][SOUND_CHANNELS] = {
+	{{1 / 6.0f, 1 / 6.0f, 1 / 6.0f, 1 / 6.0f, 1 / 6.0f, 1 / 6.0f}},
+	{{0.294545442f, 0, 0.208181813f, 0.090909094f, 0.251818180f, 0.154545456f},
+     {0, 0.294545442f, 0.208181813f, 0.090909094f, 0.154545456f, 0.251818180f}},
+	{{0.324f, 0, 0.229f, 0, 0.277f, 0.170f}, {0, 0.324f, 0.229f, 0, 0.170f, 0.277f}, {0, 0, 0, 1, 0, 0}},
+	{{0.558095276f, 0, 0.394285709f, 0.047619049f, 0, 0},
+     {0, 0.558095276f, 0.394285709f, 0.047619049f, 0, 0},
+     {0, 0, 0, 0.047619049f, 0.558095276f, 0},
+     {0, 0, 0, 0.047619049f, 0, 0.558095276f}},
+	{{0.586f, 0, 0.414f, 0, 0, 0},
+     {0, 0.586f, 0.414f, 0, 0, 0},
+     {0, 0, 0, 1, 0, 0},
+     {0, 0, 0, 0, 0.586f, 0},
+     {0, 0, 0, 0, 0, 0.586f}},
+	{{1, 0, 0, 0, 0, 0}, {0, 1, 0, 0, 0, 0}, {0, 0, 1, 0, 0, 0}, {0, 0, 0, 1, 0, 0}, {0, 0, 0, 0, 1, 0}, {0, 0, 0, 0, 0, 1}},
+	{{0.94f, 0, 0, 0, 0, 0},
+     {0, 0.94f, 0, 0, 0, 0},
+     {0, 0, 0.94f, 0, 0, 0},
+     {0, 0, 0, 1, 0, 0},
+     {0, 0, 0, 0, 0.5f, 0.5f},
+     {0, 0, 0, 0, 0.796f, 0},
+     {0, 0, 0, 0, 0, 0.796f}},
+	{{1, 0, 0, 0, 0, 0},
+     {0, 1, 0, 0, 0, 0},
+     {0, 0, 1, 0, 0, 0},
+     {0, 0, 0, 1, 0, 0},
+     {0, 0, 0, 0, 1, 0},
+     {0, 0, 0, 0, 0, 1},
+     {0, 0, 0, 0, 1, 0},
+     {0, 0, 0, 0, 0, 1}},
+};
+
+void Advance(unsigned int to)
+{
+	const unsigned int from = s_read;
+	Store(s_read, to);
+	const int played = static_cast<int>(to / SOUND_BLOCK - from / SOUND_BLOCK) & (0xFFFFFFFFu / SOUND_BLOCK);
+	if (played > 0)
+		SoundOutput_GiveBack(played);
+}
+
+void Next(float *frame)
+{
+	const unsigned int read = s_read;
+	if (s_step == 1.0)
+	{
+		memcpy(frame, s_frames[read % FRAMES], sizeof(s_frames[0]));
+		Advance(read + 1);
+		return;
+	}
+	float around[SOUND_CHANNELS][SINC_TAPS];
+	for (int tap = 0; tap < SINC_TAPS; ++tap)
+	{
+		const float *const from = s_frames[(read + tap - (SINC_TAPS / 2 - 1)) % FRAMES];
+		for (int channel = 0; channel < SOUND_CHANNELS; ++channel)
+			around[channel][tap] = from[channel];
+	}
+	for (int channel = 0; channel < SOUND_CHANNELS; ++channel)
+		frame[channel] = s_filter.At(around[channel], s_fraction);
+	s_fraction += s_step;
+	const int whole = static_cast<int>(s_fraction);
+	s_fraction -= whole;
+	Advance(read + whole);
+}
+
+// The mixer is back after a gap
+void EndGap()
+{
+	if (s_gap > 0 && s_gap < HITCH && s_blocks < SOUND_BLOCKS_MOST)
+	{
+		++s_blocks;
+		SoundOutput_GiveBack(1);
+	}
+	s_gap = 0;
+}
+
+}  // namespace
+
+void SoundQueue_Submit(const float *block)
+{
+	const unsigned int written = s_written;
+	if (static_cast<int>(written - Load(s_read)) > ROOM - SOUND_BLOCK)
+	{
+		SoundOutput_GiveBack(1);  // can't be: the mixer counts what waits. It must not lose count either
+		return;
+	}
+	memcpy(s_frames[written % FRAMES], block, SOUND_BLOCK * sizeof(s_frames[0]));  // whole blocks: it never wraps
+	Store(s_written, written + SOUND_BLOCK);
+	if (__atomic_exchange_n(&s_wanted, 0u, __ATOMIC_ACQ_REL))
+		SoundOutput_Submitted();
+}
+
+void SoundQueue_Reset()
+{
+	memset(s_frames, 0, sizeof(s_frames));
+	s_written = s_read = s_wanted = 0;
+	s_blocks = SOUND_BLOCKS_LEAST;
+}
+
+void SoundQueue_Open(const AudioDevice *device)
+{
+	s_filter.Make(SOUND_RATE, device->rate);
+	s_step = static_cast<double>(SOUND_RATE) / device->rate;
+	s_fraction = 0.0;
+	s_gap = -1;
+	s_level = 0.0f;
+	if (s_blocks != SOUND_BLOCKS_LEAST)  // another device, another try
+		SoundOutput_GiveBack(SOUND_BLOCKS_LEAST - s_blocks);
+	s_blocks = SOUND_BLOCKS_LEAST;
+	memset(s_last, 0, sizeof(s_last));
+	memset(s_gains, 0, sizeof(s_gains));
+	const int channels = device->channels < 8 ? device->channels : 8;
+	memcpy(s_gains, s_shares[channels - 1], channels * sizeof(s_gains[0]));
+	s_straight = device->channels == SOUND_CHANNELS;
+}
+
+int SoundQueue_Ready()
+{
+	const int waiting = static_cast<int>(Load(s_written) - s_read);
+	if (s_step == 1.0)
+		return waiting;
+	const double usable = waiting - SINC_TAPS / 2 - s_fraction;  // the filter looks ahead
+	return usable <= 0.0 ? 0 : static_cast<int>(usable / s_step);
+}
+
+void SoundQueue_Render(void *out, int frames, int missing, const AudioDevice *device)
+{
+	unsigned char *at = static_cast<unsigned char *>(out);
+	const int bytes = AudioSampleBytes(device->format);
+	if (frames > 0)
+		EndGap();
+	for (int i = 0; i < frames + missing; ++i)
+	{
+		float frame[SOUND_CHANNELS];
+		if (i < frames)
+		{
+			Next(frame);
+			if (s_level < 1.0f)
+			{
+				s_level = s_level + 1.0f / RAMP > 1.0f ? 1.0f : s_level + 1.0f / RAMP;
+				for (float &value : frame)
+					value *= s_level;
+			}
+			memcpy(s_last, frame, sizeof(s_last));
+		}
+		else  // the last sound dies away rather than breaking off
+		{
+			for (int channel = 0; channel < SOUND_CHANNELS; ++channel)
+				frame[channel] = s_last[channel] = fabsf(s_last[channel]) < 1e-5f ? 0.0f : s_last[channel] * 0.96f;
+			s_level = 0.0f;
+			if (s_gap >= 0 && s_gap < HITCH)
+				++s_gap;
+		}
+		for (int channel = 0; channel < device->channels; ++channel, at += bytes)
+		{
+			float value = 0.0f;
+			if (s_straight)
+				value = frame[channel];
+			else if (channel < OUT_CHANNELS)
+				for (int from = 0; from < SOUND_CHANNELS; ++from)
+					value += frame[from] * s_gains[channel][from];
+			if (device->format != AUDIO_FORMAT_FLOAT)  // Windows' own limiter sees to what is louder than full scale
+				value = value > 1.0f ? 1.0f : value < -1.0f ? -1.0f : value;
+			AudioPut(at, device->format, value);
+		}
+	}
+}
+
+void SoundQueue_Skip(int frames)
+{
+	const int waiting = static_cast<int>(Load(s_written) - s_read);
+	Advance(s_read + (frames < waiting ? frames : waiting));
+}
+
+void SoundQueue_WantMore()
+{
+	__atomic_store_n(&s_wanted, 1u, __ATOMIC_SEQ_CST);
+}
+#endif

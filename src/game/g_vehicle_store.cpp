@@ -3,21 +3,21 @@
 #define T6_SOURCE "game/g_vehicle.cpp"
 #ifdef T6_STORE
 #include "game/g_vehicle_store.h"
+#include "game/enthandle_store.h"
+#include "game_mp/g_spawn_mp_store.h"
+#include "physics/phys_objects_store.h"
+#include "universal/com_math.h"
 
 #include <math.h>
 
 VehicleDef *VehicleDef_Register(const char *name);
 void VehicleDef_PostLoadFixUp(VehicleDef *def);
 extern const dvar_t *vehicle_switch_seat_delay;
-
-// The keys and values of an entity in the map
-struct SpawnVar
-{
-	bool spawnVarsValid;
-	int numSpawnVars;
-	const char *spawnVars[64][2];
-	// numSpawnVarChars ..: not read yet
-};
+extern const dvar_t *vehLocationalVehicleSeatEntry;
+void G_DObjGetWorldBoneIndexPos(const gentity_t *ent, int boneIndex, vec3_t &pos);
+void SetClientViewAngle(gentity_t *ent, const vec3_t &angle);
+void G_UpdateViewAngleClamp(gclient_t *client, const vec3_t &worldAnglesCenter);
+void VEH_PlayerExit(gentity_t *ent, gentity_t *player, int unlinkReasonFlag, bool remoteControlled);
 
 // 00645E30  game/g_vehicle.cpp:341 (inlined): the driver's seat, then the gunners' (without the one whose gun the driver has), then from the
 // fifth on the passengers'
@@ -303,4 +303,182 @@ void SP_script_vehicle(gentity_t *ent, SpawnVar *spawnVar)
 	}
 	G_SpawnVehicle(ent, type, 1);
 }
+// 006525E0  game/g_vehicle.cpp:497 (14030B4E0)
+bool VEH_IsOccupied(gentity_t *ent)
+{
+	if (!ent->vehicle)
+		return false;
+	for (int seat = 0; seat < MAX_SEATS; ++seat)
+	{
+		if (VEH_IsSeatPresent(BG_GetVehicleDef(ent->vehicle->defIndex), seat) && VEH_IsSeatOccupied(ent, seat))
+			return true;
+	}
+	return false;
+}
+
+// 0064EA30  game/g_vehicle.cpp:6511 (140319DA0): how far a rider may turn from the seat. The server also takes the
+// vehicle's angles and sets a gunner's goals; here the gunner's limits are only the player state's, by the gun's arcs.
+void VEH_SetLinkAngleClamps(const VehicleDef *info, gentity_t *player, int seatIndex, vec3_t &playerAngles)
+{
+	gclient_t *client = player->client;
+	viewClampState &clamp = client->link_viewClamp;
+	// G_DefaultViewAngleClampGoal and G_SnapToViewAngleClampGoal
+	clamp.min.goal.v[0] = -180.0f;
+	clamp.min.goal.v[1] = -180.0f;
+	clamp.max.goal.v[0] = 180.0f;
+	clamp.max.goal.v[1] = 180.0f;
+	clamp.min.current = clamp.min.goal;
+	clamp.max.current = clamp.max.goal;
+	clamp.min.start = clamp.min.goal;
+	clamp.max.start = clamp.max.goal;
+	clamp.accelTime = 0.0f;
+	clamp.decelTime = 0.0f;
+	clamp.totalTime = 0.0f;
+	if (seatIndex >= 1 && seatIndex <= 4)
+	{
+		Weapon weapon;
+		weapon.weaponIdx = info->gunnerWeaponIndex[seatIndex - 1];
+		const WeaponDef *weapDef = bg_weaponVariantDefs[weapon.weaponIdx]->weapDef;
+		vec3_t zero = {{0.0f, 0.0f, 0.0f}};
+		SetClientViewAngle(player, zero);
+		client->ps.viewAngleClampBase.v[0] = (weapDef->bottomArc - weapDef->topArc) * 0.5f;
+		client->ps.viewAngleClampBase.v[1] = (weapDef->leftArc - weapDef->rightArc) * 0.5f;
+		client->ps.viewAngleClampRange.v[0] = (fabsf(weapDef->bottomArc) + fabsf(weapDef->topArc)) * 0.5f;
+		client->ps.viewAngleClampRange.v[1] = (fabsf(weapDef->rightArc) + fabsf(weapDef->leftArc)) * 0.5f;
+		return;
+	}
+	if (seatIndex == 0)
+	{
+		if (info->turretClampPlayerView)
+		{
+			clamp.max.goal.v[0] = info->turretViewLimits.vertSpanDown;
+			clamp.min.goal.v[0] = -info->turretViewLimits.vertSpanUp;
+			clamp.max.goal.v[1] = info->turretViewLimits.horizSpanLeft;
+			clamp.min.goal.v[1] = -info->turretViewLimits.horizSpanRight;
+		}
+	}
+	else
+	{
+		const view_limits_t &limits = info->passengerViewLimits[seatIndex - 5];
+		clamp.max.goal.v[0] = limits.vertSpanDown;
+		clamp.min.goal.v[0] = -limits.vertSpanUp;
+		clamp.max.goal.v[1] = limits.horizSpanLeft;
+		clamp.min.goal.v[1] = -limits.horizSpanRight;
+		client->link_useTagAnglesForViewAngles = true;
+	}
+	G_UpdateViewAngleClamp(player->client, playerAngles);
+}
+
+// name made up: what VEH_SetPlayerVehicle does to each shape of the vehicle's body
+static void SetPlayerCollision(broad_phase_base *bpb, bool enable)
+{
+	if (enable)
+	{
+		bpb->m_env_collision_flags |= 0x20;
+		bpb->m_my_collision_type_flags |= 0x80;
+	}
+	else
+	{
+		bpb->m_env_collision_flags &= ~0x20;
+		bpb->m_my_collision_type_flags &= ~0x80;
+	}
+}
+
+// 0064ED00  game/g_vehicle.cpp:6576 (14031A010)
+void VEH_SetPlayerVehicle(gentity_t *ent, bool enable)
+{
+	Phys_EnterPhysicsCriticalSection();
+	NitrousVehicle *nitrous = ent->vehicle->nitrousVehicle;
+	if (enable)
+		nitrous->m_flags |= NITROUS_PLAYER;
+	else
+		nitrous->m_flags &= ~NITROUS_PLAYER;
+	if (PhysObjUserData *userData = ent->vehicle->nitrousVehicle->m_phys_user_data)
+	{
+		broad_phase_base *bpb = userData->m_bpb;
+		if (bpb->m_flags & broad_phase_base::FLAG_INFO)
+		{
+			SetPlayerCollision(bpb, enable);
+		}
+		else
+		{
+			for (bpb = static_cast<broad_phase_group *>(bpb)->m_list_bpi_head; bpb; bpb = bpb->m_list_bpb_next)
+				SetPlayerCollision(bpb, enable);
+		}
+	}
+	Phys_LeavePhysicsCriticalSection();
+}
+
+// 00659380  game/g_vehicle.cpp:7143 (14031B560)
+void VEH_UnlinkPlayer(gentity_t *player, int unlinkReasonFlag, const char *reason)
+{
+	gclient_t *client = player->client;
+	if (client->ps.eFlags & 0x300)  // on a turret
+		return;
+	if (!(client->ps.eFlags & EF_VEHICLE_DRIVER))
+		Com_Error(ERR_DROP, "\x15VEH_UnlinkPlayer: Player is not using a vehicle or turret attached to vehicle\n");
+	if (!player->ownerNum.number)
+	{
+		Com_Error(ERR_DROP, "\x15VEH_UnlinkPlayer: Player %i %s doesn't have an owner. Seat %i. %s\n", player->s.number,
+		          player->client->name, client->ps.vehiclePos, reason);
+	}
+	gentity_t *ent = &g_entities[player->ownerNum.number - 1];
+	const bool remoteControlled = ent->s.lerp.eFlags2 >> 28 & 1;
+	vehicle_t *vehicle = ent->vehicle;
+	if (ent->ownerNum.number && &g_entities[ent->ownerNum.number - 1] == player)
+	{
+		VEH_PlayerExit(ent, player, unlinkReasonFlag, remoteControlled);
+		ent->s.animState &= ~VEH_USED;
+		if (ent->ownerNum.number)  // EntHandle::setEnt(nullptr), inlined
+		{
+			RemoveEntHandleInfo(&g_entitiesHandleList[ent->ownerNum.number - 1], ent->ownerNum.infoIndex);
+			ent->ownerNum.number = 0;
+			ent->ownerNum.infoIndex = 0;
+		}
+	}
+	else
+	{
+		VEH_PlayerExit(ent, player, unlinkReasonFlag, remoteControlled);
+	}
+	if (!VEH_IsOccupied(ent))
+	{
+		ent->s.lerp.eFlags &= ~0x4000;
+		ent->clipmask &= ~0x10000;
+	}
+	ent->s.lerp.eFlags2 &= ~0x10000000;
+	if (vehicle->nitrousVehicle)
+	{
+		if (BG_GetVehicleDef(vehicle->defIndex)->cameraMode == 4)
+			ent->vehicle->nitrousVehicle->m_flags &= ~NITROUS_PLAYER;
+		else
+			VEH_SetPlayerVehicle(ent, false);
+	}
+}
+
+// clientscript/cscr_vm.cpp's Scr_AddInt (inlined)
+static void AddInt(int value)
+{
+	VariableValue *top = IncInParam(SCRIPTINSTANCE_SERVER);
+	top->type = VAR_INTEGER;
+	top->u.intValue = value;
+}
+
+// 00659690  game/g_vehicle.cpp:7249 (14031B790)
+void VEH_SwitchClientToSeat(gentity_t *ent, gentity_t *player, int seatIndex)
+{
+	int oldSeat = VEH_GetSeatPlayerOccupies(ent, player);
+	VEH_UnlinkPlayer(player, 1, "VEH_SwitchClientToSeat");
+	VEH_LinkPlayer(ent, player, seatIndex, true);
+	AddInt(seatIndex);
+	AddInt(oldSeat);
+	Scr_AddEntity(ent);
+	Scr_Notify(player, scr_const.change_seat, 3);
+	AddInt(seatIndex);
+	AddInt(oldSeat);
+	Scr_AddEntity(player);
+	Scr_Notify(ent, scr_const.change_seat, 3);
+	if (seatIndex == 0)
+		Scr_Notify(player, scr_const.vehicle_driver, 0);
+}
+
 #endif

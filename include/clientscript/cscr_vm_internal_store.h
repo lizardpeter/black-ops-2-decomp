@@ -12,13 +12,7 @@ struct scrVmGlob_t
 	unsigned int localVarsStack[2048];
 };
 static_assert(sizeof(scrVmGlob_t) == 0x2020, "scrVmGlob_t (Store)");
-struct scrCompilePub_t
-{
-	bool script_loading;
-	unsigned char unknown1[0x48 - 1];
-};
 extern scrVmGlob_t gScrVmGlob[SCRIPT_INSTANCE_MAX];
-extern scrCompilePub_t gScrCompilePub[SCRIPT_INSTANCE_MAX];
 extern function_stack_t gFs[SCRIPT_INSTANCE_MAX];
 extern unsigned char g_script_error[SCRIPT_INSTANCE_MAX][33][0x100];  // jmp_bufs
 extern int g_script_error_level[SCRIPT_INSTANCE_MAX];

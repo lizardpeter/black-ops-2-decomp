@@ -39,14 +39,19 @@ struct XModel {
     StoreXSurface *surfs;
     Material **materialHandles;
     XModelLodInfo lodInfo[4];
-    unsigned char unknownC0[0xcc - 0xc0];
+    void *collSurfs;  // XModelCollSurf_s
+    int numCollSurfs;
     int contents;
     unsigned char unknownD0[0xf4 - 0xd0];
     short numLods;
-    unsigned char unknownF6[0x118 - 0xf6];
+    unsigned char unknownF6[0x110 - 0xf6];
+    struct PhysPreset *physPreset;
     unsigned char numCollmaps;
     Collmap *collmaps;
+    struct PhysConstraints *physConstraints;
+    unsigned char unknown130[0x140 - 0x130];
 };
+static_assert(sizeof(XModel)==0x140 && offsetof(XModel,physConstraints)==0x128,"Store XModel");
 static_assert(offsetof(XModel, boneNames) == 0x10, "XModel.boneNames");
 static_assert(offsetof(XModel,contents)==0xcc && offsetof(XModel,numLods)==0xf4,"Store XModel contents and levels");
 static_assert(offsetof(XModel,numCollmaps)==0x118 && offsetof(XModel,collmaps)==0x120,"Store XModel collision maps");

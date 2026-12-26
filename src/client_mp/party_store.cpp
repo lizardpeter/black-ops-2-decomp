@@ -13,6 +13,8 @@
 #include "demo/demo.h"
 #include "live/live.h"
 #include "t6_static.h"
+#include "ui/ui.h"
+#include "universal/com_tasks_store.h"
 #include "universal/q_shared.h"
 
 extern const dvar_t *ui_demoname;
@@ -22,6 +24,7 @@ extern const dvar_t *tu2_partyCheckRulesOnSetup;
 extern const dvar_t *ui_mapname;
 extern const dvar_t *ui_gametype;
 extern const dvar_t *party_mapname;
+extern const dvar_t *party_gametype;
 void Dvar_SetString(const dvar_t *dvar, const char *value);
 bool Playlist_RunRules(ControllerIndex_t controllerIndex, int playlistEntryNum);
 const char *UI_GetMapDisplayName(const char *mapName);
@@ -630,4 +633,94 @@ void PartyClient_SwitchToLobby(ControllerIndex_t localControllerIndex, int menu,
 		sub_1404071C0(Com_ControllerIndex_GetLocalClientNum(localControllerIndex), menu);
 }
 
+
+struct TaskDefinition;
+extern const TaskDefinition task_modifySession;  // live/live_sessions.cpp
+bool Session_ModifyInProgress();
+TaskRecord *TaskManager2_TaskGetInProgress(const TaskDefinition *definition);
+bool TaskManager2_TaskIsPending(const TaskRecord *task);
+void TaskManager2_ProcessTasks(ControllerIndex_t controllerIndex);
+void Live_Base_PumpForController(ControllerIndex_t controllerIndex);
+void Party_ReAddAllPlayers_Internal(PartyData_s *party);  // the server's has a bool, false here
+void Live_UpdatePlayerNetAddr(SessionData *session, ClientNum_t clientNum, const netadr_t &addr);
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
+
+// client_mp/party.cpp (1401C8E60): the game type's name for the lobby's menu
+void Party_SetGameTypeName(const char *gametype)
+{
+	const int count = sharedUiInfo.numGameTypes;
+	for (int i = 0; i < count; ++i)
+	{
+		if (!I_stricmp(gametype, sharedUiInfo.gameTypes[i].gameType))
+		{
+			gametype = UI_SafeTranslateString(sharedUiInfo.gameTypes[i].gameTypeName);
+			break;
+		}
+	}
+	Dvar_SetString(party_gametype, gametype);
+}
+
+// 0051A570  client_mp/party.cpp:1401 (1401C6940)
+void Party_ReAddAllPlayers(PartyData_s *party)
+{
+	if (!Com_SessionMode_IsMode(SESSIONMODE_ONLINE) || (!IsServerRunning() && !Party_InParty(party)))
+		return;
+	if (TaskManager2_TaskIsInProgress(&task_modifySession))
+	{
+		while (Session_ModifyInProgress())  // Session_FinishModify, inlined
+		{
+			const TaskRecord *task = TaskManager2_TaskGetInProgress(&task_modifySession);
+			while (TaskManager2_TaskIsPending(task))
+			{
+				TaskManager2_ProcessTasks(task->controllerIndex);
+				Live_Base_PumpForController(task->controllerIndex);
+				Sleep(1);
+			}
+		}
+	}
+	Party_ReAddAllPlayers_Internal(party);
+}
+
+// client_mp/party.cpp (1401C85F0)
+ClientNum_t Party_FindMember(PartyData_s *party, netadr_t from)
+{
+	platformNetAdr addr;
+	addr.netAddr = from;
+	Com_IsDedicatedServer();
+	if (from.type == NA_IP)
+		dwNetadrToCommonAddr(from, addr.liveaddr.xnaddr.addrBuff, sizeof(addr.liveaddr), nullptr);
+	return Party_FindMember(party, addr);
+}
+
+// 00516880  client_mp/party.cpp:2180 (1401C86B0): who is at an address. The Store compares the DemonWare address's
+// place with the internet address again, so its second search, for a member whose internet address changed, finds only
+// members the first one has returned already.
+ClientNum_t Party_FindMember(PartyData_s *party, platformNetAdr playerAddr)
+{
+	for (int i = 0; i < MAX_PARTY_MEMBERS; ++i)
+	{
+		const PartyMember &member = party->partyMembers[i];
+		if (member.status && NET_CompareAdr(member.platformAddr.netAddr, playerAddr.netAddr))
+			return (ClientNum_t)i;
+	}
+	for (int i = 0; i < MAX_PARTY_MEMBERS; ++i)
+	{
+		PartyMember &member = party->partyMembers[i];
+		const netadr_t &a = member.platformAddr.netAddr;
+		const netadr_t &b = playerAddr.netAddr;
+		if (!member.status || b.type != NA_IP || *(const int *)a.ip != *(const int *)b.ip || a.port != b.port ||
+			a.type != b.type || a.serverID != b.serverID || a.localNetID != b.localNetID)
+			continue;
+		if ((int)Session_FindRegisteredUser(party->session, member.player) >= 0)
+		{
+			if (party->session->dyn.users[i].registered)
+				Live_UpdatePlayerNetAddr(party->session, (ClientNum_t)i, playerAddr.netAddr);
+			if (party->presenceSession && party->presenceSession->dyn.users[i].registered)
+				Live_UpdatePlayerNetAddr(party->presenceSession, (ClientNum_t)i, playerAddr.netAddr);
+		}
+		member.platformAddr.netAddr = playerAddr.netAddr;
+		return (ClientNum_t)i;
+	}
+	return (ClientNum_t)-1;
+}
 #endif

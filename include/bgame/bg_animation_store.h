@@ -107,9 +107,12 @@ enum scriptAnimMoveStatus_t  // the enumerators' names are descriptive
 // A player as the animation code and the client see it
 struct clientInfo_t
 {
-	unsigned char unknown0[0x2C];
+	int infoValid;
+	unsigned char unknown4[0x2C - 0x4];
 	int team;  // team_t
-	unsigned char unknown30[0x460 - 0x30];
+	unsigned char unknown30[0x70 - 0x30];
+	unsigned int perks[2];
+	unsigned char unknown78[0x460 - 0x78];
 	lerpFrame_t legs;
 	lerpFrame_t torso;
 	unsigned char unknown4E0[0x4F4 - 0x4E0];

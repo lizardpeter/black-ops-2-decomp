@@ -21,4 +21,46 @@ int DObjGetContents(const DObj *obj)
 	}
 	return contents;
 }
+
+// 007A7F30  xanim/dobj_utils.cpp:1193 (1404A4850): a bone's number by its name, in all models or one. index is where it
+// was last (255 when there is none) and is tried first, and it gets the bone's.
+int DObjGetBoneIndex(const DObj *obj, unsigned int name, unsigned char *index, int modelNum)
+{
+	unsigned int boneIndex = *index;
+	if (boneIndex == 255)
+		return 0;
+	if (boneIndex < obj->numBones)
+	{
+		for (int i = 0; i < obj->numModels; ++i)
+		{
+			const XModel *model = obj->models[i];
+			if (boneIndex < model->numBones)
+			{
+				if (name == model->boneNames[boneIndex])
+					return 1;
+				break;
+			}
+			boneIndex -= model->numBones;
+		}
+	}
+	unsigned char baseBone = 0;
+	for (int i = 0; i < obj->numModels; ++i)
+	{
+		const XModel *model = obj->models[i];
+		if (modelNum == -1 || modelNum == i)
+		{
+			for (unsigned int bone = 0; bone < model->numBones; ++bone)
+			{
+				if (name == model->boneNames[bone])
+				{
+					*index = (unsigned char)(baseBone + bone);
+					return 1;
+				}
+			}
+		}
+		baseBone += model->numBones;
+	}
+	*index = 255;
+	return 0;
+}
 #endif

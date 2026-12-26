@@ -3,6 +3,7 @@
 #define T6_SOURCE "game/pathnode.cpp"
 #ifdef T6_STORE
 #include "game/g_script_args_store.h"
+#include "game/actor_store.h"
 #include "game/pathnode_store.h"
 
 void pathnode_resized_links_add(pathnode_t *from, pathnode_t *to, bool dynamic);
@@ -252,5 +253,51 @@ void Path_ConnectPathsForEntity(gentity_t *ent)
 	links[0].prev = last;
 	for (unsigned short i = first; i; i = links[i].next)
 		Path_ConnectPath(&gameWorldCurrent->nodes[links[i].from], links[i].to);
+}
+enum : int { NODE_CLAIMED = 0x7FFFFFFF };  // name made up: pathnode_t.iFreeTime of a node that is taken
+void Path_ClaimNode(pathnode_t *node, sentient_t *claimer);
+void Path_RelinquishNode(sentient_t *claimer, int timeUntilRelinquished);
+void Sentient_BanNearNodes(sentient_t *self);
+
+// 0089A970  game/pathnode.cpp:6083 (1405550E0): the nodes it overlaps are taken with it
+void Path_ClaimNode(pathnode_t *node, sentient_t *claimer)
+{
+	node->pOwner.setSentient(claimer);
+	node->iFreeTime = NODE_CLAIMED;
+	for (int i = 0; i < 2 && node->wOverlapNode[i] >= 0; ++i)
+	{
+		pathnode_t *otherNode = &gameWorldCurrent->nodes[node->wOverlapNode[i]];
+		otherNode->pOwner.setSentient(nullptr);
+		++otherNode->wOverlapCount;
+		otherNode->iFreeTime = NODE_CLAIMED;
+	}
+	// Path_ClaimNodeInternal
+	claimer->pClaimedNode = node;
+	claimer->banNodeTime = 0;
+	Sentient_BanNearNodes(claimer);
+}
+
+// 0089AD00  game/pathnode.cpp:6217 (1405553B0): free at once, or after the time for all but the one that had it
+void Path_RelinquishNode(sentient_t *claimer, int timeUntilRelinquished)
+{
+	pathnode_t *node = claimer->pClaimedNode;
+	claimer->pClaimedNode = nullptr;
+	Scr_Notify(claimer->ent, scr_const.node_relinquished, 0);
+	claimer->bNearestNodeValid = 0;
+	if (claimer->ent->actor)
+		reinterpret_cast<StoreActor *>(claimer->ent->actor)->animscriptOverrideRunTo = 0;
+	int freeTime = timeUntilRelinquished > 0 ? level.time + timeUntilRelinquished : 0;
+	sentient_t *owner = timeUntilRelinquished > 0 ? claimer : nullptr;
+	node->iFreeTime = freeTime;
+	node->pOwner.setSentient(owner);
+	for (int i = 0; i < 2 && node->wOverlapNode[i] >= 0; ++i)
+	{
+		pathnode_t *otherNode = &gameWorldCurrent->nodes[node->wOverlapNode[i]];
+		if (!--otherNode->wOverlapCount)
+		{
+			otherNode->pOwner.setSentient(owner);
+			otherNode->iFreeTime = freeTime;
+		}
+	}
 }
 #endif

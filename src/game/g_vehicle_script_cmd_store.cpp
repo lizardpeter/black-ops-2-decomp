@@ -2,7 +2,11 @@
 // the Store MP's.
 #define T6_SOURCE "game/g_vehicle_script_cmd.cpp"
 #ifdef T6_STORE
+#include "clientscript/cscr_stringlist.h"
+#include "game/g_vehicle_path_store.h"
 #include "game/g_vehicle_store.h"
+#include "physics/phys_objects_store.h"
+#include "universal/surfaceflags_store.h"
 
 #include <math.h>
 
@@ -744,6 +748,104 @@ void CMD_VEH_SetVehicleAvoidance(scr_entref_t entref)
 			if (Avoid *avoid = Avoid_Get(ent->avoidHandle))
 				avoid->priority = priority;
 		}
+	}
+}
+
+// 00666D90  game/g_vehicle_script_cmd.cpp:2117 (140329C60): the surface a wheel is on. An error that comes back finds the
+// first wheel, or goes on with the one asked for.
+void CMD_VEH_GetWheelSurface(scr_entref_t entref)
+{
+	vehicle_t *vehicle = CMD_VEH_GetVehicle(entref)->vehicle;
+	const VehicleDef *info = BG_GetVehicleDef(vehicle->defIndex);
+	unsigned int name = Scr_GetConstString(SCRIPTINSTANCE_SERVER, 0);
+	if (static_cast<unsigned short>(info->type) > 2)
+		SCR_ERROR(va("Vehicle type [%s] has no wheels\n", info->name));
+	unsigned int wheel = 0;
+	if (name == scr_const.front_left)
+		wheel = 0;
+	else if (name == scr_const.front_right)
+		wheel = 1;
+	else if (name == scr_const.back_left)
+		wheel = 2;
+	else if (name == scr_const.back_right)
+		wheel = 3;
+	else if (name == scr_const.middle_left)
+		wheel = 4;
+	else if (name == scr_const.middle_right)
+		wheel = 5;
+	else
+	{
+		Scr_ParamError(SCRIPTINSTANCE_SERVER, 0, "Valid wheel names are: [front_left, front_right, back_left, back_right, "
+		                                         "middle_left, middle_right]\n");
+	}
+	if (info->type == 0 && wheel > 3)
+		Scr_ParamError(SCRIPTINSTANCE_SERVER, 0, "Vehicle has no middle wheels\n");
+	int surfaceType = vehicle->phys.wheelSurfType[wheel];
+	if (surfaceType)
+		Scr_AddString(SCRIPTINSTANCE_SERVER, Com_SurfaceTypeToName(surfaceType));
+	else
+	{
+		// clientscript/cscr_vm.cpp's Scr_AddString, inlined at this one
+		VariableValue *top = IncInParam(SCRIPTINSTANCE_SERVER);
+		top->type = VAR_STRING;
+		gScrVmPub[SCRIPTINSTANCE_SERVER].top->u.stringValue = SL_GetStringOfSize("none", 0, sizeof("none"));
+	}
+}
+
+// 006654D0  game/g_vehicle_script_cmd.cpp:1051 (140328220)
+void CMD_VEH_DrivePath(scr_entref_t entref)
+{
+	gentity_t *ent = CMD_VEH_GetVehicle(entref);
+	vehicle_t *vehicle = ent->vehicle;
+	const VehicleDef *info = BG_GetVehicleDef(vehicle->defIndex);
+	int allowFreeDrive = 0;
+	if (Scr_GetNumParam(SCRIPTINSTANCE_SERVER))
+		G_VehSetUpPathPos(&vehicle->pathPos, GScr_GetVehicleNodeIndex(0));
+	if (Scr_GetNumParam(SCRIPTINSTANCE_SERVER) > 1)
+		allowFreeDrive = Scr_GetInt(SCRIPTINSTANCE_SERVER, 1);
+	vehicle->pathPos.flags |= 4;
+	vehicle->stopAtGoal = 0;
+	vehicle->stopping = 0;
+	vehicle->moveState = 1;  // VEH_MOVESTATE_MOVE
+	if (info->isNitrous && !vehicle->nitrousVehicle)
+		SCR_ERROR("Can't start physics vehicles on path until the physics is setup");
+	if (vehicle->pathPos.nodeIdx < 0)
+		SCR_ERROR("Invalid start node to DrivePath");
+	if (info->type != VEHICLE_PLANE && info->type != VEHICLE_HELICOPTER && info->type != VEHICLE_BOAT &&
+	    !vehicle->nitrousVehicle)
+	{
+		SCR_ERROR("DrivePath can only be called on helicopters and physics vehicles");
+	}
+	if (NitrousVehicle *nitrous = vehicle->nitrousVehicle)
+	{
+		// NitrousVehicle::start_path(1) and end_path, inlined
+		Phys_EnterPhysicsCriticalSection();
+		if (!allowFreeDrive)
+		{
+			nitrous->m_flags &= ~(4 | NITROUS_ON_PATH_RAIL);
+			nitrous->m_flags |= NITROUS_ON_PATH | 0x2000;
+		}
+		else
+		{
+			nitrous->m_flags &= ~(4 | NITROUS_ON_PATH_RAIL | NITROUS_ON_PATH);
+			if (nitrous->m_vpc)
+			{
+				phys_sys::destroy(nitrous->m_vpc->m_urb);  // path_constraint_destroy
+				nitrous->m_vpc = nullptr;
+			}
+		}
+		Phys_LeavePhysicsCriticalSection();
+	}
+	if (vehicle->nitrousVehicle && vehicle->nitrousVehicle->m_script_brake > 0.0f)
+		SCR_ERROR("The script brake is set on vehicle that is tyring to drive a path.");
+	vehicle->flags |= VEH_ON_PATH | 4;
+	if (vehicle->pathPos.path_type == PT_SPLINE)
+	{
+		vehicle->pathPos.origin = ent->currentOrigin;
+		vehicle->pathPos.angles = ent->currentAngles;
+		Scr_AddObject(SCRIPTINSTANCE_SERVER, Scr_GetEntityId(SCRIPTINSTANCE_SERVER, vehicle->pathPos.startNodeIdx,
+		                                                     CLASS_NUM_VEHICLENODE, Com_LocalClients_GetPrimary()));
+		Scr_Notify(ent, scr_const.reached_node, 1);
 	}
 }
 #endif

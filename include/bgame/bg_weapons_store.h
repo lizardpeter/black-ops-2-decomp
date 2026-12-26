@@ -126,11 +126,23 @@ enum scriptAnimEventTypes_t
 };
 
 // A flame thrower's stream and effects. Only what the weapon loader looks at.
+struct Material;
 struct flameTable
 {
 	unsigned char unknown0[0x1B0];  // flameVar_* ..
 	const char *name;
-	unsigned char unknown1B8[0x218 - 0x1B8];
+	Material *fire;
+	Material *smoke;
+	Material *heat;
+	Material *drips;
+	Material *streamFuel;
+	Material *streamFuel2;
+	Material *streamFlame;
+	Material *streamFlame2;
+	const char *flameOffLoopSound;
+	const char *flameIgniteSound;
+	const char *flameOnLoopSound;
+	const char *flameCooldownSound;
 };
 static_assert(__builtin_offsetof(flameTable, name) == 0x1B0, "flameTable.name (Store)");  // 14065764A
 static_assert(sizeof(flameTable) == 0x218, "flameTable (Store)");                         // 1406572C0 allocates it

@@ -72,6 +72,16 @@ def load_cases(files="test_*.py"):
     return cases
 
 
+def case_for(cases, symbol, name, build):
+    """The case that tests a function in this build: the one with its decorated name, which tells overloads apart, or
+    else the one with its plain name. One written for other builds doesn't hide the other (the server's
+    Sys_IsMainThread and the Store's have a case each)."""
+    for case in (cases.get(symbol), cases.get(name)):
+        if case and (not case.get("builds") or build in case["builds"]):
+            return case
+    return None
+
+
 class Canon:
     """Make addresses from the two images comparable: a reconstructed function -> the original it stands for, a
     hybrid-link thunk -> its target (x86 `push va; ret`, x64 `jmp [rip+slot]`), a string literal -> its text."""
@@ -226,6 +236,11 @@ def first_diff(a, b):
 def main():
     build = sys.argv[sys.argv.index("--build") + 1] if "--build" in sys.argv else symbols.reference_build()
     only = sys.argv[sys.argv.index("-k") + 1] if "-k" in sys.argv else None
+    # --part 2/4: the second quarter of the functions, by address. --check-records asks the same of the records, so the
+    # parts together test, and check, all of them
+    part, parts = map(int, sys.argv[sys.argv.index("--part") + 1].split("/")) if "--part" in sys.argv else (1, 1)
+    assert 1 <= part <= parts, "--part"
+    in_part = lambda va: int(va, 16) // 16 % parts == part - 1
     import store_globals
     store_globals.BUILD = build  # before the test modules load: their Store globals are this build's
     global ASSERTS
@@ -257,18 +272,18 @@ def main():
     results, failed = [], 0
     for r in sorted(rows, key=lambda r: r["va"]):
         name = symbols.scoped_name(r["symbol"])
-        if only and only not in name and only not in r["source"]:
+        if only and only not in name and only not in r["source"] or r["va"] and not in_part(r["va"]):
             continue
         if r["source"].startswith("enhanced/"):
             results.append([build, r["va"], r["symbol"], 0, "patched: tests/enhanced"])
             print(f"patched    {r['va']} {name}  ({r['source']}: tests/enhanced)")
             continue
-        case = cases.get(r["symbol"]) or cases.get(name)  # a decorated case name tells overloads apart
+        case = case_for(cases, r["symbol"], name, build)
         if case and build in case.get("by_build", {}):
             # per-build overrides: what a build inlined can't be faked or observed there
             case = dict(case, **case["by_build"][build])
         va, target = int(r["va"], 16), recon.exports.get(export_name(r["symbol"]))
-        if case is None or (case.get("builds") and build not in case["builds"]):
+        if case is None:
             results.append([build, r["va"], r["symbol"], 0, "untested: no case"])
             print(f"untested   {r['va']} {name}")
             continue
@@ -301,7 +316,8 @@ def main():
                 continue
             got = m.call(target, args, case["ret"], setup, fakes, observe,
                          convention=recon_convention(r["symbol"], len(args)))
-            if isinstance(got[0], str) and "UC_ERR_INSN_INVALID" in got[0] and trap_at(got[0]):
+            # the emulator reports the trap's invalid instruction, or just stops there
+            if isinstance(got[0], str) and trap_at(got[0]):
                 verdict = "blocked: reaches a function not identified in this build yet (a trap)"
                 break
             # the hooked function, and pointer-sized arguments (q), may be reconstructed code: map them back to the
@@ -361,7 +377,7 @@ def main():
         for rec in symbols.read_tsv(ROOT / "records" / "functions.tsv"):
             ran = {x[1] for x in results} | passed  # with -k, only the functions that ran
             if rec["build"] == build and rec["status"] in MATCHED and rec["va"] not in passed and \
-                    (not only or rec["va"] in ran):
+                    in_part(rec["va"]) and (not only or rec["va"] in ran):
                 print(f"FAIL records claim {rec['status']} for {build}:{rec['va']} without a passing test")
                 failed += 1
     print(f"{build}: {len(passed)} passed, {failed} failed, "

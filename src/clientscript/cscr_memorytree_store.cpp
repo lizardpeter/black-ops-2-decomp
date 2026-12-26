@@ -7,7 +7,6 @@
 
 namespace
 {
-constexpr CriticalSection CRITSECT_MEMORY_TREE = (CriticalSection)0x1F;  // MP 1441FB880
 constexpr int MT_SIZE = 0x10000;
 
 // 0082E530  MT_GetScore, inlined. The two bytes of the distance from the top of the pool

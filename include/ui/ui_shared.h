@@ -149,6 +149,44 @@ struct listBoxDef_s
 };
 static_assert(sizeof(listBoxDef_s) == 0x2B0 && offsetof(listBoxDef_s, notselectable) == 0x224, "listBoxDef_s");
 
+struct MenuCell
+{
+	int type;
+	int maxChars;
+	char *stringValue;
+};
+struct MenuRow
+{
+	MenuCell *cells;
+	char *eventName;
+	char *onFocusEventName;
+	bool disableArg;
+	int status;
+	int name;
+};
+static_assert(sizeof(MenuCell) == 0x10 && sizeof(MenuRow) == 0x28, "MenuRow");
+
+// the lists of a multi: dvars' and profiles' have the same layout
+struct multiDef_s
+{
+	const char *dvarList[32];
+	const char *dvarStr[32];
+	float dvarValue[32];
+	int count;
+	int actionOnEnterPressOnly;
+	int strDef;
+};
+static_assert(sizeof(multiDef_s) == 0x290 && offsetof(multiDef_s, count) == 0x280, "multiDef_s");
+struct profileMultiDef_s
+{
+	const char *profileVarList[32];
+	const char *profileVarStr[32];
+	float profileVarValue[32];
+	int count;
+	int actionOnEnterPressOnly;
+	int strDef;
+};
+static_assert(sizeof(profileMultiDef_s) == 0x290, "profileMultiDef_s");
 struct editFieldDef_s
 {
 	int cursorPos[1];
@@ -194,7 +232,10 @@ union textDefData_t
 	gameMsgDef_s *gameMsgDef;
 	void *data;
 };
-struct textExp_s;
+struct textExp_s
+{
+	ExpressionStatement textExp;
+};
 struct textDef_s
 {
 	rectDef_s textRect[1];
@@ -220,8 +261,14 @@ struct textDef_s
 };
 static_assert(sizeof(textDef_s) == 0x98 && offsetof(textDef_s, text) == 0x80, "textDef_s");
 
-struct imageDef_s;
-struct ownerDrawDef_s;
+struct imageDef_s
+{
+	ExpressionStatement materialExp;
+};
+struct ownerDrawDef_s
+{
+	ExpressionStatement dataExp;
+};
 union itemDefData_t
 {
 	textDef_s *textDef;
@@ -253,7 +300,14 @@ struct UIAnimInfo
 	int animStartTime;
 	int animDuration;
 };
-struct rectData_s;
+struct rectData_s
+{
+	ExpressionStatement rectXExp;
+	ExpressionStatement rectYExp;
+	ExpressionStatement rectWExp;
+	ExpressionStatement rectHExp;
+};
+static_assert(sizeof(rectData_s) == 0x60, "rectData_s");
 struct itemDef_s
 {
 	windowDef_t window;
@@ -282,7 +336,13 @@ static_assert(sizeof(itemDef_s) == 0x158 && offsetof(itemDef_s, typeData) == 0xE
 // itemDef_s::type: the ones whose names their widgets give away; the rest of the numbers are used as they are
 enum
 {
+	ITEM_TYPE_IMAGE = 2,  // names made up from here on, after what each one's data is
 	ITEM_TYPE_LISTBOX = 4,
+	ITEM_TYPE_OWNERDRAW = 6,
+	ITEM_TYPE_MULTI = 10,
+	ITEM_TYPE_DVARENUM = 11,
+	ITEM_TYPE_GAME_MESSAGE_WINDOW = 15,
+	ITEM_TYPE_PROFILE_MULTI = 0x16,
 	ITEM_TYPE_BLANK_BUTTON = 0x15,  // name made up: its data is the focusItemDef_s itself
 };
 

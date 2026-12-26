@@ -3,6 +3,7 @@
 #ifdef T6_STORE
 #define T6_SOURCE "server/sv_migration.cpp"
 
+#include "qcommon/msg_write_store.h"
 #include "qcommon/qcommon.h"
 #include "server/server.h"
 #include "t6_static.h"
@@ -117,5 +118,24 @@ void SV_UpdateUserinfo_f(client_t *cl)
 	I_strncpyz(cl->userinfo, sv_cmd_args.argc[nesting] < 2 ? "" : sv_cmd_args.argv[nesting][1], sizeof(cl->userinfo));
 	SV_UserinfoChanged(cl);
 	ClientUserinfoChanged((ClientNum_t)(cl - svs.clients));
+}
+
+// The save's header is all it copies: the client reads as much (HandleHeaderMsg 1401B6EB0)
+enum { SAVE_HEADER_SIZE = 0x480 };
+extern unsigned char store_migrationSaveHeader[SAVE_HEADER_SIZE] __asm__("?store_migrationSave@@3USaveGame@@A");
+bool SendToClient(ClientNum_t clientNum, const unsigned char *data, int dataLen);
+int Sys_Milliseconds();
+
+// 006F55D0  server/sv_migration.cpp:399 (1403D9F40): "mhead", the save's header to one client
+void SendHeader(ClientNum_t clientNum)
+{
+	unsigned char buf[0x4D0];
+	msg_t msg;
+	migGlob.startTime = Sys_Milliseconds();
+	migGlob.state = MSTATE_HEADER;
+	MSG_Init(&msg, buf, sizeof(buf));
+	MSG_WriteString(&msg, "mhead");
+	MSG_WriteData(&msg, store_migrationSaveHeader, sizeof(store_migrationSaveHeader));
+	SendToClient(clientNum, msg.data, msg.cursize);
 }
 #endif

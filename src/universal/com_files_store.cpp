@@ -283,4 +283,33 @@ int FS_AddFileToList(HunkUser *user, const char *name, const char **list, int nf
 	list[nfiles] = copy;
 	return nfiles + 1;
 }
+
+struct AddonMapDef
+{
+	const char *prefix;
+	int prefixLen;
+	int hasSuffix;  // name made up: an underscore comes after the prefix, and a name after it
+};
+extern const AddonMapDef g_addonMapDefs[2];
+
+// 00760020  universal/com_files.cpp:6217 (140460790): a map with an addon's prefix, and its name without it
+bool Com_IsAddonMap(const char *mapName, const char **pBaseMapName)
+{
+	for (const AddonMapDef &def : g_addonMapDefs)
+	{
+		if (I_strnicmp(mapName, def.prefix, def.prefixLen))
+			continue;
+		const char *string = mapName + def.prefixLen;
+		const char *underscore = strchr(string, '_');
+		if (def.hasSuffix && !underscore)
+			continue;
+		if (pBaseMapName)
+		{
+			*pBaseMapName = def.hasSuffix && I_strnicmp(string, "mp_", 3) && I_strnicmp(string, "zm_", 3)
+				? underscore + 1 : string;
+		}
+		return true;
+	}
+	return false;
+}
 #endif

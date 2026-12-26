@@ -9,6 +9,9 @@
 
 #include "qcommon/qcommon.h"
 #include "universal/com_memory.h"
+#include "universal/q_shared.h"
+
+#include <ctype.h>
 
 struct StoreQueuedCall
 {
@@ -163,4 +166,9 @@ void Dvar_SetVariant(dvar_t *dvar, DvarValue value, DvarSetSource source)
 		call->pending = true;  // the original stores through null when there is none
 	}
 }
+
+DvarValue Dvar_StringToValue(dvarType_t type, DvarLimits domain, const char *string);
+enum { DVAR_INVALID_ENUM_INDEX = -1337 };
+int Dvar_StringToEnum(const DvarLimits *domain, const char *string);
+
 #endif
