@@ -20,6 +20,16 @@ enum demoCameraMode
 	DEMO_CAMERA_MODE_COUNT = 3,
 };
 
+enum demoFreeCameraMode
+{
+	DEMO_FREECAM_MODE_FIRST = 0,
+	DEMO_FREECAM_MODE_FREEROAM = 0,
+	DEMO_FREECAM_MODE_EDIT = 1,
+	DEMO_FREECAM_MODE_DOLLY = 2,
+	DEMO_FREECAM_MODE_LAST = 2,
+	DEMO_FREECAM_MODE_COUNT = 3,
+};
+
 enum demoClipState
 {
 	DEMO_CLIP_IDLE = 0,
@@ -229,7 +239,7 @@ struct demoPlayback
 #endif
 	demoCameraMode cameraMode;
 #if defined(_WIN64)
-	int dollyCameraMode;  // demoDollyCameraMode: 1 is edit, 2 is play
+	demoFreeCameraMode freeCameraMode;
 	unsigned char unknownD4C08[0xEBD34 - 0xD4C08];
 #else
 	unsigned char unknownD4C04[0xEBCB4 - 0xD4C04];
@@ -481,6 +491,8 @@ static_assert(__builtin_offsetof(demoPlayback, completed) == 0x63578, "demoPlayb
 static_assert(__builtin_offsetof(demoPlayback, clipPausedState) == 0xEE7F0, "demoPlayback (Store)");
 static_assert(__builtin_offsetof(demoMain, shutdownInProgress) == 0x2AEE8, "demoMain (Store)");
 static_assert(__builtin_offsetof(demoPlayback, prevSnapshot) == 0x63580, "demoPlayback.prevSnapshot (Store)");
+// Demo_SwitchFreeCamMode 1405CEDB0 cycles the PDB's freeCameraMode through free roam, edit and dolly.
+static_assert(__builtin_offsetof(demoPlayback, freeCameraMode) == 0xD4C04, "demoPlayback.freeCameraMode (Store)");
 static_assert(__builtin_offsetof(demoPlayback, cameraMode) == 0xD4C00, "demoPlayback.cameraMode (Store)");
 static_assert(__builtin_offsetof(demoPlayback, originalFilmTime) == 0x1017B4, "demoPlayback.originalFilmTime (Store)");
 static_assert(__builtin_offsetof(demoPlayback, mainClipRecordingBuf) == 0xEE868, "demoPlayback.mainClipRecordingBuf (Store)");

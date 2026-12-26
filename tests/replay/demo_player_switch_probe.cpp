@@ -152,7 +152,7 @@ static void InitPlayback(unsigned seed, bool direct)
 	demo.shutdownInProgress = variant == 7;
 	p.completed = variant == 6 || variant == 7;
 	p.cameraMode = variant == 3 ? DEMO_CAMERA_MODE_THIRDPERSON : DEMO_CAMERA_MODE_FREECAM;
-	p.dollyCameraMode = variant == 4 ? 1 : 2;
+	p.freeCameraMode = variant == 4 ? DEMO_FREECAM_MODE_EDIT : DEMO_FREECAM_MODE_DOLLY;
 	p.clipState = variant == 5 ? DEMO_CLIP_PREVIEW : seed % 2 ? DEMO_CLIP_RECORD_CONTINUOUS : DEMO_CLIP_IDLE;
 	p.segmentCount = seed % 20;
 	p.dollyCamMarkerCount = variant == 8 ? 0 : 4;

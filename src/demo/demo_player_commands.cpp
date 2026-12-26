@@ -56,7 +56,7 @@ static bool Demo_CanEditDollyCamMarker()
 {
 	return demo.state == DEMO_STATE_PLAYING && Dvar_GetBool(demo_enableDollyCam) &&
 	       demo.playbackInited && demo.playback->cameraMode == DEMO_CAMERA_MODE_FREECAM &&
-	       demo.playback->dollyCameraMode == 1 && !demo.header.isDemoClip &&
+	       demo.playback->freeCameraMode == DEMO_FREECAM_MODE_EDIT && !demo.header.isDemoClip &&
 	       demo.playback->clipState != DEMO_CLIP_PREVIEW;
 }
 

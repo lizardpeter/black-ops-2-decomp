@@ -108,7 +108,7 @@ void Demo_SetupPlaybackForClient(LocalClientNum_t localClientNum, playerState_s 
 		demo.playback->fov = Dvar_GetFloat(cg_fov);
 
 	if (demo.state == DEMO_STATE_PLAYING && demo.playbackInited &&
-	    demo.playback->cameraMode == DEMO_CAMERA_MODE_FREECAM && demo.playback->dollyCameraMode == 2 &&
+	    demo.playback->cameraMode == DEMO_CAMERA_MODE_FREECAM && demo.playback->freeCameraMode == DEMO_FREECAM_MODE_DOLLY &&
 	    !demo.header.isDemoClip && demo.playback->clipState != DEMO_CLIP_PREVIEW)
 	{
 		demoPlayback *playback = demo.playback;

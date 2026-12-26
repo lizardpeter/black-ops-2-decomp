@@ -136,7 +136,7 @@ static void InitMarker(unsigned seed)
 	demo.playbackInited = variant != 3;
 	demoPlayback &p = out->playback;
 	p.cameraMode = variant == 4 ? DEMO_CAMERA_MODE_THIRDPERSON : DEMO_CAMERA_MODE_FREECAM;
-	p.dollyCameraMode = variant == 5 ? 2 : 1;
+	p.freeCameraMode = variant == 5 ? DEMO_FREECAM_MODE_DOLLY : DEMO_FREECAM_MODE_EDIT;
 	p.clipState = variant == 6 ? DEMO_CLIP_PREVIEW : DEMO_CLIP_IDLE;
 	p.repositioningDollyCamMarker = variant == 7;
 	p.highlightedDollyCamMarker = 1;
