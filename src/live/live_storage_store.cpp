@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "demonware/bd_lobby_service_store.h"
 #include "live/live_fileshare_store.h"
 #include "live/live_user_store.h"
 #include "ui/ui.h"
@@ -615,12 +616,6 @@ bool LiveStorage_FileShare_WriteFileSuccess(TaskRecord *task)
 }
 
 unsigned int LUI_ChecksumContinue(const char *data, int length, unsigned int crc);
-class bdTitleUtilities
-{
-public:
-	RemoteTaskRef getServerTime(bdTimeStamp *result);
-};
-bdTitleUtilities *bdLobbyService_getTitleUtilities(void *service);  // name made up
 extern bdTimeStamp bdServerTime;
 extern fileRetryInfo s_UTCRetryInfo;
 extern const TaskDefinition task_LiveGetServerTime;
