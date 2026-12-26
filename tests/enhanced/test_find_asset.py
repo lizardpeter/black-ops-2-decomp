@@ -117,4 +117,15 @@ def check_against_the_original(ctx):
     assert ended > 30 and equal > 1500, (ended, equal)
 
 
-CHECKS = [check_against_the_original]
+def check_map_aliases(ctx):
+    state = next(states(random.Random(157)))
+    state.update(looks=["zone"], type=7)
+    for name in ("maps/so_zclassic.d3dbsp", "maps/so__.d3dbsp", "maps/so_x_.d3dbsp",
+                 "maps/so__mp_dock.d3dbsp", "maps/so_", "maps/so_.d3dbsp"):
+        state["name"] = name
+        result, calls, used = run(ctx, ctx.enhanced("DB_FindXAssetHeader"), state)
+        assert result == 0x5000 and used == [1, 0, 0]
+        assert calls == ["enter", ("find", 7, name, "zone"), "leave"], calls
+
+
+CHECKS = [check_against_the_original, check_map_aliases]

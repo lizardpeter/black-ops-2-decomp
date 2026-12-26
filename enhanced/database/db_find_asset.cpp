@@ -92,12 +92,19 @@ bool StartsWith(const char *text, const char *start)
 // maps/so_<mode>_<map>.d3dbsp is the map's own maps/<map>.d3dbsp or maps/mp/<map>.d3dbsp
 const char *MapName(const char *name, char (&map)[0x80])
 {
+	// Most lookups are not map aliases. Only scan the whole string for this prefix.
+	if (!StartsWith(name, "maps/so_"))
+		return name;
 	const size_t length = strlen(name);
-	if (!StartsWith(name, "maps/so_") || length < 7 || strcmp(name + length - 7, ".d3dbsp"))
+	if (strcmp(name + length - 7, ".d3dbsp"))
 		return name;
 	const char *rest = name + 8;
 	while (*rest && *rest != '_')
 		++rest;
+	// B0905: no separator means rest points at the terminator. Keep malformed
+	// names literal instead of passing a pointer beyond the end to Com_sprintf.
+	if (!*rest || rest == name + 8 || rest + 1 >= name + length - 7)
+		return name;
 	Com_sprintf(map, sizeof(map), StartsWith(rest, "_mp_") ? "maps/mp/%s" : "maps/%s", rest + 1);
 	return map;
 }
@@ -110,7 +117,8 @@ XAssetHeader DB_FindXAssetHeader(XAssetType type, const char *name, bool errorIf
 	char map[0x80];
 	name = MapName(name, map);
 	XAssetEntry *entry;
-	int start = 0;
+	unsigned start = 0;
+	bool started = false;
 	for (;;)
 	{
 		CheckQuitRequest();
@@ -125,9 +133,10 @@ XAssetHeader DB_FindXAssetHeader(XAssetType type, const char *name, bool errorIf
 		}
 		if (GetCurrentThreadId() == s_databaseThreadId)
 			break;
-		if (!start)
+		if (!started)
 		{
-			start = Sys_Milliseconds();
+			started = true;
+			start = (unsigned)Sys_Milliseconds();
 			if (IsSet(s_databaseCompletedEvent2))
 			{
 				Sleep(0);
@@ -147,7 +156,7 @@ XAssetHeader DB_FindXAssetHeader(XAssetType type, const char *name, bool errorIf
 				Sys_GumpLoaded();
 			}
 		}
-		if (waitTime != -1 && Sys_Milliseconds() - start >= waitTime)
+		if (waitTime != -1 && (int)((unsigned)Sys_Milliseconds() - start) >= waitTime)
 			break;
 		Sleep(0);
 	}
