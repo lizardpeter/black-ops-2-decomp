@@ -66,7 +66,7 @@ Packaged enhanced Multiplayer, Zombies and Campaign require AVX2 and OS support 
 
 | Hot path | What runs in parallel | What the tests check |
 | --- | --- | --- |
-| [Model lighting](enhanced/gfx_d3d/r_model_lighting_simd.cpp) | AVX2 packs eight light samples per iteration. The baseline test build packs four. SSE2 also quantizes spherical harmonic coefficients. | [Output bytes, padding and all eight interior texels](tests/enhanced/test_model_lighting_simd.py) |
+| [Model lighting](enhanced/gfx_d3d/r_model_lighting_simd.cpp) | AVX2 writes eight light samples per group directly to pitched rows and quantizes the first eight spherical harmonic coefficients together. | [Output bytes, padding and all eight interior texels](tests/enhanced/test_model_lighting_simd.py) |
 | [Visibility](enhanced/gfx_d3d/r_dpvs_static_simd.cpp) | AVX2 tests eight planes at once, with four-plane SSE2 groups and scalar remainders. | [Plane counts from 0 through 16, boundary decisions and unchanged inputs](tests/enhanced/test_dpvs_simd.py) |
 | [WASAPI output](enhanced/sound/sound_queue.cpp) | AVX2 resamples six channels in parallel and mixes up to eight float or 16/24/32-bit PCM outputs. | [216 combinations of rate, channel count and sample format, including dropouts and queue wraparound](tests/enhanced/sound_queue_host.cpp) |
 | [Cone visibility](enhanced/universal/com_cull_simd.cpp) | Each cone test processes X, Y and Z together. | [Box, conic section and sphere decisions](tests/enhanced/test_cone_cull.py) |
@@ -77,7 +77,7 @@ Packaged enhanced Multiplayer, Zombies and Campaign require AVX2 and OS support 
 
 ### Measured CPU cost of model lighting
 
-Packing one 4 × 4 × 4 light volume took **87.72 ns with SSE2** and **46.87 ns with AVX2** on the test host.
+Before the direct-write optimization, packing one 4 × 4 × 4 light volume took **87.72 ns with SSE2** and **46.87 ns with AVX2** on the test host.
 The [benchmark's reference implementation](tests/enhanced/renderer_host/lighting.cpp) took 221.03 ns.
 All 20,000 randomized correctness cases passed on each run.
 

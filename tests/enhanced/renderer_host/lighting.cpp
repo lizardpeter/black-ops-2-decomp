@@ -1,4 +1,4 @@
-// Exercise both implementations on the host. The Windows DLL's dispatch is tested separately against the exe.
+// Exercise native paths and the compile-time selection used by the game.
 #include <algorithm>
 #include <cassert>
 #include <chrono>
@@ -178,6 +178,14 @@ int main()
 		for (auto *v : {sh.V0, sh.V1, sh.V2})
 			for (int i = 0; i < 4; ++i)
 				v[i] = sample();
+		if (!k)
+		{
+			sh.V0[0] = -INFINITY;
+			sh.V0[3] = 16.0f;
+			sh.V1[0] = -16.0f;
+			sh.V1[3] = INFINITY;
+			sh.V2[3] = -0.0f;
+		}
 		R_EncodeLightingSH(sh, &encoded);
 		auto encode = [](float v) { return int((std::clamp(v, -16.f, 16.f) + 16) * 2047.96875f + .5f); };
 		for (int i = 0; i < 4; ++i)

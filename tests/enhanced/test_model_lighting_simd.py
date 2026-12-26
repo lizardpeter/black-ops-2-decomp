@@ -1,4 +1,4 @@
-"""P0069. The native variants and the enhanced DLL against the two Store executables."""
+"""P0069. The native variants and the enhanced DLL against the three Store executables."""
 import os
 from pathlib import Path
 import random
@@ -17,7 +17,11 @@ def check_native_lighting(ctx):
     host = root / "tests/enhanced/renderer_host"
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp) / "lighting"
-        for flags in ([], ["-DT6_D3D12"]):
+        variants = [[], ["-DT6_D3D12"]]
+        cpu = Path("/proc/cpuinfo")
+        if cpu.is_file() and "avx2" in cpu.read_text().split():
+            variants += [["-mavx2", "-mno-fma", *flags] for flags in variants]
+        for flags in variants:
             subprocess.run([os.environ.get("CXX", "clang++"), "-std=c++17", "-O2", "-ffp-contract=off",
                             "-fno-strict-aliasing", "-DT6_STORE", *flags, "-I", root, "-I", root / "include",
                             "-I", root / "enhanced/include", "-I", host, host / "lighting.cpp", "-o", exe], check=True)
