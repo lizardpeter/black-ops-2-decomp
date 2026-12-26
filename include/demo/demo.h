@@ -83,11 +83,14 @@ static_assert(sizeof(demoDollyCameraMarker) == 0x60, "demoDollyCameraMarker");
 struct demoPlayback
 {
 	bool overridePause;
-	unsigned char unknown1[0x13 - 1];
+	unsigned char unknown1[0x12 - 1];
+	bool forceKeyframe;
 	bool waitingForDownloadData;
 	bool requestedForScreenshotCapture;
 #if defined(_WIN64)
-	unsigned char unknown15[0x63578 - 0x15];
+	unsigned char unknown15[0x60580 - 0x15];
+	unsigned char *keyframeBuf;
+	unsigned char unknown60588[0x63578 - 0x60588];
 	bool completed;  // the Store's hide flags are 0x10 further on (Demo_HiResScreenshotInternal)
 #else
 	unsigned char unknown15[0x63569 - 0x15];
@@ -289,7 +292,9 @@ struct demoMain
 	demoFooter footer;  // 1425C3378
 	unsigned char unknown2AEC0[0x2AEE8 - 0x2AEC0];
 	bool shutdownInProgress;  // Demo_IsTimeStopped 1405E07E0
-	unsigned char unknown2AEE9[0x2AF80 - 0x2AEE9];
+	unsigned char unknown2AEE9[0x2AEF0 - 0x2AEE9];
+	int lastProcessedTime;
+	unsigned char unknown2AEF4[0x2AF80 - 0x2AEF4];
 #else
 	unsigned char unknown88[0x200C8 - 0x88];
 	demoHeader header;
@@ -311,6 +316,9 @@ struct demoMain
 	bool playbackInited;
 };
 #if defined(_WIN64)
+static_assert(__builtin_offsetof(demoPlayback, forceKeyframe) == 0x12, "demoPlayback.forceKeyframe (Store)");
+static_assert(__builtin_offsetof(demoPlayback, keyframeBuf) == 0x60580, "demoPlayback.keyframeBuf (Store)");
+static_assert(__builtin_offsetof(demoMain, lastProcessedTime) == 0x2AEF0, "demoMain.lastProcessedTime (Store)");
 static_assert(__builtin_offsetof(demoMain, state) == 0x88, "demoMain.state (Store)");
 static_assert(__builtin_offsetof(demoMain, header) == 0x200DC, "demoMain.header (Store)");
 static_assert(__builtin_offsetof(demoMain, msg) == 0x98, "demoMain.msg (Store)");

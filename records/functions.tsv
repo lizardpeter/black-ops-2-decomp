@@ -5592,3 +5592,5 @@ t6zm_msstore	1401CA4F0	matches	src/client_mp/party_store.cpp	PartyClient_HandleL
 t6mp_msstore	1401B35B0	matches	src/client/cl_upload_stats_store.cpp	CL_UploadStatsForController; tests/differential/test_cl_upload_stats.py
 t6mp_msstore	1405E5220	matches	src/demo/demo_adjust_time.cpp	Demo_AdjustTimeForEntityState; tests/replay/verify_demo_adjust_time.py
 t6zm_msstore	1405E5130	matches	src/demo/demo_adjust_time.cpp	Demo_AdjustTimeForEntityState; tests/replay/verify_demo_adjust_time.py
+t6mp_msstore	1405E4730	matches	src/demo/demo_keyframe_store.cpp	Demo_ShouldGenerateKeyFrameSnapshot; tests/replay/verify_demo_keyframe.py
+t6zm_msstore	1405E4640	matches	src/demo/demo_keyframe_store.cpp	Demo_ShouldGenerateKeyFrameSnapshot; tests/replay/verify_demo_keyframe.py
