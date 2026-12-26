@@ -5817,3 +5817,15 @@ t6zm_msstore	140650080	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetMaxPick
 t6zm_msstore	140650330	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_GetTotalAmmoReserve; tests/replay/verify_weapon_ammo.py
 t6zm_msstore	140650590	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_WeaponAmmo; tests/replay/verify_weapon_ammo.py
 t6zm_msstore	1406509F0	matches	src/bgame/bg_weapons_ammo_store.cpp	PM_WeaponUseAmmo; tests/replay/verify_weapon_ammo.py
+t6zm_msstore	1404A36E0	matches	src/xanim/dobj_store.cpp	DObjGetContents; the same code as Store MP 1404A2A50 (tools/match/twins.py)
+t6zm_msstore	1404A8300	matches	src/xanim/xanim_tree_store.cpp	XAnimGetAnimDebugName; the same code as Store MP 1404A7670 (tools/match/twins.py)
+t6zm_msstore	1404B03D0	matches	src/xanim/xmodel_query_store.cpp	XModelPrecache; the same code as Store MP 1404AF740 (tools/match/twins.py)
+t6zm_msstore	14051F810	matches	src/ddl/ddl_buffers_store.cpp	DDL_LoadAssetWithVersion; the same code as Store MP 14051E680 (tools/match/twins.py)
+t6zm_msstore	14051F880	matches	src/ddl/ddl_buffers_store.cpp	DDL_FixBufferVersion; the same code as Store MP 14051E6F0 (tools/match/twins.py)
+t6zm_msstore	14051F9A0	matches	src/ddl/ddl_buffers_store.cpp	DDL_ValidateHeader; the same code as Store MP 14051E810 (tools/match/twins.py)
+t6zm_msstore	14051FB90	matches	src/ddl/ddl_buffers_store.cpp	DDL_AssociateBufferNonDestructive; the same code as Store MP 14051EA00 (tools/match/twins.py)
+t6zm_msstore	14051FCA0	matches	src/ddl/ddl_buffers_store.cpp	DDL_AssociateBuffer; the same code as Store MP 14051EB10 (tools/match/twins.py)
+t6zm_msstore	14051FD30	matches	src/ddl/ddl_buffers_store.cpp	DDL_ResetAndAssociateBuffer; the same code as Store MP 14051EBA0 (tools/match/twins.py)
+t6zm_msstore	14051FDF0	matches	src/ddl/ddl_buffers_store.cpp	DDL_BitwiseCopy; the same code as Store MP 14051EC60 (tools/match/twins.py)
+t6zm_msstore	1405203D0	matches	src/ddl/ddl_buffers_store.cpp	DDL_AreStateValuesSame; the same code as Store MP 14051F240 (tools/match/twins.py)
+t6zm_msstore	1407CE4D0	matches	src/demonware/bd_platform_socket.cpp	BdGetHostByName; the same code as Store MP 1407D0990 (tools/match/twins.py)
