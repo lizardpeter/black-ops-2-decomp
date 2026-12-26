@@ -53,6 +53,10 @@ def set_timer(m, mu):
     due = struct.unpack("<q", bytes(mu.mem_read(cf.arg(mu, 1), 8)))[0]
     T["due"] = -due // 10  # relative, 100 ns -> us
     T["log"].append(("set", T["us"], T["due"]))
+    if "fail_after" in T:
+        advance(T["fail_after"])
+        cf.result(mu, 0)
+        return
     cf.result(mu, 1)
 
 
@@ -276,6 +280,26 @@ def check_busy_wait(ctx):
         assert max(b - a for a, b in zip(events, events[1:])) <= 1010
 
 
+def check_timer_failure_deadline(ctx):
+    """A failed SetWaitableTimer can spend some or all of the remaining interval."""
+    ctx.imports(IMPORTS)
+    fk, ob = ctx.hooks(FAKES), ctx.hooks(cf.SEEN_ALL)
+    for cost in (100, 600, 1100):
+        p = base_params(240, 4999, 5_000_000)
+        base = setup_for(ctx, p, 5_000_900, 1, 1)
+
+        def setup(w):
+            base(w)
+            T["fail_after"] = cost
+
+        got = ctx.m.call(ctx.enhanced("Com_Frame_Try_Block_Function"), [], "void", setup, fk, ob)
+        assert not isinstance(got[0], str), got[0]
+        attempts = [e[1] for e in T["log"] if e[0] == "set"]
+        assert len(attempts) == 1 and not any(e[0] == "wait" for e in T["log"])
+        ready = max(5_000_900, attempts[0] + cost)
+        assert ready <= T["end"] <= ready + 3, T
+
+
 def check_subframe_guards(ctx):
     """A due QPC deadline alone must never run an extra game tick."""
     ctx.imports(IMPORTS)
@@ -319,4 +343,4 @@ def check_rollover(ctx):
             assert struct.unpack("<i", raw)[0] == (index + 1) % 3
 
 
-CHECKS = [check_busy_wait, check_subframe_guards, check_rollover, check_wait_ends_at_its_deadline, check_rest_of_frame_is_the_original]
+CHECKS = [check_busy_wait, check_timer_failure_deadline, check_subframe_guards, check_rollover, check_wait_ends_at_its_deadline, check_rest_of_frame_is_the_original]

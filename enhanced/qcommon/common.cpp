@@ -63,8 +63,8 @@ static long long Com_Qpc()
 	return now.QuadPart;
 }
 
-// Keep the hybrid limiter's existing relative spin. In the comparison mode,
-// spin to the sampled deadline. Keep pumping events in both modes. Busy waiting affects only the CPU limiter, never GPU queue waits.
+// Both modes spin to the sampled deadline. A failed timer call or a preemption can
+// consume part of the wait before we get here. Do not wait for that time twice.
 static void Com_SleepTicks(long long sampled, long long ticks, bool busy)
 {
 	const long long spin = s_qpcFrequency / 2000;
@@ -78,7 +78,7 @@ static void Com_SleepTicks(long long sampled, long long ticks, bool busy)
 			return;
 		}
 	}
-	const long long end = (busy ? sampled : Com_Qpc()) + ticks;
+	const long long end = sampled + ticks;
 	while (Com_Qpc() < end)
 		;
 }
