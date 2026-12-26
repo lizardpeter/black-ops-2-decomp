@@ -16,8 +16,17 @@ RVAS = {
     "t6zm_msstore": (0x657DD0, 0x657EB0, 0x657FC0, 0x658FB0, 0x659150, 0x659860, 0x659A40, 0x659B30,
                      0x659CF0, 0x659FF0, 0x65A0D0, 0x65A1B0, 0x65A290, 0x265B430),
 }
+PRESENTATION = ["BG_TracerType", "BG_GetAttachmentAnimationOverrideMask", "BG_GetADSDofStartEnd",
+                "BG_GetOverriddenSound", "BG_GetOverriddenEffect", "BG_GetLeftHandIK", "BG_GetLeftHandProneIK"]
+# The seven queries, bg_weaponVariantDefs and SND_FindAliasId.
+PRESENTATION_RVAS = {
+    "t6mp_msstore": (0x659940, 0x659A60, 0x65A9B0, 0x65AAF0, 0x65AC90, 0x65CC80, 0x65CD90, 0x265D3B0, 0x571700),
+    "t6zm_msstore": (0x657030, 0x657150, 0x6580A0, 0x6581E0, 0x658380, 0x65A370, 0x65A480, 0x265B430, 0x572A60),
+}
 FUNCTIONS = [(build, f"{0x140000000 + rva:X}", name)
              for build, rvas in RVAS.items() for rva, name in zip(rvas, NAMES)]
+FUNCTIONS += [(build, f"{0x140000000 + rva:X}", name)
+              for build, rvas in PRESENTATION_RVAS.items() for rva, name in zip(rvas, PRESENTATION)]
 
 
 def main(exe):
@@ -32,6 +41,13 @@ def main(exe):
         for seed in range(16384):
             failed = lib.CheckOverrides(image.addr, addresses, seed)
             assert not failed, (NAMES[failed - 1], seed)
+        visuals = PRESENTATION_RVAS[build]
+        replay.hook(image, visuals[-1], C.cast(lib.AliasHook, C.c_void_p).value)
+        addresses = (C.c_uint * len(visuals))(*visuals)
+        lib.CheckVisuals.argtypes = lib.CheckOverrides.argtypes
+        for seed in range(16384):
+            failed = lib.CheckVisuals(image.addr, addresses, seed)
+            assert not failed, (PRESENTATION[failed - 1], seed)
 
 
 if __name__ == "__main__":

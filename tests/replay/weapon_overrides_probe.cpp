@@ -102,3 +102,117 @@ extern "C" int CheckOverrides(unsigned char *image, const unsigned *rva, unsigne
 		return 13;
 	return 0;
 }
+
+// Give each fake alias its own ID and compare the selected address as well as the returned value.
+static const char *selected;
+unsigned int SND_FindAliasId(const char *name)
+{
+	selected = name;
+	return name ? 0x12340000u + (unsigned char)*name : 0;
+}
+extern "C" unsigned int MS AliasHook(const char *name) { return SND_FindAliasId(name); }
+
+extern "C" int CheckVisuals(unsigned char *image, const unsigned *rva, unsigned seed)
+{
+	unsigned state = seed;
+	auto next = [&]() { state = state * 1664525u + 1013904223u; return state >> 8; };
+	WeaponDef def = {};
+	WeaponVariantDef variant = {};
+	Weapon weapon = {};
+	WeaponAttachment base = {};
+	WeaponAttachment *regular[] = {seed % 7 ? &base : nullptr};
+	WeaponAttachmentUnique uniques[5] = {};
+	WeaponAttachmentUnique *specific[64] = {};
+	char aliases[5][12];
+	for (int i = 0; i < 5; ++i)
+	{
+		WeaponAttachmentUnique &u = uniques[i];
+		if (!i || next() % 5)
+			specific[i == 4 ? ATTACHMENT_SILENCER : i] = &u;
+		u.bOverrideLeftHandIK = next() % 3 == 0;
+		u.bOverrideLeftHandProneIK = next() % 3 == 0;
+		u.tracerType = next() % 3 ? nullptr : reinterpret_cast<TracerDef *>(&u);
+		u.enemyTracerType = next() % 3 ? nullptr : reinterpret_cast<TracerDef *>(&u.adsDofStart);
+		u.adsDofStart = float(next() % 3);
+		u.adsDofEnd = float(next() % 3);
+		u.effectOverrides = next();
+		u.soundOverrides = next();
+		for (auto &word : u.animationOverrides)
+			word = next();
+		u.viewFlashEffect = reinterpret_cast<const FxEffectDef *>(&u);
+		u.worldFlashEffect = reinterpret_cast<const FxEffectDef *>(&u.ikLeftHandOffset);
+		for (int j = 0; j < 12; ++j)
+			aliases[i][j] = (char)(i * 12 + j);
+		u.fireSound = &aliases[i][0];
+		u.fireSoundPlayer = &aliases[i][1];
+		u.fireLoopSound = &aliases[i][2];
+		u.fireLoopSoundPlayer = &aliases[i][3];
+		u.fireLoopEndSound = &aliases[i][4];
+		u.fireLoopEndSoundPlayer = &aliases[i][5];
+		u.fireStartSound = &aliases[i][6];
+		u.fireStopSound = &aliases[i][7];
+		u.fireStartSoundPlayer = &aliases[i][8];
+		u.fireStopSoundPlayer = &aliases[i][9];
+		u.fireLastSound = &aliases[i][10];
+		u.fireLastSoundPlayer = &aliases[i][11];
+	}
+	auto index = [&]() { return next() % 5 ? next() % 4 : (unsigned)ATTACHMENT_SILENCER; };
+	weapon.weaponIdx = seed % 256;
+	weapon.attachment1 = index();
+	weapon.attachment2 = index();
+	weapon.attachment3 = index();
+	variant.weapDef = &def;
+	variant.attachments = regular;
+	variant.attachmentUniques = specific;
+	variant.bUsingLeftHandProneIK = next() & 1;
+	variant.bIgnoreAttachments = next() % 5 == 0;
+	variant.iAttachments = next();
+	def.tracerType = reinterpret_cast<TracerDef *>(&def);
+	def.enemyTracerType = next() % 2 ? reinterpret_cast<TracerDef *>(&variant) : nullptr;
+	def.adsDofStart = -4.5f;
+	def.adsDofEnd = 19.3f;
+	bg_weaponVariantDefs[weapon.weaponIdx] = &variant;
+	reinterpret_cast<WeaponVariantDef **>(image + rva[7])[weapon.weaponIdx] = &variant;
+
+	using Tracer = TracerDef *(MS *)(Weapon, bool);
+	using Mask = void (MS *)(Weapon, int (*)[3]);
+	using Dof = void (MS *)(Weapon, float *, float *);
+	using Sound = unsigned int (MS *)(Weapon, const WeaponVariantDef *, eAttachmentOverrideSounds, const char *);
+	using Effect = const FxEffectDef *(MS *)(Weapon, const WeaponVariantDef *, eAttachmentOverrideEffects, const FxEffectDef *);
+	using IK = void (MS *)(Weapon, const float **, const float **);
+	if (reinterpret_cast<Tracer>(image + rva[0])(weapon, seed & 1) != BG_TracerType(weapon, seed & 1))
+		return 1;
+	int a[3] = {-1, -1, -1}, b[3] = {-1, -1, -1};
+	reinterpret_cast<Mask>(image + rva[1])(weapon, &a);
+	BG_GetAttachmentAnimationOverrideMask(weapon, &b);
+	if (memcmp(a, b, sizeof(a)))
+		return 2;
+	float x[2] = {}, y[2] = {};
+	reinterpret_cast<Dof>(image + rva[2])(weapon, x, x + 1);
+	BG_GetADSDofStartEnd(weapon, y, y + 1);
+	if (memcmp(x, y, sizeof(x)))
+		return 3;
+
+	const char *fallback = "default";
+	const auto sound = (eAttachmentOverrideSounds)(seed % NUM_ATTACHMENT_OVERRIDE_SOUNDS);
+	selected = nullptr;
+	unsigned id = reinterpret_cast<Sound>(image + rva[3])(weapon, &variant, sound, fallback);
+	const char *choice = selected;
+	selected = nullptr;
+	if (id != BG_GetOverriddenSound(weapon, &variant, sound, fallback) || selected != choice)
+		return 4;
+	const auto effect = (eAttachmentOverrideEffects)(seed % NUM_ATTACHMENT_OVERRIDE_EFFECTS);
+	const auto *flash = reinterpret_cast<const FxEffectDef *>(&variant);
+	if (reinterpret_cast<Effect>(image + rva[4])(weapon, &variant, effect, flash) !=
+	    BG_GetOverriddenEffect(weapon, &variant, effect, flash))
+		return 5;
+	for (int i = 0; i < 2; ++i)
+	{
+		const float *origPos = nullptr, *origRot = nullptr, *pos = nullptr, *rot = nullptr;
+		reinterpret_cast<IK>(image + rva[5 + i])(weapon, &origPos, &origRot);
+		(i ? BG_GetLeftHandProneIK : BG_GetLeftHandIK)(weapon, &pos, &rot);
+		if (origPos != pos || origRot != rot)
+			return 6 + i;
+	}
+	return 0;
+}

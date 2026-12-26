@@ -302,4 +302,168 @@ eAttachment BG_IsOverridingBaseWeaponAttachmentOffsets(Weapon weapon)
 			return uniques[i]->attachmentType;
 	return (eAttachment)0;
 }
+
+// 00977F90  bg_weapons_util.cpp:505 (140659940)
+TracerDef *BG_TracerType(Weapon weapon, bool friendly)
+{
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	TracerDef *tracer = !friendly && def->enemyTracerType ? def->enemyTracerType : def->tracerType;
+	WeaponAttachmentUnique *uniques[MAX_WEAPON_ATTACHMENTS];
+	BG_GetWeaponAttachmentUniques(weapon, uniques);
+	for (int i = 0; i < MAX_WEAPON_ATTACHMENTS && uniques[i]; ++i)
+	{
+		if (!friendly && uniques[i]->enemyTracerType)
+			return uniques[i]->enemyTracerType;
+		if (uniques[i]->tracerType)
+			return uniques[i]->tracerType;
+	}
+	return tracer;
+}
+
+// 00978110  bg_weapons_util.cpp:638 (140659A60). Empty slots contribute nothing, including the default unique.
+void BG_GetAttachmentAnimationOverrideMask(Weapon weapon, int (*overrideMask)[3])
+{
+	const WeaponVariantDef *variant = BG_GetWeaponVariantDef(weapon);
+	const unsigned indices[] = {weapon.attachment1, weapon.attachment2, weapon.attachment3};
+	for (int i = 0; i < 3; ++i)
+	{
+		(*overrideMask)[i] = 0;
+		for (unsigned index : indices)
+			if (index && variant->attachmentUniques[index])
+				(*overrideMask)[i] |= variant->attachmentUniques[index]->animationOverrides[i];
+	}
+}
+
+// 00978B80  bg_weapons_util.cpp:1243 (14065A9B0). Each end can come from a different attachment.
+void BG_GetADSDofStartEnd(Weapon weapon, float *start, float *end)
+{
+	const WeaponVariantDef *variant = BG_GetWeaponVariantDef(weapon);
+	*start = variant->weapDef->adsDofStart;
+	*end = variant->weapDef->adsDofEnd;
+	if (!variant->attachments[0])
+		return;
+	WeaponAttachmentUnique *uniques[MAX_WEAPON_ATTACHMENTS];
+	BG_GetWeaponAttachmentUniques(weapon, uniques);
+	const WeaponAttachmentUnique *base = variant->attachmentUniques[0];  // B0525
+	for (const WeaponAttachmentUnique *unique : uniques)
+	{
+		if (unique && unique->adsDofStart != base->adsDofStart)
+		{
+			*start = unique->adsDofStart;
+			break;
+		}
+	}
+	for (const WeaponAttachmentUnique *unique : uniques)
+	{
+		if (unique && unique->adsDofEnd != base->adsDofEnd)
+		{
+			*end = unique->adsDofEnd;
+			break;
+		}
+	}
+}
+
+unsigned int SND_FindAliasId(const char *name);
+
+// 00978C70  bg_weapons_util.cpp:1289 (14065AAF0)
+unsigned int BG_GetOverriddenSound(Weapon weapon, const WeaponVariantDef *variant, eAttachmentOverrideSounds sound,
+                                   const char *defaultSound)
+{
+	// The Store indexes these fields through the offset table at 1408E3138.
+	static const char *WeaponAttachmentUnique::*const fields[NUM_ATTACHMENT_OVERRIDE_SOUNDS] = {
+		&WeaponAttachmentUnique::fireSound, &WeaponAttachmentUnique::fireSoundPlayer,
+		&WeaponAttachmentUnique::fireLoopSound, &WeaponAttachmentUnique::fireLoopSoundPlayer,
+		&WeaponAttachmentUnique::fireLoopEndSound, &WeaponAttachmentUnique::fireLoopEndSoundPlayer,
+		&WeaponAttachmentUnique::fireStartSound, &WeaponAttachmentUnique::fireStopSound,
+		&WeaponAttachmentUnique::fireStartSoundPlayer, &WeaponAttachmentUnique::fireStopSoundPlayer,
+		&WeaponAttachmentUnique::fireLastSound, &WeaponAttachmentUnique::fireLastSoundPlayer,
+	};
+	const WeaponVariantDef *current = BG_GetWeaponVariantDef(weapon);
+	if (!variant->attachments[0] || current->bIgnoreAttachments)
+		return SND_FindAliasId(defaultSound);
+	const WeaponAttachmentUnique *base = variant->attachmentUniques[0];  // B0525
+	const unsigned mask = 1u << sound;
+	if (base->soundOverrides & mask)
+	{
+		// A silencer overrides even an earlier attachment in the weapon.
+		if ((!current->attachments[0] && (current->iAttachments & (1 << ATTACHMENT_SILENCER))) ||
+		    weapon.attachment1 == ATTACHMENT_SILENCER || weapon.attachment2 == ATTACHMENT_SILENCER ||
+		    weapon.attachment3 == ATTACHMENT_SILENCER)
+		{
+			const WeaponAttachmentUnique *silencer = variant->attachmentUniques[ATTACHMENT_SILENCER];
+			if (silencer && silencer != base && (silencer->soundOverrides & mask))
+				return SND_FindAliasId(silencer->*fields[sound]);
+		}
+		WeaponAttachmentUnique *uniques[MAX_WEAPON_ATTACHMENTS];
+		BG_GetWeaponAttachmentUniques(weapon, uniques);
+		for (const WeaponAttachmentUnique *unique : uniques)
+			if (unique && unique != base && (unique->soundOverrides & mask))
+				return SND_FindAliasId(unique->*fields[sound]);
+	}
+	return SND_FindAliasId(defaultSound);
+}
+
+// 00978EF0  bg_weapons_util.cpp:1383 (14065AC90)
+const FxEffectDef *BG_GetOverriddenEffect(Weapon weapon, const WeaponVariantDef *variant, eAttachmentOverrideEffects effect,
+                                          const FxEffectDef *defaultEffect)
+{
+	if (!variant->attachments[0])
+		return defaultEffect;
+	const WeaponAttachmentUnique *base = variant->attachmentUniques[0];  // B0525
+	const unsigned mask = 1u << effect;
+	if (base->effectOverrides & mask)
+	{
+		WeaponAttachmentUnique *uniques[MAX_WEAPON_ATTACHMENTS];
+		BG_GetWeaponAttachmentUniques(weapon, uniques);
+		for (const WeaponAttachmentUnique *unique : uniques)
+		{
+			if (unique && unique != base && (unique->effectOverrides & mask))
+				return effect == ATTACHMENT_OVERRIDE_EFFECT_VIEW_FLASH ? unique->viewFlashEffect : unique->worldFlashEffect;
+		}
+	}
+	return defaultEffect;
+}
+
+// 0097AB50  bg_weapons_util.cpp:2635 (14065CC80)
+void BG_GetLeftHandIK(Weapon weapon, const float **offset, const float **rotation)
+{
+	WeaponAttachmentUnique *uniques[MAX_WEAPON_ATTACHMENTS];
+	BG_GetWeaponAttachmentUniques(weapon, uniques);
+	for (int i = 0; i < MAX_WEAPON_ATTACHMENTS && uniques[i]; ++i)
+	{
+		if (uniques[i]->bOverrideLeftHandIK)
+		{
+			*offset = uniques[i]->ikLeftHandOffset.v;
+			*rotation = uniques[i]->ikLeftHandRotation.v;
+			return;
+		}
+	}
+	const WeaponVariantDef *variant = BG_GetWeaponVariantDef(weapon);
+	*offset = variant->ikLeftHandOffset.v;
+	*rotation = variant->ikLeftHandRotation.v;
+}
+
+// 0097ABD0  bg_weapons_util.cpp:2660 (14065CD90)
+void BG_GetLeftHandProneIK(Weapon weapon, const float **offset, const float **rotation)
+{
+	WeaponAttachmentUnique *uniques[MAX_WEAPON_ATTACHMENTS];
+	BG_GetWeaponAttachmentUniques(weapon, uniques);
+	for (int i = 0; i < MAX_WEAPON_ATTACHMENTS && uniques[i]; ++i)
+	{
+		if (uniques[i]->bOverrideLeftHandProneIK)
+		{
+			*offset = uniques[i]->ikLeftHandProneOffset.v;
+			*rotation = uniques[i]->ikLeftHandProneRotation.v;
+			return;
+		}
+	}
+	const WeaponVariantDef *variant = BG_GetWeaponVariantDef(weapon);
+	if (variant->bUsingLeftHandProneIK)
+	{
+		*offset = variant->ikLeftHandProneOffset.v;
+		*rotation = variant->ikLeftHandProneRotation.v;
+	}
+	else
+		BG_GetLeftHandIK(weapon, offset, rotation);
+}
 #endif

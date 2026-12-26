@@ -163,6 +163,39 @@ int BG_GetAmmoNotInClip(const playerState_s *ps, Weapon weapon);  // inlined
 int PM_WeaponClipEmpty(playerState_s *ps);                        // inlined
 
 // bg_weapons_util.cpp
+enum eAttachmentOverrideEffects
+{
+	ATTACHMENT_OVERRIDE_EFFECT_VIEW_FLASH,
+	ATTACHMENT_OVERRIDE_EFFECT_WORLD_FLASH,
+	NUM_ATTACHMENT_OVERRIDE_EFFECTS
+};
+
+enum eAttachmentOverrideSounds
+{
+	ATTACHMENT_OVERRIDE_SOUND_FIRE,
+	ATTACHMENT_OVERRIDE_SOUND_FIRE_PLAYER,
+	ATTACHMENT_OVERRIDE_SOUND_FIRE_LOOP,
+	ATTACHMENT_OVERRIDE_SOUND_FIRE_LOOP_PLAYER,
+	ATTACHMENT_OVERRIDE_SOUND_FIRE_LOOP_END,
+	ATTACHMENT_OVERRIDE_SOUND_FIRE_LOOP_END_PLAYER,
+	ATTACHMENT_OVERRIDE_SOUND_FIRE_START,
+	ATTACHMENT_OVERRIDE_SOUND_FIRE_STOP,
+	ATTACHMENT_OVERRIDE_SOUND_FIRE_START_PLAYER,
+	ATTACHMENT_OVERRIDE_SOUND_FIRE_STOP_PLAYER,
+	ATTACHMENT_OVERRIDE_SOUND_FIRE_LAST,
+	ATTACHMENT_OVERRIDE_SOUND_FIRE_LAST_PLAYER,
+	NUM_ATTACHMENT_OVERRIDE_SOUNDS
+};
+
+TracerDef *BG_TracerType(Weapon weapon, bool friendly);
+void BG_GetAttachmentAnimationOverrideMask(Weapon weapon, int (*overrideMask)[3]);
+void BG_GetADSDofStartEnd(Weapon weapon, float *start, float *end);
+unsigned int BG_GetOverriddenSound(Weapon weapon, const WeaponVariantDef *variant, eAttachmentOverrideSounds sound,
+                                   const char *defaultSound);
+const FxEffectDef *BG_GetOverriddenEffect(Weapon weapon, const WeaponVariantDef *variant, eAttachmentOverrideEffects effect,
+                                          const FxEffectDef *defaultEffect);
+void BG_GetLeftHandIK(Weapon weapon, const float **offset, const float **rotation);
+void BG_GetLeftHandProneIK(Weapon weapon, const float **offset, const float **rotation);
 bool BG_IsSharedAmmo(Weapon weapon);
 bool BG_IsSegmentedReload(Weapon weapon);
 float BG_GetMMSMaxDist(Weapon weapon);

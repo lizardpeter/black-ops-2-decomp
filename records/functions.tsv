@@ -6053,3 +6053,17 @@ t6sp_msstore	1404D1620	matches	src/clientscript/cscr_stringlist_store.cpp	SL_Get
 t6sp_msstore	1404D16E0	matches	src/clientscript/cscr_stringlist_store.cpp	SL_GetStringForVector; the same code as Store MP 14050B760 (tools/match/twins.py)
 t6sp_msstore	1405EB1F0	matches	src/gfx_d3d/r_model_lighting_sample.cpp	R_ConvertModelLightingSample; the same code as Store MP 140746780 (tools/match/twins.py)
 t6sp_msstore	1406053B0	matches	src/gfx_d3d/rb_dof_equation_store.cpp	RB_GetSceneDepthOfFieldEquation; the same code as Store MP 1407607E0 (tools/match/twins.py)
+t6mp_msstore	140659940	matches	src/bgame/bg_weapons_util_store.cpp	BG_TracerType; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	140659A60	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetAttachmentAnimationOverrideMask; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065A9B0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetADSDofStartEnd; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065AAF0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetOverriddenSound; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065AC90	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetOverriddenEffect; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065CC80	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetLeftHandIK; tests/replay/verify_weapon_overrides.py
+t6mp_msstore	14065CD90	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetLeftHandProneIK; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	140657030	matches	src/bgame/bg_weapons_util_store.cpp	BG_TracerType; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	140657150	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetAttachmentAnimationOverrideMask; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	1406580A0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetADSDofStartEnd; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	1406581E0	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetOverriddenSound; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	140658380	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetOverriddenEffect; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	14065A370	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetLeftHandIK; tests/replay/verify_weapon_overrides.py
+t6zm_msstore	14065A480	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetLeftHandProneIK; tests/replay/verify_weapon_overrides.py
