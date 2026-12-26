@@ -6305,3 +6305,9 @@ t6zm_msstore	14080BC20	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBuff
 t6zm_msstore	14080C0A0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteString; tests/replay/verify_bd_byte_buffer_write.py
 t6zm_msstore	14080BB50	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteArrayStart; tests/replay/verify_bd_byte_buffer_write.py
 t6zm_msstore	14080AF90	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferArrayEnd; tests/replay/verify_bd_byte_buffer_write.py
+t6mp_msstore	14050CD30	matches	src/clientscript/cscr_variable_threads_store.cpp	Scr_KillThread; tests/replay/verify_cscr_variable_threads.py
+t6mp_msstore	14050FEE0	matches	src/clientscript/cscr_variable_threads_store.cpp	Scr_FreeEntityNum; tests/replay/verify_cscr_variable_threads.py
+t6mp_msstore	14050FFE0	matches	src/clientscript/cscr_variable_threads_store.cpp	Scr_FreeEntityList; tests/replay/verify_cscr_variable_threads.py
+t6zm_msstore	14050DEC0	matches	src/clientscript/cscr_variable_threads_store.cpp	Scr_KillThread; tests/replay/verify_cscr_variable_threads.py
+t6zm_msstore	140511070	matches	src/clientscript/cscr_variable_threads_store.cpp	Scr_FreeEntityNum; tests/replay/verify_cscr_variable_threads.py
+t6zm_msstore	140511170	matches	src/clientscript/cscr_variable_threads_store.cpp	Scr_FreeEntityList; tests/replay/verify_cscr_variable_threads.py
