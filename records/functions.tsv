@@ -6380,3 +6380,9 @@ t6mp_msstore	140622EC0	matches	src/bgame/bg_misc_store.cpp	EncodeShieldPosToSegm
 t6zm_msstore	140621840	matches	src/bgame/bg_misc_store.cpp	BG_SetShellShockParmsFromDvars; tests/replay/verify_shellshock.py
 t6zm_msstore	140622300	matches	src/bgame/bg_misc_store.cpp	BG_GetMaxSprintTime; tests/replay/verify_shellshock.py
 t6zm_msstore	140622720	matches	src/bgame/bg_misc_store.cpp	EncodeShieldPosToSegment; tests/replay/verify_shellshock.py
+t6mp_msstore	14051A0D0	matches	src/clientscript/cscr_vm_archive_store.cpp	VM_ArchiveStack; tests/replay/verify_cscr_vm_archive.py
+t6mp_msstore	14051A260	matches	src/clientscript/cscr_vm_archive_store.cpp	Scr_AddLocalVars; tests/replay/verify_cscr_vm_archive.py
+t6mp_msstore	14051A2F0	matches	src/clientscript/cscr_vm_archive_store.cpp	VM_UnarchiveStack; tests/replay/verify_cscr_vm_archive.py
+t6zm_msstore	14051B260	matches	src/clientscript/cscr_vm_archive_store.cpp	VM_ArchiveStack; tests/replay/verify_cscr_vm_archive.py
+t6zm_msstore	14051B3F0	matches	src/clientscript/cscr_vm_archive_store.cpp	Scr_AddLocalVars; tests/replay/verify_cscr_vm_archive.py
+t6zm_msstore	14051B480	matches	src/clientscript/cscr_vm_archive_store.cpp	VM_UnarchiveStack; tests/replay/verify_cscr_vm_archive.py

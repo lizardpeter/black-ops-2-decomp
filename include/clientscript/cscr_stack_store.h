@@ -15,6 +15,10 @@ struct VariableStackBuffer
 };
 static_assert(__builtin_offsetof(VariableStackBuffer, buf) == 20, "VariableStackBuffer (Store)");
 
+VariableStackBuffer *VM_ArchiveStack(scriptInstance_t inst, VariableValue *top, VariableValue *startTop,
+                                     unsigned char *pos, unsigned int localVarCount, unsigned int *localId);
+int Scr_AddLocalVars(scriptInstance_t inst, unsigned int localId);
+void VM_UnarchiveStack(scriptInstance_t inst, unsigned int startLocalId, const VariableStackBuffer *stackValue);
 void Scr_CancelWaittill(scriptInstance_t inst, unsigned int startLocalId);
 void VM_TrimStack(scriptInstance_t inst, unsigned int startLocalId, VariableStackBuffer *stackValue, bool fromEndon);
 #endif
