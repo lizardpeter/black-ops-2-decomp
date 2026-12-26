@@ -4,7 +4,7 @@
   millisecond clock has moved; it never sleeps past the deadline (the timer is given at most the time left less a
   half-millisecond spin); the event loop runs at least once a millisecond while waiting.
 - The next deadline is one period (1 / com_maxfps, capped by the server's limit) after this one was due, or after now
-  when this frame is more than a period late; no cap (0) means no deadline.
+  when this frame is more than a period late; no cap (0) also cancels an outstanding deadline.
 - After the wait the frame is the original's: with the same msec, the same calls and the same writes.
 """
 import struct
@@ -173,10 +173,10 @@ def check_wait_ends_at_its_deadline(ctx):
                     end = T["end"]
                     assert end // 1000 > frame_ms, f"{maxfps}/{lead_us}: ended before the millisecond clock moved"
                     events = [t for e, t, *_ in T["log"] if e == "events"]
-                    effective = deadline if maxfps or lead_us <= 0 else deadline
+                    effective = deadline if maxfps else us0
                     start = max(effective, us0, (frame_ms + 1) * 1000)  # the deadline, or the clock's next millisecond
                     assert end >= effective, f"{maxfps}/{lead_us}: ended at {end - deadline} us"
-                    assert end - start <= 260, f"{maxfps}/{lead_us}: {end - start} us late"
+                    assert end - start <= 55, f"{maxfps}/{lead_us}: {end - start} us late"
                     if moved:
                         assert end - max(effective, us0) <= 3, f"{maxfps}/{lead_us}: {end - effective} us late"
                     gaps = [b - a for a, b in zip(events, events[1:])]
@@ -191,7 +191,7 @@ def check_wait_ends_at_its_deadline(ctx):
                     nxt = struct.unpack("<q", read(got[2], dll["s_nextFrame"], 8, struct.pack("<q", deadline * 10)))[0]
                     # the last counter read (the one the wait ended on) may be a microsecond before T["end"]
                     assert abs(nxt - want_next) <= 20, f"{maxfps}/{lead_us}: next {nxt}, expected {want_next}"
-                    if timer and lead_us > 600 and frequency_known:
+                    if maxfps and timer and lead_us > 600 and frequency_known:
                         assert any(e[0] == "wait" for e in T["log"]), f"{maxfps}/{lead_us}: never slept on the timer"
                     checked += 1
     assert checked > 300, checked
@@ -253,4 +253,19 @@ def check_rest_of_frame_is_the_original(ctx):
     assert ran > 100, ran
 
 
-CHECKS = [check_wait_ends_at_its_deadline, check_rest_of_frame_is_the_original]
+def check_rollover(ctx):
+    ctx.imports(IMPORTS)
+    fk, ob = ctx.hooks(FAKES), ctx.hooks(cf.SEEN_ALL)
+    for before in (0x7fffffff, -100, -1):
+        for index in (2147483645, 2147483646, 2147483647):
+            p = base_params(0, before, ((before + 1) & 0xffffffff) * 1000)
+            p.update(index=index, sinceLast=0)
+            got = ctx.m.call(ctx.enhanced("Com_Frame_Try_Block_Function"), [], "void",
+                             setup_for(ctx, p, 0, 1, 1), fk, ob)
+            assert not isinstance(got[0], str), got[0]
+            assert T["sleeps"] == 0 and "end" in T
+            raw = read(got[2], cf.G["com_lastFrameIndex"], 4, struct.pack("<i", index))
+            assert struct.unpack("<i", raw)[0] == (index + 1) % 3
+
+
+CHECKS = [check_rollover, check_wait_ends_at_its_deadline, check_rest_of_frame_is_the_original]

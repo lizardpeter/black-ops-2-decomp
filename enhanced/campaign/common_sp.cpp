@@ -158,7 +158,7 @@ static void RunQueuedCalls()
 			call->func(call->arg);
 			call->pending = false;
 		}
-		if (Sys_Milliseconds() - start >= 10)
+		if ((unsigned)Sys_Milliseconds() - (unsigned)start >= 10u)
 			break;
 	}
 	InterlockedDecrement(&g_dvarCritSect.readCount);
@@ -166,7 +166,7 @@ static void RunQueuedCalls()
 
 static void RunOnlineTasks()
 {
-	if (store_143ED0528 && !store_143E039FF && Sys_Milliseconds() - store_143ED03D4 >= 30000)
+	if (store_143ED0528 && !store_143E039FF && (int)((unsigned)Sys_Milliseconds() - (unsigned)store_143ED03D4) >= 30000)
 	{
 		store_143E039FF = true;
 		StoreFrameTask *task = (StoreFrameTask *)operator new(sizeof(StoreFrameTask));
@@ -230,8 +230,9 @@ void Com_Frame_Try_Block_Function()
 	int minMsec = maxFps > 0 ? 1000 / maxFps : 1;
 	if (!minMsec)
 		minMsec = 1;
-	const int index = com_lastFrameIndex % 3;
-	com_lastFrameIndex++;
+	const int index = (int)((unsigned)com_lastFrameIndex % 3u);
+	// B0904: restart at the same phase before signed overflow (2147483646 % 3 == 0).
+	com_lastFrameIndex = (unsigned)com_lastFrameIndex >= 2147483645u ? (index + 1) % 3 : com_lastFrameIndex + 1;
 	int msec = Com_FrameWaitPrecise(maxFps);
 	const long long frameStart = FrameTiming_Now();
 	float frameSec;
@@ -277,11 +278,10 @@ void Com_Frame_Try_Block_Function()
 		}
 		const int previous = store_1444BA284;
 		store_1444BA284 = Sys_Milliseconds();
-		if (store_1444BA284 - previous > 33 && previous)
+		if ((unsigned)store_1444BA284 - (unsigned)previous > 33u && previous)
 			sub_1403B6FA0(0, 3000, "code_warning_fps");
 	}
-	while (Sys_Milliseconds() - store_1427F1B58 < 0)
-		Sleep(1);
+	// B0904: store_1427F1B58 holds a duration. P0006 already paced this frame.
 	FrameTiming_Add(FRAME_TIMING_MAIN_FRAME, frameStart);
 	FrameTiming_EndFrame();
 	Renderer_FrameDone();  // Retire the startup marker after 30 frames, as in MP and Zombies.

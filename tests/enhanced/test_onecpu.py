@@ -243,7 +243,9 @@ def expected_line(st):
         avg = trunc_div(trunc_div(total * 100000, freq), frames) if frames else 0
         mx = st["totals"][i][2] * 100000 // freq
         out += f" | {name} {number(avg)} ({'frame max ' if i == 0 else 'max '}{number(mx)})"
-    return out + "\r\n"
+    # These isolated reporting calls start with an empty history at counter zero.
+    assert now >= freq
+    return out + " | cpu interval ms p50/p95/p99/p99.9 >555 >555 >555 >555\r\n"
 
 
 def base_state(r):

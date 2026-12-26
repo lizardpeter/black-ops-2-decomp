@@ -17,7 +17,7 @@
 // P0009: before that, unless r_renderOverlap is set, the frame waits until the render thread has finished the last
 // frame (Sys_WaitRenderer, the wait the original makes only when it hands the next frame over), so only one frame is
 // on the CPU at a time (enhanced/qcommon/frame_timing.cpp); the frame's stages are timed for com_frameTiming.
-// Everything else is the original's (src/qcommon/common.cpp: Com_FrameAfterWait, Com_FrameClient). Store build only.
+// B0904: avoid signed clock and history rollover at the frame boundary. Store build only.
 #ifdef T6_STORE
 #define T6_SOURCE "qcommon/common.cpp"
 
@@ -44,7 +44,6 @@ void sub_1403A2FF0(LocalClientNum_t localClientNum);
 void Com_EventLoop();
 int Com_FrameMaxFps();
 bool Com_FrameAfterWait(LocalClientNum_t localClientNum, int minMsec, int index, int msec, int *clientMsec);
-void Com_FrameClient(int msec);
 
 static long long s_qpcFrequency;    // performance counter ticks per second (0 until the first frame)
 static long long s_nextFrame;       // the counter when the next frame may start
@@ -99,13 +98,17 @@ int Com_FrameWaitPrecise(int maxFps)
 	}
 	long long period = maxFps > 0 ? s_qpcFrequency / maxFps : 0;
 	long long millisecond = s_qpcFrequency / 1000;
+	// Switching to uncapped must not serve out the previous cap's outstanding deadline.
+	if (!period)
+		s_nextFrame = 0;
 	for (;;)
 	{
 		Com_EventLoop();
 		int now = Sys_Milliseconds();
-		if (now - com_frameTime < 0)
-			com_frameTime = now;
-		int msec = now - com_frameTime;
+		const unsigned elapsed = (unsigned)now - (unsigned)com_frameTime;
+		if (elapsed > 0x7fffffffu)
+			com_frameTime = now;  // clock reset, not a forward wrap
+		int msec = elapsed <= 0x7fffffffu ? (int)elapsed : 0;
 		long long qpc = Com_Qpc();
 		if (msec >= 1 && qpc >= s_nextFrame)
 		{
@@ -114,7 +117,11 @@ int Com_FrameWaitPrecise(int maxFps)
 			com_frameTime = now;
 			return msec;
 		}
-		long long wait = msec < 1 ? millisecond / 4 : s_nextFrame - qpc;  // the clock's next tick, or the deadline
+		long long wait = s_nextFrame - qpc;
+		// Once the deadline has passed, check the clock at most 50 us apart. Avoid a
+		// blind quarter-millisecond spin across the deadline on fast frames.
+		if (wait <= 0)
+			wait = millisecond / 20;
 		if (wait > millisecond)
 			wait = millisecond;  // the event loop at least once a millisecond
 		Com_SleepTicks(wait);
@@ -125,6 +132,88 @@ int Com_FrameWaitPrecise(int maxFps)
 #ifdef T6_STORE_ZM
 void Content_UpdateUnreleasedPack();  // P0150, enhanced/qcommon/content_store.cpp
 #endif
+
+#include "universal/dvar.h"
+#include "universal/win_common.h"
+#include "win32/win_gamepad.h"
+#include "win32/win_local.h"
+
+// B0904: same client work as src Com_FrameClient, without its trailing Sleep loop.
+// The value assigned by Com_FrameAfterWait is a duration, not a clock deadline.
+// A negative Sys_Milliseconds() could leave that loop asleep for almost 25 days.
+void sub_140473AB0();
+void VCS_Frame();
+void sub_1401AE430(LocalClientNum_t localClientNum, int msec);
+int sub_140430860();
+void sub_1404071C0(LocalClientNum_t localClientNum, int value);
+void sub_1400C7720(int msec);
+void sub_140498A50(ControllerIndex_t controllerIndex);
+void sub_1403B6FA0(int arg, int msec, const char *name);
+extern int store_140E61798;
+extern bool store_140A5AAAB;
+extern bool store_1443C561D[][0xB0];  // a flag per controller, set once under CRITSECT_AUDIO_PHYSICS
+extern bool store_1443C56DD;
+extern unsigned long long store_143ED9A18[];
+extern int store_142155E08;
+extern int store_1444BA284;        // com_statmon: the previous frame's time
+extern unsigned int store_142161684;
+extern const dvar_t *com_statmon;
+extern const dvar_t *cl_paused;
+void Cbuf_Execute(LocalClientNum_t localClientNum, ControllerIndex_t controllerIndex);
+void SCR_UpdateScreen();
+
+static void Com_FrameClientEnhanced(int msec)
+{
+	Com_EventLoop();
+	Cbuf_Execute(LOCAL_CLIENT_0, Com_LocalClient_GetControllerIndex(LOCAL_CLIENT_0));
+	sub_140473AB0();
+	VCS_Frame();
+	sub_1401AE430(LOCAL_CLIENT_0, msec);
+	store_142161684 &= ~2u;
+	LocalClientNum_t primary = Com_LocalClients_GetPrimary();
+	if (!(store_140E61798 & ~2))
+	{
+		int value = sub_140430860();
+		if (value < 0)
+			value = 1;
+		if (Sys_TryEnterCriticalSection(CRITSECT_AUDIO_PHYSICS))
+		{
+			ControllerIndex_t controller = Com_LocalClient_GetControllerIndex(primary);
+			bool *done = store_140A5AAAB ? &store_1443C56DD : &store_1443C561D[controller][0];
+			if (!*done)
+			{
+				sub_1404071C0(primary, value);
+				if (value == 16)
+					store_143ED9A18[controller] |= 2;
+				*done = true;
+			}
+			Sys_LeaveCriticalSection(CRITSECT_AUDIO_PHYSICS);
+		}
+	}
+	sub_1400C7720(msec);
+	SCR_UpdateScreen();
+	int paused = Dvar_GetInt(cl_paused);
+	ControllerIndex_t controller0 = Com_LocalClient_GetControllerIndex(LOCAL_CLIENT_0);
+	if (controller0 != INVALID_CONTROLLER_PORT)
+	{
+		if (store_140E61798 == 10 && !paused)
+			sub_140498A50(controller0);
+		else
+			GPad_StopRumbles(controller0);
+	}
+	if (Dvar_GetBool(com_statmon))
+	{
+		if (store_142155E08)
+		{
+			sub_1403B6FA0(1, 3000, "code_warning_file");
+			store_142155E08 = 0;
+		}
+		int previous = store_1444BA284;
+		store_1444BA284 = Sys_Milliseconds();
+		if ((int)((unsigned)store_1444BA284 - (unsigned)previous) > 33 && previous)
+			sub_1403B6FA0(0, 3000, "code_warning_fps");
+	}
+}
 
 // src: Store 1403A4010 Com_Frame_Try_Block_Function. Enhanced: the wait (Com_FrameWaitPrecise), and before the client
 // reads its input the wait for the render thread (P0009) and the frame-latency wait (P0007); the stage timing.
@@ -147,8 +236,9 @@ void Com_Frame_Try_Block_Function()
 		if (!minMsec)
 			minMsec = 1;
 	}
-	int index = com_lastFrameIndex % 3;
-	com_lastFrameIndex++;
+	int index = (int)((unsigned)com_lastFrameIndex % 3u);
+	// B0904: restart at the same phase before signed overflow (2147483646 % 3 == 0).
+	com_lastFrameIndex = (unsigned)com_lastFrameIndex >= 2147483645u ? (index + 1) % 3 : com_lastFrameIndex + 1;
 	int msec = Com_FrameWaitPrecise(maxFps);
 	long long frameStart = FrameTiming_Now();
 	int clientMsec;
@@ -166,7 +256,7 @@ void Com_Frame_Try_Block_Function()
 		R_VkFrameStart();  // P0166: the low latency modes' wait (the Vulkan renderer's, in place of P0007's)
 #endif
 		FrameTiming_Add(FRAME_TIMING_WAIT_DISPLAY, start);
-		Com_FrameClient(clientMsec);
+		Com_FrameClientEnhanced(clientMsec);
 	}
 	FrameTiming_Add(FRAME_TIMING_MAIN_FRAME, frameStart);
 	FrameTiming_EndFrame();

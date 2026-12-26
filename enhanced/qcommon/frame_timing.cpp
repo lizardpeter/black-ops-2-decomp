@@ -100,7 +100,7 @@ void FrameTiming_Add(FrameTimingStage stage, long long start)
 // ---- the log line ---------------------------------------------------------------------------------------------------
 struct FrameTimingLine
 {
-	char text[768];
+	char text[1024];
 	int length;
 
 	void Add(const char *s)
@@ -164,6 +164,56 @@ static const char *const s_stageNames[FRAME_TIMING_COUNT] = {"main", "wait rende
 #endif
 };
 
+// End-to-end CPU frame intervals include the limiter and both queue waits. Main thread only.
+// Nearest ranks, rounded up to 10 us through 5 ms, 100 us through 55 ms and 1 ms through
+// 555 ms. Keep long stalls visible. No additional clock reads, sorting or allocation.
+struct FrameIntervals
+{
+	unsigned bins[1502];
+	unsigned samples;
+	long long previous;
+
+	void Record(long long now)
+	{
+		long long elapsed = now - previous;
+		previous = now;
+		if (elapsed < 0)
+			return;
+		long long h = elapsed > s_frequency ? 100000 : (elapsed * 100000 + s_frequency - 1) / s_frequency;
+		unsigned i = h <= 500 ? (unsigned)h : h <= 5500 ? 500 + (unsigned)(h - 500 + 9) / 10 :
+		             h <= 55500 ? 1000 + (unsigned)(h - 5500 + 99) / 100 : 1501;
+		++bins[i];
+		++samples;
+	}
+
+	void Finish(FrameTimingLine *line)
+	{
+		const unsigned ranks[] = {(samples * 50 + 99) / 100, (samples * 95 + 99) / 100,
+		                          (samples * 99 + 99) / 100, (samples * 999 + 999) / 1000};
+		unsigned cumulative = 0, next = 0;
+		if (line && samples)
+			line->Add(" | cpu interval ms p50/p95/p99/p99.9");
+		for (unsigned i = 0; i <= 1501 && cumulative < samples; ++i)
+		{
+			cumulative += bins[i];
+			bins[i] = 0;
+			while (line && next < 4 && cumulative >= ranks[next])
+			{
+				if (i == 1501)
+					line->Add(" >555");
+				else
+				{
+					line->Add(" ");
+					line->AddNumber(i <= 500 ? i : i <= 1000 ? 500 + (i - 500) * 10 : 5500 + (i - 1000) * 100);
+				}
+				++next;
+			}
+		}
+		samples = 0;
+	}
+};
+static FrameIntervals s_intervals;
+
 static void FrameTiming_WriteLine(long long now)
 {
 	long long counts[FRAME_TIMING_COUNT], ticks[FRAME_TIMING_COUNT], max[FRAME_TIMING_COUNT];
@@ -209,6 +259,7 @@ static void FrameTiming_WriteLine(long long now)
 		line.AddNumber(frames ? count * 100 / frames : 0);
 	}
 #endif
+	s_intervals.Finish(&line);
 	line.Add("\r\n");
 	DWORD written;
 	WriteFile(s_log, line.text, (DWORD)line.length, &written, 0);
@@ -247,15 +298,20 @@ void FrameTiming_EndFrame()
 			s_reported[i][1] = s_totals[i].count;
 			InterlockedExchange64(&s_totals[i].max, 0);
 		}
+		s_intervals.Finish(nullptr);
+		s_intervals.previous = now;
 		s_lastLine = now;
 		if (!s_firstLine)
 			s_firstLine = now;
 		return;
 	}
+	s_intervals.Record(now);
 	if (now - s_lastLine < s_frequency)
 		return;
 	if (FrameTiming_OpenLog())
 		FrameTiming_WriteLine(now);
+	else
+		s_intervals.Finish(nullptr);
 	s_lastLine = now;
 }
 #endif
