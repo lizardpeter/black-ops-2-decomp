@@ -19,10 +19,16 @@ enum
 	// playerState_s.weaponstate, further states (see bg_pmove_store.h)
 	WEAPON_RELOAD_START = 0xD,
 	WEAPON_RELOAD_END = 0xF,
+	WEAPONSTATE_OFFHAND_PREPARE = 0x17,
+	WEAPONSTATE_OFFHAND_DETONATE = 0x19,
 	WEAPONSTATE_OFFHAND_START = 0x18,    // as PM_Weapon_OffHandStart leaves it
 	WEAPONSTATE_OFFHAND_HOLDUSE = 0x1B,  // as PM_Weapon_OffHand_HoldUse leaves it
 	WEAPONSTATE_OFFHAND_END = 0x1D,      // as PM_Weapon_OffHandEnd leaves it
+	WEAPONSTATE_RIOTSHIELD_PREPARE = 0x1E,
+	WEAPONSTATE_SPRINT_IN = 0x24,
+	WEAPONSTATE_SPRINT_OUT = 0x26,
 	WEAPONSTATE_SPRINT_LAST = 0x26,      // 0x1E to 0x26: the riot shield, detonating and sprinting
+	WEAPONSTATE_DTP_LOOP = 0x32,
 	WEAPONSTATE_DTP_FIRST = 0x31,        // 0x31 to 0x33: diving to prone
 	WEAPONSTATE_DTP_LAST = 0x33,
 	WEAPONSTATE_CRAWL_IN = 0x3B,  // 0x3B to 0x3F: starting to crawl and crawling each way
@@ -31,10 +37,20 @@ enum
 	WEAPONSTATE_CRAWL_OUT = 0x40,
 
 	// playerState_s.weapAnim without its toggle bit (weapAnimNumber_t)
+	WEAP_FORCE_IDLE = 0x1,
 	WEAP_ATTACK = 0x2,
 	WEAP_DROP = 0xE,
 	WEAP_QUICK_RAISE = 0x1A,
 	WEAP_EMPTY_RAISE = 0x1C,
+	WEAP_ALTSWITCHTO = 0x18,
+	WEAP_SPRINT_IN = 0x1D,
+	WEAP_SPRINT_OUT = 0x1F,
+	WEAP_SPRINT_EMPTY_IN = 0x20,
+	WEAP_SPRINT_EMPTY_OUT = 0x22,
+	WEAP_HOLD_FIRE = 0x29,
+	WEAP_DETONATE = 0x2A,
+	WEAP_DTP_LOOP = 0x30,
+	WEAP_DTP_EMPTY_LOOP = 0x33,
 	WEAP_CRAWL_IN = 0x38,
 	WEAP_CRAWL_OUT = 0x3D,
 	WEAP_CRAWL_EMPTY_IN = 0x3E,
@@ -66,10 +82,16 @@ enum
 	OFFHAND_CLASS_FRAG_GRENADE = 1,   // WeaponDef.offhandClass (OffhandClass)
 	OFFHAND_CLASS_SMOKE_GRENADE = 2,
 	OFFHAND_CLASS_FLASH_GRENADE = 3,
+	OFFHAND_CLASS_GEAR = 4,
+	OFFHAND_SLOT_EQUIPMENT = 3,
 	PLAYER_OFFHAND_SECONDARY_SMOKE = 0,
 	PLAYER_OFFHAND_SECONDARY_FLASH = 1,
 	PERK_SCAVENGER = 0x35,
+	PERK_SPRINTRECOVERY = 0x39,
 	EV_RELOAD_ADDAMMO = 0x17,
+	EV_PREP_OFFHAND = 0x2F,
+	EV_PREP_RIOTSHIELD = 0x32,
+	EV_DETONATE = 0x6C,
 	EV_CANNOTPLANT = 0xD5,            // entity_event_t
 	PMF_PRONE = 0x1,                  // playerState_s.pm_flags
 	PMF_THROWING = 0x200,             // descriptive: PM_Weapon_OffHandEnd clears it
@@ -96,6 +118,8 @@ enum scriptAnimEventTypes_t
 {
 	ANIM_ET_FIREWEAPON = 2,
 	ANIM_ET_DROPWEAPON = 5,
+	ANIM_ET_RAISEWEAPON = 6,
+	ANIM_ET_PRIME_GRENADE = 0x24,
 };
 
 // A flame thrower's stream and effects. Only what the weapon loader looks at.
@@ -189,6 +213,15 @@ bool BurstFirePending(playerState_s *ps);
 bool PM_Weapon_BurstFireWaitingForTriggerRelease(pmove_t *pm, const WeaponDef *weapDef, Weapon weapon, int weaponstate);
 bool PM_Weapon_IsHoldingGrenade(pmove_t *pm);
 bool PM_WeaponAllowPlant(pmove_t *pm, Weapon weapon, bool predict);
+void PM_Weapon_MeleeEnd(playerState_s *ps, int leftGun);
+void PM_Weapon_CheckForDeployRiotshield(pmove_t *pm, pml_t *pml);
+void PM_Weapon_OffHandPrepare(pmove_t *pm, pml_t *pml);
+void PM_Weapon_CheckForGrenadeThrowCancel(pmove_t *pm);
+void PM_Detonate(playerState_s *ps, int delayedAction);
+void Sprint_State_Raise(playerState_s *ps);
+void Sprint_State_Drop(playerState_s *ps);
+void Dtp_State_Loop(playerState_s *ps);
+bool Crawl_Set_Direction(pmove_t *pm, int delayedAction);
 void PM_Weapon_OffHandStart(pmove_t *pm, pml_t *pml);
 void PM_Weapon_OffHandEnd(playerState_s *ps);
 void PM_Weapon_OffHand_HoldUse(pmove_t *pm, pml_t *pml);

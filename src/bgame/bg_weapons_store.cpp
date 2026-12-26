@@ -12,6 +12,7 @@
 #include <emmintrin.h>
 #include <string.h>
 
+extern const dvar_t *perk_sprintRecoveryMultiplier;
 extern const dvar_t *perk_weapReloadMultiplier;
 extern const dvar_t *perk_weapRateMultiplier;
 extern const dvar_t *perk_weapSwitchMultiplier;
@@ -872,6 +873,211 @@ static bool IsShootingOrMelee(int weaponstate)
 	return (weaponstate >= WEAPONSTATE_FIRING && weaponstate <= WEAPONSTATE_RECHAMBERING) ||
 	       (weaponstate >= WEAPONSTATE_MELEE_INIT && weaponstate <= WEAPONSTATE_MELEE_END) ||
 	       weaponstate == WEAPONSTATE_CONTINUOUS_FIRE;
+}
+
+// 009665B0 and 0096C3E0 both inline PM_Weapon_Idle.
+static void PM_Weapon_Idle(playerState_s *ps)
+{
+	ps->weapFlags &= ~(long long)PWF_USING_OFFHAND;
+	ps->pm_flags &= ~PMF_THROWING;
+	ps->weaponTime = ps->weaponDelay = ps->weaponTimeLeft = ps->weaponDelayLeft = 0;
+	ps->weaponstate = ps->weaponstateLeft = WEAPONSTATE_READY;
+	PM_StartWeaponAnimBothGuns(ps, 0);
+}
+
+// 0096C3E0  bg_weapons.cpp:4975 (14064CCA0)
+void PM_Weapon_MeleeEnd(playerState_s *ps, int leftGun)
+{
+	const WeaponDef *def = BG_GetWeaponDef(ps->weapon);
+	if (!BG_IsUseAsMeleeWeapon(ps->weapon) && def != BG_GetWeaponDef(ps->meleeWeapon))
+	{
+		(leftGun ? ps->weaponstateLeft : ps->weaponstate) = WEAPONSTATE_MELEE_END;
+		(leftGun ? ps->weaponTimeLeft : ps->weaponTime) = def->quickRaiseTime;
+		(leftGun ? ps->weaponDelayLeft : ps->weaponDelay) = 0;
+		if (ps->waterlevel < 4)
+			PM_StartWeaponAnim(ps, WEAP_QUICK_RAISE);
+		if (ps->pm_flags & PMF_PRONE)
+			ps->pm_flags |= PMF_THROWING;
+	}
+	else if (BG_IsDualWield(ps->weapon))
+	{
+		(leftGun ? ps->weaponstateLeft : ps->weaponstate) = WEAPONSTATE_READY;
+		(leftGun ? ps->weaponTimeLeft : ps->weaponTime) = 0;
+		(leftGun ? ps->weaponDelayLeft : ps->weaponDelay) = 0;
+		int &anim = leftGun ? ps->weapAnimLeft : ps->weapAnim;
+		if (ps->pm_type < PM_TYPE_DEAD_FIRST)
+			anim = ~anim & WEAPANIM_TOGGLE;
+	}
+	else
+		PM_Weapon_Idle(ps);
+}
+
+// 0096CB90  bg_weapons.cpp:5517 (14064D740), including PM_Weapon_RiotshieldPrepare 00966000.
+void PM_Weapon_CheckForDeployRiotshield(pmove_t *pm, pml_t *pml)
+{
+	playerState_s *ps = pm->ps;
+	if (BG_GetWeaponDef(ps->weapon)->weapType != WEAPTYPE_RIOTSHIELD || ps->waterlevel >= 4 ||
+	    ps->eFlags & 0x300 || ps->weapFlags & 0x180 || BG_UsingVehicleWeapon(ps) ||
+	    ps->eFlags & EF_VEHICLE_DRIVER || ps->pm_flags & 0x8000 || PM_Weapon_IsHoldingGrenade(pm))
+		return;
+	const int state = ps->weaponstate;
+	if ((state >= WEAPONSTATE_DROPPING && state <= WEAPONSTATE_DROPPING_ALT) ||
+	    (state >= WEAPONSTATE_OFFHAND_FIRST && state < 0x22) ||
+	    (state >= WEAPONSTATE_DTP_FIRST && state <= WEAPONSTATE_DTP_LAST) || (state >= 0x38 && state <= 0x3A))
+		return;
+	if (ps->eFlags2 & 0x10000000 || ps->weapFlags & 0x200000 ||
+	    !pm->cmd.button_bits.testBit(FIRE_BUTTON) || pm->oldcmd.button_bits.testBit(FIRE_BUTTON))
+		return;
+	ps->weaponstate = WEAPONSTATE_RIOTSHIELD_PREPARE;
+	ps->weaponTime = BG_GetWeaponDef(ps->weapon)->iHoldFireTime;
+	ps->weaponDelay = 0;
+	BG_AddPredictableEventToPlayerstate(EV_PREP_RIOTSHIELD, ps->weapon.weaponData, ps);
+	PM_StartWeaponAnimBothGuns(ps, WEAP_HOLD_FIRE);
+	if (ps->pm_flags & PMF_PRONE)
+		ps->pm_flags |= PMF_THROWING;
+}
+
+// 0096CCE0  bg_weapons.cpp:5622 (14064D9A0)
+void PM_Weapon_OffHandPrepare(pmove_t *pm, pml_t *pml)
+{
+	playerState_s *ps = pm->ps;
+	if (ps->waterlevel >= 4 || ps->weapon.weaponIdx)
+		return;
+	const WeaponDef *def = BG_GetWeaponDef(ps->offHandWeapon);
+	ps->weaponstate = WEAPONSTATE_OFFHAND_PREPARE;
+	ps->weaponTime = def->iHoldFireTime;
+	ps->weaponDelay = 0;
+	ps->weapFlags = (ps->weapFlags & ~(long long)PWF_IGNORE_TRIGGER_RELEASE) | PWF_USING_OFFHAND;
+	if (ps->throwBackGrenadeOwner != ENTITYNUM_NONE)
+		PM_StartWeaponAnim(ps, WEAP_ALTSWITCHTO);
+	else if (def->hasDetonator && !BG_WeaponAmmo(ps, ps->offHandWeapon))
+	{
+		ps->weaponstate = WEAPONSTATE_OFFHAND_DETONATE;
+		ps->weaponTime = def->iDetonateTime;
+		ps->weaponDelay = def->iDetonateDelay;
+		PM_StartWeaponAnim(ps, WEAP_DETONATE);
+	}
+	else
+	{
+		BG_AddPredictableEventToPlayerstate(EV_PREP_OFFHAND, ps->offHandWeapon.weaponData, ps);
+		PM_StartWeaponAnimBothGuns(ps, WEAP_HOLD_FIRE);
+		if (!ps->weapon.weaponIdx)
+		{
+			const auto event = def->offhandClass == OFFHAND_CLASS_GEAR ? ANIM_ET_RAISEWEAPON : ANIM_ET_PRIME_GRENADE;
+			BG_AnimScriptEvent(pm, event, 1, 1, &pml->holdrand);
+		}
+	}
+	if (ps->pm_flags & PMF_PRONE)
+		ps->pm_flags |= PMF_THROWING;
+}
+
+// 0096D6E0  bg_weapons.cpp:6170 (14064E330)
+void PM_Weapon_CheckForGrenadeThrowCancel(pmove_t *pm)
+{
+	playerState_s *ps = pm->ps;
+	const auto &buttons = pm->cmd.button_bits;
+	const bool cancel = buttons.testBit(OFFHAND_CANCEL_BUTTON);
+	if (ps->weaponstate == WEAPONSTATE_OFFHAND_PREPARE)
+	{
+		const WeaponDef *def = BG_GetWeaponDef(ps->offHandWeapon);
+		if (def->holdButtonToThrow)
+		{
+			if (buttons.testBit(OFFHAND_BUTTON_FIRST) || buttons.testBit(OFFHAND_BUTTON_LAST))
+				return;
+		}
+		else if (!def->offhandHoldIsCancelable || !cancel)
+			return;
+		PM_Weapon_OffHandEnd(ps);
+	}
+	else if (ps->weaponstate == WEAPONSTATE_OFFHAND_FIRST && BG_GetWeaponDef(ps->offHandWeapon)->offhandHoldIsCancelable)
+	{
+		if (cancel)
+			PM_Weapon_OffHandEnd(ps);
+		return;
+	}
+	const bool offhand = ps->weaponstate >= WEAPONSTATE_OFFHAND_FIRST && ps->weaponstate <= WEAPONSTATE_OFFHAND_LAST;
+	const WeaponDef *def = BG_GetWeaponDef(offhand ? ps->offHandWeapon : ps->weapon);
+	if (!BG_IsThrown(def) || buttons.testBit(FIRE_BUTTON) || def->offhandSlot == OFFHAND_SLOT_EQUIPMENT)
+		return;
+	if (def->offhandHoldIsCancelable ? !cancel :
+	    !(ps->weapon.weaponIdx && IsShootingOrMelee(ps->weaponstate) && def->holdButtonToThrow))
+		return;
+	PM_Weapon_Idle(ps);
+	PM_StartWeaponAnim(ps, WEAP_FORCE_IDLE);
+}
+
+// 009665B0  bg_weapons.cpp:6250 (14064E4E0)
+void PM_Detonate(playerState_s *ps, int delayedAction)
+{
+	if (!delayedAction)
+		PM_Weapon_Idle(ps);
+	else if ((ps->weapFlags & PWF_USING_OFFHAND ? ps->offHandWeapon : ps->weapon).weaponIdx)
+		BG_AddPredictableEventToPlayerstate(EV_DETONATE, 0, ps);
+}
+
+// 009667E0  bg_weapons.cpp:6382 (14064E590)
+void Sprint_State_Raise(playerState_s *ps)
+{
+	ps->weaponstate = WEAPONSTATE_SPRINT_IN;
+	ps->weaponTime = BG_GetWeaponDef(ps->weapon)->sprintInTime;
+	ps->weaponDelay = 0;
+	PM_StartWeaponAnimBothGuns(ps, PM_WeaponClipEmpty(ps) ? WEAP_SPRINT_EMPTY_IN : WEAP_SPRINT_IN);
+}
+
+// 0096FB90  bg_weapons.cpp:6426 (14064E6A0)
+void Sprint_State_Drop(playerState_s *ps)
+{
+	const WeaponDef *def = BG_GetWeaponDef(ps->weapon);
+	ps->weaponstate = WEAPONSTATE_SPRINT_OUT;
+	ps->weaponTime = def->sprintOutTime;
+	if (HasPerk(ps->perks, PERK_SPRINTRECOVERY) || BG_WeaponHasPerk(BG_GetViewmodelWeaponIndex(ps), PERK_SPRINTRECOVERY))
+		ps->weaponTime = _mm_cvttss_si32(_mm_set_ss((float)def->sprintOutTime * Dvar_GetFloat(perk_sprintRecoveryMultiplier)));
+	ps->weaponDelay = 0;
+	PM_StartWeaponAnimBothGuns(ps, PM_WeaponClipEmpty(ps) ? WEAP_SPRINT_EMPTY_OUT : WEAP_SPRINT_OUT);
+}
+
+// 0096D9B0  bg_weapons.cpp:6516 (14064EA10)
+bool Crawl_Set_Direction(pmove_t *pm, int delayedAction)
+{
+	playerState_s *ps = pm->ps;
+	if (PM_Weapon_ShouldBeFiring(pm, delayedAction, true, ps->bRunLeftGun) && !ShotLimitReached(ps, ps->weapon))
+	{
+		Crawl_State_Out(ps, true);
+		return true;
+	}
+	const bool empty = PM_WeaponClipEmpty(ps);
+	const int forward = pm->cmd.forwardmove;
+	const int right = pm->cmd.rightmove;
+	int direction;
+	if (right * right < 4 * forward * forward)
+		direction = forward > 0 ? 0 : 1;
+	else
+		direction = right > 0 ? 2 : 3;
+	if (ps->weaponstate != WEAPONSTATE_CRAWL_FORWARD + direction)
+	{
+		ps->weaponstate = WEAPONSTATE_CRAWL_FORWARD + direction;
+		ps->weaponTime = ps->weaponDelay = 0;
+		PM_StartWeaponAnimBothGuns(ps, (empty ? WEAP_CRAWL_EMPTY_IN : WEAP_CRAWL_IN) + 1 + direction);
+	}
+	return false;
+}
+
+// 00966FA0  bg_weapons.cpp:6738 (14064EED0)
+void Dtp_State_Loop(playerState_s *ps)
+{
+	ps->weaponstate = ps->weaponstateLeft = WEAPONSTATE_DTP_LOOP;
+	ps->weaponTime = ps->weaponDelay = 0;
+	const int anim = PM_WeaponClipEmpty(ps) ? WEAP_DTP_EMPTY_LOOP : WEAP_DTP_LOOP;
+	// B0534: each hand rechecks the running hand's animation, even after the first write.
+	for (int hand = 0; hand < 2; ++hand)
+	{
+		const int current = ps->bRunLeftGun ? ps->weapAnimLeft : ps->weapAnim;
+		if ((current & ~WEAPANIM_TOGGLE) != anim && ps->pm_type < PM_TYPE_DEAD_FIRST)
+		{
+			int &target = hand ? ps->weapAnimLeft : ps->weapAnim;
+			target = (~target & WEAPANIM_TOGGLE) | anim;
+		}
+	}
 }
 
 static bool IsCrawling(int weaponstate)
