@@ -5746,3 +5746,14 @@ t6zm_msstore	1405642A0	matches	src/sound/snd_bank_load_store.cpp	SND_StartHeader
 t6zm_msstore	1405644F0	matches	src/sound/snd_bank_load_store.cpp	SND_HeaderCheck; tests/replay/verify_snd_bank_io.py
 t6sp_msstore	1404ED070	matches	src/sound/snd_bank_load_store.cpp	SND_StartHeaderRead; tests/replay/verify_snd_bank_io.py
 t6sp_msstore	1404ED280	matches	src/sound/snd_bank_load_store.cpp	SND_HeaderCheck; tests/replay/verify_snd_bank_io.py
+t6mp_msstore	14056D810	matches	src/sound/snd_entstate_store.cpp	SND_FindEntState; tests/differential/test_snd_entstate.py
+t6mp_msstore	14056D920	matches	src/sound/snd_entstate_store.cpp	SND_GetEntPosition; tests/differential/test_snd_entstate.py
+t6mp_msstore	14056DA40	matches	src/sound/snd_entstate_store.cpp	SNDL_SetEntState; tests/differential/test_snd_entstate.py
+t6mp_msstore	14056DAE0	matches	src/sound/snd_entstate_store.cpp	SND_EntStateFrame; tests/differential/test_snd_entstate.py
+t6zm_msstore	14056EB70	matches	src/sound/snd_entstate_store.cpp	SND_FindEntState; tests/differential/test_snd_entstate.py
+t6zm_msstore	14056EC80	matches	src/sound/snd_entstate_store.cpp	SND_GetEntPosition; tests/differential/test_snd_entstate.py
+t6zm_msstore	14056EDA0	matches	src/sound/snd_entstate_store.cpp	SNDL_SetEntState; tests/differential/test_snd_entstate.py
+t6zm_msstore	14056EE40	matches	src/sound/snd_entstate_store.cpp	SND_EntStateFrame; tests/differential/test_snd_entstate.py
+t6sp_msstore	1404F7A80	matches	src/sound/snd_entstate_store.cpp	SND_FindEntState; tests/replay/verify_snd_entstate.py
+t6sp_msstore	1404F7B90	matches	src/sound/snd_entstate_store.cpp	SND_GetEntPosition; tests/replay/verify_snd_entstate.py
+t6sp_msstore	1404F7CB0	matches	src/sound/snd_entstate_store.cpp	SNDL_SetEntState; tests/replay/verify_snd_entstate.py
