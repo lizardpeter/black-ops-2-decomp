@@ -72,13 +72,14 @@ struct scrVmPub_t
 	unsigned char unknown34[4];
 	function_frame_t function_frame_start[32];
 	VariableValue stack[2048];
-	unsigned char unknown4438[8];
+	void (*notifyListeners[1])(unsigned int ownerId, unsigned int stringValue);
 };
 static_assert(sizeof(scrVmPub_t) == 0x4440, "scrVmPub_t (Store)");
 static_assert(__builtin_offsetof(scrVmPub_t, top) == 0x20, "scrVmPub_t.top");
 static_assert(__builtin_offsetof(scrVmPub_t, inparamcount) == 0x2C, "scrVmPub_t.inparamcount");
 static_assert(__builtin_offsetof(scrVmPub_t, function_frame_start) == 0x38, "scrVmPub_t.function_frame_start");
 static_assert(__builtin_offsetof(scrVmPub_t, stack) == 0x438, "scrVmPub_t.stack");
+static_assert(__builtin_offsetof(scrVmPub_t, notifyListeners) == 0x4438, "scrVmPub_t.notifyListeners");
 extern scrVmPub_t gScrVmPub[SCRIPT_INSTANCE_MAX];
 extern const char *var_typename[];
 

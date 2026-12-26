@@ -35,4 +35,5 @@ void Scr_InitSystem(scriptInstance_t inst, int sys);
 void Scr_KillThread(scriptInstance_t inst, unsigned int parentId);
 void Scr_TerminateWaittillThread(scriptInstance_t inst, unsigned int localId, unsigned int startLocalId);
 void Scr_TerminateThread(scriptInstance_t inst, unsigned int localId);
+void VM_Notify(scriptInstance_t inst, unsigned int notifyListOwnerId, unsigned int stringValue, VariableValue *top);
 #endif
