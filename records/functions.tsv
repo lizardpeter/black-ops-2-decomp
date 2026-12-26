@@ -6374,3 +6374,9 @@ t6zm_msstore	14051B080	matches	src/clientscript/cscr_vm_cancel_store.cpp	VM_Canc
 t6zm_msstore	14051B1B0	matches	src/clientscript/cscr_vm_cancel_store.cpp	VM_CancelNotify; tests/replay/verify_cscr_vm_cancel.py
 t6zm_msstore	14051BB40	matches	src/clientscript/cscr_vm_cancel_store.cpp	Scr_CancelWaittill; tests/replay/verify_cscr_vm_cancel.py
 t6zm_msstore	14051C9F0	matches	src/clientscript/cscr_vm_cancel_store.cpp	Scr_CancelNotifyList; tests/replay/verify_cscr_vm_cancel.py
+t6mp_msstore	140621FE0	matches	src/bgame/bg_misc_store.cpp	BG_SetShellShockParmsFromDvars; tests/replay/verify_shellshock.py
+t6mp_msstore	140622AA0	matches	src/bgame/bg_misc_store.cpp	BG_GetMaxSprintTime; tests/replay/verify_shellshock.py
+t6mp_msstore	140622EC0	matches	src/bgame/bg_misc_store.cpp	EncodeShieldPosToSegment; tests/replay/verify_shellshock.py
+t6zm_msstore	140621840	matches	src/bgame/bg_misc_store.cpp	BG_SetShellShockParmsFromDvars; tests/replay/verify_shellshock.py
+t6zm_msstore	140622300	matches	src/bgame/bg_misc_store.cpp	BG_GetMaxSprintTime; tests/replay/verify_shellshock.py
+t6zm_msstore	140622720	matches	src/bgame/bg_misc_store.cpp	EncodeShieldPosToSegment; tests/replay/verify_shellshock.py

@@ -493,7 +493,7 @@ struct WeaponDef
 	unsigned char unknown56C[T6_OFF(0x1C, 0x20)];
 	float moveSpeedScale;
 	float adsMoveSpeedScale;
-	unsigned char unknown590[T6_OFF(0x4, 0x4)];
+	float sprintDurationScale;
 	int overlayReticle;  // weapOverlayReticle_t
 	unsigned char unknown598[T6_OFF(0xC, 0xC)];
 	float fAdsBobFactor;
@@ -568,6 +568,7 @@ struct WeaponDef
 	float adsDofEnd;
 	unsigned char unknown920[T6_OFF(0x70, 0xA0)];
 };
+static_assert(__builtin_offsetof(WeaponDef, sprintDurationScale) == T6_OFF(0x590, 0x760), "WeaponDef.sprintDurationScale");
 static_assert(__builtin_offsetof(WeaponDef, sprintInTime) == T6_OFF(0x4D8, 0x6A4), "WeaponDef.sprintInTime");
 static_assert(__builtin_offsetof(WeaponDef, sprintOutTime) == T6_OFF(0x4E0, 0x6AC), "WeaponDef.sprintOutTime");
 static_assert(__builtin_offsetof(WeaponDef, iHoldFireTime) == T6_OFF(0x478, 0x644), "WeaponDef.iHoldFireTime");

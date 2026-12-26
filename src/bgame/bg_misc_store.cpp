@@ -1,10 +1,12 @@
 // bgame/bg_misc.cpp (CoDMPServer_PC: bg_misc.obj), Store builds.
 #ifdef T6_STORE
 
+#include "bgame/bg_misc_store.h"
 #include "bgame/bg_weapons_store.h"
 #include "game_mp/g_local_mp.h"
 #include "qcommon/qcommon.h"
 #include <math.h>
+#include <string.h>
 #include <xmmintrin.h>
 #include "universal/dvar.h"
 
@@ -325,4 +327,129 @@ int BG_LoadShellShockDvars(const char *name)
 		bg_shock_dvar_names[i] = bgShockDvarNames[i];
 	return Com_LoadDvarsFromBufferOptional(bg_shock_dvar_names, nullptr, 32, buffer, fullpath);
 }
+
+#ifndef T6_STORE_SP
+extern const dvar_t *bg_shock_screenBlurBlendTime;
+extern const dvar_t *bg_shock_screenBlurBlendFadeTime;
+extern const dvar_t *bg_shock_screenFlashShotFadeTime;
+extern const dvar_t *bg_shock_screenFlashWhiteFadeTime;
+extern const dvar_t *bg_shock_screenType;
+extern const dvar_t *bg_shock_viewKickPeriod;
+extern const dvar_t *bg_shock_viewKickRadius;
+extern const dvar_t *bg_shock_sound;
+extern const dvar_t *bg_shock_soundLoop;
+extern const dvar_t *bg_shock_soundLoopSilent;
+extern const dvar_t *bg_shock_soundEnd;
+extern const dvar_t *bg_shock_soundEndAbort;
+extern const dvar_t *bg_shock_soundFadeInTime;
+extern const dvar_t *bg_shock_soundFadeOutTime;
+extern const dvar_t *bg_shock_soundLoopFadeTime;
+extern const dvar_t *bg_shock_soundLoopEndDelay;
+extern const dvar_t *bg_shock_soundRoomType;
+extern const dvar_t *bg_shock_soundDryLevel;
+extern const dvar_t *bg_shock_soundWetLevel;
+extern const dvar_t *bg_shock_soundModEndDelay;
+extern const dvar_t *bg_shock_lookControl;
+extern const dvar_t *bg_shock_lookControl_fadeTime;
+extern const dvar_t *bg_shock_lookControl_maxpitchspeed;
+extern const dvar_t *bg_shock_lookControl_maxyawspeed;
+extern const dvar_t *bg_shock_lookControl_mousesensitivityscale;
+extern const dvar_t *bg_shock_movement;
+extern const dvar_t *bg_shock_animation;
+extern const dvar_t *bg_shock_visionset_name;
+extern const dvar_t *bg_shock_visionset_inTime;
+extern const dvar_t *bg_shock_visionset_outTime;
+extern const dvar_t *perk_sprintMultiplier;
+
+// Dvar_GetString, inlined.
+static const char *ShockString(const dvar_t *dvar)
+{
+	if (!dvar)
+		return "";
+	if (dvar->type == DVAR_TYPE_ENUM)
+		return dvar->domain.enumeration.stringCount ? dvar->domain.enumeration.strings[dvar->current.integer] : "";
+	return dvar->current.string;
+}
+
+static int ShockMilliseconds(const dvar_t *dvar)
+{
+	const float value = Dvar_GetFloat(dvar) * 1000.0f + 0.5f;
+	const int whole = _mm_cvttss_si32(_mm_set_ss(value));
+	if (whole != (int)0x80000000 && (float)whole > value)
+		return whole - 1;
+	return whole;
+}
+
+// 0093DAB0  bg_misc.cpp:2969 (140621FE0)
+void BG_SetShellShockParmsFromDvars(shellshock_parms_t *parms)
+{
+	auto &screen = parms->screenBlend;
+	screen.blurredEffectTime = ShockMilliseconds(bg_shock_screenBlurBlendTime);
+	screen.blurredFadeTime = ShockMilliseconds(bg_shock_screenBlurBlendFadeTime);
+	screen.flashShotFadeTime = ShockMilliseconds(bg_shock_screenFlashShotFadeTime);
+	screen.flashWhiteFadeTime = ShockMilliseconds(bg_shock_screenFlashWhiteFadeTime);
+	screen.type = (ShockViewTypes)Dvar_GetInt(bg_shock_screenType);
+
+	// B0535: the .shock file accepts viewKickFadeTime and soundSnapshot, but the former is
+	// fixed at three seconds here and the latter's 64-byte destination is left alone.
+	parms->view.fadeTime = 3000;
+	const float period = Dvar_GetFloat(bg_shock_viewKickPeriod);
+	parms->view.kickRate = 0.001f / (period > 0.001f ? period : 0.001f);
+	parms->view.kickRadius = Dvar_GetFloat(bg_shock_viewKickRadius);
+
+	auto &sound = parms->sound;
+	sound.affect = Dvar_GetBool(bg_shock_sound);
+	// B0536: strncpy fills every byte and leaves no terminator for names of 64 bytes or more.
+	strncpy(sound.loop, ShockString(bg_shock_soundLoop), sizeof(sound.loop));
+	strncpy(sound.loopSilent, ShockString(bg_shock_soundLoopSilent), sizeof(sound.loopSilent));
+	strncpy(sound.end, ShockString(bg_shock_soundEnd), sizeof(sound.end));
+	strncpy(sound.endAbort, ShockString(bg_shock_soundEndAbort), sizeof(sound.endAbort));
+	sound.fadeInTime = ShockMilliseconds(bg_shock_soundFadeInTime);
+	sound.fadeOutTime = ShockMilliseconds(bg_shock_soundFadeOutTime);
+	sound.loopFadeTime = ShockMilliseconds(bg_shock_soundLoopFadeTime);
+	sound.loopEndDelay = ShockMilliseconds(bg_shock_soundLoopEndDelay);
+	strncpy(sound.roomtype, ShockString(bg_shock_soundRoomType), sizeof(sound.roomtype));
+	sound.drylevel = Dvar_GetFloat(bg_shock_soundDryLevel);
+	sound.wetlevel = Dvar_GetFloat(bg_shock_soundWetLevel);
+	sound.modEndDelay = ShockMilliseconds(bg_shock_soundModEndDelay);
+
+	auto &look = parms->lookControl;
+	look.affect = Dvar_GetBool(bg_shock_lookControl);
+	look.fadeTime = ShockMilliseconds(bg_shock_lookControl_fadeTime);
+	look.maxPitchSpeed = Dvar_GetFloat(bg_shock_lookControl_maxpitchspeed);
+	look.maxYawSpeed = Dvar_GetFloat(bg_shock_lookControl_maxyawspeed);
+	look.mouseSensitivity = Dvar_GetFloat(bg_shock_lookControl_mousesensitivityscale);
+	parms->movement.scale = Dvar_GetFloat(bg_shock_movement);
+	parms->animation.affect = Dvar_GetBool(bg_shock_animation);
+
+	auto &vision = parms->visionSet;
+	I_strncpyz(vision.name, ShockString(bg_shock_visionset_name), sizeof(vision.name));
+	vision.inTime = _mm_cvttss_si32(_mm_set_ss(Dvar_GetFloat(bg_shock_visionset_inTime) * 1000.0f));
+	vision.outTime = _mm_cvttss_si32(_mm_set_ss(Dvar_GetFloat(bg_shock_visionset_outTime) * 1000.0f));
+}
+
+// 0093E260  bg_misc.cpp:3104 (140622AA0). Store uses a fixed 740 ms for a vehicle.
+int BG_GetMaxSprintTime(const playerState_s *ps)
+{
+	float duration = (ps->eFlags & EF_VEHICLE_DRIVER) ? 740.0f :
+	                 (float)ps->sprintDuration * BG_GetWeaponDef(ps->weapon)->sprintDurationScale;
+	constexpr int PERK_LONGERSPRINT = 0x25;
+	if ((ps->perks[1] & (1u << (PERK_LONGERSPRINT - 32))) || BG_WeaponHasPerk(BG_GetViewmodelWeaponIndex(ps), PERK_LONGERSPRINT))
+		duration *= Dvar_GetFloat(perk_sprintMultiplier);
+	const int msec = _mm_cvttss_si32(_mm_set_ss(duration));
+	return msec < 0x4000 ? msec : 0x3FFF;
+}
+
+// CoDMP_X360 829962B8, inlined in the server's BG_ShieldHitEncode 0093E5F0 (Store 140622EC0).
+int EncodeShieldPosToSegment(float pos, float minPos, float maxPos, int segments)
+{
+	const float width = (maxPos - minPos) / (float)segments;
+	float clipped = maxPos - width * 0.5f;
+	if (!(pos - clipped >= 0.0f))
+		clipped = pos;
+	if (minPos - pos >= 0.0f)
+		clipped = minPos;
+	return _mm_cvttss_si32(_mm_set_ss((clipped - minPos) / width));
+}
+#endif
 #endif
