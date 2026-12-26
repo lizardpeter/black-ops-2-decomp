@@ -188,7 +188,7 @@ int VEH_GetSeatToEnter(gentity_t *ent, gentity_t *player, bool, int *entryPoint)
 		float dx = player->currentOrigin.x - pos.x, dy = player->currentOrigin.y - pos.y;
 		float dist = dy * dy + dx * dx;
 		float radius = info->entryPointRadius[i];
-		if (!(dist < bestDist && dist < radius * radius))
+		if (dist >= bestDist || dist >= radius * radius)  // B0434: unordered passes both range tests
 			continue;
 		// B0434: without locational entry the last point in range wins, even when a closer one exists.
 		if (locational)

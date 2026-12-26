@@ -118,13 +118,13 @@ extern "C" int CheckVehicle(unsigned char *image, const unsigned *rva, unsigned 
 	for (int i = 0; i < 5; ++i)
 	{
 		vehicle.entryPoints[i] = Next() % 4 ? i : -1;
-		info.entryPointRadius[i] = Next() % 256;
+		info.entryPointRadius[i] = seed % 23 ? (float)(Next() % 256) : __builtin_nanf("");
 		points[i].x = extent();
 		points[i].y = extent();
 		points[i].z = 1000.0f;
 	}
 	ent.maxs.z = 12.0f;
-	player.currentOrigin.x = extent();
+	player.currentOrigin.x = seed % 19 ? extent() : __builtin_nanf("");
 	player.currentOrigin.y = extent();
 	player.currentOrigin.z = seed % 5 ? 12.0f : 13.0f;
 	int a = -3, b = -3;
