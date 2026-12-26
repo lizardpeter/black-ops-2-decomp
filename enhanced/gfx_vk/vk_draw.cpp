@@ -31,6 +31,76 @@ VkImageLayout ReadLayout(Image *texture)
 
 namespace {
 
+inline bool SameBuffer(const VkDescriptorBufferInfo &a, const VkDescriptorBufferInfo &b)
+{
+	return a.buffer == b.buffer && a.offset == b.offset && a.range == b.range;
+}
+
+// Set 0 is compatible across this pipeline table. Push at most one contiguous
+// span per binding group. Compare handles and layouts, not engine pointers.
+void PushDrawDescriptors(PassState *state, const PipelineLayout *layout, VkCommandBuffer commands,
+                         const VkDescriptorBufferInfo (&buffers)[PIPELINE_CONSTANT_BUFFERS])
+{
+	DrawBindings &bound = state->bound;
+	const bool initial = !bound.descriptorsValid;
+	unsigned changedBuffers = 0, changedImages = 0;
+	for (unsigned i = 0; i < PIPELINE_CONSTANT_BUFFERS; ++i)
+	{
+		if (initial || !SameBuffer(bound.buffers[i], buffers[i]))
+		{
+			bound.buffers[i] = buffers[i];
+			changedBuffers |= 1u << i;
+		}
+	}
+	for (unsigned i = 0; i < PIPELINE_TEXTURES; ++i)
+	{
+		Image *const texture = state->textures[i];
+		const VkImageView view = texture ? texture->view : VK_NULL_HANDLE;
+		const VkImageLayout imageLayout = texture ? ReadLayout(texture) : VK_IMAGE_LAYOUT_UNDEFINED;
+		auto &image = bound.images[i];
+		if (initial || image.imageView != view || image.imageLayout != imageLayout)
+		{
+			image = {VK_NULL_HANDLE, view, imageLayout};
+			changedImages |= 1u << i;
+		}
+	}
+	const VkDescriptorBufferInfo camera = LatchBinding(layout->latch, state->context->slot, state->cameraMode);
+	const bool changedCamera = initial || !SameBuffer(bound.camera, camera);
+	if (!changedBuffers && !changedImages && !changedCamera)
+		return;
+
+	VkWriteDescriptorSet writes[3] = {};
+	unsigned count = 0;
+	auto span = [&](unsigned binding, unsigned mask, VkDescriptorType type) -> VkWriteDescriptorSet & {
+		auto &write = writes[count++];
+		const unsigned first = __builtin_ctz(mask);
+		write.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
+		write.dstBinding = binding + first;
+		write.descriptorCount = 32u - __builtin_clz(mask) - first;
+		write.descriptorType = type;
+		state->stats.descriptorsWritten += write.descriptorCount;
+		return write;
+	};
+	if (changedBuffers)
+	{
+		auto &write = span(0, changedBuffers, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER);
+		write.pBufferInfo = bound.buffers + write.dstBinding;
+	}
+	if (changedImages)
+	{
+		auto &write = span(PIPELINE_TEXTURE_BINDING, changedImages, VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE);
+		write.pImageInfo = bound.images + (write.dstBinding - PIPELINE_TEXTURE_BINDING);
+	}
+	if (changedCamera)
+	{
+		bound.camera = camera;
+		span(PIPELINE_CAMERA_BINDING, 1, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER).pBufferInfo = &bound.camera;
+	}
+	state->context->device->vk.CmdPushDescriptorSetKHR(commands, VK_PIPELINE_BIND_POINT_GRAPHICS, layout->handle, 0, count, writes);
+	bound.descriptorsValid = true;
+	++state->stats.descriptorPushes;
+}
+
 // The pass opened and everything a draw reads bound: the pipeline, dynamic state, descriptors and vertex streams.
 // The command buffer, or null (the draw is counted as skipped).
 VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitiveTopology topology,
@@ -122,10 +192,8 @@ VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitive
 		++stats.dynamicWrites;
 	}
 
-	// set 0 in one push: the constant buffers and the textures (an unbound one reads zeros: null descriptors)
+	// Finish uploads before changing the cached descriptors.
 	VkDescriptorBufferInfo buffers[PIPELINE_CONSTANT_BUFFERS];
-	VkDescriptorImageInfo images[PIPELINE_TEXTURES];
-	VkWriteDescriptorSet writes[3] = {};
 	for (uint32_t i = 0; i < PIPELINE_CONSTANT_BUFFERS; ++i)
 	{
 		// Only this draw sees the batch. Keep the normal constant bindings free of temporary ring pointers.
@@ -144,30 +212,7 @@ VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitive
 		buffers[i].offset = state->constants[i].buffer != VK_NULL_HANDLE ? state->constants[i].offset : 0;
 		buffers[i].range = state->constants[i].buffer != VK_NULL_HANDLE ? state->constants[i].size : VK_WHOLE_SIZE;
 	}
-	for (uint32_t i = 0; i < PIPELINE_TEXTURES; ++i)
-	{
-		Image *const texture = state->textures[i];
-		images[i].sampler = VK_NULL_HANDLE;
-		images[i].imageView = texture != nullptr ? texture->view : VK_NULL_HANDLE;
-		images[i].imageLayout = texture != nullptr ? ReadLayout(texture) : VK_IMAGE_LAYOUT_UNDEFINED;
-	}
-	writes[0].sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
-	writes[0].dstBinding = 0;
-	writes[0].descriptorCount = PIPELINE_CONSTANT_BUFFERS;
-	writes[0].descriptorType = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
-	writes[0].pBufferInfo = buffers;
-	writes[1].sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
-	writes[1].dstBinding = PIPELINE_TEXTURE_BINDING;
-	writes[1].descriptorCount = PIPELINE_TEXTURES;
-	writes[1].descriptorType = VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE;
-	writes[1].pImageInfo = images;
-	const VkDescriptorBufferInfo camera = LatchBinding(layout->latch, state->context->slot, state->cameraMode);
-	writes[2].sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
-	writes[2].dstBinding = PIPELINE_CAMERA_BINDING;
-	writes[2].descriptorCount = 1;
-	writes[2].descriptorType = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
-	writes[2].pBufferInfo = &camera;
-	device->vk.CmdPushDescriptorSetKHR(commands, VK_PIPELINE_BIND_POINT_GRAPHICS, layout->handle, 0, 3, writes);
+	PushDrawDescriptors(state, layout, commands, buffers);
 	// Every pipeline in this table shares a layout. Pushing set 0 leaves compatible set 1 bound.
 	if (bound.set == VK_NULL_HANDLE || ChangedSamplers(bound.samplers, state->samplers) != 0)
 	{

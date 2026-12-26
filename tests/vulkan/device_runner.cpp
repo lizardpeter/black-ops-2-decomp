@@ -2990,14 +2990,20 @@ static void RunDraws(Device *device, const char *shaderDir)
 		Check(state->stats.attempts == 2 && state->stats.pipelineLookups == 1 && state->stats.samplerLookups == 1 &&
 			state->stats.dynamicWrites == 5 && state->stats.vertexBinds == 1 && state->stats.indexBinds == 1,
 			"only constants and textures change for the second draw");
+		Check(state->stats.descriptorPushes == 2 && state->stats.descriptorsWritten == 23,
+			"full set followed by cb1 and t0 only");
 		// a draw with an unbound texture register reads zeros, as Direct3D's unbound view does
 		SetShaderResource(state, 0, nullptr);
 		SetScissor(state, 0, 0, 16, 32);  // only the left half
 		DrawIndexed(state, pipelines, 6, 3, 2);
 		Check(state->stats.dynamicWrites == 6, "scissor change sends one command");
+		Check(state->stats.descriptorPushes == 3 && state->stats.descriptorsWritten == 24,
+			"unbinding t0 updates only that descriptor");
+		DrawIndexed(state, pipelines, 6, 3, 2);
+		Check(state->stats.descriptorPushes == 3, "unchanged set needs no descriptor push");
 		SetVertexStream(state, 1, nullptr, 0, 0);
 		DrawIndexed(state, pipelines, 6, 3, 2);
-		Check(state->draws == 3 && state->skippedDraws == 1, "a draw from a stream with no buffer is skipped, not recorded");
+		Check(state->draws == 4 && state->skippedDraws == 1, "a draw from a stream with no buffer is skipped, not recorded");
 		EndPass(state);
 		ok = EndContext(context) && EndFrame(device, &commands, 1) == FRAME_OK;
 	}

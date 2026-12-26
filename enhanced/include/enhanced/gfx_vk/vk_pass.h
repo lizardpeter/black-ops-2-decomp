@@ -53,6 +53,10 @@ struct DrawBindings
 	float bias, slope;
 	uint32_t reference, mask;
 	VkDescriptorSet set;
+	// Actual set 0 values, including temporary model records. Reset with the recording.
+	bool descriptorsValid;
+	VkDescriptorBufferInfo buffers[PIPELINE_CONSTANT_BUFFERS], camera;
+	VkDescriptorImageInfo images[PIPELINE_TEXTURES];
 	uint8_t samplers[PIPELINE_SAMPLERS];
 	VkBuffer vertices[PIPELINE_MAX_VERTEX_BINDINGS], index;
 	VkDeviceSize offsets[PIPELINE_MAX_VERTEX_BINDINGS], strides[PIPELINE_MAX_VERTEX_BINDINGS], indexOffset;
@@ -62,6 +66,7 @@ struct DrawStats
 {
 	uint32_t attempts, pipelineLookups, samplerLookups, dynamicWrites, vertexBinds, indexBinds;
 	uint32_t modelBatches, batchedModels;
+	uint32_t descriptorPushes, descriptorsWritten;
 
 	void Add(const DrawStats &other)
 	{
@@ -73,6 +78,8 @@ struct DrawStats
 		indexBinds += other.indexBinds;
 		modelBatches += other.modelBatches;
 		batchedModels += other.batchedModels;
+		descriptorPushes += other.descriptorPushes;
+		descriptorsWritten += other.descriptorsWritten;
 	}
 };
 
