@@ -1,7 +1,13 @@
 // Static models in batches (Vulkan and Direct3D 12). Each list shares an XSurface. Keep the Store's order and split at any resource change.
 #define T6_SOURCE "gfx_d3d/r_draw_staticmodel.cpp"
 #if defined(T6_STORE) && defined(T6_EXPLICIT)
+// The Store header models a register as a union named __m128. Keep that
+// layout private to the include so lit_batch_simd.h sees the compiler vector.
+#include "../simd_cpu.h"
+#define __m128 StoreModelRegister
 #include "gfx_d3d/r_store_local.h"
+#undef __m128
+static_assert(sizeof(StoreModelRegister) == sizeof(__m128), "Store register width");
 #define T6_GFX_ENGINE_HELPERS
 #include "enhanced/gfx_vk/engine_objects.h"
 #include "lit_batch_simd.h"
