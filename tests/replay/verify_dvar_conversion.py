@@ -1,39 +1,44 @@
-"""Store MP dvar names, text conversion and setters. Replay the whole path up to Dvar_SetVariant."""
+"""Store MP and Zombies dvar names, text conversion and setters. Replay the whole path up to Dvar_SetVariant."""
 import ctypes as C
 import itertools
 import random
 import sys
+from pathlib import Path
 
 import replay
 
-FUNCTIONS = [("t6mp_msstore", va, name) for va, name in (
-    ("14046A3E0", "Dvar_IsValidName"),
-    ("14046A890", "Dvar_StringToEnum"),
-    ("14046ABD0", "Dvar_StringToValue"),
-    ("14046D180", "Dvar_SetString"),
-    ("14046D3E0", "Dvar_SetFromStringFromSource"),
-    ("14046D040", "Dvar_SetVec2"),
-    ("14046D230", "Dvar_SetColor"),
-)]
+NAMES = ["Dvar_IsValidName", "Dvar_StringToEnum", "Dvar_StringToValue", "Dvar_SetString",
+         "Dvar_SetFromStringFromSource", "Dvar_SetVec2", "Dvar_SetColor"]
+RVAS = {
+    "t6mp_msstore": [0x46A3E0, 0x46A890, 0x46ABD0, 0x46D180, 0x46D3E0, 0x46D040, 0x46D230],
+    "t6zm_msstore": [0x46B0D0, 0x46B580, 0x46B8C0, 0x46DE70, 0x46E0D0, 0x46DD30, 0x46DF20],
+}
+IMPORTS = {"t6mp_msstore": (0x8A8230, 0x8A7DC0, 0x8A7E18, 0x8A7DD8),
+           "t6zm_msstore": (0x8A6230, 0x8A5DC0, 0x8A5E18, 0x8A5DD8)}
+HOOKS = {"t6mp_msstore": (0x46B300, 0x471EC0, 0xB9A70), "t6zm_msstore": (0x46BFF0, 0x472BB0, 0xBA230)}
+FUNCTIONS = [(build, f"{0x140000000 + rva:X}", name) for build, rvas in RVAS.items()
+             for rva, name in zip(rvas, NAMES, strict=True)]
 
 
 def main(exe):
-    with replay.tempdir() as tmp, replay.map_image(exe) as mem:
+    build = Path(exe).stem
+    defines = ["T6_STORE", "T6_STORE_ZM"] if build == "t6zm_msstore" else ["T6_STORE"]
+    with replay.tempdir() as tmp, replay.map_image(exe, replay.STORE_SHA256[build]) as mem:
         lib = replay.build("dvar_conversion_probe.cpp", tmp, ["universal/dvar_conversion_store.cpp",
-                                                            "universal/dvar_store.cpp"])
+                                                            "universal/dvar_store.cpp"], defines)
         lib.ConversionRun.argtypes = [C.c_void_p, C.c_int, C.c_int, C.c_int, C.c_char_p, C.c_int, C.c_int,
                                       C.c_float, C.c_float, C.c_float, C.c_void_p]
         lib.ConversionRun.restype = None
         a, b = (C.create_string_buffer(lib.ConversionSize()) for _ in range(2))
-        for rva, fn in [(0x8A8230, lib.HookAlnum), (0x8A7DC0, lib.HookInt), (0x8A7E18, lib.HookInt64),
-                        (0x8A7DD8, lib.HookFloat)]:
+        imports = (lib.HookAlnum, lib.HookInt, lib.HookInt64, lib.HookFloat)
+        for rva, fn in zip(IMPORTS[build], imports, strict=True):
             replay.set_pointer(mem, rva, C.cast(fn, C.c_void_p).value)
-        for rva, fn in [(0x46B300, lib.HookSet), (0x471EC0, lib.HookPrint), (0xB9A70, lib.HookScan)]:
+        for rva, fn in zip(HOOKS[build], (lib.HookSet, lib.HookPrint, lib.HookScan), strict=True):
             replay.hook(mem, rva, C.cast(fn, C.c_void_p).value)
 
         def check(op, kind=0, state=3, s=None, count=6, source=0, xyz=(0, 0, 0)):
             args = op, kind, state, s, count, source, *xyz
-            lib.ConversionRun(int(FUNCTIONS[op][1], 16), *args, a)
+            lib.ConversionRun(mem.addr + RVAS[build][op], *args, a)
             lib.ConversionRun(None, *args, b)
             assert a.raw == b.raw, (args, a.raw[:64], b.raw[:64])
 

@@ -5784,3 +5784,10 @@ t6zm_msstore	140463E80	matches	src/universal/com_rotation_store.cpp	AxisToQuat; 
 t6zm_msstore	14023FC40	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_QuatToSkinMatrix; tests/replay/verify_rotation.py
 t6zm_msstore	14023FDA0	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_QuatToInverseSkinMatrix; tests/replay/verify_rotation.py
 t6zm_msstore	1407768D0	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_ComposeSkinMatrix; tests/replay/verify_rotation.py
+t6zm_msstore	14046B0D0	matches	src/universal/dvar_conversion_store.cpp	Dvar_IsValidName; tests/replay/verify_dvar_conversion.py
+t6zm_msstore	14046B580	matches	src/universal/dvar_conversion_store.cpp	Dvar_StringToEnum; tests/replay/verify_dvar_conversion.py
+t6zm_msstore	14046B8C0	matches	src/universal/dvar_conversion_store.cpp	Dvar_StringToValue; tests/replay/verify_dvar_conversion.py
+t6zm_msstore	14046DE70	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetString; tests/replay/verify_dvar_conversion.py
+t6zm_msstore	14046E0D0	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetFromStringFromSource; tests/replay/verify_dvar_conversion.py
+t6zm_msstore	14046DD30	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetVec2; tests/replay/verify_dvar_conversion.py
+t6zm_msstore	14046DF20	matches	src/universal/dvar_conversion_store.cpp	Dvar_SetColor; tests/replay/verify_dvar_conversion.py
