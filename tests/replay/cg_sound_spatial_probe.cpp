@@ -23,7 +23,11 @@ bitarray<MAX_FAKE_ENTITIES> cg_fakeEntitiesInuseBitArray[1];
 
 static Entity pool[MAX_GENTITIES + MAX_FAKE_ENTITIES];
 static Globals cg;
+#ifdef T6_STORE_SP
+static snapshot_sp_t snap, nextSnap;
+#else
 static snapshot_s snap, nextSnap;
+#endif
 static cLinkInfo_s link;
 [[maybe_unused]] static bitarray<MAX_FAKE_ENTITIES> *retailBits;
 

@@ -2,6 +2,7 @@
 #pragma once
 #ifdef T6_STORE
 #include "universal/q_shared.h"
+#include "qcommon/qcommon.h"
 struct SndBank;
 struct SndPatch;
 struct SndDriverGlobals;
@@ -11,11 +12,14 @@ enum SndCommandType : int  // the ones used here so far
 	SND_COMMAND_NOP = 0,
 	SND_COMMAND_PLAY = 2,
 	SND_COMMAND_STOP_ALIAS = 3,
+	SND_COMMAND_SET_LISTENER = 8,
 	SND_COMMAND_SET_PLAYBACK_ATTENUATION = 0xE,
 	SND_COMMAND_SET_PLAYBACK_ATTENUATION_RATE = 0xF,
 	SND_COMMAND_SET_PLAYBACK_PITCH = 0x10,
 	SND_COMMAND_SET_PLAYBACK_PITCH_RATE = 0x11,
+	SND_COMMAND_DUCK = 0x14,
 	SND_COMMAND_SET_ENT_STATE = 0x15,
+	SND_COMMAND_SET_CONTEXT = 0x1C,
 	SND_COMMAND_LOAD_PATCH = 0x22,
 	SND_COMMAND_LOAD_GLOBALS = 0x24,
 	SND_COMMAND_SET_LOOP_STATE = 0x2E,
@@ -75,6 +79,21 @@ struct SndCommandSetEntState
 };
 static_assert(sizeof(SndCommandSetEntState) == 0x40 && __builtin_offsetof(SndCommandSetEntState, velocity) == 0x10 &&
               __builtin_offsetof(SndCommandSetEntState, orientation) == 0x1C, "SndCommandSetEntState");
+enum SndDuckCategoryType : int
+{
+	SND_DUCK_CATEGORY_ADS = 5,
+	SND_DUCK_CATEGORY_MENU = 6,
+};
+struct SndCommandSetListener
+{
+	LocalClientNum_t listener;
+	ClientNum_t clientNum;
+	int team;  // team_t
+	vec3_t origin;
+	vec3_t axis[3];
+};
+static_assert(sizeof(SndCommandSetListener) == 0x3C && __builtin_offsetof(SndCommandSetListener, axis) == 0x18,
+              "SndCommandSetListener");
 struct SndCommand
 {
 	SndCommand *next;
@@ -102,6 +121,18 @@ struct SndCommand
 		} loop_state;
 		SndPatch *patch;
 		SndDriverGlobals *globals;
+		struct
+		{
+			unsigned int type;
+			unsigned int value;
+		} set_context;
+		SndCommandSetListener set_listener;
+		struct
+		{
+			SndDuckCategoryType type;
+			unsigned int id;
+			float amount;
+		} duck;
 		SndCommandPlay play;
 		SndCommandSetEntState set_ent_state;
 		SndCommandPlayLoops playLoops;
@@ -113,6 +144,7 @@ SndCommand *SND_GetNewCommand();
 SndCommand *SND_CommandPeek();
 void SND_CommandPush(SndCommand *cmd);
 void SND_PossiblyUpdate(int minUpdateMs);
+void SND_SetContext(const char *type, const char *value);
 void SND_UpdateWait();
 void SND_Shutdown();
 void SND_NotifyPump();

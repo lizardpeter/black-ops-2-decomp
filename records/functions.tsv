@@ -5763,3 +5763,9 @@ t6zm_msstore	140562D60	matches	src/sound/snd_bank_store.cpp	SND_EnqueueLoadedAss
 t6zm_msstore	140564D60	matches	src/sound/snd_bank_store.cpp	SND_HasLoadingBanks; tests/replay/verify_snd_bank.py
 t6sp_msstore	1404EBCE0	matches	src/sound/snd_bank_store.cpp	SND_EnqueueLoadedAssets; tests/replay/verify_snd_bank.py
 t6sp_msstore	1404EDAF0	matches	src/sound/snd_bank_store.cpp	SND_HasLoadingBanks; tests/replay/verify_snd_bank.py
+t6mp_msstore	14015F2F0	matches	src/cgame/cg_sound_listener_store.cpp	CG_SoundUpdateListeners; tests/replay/verify_cg_sound_listener.py
+t6mp_msstore	14056CF80	matches	src/sound/snd_context_store.cpp	SND_SetContext; tests/replay/verify_cg_sound_listener.py
+t6zm_msstore	140162470	matches	src/cgame/cg_sound_listener_store.cpp	CG_SoundUpdateListeners; tests/replay/verify_cg_sound_listener.py
+t6zm_msstore	14056E2E0	matches	src/sound/snd_context_store.cpp	SND_SetContext; tests/replay/verify_cg_sound_listener.py
+t6sp_msstore	14015B020	matches	src/cgame/cg_sound_listener_store.cpp	CG_SoundUpdateListeners; tests/replay/verify_cg_sound_listener.py via tests/verify_store_cg_sound.py
+t6sp_msstore	1404F7200	matches	src/sound/snd_context_store.cpp	SND_SetContext; tests/replay/verify_cg_sound_listener.py via tests/verify_store_cg_sound.py

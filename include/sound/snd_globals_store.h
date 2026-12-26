@@ -25,9 +25,18 @@ static_assert(sizeof(SndMaster) == 0xF0 && offsetof(SndMaster, id) == 0x20);
 static_assert(sizeof(SndSidechainDuck) == 0x3C && offsetof(SndSidechainDuck, id) == 0x20);
 static_assert(sizeof(SndFutz) == 0x64 && offsetof(SndFutz, id) == 0x20);
 
+struct SndContext
+{
+	unsigned int type;
+	unsigned int values[8];
+};
+static_assert(sizeof(SndContext) == 0x24 && offsetof(SndContext, values) == 4);
+
 struct SndDriverGlobals
 {
-	unsigned char unknown00[0x58];
+	unsigned char unknown00[0x48];
+	unsigned int contextCount;
+	SndContext *contexts;
 	unsigned int masterCount;
 	SndMaster *masters;
 	unsigned int voiceDuckCount;
@@ -35,6 +44,7 @@ struct SndDriverGlobals
 	unsigned int futzCount;
 	SndFutz *futzes;
 };
+static_assert(offsetof(SndDriverGlobals, contextCount) == 0x48 && offsetof(SndDriverGlobals, contexts) == 0x50);
 static_assert(offsetof(SndDriverGlobals, masterCount) == 0x58 && offsetof(SndDriverGlobals, masters) == 0x60);
 static_assert(offsetof(SndDriverGlobals, voiceDuckCount) == 0x68 && offsetof(SndDriverGlobals, voiceDucks) == 0x70);
 static_assert(offsetof(SndDriverGlobals, futzCount) == 0x78 && offsetof(SndDriverGlobals, futzes) == 0x80);

@@ -7,6 +7,7 @@ import verify_cg_sound
 import verify_cg_sound_spatial
 import verify_cg_sound_loops
 import verify_cg_sound_whizby
+import verify_cg_sound_listener
 
 if __name__ == "__main__":
     for mode in ("mp", "zm", "sp"):
@@ -15,4 +16,5 @@ if __name__ == "__main__":
         verify_cg_sound_spatial.main(exe, f"t6{mode}_msstore")
         verify_cg_sound_loops.main(exe, f"t6{mode}_msstore")
         verify_cg_sound_whizby.main(exe, f"t6{mode}_msstore")
+        verify_cg_sound_listener.main(exe, f"t6{mode}_msstore")
         print(f"Store {mode}: client sound playback and spatial audio passed")
