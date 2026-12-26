@@ -242,7 +242,9 @@ struct demoPlayback
 	unsigned int ghostDollyCameraHeadFxHandle;
 	unsigned int ghostDollyCameraGlowFxHandle;
 	int dollyCamMarkerCount;  // Demo_GetTimeScaleModeNameForDollyCamMarker 1405F6F10
-	unsigned char unknownEE794[9];
+	int dollyCamKeyframeBufferIndex;
+	int highlightedDollyCamMarker;
+	bool repositioningDollyCamMarker;
 	bool cancelRepositioning;
 	unsigned char unknownEE79E[0xEE7F0 - 0xEE79E];
 	bool clipPausedState;
@@ -457,6 +459,8 @@ static_assert(__builtin_offsetof(demoPlayback, clipRecordingMsg) == 0xEE828, "de
 static_assert(__builtin_offsetof(demoPlayback, clipRecordInfo) == 0x101298, "demoPlayback.clipRecordInfo (Store)");
 static_assert(__builtin_offsetof(demoPlayback, segments) == 0x1017C0, "demoPlayback.segments (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipState) == 0x1017A4, "demoPlayback.clipState (Store)");
+static_assert(__builtin_offsetof(demoPlayback, highlightedDollyCamMarker) == 0xEE798, "demoPlayback (Store)");
+static_assert(__builtin_offsetof(demoPlayback, repositioningDollyCamMarker) == 0xEE79C, "demoPlayback (Store)");
 static_assert(__builtin_offsetof(demoPlayback, dollyCamMarkerCount) == 0xEE790, "demoPlayback (Store)");
 static_assert(__builtin_offsetof(demoPlayback, keyFrame) == 0x60588, "demoPlayback.keyFrame");
 static_assert(__builtin_offsetof(demoPlayback, keyframeMsg) == 0x63468, "demoPlayback.keyframeMsg");

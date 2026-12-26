@@ -5635,3 +5635,11 @@ t6mp_msstore	1405EAF60	matches	src/demo/demo_read_players.cpp	Demo_ReadPlayerSta
 t6zm_msstore	1405EAE70	matches	src/demo/demo_read_players.cpp	Demo_ReadPlayerStates; tests/replay/verify_demo_read_players.py
 t6mp_msstore	1405E4830	matches	src/demo/demo_keyframe_store.cpp	Demo_GenerateKeyFrameSnapshot; tests/replay/verify_demo_generation.py
 t6zm_msstore	1405E4740	matches	src/demo/demo_keyframe_store.cpp	Demo_GenerateKeyFrameSnapshot; tests/replay/verify_demo_generation.py
+t6mp_msstore	1405D5E70	matches	src/demo/demo_player_commands.cpp	Demo_SwitchPlayer_f; tests/replay/verify_demo_player_commands.py
+t6mp_msstore	1405D7A60	matches	src/demo/demo_player_commands.cpp	Demo_SwitchControls_f; tests/replay/verify_demo_player_commands.py
+t6mp_msstore	1405D8C00	matches	src/demo/demo_player_commands.cpp	Demo_RepositionDollyCamMarker_f; tests/replay/verify_demo_player_commands.py
+t6mp_msstore	1405D8D20	matches	src/demo/demo_player_commands.cpp	Demo_UpdateDollyCamMarkerParameters_f; tests/replay/verify_demo_player_commands.py
+t6zm_msstore	1405D54E0	matches	src/demo/demo_player_commands.cpp	Demo_SwitchPlayer_f; tests/replay/verify_demo_player_commands.py
+t6zm_msstore	1405D70D0	matches	src/demo/demo_player_commands.cpp	Demo_SwitchControls_f; tests/replay/verify_demo_player_commands.py
+t6zm_msstore	1405D8270	matches	src/demo/demo_player_commands.cpp	Demo_RepositionDollyCamMarker_f; tests/replay/verify_demo_player_commands.py
+t6zm_msstore	1405D8390	matches	src/demo/demo_player_commands.cpp	Demo_UpdateDollyCamMarkerParameters_f; tests/replay/verify_demo_player_commands.py
