@@ -159,7 +159,10 @@ struct demoPlayback
 #if defined(_WIN64)
 	unsigned char unknown15[0x60580 - 0x15];
 	unsigned char *keyframeBuf;
-	unsigned char unknown60588[0x63578 - 0x60588];
+	unsigned char unknown60588[0x634B8 - 0x60588];
+	float actorAnimTimeAtJump[32];
+	float actorCorpseAnimTimeAtJump[8];
+	int actorCorpseOutOfSyncUseCount[8];
 	bool completed;  // the Store's hide flags are 0x10 further on (Demo_HiResScreenshotInternal)
 #else
 	unsigned char unknown15[0x63569 - 0x15];
@@ -390,6 +393,9 @@ static_assert(__builtin_offsetof(demoPlayback, clipRecordInfo) == 0x101298, "dem
 static_assert(__builtin_offsetof(demoPlayback, segments) == 0x1017C0, "demoPlayback.segments (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipState) == 0x1017A4, "demoPlayback.clipState (Store)");
 static_assert(__builtin_offsetof(demoPlayback, dollyCamMarkerCount) == 0xEE790, "demoPlayback (Store)");
+static_assert(__builtin_offsetof(demoPlayback, actorAnimTimeAtJump) == 0x634B8, "demoPlayback.actorAnimTimeAtJump");
+static_assert(__builtin_offsetof(demoPlayback, actorCorpseAnimTimeAtJump) == 0x63538, "demoPlayback.actorCorpseAnimTimeAtJump");
+static_assert(__builtin_offsetof(demoPlayback, actorCorpseOutOfSyncUseCount) == 0x63558, "demoPlayback (Store)");
 static_assert(__builtin_offsetof(demoPlayback, completed) == 0x63578, "demoPlayback (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipPausedState) == 0xEE7F0, "demoPlayback (Store)");
 static_assert(__builtin_offsetof(demoMain, shutdownInProgress) == 0x2AEE8, "demoMain (Store)");

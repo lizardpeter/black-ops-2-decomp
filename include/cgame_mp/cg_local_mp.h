@@ -303,6 +303,9 @@ static_assert(__builtin_offsetof(cg_t, oldCommandTime) == 0x83498, "cg_t.oldComm
 static_assert(__builtin_offsetof(cg_t, oldViewangles) == 0x834A8, "cg_t.oldViewangles");
 static_assert(__builtin_offsetof(cg_t, moversCount) == 0x883B4, "cg_t.moversCount");
 // the client scripts' commands (cg_scr_main_store.cpp, cg_scr_main_mp_store.cpp)
+#ifdef T6_STORE_ZM
+static_assert(__builtin_offsetof(cg_t, bgs.actorinfo[0].animInfo.lerp.animationState) == 0x75514, "cg_t (ZM)");
+#endif
 static_assert(sizeof(cg_t) == 0x8B480, "cg_t (Store)");  // CScr_GetVehicleHealth 14014AB60: cgArray's stride
 static_assert(__builtin_offsetof(cg_t, predictedPlayerEntity) == 0x4AAB8, "cg_t.predictedPlayerEntity");
 // Demo_SetupForPlayerSwitch 1405E09F0 clears the old player's screen effects. Demo_SwitchPlayerInternal snaps fog.

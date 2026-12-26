@@ -170,7 +170,10 @@ struct playerState_s
 	int moverTimestamp;
 	unsigned char unknownB0[0xC0 - 0xB0];  // groundType, vLadderVec
 	int jumpTime;
-	unsigned char unknownC4[0xF8 - 0xC4];
+	unsigned char unknownC4[0xD8 - 0xC4];
+	short legsAnim;
+	short torsoAnim;
+	unsigned char unknownDC[0xF8 - 0xDC];
 	int movementDir;
 	int eFlags;
 	int eFlags2;
@@ -269,6 +272,8 @@ struct playerState_s
 	} hud;
 	unsigned char unknown2A04[0x2A08 - 0x2A04];
 };
+static_assert(__builtin_offsetof(playerState_s, legsAnim) == 0xD8, "playerState_s.legsAnim");
+static_assert(__builtin_offsetof(playerState_s, torsoAnim) == 0xDA, "playerState_s.torsoAnim");
 static_assert(sizeof(playerState_s) == 0x2A08, "playerState_s");
 static_assert(__builtin_offsetof(playerState_s, eFlags) == 0xFC, "playerState_s.eFlags");
 static_assert(__builtin_offsetof(playerState_s, otherFlags) == 0x18, "playerState_s.otherFlags");
