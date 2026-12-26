@@ -3,10 +3,18 @@
 #include "sound/snd_bank_store.h"
 
 #include <stdlib.h>
+#include <string.h>
+#include <windows.h>
 
 #include "qcommon/qcommon.h"
 #include "sound/snd_notify_store.h"
+#include "universal/q_shared.h"
 
+WINUSERAPI int WINAPI MultiByteToWideChar(UINT codePage, DWORD flags, const char *text, int length, wchar_t *out, int size);
+WINUSERAPI DWORD WINAPI GetFileAttributesW(const wchar_t *path);
+
+const char *Sys_DefaultInstallPath();
+int Stream_OpenFile(const char *path, int flags);
 void Stream_CloseFile(int file);
 bool Stream_AddRequest(int file, unsigned long long offset, unsigned long long size, void *data, int timeout,
                        stream_priority priority, void (*callback)(int, stream_status, unsigned int, void *),
@@ -133,6 +141,67 @@ static void SND_StreamRead(SndBank *bank, int file, int offset, int size, void *
 	// B0708: a rejected request leaves the bank waiting for a callback.
 	Stream_AddRequest(file, offset, size, data, 1000, STREAM_PRIO_NORMAL, SND_BankReadCallback,
 	                  bank, &bank->streamRequestId);
+}
+
+// 008B5AC0:1899 (140562F40), with SND_GetRuntimeAssetBankFileName inlined
+bool SND_StartHeaderRead(bool streamed, SndRuntimeAssetBank *assets, SndBank *bank)
+{
+	if (!assets->zone && !assets->language)
+	{
+		assets->filename[0] = 0;
+		assets->fileHandle = -1;
+		return false;
+	}
+	const char *name = va("%s.%s.%s", assets->zone, assets->language, streamed ? "sabs" : "sabl");
+	bool found = false;
+	if (*store_sndBankDirectory)
+	{
+		Com_sprintf(assets->filename, sizeof(assets->filename), "%s\\%s", store_sndBankDirectory, name);
+		wchar_t path[260];
+		found = MultiByteToWideChar(65001, 0, assets->filename, -1, path, 260) &&
+		        GetFileAttributesW(path) != 0xFFFFFFFF;
+		if (!found)
+			memset(assets->filename, 0, sizeof(assets->filename));
+	}
+	if (!found)
+	{
+		I_strncpyz(assets->filename, Sys_DefaultInstallPath(), sizeof(assets->filename));
+		I_strncat(assets->filename, sizeof(assets->filename), "\\sound\\");
+		I_strncat(assets->filename, sizeof(assets->filename), name);
+	}
+	// B0710: even a failed open submits a read and reports success.
+	assets->fileHandle = Stream_OpenFile(assets->filename, 0);
+	SND_StreamRead(bank, assets->fileHandle, 0, sizeof(g_sb.bankHeader), &g_sb.bankHeader);
+	return true;
+}
+
+// 008B3C90:26 inlined. The Store strips the log messages but still formats each byte through va.
+static void SND_ChecksumToString(const unsigned char *checksum, char *text)
+{
+	*text = 0;
+	for (unsigned int i = 0; i < 16; ++i)
+		strcat(text, va("%02x", checksum[i]));
+}
+
+// 008B5B70:1931 (140563190), with SND_AssetBankValidateHeader inlined
+bool SND_HeaderCheck(SndBank *, SndRuntimeAssetBank *assets)
+{
+	if (!*assets->filename)
+		return true;
+	const long long size = static_cast<unsigned int>(assets->fileHandle) < 64 ? s_fileIDs[assets->fileHandle].fileSize : 0;
+	const SndAssetBankHeader &header = assets->header;
+	if (header.magic != 0x23585532 || header.version != 14 || header.entrySize != sizeof(SndAssetBankEntry))
+		return false;
+	// B0711: a zero file size skips the bounds checks. Negative offsets also pass the upper-bound test.
+	if (size && (header.fileSize != size || (header.entryCount && (!header.entryOffset || header.entryOffset > size)) ||
+	             header.checksumOffset > size))
+		return false;
+	char text[33];
+	const bool match = !memcmp(assets->linkTimeChecksum, header.checksumChecksum, 16);
+	SND_ChecksumToString(assets->linkTimeChecksum, text);
+	if (!match)
+		SND_ChecksumToString(header.checksumChecksum, text);
+	return match;
 }
 
 // 008B5C20:1958 (140563510)
