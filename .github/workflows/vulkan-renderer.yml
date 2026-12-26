@@ -15,6 +15,8 @@ on:
       - 'enhanced/gfx_d3d/**'
       - 'enhanced/qcommon/renderer_choice.cpp'
       - 'enhanced/simd*.h'
+      - 'enhanced/universal/com_cull_simd.cpp'
+      - 'tests/enhanced/test_cone_cull.py'
       - 'enhanced/include/enhanced/gfx_vk/**'
       - 'enhanced/include/enhanced/camera_latch.h'
       - 'enhanced/include/enhanced/frame_pacer.h'
@@ -140,7 +142,7 @@ jobs:
       - name: Campaign SIMD against the Store executable (baseline ISA for the emulator)
         run: |
           python tools/build_recon.py --build t6sp_msstore --enhanced --vulkan
-          for patch in P0069 P0070 P0072 P0074; do
+          for patch in P0069 P0070 P0072 P0074 P0202; do
             python tests/enhanced/run.py --build t6sp_msstore --vulkan -k "$patch"
           done
       - name: The campaign's runtime package (Windows x64), which fails on code the campaign's exe has otherwise
