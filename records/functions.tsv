@@ -5666,3 +5666,15 @@ t6sp_msstore	1404EC150	matches	src/sound/snd_bank_store.cpp	SND_AssetBankFindEnt
 t6mp_msstore	14056C8F0	matches	src/sound/snd_play_internal_store.cpp	SND_PlayInternal; tests/replay/verify_snd_play_internal.py
 t6zm_msstore	14056DC50	matches	src/sound/snd_play_internal_store.cpp	SND_PlayInternal; tests/replay/verify_snd_play_internal.py
 t6sp_msstore	1404F6B30	matches	src/sound/snd_play_internal_store.cpp	SND_PlayInternal; tests/replay/verify_snd_play_internal.py via tests/verify_store_snd_playback.py
+t6mp_msstore	14056F720	matches	src/sound/snd_public_async_store.cpp	SND_GetNewNotify; tests/differential/test_snd_public_async.py
+t6mp_msstore	14056FA10	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPush; tests/differential/test_snd_public_async.py
+t6mp_msstore	14056FA70	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPeek; tests/differential/test_snd_public_async.py
+t6mp_msstore	14056FA90	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPump; tests/differential/test_snd_public_async.py
+t6zm_msstore	140570A80	matches	src/sound/snd_public_async_store.cpp	SND_GetNewNotify; tests/differential/test_snd_public_async.py
+t6zm_msstore	140570D70	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPush; tests/differential/test_snd_public_async.py
+t6zm_msstore	140570DD0	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPeek; tests/differential/test_snd_public_async.py
+t6zm_msstore	140570DF0	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPump; tests/differential/test_snd_public_async.py
+t6sp_msstore	1404F9580	matches	src/sound/snd_public_async_store.cpp	SND_GetNewNotify; the same code as Store MP 14056F720 (tools/match/twins.py)
+t6sp_msstore	1404F9920	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPush; the same code as Store MP 14056FA10 (tools/match/twins.py)
+t6sp_msstore	1404F9980	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPeek; tests/verify_store_snd_async.py
+t6sp_msstore	1404F99A0	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPump; the same code as Store MP 14056FA90 (tools/match/twins.py)

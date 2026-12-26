@@ -126,3 +126,24 @@ extern "C" int peek_commands(void *entry, SndCommandQueue *queue)
 	}
 	return 0;
 }
+
+SndNotifyQueue store_sndNotifyQueue;
+
+extern "C" int peek_notifications(void *entry, SndNotifyQueue *queue)
+{
+	auto peek = reinterpret_cast<SndNotify *(MS *)()>(entry);
+	SndNotify first = {}, last = {};
+	for (unsigned int tail = 0; tail < NOTIFY_QUEUE_SIZE; ++tail)
+	{
+		for (unsigned int n = 0; n < 3; ++n)
+		{
+			unsigned int head = (tail + n) % NOTIFY_QUEUE_SIZE;
+			queue->notify_q_head = store_sndNotifyQueue.notify_q_head = head;
+			queue->notify_q_tail = store_sndNotifyQueue.notify_q_tail = tail;
+			queue->notify_q[tail] = store_sndNotifyQueue.notify_q[tail] = tail % 2 ? &first : &last;
+			if (peek() != SND_NotifyPeek() || std::memcmp(queue, &store_sndNotifyQueue, sizeof(*queue)))
+				return 1;
+		}
+	}
+	return 0;
+}

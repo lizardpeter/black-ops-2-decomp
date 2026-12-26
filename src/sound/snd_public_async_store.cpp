@@ -154,6 +154,77 @@ SndCommand *SND_CommandPeek()
 	return tail == store_sndCommandQueue.command_q_head ? nullptr : store_sndCommandQueue.command_q[tail];
 }
 
+extern "C"
+{
+	extern SndNotify *g_snd_notifyFreeList;
+	extern unsigned int g_snd_notifyInUse;
+	extern unsigned int g_snd_frameNotifyCount;
+	extern CRITICAL_SECTION store_sndNotifyPushCritSect;
+}
+
+// 008C4EA0  sound/snd_public_async_q.cpp:737 (14056F720)
+SndNotify *SND_GetNewNotify()
+{
+	SND_ErrorIfSoundGlobalsTrashed();
+	while (SndNotify *cmd = __atomic_load_n(&g_snd_notifyFreeList, __ATOMIC_RELAXED))
+	{
+		if (__atomic_compare_exchange_n(&g_snd_notifyFreeList, &cmd, cmd->next, false,
+		                                __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST))
+		{
+			cmd->type = SND_NOTIFY_NOP;
+			cmd->next = nullptr;
+			__atomic_fetch_add(&g_snd_notifyInUse, 1u, __ATOMIC_SEQ_CST);
+			return cmd;
+		}
+	}
+	return nullptr;
+}
+
+// 008C5190  sound/snd_public_async_q.cpp:835 (14056FA10)
+void SND_NotifyPush(SndNotify *cmd)
+{
+	EnterCriticalSection(&store_sndNotifyPushCritSect);
+	const unsigned int head = store_sndNotifyQueue.notify_q_head;
+	const unsigned int next = (head + 1) & (NOTIFY_QUEUE_SIZE - 1);
+	if (next != store_sndNotifyQueue.notify_q_tail)
+	{
+		store_sndNotifyQueue.notify_q[head] = cmd;
+		store_sndNotifyQueue.notify_q_head = next;
+	}
+	// B0726: a full queue loses the notification without freeing it.
+	LeaveCriticalSection(&store_sndNotifyPushCritSect);
+}
+
+// 008C5350  sound/snd_public_async_q.cpp:874 (14056FA70)
+SndNotify *SND_NotifyPeek()
+{
+	const unsigned int tail = store_sndNotifyQueue.notify_q_tail;
+	return tail == store_sndNotifyQueue.notify_q_head ? nullptr : store_sndNotifyQueue.notify_q[tail];
+}
+
+// 008C54C0  sound/snd_public_async_q.cpp:900 (14056FA90; SND_NotifyFree and SND_NotifyPop inlined)
+void SND_NotifyPump()
+{
+	unsigned int count = 0;
+	while (SndNotify *cmd = SND_NotifyPeek())
+	{
+		SND_NotifyProcess(cmd);
+		cmd->type = SND_NOTIFY_NOP;
+		SndNotify *head;
+		do
+		{
+			head = __atomic_load_n(&g_snd_notifyFreeList, __ATOMIC_RELAXED);
+			cmd->next = head;
+		} while (!__atomic_compare_exchange_n(&g_snd_notifyFreeList, &head, cmd, false,
+		                                      __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST));
+		__atomic_fetch_sub(&g_snd_notifyInUse, 1u, __ATOMIC_SEQ_CST);
+		store_sndNotifyQueue.notify_q[store_sndNotifyQueue.notify_q_tail] = nullptr;
+		store_sndNotifyQueue.notify_q_tail = (store_sndNotifyQueue.notify_q_tail + 1) & (NOTIFY_QUEUE_SIZE - 1);
+		++count;
+	}
+	g_snd_frameNotifyCount = count;
+}
+
 // 008B4F90  sound/snd_bank.cpp:1219 (140571700; SND_HashName inlined): 0 only for no name
 unsigned int SND_FindAliasId(const char *name)
 {

@@ -1,7 +1,7 @@
 """Sound update scheduling. Compare the lock and clock state, the worker and its input at submission."""
 import struct
 
-from unicorn import UC_HOOK_MEM_READ
+from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE
 from unicorn import x86_const as X
 
 import symbols
@@ -106,13 +106,16 @@ def replenish(mu):
         STATE["m"].program_write(va("g_snd_commandFreeList"), struct.pack("<Q", CMD))
 
 
-def allocations(build):
+def allocations(build, notify=False):
+    free = "g_snd_notifyFreeList" if notify else "g_snd_commandFreeList"
+    in_use = "g_snd_notifyInUse" if notify else "g_snd_commandInUse"
+
     def case(empty=0, link=NEXT, count=1, race=False, **settings):
         def run(w):
             setup(build, **settings)(w)
             STATE.update(empty=empty)
-            w.u32(va("g_snd_commandInUse"), count)
-            w.u64(va("g_snd_commandFreeList"), 0 if empty else CMD)
+            w.u32(va(in_use), count)
+            w.u64(va(free), 0 if empty else CMD)
             w.write(CMD, b"\xCC" * 0x140)
             w.u64(CMD, link)
             w.u64(NEXT, 0)
@@ -120,12 +123,12 @@ def allocations(build):
                 # Lose the first cmpxchg: a concurrent consumer took CMD while we were reading CMD->next.
                 def take(mu, access, address, size, value, data):
                     mu.hook_del(hook)
-                    w.m.program_write(va("g_snd_commandFreeList"), struct.pack("<Q", NEXT))
+                    w.m.program_write(va(free), struct.pack("<Q", NEXT))
                 hook = w.m.mu.hook_add(UC_HOOK_MEM_READ, take, begin=CMD, end=CMD)
         return {"args": [], "setup": run}
 
     return {"inputs": [case(), case(link=0), case(count=0xFFFFFFFF), case(init=0, magic=0),
-                       case(magic=0), case(empty=1), case(empty=3), case(race=True)]}
+                       case(magic=0), case(empty=1), case(race=True)] + ([] if notify else [case(empty=3)])}
 
 
 def peeks(build):
@@ -165,4 +168,52 @@ CASES += [
                "SND_CommandPush": lambda mu: None, "SND_UpdateWait": lambda mu: None},
      "observe": {"SND_NotifyPump": "", "SND_GetNewCommand": "", "SND_CommandPush": "q", "SND_UpdateWait": ""},
      "by_build": {b: shutdowns(b) for b in BUILDS}},
+]
+
+
+def section(action):
+    def call(m, mu):
+        m.observed.append((action, mu.reg_read(X.UC_X86_REG_RCX)))
+    return call, 1
+
+
+def notifications(build, push=False, pump=False):
+    def case(tail, count, empty=-1, race=False):
+        def run(w):
+            setup(build)(w)
+            queue = va("store_sndNotifyQueue")
+            w.u64(va("g_snd_notifyFreeList"), CMD + 0x11000)
+            w.u32(va("g_snd_notifyInUse"), count)
+            w.u32(va("g_snd_frameNotifyCount"), 0xFFFFFFFF)
+            w.write(queue + 0x1000, struct.pack("<II", (tail + count) % 512, tail))
+            for i in range(count):
+                cmd = CMD + i * 0x28
+                w.write(cmd, bytes([i % 255 + 1]) * 0x28)
+                w.u64(queue + 8 * ((tail + i) % 512), 0 if i == empty else cmd)
+            if race:
+                # Another thread removes the old free-list head after it was copied to the first node.
+                def take(mu, access, address, size, value, data):
+                    mu.hook_del(hook)
+                    w.m.program_write(va("g_snd_notifyFreeList"), bytes(8))
+                hook = w.m.mu.hook_add(UC_HOOK_MEM_WRITE, take, begin=CMD, end=CMD)
+        return {"args": [CMD + 0x10000] if push else [], "setup": run}
+
+    inputs = [case(t, n) for t in (0, 3, 511) for n in (0, 1, 4, 511)]
+    inputs.extend([case(2, 3, 0), case(510, 3, 1)])
+    if pump:
+        inputs.append(case(0, 1, race=True))
+    return {"inputs": inputs}
+
+
+CASES += [
+    {"name": "SND_GetNewNotify", "ret": "ptr", "builds": BUILDS,
+     "fakes": {"Com_Error": stop}, "observe": {"Com_Error": "isi"},
+     "by_build": {b: allocations(b, notify=True) for b in BUILDS}},
+    {"name": "SND_NotifyPeek", "ret": "ptr", "builds": BUILDS, "by_build": {b: notifications(b) for b in BUILDS}},
+    {"name": "SND_NotifyPush", "ret": "void", "builds": BUILDS,
+     "imports": {"kernel32.dll!EnterCriticalSection": section("enter"), "kernel32.dll!LeaveCriticalSection": section("leave")},
+     "by_build": {b: notifications(b, push=True) for b in BUILDS}},
+    {"name": "SND_NotifyPump", "ret": "void", "builds": BUILDS,
+     "fakes": {"SND_NotifyProcess": lambda mu: None}, "observe": {"SND_NotifyProcess": "q"},
+     "by_build": {b: notifications(b, pump=True) for b in BUILDS}},
 ]

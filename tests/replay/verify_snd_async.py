@@ -16,6 +16,9 @@ FUNCTIONS = [(b, f"{0x140000000 + row[0]:X}", "SND_PossiblyUpdate") for b, row i
 COMMANDS = {"t6mp_msstore": (0x56E230, 0x24E6DB8), "t6zm_msstore": (0x56F590, 0x24E4E38),
             "t6sp_msstore": (0x4F81F0, 0x21554B8)}
 FUNCTIONS += [(b, f"{0x140000000 + row[0]:X}", "SND_CommandPeek") for b, row in COMMANDS.items()]
+NOTIFICATIONS = {"t6mp_msstore": (0x56FA70, 0x24EDDD8), "t6zm_msstore": (0x570DD0, 0x24EBE58),
+                 "t6sp_msstore": (0x4F9980, 0x215C4D8)}
+FUNCTIONS += [(b, f"{0x140000000 + row[0]:X}", "SND_NotifyPeek") for b, row in NOTIFICATIONS.items()]
 HASHES = {**replay.STORE_SHA256, "t6sp_msstore": "0404f79cb36394b14cfc3321b7aa126a08518531564fa042fc14b82debe45c89"}
 
 
@@ -41,3 +44,6 @@ def main(exe, build=None):
         peek, queue = COMMANDS[build]
         if lib.peek_commands(ct.c_void_p(mem.addr + peek), ct.c_void_p(mem.addr + queue)):
             raise AssertionError(f"{build}: SND_CommandPeek")
+        peek, queue = NOTIFICATIONS[build]
+        if lib.peek_notifications(ct.c_void_p(mem.addr + peek), ct.c_void_p(mem.addr + queue)):
+            raise AssertionError(f"{build}: SND_NotifyPeek")
