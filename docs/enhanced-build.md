@@ -687,6 +687,12 @@ pointer and model index. The reconstructed functions made 2,000,000 lookups, 300
 to the supplied Hunk allocator. This isolates the callback path. The native rebuild, asset database and actual
 inventory transitions were outside the test.
 
+With `com_frameTiming 1` in Zombies, `PMem low/high KiB` reports the two occupied ends of the physical pool
+once per report. These are point samples, so compare them at the same point in each rotation. The accompanying
+`snapshot weapon changes` counts observed nonzero weapon index changes for the primary client. It skips holster
+zeros, resets the baseline on invalid snapshots or leaving play, and can miss switches between snapshots.
+The first weapon establishes a baseline. A change can also come from a pickup or a respawn.
+
 For a native retention test, warm both weapons first. Compare idle, alternating those weapons, and changing hands
 on the same map. Record live client DObjs, animation trees and Hunk positions at each batch boundary and after map
 teardown. Check model replacement and disconnect cleanup separately. The FastFile animation lookup also ignores

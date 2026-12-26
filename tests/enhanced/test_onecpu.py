@@ -244,6 +244,12 @@ def timing_state(ctx, st):
         w.write(d["s_completedLoad"], bytes(8))
         w.write(d["s_loadTotals"], struct.pack("<9q", *st.get("loads", [0] * 9)))
         fp.reset_dvars(ctx, w)
+        if ctx.build == "t6zm_msstore" and "pool" in st:
+            import symbols
+            size, low, high = st["pool"]
+            prim = lambda pos: struct.pack("<QII", 0, 0, pos) + bytes(0x500)
+            w.write(symbols.resolve(ctx.build, "g_mem")[0], struct.pack("<QQ", 0, 1) + prim(low) + prim(high) + struct.pack("<Q", size))
+            w.u32(d["s_weaponChanges"], 3)
     return run
 
 
@@ -332,6 +338,19 @@ def check_timing_lines(ctx):
         assert len(IO["writes"]) == 1 and IO["writes"][0][0] == LOG_HANDLE, IO["writes"]
         want = expected_line(st)
         assert IO["writes"][0][1] == want, f"input {k}:\n {want!r}\n {IO['writes'][0][1]!r}"
+
+
+def check_map_usage(ctx):
+    if ctx.build != "t6zm_msstore":
+        return
+    st = base_state(random.Random(154))
+    for size in (0x20000000, 0x40000000):
+        for low, high, valid in ((1536, size - 2048, True), (2048, 512, False), (0, size + 1, False)):
+            st["pool"] = size, low, high
+            writes = end_frame(ctx, st, 1)
+            usage = " | PMem low/high KiB 1.50/2.00" if valid else ""
+            assert IO["writes"][0][1] == expected_line(st).rstrip() + usage + " | snapshot weapon changes 3.00\r\n"
+            assert fp.read(writes, _map(ctx)["s_weaponChanges"], 4, struct.pack("<I", 3)) == bytes(4)
 
 
 def check_load_totals(ctx):
@@ -447,5 +466,5 @@ def check_timing_add(ctx):
 
 
 CHECKS = [check_subframe_order, check_frame_waits_for_the_renderer_before_input, check_renderer_wait_is_on_render_completed,
-          check_handoff_is_the_original_when_untimed, check_timing_add, check_timing_lines, check_load_totals, check_load_intervals,
+          check_handoff_is_the_original_when_untimed, check_timing_add, check_timing_lines, check_map_usage, check_load_totals, check_load_intervals,
           check_timing_opens_its_log_once, check_timing_turns_on_and_off]

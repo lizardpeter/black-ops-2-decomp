@@ -265,6 +265,48 @@ extern int store_140E61798;
 static long long s_loadingStart;
 static long long s_completedLoad;
 
+#ifdef T6_STORE_ZM
+bool PMem_SampleUsage(unsigned &low, unsigned &high);
+static unsigned s_lastWeapon;
+static unsigned s_weaponChanges;
+
+// Observe the primary client's confirmed weapon, outside input and prediction.
+// A holster can insert a zero weapon between two valid weapons.
+static void FrameTiming_Weapon(int state)
+{
+	if (state != CA_ACTIVE || cl_maxLocalClients <= 0 || !clients || !clients[0].snap.valid)
+	{
+		s_lastWeapon = 0;
+		return;
+	}
+	const unsigned weapon = clients[0].snap.ps.weapon.weaponIdx;
+	if (weapon)
+	{
+		if (s_lastWeapon && weapon != s_lastWeapon)
+			++s_weaponChanges;
+		s_lastWeapon = weapon;
+	}
+}
+
+static void FrameTiming_MapUsage(FrameTimingLine &line)
+{
+	unsigned low, high;
+	if (PMem_SampleUsage(low, high))
+	{
+		line.Add(" | PMem low/high KiB ");
+		line.AddNumber((long long)low * 100 / 1024);
+		line.Add("/");
+		line.AddNumber((long long)high * 100 / 1024);
+	}
+	if (s_lastWeapon || s_weaponChanges)
+	{
+		line.Add(" | snapshot weapon changes ");
+		line.AddNumber((long long)s_weaponChanges * 100);
+	}
+	s_weaponChanges = 0;
+}
+#endif
+
 static void FrameTiming_Load(int state, long long now)
 {
 	if (state == CA_LOADING)
@@ -333,6 +375,9 @@ static void FrameTiming_WriteLine(long long now)
 		s_completedLoad = 0;
 	}
 	FrameTiming_DrainLoads(&line);
+#ifdef T6_STORE_ZM
+	FrameTiming_MapUsage(line);
+#endif
 	line.Add("\r\n");
 	DWORD written;
 	WriteFile(s_log, line.text, (DWORD)line.length, &written, 0);
@@ -365,6 +410,9 @@ void FrameTiming_EndFrame()
 			__atomic_store_n(&counter, 0, __ATOMIC_RELAXED);
 #endif
 		FrameTiming_DrainLoads(nullptr);
+#ifdef T6_STORE_ZM
+		s_weaponChanges = s_lastWeapon = 0;
+#endif
 		__atomic_store_n(&s_timingOn, true, __ATOMIC_RELAXED);
 		for (int i = 0; i < FRAME_TIMING_COUNT; i++)
 		{
@@ -381,6 +429,9 @@ void FrameTiming_EndFrame()
 		return;
 	}
 	FrameTiming_Load(store_140E61798, now);
+#ifdef T6_STORE_ZM
+	FrameTiming_Weapon(store_140E61798);
+#endif
 	s_intervals.Record(now);
 	if (now - s_lastLine < s_frequency)
 		return;

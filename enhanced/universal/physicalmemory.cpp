@@ -32,6 +32,22 @@ struct PhysicalMemory  // Store ZM 1441B0580
 static_assert(sizeof(PhysicalMemoryPrim) == 0x510 && sizeof(PhysicalMemory) == 0xA38, "PhysicalMemory");
 extern "C" PhysicalMemory g_mem;
 
+// P0009: best-effort sample of the two fronts of the zone pool. No allocator lock,
+// allocation-list walk or dereference of a pointer owned by the loading thread.
+bool PMem_SampleUsage(unsigned &low, unsigned &high)
+{
+	const unsigned long long size = g_mem.size;
+	if (!g_mem.buf || (size != 0x20000000 && size != 0x40000000))
+		return false;
+	const unsigned first = __atomic_load_n(&g_mem.prim[0].pos, __ATOMIC_RELAXED);
+	const unsigned second = __atomic_load_n(&g_mem.prim[1].pos, __ATOMIC_RELAXED);
+	if (first > second || second > size)
+		return false;
+	low = first;
+	high = (unsigned)size - second;
+	return true;
+}
+
 void PMem_Enlarge()
 {
 	constexpr unsigned int originalSize = 0x20000000, size = 0x40000000;
