@@ -24,9 +24,17 @@ def check_brush(ctx):
 
     for _ in range(96):
         cases.append((point(), point(), rng.choice([0.25, 1]), diagonal[:rng.randrange(3)]))
+    # Cross vector boundaries, tie the first and last active sides and exercise scalar tails.
+    for count in (7, 8, 9, 15, 16, 17):
+        for lane in range(count):
+            planes = [(1, 0, 0, 100)] * count
+            planes[lane] = planes[-1] = diagonal[0]
+            cases.append(((7, 7, 0), zero, 1, planes))
+            cases.append((zero, (7, 7, 0), 1, planes))
+            cases.append(((7, 7, 0), (6, 6, 0), 1, planes))
     for i, (start, end, fraction, planes) in enumerate(cases):
         work = bytearray(200)
-        radius, offset = (0, 0) if i < 8 else (rng.randrange(4), rng.randrange(4))
+        radius, offset = (0, 0) if i < 8 or len(planes) >= 7 else (rng.randrange(4), rng.randrange(4))
         inv = [1 / (a - b) if a != b else 0 for a, b in zip(start, end)]
         for pos, vec in [(112, (radius, radius, radius + offset)), (128, start), (144, end), (160, inv)]:
             struct.pack_into("<3fI", work, pos, *vec, 0x7fc01234)

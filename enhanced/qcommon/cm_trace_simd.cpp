@@ -1,7 +1,7 @@
 // Enhanced Store brush sweep. MP 140386BA0, Zombies 140386F70. Only the fields used here are mapped.
 #define T6_SOURCE "qcommon/cm_trace.cpp"
 #if defined(T6_STORE) && !defined(T6_STORE_SP)
-#include <emmintrin.h>
+#include "../simd_planes.h"
 #include <stddef.h>
 
 struct SweepPlane { float normal[3], dist; };
@@ -105,10 +105,78 @@ inline bool ClipAxes(const SweepWork &w, const SweepBrush &brush, Interval &hit)
 	return true;
 }
 
-// Non-axial sides retain the original operation order, including the comparison before division.
+// Resolve crossings in Store order, including the comparison before division.
+inline bool ClipOne(const SweepSide &side, float a, float b, Interval &hit)
+{
+	if (b > 0)
+		hit.inside = false;
+	if (a > 0)
+	{
+		if (b >= (a > epsilon ? epsilon : a))
+			return false;
+		if (a - epsilon > (a - b) * hit.enter)
+		{
+			hit.enter = (a - epsilon) / (a - b);
+			if (hit.enter >= hit.leave)
+				return false;
+			hit.side = &side;
+		}
+		else if (hit.face < 0 && !hit.side)
+			hit.side = &side;
+	}
+	else if (b > 0 && a > (a - b) * hit.leave)
+	{
+		hit.leave = a / (a - b);
+		if (hit.enter >= hit.leave)
+			return false;
+	}
+	return true;
+}
+
+__attribute__((target("avx2"))) inline __m256 Distance8(__m256 x, __m256 y, __m256 z, __m256 limit, const float *v)
+{
+	const __m256 xy = _mm256_add_ps(_mm256_mul_ps(x, _mm256_set1_ps(v[0])), _mm256_mul_ps(y, _mm256_set1_ps(v[1])));
+	return _mm256_sub_ps(_mm256_add_ps(xy, _mm256_mul_ps(z, _mm256_set1_ps(v[2]))), limit);
+}
+
+__attribute__((target("avx2"))) bool ClipGroups(const SweepWork &w, const SweepSide *sides, unsigned count, Interval &hit)
+{
+	for (unsigned i = 0; i < count; i += 8)
+	{
+		__m256 x, y, z, d;
+		LoadPlanes8([&](unsigned j) { return sides[i + j].plane; }, x, y, z, d);
+		const __m256 offset = _mm256_andnot_ps(_mm256_set1_ps(-0.0f), _mm256_mul_ps(z, _mm256_set1_ps(w.offset)));
+		const __m256 limit = _mm256_add_ps(offset, _mm256_add_ps(_mm256_set1_ps(w.radius), d));
+		const __m256 a = Distance8(x, y, z, limit, w.start), b = Distance8(x, y, z, limit, w.end);
+		const __m256 outside = _mm256_or_ps(_mm256_cmp_ps(a, _mm256_setzero_ps(), _CMP_GT_OQ),
+		                                    _mm256_cmp_ps(b, _mm256_setzero_ps(), _CMP_GT_OQ));
+		unsigned mask = _mm256_movemask_ps(outside);
+		if (!mask)
+			continue;
+		alignas(32) float start[8], end[8];
+		_mm256_store_ps(start, a);
+		_mm256_store_ps(end, b);
+		while (mask)
+		{
+			const unsigned j = __builtin_ctz(mask);
+			if (!ClipOne(sides[i + j], start[j], end[j], hit))
+				return false;
+			mask &= mask - 1;
+		}
+	}
+	return true;
+}
+
 inline bool ClipSides(const SweepWork &w, const SweepBrush &brush, Interval &hit)
 {
-	for (unsigned i = 0; i < brush.numsides; ++i)
+	unsigned i = 0;
+	if (brush.numsides >= 8 && UseAVX2())
+	{
+		i = brush.numsides & ~7u;
+		if (!ClipGroups(w, brush.sides, i, hit))
+			return false;
+	}
+	for (; i < brush.numsides; ++i)
 	{
 		const SweepSide &side = brush.sides[i];
 		const SweepPlane &p = *side.plane;
@@ -116,29 +184,8 @@ inline bool ClipSides(const SweepWork &w, const SweepBrush &brush, Interval &hit
 		auto distance = [&](const float *v) {
 			return (p.normal[0] * v[0] + p.normal[1] * v[1] + p.normal[2] * v[2]) - limit;
 		};
-		const float a = distance(w.start), b = distance(w.end);
-		if (b > 0)
-			hit.inside = false;
-		if (a > 0)
-		{
-			if (b >= (a > epsilon ? epsilon : a))
-				return false;
-			if (a - epsilon > (a - b) * hit.enter)
-			{
-				hit.enter = (a - epsilon) / (a - b);
-				if (hit.enter >= hit.leave)
-					return false;
-				hit.side = &side;
-			}
-			else if (hit.face < 0 && !hit.side)
-				hit.side = &side;
-		}
-		else if (b > 0 && a > (a - b) * hit.leave)
-		{
-			hit.leave = a / (a - b);
-			if (hit.enter >= hit.leave)
-				return false;
-		}
+		if (!ClipOne(side, distance(w.start), distance(w.end), hit))
+			return false;
 	}
 	return true;
 }
