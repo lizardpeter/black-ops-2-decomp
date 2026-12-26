@@ -1,4 +1,4 @@
-// The game's sound on its way out (P0196). The game mixes everything itself, on a thread of its own, into blocks of 256
+// The game's sound on its way out (P0201). The game mixes everything itself, on a thread of its own, into blocks of 256
 // frames of 5.1 sound at 48 kHz. sound_queue.cpp takes them and turns them into what the device plays;
 // sound_wasapi.cpp has the device and its thread; sd_output.cpp is what the game sees of it.
 #pragma once

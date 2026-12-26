@@ -1,4 +1,4 @@
-"""P0195: voice chat's threads and Windows' sound devices (enhanced/groupvoice/voice_wasapi.cpp).
+"""P0200: voice chat's threads and Windows' sound devices (enhanced/groupvoice/voice_wasapi.cpp).
 
 The thread's own code runs against made-up devices (IMMDeviceEnumerator, IMMDevice, IAudioClient3 and the clients under
 it, compiled into a driver), with WaitForMultipleObjects playing a script: the device is ready, another device became
@@ -15,7 +15,7 @@ import x64_driver
 from harness import OBJECTS
 
 BUILDS = ["t6mp_msstore", "t6zm_msstore"]
-PATCH = "P0195"
+PATCH = "P0200"
 
 DRIVER_SOURCE = r"""
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; typedef unsigned long long u64;

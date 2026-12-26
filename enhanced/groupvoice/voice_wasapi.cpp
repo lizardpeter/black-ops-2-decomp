@@ -1,4 +1,4 @@
-// Voice chat's sound devices (P0195): WASAPI, where the original goes through DirectSound, which Windows has played
+// Voice chat's sound devices (P0200): WASAPI, where the original goes through DirectSound, which Windows has played
 // through WASAPI since Vista with a buffer of its own on top.
 //
 // Playback and the microphone each have a thread that opens the default device in shared mode and then sleeps until
