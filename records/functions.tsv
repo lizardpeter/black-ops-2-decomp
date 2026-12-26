@@ -6436,3 +6436,17 @@ t6zm_msstore	140622790	matches	src/bgame/bg_misc_store.cpp	BG_ClipCameraToHeliPa
 t6zm_msstore	1406223D0	matches	src/bgame/bg_misc_store.cpp	BG_UpdateClientControlledMissile; tests/replay/verify_heli_patch.py
 t6mp_msstore	14038F000	matches	src/qcommon/cm_trace_store.cpp	CM_GetHeliHeight; tests/replay/verify_heli_patch.py
 t6zm_msstore	14038F3D0	matches	src/qcommon/cm_trace_store.cpp	CM_GetHeliHeight; tests/replay/verify_heli_patch.py
+t6mp_msstore	14071C4B0	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawStretchCompositeInternal; tests/replay/verify_draw_commands.py
+t6mp_msstore	14071C5F0	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawStretchPicWInternal; tests/replay/verify_draw_commands.py
+t6mp_msstore	14071C740	matches	src/gfx_d3d/r_draw_commands.cpp	store_R_AddCmdDrawStretchPicRotateXYInternal; tests/replay/verify_draw_commands.py
+t6mp_msstore	14071D0D0	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawQuadPicWInternal; tests/replay/verify_draw_commands.py
+t6mp_msstore	14071DD30	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawUIQuadsInternal; tests/replay/verify_draw_commands.py
+t6mp_msstore	14071DEE0	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawQuadList2DInternal; tests/replay/verify_draw_commands.py
+t6mp_msstore	14071E060	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdSetShaderConstantSetInternal; tests/replay/verify_draw_commands.py
+t6zm_msstore	14071A060	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawStretchCompositeInternal; tests/replay/verify_draw_commands.py
+t6zm_msstore	14071A1A0	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawStretchPicWInternal; tests/replay/verify_draw_commands.py
+t6zm_msstore	14071A2F0	matches	src/gfx_d3d/r_draw_commands.cpp	store_R_AddCmdDrawStretchPicRotateXYInternal; tests/replay/verify_draw_commands.py
+t6zm_msstore	14071AC80	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawQuadPicWInternal; tests/replay/verify_draw_commands.py
+t6zm_msstore	14071B8E0	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawUIQuadsInternal; tests/replay/verify_draw_commands.py
+t6zm_msstore	14071BA90	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdDrawQuadList2DInternal; tests/replay/verify_draw_commands.py
+t6zm_msstore	14071BC10	matches	src/gfx_d3d/r_draw_commands.cpp	R_AddCmdSetShaderConstantSetInternal; tests/replay/verify_draw_commands.py
