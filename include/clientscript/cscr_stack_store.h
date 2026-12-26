@@ -22,5 +22,6 @@ void VM_UnarchiveStack(scriptInstance_t inst, unsigned int startLocalId, const V
 void Scr_CancelWaittill(scriptInstance_t inst, unsigned int startLocalId);
 void VM_TerminateStack(scriptInstance_t inst, unsigned int endLocalId, unsigned int startLocalId,
                        VariableStackBuffer *stackValue);
+void VM_Resume(scriptInstance_t inst, unsigned int timeId);
 void VM_TrimStack(scriptInstance_t inst, unsigned int startLocalId, VariableStackBuffer *stackValue, bool fromEndon);
 #endif

@@ -6478,3 +6478,5 @@ t6mp_msstore	1406602A0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateV
 t6mp_msstore	140660470	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateViewMovement_HorizontalBobFactor; tests/replay/verify_player_view.py
 t6zm_msstore	14065D990	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateViewMovement_VerticalBobFactor; tests/replay/verify_player_view.py
 t6zm_msstore	14065DB60	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateViewMovement_HorizontalBobFactor; tests/replay/verify_player_view.py
+t6mp_msstore	14051BAC0	matches	src/clientscript/cscr_vm_resume_store.cpp	VM_Resume; tests/replay/verify_cscr_vm_resume.py
+t6zm_msstore	14051CC50	matches	src/clientscript/cscr_vm_resume_store.cpp	VM_Resume; tests/replay/verify_cscr_vm_resume.py
