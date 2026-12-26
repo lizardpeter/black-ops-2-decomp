@@ -6629,3 +6629,5 @@ t6zm_msstore	14065BEB0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateW
 t6zm_msstore	14065C1C0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Base_Internal_Movement; tests/replay/verify_weapon_motion.py
 t6zm_msstore	14065C5F0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Base; tests/replay/verify_weapon_motion.py
 t6zm_msstore	14065C9F0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Sway; tests/replay/verify_weapon_motion.py
+t6mp_msstore	14050E260	matches	src/clientscript/cscr_variable_equality_store.cpp	Scr_EvalEquality; tests/replay/verify_cscr_variable_equality.py
+t6zm_msstore	14050F3F0	matches	src/clientscript/cscr_variable_equality_store.cpp	Scr_EvalEquality; tests/replay/verify_cscr_variable_equality.py
