@@ -30,6 +30,19 @@ _KEEPS_REGISTERS = {"R_CullBoxLeaf", "Store_QuatToSkinMatrix", "Store_QuatToInve
                     "R_AddGlassDrawSurf"}
 
 
+# Win64 stack argument slots after the four register arguments. Match the entire signature so a
+# changed prototype needs another review. Each trailing reference or float occupies one 8-byte slot.
+_SIMD_STACK_SLOTS = {
+    "?BoxInPlanes@@YAHPEBTvec4_t@@IAEBTvec3_t@@1@Z": 0,
+    "?CullBoxFromCone@@YA_NAEBTvec3_t@@0M00@Z": 1,
+    "?CullBoxFromConicSectionOfSphere@@YA_NAEBTvec3_t@@0MM00@Z": 2,
+    "?CullSphereFromCone@@YA_NAEBTvec3_t@@0M0M@Z": 1,
+    "?DObjGetBoneIndex@@YAHPEBUDObj@@IPEAEH@Z": 0,
+    "?DirToByte@@YAEPEBTvec3_t@@@Z": 0,
+    "?SphereInPlanes@@YAHPEBTvec4_t@@IAEBTvec3_t@@M@Z": 0,
+}
+
+
 def kept_registers(pe, redirects):
     """{va: registers} for the replaced functions whose callers rely on volatile registers the original leaves alone."""
     sys.path.insert(0, str(ROOT / "tools" / "recon"))
@@ -41,7 +54,8 @@ def kept_registers(pe, redirects):
         kept = call_registers.kept(image, va)
         if not kept:
             continue
-        if symbols.scoped_name(sym) in _KEEPS_REGISTERS and not any(r.startswith("xmm") for r in kept):
+        if (sym in _SIMD_STACK_SLOTS or
+                (symbols.scoped_name(sym) in _KEEPS_REGISTERS and not any(r.startswith("xmm") for r in kept))):
             found[va] = sorted(kept)
         else:
             unknown.append(f"{sym} {va:X}: " + "; ".join(f"{r} at {', '.join(f'{x:X}' for x in sites[:4])}"
@@ -113,6 +127,26 @@ def widen_asm(narrow):
     return out
 
 
+def _save_call(sym, regs):
+    """Win64 call with independent shadow space and a save area above the outgoing arguments."""
+    slots = _SIMD_STACK_SLOTS.get(sym, 0)
+    offset = 32 + 8 * slots
+    saved = []
+    for reg in regs:
+        vector = reg.startswith("xmm")
+        saved.append(("movups" if vector else "movq", reg, offset))
+        offset += 16 if vector else 8
+    size = offset + (8 - offset) % 16  # RSP mod 16 is 8 on entry, 0 before call
+    asm = [f"\tsubq ${size}, %rsp", f"\t.seh_stackalloc {size}", "\t.seh_endprologue"]
+    # The original return address precedes the caller's shadow space. RAX is scratch until the result.
+    for at in range(32, 32 + slots * 8, 8):
+        asm += [f"\tmovq {size + 8 + at}(%rsp), %rax", f"\tmovq %rax, {at}(%rsp)"]
+    asm += [f"\t{op} %{reg}, {at}(%rsp)" for op, reg, at in saved]
+    asm += [f'\tcallq "{sym}"']
+    asm += [f"\t{op} {at}(%rsp), %{reg}" for op, reg, at in saved]
+    return asm + [f"\taddq ${size}, %rsp", "\tretq"]
+
+
 def redirect_asm(pe, redirects):
     """The exported table: count, then per replacement RVA, address and the exe function's first bytes. A function
     whose callers keep values in volatile registers is entered through one that saves them."""
@@ -121,15 +155,9 @@ def redirect_asm(pe, redirects):
     for va, regs in kept_registers(pe, redirects).items():
         sym = next(s for a, s in redirects if a == va)
         entry[va] = name = f"t6_keep_registers_{va:X}"
-        size = 32 + 8 * len(regs)
-        size += 8 - size % 16 if size % 16 != 8 else 0
-        saved = [(32 + 8 * i, reg) for i, reg in enumerate(regs)]
-        asm += [f"\t.globl {name}", f"\t.def {name}; .scl 2; .type 32; .endef", "\t.p2align 4", f"{name}:", f"\t.seh_proc {name}",
-                f"\tsubq ${size}, %rsp", f"\t.seh_stackalloc {size}", "\t.seh_endprologue"]
-        asm += [f"\tmovq %{reg}, {at}(%rsp)" for at, reg in saved]
-        asm += [f'\tcallq "{sym}"']
-        asm += [f"\tmovq {at}(%rsp), %{reg}" for at, reg in saved]
-        asm += [f"\taddq ${size}, %rsp", "\tretq", "\t.seh_endproc"]
+        asm += [f"\t.globl {name}", f"\t.def {name}; .scl 2; .type 32; .endef", "\t.p2align 4", f"{name}:", f"\t.seh_proc {name}"]
+        asm += _save_call(sym, regs)
+        asm += ["\t.seh_endproc"]
     asm += ["\t.data", "\t.p2align 3", "\t.globl t6_redirects", "t6_redirects:", f"\t.quad {len(redirects)}"]
     for va, sym in redirects:
         head = pe.get_data(va - base, PROLOGUE)
