@@ -111,7 +111,10 @@ struct LerpEntityState
 			float pivotOffset;
 			int flags;
 		} turret;
-		unsigned char unknown50[0x74 - 0x50];
+		struct
+		{
+			int data[9];
+		} anonymous;
 	} u;
 	short useCount;                        // which use of its number the entity is
 	short teamAndOwnerIndex;               // faction: the team in the low 4 bits
@@ -207,6 +210,12 @@ struct entityState_s
 	unsigned char unknownF7;
 };
 static_assert(sizeof(entityState_s) == 0xF8, "entityState_s");
+static_assert(__builtin_offsetof(entityState_s, lerp.pos.trTime) == 0x10, "entityState_s.lerp.pos.trTime");
+static_assert(__builtin_offsetof(entityState_s, lerp.apos.trTime) == 0x34, "entityState_s.lerp.apos.trTime");
+static_assert(__builtin_offsetof(entityState_s, lerp.u.anonymous.data) == 0x54, "entityState_s.lerp.u.anonymous.data");
+static_assert(__builtin_offsetof(entityState_s, lerp.u.missile.launchTime) == 0x54, "entityState_s.lerp.u.missile.launchTime");
+static_assert(__builtin_offsetof(entityState_s, lerp.u.missile.fuseTime) == 0x5C, "entityState_s.lerp.u.missile.fuseTime");
+static_assert(__builtin_offsetof(entityState_s, time2) == 0x80, "entityState_s.time2");
 static_assert(__builtin_offsetof(entityState_s, eType) == 0xD8, "entityState_s.eType");
 static_assert(__builtin_offsetof(entityState_s, loopSoundId) == 0x84, "entityState_s.loopSoundId");
 static_assert(__builtin_offsetof(entityState_s, clientMask) == 0xBC, "entityState_s.clientMask");
