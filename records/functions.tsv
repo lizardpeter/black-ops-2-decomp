@@ -6026,3 +6026,5 @@ t6zm_msstore	14050C160	matches	src/clientscript/cscr_stringlist_users_store.cpp	
 t6zm_msstore	14050C3C0	matches	src/clientscript/cscr_stringlist_users_store.cpp	Scr_SetStringLiveUpdateSafe; tests/replay/verify_cscr_stringlist_users.py
 t6zm_msstore	14050C970	matches	src/clientscript/cscr_stringlist_users_store.cpp	SL_ShutdownSystem; tests/replay/verify_cscr_stringlist_users.py
 t6zm_msstore	14050CAA0	matches	src/clientscript/cscr_stringlist_users_store.cpp	Scr_CreateCanonicalFilename; tests/replay/verify_cscr_stringlist_users.py
+t6mp_msstore	14075F9C0	matches	src/gfx_d3d/rb_generic_filter.cpp	RB_GenericFilterFX; tests/replay/verify_generic_filter.py
+t6zm_msstore	14075D500	matches	src/gfx_d3d/rb_generic_filter.cpp	RB_GenericFilterFX; tests/replay/verify_generic_filter.py
