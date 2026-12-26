@@ -34,8 +34,11 @@ struct Extent
 	uint32_t width, height;
 };
 
-// -- the low latency modes (vk_latency.h names them; docs/low-latency.md). The built-in one works from the count of
-// frames the GPU has finished, which is the frames' fence.
+// -- the low latency modes (docs/low-latency.md; vk_latency.h says what each does). Here (dx_latency.cpp):
+// - Reflex: NVAPI's NvAPI_D3D_SetSleepMode, Sleep and SetLatencyMarker, from the driver's nvapi64.dll.
+// - Anti-Lag 2: the interface AMD's driver gives to its Anti-Lag 2 SDK.
+// - Intel Xe Low Latency: Intel's libxell.dll, next to the game.
+// - the built-in one works from the count of frames the GPU has finished, which is the frames' fence.
 enum LatencyMode : uint32_t
 {
 	LATENCY_OFF,
@@ -43,10 +46,11 @@ enum LatencyMode : uint32_t
 	LATENCY_REFLEX,
 	LATENCY_REFLEX_BOOST,
 	LATENCY_ANTI_LAG,
+	LATENCY_XELL,
 	LATENCY_MODES,
 };
 
-enum LatencyMarker : uint32_t
+enum LatencyMarker : uint32_t  // NVAPI's numbers, and XeLL's
 {
 	LATENCY_SIMULATION_START = 0,
 	LATENCY_SIMULATION_END = 1,
@@ -57,22 +61,50 @@ enum LatencyMarker : uint32_t
 	LATENCY_INPUT_SAMPLE = 6,
 };
 
+struct NvSleepMode;
+struct NvLatencyMarker;
+struct XellSleepMode;
+struct XellContext;
+struct AntiLagApi;
+
 struct Latency
 {
 	volatile uint64_t submitted;     // frames submitted: the value the last one signals on the frames' fence
 	volatile uint32_t mode;
-	uint64_t drawn, presented;
+	uint64_t drawn;                  // the render thread's frame, 0 when what it presents isn't one of the game's frames
+	uint64_t presented;              // the last number given to a present (they must go up)
 	void (*onSubmit)(void);
 	void (*onPresent)(bool returned);
 	double (*now)(void);
 	double waited;                   // how long the render thread waited since the last submission for a free frame slot
 	                                 // and for the swap chain to take another frame
+	// what this GPU's driver has; null without it
+	struct
+	{
+		int32_t (__cdecl *SetSleepMode)(IUnknown *device, NvSleepMode *mode);
+		int32_t (__cdecl *Sleep)(IUnknown *device);
+		int32_t (__cdecl *SetLatencyMarker)(IUnknown *device, NvLatencyMarker *marker);
+	} reflex;
+	AntiLagApi *antiLag;
+	struct
+	{
+		XellContext *context;
+		int32_t (__cdecl *DestroyContext)(XellContext *context);
+		int32_t (__cdecl *SetSleepMode)(XellContext *context, const XellSleepMode *mode);
+		int32_t (__cdecl *Sleep)(XellContext *context, uint32_t frame);
+		int32_t (__cdecl *AddMarkerData)(XellContext *context, uint32_t frame, int32_t marker);
+	} xell;
 };
 
+// Finds the modes, once the device exists; and their end, the GPU done.
+void CreateLatency(Device *device);
+void DestroyLatency(Device *device);
 bool LatencyHas(const Device *device, uint32_t mode);
+// The mode from the next LatencySleep on. The thread that calls LatencySleep.
 void LatencySetMode(Device *device, uint32_t mode);
-inline void LatencySleep(Device *, uint64_t) {}
-inline void LatencyMark(Device *, uint64_t, LatencyMarker) {}
+// The start of frame `frame`, before it reads its input: returns when the driver thinks it should.
+void LatencySleep(Device *device, uint64_t frame);
+void LatencyMark(Device *device, uint64_t frame, LatencyMarker marker);
 bool LatencyWaitFinished(const Device *device, uint64_t count, uint64_t timeout);
 
 // -- what the game supplies

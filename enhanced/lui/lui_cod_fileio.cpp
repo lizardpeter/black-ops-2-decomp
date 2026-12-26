@@ -308,8 +308,8 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 		end
 	end
 
-	-- Late Latch and Low Latency Mode (P0165, P0166), at the end of the tab: the Vulkan renderer registers their dvars and
-	-- says which modes this GPU has (r_lowLatencyModes: their numbers); without them there are no rows.
+	-- Late Latch and Low Latency Mode (P0165, P0166), at the end of the tab: the Vulkan and Direct3D 12 renderers register their dvars and
+	-- say which modes this GPU has (r_lowLatencyModes: their numbers); without them there are no rows.
 	local function latencyModes()
 		local ok, listed = pcall(UIExpression.DvarString, nil, "r_lowLatencyModes")
 		if not ok or type(listed) ~= "string" or listed == "" then
@@ -338,8 +338,8 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 				latch:addChoice(controller, "GPU", 2)
 			end
 		end
-		local names = { [0] = "OFF", "BUILT-IN", "NVIDIA REFLEX", "NVIDIA REFLEX + BOOST", "AMD ANTI-LAG 2" }
-		local automatic = modes[2] and 2 or modes[4] and 4 or 1
+		local names = { [0] = "OFF", "BUILT-IN", "NVIDIA REFLEX", "NVIDIA REFLEX + BOOST", "AMD ANTI-LAG 2", "INTEL XELL" }
+		local automatic = modes[2] and 2 or modes[4] and 4 or modes[5] and 5 or 1
 		local current = tonumber(UIExpression.DvarString(nil, "r_lowLatency")) or -1
 		if current ~= -1 and not modes[current] then
 			Engine.SetDvar("r_lowLatency", -1)  -- another GPU's: the renderer uses the automatic one already
@@ -348,7 +348,7 @@ if OptionsSettings and not OptionsSettings.T6EnhancedOptions then
 			"Keeps frames from queuing for the GPU. Lists what this GPU offers; Built-in works on any, Intel's included.")
 		if latency then
 			latency:addChoice(controller, "AUTO (" .. names[automatic] .. ")", -1)
-			for mode = 0, 4 do
+			for mode = 0, 5 do
 				if modes[mode] then
 					latency:addChoice(controller, names[mode], mode)
 				end

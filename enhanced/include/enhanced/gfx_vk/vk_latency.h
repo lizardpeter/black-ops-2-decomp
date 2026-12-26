@@ -7,7 +7,7 @@
 //   frame's present.
 // - LATENCY_BUILT_IN: any GPU. Nothing happens here but the timeline semaphore that counts the frames the GPU has
 //   finished; the waiting is the caller's (enhanced/frame_pacer.h, enhanced/gfx_vk/r_latency.cpp).
-// Intel Xe Low Latency has no Vulkan interface (Intel offers it for Direct3D 12 alone), so it can't be one of them.
+// Intel Xe Low Latency has no Vulkan interface (Intel offers it for Direct3D 12 alone): LATENCY_XELL is never had here.
 //
 // Frames are named by numbers the caller counts up, one per LatencySleep. The game's own frame is the one passed to
 // LatencyMark from its thread; the frame the render thread is drawing, submitting and presenting is Latency::drawn.
@@ -32,6 +32,7 @@ enum LatencyMode : uint32_t
 	LATENCY_REFLEX,
 	LATENCY_REFLEX_BOOST,  // and the GPU's clocks kept up when the CPU is the limit
 	LATENCY_ANTI_LAG,
+	LATENCY_XELL,  // Intel Xe Low Latency: Direct3D 12's only (dx_latency.cpp)
 	LATENCY_MODES,
 };
 

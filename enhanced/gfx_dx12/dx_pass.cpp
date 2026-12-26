@@ -340,7 +340,8 @@ bool LatchedConstants(PassState *state, CameraLatch *latch, uint32_t slot, D3D12
 	return true;
 }
 
-Commands BindDraw(PassState *state, PipelineTable *pipelines, DrawTopology topology)
+// `models`: the records of a batch, whose first the draw reads as cb3 (DrawModelBatch); null: what is bound.
+Commands BindDraw(PassState *state, PipelineTable *pipelines, DrawTopology topology, const Constants *models = nullptr)
 {
 	PassFormats formats;
 	const Commands commands = PrepareDraw(state, &formats);
@@ -380,9 +381,9 @@ Commands BindDraw(PassState *state, PipelineTable *pipelines, DrawTopology topol
 
 	PipelineDesc desc;
 	memset(&desc, 0, sizeof(desc));
-	desc.vertex = state->vertexShader->module->id;
-	desc.pixel = state->pixelShader != nullptr ? state->pixelShader->module->id : 0;
-	desc.layout = state->vertexLayout->id;
+	desc.vertexId = state->vertexShader->id;
+	desc.pixelId = state->pixelShader != nullptr ? state->pixelShader->id : 0;
+	desc.layoutId = state->vertexLayout->id;
 	desc.topology = topology == D3D_PRIMITIVE_TOPOLOGY_LINELIST || topology == D3D_PRIMITIVE_TOPOLOGY_LINESTRIP ? D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE
 		: topology == D3D_PRIMITIVE_TOPOLOGY_POINTLIST ? D3D12_PRIMITIVE_TOPOLOGY_TYPE_POINT : D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE;
 	desc.stateBits0 = state->stateBits0;
@@ -436,6 +437,11 @@ Commands BindDraw(PassState *state, PipelineTable *pipelines, DrawTopology topol
 
 	for (uint32_t i = 0; i < PIPELINE_CONSTANT_BUFFERS; ++i)
 	{
+		if (i == 3 && models != nullptr)
+		{
+			setConstants(ROOT_MODEL, models->buffer->address + models->offset);
+			continue;
+		}
 		auto &constants = state->constants[i];
 		if (constants.data == nullptr)
 			continue;
@@ -498,6 +504,19 @@ Commands BindDraw(PassState *state, PipelineTable *pipelines, DrawTopology topol
 	return commands;
 }
 
+// The index buffer, for a list BindDraw has made ready
+void BindIndices(PassState *state, Commands commands)
+{
+	const EngineBuffer *buffer = state->indexBuffer;
+	const DeviceSize offset = EngineBufferOffset(buffer) + state->indexOffset;
+	const D3D12_INDEX_BUFFER_VIEW view = {buffer->buffer.address + offset, static_cast<UINT>(buffer->buffer.size - offset), DXGI_FORMAT_R16_UINT};
+	if (state->bound.index == view.BufferLocation)
+		return;
+	commands->IASetIndexBuffer(&view);
+	state->bound.index = view.BufferLocation;
+	++state->stats.indexBinds;
+}
+
 }  // namespace
 
 void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex, int32_t baseVertex)
@@ -509,22 +528,36 @@ void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount
 		++state->skippedDraws;
 		return;
 	}
-	const EngineBuffer *buffer = state->indexBuffer;
-	const DeviceSize offset = EngineBufferOffset(buffer) + state->indexOffset;
-	const D3D12_INDEX_BUFFER_VIEW view = {buffer->buffer.address + offset, static_cast<UINT>(buffer->buffer.size - offset), DXGI_FORMAT_R16_UINT};
-	if (state->bound.index != view.BufferLocation)
-	{
-		commands->IASetIndexBuffer(&view);
-		state->bound.index = view.BufferLocation;
-		++state->stats.indexBinds;
-	}
+	BindIndices(state, commands);
 	commands->DrawIndexedInstanced(indexCount, 1, firstIndex, baseVertex, 0);
 	++state->draws;
 }
 
-bool DrawModelBatch(PassState *, PipelineTable *, uint32_t, uint32_t, int32_t, const Constants &, uint32_t, bool)
+// Everything is bound once, and then only cb3 moves from one model's record to the next: a root constant buffer is an
+// address in the command list, so this needs neither the instanced shaders of the Vulkan renderer nor their limits (any
+// shader does, and the pixel shader sees each model's own record).
+bool DrawModelBatch(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex, int32_t baseVertex,
+	const Constants &records, uint32_t count, bool lit)
 {
-	return false;  // no shader here has the instanced form (CanInstanceModels): the shaders are the game's own
+	if (count < 2 || records.buffer == nullptr || !CanInstanceModels(state, lit) || state->vertexLayout == nullptr || state->indexBuffer == nullptr)
+		return false;
+	const Commands commands = BindDraw(state, pipelines, TOPOLOGY_TRIANGLE_LIST, &records);
+	if (commands == nullptr)
+		return false;
+	BindIndices(state, commands);
+	D3D12_GPU_VIRTUAL_ADDRESS address = state->bound.constants[ROOT_MODEL];
+	commands->DrawIndexedInstanced(indexCount, 1, firstIndex, baseVertex, 0);
+	for (uint32_t i = 1; i < count; ++i)
+	{
+		address += MODEL_RECORD;
+		commands->SetGraphicsRootConstantBufferView(ROOT_MODEL, address);
+		commands->DrawIndexedInstanced(indexCount, 1, firstIndex, baseVertex, 0);
+	}
+	state->bound.constants[ROOT_MODEL] = address;
+	state->draws += count;
+	++state->stats.modelBatches;
+	state->stats.batchedModels += count;
+	return true;
 }
 
 void Draw(PassState *state, PipelineTable *pipelines, DrawTopology topology, uint32_t vertexCount, uint32_t firstVertex)

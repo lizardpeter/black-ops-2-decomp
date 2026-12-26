@@ -62,6 +62,12 @@ enum ShaderTextureDim : uint8_t { SHADER_TEX_NONE = 0, SHADER_TEX_2D = 3, SHADER
 
 // Static draws store up to 64 complete cb3 records in one 12 KiB uniform block.
 enum : uint32_t { MODEL_ROWS = 12, MODEL_BYTES = MODEL_ROWS * 16, MODEL_BATCH = 64 };
+// From one model's record to the next in a batch: an array the shader indexes, or in Direct3D 12 a constant buffer each
+#ifdef T6_D3D12
+enum : uint32_t { MODEL_RECORD = 256 };
+#else
+enum : uint32_t { MODEL_RECORD = MODEL_BYTES };
+#endif
 
 // What the shader reads and writes: everything pipeline creation needs to know about it.
 struct ShaderInterface

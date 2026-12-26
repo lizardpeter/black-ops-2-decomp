@@ -43,6 +43,7 @@ enum RootParameter : uint32_t
 	ROOT_VERTEX_CONSTANTS = 0,   // b0, b1 of the vertex shader
 	ROOT_PIXEL_CONSTANTS = 2,    // b0, b1 of the pixel shader
 	ROOT_CONSTANTS = 4,          // b2, b3 of both
+	ROOT_MODEL = ROOT_CONSTANTS + 1,  // b3: the model drawn
 	ROOT_TEXTURES = 6,           // t0-t15
 	ROOT_SAMPLERS = ROOT_TEXTURES + PIPELINE_TEXTURES,
 	ROOT_PARAMETERS = ROOT_SAMPLERS + PIPELINE_SAMPLERS,
@@ -72,7 +73,6 @@ void DestroyPipelineLayout(PipelineLayout *layout);
 // A shader's bytecode, kept: a pipeline is made from it when something is first drawn with it.
 struct ShaderCode
 {
-	uint64_t id;       // never used again, unlike the address
 	size_t size;
 	uint8_t code[8];
 };
@@ -95,7 +95,7 @@ struct VertexLayout
 	VertexBinding bindings[PIPELINE_MAX_VERTEX_BINDINGS];
 	uint32_t attributeCount;
 	VertexAttribute attributes[PIPELINE_MAX_VERTEX_ATTRIBUTES];
-	uint64_t id;       // of these attributes
+	uint64_t id;       // a pooled one's (vk_shader.h, PoolId)
 };
 
 // The engine's state bits in Direct3D's terms, by the tables of the engine's own decoders.
@@ -104,7 +104,7 @@ void DescribeState(uint32_t stateBits0, uint32_t stateBits1, uint8_t stencilWrit
 
 struct PipelineDesc
 {
-	uint64_t vertex, pixel, layout;    // the ids; 0 for none
+	uint64_t vertexId, pixelId, layoutId;  // Shader::id and VertexLayout::id; 0 for none
 	uint32_t topology;                 // D3D12_PRIMITIVE_TOPOLOGY_TYPE
 	uint32_t stateBits0, stateBits1;
 	uint32_t stencilWriteMask;
@@ -141,6 +141,10 @@ void InitPipelineTable(PipelineTable *table, PipelineCache *cache, PipelineLayou
 void DestroyPipelineTable(PipelineTable *table);
 // The pipeline for `desc`, made from the shaders and layout it names if it is new; null when it can't be made.
 ID3D12PipelineState *GetPipeline(PipelineTable *table, const PipelineDesc *desc, const ShaderCode *vertex, const ShaderCode *pixel, const VertexLayout *layout);
+
+// CollectReleasedPipelines's (vk_shader.h)
+uint64_t HashDesc(const PipelineDesc *desc);
+void DestroyTablePipeline(PipelineTable *table, PipelineEntry *entry);
 
 }  // namespace gfx
 #endif  // T6_D3D12

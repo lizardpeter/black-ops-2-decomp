@@ -44,6 +44,9 @@ VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitive
 	}
 	PipelineDesc desc;
 	memset(&desc, 0, sizeof(desc));  // the table compares descriptions byte for byte
+	desc.vertexId = state->vertexShader->id | (models ? static_cast<uint64_t>(MODEL_VARIANT_ID) : 0);
+	desc.pixelId = state->pixelShader != nullptr ? state->pixelShader->id : 0;
+	desc.layoutId = state->vertexLayout->id;
 	desc.vertex = models ? state->vertexShader->modelModule : state->vertexShader->module;
 	desc.pixel = state->pixelShader != nullptr ? state->pixelShader->module : VK_NULL_HANDLE;
 	desc.vertexLayout = state->vertexLayout;
