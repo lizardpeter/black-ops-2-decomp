@@ -123,6 +123,34 @@ def check_custom_games_opens_native_lobby_once(ctx):
     assert tick() == []
     assert devmap_calls(9) == []
     assert devmap_calls(1) == [(activate, 0, 1)]
+    # P0197 (B0879): the offline private match goes back to its own lobby after a match; split screen to split screen's
+    assert return_menu(ctx, "sub_140430860", 9, 2, 1, 0, 0) == 0x12
+    assert return_menu(ctx, "sub_140430860", 1, 4, 1, 0, 0) == 0xB
+
+
+def return_menu(ctx, function, session, game, lobby, party, used):
+    """The menu 140430860 picks: for the session's and the game mode's bits, in a lobby, in a party, the client used."""
+    if isinstance(function, str):
+        function = ctx.enhanced(function)
+
+    def setup(writer):
+        in_party = 0xA094  # PartyData_s.inParty, of g_lobbyData and g_partyData
+        for address, value in ((at(0x143ED9A14), session), (at(0x143ED8224), game), (at(0x142D72DE0) + in_party, lobby),
+                               (at(0x142D66F70) + in_party, party), (at(0x141EF91E0), used)):
+            writer.u32(address, value)
+    result = ctx.m.call(function, [], "int", setup=setup)[0]
+    assert not isinstance(result, str), result
+    return result
+
+
+def check_return_menu_matches_original(ctx):
+    """P0197: without --custom-games the lobby after a match is the original's choice, in every state."""
+    original = ctx.original("sub_140430860")
+    for session in range(16):
+        for game in range(128):
+            for lobby, party, used in ((0, 0, 0), (0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0)):
+                state = session, game, lobby, party, used
+                assert return_menu(ctx, "sub_140430860", *state) == return_menu(ctx, original, *state), state
 
 
 def check_devmap_fallback_matches_original(ctx):
@@ -151,4 +179,4 @@ def check_devmap_fallback_matches_original(ctx):
         assert actual == stock, (mode, condition, backup, stock, actual)
 
 
-CHECKS = [check_devmap_fallback_matches_original, check_custom_games_opens_native_lobby_once]
+CHECKS = [check_return_menu_matches_original, check_devmap_fallback_matches_original, check_custom_games_opens_native_lobby_once]

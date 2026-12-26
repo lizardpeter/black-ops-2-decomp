@@ -728,7 +728,8 @@ With the two DLLs in a complete Store multiplayer installation, launch from the 
 ```
 
 The DLL opens the game's **Custom Games** lobby and creates a local private party for the first controller.
-Use the lobby's **Setup Game** and **Start Match** controls. The game initializes its default stats for a new
+Use the lobby's **Setup Game** and **Start Match** controls. After a match the game comes back to this lobby and
+the next one can be started (P0196, P0197). The game initializes its default stats for a new
 offline profile so the class selection screen can read weapon and loadout data.
 
 ## How it gets in

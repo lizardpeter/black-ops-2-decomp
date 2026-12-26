@@ -215,6 +215,7 @@ The [patch ledger](records/patches.tsv) lists the affected builds, functions and
 | [P0193](docs/d3d12-renderer.md) | **Direct3D 12** | A native Direct3D 12 renderer that draws with the game's own shaders. New: not played on a real graphics card yet. |
 | [P0195](docs/low-latency.md) | **Direct3D 12 catches up** | Batches of static models, NVIDIA Reflex, AMD Anti-Lag 2 and Intel XeLL. In Vulkan too, an unloaded map's pipelines are freed. New: the vendors' modes are checked against stand-ins, not real drivers. |
 | [P0194](docs/hdr.md) | **HDR** | Highlights brighter than white on an HDR display, in every renderer. Off until turned on in Settings > Advanced. New: not seen on an HDR display yet. |
+| [P0196, P0197](tests/enhanced/test_custom_games.py) | **One match after another** | An offline Custom Games match returns to its own lobby and the next one starts; it used to be disconnected or crash. |
 | [P0192](tests/enhanced/test_dual_play_hud.py) | **Field of view scale** | Keep the scale and the grenade icons' sizes the player set; the original put them back to its own at every start. |
 | [P0019](tests/enhanced/test_dlc.py) | **Installed content** | Recognize local map packs and personalization content from the game folder. |
 | [P0022](tests/enhanced/test_local_demonware_auth.py) | **Offline menus** | Resolve communications and user-created content checks for the local player so the menus no longer report unavailable content by default. |
