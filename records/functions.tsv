@@ -5916,3 +5916,11 @@ t6mp_msstore	14057B960	matches	src/live/live_eventaccumulator_store.cpp	jsonWrit
 t6mp_msstore	14057BA00	matches	src/live/live_eventaccumulator_store.cpp	jsonWriter::checkJSON; tests/replay/verify_event_writer.py
 t6mp_msstore	14057BA80	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::validConfig; tests/replay/verify_event_writer.py
 t6mp_msstore	14057BB00	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::writeCategoryValue; tests/replay/verify_event_writer.py
+t6mp_msstore	140760070	matches	src/gfx_d3d/rb_compositefx.cpp	RB_FlameFX; tests/replay/verify_compositefx.py
+t6mp_msstore	140760360	matches	src/gfx_d3d/rb_compositefx.cpp	RB_ElectrifiedFX; tests/replay/verify_compositefx.py
+t6mp_msstore	1407605A0	matches	src/gfx_d3d/rb_compositefx.cpp	RB_TransportedFX; tests/replay/verify_compositefx.py
+t6mp_msstore	14075F5A0	matches	src/gfx_d3d/rb_compositefx.cpp	RB_PoisonFX; tests/replay/verify_compositefx.py
+t6zm_msstore	14075DBB0	matches	src/gfx_d3d/rb_compositefx.cpp	RB_FlameFX; tests/replay/verify_compositefx.py
+t6zm_msstore	14075DEA0	matches	src/gfx_d3d/rb_compositefx.cpp	RB_ElectrifiedFX; tests/replay/verify_compositefx.py
+t6zm_msstore	14075E0E0	matches	src/gfx_d3d/rb_compositefx.cpp	RB_TransportedFX; tests/replay/verify_compositefx.py
+t6zm_msstore	14075D0E0	matches	src/gfx_d3d/rb_compositefx.cpp	RB_PoisonFX; tests/replay/verify_compositefx.py
