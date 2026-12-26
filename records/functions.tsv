@@ -5829,3 +5829,11 @@ t6zm_msstore	14051FD30	matches	src/ddl/ddl_buffers_store.cpp	DDL_ResetAndAssocia
 t6zm_msstore	14051FDF0	matches	src/ddl/ddl_buffers_store.cpp	DDL_BitwiseCopy; the same code as Store MP 14051EC60 (tools/match/twins.py)
 t6zm_msstore	1405203D0	matches	src/ddl/ddl_buffers_store.cpp	DDL_AreStateValuesSame; the same code as Store MP 14051F240 (tools/match/twins.py)
 t6zm_msstore	1407CE4D0	matches	src/demonware/bd_platform_socket.cpp	BdGetHostByName; the same code as Store MP 1407D0990 (tools/match/twins.py)
+t6mp_msstore	14050C380	matches	src/clientscript/cscr_variable_lookup_store.cpp	FindVariable; tests/replay/verify_cscr_variable_lookup.py
+t6mp_msstore	14050C750	matches	src/clientscript/cscr_variable_lookup_store.cpp	GetNewVariableIndexReverseInternal; tests/replay/verify_cscr_variable_lookup.py
+t6mp_msstore	14050C830	matches	src/clientscript/cscr_variable_lookup_store.cpp	GetVariable; tests/replay/verify_cscr_variable_lookup.py
+t6mp_msstore	140510420	matches	src/clientscript/cscr_variable_lookup_store.cpp	FindEntityId; tests/replay/verify_cscr_variable_lookup.py
+t6zm_msstore	14050D510	matches	src/clientscript/cscr_variable_lookup_store.cpp	FindVariable; tests/replay/verify_cscr_variable_lookup.py
+t6zm_msstore	14050D8E0	matches	src/clientscript/cscr_variable_lookup_store.cpp	GetNewVariableIndexReverseInternal; tests/replay/verify_cscr_variable_lookup.py
+t6zm_msstore	14050D9C0	matches	src/clientscript/cscr_variable_lookup_store.cpp	GetVariable; tests/replay/verify_cscr_variable_lookup.py
+t6zm_msstore	1405115B0	matches	src/clientscript/cscr_variable_lookup_store.cpp	FindEntityId; tests/replay/verify_cscr_variable_lookup.py
