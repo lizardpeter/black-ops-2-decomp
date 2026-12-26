@@ -8,7 +8,7 @@
 #define T6_SOURCE "WebM/url_load.cpp"
 #ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "gfx_d3d/r_pipeline_state_store.h"  // GfxImage, for engine_objects.h
 #include "enhanced/gfx_vk/vk_renderer.h"
 #include "enhanced/gfx_vk/engine_objects.h"
@@ -182,7 +182,7 @@ static inline unsigned char *stbi_jpeg_load_from_memory_yuv(unsigned char *buffe
 Material *Material_RegisterHandle(const char *name,int imageTrack,bool errorIfMissing,int waitTime);
 int Com_sprintf(char *dest,int size,const char *fmt,...);
 
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 // 1404828B0: queues a download of url into the material's first image and returns the request's id, or 0 when the
 // loader isn't made, the material or its image is missing, the image is a 1-pixel placeholder, or no request is free.
 // The console clears the image at once; the Store build only makes it a CPU-writable A8 texture (initially black)
@@ -361,7 +361,7 @@ void Url_Load_Work()
                     && uvHeight*2<=image->height){
                     image->width=static_cast<unsigned short>(width+uvWidth);
                     image->height=static_cast<unsigned short>(height);
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
                     // Vulkan: GetDesc's test, and the texture made again as the renderer's CPU-writable A8_UNORM one
                     // at the image's size
                     if(!Vk_IsCpuWritable(image,image->width,image->height))
@@ -440,7 +440,7 @@ void Url_Load_Work()
                         from+=uvWidth;
                         to+=pitch;
                     }
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
                     Vk_UnmapImage(image);
                     }
 #else

@@ -1,63 +1,56 @@
-// cgame/cg_sound.cpp, Store build: sounds of entities and places. Each comment gives the server's address and line
-// and the Store MP's address.
+// cgame/cg_sound.cpp, Store. Addresses below are the server PDB, MP, Zombies and Campaign.
 #ifdef T6_STORE
-#include "cgame/cg_local.h"
-#include "gfx_d3d/r_store_local.h"
+#include "cgame/cg_sound_store.h"
 
-union SndEntHandle
+// Inlined in both callers, even before testing the alias id. A brush's bounds are relative to its pose.
+static vec3_t CG_SoundOrigin(LocalClientNum_t localClientNum, int entitynum)
 {
-	unsigned int handle;
-};
-struct SndPlayback;
-SndEntHandle CG_SndEntHandle(LocalClientNum_t localClientNum, int entityNum);
-void SND_PlayInternal(unsigned int id, int fadeMs, float attenuation, SndEntHandle ent, const vec3_t *org0, const vec3_t *org1,
-                      bool doNotify, SndPlayback *playback, bool unknown9, bool unknown10, float unknown11, float unknown12, float unknown13,
-                      float unknown14);
-int SND_PlaybackBundle(unsigned int id, int fadeMs, float attenuation, SndEntHandle ent, const vec3_t *org0, const vec3_t *org1, bool doNotify,
-                       bool unknown7, float unknown8, float unknown9, float unknown10, float unknown11);
-
-enum { SOLID_BMODEL = 0xFFFFFF };  // entityState_s.solid of a brush model
-
-// name made up: where an entity sounds from: a brush model's middle, any other's origin
-static const vec3_t *CG_GetSoundOrigin(LocalClientNum_t localClientNum, int entitynum, vec3_t *origin)
-{
+#ifdef T6_STORE_SP
+	const centity_sp_t *cent = &cg_entitiesArray_sp[localClientNum][entitynum];
+	const auto &state = *cent;
+#else
 	const centity_t *cent = CG_GetEntity(localClientNum, entitynum);
-	if (cent->nextState.solid == SOLID_BMODEL)
-	{
-		const GfxBrushModel *bmodel = &store_world->models[static_cast<int>(cent->nextState.index)];
-		origin->x = (bmodel->bounds[1][0] + bmodel->bounds[0][0]) * 0.5f + cent->poseOrigin.x;
-		origin->y = (bmodel->bounds[0][1] + bmodel->bounds[1][1]) * 0.5f + cent->poseOrigin.y;
-		origin->z = (bmodel->bounds[0][2] + bmodel->bounds[1][2]) * 0.5f + cent->poseOrigin.z;
-	}
-	else
-	{
-		*origin = cent->poseOrigin;
-	}
+	const auto &state = cent->nextState;
+#endif
+	if (state.solid != 0xFFFFFF)
+		return cent->poseOrigin;
+
+	const auto &bounds = store_world->models[static_cast<unsigned int>(state.index)].bounds;
+	vec3_t origin;
+	origin.x = (bounds[1][0] + bounds[0][0]) * 0.5f + cent->poseOrigin.x;
+	origin.y = (bounds[0][1] + bounds[1][1]) * 0.5f + cent->poseOrigin.y;
+	origin.z = (bounds[0][2] + bounds[1][2]) * 0.5f + cent->poseOrigin.z;
 	return origin;
 }
 
-// 004B6170  cgame/cg_sound.cpp:404 (14015E870; of an alias by its id): -1 for none. The Store compiled
-// SND_PlaybackBundle for what its callers have in common: no second place, no notify, and the four numbers.
-int CG_PlaySoundWithHandle(LocalClientNum_t localClientNum, int entitynum, const vec3_t *origin, int fadeMs, bool doNotify, float attenuation,
-                           unsigned int id)
+// 004B5DB0:297 / 14015E6D0 / 140161850 / 14015A6B0. SND_Play (008C0C10) is inlined.
+void CG_PlaySound(LocalClientNum_t localClientNum, int entitynum, const vec3_t *origin, int fadeMs, bool doNotify,
+                  float attenuation, unsigned int id)
 {
-	vec3_t entOrigin;
+	vec3_t tmpOrigin;
 	if (!origin)
-		origin = CG_GetSoundOrigin(localClientNum, entitynum, &entOrigin);
+	{
+		tmpOrigin = CG_SoundOrigin(localClientNum, entitynum);
+		origin = &tmpOrigin;
+	}
+	if (id)
+		SND_PlayInternal(id, fadeMs, attenuation, CG_SndEntHandle(localClientNum, entitynum), origin, nullptr, doNotify,
+		                 nullptr, false, false, 1.0f, 0.25f, 1.0f, 0.1f);
+}
+
+// 004B5FC0:361 / 14015E870 / 1401619F0 / 14015A820
+int CG_PlaySoundWithHandle(LocalClientNum_t localClientNum, int entitynum, const vec3_t *origin, int fadeMs, bool doNotify,
+                           float volume, unsigned int id)
+{
+	vec3_t tmpOrigin;
+	if (!origin)
+	{
+		tmpOrigin = CG_SoundOrigin(localClientNum, entitynum);
+		origin = &tmpOrigin;
+	}
 	if (!id)
 		return -1;
-	return SND_PlaybackBundle(id, fadeMs, attenuation, CG_SndEntHandle(localClientNum, entitynum), origin, nullptr, doNotify, false,
-	                          1.0f, 0.25f, 1.0f, 0.1f);
-}
-// 004B5F80  cgame/cg_sound.cpp:350 (14015E6D0; of an entity, and of an alias by its id)
-void CG_PlaySound(LocalClientNum_t localClientNum, int entitynum, const vec3_t *origin, int fadeMs, bool doNotify, float attenuation,
-                  unsigned int id)
-{
-	vec3_t entOrigin;
-	if (!origin)
-		origin = CG_GetSoundOrigin(localClientNum, entitynum, &entOrigin);
-	if (id)
-		SND_PlayInternal(id, fadeMs, attenuation, CG_SndEntHandle(localClientNum, entitynum), origin, nullptr, doNotify, nullptr, false, false,
-		                 1.0f, 0.25f, 1.0f, 0.1f);
+	// B0750: Store SND_Playback ignores direction and notify. Its callers only set position and startPaused.
+	return SND_Playback(id, fadeMs, volume, CG_SndEntHandle(localClientNum, entitynum), origin, nullptr, doNotify, false);
 }
 #endif

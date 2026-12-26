@@ -21,15 +21,6 @@
 #include "win32/win_gamepad.h"
 #include "win32/win_shared.h"
 
-enum GamePadStick
-{
-	GPAD_INVALID = 0,
-	GPAD_LX = 0x40000000,
-	GPAD_LY = 0x40000001,
-	GPAD_RX = 0x40000002,
-	GPAD_RY = 0x40000003,
-};
-
 enum GamePadButton
 {
 	GPAD_NONE = 0,

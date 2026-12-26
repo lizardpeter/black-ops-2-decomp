@@ -18,6 +18,7 @@
 
 #include "enhanced/dxgi_flip.h"
 #include "enhanced/frame_timing.h"
+#include "enhanced/hdr.h"
 
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_rendercmds.h"
@@ -53,14 +54,28 @@ extern ID3D11Resource *store_143063C70;
 extern ID3D11Resource *store_143063C78;
 extern HANDLE store_143063C80;
 
+ID3D11Texture2D *Hdr_FramePicture();  // enhanced/gfx_d3d/hdr_frame.cpp
+
 static bool s_frameIsHiResTile;  // P0133 (B0181): the render thread's frame draws a high-resolution screenshot's tile
 
-#ifndef T6_VULKAN  // the Vulkan renderer presents through its own device (enhanced/gfx_vk/rb_backend.cpp)
+#ifndef T6_EXPLICIT  // the Vulkan renderer presents through its own device (enhanced/gfx_vk/rb_backend.cpp)
 // Presents the frame (P0005): tearing allowed when the swap chain allows it (a flip-model one), without v-sync, in a
 // window; the render targets bound before a flip-model present are bound again after it.
 HRESULT R_Present(IDXGISwapChain *swapChain, UINT syncInterval)
 {
 	UINT flags = 0;
+	if (g_hdr)  // P0194: a flip-model swap chain in exclusive fullscreen too, whose buffers must be made again after a switch
+	{
+		static BOOL held;
+		BOOL fullscreen = FALSE;
+		IDXGISwapChain_GetFullscreenState(swapChain, &fullscreen, 0);
+		if (fullscreen != held)
+		{
+			held = fullscreen;
+			DX(needResizeBuffers) = true;
+			return 0;
+		}
+	}
 	if (r_flipSwapChain && r_allowTearing && syncInterval == 0)
 	{
 		BOOL fullscreen = FALSE;
@@ -95,23 +110,32 @@ HRESULT R_Present(IDXGISwapChain *swapChain, UINT syncInterval)
 // src: Store 140735BC0 RB_SwapBuffers. Enhanced: the present goes through R_Present.
 void RB_SwapBuffers()
 {
+	if (g_hdr)  // the capture copies the frame into target 7's image
+		Hdr_UseFrameCopy();
 	WebM_Capture_Frame();
 	if (store_1421E2467 && store_14421181E)
 		store_1407362F0();
 	if (s_frameIsHiResTile)  // P0133
 	{
 		Sys_EnterCriticalSection(CRITSECT_DXCONTEXT);
-		ID3D11Resource *backBuffer;
-		ID3D11View_GetResource(store_142C3F7D8, &backBuffer);
-		ID3D11DeviceContext_ResolveSubresource(DX(context), store_143063C70, 0, backBuffer, 0,
-		                                       DXGI_FORMAT_R8G8B8A8_UNORM);
-		IUnknown_Release(backBuffer);
+		ID3D11Resource *backBuffer = 0;
+		if (g_hdr)
+			backBuffer = (ID3D11Resource *)Hdr_FramePicture();
+		else
+			ID3D11View_GetResource(store_142C3F7D8, &backBuffer);
+		if (backBuffer)
+			ID3D11DeviceContext_ResolveSubresource(DX(context), store_143063C70, 0, backBuffer, 0,
+			                                       DXGI_FORMAT_R8G8B8A8_UNORM);
+		if (backBuffer)
+			IUnknown_Release(backBuffer);
 		ID3D11DeviceContext_CopyResource(DX(context), store_143063C78, store_143063C70);
 		Sys_LeaveCriticalSection(CRITSECT_DXCONTEXT);
 		SetEvent(store_143063C80);
 	}
 	else
 	{
+		if (g_hdr)
+			Hdr_ShowFrame();
 		R_Present(DX(windows)[DX(targetWindowIndex)].swapChain,
 		          Dvar_GetBool(r_vsync) || Dvar_GetBool(r_loadingScreen) ? 1 : 0);
 	}
@@ -169,7 +193,7 @@ void RB_SwapBuffers()
 	DX(nvStereoActivated) = false;
 }
 
-#endif  // !T6_VULKAN
+#endif  // !T6_EXPLICIT
 
 // ---- the render thread ---------------------------------------------------------------------------------------------
 extern HANDLE store_144070008;
@@ -200,7 +224,7 @@ static bool s_frameSignalled;
 
 // The frame's uploads before it is drawn, and the swap chain's resize: the renderer's own (the Vulkan renderer's are in
 // enhanced/gfx_vk/rb_backend.cpp); the loop below is shared.
-#ifndef T6_VULKAN
+#ifndef T6_EXPLICIT
 bool R_HasSwapChain()
 {
 	return DX(swapChain) != 0;
@@ -238,6 +262,8 @@ void RB_RenderThreadDrawFrame()
 // created with, read back from it (B0025, P0007).
 void RB_ResizeBuffers()
 {
+	if (g_hdr)
+		Hdr_ReleaseFrame();
 	R_ShutdownRenderTargets();
 	if (DX(backBuffer))
 	{
@@ -275,7 +301,7 @@ void RB_ResizeBuffers()
 	DX(doResizeBuffers) = false;
 }
 
-#endif  // !T6_VULKAN
+#endif  // !T6_EXPLICIT
 
 // src: Store 140736CD0 RB_RenderThread. Enhanced: its resize (RB_ResizeBuffers above), and with nothing to do it
 // blocks in Sys_RendererWaitForWork (P0008) where the original yielded with Sleep(0) and polled again.

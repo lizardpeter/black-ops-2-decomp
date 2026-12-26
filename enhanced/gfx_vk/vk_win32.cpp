@@ -1,22 +1,38 @@
 // enhanced/gfx_vk/vk_win32.cpp: the game's side of the Vulkan device layer on Windows
 // (enhanced/include/enhanced/gfx_vk/vk_win32.h, docs/vulkan-renderer.md).
-#if defined(T6_VULKAN) && defined(_WIN32)
+#if defined(T6_EXPLICIT) && defined(_WIN32)
 #include "enhanced/gfx_vk/vk_win32.h"
 #include "enhanced/win_display.h"
 
 #include <stdlib.h>
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
+#ifdef T6_VULKAN
 // The surface extension for the window system, the query that takes a fullscreen request, and the plain surface
 // extension both build on.
 const char *const s_instanceExtensions[] = {
 	VK_KHR_SURFACE_EXTENSION_NAME,
 	VK_KHR_WIN32_SURFACE_EXTENSION_NAME,
 	VK_KHR_GET_SURFACE_CAPABILITIES_2_EXTENSION_NAME,
+	VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME,  // last: left out where the loader lacks it (without it no HDR surface is listed)
 };
+
+bool LoaderHas(PFN_vkGetInstanceProcAddr getInstanceProcAddr, const char *extension)
+{
+	static VkExtensionProperties listed[64];
+	uint32_t count = 64;
+	const PFN_vkEnumerateInstanceExtensionProperties list = reinterpret_cast<PFN_vkEnumerateInstanceExtensionProperties>(
+		getInstanceProcAddr(nullptr, "vkEnumerateInstanceExtensionProperties"));
+	if (list == nullptr || list(nullptr, &count, listed) < 0)
+		return false;
+	for (uint32_t i = 0; i < count; ++i)
+		if (strcmp(listed[i].extensionName, extension) == 0)
+			return true;
+	return false;
+}
 
 VkResult CreateWin32Surface(const Host *host, VkInstance instance, VkSurfaceKHR *surface)
 {
@@ -29,6 +45,7 @@ VkResult CreateWin32Surface(const Host *host, VkInstance instance, VkSurfaceKHR 
 	info.hwnd = static_cast<HWND>(host->window);
 	return create(instance, &info, nullptr, surface);
 }
+#endif
 
 bool ClientSize(const Host *host, uint32_t *width, uint32_t *height)
 {
@@ -42,6 +59,7 @@ bool ClientSize(const Host *host, uint32_t *width, uint32_t *height)
 
 }  // namespace
 
+#ifdef T6_VULKAN
 bool Win32_InitHost(Host *host, HWND window, void (*message)(const char *text))
 {
 	*host = {};
@@ -58,6 +76,8 @@ bool Win32_InitHost(Host *host, HWND window, void (*message)(const char *text))
 	}
 	host->instanceExtensions = s_instanceExtensions;
 	host->instanceExtensionCount = sizeof(s_instanceExtensions) / sizeof(s_instanceExtensions[0]);
+	if (!LoaderHas(host->getInstanceProcAddr, VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME))
+		--host->instanceExtensionCount;
 	host->createSurface = CreateWin32Surface;
 	host->window = window;
 	host->windowSize = ClientSize;
@@ -78,6 +98,36 @@ const void *Win32_FullScreenRequest(Win32FullScreenRequest *request, HMONITOR mo
 	}
 	return &request->info;
 }
+#endif  // T6_VULKAN
+
+#ifdef T6_D3D12
+bool Win32_InitHost(Host *host, HWND window, void (*message)(const char *text))
+{
+	*host = {};
+	host->message = message;
+	host->window = window;
+	host->windowSize = ClientSize;
+	const HMODULE d3d12 = LoadLibraryA("d3d12.dll"), dxgi = LoadLibraryA("dxgi.dll");
+	if (d3d12 != nullptr && dxgi != nullptr)
+	{
+		host->createDevice = reinterpret_cast<PFN_D3D12_CREATE_DEVICE>(reinterpret_cast<void *>(GetProcAddress(d3d12, "D3D12CreateDevice")));
+		host->serializeRootSignature = reinterpret_cast<PFN_D3D12_SERIALIZE_ROOT_SIGNATURE>(reinterpret_cast<void *>(GetProcAddress(d3d12, "D3D12SerializeRootSignature")));
+		host->getDebugInterface = reinterpret_cast<PFN_D3D12_GET_DEBUG_INTERFACE>(reinterpret_cast<void *>(GetProcAddress(d3d12, "D3D12GetDebugInterface")));
+		host->createFactory = reinterpret_cast<CreateDXGIFactory2Function>(reinterpret_cast<void *>(GetProcAddress(dxgi, "CreateDXGIFactory2")));
+	}
+	if (host->createDevice != nullptr && host->serializeRootSignature != nullptr && host->createFactory != nullptr)
+		return true;
+	if (message != nullptr)
+		message("Direct3D 12: this Windows doesn't have it (Windows 10 or later is needed)");
+	return false;
+}
+
+const void *Win32_FullScreenRequest(Win32FullScreenRequest *request, HMONITOR monitor, bool exclusive)
+{
+	*request = {exclusive, monitor};
+	return request;
+}
+#endif  // T6_D3D12
 
 namespace {
 
@@ -140,6 +190,31 @@ bool Win32_SetDisplayMode(HMONITOR monitor, uint32_t width, uint32_t height, uin
 	memcpy(s_modeDevice, info.szDevice, sizeof(s_modeDevice));
 	s_modeChanged = true;
 	return true;
+}
+
+bool Win32_SetExclusiveMode(Device *device, HMONITOR monitor, uint32_t width, uint32_t height, uint32_t refreshHz)
+{
+#ifdef T6_D3D12
+	(void)monitor;
+	if (!device->exclusiveHeld)
+		return true;
+	DXGI_MODE_DESC mode = {};
+	mode.Width = width;
+	mode.Height = height;
+	mode.RefreshRate = {refreshHz, 1};  // 0/1: whatever rate the mode has
+	mode.Format = device->swapchain.format;
+	device->swapchain.resize = true;
+	return SUCCEEDED(device->swapchain.handle->ResizeTarget(&mode));
+#else
+	if (!Win32_SetDisplayMode(monitor, width, height, refreshHz))
+		return false;
+	MONITORINFO info = {};
+	info.cbSize = sizeof(info);
+	if (device->exclusiveHeld && GetMonitorInfoA(monitor, &info))
+		SetWindowPos(static_cast<HWND>(device->host.window), nullptr, info.rcMonitor.left, info.rcMonitor.top, static_cast<int>(width),
+		             static_cast<int>(height), SWP_NOZORDER | SWP_NOACTIVATE);
+	return true;
+#endif
 }
 
 void Win32_RestoreDisplayMode()
@@ -283,5 +358,5 @@ uint32_t Win32_PrimaryAdapter(char *description, size_t size)
 	return 0;
 }
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif

@@ -1,11 +1,11 @@
 // enhanced/gfx_vk/vk_buffer.cpp: the engine's vertex and index buffers (vk_buffer.h).
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_buffer.h"
 #include "enhanced/gfx_vk/vk_lock.h"
 
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 // A copy can be written in `frame` if it was never taken, or was last taken two or more frames ago (those frames have
@@ -41,7 +41,7 @@ void DestroyBufferStore(BufferStore *store)
 	Lock lock(&store->lock);
 	FlushUploads(store->resources);
 	for (uint32_t i = 0; i < BUFFER_POOL_SIZE; ++i)
-		if (store->buffers[i].buffer.handle != VK_NULL_HANDLE)
+		if (store->buffers[i].buffer.handle != nullptr)
 			DestroyBuffer(store->resources, &store->buffers[i].buffer);
 	store->resources = nullptr;
 }
@@ -60,8 +60,8 @@ EngineBuffer *CreateEngineBuffer(BufferStore *store, uint32_t size, EngineBuffer
 	buffer->use = use;
 	buffer->dynamic = dynamic;
 	BufferDesc desc = {};
-	desc.size = static_cast<VkDeviceSize>(size) * buffer->regions;
-	desc.usage = use == ENGINE_INDEX_BUFFER ? VK_BUFFER_USAGE_INDEX_BUFFER_BIT : VK_BUFFER_USAGE_VERTEX_BUFFER_BIT;
+	desc.size = static_cast<DeviceSize>(size) * buffer->regions;
+	desc.usage = use == ENGINE_INDEX_BUFFER ? BUFFER_USE_INDICES : BUFFER_USE_VERTICES;
 	desc.kind = dynamic ? BUFFER_DYNAMIC : BUFFER_STATIC;
 	if (!CreateBuffer(store->resources, &desc, &buffer->buffer))
 		return nullptr;
@@ -132,5 +132,5 @@ uint32_t LiveBufferCount(const BufferStore *store)
 	return BUFFER_POOL_SIZE - store->freeCount;
 }
 
-}  // namespace gfxvk
-#endif  // T6_VULKAN
+}  // namespace gfx
+#endif  // T6_EXPLICIT

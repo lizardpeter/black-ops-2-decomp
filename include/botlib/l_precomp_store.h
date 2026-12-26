@@ -31,6 +31,7 @@ enum
 	SCFL_NOWARNINGS = 2,
 	SCFL_NOSTRINGWHITESPACES = 4,
 	SCFL_NOSTRINGESCAPECHARS = 8,
+	SCFL_PRIMITIVE = 16,
 
 	// indent_s.type
 	INDENT_IF = 1,
@@ -44,13 +45,22 @@ enum
 	MAX_SOURCEFILES = 64,
 };
 
+// MSVC gives these types 32 and 64 bits. Keep them so in the native replay too.
+#ifdef T6_REPLAY
+using tokenInt = unsigned int;
+using tokenFloat = double;
+#else
+using tokenInt = unsigned long;
+using tokenFloat = long double;
+#endif
+
 struct token_s
 {
 	char string[MAX_TOKEN];
 	int type;
 	int subtype;
-	unsigned long intvalue;
-	long double floatvalue;
+	tokenInt intvalue;
+	tokenFloat floatvalue;
 	char *whitespace_p;
 	char *endwhitespace_p;
 	int line;
@@ -134,6 +144,15 @@ struct source_s
 static_assert(sizeof(source_s) == 0x4F0 && __builtin_offsetof(source_s, scriptstack) == 0x88 &&
               __builtin_offsetof(source_s, skip) == 0xB0, "source_s");
 
+struct directive_s
+{
+	char *name;
+	int (*func)(source_s *);
+};
+static_assert(sizeof(directive_s) == 0x10 && __builtin_offsetof(directive_s, func) == 8, "directive_s");
+
+define_s *PC_FindHashedDefine(define_s **definehash, char *name);
+int PC_ExpandDefine(source_s *source, token_s *token, define_s *define, token_s **first, token_s **last);
 void ScriptError(script_s *script, const char *str, ...);
 void ScriptWarning(script_s *script, const char *str, ...);
 int PS_ReadToken(script_s *script, token_s *token);

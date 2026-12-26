@@ -7,10 +7,10 @@
 // to their image, as a Direct3D view holds its resource. A view goes once its last reference is released and the frame
 // it was released in has finished. Freestanding, like the rest of the renderer.
 #pragma once
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_texture.h"
 
-namespace gfxvk {
+namespace gfx {
 
 enum : uint32_t { TARGET_POOL_SIZE = 512, TARGET_RELEASE_QUEUE = 512 };
 
@@ -27,10 +27,10 @@ struct TargetView
 	uint32_t refs;
 	TargetKind kind;
 	Image *image;            // null for the back buffer
-	VkImageView view;        // null for the back buffer
-	VkFormat format;
+	ViewHandle view;         // null for the back buffer
+	PixelFormat format;
 	uint32_t dxgiFormat;     // the view description's format
-	VkImageAspectFlags aspect;
+	AspectFlags aspect;
 	uint32_t mip;
 	uint32_t width, height;  // the mip's size
 	uint32_t samples;
@@ -63,7 +63,7 @@ void DestroyTargetStore(TargetStore *store);
 // One reference; it takes one on the image. Null when the image can't be drawn into that way.
 TargetView *CreateTargetView(TargetStore *store, Image *image, uint32_t dxgiFormat, uint32_t mip);
 // The back buffer's render target view (IDXGISwapChain::GetBuffer and CreateRenderTargetView).
-TargetView *CreateBackBufferView(TargetStore *store, uint32_t width, uint32_t height, VkFormat format);
+TargetView *CreateBackBufferView(TargetStore *store, uint32_t width, uint32_t height, PixelFormat format);
 void RetainTargetView(TargetStore *store, TargetView *view);
 void ReleaseTargetView(TargetStore *store, TargetView *view, uint32_t frame);
 // Destroys the views released in frames up to and including `finishedFrame` (and releases their images in that frame).
@@ -71,5 +71,5 @@ void CollectReleasedTargets(TargetStore *store, uint32_t finishedFrame);
 
 uint32_t LiveTargetCount(const TargetStore *store);
 
-}  // namespace gfxvk
-#endif  // T6_VULKAN
+}  // namespace gfx
+#endif  // T6_EXPLICIT

@@ -93,6 +93,28 @@ struct XAnimTree_s
 };
 static_assert(sizeof(XAnimTree_s) == 0x10, "XAnimTree_s (Store)");
 
+struct DObj
+{
+	XAnimTree_s *tree;
+	unsigned short duplicateParts;
+	unsigned short entnum;
+	unsigned char duplicatePartsSize;
+	unsigned char numModels;
+	unsigned char numBones;
+	unsigned int ignoreCollision;
+	volatile int locked;
+	unsigned char skel[0x60 - 0x18];  // DSkel
+	float radius;
+	unsigned int hidePartBits[5];
+	char localClientIndex;
+	unsigned char flags;
+	unsigned char numRootAdjustMats;
+	unsigned char *ikState;
+	struct XModel **models;
+};
+static_assert(sizeof(DObj) == 0x90 && __builtin_offsetof(DObj, numModels) == 0xd &&
+              __builtin_offsetof(DObj, models) == 0x88, "DObj (Store)");
+
 struct XAnimState
 {
 	float currentAnimTime;

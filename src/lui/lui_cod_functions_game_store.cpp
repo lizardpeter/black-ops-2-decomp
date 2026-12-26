@@ -2,6 +2,7 @@
 // files and the menus themselves (Store builds; lui_cod_functions_store.cpp says where the names are from)
 #ifdef T6_STORE
 
+#include "t6_static.h"
 #include "bgame/bg_public.h"
 #include "cgame/cg_local.h"
 #include "cgame_mp/cg_local_mp.h"
@@ -15,6 +16,7 @@
 #include "live/live_stats_store.h"
 #include "lui/lui_cod_functions_store.h"
 #include "ui/ui.h"
+#include "ui/ui_codtv_store.h"
 #include "win32/win_gamepad.h"
 #include "universal/com_stringtable_store.h"
 
@@ -34,13 +36,11 @@ extern "C" const dvar_t *ui_netSource;
 extern "C" uiInfo_s store_uiRefresh_info;
 extern const dvar_t *ui_scrollSpeed;
 extern const dvar_t *loc_language;
-struct languageInfo_t
-{
-	const char *pszName;
-	unsigned char unknown8[0x10];
-};
-static_assert(sizeof(languageInfo_t) == 0x18, "languageInfo_t");
-extern languageInfo_t g_languages[16];
+#pragma push_macro("T6_SOURCE")
+#undef T6_SOURCE
+#define T6_SOURCE "stringed/stringed_hooks.cpp"
+T6_STATIC languageInfo_t g_languages[16] T6_AT("", "g_languages");
+#pragma pop_macro("T6_SOURCE")
 
 void UI_ClearErrors();
 void UI_PlaySound(LocalClientNum_t localClientNum, const char *aliasName);
@@ -502,7 +502,7 @@ luiReturnCount_e LUI_CoD_LuaCall_GetTeamID(lua_State *luaVM)
 	return LUI_RETURN_1;
 }
 
-// 1406CBBE0  "GetSpectatingTeamID" (controller, not looked at): client -1's team is what is before the first's (B0461)
+// 1406CBBE0  "GetSpectatingTeamID" (controller, not looked at): client -1's team is what is before the first's (B0882)
 luiReturnCount_e LUI_CoD_LuaCall_GetSpectatingTeamID(lua_State *luaVM)
 {
 	lua_tointeger(luaVM, 1);
@@ -576,7 +576,7 @@ static inline const objective_t *LUI_CoD_GetObjective(ControllerIndex_t, int ind
 	return CG_HasSnapshot() ? &cgArray->predictedPlayerState.objective[index] : nullptr;
 }
 
-// 1406C3440  "GetObjectiveState" (controller, objective): unlike the others, without a test for no snapshot (B0460)
+// 1406C3440  "GetObjectiveState" (controller, objective): unlike the others, without a test for no snapshot (B0881)
 luiReturnCount_e LUI_CoD_LuaCall_GetObjectiveState(lua_State *luaVM)
 {
 	const ControllerIndex_t controllerIndex = LUI_ToController(luaVM, 1);
@@ -893,7 +893,7 @@ luiReturnCount_e LUI_CoD_LuaCall_SetObjectiveStencilToPartialMap(lua_State *luaV
 	return LUI_RETURN_0;
 }
 
-// 1406C34C0  "GetObjectiveName" (controller, objective): without a test for no snapshot too (B0460)
+// 1406C34C0  "GetObjectiveName" (controller, objective): without a test for no snapshot too (B0881)
 luiReturnCount_e LUI_CoD_LuaCall_GetObjectiveName(lua_State *luaVM)
 {
 	const ControllerIndex_t controllerIndex = LUI_ToController(luaVM, 1);
@@ -1115,7 +1115,7 @@ luiReturnCount_e LUI_CoD_LuaCall_GetPlayerNameForClientNum(lua_State *luaVM)
 }
 
 // 1406BCCC0  "IsInputLocked" (controller), with LUI_CoD_IsInputLocked inlined: the answer is left on the stack, but
-// not returned (B0465)
+// not returned (B0884)
 luiReturnCount_e LUI_CoD_LuaCall_IsInputLocked(lua_State *luaVM)
 {
 	const LocalClientNum_t localClientNum = ControllerIndex_GetLocalClientNumInline(LUI_ToController(luaVM, 1));

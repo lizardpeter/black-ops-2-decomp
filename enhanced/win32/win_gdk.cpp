@@ -60,6 +60,22 @@ long GdkUserCheckPrivilege(void *user, unsigned options, unsigned privilege, boo
 void PMem_Enlarge();  // enhanced/universal/physicalmemory.cpp
 #endif
 
+extern "C" long InitializeApiImpl(unsigned long long, unsigned long long);
+extern "C" long InitializeApiImplEx(unsigned long long, unsigned long long, unsigned long long);
+extern "C" void UninitializeApiImpl();
+extern "C" long QueryApiImpl(const void *, const void *, void **);
+extern "C" void XErrorReport(unsigned, const char *);
+
+// The game's table of the runtime's functions (src/win32/win_gdk.cpp), which GdkInitializeRuntime fills by export name
+// where it is empty.
+struct RuntimeFunctions
+{
+	unsigned char head[0x18];
+	void *query, *initialize, *initializeEx, *report, *uninitialize;
+};
+static_assert(__builtin_offsetof(RuntimeFunctions, uninitialize) == 0x38);
+extern "C" RuntimeFunctions t6_gdk_dispatch;
+
 extern "C" long GdkLoadRuntime()
 {
 	if (t6_gdk_module)
@@ -67,6 +83,12 @@ extern "C" long GdkLoadRuntime()
 	constexpr DWORD fromAddress = 4; // GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS
 	if (!GetModuleHandleExA(fromAddress, reinterpret_cast<const char *>(&GdkLoadRuntime), &t6_gdk_module))
 		return static_cast<long>(0x89240101u);
+	// P0191: this renderer's own copies. The names can't pick between the renderers in one DLL.
+	t6_gdk_dispatch.query = reinterpret_cast<void *>(&QueryApiImpl);
+	t6_gdk_dispatch.initialize = reinterpret_cast<void *>(&InitializeApiImpl);
+	t6_gdk_dispatch.initializeEx = reinterpret_cast<void *>(&InitializeApiImplEx);
+	t6_gdk_dispatch.report = reinterpret_cast<void *>(&XErrorReport);
+	t6_gdk_dispatch.uninitialize = reinterpret_cast<void *>(&UninitializeApiImpl);
 #ifdef T6_STORE_ZM
 	PMem_Enlarge();  // P0154: WinMain has just set the memory aside, and nothing has used it yet
 #endif

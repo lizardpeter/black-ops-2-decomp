@@ -1,10 +1,10 @@
 // enhanced/gfx_vk/vk_renderer.cpp: the renderer's instance and its lifecycle (vk_renderer.h).
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_renderer.h"
 
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 
 Renderer *g_renderer = nullptr;
 
@@ -28,18 +28,18 @@ bool CreateRenderer(Renderer *renderer, const RendererDesc *desc)
 	renderer->created = true;
 	renderer->swapchainDesc = desc->swapchain;
 	if (!CreateSwapchain(&renderer->device, &desc->swapchain))
-		return Fail(renderer, "Vulkan: the swapchain could not be created");
+		return Fail(renderer, API_NAME ": the swapchain could not be created");
 	InitAllocator(&renderer->allocator, &renderer->device, 0);
 	if (!InitResources(&renderer->resources, &renderer->device, &renderer->allocator, 0))
-		return Fail(renderer, "Vulkan: the upload context could not be created");
+		return Fail(renderer, API_NAME ": the upload context could not be created");
 	if (!CreateSamplers(&renderer->samplers, &renderer->device))
-		return Fail(renderer, "Vulkan: the samplers could not be created");
+		return Fail(renderer, API_NAME ": the samplers could not be created");
 	if (!CreateLatch(&renderer->latch, &renderer->resources))
-		return Fail(renderer, "Vulkan: the camera latch's buffers could not be created");
+		return Fail(renderer, API_NAME ": the camera latch's buffers could not be created");
 	if (!CreatePipelineLayout(&renderer->layout, &renderer->device, &renderer->samplers, &renderer->latch))
-		return Fail(renderer, "Vulkan: the pipeline layout could not be created");
+		return Fail(renderer, API_NAME ": the pipeline layout could not be created");
 	if (!CreatePipelineCache(&renderer->cache, &renderer->device, desc->pipelineCacheData, desc->pipelineCacheSize))
-		return Fail(renderer, "Vulkan: the pipeline cache could not be created");
+		return Fail(renderer, API_NAME ": the pipeline cache could not be created");
 	InitPipelineTable(&renderer->pipelines, &renderer->cache, &renderer->layout);
 	InitStateStore(&renderer->states);
 	InitTextureStore(&renderer->textures, &renderer->resources, desc->msaaSamples);
@@ -47,15 +47,15 @@ bool CreateRenderer(Renderer *renderer, const RendererDesc *desc)
 	InitShaderStore(&renderer->shaders, &renderer->device, desc->shaderArena, desc->shaderArenaSize);
 	InitBufferStore(&renderer->buffers, &renderer->resources);
 	if (!CreateQueryStore(&renderer->queries, &renderer->device))
-		return Fail(renderer, "Vulkan: the query pool could not be created");
+		return Fail(renderer, API_NAME ": the query pool could not be created");
 	if (!CreateContext(&renderer->immediate, &renderer->device, &renderer->resources, CONTEXT_IMMEDIATE, 0))
-		return Fail(renderer, "Vulkan: the render thread's command context could not be created");
+		return Fail(renderer, API_NAME ": the render thread's command context could not be created");
 	InitPassState(&renderer->immediatePass, &renderer->immediate);
 	const uint32_t deferred = desc->deferredContexts < RENDERER_DEFERRED_CONTEXTS ? desc->deferredContexts : RENDERER_DEFERRED_CONTEXTS;
 	for (uint32_t i = 0; i < deferred; ++i)
 	{
 		if (!CreateContext(&renderer->deferred[i], &renderer->device, &renderer->resources, CONTEXT_DEFERRED, desc->deferredRingSize))
-			return Fail(renderer, "Vulkan: a worker's command context could not be created");
+			return Fail(renderer, API_NAME ": a worker's command context could not be created");
 		InitPassState(&renderer->deferredPasses[i], &renderer->deferred[i]);
 		renderer->deferredCount = i + 1;
 	}
@@ -67,7 +67,7 @@ void DestroyRenderer(Renderer *renderer)
 	if (!renderer->created)
 		return;
 	Device *device = &renderer->device;
-	if (device->handle != VK_NULL_HANDLE)
+	if (device->handle != nullptr)
 		WaitDeviceIdle(device);
 	for (uint32_t i = 0; i < renderer->deferredCount; ++i)
 		DestroyContext(&renderer->deferred[i]);
@@ -139,7 +139,7 @@ CommandContext *RendererFrameContext(Renderer *renderer)
 		++renderer->frameFailures;
 		return nullptr;
 	}
-	VkCommandBuffer frame;
+	Commands frame;
 	FrameStatus status = BeginFrame(device, &frame);
 	if (status == FRAME_OUT_OF_DATE)
 	{
@@ -165,7 +165,7 @@ CommandContext *RendererFrameContext(Renderer *renderer)
 		CollectReleasedBuffers(&renderer->buffers, finished);
 		CollectReleasedQueries(&renderer->queries, finished);
 	}
-	if (BeginContext(&renderer->immediate, device->frameNumber % FRAME_SLOTS, nullptr) == VK_NULL_HANDLE)
+	if (BeginContext(&renderer->immediate, device->frameNumber % FRAME_SLOTS, nullptr) == nullptr)
 	{
 		++renderer->frameFailures;
 		return nullptr;
@@ -192,10 +192,10 @@ PassState *RendererPass(Renderer *renderer, void *engineContext)
 		// recorded within the frame the render thread has begun; a list finished but not executed is not begun over
 		if (pass->finished || !renderer->device.recording)
 			return nullptr;
-		if (BeginContext(context, renderer->device.frameNumber % FRAME_SLOTS, nullptr) == VK_NULL_HANDLE)
+		if (BeginContext(context, renderer->device.frameNumber % FRAME_SLOTS, nullptr) == nullptr)
 			return nullptr;
 		pass->open = false;
-		pass->boundCommands = VK_NULL_HANDLE;
+		pass->boundCommands = nullptr;
 	}
 	return pass;
 }
@@ -213,9 +213,10 @@ FrameStatus EndRendererFrame(Renderer *renderer, bool present)
 	FrameStatus status = FRAME_FAILED;
 	if (EndContext(&renderer->immediate))
 	{
-		const VkCommandBuffer commands = renderer->immediate.commands[renderer->immediate.slot];
+		uint32_t count;
+		const Commands *const commands = ContextCommands(&renderer->immediate, &count);
 		FinishLatch(&renderer->latch, renderer->immediate.slot);  // the last thing before the frame is submitted
-		status = EndFrame(&renderer->device, &commands, 1, present);
+		status = EndFrame(&renderer->device, commands, count, present);
 	}
 	return status;
 }
@@ -251,5 +252,5 @@ FrameStatus RendererPresent(Renderer *renderer, bool vsync)
 	return status;
 }
 
-}  // namespace gfxvk
-#endif  // T6_VULKAN
+}  // namespace gfx
+#endif  // T6_EXPLICIT

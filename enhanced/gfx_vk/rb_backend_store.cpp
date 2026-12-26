@@ -2,10 +2,11 @@
 // faithful versions are in src/gfx_d3d/rb_backend_store.cpp): the frame's render commands with their end-of-frame
 // fence, the UI's stencil state, the display's gamma ramp and the state objects' release.
 #define T6_SOURCE "gfx_d3d/rb_backend.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #define T6_GFX_ENGINE_HELPERS
 #include "enhanced/gfx_vk/engine_objects.h"
+#include "enhanced/hdr.h"
 #include "enhanced/gfx_vk/vk_win32.h"
 
 extern const dvar_t *r_brightness;
@@ -13,12 +14,12 @@ extern const dvar_t *r_brightness;
 namespace {
 
 // ID3D11DeviceContext::End on an event query: it marks the frame being recorded
-void EndFrameFence(gfxvk::Query *fence)
+void EndFrameFence(gfx::Query *fence)
 {
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
-	gfxvk::CommandContext *context = gfxvk::RendererFrameContext(renderer);
+	gfx::Renderer *renderer = gfx::g_renderer;
+	gfx::CommandContext *context = gfx::RendererFrameContext(renderer);
 	if (context != nullptr)
-		gfxvk::EndQuery(&renderer->queries, fence, context->commands[context->slot], renderer->device.frameNumber);
+		gfx::EndQuery(&renderer->queries, fence, gfx::CurrentCommands(context), renderer->device.frameNumber);
 }
 
 }  // namespace
@@ -69,8 +70,8 @@ void RB_CallExecuteRenderCommands()
         R_ShutdownCmdBufState(&gfxCmdBufState);
         if(gfxCmdBufState.prim.indexBuffer!=nullptr){
             gfxCmdBufState.prim.indexBuffer=nullptr;
-            if(gfxvk::PassState *pass=gfxvk::RendererPass(gfxvk::g_renderer,gfxCmdBufState.prim.device))
-                gfxvk::SetIndexBuffer(pass,nullptr,0);
+            if(gfx::PassState *pass=gfx::RendererPass(gfx::g_renderer,gfxCmdBufState.prim.device))
+                gfx::SetIndexBuffer(pass,nullptr,0);
         }
         R_ClearAllStreamSources(&gfxCmdBufState.prim);
         data=backEndData;
@@ -79,7 +80,7 @@ void RB_CallExecuteRenderCommands()
     data->endFrameFence=DX(fencePool)[fenceIdx];
     DX(nextFence)=(fenceIdx+1u)&7u;
     EnterCriticalSection(&s_criticalSectionDxDevice);
-    EndFrameFence(reinterpret_cast<gfxvk::Query *>(data->endFrameFence));
+    EndFrameFence(reinterpret_cast<gfx::Query *>(data->endFrameFence));
     LeaveCriticalSection(&s_criticalSectionDxDevice);
 }
 
@@ -101,11 +102,11 @@ void RB_SetUIStencilState(bool stencilWrite, unsigned char stencilIndex, unsigne
 		bits0 &= 0xe7ffffffu;
 		origStateBits[1] = bits1;
 		origStateBits[0] = bits0;
-		const auto *blend = reinterpret_cast<const gfxvk::StateObject *>(R_HW_CreateBlendState(bits0));
-		if (reinterpret_cast<const gfxvk::StateObject *>(gfxCmdBufState.blendState) != blend)
+		const auto *blend = reinterpret_cast<const gfx::StateObject *>(R_HW_CreateBlendState(bits0));
+		if (reinterpret_cast<const gfx::StateObject *>(gfxCmdBufState.blendState) != blend)
 		{
-			if (gfxvk::PassState *pass = gfxvk::RendererPass(gfxvk::g_renderer, gfxCmdBufState.prim.device))
-				gfxvk::BindState(pass, blend, 0);
+			if (gfx::PassState *pass = gfx::RendererPass(gfx::g_renderer, gfxCmdBufState.prim.device))
+				gfx::BindState(pass, blend, 0);
 		}
 		R_HW_SetDepthStencilState(&gfxCmdBufState, origStateBits[1], stencilIndex, 0xff);
 	}
@@ -124,8 +125,8 @@ void RB_SetUIStencilState(bool stencilWrite, unsigned char stencilIndex, unsigne
 // GDI ramp's 256 points where DXGI's has the output's own count.
 void RB_SetGammaRamp()
 {
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
-	if (renderer == nullptr || !renderer->device.exclusiveHeld)
+	gfx::Renderer *renderer = gfx::g_renderer;
+	if (renderer == nullptr || !renderer->device.exclusiveHeld || g_hdr)  // (HDR: Hdr_ShowConstants has the curve)
 		return;
 	float brightness = Dvar_GetFloat(r_brightness);
 	if (brightness > 1.0f)
@@ -151,7 +152,7 @@ void RB_SetGammaRamp()
 		const int value = static_cast<int>(out * 65535.0f + 0.5f);
 		ramp[i] = ramp[256 + i] = ramp[512 + i] = static_cast<WORD>(value < 0 ? 0 : value > 65535 ? 65535 : value);
 	}
-	gfxvk::Win32_SetGammaRamp(static_cast<HWND>(renderer->device.host.window), ramp);
+	gfx::Win32_SetGammaRamp(static_cast<HWND>(renderer->device.host.window), ramp);
 }
 
 // 1407669E0, Vulkan: nothing to release. The Direct3D build releases its sampler states (made again at the new
@@ -689,17 +690,19 @@ void R_DrawSurfsDepthOnly(const StoreCmdBufContext *context,const GfxDrawSurfLis
 // Vulkan: the bound target's image resolved into the image's when it is multisampled, or copied when it is not (the
 // whole images, as GetResource gives them); the back buffer is copied from the frame's swapchain image.
 void R_Resolve(const StoreCmdBufContext *context,GfxImage *image) {
-    gfxvk::PassState *pass=Vk_Pass(context->state->prim.device);
-    gfxvk::TargetView *source=gfxvk::TargetOf(store_renderTargets[context->state->renderTargetId].colorView);
-    gfxvk::Image *destination=gfxvk::TextureOf(image);
+    if(g_hdr)  // P0194
+        image=Hdr_ResolveDestination(image,context->state->renderTargetId==2||context->state->renderTargetId==3);
+    gfx::PassState *pass=Vk_Pass(context->state->prim.device);
+    gfx::TargetView *source=gfx::TargetOf(store_renderTargets[context->state->renderTargetId].colorView);
+    gfx::Image *destination=gfx::TextureOf(image);
     if(pass==nullptr||source==nullptr||destination==nullptr)
         return;
-    if(source->kind==gfxvk::TARGET_BACK_BUFFER)
-        gfxvk::CopyBackBuffer(pass,destination);
+    if(source->kind==gfx::TARGET_BACK_BUFFER)
+        gfx::CopyBackBuffer(pass,destination);
     else if(source->samples>1)
-        gfxvk::ResolveImage(pass,destination,source->image);
+        gfx::ResolveImage(pass,destination,source->image);
     else
-        gfxvk::CopyImage(pass,destination,source->image);
+        gfx::CopyImage(pass,destination,source->image);
 }
 
 // 140731C40
@@ -711,21 +714,21 @@ void RB_PCCopyImageGenMIPCmd(GfxRenderCommandExecState *execState)
 {
     const auto *cmd=static_cast<const GfxCmdPCCopyImageGenMIP *>(execState->cmd);
     GfxImage *image=cmd->image;
-    gfxvk::Renderer *renderer=gfxvk::g_renderer;
-    gfxvk::Image *texture=gfxvk::TextureOf(image);
-    const gfxvk::Image *owner=texture!=nullptr&&texture->owner!=nullptr?texture->owner:texture;
-    if(owner==nullptr||owner->desc.width!=256||owner->desc.height!=256||!(owner->desc.usage&gfxvk::IMAGE_COLOR_TARGET)){
+    gfx::Renderer *renderer=gfx::g_renderer;
+    gfx::Image *texture=gfx::TextureOf(image);
+    const gfx::Image *owner=texture!=nullptr&&texture->owner!=nullptr?texture->owner:texture;
+    if(owner==nullptr||owner->desc.width!=256||owner->desc.height!=256||!(owner->desc.usage&gfx::IMAGE_COLOR_TARGET)){
         if(texture!=nullptr)
-            gfxvk::ReleaseEngineTexture(&renderer->textures,texture,gfxvk::ReleaseFrame());
-        const gfxvk::EngineTextureDesc desc={gfxvk::ENGINE_MAP_2D,256,256,1,0,gfxvk::ENGINE_IMAGE_TARGET,28};
-        texture=gfxvk::CreateEngineTexture(&renderer->textures,&desc,nullptr);
-        gfxvk::SetTexture(image,texture);
+            gfx::ReleaseEngineTexture(&renderer->textures,texture,gfx::ReleaseFrame());
+        const gfx::EngineTextureDesc desc={gfx::ENGINE_MAP_2D,256,256,1,0,gfx::ENGINE_IMAGE_TARGET,28};
+        texture=gfx::CreateEngineTexture(&renderer->textures,&desc,nullptr);
+        gfx::SetTexture(image,texture);
     }
-    if(gfxvk::PassState *pass=Vk_Pass(DX(context))){
-        const gfxvk::TargetView *source=gfxvk::TargetOf(store_renderTargets[25].colorView);
+    if(gfx::PassState *pass=Vk_Pass(DX(context))){
+        const gfx::TargetView *source=gfx::TargetOf(store_renderTargets[25].colorView);
         if(texture!=nullptr&&source!=nullptr&&source->image!=nullptr){
-            gfxvk::CopyFirstMip(pass,texture,source->image);
-            gfxvk::GenerateMips(pass,texture);
+            gfx::CopyFirstMip(pass,texture,source->image);
+            gfx::GenerateMips(pass,texture);
         }
     }
     cmd->callback(cmd->job);

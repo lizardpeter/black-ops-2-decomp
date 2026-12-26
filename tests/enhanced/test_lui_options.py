@@ -88,7 +88,7 @@ local log = {}
 local function note(...) local t = {...} for i = 1, select("#", ...) do t[i] = tostring(t[i]) end log[#log + 1] = table.concat(t, " ") end
 local dvars = { com_menuMaxFps = "%MENU%", com_loadingMaxFps = "240", r_refreshRate = "%REFRESH%",
   r_refreshRates = "%RATES%", r_displayRefreshRate = "%DISPLAY%", r_lowLatencyModes = %MODES%, r_lowLatency = "%LATENCY%",
-  r_lateLatch = "2" }
+  r_lateLatch = "2", r_hdrState = %HDR% }
 Engine = {
   Localize = function(k) return "loc:" .. k end,
   GetHardwareProfileValueAsString = function(k)
@@ -137,7 +137,7 @@ end
 local originalCreateButtonList = CoD.Options.CreateButtonList
 local tabs = {}
 CoD.OptionsSettings.CreateAdvancedTab = function(menu, controller)
-  menu.buttonList = newList() menu.buttonList.rows[1] = { "original advanced" } tabs.advanced = { tag = "advanced" } return tabs.advanced
+  menu.buttonList = CoD.Options.CreateButtonList() menu.buttonList:addSpacer(36) menu.buttonList.rows[1] = { "original advanced" } tabs.advanced = { tag = "advanced" } return tabs.advanced
 end
 CoD.OptionsSettings.CreateGraphicsTab = function(menu, controller)
   -- Resolution, its choices, then Display Mode (the original's order)
@@ -162,6 +162,7 @@ local report = { required = required }
 local hw = newSelector("hw") CoD.OptionsSettings.Button_AddChoices_MaxFPS(hw) report.maxfps = hw.choices
 local menu = {}
 report.advancedReturn = CoD.OptionsSettings.CreateAdvancedTab(menu, 2) == tabs.advanced
+report.advancedSpacers = spacers spacers = {}
 report.advanced = {}
 for i, row in ipairs(menu.buttonList.rows) do
   if row[1] == "selector" then report.advanced[i] = { row[1], row[2], row[3], row[4], row[5], row[6].choices } else report.advanced[i] = { row[1] } end
@@ -214,7 +215,7 @@ print(enc(report))
 
 
 def run_lua(script, maxfps="144", menu="0", ffotd_fails=False, fullscreen="1", refresh="0", rates="500 240 144 60",
-            display="500", modes=None, latency="-1"):
+            display="500", modes=None, latency="-1", hdr=None):
     lua = shutil.which("lua5.1") or shutil.which("lua")
     assert lua, "lua5.1 is needed (apt install lua5.1)"
     code = (HARNESS.replace("%SCRIPT%", "[==[" + script + "]==]").replace("%MAXFPS%", maxfps)
@@ -222,6 +223,7 @@ def run_lua(script, maxfps="144", menu="0", ffotd_fails=False, fullscreen="1", r
             .replace("%FFOTD_ORIGINAL%", store_file("ffotd_original_module"))
             .replace("%FULLSCREEN%", fullscreen).replace("%REFRESH%", refresh).replace("%RATES%", rates)
             .replace("%DISPLAY%", display).replace("%LATENCY%", latency)
+            .replace("%HDR%", "nil" if hdr is None else f'"{hdr}"')
             .replace("%MODES%", "nil" if modes is None else f'"{modes}"'))
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "harness.lua"
@@ -266,6 +268,22 @@ def check_lua_keeps_other_values(ctx):
         assert r["maxfps"] == ["loc:MENU_UNLIMITED=0"] + [f"{f}={f}" for f in values], (value, r["maxfps"])
         menu = r["advanced"][1][5]
         assert menu == ["2:SAME AS MAX FPS=0"] + [f"2:{f}={f}" for f in values], (value, menu)
+
+
+def check_lua_hdr_rows(ctx):
+    """HDR (P0194) at the end of the Advanced tab where the renderer registered r_hdrState; white and peak only while the
+    picture is HDR, and the tab's gaps closed for them."""
+    ctx.imports(lf.IMPORTS)
+    _, script = served(ctx)
+    assert run_lua(script)["advancedSpacers"] == [36]
+    for state in "0123":
+        r = run_lua(script, hdr=state)
+        rows = r["advanced"][3:]
+        assert rows[0] == ["selector", 2, "HDR", "r_hdr", True, ["2:OFF=0", "2:ON=1"]], rows
+        assert r["advancedSpacers"] == [2 if state == "2" else 36] and r["listRestored"], r["advancedSpacers"]
+        assert [row[2:4] for row in rows[1:]] == ([["HDR WHITE", "r_hdrWhite"], ["HDR PEAK", "r_hdrPeak"]] if state == "2" else [])
+        for row in rows[1:]:
+            assert row[5][0] == "2:AUTO=0" and "2:400 NITS=400" in row[5], row
 
 
 def check_reader_unchanged_for_other_files(ctx):
@@ -370,4 +388,4 @@ def check_lua_latency_rows(ctx):
 
 
 CHECKS = [check_other_names_unchanged, check_reader_unchanged_for_other_files, check_reader_ends_the_served_script, check_ffotd_name_serves_the_lua, check_alias_gives_the_real_script,
-          check_lua_menu_rows, check_lua_keeps_other_values, check_lua_refresh_rate_row, check_lua_latency_rows]
+          check_lua_menu_rows, check_lua_keeps_other_values, check_lua_hdr_rows, check_lua_refresh_rate_row, check_lua_latency_rows]

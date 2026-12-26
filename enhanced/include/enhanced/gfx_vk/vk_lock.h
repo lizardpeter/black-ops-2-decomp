@@ -5,7 +5,7 @@
 //
 // Freestanding: no C++ library.
 #pragma once
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include <stdint.h>
 #ifdef _WIN32
 #include <windows.h>
@@ -15,7 +15,7 @@
 #include <unistd.h>
 #endif
 
-namespace gfxvk {
+namespace gfx {
 
 inline void YieldThread()
 {
@@ -99,5 +99,5 @@ struct RecursiveLock
 	RecursiveLock &operator=(const RecursiveLock &) = delete;
 };
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif

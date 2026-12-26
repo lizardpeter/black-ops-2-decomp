@@ -5,7 +5,7 @@
 
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 // Offsets a uniform or storage descriptor may have on every device (minUniformBufferOffsetAlignment is at most 256).
@@ -189,5 +189,5 @@ VkDescriptorBufferInfo LatchBinding(const CameraLatch *latch, uint32_t slot, uin
 	return {latch->shared.handle, offset, sizeof(CameraLatchMatrices)};
 }
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

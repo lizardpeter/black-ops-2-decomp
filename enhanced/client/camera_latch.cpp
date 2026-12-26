@@ -5,7 +5,7 @@
 // (enhanced/gfx_vk/vk_latch.h). The next frame's CL_MouseMove takes those counts and turns the player's view by
 // them, so the latch only shows early what the next frame shows anyway: nothing the player does is decided by it.
 // Vulkan build only.
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #define T6_SOURCE "client/camera_latch.cpp"
 #include "client/client.h"
 #include "enhanced/raw_input.h"
@@ -105,9 +105,9 @@ unsigned SceneMode(const GfxViewParms *viewParms)
 	const bool fresh = s_mouse.fresh;
 	s_mouse.fresh = false;
 	if (mode == CAMERA_LATCH_OFF || mode > CAMERA_LATCH_GPU || !fresh || !s_mouse.follows || !framesOwn || s_hiResShot.active ||
-	    gfxvk::g_renderer == nullptr || !IsSceneProjection(viewParms->projectionMatrix.m) || !SeenByPlayer(viewParms))
+	    gfx::g_renderer == nullptr || !IsSceneProjection(viewParms->projectionMatrix.m) || !SeenByPlayer(viewParms))
 		return CAMERA_LATCH_OFF;
-	return mode == CAMERA_LATCH_GPU && !gfxvk::LatchOnGpu(&gfxvk::g_renderer->latch) ? static_cast<unsigned>(CAMERA_LATCH_CPU) : mode;
+	return mode == CAMERA_LATCH_GPU && !gfx::LatchOnGpu(&gfx::g_renderer->latch) ? static_cast<unsigned>(CAMERA_LATCH_CPU) : mode;
 }
 
 SceneLatch *SceneOf(const GfxBackEndData *data)

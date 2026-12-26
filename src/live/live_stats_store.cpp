@@ -1081,12 +1081,6 @@ void LiveStats_BuildStatsDeltaTable()
 	}
 }
 
-struct ddlRoot_t
-{
-	const char *name;
-	ddlDef_t *ddlDef;
-};
-
 // 008570F0  ddl/ddl_api.cpp:444 (inlined): the newest version of a definition
 static const ddlDef_t *DDL_LoadAsset(const char *fileName)
 {

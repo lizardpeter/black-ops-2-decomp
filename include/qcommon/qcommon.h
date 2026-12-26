@@ -32,11 +32,13 @@ enum ClientNum_t
 	CLIENT_INDEX_COUNT = 18,
 };
 
-// q_shared.h: a client's and an actor's networked state (server PDB sizes); only the index each starts with is named.
+// q_shared.h: a client's and an actor's networked state (server PDB sizes); only fields read by the reconstruction are named.
 struct alignas(8) clientState_s  // 8-aligned: it holds 64-bit fields (demoSnapshotData.client at 0x6F598)
 {
 	int clientIndex;  // ClientNum_t (9999 ends a frame's list in the parse ring)
-	unsigned char unknown4[0x120 - 4];  // team .. (the rest of the client's state)
+	int team;  // team_t
+	int ffaTeam;  // ffa_team_t
+	unsigned char unknownC[0x120 - 0xC];
 };
 static_assert(sizeof(clientState_s) == 0x120, "clientState_s");
 
@@ -323,6 +325,12 @@ static_assert(sizeof(ClientGameState) == 0x18, "ClientGameState");
 extern ClientGameState clientGameStates[MAX_LOCAL_CLIENTS];
 extern LocalClientNum_t primaryLocalClient;
 
+#ifdef T6_STORE
+netsrc_t Com_LocalClient_GetNetworkID(LocalClientNum_t localClientNum);
+bool Com_LocalClient_IsPrimary(LocalClientNum_t localClientNum);
+bool Com_LocalClients_NoneBeingUsed();
+ControllerIndex_t Com_ControllerIndexes_GetPrimary();
+#endif
 LocalClientNum_t Com_LocalClients_GetPrimary();
 LocalClientNum_t Com_ControllerIndex_GetLocalClientNum(ControllerIndex_t controllerIndex);
 ControllerIndex_t Com_LocalClient_GetControllerIndex(LocalClientNum_t localClientNum);

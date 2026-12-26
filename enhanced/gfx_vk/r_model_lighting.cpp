@@ -2,7 +2,7 @@
 // Vulkan renderer: the faithful file (src/gfx_d3d/r_model_lighting_store.cpp) with the staging volume's map and its
 // copy into the image the renderer's. Its original functions that need no change are declared, not repeated.
 #define T6_SOURCE "gfx_d3d/r_model_lighting.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #define T6_GFX_ENGINE_HELPERS
 #include "enhanced/gfx_vk/engine_objects.h"
@@ -34,7 +34,7 @@ void R_UploadModelLighting(const GfxModelLightingPatch *patchList,unsigned int p
     // Vulkan: the staging volume is mapped for its whole life, so the Map (D3D11_MAP_WRITE) hands out its memory and
     // pitches. Map would also wait for a copy from it still on the GPU; there is none as long as this runs once a frame
     // (the two volumes take turns, and BeginFrame has waited for all but the last two frames).
-    auto *stagingImg=static_cast<gfxvk::StagingTexture *>(modelLightGlob.stagingImages[idx]);
+    auto *stagingImg=static_cast<gfx::StagingTexture *>(modelLightGlob.stagingImages[idx]);
     EnterCriticalSection(&s_criticalSectionDxDevice);
     modelLightGlob.lockedBox.pData=stagingImg->buffer.memory.mapped;
     modelLightGlob.lockedBox.RowPitch=stagingImg->rowPitch;
@@ -73,8 +73,8 @@ void R_UploadModelLighting(const GfxModelLightingPatch *patchList,unsigned int p
     memcpy(modelLightGlob.lockedBox.pData,modelLightGlob.buffer,static_cast<size_t>(modelLightGlob.lockedBox.DepthPitch)*4u);
     modelLightGlob.lockedBox.pData=nullptr;  // Unmap: nothing to unmap
     // CopyResource into the model lighting image (GetResource: the image a view sees)
-    if(gfxvk::PassState *pass=Vk_Pass(DX(context)))
-        gfxvk::CopyStagingToImage(pass,stagingImg,gfxvk::TextureOf(modelLightGlob.image));
+    if(gfx::PassState *pass=Vk_Pass(DX(context)))
+        gfx::CopyStagingToImage(pass,stagingImg,gfx::TextureOf(modelLightGlob.image));
     LeaveCriticalSection(&s_criticalSectionDxDevice);
     FrameTiming_Add(FRAME_TIMING_VK_LIGHTING, start);
 }

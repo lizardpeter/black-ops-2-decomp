@@ -94,7 +94,8 @@ struct scrVarPub_t
 	unsigned int pauseArrayId;
 	unsigned int levelId;
 	unsigned int gameId;
-	unsigned char unknown30[0x38 - 0x30];
+	unsigned int animId;
+	unsigned int freeEntList;
 	unsigned int tempVariable;
 	bool bInited;
 	unsigned short savecount;

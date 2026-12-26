@@ -7,6 +7,7 @@
 #include "game/g_script_args_store.h"
 #include "game/pathnode_store.h"
 #include "universal/com_math.h"
+#include "xanim/xanim_store.h"
 
 #include <math.h>
 #include <xmmintrin.h>
@@ -314,29 +315,6 @@ void ActorCmd_AllowedStances(scr_entref_t entref)
 
 // server/sv_game.cpp's SV_DObjInitServerTime with xanim/xanim.cpp's DObjInitServerTime (inlined): the entity's
 // animations up to a time
-struct XAnimState
-{
-	float currentAnimTime;
-	float oldTime;
-	short cycleCount;
-	short oldCycleCount;
-	float goalTime;
-	float goalWeight;
-	float weight;
-	float rate;
-	bool instantWeightChange;
-};
-struct XAnimTree_s
-{
-	void *anims;
-	unsigned short children;
-	// not read further yet
-};
-struct DObj
-{
-	XAnimTree_s *tree;
-	unsigned char unknown8[0x90 - 8];
-};
 extern "C" unsigned char objBuf[];  // DObj [], as cl_parse.h declares it
 extern short serverObjMap[MAX_GENTITIES];
 void XAnimUpdateOldTime(DObj *obj, unsigned int infoIndex, XAnimState *syncState, float dtime, bool parentHasTimeForParent,

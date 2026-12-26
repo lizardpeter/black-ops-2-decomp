@@ -126,6 +126,95 @@ void VEH_JoltBody(gentity_t *ent, const vec3_t &dir, float intensity, float spee
 	vehicle->joltDecel = decel;
 }
 
+// 0064FA50  game/g_vehicle.cpp:7285 (14031B9C0). Negative entries separate groups of seats.
+// At the end of the group the order wraps to its first entry.
+int VEH_GetNextSeat(const VehicleDef *info, int currentSeat)
+{
+	const int *order = info->seatSwitchOrder;
+	for (int i = 0; i < MAX_SEATS; ++i)
+	{
+		if (order[i] != currentSeat)
+			continue;
+		if (i + 1 < MAX_SEATS && order[i + 1] >= 0)
+			return order[i + 1];
+		while (i > 0 && order[i - 1] >= 0)
+			--i;
+		return order[i];
+	}
+	return -1;
+}
+
+// 00650330  game/g_vehicle.cpp:7995 (14031CD30)
+bool VEH_IsSeatOccupied(gentity_t *ent, int seatIndex)
+{
+	vehicle_t *vehicle = ent->vehicle;
+	if (!vehicle)
+		return false;
+	// B0433: the seat presence test assumes a valid index, treating a negative index as the driver.
+	if (!VEH_IsSeatPresent(BG_GetVehicleDef(vehicle->defIndex), seatIndex))
+		Com_Error(ERR_DROP, "\x15VEH_IsSeatOccupied() called on invalid seat position\n");
+	return vehicle->riders[seatIndex] != SEAT_FREE;
+}
+
+extern const dvar_t *vehLocationalVehicleSeatEntry;
+void G_DObjGetWorldBoneIndexPos(const gentity_t *ent, int boneIndex, vec3_t &pos);
+
+// 00650440  game/g_vehicle.cpp:8047 (14031CEC0). Store inlines the only value of scriptUse, false.
+int VEH_GetSeatToEnter(gentity_t *ent, gentity_t *player, bool, int *entryPoint)
+{
+	if (!(player->currentOrigin.z <= ent->currentOrigin.z + ent->maxs.z) || !ent->vehicle)
+		return -1;
+	const vehicle_t *vehicle = ent->vehicle;
+	const VehicleDef *info = BG_GetVehicleDef(vehicle->defIndex);
+	const bool locational = Dvar_GetBool(vehLocationalVehicleSeatEntry);
+	int seat = -1;
+	if (!locational)
+	{
+		for (seat = 0; seat < MAX_SEATS; ++seat)
+			if (VEH_IsSeatPresent(info, seat) && !VEH_IsSeatOccupied(ent, seat))
+				break;
+		if (seat == MAX_SEATS)
+			return -1;
+	}
+
+	bool found = false;
+	float bestDist = 40000.0f;
+	for (int i = 0; i < 5; ++i)
+	{
+		if (vehicle->entryPoints[i] < 0)
+			continue;
+		vec3_t pos;
+		G_DObjGetWorldBoneIndexPos(ent, vehicle->entryPoints[i], pos);
+		float dx = player->currentOrigin.x - pos.x, dy = player->currentOrigin.y - pos.y;
+		float dist = dy * dy + dx * dx;
+		float radius = info->entryPointRadius[i];
+		if (dist >= bestDist || dist >= radius * radius)  // B0434: unordered passes both range tests
+			continue;
+		// B0434: without locational entry the last point in range wins, even when a closer one exists.
+		if (locational)
+		{
+			if (!VEH_IsSeatPresent(info, i) || VEH_IsSeatOccupied(ent, i))
+				continue;
+			bestDist = dist;
+			seat = i;
+		}
+		if (entryPoint)
+			*entryPoint = i;
+		found = true;
+	}
+	return found ? seat : -1;
+}
+
+// 00650A60  game/g_vehicle.cpp:8331 (14031D570). The larger horizontal extent, ignoring height.
+float VEH_GetRadius(vehicle_physic_t *phys)
+{
+	float minX = fabsf(phys->mins.x), maxX = fabsf(phys->maxs.x);
+	float minY = fabsf(phys->mins.y), maxY = fabsf(phys->maxs.y);
+	float x = maxX - minX >= 0.0f ? maxX : minX;
+	float y = maxY - minY >= 0.0f ? maxY : minY;
+	return x - y >= 0.0f ? x : y;
+}
+
 // (14031CCC0): the team of the first player aboard
 team_t VEH_GetOccupantsTeam(gentity_t *ent)
 {
@@ -392,91 +481,4 @@ void VEH_SwitchClientToSeat(gentity_t *ent, gentity_t *player, int seatIndex)
 		Scr_Notify(player, scr_const.vehicle_driver, 0);
 }
 
-// 0064FA50  game/g_vehicle.cpp:7285 (14031B9C0): the seat after this one in the type's order, which starts over at its
-// end or at the first negative seat; -1 for a seat that isn't in it
-int VEH_GetNextSeat(const VehicleDef *info, int currentSeat)
-{
-	int i = 0;
-	while (info->seatSwitchOrder[i] != currentSeat)
-	{
-		if (++i >= MAX_SEATS)
-			return -1;
-	}
-	if (i + 1 != MAX_SEATS && info->seatSwitchOrder[i + 1] >= 0)
-		return info->seatSwitchOrder[i + 1];
-	for (int j = i - 1; j >= 0; --j)
-	{
-		if (info->seatSwitchOrder[j] < 0)
-			return info->seatSwitchOrder[j + 1];
-	}
-	return info->seatSwitchOrder[0];
-}
-
-// 00650330  game/g_vehicle.cpp:7995 (14031CD30)
-bool VEH_IsSeatOccupied(gentity_t *ent, int seatIndex)
-{
-	vehicle_t *vehicle = ent->vehicle;
-	if (!vehicle)
-		return false;
-	if (!VEH_IsSeatPresent(BG_GetVehicleDef(vehicle->defIndex), seatIndex))
-		Com_Error(ERR_DROP, "\x15VEH_IsSeatOccupied() called on invalid seat position\n");
-	return vehicle->riders[seatIndex] != SEAT_FREE;
-}
-
-// 00650440  game/g_vehicle.cpp:8047 (14031CEC0): -1 when there is none for the player, who has to be at a way in. With
-// vehLocationalVehicleSeatEntry the way in is the seat's own, the nearest whose seat is free; without, any will do and the
-// seat is the first free one. The Store's never looks at scriptUse: the only caller passes false.
-int VEH_GetSeatToEnter(gentity_t *ent, gentity_t *player, bool, int *entryPoint)
-{
-	if (!(ent->currentOrigin.z + ent->maxs.z >= player->currentOrigin.z))
-		return -1;
-	vehicle_t *vehicle = ent->vehicle;
-	if (!vehicle)
-		return -1;
-	const VehicleDef *info = BG_GetVehicleDef(vehicle->defIndex);
-	const bool locational = Dvar_GetBool(vehLocationalVehicleSeatEntry);
-	int seatIndex = -1;
-	if (!locational)
-	{
-		seatIndex = 0;
-		while (!VEH_IsSeatPresent(BG_GetVehicleDef(ent->vehicle->defIndex), seatIndex) || VEH_IsSeatOccupied(ent, seatIndex))
-		{
-			if (++seatIndex >= MAX_SEATS)
-				return -1;
-		}
-	}
-	bool found = false;
-	float bestDist = 40000.0f;
-	for (int i = 0; i < 5; ++i)
-	{
-		if (vehicle->entryPoints[i] < 0)
-			continue;
-		vec3_t position;
-		G_DObjGetWorldBoneIndexPos(ent, vehicle->entryPoints[i], position);
-		float y = player->currentOrigin.y - position.y;
-		float x = player->currentOrigin.x - position.x;
-		float dist = y * y + x * x;
-		if (!(dist < bestDist) || !(dist < info->entryPointRadius[i] * info->entryPointRadius[i]))
-			continue;
-		if (locational)
-		{
-			if (!VEH_IsSeatPresent(BG_GetVehicleDef(ent->vehicle->defIndex), i) || VEH_IsSeatOccupied(ent, i))
-				continue;
-			bestDist = dist;
-			seatIndex = i;
-		}
-		if (entryPoint)
-			*entryPoint = i;
-		found = true;
-	}
-	return found ? seatIndex : -1;
-}
-
-// 00650A60  game/g_vehicle.cpp:8331 (14031D570): the farthest its box reaches from its origin, on the ground
-float VEH_GetRadius(vehicle_physic_t *phys)
-{
-	float x = I_fmax(fabsf(phys->maxs.x), fabsf(phys->mins.x));
-	float y = I_fmax(fabsf(phys->maxs.y), fabsf(phys->mins.y));
-	return I_fmax(x, y);
-}
 #endif

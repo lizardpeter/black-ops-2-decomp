@@ -38,6 +38,24 @@ struct LerpEntityState
 	{
 		struct
 		{
+			float leanf;
+			int movementDir;
+			int moveType;
+			Weapon primaryWeapon;
+			Weapon stowedWeapon;
+			Weapon offhandWeapon;
+			Weapon meleeWeapon;
+			unsigned char meleeWeaponCamo;
+			unsigned char meleeWeaponModel;
+			unsigned char vehicleType;
+			unsigned char vehicleAnimBoneIndex;
+			unsigned char vehicleSeat;
+			unsigned char stowedWeaponCamo;
+			unsigned char weaponHeat;
+			unsigned char proneLegsAngle;
+		} player;
+		struct
+		{
 			int launchTime;
 			int parentClientNum;
 			int fuseTime;
@@ -111,7 +129,10 @@ struct LerpEntityState
 			float pivotOffset;
 			int flags;
 		} turret;
-		unsigned char unknown50[0x74 - 0x50];
+		struct
+		{
+			int data[9];
+		} anonymous;
 	} u;
 	short useCount;                        // which use of its number the entity is
 	short teamAndOwnerIndex;               // faction: the team in the low 4 bits
@@ -209,6 +230,13 @@ struct entityState_s
 	unsigned char unknownF7;
 };
 static_assert(sizeof(entityState_s) == 0xF8, "entityState_s");
+static_assert(__builtin_offsetof(entityState_s, lerp.pos.trTime) == 0x10, "entityState_s.lerp.pos.trTime");
+static_assert(__builtin_offsetof(entityState_s, lerp.apos.trTime) == 0x34, "entityState_s.lerp.apos.trTime");
+static_assert(__builtin_offsetof(entityState_s, lerp.u.anonymous.data) == 0x54, "entityState_s.lerp.u.anonymous.data");
+static_assert(__builtin_offsetof(entityState_s, lerp.u.missile.launchTime) == 0x54, "entityState_s.lerp.u.missile.launchTime");
+static_assert(__builtin_offsetof(entityState_s, lerp.u.missile.fuseTime) == 0x5C, "entityState_s.lerp.u.missile.fuseTime");
+static_assert(__builtin_offsetof(entityState_s, time2) == 0x80, "entityState_s.time2");
+static_assert(__builtin_offsetof(entityState_s, lerp.u.player.movementDir) == 0x58, "entityState_s.movementDir");
 static_assert(__builtin_offsetof(entityState_s, eType) == 0xD8, "entityState_s.eType");
 static_assert(__builtin_offsetof(entityState_s, loopSoundId) == 0x84, "entityState_s.loopSoundId");
 static_assert(__builtin_offsetof(entityState_s, clientMask) == 0xBC, "entityState_s.clientMask");
@@ -446,6 +474,8 @@ struct vehicle_physic_t
 	int wheelSurfType[6];
 	unsigned char unknownDC[0x118 - 0xDC];
 };
+static_assert(__builtin_offsetof(vehicle_physic_t, mins) == 0x44 && __builtin_offsetof(vehicle_physic_t, maxs) == 0x50,
+              "vehicle_physic_t bounds");
 static_assert(sizeof(vehicle_physic_t) == 0x118, "vehicle_physic_t");
 
 struct vehicle_t
@@ -506,6 +536,7 @@ static_assert(__builtin_offsetof(vehicle_t, phys) == 0x1BC, "vehicle_t.phys");
 static_assert(__builtin_offsetof(vehicle_t, flags) == 0x2DC, "vehicle_t.flags");
 static_assert(__builtin_offsetof(vehicle_t, lookAtEnt) == 0x528, "vehicle_t.lookAtEnt");
 static_assert(__builtin_offsetof(vehicle_t, gunnerTargets) == 0x5A0, "vehicle_t.gunnerTargets");
+static_assert(__builtin_offsetof(vehicle_t, entryPoints) == 0x718, "vehicle_t.entryPoints");
 static_assert(__builtin_offsetof(vehicle_t, riders) == 0x730, "vehicle_t.seats");
 static_assert(__builtin_offsetof(vehicle_t, nearGoalNotifyDist) == 0x650, "vehicle_t.nearGoalNotifyDist");
 static_assert(__builtin_offsetof(vehicle_t, nitrousVehicle) == 0x778, "vehicle_t.nitrousVehicle");
@@ -671,7 +702,9 @@ struct gclient_t
 	unsigned char unknown2A08[0x5410 - sizeof(playerState_s)];
 	int sessionState;            // sess: 0 playing
 	int forceSpectatorClient;    // sess
-	unsigned char unknown5418[0x5428 - 0x5418];
+	unsigned char unknown5418[0x5420 - 0x5418];
+	int archiveTime;             // sess
+	unsigned char unknown5424[0x5428 - 0x5424];
 	int connected;
 	usercmd_s cmd;               // sess.cmd: the last command
 	unsigned char unknown5468[0x54AC - 0x5468];
@@ -727,6 +760,9 @@ struct gclient_t
 };
 #ifdef T6_STORE
 static_assert(sizeof(gclient_t) == 0x57F8, "gclient_t");
+static_assert(__builtin_offsetof(gentity_t, client) == 0x158, "gentity_t.client");
+static_assert(__builtin_offsetof(gclient_t, forceSpectatorClient) == 0x5414, "gclient_t.sess.forceSpectatorClient");
+static_assert(__builtin_offsetof(gclient_t, archiveTime) == 0x5420, "gclient_t.sess.archiveTime");
 static_assert(__builtin_offsetof(gclient_t, newnetname) == 0x54AC, "gclient_t.sess.newnetname");
 static_assert(__builtin_offsetof(gclient_t, rank) == 0x5558, "gclient_t.sess.cs.rank");
 static_assert(__builtin_offsetof(gclient_t, voiceConnectivityBits) == 0x559C, "gclient_t.sess.cs");  // 1401E8750

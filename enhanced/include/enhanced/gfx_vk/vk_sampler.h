@@ -10,10 +10,14 @@
 //
 // Freestanding: no C++ library, no allocation.
 #pragma once
+#ifdef T6_D3D12
+#include "enhanced/gfx_dx12/dx_pipeline.h"  // the Direct3D 12 renderer's
+#endif
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_device.h"
+#include "enhanced/gfx_vk/state_tables.h"
 
-namespace gfxvk {
+namespace gfx {
 
 enum : uint32_t { SAMPLER_QUALITIES = 3, SAMPLER_STATES = 256, SAMPLER_MAX_UNIQUE = 64 };
 
@@ -26,8 +30,6 @@ struct SamplerTable
 	uint32_t uniqueCount;
 };
 
-// The D3D11_FILTER value the engine's table gives a state at a quality (clamped to 0-2).
-uint32_t SamplerFilter(uint32_t quality, uint32_t samplerState);
 // The Vulkan sampler that does what the engine's D3D11 sampler for the state does at the quality. Anisotropy is
 // limited to the device's maximum, and off where the device has no anisotropic filtering.
 void DescribeSampler(const Device *device, uint32_t quality, uint32_t samplerState, VkSamplerCreateInfo *info);
@@ -45,5 +47,5 @@ inline VkSampler GetSampler(const SamplerTable *table, uint32_t quality, uint32_
 	return table->unique[GetSamplerIndex(table, quality, samplerState)];
 }
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

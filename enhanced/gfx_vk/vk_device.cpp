@@ -2,11 +2,12 @@
 // docs/vulkan-renderer.md).
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_device.h"
+#include "enhanced/gfx_vk/vk_memory.h"
 #include "enhanced/gfx_vk/vk_lock.h"
 
 #include <stdio.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 const uint32_t MAX_PHYSICAL_DEVICES = 16;
@@ -68,6 +69,7 @@ bool LoadDeviceFunctions(Device *device)
 		device->fullScreenExclusive = device->vk.AcquireFullScreenExclusiveModeEXT != nullptr && device->vk.ReleaseFullScreenExclusiveModeEXT != nullptr &&
 			device->vki.GetPhysicalDeviceSurfaceCapabilities2KHR != nullptr && device->vki.GetPhysicalDeviceSurfacePresentModes2EXT != nullptr;
 	}
+	device->vk.SetHdrMetadataEXT = reinterpret_cast<PFN_vkSetHdrMetadataEXT>(device->vki.GetDeviceProcAddr(device->handle, "vkSetHdrMetadataEXT"));  // null without it
 	return all;
 }
 
@@ -435,6 +437,8 @@ bool CreateDevice(Device *device, const Host *host)
 	const uint32_t offered = ReadDeviceExtensions(device, device->physical);
 	robustness2.pNext = LatencyRequest(device, [](const void *context, const char *name) { return HasExtension(*static_cast<const uint32_t *>(context), name); },
 	                                   &offered, &latencyFeatures, extensions, &extensionCount, nullptr);
+	if (HasExtension(offered, VK_EXT_HDR_METADATA_EXTENSION_NAME))
+		extensions[extensionCount++] = VK_EXT_HDR_METADATA_EXTENSION_NAME;
 	VkPhysicalDeviceFeatures2 query = {};
 	query.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
 	device->vki.GetPhysicalDeviceFeatures2(device->physical, &query);
@@ -596,6 +600,14 @@ bool CreateSwapchain(Device *device, const SwapchainDesc *desc)
 		return false;
 	}
 	const VkSurfaceFormatKHR *chosen = nullptr;
+	// P0194: ten bits of the HDR10 signal, which a driver lists while the display is in HDR
+	for (uint32_t i = 0; i < formatCount && chosen == nullptr && desc->hdrPeak > 0.0f; ++i)
+	{
+		if ((s_surfaceFormats[i].format == VK_FORMAT_A2B10G10R10_UNORM_PACK32 || s_surfaceFormats[i].format == VK_FORMAT_A2R10G10B10_UNORM_PACK32) &&
+		    s_surfaceFormats[i].colorSpace == VK_COLOR_SPACE_HDR10_ST2084_EXT)
+			chosen = &s_surfaceFormats[i];
+	}
+	const bool hdr = chosen != nullptr;
 	for (uint32_t i = 0; i < formatCount && chosen == nullptr; ++i)
 	{
 		if (s_surfaceFormats[i].format == VK_FORMAT_R8G8B8A8_UNORM && s_surfaceFormats[i].colorSpace == VK_COLOR_SPACE_SRGB_NONLINEAR_KHR)
@@ -727,6 +739,21 @@ bool CreateSwapchain(Device *device, const SwapchainDesc *desc)
 	swapchain->handle = handle;
 	swapchain->format = info.imageFormat;
 	swapchain->colorSpace = info.imageColorSpace;
+	swapchain->hdr = hdr;
+	if (hdr && device->vk.SetHdrMetadataEXT != nullptr)
+	{
+		// the picture is rolled off for this display already, so a television has nothing left to map
+		VkHdrMetadataEXT metadata = {};
+		metadata.sType = VK_STRUCTURE_TYPE_HDR_METADATA_EXT;
+		metadata.displayPrimaryRed = {0.708f, 0.292f};  // Rec. 2020 and D65
+		metadata.displayPrimaryGreen = {0.170f, 0.797f};
+		metadata.displayPrimaryBlue = {0.131f, 0.046f};
+		metadata.whitePoint = {0.3127f, 0.3290f};
+		metadata.maxLuminance = metadata.maxContentLightLevel = desc->hdrPeak;
+		metadata.minLuminance = 0.0001f;
+		metadata.maxFrameAverageLightLevel = desc->hdrPeak * 0.5f;
+		device->vk.SetHdrMetadataEXT(device->handle, 1, &handle, &metadata);
+	}
 	swapchain->extent = extent;
 	swapchain->presentMode = presentMode;
 	swapchain->usage = info.imageUsage;
@@ -894,5 +921,83 @@ FrameStatus EndFrame(Device *device, const VkCommandBuffer *commands, uint32_t c
 	return presented == VK_SUCCESS ? FRAME_OK : FRAME_FAILED;
 }
 
-}  // namespace gfxvk
+bool CreateOcclusionPool(Device *device, uint32_t count, VkQueryPool *pool)
+{
+	VkQueryPoolCreateInfo info = {};
+	info.sType = VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO;
+	info.queryType = VK_QUERY_TYPE_OCCLUSION;
+	info.queryCount = count;
+	if (device->vk.CreateQueryPool(device->handle, &info, nullptr, pool) == VK_SUCCESS)
+		return true;
+	*pool = VK_NULL_HANDLE;
+	return false;
+}
+
+void DestroyOcclusionPool(Device *device, VkQueryPool pool)
+{
+	if (pool != VK_NULL_HANDLE)
+		device->vk.DestroyQueryPool(device->handle, pool, nullptr);
+}
+
+void BeginOcclusion(Device *device, VkCommandBuffer commands, VkQueryPool pool, uint32_t slot)
+{
+	// a slot starts unavailable and is reset before every use
+	device->vk.ResetQueryPool(device->handle, pool, slot, 1);
+	device->vk.CmdBeginQuery(commands, pool, slot, device->occlusionQueryPrecise ? VK_QUERY_CONTROL_PRECISE_BIT : 0);
+}
+
+void EndOcclusion(Device *device, VkCommandBuffer commands, VkQueryPool pool, uint32_t slot)
+{
+	device->vk.CmdEndQuery(commands, pool, slot);
+}
+
+bool ReadOcclusion(const Device *device, VkQueryPool pool, uint32_t slot, uint64_t *samples)
+{
+	return device->vk.GetQueryPoolResults(device->handle, pool, slot, 1, sizeof(*samples), samples, sizeof(*samples),
+	                                      VK_QUERY_RESULT_64_BIT) == VK_SUCCESS;
+}
+
+bool MakeMemoryBlock(Device *device, uint32_t type, VkDeviceSize size, VkDeviceMemory *memory, void **mapped)
+{
+	VkMemoryAllocateInfo info = {};
+	info.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
+	info.allocationSize = size;
+	info.memoryTypeIndex = type;
+	if (device->vk.AllocateMemory(device->handle, &info, nullptr, memory) != VK_SUCCESS)
+		return false;
+	if ((device->memory.memoryTypes[type].propertyFlags & VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT) != 0 &&
+		device->vk.MapMemory(device->handle, *memory, 0, VK_WHOLE_SIZE, 0, mapped) != VK_SUCCESS)
+	{
+		device->vk.FreeMemory(device->handle, *memory, nullptr);
+		return false;
+	}
+	return true;
+}
+
+void FreeMemoryBlock(Device *device, VkDeviceMemory memory)
+{
+	device->vk.FreeMemory(device->handle, memory, nullptr);  // freeing mapped memory unmaps it
+}
+
+VkDeviceSize SharedBlockSize(const Device *device)
+{
+	// 64 MiB, but at most an eighth of the smallest heap, so a small heap still holds several
+	VkDeviceSize size = 64ull << 20;
+	for (uint32_t i = 0; i < device->memory.memoryHeapCount; ++i)
+		if (device->memory.memoryHeaps[i].size / 8 < size)
+			size = device->memory.memoryHeaps[i].size / 8;
+	return size < (1ull << 20) ? 1ull << 20 : size;
+}
+
+bool Allocate(Allocator *allocator, const VkMemoryRequirements *requirements, VkMemoryPropertyFlags flags, Allocation *allocation)
+{
+	const uint32_t type = FindMemoryType(allocator->device, requirements->memoryTypeBits, flags);
+	if (type != UINT32_MAX)
+		return Allocate(allocator, type, requirements->size, requirements->alignment, allocation);
+	*allocation = {};
+	allocation->range = MEMORY_NO_RANGE;
+	return false;
+}
+
+}  // namespace gfx
 #endif  // T6_VULKAN

@@ -128,6 +128,16 @@ struct clientSnapshot_t
 };
 static_assert(sizeof(clientSnapshot_t) == 0x2A40, "clientSnapshot_t");
 
+#ifdef T6_STORE
+struct svscmd_info_t
+{
+	char *cmd;
+	int time;
+	int type;
+};
+static_assert(sizeof(svscmd_info_t) == 0x10, "svscmd_info_t");
+#endif
+
 // server.h: a client of the server (0x4E100 bytes on the server, 0x4E380 in the Store), as far as reconstructed code
 // reads it: at the server PDB's offsets, or the Store revision's (SV_SendClientMessages 1403E0DB0)
 struct client_t
@@ -136,7 +146,10 @@ struct client_t
 #ifdef T6_STORE
 	unsigned char unknownHeader[0x748 - sizeof(clientHeader_t)];
 	char userinfo[1024];
-	unsigned char unknownB48[0x53A4 - 0xB48];
+	unsigned char unknownB48[0x4B50 - 0xB48];
+	svscmd_info_t reliableCommandInfo[128];
+	int reliableSequence;
+	unsigned char unknown5354[0x53A4 - 0x5354];
 #else
 	unsigned char unknownHeader[0x5190 - sizeof(clientHeader_t)];
 #endif
@@ -183,6 +196,8 @@ struct client_t
 #ifdef T6_STORE
 static_assert(sizeof(client_t) == 0x4E380, "client_t");
 static_assert(__builtin_offsetof(client_t, userinfo) == 0x748, "client_t.userinfo");  // 1403CF230
+static_assert(__builtin_offsetof(client_t, reliableCommandInfo) == 0x4B50, "client_t.reliableCommandInfo");
+static_assert(__builtin_offsetof(client_t, reliableSequence) == 0x5350, "client_t.reliableSequence");
 static_assert(__builtin_offsetof(client_t, frames) == 0x5818, "client_t.frames");  // 1403DB360
 static_assert(__builtin_offsetof(client_t, guid) == 0x40480, "client_t.guid");
 static_assert(__builtin_offsetof(client_t, header.netchan) == 0x18, "client_t.header.netchan");
@@ -258,10 +273,12 @@ static_assert(__builtin_offsetof(serverStatic_t, mapCenter) == 0xEFF0, "serverSt
 static_assert(__builtin_offsetof(serverStatic_t, archivedEntityCount) == 0xF01C, "serverStatic_t (Store)");
 
 // server/sv_snapshot.cpp: the copy of svs that SV_SetServerStaticHeader takes and SV_GetServerStaticHeader puts back
-// (0x100 bytes on the server); only the fields Demo_ParseSnapshot reads, at the Store's offsets (svsHeader 142121180).
+// (0x100 bytes on the server); only the fields the demo snapshot code reads, at the Store's offsets (svsHeader 142121180).
 struct serverStaticHeader_t
 {
-	unsigned char unknown0[0x50];  // clients .. snapshotEntities
+	unsigned char unknown0[0x10];  // clients, actors
+	int time;
+	unsigned char unknown14[0x50 - 0x14];  // physicsTime .. snapshotEntities
 	int nextCachedSnapshotEntities;
 	unsigned char unknown54[0x74 - 0x54];
 	int nextCachedSnapshotMatchStates;
@@ -275,6 +292,7 @@ struct serverStaticHeader_t
 	int archivedEntityCount;
 	// num_entities ..: not read yet
 };
+static_assert(__builtin_offsetof(serverStaticHeader_t, time) == 0x10, "serverStaticHeader_t.time");
 static_assert(__builtin_offsetof(serverStaticHeader_t, nextCachedSnapshotMatchStates) == 0x74, "serverStaticHeader_t");
 static_assert(__builtin_offsetof(serverStaticHeader_t, archivedEntityCount) == 0x100, "serverStaticHeader_t");
 

@@ -18,6 +18,40 @@ struct XModelName
 	const char *name;
 };
 
+// 00664E50 (140327BB0). B0435: the Store version omits the server's checks of the owner's flags.
+bool VEH_IsImmune(gentity_t *ent, int mod, int damageFlags, Weapon weapon)
+{
+	enum { WEAPPROJEXP_HEAVY = 6 };
+	const VehicleDef *info = BG_GetVehicleDef(ent->vehicle->defIndex);
+	bool piercing = (damageFlags & 2) && info->armorPiercingDamage;
+	switch (mod)  // meansOfDeath_t
+	{
+	case 0:   // MOD_UNKNOWN
+	case 15:  // MOD_EXPLOSIVE
+	case 20:  // MOD_GAS
+		return false;
+	case 1:   // MOD_PISTOL_BULLET
+	case 2:   // MOD_RIFLE_BULLET
+		return !info->bulletDamage && !piercing;
+	case 3:   // MOD_GRENADE
+	case 4:   // MOD_GRENADE_SPLASH
+		if (BG_GetWeaponDef(weapon)->projExplosion == WEAPPROJEXP_HEAVY)
+			return !info->heavyExplosiveDamage;
+		return !info->grenadeDamage && !piercing;
+	case 5:   // MOD_PROJECTILE
+	case 16:  // MOD_IMPACT
+		return !info->projectileDamage && !piercing;
+	case 6:   // MOD_PROJECTILE_SPLASH
+		return !info->projectileSplashDamage;
+	case 10:  // MOD_CRUSH
+		return info->cameraMode != 4;
+	case 17:  // MOD_BURNED
+		return !info->remoteControl;
+	default:
+		return true;
+	}
+}
+
 // 006651E0 (140327E80)
 void CMD_VEH_GetModel(scr_entref_t entref)
 {
@@ -714,38 +748,6 @@ void CMD_VEH_SetVehicleAvoidance(scr_entref_t entref)
 			if (Avoid *avoid = Avoid_Get(ent->avoidHandle))
 				avoid->priority = priority;
 		}
-	}
-}
-// 00664E50  game/g_vehicle_script_cmd.cpp:776 (140327BB0): whether the vehicle's type takes no harm from this
-bool VEH_IsImmune(gentity_t *ent, int mod, int damageFlags, Weapon weapon)
-{
-	const VehicleDef *info = BG_GetVehicleDef(ent->vehicle->defIndex);
-	const bool armorPiercing = damageFlags & 2;
-	switch (mod)
-	{
-	case 0:     // MOD_UNKNOWN
-	case 0xF:   // MOD_EXPLOSIVE
-	case 0x14:  // MOD_GAS
-		return false;
-	case 1:     // MOD_PISTOL_BULLET
-	case 2:     // MOD_RIFLE_BULLET
-		return !info->bulletDamage && !(armorPiercing && info->armorPiercingDamage);
-	case 3:     // MOD_GRENADE
-	case 4:     // MOD_GRENADE_SPLASH
-		if (bg_weaponVariantDefs[weapon.weaponIdx]->weapDef->projExplosion == 6)  // WEAPPROJEXP_HEAVY
-			return !info->heavyExplosiveDamage;
-		return !(armorPiercing && info->armorPiercingDamage) && !info->grenadeDamage;
-	case 5:     // MOD_PROJECTILE
-	case 0x10:  // MOD_IMPACT
-		return !(armorPiercing && info->armorPiercingDamage) && !info->projectileDamage;
-	case 6:     // MOD_PROJECTILE_SPLASH
-		return !info->projectileSplashDamage;
-	case 10:    // MOD_CRUSH
-		return info->cameraMode != 4;
-	case 0x11:  // MOD_BURNED
-		return !info->remoteControl;
-	default:
-		return true;
 	}
 }
 

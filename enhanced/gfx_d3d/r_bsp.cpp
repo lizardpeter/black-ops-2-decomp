@@ -17,7 +17,7 @@
 #ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
 #include "gfx_d3d/r_buffer_store.h"
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/engine_objects.h"
 #endif
 
@@ -32,10 +32,10 @@ void ReleaseBuffer(ID3D11Buffer *&buffer)
 {
     if(buffer==nullptr)
         return;
-#ifdef T6_VULKAN
-    if(gfxvk::g_renderer!=nullptr)  // without one its buffers went with it
-        gfxvk::ReleaseEngineBuffer(&gfxvk::g_renderer->buffers,reinterpret_cast<gfxvk::EngineBuffer *>(buffer),
-                                   gfxvk::ReleaseFrame());
+#ifdef T6_EXPLICIT
+    if(gfx::g_renderer!=nullptr)  // without one its buffers went with it
+        gfx::ReleaseEngineBuffer(&gfx::g_renderer->buffers,reinterpret_cast<gfx::EngineBuffer *>(buffer),
+                                   gfx::ReleaseFrame());
 #else
     IUnknown_Release(buffer);
 #endif

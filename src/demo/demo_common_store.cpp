@@ -30,16 +30,6 @@ bool Menu_IsMenuOpenAndVisible(LocalClientNum_t localClientNum, const char *menu
 bool Live_IsSystemUiActive(ControllerIndex_t controllerIndex);
 extern "C" int store_uiRefresh_menuType;
 
-// 00909370  demo/demo_common.cpp:2285 (1405D9D10): films are made of online matches; of private ones when that's on too
-bool Demo_IsEnabled()
-{
-	if (G_ExitAfterConnectPaths() || !Com_SessionMode_IsMode(SESSIONMODE_ONLINE))
-		return false;
-	if (!Com_GameMode_IsMode(GAMEMODE_PRIVATE_MATCH))
-		return Store_DvarGetBool(demo_enabled);
-	return Store_DvarGetBool(demo_enabled) && Store_DvarGetBool(demo_recordPrivateMatch);
-}
-
 // 0090A5B0  demo/demo_common.cpp:966 (1405D6920): "demo_previewsegment [segment]", the clip or one piece of it
 void Demo_PreviewSegment_f()
 {

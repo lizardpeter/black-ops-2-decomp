@@ -1,11 +1,11 @@
 // enhanced/gfx_vk/vk_texture.cpp: the engine's textures (vk_texture.h).
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_texture.h"
 #include "enhanced/gfx_vk/vk_lock.h"
 
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 uint32_t FullMipCount(uint32_t width, uint32_t height, uint32_t depth)
@@ -68,17 +68,6 @@ void GiveBack(TextureStore *store, Image *image)
 
 }  // namespace
 
-uint32_t SupportedSamples(const Device *device, uint32_t wanted)
-{
-	const VkPhysicalDeviceLimits &limits = device->properties.limits;
-	const VkSampleCountFlags counts = limits.framebufferColorSampleCounts & limits.framebufferDepthSampleCounts &
-		limits.framebufferStencilSampleCounts & limits.sampledImageColorSampleCounts & limits.sampledImageDepthSampleCounts;
-	for (uint32_t samples = 64; samples > 1; samples >>= 1)
-		if (samples <= wanted && (counts & samples))
-			return samples;
-	return 1;
-}
-
 void InitTextureStore(TextureStore *store, Resources *resources, uint32_t msaaSamples)
 {
 	memset(store, 0, sizeof(*store));
@@ -101,7 +90,7 @@ void DestroyTextureStore(TextureStore *store)
 	// the views first, then the images they are views of
 	for (int pass = 0; pass < 2; ++pass)
 		for (uint32_t i = 0; i < TEXTURE_POOL_SIZE; ++i)
-			if (store->images[i].handle != VK_NULL_HANDLE && (store->images[i].owner != nullptr) == (pass == 0))
+			if (store->images[i].handle != nullptr && (store->images[i].owner != nullptr) == (pass == 0))
 				DestroyImage(store->resources, &store->images[i]);
 	store->resources = nullptr;
 }
@@ -229,7 +218,7 @@ Image *CreateEngineTextureView(TextureStore *store, Image *source, uint32_t dxgi
 		mips = owner->desc.mips - baseMip;
 	// a depth image is seen as its depth whichever member of its family names the view; a colour view takes the
 	// image's format, or one of its family when the image is mutable (made from a *_TYPELESS format)
-	VkFormat format = owner->format;
+	PixelFormat format = owner->format;
 	if (info.depth != owner->info.depth)
 		return nullptr;
 	if (!owner->info.depth && info.format != owner->format)
@@ -244,20 +233,20 @@ Image *CreateEngineTextureView(TextureStore *store, Image *source, uint32_t dxgi
 		return nullptr;
 	*image = *owner;
 	image->memory = Allocation();
-	image->targetView = VK_NULL_HANDLE;
+	image->targetView = ViewHandle{};
 	image->pending = false;
 	image->owner = owner;
 	image->info = info;
 	image->desc.dxgiFormat = dxgiFormat;
 	image->desc.mips = mips;
 	image->baseMip = baseMip;
-	const VkImageViewType type = owner->desc.type == IMAGE_CUBE ? VK_IMAGE_VIEW_TYPE_CUBE
-		: owner->desc.type == IMAGE_3D ? VK_IMAGE_VIEW_TYPE_3D : VK_IMAGE_VIEW_TYPE_2D;
-	const ImageViewDesc view = {type, format, owner->info.depth ? static_cast<VkImageAspectFlags>(VK_IMAGE_ASPECT_DEPTH_BIT)
-		: static_cast<VkImageAspectFlags>(VK_IMAGE_ASPECT_COLOR_BIT), baseMip, mips, info.swizzle};
+	const auto type = owner->desc.type == IMAGE_CUBE ? VIEW_CUBE
+		: owner->desc.type == IMAGE_3D ? VIEW_3D : VIEW_2D;
+	const ImageViewDesc view = {type, format, owner->info.depth ? ASPECT_DEPTH
+		: ASPECT_COLOR, baseMip, mips, info.swizzle};
 	image->format = format;
 	image->view = CreateImageView(store->resources, owner, &view);
-	if (image->view == VK_NULL_HANDLE)
+	if (image->view == ViewHandle{})
 	{
 		memset(image, 0, sizeof(*image));
 		store->freeImages[store->freeCount++] = static_cast<uint32_t>(image - store->images);
@@ -355,10 +344,10 @@ StagingTexture *MakeStagingTextureLocked(TextureStore *store, uint32_t width, ui
 	texture->height = height;
 	texture->depth = depth;
 	texture->dxgiFormat = dxgiFormat;
-	texture->rowPitch = width * info.bytesPerBlock;
+	texture->rowPitch = (width * info.bytesPerBlock + STAGING_ROW_ALIGNMENT - 1) / STAGING_ROW_ALIGNMENT * STAGING_ROW_ALIGNMENT;
 	texture->depthPitch = texture->rowPitch * height;
 	BufferDesc desc = {};
-	desc.size = static_cast<VkDeviceSize>(texture->depthPitch) * depth;
+	desc.size = static_cast<DeviceSize>(texture->depthPitch) * depth;
 	desc.kind = readback ? BUFFER_READBACK : BUFFER_STAGING;
 	if (!CreateBuffer(store->resources, &desc, &texture->buffer))
 		return nullptr;
@@ -550,5 +539,5 @@ uint32_t LiveTextureCount(const TextureStore *store)
 	return TEXTURE_POOL_SIZE - store->freeCount;
 }
 
-}  // namespace gfxvk
-#endif  // T6_VULKAN
+}  // namespace gfx
+#endif  // T6_EXPLICIT

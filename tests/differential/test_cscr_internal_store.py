@@ -367,7 +367,7 @@ CASES = [
            fakes={"GetNewVariableIndexInternal3": called(b"new3", *"iiiqi", result=some(50, 51))}),
     script("FreeChildValuePart1", [lambda rnd: 0, lambda rnd: 0, lambda rnd: 0], seeds=400),
     script("RemoveVariableValue", [lambda rnd: 0, lambda rnd: 0], seeds=400),
-    script("ClearObjectInternal", [lambda rnd: rnd.randrange(1, 9)]),
+    script("ClearObjectInternal", [lambda rnd: rnd.randrange(1, 9)], keep=("FreeChildValue",)),
     script("ClearObject", [small], fakes={"ClearObjectInternal": lambda mu: cleared(mu)}),
     script("AddRefToValue", [lambda rnd: 0, lambda rnd: 0]),
     script(DROP_POINTED, [value], keep=(DROP,)),

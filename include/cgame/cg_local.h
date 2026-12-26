@@ -5,6 +5,9 @@
 #include "t6_assert.h"
 #include "universal/q_shared.h"
 #include "game_mp/g_local_mp.h"
+#ifdef T6_STORE_ZM
+#include "bgame/bg_animation_store.h"
+#endif
 
 struct AnimStateDef;
 struct XAnimTree_s;
@@ -229,19 +232,29 @@ struct cgs_t
 	int viewHeight;
 	float viewAspect;
 #ifdef T6_STORE
-	unsigned char unknown14[0x2D0 - 0x14];
+	unsigned char unknown14[0x28 - 0x14];
+	int processedSnapshotNum;  // Demo_UpdateCurrentSnapshot 1405EF067
+	unsigned char unknown2C[0x2D0 - 0x2C];
 	XModel *gameModels[512];
 	const FxEffectDef *fxs[196];
 	unsigned char unknown18F0[0x1C54 - 0x18F0];
 	// name made up (Store only, no server field here): Com_Frame_Try_Block_Function caps com_maxfps to it when it is
 	// positive (the server's sv_clientFpsLimit, as the client has it)
 	int clientFpsLimit;
+#ifdef T6_STORE_ZM
+	unsigned char unknown1C58[0x4120 - 0x1C58];
+	actorInfo_t actorCorpseInfo[8];
+#endif
 #endif
 };
 #ifdef T6_STORE
+static_assert(__builtin_offsetof(cgs_t, processedSnapshotNum) == 0x28, "cgs_t.processedSnapshotNum (Store)");
 static_assert(__builtin_offsetof(cgs_t, clientFpsLimit) == 0x1C54, "cgs_t (Store)");
 static_assert(__builtin_offsetof(cgs_t, gameModels) == 0x2D0, "cgs_t.gameModels (Store)");  // CScr_Attach 14013C190
 static_assert(__builtin_offsetof(cgs_t, fxs) == 0x12D0, "cgs_t.fxs (Store)");                // CScr_PlayFXOnTag 140149C80
+#endif
+#ifdef T6_STORE_ZM
+static_assert(__builtin_offsetof(cgs_t, actorCorpseInfo[0].animInfo.lerp.animationState) == 0x44CC, "cgs_t (ZM)");
 #endif
 extern cgs_t *cgsArray;  // cg_main.cpp
 

@@ -253,7 +253,7 @@ void Com_Frame_Try_Block_Function()
 	}
 	const long long start = FrameTiming_Now();
 	R_WaitForFrameLatency();  // P0007
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 	R_VkFrameStart();  // P0166
 #endif
 	FrameTiming_Add(FRAME_TIMING_WAIT_DISPLAY, start);

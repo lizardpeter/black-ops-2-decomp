@@ -1405,18 +1405,6 @@ void Item_RunSingleEventScript(LocalClientNum_t localClientNum, UiContext *dc, i
 	}
 }
 
-static inline bool Item_IsFocusDefType(const itemDef_s *item)  // ui_utils.cpp (inlined)
-{
-	switch (item->dataType)
-	{
-	case 3: case 4: case 5: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 16: case 19:
-	case 20: case 21: case 22: case 30:
-		return true;
-	default:
-		return false;
-	}
-}
-
 // 00728DA0  ui/ui_shared.cpp:7512 (1404263D0): the menu's own script for the key, then those of its items that show and
 // have the focus. The scripts are given an item of which only the parent is set (an original bug, as in the server).
 int Menu_CheckOnKey(LocalClientNum_t localClientNum, UiContext *dc, menuDef_t *menu, int key)
@@ -1601,27 +1589,6 @@ void Item_ListBox_SetCursorPos(LocalClientNum_t localClientNum, UIContextIndex_t
 	}
 	if (item->parent->window.name && Menu_IsMenuOpenAndVisible(localClientNum, item->parent->window.name))
 		Item_RunEventScript(localClientNum, dc, item, "onListboxSelectionChange");
-}
-
-// 007274D0  ui/ui_shared.cpp:10704 (14042E120)
-int Menus_AnyFullScreenVisible(UiContext *dc)
-{
-	for (int i = dc->openMenuCount - 1; i >= 0; --i)
-	{
-		const menuDef_t *menu = dc->menuStack[i].menu;
-		if ((menu->window.dynamicFlags[dc->contextIndex] & WINDOW_VISIBLE) && menu->fullScreen)
-			return 1;
-	}
-	return 0;
-}
-
-// 0072C7A0  ui/ui_shared.cpp:2047 (14041A1D0)
-void Menus_CloseAll(LocalClientNum_t localClientNum, UiContext *dc)
-{
-	dc->enableSlideAndFadeEffectForMenu = false;
-	for (int i = 0; i < dc->menuCount; ++i)
-		Menus_Close(localClientNum, dc, dc->Menus[i].menu);
-	dc->blurMenuStackIndex = -1;
 }
 
 // 0073C290  ui/ui_utils.cpp:595 (14043A460)

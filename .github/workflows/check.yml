@@ -108,7 +108,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        build: [CoDMPServer_PC, t6mp, t6mp_msstore, t6zm_msstore]
+        build: [CoDMPServer_PC, t6mp, t6zm_msstore]
+        part: [1/1]
+        include:  # it alone comes close to a job's six hours
+          - {build: t6mp_msstore, part: 1/5}
+          - {build: t6mp_msstore, part: 2/5}
+          - {build: t6mp_msstore, part: 3/5}
+          - {build: t6mp_msstore, part: 4/5}
+          - {build: t6mp_msstore, part: 5/5}
     env:
       T6_ORIGINALS: originals
     steps:
@@ -131,7 +138,7 @@ jobs:
           name: shown-elsewhere
           path: build
       - name: Differential tests
-        run: python tests/differential/run.py --build ${{ matrix.build }} --check-records
+        run: python tests/differential/run.py --build ${{ matrix.build }} --part ${{ matrix.part }} --check-records
 
   differential:
     runs-on: ubuntu-latest

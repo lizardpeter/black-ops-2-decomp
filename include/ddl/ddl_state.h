@@ -89,6 +89,29 @@ struct ddlDef_t
 	ddlDef_t *next;  // another version
 };
 static_assert(sizeof(ddlDef_t) == 0x30, "ddlDef_t");
+static_assert(__builtin_offsetof(ddlDef_t, next) == 0x28, "ddlDef_t.next");
+
+struct ddlRoot_t
+{
+	const char *name;
+	ddlDef_t *ddlDef;
+};
+static_assert(__builtin_offsetof(ddlRoot_t, ddlDef) == 8, "ddlRoot_t.ddlDef");
+
+struct ddlBufferHeader_t
+{
+	unsigned int checksum;
+	int version;
+	unsigned char flags;
+	unsigned short codeVersion;
+	unsigned short magicMarker;
+	char reservedBuffer[31];
+};
+static_assert(sizeof(ddlBufferHeader_t) == 48, "ddlBufferHeader_t");
+static_assert(__builtin_offsetof(ddlBufferHeader_t, version) == 4, "ddlBufferHeader_t.version");
+static_assert(__builtin_offsetof(ddlBufferHeader_t, flags) == 8, "ddlBufferHeader_t.flags");
+static_assert(__builtin_offsetof(ddlBufferHeader_t, codeVersion) == 10, "ddlBufferHeader_t.codeVersion");
+static_assert(__builtin_offsetof(ddlBufferHeader_t, magicMarker) == 12, "ddlBufferHeader_t.magicMarker");
 
 union ddlValue_t
 {
@@ -129,6 +152,14 @@ int DDL_WriteStringValueInternal(ddlState_t *state, int absoluteOffset, const ch
 int DDL_GetStateForCmdPath(ddlState_t *state, int startArg, int endArg);
 // ddl_lookup.cpp: one step of DDL_MoveTo
 int DDL_Lookup_MoveTo(const ddlState_t *searchState, const char *name, ddlState_t *resultState);
+ddlDef_t *DDL_LoadAssetWithVersion(const char *name, int version);
+int DDL_FixBufferVersion(unsigned char *buffer, const ddlDef_t *ddl, const char *name, unsigned char *backup, int len);
+int DDL_ValidateHeader(unsigned char *buffer, int len, const ddlDef_t *ddl, const char *name, const char *archive);
+int DDL_AssociateBufferNonDestructive(unsigned char *buffer, int len, const ddlDef_t *ddl, const char *name,
+                                      const char *archive);
+int DDL_AssociateBuffer(unsigned char *buffer, int len, const ddlDef_t *ddl, const char *name, const char *archive);
+void DDL_ResetAndAssociateBuffer(unsigned char *buffer, int len, const ddlDef_t *ddl);
+int DDL_AreStateValuesSame(ddlState_t *stateA, unsigned char *bufferA, ddlState_t *stateB, unsigned char *bufferB);
 int DDL_BitwiseCopy(ddlState_t *fromState, ddlState_t *toState, unsigned char *fromBuffer, unsigned char *toBuffer);
 ddlIntValueChanged_e DDL_WriteUIntValueIfChanged(unsigned char *buffer, int offset, int size, unsigned int value);
 extern "C" unsigned int DDL_Buffer_ReadBits(unsigned char *buffer, int offset, int size);

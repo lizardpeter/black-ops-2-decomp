@@ -1,6 +1,6 @@
 // gfx_d3d/rb_tess.cpp, Store build, enhanced (Direct3D; the Vulkan renderer's copy is enhanced/gfx_vk/rb_tess.cpp)
 #define T6_SOURCE "gfx_d3d/rb_tess.cpp"
-#if defined(T6_STORE) && !defined(T6_VULKAN)
+#if defined(T6_STORE) && !defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/xmodel_break.h"
 

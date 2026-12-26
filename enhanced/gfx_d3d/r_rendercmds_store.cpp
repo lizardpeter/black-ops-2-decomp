@@ -1,7 +1,7 @@
 // gfx_d3d/r_rendercmds.cpp, enhanced, Direct3D (P0113, B0123; Store MP and ZM): the meshes' index buffers are released
 // with their vertex buffers. The original releases only the vertex buffers. Everything else is
 // src/gfx_d3d/r_rendercmds_store.cpp; the Vulkan renderer's is in enhanced/gfx_vk/r_rendercmds.cpp.
-#if defined(T6_STORE) && !defined(T6_VULKAN)
+#if defined(T6_STORE) && !defined(T6_EXPLICIT)
 #define T6_SOURCE "gfx_d3d/r_rendercmds.cpp"
 #include "gfx_d3d/r_store_local.h"
 

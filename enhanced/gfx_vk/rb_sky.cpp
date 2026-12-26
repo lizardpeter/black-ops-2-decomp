@@ -1,7 +1,7 @@
 // enhanced/gfx_vk/rb_sky.cpp: gfx_d3d/rb_sky.cpp's sun flare queries for the Vulkan renderer: the occlusion queries are
 // the renderer's (vk_query.h). The faithful versions are in src/gfx_d3d/rb_sky_store.cpp.
 #define T6_SOURCE "gfx_d3d/rb_sky.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #define T6_GFX_ENGINE_HELPERS
 #include "enhanced/gfx_vk/engine_objects.h"
@@ -10,12 +10,12 @@ namespace {
 
 ID3D11Query *MakeQuery()
 {
-	return reinterpret_cast<ID3D11Query *>(gfxvk::CreateQuery(&gfxvk::g_renderer->queries, gfxvk::QUERY_OCCLUSION));
+	return reinterpret_cast<ID3D11Query *>(gfx::CreateQuery(&gfx::g_renderer->queries, gfx::QUERY_OCCLUSION));
 }
 
 void ReleaseQuery(ID3D11Query *query)
 {
-	gfxvk::ReleaseQuery(&gfxvk::g_renderer->queries, reinterpret_cast<gfxvk::Query *>(query), gfxvk::ReleaseFrame());
+	gfx::ReleaseQuery(&gfx::g_renderer->queries, reinterpret_cast<gfx::Query *>(query), gfx::ReleaseFrame());
 }
 
 }  // namespace

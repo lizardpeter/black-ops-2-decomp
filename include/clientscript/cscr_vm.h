@@ -42,12 +42,26 @@ struct VariableValue
 };
 static_assert(sizeof(VariableValue) == 8, "VariableValue (Store)");
 
+struct function_stack_t
+{
+	unsigned char *pos;
+	VariableValue *top;
+	unsigned int localId;
+	unsigned int localVarCount;
+	VariableValue *startTop;
+};
+static_assert(sizeof(function_stack_t) == 0x20, "function_stack_t (x64)");
+struct function_frame_t
+{
+	function_stack_t fs;
+};
+
 struct scrVmPub_t
 {
 	unsigned int *localVars;
 	VariableValue *maxstack;
 	int function_count;
-	void *function_frame;
+	function_frame_t *function_frame;
 	VariableValue *top;
 	bool debugCode;
 	bool abort_on_error;
@@ -55,11 +69,17 @@ struct scrVmPub_t
 	bool block_execution;
 	unsigned int inparamcount;
 	unsigned int outparamcount;
-	unsigned char unknown34[0x4440 - 0x34];
+	unsigned char unknown34[4];
+	function_frame_t function_frame_start[32];
+	VariableValue stack[2048];
+	void (*notifyListeners[1])(unsigned int ownerId, unsigned int stringValue);
 };
 static_assert(sizeof(scrVmPub_t) == 0x4440, "scrVmPub_t (Store)");
 static_assert(__builtin_offsetof(scrVmPub_t, top) == 0x20, "scrVmPub_t.top");
 static_assert(__builtin_offsetof(scrVmPub_t, inparamcount) == 0x2C, "scrVmPub_t.inparamcount");
+static_assert(__builtin_offsetof(scrVmPub_t, function_frame_start) == 0x38, "scrVmPub_t.function_frame_start");
+static_assert(__builtin_offsetof(scrVmPub_t, stack) == 0x438, "scrVmPub_t.stack");
+static_assert(__builtin_offsetof(scrVmPub_t, notifyListeners) == 0x4438, "scrVmPub_t.notifyListeners");
 extern scrVmPub_t gScrVmPub[SCRIPT_INSTANCE_MAX];
 extern const char *var_typename[];
 

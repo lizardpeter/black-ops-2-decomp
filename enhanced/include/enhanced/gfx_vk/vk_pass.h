@@ -11,6 +11,9 @@
 //   frame.
 // Bound state outlives the frame, as Direct3D's does; a pass never does. Freestanding, like the rest.
 #pragma once
+#ifdef T6_D3D12
+#include "enhanced/gfx_dx12/dx_pass.h"  // the Direct3D 12 renderer's
+#endif
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_context.h"
 #include "enhanced/gfx_vk/vk_target.h"
@@ -19,7 +22,7 @@
 #include "enhanced/gfx_vk/vk_buffer.h"
 #include "enhanced/gfx_vk/vk_state.h"
 
-namespace gfxvk {
+namespace gfx {
 
 enum : uint32_t { PASS_SHADER_RESOURCES = 16, PASS_LOCAL_LAYOUTS = 512 };
 
@@ -179,6 +182,8 @@ void SetIndexBuffer(PassState *state, EngineBuffer *buffer, uint32_t offset);
 // uploads it again, since the ring memory of an earlier one is reused, while Direct3D's buffer keeps its contents.
 // False when the ring can't be grown (the draw is then skipped).
 bool SetConstants(PassState *state, uint32_t slot, const void *data, uint32_t size);
+// The same contents copied again, into the current recording's ring.
+bool UploadConstants(PassState *state, uint32_t slot);
 // DrawIndexed: the pass opened, the pipeline found (made if new), the bindings recorded and the draw.
 void DrawIndexed(PassState *state, PipelineTable *pipelines, uint32_t indexCount, uint32_t firstIndex, int32_t baseVertex);
 // A batch varies the four placement rows and, on lit surfaces, four lighting rows. The pixel shader
@@ -251,5 +256,5 @@ void ExecuteCommandList(PassState *immediate, PassState *worker);
 // The view's image as an attachment (the swapchain image for the back buffer).
 VkImageView AttachmentView(const PassState *state, const TargetView *view);
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

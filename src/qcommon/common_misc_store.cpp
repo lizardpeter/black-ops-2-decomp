@@ -18,7 +18,7 @@
 extern const dvar_t *sv_mapname;
 extern const dvar_t *sv_running;
 extern const dvar_t *bot_enemies;
-extern float com_codeTimeScale;
+T6_STATIC float com_codeTimeScale T6_AT("", "com_codeTimeScale");
 extern int store_142155E08;  // set before a file is touched
 
 // 006B9660  qcommon/com_loadutils.cpp:114 (140397090)

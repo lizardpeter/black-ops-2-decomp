@@ -130,6 +130,41 @@ static_assert(sizeof(clientInfo_t) == 0x870, "clientInfo_t (Store)");  // 14060F
 static_assert(__builtin_offsetof(clientInfo_t, leftHandGun) == 0x4F4, "clientInfo_t.leftHandGun");
 static_assert(__builtin_offsetof(clientInfo_t, pXAnimTree) == 0x5E0, "clientInfo_t.pXAnimTree");  // 14060D22E
 
+#ifdef T6_STORE_ZM
+// Demo_WriteCustomSnapshotInformation_Actors (ZM 1405E2430) compares a corpse with the actor it came from.
+struct actorLerpFrame_t
+{
+	int bAnimating;
+	int animationState;
+};
+
+struct animInfo_t
+{
+	actorLerpFrame_t lerp;
+	lerpFrame_t legs;
+};
+
+struct actorInfo_t
+{
+	int infoValid;
+	int nextValid;
+	int actorNum;
+	int entityNum;
+	unsigned char unknown10[0x370 - 0x10];
+	unsigned int modelChecksum;
+	unsigned char unknown374[0x3A8 - 0x374];
+	animInfo_t animInfo;
+	unsigned char unknown3F0[0x500 - 0x3F0];
+	XAnimTree_s *pXAnimTree;
+};
+static_assert(sizeof(actorInfo_t) == 0x508, "actorInfo_t (Store ZM)");
+static_assert(__builtin_offsetof(actorInfo_t, actorNum) == 8, "actorInfo_t.actorNum");
+static_assert(__builtin_offsetof(actorInfo_t, modelChecksum) == 0x370, "actorInfo_t.modelChecksum");
+static_assert(__builtin_offsetof(actorInfo_t, animInfo.lerp.bAnimating) == 0x3A8, "actorInfo_t.bAnimating");
+static_assert(__builtin_offsetof(actorInfo_t, animInfo.lerp.animationState) == 0x3AC, "actorInfo_t.animationState");
+static_assert(__builtin_offsetof(actorInfo_t, pXAnimTree) == 0x500, "actorInfo_t.pXAnimTree");
+#endif
+
 // The animation state of one game: the server's, or the client's in its cg_t (+0x6B8B8)
 struct bgs_t
 {
@@ -141,7 +176,9 @@ struct bgs_t
 	int anim_user;
 	unsigned char unknown30[0xD0 - 0x30];
 	clientInfo_t clientinfo[18];
-	// actorinfo ..: not read yet
+#ifdef T6_STORE_ZM
+	actorInfo_t actorinfo[32];
+#endif
 };
 static_assert(__builtin_offsetof(bgs_t, anim_user) == 0x2C, "bgs_t.anim_user");            // 140604814
 static_assert(__builtin_offsetof(bgs_t, clientinfo) == 0xD0, "bgs_t.clientinfo (Store)");  // the client's: cg_t +0x6B988

@@ -1,11 +1,11 @@
 // enhanced/gfx_vk/vk_query.cpp: the engine's queries (vk_query.h).
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_query.h"
 #include "enhanced/gfx_vk/vk_lock.h"
 
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 void GiveBack(QueryStore *store, Query *query)
@@ -20,15 +20,8 @@ bool CreateQueryStore(QueryStore *store, Device *device)
 {
 	memset(store, 0, sizeof(*store));
 	store->device = device;
-	VkQueryPoolCreateInfo info = {};
-	info.sType = VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO;
-	info.queryType = VK_QUERY_TYPE_OCCLUSION;
-	info.queryCount = QUERY_POOL_SIZE * QUERY_SLOTS;
-	if (device->vk.CreateQueryPool(device->handle, &info, nullptr, &store->pool) != VK_SUCCESS)
-	{
-		store->pool = VK_NULL_HANDLE;
+	if (!CreateOcclusionPool(device, QUERY_POOL_SIZE * QUERY_SLOTS, &store->pool))
 		return false;
-	}
 	for (uint32_t i = 0; i < QUERY_POOL_SIZE; ++i)
 		store->freeQueries[i] = QUERY_POOL_SIZE - 1 - i;
 	store->freeCount = QUERY_POOL_SIZE;
@@ -39,8 +32,7 @@ void DestroyQueryStore(QueryStore *store)
 {
 	if (store->device == nullptr)
 		return;
-	if (store->pool != VK_NULL_HANDLE)
-		store->device->vk.DestroyQueryPool(store->device->handle, store->pool, nullptr);
+	DestroyOcclusionPool(store->device, store->pool);
 	memset(store, 0, sizeof(*store));
 }
 
@@ -109,7 +101,7 @@ void CollectReleasedQueries(QueryStore *store, uint32_t finishedFrame)
 	store->releasedCount = kept;
 }
 
-void BeginQuery(QueryStore *store, Query *query, VkCommandBuffer commands)
+void BeginQuery(QueryStore *store, Query *query, Commands commands)
 {
 	if (query == nullptr || query->kind != QUERY_OCCLUSION)
 		return;
@@ -124,16 +116,13 @@ void BeginQuery(QueryStore *store, Query *query, VkCommandBuffer commands)
 		query->dropped = true;
 		return;
 	}
-	const uint32_t slot = query->firstSlot + next;
-	// a slot starts unavailable and is reset before every use; the frame that last used it has finished
-	device->vk.ResetQueryPool(device->handle, store->pool, slot, 1);
-	device->vk.CmdBeginQuery(commands, store->pool, slot, device->occlusionQueryPrecise ? VK_QUERY_CONTROL_PRECISE_BIT : 0);
+	BeginOcclusion(device, commands, store->pool, query->firstSlot + next);  // the frame that last used it has finished
 	query->dropped = false;
 	query->current = next;
 	query->slotUsed[next] = false;  // nothing to read until it is ended
 }
 
-void EndQuery(QueryStore *store, Query *query, VkCommandBuffer commands, uint32_t frame)
+void EndQuery(QueryStore *store, Query *query, Commands commands, uint32_t frame)
 {
 	if (query == nullptr)
 		return;
@@ -147,7 +136,7 @@ void EndQuery(QueryStore *store, Query *query, VkCommandBuffer commands, uint32_
 		return;  // an end with no begin
 	if (!query->dropped)
 	{
-		store->device->vk.CmdEndQuery(commands, store->pool, query->firstSlot + query->current);
+		EndOcclusion(store->device, commands, store->pool, query->firstSlot + query->current);
 		query->slotFrame[query->current] = frame;
 		query->slotUsed[query->current] = true;
 		query->endFrame = frame;
@@ -167,9 +156,7 @@ QueryData GetQueryData(QueryStore *store, Query *query, uint64_t *data)
 		return QUERY_DATA_READY;
 	}
 	uint64_t samples = 0;
-	const VkResult result = store->device->vk.GetQueryPoolResults(store->device->handle, store->pool,
-		query->firstSlot + query->current, 1, sizeof(samples), &samples, sizeof(samples), VK_QUERY_RESULT_64_BIT);
-	if (result != VK_SUCCESS)
+	if (!ReadOcclusion(store->device, store->pool, query->firstSlot + query->current, &samples))
 		return QUERY_DATA_NOT_READY;
 	if (data != nullptr)
 		*data = samples;
@@ -181,5 +168,5 @@ uint32_t LiveQueryCount(const QueryStore *store)
 	return QUERY_POOL_SIZE - store->freeCount;
 }
 
-}  // namespace gfxvk
-#endif  // T6_VULKAN
+}  // namespace gfx
+#endif  // T6_EXPLICIT

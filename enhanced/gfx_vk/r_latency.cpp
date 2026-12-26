@@ -6,7 +6,7 @@
 // mode, until the moment this frame would reach the GPU just as it runs out of work.
 // A frame's number goes with it from here (R_VkFrameStart) through the hand-off (R_VkFrameHandedOver) to the render
 // thread's submission and present (R_VkFrameDrawn).
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #define T6_SOURCE "gfx_d3d/r_latency.cpp"
 #include "enhanced/gfx_vk/r_latency.h"
 #include "enhanced/camera_latch.h"
@@ -71,11 +71,11 @@ BuiltIn s_builtIn;
 
 void OnSubmit()  // the render thread
 {
-	gfxvk::Latency &latency = gfxvk::g_renderer->device.latency;
+	gfx::Latency &latency = gfx::g_renderer->device.latency;
 	const unsigned long long frame = latency.drawn;
 	const double now = Microseconds();
-	gfxvk::AcquireLock(&s_builtIn.lock);
-	if (latency.mode != gfxvk::LATENCY_BUILT_IN)
+	gfx::AcquireLock(&s_builtIn.lock);
+	if (latency.mode != gfx::LATENCY_BUILT_IN)
 		s_builtIn.tracking = false;
 	else
 	{
@@ -88,7 +88,7 @@ void OnSubmit()  // the render thread
 		}
 		s_builtIn.pacer.Submitted(now, frame != 0 ? now - s_builtIn.starts[frame % 16] - latency.waited : 0.0);
 	}
-	gfxvk::ReleaseLock(&s_builtIn.lock);
+	gfx::ReleaseLock(&s_builtIn.lock);
 	if (frame != 0)
 		s_submitted = frame;
 	if (s_builtIn.submitted != nullptr)
@@ -98,46 +98,46 @@ void OnSubmit()  // the render thread
 void OnPresent(bool returned)  // the render thread
 {
 	const double now = Microseconds();
-	gfxvk::AcquireLock(&s_builtIn.lock);
+	gfx::AcquireLock(&s_builtIn.lock);
 	if (returned)
 		s_builtIn.pacer.PresentReturned(now);
 	else
 		s_builtIn.pacer.PresentStarts(now);
-	gfxvk::ReleaseLock(&s_builtIn.lock);
+	gfx::ReleaseLock(&s_builtIn.lock);
 }
 
 DWORD WINAPI WatchFinished(void *)
 {
-	const gfxvk::Device *device = &gfxvk::g_renderer->device;
+	const gfx::Device *device = &gfx::g_renderer->device;
 	while (!s_builtIn.stop)
 	{
-		gfxvk::AcquireLock(&s_builtIn.lock);
+		gfx::AcquireLock(&s_builtIn.lock);
 		const unsigned generation = s_builtIn.generation;
 		const unsigned long long next = s_builtIn.finished + 1;
 		const bool wait = s_builtIn.tracking && next <= device->latency.submitted;
-		gfxvk::ReleaseLock(&s_builtIn.lock);
+		gfx::ReleaseLock(&s_builtIn.lock);
 		if (!wait)
 		{
 			WaitForSingleObject(s_builtIn.submitted, 100);
 			continue;
 		}
-		if (!gfxvk::LatencyWaitFinished(device, next, 100000000))  // a tenth of a second, then look at `stop` again
+		if (!gfx::LatencyWaitFinished(device, next, 100000000))  // a tenth of a second, then look at `stop` again
 			continue;
 		const double now = Microseconds();
-		gfxvk::AcquireLock(&s_builtIn.lock);
+		gfx::AcquireLock(&s_builtIn.lock);
 		if (s_builtIn.tracking && s_builtIn.generation == generation)
 		{
 			s_builtIn.pacer.Finished(now);
 			s_builtIn.finished = next;
 		}
-		gfxvk::ReleaseLock(&s_builtIn.lock);
+		gfx::ReleaseLock(&s_builtIn.lock);
 	}
 	return 0;
 }
 
 double NextStart(double now)
 {
-	gfxvk::AcquireLock(&s_builtIn.lock);
+	gfx::AcquireLock(&s_builtIn.lock);
 	double start = now;
 	if (s_builtIn.tracking)
 	{
@@ -145,7 +145,7 @@ double NextStart(double now)
 		const bool coming = s_handed != s_submitted && now - static_cast<double>(s_handedAt) < 250000.0;
 		start = s_builtIn.pacer.NextStart(now, coming ? 1 : 0);
 	}
-	gfxvk::ReleaseLock(&s_builtIn.lock);
+	gfx::ReleaseLock(&s_builtIn.lock);
 	return start;
 }
 
@@ -180,34 +180,34 @@ void WaitForStart()
 
 // r_lowLatency as a mode this GPU has. Automatic is the vendor's own where there is one; so is asking for one the GPU
 // doesn't have (a config from another machine).
-unsigned WantedMode(const gfxvk::Device *device)
+unsigned WantedMode(const gfx::Device *device)
 {
 	const int wanted = r_lowLatency ? Dvar_GetInt(r_lowLatency) : 0;
-	if (wanted >= 0 && gfxvk::LatencyHas(device, static_cast<unsigned>(wanted)))
+	if (wanted >= 0 && gfx::LatencyHas(device, static_cast<unsigned>(wanted)))
 		return static_cast<unsigned>(wanted);
-	if (gfxvk::LatencyHas(device, gfxvk::LATENCY_REFLEX))
-		return gfxvk::LATENCY_REFLEX;
-	if (gfxvk::LatencyHas(device, gfxvk::LATENCY_ANTI_LAG))
-		return gfxvk::LATENCY_ANTI_LAG;
-	return gfxvk::LATENCY_BUILT_IN;
+	if (gfx::LatencyHas(device, gfx::LATENCY_REFLEX))
+		return gfx::LATENCY_REFLEX;
+	if (gfx::LatencyHas(device, gfx::LATENCY_ANTI_LAG))
+		return gfx::LATENCY_ANTI_LAG;
+	return gfx::LATENCY_BUILT_IN;
 }
 
 }  // namespace
 
 void R_VkInitLatency()
 {
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
+	gfx::Renderer *renderer = gfx::g_renderer;
 	r_lateLatch = _Dvar_RegisterInt("r_lateLatch", CAMERA_LATCH_GPU, CAMERA_LATCH_OFF, CAMERA_LATCH_GPU, 1,
 	                                "Turn the camera by the mouse's latest movement after the frame was built: 0 off, 1 "
 	                                "by the CPU as the frame is submitted, 2 by the GPU as it starts drawing the scene");
-	r_lowLatency = _Dvar_RegisterInt("r_lowLatency", -1, -1, gfxvk::LATENCY_MODES - 1, 1,
+	r_lowLatency = _Dvar_RegisterInt("r_lowLatency", -1, -1, gfx::LATENCY_MODES - 1, 1,
 	                                 "Keep frames from waiting in the GPU's queue: -1 the best this GPU has, 0 off, 1 "
 	                                 "built-in (any GPU), 2 NVIDIA Reflex, 3 NVIDIA Reflex + Boost, 4 AMD Radeon Anti-Lag 2");
 	// what the menu offers: each mode this GPU has, by its number
-	char modes[2 * gfxvk::LATENCY_MODES + 1];
+	char modes[2 * gfx::LATENCY_MODES + 1];
 	int length = 0;
-	for (unsigned mode = 0; mode < gfxvk::LATENCY_MODES; ++mode)
-		if (gfxvk::LatencyHas(&renderer->device, mode))
+	for (unsigned mode = 0; mode < gfx::LATENCY_MODES; ++mode)
+		if (gfx::LatencyHas(&renderer->device, mode))
 		{
 			modes[length++] = static_cast<char>('0' + mode);
 			modes[length++] = ' ';
@@ -229,7 +229,7 @@ void R_VkInitLatency()
 	if (s_builtIn.thread != nullptr)
 		SetThreadPriority(s_builtIn.thread, THREAD_PRIORITY_HIGHEST);  // it mostly sleeps, and times what woke it
 	renderer->latch.mouseNow = CameraLatch_MouseNow;
-	CameraLatch_SetLive(gfxvk::LatchLive(&renderer->latch));
+	CameraLatch_SetLive(gfx::LatchLive(&renderer->latch));
 }
 
 void R_VkShutdownLatency()
@@ -247,26 +247,26 @@ void R_VkShutdownLatency()
 
 void R_VkFrameStart()
 {
-	gfxvk::Renderer *renderer = gfxvk::g_renderer;
+	gfx::Renderer *renderer = gfx::g_renderer;
 	++s_frame;
 	if (renderer == nullptr)
 		return;
-	gfxvk::Device *device = &renderer->device;
+	gfx::Device *device = &renderer->device;
 	const unsigned mode = WantedMode(device);
-	gfxvk::LatencySetMode(device, mode);
+	gfx::LatencySetMode(device, mode);
 	if (mode != s_reported)
 	{
-		static const char *const names[gfxvk::LATENCY_MODES] = {"off", "built-in", "NVIDIA Reflex", "NVIDIA Reflex + Boost", "AMD Radeon Anti-Lag 2"};
+		static const char *const names[gfx::LATENCY_MODES] = {"off", "built-in", "NVIDIA Reflex", "NVIDIA Reflex + Boost", "AMD Radeon Anti-Lag 2"};
 		s_reported = mode;
 		R_VkLogLine("low latency mode: ", names[mode]);
 	}
-	if (mode == gfxvk::LATENCY_BUILT_IN)
+	if (mode == gfx::LATENCY_BUILT_IN)
 		WaitForStart();
 	else
-		gfxvk::LatencySleep(device, s_frame);
+		gfx::LatencySleep(device, s_frame);
 	s_builtIn.starts[s_frame % 16] = Microseconds();
-	gfxvk::LatencyMark(device, s_frame, gfxvk::LATENCY_SIMULATION_START);
-	gfxvk::LatencyMark(device, s_frame, gfxvk::LATENCY_INPUT_SAMPLE);  // Com_FrameClient reads it next
+	gfx::LatencyMark(device, s_frame, gfx::LATENCY_SIMULATION_START);
+	gfx::LatencyMark(device, s_frame, gfx::LATENCY_INPUT_SAMPLE);  // Com_FrameClient reads it next
 }
 
 void R_VkHandOffWaits(bool over)
@@ -280,14 +280,14 @@ void R_VkHandOffWaits(bool over)
 
 void R_VkFrameHandedOver()
 {
-	if (gfxvk::g_renderer != nullptr)
-		gfxvk::LatencyMark(&gfxvk::g_renderer->device, s_frame, gfxvk::LATENCY_SIMULATION_END);
+	if (gfx::g_renderer != nullptr)
+		gfx::LatencyMark(&gfx::g_renderer->device, s_frame, gfx::LATENCY_SIMULATION_END);
 	const double now = Microseconds();
 	if (s_handed != s_frame)  // (a loading screen hands over several pictures in one of the game's frames)
 	{
-		gfxvk::AcquireLock(&s_builtIn.lock);
+		gfx::AcquireLock(&s_builtIn.lock);
 		s_builtIn.pacer.HandedOver(now - s_builtIn.starts[s_frame % 16]);
-		gfxvk::ReleaseLock(&s_builtIn.lock);
+		gfx::ReleaseLock(&s_builtIn.lock);
 	}
 	s_handedAt = static_cast<long long>(now);
 	s_handed = s_frame;
@@ -295,7 +295,7 @@ void R_VkFrameHandedOver()
 
 void R_VkFrameDrawn()
 {
-	if (gfxvk::g_renderer != nullptr)
-		gfxvk::g_renderer->device.latency.drawn = s_handed;
+	if (gfx::g_renderer != nullptr)
+		gfx::g_renderer->device.latency.drawn = s_handed;
 }
 #endif

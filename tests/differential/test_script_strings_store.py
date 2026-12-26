@@ -171,7 +171,7 @@ def freed(rnd, free):
 
 
 def no_memory(mu):
-    record(b"MT_Error", text(mu, argument(mu, 0)), argument(mu, 1) & 0xFFFFFFFF)
+    record(b"MT_AllocationError", text(mu, argument(mu, 0)), argument(mu, 1) & 0xFFFFFFFF)
 
 
 def thread(m, mu):
@@ -192,11 +192,11 @@ CASES = [
     tree_case("MT_AddMemoryNode", a_used_one),
     tree_case("MT_RemoveMemoryNode", a_free_one, "bool"),
     tree_case("MT_RemoveHeadMemoryNode", head_block),
-    tree_case("MT_AllocIndex", lambda rnd, free: [rnd.choice((1, 24, 25, 48, 100, 1000, 3000, 0x1000))], "uint", {"MT_Error": no_memory}),
-    tree_case("MT_FreeIndex", freed, fakes={"MT_Error": no_memory}, seeds=500),
+    tree_case("MT_AllocIndex", lambda rnd, free: [rnd.choice((1, 24, 25, 48, 100, 1000, 3000, 0x1000))], "uint", {"MT_AllocationError": no_memory}),
+    tree_case("MT_FreeIndex", freed, fakes={"MT_AllocationError": no_memory}, seeds=500),
     tree_case("MT_GetSize", lambda rnd, free: [rnd.choice((1, 24, 25, 6144, 6145, 6168, 6169, 0xFFFF, 0x10000, 0x7FFFFFFF, rnd.randrange(1, 0x10000)))],
-              "int", {"MT_Error": no_memory}),
-    one("MT_Error", 40, errors, lambda rnd: [b"a function\0", rnd.randrange(100000)], fakes={
+              "int", {"MT_AllocationError": no_memory}),
+    one("MT_AllocationError", 40, errors, lambda rnd: [b"a function\0", rnd.randrange(100000)], fakes={
         "Com_Error": fatal, "Scr_SetErrorMessage": lambda mu: record(b"message", argument(mu, 0) & 0xFFFFFFFF, text(mu, argument(mu, 1))),
         "Scr_DumpScriptVariables": called(b"dump", "i"), "Scr_ErrorInternal": called(b"error", "i")},
         imports={K + "GetCurrentThreadId": (thread, 0)}),

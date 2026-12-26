@@ -8,6 +8,23 @@ The enhanced Store build loads into the original Store 1.1.8.0 executables. Mult
 
 The enhanced loader changes the inlined `ui_drawBuildNumber` registration default from true to false, before game initialization. It checks the supported PE identity and all 19 original instruction bytes before applying the single-byte change in memory. The underlying dvar and drawing behavior are retained, so setting it to 1 still enables the overlay. Internal build/protocol metadata is unchanged. Campaign is not supported by this loader. This is an interim enhanced-only patch, not a complete reconstruction of `UI_Refresh` or UI dvar registration.
 
+## Renderers: one DLL, chosen in the menu (P0191)
+
+`python3 tools/build_runtime.py --build t6mp_msstore --all-renderers` (or `t6zm_msstore`) makes one enhanced DLL with the
+Direct3D 11 and the Vulkan renderer in it, in `build/<build>/runtime-all/`. Settings > Graphics > Renderer picks one
+(`r_renderer`, kept in `t6_enhanced.cfg`: 0 Direct3D 11, the default; 1 Vulkan; 2 Direct3D 12, once there is one), from
+the next start of the game.
+
+- **No cost while playing.** The enhanced code is compiled once per renderer, and `tools/link_renderers.py` links the
+  copies into one DLL with each renderer's name on its symbols, so they can't reach each other. The loader reads the
+  setting and writes that renderer's redirects before the game runs. Nothing asks which renderer it is afterwards, and
+  the others' code is never entered.
+- **What is checked:** each renderer's own DLL as before (no trap reachable, unwind tables, no exe address in code),
+  then that the one DLL's redirects are the same functions, byte for byte the same places in the exe.
+- **A renderer that doesn't start.** The loader writes `t6_enhanced.starting`, which goes after 30 frames. If it is
+  still there at the next start, another renderer is used and the setting follows to it (`t6_enhanced.log` says so).
+- Multiplayer and Zombies each keep their own setting. The campaign has the Vulkan renderer only, and no row.
+
 ## Multiplayer enhancements
 
 **In Zombies too:** everything in this section, in `t6_enhanced_zm.dll` (the Vulkan renderer's build too, P0028 and
@@ -24,6 +41,11 @@ outside a game at most every 16 ms in the menus (62.5 fps) and every 33 ms while
 (B0049): the main loop kept running at hundreds of frames a second while drawing about 62. Here each is a setting, timed
 on the performance counter like the gameplay cap: `com_menuMaxFps` and `com_loadingMaxFps`, both 240 by default (the
 original's 62.5 and 30), 0 to 1000; 0 is no cap of its own (`com_maxfps` only). In a game nothing changes.
+
+**P0192, the field of view scale stays** (`enhanced/cgame_mp/cg_dual_play.cpp`). The original put `cg_fovScale` back to 1,
+and the grenade icons' sizes to their defaults, every time the client game started (B0409), so the scale set in the menu
+was lost and the enhanced default (P0018) never seen. Now only the two-players-on-one-screen picture changes them, while
+it is on.
 
 **P0025, the player's name** (`enhanced/live/live_offline_name.cpp`). The Store takes the name from the signed-in Xbox
 user's gamertag, which the enhanced build doesn't have, so the name was blank. It's now the `name` setting, "Player"
@@ -331,6 +353,27 @@ game sends to directly, headers included.
 **P0103, voice arrives sooner (B0195 to B0197).** 86 ms from microphone to speaker in the test, plus the network, instead
 of 229: frames are sent as they are made instead of ten at a time, and playback starts with 80 ms waiting instead of 187.
 The old sound the original repeated for a moment when a voice ran out is gone.
+
+**P0195, voice goes through WASAPI.** The original plays and records voice with DirectSound, which Windows has passed on
+to WASAPI since Vista with a buffer of its own in between. The enhanced build opens the devices itself, with
+`IAudioClient3` and the shortest period the driver has (often 2.67 ms), or `IAudioClient`'s usual 10 ms where there is
+none. Playback and the microphone have a thread each, so a slow frame no longer interrupts a voice. Changing the default
+device, unplugging one and plugging in a microphone later all work without restarting the sound. The 80 ms that wait
+before a voice starts (P0103) are there for the network and stay.
+
+**P0196, the game's sound goes through WASAPI (all three games).** The game mixes its own sound, in 5.1 at 48 kHz, and
+used XAudio2 only to carry the result to Windows. The enhanced build opens the device itself, as for voice.
+
+- **Less delay.** Up to six blocks of 5.3 ms waited for XAudio2, 32 ms; now two do, 10.7 ms, and the device's own buffer
+  is two of its shortest periods. If the mixer turns out too slow for that on some PC, it is given one more block at a
+  time, up to the original's six.
+- **Devices.** With the default device chosen, the sound follows Windows' default as it changes. A chosen device that is
+  unplugged is replaced by the default until it is back. The game can start with no device and plays once there is one.
+  The options list devices plugged in since the start after the sound restarts.
+- **The same sound.** 48 kHz devices with six channels get the mixer's samples untouched. On stereo and other speakers the
+  channels are shared out as XAudio2 did it (its own table), so the balance and loudness should stay as they were.
+
+`sd_xa2_device_guid` and `sd_xa2_device_name` keep their names and meaning, so a config's chosen device still counts.
 
 **P0104, streamed sounds.** Music and other streamed sounds are decoded by FLAC 1.5.0 instead of 1.2.1 from 2007. They
 sound exactly the same: FLAC is lossless. [Details](external-libraries.md#current-releases-in-the-enhanced-build).

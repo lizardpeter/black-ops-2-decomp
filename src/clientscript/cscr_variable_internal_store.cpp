@@ -308,24 +308,6 @@ void CopyArray(scriptInstance_t inst, unsigned int parentId, unsigned int newPar
 	}
 }
 
-// 0048AEA0  clientscript/scr_variable.h (140129B10)
-void RemoveRefToValue(scriptInstance_t inst, int type, unsigned int value)
-{
-	switch (type)
-	{
-	case VAR_POINTER:
-		Scr_FreeThread(inst, (unsigned short)value);  // RemoveRefToObject: the same code (14050D080)
-		break;
-	case VAR_STRING:
-	case VAR_ISTRING:
-		SL_RemoveRefToString(value);
-		break;
-	case VAR_VECTOR:
-		RemoveRefToVector((const float *)Store_ScriptPointer(value));
-		break;
-	}
-}
-
 // 00840430  clientscript/cscr_variable.cpp:3089 (14050D5A0): `.size`: an array's elements, a string's characters, 1
 // for any other object
 void Scr_EvalSizeValue(scriptInstance_t inst, VariableValue *value)
@@ -474,196 +456,22 @@ static unsigned int FindVariableIndexInternal2(scriptInstance_t inst, unsigned i
 	return 0;
 }
 
-// 00838E20  clientscript/cscr_variable.cpp:1230 (14050C380)
-unsigned int FindVariable(scriptInstance_t inst, unsigned int parentId, unsigned int name)
-{
-	return FindVariableIndexInternal2(inst, VariableBucket(inst, parentId, name), VariableMatch(parentId, name));
-}
-
-// 00839830  clientscript/cscr_variable.cpp:1601 (14050C830): a child's index, a new one's when there is none
-unsigned int GetVariable(scriptInstance_t inst, unsigned int parentId, unsigned int name)
-{
-	unsigned int *bucket = VariableBucket(inst, parentId, name);
-	unsigned int k = VariableMatch(parentId, name);
-	unsigned int index = FindVariableIndexInternal2(inst, bucket, k);
-	return index ? index : GetNewVariableIndexInternal2(inst, parentId, name, bucket, k);
-}
-
-// 00839710  clientscript/cscr_variable.cpp:1575 (14050C750): a new child after the others, where GetNewVariableIndexInternal2
-// puts it before them
-unsigned int GetNewVariableIndexReverseInternal(scriptInstance_t inst, unsigned int parentId, unsigned int name)
-{
-	unsigned int index = GetNewVariableIndexInternal3(inst, parentId, name, VariableBucket(inst, parentId, name),
-	                                                  VariableMatch(parentId, name));
-	ObjectVariableChildren &children = gScrVarGlob[inst].objectVariableChildren[parentId];
-	ChildVariableValue *variables = gScrVarGlob[inst].childVariableValue;
-	unsigned int last = children.lastChild;
-	children.lastChild = index;
-	variables[index].nextSibling = 0;
-	variables[index].prevSibling = last;
-	if (last)
-	{
-		variables[last].nextSibling = index;
-	}
-	else
-	{
-		children.firstChild = index;
-		gScrVarGlob[inst].objectVariableValue[parentId].w.typeAndData |= VAR_HAS_CHILDREN;
-	}
-	return index;
-}
-
-// 00839940  clientscript/cscr_variable.cpp:1629 (14050C920): takes a child out of its bucket; an array has one less, and
-// the key that goes with it is dropped
-void FreeChildValuePart1(scriptInstance_t inst, ChildVariableValue *entry, unsigned int index, ObjectVariableValue *parentValue)
-{
-	const unsigned short name_hi = static_cast<unsigned short>(entry->k);
-	const unsigned short parentId = static_cast<unsigned short>(entry->k >> 16);
-	if ((parentValue->w.typeAndData & VAR_MASK) == VAR_ARRAY)
-	{
-		--parentValue->u.f.next;
-		VariableValue key;  // Scr_GetArrayIndexValue
-		unsigned int name = name_hi << VAR_NAME_LOW_SHIFT | entry->name_lo;
-		if (name < 0x10000)
-		{
-			key.type = VAR_STRING;
-			key.u.stringValue = name;
-		}
-		else if (name < 0x18000)
-		{
-			key.type = VAR_POINTER;
-			key.u.pointerValue = name - 0x10000;
-		}
-		else
-		{
-			key.type = VAR_INTEGER;
-			key.u.intValue = static_cast<int>(name - MAX_ARRAYINDEX);
-		}
-		RemoveRefToValue(inst, &key);
-	}
-	unsigned int *link = VariableBucket(inst, parentId, name_hi << VAR_NAME_LOW_SHIFT | entry->name_lo);
-	while (*link != index)
-		link = &gScrVarGlob[inst].childVariableValue[*link].next;
-	*link = entry->next;
-}
-
-// 00839C70  clientscript/cscr_variable.cpp:1771 (14050CAB0)
-void RemoveVariableValue(scriptInstance_t inst, unsigned int parentId, unsigned int index)
-{
-	ObjectVariableValue *parentValue = &gScrVarGlob[inst].objectVariableValue[parentId];
-	ChildVariableValue *entry = &gScrVarGlob[inst].childVariableValue[index];
-	FreeChildValuePart1(inst, entry, index, parentValue);
-	// FreeChildValuePart2: out of the object's list
-	unsigned int next = entry->nextSibling;
-	unsigned int prev = entry->prevSibling;
-	ObjectVariableChildren &children = gScrVarGlob[inst].objectVariableChildren[parentId];
-	if (next)
-	{
-		gScrVarGlob[inst].childVariableValue[next].prevSibling = prev;
-		if (prev)
-			gScrVarGlob[inst].childVariableValue[prev].nextSibling = next;
-		else
-			children.firstChild = next;
-	}
-	else
-	{
-		children.lastChild = prev;
-		if (prev)
-		{
-			gScrVarGlob[inst].childVariableValue[prev].nextSibling = 0;
-		}
-		else
-		{
-			children.firstChild = 0;
-			gScrVarGlob[inst].objectVariableValue[parentId].w.typeAndData &= ~static_cast<unsigned int>(VAR_HAS_CHILDREN);
-		}
-	}
-	FreeChildValue(inst, entry, index);
-}
-
-// 00839DE0  clientscript/cscr_variable.cpp:1797 (14050CBB0): every child goes, its value dropped and its entry on the free list
-void ClearObjectInternal(scriptInstance_t inst, unsigned int parentId)
-{
-	ObjectVariableValue *parentValue = &gScrVarGlob[inst].objectVariableValue[parentId];
-	ObjectVariableChildren &children = gScrVarGlob[inst].objectVariableChildren[parentId];
-	unsigned int index = children.firstChild;
-	if (!index)
-		return;
-	children.firstChild = 0;
-	children.lastChild = 0;
-	parentValue->w.typeAndData &= ~static_cast<unsigned int>(VAR_HAS_CHILDREN);
-	do
-	{
-		ChildVariableValue *entry = &gScrVarGlob[inst].childVariableValue[index];
-		unsigned int next = entry->nextSibling;
-		FreeChildValuePart1(inst, entry, index, parentValue);
-		RemoveRefToValue(inst, entry->type, entry->u.value);
-		entry->type = VAR_FREE;
-		ChildVariableValue *variables = gScrVarGlob[inst].childVariableValue;
-		unsigned int freeEntry = variables[0].u.f.next;
-		entry->u.f.next = freeEntry;
-		entry->u.f.prev = 0;
-		variables[freeEntry].u.f.prev = index;
-		variables[0].u.f.next = index;
-		index = next;
-	} while (index);
-}
-
-// 0083FD80  clientscript/cscr_variable.cpp:1840 (14050CCA0): and the object itself goes with the reference held meanwhile.
-void ClearObject(scriptInstance_t inst, unsigned int parentId)
-{
-	AddRefToObject(inst, parentId);
-	ClearObjectInternal(inst, parentId);
-	ObjectVariableValue *objects = gScrVarGlob[inst].objectVariableValue;
-	if (objects[parentId].u.f.prev)
-	{
-		--objects[parentId].u.f.prev;
-		return;
-	}
-	objects[parentId].w.typeAndData = VAR_FREE;
-	unsigned short freeEntry = objects[0].u.f.next;
-	objects[parentId].u.f.next = freeEntry;
-	objects[parentId].u.f.prev = 0;
-	objects[freeEntry].u.f.prev = static_cast<unsigned short>(parentId);
-	objects[0].u.f.next = static_cast<unsigned short>(parentId);
-}
-
-// 0048AE40  clientscript/scr_variable.h:752 (140129A70)
-void AddRefToValue(scriptInstance_t inst, int type, unsigned int value)
+// 0048AEA0  clientscript/scr_variable.h (140129B10)
+void RemoveRefToValue(scriptInstance_t inst, int type, unsigned int value)
 {
 	switch (type)
 	{
 	case VAR_POINTER:
-		AddRefToObject(inst, value);
+		Scr_FreeThread(inst, (unsigned short)value);  // RemoveRefToObject: the same code (14050D080)
 		break;
 	case VAR_STRING:
 	case VAR_ISTRING:
-		SL_AddRefToString(value);
+		SL_RemoveRefToString(value);
 		break;
 	case VAR_VECTOR:
-		{
-			float *vectorValue = static_cast<float *>(Store_ScriptPointer(value));
-			RefVector *ref = (RefVector *)((char *)vectorValue - __builtin_offsetof(RefVector, vec));
-			if (!ref->isPrecompiled)
-				++ref->refCount;
-			break;
-		}
+		RemoveRefToVector((const float *)Store_ScriptPointer(value));
+		break;
 	}
-}
-
-// 0048AEA0  clientscript/scr_variable.h:759 (140129C40)
-void RemoveRefToValue(scriptInstance_t inst, VariableValue *value)
-{
-	RemoveRefToValue(inst, value->type, value->u.pointerValue);
-}
-
-// 0083CC70  clientscript/cscr_variable.cpp:4383 (140510420): the object an entity has in the script VM, 0 when it has none
-unsigned int FindEntityId(scriptInstance_t inst, int entnum, unsigned int classnum, LocalClientNum_t clientNum)
-{
-	if (clientNum && inst == SCRIPTINSTANCE_CLIENT)
-		entnum += clientNum * ENTITIES_PER_CLIENT;
-	unsigned int id = FindVariable(inst, gScrClassMap[inst][classnum].entArrayId, ArrayName(entnum));
-	return id ? gScrVarGlob[inst].childVariableValue[id].u.value : 0;
 }
 
 // 00830010  clientscript/cscr_obj_compiler.cpp:766 (inlined): the number of a name the compiled scripts use, a new one's when
@@ -683,11 +491,4 @@ static unsigned int SL_GetCanonicalString(const char *string)
 	return gCanonicalStringTableCount++;
 }
 
-// 0083CC20  clientscript/cscr_variable.cpp:4367 (140510300): a field's number among its class's, -1 for none
-int Scr_GetOffset(scriptInstance_t inst, unsigned int classnum, const char *name)
-{
-	unsigned int field = SL_GetCanonicalString(name);
-	unsigned int id = FindVariable(inst, gScrClassMap[inst][classnum].id, ArrayName(field));
-	return id ? static_cast<int>(gScrVarGlob[inst].childVariableValue[id].u.value) : -1;
-}
 #endif

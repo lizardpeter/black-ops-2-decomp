@@ -2,7 +2,7 @@
 // (14071D9F0) calls each frame on the main thread to act on the renderer dvars changed since the last. The Vulkan
 // renderer compiles it too (enhanced/gfx_vk/r_front_end_dvars.cpp), with its own release of a target's view.
 #define T6_SOURCE "gfx_d3d/r_rendercmds.cpp"
-#if defined(T6_STORE) && (!defined(T6_VULKAN) || defined(T6_RELEASE_TARGET_VIEW))
+#if defined(T6_STORE) && (!defined(T6_EXPLICIT) || defined(T6_RELEASE_TARGET_VIEW))
 #include "gfx_d3d/r_store_local.h"
 #include "gfx_d3d/r_image_memory.h"
 #include "gfx_d3d/r_render_target_create.h"

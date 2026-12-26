@@ -5,25 +5,12 @@
 #ifdef T6_STORE
 #include "gfx_d3d/r_store_local.h"
 #include "gfx_d3d/r_dof_store.h"
+#include "gfx_d3d/rb_postfx_local.h"
 #include <math.h>
 
 void RB_SetVisionSetColorCorrection(const GfxViewInfo *viewInfo);  // 14075AF50
 extern const dvar_t *store_vc_LUT;
 extern const dvar_t *store_exp_softclip;
-
-// R_UpdateCodeConstant as the Store inlines it: the constant is rewritten, and its version moved on, unless it
-// already holds the value. The test is ucomiss / jne, so a NaN in the stored value counts as equal.
-static void Store_UpdateCodeConstant(GfxCmdBufSourceState *source,unsigned int constant,float x,float y,float z,float w)
-{
-    const float *const value=source->input.consts[constant];
-    if(value[0]<x||value[0]>x||value[1]<y||value[1]>y||value[2]<z||value[2]>z||value[3]<w||value[3]>w){
-        ++source->constVersions[constant];
-        source->input.consts[constant][0]=x;
-        source->input.consts[constant][1]=y;
-        source->input.consts[constant][2]=z;
-        source->input.consts[constant][3]=w;
-    }
-}
 
 // With more than one GPU a target that was just bound is cleared the first time, so no frame depends on another GPU's
 // copy of it (inlined after R_SetRenderTarget in these passes).
@@ -210,21 +197,6 @@ extern const dvar_t *store_r_ssaoBias;
 extern const dvar_t *store_r_ssaoRadius;
 extern const dvar_t *store_r_ssaoScale;
 extern const dvar_t *store_r_ssaoIntensity;
-
-// a float dvar, 0 without it (the getter is inlined with its null check)
-static float Store_DvarFloatOrZero(const dvar_t *dvar)
-{
-    return dvar!=nullptr?Dvar_GetFloat(dvar):0.0f;
-}
-
-static void Store_SetPassTarget(unsigned char target)
-{
-    gfxCmdBufSourceState.viewportBehavior=s_viewportBehaviorForRenderTarget[target];
-    gfxCmdBufSourceState.renderTargetWidth=store_renderTargets[target].width;
-    gfxCmdBufSourceState.renderTargetHeight=store_renderTargets[target].height;
-    StoreCmdBufContext context=gfxCmdBufContext;
-    R_SetRenderTarget(&context,target);
-}
 
 // 14075D000  gfx_d3d/rb_postfx.cpp (name made up; PC only: the ssao materials have no console counterpart)
 // Screen-space ambient occlusion when r_ssao is on: camera-space depth rebuilt from the resolved depth (target 47),

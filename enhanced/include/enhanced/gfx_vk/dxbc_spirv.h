@@ -10,7 +10,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-namespace gfxvk {
+namespace gfx {
 
 // A bump allocator the compiler takes all its memory from. Reset `used` to reuse it for the next shader.
 struct Arena
@@ -101,4 +101,4 @@ struct ShaderResult
 bool DxbcToSpirv(const void *dxbc, size_t size, const ShaderBindings &bindings, Arena &arena, ShaderResult &result,
                  bool instanceModels = false);
 
-}  // namespace gfxvk
+}  // namespace gfx

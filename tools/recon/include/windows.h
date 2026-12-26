@@ -554,6 +554,9 @@ extern "C" __declspec(dllimport) BOOL WINAPI WTSUnRegisterSessionNotification(HW
 #define MEM_COMMIT 0x00001000
 #define MEM_RESERVE 0x00002000
 #define PAGE_READWRITE 0x04
+WINBASEAPI HANDLE WINAPI GetProcessHeap();
+WINBASEAPI void *WINAPI HeapAlloc(HANDLE heap, DWORD flags, __SIZE_TYPE__ size);
+WINBASEAPI BOOL WINAPI HeapFree(HANDLE heap, DWORD flags, void *memory);
 WINBASEAPI void *WINAPI VirtualAlloc(void *address, __SIZE_TYPE__ size, DWORD allocationType, DWORD protect);
 typedef struct HDC__ *HDC;
 typedef BOOL(WINAPI *MONITORENUMPROC)(HMONITOR, HDC, LPRECT, LPARAM);

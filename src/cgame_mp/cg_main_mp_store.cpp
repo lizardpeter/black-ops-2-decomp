@@ -28,7 +28,7 @@ void Dvar_SetVec2(const dvar_t *dvar, float x, float y);
 
 // 00464A20  cgame_mp/cg_main_mp.cpp:547 (140101410): the grenades' marks half as large again. The server leaves them alone for two
 // players with a screen each (r_dualPlayEnable); the Store reads that dvar and does nothing with it.
-void CG_SetupSplitscreenDvars(bool splitscreen)
+void CG_SetDualPlayHud(bool splitscreen)
 {
 	const float scale = splitscreen ? 1.5f : 1.0f;
 	Dvar_SetFloatFromSource(cg_hudGrenadeIconHeight, 25.0f * scale, DVAR_SOURCE_INTERNAL);

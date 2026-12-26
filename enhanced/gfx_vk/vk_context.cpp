@@ -4,7 +4,7 @@
 
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 bool AddRingBuffer(CommandContext *context, ConstantRing *ring, VkDeviceSize size)
@@ -157,5 +157,5 @@ bool AllocateConstants(CommandContext *context, VkDeviceSize size, Constants *co
 	}
 }
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

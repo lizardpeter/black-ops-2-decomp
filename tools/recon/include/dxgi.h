@@ -3,11 +3,16 @@
 
 #include <windows.h>
 
+#ifdef T6_D3D12  // the Direct3D 12 build has the SDK's own
+#include <dxgicommon.h>
+#include <dxgiformat.h>
+#else
 typedef enum DXGI_FORMAT
 {
 	DXGI_FORMAT_UNKNOWN = 0,
 	DXGI_FORMAT_R8G8B8A8_UNORM = 28,
 } DXGI_FORMAT;
+#endif
 
 typedef enum DXGI_SWAP_EFFECT
 {
@@ -17,11 +22,13 @@ typedef enum DXGI_SWAP_EFFECT
 	DXGI_SWAP_EFFECT_FLIP_DISCARD = 4,
 } DXGI_SWAP_EFFECT;
 
+#ifndef T6_D3D12
 typedef struct DXGI_RATIONAL
 {
 	UINT Numerator;
 	UINT Denominator;
 } DXGI_RATIONAL;
+#endif
 
 typedef struct DXGI_MODE_DESC
 {
@@ -53,11 +60,13 @@ typedef struct DXGI_ADAPTER_DESC
 	LUID AdapterLuid;
 } DXGI_ADAPTER_DESC;
 
+#ifndef T6_D3D12
 typedef struct DXGI_SAMPLE_DESC
 {
 	UINT Count;
 	UINT Quality;
 } DXGI_SAMPLE_DESC;
+#endif
 
 typedef struct DXGI_SWAP_CHAIN_DESC
 {

@@ -35,6 +35,8 @@ static_assert(__builtin_offsetof(weaponState_t, recoilSpeed) == 0x54, "weaponSta
 static_assert(__builtin_offsetof(weaponState_t, swayViewAngles) == 0x78, "weaponState_t.swayViewAngles (Store)");  // 14065F713
 static_assert(__builtin_offsetof(weaponState_t, damageKickAngles) == 0x9C, "weaponState_t.damageKickAngles (Store)");
 
+void BG_CalculateWeaponMovement_Base_Internal_WeaponState(const weaponState_t *ws, vec3_t &pos, vec3_t &angles);
+void BG_CalculateWeaponMovement_Base_Internal_Movement(const weaponState_t *ws, float minSpeed, vec3_t &pos, vec3_t &angles);
 void BG_CalculateWeaponMovement_Base(weaponState_t *ws);
 void BG_CalculateWeaponMovement_Sway(weaponState_t *ws);
 void BG_CalculateWeaponMovement_Bob(weaponState_t *ws);
@@ -42,6 +44,8 @@ bool BG_CalculateWeaponMovement_GunRecoil_SingleAngle(float *angle, float *speed
                                                       float accel, float speedMax, float speedDecay, float staticDecay);
 void BG_SetWeaponMovementAngles(weaponState_t *ws, vec3_t *angles);
 void BG_SetWeaponMovementOrigin(weaponState_t *ws, vec3_t *origin);  // name made up: inlined in the server
+float BG_CalculateViewMovement_VerticalBobFactor(const playerState_s *ps, float cycle, float speed);
+float BG_CalculateViewMovement_HorizontalBobFactor(const playerState_s *ps, float cycle, float speed);
 float BG_CalculateWeaponMovement_VerticalBobFactor(const playerState_s *ps, float cycle, float speed);
 float BG_CalculateWeaponMovement_HorizontalBobFactor(const playerState_s *ps, float cycle, float speed);
 void BG_ComputeAndApplyWeaponMovement_IdleAngles(weaponState_t *ws, vec3_t &angles);

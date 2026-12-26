@@ -6,10 +6,12 @@
 
 #include "EffectsCore/fx_load_obj.h"
 #include "database/db_load_store.h"
+#include "ddl/ddl_state.h"
 #include "gfx_d3d/r_pipeline_state_store.h"
 #include "qcommon/cm_types_store.h"
 #include "qcommon/keyvaluepairs_store.h"
 #include "universal/com_stringtable_store.h"
+#include "xanim/xmodel_store.h"
 
 struct FxEffectDef;
 struct GfxImageLoadDef;
@@ -58,12 +60,6 @@ struct Slug
 	const char *name;
 	int len;
 	unsigned char *buffer;
-};
-struct ddlDef_t;
-struct ddlRoot_t
-{
-	const char *name;
-	ddlDef_t *ddlDef;
 };
 struct gump_info_t
 {
@@ -526,12 +522,6 @@ struct PhysGeomInfo
 	vec3_t offset;
 	vec3_t halfLengths;
 };
-struct PhysGeomList
-{
-	unsigned int count;
-	PhysGeomInfo *geoms;
-	int contents;
-};
 static_assert(sizeof(cplane_s) == 0x14 && sizeof(cbrushside_t) == 0x10 && sizeof(cbrush_t) == 0x70 &&
               sizeof(BrushWrapper) == 0x70 && sizeof(PhysGeomInfo) == 0x48 && sizeof(PhysGeomList) == 0x18, "brushes");
 
@@ -756,44 +746,6 @@ struct VehicleEngineSound
 	float params[5];
 };
 static_assert(sizeof(WeaponCamoMaterial) == 0x38 && sizeof(VehicleEngineSound) == 0x20, "WeaponCamoMaterial");
-
-struct ddlHash_t
-{
-	int hash;
-	int index;
-};
-struct ddlMemberDef_t
-{
-	const char *name;
-	unsigned char unknown8[0x30 - 8];
-};
-struct ddlStructDef_t
-{
-	const char *name;
-	int size;
-	int memberCount;
-	ddlMemberDef_t *members;
-	ddlHash_t *hashTable;
-};
-struct ddlEnumDef_t
-{
-	const char *name;
-	int memberCount;
-	const char **members;
-	ddlHash_t *hashTable;
-};
-struct ddlDef_t
-{
-	int version;
-	int size;
-	ddlStructDef_t *structList;
-	int structCount;
-	ddlEnumDef_t *enumList;
-	int enumCount;
-	ddlDef_t *next;
-};
-static_assert(sizeof(ddlMemberDef_t) == 0x30 && sizeof(ddlStructDef_t) == 0x20 && sizeof(ddlEnumDef_t) == 0x20 &&
-              sizeof(ddlDef_t) == 0x30, "ddl");
 
 struct Glyph
 {

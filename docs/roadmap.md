@@ -58,6 +58,20 @@ The plan, on the decoupled tick loop (commands at 5 ms whatever the frame rate):
 - `sv_clientFpsLimit` stays honoured: it is the server's rule. With fixed 5 ms commands its reason (frame-rate
   physics) no longer applies, so it can be applied to rendering only, or left for server owners to drop.
 
+## 100 ticks a second as the default (P0163; still to do)
+
+The whole game runs on one 100 Hz tick when the host sets `sv_snapshotRate 100` ([tick-rate.md](tick-rate.md)). It is off
+by default, 20, until these are done:
+
+- [ ] **Play the newest main at 100.** The last build played at 100 is `df1947fd`. Online parties, accounts and
+  eight-player Zombies were merged after it; Multiplayer and Zombies, on both renderers, have to be played with them.
+- [ ] **Eight players in Zombies at 100:** the host's cost was measured with one player (1.4 ms of each 10 ms tick at
+  round 20, on a slow test machine).
+- [ ] **A person playing on a real graphics card.** So far scripts and bots played, at a few frames a second.
+- [ ] **An online match between two PCs,** both with P0171 (the client keeps 128 snapshots).
+- [ ] **A fresh package** from that main.
+- [ ] Then make 100 the default.
+
 ## The "connection interrupted" warning (B0001)
 
 Found and recorded: the warning counts commands, not time. `CG_DrawDisconnect` shows it when the usercmd from 127
@@ -88,16 +102,16 @@ First: `cgame_mp/cg_draw_net_mp.cpp`, `client/cl_input.cpp`, `client_mp/cl_input
 
 ## Audio
 
-- **WASAPI, low latency.** The game mixes through XAudio2 (`XAudio2_9.dll`), which runs on WASAPI in shared mode
-  with the system's default buffer (typically 10 ms). Output through our own WASAPI path instead:
-  `IAudioClient3` low-latency shared mode (the smallest period the driver allows, often about 3 ms), with exclusive
-  mode as an option. Voice chat capture and playback (DirectSound and WINMM in the original) move to WASAPI too.
+- [x] **WASAPI, low latency** (P0196). The game mixes its sound itself and only handed the result to XAudio2, up to
+  32 ms ahead. It goes to `IAudioClient3` instead, with the smallest period the driver allows, in all three games.
+  Voice chat capture and playback (DirectSound in the original): P0195.
+- [ ] **Exclusive mode** as an option on top of that: the device to the game alone, past Windows' own mixer.
 - **Leave the system microphone alone (B0002): done, P0001.** The original sets every Windows recording device's level
   to 100% and its mute state when voice starts, and only restores them on a clean exit. The enhanced build never
   touches device settings; `winvoice_mic_mute` mutes the game's own capture. Still to do: map
   `winvoice_mic_reclevel` onto the capture gain once `groupvoice/record.cpp` is reconstructed.
 
-First: the sound back end (`snd_*`, XAudio2 driver layer).
+First: the mixer's thread (Store MP 140565AC0) and `snd_*`.
 
 ## Threading
 
@@ -166,7 +180,7 @@ streaming budgets.
   (NVIDIA only enables it for games in its profile list). Under our Vulkan renderer we can use it directly: upload
   dynamic buffers and streamed textures straight into memory that is both device-local and CPU-visible, instead of
   copying through staging buffers.
-- **HDR:** scRGB or HDR10 swap chain, tone mapping in post, and UI composited at a set paper white.
+- **HDR:** done for every renderer (P0194, docs/hdr.md); to be judged on an HDR display.
 - **Optimisations** from profiling and the bug ledger's `performance` rows.
 
 ## Platform, services and external DLLs
@@ -213,18 +227,23 @@ functions make good early decomp targets).
 - **To play through:** only Pyrrhic Victory's first part has been played. The other missions use features multiplayer doesn't
   (the campaign's own post effects, Strike Force's overhead view, picture-in-picture, drones), and movies between them.
 
-## Direct3D 12 renderer (possible, after the campaign)
+## One DLL with every renderer, Direct3D 12 and HDR (P0174 onwards; started)
 
-A third renderer beside D3D11 and Vulkan. Not started, and not decided.
+Decided: one enhanced DLL holds the Direct3D 11, Vulkan and Direct3D 12 renderers, the graphics menu picks one, and the
+choice takes effect when the game starts again. The loader reads the saved choice before the game runs and writes only
+that renderer's redirects, so nothing asks which renderer it is while drawing.
 
-- **Why:** Intel XeLL is Direct3D 12 only; Reflex and Anti-Lag 2 have D3D12 versions too. No higher frame rate than
-  Vulkan is expected.
-- **Reused:** the engine side of `enhanced/gfx_vk/` (about 10,000 lines, 9 of which name Vulkan) and the frame pacer.
-- **To write:** the counterpart of the `vk_*` files (about 8,800 lines): device, swap chain, descriptors, root
-  signatures, pipelines, barriers, uploads, queries. D3D12 takes the game's shader model 5 bytecode as it is, so
-  `dxbc_spirv.cpp` has no counterpart.
-- **To decide first:** the GPU late latch, which today is added while shaders are translated to SPIR-V. D3D12 needs
-  either a DXBC patch or constants the GPU writes before the frame reads them.
+- [x] **One DLL** (P0191; multiplayer and Zombies). Each renderer's build of `enhanced/` is linked into one DLL with its symbols kept apart; one
+  redirect table per renderer. A renderer that fails to start falls back to one that works.
+- [x] **The menu setting** (Graphics > Renderer). Still to add: a button that restarts the game.
+- [ ] **Direct3D 12** (P0193, docs/d3d12-renderer.md: draws multiplayer; what is left is listed there). The engine side of `enhanced/gfx_vk/` is shared; the counterpart of the `vk_*` files is new:
+  device, swap chain, descriptors, root signature, pipelines, barriers, uploads, queries.
+  - Shaders go in as the game ships them (shader model 4 DXBC), with b0-b3 as root constant buffer views and tables for
+    t0-t15 and s0-s15. Checked on Microsoft's runtime by `tests/d3d12/shader_probe.cpp`
+    (`.github/workflows/d3d12-renderer.yml`) and on vkd3d-proton.
+  - Intel XeLL, Reflex and Anti-Lag 2 have Direct3D 12 versions. No higher frame rate than Vulkan is expected.
+- [x] **HDR** in every renderer (P0194, docs/hdr.md): the bright detail the game already draws, rolled off at the display's peak, the HUD
+  and menus at a set white. Still to do: see it on a real HDR display.
 
 ## One executable for MP, ZM and campaign (open)
 

@@ -6,6 +6,9 @@
 // Nothing here is linked against a Vulkan library: every function is found through the loader entry point the host
 // supplies and called through the two tables below. Freestanding: no C++ library, no allocation.
 #pragma once
+#ifdef T6_D3D12
+#include "enhanced/gfx_dx12/dx_device.h"  // the Direct3D 12 renderer's
+#endif
 #ifdef T6_VULKAN
 #ifndef VK_NO_PROTOTYPES
 #define VK_NO_PROTOTYPES
@@ -13,7 +16,20 @@
 #include <vulkan/vulkan_core.h>
 #include "enhanced/gfx_vk/vk_latency.h"
 
-namespace gfxvk {
+namespace gfx {
+
+// The names the files shared with the Direct3D 12 renderer use (enhanced/gfx_dx12/ has its own).
+#define API_NAME "Vulkan"
+using DeviceSize = VkDeviceSize;
+using PixelFormat = VkFormat;
+using ViewHandle = VkImageView;
+using AspectFlags = VkImageAspectFlags;
+using Commands = VkCommandBuffer;
+using QueryPoolHandle = VkQueryPool;
+using MemoryHandle = VkDeviceMemory;
+using DrawTopology = VkPrimitiveTopology;
+constexpr DrawTopology TOPOLOGY_TRIANGLE_LIST = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST, TOPOLOGY_TRIANGLE_STRIP = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP;
+constexpr AspectFlags ASPECT_COLOR = VK_IMAGE_ASPECT_COLOR_BIT, ASPECT_DEPTH = VK_IMAGE_ASPECT_DEPTH_BIT;
 
 // The instance-level functions the renderer uses (found with vkGetInstanceProcAddr).
 #define GFXVK_INSTANCE_FUNCTIONS(X) \
@@ -146,6 +162,7 @@ struct DeviceFunctions
 	// null without VK_EXT_full_screen_exclusive
 	FullScreenExclusiveFunction AcquireFullScreenExclusiveModeEXT;
 	FullScreenExclusiveFunction ReleaseFullScreenExclusiveModeEXT;
+	PFN_vkSetHdrMetadataEXT SetHdrMetadataEXT;  // null without VK_EXT_hdr_metadata
 };
 
 // What the program around the renderer supplies: the game on Windows, a test on a machine without a display.
@@ -173,6 +190,7 @@ struct Swapchain
 	VkSwapchainKHR handle;
 	VkFormat format;
 	VkColorSpaceKHR colorSpace;
+	bool hdr;  // the HDR10 signal (P0194): the image takes hdr.hlsl's present_ps and nothing else
 	VkExtent2D extent;
 	VkPresentModeKHR presentMode;
 	VkImageUsageFlags usage;
@@ -241,6 +259,7 @@ struct SwapchainDesc
 	// When `next` asks for exclusive fullscreen: the request to make the swapchain with if the driver refuses that one
 	// (a borderless window's), or null to fail instead. CreateSwapchain then sets Device::exclusiveRefused.
 	const void *refusedNext;
+	float hdrPeak;           // above 0: the HDR10 signal if the surface has it, for a display with this peak in nits
 };
 
 enum FrameStatus : uint32_t
@@ -298,5 +317,16 @@ uint32_t FindMemoryType(const Device *device, uint32_t typeBits, VkMemoryPropert
 // them) in one barrier.
 void TransitionImage(const Device *device, VkCommandBuffer commands, VkImage image, VkImageLayout from, VkImageLayout to);
 
-}  // namespace gfxvk
+// Occlusion counters (vk_query.h): `count` of them, reset one at a time by the CPU before each is begun again.
+bool CreateOcclusionPool(Device *device, uint32_t count, QueryPoolHandle *pool);
+void DestroyOcclusionPool(Device *device, QueryPoolHandle pool);
+void BeginOcclusion(Device *device, Commands commands, QueryPoolHandle pool, uint32_t slot);
+void EndOcclusion(Device *device, Commands commands, QueryPoolHandle pool, uint32_t slot);
+// The samples counted by the slot's last begin and end, once their frame has finished.
+bool ReadOcclusion(const Device *device, QueryPoolHandle pool, uint32_t slot, uint64_t *samples);
+
+// Whether there is a swapchain to draw into.
+inline bool SwapchainReady(const Device *device) { return device->swapchain.handle != VK_NULL_HANDLE; }
+
+}  // namespace gfx
 #endif  // T6_VULKAN

@@ -348,7 +348,7 @@ CASES = [
     *(L(n, more=CG0, seeds=120) for n in ("IsShoutcaster", "IsSpectatingActiveClient", "IsPlayerInVehicle", "IsPlayerRemoteControlling",
                                           "IsPlayerWeaponViewOnlyLinked")),
     L("GetMatchScoreboardClientCount", more=clients),
-    # 1406C3489: no snapshot, which it doesn't test for (B0460): the original reads address 0 there
+    # 1406C3489: no snapshot, which it doesn't test for (B0881): the original reads address 0 there
     L("GetObjectiveState", more=CG_THERE, ints=range(32)),
     *(L(n, more=CG0, ints=range(32), seeds=100) for n in ("GetObjectiveTeam", "GetObjectiveVisibleTeams", "GetObjectiveOwner", "GetObjectiveGamemodeFlags")),
     L("ClearObjectiveIcon", more=CG0, ints=(0, 1, 2, 31), seeds=100),

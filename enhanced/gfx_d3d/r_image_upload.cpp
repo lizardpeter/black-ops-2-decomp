@@ -4,7 +4,7 @@
 // - Store_ImageUploadVolume: a mip of a 3D texture is one subresource holding every depth slice, so it is mapped once
 //   and each slice copied at its depth pitch, with each format's real slice size (P0045, B0119).
 #define T6_SOURCE "gfx_d3d/r_image.cpp"
-#if defined(T6_STORE) && !defined(T6_VULKAN)
+#if defined(T6_STORE) && !defined(T6_EXPLICIT)
 #include "gfx_d3d/r_dx.h"
 #include "universal/win_common.h"
 #include <string.h>

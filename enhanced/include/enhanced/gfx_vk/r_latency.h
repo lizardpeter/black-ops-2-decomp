@@ -1,7 +1,7 @@
 // enhanced/include/enhanced/gfx_vk/r_latency.h: the low latency modes' and the late latch's place in the game's frame
 // (P0165, P0166; docs/low-latency.md, docs/late-latch.md).
 #pragma once
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 
 // Once the renderer exists: the dvars, the frames' watcher, the mouse's record for the GPU. And before it goes.
 void R_VkInitLatency();

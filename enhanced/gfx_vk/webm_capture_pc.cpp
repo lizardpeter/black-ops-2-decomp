@@ -2,7 +2,7 @@
 // faithful file (src/webm/webm_capture_pc_store.cpp) with its target, staging copies, shaders, quad, layout and states
 // the renderer's, and its draw and copies made on the render thread's pass state.
 #define T6_SOURCE "WebM/WebM_capture_pc.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/gfx_vk/vk_renderer.h"
 #include "enhanced/gfx_vk/engine_objects.h"
@@ -24,9 +24,9 @@ extern void *store_webmCaptureStaging[2];       // 144261B40: CPU-readable copie
 // it has just asked for, and the thread's Map waits for it; the Vulkan frame is only waited for once submitted, so the
 // thread is told about the copy before (a frame later) once its frame has finished. A third copy keeps the next
 // frame's copy off the one the thread may still be reading, as two do in the Direct3D build.
-static gfxvk::StagingTexture *s_webmCaptureCopies[3];
+static gfx::StagingTexture *s_webmCaptureCopies[3];
 static uint32_t s_webmCaptureCopiedFrame[3];      // the frame each was last copied in
-static gfxvk::StagingTexture *s_webmCaptureSignalled;  // the copy the capture thread was last told to read
+static gfx::StagingTexture *s_webmCaptureSignalled;  // the copy the capture thread was last told to read
 extern void *store_webmCaptureView;             // 144261B50: the capture target's render target view
 extern int store_webmCaptureFrameCount;         // 144261B58
 extern HANDLE store_webmStreamingEvent;         // 1421ED5E8: Sys_*WebMStreamingEvent's event
@@ -63,16 +63,16 @@ void WebM_Capture_CreateTargets()
     if(store_webmCaptureView==nullptr){
         // Vulkan: the capture target (R8G8B8A8_UNORM, a render target) with its view, and its two CPU-readable
         // staging copies
-        gfxvk::Renderer *const renderer=gfxvk::g_renderer;
-        const gfxvk::EngineTextureDesc desc={gfxvk::ENGINE_MAP_2D,static_cast<uint32_t>(store_webmCaptureWidth),
-            static_cast<uint32_t>(store_webmCaptureHeight),1,1,gfxvk::ENGINE_IMAGE_TARGET,0x1c};
-        gfxvk::Image *texture=gfxvk::CreateEngineTexture(&renderer->textures,&desc,nullptr);
+        gfx::Renderer *const renderer=gfx::g_renderer;
+        const gfx::EngineTextureDesc desc={gfx::ENGINE_MAP_2D,static_cast<uint32_t>(store_webmCaptureWidth),
+            static_cast<uint32_t>(store_webmCaptureHeight),1,1,gfx::ENGINE_IMAGE_TARGET,0x1c};
+        gfx::Image *texture=gfx::CreateEngineTexture(&renderer->textures,&desc,nullptr);
         store_webmCaptureTexture=texture;
-        for(gfxvk::StagingTexture *&copy:s_webmCaptureCopies)
-            copy=gfxvk::CreateReadbackTexture(&renderer->textures,desc.width,desc.height,0x1c);
+        for(gfx::StagingTexture *&copy:s_webmCaptureCopies)
+            copy=gfx::CreateReadbackTexture(&renderer->textures,desc.width,desc.height,0x1c);
         store_webmCaptureStaging[0]=s_webmCaptureCopies[0];
         store_webmCaptureStaging[1]=s_webmCaptureCopies[1];
-        store_webmCaptureView=texture!=nullptr?gfxvk::CreateTargetView(&renderer->targets,texture,0x1c,0):nullptr;
+        store_webmCaptureView=texture!=nullptr?gfx::CreateTargetView(&renderer->targets,texture,0x1c,0):nullptr;
     }
     store_webmCaptureFrameCount=0;
 }
@@ -82,16 +82,16 @@ void WebM_Capture_CreateTargets()
 // objects, so a rendered film's end stopped the game.
 void WebM_Capture_ReleaseTargets()
 {
-    gfxvk::Renderer *const renderer=gfxvk::g_renderer;
-    const auto frame=gfxvk::ReleaseFrame();
+    gfx::Renderer *const renderer=gfx::g_renderer;
+    const auto frame=gfx::ReleaseFrame();
     if(store_webmCaptureView!=nullptr)
-        gfxvk::ReleaseTargetView(&renderer->targets,static_cast<gfxvk::TargetView *>(store_webmCaptureView),frame);
+        gfx::ReleaseTargetView(&renderer->targets,static_cast<gfx::TargetView *>(store_webmCaptureView),frame);
     if(store_webmCaptureTexture!=nullptr)
-        gfxvk::ReleaseEngineTexture(&renderer->textures,static_cast<gfxvk::Image *>(store_webmCaptureTexture),frame);
+        gfx::ReleaseEngineTexture(&renderer->textures,static_cast<gfx::Image *>(store_webmCaptureTexture),frame);
     s_webmCaptureSignalled=nullptr;
-    for(gfxvk::StagingTexture *&copy:s_webmCaptureCopies){
+    for(gfx::StagingTexture *&copy:s_webmCaptureCopies){
         if(copy!=nullptr)
-            gfxvk::ReleaseStagingTexture(&renderer->textures,copy,frame);
+            gfx::ReleaseStagingTexture(&renderer->textures,copy,frame);
         copy=nullptr;
     }
     store_webmCaptureTexture=nullptr;
@@ -106,11 +106,11 @@ void WebM_Capture_ReleaseTargets()
 void WebM_Capture_Init()
 {
     // Vulkan: the shaders compiled from the exe's bytecode, as the zones' are
-    gfxvk::Renderer *const renderer=gfxvk::g_renderer;
-    store_webmCaptureVertexShader=gfxvk::CreateEngineShader(&renderer->shaders,store_webmCaptureVertexShaderCode,
-        sizeof(store_webmCaptureVertexShaderCode),gfxvk::SHADER_STAGE_VERTEX);
-    store_webmCapturePixelShader=gfxvk::CreateEngineShader(&renderer->shaders,store_webmCapturePixelShaderCode,
-        sizeof(store_webmCapturePixelShaderCode),gfxvk::SHADER_STAGE_PIXEL);
+    gfx::Renderer *const renderer=gfx::g_renderer;
+    store_webmCaptureVertexShader=gfx::CreateEngineShader(&renderer->shaders,store_webmCaptureVertexShaderCode,
+        sizeof(store_webmCaptureVertexShaderCode),gfx::SHADER_STAGE_VERTEX);
+    store_webmCapturePixelShader=gfx::CreateEngineShader(&renderer->shaders,store_webmCapturePixelShaderCode,
+        sizeof(store_webmCapturePixelShaderCode),gfx::SHADER_STAGE_PIXEL);
     // a quad over the target: position, then texture coordinate
     alignas(16) float vertices[20]={
         -1.0f,-1.0f,1.0f,0.0f,1.0f,
@@ -122,17 +122,17 @@ void WebM_Capture_Init()
     // the vertex shader's inputs (CreateInputLayout: POSITION as R32G32B32_FLOAT, TEXTURE as R32G32_FLOAT), and the
     // states as the renderer's state objects for the same descriptions: every channel written and no blending; depth
     // and stencil off (D3D11_COMPARISON_ALWAYS); solid, no culling, a slope-scaled bias of 1
-    store_webmCaptureVertexBuffer=gfxvk::CreateEngineBuffer(&renderer->buffers,0x50,gfxvk::ENGINE_VERTEX_BUFFER,false,vertices);
-    const gfxvk::VertexElement elements[2]={
+    store_webmCaptureVertexBuffer=gfx::CreateEngineBuffer(&renderer->buffers,0x50,gfx::ENGINE_VERTEX_BUFFER,false,vertices);
+    const gfx::VertexElement elements[2]={
         {"POSITION",0,6,0,0},
         {"TEXTURE",0,0x10,0,0xc},
     };
     store_webmCaptureInputLayout=store_webmCaptureVertexShader!=nullptr
-        ?gfxvk::CreateEngineVertexLayout(&renderer->shaders,elements,2,static_cast<gfxvk::Shader *>(store_webmCaptureVertexShader))
+        ?gfx::CreateEngineVertexLayout(&renderer->shaders,elements,2,static_cast<gfx::Shader *>(store_webmCaptureVertexShader))
         :nullptr;
-    store_webmCaptureBlendState=const_cast<gfxvk::StateObject *>(gfxvk::BlendState(&renderer->states,0x18000000u));
-    store_webmCaptureDepthState=const_cast<gfxvk::StateObject *>(gfxvk::DepthStencilState(&renderer->states,0x2u,0u));
-    store_webmCaptureRasterState=const_cast<gfxvk::StateObject *>(gfxvk::RasterState(&renderer->states,0u,0u,0.0f,1.0f));
+    store_webmCaptureBlendState=const_cast<gfx::StateObject *>(gfx::BlendState(&renderer->states,0x18000000u));
+    store_webmCaptureDepthState=const_cast<gfx::StateObject *>(gfx::DepthStencilState(&renderer->states,0x2u,0u));
+    store_webmCaptureRasterState=const_cast<gfx::StateObject *>(gfx::RasterState(&renderer->states,0u,0u,0.0f,1.0f));
     store_webmStreamingEvent=CreateEventA(nullptr,0,0,nullptr);
 }
 
@@ -177,7 +177,7 @@ int WebM_Capture_Thread(void *unused0,void *unused1)
             unsigned int rowPitch;
             unsigned int depthPitch;
         } mapped={};
-        if(const gfxvk::StagingTexture *staging=s_webmCaptureSignalled){
+        if(const gfx::StagingTexture *staging=s_webmCaptureSignalled){
             mapped.pData=static_cast<unsigned char *>(staging->buffer.memory.mapped);
             mapped.rowPitch=staging->rowPitch;
             mapped.depthPitch=staging->depthPitch;
@@ -269,42 +269,42 @@ void WebM_Capture_Frame()
     }
     // Vulkan: the render thread's pass state, read out first and set back after (as the faithful OM/RS/IA/VS/PS Get
     // and Set calls); the shaders go back as they were bound
-    gfxvk::Renderer *const renderer=gfxvk::g_renderer;
-    gfxvk::PassState *const pass=gfxvk::RendererPass(renderer,DX(context));
+    gfx::Renderer *const renderer=gfx::g_renderer;
+    gfx::PassState *const pass=gfx::RendererPass(renderer,DX(context));
     if(pass==nullptr)
         return;
-    gfxvk::PassBindings saved;
-    gfxvk::SaveBindings(pass,&saved);
+    gfx::PassBindings saved;
+    gfx::SaveBindings(pass,&saved);
     // the frame buffer into the scene image (CopyResource)
-    const gfxvk::TargetView *const frameBuffer=gfxvk::TargetOf(store_renderTargets[2].colorView);
-    gfxvk::Image *const sceneTexture=gfxvk::TextureOf(store_renderTargets[7].image);
-    if(frameBuffer!=nullptr&&frameBuffer->kind==gfxvk::TARGET_BACK_BUFFER)
-        gfxvk::CopyBackBuffer(pass,sceneTexture);
+    const gfx::TargetView *const frameBuffer=gfx::TargetOf(store_renderTargets[2].colorView);
+    gfx::Image *const sceneTexture=gfx::TextureOf(store_renderTargets[7].image);
+    if(frameBuffer!=nullptr&&frameBuffer->kind==gfx::TARGET_BACK_BUFFER)
+        gfx::CopyBackBuffer(pass,sceneTexture);
     else if(frameBuffer!=nullptr)
-        gfxvk::CopyImage(pass,sceneTexture,frameBuffer->image);
+        gfx::CopyImage(pass,sceneTexture,frameBuffer->image);
     // the scene image through the capture shader into the capture target
-    gfxvk::TargetView *const captureView=static_cast<gfxvk::TargetView *>(store_webmCaptureView);
-    gfxvk::SetViewport(pass,0.0f,0.0f,static_cast<float>(store_webmCaptureWidth),static_cast<float>(store_webmCaptureHeight),
+    gfx::TargetView *const captureView=static_cast<gfx::TargetView *>(store_webmCaptureView);
+    gfx::SetViewport(pass,0.0f,0.0f,static_cast<float>(store_webmCaptureWidth),static_cast<float>(store_webmCaptureHeight),
         0.0f,1.0f);
-    gfxvk::SetTargets(pass,&captureView,1,nullptr);
-    gfxvk::SetShaderResource(pass,0,sceneTexture);
-    gfxvk::SetShaders(pass,static_cast<const gfxvk::Shader *>(store_webmCaptureVertexShader),
-        static_cast<const gfxvk::Shader *>(store_webmCapturePixelShader));
-    gfxvk::BindState(pass,static_cast<const gfxvk::StateObject *>(store_webmCaptureRasterState),0);
-    gfxvk::BindState(pass,static_cast<const gfxvk::StateObject *>(store_webmCaptureDepthState),0);
-    gfxvk::BindState(pass,static_cast<const gfxvk::StateObject *>(store_webmCaptureBlendState),0);
-    gfxvk::SetVertexLayout(pass,static_cast<const gfxvk::VertexLayout *>(store_webmCaptureInputLayout));
-    gfxvk::SetVertexStream(pass,0,static_cast<gfxvk::EngineBuffer *>(store_webmCaptureVertexBuffer),0,0x14);
-    gfxvk::SetScissor(pass,0,0,store_webmCaptureWidth,store_webmCaptureHeight);
-    gfxvk::Draw(pass,&renderer->pipelines,VK_PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP,4,0);  // a triangle strip
+    gfx::SetTargets(pass,&captureView,1,nullptr);
+    gfx::SetShaderResource(pass,0,sceneTexture);
+    gfx::SetShaders(pass,static_cast<const gfx::Shader *>(store_webmCaptureVertexShader),
+        static_cast<const gfx::Shader *>(store_webmCapturePixelShader));
+    gfx::BindState(pass,static_cast<const gfx::StateObject *>(store_webmCaptureRasterState),0);
+    gfx::BindState(pass,static_cast<const gfx::StateObject *>(store_webmCaptureDepthState),0);
+    gfx::BindState(pass,static_cast<const gfx::StateObject *>(store_webmCaptureBlendState),0);
+    gfx::SetVertexLayout(pass,static_cast<const gfx::VertexLayout *>(store_webmCaptureInputLayout));
+    gfx::SetVertexStream(pass,0,static_cast<gfx::EngineBuffer *>(store_webmCaptureVertexBuffer),0,0x14);
+    gfx::SetScissor(pass,0,0,store_webmCaptureWidth,store_webmCaptureHeight);
+    gfx::Draw(pass,&renderer->pipelines,gfx::TOPOLOGY_TRIANGLE_STRIP,4,0);  // a triangle strip
     const int copy=store_webmCaptureFrameCount%3;
-    gfxvk::CopyImageToStaging(pass,s_webmCaptureCopies[copy],static_cast<gfxvk::Image *>(store_webmCaptureTexture));
+    gfx::CopyImageToStaging(pass,s_webmCaptureCopies[copy],static_cast<gfx::Image *>(store_webmCaptureTexture));
     s_webmCaptureCopiedFrame[copy]=renderer->device.frameNumber;
     if(store_webmCaptureFrameCount!=0){
         // Sys_SetWebMStreamingEvent for the copy before this one, once its frame has finished; the frame parity the
         // encoder is given is that copy's
         const int previous=(store_webmCaptureFrameCount-1)%3;
-        gfxvk::WaitFrame(&renderer->device,s_webmCaptureCopiedFrame[previous]);
+        gfx::WaitFrame(&renderer->device,s_webmCaptureCopiedFrame[previous]);
         s_webmCaptureSignalled=s_webmCaptureCopies[previous];
         store_webmCaptureFrame=(store_webmCaptureFrameCount-1)&1;
         if(!store_webmCaptureUnpaced)
@@ -312,6 +312,6 @@ void WebM_Capture_Frame()
         SetEvent(store_webmStreamingEvent);
     }
     ++store_webmCaptureFrameCount;
-    gfxvk::RestoreBindings(pass,&saved);
+    gfx::RestoreBindings(pass,&saved);
 }
 #endif

@@ -147,7 +147,7 @@ void RB_DrawUIQuadsReplaceImageCmd(GfxRenderCommandExecState *execState){
 }
 
 
-#ifndef T6_VULKAN  // the Vulkan renderer's is in enhanced/gfx_vk/rb_backend_store.cpp
+#ifndef T6_EXPLICIT  // the Vulkan renderer's is in enhanced/gfx_vk/rb_backend_store.cpp
 void PIXSetMarker(unsigned int color,const char *format,...);  // 1400AE060: empty in the retail build
 
 // R_SetGameTime, inlined: the game time's fraction, its sine and cosine, and the time itself in code constant 25
@@ -508,5 +508,5 @@ void R_HW_ForceSamplerState(ID3D11DeviceContext *device,unsigned int samplerInde
     }
     T6_COM_CALL(device,10,void(WINAPI *)(ID3D11DeviceContext *,unsigned,unsigned,ID3D11SamplerState *const *),samplerIndex,1u,slot);
 }
-#endif  // !T6_VULKAN
+#endif  // !T6_EXPLICIT
 #endif

@@ -4,7 +4,7 @@
 // are the renderer's buffers, and leaving a map with breakable glass jumped through whatever the buffer held (B0290).
 // The glass meshes' index buffers, which the original forgot at every map's end, are released as well (B0123's leak).
 #define T6_SOURCE "qcommon/common.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include <stddef.h>
 #include <stdlib.h>
 #include <windows.h>

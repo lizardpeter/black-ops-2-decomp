@@ -1,0 +1,11 @@
+"""Run the sound scheduler replay in the Store three-executable workflow."""
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent / "replay"))
+import verify_snd_async
+
+if __name__ == "__main__":
+    for mode in ("mp", "zm", "sp"):
+        verify_snd_async.main(pathlib.Path(sys.argv[1]) / ('t6'+mode+'.exe'), f"t6{mode}_msstore")
+        print(f"Store {mode}: sound scheduling passed")

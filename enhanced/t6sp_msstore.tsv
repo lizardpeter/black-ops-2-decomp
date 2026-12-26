@@ -28,6 +28,8 @@ skip	gfx_vk/webm_capture_pc.cpp	livestream capture
 skip	universal/dvar.cpp	enhanced/campaign/dvar_sp.cpp: the campaign registers dvars in one function
 skip	win32/win_voice.cpp	voice chat
 skip	groupvoice/voice_devices.cpp	voice chat
+skip	groupvoice/voice_mixer.cpp	voice chat
+skip	groupvoice/voice_wasapi.cpp	voice chat
 skip	live/live_author_name.cpp	emblem and theater author names
 skip	live/live_friends.cpp	the online friends list: its table and presence are multiplayer's
 skip	live/live_stats.cpp	multiplayer statistics

@@ -15,7 +15,7 @@ int main(int argc, char **argv)
 	if (argc < 3)
 		return 2;
 	std::vector<uint8_t> memory(16u << 20);
-	const gfxvk::ShaderBindings bindings = {0, 0, 1, 0, 1, 32, 20};  // with the camera block, as the game compiles them
+	const gfx::ShaderBindings bindings = {0, 0, 1, 0, 1, 32, 20};  // with the camera block, as the game compiles them
 	int failures = 0;
 	for (int i = 2; i < argc; ++i)
 	{
@@ -30,9 +30,9 @@ int main(int argc, char **argv)
 		fclose(f);
 		std::string name = path.substr(path.find_last_of('/') + 1);
 		name = name.substr(0, name.find_last_of('.'));
-		gfxvk::Arena arena = {memory.data(), memory.size(), 0};
-		gfxvk::ShaderResult result;
-		if (!gfxvk::DxbcToSpirv(data.data(), data.size(), bindings, arena, result))
+		gfx::Arena arena = {memory.data(), memory.size(), 0};
+		gfx::ShaderResult result;
+		if (!gfx::DxbcToSpirv(data.data(), data.size(), bindings, arena, result))
 		{
 			printf("error %s %u %s\n", name.c_str(), result.errorToken, result.error);
 			++failures;
@@ -43,11 +43,11 @@ int main(int argc, char **argv)
 		if (!o || fwrite(result.words, 4, result.wordCount, o) != result.wordCount)
 			return 2;
 		fclose(o);
-		if (gfxvk::SupportsModelVariant(result.info))
+		if (gfx::SupportsModelVariant(result.info))
 		{
 			arena.used = 0;
-			gfxvk::ShaderResult variant;
-			if (!gfxvk::DxbcToSpirv(data.data(), data.size(), bindings, arena, variant, true))
+			gfx::ShaderResult variant;
+			if (!gfx::DxbcToSpirv(data.data(), data.size(), bindings, arena, variant, true))
 			{
 				printf("error %s.model %u %s\n", name.c_str(), variant.errorToken, variant.error);
 				++failures;
@@ -59,7 +59,7 @@ int main(int argc, char **argv)
 			fclose(model);
 			printf("model %s\n", name.c_str());
 		}
-		printf("ok %s %s %u\n", name.c_str(), result.info.stage == gfxvk::SHADER_STAGE_VERTEX ? "vs" : "ps", result.wordCount);
+		printf("ok %s %s %u\n", name.c_str(), result.info.stage == gfx::SHADER_STAGE_VERTEX ? "vs" : "ps", result.wordCount);
 	}
 	return failures ? 1 : 0;
 }

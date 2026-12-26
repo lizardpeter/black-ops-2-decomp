@@ -5,6 +5,15 @@
 
 #define MAX_GPAD_COUNT 1
 
+enum GamePadStick
+{
+	GPAD_INVALID = 0,
+	GPAD_LX = 0x40000000,
+	GPAD_LY = 0x40000001,
+	GPAD_RX = 0x40000002,
+	GPAD_RY = 0x40000003,
+};
+
 // XInput's rumble (XINPUT_VIBRATION)
 struct GamePadFeedback
 {
@@ -16,10 +25,15 @@ struct GamePadFeedback
 struct GamePad
 {
 	bool enabled;
-	unsigned char unknown1[0x50 - 1];
+	unsigned char unknown1[0x38 - 1];
+	bool stickDown[4][2];
+	bool stickDownLast[4][2];
+	unsigned char unknown48[0x50 - 0x48];
 	GamePadFeedback feedback;
 	unsigned char unknown54[0x7C - 0x54];
 };
+static_assert(__builtin_offsetof(GamePad, stickDown) == 0x38 && __builtin_offsetof(GamePad, stickDownLast) == 0x40,
+              "GamePad stick edges");
 static_assert(sizeof(GamePad) == 0x7C, "GamePad");
 static_assert(__builtin_offsetof(GamePad, feedback) == 0x50, "GamePad");
 

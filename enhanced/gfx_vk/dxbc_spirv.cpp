@@ -26,7 +26,7 @@
 
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 typedef uint32_t u32;
@@ -65,7 +65,7 @@ enum : u32
 	DecNoContraction = 42,
 };
 enum : u32 { ScUniformConstant = 0, ScInput = 1, ScUniform = 2, ScOutput = 3, ScPrivate = 6, ScFunction = 7 };
-enum : u32 { BuiltInPosition = 0, BuiltInFragCoord = 15, BuiltInInstanceIndex = 43 };
+enum : u32 { BuiltInPosition = 0, BuiltInFragCoord = 15, BuiltInVertexIndex = 42, BuiltInInstanceIndex = 43 };
 enum : u32 { ImgBias = 1, ImgLod = 2, ImgGrad = 4, ImgConstOffset = 8, ImgSample = 0x40 };
 
 // ---- shader model 4 ----
@@ -93,7 +93,7 @@ enum : u32
 };
 enum : u32 { SEL_MASK = 0, SEL_SWIZZLE = 1, SEL_SELECT1 = 2 };
 enum : u32 { MOD_NONE = 0, MOD_NEG = 1, MOD_ABS = 2, MOD_ABSNEG = 3 };
-enum : u32 { NAME_POSITION = 1 };
+enum : u32 { NAME_POSITION = 1, NAME_VERTEX_ID = 6 };
 enum : u32 { CUSTOMDATA_IMMEDIATE_CONSTANT_BUFFER = 3 };
 enum { MAX_OPERANDS = 8, MAX_TEMPS = 64, MAX_INDEXABLE = 8, MAX_NEST = 64 };
 
@@ -1036,6 +1036,25 @@ struct Compiler
 		return true;
 	}
 
+	// SV_VertexID, read once at the start, in every component. (Vulkan's counts from the draw's first vertex, Direct3D's from
+	// 0: only our own shaders use it, in draws that start at 0.)
+	bool DeclareVertexId(u32 reg)
+	{
+		if (reg >= 32 || inputVar[reg])
+			return Fail("vertex number's register", 0);
+		const u32 number = Global(ScInput, Scalar(T_UINT));
+		Emit(decorations, OpDecorate, number, DecBuiltIn, BuiltInVertexIndex);
+		const u32 local = NewId(), loaded = NewId(), all = NewId();
+		Emit(locals, OpVariable, Pointer(ScFunction, Type(T_UINT, 4)), local, ScFunction);
+		Emit(body, OpLoad, Scalar(T_UINT), loaded, number);
+		Emit(body, OpCompositeConstruct, Type(T_UINT, 4), all, loaded, loaded, loaded, loaded);
+		Emit(body, OpStore, local, all);
+		inputVar[reg] = local;
+		inputType[reg] = T_UINT;
+		inputIsPosition[reg] = true;  // (a local, as the position is)
+		return true;
+	}
+
 	bool DeclareOutput(u32 reg, bool position)
 	{
 		if (reg >= 32)
@@ -1900,7 +1919,7 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 			else
 				c->DeclareTexture(t[2], (token >> 11) & 0x1F, t[3], t[2] < 32 && (compared >> t[2]) & 1);
 			break;
-		case OP_DCL_INPUT: case OP_DCL_INPUT_PS: case OP_DCL_INPUT_SIV: case OP_DCL_INPUT_PS_SIV:
+		case OP_DCL_INPUT: case OP_DCL_INPUT_PS: case OP_DCL_INPUT_SIV: case OP_DCL_INPUT_SGV: case OP_DCL_INPUT_PS_SIV:
 		case OP_DCL_OUTPUT: case OP_DCL_OUTPUT_SIV:
 		{
 			Instruction in;
@@ -1914,6 +1933,11 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 				break;
 			}
 			const u32 name = named ? t[length - 1] : 0;
+			if (opcode == OP_DCL_INPUT_SGV && name == NAME_VERTEX_ID && c->vertex && o.type == OT_INPUT && o.dimension == 1)
+			{
+				c->DeclareVertexId(o.index[0].immediate);
+				break;
+			}
 			if (named && name != NAME_POSITION)
 			{
 				c->Fail("system value other than the position", offset);
@@ -1999,5 +2023,5 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 	return true;
 }
 
-}  // namespace gfxvk
+}  // namespace gfx
 #endif  // T6_VULKAN

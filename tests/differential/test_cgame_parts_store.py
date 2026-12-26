@@ -293,13 +293,7 @@ def locked_view(w, rnd):
 
 
 CASES = [
-    case("SND_GetNewCommand", setup=commands, fakes={"SND_UpdateWait": sound_update, "Com_Error": lambda mu: None}),
-    case("SND_GetNewNotify", setup=notifies, fakes={"Com_Error": lambda mu: None}),
-    fixed("SND_NotifyPush", [P], setup=notifies, imports=with_sections()),
-    case("SND_NotifyPeek", setup=notifies),
-    case("SND_NotifyPump", setup=notifies, keep=("SND_NotifyPeek",)),
     fixed("SND_BankLoadError", [("q", BANK)], setup=bank, fakes={"SND_GetNewNotify": lambda mu: 0 if made["rnd"].random() < 0.2 else NOTIFIES}),
-    fixed("SNDL_AddBank", [P], setup=banks, imports=with_sections()),
     fixed("CG_UpdateFakeEntityLink", [0, ("q", ENTITIES), one_of(0x3FF, 0x3FF, 1), one_of(0, 5)], setup=links),
     fixed("CG_ShouldUpdateViewAngles", [one_of(0, 0, 0, -1)], setup=gamepad, seeds=300),
     fixed("CScr_GetAnimTree", [one_of(*(("q", a) for a in ALL[:5]))], ret="uint64", setup=client.animation, fakes={"Scr_ErrorInternal": stop}, seeds=200),
@@ -321,12 +315,12 @@ CASES = [
 
     fixed("AimAssist_GetBestTarget", [("q", AIM), one_of(("f", 100.0), ("f", 500.0)), one_of(("f", 0.1), ("f", 0.5)), one_of(("f", 0.1), ("f", 0.5))], setup=targets,
           ret="uint64", seeds=300),
-    fixed("CG_SetupSplitscreenDvars", [one_of(0, 1)], setup=lambda w, rnd: dvars(w, rnd, 0x1427E6E50), seeds=30),
+    fixed("CG_SetDualPlayHud", [one_of(0, 1)], setup=lambda w, rnd: dvars(w, rnd, 0x1427E6E50), seeds=30),
     case("CScr_GetPlayerFootstepTables", keep=("I_stricmp",), fakes={"Com_Error": stop}, setup=asset_types, seeds=60),
     *(fixed(n, [0, one_of(0, 1, 2, 3), one_of(0, 0, ("q", POOL + 0x100)), one_of(0, 500), one_of(0, 1), "f", one_of(0, 77, 78)], setup=solids, observe={
-        # CG_PlaySoundWithHandle leaves what the Store's SND_PlaybackBundle doesn't read as it was on the stack
-        "SND_PlaybackBundle": "iifixxxbxxxx", "SND_PlayInternal": "iifixqbqbbffff"}, fakes={
-        "SND_PlaybackBundle": sounded, "SND_PlayInternal": sounded}, seeds=200) for n in ("CG_PlaySound", "CG_PlaySoundWithHandle")),
+        # CG_PlaySoundWithHandle leaves what the Store's SND_Playback doesn't read as it was on the stack
+        "SND_Playback": "iifixxxb", "SND_PlayInternal": "iifixqbqbbffff"}, fakes={
+        "SND_Playback": sounded, "SND_PlayInternal": sounded}, seeds=200) for n in ("CG_PlaySound", "CG_PlaySoundWithHandle")),
     fixed("CG_ScriptMover_GetDObj", [0, one_of(*(("q", ENTITIES + ENTITY_SIZE * i) for i in range(4)))], setup=models, seeds=400),
     fixed("CG_DrawDevString", [0, P, "f", "f", "f", "f", one_of(b"text\0"), ("q", POOL + 0x40), one_of(*range(16)), ("q", POOL + 0x80)], setup=font, seeds=250,
           calls={"R_TextWidth": "i:iqiq"}),

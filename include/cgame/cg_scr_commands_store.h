@@ -12,14 +12,6 @@
 
 enum { SURFACE_TYPE_COUNT = 0x20 };  // Com_SurfaceTypeToName's
 
-enum SndDuckCategoryType : int
-{
-	SND_DUCK_CATEGORY_ALIAS = 0,
-	SND_DUCK_CATEGORY_AMBIENT = 1,
-	SND_DUCK_CATEGORY_SCRIPT = 2,
-	SND_DUCK_CATEGORY_HEALTH = 8,
-	SND_DUCK_CATEGORY_LEVELFADE = 0xA,
-};
 enum SndCallLocation : int
 {
 	SND_CALL_LOCATION_SCRIPT = 0,

@@ -10,10 +10,10 @@
 // depth bias it was made with; depth-stencil (R_HW_CreateDepthStencilState) the rest of bits1 and the stencil write
 // mask. Freestanding.
 #pragma once
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include <stdint.h>
 
-namespace gfxvk {
+namespace gfx {
 
 enum : uint32_t
 {
@@ -52,5 +52,5 @@ const StateObject *BlendState(StateStore *store, uint32_t bits0);
 const StateObject *RasterState(StateStore *store, uint32_t bits0, uint32_t bits1, float depthBias, float slopeScaledDepthBias);
 const StateObject *DepthStencilState(StateStore *store, uint32_t bits1, uint32_t stencilWriteMask);
 
-}  // namespace gfxvk
-#endif  // T6_VULKAN
+}  // namespace gfx
+#endif  // T6_EXPLICIT

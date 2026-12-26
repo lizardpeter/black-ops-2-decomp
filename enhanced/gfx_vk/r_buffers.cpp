@@ -3,7 +3,7 @@
 // dynamic (one copy per discard) for the frame's own geometry. The faithful versions are in
 // src/gfx_d3d/r_buffer_store.cpp; each keeps its bookkeeping (sizes, counts, the CPU-side copies) here.
 #define T6_SOURCE "gfx_d3d/r_buffers.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_buffer_store.h"
 #include "gfx_d3d/r_particle_cloud.h"
@@ -22,9 +22,9 @@ void *Store_SkinVirtualAlloc(int bytes);
 
 namespace {
 
-ID3D11Buffer *Make(unsigned bytes, gfxvk::EngineBufferUse use, bool dynamic, const void *data)
+ID3D11Buffer *Make(unsigned bytes, gfx::EngineBufferUse use, bool dynamic, const void *data)
 {
-	return reinterpret_cast<ID3D11Buffer *>(gfxvk::CreateEngineBuffer(&gfxvk::g_renderer->buffers, bytes, use, dynamic, data));
+	return reinterpret_cast<ID3D11Buffer *>(gfx::CreateEngineBuffer(&gfx::g_renderer->buffers, bytes, use, dynamic, data));
 }
 
 }  // namespace
@@ -32,13 +32,13 @@ ID3D11Buffer *Make(unsigned bytes, gfxvk::EngineBufferUse use, bool dynamic, con
 void Load_IndexBuffer(ID3D11Buffer **out, void *data, int count)
 {
 	if (Dvar_GetBool(store_imageCreateDvar))
-		*out = Make(static_cast<unsigned>(count) * 2u, gfxvk::ENGINE_INDEX_BUFFER, false, data);
+		*out = Make(static_cast<unsigned>(count) * 2u, gfx::ENGINE_INDEX_BUFFER, false, data);
 }
 
 void Load_VertexBuffer(ID3D11Buffer **out, void *data, int bytes)
 {
 	if (Dvar_GetBool(store_imageCreateDvar) && data)
-		*out = Make(static_cast<unsigned>(bytes), gfxvk::ENGINE_VERTEX_BUFFER, false, data);
+		*out = Make(static_cast<unsigned>(bytes), gfx::ENGINE_VERTEX_BUFFER, false, data);
 	else
 		*out = nullptr;
 }
@@ -48,7 +48,7 @@ void R_InitDynamicVertexBufferState(GfxVertexBufferState *state, int bytes)
 	state->total = bytes;
 	state->used = 0;
 	if (Dvar_GetBool(store_imageCreateDvar))
-		state->buffer = Make(static_cast<unsigned>(bytes), gfxvk::ENGINE_VERTEX_BUFFER, true, nullptr);
+		state->buffer = Make(static_cast<unsigned>(bytes), gfx::ENGINE_VERTEX_BUFFER, true, nullptr);
 	state->verts = nullptr;
 }
 
@@ -58,8 +58,8 @@ void R_ShutdownSkinnedVertexBuffers()
 	{
 		if (state.buffer)
 		{
-			gfxvk::Renderer *renderer = gfxvk::g_renderer;
-			gfxvk::ReleaseEngineBuffer(&renderer->buffers, reinterpret_cast<gfxvk::EngineBuffer *>(state.buffer), renderer->device.frameNumber);
+			gfx::Renderer *renderer = gfx::g_renderer;
+			gfx::ReleaseEngineBuffer(&renderer->buffers, reinterpret_cast<gfx::EngineBuffer *>(state.buffer), renderer->device.frameNumber);
 			state.buffer = nullptr;
 			VirtualFree(state.verts, 0, 0x8000);
 			state.verts = nullptr;
@@ -71,7 +71,7 @@ void R_InitDynamicMesh(GfxMeshData *mesh, unsigned indexCount, unsigned vertCoun
 {
 	mesh->thisPtr = mesh;
 	if (Dvar_GetBool(store_imageCreateDvar))
-		mesh->ib = Make(indexCount * 2u, gfxvk::ENGINE_INDEX_BUFFER, true, nullptr);
+		mesh->ib = Make(indexCount * 2u, gfx::ENGINE_INDEX_BUFFER, true, nullptr);
 	mesh->indices = nullptr;
 	auto *indices = static_cast<unsigned short *>(Store_SkinVirtualAlloc(static_cast<int>(indexCount * 2u)));
 	if (!indices)
@@ -88,7 +88,7 @@ void R_CreateParticleCloudBuffer()
 	unsigned short indices[2][1024 * 6];
 	ParticleCloudVertex verts[2][1024 * 4];
 	R_BuildParticleCloud(verts, indices);
-	store_particleCloudVertexBuffer = Make(sizeof(verts), gfxvk::ENGINE_VERTEX_BUFFER, false, verts);
-	store_particleCloudIndexBuffer = Make(sizeof(indices), gfxvk::ENGINE_INDEX_BUFFER, false, indices);
+	store_particleCloudVertexBuffer = Make(sizeof(verts), gfx::ENGINE_VERTEX_BUFFER, false, verts);
+	store_particleCloudIndexBuffer = Make(sizeof(indices), gfx::ENGINE_INDEX_BUFFER, false, indices);
 }
 #endif

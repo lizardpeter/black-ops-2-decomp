@@ -895,7 +895,7 @@ void CScrCmd_GetCamAnglesByLocalClientNum()
 	Scr_AddVector(SCRIPTINSTANCE_CLIENT, cgArray->refdefViewAngles);
 }
 void CG_SetThirdPerson(LocalClientNum_t localClientNum, bool thirdPerson);
-// 0048F910  cgame/cg_scr_main.cpp:5004 (140132C00): one argument for both the client and the setting (B0423)
+// 0048F910  cgame/cg_scr_main.cpp:5004 (140132C00): one argument for both the client and the setting (B0880)
 void CScr_SetThirdPerson()
 {
 	if (!Scr_GetNumParam(SCRIPTINSTANCE_CLIENT))
@@ -943,20 +943,13 @@ void CScr_SetUI3DTextureWindow()
 	R_UI3D_SetupTextureWindow(windowIndex, normX, normY, normWidth, normHeight);
 }
 
-// demo/demo_camera.cpp's modes of the free camera, demoFreeCameraMode (inlined)
-enum
-{
-	DEMO_FREECAM_MODE_FREEROAM = 0,
-	DEMO_FREECAM_MODE_EDIT = 1,
-	DEMO_FREECAM_MODE_DOLLY = 2,
-};
 static bool DemoCameraIsFree()  // name made up: Demo_IsAnyFreeMoveCamera
 {
 	return demo.state == DEMO_STATE_PLAYING && (demo.playbackInited ? demo.playback->cameraMode : DEMO_CAMERA_MODE_NONE) == DEMO_CAMERA_MODE_FREECAM;
 }
 static bool DemoCameraIs(int mode)  // name made up
 {
-	return DemoCameraIsFree() && (demo.playbackInited ? demo.playback->dollyCameraMode : DEMO_FREECAM_MODE_FREEROAM) == mode;
+	return DemoCameraIsFree() && (demo.playbackInited ? demo.playback->freeCameraMode : DEMO_FREECAM_MODE_FREEROAM) == mode;
 }
 // 00495D90 .. 00495DF0  cgame/cg_scr_main.cpp:9867 .. 9882 (14013BA10, 14013BA90, 14013BB20, 14013BBB0)
 void CScrCmd_DemoIsAnyFreeMoveCamera()
@@ -1104,7 +1097,7 @@ void CScr_SetAngles(centity_t *cent, const cent_field_s *)
 // ---- more of the above ------------------------------------------------------------------------------------------------
 
 float CM_GetWaterHeight(const vec3_t &position, float maxStep, float maxDrop);
-void AddLeanToPosition(vec3_t &position, float fViewYaw, float fLeanFrac, float fViewRoll, float fLeanDist);
+void AddLeanToPosition(vec3_t &position, float fViewYaw, float fLeanFrac);  // the Store fixes the roll at 16 and the distance at 20
 void CG_StartShakeCamera(LocalClientNum_t localClientNum, float p, int duration, const vec3_t &src, float radius);
 void ArrayRemoveVariable(scriptInstance_t inst, unsigned int arrayId, VariableValue *value, bool preserve_keys);
 const char *Dvar_ValueToString(const dvar_t *dvar, DvarValue value);
@@ -1397,7 +1390,7 @@ void CScr_SetDvarInt()
 		_Dvar_RegisterInt(name, value, INT_LOWEST, INT_HIGHEST, DVAR_EXTERNAL, "");
 }
 // 0048D820  cgame/cg_scr_main.cpp:2397 (14012D7D0; Dvar_SetFloatByName inlined): for a new dvar the least value is
-// FLT_MIN, the smallest positive one, where the most negative was meant (B0422)
+// FLT_MIN, the smallest positive one, where the most negative was meant (B0879)
 void CScr_SetDvarFloat()
 {
 	const char *name = CScr_GetString(0);
@@ -1478,7 +1471,7 @@ void CScr_GetLocalClientEyePos()
 	origin.x = ps->origin.x;
 	origin.y = ps->origin.y;
 	origin.z = ps->viewHeightCurrent + ps->origin.z;
-	AddLeanToPosition(origin, ps->viewangles.y, ps->leanf, 16.0f, 20.0f);
+	AddLeanToPosition(origin, ps->viewangles.y, ps->leanf);
 	Scr_AddVector(SCRIPTINSTANCE_CLIENT, origin);
 }
 static bool WeaponStateBetween(int first, int last)  // name made up

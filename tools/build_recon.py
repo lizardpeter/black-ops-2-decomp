@@ -5,6 +5,7 @@
     python3 tools/build_recon.py --build t6mp_msstore     # the Store build (x64)
     python3 tools/build_recon.py --build <id> --enhanced  # the enhanced build: src/ plus enhanced/
     python3 tools/build_recon.py --build t6mp_msstore --enhanced --vulkan  # with the Vulkan renderer's code (-O2)
+    python3 tools/build_recon.py --build t6mp_msstore --enhanced --d3d12   # with the Direct3D 12 renderer's (-O2)
     python3 tools/build_recon.py --build <id> --enhanced --optimize  # -O2 -fno-strict-aliasing instead of -O0
     -> build/<build>/[enhanced/ | enhanced-vulkan/]recon.dll, recon.symbols.tsv, hybrid.tsv
 
@@ -76,8 +77,8 @@ SLOT_PREFIX = "t6x@"  # x64: the slot holding the exe address of a symbol the re
 csv.field_size_limit(1 << 30)
 
 
-def out_dir(build, enhanced=False, vulkan=False):
-    return ROOT / "build" / build / ("enhanced-vulkan" if vulkan else "enhanced" if enhanced else "")
+def out_dir(build, enhanced=False, vulkan=False, d3d12=False):
+    return ROOT / "build" / build / ("enhanced-vulkan" if vulkan else "enhanced-d3d12" if d3d12 else "enhanced" if enhanced else "")
 
 
 def run(*cmd, quiet_duplicates=False):
@@ -167,6 +168,22 @@ def vulkan_headers(build_dir):
         link = out / name
         if (root / name).is_dir() and not link.exists():
             link.symlink_to(root / name, target_is_directory=True)
+    return out
+
+
+def d3d12_headers(build_dir):
+    """A directory holding only the open Direct3D 12 headers, for -isystem, from the machine (the directx-headers-dev
+    package, or a checkout of microsoft/DirectX-Headers named by DIRECTX_HEADERS); they are not part of this repo."""
+    roots = [Path(os.environ["DIRECTX_HEADERS"]) / "include"] if os.environ.get("DIRECTX_HEADERS") else []
+    roots.append(Path("/usr/include"))
+    root = next((r for r in roots if (r / "directx" / "d3d12.h").is_file()), None)
+    if root is None:
+        sys.exit("--d3d12 needs the Direct3D 12 headers: install directx-headers-dev, or set DIRECTX_HEADERS")
+    out = build_dir / "directx-headers"
+    out.mkdir(parents=True, exist_ok=True)
+    for name in ("d3d12.h", "d3dcommon.h", "dxgicommon.h", "dxgiformat.h"):
+        if not (out / name).exists():
+            (out / name).symlink_to(root / "directx" / name)
     return out
 
 
@@ -395,13 +412,16 @@ def main():
     triple = ARCH[arch]["triple"]
     reference = symbols.has_map(build)
     vulkan = "--vulkan" in sys.argv
-    if vulkan and (build not in ("t6mp_msstore", "t6zm_msstore", "t6sp_msstore") or not enhanced):
-        sys.exit("--vulkan requires a Store build and --enhanced")
+    d3d12 = "--d3d12" in sys.argv
+    if vulkan and d3d12:
+        sys.exit("--vulkan and --d3d12 are two builds")
+    if (vulkan or d3d12) and (build not in ("t6mp_msstore", "t6zm_msstore", "t6sp_msstore") or not enhanced):
+        sys.exit("--vulkan and --d3d12 require a Store build and --enhanced")
     # The runtime DLL people run is optimised (-O2; strict aliasing off, as the reconstruction reads the engine's
     # structures through casts the way MSVC allows). The Vulkan build is always: its renderer is the game's hottest
     # code. --optimize does the same for any build (the tests run the Direct3D enhanced build both ways).
-    optimize = vulkan or "--optimize" in sys.argv
-    BUILD = out_dir(build, enhanced, vulkan)
+    optimize = vulkan or d3d12 or "--optimize" in sys.argv
+    BUILD = out_dir(build, enhanced, vulkan, d3d12)
     BUILD.mkdir(parents=True, exist_ok=True)
 
     objs, sources, enhanced_defs, src_defs = [], [], set(), set()
@@ -425,7 +445,11 @@ def main():
         if native_renderer:
             flags.append("-DT6_STORE_RENDERER_NATIVE")
         if vulkan:
-            flags += ["-DT6_VULKAN", f"-isystem{vulkan_headers(BUILD)}"]
+            flags += ["-DT6_VULKAN", "-DT6_EXPLICIT", f"-isystem{vulkan_headers(BUILD)}"]
+        if d3d12:
+            flags.append("-DT6_EXPLICIT")
+            if tree == "enhanced":  # src/ knows only the original's Direct3D 11
+                flags += ["-DT6_D3D12", f"-isystem{ROOT / 'tools' / 'recon' / 'include' / 'com'}", f"-isystem{d3d12_headers(BUILD)}"]
         if build == "t6zm_msstore":
             flags.append("-DT6_STORE_ZM")
         if build == "t6sp_msstore":
@@ -434,6 +458,9 @@ def main():
             # one section per function: the src/ copies an exe-first thunk replaces are dropped from the DLL
             # (tools/runtime_link.py), not left as unnamed code
             flags.append("-ffunction-sections")
+        if tree == "enhanced":
+            # type information points at the exe's std::type_info, which data here can't; no class of ours needs any
+            flags.append("-fno-rtti")
         # Intrinsics expand into many spills at -O0. Test the same enhanced SIMD units the runtime uses.
         simd_units = {"gfx_d3d/r_dpvs_static_simd.cpp", "gfx_d3d/r_model_lighting_simd.cpp",
                       "gfx_d3d/r_model_skin_simd.cpp", "qcommon/cm_trace_simd.cpp"}

@@ -1,7 +1,7 @@
 // enhanced/gfx_vk/r_scene.cpp: gfx_d3d/r_scene.cpp for the Vulkan renderer: the scene culled for every camera the late
 // latch may turn it to (P0165; docs/late-latch.md).
 #define T6_SOURCE "gfx_d3d/r_scene.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_dpvs_store.h"
 #include "enhanced/camera_latch.h"
 

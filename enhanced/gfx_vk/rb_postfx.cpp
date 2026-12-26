@@ -3,7 +3,7 @@
 // one, the renderer's of the same name (enhanced/include/enhanced/gfx_vk/engine_objects.h), its arguments unchanged.
 // Its original functions that need no change are declared, not repeated.
 #define T6_SOURCE "gfx_d3d/rb_postfx.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/render_targets.h"
 #define T6_GFX_ENGINE_HELPERS

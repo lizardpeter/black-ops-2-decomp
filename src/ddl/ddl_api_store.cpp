@@ -443,22 +443,4 @@ static inline void DDL_CheckBufferSize(int bufferSize, const ddlDef_t *ddl)  // 
 	}
 }
 
-// 00857140  ddl/ddl_api.cpp:540 (14051EBA0): emptied first, checked for its size after
-void DDL_ResetAndAssociateBuffer(unsigned char *buffer, int bufferSize, const ddlDef_t *ddl)
-{
-	memset(buffer, 0, bufferSize);
-	DDL_CheckBufferSize(bufferSize, ddl);
-	DDL_ResetBufferInternal(buffer, bufferSize, ddl);
-}
-
-// 00859BC0  ddl/ddl_api.cpp:515 (14051EA00): a buffer that isn't of this definition is emptied, where a dvar has it so
-int DDL_AssociateBufferNonDestructive(unsigned char *buffer, int bufferSize, const ddlDef_t *ddl, const char *ddlFileName,
-                                      const char *unknown)
-{
-	DDL_CheckBufferSize(bufferSize, ddl);
-	const int isValid = DDL_ValidateHeader(buffer, bufferSize, ddl, ddlFileName, unknown);
-	if (!isValid && Store_DvarGetBool(tu3_resetStatsOnFailedValidate))
-		DDL_ResetBufferInternal(buffer, bufferSize, ddl);
-	return isValid;
-}
 #endif

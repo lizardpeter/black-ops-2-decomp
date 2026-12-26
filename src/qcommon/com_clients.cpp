@@ -1,7 +1,7 @@
 // qcommon/com_clients.cpp (CoDMPServer_PC: com_clients.obj)
 //
-// The local clients: which controller each one uses and what it last gave input with. The Store build inlines all of
-// these into their callers.
+// The local clients: which controller each one uses and what it last gave input with. The Store build also inlines
+// many of these queries into their callers.
 #define T6_ASSERT_DIR "c:\\t6\\code\\src\\qcommon\\"
 #define T6_ASSERT_FILE T6_ASSERT_DIR "com_clients.cpp"
 #define T6_SOURCE "qcommon/com_clients.cpp"
@@ -75,6 +75,36 @@ LocalClientNum_t Com_LocalClients_GetPrimaryDefault()
 {
 	return primaryLocalClient != INVALID_LOCAL_CLIENT ? primaryLocalClient : LOCAL_CLIENT_0;
 }
+
+#ifdef T6_STORE
+// 006B5D90 (1403942D0)
+netsrc_t Com_LocalClient_GetNetworkID(LocalClientNum_t localClientNum)
+{
+	const ClientGameState &client = clientGameStates[localClientNum];
+	return client.localClientNum == localClientNum ? client.networkID : NS_PACKET;
+}
+
+// 006B5F10 (140394300)
+bool Com_LocalClient_IsPrimary(LocalClientNum_t localClientNum)
+{
+	return localClientNum != INVALID_LOCAL_CLIENT && localClientNum == primaryLocalClient;
+}
+
+// 006B6030 (1403945F0)
+bool Com_LocalClients_NoneBeingUsed()
+{
+	for (const ClientGameState &client : clientGameStates)
+		if (client.flags & 1)
+			return false;
+	return true;
+}
+
+// 006B6240 (140394670). B0445: assumes the primary was already assigned.
+ControllerIndex_t Com_ControllerIndexes_GetPrimary()
+{
+	return Com_LocalClient_GetControllerIndex(Com_LocalClients_GetPrimary());
+}
+#endif
 
 // 006B6300  qcommon/com_clients.cpp:615
 // A change of input device only takes after it has persisted for 200 ms. Switching to or from the gamepad rebinds the

@@ -1,11 +1,11 @@
 // enhanced/gfx_vk/vk_state.cpp: the engine's state objects (vk_state.h).
-#ifdef T6_VULKAN
+#ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_state.h"
 #include "enhanced/gfx_vk/vk_lock.h"
 
 #include <string.h>
 
-namespace gfxvk {
+namespace gfx {
 namespace {
 
 const StateObject *Find(StateStore *store, const StateObject &wanted)
@@ -74,5 +74,5 @@ const StateObject *DepthStencilState(StateStore *store, uint32_t bits1, uint32_t
 	return Find(store, wanted);
 }
 
-}  // namespace gfxvk
-#endif  // T6_VULKAN
+}  // namespace gfx
+#endif  // T6_EXPLICIT

@@ -2,7 +2,7 @@
 // renderer: the faithful function (src/gfx_d3d/r_image_store.cpp) with the fallback texture's AddRef the renderer's
 // reference.
 #define T6_SOURCE "gfx_d3d/r_image.cpp"
-#if defined(T6_STORE) && defined(T6_VULKAN)
+#if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
 #include "enhanced/gfx_vk/engine_objects.h"
 
@@ -40,7 +40,7 @@ void Image_ReleaseStreamed(GfxImage *image)
             }
             if(fallback!=nullptr&&fallback->texture.basemap!=nullptr){
                 image->texture.basemap=fallback->texture.basemap;
-                gfxvk::RetainEngineTexture(&gfxvk::g_renderer->textures,gfxvk::TextureOf(fallback));
+                gfx::RetainEngineTexture(&gfx::g_renderer->textures,gfx::TextureOf(fallback));
             }
         }
     }
