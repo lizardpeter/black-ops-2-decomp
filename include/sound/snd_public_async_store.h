@@ -15,9 +15,11 @@ enum SndCommandType : int  // the ones used here so far
 	SND_COMMAND_SET_PLAYBACK_ATTENUATION_RATE = 0xF,
 	SND_COMMAND_SET_PLAYBACK_PITCH = 0x10,
 	SND_COMMAND_SET_PLAYBACK_PITCH_RATE = 0x11,
+	SND_COMMAND_SET_ENT_STATE = 0x15,
 	SND_COMMAND_LOAD_PATCH = 0x22,
 	SND_COMMAND_LOAD_GLOBALS = 0x24,
 	SND_COMMAND_SET_LOOP_STATE = 0x2E,
+	SND_COMMAND_PLAY_LOOPS = 0x2F,
 	SND_COMMAND_SHUTDOWN = 0x30,
 };
 union SndEntHandle  // snd.h
@@ -50,6 +52,29 @@ static_assert(sizeof(SndCommandPlay) == 0x90 && __builtin_offsetof(SndCommandPla
               __builtin_offsetof(SndCommandPlay, playback) == 0x30 && __builtin_offsetof(SndCommandPlay, origin) == 0x40 &&
               __builtin_offsetof(SndCommandPlay, orientation) == 0x58 &&
               __builtin_offsetof(SndCommandPlay, setScriptValues) == 0x7C, "SndCommandPlay (Store)");
+struct SndEntLoop
+{
+	unsigned int id;
+	SndEntHandle handle;
+	vec3_t origin;
+	short fade;
+};
+static_assert(sizeof(SndEntLoop) == 0x18 && __builtin_offsetof(SndEntLoop, fade) == 0x14, "SndEntLoop");
+struct SndCommandPlayLoops
+{
+	SndEntLoop loops[5];
+	int count;
+};
+static_assert(__builtin_offsetof(SndCommandPlayLoops, count) == 0x78, "SndCommandPlayLoops");
+struct SndCommandSetEntState
+{
+	SndEntHandle handle;
+	vec3_t origin;
+	vec3_t velocity;
+	vec3_t orientation[3];
+};
+static_assert(sizeof(SndCommandSetEntState) == 0x40 && __builtin_offsetof(SndCommandSetEntState, velocity) == 0x10 &&
+              __builtin_offsetof(SndCommandSetEntState, orientation) == 0x1C, "SndCommandSetEntState");
 struct SndCommand
 {
 	SndCommand *next;
@@ -78,6 +103,8 @@ struct SndCommand
 		SndPatch *patch;
 		SndDriverGlobals *globals;
 		SndCommandPlay play;
+		SndCommandSetEntState set_ent_state;
+		SndCommandPlayLoops playLoops;
 	} context;
 };
 static_assert(sizeof(SndCommand) == 0xA0 && __builtin_offsetof(SndCommand, context) == 0x10, "SndCommand (x64)");

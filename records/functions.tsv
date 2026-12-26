@@ -5719,3 +5719,12 @@ t6zm_msstore	1405649E0	matches	src/sound/snd_bank_load_store.cpp	SND_BankLoadErr
 t6sp_msstore	1404EBA40	matches	src/sound/snd_bank_load_store.cpp	SND_AllocateEntries; tests/replay/verify_snd_bank_io.py
 t6sp_msstore	1404ED600	matches	src/sound/snd_bank_load_store.cpp	SND_StartTocRead; tests/replay/verify_snd_bank_io.py
 t6sp_msstore	1404ED770	matches	src/sound/snd_bank_load_store.cpp	SND_BankLoadError; tests/replay/verify_snd_bank_io.py
+t6mp_msstore	14015E9C0	matches	src/cgame/cg_sound_loops_store.cpp	CG_FlushLoops; tests/replay/verify_cg_sound_loops.py
+t6mp_msstore	14015EA70	matches	src/cgame/cg_sound_loops_store.cpp	CG_PumpEntityLoopSound; tests/replay/verify_cg_sound_loops.py
+t6mp_msstore	14015EB10	matches	src/cgame/cg_sound_loops_store.cpp	CG_PlayAnimScriptSoundAlias; tests/replay/verify_cg_sound_loops.py
+t6zm_msstore	140161B40	matches	src/cgame/cg_sound_loops_store.cpp	CG_FlushLoops; tests/replay/verify_cg_sound_loops.py
+t6zm_msstore	140161BF0	matches	src/cgame/cg_sound_loops_store.cpp	CG_PumpEntityLoopSound; tests/replay/verify_cg_sound_loops.py
+t6zm_msstore	140161C90	matches	src/cgame/cg_sound_loops_store.cpp	CG_PlayAnimScriptSoundAlias; tests/replay/verify_cg_sound_loops.py
+t6sp_msstore	14015A950	matches	src/cgame/cg_sound_loops_store.cpp	CG_FlushLoops; tests/replay/verify_cg_sound_loops.py via tests/verify_store_cg_sound.py
+t6sp_msstore	14015AA00	matches	src/cgame/cg_sound_loops_store.cpp	CG_PumpEntityLoopSound; tests/replay/verify_cg_sound_loops.py via tests/verify_store_cg_sound.py
+t6sp_msstore	14015AAB0	matches	src/cgame/cg_sound_loops_store.cpp	CG_PlayAnimScriptSoundAlias; tests/replay/verify_cg_sound_loops.py via tests/verify_store_cg_sound.py

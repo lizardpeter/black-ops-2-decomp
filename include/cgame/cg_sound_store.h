@@ -19,7 +19,10 @@ struct centity_sp_t
 	unsigned char unknown0[0x40];
 	vec3_t poseOrigin;
 	vec3_t poseAngles;
-	unsigned char unknown58[0x184 - 0x58];
+	unsigned char unknown58[0x178 - 0x58];
+	int number;  // nextState.number
+	unsigned char unknown17C[4];
+	unsigned int loopSoundId;
 	int solid;  // nextState.solid
 	unsigned char unknown188[0x1C0 - 0x188];
 	trajectory_t nextPos;  // nextState.lerp.pos
@@ -27,7 +30,9 @@ struct centity_sp_t
 	short useCount;  // nextState.lerp.useCount
 	unsigned char unknown22E[0x24C - 0x22E];
 	short index;  // nextState.index.brushmodel
-	unsigned char unknown24E[0x278 - 0x24E];
+	unsigned char unknown24E[0x258 - 0x24E];
+	short loopSoundFade;
+	unsigned char unknown25A[0x278 - 0x25A];
 	trajectory_t prevPos;  // prevState.pos
 	unsigned char unknown29C[0x328 - 0x29C];
 	cLinkInfo_s *linkInfo;
@@ -39,6 +44,9 @@ static_assert(sizeof(centity_sp_t) == 0x398 && __builtin_offsetof(centity_sp_t, 
               __builtin_offsetof(centity_sp_t, solid) == 0x184 &&
               __builtin_offsetof(centity_sp_t, useCount) == 0x22C && __builtin_offsetof(centity_sp_t, index) == 0x24C,
               "centity_t (Campaign)");
+static_assert(__builtin_offsetof(centity_sp_t, number) == 0x178 &&
+              __builtin_offsetof(centity_sp_t, loopSoundId) == 0x180 &&
+              __builtin_offsetof(centity_sp_t, loopSoundFade) == 0x258, "Campaign entity loop");
 extern "C" centity_sp_t *cg_entitiesArray_sp[1];
 #else
 #include "cgame/cg_local.h"
