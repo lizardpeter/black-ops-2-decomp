@@ -63,6 +63,39 @@ static void CheckBatches()
 	}
 }
 
+static void CheckRuns()
+{
+	GfxStaticModelDrawInst models[80]{};
+	unsigned short indices[80];
+	unsigned char lod[80];
+	for (unsigned i = 0; i < 80; ++i)
+	{
+		indices[i] = (i * 13) % 80;
+		lod[i] = i % 4;
+	}
+	for (unsigned n = 0; n <= 80; ++n)
+	{
+		const unsigned cap = std::min(n, static_cast<unsigned>(gfx::MODEL_BATCH));
+		assert(gfx::ModelRun(models, indices, n, false, nullptr) == cap);
+		assert(gfx::ModelRun(models, indices, n, true, lod) == cap);
+		for (unsigned split = 1; split < n; ++split)
+		{
+			auto &inst = models[indices[split]];
+			inst.reflectionProbeIndex = 1;
+			assert(gfx::ModelRun(models, indices, n, true, nullptr) == std::min(split, cap));
+			assert(gfx::ModelRun(models, indices, n, true, lod) == std::min(split, cap));
+			assert(gfx::ModelRun(models, indices, n, false, lod) == cap);
+			assert(gfx::ModelRun(models, indices, n, false, nullptr) == cap);
+			inst.reflectionProbeIndex = 0;
+			auto &colors = inst.lmapVertexInfo[lod[indices[split]]].lmapVertexColorsVB;
+			colors = reinterpret_cast<ID3D11Buffer *>(models);
+			assert(gfx::ModelRun(models, indices, n, false, lod) == std::min(split, cap));
+			assert(gfx::ModelRun(models, indices, n, true, lod) == std::min(split, cap));
+			colors = nullptr;
+		}
+	}
+}
+
 static void CheckDecode(bool avx)
 {
 	modelLightGlob.invImageHeight = 1.0f / 512;
@@ -138,6 +171,7 @@ int main()
 	unsigned char out[4096], ref[4096];
 	GfxDecodedLightGridColors colors{};
 	const bool avx = HasAVX2();
+	CheckRuns();
 	CheckDecode(avx);
 	if (avx)
 	{

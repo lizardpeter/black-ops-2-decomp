@@ -11,15 +11,26 @@ inline uint32_t ModelRun(const Instance *models, const unsigned short *indices, 
 {
 	if (!remaining)
 		return 0;
+	// Without per-instance resources the entire capped run is compatible.
+	// No index or model loads are needed until the constant write.
+	const uint32_t limit = remaining < MODEL_BATCH ? remaining : static_cast<uint32_t>(MODEL_BATCH);
+	if (!probe && !lod)
+		return limit;
 	const auto &first = models[indices[0]];
-	const auto *colors = lod ? first.lmapVertexInfo[lod[indices[0]]].lmapVertexColorsVB : nullptr;
 	uint32_t n = 1;
-	for (; n < remaining && n < MODEL_BATCH; ++n)
+	if (!lod)
+	{
+		while (n < limit && models[indices[n]].reflectionProbeIndex == first.reflectionProbeIndex)
+			++n;
+		return n;
+	}
+	const auto *colors = first.lmapVertexInfo[lod[indices[0]]].lmapVertexColorsVB;
+	for (; n < limit; ++n)
 	{
 		const auto &next = models[indices[n]];
 		if (probe && next.reflectionProbeIndex != first.reflectionProbeIndex)
 			break;
-		if (lod && next.lmapVertexInfo[lod[indices[n]]].lmapVertexColorsVB != colors)
+		if (next.lmapVertexInfo[lod[indices[n]]].lmapVertexColorsVB != colors)
 			break;
 	}
 	return n;
