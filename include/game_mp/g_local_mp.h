@@ -155,7 +155,8 @@ struct entityState_s
 	LerpEntityState lerp;
 	int time2;
 	unsigned int loopSoundId;
-	unsigned char unknown88[0x90 - 0x88];  // solid, renderOptions
+	int solid;
+	unsigned char unknown8C[4];  // renderOptions
 	union
 	{
 		unsigned char hardlineTeam;        // un2.hardline.team; a script mover's killcam field of view
