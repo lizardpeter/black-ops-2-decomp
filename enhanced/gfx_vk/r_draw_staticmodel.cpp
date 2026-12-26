@@ -1,4 +1,4 @@
-// Vulkan static models. Each list shares an XSurface. Keep the Store's order and split at any resource change.
+// Static models in batches (Vulkan and Direct3D 12). Each list shares an XSurface. Keep the Store's order and split at any resource change.
 #define T6_SOURCE "gfx_d3d/r_draw_staticmodel.cpp"
 #if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
@@ -29,7 +29,7 @@ bool TryBatch(GfxCmdBufPrimState &prim, gfx::PassState *pass, const GfxStaticMod
               const unsigned short *indices, unsigned count, const float *ref, bool lit, unsigned indexCount)
 {
 	gfx::Constants allocation;
-	if (!gfx::AllocateConstants(pass->context, count * gfx::MODEL_BYTES, &allocation))
+	if (!gfx::AllocateConstants(pass->context, count * gfx::MODEL_RECORD, &allocation))
 		return false;
 	for (unsigned slot = 0; slot < 3; ++slot)
 	{
@@ -43,7 +43,7 @@ bool TryBatch(GfxCmdBufPrimState &prim, gfx::PassState *pass, const GfxStaticMod
 	for (unsigned i = 0; i < count; ++i)
 	{
 		SetModel(prim.constants[3], models[indices[i]], ref, lit);
-		__builtin_memcpy(out + i * gfx::MODEL_BYTES, prim.constants[3], gfx::MODEL_BYTES);
+		__builtin_memcpy(out + i * gfx::MODEL_RECORD, prim.constants[3], gfx::MODEL_BYTES);
 	}
 	prim.constantsDirty[3] = true;
 	R_VkSetDrawCamera(pass);

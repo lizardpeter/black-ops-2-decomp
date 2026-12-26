@@ -143,7 +143,7 @@ streaming budgets.
   ~1700 units/s²), while latching it means re-running movement prediction and its traces on the render thread every
   frame, a copy of the prediction state, and a visibility re-check when the camera crosses into another area.
 - **NVIDIA Reflex, AMD Anti-Lag 2, and a built-in mode for any GPU:** done in P0166 for the Vulkan build
-  (docs/low-latency.md). To try on real NVIDIA and AMD drivers. Intel's XeLL has no Vulkan interface.
+  (docs/low-latency.md). P0195 for Direct3D 12, with Intel's XeLL too (it has no Vulkan interface). To try on real drivers.
 - **Frames in flight (open):** BO2 pipelines frames across threads. The main thread builds frame N+1 while the render
   thread submits frame N (`R_ToggleSmpFrame`, `Sys_WakeRenderer` / `Sys_WaitRenderer`), and the GPU may queue
   more. Options:
@@ -241,7 +241,7 @@ that renderer's redirects, so nothing asks which renderer it is while drawing.
   - Shaders go in as the game ships them (shader model 4 DXBC), with b0-b3 as root constant buffer views and tables for
     t0-t15 and s0-s15. Checked on Microsoft's runtime by `tests/d3d12/shader_probe.cpp`
     (`.github/workflows/d3d12-renderer.yml`) and on vkd3d-proton.
-  - Intel XeLL, Reflex and Anti-Lag 2 have Direct3D 12 versions. No higher frame rate than Vulkan is expected.
+  - Batches of static models, Reflex, Anti-Lag 2 and Intel's XeLL: done (P0195). No higher frame rate than Vulkan is expected.
 - [x] **HDR** in every renderer (P0194, docs/hdr.md): the bright detail the game already draws, rolled off at the display's peak, the HUD
   and menus at a set white. Still to do: see it on a real HDR display.
 

@@ -164,6 +164,7 @@ CommandContext *RendererFrameContext(Renderer *renderer)
 		CollectReleasedTextures(&renderer->textures, finished);
 		CollectReleasedBuffers(&renderer->buffers, finished);
 		CollectReleasedQueries(&renderer->queries, finished);
+		CollectReleasedPipelines(&renderer->pipelines, &renderer->shaders, finished);
 	}
 	if (BeginContext(&renderer->immediate, device->frameNumber % FRAME_SLOTS, nullptr) == nullptr)
 	{

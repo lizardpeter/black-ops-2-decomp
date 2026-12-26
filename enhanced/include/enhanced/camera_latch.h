@@ -34,7 +34,7 @@ struct CameraLatchMatrices  // std140 in the vertex shaders
 static_assert(sizeof(CameraLatchMatrices) == 128, "dxbc_spirv.cpp's camera block");
 
 // The mouse's totals as the GPU reads them: one 16-byte store, checked, so half of one is never used.
-struct CameraLatchLive
+struct alignas(16) CameraLatchLive  // (the store wants the alignment)
 {
 	int x, y;
 	unsigned sequence, check;

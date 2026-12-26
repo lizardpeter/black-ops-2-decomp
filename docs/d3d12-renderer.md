@@ -35,9 +35,18 @@ Everything is chosen when compiling. No code asks which renderer it is.
   match, beside the Vulkan renderer's picture of the same.
 - Microsoft's runtime (WARP): every shader of the multiplayer and Tranzit zones.
 
+## Batches of static models, and pipelines that go (P0195)
+
+Vulkan draws a run of the same model as one instanced draw, with a variant of the vertex shader that it makes itself. The shaders
+here are the game's own and read one model's constants (cb3), so a batch is one binding of everything, then for each model
+its constants' address and its draw: two calls, with nothing looked up or compared between them. In a match on Aftermath about 270
+batches a frame cover 1,240 models.
+
+A pipeline is known by its shaders' and layout's ids, which are never given out twice, and not by handles or addresses, which
+are. When a map unloads, the pipelines of its shaders are destroyed in one sweep of the table, once the GPU has finished every
+frame that could have used them (`CollectReleasedPipelines`, B0410; Vulkan too). Leaving Aftermath destroys 175 of 311.
+
 ## Still to do
 
 - A real graphics card, and Microsoft's debug layer over whole frames.
-- Batches of static models (P0170's kind) are drawn one by one.
-- Reflex, Anti-Lag 2 and Intel XeLL (the built-in low latency mode works).
-- Pipelines of unloaded maps are kept until the game ends (B0410, the Vulkan renderer too).
+- Reflex, Anti-Lag 2 and XeLL on the vendors' real drivers (docs/low-latency.md; checked against stand-ins).

@@ -189,6 +189,8 @@ unsigned WantedMode(const gfx::Device *device)
 		return gfx::LATENCY_REFLEX;
 	if (gfx::LatencyHas(device, gfx::LATENCY_ANTI_LAG))
 		return gfx::LATENCY_ANTI_LAG;
+	if (gfx::LatencyHas(device, gfx::LATENCY_XELL))
+		return gfx::LATENCY_XELL;
 	return gfx::LATENCY_BUILT_IN;
 }
 
@@ -202,7 +204,7 @@ void R_VkInitLatency()
 	                                "by the CPU as the frame is submitted, 2 by the GPU as it starts drawing the scene");
 	r_lowLatency = _Dvar_RegisterInt("r_lowLatency", -1, -1, gfx::LATENCY_MODES - 1, 1,
 	                                 "Keep frames from waiting in the GPU's queue: -1 the best this GPU has, 0 off, 1 "
-	                                 "built-in (any GPU), 2 NVIDIA Reflex, 3 NVIDIA Reflex + Boost, 4 AMD Radeon Anti-Lag 2");
+	                                 "built-in (any GPU), 2 NVIDIA Reflex, 3 NVIDIA Reflex + Boost, 4 AMD Radeon Anti-Lag 2, 5 Intel Xe Low Latency");
 	// what the menu offers: each mode this GPU has, by its number
 	char modes[2 * gfx::LATENCY_MODES + 1];
 	int length = 0;
@@ -256,7 +258,7 @@ void R_VkFrameStart()
 	gfx::LatencySetMode(device, mode);
 	if (mode != s_reported)
 	{
-		static const char *const names[gfx::LATENCY_MODES] = {"off", "built-in", "NVIDIA Reflex", "NVIDIA Reflex + Boost", "AMD Radeon Anti-Lag 2"};
+		static const char *const names[gfx::LATENCY_MODES] = {"off", "built-in", "NVIDIA Reflex", "NVIDIA Reflex + Boost", "AMD Radeon Anti-Lag 2", "Intel Xe Low Latency"};
 		s_reported = mode;
 		R_VkLogLine("low latency mode: ", names[mode]);
 	}

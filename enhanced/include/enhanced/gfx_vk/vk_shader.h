@@ -49,6 +49,7 @@ bool ReadInputSignature(const void *dxbc, size_t size, SignatureElement *element
 
 struct Shader
 {
+	uint64_t id;               // never given to another shader (PoolId): a pipeline is known by it, not by a handle or address
 	ShaderHandle module;
 	ShaderHandle modelModule;  // optional vertex variant, indexed by InstanceIndex
 	ShaderInterface info;
@@ -78,6 +79,10 @@ struct ShaderStore
 	uint32_t freeLayouts[LAYOUT_POOL_SIZE];
 	uint32_t freeLayoutCount;
 	uint32_t failures;         // shaders that could not be compiled
+	uint64_t lastId;           // counts the ids given (PoolId)
+	uint32_t releases;         // shaders and layouts released, and how many of them the pipelines were last swept for
+	uint32_t swept;
+	uint32_t releaseFrame;     // the frame being recorded at the last release
 };
 
 // `arena`/`arenaSize`: memory for the compiler (16 MiB holds any of the game's shaders).
@@ -88,7 +93,8 @@ void DestroyShaderStore(ShaderStore *store);
 // Compiles a zone's shader and makes its module. Null, with a message naming what the compiler stopped at, when it
 // can't be compiled or is not the stage expected.
 Shader *CreateEngineShader(ShaderStore *store, const void *dxbc, size_t size, ShaderStage stage);
-// A shader module may go at once: pipelines made from it keep their own copy.
+// The shader itself may go at once: pipelines made from it keep their own copy. The pipelines go with
+// CollectReleasedPipelines.
 void ReleaseEngineShader(ShaderStore *store, Shader *shader);
 
 // The attribute table for `elements` against the vertex shader, or false where CreateInputLayout would fail (a shader
@@ -97,6 +103,18 @@ bool BuildVertexLayout(const VertexElement *elements, uint32_t count, const Shad
 // The same into a pooled table: null on failure or when the pool is empty.
 VertexLayout *CreateEngineVertexLayout(ShaderStore *store, const VertexElement *elements, uint32_t count, const Shader *vertexShader);
 void ReleaseEngineVertexLayout(ShaderStore *store, VertexLayout *layout);
+
+// An id for the object in `slot` of a pool: the slot below, a count that never repeats above. So whether the object an id
+// was given to is still there is one look at its slot.
+enum : uint32_t { POOL_ID_SLOT_BITS = 14 };
+static_assert(SHADER_POOL_SIZE == 1u << POOL_ID_SLOT_BITS && LAYOUT_POOL_SIZE == 1u << POOL_ID_SLOT_BITS, "a slot fits its id");
+// The pipeline of a vertex shader's instanced variant has the shader's id with this
+enum : uint64_t { MODEL_VARIANT_ID = 1ull << 63 };
+
+// Destroys the pipelines of shaders and layouts that have been released, once the GPU has finished every frame that could
+// have drawn with them (all up to `finished`). Called once a frame: it looks through the table only after a release,
+// two frames after the last of them, so a map that unloads costs one sweep. How many went.
+uint32_t CollectReleasedPipelines(PipelineTable *table, ShaderStore *store, uint32_t finished);
 
 }  // namespace gfx
 #endif  // T6_EXPLICIT

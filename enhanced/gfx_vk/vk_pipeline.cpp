@@ -440,23 +440,6 @@ bool CreatePipeline(PipelineCache *cache, const PipelineLayout *layout, const Pi
 	return device->vk.CreateGraphicsPipelines(device->handle, cache != nullptr ? cache->handle : VK_NULL_HANDLE, 1, &info, nullptr, pipeline) == VK_SUCCESS;
 }
 
-namespace {
-
-struct TableLock
-{
-	volatile int *flag;
-	explicit TableLock(volatile int *f) : flag(f)
-	{
-		while (__atomic_exchange_n(flag, 1, __ATOMIC_ACQUIRE) != 0)
-		{
-			while (__atomic_load_n(flag, __ATOMIC_RELAXED) != 0)
-			{
-			}
-		}
-	}
-	~TableLock() { __atomic_store_n(flag, 0, __ATOMIC_RELEASE); }
-};
-
 // The description's bytes that select the pipeline (PipelineDesc is all plain values with no padding but at the end
 // of PassFormats, which is zeroed by whoever fills it).
 uint64_t HashDesc(const PipelineDesc *desc)
@@ -468,12 +451,17 @@ uint64_t HashDesc(const PipelineDesc *desc)
 	return hash;
 }
 
-bool SameDesc(const PipelineDesc *a, const PipelineDesc *b)
+static bool SameDesc(const PipelineDesc *a, const PipelineDesc *b)
 {
 	return memcmp(a, b, sizeof(*a)) == 0;
 }
 
-}  // namespace
+void DestroyTablePipeline(PipelineTable *table, PipelineEntry *entry)
+{
+	const Device *device = table->layout->device;
+	if (entry->pipeline != VK_NULL_HANDLE)
+		device->vk.DestroyPipeline(device->handle, entry->pipeline, nullptr);
+}
 
 void InitPipelineTable(PipelineTable *table, PipelineCache *cache, PipelineLayout *layout)
 {
@@ -495,7 +483,7 @@ void DestroyPipelineTable(PipelineTable *table)
 
 VkPipeline GetPipeline(PipelineTable *table, const PipelineDesc *desc)
 {
-	TableLock lock(&table->lock);
+	Lock lock(&table->lock);
 	uint32_t index = static_cast<uint32_t>(HashDesc(desc)) & (PIPELINE_TABLE_SIZE - 1);
 	for (uint32_t probe = 0; probe < PIPELINE_TABLE_SIZE; ++probe, index = (index + 1) & (PIPELINE_TABLE_SIZE - 1))
 	{

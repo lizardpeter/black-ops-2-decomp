@@ -289,6 +289,7 @@ bool CreateDevice(Device *device, const Host *host)
 	    !CreateDescriptors(device, DESCRIPTOR_COLOR, D3D12_DESCRIPTOR_HEAP_TYPE_RTV, 2048, false) ||
 	    !CreateDescriptors(device, DESCRIPTOR_DEPTH, D3D12_DESCRIPTOR_HEAP_TYPE_DSV, 1024, false))
 		return Fail(device, "Direct3D 12: the descriptor heaps could not be made");
+	CreateLatency(device);
 	return true;
 }
 
@@ -296,6 +297,7 @@ void DestroyDevice(Device *device)
 {
 	if (device->queue != nullptr && device->fence != nullptr)
 		WaitDeviceIdle(device);
+	DestroyLatency(device);
 	DestroySwapchain(device);
 	CloseEvents();
 	for (DescriptorHeap &heap : device->descriptors)
@@ -472,7 +474,11 @@ FrameStatus EndFrame(Device *device, const Commands *commands, uint32_t commandC
 	}
 	Latency &latency = device->latency;
 	const uint64_t value = latency.submitted + 1;
+	if (latency.drawn <= latency.presented)
+		latency.drawn = 0;  // presented already (a frame drawn again): this one goes without a number
+	LatencyMark(device, latency.drawn, LATENCY_SUBMIT_START);
 	SubmitToQueue(device, count, lists, device->fence, value);
+	LatencyMark(device, latency.drawn, LATENCY_SUBMIT_END);
 	device->frames[device->frameNumber % FRAME_SLOTS].finished = value;
 	++device->frameNumber;
 	__atomic_store_n(&latency.submitted, value, __ATOMIC_RELEASE);
@@ -482,6 +488,9 @@ FrameStatus EndFrame(Device *device, const Commands *commands, uint32_t commandC
 	device->imageHeld = !present;
 	if (!present)
 		return FRAME_OK;
+	if (latency.drawn != 0)
+		latency.presented = latency.drawn;
+	LatencyMark(device, latency.drawn, LATENCY_PRESENT_START);
 	if (latency.onPresent != nullptr)
 		latency.onPresent(false);
 	const UINT flags = !swapchain.vsync && device->tearing && !device->exclusiveHeld ? DXGI_PRESENT_TEARING : 0u;
@@ -492,6 +501,7 @@ FrameStatus EndFrame(Device *device, const Commands *commands, uint32_t commandC
 	}
 	if (latency.onPresent != nullptr)
 		latency.onPresent(true);
+	LatencyMark(device, latency.drawn, LATENCY_PRESENT_END);
 	latency.drawn = 0;
 	if (FAILED(result))
 	{
@@ -532,17 +542,6 @@ bool WaitFrame(Device *device, uint32_t frame)
 	if (age == 0 || age > 0x80000000u)
 		return false;
 	return age > FRAME_SLOTS || WaitForFence(device->fence, device->frames[frame % FRAME_SLOTS].finished);
-}
-
-bool LatencyHas(const Device *, uint32_t mode)
-{
-	return mode == LATENCY_OFF || mode == LATENCY_BUILT_IN;
-}
-
-void LatencySetMode(Device *device, uint32_t mode)
-{
-	if (LatencyHas(device, mode))
-		device->latency.mode = mode;
 }
 
 bool LatencyWaitFinished(const Device *device, uint64_t count, uint64_t timeout)

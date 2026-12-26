@@ -242,6 +242,8 @@ typedef const wchar_t *LPCWSTR;
 typedef struct _SECURITY_ATTRIBUTES { DWORD nLength; void *lpSecurityDescriptor; BOOL bInheritHandle; } SECURITY_ATTRIBUTES;
 typedef void (WINAPI *FARPROC)();  // only ever cast to the real function's type (src/win32/win_gdk.cpp declares it so)
 WINBASEAPI HMODULE WINAPI LoadLibraryA(const char *lpLibFileName);
+WINBASEAPI DWORD WINAPI GetModuleFileNameA(HMODULE hModule, char *lpFilename, DWORD nSize);
+WINBASEAPI HMODULE WINAPI LoadLibraryExA(const char *lpLibFileName, HANDLE hFile, DWORD dwFlags);
 WINBASEAPI FARPROC WINAPI GetProcAddress(HMODULE hModule, const char *lpProcName);
 WINBASEAPI DWORD WINAPI GetModuleFileNameW(HINSTANCE hModule, wchar_t *lpFilename, DWORD nSize);
 #define GENERIC_WRITE 0x40000000
