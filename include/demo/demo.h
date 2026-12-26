@@ -534,6 +534,7 @@ struct demoFileBuffer_t
 
 
 void Demo_Frame(int msec, int scaledMsec);
+void Demo_End(bool endFlag);
 #endif
 // glass/glass_client.cpp: the Store's copy takes an unused first argument, as GlassesClient_ParseSnapshot does
 void GlassCl_WriteDemoSnapshot(int unused, msg_t *msg);

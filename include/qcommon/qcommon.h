@@ -36,7 +36,9 @@ enum ClientNum_t
 struct alignas(8) clientState_s  // 8-aligned: it holds 64-bit fields (demoSnapshotData.client at 0x6F598)
 {
 	int clientIndex;  // ClientNum_t (9999 ends a frame's list in the parse ring)
-	unsigned char unknown4[0x120 - 4];  // team .. (the rest of the client's state)
+	int team;  // team_t
+	int ffaTeam;  // ffa_team_t
+	unsigned char unknownC[0x120 - 0xC];
 };
 static_assert(sizeof(clientState_s) == 0x120, "clientState_s");
 
