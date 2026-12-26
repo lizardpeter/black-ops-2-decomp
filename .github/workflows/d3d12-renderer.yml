@@ -45,6 +45,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Texture root binding masks and null views
+        run: g++ -std=c++17 -Wall -Wextra -Werror -O2 -I. tests/d3d12/draw_textures.cpp -o /tmp/draw_textures && /tmp/draw_textures
       - uses: ./.github/actions/llvm
       - uses: actions/setup-python@v5
         with:

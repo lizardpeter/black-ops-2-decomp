@@ -5,6 +5,7 @@
 #include "enhanced/gfx_dx12/mips_dxbc.h"
 
 #include "../simd_draw.h"
+#include "draw_textures.h"
 #include <string.h>
 
 namespace gfx {
@@ -354,6 +355,9 @@ Commands BindDraw(PassState *state, PipelineTable *pipelines, DrawTopology topol
 	DrawStats &stats = state->stats;
 	++stats.attempts;
 	const bool fresh = bound.table != pipelines;
+	const auto bindTexture = [&](unsigned i, ViewHandle view) {
+		commands->SetGraphicsRootDescriptorTable(ROOT_TEXTURES + i, GpuDescriptor(device, view));
+	};
 	const auto setConstants = [&](uint32_t parameter, D3D12_GPU_VIRTUAL_ADDRESS address) {
 		if (bound.constants[parameter] == address)
 			return;
@@ -368,11 +372,7 @@ Commands BindDraw(PassState *state, PipelineTable *pipelines, DrawTopology topol
 		// every parameter something to read, whether or not a shader declares it
 		for (uint32_t i = 0; i < ROOT_TEXTURES; ++i)
 			setConstants(i, layout->latch->zeros.address);
-		for (uint32_t i = 0; i < PIPELINE_TEXTURES; ++i)
-		{
-			commands->SetGraphicsRootDescriptorTable(ROOT_TEXTURES + i, GpuDescriptor(device, layout->empty[0]));
-			bound.textures[i] = layout->empty[0];
-		}
+		BindDrawTextures<true>(bound.textures, state->textures, layout->empty, state->pixelShader, bindTexture);
 		for (uint32_t i = 0; i < PIPELINE_SAMPLERS; ++i)
 		{
 			commands->SetGraphicsRootDescriptorTable(ROOT_SAMPLERS + i, GpuDescriptor(device, layout->samplers->unique[state->samplers[i]]));
@@ -465,20 +465,9 @@ Commands BindDraw(PassState *state, PipelineTable *pipelines, DrawTopology topol
 		setConstants(ROOT_VERTEX_CONSTANTS + i, vertex);
 		setConstants(ROOT_PIXEL_CONSTANTS + i, address);
 	}
-	if (state->pixelShader != nullptr)
+	if (!fresh && state->pixelShader != nullptr)
 	{
-		// only what the shader declares: anything else it can't read
-		const ShaderInterface &info = state->pixelShader->info;
-		for (uint32_t bits = info.textures & 0xFFFFu; bits != 0; bits &= bits - 1)
-		{
-			const uint32_t i = static_cast<uint32_t>(__builtin_ctz(bits));
-			const Image *texture = state->textures[i];
-			const ViewHandle view = texture != nullptr && texture->view != 0 ? texture->view : layout->empty[info.textureDim[i] < 7 ? info.textureDim[i] : 0];
-			if (bound.textures[i] == view)
-				continue;
-			commands->SetGraphicsRootDescriptorTable(ROOT_TEXTURES + i, GpuDescriptor(device, view));
-			bound.textures[i] = view;
-		}
+		BindDrawTextures<false>(bound.textures, state->textures, layout->empty, state->pixelShader, bindTexture);
 		for (unsigned changed = ChangedSamplers(bound.samplers, state->samplers); changed; changed &= changed - 1)
 		{
 			const unsigned i = __builtin_ctz(changed);
