@@ -98,7 +98,7 @@ def after_wait(mu):
 # (type 1 at +0x18, the value at +0x20, as the Store's Dvar_GetBool 14046B910 reads them) with the value DVARS gives.
 # These checks keep the original's overlap of the main and render threads (r_renderOverlap 1) and no timing;
 # test_onecpu.py covers the rest. The DLL caches the pointers, so each setup clears them (reset_dvars).
-DVARS = {"r_renderOverlap": 1, "com_frameTiming": 0}
+DVARS = {"r_renderOverlap": 1, "com_frameTiming": 0, "com_submillisecondFrames": 0, "cl_fixedMovement": 1}
 DVAR_FAKES = 0x31000000 + 0x1F8000  # in the harness's OBJECTS region
 
 
@@ -253,6 +253,34 @@ def check_rest_of_frame_is_the_original(ctx):
     assert ran > 100, ran
 
 
+def check_subframe_guards(ctx):
+    """A due QPC deadline alone must never run an extra game tick."""
+    ctx.imports(IMPORTS)
+    fk, ob = ctx.hooks(FAKES), ctx.hooks(cf.SEEN_ALL)
+    for guard in ("none", "cap", "server", "loading", "demo", "dedicated", "migration", "fixed", "off"):
+        p = base_params(1000 if guard == "cap" else 0, 5000, 5_000_500)
+        p.update(mode=8 if guard == "loading" else 10, demoState=2 if guard == "demo" else 0,
+                 clientFpsLimit=250 if guard == "server" else 0, dedicated=int(guard == "dedicated"), ded=0)
+        base = setup_for(ctx, p, 0, 1, 1)
+        dll = _map(ctx)
+
+        def setup(w):
+            base(w)
+            w.u32(cf.G["store_140E61798"] + 8, int(guard == "migration"))
+            for name, value in (("com_submillisecondFrames", guard != "off"), ("cl_fixedMovement", guard != "fixed")):
+                ptr = DVAR_FAKES + 0x40 * sorted(DVARS).index(name)
+                w.u64(dll[name], ptr)
+                w.u8(ptr + 0x18, 1)
+                w.u8(ptr + 0x20, int(value))
+
+        got = ctx.m.call(ctx.enhanced("Com_Frame_Try_Block_Function"), [], "void", setup, fk, ob)
+        assert not isinstance(got[0], str), (guard, got[0])
+        if guard == "none":
+            assert "end" not in T and T["us"] < 5_001_000, T
+        else:
+            assert T["end"] >= 5_001_000, (guard, T)
+
+
 def check_rollover(ctx):
     ctx.imports(IMPORTS)
     fk, ob = ctx.hooks(FAKES), ctx.hooks(cf.SEEN_ALL)
@@ -268,4 +296,4 @@ def check_rollover(ctx):
             assert struct.unpack("<i", raw)[0] == (index + 1) % 3
 
 
-CHECKS = [check_rollover, check_wait_ends_at_its_deadline, check_rest_of_frame_is_the_original]
+CHECKS = [check_subframe_guards, check_rollover, check_wait_ends_at_its_deadline, check_rest_of_frame_is_the_original]

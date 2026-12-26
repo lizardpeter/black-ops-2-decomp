@@ -30,7 +30,7 @@ THREAD_ID = at(0x14406FBF0)
 COMPLETED_HANDLE = 0xE0E0
 
 
-def frame_order(ctx, overlap, dedicated, real_wait, completed_results=()):
+def frame_order(ctx, overlap, dedicated, real_wait, completed_results=(), subframe=False):
     """One enhanced frame: the order of the renderer wait, the display wait, the event loops, input and the screen."""
     v = lat.dll_vars(ctx)
     order = []
@@ -51,6 +51,13 @@ def frame_order(ctx, overlap, dedicated, real_wait, completed_results=()):
     fakes = dict(fp.FAKES, Com_EventLoop=lambda mu: (order.append("events"), fp.event_loop(mu))[0],
                  IN_Frame=lambda mu: order.append("IN_Frame"), SCR_UpdateScreen=lambda mu: order.append("screen"),
                  sub_1405B5DB0=lambda mu: order.append("client"))
+    if subframe:
+        def screen(mu):
+            values = struct.unpack("<ifii", bytes(mu.mem_read(cf.G["cls"] + 0x150, 16)))
+            assert values == (0, 0.0, 1000, 0), values
+            order.append("screen")
+        fakes.update(SCR_UpdateScreen=screen, SV_Frame=lambda mu: order.append("server"),
+                     Demo_Frame=lambda mu: order.append("demo"))
     if not real_wait:
         fakes["Sys_WaitRenderer"] = lambda mu: (order.append("renderer"), 0)[1]
     fk, ob = ctx.hooks(fakes), ctx.hooks(cf.SEEN_ALL)
@@ -58,10 +65,19 @@ def frame_order(ctx, overlap, dedicated, real_wait, completed_results=()):
     try:
         p = fp.base_params(144, 4999, 5_000_777)
         p.update(dedicated=dedicated, notFirst=1, inputUpdated=0)
+        if subframe:
+            fp.DVARS["com_submillisecondFrames"] = 1
+            p.update(maxfps=(6, 0), frameTime=5000, mode=10, demoState=0, ded=0, index=17)
         base = fp.setup_for(ctx, p, 0, 1, 1)
 
         def setup(w):
             base(w)
+            if subframe:
+                ptr = fp.DVAR_FAKES + 0x40 * sorted(fp.DVARS).index("com_submillisecondFrames")
+                w.u64(_map(ctx)["com_submillisecondFrames"], ptr)
+                w.u8(ptr + 0x18, 1)
+                w.u8(ptr + 0x20, 1)
+                w.u32(cf.G["store_140E61798"] + 8, 0)  # clientUIActive_t.migrationState
             w.write(v["s_frameLatencyWaitable"], struct.pack("<Q", lat.WAITABLE_HANDLE))
             w.write(v["s_presentCount"], struct.pack("<ii", 4, 3))  # one present to wait for
             w.write(TLS_BLOCK + 0x3C, struct.pack("<I", 0x111))      # this thread is the main thread
@@ -69,9 +85,17 @@ def frame_order(ctx, overlap, dedicated, real_wait, completed_results=()):
             w.write(RENDER_COMPLETED, struct.pack("<Q", COMPLETED_HANDLE))
         got = ctx.m.call(ctx.enhanced("Com_Frame_Try_Block_Function"), [], "void", setup, fk, ob)
     finally:
-        fp.DVARS.update(r_renderOverlap=1, com_frameTiming=0)
+        fp.DVARS.update(r_renderOverlap=1, com_frameTiming=0, com_submillisecondFrames=0)
     assert not isinstance(got[0], str), got[0]
+    if subframe:
+        assert fp.read(got[2], cf.G["com_lastFrameIndex"], 4, struct.pack("<i", 17)) == struct.pack("<i", 17)
     return order
+
+
+def check_subframe_order(ctx):
+    for overlap in (0, 1):
+        order = frame_order(ctx, overlap, 0, False, subframe=True)
+        assert order == ["events"] + ([] if overlap else ["renderer"]) + ["display", "events", "screen"], order
 
 
 def check_frame_waits_for_the_renderer_before_input(ctx):
@@ -412,6 +436,6 @@ def check_timing_add(ctx):
         assert not others, k
 
 
-CHECKS = [check_frame_waits_for_the_renderer_before_input, check_renderer_wait_is_on_render_completed,
+CHECKS = [check_subframe_order, check_frame_waits_for_the_renderer_before_input, check_renderer_wait_is_on_render_completed,
           check_handoff_is_the_original_when_untimed, check_timing_add, check_timing_lines, check_load_intervals,
           check_timing_opens_its_log_once, check_timing_turns_on_and_off]

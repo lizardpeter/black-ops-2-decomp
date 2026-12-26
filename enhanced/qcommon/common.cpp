@@ -9,8 +9,8 @@
 // - the wait sleeps on a high-resolution waitable timer and finishes with a short spin, so it ends within a few
 //   microseconds of its deadline, without a busy CPU for most of it;
 // - the event loop still runs at least once a millisecond while waiting, as before, and once more when it ends;
-// - a frame still lasts at least until the game's millisecond clock moves (the engine counts whole milliseconds), so
-//   the frame rate stays at most 1000.
+// - by default the millisecond clock must advance. Optional MP/ZM subframes use the same
+//   display and renderer waits without advancing the simulation or its averaging history.
 // P0007: before the client's second event loop (keys) and its screen (mouse, commands), the frame waits until the
 // display has room for it (R_WaitForFrameLatency, enhanced/gfx_d3d/r_init.cpp), so its input is read as late as the
 // queue allows rather than up to a frame early.
@@ -36,6 +36,11 @@
 #include "t6_static.h"
 #include "win32/win_shared.h"
 
+#ifndef T6_STORE_SP
+#include "demo/demo.h"
+#include "enhanced/fixed_movement.h"
+#include "universal/dvar.h"
+#endif
 #include <windows.h>
 
 T6_STATIC int com_lastFrameIndex T6_AT("", "com_lastFrameIndex");
@@ -85,8 +90,32 @@ static void Com_SleepTicks(long long ticks)
 		;
 }
 
+#ifndef T6_STORE_SP
+
+extern const dvar_t *com_dedicated;
+static const dvar_t *com_submillisecondFrames;
+
+// Only consider a second screen update if the QPC deadline is already due in this
+// millisecond. Keep dedicated servers, Theater, migration, menus and loading on whole
+// ticks. Campaign has a different client layout and no verified P0095 command path.
+static void Com_RegisterSubframes()
+{
+	if (!com_submillisecondFrames)
+		com_submillisecondFrames = _Dvar_RegisterBool("com_submillisecondFrames", false, 0,
+		    "Experimental: allow extra MP/ZM screen frames between game ticks with fixed movement");
+}
+
+static bool Com_CanDrawSubframe()
+{
+	return com_submillisecondFrames && Dvar_GetBool(com_submillisecondFrames) && !Dvar_GetInt(com_dedicated) &&
+	       CL_GetLocalClientConnectionState(LOCAL_CLIENT_0) == CA_ACTIVE &&
+	       CL_GetLocalClientMigrationState(LOCAL_CLIENT_0) == CMSTATE_INACTIVE &&
+	       !Demo_IsPlaying() && CL_FixedMovement();
+}
+#endif
+
 // src: Com_FrameWait. Enhanced: the cadence and the precise wait (see the top of this file). Returns the frame's msec
-// on the game's millisecond clock (at least 1) and sets com_frameTime, as the original.
+// on the game's millisecond clock and sets com_frameTime. Zero is reserved for an extra screen update.
 int Com_FrameWaitPrecise(int maxFps)
 {
 	if (!s_qpcFrequency)
@@ -101,6 +130,9 @@ int Com_FrameWaitPrecise(int maxFps)
 	// Switching to uncapped must not serve out the previous cap's outstanding deadline.
 	if (!period)
 		s_nextFrame = 0;
+#ifndef T6_STORE_SP
+	bool canTrySubframe = maxFps == 0 || maxFps > 1000;
+#endif
 	for (;;)
 	{
 		Com_EventLoop();
@@ -110,7 +142,15 @@ int Com_FrameWaitPrecise(int maxFps)
 			com_frameTime = now;  // clock reset, not a forward wrap
 		int msec = elapsed <= 0x7fffffffu ? (int)elapsed : 0;
 		long long qpc = Com_Qpc();
-		if (msec >= 1 && qpc >= s_nextFrame)
+		bool ready = msec >= 1;
+#ifndef T6_STORE_SP
+		if (canTrySubframe && !elapsed && qpc >= s_nextFrame)
+		{
+			ready = Com_CanDrawSubframe();
+			canTrySubframe = false;  // no repeated checks while waiting for this tick
+		}
+#endif
+		if (ready && qpc >= s_nextFrame)
 		{
 			// the next frame one period after this one was due, unless this one is more than a period late
 			s_nextFrame = period && qpc - s_nextFrame < period ? s_nextFrame + period : qpc + period;
@@ -133,7 +173,6 @@ int Com_FrameWaitPrecise(int maxFps)
 void Content_UpdateUnreleasedPack();  // P0150, enhanced/qcommon/content_store.cpp
 #endif
 
-#include "universal/dvar.h"
 #include "universal/win_common.h"
 #include "win32/win_gamepad.h"
 #include "win32/win_local.h"
@@ -215,6 +254,41 @@ static void Com_FrameClientEnhanced(int msec)
 	}
 }
 
+static void Com_WaitForClient()
+{
+	if (!R_RenderOverlap())  // P0009
+	{
+		long long start = FrameTiming_Now();
+		Sys_WaitRenderer();
+		FrameTiming_Add(FRAME_TIMING_WAIT_RENDERER, start);
+	}
+	long long start = FrameTiming_Now();
+	R_WaitForFrameLatency();  // P0007
+#ifdef T6_EXPLICIT
+	R_VkFrameStart();  // P0166: the low latency modes' wait (the Vulkan renderer's, in place of P0007's)
+#endif
+	FrameTiming_Add(FRAME_TIMING_WAIT_DISPLAY, start);
+}
+
+// Keep the late input pump and the normal screen path (including late latch). Never
+// pass zero to Com_FrameAfterWait: it would turn the zero into a simulation millisecond.
+// P0095 retains presses between full steps and replaces the partial prediction.
+static void Com_DrawSubframe()
+{
+	Com_WaitForClient();
+	Com_EventLoop();
+	if (!Com_CanDrawSubframe())
+		return;  // the event pump may have disconnected or started a migration
+	const int frame = cls.frametime, real = cls.realFrametime;
+	const float base = cls.frametime_base;
+	cls.frametime = cls.realFrametime = 0;
+	cls.frametime_base = 0.0f;
+	SCR_UpdateScreen();
+	cls.frametime = frame;
+	cls.realFrametime = real;
+	cls.frametime_base = base;
+}
+
 // src: Store 1403A4010 Com_Frame_Try_Block_Function. Enhanced: the wait (Com_FrameWaitPrecise), and before the client
 // reads its input the wait for the render thread (P0009) and the frame-latency wait (P0007); the stage timing.
 void Com_Frame_Try_Block_Function()
@@ -236,26 +310,23 @@ void Com_Frame_Try_Block_Function()
 		if (!minMsec)
 			minMsec = 1;
 	}
+	int msec = Com_FrameWaitPrecise(maxFps);
+	long long frameStart = FrameTiming_Now();
+	if (!msec)
+	{
+		Com_DrawSubframe();
+		FrameTiming_Add(FRAME_TIMING_MAIN_FRAME, frameStart);
+		FrameTiming_EndFrame();
+		Renderer_FrameDone();
+		return;
+	}
 	int index = (int)((unsigned)com_lastFrameIndex % 3u);
 	// B0904: restart at the same phase before signed overflow (2147483646 % 3 == 0).
 	com_lastFrameIndex = (unsigned)com_lastFrameIndex >= 2147483645u ? (index + 1) % 3 : com_lastFrameIndex + 1;
-	int msec = Com_FrameWaitPrecise(maxFps);
-	long long frameStart = FrameTiming_Now();
 	int clientMsec;
 	if (Com_FrameAfterWait(localClientNum, minMsec, index, msec, &clientMsec))
 	{
-		if (!R_RenderOverlap())  // P0009
-		{
-			long long start = FrameTiming_Now();
-			Sys_WaitRenderer();
-			FrameTiming_Add(FRAME_TIMING_WAIT_RENDERER, start);
-		}
-		long long start = FrameTiming_Now();
-		R_WaitForFrameLatency();  // P0007
-#ifdef T6_EXPLICIT
-		R_VkFrameStart();  // P0166: the low latency modes' wait (the Vulkan renderer's, in place of P0007's)
-#endif
-		FrameTiming_Add(FRAME_TIMING_WAIT_DISPLAY, start);
+		Com_WaitForClient();
 		Com_FrameClientEnhanced(clientMsec);
 	}
 	FrameTiming_Add(FRAME_TIMING_MAIN_FRAME, frameStart);
@@ -307,6 +378,7 @@ void Com_ExecStartupConfigs(LocalClientNum_t localClientNum, const char *configF
 	Cbuf_AddText(localClientNum, va("updateMustHaveBindings\n"));
 	Renderer_RegisterChoice();  // P0191, before the mode-specific settings file is executed
 #ifndef T6_STORE_SP  // no names, snapshots, Theater or unlocks in the campaign
+	Com_RegisterSubframes();
 	OfflinePlayerName_Register();  // P0025, so the file can set it
 	SV_SnapshotRate_Register();  // P0060, likewise
 	OnlineService_Register();  // P0167, likewise
