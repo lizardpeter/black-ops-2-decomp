@@ -8,7 +8,8 @@ import replay
 
 ENTRIES = [(0x57B8F0, "jsonWriter::beginObject"), (0x57B960, "jsonWriter::terminate"),
            (0x57BA00, "jsonWriter::checkJSON"), (0x57BA80, "eventAccumulator::validConfig"),
-           (0x57BB00, "eventAccumulator::writeCategoryValue")]
+           (0x57BB00, "eventAccumulator::writeCategoryValue"),
+           (0x57BC20, "eventAccumulator::endMatch"), (0x57BD80, "eventAccumulator::endCategory")]
 FUNCTIONS = [("t6mp_msstore", f"{0x140000000 + addr:X}", name) for addr, name in ENTRIES]
 
 
@@ -20,8 +21,11 @@ def main(exe):
         replay.hook(mem, 0x471EC0, C.cast(lib.PrintHook, C.c_void_p).value)
         replay.hook(mem, 0x472000, C.cast(lib.PrefixHook, C.c_void_p).value)
         replay.set_pointer(mem, 0x8A7DC0, C.cast(lib.AtoiHook, C.c_void_p).value)
+        replay.hook(mem, 0x870A4E, C.cast(lib.ClearHook, C.c_void_p).value)
+        replay.hook(mem, 0x870AA2, C.cast(lib.CopyHook, C.c_void_p).value)
+        replay.set_pointer(mem, 0x2581748, 0)
         mem[0x8706C0:0x8706C1] = b"\xc3"  # __chkstk
-        buf, log, dvar = C.create_string_buffer(160), C.create_string_buffer(128), C.create_string_buffer(96)
+        buf, log, dvar = C.create_string_buffer(4160), C.create_string_buffer(128), C.create_string_buffer(96)
         addr = C.addressof(buf)
         cases = 0
 
@@ -42,9 +46,12 @@ def main(exe):
                 struct.pack_into("<Qi4xQQiii???", log, 8, 0 if null else addr, size, addr + pos, addr + end,
                                  depth, 1, 2, empty, ok, True)
                 struct.pack_into("<Qi", log, 0x70, ident, event)
+                if op in (5, 6):
+                    buf[:len(text) + 1] = text + b"\0"
+                    struct.pack_into("<QQi", log, 0x50 if op == 5 else 0x38, addr, 0, arg)
                 ret = lib.WriterRun(fn, op, log, dvar_ptr, text, arg, allow)
                 results.append((ret, log.raw, buf.raw))
-            assert results[0] == results[1], (ENTRIES[op], cases, results)
+            assert results[0] == results[1], (ENTRIES[op], cases, text[:30] if text else None, depth, ok, pos)
             cases += 1
             return results[0][0]
 
@@ -64,6 +71,13 @@ def main(exe):
             check(4, text=text, empty=empty, arg=count, pos=pos)
         for changes in (dict(allow=False), dict(ok=False), dict(disable=True), dict(ident=0)):
             check(4, arg=1, **changes)
+        for op, text, ok, items, room in itertools.product(
+                (5, 6), (b"", b"{", b'{"k":2', b',{"k":2', b',', b'{"k":', b"x", b"{}",
+                         b'{"k":"' + b"x" * 4086 + b'"', b'{"k":"' + b"x" * 4087 + b'"'),
+                (True, False), (0, 1), (0, 8)):
+            for extra in (0, 1, 2):
+                check(op, text=text, ok=ok, arg=items, depth=op - 4 + extra, pos=len(text),
+                      size=len(text) + room)
         print(f"{cases} event writer cases passed")
 
 

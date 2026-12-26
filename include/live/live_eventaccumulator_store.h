@@ -9,6 +9,13 @@ struct segment
 	char *startPos;
 	char *endPos;
 	int numItems;
+
+	bool hasData() const { return startPos && endPos && endPos > startPos; }
+	void clear()
+	{
+		startPos = endPos = nullptr;
+		numItems = 0;
+	}
 };
 
 struct jsonWriter
@@ -63,6 +70,7 @@ struct eventAccumulator
 	bool validConfig();
 	void writeCategoryValue(char *strValue, bool isNameValuePair, bool checkDvarAllowedWrite);
 	void endMatch();
+	void endCategory();
 	bool canFlush();
 	bool flush();
 	void startMatch();

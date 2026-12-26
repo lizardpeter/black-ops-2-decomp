@@ -5,10 +5,15 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #define MS __attribute__((ms_abi))
 
 const dvar_t *g_disablePostMatchEvents;
+const dvar_t *g_postMatchEvent_WriteEmptyMatch;
+
+extern "C" MS void *ClearHook(void *out, int byte, size_t size) { return memset(out, byte, size); }
+extern "C" MS void *CopyHook(void *out, const void *src, size_t size) { return memcpy(out, src, size); }
 
 extern "C" MS int PrintHook(char *out, int size, const char *format, const char *text)
 {
@@ -50,6 +55,7 @@ extern "C" MS int AtoiHook(const char *value)
 extern "C" int WriterRun(void *fn, int op, eventAccumulator *log, const dvar_t *disable, char *text, int arg, bool allow)
 {
 	g_disablePostMatchEvents = disable;
+	g_postMatchEvent_WriteEmptyMatch = nullptr;
 	jsonWriter &w = log->writer;
 	switch (op)
 	{
@@ -74,6 +80,15 @@ extern "C" int WriterRun(void *fn, int op, eventAccumulator *log, const dvar_t *
 			((void (MS *)(eventAccumulator *, char *, bool, bool))fn)(log, text, arg, allow);
 		else
 			log->writeCategoryValue(text, arg, allow);
+		break;
+	case 5:
+	case 6:
+		if (fn)
+			((void (MS *)(eventAccumulator *))fn)(log);
+		else if (op == 5)
+			log->endMatch();
+		else
+			log->endCategory();
 		break;
 	}
 	return 0;
