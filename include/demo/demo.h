@@ -78,6 +78,32 @@ struct demoDollyCameraMarker
 static_assert(sizeof(demoDollyCameraMarker) == 0x60, "demoDollyCameraMarker");
 
 
+struct demoTaggedPlayers
+{
+	int count;
+	int playerIndex[30];
+};
+static_assert(sizeof(demoTaggedPlayers) == 0x7C, "demoTaggedPlayers");
+
+struct clipSegment
+{
+	char name[48];
+	int clipBufferIndex;
+	int size;
+	int transition;  // demoClipTransition
+	int duration;
+	int thumbnailImageSize;
+	unsigned char thumbnailImageBuf[65536];
+	int highlightReelPriority;
+	unsigned int bookmarks[79];
+	demoTaggedPlayers taggedPlayers;
+};
+static_assert(sizeof(clipSegment) == 0x10200, "clipSegment");
+static_assert(__builtin_offsetof(clipSegment, transition) == 0x38, "clipSegment.transition");
+static_assert(__builtin_offsetof(clipSegment, duration) == 0x3C, "clipSegment.duration");
+static_assert(__builtin_offsetof(clipSegment, highlightReelPriority) == 0x10044, "clipSegment.highlightReelPriority");
+static_assert(__builtin_offsetof(clipSegment, taggedPlayers) == 0x10184, "clipSegment.taggedPlayers");
+
 // Demo playback's state (0x26A980 bytes on the server); only the fields reconstructed code reads. The Store's
 // revision has the free camera's lock 0x80 bytes further on (its CL_CreateCmd 140194E20).
 struct demoPlayback
@@ -132,7 +158,8 @@ struct demoPlayback
 	int clipServerTime;
 	int prevClipTime;
 	int originalFilmTime;    // Demo_ParseSnapshot 1405ED55A
-	unsigned char unknown1017B8[0x243FC0 - 0x1017B8];  // clipModified .. segments
+	unsigned char unknown1017B8[8];
+	clipSegment segments[20];
 	int segmentCount;
 	int segmentGameStateSize;
 	int clipPreviewBufferIndex;  // Demo_Load 1405DF41A
@@ -169,13 +196,6 @@ struct demoHeader
 static_assert(sizeof(demoHeader) == 0x18, "demoHeader");
 
 // demo/demo_playback.cpp: what a film's footer says about it (server PDB; the Store lays it out the same).
-struct demoTaggedPlayers
-{
-	int count;
-	int playerIndex[30];
-};
-static_assert(sizeof(demoTaggedPlayers) == 0x7C, "demoTaggedPlayers");
-
 struct demoDefaultMetaInfo
 {
 	demoTaggedPlayers taggedPlayers;
@@ -333,6 +353,7 @@ static_assert(__builtin_offsetof(demoMain, snapshot) == 0x2AF80, "demoMain.snaps
 static_assert(__builtin_offsetof(demoMain, prevNumParsedEntities) == 0x9C600, "demoMain.prevNumParsedEntities (Store)");
 static_assert(__builtin_offsetof(demoMain, spawnDebugBufferPos) == 0xA0674, "demoMain.spawnDebugBufferPos (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipRecordingMsg) == 0xEE828, "demoPlayback.clipRecordingMsg (Store)");
+static_assert(__builtin_offsetof(demoPlayback, segments) == 0x1017C0, "demoPlayback.segments (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipState) == 0x1017A4, "demoPlayback.clipState (Store)");
 static_assert(__builtin_offsetof(demoPlayback, dollyCamMarkerCount) == 0xEE790, "demoPlayback (Store)");
 static_assert(__builtin_offsetof(demoPlayback, completed) == 0x63578, "demoPlayback (Store)");
@@ -388,6 +409,7 @@ struct demoFileBuffer_t
 	int readPos;
 };
 #endif
+char *Demo_GetSegmentInformation(int index, const char *what);
 // glass/glass_client.cpp: the Store's copy takes an unused first argument, as GlassesClient_ParseSnapshot does
 void GlassCl_WriteDemoSnapshot(int unused, msg_t *msg);
 bool Demo_IsPlaybackInited();
