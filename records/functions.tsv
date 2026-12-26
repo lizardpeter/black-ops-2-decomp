@@ -5623,3 +5623,8 @@ t6sp_msstore	1404EC8A0	matches	src/sound/snd_bank_store.cpp	SND_FindAlias; tests
 t6sp_msstore	1404EC8F0	matches	src/sound/snd_bank_store.cpp	SND_GetRadverb; tests/differential/test_snd_bank.py
 t6sp_msstore	1404EC9B0	matches	src/sound/snd_bank_store.cpp	SND_GetDuckById; tests/differential/test_snd_bank.py
 t6sp_msstore	1404ECB90	matches	src/sound/snd_bank_store.cpp	SND_FindRowRadverb; tests/differential/test_snd_bank.py
+t6mp_msstore	14015ED50	matches	src/cgame/cg_sound_spatial_store.cpp	CG_SoundEntInUse; tests/replay/verify_cg_sound_spatial.py
+t6mp_msstore	14015EE00	matches	src/cgame/cg_sound_spatial_store.cpp	CG_GetSoundEntityOrientation; tests/replay/verify_cg_sound_spatial.py
+t6zm_msstore	140161ED0	matches	src/cgame/cg_sound_spatial_store.cpp	CG_SoundEntInUse; tests/replay/verify_cg_sound_spatial.py
+t6zm_msstore	140161F80	matches	src/cgame/cg_sound_spatial_store.cpp	CG_GetSoundEntityOrientation; tests/replay/verify_cg_sound_spatial.py
+t6sp_msstore	14015AB00	matches	src/cgame/cg_sound_spatial_store.cpp	CG_GetSoundEntityOrientation; tests/replay/verify_cg_sound_spatial.py via tests/verify_store_cg_sound.py

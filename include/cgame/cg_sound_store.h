@@ -11,16 +11,27 @@ extern "C" GfxWorld *store_world;
 static_assert(__builtin_offsetof(GfxBrushModel, bounds) == 0x20, "GfxBrushModel.bounds");
 
 #ifdef T6_STORE_SP
+#include "game_mp/g_local_mp.h"
+struct cLinkInfo_s;
 // Campaign has a different centity_t. CG_PlaySound 14015A6B0 reads the same three fields as MP.
 struct centity_sp_t
 {
 	unsigned char unknown0[0x40];
 	vec3_t poseOrigin;
-	unsigned char unknown4C[0x184 - 0x4C];
+	vec3_t poseAngles;
+	unsigned char unknown58[0x184 - 0x58];
 	int solid;  // nextState.solid
-	unsigned char unknown188[0x24C - 0x188];
+	unsigned char unknown188[0x1C0 - 0x188];
+	trajectory_t nextPos;  // nextState.lerp.pos
+	unsigned char unknown1E4[0x24C - 0x1E4];
 	short index;  // nextState.index.brushmodel
-	unsigned char unknown24E[0x398 - 0x24E];
+	unsigned char unknown24E[0x278 - 0x24E];
+	trajectory_t prevPos;  // prevState.pos
+	unsigned char unknown29C[0x328 - 0x29C];
+	cLinkInfo_s *linkInfo;
+	unsigned char unknown330[0x38C - 0x330];
+	unsigned int packed_bits[2];
+	unsigned char unknown394[4];
 };
 static_assert(sizeof(centity_sp_t) == 0x398 && __builtin_offsetof(centity_sp_t, poseOrigin) == 0x40 &&
               __builtin_offsetof(centity_sp_t, solid) == 0x184 && __builtin_offsetof(centity_sp_t, index) == 0x24C,
