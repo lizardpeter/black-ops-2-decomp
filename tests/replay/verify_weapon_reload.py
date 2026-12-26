@@ -12,6 +12,19 @@ RVAS = {
 }
 FUNCTIONS = [(build, f"{0x140000000 + rvas[0]:X}", "PM_ReloadClip") for build, rvas in RVAS.items()]
 
+NAMES = ["BG_StringCopy", "BG_AdvanceTrace", "BG_PlayerWeaponQuickReload", "BG_GetFirstAvailableOffhand",
+         "BG_TakeHeldWeapon", "BG_UsingVariableZoomWeapon", "PM_GetWeaponOnVehicleReloadTime", "BG_IsQuickSwitch",
+         "BG_GetWeaponIdleSpeed", "BG_IncrementWeaponMovementIdleTime"]
+# Ten functions, bg_weaponVariantDefs, bg_weaponAttachmentDefault, bg_weaponOffscreenReloadScale.
+INVENTORY = {
+    "t6mp_msstore": (0x1250D0, 0x644790, 0x644470, 0x644930, 0x644AC0, 0x646920, 0x646F40, 0x647C10, 0x64F2E0,
+                     0x64F340, 0x265D3B0, 0x265DBB0, 0x265CA38),
+    "t6zm_msstore": (0x127710, 0x642340, 0x642020, 0x6424E0, 0x642660, 0x644520, 0x644B40, 0x645810, 0x64CBD0,
+                     0x64CC30, 0x265B430, 0x265BC30, 0x265AAB8),
+}
+FUNCTIONS += [(build, f"{0x140000000 + rva:X}", name)
+              for build, rvas in INVENTORY.items() for rva, name in zip(rvas, NAMES)]
+
 
 def main(exe):
     build = Path(exe).stem
@@ -26,6 +39,11 @@ def main(exe):
         for seed in range(16384):
             failed = lib.CheckReload(image.addr, addresses, seed)
             assert not failed, (seed, "playerState_s", hex(failed - 1))
+        inventory = (C.c_uint * len(INVENTORY[build]))(*INVENTORY[build])
+        lib.CheckInventory.argtypes = lib.CheckReload.argtypes
+        for seed in range(16384):
+            failed = lib.CheckInventory(image.addr, inventory, seed)
+            assert not failed, (NAMES[failed - 1], seed)
 
 
 if __name__ == "__main__":

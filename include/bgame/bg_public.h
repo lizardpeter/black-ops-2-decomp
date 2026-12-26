@@ -233,7 +233,9 @@ struct playerState_s
 	int sprintDuration;  // sprintState: what the setsprintduration and setsprintcooldown commands set, milliseconds
 	int sprintCooldown;
 	int lastDtpEnd;  // when the last dive to prone ended
-	unsigned char unknown4D8[0x4E8 - 0x4D8];
+	unsigned char unknown4D8[0x4E0 - 0x4D8];
+	float holdBreathScale;
+	unsigned char unknown4E4[4];
 	int chargeShotTimer;
 	unsigned int chargeShotLevel;
 	unsigned int shotsFiredFromChamber;
@@ -313,6 +315,7 @@ static_assert(__builtin_offsetof(playerState_s, predictableEventSequence) == 0x1
 static_assert(__builtin_offsetof(playerState_s, predictableEvents) == 0x15C, "playerState_s.predictableEvents");
 static_assert(__builtin_offsetof(playerState_s, predictableEventParms) == 0x16C, "playerState_s.predictableEventParms");
 static_assert(__builtin_offsetof(playerState_s, meleeWeapon) == 0x1CC, "playerState_s.meleeWeapon");
+static_assert(__builtin_offsetof(playerState_s, holdBreathScale) == 0x4E0, "playerState_s.holdBreathScale");
 static_assert(__builtin_offsetof(playerState_s, chargeShotTimer) == 0x4E8, "playerState_s.chargeShotTimer");
 static_assert(__builtin_offsetof(playerState_s, chargeShotLevel) == 0x4EC, "playerState_s.chargeShotLevel");
 static_assert(__builtin_offsetof(playerState_s, shotsFiredFromChamber) == 0x4F0, "playerState_s.shotsFiredFromChamber");
@@ -344,6 +347,13 @@ enum weapFireType_t
 	WEAPON_FIRETYPE_MINIGUN = 7,
 	WEAPON_FIRETYPE_CHARGESHOT = 8,
 	WEAPON_FIRETYPE_JETGUN = 9,
+};
+
+enum weapClass_t
+{
+	WEAPCLASS_PISTOL = 4,
+	WEAPCLASS_MELEE = 11,
+	WEAPCLASS_PISTOL_SPREAD = 13,
 };
 
 enum weapType_t
@@ -410,7 +420,7 @@ struct WeaponDef
 	unsigned char unknown8[T6_OFF(0x10, 0x20)];
 	int playerAnimType;
 	weapType_t weapType;
-	unsigned char unknown20[T6_OFF(0x4, 0x4)];
+	weapClass_t weapClass;
 	PenetrateType penetrateType;
 	unsigned char unknown28[T6_OFF(0x4, 0x4)];
 	weapInventoryType_t inventoryType;
@@ -452,7 +462,9 @@ struct WeaponDef
 	int iBurstDelayTime;
 	unsigned char unknown488[T6_OFF(0x14, 0x14)];
 	int iReloadAddTime;
-	unsigned char unknown4A0[T6_OFF(0x20, 0x20)];
+	unsigned char unknown4A0[T6_OFF(0x18, 0x18)];
+	int iDropTime;
+	int iRaiseTime;
 	int iAltDropTime;
 	int quickDropTime;
 	int quickRaiseTime;
@@ -478,7 +490,8 @@ struct WeaponDef
 	unsigned char unknown5A8[T6_OFF(0x3C, 0x3C)];
 	float fAdsIdleAmount;
 	float fHipIdleAmount;
-	unsigned char unknown5EC[T6_OFF(0x8, 0x8)];
+	float adsIdleSpeed;
+	float hipIdleSpeed;
 	float fIdleCrouchFactor;
 	float fIdleProneFactor;
 	float fGunMaxPitch;
@@ -543,6 +556,11 @@ struct WeaponDef
 	float adsDofEnd;
 	unsigned char unknown920[T6_OFF(0x70, 0xA0)];
 };
+static_assert(__builtin_offsetof(WeaponDef, adsIdleSpeed) == T6_OFF(0x5EC, 0x7BC), "WeaponDef.adsIdleSpeed");
+static_assert(__builtin_offsetof(WeaponDef, hipIdleSpeed) == T6_OFF(0x5F0, 0x7C0), "WeaponDef.hipIdleSpeed");
+static_assert(__builtin_offsetof(WeaponDef, iDropTime) == T6_OFF(0x4B8, 0x684), "WeaponDef.iDropTime");
+static_assert(__builtin_offsetof(WeaponDef, iRaiseTime) == T6_OFF(0x4BC, 0x688), "WeaponDef.iRaiseTime");
+static_assert(__builtin_offsetof(WeaponDef, weapClass) == T6_OFF(0x20, 0x38), "WeaponDef.weapClass");
 static_assert(__builtin_offsetof(WeaponDef, tracerType) == T6_OFF(0x910, 0xB88), "WeaponDef.tracerType");
 static_assert(__builtin_offsetof(WeaponDef, enemyTracerType) == T6_OFF(0x914, 0xB90), "WeaponDef.enemyTracerType");
 static_assert(__builtin_offsetof(WeaponDef, adsDofStart) == T6_OFF(0x918, 0xB98), "WeaponDef.adsDofStart");
@@ -639,7 +657,9 @@ struct WeaponAttachment
 	bool sharedAmmo;
 	unsigned char unknown33[1];
 	float fDamageRangeScale;
-	unsigned char unknown38[T6_OFF(0xC, 0xC)];
+	float fAdsZoomFov1;
+	float fAdsZoomFov2;
+	float fAdsZoomFov3;
 	float fAdsZoomInFrac;
 	float fAdsZoomOutFrac;
 	float fAdsTransInTimeScale;
@@ -667,6 +687,9 @@ struct WeaponAttachment
 	unsigned int perks[2];
 	unsigned char unknown104[T6_OFF(0x18, 0x1C)];
 };
+static_assert(__builtin_offsetof(WeaponAttachment, fAdsZoomFov1) == T6_OFF(0x38, 0x40), "WeaponAttachment.fAdsZoomFov1");
+static_assert(__builtin_offsetof(WeaponAttachment, fAdsZoomFov2) == T6_OFF(0x3C, 0x44), "WeaponAttachment.fAdsZoomFov2");
+static_assert(__builtin_offsetof(WeaponAttachment, fAdsZoomFov3) == T6_OFF(0x40, 0x48), "WeaponAttachment.fAdsZoomFov3");
 static_assert(__builtin_offsetof(WeaponAttachment, mmsWeapon) == T6_OFF(0xD8, 0xE0), "WeaponAttachment.mmsWeapon");
 static_assert(__builtin_offsetof(WeaponAttachment, mmsMaxDist) == T6_OFF(0xE4, 0xEC), "WeaponAttachment.mmsMaxDist");
 static_assert(__builtin_offsetof(WeaponAttachment, fAdsTransInTimeScale) == T6_OFF(0x4C, 0x54), "WeaponAttachment.fAdsTransInTimeScale");
@@ -843,7 +866,9 @@ struct WeaponVariantDef
 	unsigned char unknown204[T6_OFF(0x18, 0x20)];
 	float fAdsViewKickCenterSpeed;
 	float fHipViewKickCenterSpeed;
-	unsigned char unknown224[T6_OFF(0xC, 0xC)];
+	float fAdsZoomFov1;
+	float fAdsZoomFov2;
+	float fAdsZoomFov3;
 	float fAdsZoomInFrac;
 	float fAdsZoomOutFrac;
 	unsigned char unknown238[T6_OFF(0xC, 0xC)];
@@ -867,6 +892,9 @@ struct WeaponVariantDef
 	vec3_t ikLeftHandProneRotation;
 	unsigned char unknown2B4[T6_OFF(0x18, 0x1C)];
 };
+static_assert(__builtin_offsetof(WeaponVariantDef, fAdsZoomFov1) == T6_OFF(0x224, 0x270), "WeaponVariantDef.fAdsZoomFov1");
+static_assert(__builtin_offsetof(WeaponVariantDef, fAdsZoomFov2) == T6_OFF(0x228, 0x274), "WeaponVariantDef.fAdsZoomFov2");
+static_assert(__builtin_offsetof(WeaponVariantDef, fAdsZoomFov3) == T6_OFF(0x22C, 0x278), "WeaponVariantDef.fAdsZoomFov3");
 static_assert(__builtin_offsetof(WeaponVariantDef, ikLeftHandIdlePos) == T6_OFF(0x274, 0x2CC), "WeaponVariantDef.ikLeftHandIdlePos");
 static_assert(__builtin_offsetof(WeaponVariantDef, ikLeftHandOffset) == T6_OFF(0x280, 0x2D8), "WeaponVariantDef.ikLeftHandOffset");
 static_assert(__builtin_offsetof(WeaponVariantDef, ikLeftHandRotation) == T6_OFF(0x28C, 0x2E4), "WeaponVariantDef.ikLeftHandRotation");

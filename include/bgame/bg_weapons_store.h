@@ -1,6 +1,7 @@
 // bgame/bg_weapons.h, bg_weapons_ammo.h, bg_weapons_attachment.h, bg_weapons_load_obj.h: the weapon code's own
 // declarations, Store x64 layout.
 #pragma once
+#include "bgame/bg_collision_store.h"
 #include "bgame/bg_pmove_store.h"
 #include "bgame/bg_public.h"
 #include "qcommon/qcommon.h"
@@ -112,6 +113,44 @@ void *Hunk_AllocLowAlign(int size, int alignment);
 bool Mantle_IsWeaponEquipped(const playerState_s *ps);
 
 // bg_weapons.cpp
+struct BulletFireParams
+{
+	int weaponEntIndex;
+	int ignoreEntIndex;
+	float damageMultiplier;
+	int methodOfDeath;
+	vec3_t origStart;
+	vec3_t start;
+	vec3_t end;
+	vec3_t dir;
+};
+static_assert(sizeof(BulletFireParams) == 0x40, "BulletFireParams");
+static_assert(__builtin_offsetof(BulletFireParams, ignoreEntIndex) == 4, "BulletFireParams.ignoreEntIndex");
+static_assert(__builtin_offsetof(BulletFireParams, start) == 0x1C, "BulletFireParams.start");
+static_assert(__builtin_offsetof(BulletFireParams, dir) == 0x34, "BulletFireParams.dir");
+
+struct BulletTraceResults
+{
+	trace_t trace;
+	struct gentity_t *hitEnt;
+	vec3_t hitPos;
+	bool ignoreHitEnt;
+	int depthSurfaceType;
+};
+static_assert(sizeof(BulletTraceResults) == 0x60, "BulletTraceResults");
+static_assert(__builtin_offsetof(BulletTraceResults, hitPos) == 0x48, "BulletTraceResults.hitPos");
+
+void BG_StringCopy(unsigned char *member, const char *keyValue);
+bool BG_AdvanceTrace(BulletFireParams *bp, BulletTraceResults *br, float dist);
+int BG_PlayerWeaponQuickReload(const playerState_s *ps, Weapon weapon);
+Weapon BG_GetFirstAvailableOffhand(const playerState_s *ps, int offhandSlot);
+void BG_TakeHeldWeapon(playerState_s *ps, Weapon weapon);
+int BG_UsingVariableZoomWeapon(const playerState_s *ps);
+int PM_GetWeaponOnVehicleReloadTime(playerState_s *ps);
+bool BG_IsQuickSwitch(Weapon oldWeapon, Weapon newWeapon, int weaponState);
+float BG_GetWeaponIdleSpeed(const playerState_s *ps);
+void BG_IncrementWeaponMovementIdleTime(const playerState_s *ps, float frametime, int *weaponIdleTime);
+
 bool ShouldFireChargeShotWeapon(playerState_s *ps, pmove_t *pm);
 bool BG_PlayerWeaponOverheating(const playerState_s *ps, Weapon weapon);
 float BG_PlayerWeaponOverheatPercent(const playerState_s *ps, Weapon weapon);

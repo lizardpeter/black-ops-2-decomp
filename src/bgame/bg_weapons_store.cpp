@@ -27,6 +27,7 @@ extern const dvar_t *bg_chargeShotAutoFireDelay;
 extern const dvar_t *bg_chargeShotQueueTime;
 extern const dvar_t *tu12_zm_stop_firing_when_overheated;
 
+extern const dvar_t *bg_weaponOffscreenReloadScale;
 extern float penetrationDepthTable[NUM_PENETRATE_TYPES][NUM_SURFACE_TYPES];
 enum
 {
@@ -219,6 +220,182 @@ static const PlayerHeldWeapon *BG_GetHeldWeaponConst(const playerState_s *ps, We
 static PlayerHeldWeapon *BG_GetHeldWeapon(playerState_s *ps, Weapon weapon)
 {
 	return const_cast<PlayerHeldWeapon *>(BG_GetHeldWeaponConst(ps, weapon));
+}
+
+// 009631D0  bg_weapons.cpp:197 (1401250D0), folded with other string-copy callbacks.
+// B0530: the callback takes no destination size.
+void BG_StringCopy(unsigned char *member, const char *keyValue)
+{
+	do
+	{
+		*member++ = (unsigned char)*keyValue;
+	} while (*keyValue++);
+}
+
+// 00963400  bg_weapons.cpp:248 (140644790)
+bool BG_AdvanceTrace(BulletFireParams *bp, BulletTraceResults *br, float dist)
+{
+	// Trace_GetEntityHitId: dynamic models, brushes and glass all use the world entity.
+	const trace_t &trace = br->trace;
+	enum { WORLD = 0x3FE };
+	if (trace.hitType >= 2 && trace.hitType <= 4)
+		bp->ignoreEntIndex = WORLD;
+	else
+		bp->ignoreEntIndex = trace.hitType == 1 ? trace.hitId : ENTITYNUM_NONE;
+
+	if (bp->ignoreEntIndex != WORLD || !(dist > 0.0f))
+	{
+		bp->start = br->hitPos;
+		return true;
+	}
+
+	const float dot = bp->dir.y * trace.normal[1] + bp->dir.x * trace.normal[0] + bp->dir.z * trace.normal[2];
+	const bool grazing = dot > -0.125f;
+	const float advance = grazing ? dist * 8.0f : (-1.0f / dot) * dist;
+	for (int i = 0; i < 3; ++i)
+		bp->start[i] = bp->dir[i] * advance + br->hitPos[i];
+	return !grazing;
+}
+
+// 00963170  bg_weapons.h:566 (140644470)
+int BG_PlayerWeaponQuickReload(const playerState_s *ps, Weapon weapon)
+{
+	const PlayerHeldWeapon *held = BG_GetHeldWeaponConst(ps, weapon);
+	return held && held->quickReload && BG_IsDualMag(weapon);
+}
+
+// 0096ECB0  bg_weapons.cpp:381 (140644930)
+Weapon BG_GetFirstAvailableOffhand(const playerState_s *ps, int offhandSlot)
+{
+	enum { LETHAL = 1, TACTICAL = 2, EQUIPMENT = 3 };
+#ifndef T6_STORE_ZM
+	int skip = offhandSlot == TACTICAL ? 1 : 0;
+#endif
+	for (const PlayerHeldWeapon &held : ps->heldWeapons)
+	{
+		const Weapon weapon = held.weapon;
+		if (!weapon.weaponIdx)
+			continue;
+		const WeaponDef *def = BG_GetWeaponDef(weapon);
+		if (def->offhandSlot < LETHAL || def->offhandSlot > EQUIPMENT)
+			continue;
+#ifdef T6_STORE_ZM
+		if (offhandSlot != def->offhandSlot)
+			continue;
+#else
+		// B0531: MP selects by order, even if the slot numbers differ.
+		if (skip)
+		{
+			--skip;
+			continue;
+		}
+#endif
+		if (BG_WeaponAmmo(ps, weapon) > 0 || def->hasDetonator || (offhandSlot == LETHAL && ps->throwBackGrenadeTimeLeft > 0))
+			return weapon;
+		break;
+	}
+	return Weapon{};
+}
+
+// 00963960  bg_weapons.cpp:635 (140644AC0)
+void BG_TakeHeldWeapon(playerState_s *ps, Weapon weapon)
+{
+	// B0533: clear the first matching clip and pool but every duplicate weapon entry.
+	const Weapon clip = BG_GetWeaponForAmmoClip(weapon);
+	for (int i = 0; i < NUM_HELD_WEAPONS; ++i)
+	{
+		if (ps->heldWeapons[i].weapon.weaponData == clip.weaponData)
+		{
+			ps->ammoInClip[i].count = 0;
+			break;
+		}
+	}
+	const Weapon pool = BG_GetWeaponForAmmoPool(weapon);
+	for (int i = 0; i < NUM_HELD_WEAPONS; ++i)
+	{
+		if (ps->heldWeapons[i].weapon.weaponData == pool.weaponData)
+		{
+			ps->ammoNotInClip[i].count = 0;
+			break;
+		}
+	}
+	for (PlayerHeldWeapon &held : ps->heldWeapons)
+		if (held.weapon.weaponData == weapon.weaponData)
+			held.weapon.weaponData = 0;
+}
+
+// 00963E80  bg_weapons.cpp:1695 (140646920)
+int BG_UsingVariableZoomWeapon(const playerState_s *ps)
+{
+	const WeaponVariantDef *variant = BG_GetWeaponVariantDef(ps->weapon);
+	if (!variant)
+		return 0;
+	float fov1 = variant->fAdsZoomFov1;
+	float fov2 = variant->fAdsZoomFov2;
+	float fov3 = variant->fAdsZoomFov3;
+	WeaponAttachment *attachments[MAX_WEAPON_ATTACHMENTS];
+	BG_GetWeaponAttachments(ps->weapon, attachments);
+	for (int i = 0; i < MAX_WEAPON_ATTACHMENTS && attachments[i]; ++i)
+	{
+		const WeaponAttachment *attachment = attachments[i];
+		if (attachment->fAdsZoomFov1 != bg_weaponAttachmentDefault->fAdsZoomFov1)
+			fov1 = attachment->fAdsZoomFov1;
+		if (attachment->fAdsZoomFov2 != bg_weaponAttachmentDefault->fAdsZoomFov2)
+			fov2 = attachment->fAdsZoomFov2;
+		if (attachment->fAdsZoomFov3 != bg_weaponAttachmentDefault->fAdsZoomFov3)
+			fov3 = attachment->fAdsZoomFov3;
+	}
+	return fov1 != fov2 || fov2 != fov3;
+}
+
+// 00964360  bg_weapons.cpp:1911 (140646F40)
+int PM_GetWeaponOnVehicleReloadTime(playerState_s *ps)
+{
+	const Weapon weapon = ps->bRunLeftGun ? BG_GetDualWieldWeapon(ps->weapon) : ps->weapon;
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	const int reload = BG_GetReloadTime(weapon);
+	const float scaled = (float)(reload - def->iRaiseTime - def->iDropTime) * Dvar_GetFloat(bg_weaponOffscreenReloadScale);
+	int time = _mm_cvttss_si32(_mm_set_ss(scaled));
+	if (time < 0)
+		time = reload;
+	if (time < 500)
+		time = 500;
+	if (BG_IsSegmentedReload(weapon) && time < 2000)
+		time = 2000;
+	return time;
+}
+
+// 00964510  bg_weapons.cpp:2238 (140647C10)
+bool BG_IsQuickSwitch(Weapon oldWeapon, Weapon newWeapon, int weaponState)
+{
+	const WeaponDef *from = BG_GetWeaponDef(oldWeapon);
+	const WeaponDef *to = BG_GetWeaponDef(newWeapon);
+	if (weaponState == WEAPONSTATE_DROPPING_QUICK || (!oldWeapon.weaponIdx && to->weapType == WEAPTYPE_PROJECTILE))
+		return true;
+	if (from->bCanUseInVehicle || to->bCanUseInVehicle || from->offhandSlot || to->offhandSlot)
+		return true;
+	return newWeapon.weaponIdx && (to->weapClass == WEAPCLASS_PISTOL || to->weapClass == WEAPCLASS_PISTOL_SPREAD ||
+	                               to->weapClass == WEAPCLASS_MELEE);
+}
+
+// 14064F2E0: the shared speed calculation from bg_weapons.cpp:7304 and :7319 (descriptive name).
+float BG_GetWeaponIdleSpeed(const playerState_s *ps)
+{
+	const WeaponDef *def = BG_GetWeaponDef(BG_GetViewmodelWeaponIndex(ps));
+	if (!def->aimDownSight)
+		return def->hipIdleSpeed;
+	return (def->adsIdleSpeed - def->hipIdleSpeed) * ps->fWeaponPosFrac + def->hipIdleSpeed;
+}
+
+// 0096E1C0  bg_weapons.cpp:7319 (14064F340)
+void BG_IncrementWeaponMovementIdleTime(const playerState_s *ps, float frametime, int *weaponIdleTime)
+{
+	const float speed = BG_GetWeaponIdleSpeed(ps);
+	float scale = ps->holdBreathScale;
+	if (scale > 1.0f)
+		scale = (scale - 1.0f) * 0.5f + 1.0f;
+	// B0532: fractions of a millisecond are lost on each call.
+	*weaponIdleTime += _mm_cvttss_si32(_mm_set_ss(scale * frametime * 1000.0f * speed));
 }
 
 // Inlined: a grenade or a mine.
@@ -807,7 +984,6 @@ struct surfaceTypeInfo_t  // names made up: the material tools' parameters, of w
 };
 extern const surfaceTypeInfo_t surfaceTypes[NUM_SURFACE_TYPES - 1];
 const char *Info_ValueForKey(const char *s, const char *key);
-void BG_StringCopy(unsigned char *member, const char *keyValue);
 
 // universal/surfaceflags.cpp (inlined)
 static inline const char *Com_SurfaceTypeToName(int iTypeIndex)
