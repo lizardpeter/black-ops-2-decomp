@@ -6253,3 +6253,15 @@ t6zm_msstore	14064BE80	matches	src/bgame/bg_weapons_store.cpp	Sprint_State_Raise
 t6zm_msstore	14064BF90	matches	src/bgame/bg_weapons_store.cpp	Sprint_State_Drop; tests/replay/verify_weapon_firing.py
 t6zm_msstore	14064C300	matches	src/bgame/bg_weapons_store.cpp	Crawl_Set_Direction; tests/replay/verify_weapon_firing.py
 t6zm_msstore	14064C7C0	matches	src/bgame/bg_weapons_store.cpp	Dtp_State_Loop; tests/replay/verify_weapon_firing.py
+t6mp_msstore	140461740	matches	src/universal/com_matrix_store.cpp	MatrixMultiply; tests/replay/verify_store_matrix.py
+t6mp_msstore	1404618D0	matches	src/universal/com_matrix_store.cpp	MatrixVecMultiplyProject; tests/replay/verify_store_matrix.py
+t6mp_msstore	140461A50	matches	src/universal/com_matrix_store.cpp	MatrixMultiplyEquals; tests/replay/verify_store_matrix.py
+t6mp_msstore	140461CB0	matches	src/universal/com_matrix_store.cpp	MatrixMultiply43; tests/replay/verify_store_matrix.py
+t6mp_msstore	140461ED0	matches	src/universal/com_matrix_store.cpp	MatrixInverse; tests/replay/verify_store_matrix.py
+t6mp_msstore	140462080	matches	src/universal/com_matrix_store.cpp	MatrixInverseOrthogonal43; tests/replay/verify_store_matrix.py
+t6zm_msstore	140462430	matches	src/universal/com_matrix_store.cpp	MatrixMultiply; tests/replay/verify_store_matrix.py
+t6zm_msstore	1404625C0	matches	src/universal/com_matrix_store.cpp	MatrixVecMultiplyProject; tests/replay/verify_store_matrix.py
+t6zm_msstore	140462740	matches	src/universal/com_matrix_store.cpp	MatrixMultiplyEquals; tests/replay/verify_store_matrix.py
+t6zm_msstore	1404629A0	matches	src/universal/com_matrix_store.cpp	MatrixMultiply43; tests/replay/verify_store_matrix.py
+t6zm_msstore	140462BC0	matches	src/universal/com_matrix_store.cpp	MatrixInverse; tests/replay/verify_store_matrix.py
+t6zm_msstore	140462D70	matches	src/universal/com_matrix_store.cpp	MatrixInverseOrthogonal43; tests/replay/verify_store_matrix.py
