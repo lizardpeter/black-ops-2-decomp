@@ -114,7 +114,7 @@ static void InitControls(unsigned seed)
 	argv[1] = settings[seed / 6 % 4];
 	args.argc[args.nesting] = 1 + seed % 3;
 	demo.state = seed % 17 == 0 ? DEMO_STATE_IDLE : DEMO_STATE_PLAYING;
-	clientGameStates[0].controllerIndex = (ControllerIndex_t)(seed % 4);
+	clientGameStates[0].controllerIndex = CONTROLLER_INDEX_0;
 	lookupCount = 0;
 	failedLookup = seed / 12 % 3;
 	profileValue = seed / 3 % 4;

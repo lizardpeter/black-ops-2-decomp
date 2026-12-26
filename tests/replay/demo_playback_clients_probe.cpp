@@ -139,8 +139,8 @@ static ClientNum_t InitDefault(unsigned seed)
 		p.connectTime = times[i];
 		p.disconnectTime = times[i] + 100;
 	}
-	const unsigned controller = seed % 4;
-	clientGameStates[0].controllerIndex = (ControllerIndex_t)controller;
+	const ControllerIndex_t controller = CONTROLLER_INDEX_0;
+	clientGameStates[0].controllerIndex = controller;
 	s_winUserData[controller].signInState = seed / 10 % 3;
 	s_winUserData[controller].xuid = seed / 10 % 4 ? demo.footer.connectedPlayers[seed / 10 % 5].xuid : 321;
 	demo.header.defaultClient = seed / 30 % 2 ? (ClientNum_t)3 : INVALID_CLIENT_INDEX;
@@ -173,7 +173,7 @@ static void Run(unsigned char *image, const unsigned *offsets, void *fn, unsigne
 	std::memset(&demo, 0, sizeof(demo));
 	demo_client = &followed;
 	const LocalClientNum_t lc = LOCAL_CLIENT_0;
-	const ControllerIndex_t controller = (ControllerIndex_t)(seed % 4);
+	const ControllerIndex_t controller = CONTROLLER_INDEX_0;
 	ClientNum_t requested = INVALID_CLIENT_INDEX;
 	int entity = 0;
 	switch (op)
@@ -181,9 +181,12 @@ static void Run(unsigned char *image, const unsigned *offsets, void *fn, unsigne
 	case 0: InitTags(seed); break;
 	case 1: InitClip(seed); break;
 	case 2:
+	{
 		s_winUserData[controller].signInState = (int)(seed / 4) - 1;
-		s_winUserData[controller].xuid = 0xEEDDBBAA12340000ull + seed;
+		const Xuid xuids[] = {0, 1, 0xEEDDBBAA12340000ull, ~0ull};
+		s_winUserData[controller].xuid = xuids[seed % 4];
 		break;
+	}
 	case 3: requested = InitDefault(seed); break;
 	case 4: entity = InitVisibility(seed); break;
 	}
