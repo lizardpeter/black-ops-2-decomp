@@ -6522,3 +6522,11 @@ t6zm_msstore	14080D620	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerAppe
 t6zm_msstore	14080D860	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerRemoveEncodedUInt16; tests/replay/verify_bd_byte_packer.py
 t6zm_msstore	14080D9A0	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerRewindBytes; tests/replay/verify_bd_byte_packer.py
 t6zm_msstore	14080D9C0	matches	src/demonware/bd_byte_packer.cpp	BdBytePackerSkipBytes; tests/replay/verify_bd_byte_packer.py
+t6mp_msstore	14050BAA0	matches	src/clientscript/cscr_variable_usage_store.cpp	ThreadInfoCompare; tests/replay/verify_cscr_variable_usage.py
+t6mp_msstore	140511910	matches	src/clientscript/cscr_variable_usage_store.cpp	Scr_GetEndonUsage; tests/replay/verify_cscr_variable_usage.py
+t6mp_msstore	1405119B0	matches	src/clientscript/cscr_variable_usage_store.cpp	Scr_GetObjectUsage; tests/replay/verify_cscr_variable_usage.py
+t6mp_msstore	1405120A0	matches	src/clientscript/cscr_variable_usage_store.cpp	Scr_MakeValuePrimitive; tests/replay/verify_cscr_variable_usage.py
+t6zm_msstore	14050CC30	matches	src/clientscript/cscr_variable_usage_store.cpp	ThreadInfoCompare; tests/replay/verify_cscr_variable_usage.py
+t6zm_msstore	140512AA0	matches	src/clientscript/cscr_variable_usage_store.cpp	Scr_GetEndonUsage; tests/replay/verify_cscr_variable_usage.py
+t6zm_msstore	140512B40	matches	src/clientscript/cscr_variable_usage_store.cpp	Scr_GetObjectUsage; tests/replay/verify_cscr_variable_usage.py
+t6zm_msstore	140513230	matches	src/clientscript/cscr_variable_usage_store.cpp	Scr_MakeValuePrimitive; tests/replay/verify_cscr_variable_usage.py
