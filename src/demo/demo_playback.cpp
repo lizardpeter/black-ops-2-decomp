@@ -390,19 +390,7 @@ void Demo_ParseSnapshot(LocalClientNum_t localClientNum, msg_t *msg)
 	cl->snapServerTime = newSnap.serverTime;
 }
 
-extern int msgInit __asm__("t6s@qcommon/msg.cpp@@msgInit");
-extern "C" void MSG_InitHuffman();
 T6_STATIC demoFileBuffer_t s_demoFileBuffer T6_AT("", "s_demoFileBuffer");  // name made up
-
-// 006CB110  qcommon/msg.cpp (inlined in the Store build)
-static void MSG_InitInline(msg_t *buf, unsigned char *data, int length)
-{
-	if (!msgInit)
-		MSG_InitHuffman();
-	memset(buf, 0, sizeof(*buf));
-	buf->data = data;
-	buf->maxsize = length;
-}
 
 // 1405DF380  demo/demo_playback.cpp (Demo_Load, without its Demo_Printf). Reads the film's next compressed block,
 // from the clip being previewed or from the film in memory (the server's Demo_Read, inlined: no end-of-file check),

@@ -77,6 +77,31 @@ static_assert(__builtin_offsetof(demoSnapshotData, client) == 0x6F598, "demoSnap
 static_assert(__builtin_offsetof(demoSnapshotData, actor) == 0x709DC, "demoSnapshotData.actor");
 static_assert(__builtin_offsetof(demoSnapshotData, prevNumActors) == 0x7165C, "demoSnapshotData.prevNumActors");
 
+struct msg_bookmark_t
+{
+	int overflowed;
+	int cursize;
+	int bit;
+	int lastEntityRef;
+	int readcount;
+	unsigned char bitByte;
+};
+static_assert(sizeof(msg_bookmark_t) == 0x18, "msg_bookmark_t");
+
+struct demoKeyFrame
+{
+	int keyframeBufferStart;
+	int demoFileMemoryBlockStart;
+	int keyframeSnapshotTime;
+	int keyframeClipServerTime;
+	int firstCmdSequence;
+	int size;
+	msg_bookmark_t msgBookmark;
+};
+static_assert(sizeof(demoKeyFrame) == 0x30, "demoKeyFrame");
+static_assert(__builtin_offsetof(demoKeyFrame, keyframeSnapshotTime) == 8, "demoKeyFrame.keyframeSnapshotTime");
+static_assert(__builtin_offsetof(demoKeyFrame, msgBookmark) == 0x18, "demoKeyFrame.msgBookmark");
+
 // A camera on a dolly camera's track (0x60 bytes in both builds).
 enum demoDollyCameraTimeScaleMode
 {
@@ -94,7 +119,7 @@ struct demoDollyCameraMarker
 	float timeScaleValue;
 	unsigned int cameraHeadFxHandle;
 	unsigned int cameraGlowFxHandle;
-	unsigned char keyFrame[0x30];  // demoKeyFrame
+	demoKeyFrame keyFrame;
 };
 static_assert(sizeof(demoDollyCameraMarker) == 0x60, "demoDollyCameraMarker");
 
@@ -179,7 +204,14 @@ struct demoPlayback
 	buttonHoldCmd holdCmd;
 	unsigned char unknown30[0x60580 - 0x30];
 	unsigned char *keyframeBuf;
-	unsigned char unknown60588[0x634B8 - 0x60588];
+	demoKeyFrame keyFrame[250];
+	msg_t keyframeMsg;
+	int keyframeIndex;
+	int keyframeBufferIndex;
+	int lastProcessedCmd;
+	bool keyframeGenerated;
+	int lastJumpedKeyframe;
+	int keyframeJumpCount;
 	float actorAnimTimeAtJump[32];
 	float actorCorpseAnimTimeAtJump[8];
 	int actorCorpseOutOfSyncUseCount[8];
@@ -224,7 +256,7 @@ struct demoPlayback
 	playerState_s clipRecordPS;
 	unsigned char unknown101280[0x101298 - 0x101280];
 	demoDefaultMetaInfo clipRecordInfo;
-	unsigned char unknown1017A0[0x1017A4 - 0x1017A0];
+	bool forceWriteClipCommands;
 	int clipState;           // demoClipState: 2 is DEMO_CLIP_RECORD_CONTINUOUS
 	int clipTime;
 	int clipServerTime;
@@ -426,6 +458,15 @@ static_assert(__builtin_offsetof(demoPlayback, clipRecordInfo) == 0x101298, "dem
 static_assert(__builtin_offsetof(demoPlayback, segments) == 0x1017C0, "demoPlayback.segments (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipState) == 0x1017A4, "demoPlayback.clipState (Store)");
 static_assert(__builtin_offsetof(demoPlayback, dollyCamMarkerCount) == 0xEE790, "demoPlayback (Store)");
+static_assert(__builtin_offsetof(demoPlayback, keyFrame) == 0x60588, "demoPlayback.keyFrame");
+static_assert(__builtin_offsetof(demoPlayback, keyframeMsg) == 0x63468, "demoPlayback.keyframeMsg");
+static_assert(__builtin_offsetof(demoPlayback, keyframeIndex) == 0x634A0, "demoPlayback.keyframeIndex");
+static_assert(__builtin_offsetof(demoPlayback, keyframeBufferIndex) == 0x634A4, "demoPlayback.keyframeBufferIndex");
+static_assert(__builtin_offsetof(demoPlayback, lastProcessedCmd) == 0x634A8, "demoPlayback.lastProcessedCmd");
+static_assert(__builtin_offsetof(demoPlayback, keyframeGenerated) == 0x634AC, "demoPlayback.keyframeGenerated");
+static_assert(__builtin_offsetof(demoPlayback, lastJumpedKeyframe) == 0x634B0, "demoPlayback.lastJumpedKeyframe");
+static_assert(__builtin_offsetof(demoPlayback, keyframeJumpCount) == 0x634B4, "demoPlayback.keyframeJumpCount");
+static_assert(__builtin_offsetof(demoPlayback, forceWriteClipCommands) == 0x1017A0, "demoPlayback.forceWriteClipCommands");
 static_assert(__builtin_offsetof(demoPlayback, actorAnimTimeAtJump) == 0x634B8, "demoPlayback.actorAnimTimeAtJump");
 static_assert(__builtin_offsetof(demoPlayback, actorCorpseAnimTimeAtJump) == 0x63538, "demoPlayback.actorCorpseAnimTimeAtJump");
 static_assert(__builtin_offsetof(demoPlayback, actorCorpseOutOfSyncUseCount) == 0x63558, "demoPlayback (Store)");
@@ -459,6 +500,9 @@ int Demo_ReadPacketClients(LocalClientNum_t localClientNum, msg_t *msg, int time
 int Demo_ReadPacketActors(LocalClientNum_t localClientNum, msg_t *msg, int time, int deltaNum);
 void Demo_ReadCustomSnapshotInformation(LocalClientNum_t localClientNum, msg_t *msg);
 void Demo_WriteCustomSnapshotInformation(LocalClientNum_t localClientNum, msg_t *msg);
+bool Demo_IsEnabled();
+void Demo_WriteClipCommandsInternal(LocalClientNum_t localClientNum, msg_t *msg, bool setClipRecordParams);
+void Demo_GenerateUncompressedSnapshot(LocalClientNum_t localClientNum, msg_t *msg, demoSnapshotData *snapshotData, bool writeAllPlayerStates);
 bool Demo_ShouldGenerateKeyFrameSnapshot(LocalClientNum_t localClientNum, int time);
 void Demo_GenerateKeyFrameSnapshot(LocalClientNum_t localClientNum, demoSnapshotData *snapshot);
 void Demo_SetDefaultClient(LocalClientNum_t localClientNum, ClientNum_t defaultClient);

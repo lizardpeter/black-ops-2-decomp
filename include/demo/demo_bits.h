@@ -1,7 +1,26 @@
-// Bit writes inlined into theater clip recording.
+// Message initialization and bit writes inlined into theater playback and clip recording.
 #pragma once
 
+#include <string.h>
+
 #include "qcommon/qcommon.h"
+
+#ifdef T6_REPLAY
+extern int msgInit;
+#else
+extern int msgInit __asm__("t6s@qcommon/msg.cpp@@msgInit");
+#endif
+extern "C" void MSG_InitHuffman();
+
+// 006CCAC0  qcommon/msg.cpp (inlined in the Store build)
+inline void MSG_InitInline(msg_t *buf, unsigned char *data, int length)
+{
+	if (!msgInit)
+		MSG_InitHuffman();
+	memset(buf, 0, sizeof(*buf));
+	buf->data = data;
+	buf->maxsize = length;
+}
 
 // MSG_WriteBits, MSG_WriteBit1 and MSG_WriteBit0 as the Store inlines them into the clip writes: whole bytes are
 // started at cursize, bits fill each byte from its low end.
