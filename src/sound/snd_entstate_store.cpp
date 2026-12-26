@@ -2,6 +2,8 @@
 #ifdef T6_STORE
 #include "sound/snd_entstate_store.h"
 #include "sound/snd_notify_store.h"
+#include "sound/snd_voice_store.h"
+#include "sound/snd_bank_store.h"
 #include "qcommon/qcommon.h"
 
 #include <string.h>
@@ -90,24 +92,21 @@ void SNDL_SetEntState(SndEntHandle handle, const vec3_t &origin, const vec3_t &v
 	}
 }
 
-#ifndef T6_STORE_SP
-struct SndVoice
-{
-	unsigned char unknown0[0x14];
-	SndEntHandle sndEnt;
-	unsigned char unknown18[0x1E8 - 0x18];
-};
-static_assert(sizeof(SndVoice) == 0x1E8 && __builtin_offsetof(SndVoice, sndEnt) == 0x14, "Store SndVoice");
-extern "C" SndVoice g_snd_voice[68];
-extern "C" unsigned int g_snd_voiceAliasHash[68];
 extern "C" unsigned int g_snd_entStateUsec;
+#ifndef T6_STORE_SP
 extern double msecPerRawTimerTick;
+#endif
 
 // 008C3D50:1772 / 14056DAE0 (Campaign inlines this in its voice update)
+#ifdef T6_STORE_SP
+static
+#endif
 void SND_EntStateFrame()
 {
+#ifndef T6_STORE_SP
 	LARGE_INTEGER start, end;
 	QueryPerformanceCounter(&start);
+#endif
 	for (int i = 0; i < 68; ++i)
 	{
 		if (!g_snd_voiceAliasHash[i])
@@ -138,9 +137,74 @@ void SND_EntStateFrame()
 		state.lastUsed = 0;
 		state.next = nullptr;
 	}
+#ifdef T6_STORE_SP
+	g_snd_entStateUsec = 0;
+#else
 	QueryPerformanceCounter(&end);
 	const unsigned long long elapsed = static_cast<unsigned long long>(end.QuadPart) - start.QuadPart;
 	g_snd_entStateUsec = static_cast<unsigned int>(static_cast<long long>(elapsed * msecPerRawTimerTick * 1000.0));
-}
 #endif
+}
+
+// The PDB prototype has an int argument. The Store callee overwrites its home slot with scratch data
+// before reading it, and neither caller sets up an argument.
+void SNDL_UpdateStaticSounds(int);
+extern "C"
+{
+	extern int g_snd_paused;
+	extern int g_snd_looptime;
+	extern int g_snd_pfutzLoops[8];
+	extern int g_snd_gfutzLoopId;
+}
+
+// 008B0270  sound/snd.cpp:1118 (inlined)
+static void SND_ContinueLoopingPlayback(int playbackId)
+{
+	if (playbackId == -1)
+		return;
+	for (SndVoice &voice : g_snd_voice)
+	{
+		if (voice.playbackId == playbackId)
+		{
+			voice.looptime = g_snd_looptime;
+			return;
+		}
+	}
+}
+
+// 008BE980  sound/snd_local.cpp:1114 (14056B6B0, the SND_COMMAND_UPDATE_CG handler)
+void SNDL_UpdateLoopingSounds()
+{
+	SND_EntStateFrame();
+	SNDL_UpdateStaticSounds(0);
+	if (g_snd_paused)
+		return;
+
+	for (int playbackId : g_snd_pfutzLoops)
+		SND_ContinueLoopingPlayback(playbackId);
+	SND_ContinueLoopingPlayback(g_snd_gfutzLoopId);
+
+	for (int i = 0; i < 68; ++i)
+	{
+		SndVoice &voice = g_snd_voice[i];
+		if (!g_snd_voiceAliasHash[i] || !(voice.alias->flags0 & 1))
+			continue;
+		// UCOMISS followed by JE also skips an unordered goal (B0730).
+		if (voice.fade.goal == 0.0f || __builtin_isnan(voice.fade.goal) ||
+		    voice.looptime == g_snd_looptime || (voice.sndEnt.handle & 0xFFF) == 0xFFE)
+			continue;
+		if (!voice.alias->fadeOut || voice.aliasFadeOut)
+		{
+			SND_StopVoice(i);
+			continue;
+		}
+		voice.aliasFadeOut = true;
+		const float seconds = voice.alias->fadeOut * 0.001f;
+		voice.fade.rate = seconds < 0.00001f ? 0.0f : 1.0f / seconds;
+		voice.fade.goal = 0.0f;
+		if (voice.fade.rate == 0.0f)
+			voice.fade.value = 0.0f;
+	}
+	g_snd_looptime = static_cast<int>(static_cast<unsigned int>(g_snd_looptime) + 1);
+}
 #endif

@@ -14,6 +14,18 @@ FUNCTIONS = [(b, f"{0x140000000 + row[i]:X}", name) for b, row in BUILDS.items()
              for i, name in enumerate(("SND_FindEntState", "SND_GetEntPosition", "SNDL_SetEntState"))]
 
 
+# Loop update, static sounds, stop, timer import, then the LoopState pointers.
+LOOPS = {
+    "t6mp_msstore": (0x56B6B0, 0x56AE90, 0x55E040, 0x8A7208, 0x24A3880, 0x24ABA80, 0x24F0338,
+                     0x24A3588, 0x24A3598, 0x24B9CC8, 0x24A3678, 0x21E1B50),
+    "t6zm_msstore": (0x56CA10, 0x56C1F0, 0x55F3A0, 0x8A5208, 0x24A1900, 0x24A9B00, 0x24EE3B8,
+                     0x24A1608, 0x24A1618, 0x24B7D48, 0x24A16F8, 0x21DFBD0),
+    "t6sp_msstore": (0x4F57A0, 0x4F4E80, 0x4E8330, 0, 0x2111F80, 0x211A180, 0x215EA38,
+                     0x2111C88, 0x2111C98, 0x21283C8, 0x2111D78, 0x1D539A8),
+}
+FUNCTIONS += [(b, f"{0x140000000 + row[0]:X}", "SNDL_UpdateLoopingSounds") for b, row in LOOPS.items()]
+
+
 def main(exe, build=None):
     build = build or exe.stem
     layout = BUILDS[build]
@@ -29,3 +41,12 @@ def main(exe, build=None):
                     for flags in range(8):
                         if lib.compare_entity(state, ct.c_void_p(mem.addr + entry), action, handle, depth, flags):
                             raise AssertionError(f"{build}: {action=} {handle=} {depth=} {flags=}")
+        entry, static, stop, timer, *globals_ = LOOPS[build]
+        replay.hook(mem, static, ct.cast(lib.static_hook, ct.c_void_p).value)
+        replay.hook(mem, stop, ct.cast(lib.stop_hook, ct.c_void_p).value)
+        if timer:
+            replay.set_pointer(mem, timer, ct.cast(lib.counter_hook, ct.c_void_p).value)
+        loops = (ct.c_void_p * len(globals_))(*(mem.addr + f for f in globals_))
+        for flags in range(64):
+            if lib.compare_loops(state, loops, ct.c_void_p(mem.addr + entry), flags):
+                raise AssertionError(f"{build}: looping sounds {flags=}")

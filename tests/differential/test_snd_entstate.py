@@ -106,3 +106,40 @@ CASES = [{"name": name, "ret": ret, "builds": BUILDS, "fakes": FAKES, "observe":
 CASES.append({"name": "SND_EntStateFrame", "ret": "void", "builds": BUILDS[:2], "fakes": FAKES, "observe": OBSERVE,
               "imports": {"kernel32.dll!QueryPerformanceCounter": (timer, 1)},
               "by_build": {b: {"inputs": frames(b)} for b in BUILDS[:2]}})
+
+
+def loops(build):
+    def case(mode, paused=False, now=17):
+        def run(w):
+            prepare(w, build, True)
+            STATE["time"] = [110, 310]
+            w.write(symbols.resolve(build, "msecPerRawTimerTick")[0], struct.pack("<d", 0.0001))
+            w.u32(va("paused"), paused)
+            w.u32(va("looptime"), now)
+            voices, hashes = va("voice"), va("voiceAliasHash")
+            for i in range(9):
+                number = (-1, 200, 100 + i, 167)[mode]
+                w.u32(va("pfutzLoops") + 4 * i if i < 8 else va("gfutzLoopId"), number)
+            for i in range(68):
+                v = voices + 0x1E8 * i
+                alias = OBJECTS + 0x10000 + 0x80 * i
+                w.u32(hashes + 4 * i, 0 if i == 31 else i + 1)
+                w.u32(v + 0x14, 0xFFE if i == 32 else 9)
+                w.u32(v + 0x2C, now if i == 33 else now - 1)
+                w.u32(v + 0x40, 100 + i)
+                w.u64(v + 0x88, alias)
+                goal = {34: 0.0, 35: -0.0, 36: float("nan"), 37: -1.0}.get(i, 1.0)
+                w.write(v + 0x11C, struct.pack("<fff", 0.75, goal, 2.0))
+                w.u8(v + 0x1E5, i % 7 == 0)
+                w.u32(alias + 0x30, 2 if i == 38 else 3)
+                w.write(alias + 0x6A, struct.pack("<h", (0, 1, 2000, -1, 32767)[i % 5]))
+        return {"args": [], "setup": run}
+
+    return [case(mode) for mode in range(4)] + [case(2, True), case(2, now=0x7FFFFFFF)]
+
+
+CASES.append({"name": "SNDL_UpdateLoopingSounds", "ret": "void", "builds": BUILDS,
+              "imports": {"kernel32.dll!QueryPerformanceCounter": (timer, 1)},
+              "fakes": {"SNDL_UpdateStaticSounds": lambda mu: None, "SND_StopVoice": lambda mu: None},
+              "observe": {"SNDL_UpdateStaticSounds": "", "SND_StopVoice": "i"},
+              "by_build": {b: {"inputs": loops(b)} for b in BUILDS}})

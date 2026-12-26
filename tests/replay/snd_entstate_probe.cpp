@@ -106,3 +106,96 @@ extern "C" int compare_entity(State *original, void *entry, int action, unsigned
 	}
 	return std::memcmp(results, results + 1, sizeof(Result));
 }
+
+#include "sound/snd_voice_store.h"
+#include "sound/snd_bank_store.h"
+#include <windows.h>
+#include <limits>
+
+extern "C"
+{
+	SndVoice g_snd_voice[68];
+	unsigned int g_snd_voiceAliasHash[68];
+	unsigned int g_snd_entStateUsec;
+	int g_snd_paused, g_snd_looptime, g_snd_pfutzLoops[8], g_snd_gfutzLoopId;
+}
+double msecPerRawTimerTick;
+struct LoopState
+{
+	SndVoice *voice;
+	unsigned int *hashes, *usec;
+	int *paused, *time, *pfutz, *gfutz;
+	double *rate;
+};
+static LoopState loops = {g_snd_voice, g_snd_voiceAliasHash, &g_snd_entStateUsec, &g_snd_paused,
+                          &g_snd_looptime, g_snd_pfutzLoops, &g_snd_gfutzLoopId, &msecPerRawTimerTick};
+struct Events
+{
+	int count;
+	int events[72];
+};
+static Events *events;
+extern "C" MS void static_hook() { events->events[events->count++] = -1; }
+void SNDL_UpdateStaticSounds(int) { static_hook(); }
+extern "C" MS void stop_hook(int voice) { events->events[events->count++] = voice; }
+void SND_StopVoice(int voice) { stop_hook(voice); }
+extern "C" MS BOOL counter_hook(LARGE_INTEGER *counter)
+{
+	counter->QuadPart = 500 + events->count * 350;
+	events->events[events->count++] = -2;
+	return TRUE;
+}
+extern "C" BOOL QueryPerformanceCounter(LARGE_INTEGER *counter) { return counter_hook(counter); }
+
+extern "C" int compare_loops(State *original, LoopState *retail, void *entry, int flags)
+{
+	Result results[2] = {};
+	Events records[2] = {};
+	SndAlias aliases[68] = {};
+	const short durations[] = {0, 1, 4, 100, -1, 32767};
+	allocate = flags & 1;
+	for (int side = 0; side < 2; ++side)
+	{
+		State &s = side ? host : *original;
+		LoopState &sfx = side ? loops : *retail;
+		out = &results[side];
+		events = &records[side];
+		*s.frame = 45;
+		std::memset(s.slots, 0, sizeof(g_snd_entState));
+		s.slots[0].handle.handle = 7;
+		s.slots[0].lastUsed = 40;
+		s.index[7] = s.slots;
+		*sfx.time = 123;
+		*sfx.paused = flags & 2;
+		*sfx.rate = 0.0001;
+		*sfx.usec = 42;
+		for (int i = 0; i < 8; ++i)
+			sfx.pfutz[i] = flags & 4 ? i * 7 : -1;
+		*sfx.gfutz = flags & 8 ? 67 : -1;
+		std::memset(sfx.voice, 0, sizeof(g_snd_voice));
+		for (int i = 0; i < 68; ++i)
+		{
+			const int id = i + flags;
+			sfx.hashes[i] = id % 11;
+			SndVoice &v = sfx.voice[i];
+			v.playbackId = i;
+			v.sndEnt.handle = id % 9 == 0 ? 0xFFE : 7;
+			v.looptime = id % 5 ? 122 : 123;
+			v.alias = &aliases[i];
+			aliases[i].flags0 = id % 3 ? 1 : 0;
+			aliases[i].fadeOut = durations[(id / 2) % 6];
+			v.aliasFadeOut = id % 7 == 0;
+			v.fade = {0.875f, id % 4 ? 1.0f : 0.0f, -1.0f};
+			if (id % 13 == 0)
+				v.fade.goal = std::numeric_limits<float>::quiet_NaN();
+		}
+		if (side)
+			SNDL_UpdateLoopingSounds();
+		else
+			reinterpret_cast<void (MS *)()>(entry)();
+	}
+	return *loops.time != *retail->time || *loops.usec != *retail->usec ||
+	       original->slots[0].lastUsed != host.slots[0].lastUsed ||
+	       std::memcmp(retail->voice, loops.voice, sizeof(g_snd_voice)) ||
+	       std::memcmp(records, records + 1, sizeof(Events)) || std::memcmp(results, results + 1, sizeof(Result));
+}

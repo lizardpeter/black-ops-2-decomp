@@ -5769,3 +5769,6 @@ t6zm_msstore	140162470	matches	src/cgame/cg_sound_listener_store.cpp	CG_SoundUpd
 t6zm_msstore	14056E2E0	matches	src/sound/snd_context_store.cpp	SND_SetContext; tests/replay/verify_cg_sound_listener.py
 t6sp_msstore	14015B020	matches	src/cgame/cg_sound_listener_store.cpp	CG_SoundUpdateListeners; tests/replay/verify_cg_sound_listener.py via tests/verify_store_cg_sound.py
 t6sp_msstore	1404F7200	matches	src/sound/snd_context_store.cpp	SND_SetContext; tests/replay/verify_cg_sound_listener.py via tests/verify_store_cg_sound.py
+t6mp_msstore	14056B6B0	matches	src/sound/snd_entstate_store.cpp	SNDL_UpdateLoopingSounds; tests/differential/test_snd_entstate.py
+t6zm_msstore	14056CA10	matches	src/sound/snd_entstate_store.cpp	SNDL_UpdateLoopingSounds; tests/differential/test_snd_entstate.py
+t6sp_msstore	1404F57A0	matches	src/sound/snd_entstate_store.cpp	SNDL_UpdateLoopingSounds; tests/replay/verify_snd_entstate.py
