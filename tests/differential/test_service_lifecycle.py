@@ -302,8 +302,8 @@ OUTPUT = MANAGER + 0x600
 def reply_buffer(writer, size):
     writer.u64(REPLY, VTABLE)
     writer.u32(REPLY + 8, 1)
-    writer.u64(REPLY + 0x10, PAYLOAD)
-    writer.u32(REPLY + 0x18, size)
+    writer.u32(REPLY + 0x10, size)
+    writer.u64(REPLY + 0x18, PAYLOAD)
     writer.u64(REPLY + 0x20, PAYLOAD)
     writer.u64(PAYLOAD, 0x1122334455667788)
     writer.u64(VTABLE, RELEASE)
