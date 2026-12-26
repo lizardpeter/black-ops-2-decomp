@@ -5645,3 +5645,5 @@ t6zm_msstore	1405D8270	matches	src/demo/demo_player_commands.cpp	Demo_Reposition
 t6zm_msstore	1405D8390	matches	src/demo/demo_player_commands.cpp	Demo_UpdateDollyCamMarkerParameters_f; tests/replay/verify_demo_player_commands.py
 t6mp_msstore	1405DA4C0	matches	src/demo/demo_end.cpp	Demo_End; tests/replay/verify_demo_end.py
 t6zm_msstore	1405D9B30	matches	src/demo/demo_end.cpp	Demo_End; tests/replay/verify_demo_end.py
+t6mp_msstore	1405E4960	matches	src/demo/demo_keyframe_index_store.cpp	Demo_WriteKeyFrameInformation; tests/replay/verify_demo_keyframe_index.py
+t6zm_msstore	1405E4870	matches	src/demo/demo_keyframe_index_store.cpp	Demo_WriteKeyFrameInformation; tests/replay/verify_demo_keyframe_index.py
