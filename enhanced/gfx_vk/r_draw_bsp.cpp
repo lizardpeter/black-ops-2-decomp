@@ -1,7 +1,4 @@
-// enhanced/gfx_vk/r_draw_bsp.cpp: gfx_d3d/r_draw_bsp.cpp's world surfaces for the Vulkan renderer: the faithful
-// functions (src/gfx_d3d/r_draw_bsp_store.cpp) with each Direct3D call, and each of r_store_local.h's helpers that
-// makes one, the renderer's of the same name (enhanced/include/enhanced/gfx_vk/engine_objects.h), its arguments
-// unchanged.
+// World surfaces shared by Vulkan and Direct3D 12. See P0208 for lit batching.
 #define T6_SOURCE "gfx_d3d/r_draw_bsp.cpp"
 #if defined(T6_STORE) && defined(T6_EXPLICIT)
 #include "gfx_d3d/r_store_local.h"
@@ -97,8 +94,13 @@ void R_DrawBspDrawSurfsLit(GfxTrianglesDrawStream *drawStream,GfxCmdBufState *st
         drawStream->primDrawSurfPos=reinterpret_cast<const unsigned int *>(list)+((count+1u)>>1)*2u;
         for(unsigned i=0;i<count;++i){
             const StoreBspSurfNode *surf=&drawStream->surfaces[list[i]];
-            const unsigned int probeDiff=curProbeIdx-surf->reflectionProbeIndex;
-            const unsigned int lmapDiff=curLmapIdx-surf->lightmapIndex;
+            // Only active samplers can change this draw. In particular, when probe
+            // sampling is off curProbeIdx stays at 0xff for the entire stream.
+            const unsigned int probeDiff=useProbe ? curProbeIdx-surf->reflectionProbeIndex : 0;
+            // At the initial probe sentinel a lightmap change can also
+            // trigger the first probe bind, even without a lightmap sampler.
+            const bool checkLmap=useLmap || (useProbe && curProbeIdx==0xffu);
+            const unsigned int lmapDiff=checkLmap ? curLmapIdx-surf->lightmapIndex : 0;
             const unsigned int vbDiff=static_cast<unsigned int>(surf->tris.vertexDataOffset0)-curVbOffset0;
             const unsigned int idxDiff=static_cast<unsigned int>(surf->tris.baseIndex)-(curBaseIndex+mergedTriCount*3u);
             if((probeDiff|lmapDiff|vbDiff|idxDiff)!=0){
