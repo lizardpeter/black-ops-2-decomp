@@ -1,42 +1,13 @@
 // clientscript/cscr_variable.cpp, Store build: unlink children from the hash table and sibling list.
 #define T6_SOURCE "clientscript/cscr_variable.cpp"
 #ifdef T6_STORE
-#include "clientscript/cscr_internal_store.h"
+#include "clientscript/cscr_array_store.h"
 
 // Server 0048AEA0 (Store MP 140129C40, ZM 14012C570): the pointer overload reads the whole value.
 void RemoveRefToValue(scriptInstance_t inst, VariableValue *value)
 {
 	RemoveRefToValue(inst, value->type, value->u.pointerValue);
 }
-
-namespace
-{
-unsigned int ChildName(const ChildVariableValue *entry)
-{
-	return (unsigned int)(unsigned short)entry->k << VAR_NAME_LOW_SHIFT | entry->name_lo;
-}
-
-VariableValue Scr_GetArrayIndexValue(unsigned int name)
-{
-	VariableValue key;
-	if (name < 0x10000)
-	{
-		key.type = VAR_STRING;
-		key.u.stringValue = name;
-	}
-	else if (name < 0x18000)
-	{
-		key.type = VAR_POINTER;
-		key.u.pointerValue = name - 0x10000;
-	}
-	else
-	{
-		key.type = VAR_INTEGER;
-		key.u.intValue = (int)name - MAX_ARRAYINDEX;
-	}
-	return key;
-}
-}  // namespace
 
 // 00839940  clientscript/cscr_variable.cpp:1629 (Store MP 14050C920, ZM 14050DAB0)
 void FreeChildValuePart1(scriptInstance_t inst, ChildVariableValue *entry, unsigned int index,

@@ -6117,3 +6117,15 @@ t6zm_msstore	140644B40	matches	src/bgame/bg_weapons_store.cpp	PM_GetWeaponOnVehi
 t6zm_msstore	140645810	matches	src/bgame/bg_weapons_store.cpp	BG_IsQuickSwitch; tests/replay/verify_weapon_reload.py
 t6zm_msstore	14064CBD0	matches	src/bgame/bg_weapons_store.cpp	BG_GetWeaponIdleSpeed; tests/replay/verify_weapon_reload.py
 t6zm_msstore	14064CC30	matches	src/bgame/bg_weapons_store.cpp	BG_IncrementWeaponMovementIdleTime; tests/replay/verify_weapon_reload.py
+t6mp_msstore	1405107A0	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_FindArrayIndex2; tests/replay/verify_cscr_variable_keys.py
+t6mp_msstore	140511290	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddArrayKeys; tests/replay/verify_cscr_variable_keys.py
+t6mp_msstore	140511450	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddFirstArrayKey; tests/replay/verify_cscr_variable_keys.py
+t6mp_msstore	140511560	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddNextArrayKey; tests/replay/verify_cscr_variable_keys.py
+t6mp_msstore	1405116B0	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddLastArrayKey; tests/replay/verify_cscr_variable_keys.py
+t6mp_msstore	1405117C0	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddPrevArrayKey; tests/replay/verify_cscr_variable_keys.py
+t6zm_msstore	140511930	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_FindArrayIndex2; tests/replay/verify_cscr_variable_keys.py
+t6zm_msstore	140512420	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddArrayKeys; tests/replay/verify_cscr_variable_keys.py
+t6zm_msstore	1405125E0	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddFirstArrayKey; tests/replay/verify_cscr_variable_keys.py
+t6zm_msstore	1405126F0	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddNextArrayKey; tests/replay/verify_cscr_variable_keys.py
+t6zm_msstore	140512840	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddLastArrayKey; tests/replay/verify_cscr_variable_keys.py
+t6zm_msstore	140512950	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddPrevArrayKey; tests/replay/verify_cscr_variable_keys.py
