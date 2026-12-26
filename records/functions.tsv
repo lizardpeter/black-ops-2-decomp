@@ -6069,3 +6069,15 @@ t6zm_msstore	14065A370	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetLeftHan
 t6zm_msstore	14065A480	matches	src/bgame/bg_weapons_util_store.cpp	BG_GetLeftHandProneIK; tests/replay/verify_weapon_overrides.py
 t6mp_msstore	14050C180	matches	src/clientscript/cscr_variable_pool_store.cpp	Scr_AllocVariablePool; tests/replay/verify_cscr_variable_pool.py
 t6zm_msstore	14050D310	matches	src/clientscript/cscr_variable_pool_store.cpp	Scr_AllocVariablePool; tests/replay/verify_cscr_variable_pool.py
+t6mp_msstore	1404633E0	matches	src/universal/com_quat_lerp_store.cpp	QuatLerp; tests/replay/verify_signed_rotation.py
+t6mp_msstore	140464B70	matches	src/universal/com_anglevectors_store.cpp	AngleVectors; tests/replay/verify_signed_rotation.py
+t6mp_msstore	140464E60	matches	src/universal/com_anglevectors_store.cpp	QuatToAxis; tests/replay/verify_signed_rotation.py
+t6mp_msstore	140464FE0	matches	src/universal/com_anglevectors_store.cpp	AxisToSignedAngles; tests/replay/verify_signed_rotation.py
+t6mp_msstore	140465130	matches	src/universal/com_anglevectors_store.cpp	vectosignedangles; tests/replay/verify_signed_rotation.py
+t6mp_msstore	140465200	matches	src/universal/com_anglevectors_store.cpp	vectosignedpitch; tests/replay/verify_signed_rotation.py
+t6zm_msstore	1404640D0	matches	src/universal/com_quat_lerp_store.cpp	QuatLerp; tests/replay/verify_signed_rotation.py
+t6zm_msstore	140465860	matches	src/universal/com_anglevectors_store.cpp	AngleVectors; tests/replay/verify_signed_rotation.py
+t6zm_msstore	140465B50	matches	src/universal/com_anglevectors_store.cpp	QuatToAxis; tests/replay/verify_signed_rotation.py
+t6zm_msstore	140465CD0	matches	src/universal/com_anglevectors_store.cpp	AxisToSignedAngles; tests/replay/verify_signed_rotation.py
+t6zm_msstore	140465E20	matches	src/universal/com_anglevectors_store.cpp	vectosignedangles; tests/replay/verify_signed_rotation.py
+t6zm_msstore	140465EF0	matches	src/universal/com_anglevectors_store.cpp	vectosignedpitch; tests/replay/verify_signed_rotation.py
