@@ -90,3 +90,15 @@ inline void MSG_WriteLongInline(msg_t *msg, int c)
 	*(int *)&msg->data[msg->cursize] = BigLong(c);
 	msg->cursize = newsize;
 }
+
+#ifdef T6_STORE
+// The last isEntity argument is constant false and the Store callers leave it uninitialized, but the
+// Store writer uses that stack slot for its last changed field (1403C14B7). Keep space for it.
+int MSG_WriteDeltaStruct(SnapshotInfo_s *snapInfo, msg_t *msg, int time, const unsigned char *from,
+                         const unsigned char *to, int force, int numFields, int indexBits, const NetField *stateFields,
+                         int bChangeBit, int skippedFieldBits, bool isEntity)
+#ifndef T6_REPLAY
+	__asm__("?MSG_WriteDeltaStruct@@YAHPEAUSnapshotInfo_s@@PEAUmsg_t@@HPEBE2HHHPEBUNetField@@HH@Z")
+#endif
+	;
+#endif
