@@ -104,7 +104,15 @@ struct SndLoadedAssets
 struct SndDialogScriptIdLookup;
 enum SndBankState : int
 {
-	SND_BANK_STATE_READY_TO_USE = 7
+	SND_BANK_STATE_NEW,
+	SND_BANK_STATE_STREAM_HEADER,
+	SND_BANK_STATE_STREAM_TOC,
+	SND_BANK_STATE_LOADED_HEADER,
+	SND_BANK_STATE_LOADED_TOC,
+	SND_BANK_STATE_LOADED_ASSET_WAIT,
+	SND_BANK_STATE_LOADED_ASSETS,
+	SND_BANK_STATE_READY_TO_USE,
+	SND_BANK_STATE_ERROR
 };
 struct SndBank
 {
@@ -155,6 +163,12 @@ struct SndAssetToLoad
 	SndBank *bank;
 	int streamRequestId;
 	unsigned int loadId;
+};
+enum stream_priority : int
+{
+	STREAM_PRIO_LOW,
+	STREAM_PRIO_NORMAL,
+	STREAM_PRIO_HIGH
 };
 enum stream_status : int
 {
@@ -224,7 +238,11 @@ static_assert(__builtin_offsetof(SndBank, aliasCount) == 8 && __builtin_offsetof
               __builtin_offsetof(SndBank, radverbs) == 0x28 && __builtin_offsetof(SndBank, duckCount) == 0x30 &&
               __builtin_offsetof(SndBank, ducks) == 0x38 && __builtin_offsetof(SndBank, state) == 0x12D0, "SndBank");
 static_assert(sizeof(SndAliasLookupNode) == 16 && __builtin_offsetof(SndAliasLookupNode, list) == 8, "SndAliasLookupNode");
-static_assert(__builtin_offsetof(SndAssetBankHeader, fileSize) == 0x20, "SndAssetBankHeader file size");
+static_assert(__builtin_offsetof(SndAssetBankHeader, fileSize) == 0x20 &&
+              __builtin_offsetof(SndAssetBankHeader, entryOffset) == 0x28 &&
+              __builtin_offsetof(SndAssetBankHeader, entrySize) == 8, "SndAssetBankHeader layout");
+static_assert(__builtin_offsetof(SndRuntimeAssetBank, indicesAllocated) == 0x929 &&
+              __builtin_offsetof(SndBank, streamRequestId) == 0x12D4, "SndBank TOC read");
 static_assert(__builtin_offsetof(SndRuntimeAssetBank, filename) == 0x828, "SndRuntimeAssetBank file");
 static_assert(__builtin_offsetof(SndBank, pendingIo) == 0x12D8 && __builtin_offsetof(SndBank, ioError) == 0x12D9,
               "SndBank I/O");
@@ -251,6 +269,9 @@ int SND_CompareAssetLoads(const void *a, const void *b);
 SndAssetToLoad *SND_FindNextAssetToLoad();
 void SND_LoadAssetCallback(int id, stream_status status, unsigned int bytes, void *user);
 void SND_BankReadCallback(int id, stream_status status, unsigned int bytes, void *user);
+int SND_AllocateEntries(const char *filename, int count);
+bool SND_StartTocRead(SndBank *bank, SndRuntimeAssetBank *assets);
+void SND_BankLoadError(SndBank *bank);
 bool SND_TocCheck(SndBank *bank, SndRuntimeAssetBank *assets);
 unsigned int SND_AssetBankGetFrameRate(const SndAssetBankEntry *entry);
 bool SND_AssetBankFindEntry(unsigned int id, SndAssetBankEntry **entry, int *fileHandle, bool streamed);

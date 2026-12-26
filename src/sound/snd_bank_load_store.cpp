@@ -4,6 +4,14 @@
 
 #include <stdlib.h>
 
+#include "qcommon/qcommon.h"
+#include "sound/snd_notify_store.h"
+
+void Stream_CloseFile(int file);
+bool Stream_AddRequest(int file, unsigned long long offset, unsigned long long size, void *data, int timeout,
+                       stream_priority priority, void (*callback)(int, stream_status, unsigned int, void *),
+                       void *user, int *requestId);
+
 // snd_asset_bank.cpp 008B4040:151 (140561600)
 int SND_EntryCompare(const void *a, const void *b)
 {
@@ -89,5 +97,76 @@ bool SND_TocCheck(SndBank *, SndRuntimeAssetBank *assets)
 	qsort(entries, assets->header.entryCount, sizeof(*entries), SND_EntryCompare);
 	assets->indicesLoaded = true;
 	return true;
+}
+
+// 008B45F0:407 (140561760). Only the server's error message uses the filename.
+int SND_AllocateEntries(const char *, int count)
+{
+	int next = 0;
+	for (const SndBank *bank : g_sb.banks)
+	{
+		if (!bank)
+			continue;
+		const SndRuntimeAssetBank *both[] = {&bank->streamAssetBank, &bank->loadAssetBank};
+		for (const SndRuntimeAssetBank *assets : both)
+		{
+			if (assets->indicesAllocated && assets->entryOffset != 0xFFFFFFFF)
+			{
+				const int end = static_cast<int>(assets->entryOffset + assets->header.entryCount);
+				if (end > next)
+					next = end;
+			}
+		}
+	}
+	// B0707: only the aligned tail is used, and the capacity comparison is signed.
+	unsigned int start = static_cast<unsigned int>(next);
+	while ((reinterpret_cast<size_t>(g_sb.bankEntries) + start * sizeof(SndAssetBankEntry)) & 63)
+		++start;
+	return static_cast<int>(start + count) > 0x4000 ? -1 : static_cast<int>(start);
+}
+
+// 008B5A80:1872, inlined in both Store reads. The priority argument is unused in Store.
+static void SND_StreamRead(SndBank *bank, int file, int offset, int size, void *data)
+{
+	bank->pendingIo = true;
+	bank->ioError = false;
+	// B0708: a rejected request leaves the bank waiting for a callback.
+	Stream_AddRequest(file, offset, size, data, 1000, STREAM_PRIO_NORMAL, SND_BankReadCallback,
+	                  bank, &bank->streamRequestId);
+}
+
+// 008B5C20:1958 (140563510)
+bool SND_StartTocRead(SndBank *bank, SndRuntimeAssetBank *assets)
+{
+	if (!*assets->filename || !assets->header.entryCount)
+		return false;
+	assets->entryOffset = SND_AllocateEntries(assets->filename, static_cast<int>(assets->header.entryCount));
+	if (assets->entryOffset == 0xFFFFFFFF)
+		return false;
+	assets->indicesAllocated = true;
+	// B0709: SND_StreamRead takes a 32-bit file offset and rounds the request up to 2048 bytes.
+	const unsigned int bytes = assets->header.entryCount * assets->header.entrySize;
+	SND_StreamRead(bank, assets->fileHandle, static_cast<int>(assets->header.entryOffset),
+	               static_cast<int>((bytes + 2047) & ~2047u), &g_sb.bankEntries[assets->entryOffset]);
+	return true;
+}
+
+// 008B5D60:2047 (140563680), with SND_BankLoadedNotify inlined
+void SND_BankLoadError(SndBank *bank)
+{
+	bank->state = SND_BANK_STATE_ERROR;
+	g_sb.sequentialReadInProgress = g_sb.sequentialReadInProgress == bank ? nullptr : g_sb.sequentialReadInProgress;
+	if (bank->streamAssetBank.fileHandle != -1)
+		Stream_CloseFile(bank->streamAssetBank.fileHandle);
+	if (bank->loadAssetBank.fileHandle != -1)
+		Stream_CloseFile(bank->loadAssetBank.fileHandle);
+	bank->loadAssetBank.fileHandle = -1;
+	bank->streamAssetBank.fileHandle = -1;
+	if (SndNotify *notify = SND_GetNewNotify())
+	{
+		notify->type = SND_NOTIFY_BANK_FREE;
+		SND_NotifyPush(notify);
+	}
+	Com_Error(ERR_DROP, "ERROR: sound bank failed to load %s. You have a build problem.\n", bank->name);
 }
 #endif

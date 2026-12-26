@@ -5710,3 +5710,12 @@ t6zm_msstore	14056B580	matches	src/sound/snd_globals_store.cpp	SND_GetFutz; test
 t6sp_msstore	1404F4000	matches	src/sound/snd_globals_store.cpp	SND_GetMaster; tests/replay/verify_snd_globals.py
 t6sp_msstore	1404F4060	matches	src/sound/snd_globals_store.cpp	SND_GetVoiceDuck; tests/replay/verify_snd_globals.py
 t6sp_msstore	1404F40B0	matches	src/sound/snd_globals_store.cpp	SND_GetFutz; tests/replay/verify_snd_globals.py
+t6mp_msstore	140561760	matches	src/sound/snd_bank_load_store.cpp	SND_AllocateEntries; tests/replay/verify_snd_bank_io.py
+t6mp_msstore	140563510	matches	src/sound/snd_bank_load_store.cpp	SND_StartTocRead; tests/replay/verify_snd_bank_io.py
+t6mp_msstore	140563680	matches	src/sound/snd_bank_load_store.cpp	SND_BankLoadError; tests/replay/verify_snd_bank_io.py
+t6zm_msstore	140562AC0	matches	src/sound/snd_bank_load_store.cpp	SND_AllocateEntries; tests/replay/verify_snd_bank_io.py
+t6zm_msstore	140564870	matches	src/sound/snd_bank_load_store.cpp	SND_StartTocRead; tests/replay/verify_snd_bank_io.py
+t6zm_msstore	1405649E0	matches	src/sound/snd_bank_load_store.cpp	SND_BankLoadError; tests/replay/verify_snd_bank_io.py
+t6sp_msstore	1404EBA40	matches	src/sound/snd_bank_load_store.cpp	SND_AllocateEntries; tests/replay/verify_snd_bank_io.py
+t6sp_msstore	1404ED600	matches	src/sound/snd_bank_load_store.cpp	SND_StartTocRead; tests/replay/verify_snd_bank_io.py
+t6sp_msstore	1404ED770	matches	src/sound/snd_bank_load_store.cpp	SND_BankLoadError; tests/replay/verify_snd_bank_io.py
