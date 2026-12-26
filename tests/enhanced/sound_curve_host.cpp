@@ -14,7 +14,7 @@ int main()
 	auto sample = [&] { return (static_cast<int>(rng() % 1025) - 512) / 256.0f; };
 	auto check = [](const SndCurve &curve, float d, float low, float high) {
 		const float before = ReferenceCurve(&curve, d, low, high);
-		const float after = Snd_DistanceCurveEval(&curve, d, low, high);
+		const float after = Enhanced_TestDistanceCurve(&curve, d, low, high);
 		assert(memcmp(&before, &after, sizeof(float)) == 0);
 	};
 	for (unsigned trial = 0; trial < 100000; ++trial)

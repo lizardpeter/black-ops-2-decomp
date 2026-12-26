@@ -4,7 +4,9 @@
 #include "sound/snd_mix_store.h"
 #include <immintrin.h>
 
-float Snd_DistanceCurveEval(const SndCurve *curve, float dist, float minDist, float maxDist)
+// Test export only. The runtime has no verified entry span for the Store
+// leaf. Keep the original in use until runtime_link can verify all targets.
+float Enhanced_TestDistanceCurve(const SndCurve *curve, float dist, float minDist, float maxDist)
 {
 	// B0775. Preserve division even for a zero-width range, including its
 	// unordered result at exactly the minimum distance.

@@ -11,7 +11,7 @@ PATCH = "P0209"
 
 def check_curve(ctx):
     name = "Snd_DistanceCurveEval"
-    original, enhanced = ctx.original(name), ctx.enhanced(name)
+    original, enhanced = ctx.original(name), ctx.enhanced("Enhanced_TestDistanceCurve")
     for xs in ([i / 8 for i in range(8)], [0, 0.25, 0.25, 0.5, 0.625, 0.75, 0.875, 1]):
         curve = struct.pack("<36x16f", *(v for i, x in enumerate(xs) for v in (x, (7 - i) / 8)))
         for low, high in ((0, 8), (8, 0), (3, 3)):
