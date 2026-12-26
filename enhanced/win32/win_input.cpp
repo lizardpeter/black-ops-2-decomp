@@ -13,6 +13,9 @@
 #include "client/client.h"
 #include "qcommon/qcommon.h"
 #include "ui/ui.h"
+#ifdef T6_STORE_SP
+#include "ui/ui_shared.h"
+#endif
 #include "t6_static.h"
 #include "universal/dvar.h"
 #include "win32/win_local.h"
@@ -24,7 +27,6 @@ void Store_LUIMouseEvent(LocalClientNum_t localClientNum, int x, int y);  // cli
 #ifdef T6_STORE_SP
 extern int campaign_menuState;
 extern char campaign_menuInfo[];
-void *campaign_FocusedMenu(void *info);
 #endif
 
 // src: the Store's CL_MouseEvent (client/cl_input.cpp, inlined in IN_MouseMove 140499A10), with the cursor's movement
@@ -45,7 +47,7 @@ static int IN_MouseEvent(LocalClientNum_t localClientNum, int x, int y, int curs
 #ifdef T6_STORE_SP  // the campaign's own test: not in menu state 8, nor when the open menu says so
 		void *menu = 0;
 		const bool menuTakes = (clientUIActive->keyCatchers & 0x48) && campaign_menuState != 8 &&
-			(!(menu = campaign_FocusedMenu(campaign_menuInfo)) || *(int *)((char *)menu + 0xBC) < 0);
+			(!(menu = Menu_GetFocused(reinterpret_cast<UiContext *>(campaign_menuInfo))) || *(int *)((char *)menu + 0xBC) < 0);
 		if (menuTakes)
 #else
 		if ((clientUIActive->keyCatchers & 0x48) && !UI_KeysBypassMenu(localClientNum))
