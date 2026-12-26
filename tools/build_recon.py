@@ -472,7 +472,7 @@ def main():
                       "qcommon/cm_trace_simd.cpp", "xanim/dobj_simd.cpp", "gfx_vk/r_draw_staticmodel.cpp",
                       "gfx_d3d/r_model_skin_simd.cpp", "sound/sound_queue.cpp", "sound/snd_curve_simd.cpp",
                       "universal/com_cull_simd.cpp", "universal/com_geometry_simd.cpp",
-                      "universal/com_direction_simd.cpp",
+                      "universal/com_direction_simd.cpp", "universal/com_quat_simd.cpp",
                       "physics/phys_colgeom_visitor_simd.cpp", "gfx_vk/vk_draw.cpp",
                       "gfx_vk/vk_pipeline.cpp", "gfx_dx12/dx_pipeline.cpp", "gfx_dx12/dx_pass.cpp"}
         if runtime_avx2 and tree == "enhanced" and rel.as_posix() in avx2_units:
