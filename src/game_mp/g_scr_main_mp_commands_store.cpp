@@ -13,18 +13,9 @@
 #include "bgame/bg_unlockables_store.h"
 #include "bgame/bg_weapons_attachment_store.h"
 #include "xanim/xanim_store.h"
+#include "xanim/xmodel_store.h"
 
 extern "C" unsigned __int64 _strtoui64(const char *string, char **end, int radix);
-
-// xanim/xmodel.h: the start of a model (gfx_d3d/r_pipeline_state_store.h has all of it, with Direct3D's types)
-struct XModel
-{
-	const char *name;
-	unsigned char numBones;
-	unsigned char unknown9[0x10 - 0x9];
-	unsigned short *boneNames;  // script strings
-};
-static_assert(__builtin_offsetof(XModel, boneNames) == 0x10, "XModel.boneNames");
 
 struct PartyData_s;
 XModel *SV_XModelGet(const char *name);

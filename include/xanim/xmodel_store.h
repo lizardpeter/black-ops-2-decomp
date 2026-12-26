@@ -47,6 +47,7 @@ struct XModel {
     unsigned char numCollmaps;
     Collmap *collmaps;
 };
+static_assert(offsetof(XModel, boneNames) == 0x10, "XModel.boneNames");
 static_assert(offsetof(XModel,contents)==0xcc && offsetof(XModel,numLods)==0xf4,"Store XModel contents and levels");
 static_assert(offsetof(XModel,numCollmaps)==0x118 && offsetof(XModel,collmaps)==0x120,"Store XModel collision maps");
 static_assert(offsetof(XModel,numsurfs)==0xa && offsetof(XModel,surfs)==0x40 && offsetof(XModel,lodInfo)==0x50,"Store XModel");
