@@ -134,6 +134,46 @@ void Next(float *frame)
 	Advance(read + whole);
 }
 
+#ifdef __AVX2__
+inline __m256 MixSpeakers(const float *frame)
+{
+	__m256 mixed = _mm256_setzero_ps();
+	for (int from = 0; from < SOUND_CHANNELS; ++from)
+		mixed = _mm256_add_ps(mixed, _mm256_mul_ps(_mm256_set1_ps(frame[from]), _mm256_load_ps(s_mix[from])));
+	return mixed;
+}
+
+// AudioPut truncates a double-precision product, then keeps the high
+// bytes. In particular, +1 maps to INT_MAX, which rounds up in float.
+template<int bytes>
+inline void PutPCM(unsigned char *dst, __m128 samples, int count)
+{
+	const __m128 clipped = _mm_min_ps(_mm_set1_ps(1.0f), _mm_max_ps(_mm_set1_ps(-1.0f), samples));
+	const __m256d scaled = _mm256_mul_pd(_mm256_cvtps_pd(clipped), _mm256_set1_pd(2147483647.0));
+	__m128i codes = _mm256_cvttpd_epi32(scaled);
+	if constexpr (bytes == 2)
+		codes = _mm_packs_epi32(_mm_srai_epi32(codes, 16), _mm_setzero_si128());
+	if constexpr (bytes == 3)
+		codes = _mm_shuffle_epi8(codes, _mm_setr_epi8(1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, -1, -1, -1, -1));
+	// No stores outside the device buffer, even for packed 24-bit stereo.
+	switch (count)
+	{
+	case 1: __builtin_memcpy(dst, &codes, bytes); break;
+	case 2: __builtin_memcpy(dst, &codes, 2 * bytes); break;
+	case 3: __builtin_memcpy(dst, &codes, 3 * bytes); break;
+	case 4: __builtin_memcpy(dst, &codes, 4 * bytes); break;
+	}
+}
+
+template<int bytes>
+inline void PutPCMFrame(unsigned char *dst, __m256 mixed, int channels)
+{
+	PutPCM<bytes>(dst, _mm256_castps256_ps128(mixed), channels < 4 ? channels : 4);
+	if (channels > 4)
+		PutPCM<bytes>(dst + 4 * bytes, _mm256_extractf128_ps(mixed, 1), channels - 4);
+}
+#endif
+
 // The mixer is back after a gap
 void EndGap()
 {
@@ -236,9 +276,7 @@ void SoundQueue_Render(void *out, int frames, int missing, const AudioDevice *de
 				__builtin_memcpy(at, frame, sizeof(frame));
 			else
 			{
-				__m256 mixed = _mm256_setzero_ps();
-				for (int from = 0; from < SOUND_CHANNELS; ++from)
-					mixed = _mm256_add_ps(mixed, _mm256_mul_ps(_mm256_set1_ps(frame[from]), _mm256_load_ps(s_mix[from])));
+				const __m256 mixed = MixSpeakers(frame);
 				if (device->channels == 2)
 					__builtin_memcpy(at, &mixed, 8);
 				else if (device->channels == 8)
@@ -247,6 +285,20 @@ void SoundQueue_Render(void *out, int frames, int missing, const AudioDevice *de
 					__builtin_memcpy(at, &mixed, device->channels * sizeof(float));
 			}
 			at += device->channels * sizeof(float);
+			continue;
+		}
+		if (device->channels <= 8)
+		{
+			const __m256 mixed = s_straight
+				? _mm256_maskload_ps(frame, _mm256_setr_epi32(-1, -1, -1, -1, -1, -1, 0, 0))
+				: MixSpeakers(frame);
+			if (bytes == 2)
+				PutPCMFrame<2>(at, mixed, device->channels);
+			else if (bytes == 3)
+				PutPCMFrame<3>(at, mixed, device->channels);
+			else
+				PutPCMFrame<4>(at, mixed, device->channels);
+			at += device->channels * bytes;
 			continue;
 		}
 #endif

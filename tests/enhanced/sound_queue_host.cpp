@@ -34,6 +34,14 @@ static void Compare(AudioDevice device, unsigned seed)
 				v = static_cast<int>(rng()) / 1073741824.0f;
 			block[0] = -0.0f;
 			block[1] = 1e-8f;
+			if (turn == 1)
+			{
+				// At 48 kHz the startup ramp has finished. Exercise clipping
+				// and quantization on both sides of each full-scale endpoint.
+				const float edge[] = {-1.00000012f, -1.0f, -0.99999994f, 0.99999994f, 1.0f, 1.00000012f,
+				                      -0.0f, 0.0f, -1.0f / 32768, 1.0f / 32768, -0.5f, 0.5f};
+				memcpy(block, edge, sizeof(edge));
+			}
 			SoundQueue_WantMore();
 			reference::SoundQueue_WantMore();
 			SoundQueue_Submit(block);
