@@ -8,7 +8,50 @@
 #include <random>
 #include "enhanced/gfx_d3d/r_model_lighting_simd.cpp"
 
+#define T6_EXPLICIT
+#include "enhanced/gfx_vk/lit_batch_simd.h"
+
 GfxModelLightGlob modelLightGlob;
+
+static void CheckBatches()
+{
+	GfxStaticModelDrawInst models[64]{};
+	unsigned short indices[64];
+	float ref[3] = {1.5f, -2.5f, 0.125f};
+	for (unsigned i = 0; i < 64; ++i)
+	{
+		indices[i] = (i * 13) % 64;
+		auto &m = models[i];
+		m.origin[0] = i;
+		m.axis[1][2] = i + 0.5f;
+		m.scale = 0.75f;
+		m.lightingHandle = 1031 * i;
+		m.visibility = i * 3;
+		m.lightingSH.V0[2] = i * 367;
+		m.lightingSH.V1[0] = i * 937;
+		m.lightingSH.V2[3] = i * 433;
+	}
+	for (unsigned n = 2; n <= 64; ++n)
+	{
+		unsigned char dst[64 * gfx::MODEL_RECORD + 7], expected[sizeof(dst)];
+		unsigned char state[192], original[192];
+		memset(dst, 0xad, sizeof(dst));
+		memset(state, 0x5a, sizeof(state));
+		memcpy(expected, dst, sizeof(dst));
+		memcpy(original, state, sizeof(state));
+		for (unsigned i = 0; i < n; ++i)
+		{
+			const auto &m = models[indices[i]];
+			gfx::ModelPlacement(original, m, ref);
+			float sh[4][4];
+			R_SetStaticModelLightingConsts(m.lightingHandle, m.visibility, &m.lightingSH, sh[0], sh[1], sh[2], sh[3]);
+			memcpy(original + 64, sh, 64);
+			memcpy(expected + 3 + i * gfx::MODEL_RECORD, original, 192);
+		}
+		WriteLitBatch(dst + 3, state, models, indices, n, ref, modelLightGlob.invImageHeight);
+		assert(!memcmp(dst, expected, sizeof(dst)) && !memcmp(state, original, 192));
+	}
+}
 
 static void CheckDecode(bool avx)
 {
@@ -86,6 +129,8 @@ int main()
 	GfxDecodedLightGridColors colors{};
 	const bool avx = HasAVX2();
 	CheckDecode(avx);
+	if (avx)
+		CheckBatches();
 	for (unsigned k = 0; k < 20000; ++k)
 	{
 		const unsigned row = 16 + 4 * (rng() % 32), delta = row + 4 * (rng() % 32);

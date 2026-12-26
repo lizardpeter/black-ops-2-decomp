@@ -4,7 +4,7 @@
 #include "gfx_d3d/r_store_local.h"
 #define T6_GFX_ENGINE_HELPERS
 #include "enhanced/gfx_vk/engine_objects.h"
-#include "enhanced/gfx_vk/vk_model_batch.h"
+#include "lit_batch_simd.h"
 
 extern const dvar_t *r_vkModelInstancing;
 
@@ -40,10 +40,15 @@ bool TryBatch(GfxCmdBufPrimState &prim, gfx::PassState *pass, const GfxStaticMod
 		prim.constantsDirty[slot] = false;
 	}
 	auto *out = static_cast<unsigned char *>(allocation.data);
-	for (unsigned i = 0; i < count; ++i)
+	if (lit && UseAVX2())
+		WriteLitBatch(out, prim.constants[3], models, indices, count, ref, modelLightGlob.invImageHeight);
+	else
 	{
-		SetModel(prim.constants[3], models[indices[i]], ref, lit);
-		__builtin_memcpy(out + i * gfx::MODEL_RECORD, prim.constants[3], gfx::MODEL_BYTES);
+		for (unsigned i = 0; i < count; ++i)
+		{
+			SetModel(prim.constants[3], models[indices[i]], ref, lit);
+			__builtin_memcpy(out + i * gfx::MODEL_RECORD, prim.constants[3], gfx::MODEL_BYTES);
+		}
 	}
 	prim.constantsDirty[3] = true;
 	R_VkSetDrawCamera(pass);

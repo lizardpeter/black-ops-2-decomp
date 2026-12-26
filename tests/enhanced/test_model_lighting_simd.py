@@ -17,10 +17,11 @@ def check_native_lighting(ctx):
     host = root / "tests/enhanced/renderer_host"
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp) / "lighting"
-        subprocess.run([os.environ.get("CXX", "clang++"), "-std=c++17", "-O2", "-ffp-contract=off",
-                        "-fno-strict-aliasing", "-DT6_STORE", "-I", root, "-I", root / "include", "-I", host,
-                        host / "lighting.cpp", "-o", exe], check=True)
-        subprocess.run([exe], check=True)
+        for flags in ([], ["-DT6_D3D12"]):
+            subprocess.run([os.environ.get("CXX", "clang++"), "-std=c++17", "-O2", "-ffp-contract=off",
+                            "-fno-strict-aliasing", "-DT6_STORE", *flags, "-I", root, "-I", root / "include",
+                            "-I", root / "enhanced/include", "-I", host, host / "lighting.cpp", "-o", exe], check=True)
+            subprocess.run([exe], check=True)
 
 
 def check_lighting_exe(ctx):
