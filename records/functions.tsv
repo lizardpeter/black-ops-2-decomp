@@ -6542,3 +6542,7 @@ t6mp_msstore	14050E9C0	matches	src/clientscript/cscr_variable_compare_store.cpp	
 t6zm_msstore	14050ED70	matches	src/clientscript/cscr_variable_compare_store.cpp	Scr_CastWeakerPair2; tests/replay/verify_cscr_variable_compare.py
 t6zm_msstore	14050F940	matches	src/clientscript/cscr_variable_compare_store.cpp	Scr_EvalLess; tests/replay/verify_cscr_variable_compare.py
 t6zm_msstore	14050FB50	matches	src/clientscript/cscr_variable_compare_store.cpp	Scr_EvalGreater; tests/replay/verify_cscr_variable_compare.py
+t6mp_msstore	140724AC0	matches	src/gfx_d3d/rb_corona_draw.cpp	RB_DrawCorona; tests/replay/verify_corona_draw.py
+t6mp_msstore	140724C80	matches	src/gfx_d3d/rb_corona_draw.cpp	RB_DrawCoronas; tests/replay/verify_corona_draw.py
+t6zm_msstore	140722670	matches	src/gfx_d3d/rb_corona_draw.cpp	RB_DrawCorona; tests/replay/verify_corona_draw.py
+t6zm_msstore	140722830	matches	src/gfx_d3d/rb_corona_draw.cpp	RB_DrawCoronas; tests/replay/verify_corona_draw.py
