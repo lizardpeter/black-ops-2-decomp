@@ -467,7 +467,8 @@ def main():
             # type information points at the exe's std::type_info, which data here can't; no class of ours needs any
             flags.append("-fno-rtti")
         # Intrinsics expand into many spills at -O0. Test the same enhanced SIMD units the runtime uses.
-        avx2_units = {"gfx_d3d/r_dpvs_static_simd.cpp", "gfx_d3d/r_model_lighting_simd.cpp",
+        avx2_units = {"gfx_d3d/r_drawsurf_simd.cpp", "gfx_d3d/r_add_staticmodel_simd.cpp",
+                      "gfx_d3d/r_dpvs_static_simd.cpp", "gfx_d3d/r_model_lighting_simd.cpp",
                       "qcommon/cm_trace_simd.cpp", "xanim/dobj_simd.cpp", "gfx_vk/r_draw_staticmodel.cpp",
                       "gfx_d3d/r_model_skin_simd.cpp", "sound/sound_queue.cpp", "universal/com_cull_simd.cpp",
                       "physics/phys_colgeom_visitor_simd.cpp", "gfx_vk/vk_draw.cpp",
