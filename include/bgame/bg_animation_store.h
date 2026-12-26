@@ -166,10 +166,20 @@ static_assert(__builtin_offsetof(actorInfo_t, pXAnimTree) == 0x500, "actorInfo_t
 #endif
 
 // The animation state of one game: the server's, or the client's in its cg_t (+0x6B8B8)
+struct clientField_s;
+struct bgs_clientfieldapi_t
+{
+	void (*CompareHashToGameState)(unsigned int hash);
+	bool (*AllowVersionReRegistration)();
+	bool (*FieldVersionAllowsRegistration)(clientField_s *field, unsigned int version);
+	bool (*ServerVersionAllowsRegistration)(unsigned int version);
+};
+struct bgsClientFields_s;
 struct bgs_t
 {
 	animScriptData_t *animData;  // bgsAnim_s, which starts with it
-	unsigned char unknown8[0x20 - 0x8];
+	bgsClientFields_s *clientFields;
+	unsigned char unknown10[0x20 - 0x10];
 	int time;
 	int latestSnapshotTime;
 	int frametime;
@@ -178,8 +188,24 @@ struct bgs_t
 	clientInfo_t clientinfo[18];
 #ifdef T6_STORE_ZM
 	actorInfo_t actorinfo[32];
+#else
+	unsigned char unknown98B0[0x139B0 - 0x98B0];
 #endif
+	unsigned char unknown139B0[8];
+	void (*Scr_AddInt)(int value);
+	void (*Scr_AddFloat)(float value);
+	void (*Scr_AddString)(const char *value);
+	void (*Scr_AddLocalClientNumber)(int client);
+	void (*Scr_ExecEntThreadNum)(int client, int entNum, unsigned long long function, int numParams);
+	bgs_clientfieldapi_t clientFieldAPI;
 };
+static_assert(__builtin_offsetof(bgs_t, Scr_AddInt) == 0x139B8, "bgs_t.Scr_AddInt");
+static_assert(__builtin_offsetof(bgs_t, Scr_ExecEntThreadNum) == 0x139D8, "bgs_t.Scr_ExecEntThreadNum");
+static_assert(__builtin_offsetof(bgs_t, clientFieldAPI) == 0x139E0, "bgs_t.clientFieldAPI");
+static_assert(__builtin_offsetof(bgs_t, clientFieldAPI.AllowVersionReRegistration) == 0x139E8, "version override");
+static_assert(__builtin_offsetof(bgs_t, clientFieldAPI.FieldVersionAllowsRegistration) == 0x139F0, "field version");
+static_assert(__builtin_offsetof(bgs_t, clientFieldAPI.ServerVersionAllowsRegistration) == 0x139F8, "server version");
+static_assert(__builtin_offsetof(bgs_t, clientFields) == 0x8, "bgs_t.clientFields");  // 1400B2B28
 static_assert(__builtin_offsetof(bgs_t, anim_user) == 0x2C, "bgs_t.anim_user");            // 140604814
 static_assert(__builtin_offsetof(bgs_t, clientinfo) == 0xD0, "bgs_t.clientinfo (Store)");  // the client's: cg_t +0x6B988
 

@@ -4,6 +4,53 @@
 #include "qcommon/com_gamemodes_store.h"
 #include "bgame/bg_unlockables_store.h"
 #include "live/live_stats_store.h"
+#include "universal/q_parse_store.h"
+
+// 004106E0  bgame/bg_unlockable_items.cpp:69 (1400B3E60). The Store folds the filename into the function.
+void BG_UnlockablesBuildUnlockMapping()
+{
+	// B1005: group counts survive another load, even though the mappings are reset.
+	memset(s_unlockableItemsShared.unlockMappings, 0, sizeof(s_unlockableItemsShared.unlockMappings));
+	const StringTable *table;
+	StringTable_GetAsset("mp/unlockmapping.csv", &table);
+	if (!table)
+		return;
+
+	for (int &index : s_unlockableItemsShared.itemGroupToUnlock)
+		index = -1;
+	for (int index = 0; index < 20; ++index)
+	{
+		const int row = StringTable_LookupRowNumForValue(table, 0, va("%d", index));
+		if (row == -1)
+			continue;
+		unlockMapping_t &mapping = s_unlockableItemsShared.unlockMappings[index];
+		mapping.name = StringTable_GetColumnValueForRow(table, row, 2);
+		mapping.stringRef = StringTable_GetColumnValueForRow(table, row, 3);
+		const char *groups = StringTable_GetColumnValueForRow(table, row, 1);
+		if (!*groups)
+			continue;
+
+		Com_BeginParseSession("grouplist");
+		ParseThreadInfo *parse = Com_GetParseThreadInfo();
+		parse->parseInfo[parse->parseInfoNum].spaceDelimited = false;
+		for (;;)
+		{
+			const char *name = Com_ParseOnLine(&groups);
+			if (!groups || !name)
+				break;
+			const itemGroup_t group = BG_UnlockablesGetItemGroupFromName(name);
+			if (static_cast<unsigned>(group) < ITEMGROUP_COUNT)
+			{
+				s_unlockableItemsShared.itemGroupToUnlock[group] = index;
+				++s_unlockableItemsShared.itemGroupCount[index];
+			}
+		}
+		parse = Com_GetParseThreadInfo();
+		if (!parse->parseInfoNum)
+			Com_Error(ERR_FATAL, "\x15" "Com_EndParseSession: session underflow");
+		--parse->parseInfoNum;
+	}
+}
 
 // 00410A20  bgame/bg_unlockable_items.cpp:202 (1400B40E0)
 int BG_UnlockablesGetCurrentUnlocks(ControllerIndex_t controllerIndex, int unlockIndex)

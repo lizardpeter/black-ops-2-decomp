@@ -117,7 +117,7 @@ inline const PlayerHeldWeapon *BG_GetHeldWeaponConst(const playerState_s *ps, We
 	return nullptr;
 }
 
-enum scriptAnimEventTypes_t
+enum scriptAnimEventTypes_t : int
 {
 	ANIM_ET_FIREWEAPON = 2,
 	ANIM_ET_DROPWEAPON = 5,
@@ -214,6 +214,10 @@ float BG_PlayerWeaponOverheatPercent(const playerState_s *ps, Weapon weapon);
 void BG_PlayerWeaponOverheatUpdate(playerState_s *ps, Weapon weapon, float amount);
 int BG_WeaponUsedOnVehicle(int eFlags);
 int BG_UsingVehicleWeapon(const playerState_s *ps);
+const char *BG_GetWeaponTypeName(weapType_t type);
+const char *BG_GetWeaponClassName(weapClass_t weaponClass);
+const char *BG_GetWeaponInventoryTypeName(weapInventoryType_t type);
+char *BG_GetWeaponName(Weapon weapon, char *name, unsigned size);
 Weapon BG_GetViewmodelWeaponIndex(const playerState_s *ps);
 bool BG_IsUseAsMeleeWeapon(Weapon weapon);
 float BG_GetChargeShotWeaponCenterSpeed(playerState_s *ps, Weapon weapon);  // const in the server
@@ -324,6 +328,9 @@ eAttachment BG_IsOverridingBaseWeaponAttachmentOffsets(Weapon weapon);
 enum weapOverlayReticle_t : int;
 weapOverlayReticle_t BG_GetOverlayReticle(Weapon weapon);
 bool BG_IsLaserSight(Weapon weapon);
+enum { PERK_COUNT = 63 };
+unsigned int BG_GetPerkIndexForName(const char *perkName);
+const char *BG_GetPerkNameForIndex(unsigned int perkIndex);
 bool BG_WeaponHasPerk(Weapon weapon, unsigned int perkIndex);  // bg_perks.cpp
 bool BG_IsDualWield(Weapon weapon);
 Weapon BG_GetDualWieldWeapon(Weapon weapon);

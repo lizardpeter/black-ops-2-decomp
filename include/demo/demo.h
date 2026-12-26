@@ -477,6 +477,8 @@ static_assert(__builtin_offsetof(demoPlayback, informationScreenType) == 0x18, "
 static_assert(__builtin_offsetof(demoPlayback, informationScreenActive) == 0x20, "demoPlayback.informationScreenActive");
 static_assert(__builtin_offsetof(demoPlayback, holdCmd) == 0x24, "demoPlayback.holdCmd");
 static_assert(__builtin_offsetof(demoPlayback, cancelRepositioning) == 0xEE79D, "demoPlayback.cancelRepositioning");
+static_assert(__builtin_offsetof(demoPlayback, thumbnailImageSize) == 0x64, "demoPlayback.thumbnailImageSize");
+static_assert(__builtin_offsetof(demoPlayback, thumbnailImageBuf) == 0x68, "demoPlayback.thumbnailImageBuf");
 static_assert(__builtin_offsetof(demoPlayback, keyframeBuf) == 0x60580, "demoPlayback.keyframeBuf (Store)");
 static_assert(__builtin_offsetof(demoMain, lastProcessedTime) == 0x2AEF0, "demoMain.lastProcessedTime (Store)");
 static_assert(__builtin_offsetof(demoMain, state) == 0x88, "demoMain.state (Store)");

@@ -157,6 +157,34 @@ int G_ModelIndex(const char *name)
 	return i;
 }
 
+// 00641D30  game_mp/g_utils_mp.cpp:379 (140307F70). Ratios of -1 and +1 select opposite faces.
+void G_GetEntityBoundsPoint(const gentity_t *ent, float ratioFromCenterX, float ratioFromCenterY,
+                            float ratioFromCenterZ, vec3_t &result)
+{
+	vec3_t axis[3];
+	AnglesToAxis(ent->currentAngles, axis);
+	const vec3_t ratios = {{ratioFromCenterX, ratioFromCenterY, ratioFromCenterZ}};
+	vec3_t testPoint;
+	for (int i = 0; i < 3; ++i)
+	{
+		float half = (ent->maxs[i] - ent->mins[i]) * 0.5f;
+		testPoint[i] = half + ent->mins[i] + half * ratios[i];
+	}
+	for (int i = 0; i < 3; ++i)
+		result[i] = testPoint.y * axis[1][i] + testPoint.x * axis[0][i] + testPoint.z * axis[2][i];
+	for (int i = 0; i < 3; ++i)
+		result[i] += ent->currentOrigin[i];
+}
+
+// 006427D0  game_mp/g_utils_mp.cpp:433 (140308450)
+int G_TagIndex(const char *name)
+{
+	enum { CS_TAGS = 0xA41 };
+	if (!name || !*name)
+		return 0;
+	return G_AddConfigstring(name, SL_FindLowercaseString(name), CS_TAGS, 64);
+}
+
 // 00642B10 (1403084E0)
 int G_RumbleIndex(const char *name)
 {
@@ -178,6 +206,35 @@ void G_InitGentity(gentity_t *e)
 	e->freeAfterEvent = 0;
 	if (Dvar_GetBool(tu14_initialize_groundEntityNum))
 		e->s.groundEntityNum = MAX_GENTITIES - 1;
+}
+
+// 00643B70  game_mp/g_utils_mp.cpp:1579 (inlined)
+static void G_ClearGroundEntity(gentity_t *ent)
+{
+	trajectory_t &pos = ent->s.lerp.pos;
+	if ((ent->s.eType == ET_MISSILE || ent->s.eType == ET_SCRIPTMOVER) &&
+	    !pos.trType && ent->s.groundEntityNum != ENTITYNUM_WORLD)
+	{
+		pos.trType = 6;  // TR_GRAVITY
+		pos.trTime = level.time;
+		pos.trDuration = 0;
+		pos.trBase = ent->currentOrigin;
+		pos.trDelta = {{0.0f, 0.0f, 0.0f}};
+	}
+	ent->s.groundEntityNum = ENTITYNUM_NONE;
+}
+
+// 00643C00  game_mp/g_utils_mp.cpp:1595 (14030A070)
+void G_ClearGroundEntityRefs(gentity_t *ent)
+{
+	if (!(ent->flags & 0x100000))
+		return;
+	for (int i = 0; i < level.num_entities; ++i)
+	{
+		gentity_t *other = &g_entities[i];
+		if (other->r.inuse && other->s.groundEntityNum == ent->s.number)
+			G_ClearGroundEntity(other);
+	}
 }
 
 // 00645560  game_mp/g_utils_mp.cpp:1880 (14030AF60): an entity that is only an event, gone a moment later. The server's
@@ -218,6 +275,19 @@ gentity_t *G_TempEntity(const vec3_t &origin, int event)
 	ent->currentOrigin = snapped;
 	SV_LinkEntity(ent);
 	return ent;
+}
+
+// 00645790  game_mp/g_utils_mp.cpp:2087 (inlined in Store MP, 14030B680 in Store ZM)
+gentity_t *G_PlaySoundAlias(gentity_t *ent, unsigned int alias, unsigned int /*notifyString*/, unsigned int tag)
+{
+	if (!alias)
+		return nullptr;
+	gentity_t *sound = G_TempEntity(ent->currentOrigin, 4);  // EV_SOUND_ALIAS
+	sound->r.svFlags |= 8;  // SVF_BROADCAST
+	sound->s.loopSoundId = alias;
+	sound->s.otherEntityNum = static_cast<short>(ent->s.number);
+	sound->s.secondBcAlias = tag;
+	return sound;
 }
 
 // 00645830  game_mp/g_utils_mp.cpp:2146 (inlined): the entity that has the clients play it

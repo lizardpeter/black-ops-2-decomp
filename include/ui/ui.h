@@ -117,12 +117,53 @@ struct gameTypeInfo
 	int splitscreen;
 };
 #ifdef T6_STORE
+enum dlcIndex_t : int { CONTENT_ORIGINAL_MAP_INDEX = 0 };
 struct mapInfo  // the server's is 0x70 bytes; only what is used here is named
 {
 	char mapName[32];
 	char mapLoadName[24];
-	unsigned char unknown38[0x140 - 0x38];
+	char mapNameCaps[32];
+	int splitscreen;
+	char mapPackType[16];
+	dlcIndex_t mapPackTypeIndex;
+	// Store-only fields named for UI_MapCountByGameType (140408FD0).
+	// The levelshot name begins here. The rest of the bytes up to gameTypeMask are unknown.
+	char levelshotName[0xAC - 0x70];
+	unsigned int gameTypeMask;
+	unsigned char unknownB0[0x130 - 0xB0];
+	Material *levelshot;
+	int active;
+	unsigned char unknown13C[4];
 };
+static_assert(sizeof(mapInfo) == 0x140 && __builtin_offsetof(mapInfo, mapPackTypeIndex) == 0x6C &&
+              __builtin_offsetof(mapInfo, levelshotName) == 0x70 && __builtin_offsetof(mapInfo, levelshot) == 0x130 &&
+              __builtin_offsetof(mapInfo, gameTypeMask) == 0xAC && __builtin_offsetof(mapInfo, active) == 0x138, "Store mapInfo");
+
+struct serverStatus_s  // UI_OverrideCursorPos 1403F49D8 and UI_ClearDisplayedServers 140415970
+{
+	unsigned char unknown0[0x450];
+	int refreshtime;
+	int numServers;
+	int sortKey;
+	int sortDir;
+	int lastCount;
+	int refreshActive;
+	int currentServer;
+	int displayServers[20000];
+	int numDisplayServers;
+	int serverCount;
+	int numPlayersOnServers;
+	int nextDisplayRefresh;
+	int nextSortTime;
+	unsigned char unknown13D00[8];
+	int motdLen;
+	int motdWidth;
+	unsigned char unknown13D10[0x10];
+	char motd[1024];
+	unsigned char displayServersFriendNameInd[100];
+};
+static_assert(__builtin_offsetof(serverStatus_s, sortKey) == 0x458 && __builtin_offsetof(serverStatus_s, currentServer) == 0x468 &&
+              __builtin_offsetof(serverStatus_s, displayServersFriendNameInd) == 0x14120, "Store server status");
 #endif
 struct sharedUiInfo_t
 {
@@ -140,16 +181,32 @@ struct sharedUiInfo_t
 	int mapCount;
 	int mapsLoadedCount;
 	mapInfo mapList[128];
-	unsigned char unknown16298[0x2F730 - 0x16298];
-	unsigned long long visibilityBits[1];  // by LocalClientNum_t
-	unsigned long long localVisibilityBits[1];  // by LocalClientNum_t
+#ifndef T6_STORE_SP
+	unsigned char unknown16298[0x100];
+	serverStatus_s serverStatus;
+#endif
 #endif
 };
 #ifdef T6_STORE
-// 1421296F4, 1421296F8 (UI_ValidatePrivateMatchGametype_f 1404201E0) and 142155CA8 (Script_SetUIVisibilityBit 14041E4F0)
+// 1421296F4, 1421296F8 (UI_ValidatePrivateMatchGametype_f 1404201E0)
+static_assert(__builtin_offsetof(sharedUiInfo_t, gameTypes) == 0x580 && sizeof(gameTypeInfo) == 0x70, "Store game types");
 static_assert(__builtin_offsetof(sharedUiInfo_t, numCustomMatchGameTypes) == 0x3184, "sharedUiInfo_t (Store)");
 static_assert(__builtin_offsetof(sharedUiInfo_t, mapCount) == 0xC290, "sharedUiInfo_t (Store: UI_GetMapLocationName 1404083A0)");
-static_assert(__builtin_offsetof(sharedUiInfo_t, localVisibilityBits) == 0x2F738, "sharedUiInfo_t (Store)");
+
+#ifndef T6_STORE_SP
+static_assert(__builtin_offsetof(sharedUiInfo_t, serverStatus.currentServer) == 0x16800 &&
+              __builtin_offsetof(sharedUiInfo_t, serverStatus.numDisplayServers) == 0x2A084, "Store server list");
+#endif
+
+// The two masks are adjacent in every Store build. Bind the pair directly:
+// they start at sharedUiInfo + 0x2F730 in MP/ZM and +0x27030 in Campaign.
+struct StoreUiVisibility
+{
+	unsigned long long visibilityBits[1];       // by LocalClientNum_t
+	unsigned long long localVisibilityBits[1];
+};
+static_assert(__builtin_offsetof(StoreUiVisibility, localVisibilityBits) == 8, "Store visibility masks");
+extern "C" StoreUiVisibility store_uiVisibility;
 #endif
 extern sharedUiInfo_t sharedUiInfo;  // ui/ui_main.cpp
 
@@ -236,7 +293,11 @@ struct UiContext
 	} cursor;  // in the 640x480 virtual screen
 	int isCursorVisible;
 #ifdef T6_STORE
-	unsigned char unknown1C[0x30 - 0x1C];
+	int screenWidth;
+	int screenHeight;
+	float screenAspect;
+	float FPS;
+	float blurRadiusOut;
 	BlurStackEntry blurMenuStack[8];
 	int blurMenuStackIndex;  // the last one, -1 for none
 	UiMenuMap_t Menus[600];  // by hash
@@ -249,6 +310,9 @@ struct UiContext
 	int openMenuCount;
 	bool enableSlideAndFadeEffectForMenu;
 	UILocalVarContext localVars;
+#ifdef T6_STORE_SP
+	unsigned char unknown40C8[8];  // Campaign: the menu removal path at 1401CD5CD checks uiBlurMenu at 0x40D0.
+#endif
 	menuDef_t *uiBlurMenu;
 	menuDef_t *menuToastPopupMenu;
 	menuDef_t *subtitlesMenu;
@@ -279,20 +343,45 @@ struct uiInfo_s
 	uiMenuCommand_t currentMenuType;
 #ifdef T6_STORE
 	bool allowScriptMenuResponse;
-	unsigned char unknown4151[0x4468 - 0x4151];
+	char toastPopupTitle[256];
+	char toastPopupDesc[256];
+	char toastPopupIconName[256];
+	int toastPopupDuration;
+	int toastPopupTimeCounter;
+	bool toastPopupOpened;
+#ifdef T6_STORE_SP
+	unsigned char unknown4465[3];
+#else
+	unsigned char unknown445D[11];
+#endif
 #else
 	unsigned char unknown21D4[0x24E8 - 0x21D4];
 #endif
 };
 #ifdef T6_STORE
-static_assert(sizeof(UiContext) == 0x4130 && __builtin_offsetof(UiContext, blurMenuStackIndex) == 0x230 &&
-                  __builtin_offsetof(UiContext, openMenuCount) == 0x28C0 && __builtin_offsetof(UiContext, localVars) == 0x28C8 &&
-                  __builtin_offsetof(UiContext, uiBlurMenu) == 0x40C8 && __builtin_offsetof(UiContext, historyCount) == 0x4129,
+static_assert(__builtin_offsetof(UiContext, blurMenuStackIndex) == 0x230 &&
+                  __builtin_offsetof(UiContext, openMenuCount) == 0x28C0 && __builtin_offsetof(UiContext, localVars) == 0x28C8,
               "UiContext (Store)");
+static_assert(sizeof(uiInfo_s) == 0x4468, "Store UI info");
 static_assert(__builtin_offsetof(uiInfo_s, uiDC.menuCount) == 0x27B8, "UiContext.menuCount (Store: IN_MouseMove 140499A10)");
+#ifdef T6_STORE_SP
+static_assert(sizeof(UiContext) == 0x4138 && __builtin_offsetof(UiContext, uiBlurMenu) == 0x40D0 &&
+                  __builtin_offsetof(UiContext, menuToastPopupMenu) == 0x40D8 && __builtin_offsetof(UiContext, historyCount) == 0x4131,
+              "UiContext menus");
+static_assert(__builtin_offsetof(uiInfo_s, toastPopupTitle) == 0x4159 && __builtin_offsetof(uiInfo_s, toastPopupOpened) == 0x4464,
+              "Toast popup fields");
+static_assert(__builtin_offsetof(uiInfo_s, currentMenuType) == 0x4154, "Campaign IN_MouseMove 140409D4F");
+static_assert(__builtin_offsetof(uiInfo_s, allowScriptMenuResponse) == 0x4158, "Campaign script response flag");
+#else
+static_assert(sizeof(UiContext) == 0x4130 && __builtin_offsetof(UiContext, uiBlurMenu) == 0x40C8 &&
+                  __builtin_offsetof(UiContext, menuToastPopupMenu) == 0x40D0 && __builtin_offsetof(UiContext, historyCount) == 0x4129,
+              "UiContext menus");
+static_assert(__builtin_offsetof(uiInfo_s, toastPopupTitle) == 0x4151 && __builtin_offsetof(uiInfo_s, toastPopupOpened) == 0x445C,
+              "Toast popup fields");
 static_assert(__builtin_offsetof(uiInfo_s, currentMenuType) == 0x414C, "uiInfo_s.currentMenuType (Store: IN_MouseMove 140499A10)");
 // CG_DeployServerCommand 140155C50's inlined UI_ClosePopupScriptMenu sets it around UI_CloseFocusedMenu
 static_assert(__builtin_offsetof(uiInfo_s, allowScriptMenuResponse) == 0x4150, "uiInfo_s.allowScriptMenuResponse");
+#endif
 #else
 static_assert(sizeof(UiContext) == 0x21B4, "UiContext");
 static_assert(sizeof(uiInfo_s) == 0x24E8, "uiInfo_s");

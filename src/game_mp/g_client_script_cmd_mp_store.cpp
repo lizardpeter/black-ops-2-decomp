@@ -6,6 +6,7 @@
 #include "bgame/bg_unlockables_store.h"
 #include "bgame/bg_weapons_store.h"
 #include "game/g_script_args_store.h"
+#include "game_mp/g_client_script_cmd_mp_store.h"
 #include "t6_static.h"
 
 #include <string.h>
@@ -87,20 +88,6 @@ enum
 	MAX_SPRINT_SECONDS = 16383,
 	MAX_HELD_WEAPON_MODELS = 16,
 };
-
-// name made up: the check each of these commands starts with
-static gentity_t *GetCommandPlayer(scr_entref_t entref)
-{
-	if (entref.classnum)
-	{
-		Scr_ObjectError(SCRIPTINSTANCE_SERVER, "not an entity");
-		return nullptr;
-	}
-	gentity_t *ent = &g_entities[entref.entnum];
-	if (!ent->client)
-		Scr_ObjectError(SCRIPTINSTANCE_SERVER, va("entity %i is not a player", entref.entnum));
-	return ent;
-}
 
 // name made up: the client of the bot the command is called on, nullptr after an error for a player who isn't one
 static client_t *GetCommandBot(scr_entref_t entref, const char *error)

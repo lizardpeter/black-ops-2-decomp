@@ -149,11 +149,29 @@ struct GfxLight {
     float cosHalfFovInner;
     int exponent;
     unsigned int spotShadowIndex;
-    unsigned char pad2[0x110];
+    float dAttenuation;
+    float roundness;
+    float angles[3];
+    float spotShadowHiDistance;
+    float diffuseColor[4];
+    float shadowColor[4];
+    float falloff[4];
+    float aAbB[4];
+    float cookieControl0[4];
+    float cookieControl1[4];
+    float cookieControl2[4];
+    unsigned char padC8[8];
+    float viewMatrix[4][4];
+    float projMatrix[4][4];
     GfxLightDef *def;
     unsigned char pad3[8];
 };
 static_assert(offsetof(GfxLight,spotShadowIndex)==0x3c,"Store GfxLight spotShadowIndex");
+static_assert(offsetof(GfxLight, diffuseColor) == 0x58 && offsetof(GfxLight, shadowColor) == 0x68 &&
+              offsetof(GfxLight, falloff) == 0x78 && offsetof(GfxLight, aAbB) == 0x88 &&
+              offsetof(GfxLight, cookieControl0) == 0x98 && offsetof(GfxLight, cookieControl1) == 0xA8 &&
+              offsetof(GfxLight, cookieControl2) == 0xB8 && offsetof(GfxLight, viewMatrix) == 0xD0 &&
+              offsetof(GfxLight, projMatrix) == 0x110, "Store light properties");
 static_assert(offsetof(GfxLight,def)==0x150,"Store GfxLight def");
 static_assert(sizeof(GfxLight)==0x160,"Store GfxLight");
 

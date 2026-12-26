@@ -9,6 +9,15 @@
 #include "qcommon/qcommon.h"
 #include "universal/q_shared.h"
 
+struct EmblemFilterState
+{
+	const char *loc;
+	unsigned short include;
+	unsigned short exclude;
+};
+static_assert(sizeof(EmblemFilterState) == 0x10 && offsetof(EmblemFilterState, include) == 8 &&
+              offsetof(EmblemFilterState, exclude) == 10, "EmblemFilterState");
+
 // client/cl_compositing.h
 struct CompositeEmblemLayer
 {

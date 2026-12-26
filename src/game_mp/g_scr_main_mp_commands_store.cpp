@@ -4,12 +4,18 @@
 #ifdef T6_STORE
 #include "clientscript/cscr_internal_store.h"
 #include "game/g_scr_main_store.h"
+#include "game_mp/g_dobj_store.h"
+#include "game_mp/g_event_store.h"
+#include "game_mp/g_script_item_store.h"
+#include "game_mp/g_trigger_use_store.h"
+#include "game_mp/g_spawnsystem_mp_store.h"
 #include "qcommon/content_store.h"
 
 #include <stdlib.h>
 #include <string.h>
 
 #include "bgame/bg_animation_store.h"
+#include "bgame/bg_clientfields_store.h"
 #include "bgame/bg_unlockables_store.h"
 #include "bgame/bg_weapons_attachment_store.h"
 #include "xanim/xanim_store.h"
@@ -422,14 +428,6 @@ void GScr_GetGameTypeEnumFromName()
 	Scr_AddInt(SCRIPTINSTANCE_SERVER, 0);
 }
 
-// bgame/bg_unlockable_items.cpp's item table lookup (inlined)
-static itemInfo_t *BG_UnlockablesGetItemInfo(int itemIndex)
-{
-	if (itemIndex >= MAX_UNLOCKABLE_ITEMS || itemIndex == -1 || !s_unlockableItems.itemTable[itemIndex].isValid)
-		return nullptr;
-	return &s_unlockableItems.itemTable[itemIndex];
-}
-
 // bgame/bg_unlockable_items_mp.cpp (inlined): 1 for an attachment the item can have
 static int BG_UnlockablesGetItemAttachmentAllocationCost(int itemIndex, int attachmentNum)
 {
@@ -819,21 +817,6 @@ void GScr_SetConvergenceTime(scr_entref_t entref)
 	ent->pTurretInfo->convergenceTime[type] = static_cast<int>(time * 1000.0f);
 }
 
-// name made up: the triggers a player can use, as the commands about them test
-static bool IsUsableTrigger(const gentity_t *ent)
-{
-	return ent->classname == scr_const.trigger_use || ent->classname == scr_const.trigger_use_touch ||
-	       ent->classname == scr_const.trigger_radius || ent->classname == scr_const.trigger_box ||
-	       ent->classname == scr_const.trigger_radius_use;
-}
-// name made up: the error for another entity, with the five class names
-static void UsableTriggerError(const char *format)
-{
-	SCR_ERROR(va(format, SL_ConvertToString(scr_const.trigger_use), SL_ConvertToString(scr_const.trigger_use_touch),
-	             SL_ConvertToString(scr_const.trigger_radius), SL_ConvertToString(scr_const.trigger_box),
-	             SL_ConvertToString(scr_const.trigger_radius_use)));
-}
-
 // name made up: the end of both hint string commands
 static unsigned char HintStringIndex(int firstParam, int lastParam)
 {
@@ -967,7 +950,8 @@ static bool BG_WeaponHasAttachment(Weapon weapon, unsigned int attachment)
 		return true;
 	return weapon.attachment1 == attachment || weapon.attachment2 == attachment || weapon.attachment3 == attachment;
 }
-static const char *BG_GetAttachmentName(int index)
+// name made up: BG_GetAttachmentName inlined in GScr_GetWeaponOptic.
+static const char *GetOpticAttachmentName(int index)
 {
 	return index == ATTACHMENT_INVALID ? nullptr : s_attachmentNames[index];
 }
@@ -998,7 +982,7 @@ void GScr_GetWeaponOptic(scr_entref_t entref)
 			    BG_GetAttachmentPointIndexFromAttachment(attachment) == ATTACHMENT_POINT_TOP &&
 			    ent->client->ps.fWeaponPosFrac == 1.0f)
 			{
-				attachmentName = BG_GetAttachmentName(attachment);
+				attachmentName = GetOpticAttachmentName(attachment);
 				break;
 			}
 		}
@@ -1416,29 +1400,6 @@ void ScrCmd_ItemWeaponSetAmmo(scr_entref_t entref)
 	item.clipAmmoCount = clipAmmo < clipSize ? clipAmmo : clipSize;
 }
 
-// game_mp/g_spawnsystem_mp.cpp: the spawn points, and each team's best ones first
-struct SortedPointArray
-{
-	int spawnPointsByIndex[200];
-	int count;
-	int unknown324;
-};
-struct SpawnPoint
-{
-	unsigned char unknown0[0x54];
-	int entNum;
-	unsigned char unknown58[0xC0 - 0x58];
-};
-struct SpawnSystem_t
-{
-	SortedPointArray sortedTeamSpawnPoints[9];
-	SpawnPoint spawnPoints[200];
-	// spawnPointCount ..: not read here
-};
-static_assert(__builtin_offsetof(SpawnSystem_t, spawnPoints) == 0x1C68, "SpawnSystem_t.spawnPoints");
-static_assert(sizeof(SpawnPoint) == 0xC0, "SpawnPoint");
-extern SpawnSystem_t spawnSystem;
-
 // 00627FD0  game_mp/g_scr_main_mp.cpp:15513 (1402ED260): the point chosen, in an array
 void GScr_GetSortedSpawnPoints()
 {
@@ -1462,23 +1423,6 @@ void GScr_GetSortedSpawnPoints()
 	Scr_AddArray(SCRIPTINSTANCE_SERVER);
 }
 
-// game_mp/g_scr_main_mp.cpp: a networked field scripts have registered (bg_clientfields.h)
-struct clientField_s
-{
-	unsigned char unknown0[0x1C];
-	unsigned int fieldOffset;
-	unsigned int fieldType;  // 0 int, 1 float
-	float floatMin;
-	float floatMax;
-	unsigned int accessMask;
-	unsigned char unknown30[0x38 - 0x30];
-	unsigned char bitOffset;
-	unsigned int numBits;
-	unsigned int version;
-};
-static_assert(sizeof(clientField_s) == 0x44 && __builtin_offsetof(clientField_s, numBits) == 0x3C, "clientField_s");
-clientField_s *BG_GetClientField(int system, const char *fieldName);
-float BG_GetClientFieldFloatVal(int system, const char *fieldName, void *data);
 enum { CLIENTFIELD_SET_PLAYERSTATE = 5 };  // name made up
 
 // 0040F490  bgame/bg_clientfields.cpp:784 (inlined): the highest value it lets through is one too many for the field
@@ -1609,28 +1553,6 @@ void GScr_SetZombieName(scr_entref_t entref)
 		SV_ZombieNameRandom();
 }
 
-
-// 00643CE0  game_mp/g_utils_mp.cpp:2041 (inlined)
-static void G_AddEvent(gentity_t *ent, int event, unsigned int eventParm)
-{
-	if (ent->client)
-	{
-		playerState_s *ps = &ent->client->ps;  // BG_AddUnpredictableEventToPlayerstate
-		ps->unpredictableEvents[ps->unpredictableEventSequence & 3] = event;
-		ps->unpredictableEventParms[ps->unpredictableEventSequence & 3] = eventParm;
-		ps->unpredictableEventSequence = static_cast<unsigned char>(ps->unpredictableEventSequence + 1);
-	}
-	else
-	{
-		// BG_AddEntityStateEvent
-		ent->s.events[ent->s.eventSequence & 3] = static_cast<unsigned char>(event);
-		ent->s.eventParms[ent->s.eventSequence & 3] = eventParm;
-		ent->s.eventSequence = static_cast<unsigned char>(ent->s.eventSequence + 1);
-	}
-	ent->eventTime = level.time;
-	ent->sharedEventTime = level.time;
-}
-
 // 00616250  game_mp/g_scr_main_mp.cpp:1917 (1402D1DE0): the pieces to blow off, each 0 to 7, and how, in one event
 void GScr_GibEnt(scr_entref_t entref)
 {
@@ -1711,14 +1633,6 @@ void GScr_IsSpawnPointVisible()
 	if (!visible)
 		SpawnSystem_IsSpawnPointVisible(point, angles, teamsMask, ignoreEntity, true, nullptr, nullptr);
 	Scr_AddBool(SCRIPTINSTANCE_SERVER, visible);
-}
-
-// qcommon/dobj_management.cpp: the models entities are drawn with; which one an entity has, 0 for none
-extern "C" unsigned char objBuf[];  // DObj, 0x90 bytes each
-extern short serverObjMap[MAX_GENTITIES];
-static const unsigned char *Com_GetServerDObj(int entnum)
-{
-	return serverObjMap[entnum] ? &objBuf[0x90 * serverObjMap[entnum]] : nullptr;
 }
 
 // 006227E0  game_mp/g_scr_main_mp.cpp:10524 (1402E3D10): where the entity's tag is now, kept for the next request

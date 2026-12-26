@@ -19,6 +19,10 @@ enum loadoutClass_t
 enum loadoutSlot_t
 {
 	LOADOUTSLOT_INVALID = -1,
+	LOADOUTSLOT_PRIMARY_WEAPON = 0,
+	LOADOUTSLOT_SECONDARY_WEAPON = 10,
+	LOADOUTSLOT_PRIMARY_GRENADE = 27,
+	LOADOUTSLOT_SPECIAL_GRENADE = 32,
 	LOADOUTSLOT_GLOBAL_FIRST = 40,  // name made up: four slots every class shares
 	LOADOUTSLOT_GLOBAL_COUNT = 4,
 	LOADOUTSLOT_COUNT = 44,
@@ -78,6 +82,8 @@ struct itemInfo_t
 	unsigned short gunLevelIndex[30];
 };
 static_assert(sizeof(itemInfo_t) == 0x98, "itemInfo_t");
+static_assert(__builtin_offsetof(itemInfo_t, sortKey) == 0xF, "itemInfo_t.sortKey");
+static_assert(__builtin_offsetof(itemInfo_t, loadoutSlot) == 0x14, "itemInfo_t.loadoutSlot");
 static_assert(__builtin_offsetof(itemInfo_t, allocationCost) == 0xD, "itemInfo_t.allocationCost");
 static_assert(__builtin_offsetof(itemInfo_t, group) == 0x18, "itemInfo_t.group");
 static_assert(__builtin_offsetof(itemInfo_t, firstGunLevelRow) == 0x20, "itemInfo_t.firstGunLevelRow");
@@ -106,9 +112,16 @@ static_assert(__builtin_offsetof(unlockableItemsData, itemsInSlot) == 0x9D30, "u
 static_assert(__builtin_offsetof(unlockableItemsData, numItemsInSlot) == 0xA530, "unlockableItemsData.numItemsInSlot");
 static_assert(__builtin_offsetof(unlockableItemsData, defaultItems) == 0xA538, "unlockableItemsData.defaultItems");
 
+struct unlockMapping_t
+{
+	const char *name;
+	const char *stringRef;
+};
+static_assert(sizeof(unlockMapping_t) == 0x10, "unlockMapping_t");
+
 struct unlockableItemsDataShared
 {
-	unsigned char unlockMappings[0x140];  // unlockMapping_t [20]
+	unlockMapping_t unlockMappings[20];
 	int itemGroupToUnlock[ITEMGROUP_COUNT];
 	int itemGroupCount[ITEMGROUP_COUNT];
 };
@@ -238,7 +251,9 @@ static_assert(__builtin_offsetof(EmblemBackground, mtxIndex) == 0x28, "EmblemBac
 // The runtime set, with fixed arrays (the zone asset of the same name has pointers).
 struct EmblemSet
 {
-	unsigned char unknown0[0x4A0];  // colorCount .. bgCategories
+	unsigned char unknown0[0x188];
+	int categoryCount;
+	unsigned char unknown18C[0x4A0 - 0x18C];
 	int iconCount;
 	EmblemIcon icons[1024];
 	int backgroundCount;
@@ -246,6 +261,7 @@ struct EmblemSet
 	int backgroundLookupCount;
 	short backgroundLookup[580];  // its length isn't known: the most there are backgrounds
 };
+static_assert(__builtin_offsetof(EmblemSet, categoryCount) == 0x188, "EmblemSet.categoryCount");
 static_assert(__builtin_offsetof(EmblemSet, icons) == 0x4A8, "EmblemSet.icons");
 static_assert(__builtin_offsetof(EmblemSet, backgroundCount) == 0xC4A8, "EmblemSet.backgroundCount");
 static_assert(__builtin_offsetof(EmblemSet, backgrounds) == 0xC4B0, "EmblemSet.backgrounds");

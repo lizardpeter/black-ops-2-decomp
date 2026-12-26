@@ -1,17 +1,18 @@
 #ifdef T6_STORE
 #include "demonware/bd_net_start.h"
 
-extern "C" void BdInitAddress(void *);
-extern "C" void BdInitSocketRouterConfig(void *);
-extern "C" void BdInitUpnpConfig(void *);
-extern "C" void BdInitStringFromCString(void **, const char *);
+extern "C" BdNetAddress *BdInitAddress(BdNetAddress *);
+extern "C" BdUpnpConfig *BdInitSocketRouterConfig(BdUpnpConfig *);
+extern "C" BdSocketRouterConfig *BdInitUpnpConfig(BdSocketRouterConfig *);
+extern "C" void **BdInitStringFromCString(void **, const char *);
 extern "C" void BdAppendDiscoveryHost(BdNetArray<void *> *, void **);
 extern "C" void BdDestroyAuthString(void **);
 
 static_assert(__builtin_offsetof(BdNetStartParams, publicAddress) == 0x38);
 static_assert(__builtin_offsetof(BdNetStartParams, discoveryRetries) == 0xc0);
 static_assert(__builtin_offsetof(BdNetStartParams, bindAny) == 0x168);
-static_assert(__builtin_offsetof(BdNetStartParams, upnpConfig) == 0x170);
+static_assert(__builtin_offsetof(BdNetStartParams, upnpConfig) == 0xc8);
+static_assert(__builtin_offsetof(BdNetStartParams, routerConfig) == 0x170);
 
 void BdInitNetStartParamsImpl(BdNetStartParams *params)
 {
@@ -23,10 +24,10 @@ void BdInitNetStartParamsImpl(BdNetStartParams *params)
 	BdInitAddress(&params->publicAddress);
 	params->discoveryRetries = 1;
 	params->discoveryTimeout = 10.0f;
-	BdInitSocketRouterConfig(params->routerConfig);
+	BdInitSocketRouterConfig(&params->upnpConfig);
 	params->bindAny = true;
 	params->localNatType = 0;
-	BdInitUpnpConfig(params->upnpConfig);
+	BdInitUpnpConfig(&params->routerConfig);
 	constexpr const char *discoveryHosts[] = {
 		"stun.us.demonware.net", "stun.eu.demonware.net", "stun.jp.demonware.net", "stun.au.demonware.net",
 	};

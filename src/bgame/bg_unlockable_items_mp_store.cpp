@@ -67,6 +67,36 @@ extern const dvar_t *tu7_itemOptionLockedCheck;   // "tu7_itemOptionLocked"
 extern const dvar_t *tu7_itemOptionLockedResult;
 extern const char *s_prestigeTokenNames[PRESTIGE_TOKEN_COUNT];
 
+// 00954DA0  bgame/bg_unlockable_items_mp.cpp:348 (140635440)
+int BG_UnlockablesCompareItemsBySortKey(const void *a, const void *b)
+{
+	const itemInfo_t *left = *static_cast<itemInfo_t *const *>(a);
+	const itemInfo_t *right = *static_cast<itemInfo_t *const *>(b);
+	int order = left->sortKey - right->sortKey;
+	return order ? order : left->index - right->index;
+}
+
+// 00954E30  bgame/bg_unlockable_items_mp.cpp:382 (140635460)
+bool BG_UnlockablesIsGrenadeOrEquipment(itemInfo_t *item)
+{
+	return item->loadoutSlot == LOADOUTSLOT_PRIMARY_GRENADE || item->loadoutSlot == LOADOUTSLOT_SPECIAL_GRENADE;
+}
+
+// 00954E50  bgame/bg_unlockable_items_mp.cpp:394 (140635480)
+bool BG_UnlockablesIsPrimaryOrSecondary(itemInfo_t *item)
+{
+	return item->loadoutSlot == LOADOUTSLOT_PRIMARY_WEAPON || item->loadoutSlot == LOADOUTSLOT_SECONDARY_WEAPON;
+}
+
+// 009556B0  bgame/bg_unlockable_items_mp.cpp:1020 (140636290)
+int BG_UnlockablesCompareGunLevelRows(const void *a, const void *b)
+{
+	const gunLevelRow_t *left = static_cast<const gunLevelRow_t *>(a);
+	const gunLevelRow_t *right = static_cast<const gunLevelRow_t *>(b);
+	int order = left->itemIndex - right->itemIndex;
+	return order ? order : left->rankID - right->rankID;
+}
+
 // 009552D0  bgame/bg_unlockable_items_mp.cpp:757 (inlined). An index below -1 isn't caught.
 static itemInfo_t *BG_UnlockablesGetItemInfo(int itemIndex)
 {

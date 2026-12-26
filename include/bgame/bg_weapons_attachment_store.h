@@ -94,6 +94,7 @@ struct WeaponOptionTableEntry
 static_assert(sizeof(WeaponOptionTableEntry) == 0x40, "WeaponOptionTableEntry (Store)");  // 140653D89
 static_assert(__builtin_offsetof(WeaponOptionTableEntry, isValid) == 0x38, "WeaponOptionTableEntry.isValid (Store)");
 
+const char *BG_GetAttachmentName(int index);
 eAttachment BG_GetAttachmentIndex(const char *name);
 int BG_GetWeaponOptionUnlockPLevel(int weaponOption);
 int BG_GetWeaponOptionFromName(const char *optionName);

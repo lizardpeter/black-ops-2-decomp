@@ -94,3 +94,46 @@ CASES.append({
     "fakes": {"GdkQueryApi": query_user_gamertag, METHOD: lambda _: 0x80070057, RELEASE: lambda _: 0},
     "observe": {METHOD: "qqiqqq", RELEASE: "q"},
 })
+
+
+def auth_fields(user):
+    def write(writer):
+        writer.ptr(TASK + 0x48, TOKEN)
+        writer.ptr(TASK + 0x50, user)
+        writer.ptr(TASK + 0x58, TOKEN + 0x80)
+    return write
+
+
+def auth_string(count):
+    def write(writer):
+        writer.ptr(TASK, TOKEN + 0x18)
+        writer.u32(TOKEN, count)
+        writer.write(TOKEN + 0x18, b"abc\0")
+    return write
+
+
+STORES = ["t6mp_msstore", "t6zm_msstore"]
+for name in ("BdGdkAuthTaskError", "BdGdkAuthTaskUser", "BdGdkAuthTaskToken"):
+    CASES.append({"name": name, "builds": STORES, "ret": "ptr",
+                  "inputs": [{"args": [TASK], "setup": auth_fields(user)} for user in (0, 0x123456789)]})
+
+for name in ("BdHttpSetUpload", "BdHttpSetDownload"):
+    CASES.append({"name": name, "builds": STORES, "ret": "bool",
+                  "inputs": [[b"\xa5" * 0x830, data, size] for data in (0, TOKEN)
+                             for size in (0, 1, 0x1400, 0xffffffff)]})
+
+CASES.extend([
+    {"name": "BdCopyAuthString", "builds": STORES, "ret": "ptr",
+     "inputs": [{"args": [dest, TASK], "setup": auth_string(n)}
+                for n in (1, 2, 0xffffffff) for dest in (TASK, TASK + 8)]},
+    {"name": "BdDestroyAuthString", "builds": STORES, "ret": "void",
+     "inputs": [{"args": [TASK], "setup": auth_string(n)} for n in (1, 2, 0xffffffff)],
+     "fakes": {"BdFree": lambda _: 0}, "observe": {"BdFree": "q"}},
+])
+
+CASES.append({
+    "name": "BdSetGdkAuthUser", "builds": STORES, "ret": "ptr",
+    "inputs": [[struct.pack("<Q", previous), user] for previous in (0, 0x123456789)
+               for user in (0, 0x123456789, 0xabcdef012)],
+    "fakes": {"GdkUserCloseHandle": lambda _: 0}, "observe": {"GdkUserCloseHandle": "q"},
+})

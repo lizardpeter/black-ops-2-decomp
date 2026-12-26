@@ -3,7 +3,7 @@
 // In the server's line order; the functions the server doesn't have follow, with how their file is known.
 #define T6_SOURCE "gfx_d3d/r_cinematic_bink.cpp"
 #ifdef T6_STORE
-#include "gfx_d3d/r_store_local.h"
+#include "gfx_d3d/r_worker_batch_store.h"
 
 // 14076D0B0  gfx_d3d/r_cinematic_bink.cpp:823 (CoDMPServer_PC 00A99560)
 void BinkMoviePlayer::R_Cinematic_ReleaseImages(CinematicTextureSet *textureSet)
@@ -172,5 +172,18 @@ void BinkMoviePlayer::R_Cinematic_Lock_textures()
         }
     }
     LeaveCriticalSection(&s_criticalSectionDxDevice);
+}
+
+extern "C" T6_DLLIMPORT int WINAPI BinkDoFrameAsync(void *bink, unsigned int startThread, unsigned int endThread);
+
+// 14076E950  CoDMPServer_PC 00A9B390
+int launch_async_bink_drawCallback(jqBatch *batch)
+{
+    if (cinematicBinkGlob.current.started) {
+        BinkMoviePlayer::R_Cinematic_Lock_textures();
+        unsigned int thread = cinematicBinkGlob.asyncThreadIndex;
+        BinkDoFrameAsync(cinematicBinkGlob.current.bink, thread, thread);
+    }
+    return R_FinishWorkerBatch(batch, 0);
 }
 #endif

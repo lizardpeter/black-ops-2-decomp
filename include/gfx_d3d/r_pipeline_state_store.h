@@ -157,8 +157,18 @@ struct Material {
     unsigned char textureAtlasRowCount;
     unsigned char textureAtlasColumnCount;
     unsigned long long drawSurf;          // MaterialInfo.drawSurf
-    unsigned int padInfo1;
-    unsigned int surfaceTypeBits;         // MaterialInfo.surfaceTypeBits
+    union {
+        // The PDB MaterialInfo fields at 0x18 and 0x1C. Keep the original
+        // reconstruction's flat +0x1C alias used by the shader backends.
+        struct {
+            unsigned int surfaceTypeBits;
+            unsigned int layeredSurfaceTypes;
+        } info;
+        struct {
+            unsigned int padInfo1;
+            unsigned int surfaceTypeBits;
+        };
+    };
     unsigned char infoTail[0x10];
     unsigned char stateBitsEntry[36];
     unsigned char textureCount;
@@ -174,6 +184,8 @@ struct Material {
     GfxStateBits *stateBitsTable;
     Material *thermalMaterial;
 };
+static_assert(offsetof(Material, sortKey) == 0xD && offsetof(Material, info.surfaceTypeBits) == 0x18 &&
+              offsetof(Material, info.layeredSurfaceTypes) == 0x1C, "Store Material mark filters");
 static_assert(offsetof(Material,surfaceTypeBits)==0x1c,"Store Material surfaceTypeBits");
 static_assert(offsetof(Material,stateBitsEntry)==0x30,"Store Material stateBitsEntry");
 static_assert(offsetof(Material,textureCount)==0x54 && offsetof(Material,constantCount)==0x55,"Store Material counts");
@@ -193,14 +205,21 @@ struct GfxLightingSH {
     float V1[4];
     float V2[4];
 };
+struct GfxReflectionProbeVolumeData {
+    float volumePlanes[6][4];
+};
+static_assert(sizeof(GfxReflectionProbeVolumeData) == 0x60, "Store reflection probe volume");
+
 struct GfxReflectionProbe {
     float origin[3];
     GfxLightingSH lightingSH;
     GfxImage *reflectionImage;
-    void *probeVolumes;
+    GfxReflectionProbeVolumeData *probeVolumes;
     unsigned int probeVolumeCount;
     float mipLodBias;
 };
+static_assert(offsetof(GfxReflectionProbe, probeVolumes) == 0x48 &&
+              offsetof(GfxReflectionProbe, probeVolumeCount) == 0x50, "Store probe volumes");
 static_assert(offsetof(GfxReflectionProbe,lightingSH)==0xc && sizeof(GfxReflectionProbe)==0x58,"Store GfxReflectionProbe");
 
 struct GfxWorldVertexData0 {
@@ -305,6 +324,7 @@ struct StoreBspTriRange {
 };
 static_assert(offsetof(StoreBspTriRange,baseIndex)==0x20,"Store StoreBspTriRange baseIndex");
 
+struct XRigidVertList;
 struct StoreXSurface {
     unsigned char tileMode;
     unsigned char vertListCount;
@@ -317,7 +337,7 @@ struct StoreXSurface {
     unsigned char pad2[0x18];
     const void *verts;
     ID3D11Buffer *vb0;
-    unsigned char pad3[8];
+    XRigidVertList *vertList;
     ID3D11Buffer *ib;
     unsigned char pad4[0x20];
 };
@@ -327,6 +347,7 @@ static_assert(offsetof(StoreXSurface,baseVertIndex)==0x8,"Store StoreXSurface ba
 static_assert(offsetof(StoreXSurface,indices)==0x10,"Store StoreXSurface indices");
 static_assert(offsetof(StoreXSurface,verts)==0x30,"Store StoreXSurface verts");
 static_assert(offsetof(StoreXSurface,vb0)==0x38,"Store StoreXSurface vb0");
+static_assert(offsetof(StoreXSurface,vertList)==0x40,"Store StoreXSurface vertList");
 static_assert(offsetof(StoreXSurface,ib)==0x48,"Store StoreXSurface ib");
 
 struct GfxLightingSHQuantized {
@@ -355,7 +376,7 @@ struct GfxModelLightGlob {
     GfxImage *image;
     unsigned int xmodelEntryLimit;
     unsigned int pad2;
-    void *lightingInfo;
+    GfxLightingInfo *lightingInfo;
     float (*lightingOrigins)[3];
     GfxLightingSHAndVis *lightingSHAndVis;
     int allocModelFail;
@@ -373,6 +394,10 @@ struct GfxModelLightGlob {
     void *stagingImages[2];
     D3D11_MAPPED_SUBRESOURCE lockedBox;
 };
+static_assert(offsetof(GfxModelLightGlob, lightingInfo) == 0x38 && offsetof(GfxModelLightGlob, allocModelFail) == 0x50 &&
+              offsetof(GfxModelLightGlob, prevPrevPixelFreeBits) == 0x78 && offsetof(GfxModelLightGlob, prevPixelFreeBits) == 0x80 &&
+              offsetof(GfxModelLightGlob, currPixelFreeBits) == 0x88 && offsetof(GfxModelLightGlob, pixelFreeBitsWordCount) == 0x94 &&
+              offsetof(GfxModelLightGlob, pixelFreeRover) == 0x98, "Store GfxModelLightGlob allocator");
 static_assert(offsetof(GfxModelLightGlob,baseIndex)==0x4,"Store GfxModelLightGlob baseIndex");
 static_assert(offsetof(GfxModelLightGlob,xmodelEntryLimit)==0x30,"Store GfxModelLightGlob xmodelEntryLimit");
 static_assert(offsetof(GfxModelLightGlob,lightingOrigins)==0x40,"Store GfxModelLightGlob lightingOrigins");
@@ -515,7 +540,7 @@ struct StoreBspSurfNode {
     float bounds[2][3];
     unsigned char pad[0xc];
 };
-static_assert(offsetof(StoreBspSurfNode,lightmapIndex)==0x38 && offsetof(StoreBspSurfNode,reflectionProbeIndex)==0x39 && sizeof(StoreBspSurfNode)==0x60,"Store StoreBspSurfNode");
+static_assert(offsetof(StoreBspSurfNode,lightmapIndex)==0x38 && offsetof(StoreBspSurfNode,reflectionProbeIndex)==0x39 && offsetof(StoreBspSurfNode,bounds)==0x3C && sizeof(StoreBspSurfNode)==0x60,"Store StoreBspSurfNode");
 
 struct BModelSurface {
     const GfxScaledPlacement *placement;
@@ -831,6 +856,22 @@ static_assert(sizeof(GfxStaticModelId)==0x4,"Store GfxStaticModelId");
 
 // The server PDB's GfxScene up to the draw surface lists (the same offsets on x64: a GfxDrawSurf is 8 bytes), then
 // the three lists that follow drawSurfs, 200 bytes later than on the server for the 50 wider pointers.
+struct GfxBrushModel;
+union GfxEntCellRefInfo {
+    float radius;
+    GfxBrushModel *bmodel;
+};
+struct GfxSceneDpvs {
+    int localClientNum;
+    unsigned char *entVisData[7];
+    unsigned short *sceneXModelIndex;
+    unsigned short *sceneDObjIndex;
+    GfxEntCellRefInfo *entInfo[4];
+};
+static_assert(offsetof(GfxSceneDpvs, entVisData) == 8 && offsetof(GfxSceneDpvs, sceneXModelIndex) == 0x40 &&
+              offsetof(GfxSceneDpvs, sceneDObjIndex) == 0x48 && offsetof(GfxSceneDpvs, entInfo) == 0x50,
+              "Store GfxSceneDpvs");
+
 struct GfxScene {
     unsigned long long bspDrawSurfs[4608];
     unsigned long long smodelDrawSurfsLight[4608];
@@ -892,7 +933,22 @@ struct GfxScene {
     unsigned long long fxDrawSurfsLight[8192];
     unsigned long long fxDrawSurfsLightAuto[8192];
     unsigned long long fxDrawSurfsLightDecal[8192];
+    unsigned char pad110030[0x14];
+    volatile int addedLightCount;
+    unsigned char pad110048[8];
+    GfxLight addedLight[32];
+    bool isAddedLightCulled[32];
+    float dynamicSpotLightNearPlaneOffset;
+    float dynamicSpotLightPlanes[6][4];
+    unsigned char pad112CD4[0x179548-0x112CD4];
+    GfxSceneDpvs dpvs;
 };
+static_assert(offsetof(GfxScene, addedLightCount) == 0x110044 && offsetof(GfxScene, addedLight) == 0x110050 &&
+              offsetof(GfxScene, isAddedLightCulled) == 0x112C50 &&
+              offsetof(GfxScene, dynamicSpotLightNearPlaneOffset) == 0x112C70, "Store scene added lights");
+static_assert(offsetof(GfxScene, shadowableLightIsUsed) == 0xDE200 &&
+              offsetof(GfxScene, dynamicSpotLightPlanes) == 0x112C74, "Store scene light visibility");
+static_assert(offsetof(GfxScene, dpvs) == 0x179548, "Store GfxScene dpvs");
 static_assert(offsetof(GfxScene,maxDrawSurfCount)==0xdfd10 && offsetof(GfxScene,drawSurfCount)==0xdfdd8 && offsetof(GfxScene,drawSurfs)==0xdfea0,"Store GfxScene");
 static_assert(offsetof(GfxScene,bspSunShadowDrawSurfs0)==0x7c200 && offsetof(GfxScene,invalidateShadowableLightCache)==0xde6fc && offsetof(GfxScene,fxDrawSurfsLight)==0xe0030 && offsetof(GfxScene,fxDrawSurfsLightDecal)==0x100030,"Store GfxScene lists");
 
@@ -955,8 +1011,48 @@ struct sunflare_t {
 static_assert(offsetof(sunflare_t,flareMaterial)==0x10 && offsetof(sunflare_t,flareMinSize)==0x1c && offsetof(sunflare_t,blindMinDot)==0x38 && offsetof(sunflare_t,glareMinDot)==0x4c && offsetof(sunflare_t,sunFxPosition)==0x60,"Store sunflare_t");
 // The server's GfxWorld in the Store's x64 layout (tools/assets/layout.py, which loads whole Store maps with it)
 struct GfxBrushModel;
-struct GfxCell;
-struct GfxDrawSurf;
+struct GfxAabbTree;
+struct GfxPortal;
+struct GfxCell {
+    float mins[3];
+    float maxs[3];
+    int aabbTreeCount;
+    GfxAabbTree *aabbTree;
+    int portalCount;
+    GfxPortal *portals;
+    unsigned char reflectionProbeCount;
+    unsigned char *reflectionProbes;
+};
+static_assert(offsetof(GfxCell, aabbTree) == 0x20 && offsetof(GfxCell, portalCount) == 0x28 && offsetof(GfxCell, portals) == 0x30 &&
+              offsetof(GfxCell, reflectionProbeCount) == 0x38 && offsetof(GfxCell, reflectionProbes) == 0x40 &&
+              sizeof(GfxCell) == 0x48, "Store GfxCell");
+
+struct cplane_s {
+    float normal[3];
+    float dist;
+    unsigned char type;
+    unsigned char signbits;
+    unsigned char pad[2];
+};
+static_assert(offsetof(cplane_s, dist) == 0xC && sizeof(cplane_s) == 0x14, "Store cplane_s");
+
+struct GfxWorldDpvsPlanes {
+    int cellCount;
+    cplane_s *planes;
+    unsigned short *nodes;
+    unsigned int *sceneEntCellBits;
+};
+static_assert(offsetof(GfxWorldDpvsPlanes, planes) == 8 && offsetof(GfxWorldDpvsPlanes, nodes) == 0x10 &&
+              sizeof(GfxWorldDpvsPlanes) == 0x20, "Store GfxWorldDpvsPlanes");
+struct BModelDrawInfo
+{
+    unsigned short surfId;
+};
+struct GfxDrawSurf
+{
+    unsigned long long packed;
+};
+static_assert(sizeof(GfxDrawSurf) == 8, "Store GfxDrawSurf");
 struct GfxExposureVolume;
 struct GfxHeroLight;
 struct GfxHeroLightTree;
@@ -968,7 +1064,14 @@ struct GfxLutVolume;
 struct GfxOutdoorBounds;
 struct GfxSceneDynBrush;
 struct GfxSceneDynModel;
-struct GfxShadowGeometry;
+struct GfxShadowGeometry {
+    unsigned short surfaceCount;
+    unsigned short smodelCount;
+    unsigned short *sortedSurfIndex;
+    unsigned short *smodelIndex;
+};
+static_assert(offsetof(GfxShadowGeometry, sortedSurfIndex) == 8 && offsetof(GfxShadowGeometry, smodelIndex) == 0x10 &&
+              sizeof(GfxShadowGeometry) == 0x18, "Store GfxShadowGeometry");
 struct GfxShadowMapVolume;
 struct GfxStaticModelDrawInst;
 struct GfxStaticModelInst;
@@ -1029,6 +1132,75 @@ struct GfxBrushModel {
     unsigned int startSurfIndex;
 };
 static_assert(offsetof(GfxBrushModel,surfaceCount)==0x38 && sizeof(GfxBrushModel)==0x40,"Store GfxBrushModel");
+struct GfxLightGridEntry {
+    unsigned short colorsIndex;
+    unsigned char primaryLightIndex;
+    unsigned char visibility;
+};
+static_assert(sizeof(GfxLightGridEntry) == 4, "Store GfxLightGridEntry");
+struct GfxCompressedLightGridColors {
+    unsigned char rgb[56][3];
+};
+struct GfxCompressedLightGridCoeffs {
+    unsigned short coeffs[9][3];
+};
+static_assert(sizeof(GfxCompressedLightGridColors) == 0xA8 && sizeof(GfxCompressedLightGridCoeffs) == 0x36,
+              "Store compressed light grid samples");
+struct GfxSkyGridVolume {
+    float mins[3];
+    float maxs[3];
+    float lightingOrigin[3];
+    unsigned short colorsIndex;
+    unsigned char primaryLightIndex;
+    unsigned char visibility;
+};
+static_assert(offsetof(GfxSkyGridVolume, colorsIndex) == 0x24 && sizeof(GfxSkyGridVolume) == 0x28,
+              "Store GfxSkyGridVolume");
+struct GfxLightGrid {
+    unsigned int sunPrimaryLightIndex;
+    unsigned short mins[3];
+    unsigned short maxs[3];
+    float offset;
+    unsigned int rowAxis;
+    unsigned int colAxis;
+    unsigned short *rowDataStart;
+    unsigned int rawRowDataSize;
+    unsigned char *rawRowData;
+    unsigned int entryCount;
+    GfxLightGridEntry *entries;
+    unsigned int colorCount;
+    GfxCompressedLightGridColors *colors;
+    unsigned int coeffCount;
+    GfxCompressedLightGridCoeffs *coeffs;
+    unsigned int skyGridVolumeCount;
+    GfxSkyGridVolume *skyGridVolumes;
+};
+static_assert(offsetof(GfxLightGrid, rowDataStart) == 0x20 && offsetof(GfxLightGrid, rawRowData) == 0x30 &&
+              offsetof(GfxLightGrid, entries) == 0x40 && offsetof(GfxLightGrid, colors) == 0x50 &&
+              offsetof(GfxLightGrid, coeffs) == 0x60 && offsetof(GfxLightGrid, skyGridVolumes) == 0x70 &&
+              sizeof(GfxLightGrid) == 0x78, "Store GfxLightGrid");
+enum GfxModelLightExtrapolation {
+    GFX_MODELLIGHT_EXTRAPOLATE = 0,
+    GFX_MODELLIGHT_SHOW_MISSING = 1
+};
+struct GfxWorldSun {
+    unsigned int control;
+    float angles[3];
+    float ambientColor[4];
+    float sunCd[4];
+    float sunCs[4];
+    float skyColor[4];
+    float exposure;
+};
+struct SunLightParseParams {
+    char name[64];
+    GfxWorldSun initWorldSun[1];
+    float fogTransitionTime;
+    unsigned char initWorldFog[0x40];  // GfxWorldFog[1]
+};
+static_assert(offsetof(GfxWorldSun, sunCd) == 0x20 && sizeof(GfxWorldSun) == 0x54 &&
+              offsetof(SunLightParseParams, initWorldSun) == 0x40 && sizeof(SunLightParseParams) == 0xD8,
+              "Store SunLightParseParams");
 struct GfxWorld {
     char *name;
     char *baseName;
@@ -1038,7 +1210,7 @@ struct GfxWorld {
     unsigned char pad_1c[0x4];
     unsigned char streamInfo[0x20];  // GfxWorldStreamInfo
     char *skyBoxModel;
-    unsigned char sunParse[0xd8];  // SunLightParseParams
+    SunLightParseParams sunParse;
     GfxLight *sunLight;
     unsigned int sunPrimaryLightIndex;
     unsigned int primaryLightCount;
@@ -1076,12 +1248,12 @@ struct GfxWorld {
     unsigned char pad_1d4[0x4];
     GfxVolumePlane *lutVolumePlanes;
     unsigned char skyDynIntensity[0x10];  // GfxSkyDynamicIntensity
-    unsigned char dpvsPlanes[0x20];  // GfxWorldDpvsPlanes
+    GfxWorldDpvsPlanes dpvsPlanes;
     int cellBitsCount;
     unsigned char pad_214[0x4];
     GfxCell *cells;
     GfxWorldDraw draw;
-    unsigned char lightGrid[0x78];  // GfxLightGrid
+    GfxLightGrid lightGrid;
     int modelCount;
     unsigned char pad_31c[0x4];
     GfxBrushModel *models;
@@ -1503,6 +1675,18 @@ struct GfxCmdArray;
 // The server's GfxBackEndData (r_rendercmds.cpp) in the Store's x64 layout. The order and the member types are the
 // server's; the array sizes are the Store's (its offsets, below, fix them), and the server's debugGlobals and
 // frameStats and the temp skin buffer fields are gone. One Store-only block after glassMesh isn't identified yet.
+struct GfxDecodedLightGridColors {
+    float rgb[56][4];
+};
+static_assert(sizeof(GfxDecodedLightGridColors)==0x380,"Store GfxDecodedLightGridColors");
+
+struct GfxModelLightingPatch {
+    unsigned short modelLightingIndex;
+    unsigned char pad[2];
+    GfxDecodedLightGridColors colors;
+};
+static_assert(offsetof(GfxModelLightingPatch,colors)==0x4 && sizeof(GfxModelLightingPatch)==0x384,"Store GfxModelLightingPatch");
+
 struct GfxBackEndData {
     unsigned char surfsBuffer[0x40000];
     FxCodeMeshData codeMeshes[2048];
@@ -1518,7 +1702,8 @@ struct GfxBackEndData {
     unsigned char pad_122c08[8];
     GfxMeshData markMesh;
     GfxMeshData glassMesh;
-    unsigned char unknown_122c90[0x384004];     // Store only (not in the server's type); not identified yet
+    GfxModelLightingPatch modelLightingPatchList[4096]; // 140735B9F passes the array to R_UploadModelLighting
+    volatile unsigned int modelLightingPatchCount;
     unsigned int prim;                          // GfxBackEndPrimitiveData (by the server's order; not checked)
     unsigned char shadowableLightHasShadowMap[255];
     unsigned char pad_4a6d97[1];
@@ -1558,11 +1743,11 @@ struct GfxBackEndData {
     const void *compositingCmds;
     GfxLight sunLight;
     int hasApproxSunDirChanged;
-    volatile int primDrawSurfPos;
+    // Store reserves 8-byte slots with a 64-bit XADD at 140725667.
+    volatile unsigned long long primDrawSurfPos;
     unsigned int streamerExecedFrame;
     unsigned int frameLastTransferId;
     jqBatchGroup glassGenerateVertsBatchGroup;
-    unsigned char unknown_4c0048[8];            // where the server has debugGlobals; not identified
     unsigned int dualPlaySplitScreenOn;
     unsigned int drawType;
     float eyeOffset;
@@ -1585,6 +1770,7 @@ struct GfxBackEndData {
     unsigned char unknown_4d6de0[0x20];         // the server's frameStats is gone; not identified
 };
 #define T6_BE_AT(field, off) static_assert(offsetof(GfxBackEndData, field) == (off), "Store GfxBackEndData " #field)
+T6_BE_AT(modelLightingPatchList, 0x122c90); T6_BE_AT(modelLightingPatchCount, 0x4a6c90);
 T6_BE_AT(codeMeshes, 0x40000); T6_BE_AT(primDrawSurfsBuf, 0x4c000); T6_BE_AT(lodData, 0xcc000);
 T6_BE_AT(viewParms, 0xdc000); T6_BE_AT(primaryLightTechType, 0xdcc00); T6_BE_AT(codeMeshArgs, 0xddc00);
 T6_BE_AT(clouds, 0xdec00); T6_BE_AT(drawSurfs, 0xe2c00); T6_BE_AT(codeMeshPtr, 0x122c00); T6_BE_AT(markMesh, 0x122c10);
@@ -1595,6 +1781,8 @@ T6_BE_AT(dynamicIndexBuffer, 0x4be9d0); T6_BE_AT(dynamicVertexBuffer, 0x4be9d8);
 T6_BE_AT(endFrameFence, 0x4be9e8); T6_BE_AT(viewParmCount, 0x4be9f0); T6_BE_AT(viewInfoIndex, 0x4bea50);
 T6_BE_AT(viewInfoCount, 0x4bea54); T6_BE_AT(viewInfo, 0x4bea58); T6_BE_AT(workerData, 0x4bea60); T6_BE_AT(rbUI3D, 0x4bfd00);
 T6_BE_AT(rbQRCode, 0x4bfdfc); T6_BE_AT(cmds, 0x4bfec0); T6_BE_AT(compositingCmds, 0x4bfec8); T6_BE_AT(drawType, 0x4c0054);
+T6_BE_AT(hasApproxSunDirChanged, 0x4c0030); T6_BE_AT(primDrawSurfPos, 0x4c0038);
+T6_BE_AT(streamerExecedFrame, 0x4c0040); T6_BE_AT(glassGenerateVertsBatchGroup, 0x4c0048);
 T6_BE_AT(hideMatureContent, 0x4c005c); T6_BE_AT(shadowableLights, 0x4c0070); T6_BE_AT(sunShadow, 0x4d6090);
 T6_BE_AT(sunShadow.partition, 0x4d6140); T6_BE_AT(spotShadows, 0x4d6510);
 #undef T6_BE_AT
@@ -1607,18 +1795,6 @@ struct TempRenderTargetSlot {
     int inUse;
 };
 static_assert(offsetof(TempRenderTargetSlot,inUse)==0xc && sizeof(TempRenderTargetSlot)==0x10,"Store TempRenderTargetSlot");
-
-struct GfxDecodedLightGridColors {
-    float rgb[56][4];
-};
-static_assert(sizeof(GfxDecodedLightGridColors)==0x380,"Store GfxDecodedLightGridColors");
-
-struct GfxModelLightingPatch {
-    unsigned short modelLightingIndex;
-    unsigned char pad[2];
-    GfxDecodedLightGridColors colors;
-};
-static_assert(offsetof(GfxModelLightingPatch,colors)==0x4 && sizeof(GfxModelLightingPatch)==0x384,"Store GfxModelLightingPatch");
 
 struct BINK;
 struct BINKPLANE {
@@ -1703,8 +1879,11 @@ struct CinematicGlob_Bink {
     BINKTEXTURESET binkTextureSet;
     CinematicTextureSet textureSet;
     int activeImageFrame;
-    unsigned char tail[0x84];
+    unsigned char pad37c[0x80];
+    int asyncThreadIndex;
 };
+static_assert(offsetof(CinematicGlob_Bink, asyncThreadIndex) == 0x3fc &&
+              offsetof(MovieSpecificInfo, started) == 0x14, "Store Bink asynchronous draw");
 static_assert(offsetof(CinematicGlob_Bink,current)==0x8 && offsetof(CinematicGlob_Bink,next)==0x20 && offsetof(CinematicGlob_Bink,binkTextureSet)==0x40 && offsetof(CinematicGlob_Bink,textureSet)==0x1d8 && offsetof(CinematicGlob_Bink,activeImageFrame)==0x378,"Store CinematicGlob_Bink");
 
 void R_SetAndClearSceneTarget(const GfxViewInfo *viewInfo);

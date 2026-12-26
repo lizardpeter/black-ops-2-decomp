@@ -32,6 +32,12 @@ union __m128 {
 extern const __m128 g_keepXYZ;
 extern GfxScaledPlacement s_manualObjectPlacement;
 extern GfxModelLightGlob modelLightGlob;
+unsigned int R_CalcReflectionProbeIndex(const vec3_t &origin);
+unsigned int R_AllocModelLighting(const vec3_t &lightingOrigin, float lightingOriginToleranceSq, bool useHeroLighting,
+                                  unsigned short *cachedLightingHandle, GfxLightingInfo *lightingInfoOut);
+unsigned int R_GetLightingAtPoint(const GfxLightGrid *grid, const vec3_t &samplePos, unsigned short dest,
+                                  float *destVis, GfxLightingSH *destSH, GfxModelLightExtrapolation extrapolateBehavior,
+                                  bool useHeroLighting);
 extern GfxSmodelLightGlob smodelLightGlob;
 extern "C" {
 extern StoreRenderTarget store_renderTargets[72];

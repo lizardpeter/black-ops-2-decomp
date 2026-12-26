@@ -12,6 +12,8 @@
 #include "qcommon/threads.h"
 #include "t6_static.h"
 #include "ui/ui_shared.h"
+#include "ui/ui_register_dvars.h"
+#include "win32/win_shared.h"
 #include "universal/com_expressions.h"
 #include "universal/com_memory.h"
 #include "universal/dvar.h"
@@ -344,6 +346,58 @@ static inline const char *Dvar_GetStringInline(const dvar_t *dvar)  // name made
 	return dvar->domain.enumeration.stringCount ? dvar->domain.enumeration.strings[dvar->current.integer] : "";
 }
 
+// Both open commands accept a literal menu or the value of a named dvar.
+template <int (*Open)(LocalClientNum_t, UiContext *, const char *)>
+static void Script_OpenParsedMenu(LocalClientNum_t localClientNum, UiContext *dc, const char **args)
+{
+	char name[1024], searchValue[1024];
+	if (!String_Parse(args, name, sizeof(name)))
+		return;
+	if (I_stricmp(name, "dvarstring"))
+	{
+		Open(localClientNum, dc, name);
+		return;
+	}
+	// B1337: an unterminated run of quotes or '(' can leave name unchanged on parse failure.
+	do
+	{
+		String_Parse(args, name, sizeof(name));
+	} while (!I_stricmp(name, "(") || !I_stricmp(name, "\""));
+	I_strncpyz(searchValue, Dvar_GetStringInline(Dvar_FindVar(name)), sizeof(searchValue));
+	while (!I_stricmp(name, "(") || !I_stricmp(name, "\""))
+		String_Parse(args, name, sizeof(name));
+	Open(localClientNum, dc, searchValue);
+}
+
+// 00732AB0  ui/ui_shared.cpp:2176 (14041A760)
+void Script_Open(LocalClientNum_t localClientNum, UiContext *dc, itemDef_s *, const char **args)
+{
+	Script_OpenParsedMenu<Menus_OpenByName>(localClientNum, dc, args);
+}
+
+// 00732BF0  ui/ui_shared.cpp:2209 (14041AA40)
+void Script_OpenImmediate(LocalClientNum_t localClientNum, UiContext *dc, itemDef_s *, const char **args)
+{
+	Script_OpenParsedMenu<Menus_OpenImmediateByName>(localClientNum, dc, args);
+}
+
+// 00720510  ui/ui_shared.cpp:2365 (14041B080)
+void Script_OpParse(int *value, const char **args)
+{
+	char op[1024], arg[1024];
+	// B1338: on parse failure arg can still be uninitialized or hold a previous token.
+	String_Parse(args, arg, sizeof(arg));
+	I_strncpyz(op, arg, sizeof(op));
+	const bool add = !I_stricmp(op, "+");
+	if (add || !I_stricmp(op, "-"))
+	{
+		String_Parse(args, arg, sizeof(arg));
+		const unsigned operand = atoi(arg);
+		*value = (int)(add ? *value + operand : *value - operand);
+		String_Parse(args, arg, sizeof(arg));
+	}
+}
+
 static inline bool Item_IsTextField(const itemDef_s *item)
 {
 	switch (item->type)
@@ -353,19 +407,6 @@ static inline bool Item_IsTextField(const itemDef_s *item)
 	default:
 		return false;
 	}
-}
-
-// ui_utils.cpp (inlined): the menu on top that is visible and has the focus
-static inline menuDef_t *Menu_GetFocused(UiContext *dc)
-{
-	for (int i = dc->openMenuCount - 1; i >= 0; --i)
-	{
-		menuDef_t *menu = dc->menuStack[i].menu;
-		const int flags = menu->window.dynamicFlags[dc->contextIndex];
-		if ((flags & WINDOW_VISIBLE) && (flags & WINDOW_HAS_FOCUS))
-			return menu;
-	}
-	return nullptr;
 }
 
 // qcommon/cmd.h (inlined): the item whose script runs the command
@@ -871,9 +912,9 @@ void Script_SetUIVisibilityBit(LocalClientNum_t localClientNum, UiContext *, ite
 		return;
 	const unsigned long long bit = 1ull << (bitShift & 63);
 	if (value)
-		sharedUiInfo.localVisibilityBits[localClientNum] |= bit;
+		store_uiVisibility.localVisibilityBits[localClientNum] |= bit;
 	else
-		sharedUiInfo.localVisibilityBits[localClientNum] &= ~bit;
+		store_uiVisibility.localVisibilityBits[localClientNum] &= ~bit;
 }
 
 // ---- console commands: the exe registers them from 140420580 on ----------------------------------------------------
@@ -1071,10 +1112,12 @@ int Menus_OpenByName(LocalClientNum_t localClientNum, UiContext *dc, const char 
 rectDef_s *Item_CorrectedTextRect(UIContextIndex_t contextIndex, itemDef_s *item)
 {
 	T6_STATIC rectDef_s rect T6_AT("Item_CorrectedTextRect", "rect");
-	if (textDef_s *textDef = Item_GetTextDef(item))
+	rect = {};
+	if (Item_IsTextDefType(item))
 	{
-		rect = textDef->textRect[contextIndex];
-		if (rect.w != 0.0f)
+		// B1326: an item with a text type must have text data. UCOMISS/JE skips the adjustment for NaN too.
+		rect = item->typeData.textDef->textRect[contextIndex];
+		if (rect.w < 0.0f || rect.w > 0.0f)
 			rect.y -= rect.h;
 	}
 	else
@@ -1482,6 +1525,116 @@ void Item_SetColor(UIContextIndex_t contextIndex, itemDef_s *item, const char *n
 	*out = color;
 }
 
+// 0071DFE0  ui/ui_shared.cpp:418 (1404170A0)
+void LerpColor(const vec4_t &a, const vec4_t &b, vec4_t &c, float t)
+{
+	for (int i = 0; i < 4; ++i)
+	{
+		const float value = (b.v[i] - a.v[i]) * t + a.v[i];
+		c.v[i] = !(value >= 0.0f) ? 0.0f : value > 1.0f ? 1.0f : value;
+	}
+}
+
+// B1423: only the low 32 bits of filename are tested, even in this 64-bit build.
+static bool HasRectExpression(const ExpressionStatement &statement)
+{
+	return static_cast<unsigned int>(reinterpret_cast<uintptr_t>(statement.filename)) != 0;
+}
+
+static float EvaluateRectExpression(LocalClientNum_t localClientNum, itemDef_s *item, ExpressionStatement &statement)
+{
+	Operand result;
+	if (!EvaluateExpression(localClientNum, item, &statement, &result))
+		return 0.0f;
+	if (result.dataType == VAL_FLOAT)
+		return result.internals.floatVal;
+	if (result.dataType == VAL_INT)
+		return (float)result.internals.intVal;
+	return (float)atof(result.internals.string);
+}
+
+// 0071F400  ui/ui_shared.cpp:1192 (140418B70)
+void Item_LerpAnimationParameters(LocalClientNum_t localClientNum, UIContextIndex_t contextIndex, itemDef_s *item,
+                                  float fraction)
+{
+	if (!item->animInfo)
+		return;
+
+	const float remaining = 1.0f - fraction;
+	const auto rect = [&](ExpressionStatement rectData_s::*expr, float rectDef_s::*field) {
+		if (item->rectExpData && HasRectExpression(item->rectExpData->*expr))
+		{
+			const float value = EvaluateRectExpression(localClientNum, item, item->rectExpData->*expr);
+			return remaining * (item->animInfo->currentAnimState.rectClient.*field) + value * fraction;
+		}
+		return fraction * (item->animInfo->nextAnimState.rectClient.*field)
+		     + remaining * (item->animInfo->currentAnimState.rectClient.*field);
+	};
+	windowDef_t &window = item->window;
+	window.rectClient.x = rect(&rectData_s::rectXExp, &rectDef_s::x);
+	window.rectClient.y = rect(&rectData_s::rectYExp, &rectDef_s::y);
+	window.rectClient.w = rect(&rectData_s::rectWExp, &rectDef_s::w);
+	window.rectClient.h = rect(&rectData_s::rectHExp, &rectDef_s::h);
+
+	const animParamsDef_t &a = item->animInfo->currentAnimState;
+	const animParamsDef_t &b = item->animInfo->nextAnimState;
+	window.borderSize = remaining * a.borderSize + fraction * b.borderSize;
+	window.rotation = remaining * a.rotation + fraction * b.rotation;
+	LerpColor(a.foreColor, b.foreColor, window.foreColor, fraction);
+	LerpColor(a.backColor, b.backColor, window.backColor, fraction);
+	LerpColor(a.borderColor, b.borderColor, window.borderColor, fraction);
+	LerpColor(a.outlineColor, b.outlineColor, window.outlineColor, fraction);
+	if (Item_IsTextDefType(item))
+		item->typeData.textDef->textscale = fraction * b.textScale + remaining * a.textScale;
+}
+
+void Item_PropertiesToAnimState(itemDef_s *item, animParamsDef_t *state);
+void Item_UpdateAnimation(LocalClientNum_t localClientNum, UiContext *dc, itemDef_s *item);
+
+// 0072BB80  ui/ui_shared.cpp:1277 (1404190E0)
+void Item_AnimateToState(LocalClientNum_t localClientNum, UiContext *dc, itemDef_s *item, animParamsDef_t *state,
+                         int milliseconds, bool useSystemTime)
+{
+	if (!item->animInfo)
+		return;
+	const bool interrupted = item->animInfo->animating != 0;
+	if (interrupted)
+		item->animInfo->animating = 0;
+	Item_PropertiesToAnimState(item, &item->animInfo->currentAnimState);
+	if (item->rectExpData)
+	{
+		// An interrupted animation starts at the displayed rectangle. Otherwise the x and y expressions
+		// are relative to the parent menu, and the width and height are used directly.
+		const auto start = [&](ExpressionStatement &expr, float rectDef_s::*field, bool relative) {
+			if (!HasRectExpression(expr))
+				return;
+			float value;
+			if (interrupted)
+				value = item->window.rect.*field;
+			else
+			{
+				value = EvaluateRectExpression(localClientNum, item, expr);
+				if (relative)
+					value += item->parent->window.rect.*field;
+			}
+			item->animInfo->currentAnimState.rectClient.*field = value;
+		};
+		start(item->rectExpData->rectXExp, &rectDef_s::x, true);
+		start(item->rectExpData->rectYExp, &rectDef_s::y, true);
+		start(item->rectExpData->rectWExp, &rectDef_s::w, false);
+		start(item->rectExpData->rectHExp, &rectDef_s::h, false);
+	}
+
+	item->animInfo->nextAnimState = *state;
+	// B0912: CVTTSS2SI yields INT_MIN for an invalid duration, including a missing speed dvar.
+	const float duration = (float)milliseconds / Dvar_GetFloat(ui_animSpeedScale);
+	item->animInfo->animDuration = duration >= -2147483648.0f && duration < 2147483648.0f
+	                                  ? (int)duration : (-2147483647 - 1);
+	item->animInfo->animStartTime = useSystemTime ? Sys_Milliseconds() : dc->realTime;
+	item->animInfo->animating = useSystemTime ? 2 : 1;
+	Item_UpdateAnimation(localClientNum, dc, item);
+}
+
 // 0071EFF0  ui/ui_shared.cpp:1010 (1404184C0): the index-th item with this name or in this group; with a * only what is
 // before it is compared, and by case
 itemDef_s *Menu_GetMatchingItemByNumber(menuDef_t *menu, int index, const char *name)
@@ -1510,20 +1663,9 @@ static inline float Item_ListBox_GetMaxHeight(LocalClientNum_t localClientNum, i
 	float height = item->window.rect.h;
 	if (!item->animInfo)
 		return height;
-	// the Store tests the first 32 bits of the statement, where the server's has the file name's pointer
-	if (item->rectExpData && *reinterpret_cast<const int *>(&item->rectExpData->rectHExp))
+	if (item->rectExpData && HasRectExpression(item->rectExpData->rectHExp))
 	{
-		Operand result;
-		float value = 0.0f;
-		if (EvaluateExpression(localClientNum, item, &item->rectExpData->rectHExp, &result))
-		{
-			if (result.dataType == VAL_FLOAT)
-				value = result.internals.floatVal;
-			else if (result.dataType == VAL_INT)
-				value = (float)result.internals.intVal;
-			else
-				value = (float)atof(result.internals.string);
-		}
+		const float value = EvaluateRectExpression(localClientNum, item, item->rectExpData->rectHExp);
 		if (value > height)
 			height = value;
 	}

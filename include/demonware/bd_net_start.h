@@ -9,6 +9,41 @@ template <typename T> struct BdNetArray
 	unsigned size;
 };
 
+struct alignas(4) BdNetAddress
+{
+	BdSocketAddress socketAddress;
+	unsigned short port;
+};
+
+// CoDMPServer_PC bdUPnPConfig with the Store's larger gateway address.
+struct BdUpnpConfig
+{
+	float discoveryTimeout;
+	float responseTimeout;
+	float connectTimeout;
+	unsigned runMode;
+	unsigned discoveryRetries;
+	bool disabled;
+	unsigned char padding[3];
+	BdSocketAddress gatewayAddr;
+	bool onlyUseGateway;
+};
+
+struct BdSocketRouterConfig
+{
+	bool ignoreConnectionReset;
+	float dtlsAssociationReceiveTimeout;
+	unsigned maxConnectionResets;
+	bool simulateNat;
+};
+
+static_assert(__builtin_offsetof(BdNetAddress, port) == 0x84);
+static_assert(__builtin_offsetof(BdUpnpConfig, gatewayAddr) == 0x18);
+static_assert(__builtin_offsetof(BdUpnpConfig, onlyUseGateway) == 0x9c);
+static_assert(sizeof(BdUpnpConfig) == 0xa0);
+static_assert(__builtin_offsetof(BdSocketRouterConfig, simulateNat) == 0xc);
+static_assert(sizeof(BdSocketRouterConfig) == 0x10);
+
 struct BdNetStartParams
 {
 	bool online;
@@ -17,14 +52,13 @@ struct BdNetStartParams
 	BdNetArray<void *> discoveryHosts;
 	unsigned short discoveryPort;
 	BdNetArray<BdSocketAddress> localAddresses;
-	BdSocketAddress publicAddress;
-	unsigned short publicPort;
+	BdNetAddress publicAddress;
 	unsigned discoveryRetries;
 	float discoveryTimeout;
-	unsigned char routerConfig[0xa0];
+	BdUpnpConfig upnpConfig;
 	bool bindAny;
 	unsigned localNatType;
-	unsigned char upnpConfig[0x10];
+	BdSocketRouterConfig routerConfig;
 };
 
 extern "C" BdNetStartParams *BdInitNetStartParams(BdNetStartParams *params);

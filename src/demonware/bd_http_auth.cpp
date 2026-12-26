@@ -5,12 +5,12 @@ extern "C" void *BdAllocate(__SIZE_TYPE__);
 extern "C" void BdPlatformLog(int, const char *, const char *, const char *, const char *, int, const char *, ...);
 extern "C" bool BdGdkAuthTaskIsPending(void *);
 extern "C" const char *const *BdGdkAuthTaskError(void *);
-extern "C" const void *BdGdkAuthTaskUser(void *);
+extern "C" void *BdGdkAuthTaskUser(void *);
 extern "C" const void *BdGdkAuthTaskToken(void *);
-extern "C" void BdSetGdkAuthUser(void **, const void *);
+extern "C" void **BdSetGdkAuthUser(void **, void *);
 extern "C" void *XCurlEasyHandle(void *);
 extern "C" BdGdkAsyncAuthTask *BdConstructTokenTask(void *, void *);
-extern "C" void BdCopyAuthString(void **, const void *);
+extern "C" void **BdCopyAuthString(void **, const void *);
 extern "C" void BdDestroyAuthString(void **);
 extern "C" int BdSendAuthRequest(BdHttpAuthService *, void **);
 

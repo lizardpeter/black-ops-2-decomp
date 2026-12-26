@@ -8,7 +8,15 @@ struct BdGdkAsyncAuthTask
 	Destroy *vtable;
 	unsigned char beforeStatus[0x40 - 8];
 	unsigned status;
+	const char *error;
+	void *user;
+	void *token;
 };
+
+static_assert(__builtin_offsetof(BdGdkAsyncAuthTask, status) == 0x40);
+static_assert(__builtin_offsetof(BdGdkAsyncAuthTask, error) == 0x48);
+static_assert(__builtin_offsetof(BdGdkAsyncAuthTask, user) == 0x50);
+static_assert(__builtin_offsetof(BdGdkAsyncAuthTask, token) == 0x58);
 
 // Store bdHTTPAuthService fields used by the GDK task and HTTP response pump.
 struct BdHttpAuthService

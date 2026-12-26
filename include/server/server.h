@@ -149,7 +149,9 @@ struct client_t
 	unsigned char unknownB48[0x4B50 - 0xB48];
 	svscmd_info_t reliableCommandInfo[128];
 	int reliableSequence;
-	unsigned char unknown5354[0x53A4 - 0x5354];
+	unsigned char unknown5354[0x535C - 0x5354];
+	int messageAcknowledge;
+	unsigned char unknown5360[0x53A4 - 0x5360];
 #else
 	unsigned char unknownHeader[0x5190 - sizeof(clientHeader_t)];
 #endif
@@ -198,6 +200,7 @@ static_assert(sizeof(client_t) == 0x4E380, "client_t");
 static_assert(__builtin_offsetof(client_t, userinfo) == 0x748, "client_t.userinfo");  // 1403CF230
 static_assert(__builtin_offsetof(client_t, reliableCommandInfo) == 0x4B50, "client_t.reliableCommandInfo");
 static_assert(__builtin_offsetof(client_t, reliableSequence) == 0x5350, "client_t.reliableSequence");
+static_assert(__builtin_offsetof(client_t, messageAcknowledge) == 0x535C, "client_t.messageAcknowledge");  // 140284B8E
 static_assert(__builtin_offsetof(client_t, frames) == 0x5818, "client_t.frames");  // 1403DB360
 static_assert(__builtin_offsetof(client_t, guid) == 0x40480, "client_t.guid");
 static_assert(__builtin_offsetof(client_t, header.netchan) == 0x18, "client_t.header.netchan");

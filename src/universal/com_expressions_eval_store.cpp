@@ -18,13 +18,7 @@
 #include "universal/com_stringtable_store.h"
 #include "win32/win_shared.h"
 
-// ui/ui_main.h
-struct ConversionArguments
-{
-	int argCount;
-	const char *args[9];
-};
-static_assert(sizeof(ConversionArguments) == 0x50, "ConversionArguments (x64)");
+#include "ui/ui_conversions_store.h"
 
 ControllerIndex_t Com_LocalClient_GetControllerIndex(LocalClientNum_t localClientNum);
 extern char store_143052692[32];  // the first live user record's name, each 0x1170 bytes on: see GetSelfGamertag

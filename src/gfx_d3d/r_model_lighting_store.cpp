@@ -43,6 +43,93 @@ void R_SetStaticModelLightingConsts(unsigned short lightingHandle,unsigned char 
     decodeRow(lightingSH->V2,outSh2);
 }
 
+// CoDMPServer_PC 00A7B540, inlined in R_AllocModelLighting. An entry must be
+// free across the current and both preceding frames. A competing reservation
+// restarts the scan from the latest rover.
+static unsigned int R_AllocModelLightingPixel(GfxModelLightGlob *glob)
+{
+    for (;;) {
+        unsigned int start = glob->pixelFreeRover;
+        unsigned int word = start;
+        do {
+            unsigned int current = __atomic_load_n(&glob->currPixelFreeBits[word], __ATOMIC_RELAXED);
+            unsigned int freeBits = glob->prevPrevPixelFreeBits[word] & glob->prevPixelFreeBits[word] & current;
+            if (freeBits) {
+                unsigned int bit = __builtin_clz(freeBits);
+                glob->pixelFreeRover = word;
+                unsigned int next = current & ~(0x80000000u >> bit);
+                if (__atomic_compare_exchange_n(&glob->currPixelFreeBits[word], &current, next, false,
+                                                __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST))
+                    return word * 32 + bit;
+                break;
+            }
+            word = (word + 1) % glob->pixelFreeBitsWordCount;
+            if (word == start) {
+                glob->allocModelFail = 1;
+                return 0;
+            }
+        } while (true);
+    }
+}
+
+static bool R_ModelLightingOriginMatches(const vec3_t &origin, const float *cached, float toleranceSq)
+{
+    if (toleranceSq > 0.0f) {
+        float dx = cached[0] - origin.x;
+        float dy = cached[1] - origin.y;
+        float dz = cached[2] - origin.z;
+        return toleranceSq > (dy * dy + dx * dx) + dz * dz;
+    }
+    // B1207: UCOMISS followed by JNZ treats unordered components as equal.
+    for (int i = 0; i < 3; ++i)
+        if (cached[i] < origin.v[i] || cached[i] > origin.v[i])
+            return false;
+    return true;
+}
+
+// 140755880  CoDMPServer_PC 00A7C230
+unsigned int R_AllocModelLighting(const vec3_t &lightingOrigin, float lightingOriginToleranceSq, bool useHeroLighting,
+                                  unsigned short *cachedLightingHandle, GfxLightingInfo *lightingInfoOut)
+{
+    GfxModelLightGlob &glob = modelLightGlob;
+    unsigned short handle = *cachedLightingHandle;
+    if (handle) {
+        unsigned int index = handle - glob.baseIndex - 1;
+        if (R_ModelLightingOriginMatches(lightingOrigin, glob.lightingOrigins[index], lightingOriginToleranceSq)) {
+            GfxLightingInfo cached = glob.lightingInfo[index];
+            if (cached.primaryLightIndex != 255) {
+                __atomic_fetch_and(&glob.currPixelFreeBits[index >> 5], ~(0x80000000u >> (index & 31)), __ATOMIC_SEQ_CST);
+                *lightingInfoOut = cached;
+                return handle;
+            }
+        }
+    }
+
+    unsigned int index = R_AllocModelLightingPixel(&glob);
+    if (glob.allocModelFail) {
+        *lightingInfoOut = {255, 0, 0};
+        return 0;
+    }
+    unsigned int dest = glob.baseIndex + index;
+    handle = static_cast<unsigned short>(dest + 1);
+    memcpy(glob.lightingOrigins[index], lightingOrigin.v, sizeof(lightingOrigin));
+    *cachedLightingHandle = handle;
+    lightingInfoOut->primaryLightIndex = 255;
+    lightingInfoOut->reflectionProbeIndex = static_cast<unsigned char>(R_CalcReflectionProbeIndex(lightingOrigin));
+    lightingInfoOut->lightingHandle = handle;
+    glob.lightingInfo[index] = *lightingInfoOut;
+    glob.lightingSHAndVis[index] = {};
+
+    GfxLightingInfo *cached = &glob.lightingInfo[index];
+    GfxLightingSHAndVis &sample = glob.lightingSHAndVis[dest - glob.baseIndex];
+    unsigned int primary = R_GetLightingAtPoint(&store_world->lightGrid, lightingOrigin, static_cast<unsigned short>(dest),
+                                                &sample.vis, &sample.sh, GFX_MODELLIGHT_EXTRAPOLATE, useHeroLighting);
+    lightingInfoOut->primaryLightIndex = static_cast<unsigned char>(primary);
+    if (cached)
+        cached->primaryLightIndex = static_cast<unsigned char>(primary);
+    return handle;
+}
+
 // 140755DE0  gfx_d3d/r_model_lighting.cpp:1166 (CoDMPServer_PC 00A7BA50)
 // Original Store MP 140755DE0, ZM 140753920, SP 1405F8A90.
 void R_ResetModelLighting()

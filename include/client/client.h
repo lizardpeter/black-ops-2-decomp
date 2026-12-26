@@ -431,6 +431,33 @@ static_assert(__builtin_offsetof(gameState_t, server_highest_clientfield_version
               "gameState_t.server_highest_clientfield_version");
 #endif
 
+#ifdef T6_STORE
+// Server PDB serverInfo_t. Campaign UI_BuildServerDisplayList (1403A737B)
+// uses a shorter record with the dirty flag four bytes earlier.
+struct StoreServerInfo
+{
+	unsigned char unknown0[0x73];
+	bool dirty;
+	unsigned char unknown74[0x80 - 0x74];
+	short ping;
+	int pingedTime;
+	unsigned char unknown88[0x110 - 0x88];
+};
+
+struct CampaignServerInfo
+{
+	unsigned char unknown0[0x6f];
+	bool dirty;
+	unsigned char unknown70[0x7c - 0x70];
+	short ping;
+	unsigned char unknown7e[0x108 - 0x7e];
+};
+static_assert(sizeof(StoreServerInfo) == 0x110 && __builtin_offsetof(StoreServerInfo, pingedTime) == 0x84,
+              "Store server browser");
+static_assert(sizeof(CampaignServerInfo) == 0x108 && __builtin_offsetof(CampaignServerInfo, ping) == 0x7c,
+              "Campaign server browser");
+#endif
+
 // The Store revision has one int fewer before frametime, devGuiStarted: the Store has no developer GUI (its cls is at
 // 142CB7C80: hunkUsersStarted set to 1 at 1401A9E49, servername at +4; the field's key handler tests uiStarted at
 // +0x14C before adjusting the scroll, 1401A4BDE, as the server's does at 004FF1E6; CL_CreateCmd 140194E20 reads
@@ -450,7 +477,13 @@ struct clientStatic_t
 #ifdef T6_STORE
 	unsigned char unknown161[0x188 - 0x161];  // logo, widened pointers
 	vec3_t mapCenter;  // CL_ParseGamestate 1401BA390's mapcenter config string target (142CB7E08)
-	unsigned char unknown194[0x89A8 - 0x194];
+	int numlocalservers;
+	union
+	{
+		StoreServerInfo localServers[128];
+		CampaignServerInfo campaignLocalServers[128];
+	};
+	unsigned char unknown8998[0x89A8 - 0x8998];
 #else
 	unsigned char unknown165[0x89A0 - 0x165];
 #endif
@@ -476,6 +509,8 @@ struct clientStatic_t
 static_assert(__builtin_offsetof(clientStatic_t, uiStarted) == 0x14C, "clientStatic_t (Store)");
 static_assert(__builtin_offsetof(clientStatic_t, inputUpdatedPrevFrame) == 0x160, "clientStatic_t (Store)");
 static_assert(__builtin_offsetof(clientStatic_t, mapCenter) == 0x188, "clientStatic_t.mapCenter (Store)");
+static_assert(__builtin_offsetof(clientStatic_t, localServers) == 0x198, "clientStatic_t.localServers (Store)");
+static_assert(__builtin_offsetof(clientStatic_t, numlocalservers) == 0x194, "clientStatic_t.numlocalservers (Store)");
 static_assert(__builtin_offsetof(clientStatic_t, whiteMaterial) == 0x89A8, "clientStatic_t (Store)");
 static_assert(__builtin_offsetof(clientStatic_t, consoleFont) == 0x89C8, "clientStatic_t (Store)");
 static_assert(__builtin_offsetof(clientStatic_t, vidConfig) == 0x89D0, "clientStatic_t (Store)");

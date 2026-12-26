@@ -2,10 +2,10 @@
 // (menus, icons), turrets, bombs, the league's result. Each comment gives the server's address and the Store MP's.
 #define T6_SOURCE "game_mp/g_scr_main_mp.cpp"
 #ifdef T6_STORE
+#include <string.h>
 #include "game/g_scr_main_store.h"
 #include "game/g_script_args_store.h"
 
-int G_GetHintStringIndex(int *index, const char *string);
 gentity_t *G_TempEntity(const vec3_t &origin, int event);
 gentity_t *G_DropBomb(gentity_t *parent, Weapon weapon, vec3_t &start, vec3_t &dir, const vec3_t &velocity,
                       gentity_t *target, const vec3_t *targetOffset);
@@ -26,6 +26,7 @@ enum
 	MAX_STATUS_ICONS = 8,
 	CS_HEAD_ICONS = 0xA32,
 	MAX_HEAD_ICONS = 15,
+	CS_HINTSTRINGS = 0x188,
 	MAX_HINTSTRINGS = 0x60,
 
 	EV_EARTHQUAKE = 0x69,
@@ -38,6 +39,24 @@ enum
 	EF_TURRET_TOW = 2,
 	EF_TURRET_MICROWAVE = 0x80,
 };
+
+// 0061A250  game_mp/g_scr_main_mp.cpp:4866 (1402D6B30). Hint strings are case-sensitive.
+int G_GetHintStringIndex(int *index, const char *string)
+{
+	char configString[1024];
+	for (int i = 0; i < MAX_HINTSTRINGS; ++i)
+	{
+		SV_GetConfigstring(CS_HINTSTRINGS + i, configString, sizeof(configString));
+		if (!configString[0])
+			SV_SetConfigstring(CS_HINTSTRINGS + i, string);
+		else if (strcmp(string, configString))
+			continue;
+		*index = i;
+		return 1;
+	}
+	*index = -1;
+	return 0;
+}
 
 // What the four commands below share (name made up): argument 0 goes into the first free configstring of its kind,
 // unless it is in one already. With none free the string goes into the first of the next kind (the server's too), but

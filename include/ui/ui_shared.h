@@ -9,9 +9,8 @@
 #include "ui/ui.h"
 
 struct Material;
-struct MenuRow;
+struct itemDef_s;
 struct menuDef_t;
-struct multiDef_s;
 struct profileMultiDef_s;
 struct GenericEventScript;
 struct animParamsDef_t;
@@ -23,6 +22,9 @@ struct ExpressionStatement
 	int numRpn;
 	void *rpn;
 };
+
+static_assert(sizeof(ExpressionStatement) == 0x18 && offsetof(ExpressionStatement, numRpn) == 0xC &&
+              offsetof(ExpressionStatement, rpn) == 0x10, "ExpressionStatement");
 
 // the tree of an event's script
 struct ScriptCondition
@@ -113,6 +115,46 @@ enum
 	WINDOW_FORECOLOR_SET = 0x10000,
 };
 
+enum
+{
+	WINDOW_LB_LEFTARROW = 0x100,
+	WINDOW_LB_RIGHTARROW = 0x200,
+	WINDOW_LB_THUMB = 0x400,
+	WINDOW_LB_PGUP = 0x800,
+	WINDOW_LB_PGDN = 0x1000,
+	WINDOW_LB_MASK = 0x1F00,
+};
+
+struct scrollInfo_s
+{
+	int nextScrollTime;
+	int nextAdjustTime;
+	int adjustValue;
+	int scrollKey;
+	float xStart;
+	float yStart;
+	itemDef_s *item;
+	int scrollDir;
+};
+static_assert(offsetof(scrollInfo_s, item) == 0x18 && sizeof(scrollInfo_s) == 0x28, "scrollInfo_s");
+
+struct MenuCell
+{
+	int type;
+	int maxChars;
+	char *stringValue;
+};
+struct MenuRow
+{
+	MenuCell *cells;
+	char *eventName;
+	char *onFocusEventName;
+	bool disableArg;
+	int status;
+	int name;
+};
+static_assert(sizeof(MenuCell) == 0x10 && sizeof(MenuRow) == 0x28, "MenuRow");
+
 struct columnInfo_s
 {
 	int elementStyle;
@@ -148,23 +190,6 @@ struct listBoxDef_s
 	int rowCount;
 };
 static_assert(sizeof(listBoxDef_s) == 0x2B0 && offsetof(listBoxDef_s, notselectable) == 0x224, "listBoxDef_s");
-
-struct MenuCell
-{
-	int type;
-	int maxChars;
-	char *stringValue;
-};
-struct MenuRow
-{
-	MenuCell *cells;
-	char *eventName;
-	char *onFocusEventName;
-	bool disableArg;
-	int status;
-	int name;
-};
-static_assert(sizeof(MenuCell) == 0x10 && sizeof(MenuRow) == 0x28, "MenuRow");
 
 // the lists of a multi: dvars' and profiles' have the same layout
 struct multiDef_s
@@ -346,6 +371,12 @@ enum
 	ITEM_TYPE_BLANK_BUTTON = 0x15,  // name made up: its data is the focusItemDef_s itself
 };
 
+static_assert(offsetof(itemDef_s, rectExpData) == 0xF8 && offsetof(itemDef_s, visibleExp) == 0x100 &&
+              offsetof(itemDef_s, animInfo) == 0x150 && offsetof(textDef_s, textExpData) == 0x88, "item expressions");
+static_assert(sizeof(animParamsDef_t) == 0x78 && offsetof(animParamsDef_t, textScale) == 0x64 &&
+              offsetof(UIAnimInfo, currentAnimState) == 0x10 && offsetof(UIAnimInfo, nextAnimState) == 0x88,
+              "animation states");
+
 struct menuDef_t
 {
 	windowDef_t window;
@@ -416,9 +447,19 @@ void Item_ValidateTypeData(itemDef_s *item, int handle);
 // gfx_d3d/r_material.cpp
 Material *Material_RegisterHandle(const char *name, int imageTrack, bool errorIfMissing, int waitTime);
 // ui_utils.cpp
+struct stringDef_s
+{
+	stringDef_s *next;
+	const char *str;
+};
+static_assert(sizeof(stringDef_s) == 0x10 && offsetof(stringDef_s, str) == 8, "stringDef_s");
+int Item_GetCursorPosOffset(UIContextIndex_t contextIndex, itemDef_s *item, const char *text, int delta);
+void Menu_UpdatePosition(UIContextIndex_t contextIndex, menuDef_t *menu);
+char *UI_GetBusyDotsIndicator();
 const char *String_Alloc(const char *p);
 // ui_shared.cpp
 int String_Parse(const char **p, char *out, int len);
+menuDef_t *Menu_GetFocused(UiContext *dc);
 menuDef_t *Menus_FindByName(const UiContext *dc, const char *p);
 void Menus_Close(LocalClientNum_t localClientNum, UiContext *dc, menuDef_t *menu);
 int Menus_OpenByName(LocalClientNum_t localClientNum, UiContext *dc, const char *p);
@@ -434,11 +475,16 @@ itemDef_s *Menu_FindFirstFocusableItemByName(LocalClientNum_t localClientNum, Ui
 int Menu_HandleMouseMove(LocalClientNum_t localClientNum, UiContext *dc, menuDef_t *menu);
 animParamsDef_t *Item_FindStateByName(itemDef_s *item, const char *p);
 void Item_AnimateToState(LocalClientNum_t localClientNum, UiContext *dc, itemDef_s *item, animParamsDef_t *state,
-                         int milliseconds, bool reverse);
+                         int milliseconds, bool useSystemTime);
 void UI_AnimateItemInternal(LocalClientNum_t localClientNum, UiContext *dc, menuDef_t *menu, const char *itemName,
                             const char *newStateName, int milliseconds, bool reverse);
 int Item_SetFocus(LocalClientNum_t localClientNum, UiContext *dc, itemDef_s *item, float x, float y);
 void Item_SetColor(UIContextIndex_t contextIndex, itemDef_s *item, const char *name, const vec4_t &color);
+int Rect_ContainsPoint(UIContextIndex_t contextIndex, const rectDef_s *rect, float x, float y);
+int Item_ListBox_MaxScroll(LocalClientNum_t localClientNum, UIContextIndex_t contextIndex, itemDef_s *item);
+float Item_ListBox_ThumbPosition(LocalClientNum_t localClientNum, UIContextIndex_t contextIndex, itemDef_s *item);
+void Item_ListBox_Page(LocalClientNum_t localClientNum, UIContextIndex_t contextIndex, itemDef_s *item, int max,
+                       int scrollmax, int viewmax, int delta);
 int Item_ListBox_Viewmax(LocalClientNum_t localClientNum, UIContextIndex_t contextIndex, itemDef_s *item);
 void Item_ListBox_SetCursorPos(LocalClientNum_t localClientNum, UIContextIndex_t contextIndex, itemDef_s *item,
                                int startPos, int viewmax, int cursorPos);
@@ -458,22 +504,28 @@ void Item_RunSingleEventScript(LocalClientNum_t localClientNum, UiContext *dc, i
                                GenericEventScript *script);
 bool RemoveMenuFromBlurStack(LocalClientNum_t localClientNum, UiContext *dc, const char *menuName);
 // ui_feeders.cpp
+bool UI_FeederData(LocalClientNum_t localClientNum, itemDef_s *item, const char *key, const char **stringResult,
+                   float *floatResult);
 int UI_FeederCount(LocalClientNum_t localClientNum, UIContextIndex_t contextIndex, float feederID, listBoxDef_s *listPtr);
 void UI_FeederSelection(LocalClientNum_t localClientNum, UIContextIndex_t contextIndex, float feederID, int index);
 // universal/com_memory.cpp: the server's also takes a name and a type for its memory report
 void *Hunk_AllocAlign(int size, int alignment);
 
 // ui_utils.cpp, inline in the Store: an item's data by the type it was made for
-static inline textDef_s *Item_GetTextDef(itemDef_s *item)
+static inline bool Item_IsTextDefType(const itemDef_s *item)
 {
 	switch (item->dataType)
 	{
 	case 1: case 3: case 4: case 5: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15:
 	case 16: case 18: case 20: case 22:
-		return item->typeData.textDef;
+		return true;
 	default:
-		return nullptr;
+		return false;
 	}
+}
+static inline textDef_s *Item_GetTextDef(itemDef_s *item)
+{
+	return Item_IsTextDefType(item) ? item->typeData.textDef : nullptr;
 }
 static inline bool Item_IsFocusDefType(const itemDef_s *item)  // ui_utils.cpp (inlined)
 {

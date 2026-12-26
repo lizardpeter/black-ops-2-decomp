@@ -154,7 +154,14 @@ struct objective_t
 	unsigned char teamNum;
 };
 static_assert(sizeof(objective_t) == 0x30, "objective_t");
-static_assert(__builtin_offsetof(objective_t, size) == 0x14 && __builtin_offsetof(objective_t, teamNum) == 0x2E, "objective_t.size");
+static_assert(__builtin_offsetof(objective_t, size) == 0x14, "objective_t.size");
+static_assert(__builtin_offsetof(objective_t, icon) == 0x1C, "objective_t.icon");
+static_assert(__builtin_offsetof(objective_t, name) == 0x22, "objective_t.name");
+static_assert(__builtin_offsetof(objective_t, teamMask) == 0x24, "objective_t.teamMask");
+static_assert(__builtin_offsetof(objective_t, progress) == 0x26, "objective_t.progress");
+static_assert(__builtin_offsetof(objective_t, clientUseMask) == 0x28, "objective_t.clientUseMask");
+static_assert(__builtin_offsetof(objective_t, gamemodeFlags) == 0x2C, "objective_t.gamemodeFlags");
+static_assert(__builtin_offsetof(objective_t, teamNum) == 0x2E, "objective_t.teamNum");
 
 struct playerState_s
 {
@@ -210,11 +217,13 @@ struct playerState_s
 	Weapon offHandWeapon;
 	int offhandSecondary;
 	int offhandPrimary;
-	unsigned char unknown1B0[0x1B8 - 0x1B0];
+	unsigned int renderOptions;  // renderOptions_s.s
+	unsigned char unknown1B4[4];
 	Weapon weapon;
-	unsigned char unknown1BC[0x1C0 - 0x1BC];
+	Weapon lastStandPrevWeapon;
 	Weapon lastWeaponAltModeSwitch;
-	unsigned char unknown1C4[0x1CC - 0x1C4];
+	Weapon stowedWeapon;
+	unsigned char unknown1C8[4];
 	Weapon meleeWeapon;
 	int weaponstate;
 	int weaponstateLeft;
@@ -249,7 +258,9 @@ struct playerState_s
 	int cursorHint;
 	int cursorHintString;
 	int cursorHintEntIndex;
-	unsigned char unknown4A0[0x4B8 - 0x4A0];
+	unsigned char unknown4A0[0x4B0 - 0x4A0];
+	int locationSelectionInfo;
+	int locationSelectionType;  // locSel_t
 	int sprintButtonUpRequired;  // sprintState, to lastSprintEnd
 	unsigned char unknown4BC[0x4C0 - 0x4BC];
 	int lastSprintStart;
@@ -274,7 +285,9 @@ struct playerState_s
 	int meleeChargeEnt;
 	int meleeChargeDist;
 	int meleeChargeTime;
-	unsigned char unknown53C[0x548 - 0x53C];
+	int weapLockFlags;
+	int weapLockedEntnum;
+	unsigned char unknown544[4];
 	unsigned int perks[2];
 	int actionSlotType[4];  // ActionSlotType: 1 a weapon (actionSlotParam), 2 the weapon's other mode, 3 night vision
 	int actionSlotParam[4];  // ActionSlotParam: a Weapon
@@ -282,7 +295,8 @@ struct playerState_s
 	unsigned char unknown574[0x580 - 0x574];
 	int weapAnim;
 	int weapAnimLeft;
-	unsigned char unknown588[0x590 - 0x588];
+	float aimSpreadScale;
+	int shellshockIndex;
 	int shellshockTime;
 	int shellshockDuration;
 	unsigned char unknown598[0x5B0 - 0x598];
@@ -296,7 +310,11 @@ struct playerState_s
 	bool adsZoomLatchState;
 	int adsPrevZoomSelect;
 	int adsPrevZoomSelectTime;
-	unsigned char unknown5D8[0x5EC - 0x5D8];
+	unsigned char unknown5D8[4];
+	float visionSetLerpRatio;
+	int poisoned;
+	int binoculars;
+	unsigned char unknown5E8[4];
 	objective_t objective[32];
 	int deltaTime;
 	unsigned char unknownBF0[0xBFC - 0xBF0];  // killCamEntity, killCamTargetEntity, introShotsFired
@@ -321,6 +339,10 @@ static_assert(__builtin_offsetof(playerState_s, weaponShotCountLeft) == 0x1DC, "
 static_assert(__builtin_offsetof(playerState_s, fWeaponPosFrac) == 0x1E0, "playerState_s.fWeaponPosFrac");
 static_assert(__builtin_offsetof(playerState_s, perks) == 0x548, "playerState_s.perks");
 static_assert(__builtin_offsetof(playerState_s, weapAnim) == 0x580, "playerState_s.weapAnim");
+static_assert(__builtin_offsetof(playerState_s, shellshockIndex) == 0x58C, "playerState_s.shellshockIndex");
+static_assert(__builtin_offsetof(playerState_s, visionSetLerpRatio) == 0x5DC, "playerState_s.visionSetLerpRatio");
+static_assert(__builtin_offsetof(playerState_s, poisoned) == 0x5E0, "playerState_s.poisoned");
+static_assert(__builtin_offsetof(playerState_s, binoculars) == 0x5E4, "playerState_s.binoculars");
 static_assert(__builtin_offsetof(playerState_s, shellshockTime) == 0x590, "playerState_s.shellshockTime");
 static_assert(__builtin_offsetof(playerState_s, shellshockDuration) == 0x594, "playerState_s.shellshockDuration");
 static_assert(__builtin_offsetof(playerState_s, deltaTime) == 0xBEC, "playerState_s.deltaTime");
@@ -336,10 +358,19 @@ static_assert(__builtin_offsetof(playerState_s, viewangles) == 0x1F8, "playerSta
 static_assert(__builtin_offsetof(playerState_s, vehiclePos) == 0x478, "playerState_s.vehiclePos");
 static_assert(__builtin_offsetof(playerState_s, cursorHint) == 0x494, "playerState_s.cursorHint");
 static_assert(__builtin_offsetof(playerState_s, weapon) == 0x1B8, "playerState_s.weapon");
+static_assert(__builtin_offsetof(playerState_s, stowedWeapon) == 0x1C4, "playerState_s.stowedWeapon");
 static_assert(__builtin_offsetof(playerState_s, clientNum) == 0x1A0, "playerState_s.clientNum");
 static_assert(__builtin_offsetof(playerState_s, viewHeightCurrent) == 0x208, "playerState_s.viewHeightCurrent");
 static_assert(__builtin_offsetof(playerState_s, inventoryWeapon) == 0x570, "playerState_s.inventoryWeapon");
+static_assert(__builtin_offsetof(playerState_s, renderOptions) == 0x1B0, "playerState_s.renderOptions");
+static_assert(__builtin_offsetof(playerState_s, locationSelectionInfo) == 0x4B0, "playerState_s.locationSelectionInfo");
+static_assert(__builtin_offsetof(playerState_s, locationSelectionType) == 0x4B4, "playerState_s.locationSelectionType");
+static_assert(__builtin_offsetof(playerState_s, sprintButtonUpRequired) == 0x4B8, "playerState_s.sprintButtonUpRequired");
+static_assert(__builtin_offsetof(playerState_s, weapLockFlags) == 0x53C, "playerState_s.weapLockFlags");
+static_assert(__builtin_offsetof(playerState_s, weapLockedEntnum) == 0x540, "playerState_s.weapLockedEntnum");
+static_assert(__builtin_offsetof(playerState_s, aimSpreadScale) == 0x588, "playerState_s.aimSpreadScale");
 static_assert(__builtin_offsetof(playerState_s, weaponSpinLerp) == 0x1F0, "playerState_s.weaponSpinLerp");
+static_assert(__builtin_offsetof(playerState_s, lastStandPrevWeapon) == 0x1BC, "playerState_s.lastStandPrevWeapon");
 static_assert(__builtin_offsetof(playerState_s, weaponstate) == 0x1D0, "playerState_s.weaponstate");
 static_assert(__builtin_offsetof(playerState_s, linkFlags) == 0x484, "playerState_s.linkFlags");
 static_assert(__builtin_offsetof(playerState_s, origin) == 0x28, "playerState_s.origin");
@@ -398,6 +429,7 @@ enum weapClass_t
 	WEAPCLASS_PISTOL = 4,
 	WEAPCLASS_GRENADE = 5,
 	WEAPCLASS_MELEE = 11,
+	WEAPCLASS_KILLSTREAK_ALT_STORED_WEAPON = 12,
 	WEAPCLASS_PISTOL_SPREAD = 13,
 };
 
@@ -482,7 +514,13 @@ struct WeaponDef
 	unsigned char unknown5A[T6_OFF(0x6, 0x6)];
 	int offhandClass;  // OFFHAND_CLASS_NONE (0) for a weapon that isn't an offhand
 	int offhandSlot;   // OffhandSlot: 3 equipment, 4 a specific use
-	unsigned char unknown68[T6_OFF(0x88, 0xF4)];
+	unsigned char unknown68[T6_OFF(0x2C, 0x3C)];
+	const char *pickupSound;
+	const char *pickupSoundPlayer;
+	unsigned char unknown9C[T6_OFF(0x14, 0x28)];
+	const char *fireSound;
+	const char *fireSoundPlayer;
+	unsigned char unknownB8[T6_OFF(0x38, 0x70)];
 	const char *crackSound;
 	const char *whizbySound;
 	unsigned char unknownF8[T6_OFF(0x130, 0x218)];
@@ -520,7 +558,10 @@ struct WeaponDef
 	float fProneMoveMinSpeed;
 	float fPosRotRate;
 	float fPosProneRotRate;
-	unsigned char unknown388[T6_OFF(0x44, 0x74)];
+	unsigned char unknown388[T6_OFF(0xC, 0x10)];
+	XModel **worldModel;
+	unsigned char unknown398[T6_OFF(0x30, 0x58)];
+	int iStartAmmo;
 	int iMaxAmmo;
 	int shotCount;
 	const char *szSharedAmmoCapName;
@@ -528,7 +569,7 @@ struct WeaponDef
 	int iSharedAmmoCap;
 	bool unlimitedAmmo;
 	bool ammoCountClipRelative;
-	unsigned char unknown3E2[T6_OFF(0x1A, 0x1A)];
+	int damage[6];
 	float damageRange[6];
 	unsigned char unknown414[T6_OFF(0x1C, 0x1C)];
 	int iFireDelay;
@@ -565,7 +606,10 @@ struct WeaponDef
 	int slideInTime;
 	unsigned char unknown528[T6_OFF(0x24, 0x24)];
 	int fuseTime;
-	unsigned char unknown550[T6_OFF(0xD, 0xD)];
+	int aiFuseTime;
+	int lockOnRadius;
+	int lockOnSpeed;
+	unsigned char unknown55C;
 	bool noAdsWhenMagEmpty;
 	unsigned char unknown55E[T6_OFF(0x2, 0x2)];
 	unsigned int stackFire;
@@ -601,7 +645,8 @@ struct WeaponDef
 	bool sharedAmmo;
 	unsigned char unknown631[T6_OFF(0x3, 0x3)];
 	bool bBoltAction;
-	unsigned char unknown635[T6_OFF(0x3, 0x3)];
+	unsigned char unknown635[T6_OFF(0x2, 0x2)];
+	bool bIsCarriedKillstreakWeapon;
 	bool aimDownSight;
 	unsigned char unknown639[T6_OFF(0xC, 0xC)];
 	bool bClipOnly;
@@ -613,7 +658,9 @@ struct WeaponDef
 	bool bDualWield;
 	unsigned char unknown650[T6_OFF(0x1, 0x1)];
 	bool bThrowBack;
-	unsigned char unknown652[T6_OFF(0xA, 0xA)];
+	bool bRetrievable;
+	bool bDieOnRespawn;
+	unsigned char unknown654[T6_OFF(0x8, 0x8)];
 	bool bAltWeaponAdsOnly;
 	bool bAltWeaponDisableSwitching;
 	unsigned char unknown65E[T6_OFF(0xB, 0xF)];
@@ -626,15 +673,21 @@ struct WeaponDef
 	unsigned int dualWieldWeaponIndex;
 	unsigned char unknown680[T6_OFF(0x10, 0x10)];
 	int iShotsBeforeRechamber;
-	unsigned char unknown694[T6_OFF(0x58, 0x60)];
+	bool blocksProne;
+	unsigned char unknown695[T6_OFF(0x17, 0x17)];
+	int iExplosionRadius;
+	unsigned char unknown6B0[T6_OFF(0x3C, 0x44)];
 	int projExplosion;  // weapProjExposion_t
 	unsigned char unknown6F0[T6_OFF(0x49, 0x89)];
 	bool hasDetonator;
-	unsigned char unknown73A[T6_OFF(0x4, 0x4)];
+	bool timedDetonation;
+	unsigned char unknown73B[T6_OFF(0x3, 0x3)];
 	bool holdButtonToThrow;
 	bool offhandHoldIsCancelable;
 	bool freezeMovementWhenFiring;
-	unsigned char unknown741[T6_OFF(0xF, 0xF)];
+	unsigned char unknown741[T6_OFF(0x7, 0x7)];
+	bool bDisallowAtMatchStart;
+	unsigned char unknown749[T6_OFF(0x7, 0x7)];
 	bool bUseAsMelee;
 	unsigned char unknown751[T6_OFF(0x3, 0x3)];
 	bool isHoldUseGrenade;
@@ -745,6 +798,9 @@ static_assert(__builtin_offsetof(WeaponDef, iAltDropTime) == T6_OFF(0x4C0, 0x68C
 static_assert(sizeof(WeaponDef) == T6_OFF(0x990, 0xC40), "WeaponDef");
 static_assert(__builtin_offsetof(WeaponDef, penetrateType) == T6_OFF(0x24, 0x3C), "WeaponDef.penetrateType");
 static_assert(__builtin_offsetof(WeaponDef, inventoryType) == T6_OFF(0x2C, 0x44), "WeaponDef.inventoryType");
+static_assert(__builtin_offsetof(WeaponDef, bRetrievable) == T6_OFF(0x652, 0x822), "WeaponDef.bRetrievable");
+static_assert(__builtin_offsetof(WeaponDef, bDieOnRespawn) == T6_OFF(0x653, 0x823), "WeaponDef.bDieOnRespawn");
+static_assert(__builtin_offsetof(WeaponDef, bIsCarriedKillstreakWeapon) == T6_OFF(0x637, 0x807), "WeaponDef.bIsCarriedKillstreakWeapon");
 static_assert(__builtin_offsetof(WeaponDef, fireType) == T6_OFF(0x30, 0x48), "WeaponDef.fireType");
 static_assert(__builtin_offsetof(WeaponDef, iJamFireTime) == T6_OFF(0x44, 0x60), "WeaponDef.iJamFireTime");
 static_assert(__builtin_offsetof(WeaponDef, offhandClass) == T6_OFF(0x60, 0x7C), "WeaponDef.offhandClass");
@@ -772,9 +828,23 @@ static_assert(__builtin_offsetof(WeaponDef, fHipGunKickAccel) == T6_OFF(0x7FC, 0
 static_assert(__builtin_offsetof(WeaponDef, fAdsViewKickCenterDuckedScale) == T6_OFF(0x828, 0xA64), "WeaponDef.fAdsViewKickCenterDuckedScale");
 static_assert(__builtin_offsetof(WeaponDef, playerAnimType) == T6_OFF(0x18, 0x30), "WeaponDef.playerAnimType");
 static_assert(__builtin_offsetof(WeaponDef, guidedMissileType) == T6_OFF(0x76C, 0x9A4), "WeaponDef.guidedMissileType");
+static_assert(__builtin_offsetof(WeaponDef, lockOnRadius) == T6_OFF(0x554, 0x720), "WeaponDef.lockOnRadius");
+static_assert(__builtin_offsetof(WeaponDef, lockOnSpeed) == T6_OFF(0x558, 0x724), "WeaponDef.lockOnSpeed");
+static_assert(__builtin_offsetof(WeaponDef, aiFuseTime) == T6_OFF(0x550, 0x71C), "WeaponDef.aiFuseTime");
 static_assert(__builtin_offsetof(WeaponDef, fuseTime) == T6_OFF(0x54C, 0x718), "WeaponDef.fuseTime");
 static_assert(__builtin_offsetof(WeaponDef, weapType) == T6_OFF(0x1C, 0x34), "WeaponDef.weapType");
 static_assert(__builtin_offsetof(WeaponDef, iMaxAmmo) == T6_OFF(0x3CC, 0x574), "WeaponDef.iMaxAmmo");
+static_assert(__builtin_offsetof(WeaponDef, pickupSound) == T6_OFF(0x94, 0xC0), "WeaponDef.pickupSound");
+static_assert(__builtin_offsetof(WeaponDef, pickupSoundPlayer) == T6_OFF(0x98, 0xC8), "WeaponDef.pickupSoundPlayer");
+static_assert(__builtin_offsetof(WeaponDef, fireSound) == T6_OFF(0xB0, 0xF8), "WeaponDef.fireSound");
+static_assert(__builtin_offsetof(WeaponDef, fireSoundPlayer) == T6_OFF(0xB4, 0x100), "WeaponDef.fireSoundPlayer");
+static_assert(__builtin_offsetof(WeaponDef, worldModel) == T6_OFF(0x394, 0x510), "WeaponDef.worldModel");
+static_assert(__builtin_offsetof(WeaponDef, iStartAmmo) == T6_OFF(0x3C8, 0x570), "WeaponDef.iStartAmmo");
+static_assert(__builtin_offsetof(WeaponDef, damage) == T6_OFF(0x3E4, 0x594), "WeaponDef.damage");
+static_assert(__builtin_offsetof(WeaponDef, blocksProne) == T6_OFF(0x694, 0x870), "WeaponDef.blocksProne");
+static_assert(__builtin_offsetof(WeaponDef, iExplosionRadius) == T6_OFF(0x6AC, 0x888), "WeaponDef.iExplosionRadius");
+static_assert(__builtin_offsetof(WeaponDef, timedDetonation) == T6_OFF(0x73A, 0x95E), "WeaponDef.timedDetonation");
+static_assert(__builtin_offsetof(WeaponDef, bDisallowAtMatchStart) == T6_OFF(0x748, 0x96C), "WeaponDef.bDisallowAtMatchStart");
 static_assert(__builtin_offsetof(WeaponDef, iSharedAmmoCapIndex) == T6_OFF(0x3D8, 0x588), "WeaponDef.iSharedAmmoCapIndex");
 static_assert(__builtin_offsetof(WeaponDef, iSharedAmmoCap) == T6_OFF(0x3DC, 0x58C), "WeaponDef.iSharedAmmoCap");
 static_assert(__builtin_offsetof(WeaponDef, ammoCountClipRelative) == T6_OFF(0x3E1, 0x591), "WeaponDef.ammoCountClipRelative");

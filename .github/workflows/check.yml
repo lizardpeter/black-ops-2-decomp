@@ -400,6 +400,9 @@ jobs:
         run: |
           python tests/replay/run.py --build t6mp_msstore originals
           python tests/replay/run.py --build t6zm_msstore originals
+          python tests/replay/run.py --build t6sp_msstore originals
+      - name: Campaign differential tests and match records
+        run: python tests/differential/run.py --build t6sp_msstore --check-records
       - name: Local Demonware service against the standalone one (tests/demonware)
         run: python tests/demonware/test_local_service.py originals/t6mp_msstore.exe
       - name: Asset readers (tests/assets)

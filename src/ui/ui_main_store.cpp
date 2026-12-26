@@ -9,12 +9,15 @@
 #include "client/client.h"
 #include "database/db_registry.h"
 #include "game/g_scr_main_store.h"
+#include "gfx_d3d/r_draw_commands_store.h"
 #include "live/live.h"
 #include "ui/ui.h"
 #include "ui/ui_main_store.h"
+#include "ui/ui_screenshot_store.h"
 #include "universal/com_expressions.h"
 #include "universal/com_stringtable_store.h"
 #include "universal/q_shared.h"
+#include "universal/dvar.h"
 
 const char *Clan_GetName(ControllerIndex_t controllerIndex);
 bool LiveStats_SetClanTagText(ControllerIndex_t controllerIndex, const char *clanTag);
@@ -25,8 +28,6 @@ bool Menu_IsVisible(LocalClientNum_t localClientNum, UiContext *dc, menuDef_t *m
 int Menus_AnyFullScreenVisible(UiContext *dc);
 void Menus_CloseAll(LocalClientNum_t localClientNum, UiContext *dc);
 void Item_RunEventScript(LocalClientNum_t localClientNum, UiContext *dc, itemDef_s *item, const char *name);
-void UI_FeederData(LocalClientNum_t localClientNum, itemDef_s *item, const char *key, const char **stringResult,
-                   float *floatResult);
 void UI_GetGameTypesList_FastFile();
 bool EvaluateExpression(LocalClientNum_t localClientNum, itemDef_s *item, ExpressionStatement *statement, Operand *result);
 void Cbuf_AddText(LocalClientNum_t localClientNum, const char *text);
@@ -79,6 +80,26 @@ bool Menu_IsMenuOpenAndVisible(LocalClientNum_t localClientNum, const char *menu
 	return false;
 }
 
+// 00713050  ui/ui_main.cpp:4891 (140404150)
+void UI_CloseFromMenuToTopOfStack(LocalClientNum_t localClientNum, const char *menuName)
+{
+	UiContext *dc = &store_uiRefresh_info.uiDC;
+	menuDef_t *menu = Menus_FindByName(dc, menuName);
+	if (!menu)
+		return;
+	for (int i = dc->openMenuCount - 1; i >= 0; --i)
+	{
+		if (dc->menuStack[i].menu != menu)
+			continue;
+		dc->enableSlideAndFadeEffectForMenu = false;
+		// Close events can change the stack, so read its top again after each close.
+		while (dc->openMenuCount && dc->menuStack[dc->openMenuCount - 1].menu != menu)
+			Menus_Close(localClientNum, dc, dc->menuStack[dc->openMenuCount - 1].menu);
+		Menus_Close(localClientNum, dc, menu);
+		return;
+	}
+}
+
 // 007117F0  ui/ui_main.cpp:2887 (1403FF9D0)
 void UI_CloseFocusedMenu(LocalClientNum_t localClientNum)
 {
@@ -117,6 +138,21 @@ void UI_RaiseFeederEvent(LocalClientNum_t localClientNum, itemDef_s *item, const
 	Item_RunEventScript(localClientNum, &store_uiRefresh_info.uiDC, feeder, eventName);
 }
 
+#ifndef T6_STORE_SP
+// 140409540, name made up: UI_OwnerDraw looks up the current net map's preview before UI_DrawHandlePic.
+Material *UI_GetMapLevelshot(int mapIndex)
+{
+	// B1357: even with no maps loaded, the first cache slot is consulted.
+	if (mapIndex < 0 || mapIndex >= sharedUiInfo.mapCount)
+		mapIndex = 0;
+	mapInfo &map = sharedUiInfo.mapList[mapIndex];
+	if (!map.levelshot)
+		map.levelshot = map.levelshotName[0] ? Material_RegisterHandle(map.levelshotName, 3, true, -1)
+		                                     : store_defaultMaterial;
+	return map.levelshot;
+}
+#endif
+
 // 00718870  ui_mp/ui_main_mp.cpp:2447 (1404083A0): the Store's is for the current map only
 const char *UI_GetMapLocationName()
 {
@@ -149,7 +185,7 @@ int Item_IsVisible(LocalClientNum_t localClientNum, UIContextIndex_t contextInde
 		return 0;
 	if ((item->dvarFlags & (ITEM_DVAR_SHOW | ITEM_DVAR_HIDE)) && !Item_EnableShowViaDvar(item, ITEM_DVAR_SHOW))
 		return 0;
-	const unsigned long long bits = sharedUiInfo.visibilityBits[localClientNum];
+	const unsigned long long bits = store_uiVisibility.visibilityBits[localClientNum];
 	if ((item->showBits & bits) != item->showBits || (item->hideBits | bits) != item->hideBits)
 		return 0;
 	// the Store tests the first 32 bits of the statement, where the server's has the file name's pointer
@@ -221,26 +257,6 @@ const char *UI_ToUpper(const char *sourceString)
 	return va("%s", upperString);
 }
 
-// ui/ui_screenshot.cpp: the pictures of files, by what they are of
-struct screenshotKey_t  // these names made up
-{
-	unsigned long long owner;
-	unsigned char unknown8[8];
-	int kind;
-	int unknown14;
-};
-struct screenshot_t
-{
-	int unknown0;
-	int state;  // 4: ready
-	unsigned char unknown8[0x38];
-};
-static_assert(sizeof(screenshotKey_t) == 0x18 && sizeof(screenshot_t) == 0x40, "screenshot_t");
-enum { MAX_SCREENSHOTS = 20 };
-extern screenshot_t s_screenshots[MAX_SCREENSHOTS];
-extern screenshotKey_t s_screenshotKeys[MAX_SCREENSHOTS];
-extern screenshot_t s_ownScreenshot;
-
 // 140415910, not in the server: kinds 1 to 3 are looked up, every other is the one that was made here
 bool UI_Screenshot_IsReady(int kind, unsigned long long owner)
 {
@@ -290,9 +306,26 @@ bool G_ExitAfterConnectPaths();
 int Cmd_Argc();
 const char *Cmd_Argv(int argIndex);
 int Sys_Milliseconds();
+extern const dvar_t *loc_language;
+
 dvar_t *Dvar_FindMalleableVar(const char *dvarName);
 void Dvar_SetString(const dvar_t *dvar, const char *value);
 const dvar_t *_Dvar_RegisterString(const char *dvarName, const char *value, unsigned int flags);
+
+// 00711490  ui/ui_main.cpp:2738 (1403FF700)
+void UI_FilterStringForButtonAnimation(char *str, unsigned int strMaxSize)
+{
+	if (Dvar_GetInt(loc_language) == 10 || Sys_Milliseconds() % 1000 <= 800)
+		return;
+	// B0913: the original checks the next character before testing the size.
+	for (unsigned int i = 0; str[i] && i < strMaxSize; ++i)
+	{
+		if (str[i] == 0x10)
+			str[i] = (char)0xBC;
+		else if (str[i] == 0x11)
+			str[i] = (char)0xBD;
+	}
+}
 
 // 0073CBE0  ui/ui_utils.cpp:999 (14043AE70): selectStringTableEntryInDvar <table> <column> <dvar>: any row's
 void CL_SelectStringTableEntryInDvar_f()

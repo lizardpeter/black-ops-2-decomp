@@ -8,38 +8,11 @@
 #include "client_mp/party.h"
 #include "live/live_stats_store.h"
 #include "qcommon/com_gamemodes_store.h"
-#include "ui/ui_playlists_store.h"
 #include "universal/q_parse_store.h"
 #include "universal/q_shared.h"
 
-struct playlistGametype
-{
-	const char *scriptName;
-	const char *internalName;
-	const char *localizedName;
-	const char *rules;
-};
-static_assert(sizeof(playlistGametype) == 0x20, "playlistGametype");
+#include "ui/ui_playlists_store.h"
 
-struct playlistEntry
-{
-	const char *mapname;
-	const char *gametype;
-	const char *startloc;
-	int fullWeight;
-	int remainingWeight;
-	int ignore;
-};
-static_assert(sizeof(playlistEntry) == 0x28, "playlistEntry");
-
-enum { MAX_PLAYLIST_GAMETYPES = 64, PLAYLIST_RULE_BUFFER_SIZE = 0x4000 };
-enum { MAX_PLAYLIST_HISTORY = 8 };
-extern playlistEntry playlistEntries[];
-extern playlistEntry s_defaultPlaylistEntry;  // name made up: what an entry that isn't there reads as
-extern playlistGametype gametypes[MAX_PLAYLIST_GAMETYPES];
-extern char s_playlistRuleBuffer[PLAYLIST_RULE_BUFFER_SIZE];
-extern int s_playlistRuleBufferUsed;
-extern int s_playlistRuleBufferBase;
 extern PartyData_s g_lobbyData;
 
 extern const dvar_t *playlist_allowdevmaps;
@@ -85,15 +58,6 @@ bool Playlist_AppendRules(const char *base, const char *rule)
 int Playlist_GetNumEntries(int playlistId)
 {
 	return (unsigned int)playlistId < MAX_PLAYLISTS ? playlists[playlistId].numEntries : 0;
-}
-
-// ui/ui_playlists.cpp (inlined)
-static inline playlistEntry *Playlist_GetEntry(int playlistId, int entry)
-{
-	if ((unsigned int)playlistId >= MAX_PLAYLISTS || playlists[playlistId].numEntries <= 0 || entry < 0 ||
-	    entry >= playlists[playlistId].numEntries)
-		return &s_defaultPlaylistEntry;
-	return &playlistEntries[playlists[playlistId].baseEntry + entry];
 }
 
 // 00523470  client_mp/partyhost.cpp:1553 (inlined): everybody in the lobby has the map

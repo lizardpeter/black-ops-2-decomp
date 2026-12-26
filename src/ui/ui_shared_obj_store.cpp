@@ -3,6 +3,7 @@
 // MP's. Where the Store folded two identical handlers into one, only the first is here.
 #define T6_SOURCE "ui/ui_shared_obj.cpp"
 #ifdef T6_STORE
+#include <stdlib.h>
 #include "gfx_d3d/r_store_local.h"
 #include "universal/q_shared.h"
 #include "ui/ui_shared.h"
@@ -664,6 +665,12 @@ int ItemParse_feeder(itemDef_s *item, int handle)
 	return PC_Float_Parse(handle, &Item_GetListBoxDef(item)->special) != 0;
 }
 
+// "border" in the itemDef keyword table (140901D70), separate from MenuParse_border.
+int ItemParse_border(itemDef_s *item, int handle)
+{
+	return PC_UChar_Parse(handle, &item->window.border) != 0;
+}
+
 // 00739960  ui/ui_shared_obj.cpp:2896 (140436480)
 int ItemParse_bordersize(itemDef_s *item, int handle)
 {
@@ -924,6 +931,37 @@ int ItemParse_mouseExitText(itemDef_s *item, int handle)
 int ItemParse_dvarTest(itemDef_s *item, int handle)
 {
 	return PC_String_Parse(handle, &item->dvarTest);
+}
+
+// The plain dvar and profile keywords leave the range unspecified, unlike dvarFloat and profileFloat.
+static int ParseItemVariable(itemDef_s *item, int handle, const char **name)
+{
+	Item_ValidateTypeData(item, handle);
+	if (!PC_String_Parse(handle, name))
+		return 0;
+	if (item->typeData.data)
+	{
+		switch (item->dataType)
+		{
+		case 5: case 7: case 8: case 9: case 12: case 13: case 14: case 16: case 30:
+			editFieldDef_s *editPtr = Item_GetEditFieldDef(item);
+			editPtr->minVal = editPtr->maxVal = editPtr->defVal = -1.0f;
+			break;
+		}
+	}
+	return 1;
+}
+
+// 007370D0  ui/ui_shared_obj.cpp:3530 (140437D10)
+int ItemParse_dvar(itemDef_s *item, int handle)
+{
+	return ParseItemVariable(item, handle, &item->dvar);
+}
+
+// 007371B0  ui/ui_shared_obj.cpp:3553 (140437E40)
+int ItemParse_profile(itemDef_s *item, int handle)
+{
+	return ParseItemVariable(item, handle, &item->profileVar);
 }
 
 // 0073A370  ui/ui_shared_obj.cpp:3593 (140438070)
@@ -1204,7 +1242,36 @@ extern animParamsDef_t *g_loadAnimStates[];  // g_load.animStates: an item's, wh
 extern "C" int tolower(int c);
 int Item_Parse(int handle, itemDef_s *item);
 void Item_PropertiesToAnimState(itemDef_s *item, animParamsDef_t *animParams);
-void Menu_FreeItemMemory(itemDef_s *item);
+
+// Expression_Free, inline in the Store. The source line survives.
+static inline void FreeItemExpression(ExpressionStatement &statement)
+{
+	if (statement.rpn)
+		free(statement.rpn);
+	if (statement.filename)
+		free(statement.filename);
+	statement.rpn = nullptr;
+	statement.numRpn = 0;
+	statement.filename = nullptr;
+}
+
+// 00733D10  ui/ui_shared_obj.cpp:136 (140430B30)
+void Menu_FreeItemMemory(itemDef_s *item)
+{
+	FreeItemExpression(item->visibleExp);
+	// B1422: the original checks both views of the union without inspecting dataType.
+	if (item->typeData.imageDef)
+		FreeItemExpression(item->typeData.imageDef->materialExp);
+	if (item->typeData.textDef && item->typeData.textDef->textExpData)
+		FreeItemExpression(item->typeData.textDef->textExpData->textExp);
+	if (item->rectExpData)
+	{
+		FreeItemExpression(item->rectExpData->rectXExp);
+		FreeItemExpression(item->rectExpData->rectYExp);
+		FreeItemExpression(item->rectExpData->rectWExp);
+		FreeItemExpression(item->rectExpData->rectHExp);
+	}
+}
 
 // 00734360  ui/ui_shared_obj.cpp:370 (140430FD0)
 int PC_Int_ParseLine(int handle, int *i)

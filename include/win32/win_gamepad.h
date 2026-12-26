@@ -25,13 +25,19 @@ struct GamePadFeedback
 struct GamePad
 {
 	bool enabled;
-	unsigned char unknown1[0x38 - 1];
+	unsigned char unknown1[8 - 1];
+	float analogs[2];
+	float lastAnalogs[2];
+	float sticks[4];
+	float lastSticks[4];
 	bool stickDown[4][2];
 	bool stickDownLast[4][2];
 	unsigned char unknown48[0x50 - 0x48];
 	GamePadFeedback feedback;
 	unsigned char unknown54[0x7C - 0x54];
 };
+static_assert(__builtin_offsetof(GamePad, analogs) == 8 && __builtin_offsetof(GamePad, sticks) == 0x18,
+              "GamePad analog inputs");
 static_assert(__builtin_offsetof(GamePad, stickDown) == 0x38 && __builtin_offsetof(GamePad, stickDownLast) == 0x40,
               "GamePad stick edges");
 static_assert(sizeof(GamePad) == 0x7C, "GamePad");

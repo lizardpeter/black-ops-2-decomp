@@ -7,9 +7,9 @@
 #include "bgame/bg_weapons_attachment_store.h"
 #include "qcommon/qcommon.h"
 #include "t6_static.h"
+#include "universal/com_stringtable_store.h"
 #include "universal/q_parse_store.h"
 
-#include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -87,7 +87,7 @@ static void Com_SetSpaceDelimited(bool spaceDelimited)
 }
 
 // 00971CF0, 00971D80  bg_weapons_attachment.cpp:108, 159
-static const char *BG_GetAttachmentName(int index)
+const char *BG_GetAttachmentName(int index)
 {
 	return index == ATTACHMENT_INVALID ? nullptr : s_attachmentNames[index];
 }

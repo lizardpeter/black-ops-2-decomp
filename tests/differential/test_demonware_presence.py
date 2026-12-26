@@ -102,3 +102,31 @@ CASES = [
                  "setup": setup(2, failure, count)}
                 for count, failure in ((0, 0), (2, 0), (2, 1), (2, 3))]},
 ]
+
+CASES.append({
+    "name": "BdSetRemoteTaskResult", "builds": ["t6mp_msstore", "t6zm_msstore"], "ret": "void",
+    "inputs": [[b"\xa5" * 0x60, data, count] for data in (0, RESULT) for count in (0, 1, 0xffffffff)],
+})
+
+
+def setup_task_header(success):
+    def write(writer):
+        writer.ptr(STATE, BUFFER)
+        writer.u8(STATE + 8, success)
+    return write
+
+
+def write_service(mu):
+    assert reg(mu, 0) == BUFFER and reg(mu, 2) == 1
+    mu.mem_write(BUFFER, bytes(mu.mem_read(reg(mu, 1), 1)))
+    mu.mem_write(STATE, struct.pack("<Q", BUFFER + 8))
+    return mu.mem_read(STATE + 8, 1)[0]
+
+
+CASES.append({
+    "name": "BdInitializeTaskBuffer", "builds": ["t6mp_msstore", "t6zm_msstore"], "ret": "void",
+    "inputs": [{"args": [STATE, service, task], "setup": setup_task_header(success)}
+               for service, task in ((0, 0xff), (0x43, 5), (0xff, 0)) for success in (0, 1)],
+    "fakes": {"BdByteBufferWrite": write_service, "BdByteBufferWriteUByte8": lambda _: 1},
+    "observe": {"BdByteBufferWriteUByte8": "qb"},
+})

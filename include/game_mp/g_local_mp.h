@@ -28,6 +28,18 @@ struct trajectory_t
 };
 static_assert(sizeof(trajectory_t) == 0x24, "trajectory_t");
 
+struct LerpEntityStateZBarrierPiece
+{
+	unsigned char flags;
+	unsigned char animTime;
+};
+struct LerpEntityStateZBarrier
+{
+	unsigned int barrierTypeIndex;
+	LerpEntityStateZBarrierPiece pieces[6];
+};
+static_assert(sizeof(LerpEntityStateZBarrier) == 0x10, "LerpEntityStateZBarrier");
+
 struct LerpEntityState
 {
 	int eFlags;
@@ -36,6 +48,7 @@ struct LerpEntityState
 	trajectory_t apos;
 	union __attribute__((packed, aligned(2)))  // 0x24 bytes
 	{
+		LerpEntityStateZBarrier zbarrier;
 		struct
 		{
 			float leanf;
@@ -216,8 +229,8 @@ struct entityState_s
 	short groundEntityNum;
 	short index;
 	short otherEntityNum;
-	unsigned char unknownE0[0xE2 - 0xE0];
-	short enemyModel;  // of cgs_t.gameModels
+	short attackerEntityNum;
+	short enemyModel;
 	Weapon weapon;
 	unsigned char unknownE8[0xEE - 0xE8];
 	short loopSoundFade;
@@ -229,6 +242,7 @@ struct entityState_s
 	unsigned char scale;                   // un1: a hint string's index, or an effect's
 	unsigned char unknownF7;
 };
+static_assert(__builtin_offsetof(entityState_s, enemyModel) == 0xE2, "entityState_s.enemyModel");
 static_assert(sizeof(entityState_s) == 0xF8, "entityState_s");
 static_assert(__builtin_offsetof(entityState_s, lerp.pos.trTime) == 0x10, "entityState_s.lerp.pos.trTime");
 static_assert(__builtin_offsetof(entityState_s, lerp.apos.trTime) == 0x34, "entityState_s.lerp.apos.trTime");
@@ -398,9 +412,32 @@ struct TurretInfo
 	bool inuse;
 	int state;
 	int flags;               // the mode in the low 2 bits
-	unsigned char unknownC[0x58 - 0xC];
+	unsigned char unknownC[4];
+	EntHandle manualTarget;
+	EntHandle target;
+	unsigned char unknown18[0x34 - 0x18];
+	float arcmin[2];
+	float arcmax[2];
+	unsigned char unknown44[0x50 - 0x44];
+	float dropPitch;
+	float scanningPitch;
 	int convergenceTime[2];  // pitch, yaw
+	int suppressTime;
+	unsigned char unknown64[0x8C - 0x64];
+	float aiSpread;
+	float playerSpread;
+	int eTeam;               // team_t
 };
+static_assert(__builtin_offsetof(TurretInfo, manualTarget) == 0x10, "TurretInfo.manualTarget");
+static_assert(__builtin_offsetof(TurretInfo, target) == 0x14, "TurretInfo.target");
+static_assert(__builtin_offsetof(TurretInfo, arcmin) == 0x34, "TurretInfo.arcmin");
+static_assert(__builtin_offsetof(TurretInfo, arcmax) == 0x3C, "TurretInfo.arcmax");
+static_assert(__builtin_offsetof(TurretInfo, dropPitch) == 0x50, "TurretInfo.dropPitch");
+static_assert(__builtin_offsetof(TurretInfo, scanningPitch) == 0x54, "TurretInfo.scanningPitch");
+static_assert(__builtin_offsetof(TurretInfo, suppressTime) == 0x60, "TurretInfo.suppressTime");
+static_assert(__builtin_offsetof(TurretInfo, aiSpread) == 0x8C, "TurretInfo.aiSpread");
+static_assert(__builtin_offsetof(TurretInfo, playerSpread) == 0x90, "TurretInfo.playerSpread");
+static_assert(__builtin_offsetof(TurretInfo, eTeam) == 0x94, "TurretInfo.eTeam");
 static_assert(__builtin_offsetof(TurretInfo, convergenceTime) == 0x58, "TurretInfo.convergenceTime");
 
 struct vehicle_gunner_target_t
@@ -467,7 +504,8 @@ struct vehicle_physic_t
 	float yawDecel;
 	vec3_t mins;
 	vec3_t maxs;
-	unsigned char unknown5C[0x8C - 0x5C];
+	vec3_t vel;
+	unsigned char unknown68[0x8C - 0x68];
 	float maxPitchAngle;
 	float maxRollAngle;
 	unsigned char unknown94[0xC4 - 0x94];
@@ -525,9 +563,10 @@ struct vehicle_t
 	unsigned char unknown66C[0x684 - 0x66C];  // boneIndex
 	int flashTags[4];
 	vehicle_gunner_tags_t gunnerTags[4];
-	unsigned char unknown6D4[0x718 - 0x6D4];
-	int entryPoints[5];  // boneIndex
-	unsigned char unknown72C[0x730 - 0x72C];
+	unsigned char unknown6D4[0x6EC - 0x6D4];
+	int seats[11];  // boneIndex.seats
+	int entryPoints[5];  // boneIndex.entryPoints
+	unsigned char unknown72C[4];
 	int riders[11];  // entity numbers
 	unsigned char unknown75C[0x778 - 0x75C];
 	NitrousVehicle *nitrousVehicle;
@@ -536,11 +575,31 @@ static_assert(__builtin_offsetof(vehicle_t, phys) == 0x1BC, "vehicle_t.phys");
 static_assert(__builtin_offsetof(vehicle_t, flags) == 0x2DC, "vehicle_t.flags");
 static_assert(__builtin_offsetof(vehicle_t, lookAtEnt) == 0x528, "vehicle_t.lookAtEnt");
 static_assert(__builtin_offsetof(vehicle_t, gunnerTargets) == 0x5A0, "vehicle_t.gunnerTargets");
+static_assert(__builtin_offsetof(vehicle_t, seats) == 0x6EC, "vehicle_t.seats");
 static_assert(__builtin_offsetof(vehicle_t, entryPoints) == 0x718, "vehicle_t.entryPoints");
 static_assert(__builtin_offsetof(vehicle_t, riders) == 0x730, "vehicle_t.seats");
 static_assert(__builtin_offsetof(vehicle_t, nearGoalNotifyDist) == 0x650, "vehicle_t.nearGoalNotifyDist");
 static_assert(__builtin_offsetof(vehicle_t, nitrousVehicle) == 0x778, "vehicle_t.nitrousVehicle");
 #endif
+
+struct zbarrier_piece_t
+{
+	unsigned char state;
+	unsigned char scalar;
+	unsigned char nextState;
+	int startTime;
+};
+struct zbarrier_ent_t
+{
+	zbarrier_piece_t pieces[6];
+};
+static_assert(sizeof(zbarrier_piece_t) == 8, "zbarrier_piece_t");
+
+struct tagInfo_t
+{
+	gentity_t *parent;
+};
+static_assert(__builtin_offsetof(tagInfo_t, parent) == 0, "tagInfo_t.parent");
 
 struct gentity_t
 {
@@ -550,7 +609,8 @@ struct gentity_t
 	vec3_t mins;   // entityShared_t: mins .. currentAngles
 	vec3_t maxs;
 	int contents;
-	unsigned char unknown11C[0x134 - 0x11C];
+	vec3_t absmin;
+	vec3_t absmax;
 	vec3_t currentOrigin;
 	vec3_t currentAngles;
 	EntHandle ownerNum;
@@ -565,7 +625,8 @@ struct gentity_t
 	unsigned short model;
 	unsigned char physicsObject;
 	unsigned char takedamage;
-	unsigned char unknown18C[0x18E - 0x18C];
+	unsigned char active;
+	unsigned char nopickup;
 	unsigned char handler;
 	unsigned char team;
 	unsigned char avoidHandle;
@@ -590,6 +651,7 @@ struct gentity_t
 	unsigned char unknown1D0[0x258 - 0x1D0];
 	union
 	{
+		zbarrier_ent_t zbarrier;
 		int spawnerTeam;
 		struct
 		{
@@ -600,12 +662,15 @@ struct gentity_t
 			unsigned char perk;
 			bool requireLookAt;
 			bool ignoreTeam;
+			bool excludeTeam;
 		} trigger;
 		struct
 		{
 			unsigned char unknown0[0x1C];
 			int team;
 			unsigned char flags;
+			unsigned char unknown21[0x3C - 0x21];
+			vec3_t targetOffset;
 		} missile;
 		struct
 		{
@@ -634,9 +699,11 @@ struct gentity_t
 			int clipAmmoCount;
 			Weapon weapon;
 		} item[2];
-		unsigned char unknown258[0x2D0 - 0x258];
+		unsigned char unknown258[0x2B8 - 0x258];
 	};
-	void *tagInfo;
+	EntHandle missileTargetEnt;
+	unsigned char unknown2BC[0x2D0 - 0x2BC];
+	tagInfo_t *tagInfo;
 	unsigned char unknown2D8[0x330 - 0x2D8];
 	XAnimTree_s *pAnimTree;
 	unsigned short disconnectedLinks;
@@ -657,6 +724,10 @@ struct gentity_t
 static_assert(sizeof(gentity_t) == 0x368, "gentity_t");
 static_assert(__builtin_offsetof(gentity_t, r.svFlags) == 0xFA, "gentity_t.r.svFlags");
 static_assert(__builtin_offsetof(gentity_t, r.broadcastTime) == 0xFC, "gentity_t.r.broadcastTime");
+static_assert(__builtin_offsetof(gentity_t, absmin) == 0x11C, "gentity_t.r.absmin");
+static_assert(__builtin_offsetof(gentity_t, absmax) == 0x128, "gentity_t.r.absmax");
+static_assert(__builtin_offsetof(gentity_t, health) == 0x1C4, "gentity_t.health");
+static_assert(__builtin_offsetof(gentity_t, maxHealth) == 0x1C8, "gentity_t.maxHealth");
 static_assert(__builtin_offsetof(gentity_t, contents) == 0x118, "gentity_t.r.contents");
 static_assert(__builtin_offsetof(gentity_t, vehicle) == 0x180, "gentity_t.vehicle");
 static_assert(__builtin_offsetof(gentity_t, ownerNum) == 0x14C, "gentity_t.r.ownerNum");
@@ -664,11 +735,17 @@ static_assert(__builtin_offsetof(gentity_t, parent) == 0x1BC, "gentity_t.parent"
 static_assert(__builtin_offsetof(gentity_t, trigger.singleUserEntIndex) == 0x264, "gentity_t.trigger.singleUserEntIndex");
 static_assert(__builtin_offsetof(gentity_t, actorInfo.scripted) == 0x260, "gentity_t.actorInfo.scripted");
 static_assert(__builtin_offsetof(gentity_t, pAnimTree) == 0x330, "gentity_t.pAnimTree");
+static_assert(__builtin_offsetof(gentity_t, active) == 0x18C, "gentity_t.active");
+static_assert(__builtin_offsetof(gentity_t, pTurretInfo) == 0x170, "gentity_t.pTurretInfo");
+static_assert(__builtin_offsetof(gentity_t, s.lerp.u.turret.flags) == 0x70, "gentity_t.s.lerp.u.turret.flags");
+static_assert(__builtin_offsetof(gentity_t, s.lerp.teamAndOwnerIndex) == 0x7A, "gentity_t.s.lerp.teamAndOwnerIndex");
 static_assert(__builtin_offsetof(gentity_t, classname) == 0x192, "gentity_t.classname");
 static_assert(__builtin_offsetof(gentity_t, eventTime) == 0x1A8, "gentity_t.eventTime");
 static_assert(__builtin_offsetof(gentity_t, actor) == 0x160, "gentity_t.actor");
 static_assert(__builtin_offsetof(gentity_t, processedFrame) == 0x1B8, "gentity_t.processedFrame");
 static_assert(__builtin_offsetof(gentity_t, nextthink) == 0x1C0, "gentity_t.nextthink");
+static_assert(__builtin_offsetof(gentity_t, missile.targetOffset) == 0x294, "gentity_t.missile.targetOffset");
+static_assert(__builtin_offsetof(gentity_t, missileTargetEnt) == 0x2B8, "gentity_t.missileTargetEnt");
 static_assert(__builtin_offsetof(gentity_t, tagInfo) == 0x2D0, "gentity_t.tagInfo");
 static_assert(__builtin_offsetof(gentity_t, nextFree) == 0x350, "gentity_t.nextFree");
 #else
@@ -709,7 +786,9 @@ struct gclient_t
 	usercmd_s cmd;               // sess.cmd: the last command
 	unsigned char unknown5468[0x54AC - 0x5468];
 	char newnetname[32];
-	unsigned char unknown54CC[0x54E0 - 0x54CC];
+	int maxHealth;              // sess
+	int enterTime;               // sess
+	unsigned char unknown54D4[0x54E0 - 0x54D4];
 	float moveSpeedScaleMultiplier;
 	int viewmodelIndex;          // sess
 	int noSpectate;              // sess
@@ -722,9 +801,16 @@ struct gclient_t
 	unsigned char unknown5554[0x5558 - 0x5554];
 	int rank;                    // sess.cs
 	int prestige;                // sess.cs
-	unsigned char unknown5560[0x559C - 0x5560];
+	unsigned char unknown5560[4];
+	int lastStandStartTime;      // sess.cs
+	int turnedHumanTime;
+	int beingRevived;
+	unsigned char unknown5570[0x5594 - 0x5570];
+	unsigned int perks[2];       // sess.cs
 	int voiceConnectivityBits;   // sess.cs
-	unsigned char unknown55A0[0x55C0 - 0x55A0];
+	unsigned char unknown55A0[0x55B0 - 0x55A0];
+	int needsRevive;             // sess.cs
+	unsigned char unknown55B4[0x55C0 - 0x55B4];
 	int statusIcon;              // sess.cs.score.status_icon
 	int place;                   // sess.cs.score: among the connected players, from 1
 	int score;
@@ -733,9 +819,11 @@ struct gclient_t
 	int deaths;
 	int wagerWinnings;
 	int scoreboardColumns[5];
-	unsigned char unknown55F0[0x5604 - 0x55F0];
+	unsigned char unknown55F0[0x5600 - 0x55F0];
+	int currentStreak;           // sess.cs.score
 	int clientUIVisibilityFlags; // sess.cs
-	unsigned char unknown5608[0x5680 - 0x5608];
+	int offhandWeaponVisible;    // sess.cs
+	unsigned char unknown560C[0x5680 - 0x560C];
 	int spectatorClient;
 	int flags;
 	unsigned char unknown5688[0x568C - 0x5688];
@@ -746,24 +834,49 @@ struct gclient_t
 	unsigned char unknown56AC[0x56B4 - 0x56AC];
 	int damage_blood;
 	vec3_t damage_from;
-	unsigned char unknown56C4[0x56D8 - 0x56C4];
+	unsigned char unknown56C4[0x56D0 - 0x56C4];
+	int lastVoiceTime;
+	unsigned char unknown56D4[0x56D8 - 0x56D4];
 	int switchSeatTime;
 	unsigned char unknown56DC[0x56FA - 0x56DC];
 	bool link_useTagAnglesForViewAngles;
 	bool link_useBaseAnglesForViewClamp;
 	float linkAnglesFrac;
 	viewClampState link_viewClamp;
-	unsigned char unknown5740[0x57F8 - 0x5740];
+	unsigned char unknown5740[0x5750 - 0x5740];
+	int compassPingTime;
+	unsigned char unknown5754[0x57E0 - 0x5754];
+	int revive;
+	unsigned char unknown57E4[0x57F0 - 0x57E4];
+	int lastStand;
+	int lastStandTime;
 #else
 	unsigned char unknown2A08[0x5808 - 0x2A08];
 #endif
 };
 #ifdef T6_STORE
+static_assert(__builtin_offsetof(gclient_t, lastVoiceTime) == 0x56D0, "gclient_t.lastVoiceTime");
+static_assert(__builtin_offsetof(gclient_t, clientIndex) == 0x54F0, "gclient_t.sess.cs.clientIndex");
+static_assert(__builtin_offsetof(gclient_t, team) == 0x54F4, "gclient_t.team");
+static_assert(__builtin_offsetof(gclient_t, needsRevive) == 0x55B0, "gclient_t.needsRevive");
+static_assert(__builtin_offsetof(gclient_t, currentStreak) == 0x5600, "gclient_t.currentStreak");
+static_assert(__builtin_offsetof(gclient_t, lastStandStartTime) == 0x5564, "gclient_t.lastStandStartTime");
+static_assert(__builtin_offsetof(gclient_t, turnedHumanTime) == 0x5568, "gclient_t.turnedHumanTime");
+static_assert(__builtin_offsetof(gclient_t, beingRevived) == 0x556C, "gclient_t.beingRevived");
+static_assert(__builtin_offsetof(gclient_t, offhandWeaponVisible) == 0x5608, "gclient_t.offhandWeaponVisible");
+static_assert(__builtin_offsetof(gclient_t, compassPingTime) == 0x5750, "gclient_t.compassPingTime");
+static_assert(__builtin_offsetof(gclient_t, revive) == 0x57E0, "gclient_t.revive");
+static_assert(__builtin_offsetof(gclient_t, lastStand) == 0x57F0, "gclient_t.lastStand");
+static_assert(__builtin_offsetof(gclient_t, lastStandTime) == 0x57F4, "gclient_t.lastStandTime");
 static_assert(sizeof(gclient_t) == 0x57F8, "gclient_t");
 static_assert(__builtin_offsetof(gentity_t, client) == 0x158, "gentity_t.client");
 static_assert(__builtin_offsetof(gclient_t, forceSpectatorClient) == 0x5414, "gclient_t.sess.forceSpectatorClient");
 static_assert(__builtin_offsetof(gclient_t, archiveTime) == 0x5420, "gclient_t.sess.archiveTime");
 static_assert(__builtin_offsetof(gclient_t, newnetname) == 0x54AC, "gclient_t.sess.newnetname");
+static_assert(__builtin_offsetof(gclient_t, maxHealth) == 0x54CC, "gclient_t.sess.maxHealth");
+static_assert(__builtin_offsetof(gclient_t, enterTime) == 0x54D0, "gclient_t.enterTime");
+static_assert(__builtin_offsetof(gclient_t, perks) == 0x5594, "gclient_t.perks");
+static_assert(__builtin_offsetof(gclient_t, flags) == 0x5684, "gclient_t.flags");
 static_assert(__builtin_offsetof(gclient_t, rank) == 0x5558, "gclient_t.sess.cs.rank");
 static_assert(__builtin_offsetof(gclient_t, voiceConnectivityBits) == 0x559C, "gclient_t.sess.cs");  // 1401E8750
 static_assert(__builtin_offsetof(gclient_t, damage_blood) == 0x56B4, "gclient_t.damage_blood");
@@ -790,9 +903,12 @@ struct actor_t
 	unsigned int transitionCount;
 	int eSimulatedState[6];          // ai_state_t: 9 plays a scripted animation (AIS_SCRIPTEDANIM)
 	unsigned int simulatedStateLevel;
-	unsigned char unknownE0[0x1E3C - 0xE0];
+	unsigned char unknownE0[0x1DF0 - 0xE0];
 	struct
 	{
+		vec3_t vOrigin;
+		vec3_t vVelocity;
+		unsigned char unknown18[0x4C - 0x18];
 		vec3_t vMins;
 		vec3_t vMaxs;
 	} Physics;
@@ -803,6 +919,8 @@ struct actor_t
 };
 
 #ifdef T6_STORE
+static_assert(__builtin_offsetof(actor_t, Physics.vVelocity) == 0x1DFC, "actor_t.Physics.vVelocity");
+static_assert(__builtin_offsetof(vehicle_t, phys.vel) == 0x218, "vehicle_t.phys.vel");
 static_assert(sizeof(actor_t) == 0x3300, "actor_t");
 static_assert(__builtin_offsetof(actor_t, Physics.vMins) == 0x1E3C, "actor_t.Physics.vMins");
 static_assert(__builtin_offsetof(actor_t, simulatedStateLevel) == 0xDC, "actor_t.state.simulatedStateLevel");
@@ -897,6 +1015,7 @@ struct sv_FxVisBlock_t
 	float radius;
 };
 
+struct ZBarrierType;
 struct level_locals_t
 {
 	gclient_t *clients;
@@ -917,14 +1036,17 @@ struct level_locals_t
 	int maxclients;
 	unsigned char unknown84[0xCC - 0x84];
 	objective_t objectives[32];
-	unsigned char unknown6CC[0x7CC - 0x6CC];
+	int objectivesClientMask[32][2];
 	int framenum;
 	int time;
 	int previousTime;
 	int frametime;
-	unsigned char unknown7DC[0x1470 - 0x7DC];
+	int startTime;
+	unsigned char unknown7E0[0x13F0 - 0x7E0];
+	EntHandle droppedWeaponCue[32];
 	int savepersist;
-	unsigned char unknown1474[0x1484 - 0x1474];
+	unsigned char unknown1474[0x1480 - 0x1474];
+	int bPlayerIgnoreRadiusDamageLatched;
 	int currentEntityThink;      // the entity number G_RunFrame is at, -1 outside its loop
 	int registerWeapons;
 	unsigned char unknown148C[0x1494 - 0x148C];
@@ -943,12 +1065,27 @@ struct level_locals_t
 	int numVotingClients;
 	unsigned char unknown31C4[0x3208 - 0x31C4];
 	int bombTimer[2];            // matchState.archivedState: a bomb's end time, primary and secondary
-	unsigned char unknown3210[0x325C - 0x3210];
+	int roundsPlayed;
+	unsigned char unknown3214[0x325C - 0x3214];
 	int scoreboardColumnTypes[5];  // matchState.unarchivedState: scoreboardColumnType_t
 	unsigned char unknown3270[0x3280 - 0x3270];
 	int teamScores[10];
-	unsigned char unknown32A8[0x3B40 - 0x32A8];
+	unsigned char unknown32A8[4];
+	unsigned int teamHasSpyplane[10];
+	unsigned int teamHasSatellite[10];
+	unsigned int teamHasMeat[10];
+	unsigned char unknown3324[0x3B24 - 0x3324];
+	int voteTime;
+	int voteExecuteTime;
+	int voteYes;
+	int voteNo;
+	unsigned char unknown3B34[0x3B40 - 0x3B34];
 	sv_FxVisBlock_t fxVisibilityEnts[32];
+	unsigned char unknown3D40[4];
+	bool hostMigrationActive;
+	int hostMigrationStart;
+	unsigned char unknown3D4C[0x9F78 - 0x3D4C];
+	ZBarrierType *zbarrierTypes[255];
 #else
 	unsigned char unknown18[0x2C - 0x18];
 	actor_t *actors;
@@ -960,6 +1097,8 @@ struct level_locals_t
 static_assert(__builtin_offsetof(level_locals_t, num_entities) == 0x14, "level_locals_t.num_entities");
 static_assert(__builtin_offsetof(level_locals_t, lastFreeEnt) == 0x20, "level_locals_t.lastFreeEnt");
 static_assert(__builtin_offsetof(level_locals_t, actors) == 0x50, "level_locals_t.actors");
+static_assert(__builtin_offsetof(level_locals_t, objectives) == 0xCC, "level_locals_t.objectives");
+static_assert(__builtin_offsetof(level_locals_t, objectivesClientMask) == 0x6CC, "level_locals_t.objectivesClientMask");
 static_assert(__builtin_offsetof(level_locals_t, time) == 0x7D0, "level_locals_t.time");
 #else
 static_assert(__builtin_offsetof(level_locals_t, num_entities) == 0xC, "level_locals_t.num_entities");
@@ -970,10 +1109,26 @@ static_assert(__builtin_offsetof(level_locals_t, time) == 0x798, "level_locals_t
 
 #ifdef T6_STORE
 static_assert(__builtin_offsetof(level_locals_t, initializing) == 0x78, "level_locals_t.initializing");
+static_assert(__builtin_offsetof(level_locals_t, droppedWeaponCue) == 0x13F0, "level_locals_t.droppedWeaponCue");
 static_assert(__builtin_offsetof(level_locals_t, cachedTagMat) == 0x1494, "level_locals_t.cachedTagMat");
 static_assert(__builtin_offsetof(level_locals_t, manualNameChange) == 0x2D68, "level_locals_t.manualNameChange");
 static_assert(__builtin_offsetof(level_locals_t, fxVisibilityEnts) == 0x3B40, "level_locals_t.fxVisibilityEnts");
 static_assert(__builtin_offsetof(level_locals_t, teamScores) == 0x3280, "level_locals_t.teamScores");
+static_assert(__builtin_offsetof(level_locals_t, startTime) == 0x7DC, "level_locals_t.startTime");
+static_assert(__builtin_offsetof(level_locals_t, bPlayerIgnoreRadiusDamageLatched) == 0x1480, "level_locals_t.bPlayerIgnoreRadiusDamageLatched");
+static_assert(__builtin_offsetof(level_locals_t, roundsPlayed) == 0x3210, "level_locals_t.roundsPlayed");
+static_assert(__builtin_offsetof(level_locals_t, teamHasSpyplane) == 0x32AC, "level_locals_t.teamHasSpyplane");
+static_assert(__builtin_offsetof(level_locals_t, teamHasSatellite) == 0x32D4, "level_locals_t.teamHasSatellite");
+static_assert(__builtin_offsetof(level_locals_t, teamHasMeat) == 0x32FC, "level_locals_t.teamHasMeat");
+static_assert(__builtin_offsetof(level_locals_t, voteTime) == 0x3B24, "level_locals_t.voteTime");
+static_assert(__builtin_offsetof(level_locals_t, voteYes) == 0x3B2C, "level_locals_t.voteYes");
+static_assert(__builtin_offsetof(level_locals_t, voteNo) == 0x3B30, "level_locals_t.voteNo");
+static_assert(__builtin_offsetof(level_locals_t, hostMigrationActive) == 0x3D44, "level_locals_t.hostMigrationActive");
+static_assert(__builtin_offsetof(gentity_t, s.lerp.u.zbarrier.barrierTypeIndex) == 0x54, "zbarrier.barrierTypeIndex");
+static_assert(__builtin_offsetof(gentity_t, s.lerp.u.zbarrier.pieces) == 0x58, "LerpEntityStateZBarrier.pieces");
+static_assert(__builtin_offsetof(gentity_t, zbarrier.pieces) == 0x258, "gentity_t.zbarrier.pieces");
+static_assert(__builtin_offsetof(level_locals_t, zbarrierTypes) == 0x9F78, "level_locals_t.zbarrierTypes");
+static_assert(__builtin_offsetof(level_locals_t, hostMigrationStart) == 0x3D48, "level_locals_t.hostMigrationStart");
 #endif
 extern level_locals_t level;  // g_main_mp.cpp
 extern gentity_t g_entities[MAX_GENTITIES];

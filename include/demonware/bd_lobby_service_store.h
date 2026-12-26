@@ -1,6 +1,8 @@
 // Store lobby service. The PC server PDB's service pointers precede the address and connection state.
 // The Store client has additional data between the services and m_lobbyConnection.
 #pragma once
+#include "demonware/bd_host_lookup.h"
+#include "demonware/bd_net_start.h"
 #include "demonware/bd_event_log_store.h"
 
 struct bdTimeStamp;
@@ -55,12 +57,18 @@ struct LobbyService
 	void *m_richPresence;
 	unsigned char unknownE8[0x110 - 0xE8];
 	void *m_league;
-	unsigned char beforeConnection[0x408 - 0x118];
+	BdThreads::HostLookup lookup;
+	unsigned char unknown360[12];
+	BdNetAddress address;
+	bool addressReady;
+	unsigned status;
+	void *eventHandler;
 	BdReferencable *connection;
 	unsigned char connectionReady;
 	unsigned char beforeAuth[3];
 	unsigned char auth[0xa0];
 	unsigned char flags;
+	unsigned unknown4b8;
 };
 static_assert(__builtin_offsetof(LobbyService, m_taskManager) == 8);
 static_assert(__builtin_offsetof(LobbyService, m_titleUtilitiesManager) == 0x50);
@@ -71,6 +79,10 @@ static_assert(__builtin_offsetof(LobbyService, m_twitch) == 0x98);
 static_assert(__builtin_offsetof(LobbyService, m_youTube) == 0xA0);
 static_assert(__builtin_offsetof(LobbyService, m_richPresence) == 0xE0);
 static_assert(__builtin_offsetof(LobbyService, m_league) == 0x110);
+static_assert(sizeof(LobbyService) == 0x4c0);
+static_assert(__builtin_offsetof(LobbyService, lookup) == 0x118);
+static_assert(__builtin_offsetof(LobbyService, address) == 0x36c);
+static_assert(__builtin_offsetof(LobbyService, status) == 0x3f8);
 static_assert(__builtin_offsetof(LobbyService, connection) == 0x408);
 static_assert(__builtin_offsetof(LobbyService, connectionReady) == 0x410);
 static_assert(__builtin_offsetof(LobbyService, auth) == 0x414);

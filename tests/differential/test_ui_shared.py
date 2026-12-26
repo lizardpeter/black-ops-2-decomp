@@ -421,3 +421,96 @@ CASES += [with_args(auto_mp("Item_ListBox_Viewmax", setup=listbox, seeds=400, fa
                     ZERO, ZERO, ITEM)]
 CASES += [with_args(auto_mp("Item_ListBox_SetCursorPos", setup=listbox, seeds=900, fakes=LINES, observe=UNREAD), ZERO, ZERO, ITEM,
                     lambda rnd: rnd.choice((9, 10, 11)), lambda rnd: rnd.choice((4, 5, 6, 20)), lambda rnd: rnd.randrange(12))]
+
+
+def item_expressions(w, rnd):
+    """Nullable type data, text, rect and expression allocations. Every free has a distinct address."""
+    for offset, target in ((0xE8, 0x400), (0x488, 0x600), (0xF8, 0x500)):
+        w.u64(POOL + offset, rnd.choice((0, POOL + target, POOL + target)))
+    for offset in (0x100, 0x400, 0x600, 0x500, 0x518, 0x530, 0x548):
+        for field in (0, 16):
+            w.u64(POOL + offset + field, rnd.choice((0, POOL + 0x1000 + offset + field)))
+
+
+def free_expression(m, mu):
+    m.observed.append(("free", mu.reg_read(X.UC_X86_REG_RCX)))
+
+
+def animation(w, rnd):
+    state.update(w=w, tokens=random.Random(rnd.random()))
+    w.u32(POOL + 0xB4, rnd.choice(TYPES))
+    w.u64(POOL + 0xE8, POOL + 0x400)
+    w.u64(POOL + 0xF8, rnd.choice((0, POOL + 0x500, POOL + 0x500)))
+    w.u64(POOL + 0x150, POOL + 0x200 if rnd.randrange(10) else 0)
+    for j in range(4):
+        w.u64(POOL + 0x500 + j * 24, rnd.choice((0, 1 << 32, 5, 7)))
+    for offset in range(0x210, 0x300, 4):
+        w.f32(POOL + offset, rnd.uniform(-2, 2))
+
+
+def colors(w, rnd):
+    for offset in range(0, 32, 4):
+        w.f32(POOL + offset, rnd.choice((0.0, 1.0, float("nan"), rnd.uniform(-2, 2))))
+
+
+FIRST = lambda rnd: ("q", POOL)
+FRACTION = lambda rnd: ("f", rnd.choice((0.0, 1.0, 0.5, rnd.uniform(-0.5, 1.5))))
+CASES += [with_args(auto("Menu_FreeItemMemory", args="p", setup=item_expressions, seeds=128,
+                         imports={"api-ms-win-crt-heap-l1-1-0.dll!free": (free_expression, 1)}), FIRST)]
+CASES += [with_args(auto_mp("LerpColor", args="pppf", setup=colors, seeds=256), FIRST, lambda rnd: ("q", POOL + 16),
+                    lambda rnd: ("q", POOL + rnd.choice((0, 4, 16, 32))), FRACTION)]
+
+
+def animation_input(seed):
+    def setup_animation(w):
+        animation(w, random.Random(seed))
+    return {"args": [0, 0, POOL, FRACTION(random.Random(f"fraction {seed}"))], "setup": setup_animation}
+
+
+CASES.append({
+    "name": "Item_LerpAnimationParameters", "builds": ["t6mp_msstore", "t6zm_msstore", "t6sp_msstore"],
+    "ret": "void", "inputs": [animation_input(i) for i in range(512)],
+    "fakes": {"EvaluateExpression": evaluated}, "observe": {"EvaluateExpression": "iqqx"}, "imports": IN_CRT,
+})
+
+
+def animation_clock(w, rnd):
+    w.u32(0x14449E974, rnd.choice((0, 1, 1, 1)))
+    w.u32(0x1421E448C, 10000)
+    state["tick"] = 10000 + rnd.choice((0, 799, 800, 801, 999, 1000, 1850))
+
+
+def start_animation(w, rnd):
+    animation(w, rnd)
+    animation_clock(w, rnd)
+    w.u64(POOL + 0xF0, POOL + 0x700)
+    w.u32(POOL + 0x300, rnd.choice((0, 0, 1, 2)))
+    for offset in (8, 12, 16, 20, 0x708, 0x70C):
+        w.f32(POOL + offset, rnd.uniform(-500, 500))
+    w.u64(0x142121490, 0 if rnd.randrange(12) == 0 else POOL + 0x800)
+    kind = rnd.choice((2, 2, 2, 6, 8))
+    w.u32(POOL + 0x818, kind)
+    if kind == 2:
+        w.f32(POOL + 0x820, rnd.choice((0, 0.5, 1, 1.5, 100)))
+    elif kind == 6:
+        w.u32(POOL + 0x820, 3)
+    else:
+        w.u64(POOL + 0x820, POOL + 0x880)
+        w.write(POOL + 0x880, b"260.5\0")
+
+
+def button_text(w, rnd):
+    animation_clock(w, rnd)
+    w.u64(0x142121178, 0 if rnd.randrange(5) == 0 else POOL + 0x800)
+    w.u32(POOL + 0x818, rnd.choice((6, 7)))
+    w.u32(POOL + 0x820, rnd.choice((0, 1, 10)))
+    w.write(POOL, b"\x10Go\x11\x10\xbc\xbd\x11!\0\x10")
+
+
+ANIM_CLOCK = {"winmm.dll!timeGetTime": (returns(lambda m, mu: state["tick"]), 0)}
+CASES += [with_args(auto_mp("Item_AnimateToState", args="ipppib", setup=start_animation, seeds=400,
+                            fakes={"EvaluateExpression": evaluated}, calls={"EvaluateExpression": "b:iqqx"},
+                            imports={**IN_CRT, **ANIM_CLOCK}), ZERO, lambda rnd: ("q", CONTEXT), FIRST,
+                    lambda rnd: ("q", POOL + 0xA00), lambda rnd: rnd.choice((-1, 0, 100, 333, 2000)))]
+CASES += [with_args(auto_mp("UI_FilterStringForButtonAnimation", args="pi", setup=button_text, seeds=200,
+                            imports=ANIM_CLOCK), FIRST, lambda rnd: rnd.randrange(14))]
