@@ -152,6 +152,20 @@ int BG_GetAmmoNotInClip(const playerState_s *ps, Weapon weapon);  // inlined
 int PM_WeaponClipEmpty(playerState_s *ps);                        // inlined
 
 // bg_weapons_util.cpp
+bool BG_IsSharedAmmo(Weapon weapon);
+bool BG_IsSegmentedReload(Weapon weapon);
+float BG_GetMMSMaxDist(Weapon weapon);
+bool BG_IsAltWeaponAdsOnly(Weapon weapon);
+void BG_GetADSTransTimeScales(Weapon weapon, float &inScale, float &outScale);
+int BG_GetFirstRaiseTime(Weapon weapon);
+int BG_GetAltDropTime(Weapon weapon);
+int BG_GetReloadAmmoAdd(Weapon weapon);
+int BG_GetReloadStartAdd(Weapon weapon);
+Material *BG_GetOverlayMaterial(Weapon weapon);
+bool BG_IsBaseWeaponAttachmentDisabled(Weapon weapon);
+bool BG_IsBaseWeaponClipAttachmentDisabled(Weapon weapon);
+XModel *BG_GetClipWorldModel(Weapon weapon);
+eAttachment BG_IsOverridingBaseWeaponAttachmentOffsets(Weapon weapon);
 enum weapOverlayReticle_t : int;
 weapOverlayReticle_t BG_GetOverlayReticle(Weapon weapon);
 bool BG_IsLaserSight(Weapon weapon);
