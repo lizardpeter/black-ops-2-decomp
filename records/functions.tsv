@@ -5678,3 +5678,5 @@ t6sp_msstore	1404F9580	matches	src/sound/snd_public_async_store.cpp	SND_GetNewNo
 t6sp_msstore	1404F9920	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPush; the same code as Store MP 14056FA10 (tools/match/twins.py)
 t6sp_msstore	1404F9980	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPeek; tests/verify_store_snd_async.py
 t6sp_msstore	1404F99A0	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPump; the same code as Store MP 14056FA90 (tools/match/twins.py)
+t6mp_msstore	14015EB60	matches	src/cgame/cg_sound_subtitle_store.cpp	CG_SubtitleSndLengthNotify; tests/replay/verify_cg_sound_subtitle.py
+t6zm_msstore	140161CE0	matches	src/cgame/cg_sound_subtitle_store.cpp	CG_SubtitleSndLengthNotify; tests/replay/verify_cg_sound_subtitle.py
