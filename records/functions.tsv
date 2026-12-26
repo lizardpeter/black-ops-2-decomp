@@ -6081,3 +6081,17 @@ t6zm_msstore	140465B50	matches	src/universal/com_anglevectors_store.cpp	QuatToAx
 t6zm_msstore	140465CD0	matches	src/universal/com_anglevectors_store.cpp	AxisToSignedAngles; tests/replay/verify_signed_rotation.py
 t6zm_msstore	140465E20	matches	src/universal/com_anglevectors_store.cpp	vectosignedangles; tests/replay/verify_signed_rotation.py
 t6zm_msstore	140465EF0	matches	src/universal/com_anglevectors_store.cpp	vectosignedpitch; tests/replay/verify_signed_rotation.py
+t6mp_msstore	140505450	matches	src/clientscript/cscr_memorytree_store.cpp	MT_AddMemoryNode; tests/replay/verify_cscr_memorytree.py
+t6mp_msstore	140505630	matches	src/clientscript/cscr_memorytree_store.cpp	MT_RemoveMemoryNode; tests/replay/verify_cscr_memorytree.py
+t6mp_msstore	140505820	matches	src/clientscript/cscr_memorytree_store.cpp	MT_RemoveHeadMemoryNode; tests/replay/verify_cscr_memorytree.py
+t6mp_msstore	140505A80	matches	src/clientscript/cscr_memorytree_store.cpp	MT_GetSize; tests/replay/verify_cscr_memorytree.py
+t6mp_msstore	140505AF0	matches	src/clientscript/cscr_memorytree_store.cpp	MT_AllocIndex; tests/replay/verify_cscr_memorytree.py
+t6mp_msstore	140505BC0	matches	src/clientscript/cscr_memorytree_store.cpp	MT_FreeIndex; tests/replay/verify_cscr_memorytree.py
+t6mp_msstore	140505C40	matches	src/clientscript/cscr_memorytree_store.cpp	MT_Free; tests/replay/verify_cscr_memorytree.py
+t6zm_msstore	1405065E0	matches	src/clientscript/cscr_memorytree_store.cpp	MT_AddMemoryNode; tests/replay/verify_cscr_memorytree.py
+t6zm_msstore	1405067C0	matches	src/clientscript/cscr_memorytree_store.cpp	MT_RemoveMemoryNode; tests/replay/verify_cscr_memorytree.py
+t6zm_msstore	1405069B0	matches	src/clientscript/cscr_memorytree_store.cpp	MT_RemoveHeadMemoryNode; tests/replay/verify_cscr_memorytree.py
+t6zm_msstore	140506C10	matches	src/clientscript/cscr_memorytree_store.cpp	MT_GetSize; tests/replay/verify_cscr_memorytree.py
+t6zm_msstore	140506C80	matches	src/clientscript/cscr_memorytree_store.cpp	MT_AllocIndex; tests/replay/verify_cscr_memorytree.py
+t6zm_msstore	140506D50	matches	src/clientscript/cscr_memorytree_store.cpp	MT_FreeIndex; tests/replay/verify_cscr_memorytree.py
+t6zm_msstore	140506DD0	matches	src/clientscript/cscr_memorytree_store.cpp	MT_Free; tests/replay/verify_cscr_memorytree.py
