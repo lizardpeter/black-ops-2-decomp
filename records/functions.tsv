@@ -5988,3 +5988,15 @@ t6mp_msstore	140761540	matches	src/gfx_d3d/rb_vision.cpp	RB_ReviveFX; tests/repl
 t6zm_msstore	140758A90	matches	src/gfx_d3d/rb_vision.cpp	RB_SetVisionSetColorCorrection; tests/replay/verify_vision.py
 t6zm_msstore	14075F080	matches	src/gfx_d3d/rb_vision.cpp	RB_ReviveFX; tests/replay/verify_vision.py
 t6mp_msstore	14057BEC0	matches	src/live/live_event_flush_store.cpp	eventAccumulator::flush; tests/replay/verify_event_writer.py
+t6mp_msstore	14050A910	matches	include/clientscript/cscr_memorytree.h	SL_ConvertToString; tests/replay/verify_cscr_stringtable.py
+t6mp_msstore	14050A930	matches	src/clientscript/cscr_stringtable_store.cpp	GetHashCode; tests/replay/verify_cscr_stringtable.py
+t6mp_msstore	14050A9A0	matches	src/clientscript/cscr_stringtable_store.cpp	SL_Shutdown; tests/replay/verify_cscr_stringtable.py
+t6mp_msstore	14050A9B0	matches	src/clientscript/cscr_stringtable_store.cpp	SL_FindStringOfSize; tests/replay/verify_cscr_stringtable.py
+t6mp_msstore	14050ABE0	matches	src/clientscript/cscr_stringtable_store.cpp	SL_GetStringOfSize; tests/replay/verify_cscr_stringtable.py
+t6mp_msstore	14050B120	matches	src/clientscript/cscr_stringtable_store.cpp	SL_FreeString; tests/replay/verify_cscr_stringtable.py
+t6zm_msstore	14050BAA0	matches	include/clientscript/cscr_memorytree.h	SL_ConvertToString; tests/replay/verify_cscr_stringtable.py
+t6zm_msstore	14050BAC0	matches	src/clientscript/cscr_stringtable_store.cpp	GetHashCode; tests/replay/verify_cscr_stringtable.py
+t6zm_msstore	14050BB30	matches	src/clientscript/cscr_stringtable_store.cpp	SL_Shutdown; tests/replay/verify_cscr_stringtable.py
+t6zm_msstore	14050BB40	matches	src/clientscript/cscr_stringtable_store.cpp	SL_FindStringOfSize; tests/replay/verify_cscr_stringtable.py
+t6zm_msstore	14050BD70	matches	src/clientscript/cscr_stringtable_store.cpp	SL_GetStringOfSize; tests/replay/verify_cscr_stringtable.py
+t6zm_msstore	14050C2B0	matches	src/clientscript/cscr_stringtable_store.cpp	SL_FreeString; tests/replay/verify_cscr_stringtable.py
