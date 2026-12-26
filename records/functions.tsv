@@ -5606,3 +5606,13 @@ t6zm_msstore	1405ED0B0	matches	src/demo/demo_player_switch.cpp	Demo_SetupPlaybac
 t6zm_msstore	1405CE770	matches	src/demo/demo_camera.cpp	Demo_GetInterpolatedTimeScaleForDollyCamMarker; tests/replay/verify_demo_player_switch.py
 t6mp_msstore	1405EAD30	matches	src/demo/demo_read_match.cpp	Demo_ReadMatchState; tests/replay/verify_demo_read_match.py
 t6zm_msstore	1405EAC40	matches	src/demo/demo_read_match.cpp	Demo_ReadMatchState; tests/replay/verify_demo_read_match.py
+t6mp_msstore	1405DF560	matches	src/demo/demo_playback_clients.cpp	Demo_TagPlayers; tests/replay/verify_demo_playback_clients.py
+t6mp_msstore	1405E24D0	matches	src/demo/demo_playback_clients.cpp	Demo_PopulateClipPlayerTags; tests/replay/verify_demo_playback_clients.py
+t6mp_msstore	1405E0940	matches	src/demo/demo_playback_clients.cpp	Demo_GetPlayerXUID; tests/replay/verify_demo_playback_clients.py
+t6mp_msstore	1405E0620	matches	src/demo/demo_playback_clients.cpp	Demo_SetDefaultClient; tests/replay/verify_demo_playback_clients.py
+t6mp_msstore	1405E0970	matches	src/demo/demo_playback_clients.cpp	Demo_ShouldEntityBeVisibleToClient; tests/replay/verify_demo_playback_clients.py
+t6zm_msstore	1405DEBD0	matches	src/demo/demo_playback_clients.cpp	Demo_TagPlayers; tests/replay/verify_demo_playback_clients.py
+t6zm_msstore	1405E1C30	matches	src/demo/demo_playback_clients.cpp	Demo_PopulateClipPlayerTags; tests/replay/verify_demo_playback_clients.py
+t6zm_msstore	1405E00A0	matches	src/demo/demo_playback_clients.cpp	Demo_GetPlayerXUID; tests/replay/verify_demo_playback_clients.py
+t6zm_msstore	1405DFD80	matches	src/demo/demo_playback_clients.cpp	Demo_SetDefaultClient; tests/replay/verify_demo_playback_clients.py
+t6zm_msstore	1405E00D0	matches	src/demo/demo_playback_clients.cpp	Demo_ShouldEntityBeVisibleToClient; tests/replay/verify_demo_playback_clients.py

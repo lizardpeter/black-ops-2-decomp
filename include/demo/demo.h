@@ -106,6 +106,25 @@ struct demoTaggedPlayers
 };
 static_assert(sizeof(demoTaggedPlayers) == 0x7C, "demoTaggedPlayers");
 
+// demo/demo_playback.cpp: what a film's footer says about it (server PDB; the Store lays it out the same).
+struct demoDefaultMetaInfo
+{
+	demoTaggedPlayers taggedPlayers;
+	char gameType[256];
+	char mapName[256];
+	char zmGameModeGroup[256];
+	char zmMapStartLoc[256];
+	char authorName[32];
+	char name[22];
+	bool isModifiedName;
+	char description[64];
+	bool isModifiedDescription;
+	unsigned long long originalFileID;
+	unsigned int createTime;
+};
+static_assert(sizeof(demoDefaultMetaInfo) == 0x508, "demoDefaultMetaInfo");
+static_assert(__builtin_offsetof(demoDefaultMetaInfo, createTime) == 0x500, "demoDefaultMetaInfo");
+
 struct clipSegment
 {
 	char name[48];
@@ -178,7 +197,9 @@ struct demoPlayback
 	unsigned char *clipMergeBuf;
 	unsigned char unknownEE878[0xFE878 - 0xEE878];  // subClipRecordingBuf
 	playerState_s clipRecordPS;
-	unsigned char unknown101280[0x1017A4 - 0x101280];
+	unsigned char unknown101280[0x101298 - 0x101280];
+	demoDefaultMetaInfo clipRecordInfo;
+	unsigned char unknown1017A0[0x1017A4 - 0x1017A0];
 	int clipState;           // demoClipState: 2 is DEMO_CLIP_RECORD_CONTINUOUS
 	int clipTime;
 	int clipServerTime;
@@ -224,25 +245,6 @@ struct demoHeader
 	unsigned char unknown15[3];
 };
 static_assert(sizeof(demoHeader) == 0x18, "demoHeader");
-
-// demo/demo_playback.cpp: what a film's footer says about it (server PDB; the Store lays it out the same).
-struct demoDefaultMetaInfo
-{
-	demoTaggedPlayers taggedPlayers;
-	char gameType[256];
-	char mapName[256];
-	char zmGameModeGroup[256];
-	char zmMapStartLoc[256];
-	char authorName[32];
-	char name[22];
-	bool isModifiedName;
-	char description[64];
-	bool isModifiedDescription;
-	unsigned long long originalFileID;
-	unsigned int createTime;
-};
-static_assert(sizeof(demoDefaultMetaInfo) == 0x508, "demoDefaultMetaInfo");
-static_assert(__builtin_offsetof(demoDefaultMetaInfo, createTime) == 0x500, "demoDefaultMetaInfo");
 
 struct demoConnectedPlayers
 {
@@ -384,6 +386,7 @@ static_assert(__builtin_offsetof(demoMain, prevNumParsedEntities) == 0x9C600, "d
 static_assert(__builtin_offsetof(demoMain, spawnDebugBufferPos) == 0xA0674, "demoMain.spawnDebugBufferPos (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipRecordPS) == 0xFE878, "demoPlayback.clipRecordPS (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipRecordingMsg) == 0xEE828, "demoPlayback.clipRecordingMsg (Store)");
+static_assert(__builtin_offsetof(demoPlayback, clipRecordInfo) == 0x101298, "demoPlayback.clipRecordInfo (Store)");
 static_assert(__builtin_offsetof(demoPlayback, segments) == 0x1017C0, "demoPlayback.segments (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipState) == 0x1017A4, "demoPlayback.clipState (Store)");
 static_assert(__builtin_offsetof(demoPlayback, dollyCamMarkerCount) == 0xEE790, "demoPlayback (Store)");
@@ -419,6 +422,7 @@ void Demo_ReadCustomSnapshotInformation(LocalClientNum_t localClientNum, msg_t *
 void Demo_WriteCustomSnapshotInformation(LocalClientNum_t localClientNum, msg_t *msg);
 bool Demo_ShouldGenerateKeyFrameSnapshot(LocalClientNum_t localClientNum, int time);
 void Demo_GenerateKeyFrameSnapshot(LocalClientNum_t localClientNum, demoSnapshotData *snapshot);
+void Demo_SetDefaultClient(LocalClientNum_t localClientNum, ClientNum_t defaultClient);
 void Demo_SetupPlaybackForClient(LocalClientNum_t localClientNum, playerState_s *ps);
 void Demo_ParseSnapshot(LocalClientNum_t localClientNum, msg_t *msg);
 void Demo_Load();
