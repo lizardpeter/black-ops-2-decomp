@@ -6129,3 +6129,9 @@ t6zm_msstore	1405125E0	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr
 t6zm_msstore	1405126F0	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddNextArrayKey; tests/replay/verify_cscr_variable_keys.py
 t6zm_msstore	140512840	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddLastArrayKey; tests/replay/verify_cscr_variable_keys.py
 t6zm_msstore	140512950	matches	src/clientscript/cscr_variable_keys_store.cpp	Scr_AddPrevArrayKey; tests/replay/verify_cscr_variable_keys.py
+t6mp_msstore	140463530	matches	src/universal/com_cull_store.cpp	CullBoxFromCone; tests/replay/verify_cone_cull.py
+t6mp_msstore	140463790	matches	src/universal/com_cull_store.cpp	CullBoxFromConicSectionOfSphere; tests/replay/verify_cone_cull.py
+t6mp_msstore	140463AB0	matches	src/universal/com_cull_store.cpp	CullSphereFromCone; tests/replay/verify_cone_cull.py
+t6zm_msstore	140464220	matches	src/universal/com_cull_store.cpp	CullBoxFromCone; tests/replay/verify_cone_cull.py
+t6zm_msstore	140464480	matches	src/universal/com_cull_store.cpp	CullBoxFromConicSectionOfSphere; tests/replay/verify_cone_cull.py
+t6zm_msstore	1404647A0	matches	src/universal/com_cull_store.cpp	CullSphereFromCone; tests/replay/verify_cone_cull.py
