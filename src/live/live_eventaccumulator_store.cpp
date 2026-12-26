@@ -128,4 +128,32 @@ void eventAccumulator::endCategory()
 	if (validConfig())
 		finishSegment(writer, category, writer.categoryObjectLevel, false, match.numItems);
 }
+
+extern const dvar_t *g_postMatchEvent_ToggleAccumulation;
+extern const dvar_t *g_pmeUploadDelay;
+extern bool s_UTCSynced;
+extern const char *const s_lastUploadTimeStat;
+extern ddlState_t s_gamerProfileState;
+extern unsigned char g_gamerProfiles[][0x7D3];
+int DDL_Lookup_MoveTo(const ddlState_t *searchState, const char *name, ddlState_t *resultState);
+
+// 008CCC50  live/live_elite.cpp:4721  (14057C1A0)
+bool eventAccumulator::canFlush()
+{
+	if (!Store_DvarGetBool(g_postMatchEvent_ToggleAccumulation))
+		return true;
+
+	const bool writing = writer.writeStatus;
+	if (LiveStorage_StatsReadyToWrite(ControllerIndex_t(controllerIndex)) && s_UTCSynced)
+	{
+		const unsigned int now = LiveStorage_GetUTC();
+		ddlState_t state;
+		unsigned int last = 0;
+		if (DDL_Lookup_MoveTo(&s_gamerProfileState, s_lastUploadTimeStat, &state))
+			last = DDL_GetUInt(&state, g_gamerProfiles[controllerIndex]);
+		if (int(now - last) > Store_DvarGetInt(g_pmeUploadDelay))  // B0553
+			return true;
+	}
+	return !writing;
+}
 #endif

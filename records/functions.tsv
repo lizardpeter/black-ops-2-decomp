@@ -5976,3 +5976,4 @@ t6mp_msstore	140465D00	matches	src/clientscript/cscr_variable_pointer_store.cpp	
 t6mp_msstore	140129A70	matches	src/clientscript/cscr_variable_pointer_store.cpp	AddRefToValue; tests/replay/verify_cscr_variable_pointer.py
 t6zm_msstore	1404669F0	matches	src/clientscript/cscr_variable_pointer_store.cpp	Store_ScriptPointerIndex; tests/replay/verify_cscr_variable_pointer.py
 t6zm_msstore	14012C3A0	matches	src/clientscript/cscr_variable_pointer_store.cpp	AddRefToValue; tests/replay/verify_cscr_variable_pointer.py
+t6mp_msstore	14057C1A0	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::canFlush; tests/replay/verify_event_flush.py
