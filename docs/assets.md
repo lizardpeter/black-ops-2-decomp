@@ -19,6 +19,8 @@ Rules:
   languages; only `all` and `english` are uploaded, 218 files), plus `base.ipak` and the sound banks.
 - **Season Pass** (`bo2/Other_Store/CODBO2 Season Pass/Content/`): the DLC zones, same format (11 MP maps uploaded so far).
 - **Steam** (`bo2/zone/all`): the same zones in the signed, encrypted `TAff0100` container and the x86 layout.
+- **Dedicated servers** ([server-files](assets/server-files.md)): the server zones, and Treyarch's original playlists,
+  leagues, COD TV menus and messages of the day (`tools/fetch_server_files.py`, `tools/assets/wad.py`).
 
 ## What is decoded
 
