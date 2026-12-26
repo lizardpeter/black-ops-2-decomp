@@ -6360,3 +6360,9 @@ t6zm_msstore	14057CDD0	matches	src/live/live_eventaccumulator_store.cpp	eventAcc
 t6zm_msstore	14057CF30	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::endCategory; the same code as Store MP 14057BD80 (tools/match/twins.py)
 t6zm_msstore	14057D070	matches	src/live/live_event_flush_store.cpp	eventAccumulator::flush; the same code as Store MP 14057BEC0 (tools/match/twins.py)
 t6zm_msstore	14057D350	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::canFlush; the same code as Store MP 14057C1A0 (tools/match/twins.py)
+t6mp_msstore	140460930	matches	src/universal/com_direction_store.cpp	I_fnormCDF; tests/replay/verify_direction.py
+t6mp_msstore	140460C30	matches	src/universal/com_direction_store.cpp	DirToByte; tests/replay/verify_direction.py
+t6mp_msstore	140460CD0	matches	src/universal/com_direction_store.cpp	RotatePointAroundVector; tests/replay/verify_direction.py
+t6zm_msstore	140461620	matches	src/universal/com_direction_store.cpp	I_fnormCDF; tests/replay/verify_direction.py
+t6zm_msstore	140461920	matches	src/universal/com_direction_store.cpp	DirToByte; tests/replay/verify_direction.py
+t6zm_msstore	1404619C0	matches	src/universal/com_direction_store.cpp	RotatePointAroundVector; tests/replay/verify_direction.py
