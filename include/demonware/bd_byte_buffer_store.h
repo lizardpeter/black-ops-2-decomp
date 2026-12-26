@@ -29,6 +29,13 @@ enum bdBitBufferDataType : int
 	BD_BB_MAX_TYPE = 32,
 };
 
+extern "C" void BdDestroyReferencable(BdReferencable *reference);
+extern "C" BdReferencable *BdDeleteReferencable(BdReferencable *reference, unsigned flags);
+extern "C" void BdDestroyByteBuffer(ByteBuffer *buffer);
+extern "C" ByteBuffer *BdDeleteByteBuffer(ByteBuffer *buffer, unsigned flags);
+extern "C" void BdByteBufferAllocateBuffer(ByteBuffer *buffer);
+extern "C" unsigned BdByteBufferGetDataSize(const ByteBuffer *buffer);
+
 extern "C" void BdBitBufferTypeToString(bdBitBufferDataType type, char *name, __SIZE_TYPE__ size);
 
 extern "C" bool BdBytePackerAppendBuffer(unsigned char *, unsigned, unsigned, unsigned *, const void *, unsigned);

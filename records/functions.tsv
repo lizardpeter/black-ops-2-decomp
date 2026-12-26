@@ -6486,3 +6486,15 @@ t6mp_msstore	140757D70	matches	src/gfx_d3d/r_draw_method.cpp	R_SetDefaultLitTech
 t6mp_msstore	1406F6170	matches	src/gfx_d3d/r_cached_cell.cpp	DpvsCachedCell::Compare; tests/replay/verify_draw_method.py
 t6zm_msstore	1407558B0	matches	src/gfx_d3d/r_draw_method.cpp	R_SetDefaultLitTechTypes; tests/replay/verify_draw_method.py
 t6zm_msstore	1406F3770	matches	src/gfx_d3d/r_cached_cell.cpp	DpvsCachedCell::Compare; tests/replay/verify_draw_method.py
+t6mp_msstore	14080FF40	matches	src/demonware/bd_byte_buffer.cpp	BdDestroyReferencable; tests/replay/verify_bd_buffer_lifetime.py
+t6mp_msstore	1407DA5D0	matches	src/demonware/bd_byte_buffer.cpp	BdDeleteReferencable; tests/replay/verify_bd_buffer_lifetime.py
+t6mp_msstore	14080D230	matches	src/demonware/bd_byte_buffer.cpp	BdDestroyByteBuffer; tests/replay/verify_bd_buffer_lifetime.py
+t6mp_msstore	1407EC5B0	matches	src/demonware/bd_byte_buffer.cpp	BdDeleteByteBuffer; tests/replay/verify_bd_buffer_lifetime.py
+t6mp_msstore	14080D280	matches	src/demonware/bd_byte_buffer.cpp	BdByteBufferAllocateBuffer; tests/replay/verify_bd_buffer_lifetime.py
+t6mp_msstore	14080D300	matches	src/demonware/bd_byte_buffer.cpp	BdByteBufferGetDataSize; tests/replay/verify_bd_buffer_lifetime.py
+t6zm_msstore	14080DA30	matches	src/demonware/bd_byte_buffer.cpp	BdDestroyReferencable; tests/replay/verify_bd_buffer_lifetime.py
+t6zm_msstore	1407D8110	matches	src/demonware/bd_byte_buffer.cpp	BdDeleteReferencable; tests/replay/verify_bd_buffer_lifetime.py
+t6zm_msstore	14080AD70	matches	src/demonware/bd_byte_buffer.cpp	BdDestroyByteBuffer; tests/replay/verify_bd_buffer_lifetime.py
+t6zm_msstore	1407EA0F0	matches	src/demonware/bd_byte_buffer.cpp	BdDeleteByteBuffer; tests/replay/verify_bd_buffer_lifetime.py
+t6zm_msstore	14080ADC0	matches	src/demonware/bd_byte_buffer.cpp	BdByteBufferAllocateBuffer; tests/replay/verify_bd_buffer_lifetime.py
+t6zm_msstore	14080AE40	matches	src/demonware/bd_byte_buffer.cpp	BdByteBufferGetDataSize; tests/replay/verify_bd_buffer_lifetime.py

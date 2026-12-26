@@ -60,6 +60,7 @@ static_assert(__builtin_offsetof(ByteBuffer, cursor) == 0x20);
 static_assert(__builtin_offsetof(ByteBuffer, writePtr) == 0x28);
 static_assert(__builtin_offsetof(ByteBuffer, typeChecked) == 0x30);
 static_assert(__builtin_offsetof(ByteBuffer, typeCheckedCopy) == 0x31);
+static_assert(__builtin_offsetof(ByteBuffer, allocatedData) == 0x32);
 static_assert(sizeof(ByteBuffer) == 0x38);
 static_assert(__builtin_offsetof(RemoteTask, timer) == 0x10);
 static_assert(__builtin_offsetof(RemoteTask, timeout) == 0x18);
