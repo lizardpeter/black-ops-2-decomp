@@ -5655,3 +5655,11 @@ t6sp_msstore	1404F7FC0	matches	src/sound/snd_public_async_store.cpp	SND_UpdateWa
 t6sp_msstore	1404F80C0	matches	src/sound/snd_public_async_store.cpp	SND_Shutdown; the same code as Store MP 14056E100 (tools/match/twins.py)
 t6sp_msstore	1404F8100	matches	src/sound/snd_public_async_store.cpp	SND_GetNewCommand; the same code as Store MP 14056E140 (tools/match/twins.py)
 t6sp_msstore	1404F81F0	matches	src/sound/snd_public_async_store.cpp	SND_CommandPeek; tests/verify_store_snd_async.py
+t6mp_msstore	140561610	matches	src/sound/snd_bank_store.cpp	SND_AssetBankGetFrameRate; tests/differential/test_snd_bank.py
+t6mp_msstore	140561E70	matches	src/sound/snd_bank_store.cpp	SND_AssetBankFindEntry; tests/differential/test_snd_bank.py
+t6mp_msstore	140562610	matches	src/sound/snd_bank_store.cpp	SND_GetPlaybackTime; tests/differential/test_snd_bank.py
+t6zm_msstore	140562970	matches	src/sound/snd_bank_store.cpp	SND_AssetBankGetFrameRate; tests/differential/test_snd_bank.py
+t6zm_msstore	1405631D0	matches	src/sound/snd_bank_store.cpp	SND_AssetBankFindEntry; tests/differential/test_snd_bank.py
+t6zm_msstore	140563970	matches	src/sound/snd_bank_store.cpp	SND_GetPlaybackTime; tests/differential/test_snd_bank.py
+t6sp_msstore	1404EB8F0	matches	src/sound/snd_bank_store.cpp	SND_AssetBankGetFrameRate; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404EC150	matches	src/sound/snd_bank_store.cpp	SND_AssetBankFindEntry; the same code as Store MP 140561E70 (tools/match/twins.py)

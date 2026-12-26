@@ -48,6 +48,56 @@ struct SndDuck
 	unsigned int id;
 	char unknown[0x58 - 0x24];
 };
+struct SndAssetBankEntry
+{
+	unsigned int id;
+	unsigned int size;
+	unsigned int offset;
+	unsigned int frameCount;
+	unsigned char frameRateIndex;
+	unsigned char channelCount;
+	unsigned char looping;
+	unsigned char format;
+};
+struct SndAssetBankHeader
+{
+	unsigned int magic;
+	unsigned int version;
+	unsigned int entrySize;
+	unsigned int checksumSize;
+	unsigned int dependencySize;
+	unsigned int entryCount;
+	char unknown[0x800 - 0x18];
+};
+#pragma pack(push, 2)
+struct SndRuntimeAssetBank
+{
+	const char *zone;
+	const char *language;
+	int fileHandle;
+	SndAssetBankHeader header;
+	unsigned int entryOffset;
+	unsigned char linkTimeChecksum[16];
+	char filename[256];
+	bool indicesLoaded;
+	bool indicesAllocated;
+};
+#pragma pack(pop)
+// Packed to four in the Store build: loadedAssets.entries at SndBank + 0x12AC,
+// data at +0x12B8 (140561AD9 and 140561B35).
+#pragma pack(push, 4)
+struct SndLoadedAssets
+{
+	const char *zone;
+	const char *language;
+	unsigned int loadedCount;
+	unsigned int entryCount;
+	SndAssetBankEntry *entries;
+	unsigned int dataSize;
+	char *data;
+};
+#pragma pack(pop)
+struct SndDialogScriptIdLookup;
 enum SndBankState : int
 {
 	SND_BANK_STATE_READY_TO_USE = 7
@@ -62,8 +112,16 @@ struct SndBank
 	SndRadverb *radverbs;
 	unsigned int duckCount;
 	SndDuck *ducks;
-	char unknown[0x12D0 - 0x40];
+	SndRuntimeAssetBank streamAssetBank;
+	SndRuntimeAssetBank loadAssetBank;
+	SndLoadedAssets loadedAssets;
+	unsigned int scriptIdLookupCount;
+	SndDialogScriptIdLookup *scriptIdLookups;
 	SndBankState state;
+	int streamRequestId;
+	bool pendingIo;
+	bool ioError;
+	bool runtimeAssetLoad;
 };
 struct SndAliasLookupNode
 {
@@ -76,7 +134,8 @@ struct SndAliasLookupCache
 };
 struct SndBankGlobals
 {
-	char unknown[0x50810];
+	SndAssetBankEntry bankEntries[16487];
+	unsigned int bankEntryMagic;
 	unsigned int bankCount;
 	unsigned int patchCount;
 	SndBank *banks[32];
@@ -101,6 +160,21 @@ static_assert(sizeof(SndAliasList) == 0x20 && __builtin_offsetof(SndAliasList, i
 static_assert(sizeof(SndIndexEntry) == 4 && __builtin_offsetof(SndIndexEntry, next) == 2, "SndIndexEntry");
 static_assert(sizeof(SndRadverb) == 0x64 && __builtin_offsetof(SndRadverb, id) == 0x20, "SndRadverb");
 static_assert(sizeof(SndDuck) == 0x58 && __builtin_offsetof(SndDuck, id) == 0x20, "SndDuck");
+static_assert(sizeof(SndAssetBankEntry) == 0x14 && __builtin_offsetof(SndAssetBankEntry, offset) == 8 &&
+              __builtin_offsetof(SndAssetBankEntry, frameCount) == 0xC &&
+              __builtin_offsetof(SndAssetBankEntry, frameRateIndex) == 0x10, "SndAssetBankEntry");
+static_assert(sizeof(SndAssetBankHeader) == 0x800 && __builtin_offsetof(SndAssetBankHeader, entryCount) == 0x14,
+              "SndAssetBankHeader");
+static_assert(sizeof(SndRuntimeAssetBank) == 0x92A && __builtin_offsetof(SndRuntimeAssetBank, fileHandle) == 0x10 &&
+              __builtin_offsetof(SndRuntimeAssetBank, header) == 0x14 &&
+              __builtin_offsetof(SndRuntimeAssetBank, entryOffset) == 0x814 &&
+              __builtin_offsetof(SndRuntimeAssetBank, indicesLoaded) == 0x928, "SndRuntimeAssetBank");
+static_assert(sizeof(SndLoadedAssets) == 0x2C && __builtin_offsetof(SndLoadedAssets, entryCount) == 0x14 &&
+              __builtin_offsetof(SndLoadedAssets, entries) == 0x18 && __builtin_offsetof(SndLoadedAssets, data) == 0x24,
+              "SndLoadedAssets");
+static_assert(sizeof(SndBank) == 0x12E0 && __builtin_offsetof(SndBank, streamAssetBank) == 0x40 &&
+              __builtin_offsetof(SndBank, loadAssetBank) == 0x96A && __builtin_offsetof(SndBank, loadedAssets) == 0x1294,
+              "SndBank assets");
 static_assert(__builtin_offsetof(SndBank, aliasCount) == 8 && __builtin_offsetof(SndBank, alias) == 0x10 &&
               __builtin_offsetof(SndBank, aliasIndex) == 0x18 && __builtin_offsetof(SndBank, radverbCount) == 0x20 &&
               __builtin_offsetof(SndBank, radverbs) == 0x28 && __builtin_offsetof(SndBank, duckCount) == 0x30 &&
@@ -116,6 +190,9 @@ static_assert(__builtin_offsetof(SndBankGlobals, bankCount) == 0x50810 &&
               __builtin_offsetof(SndBankGlobals, aliasCacheMiss) == 0x72504 &&
               __builtin_offsetof(SndBankGlobals, aliasCacheCollision) == 0x72508, "SndBankGlobals");
 extern SndBankGlobals g_sb;
+unsigned int SND_AssetBankGetFrameRate(const SndAssetBankEntry *entry);
+bool SND_AssetBankFindEntry(unsigned int id, SndAssetBankEntry **entry, int *fileHandle, bool streamed);
+int SND_GetPlaybackTime(const char *name);
 void SNDL_AddBank(SndBank *bank);
 unsigned int SND_AliasCount();
 SndAliasList *SND_BankAliasLookup(unsigned int id);

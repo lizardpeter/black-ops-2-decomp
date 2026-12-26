@@ -11,6 +11,57 @@ extern CRITICAL_SECTION store_sndBankCritSect;  // name made up: CRITSECT_SOUND_
 extern unsigned int g_snd_defaultHash;         // name made up: g_snd.defaultHash
 void SND_PatchApply(const SndPatch *patch);
 
+// snd_asset_bank.cpp 008B4100:239 (140561610)
+unsigned int SND_AssetBankGetFrameRate(const SndAssetBankEntry *entry)
+{
+	static const unsigned int rates[] = {8000, 12000, 16000, 24000, 32000, 44100, 48000, 96000, 192000};
+	return entry->frameRateIndex < 9 ? rates[entry->frameRateIndex] : 0;
+}
+
+// snd_asset_bank.cpp 008B4060:206, inlined in both Store searches
+static bool SND_AssetBankFindEntry(unsigned int id, SndAssetBankEntry *entries, unsigned int count,
+                                   SndAssetBankEntry **entry)
+{
+	int low = 0;
+	int high = static_cast<int>(count - 1);
+	while (low <= high)
+	{
+		const int mid = (low + high) / 2;
+		if (entries[mid].id < id)
+			low = mid + 1;
+		else if (entries[mid].id > id)
+			high = mid - 1;
+		else
+		{
+			*entry = &entries[mid];
+			return true;
+		}
+	}
+	return false;
+}
+
+// 008B48A0:674 (140561E70)
+bool SND_AssetBankFindEntry(unsigned int id, SndAssetBankEntry **entry, int *fileHandle, bool streamed)
+{
+	EnterCriticalSection(&store_sndBankCritSect);
+	for (const SndBank *bank : g_sb.banks)
+	{
+		if (!bank)
+			continue;
+		const SndRuntimeAssetBank &assets = streamed ? bank->streamAssetBank : bank->loadAssetBank;
+		if (assets.indicesLoaded &&
+		    SND_AssetBankFindEntry(id, &g_sb.bankEntries[assets.entryOffset], assets.header.entryCount, entry))
+		{
+			if (fileHandle)
+				*fileHandle = assets.fileHandle;
+			LeaveCriticalSection(&store_sndBankCritSect);
+			return true;
+		}
+	}
+	LeaveCriticalSection(&store_sndBankCritSect);
+	return false;
+}
+
 // 008B6180:812 (140561F90)
 void SNDL_AddBank(SndBank *bank)
 {
@@ -105,6 +156,57 @@ SndAliasList *SND_FindAlias(const char *name)
 		return nullptr;
 	SndAliasList *list = SND_BankAliasLookup(id);
 	return list && list->count ? list : nullptr;
+}
+
+// 008B4980:719, inlined in SND_GetPlaybackTime
+static bool SND_AssetBankFindLoaded(unsigned int id, SndAssetBankEntry **entry, void **data)
+{
+	EnterCriticalSection(&store_sndBankCritSect);
+	for (const SndBank *bank : g_sb.banks)
+	{
+		if (!bank || !bank->loadedAssets.entryCount)
+			continue;
+		const SndLoadedAssets &loaded = bank->loadedAssets;
+		if (SND_AssetBankFindEntry(id, loaded.entries, loaded.entryCount, entry) && (*entry)->offset != 0xFFFFFFFF)
+		{
+			if (data)
+				*data = loaded.data + (*entry)->offset;
+			LeaveCriticalSection(&store_sndBankCritSect);
+			return true;
+		}
+	}
+	LeaveCriticalSection(&store_sndBankCritSect);
+	return false;
+}
+
+// 008B4FE0:1311 (140562610)
+int SND_GetPlaybackTime(const char *name)
+{
+	const unsigned int id = SND_FindAliasId(name);
+	const SndAliasList *list = id ? SND_BankAliasLookup(id) : nullptr;
+	if (!list)
+		return -1;
+	int longest = -1;
+	// B0702: only the first 64 variants are considered. A zero asset id discards even a previous hit.
+	for (unsigned int i = 0; i < static_cast<unsigned int>(list->count) && i < 64; ++i)
+	{
+		if (!i && !list->head)
+			continue;
+		const unsigned int assetId = list->head[i].assetId;
+		if (!assetId)
+			return 0;
+		SndAssetBankEntry *entry = nullptr;
+		int fileHandle;
+		const bool streamed = SND_AssetBankFindEntry(assetId, &entry, &fileHandle, true);
+		if (!streamed && !SND_AssetBankFindLoaded(assetId, &entry, nullptr))
+			continue;
+		// B0703: the original multiplies in 32 bits and does not guard a zero frame rate.
+		const unsigned int ms = entry->frameCount * 1000u / SND_AssetBankGetFrameRate(entry);
+		const int duration = static_cast<int>(ms + (streamed ? 500 : 250));
+		if (duration > longest)
+			longest = duration;
+	}
+	return longest;
 }
 
 // The same reverse search occurs in SND_FindRowRadverb and SND_GetRadverb.

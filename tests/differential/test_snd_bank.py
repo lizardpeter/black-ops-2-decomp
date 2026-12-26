@@ -95,6 +95,50 @@ def rows(w, mask):
                 w.u32(rows + stride * j + 0x20, (ID, 0x444, 0xABC)[j])
 
 
+def runtime_bank(w, bank, streamed, keys, start, handle, ready=True):
+    runtime = bank + (0x40 if streamed else 0x96A)
+    w.u32(runtime + 0x10, handle)
+    w.u32(runtime + 0x28, len(keys))
+    w.u32(runtime + 0x814, start)
+    w.u8(runtime + 0x928, ready)
+    for i, key in enumerate(keys):
+        entry = SB + (start + i) * 0x14
+        w.u32(entry, key)
+        w.u32(entry + 0xC, (100, 16000, 0x10000000, 1)[i])
+        w.u8(entry + 0x10, i * 2)
+
+
+def asset_entries(w, enabled):
+    w.u64(BANKS, OBJECTS)
+    w.u64(BANKS + 31 * 8, OBJECTS + 0x2000)
+    runtime_bank(w, OBJECTS, True, (0, 0x88, ID, 0xFFFFFFFF), 11, 30, enabled)
+    runtime_bank(w, OBJECTS, False, (0x88, 0x99), 3, 80)
+    runtime_bank(w, OBJECTS + 0x2000, True, (0x88, ID), 16, 42)
+    runtime_bank(w, OBJECTS + 0x2000, False, (), 19, 40)
+    w.write(OBJECTS + 0x5000, b"\xA5" * 16)
+
+
+def playback(w, keys, mode="hit"):
+    aliases(w, n=1, count=len(keys), mode=mode)
+    if mode == "null":
+        w.u64(OBJECTS + 0x1350, 0)
+    for i, key in enumerate(keys):
+        w.u32(OBJECTS + 0x1520 + 0x78 * i, key)
+    runtime_bank(w, OBJECTS, True, (1, 2, 3), 10, 100)
+    # The first loaded asset bank has an unavailable entry (offset -1).
+    for slot, offset in ((2, 0xFFFFFFFF), (4, 0x80)):
+        bank = OBJECTS + 0x3000 * slot
+        w.u64(BANKS + 8 * slot, bank)
+        w.u32(bank + 0x12A8, 3)
+        w.u64(bank + 0x12AC, bank + 0x1400)
+        for i, key in enumerate((1, 5, 7)):
+            entry = bank + 0x1400 + 0x14 * i
+            w.u32(entry, key)
+            w.u32(entry + 8, offset)
+            w.u32(entry + 0xC, (88000, 96000, 1)[i])
+            w.u8(entry + 0x10, 6)
+
+
 def hash_name(mu):
     name = mu.mem_read(mu.reg_read(X.UC_X86_REG_RCX), 1)
     if name == b"!":
@@ -106,6 +150,18 @@ ROW_CASES = [dict(args=[key], setup=partial(rows, mask=mask))
              for key in (ID, 0xABC, 0x444, 0) for mask in (0, 1, 5, 8, 15)]
 
 CASES = [
+    case("SND_AssetBankGetFrameRate", [[bytes(16) + bytes([i, 2, 1, 0])] for i in (*range(10), 255)], "uint"),
+    case("?SND_AssetBankFindEntry@@YA_NIPEAPEAUSndAssetBankEntry@@PEAH_N@Z", [
+        dict(args=[key, OBJECTS + 0x5000, handle, streamed], setup=partial(asset_entries, enabled=enabled))
+        for key in (0, 1, 0x88, 0x99, ID, 0xFFFFFFFF)
+        for enabled in (0, 1) for streamed in (0, 1) for handle in (0, OBJECTS + 0x5008)], "bool"),
+    case("?SND_GetPlaybackTime@@YAHPEBD@Z", [
+        dict(args=[b"sound\0"], setup=partial(playback, keys=keys))
+        for keys in ((), (0,), (1,), (2,), (3,), (4,), (5,), (7,), (9,), (2, 1, 7), (2, 5, 3), (5, 2, 0),
+                     (1,) * 64 + (0,))] + [
+        dict(args=[name], setup=partial(playback, keys=(1,), mode=mode))
+        for name, mode in ((b"?\0", "hit"), (b"a\0", "null"), (b"a\0", "miss"))], "int",
+         fakes={"SND_FindAliasId": hash_name}, observe={"SND_FindAliasId": "s"}),
     case("SNDL_AddBank", [dict(args=[OBJECTS], setup=partial(registration, count=n, patches=p))
                           for n in (0, 1, 31) for p in ((), (0, 3, 7), range(8))], "void",
          fakes={"SND_PatchApply": lambda mu: None}, observe={"SND_PatchApply": "q"}),
