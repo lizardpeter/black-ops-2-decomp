@@ -36,7 +36,8 @@ struct TaskResultProcessor
 struct RemoteTask
 {
 	BdReferencable reference;
-	unsigned char beforeState[0x1c - sizeof(BdReferencable)];
+	unsigned long long timer;
+	float timeout;
 	unsigned state;
 	BdReferencable *reply;
 	TaskResult *result;              // an array of maxNumResults, or
@@ -50,10 +51,14 @@ struct RemoteTask
 };
 
 static_assert(__builtin_offsetof(ByteBuffer, cursor) == 0x20);
+static_assert(__builtin_offsetof(RemoteTask, timer) == 0x10);
+static_assert(__builtin_offsetof(RemoteTask, timeout) == 0x18);
 static_assert(__builtin_offsetof(RemoteTask, state) == 0x1c);
 static_assert(__builtin_offsetof(RemoteTask, result) == 0x28);
 static_assert(__builtin_offsetof(RemoteTask, numResults) == 0x38);
+static_assert(__builtin_offsetof(RemoteTask, totalNumResults) == 0x40);
 static_assert(__builtin_offsetof(RemoteTask, transaction) == 0x48);
+static_assert(__builtin_offsetof(RemoteTask, errorCode) == 0x50);
 static_assert(__builtin_offsetof(RemoteTask, resultProcessor) == 0x58);
 static_assert(sizeof(RemoteTask) == 0x60);
 
