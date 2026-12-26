@@ -492,7 +492,7 @@ void R_VkLogLine(const char *text, const char *more)
 HRESULT R_CreateDeviceInternal(HWND hwnd, int, DXGI_SWAP_CHAIN_DESC *swapChainDesc, const GfxWindowParms *wndParms)
 {
 	swapChainDesc->OutputWindow = hwnd;
-	r_vkModelInstancing = _Dvar_RegisterBool("r_vkModelInstancing", true, 0, "Batch compatible Vulkan static models");
+	r_vkModelInstancing = _Dvar_RegisterBool("r_vkModelInstancing", true, 0, "Draw runs of the same static model as one batch (Vulkan and Direct3D 12)");
 	// registered as the Direct3D build does, but off by default: the Vulkan renderer compiles every pipeline at load,
 	// so there is nothing to warm (the Direct3D build turns it on for AMD's driver)
 	r_shaderWarming = _Dvar_RegisterBool("r_shaderWarming", false, 0, "");

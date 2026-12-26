@@ -124,10 +124,15 @@ bool SetConstants(PassState *state, uint32_t slot, const void *data, uint32_t si
 
 bool CanInstanceModels(const PassState *state, bool lit)
 {
+#ifdef T6_D3D12
+	(void)lit;
+	return state != nullptr && state->vertexShader != nullptr;  // (dx_pass.cpp, DrawModelBatch)
+#else
 	if (!state || !state->vertexShader || !state->vertexShader->modelModule)
 		return false;
 	const uint32_t varying = lit ? 0xffu : 0x0fu;
 	return !state->pixelShader || !(state->pixelShader->info.modelRowMask & varying);
+#endif
 }
 
 void SaveBindings(const PassState *state, PassBindings *bindings)

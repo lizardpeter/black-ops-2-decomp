@@ -99,8 +99,9 @@ def all_renderers(build, parser):
     run(sys.executable, ROOT / "tools" / "link_renderers.py", "--build", build,
         "--renderers", "d3d11,vulkan,d3d12", out / dll_name)
     shutil.copyfile(ROOT / "assets/fonts/AGENCYB.TTF", out / "AGENCYB.TTF")  # the text's typeface (P0121)
+    run(sys.executable, ROOT / "tools" / "fetch_xell.py", out)  # Intel's low latency library (dx_latency.cpp)
     build_loader(out / "obj", out)
-    print(f"{out}: XINPUT1_4.dll, {dll_name}, AGENCYB.TTF")
+    print(f"{out}: XINPUT1_4.dll, {dll_name}, AGENCYB.TTF, libxell.dll, libxell-LICENSE.txt")
 
 
 def main():

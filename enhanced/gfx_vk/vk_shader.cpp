@@ -2,6 +2,7 @@
 #ifdef T6_EXPLICIT
 #include "enhanced/gfx_vk/vk_shader.h"
 #include "enhanced/gfx_vk/vk_lock.h"
+#include "enhanced/gfx_vk/sweep_table.h"
 
 #include <string.h>
 
@@ -33,6 +34,21 @@ bool SameSemantic(const char *a, const char *b)
 		if (x == 0)
 			return true;
 	}
+}
+
+}  // namespace
+
+namespace {
+
+uint64_t PoolId(ShaderStore *store, uint32_t slot)
+{
+	return ++store->lastId << POOL_ID_SLOT_BITS | slot;
+}
+
+void Released(ShaderStore *store)
+{
+	++store->releases;
+	store->releaseFrame = store->device->frameNumber;
 }
 
 }  // namespace
@@ -123,6 +139,7 @@ Shader *CreateEngineShader(ShaderStore *store, const void *dxbc, size_t size, Sh
 		memset(shader, 0, sizeof(*shader));
 		return nullptr;
 	}
+	shader->id = PoolId(store, static_cast<uint32_t>(shader - store->shaders));
 	--store->freeShaderCount;
 	if (stage == SHADER_STAGE_VERTEX && !ReadInputSignature(dxbc, size, shader->inputs, SIGNATURE_MAX, &shader->inputCount))
 		shader->inputCount = 0;  // a shader without inputs (it builds its vertices from SV_VertexID)
@@ -137,6 +154,7 @@ void ReleaseEngineShader(ShaderStore *store, Shader *shader)
 	DestroyEngineShader(store->device, shader);
 	memset(shader, 0, sizeof(*shader));
 	store->freeShaders[store->freeShaderCount++] = static_cast<uint32_t>(shader - store->shaders);
+	Released(store);
 }
 
 bool BuildVertexLayout(const VertexElement *elements, uint32_t count, const Shader *vertexShader, VertexLayout *layout)
@@ -181,6 +199,7 @@ VertexLayout *CreateEngineVertexLayout(ShaderStore *store, const VertexElement *
 		return nullptr;
 	VertexLayout *layout = &store->layouts[store->freeLayouts[--store->freeLayoutCount]];
 	*layout = built;
+	layout->id = PoolId(store, static_cast<uint32_t>(layout - store->layouts));
 	return layout;
 }
 
@@ -191,6 +210,30 @@ void ReleaseEngineVertexLayout(ShaderStore *store, VertexLayout *layout)
 	Lock lock(&store->lock);
 	memset(layout, 0, sizeof(*layout));
 	store->freeLayouts[store->freeLayoutCount++] = static_cast<uint32_t>(layout - store->layouts);
+	Released(store);
+}
+
+uint32_t CollectReleasedPipelines(PipelineTable *table, ShaderStore *store, uint32_t finished)
+{
+	if (__atomic_load_n(&store->releases, __ATOMIC_RELAXED) == store->swept)
+		return 0;
+	// the store stays locked: a shader released meanwhile may be in a frame the GPU hasn't finished
+	Lock storeLock(&store->lock);
+	if (static_cast<int32_t>(finished - store->releaseFrame) < 0)
+		return 0;
+	store->swept = store->releases;
+	Lock lock(&table->lock);
+	const uint32_t slots = (1u << POOL_ID_SLOT_BITS) - 1;
+	return SweepTable(table->entries, PIPELINE_TABLE_SIZE, &table->count,
+		[&](const PipelineDesc &desc) {
+			// (an id of 0: no pixel shader, or a caller's own objects)
+			const uint64_t vertex = desc.vertexId & ~static_cast<uint64_t>(MODEL_VARIANT_ID);
+			return (vertex == 0 || store->shaders[vertex & slots].id == vertex) &&
+			       (desc.pixelId == 0 || store->shaders[desc.pixelId & slots].id == desc.pixelId) &&
+			       (desc.layoutId == 0 || store->layouts[desc.layoutId & slots].id == desc.layoutId);
+		},
+		[](const PipelineDesc &desc) { return HashDesc(&desc); },
+		[&](PipelineEntry &entry) { DestroyTablePipeline(table, &entry); });
 }
 
 }  // namespace gfx

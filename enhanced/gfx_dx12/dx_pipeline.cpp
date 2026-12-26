@@ -71,23 +71,6 @@ bool ReadDeclarations(const uint8_t *dxbc, size_t size, ShaderInterface *info)
 	return false;
 }
 
-volatile uint64_t s_ids;
-
-uint64_t NextId()
-{
-	return __atomic_add_fetch(&s_ids, 1, __ATOMIC_RELAXED);
-}
-
-// The description's bytes that select the pipeline: all plain values, the padding zeroed by whoever fills it.
-uint64_t HashDesc(const PipelineDesc *desc)
-{
-	const unsigned char *bytes = reinterpret_cast<const unsigned char *>(desc);
-	uint64_t hash = 0xCBF29CE484222325ull;  // FNV-1a
-	for (size_t i = 0; i < sizeof(*desc); ++i)
-		hash = (hash ^ bytes[i]) * 0x100000001B3ull;
-	return hash;
-}
-
 bool CreatePipeline(const PipelineLayout *root, const PipelineDesc *desc, const ShaderCode *vertex, const ShaderCode *pixel,
 	const VertexLayout *layout, ID3D12PipelineState **pipeline)
 {
@@ -349,7 +332,6 @@ bool CompileEngineShader(ShaderStore *store, const void *dxbc, size_t size, Shad
 	ShaderCode *const code = static_cast<ShaderCode *>(HeapAlloc(GetProcessHeap(), 0, sizeof(ShaderCode) + size));
 	if (code == nullptr)
 		return false;
-	code->id = NextId();
 	code->size = size;
 	memcpy(code->code, dxbc, size);
 	shader->module = code;
@@ -373,7 +355,6 @@ bool AddVertexAttribute(VertexLayout *layout, const SignatureElement &input, con
 	attribute.format = static_cast<DXGI_FORMAT>(element.dxgiFormat);
 	attribute.slot = element.slot;
 	attribute.offset = element.offset;
-	layout->id = NextId();
 	return true;
 }
 
@@ -408,6 +389,21 @@ void DestroyPipelineTable(PipelineTable *table)
 	for (PipelineEntry &entry : table->entries)
 		Release(entry.pipeline);
 	memset(table, 0, sizeof(*table));
+}
+
+// The description's bytes that select the pipeline: all plain values, the padding zeroed by whoever fills it.
+uint64_t HashDesc(const PipelineDesc *desc)
+{
+	const unsigned char *bytes = reinterpret_cast<const unsigned char *>(desc);
+	uint64_t hash = 0xCBF29CE484222325ull;  // FNV-1a
+	for (size_t i = 0; i < sizeof(*desc); ++i)
+		hash = (hash ^ bytes[i]) * 0x100000001B3ull;
+	return hash;
+}
+
+void DestroyTablePipeline(PipelineTable *, PipelineEntry *entry)
+{
+	Release(entry->pipeline);
 }
 
 ID3D12PipelineState *GetPipeline(PipelineTable *table, const PipelineDesc *desc, const ShaderCode *vertex, const ShaderCode *pixel, const VertexLayout *layout)

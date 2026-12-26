@@ -11,6 +11,7 @@
 #include "enhanced/gfx_vk/vk_context.h"
 #include "enhanced/gfx_vk/vk_pipeline.h"
 #include "enhanced/gfx_vk/vk_texture.h"
+#include "enhanced/gfx_vk/sweep_table.h"
 #include "enhanced/gfx_vk/vk_shader.h"
 #include "enhanced/gfx_vk/vk_buffer.h"
 #include "enhanced/gfx_vk/vk_renderer.h"
@@ -1493,8 +1494,63 @@ static void RunModelGroups()
 	Check(same, "4096 model placements match scalar transforms including unaligned writes");
 }
 
+// The pipeline table's sweep against a plain list, in a small table that is often nearly full: whoever stays is still
+// found by a lookup, and nobody else is there.
+static void RunSweep()
+{
+	struct Entry
+	{
+		uint32_t desc;
+		const void *pipeline;
+		bool failed;
+	};
+	enum : uint32_t { SIZE = 64 };
+	std::mt19937 random(410);
+	bool same = true;
+	for (uint32_t round = 0; same && round < 20000; ++round)
+	{
+		Entry table[SIZE] = {};
+		uint32_t count = 0, destroyed = 0;
+		const uint32_t spread = 1u + random() % SIZE, keep = random() % 101;  // few homes: long runs, over the end too
+		const uint32_t shift = random() % SIZE;
+		const auto hash = [&](uint32_t desc) { return desc * 2654435761u % spread + shift; };
+		std::vector<uint32_t> all;
+		for (uint32_t wanted = random() % SIZE; count < wanted; ++count)
+		{
+			const uint32_t desc = round * 1000 + count;
+			uint32_t at = hash(desc) % SIZE;
+			while (table[at].pipeline || table[at].failed)
+				at = (at + 1) % SIZE;
+			const bool failed = random() % 8 == 0;
+			table[at] = {desc, failed ? nullptr : &random, failed};
+			all.push_back(desc);
+		}
+		std::vector<bool> stays(SIZE);
+		uint32_t staying = 0;
+		for (uint32_t i = 0; i < count; ++i)
+			staying += stays[i] = random() % 100 < keep;
+		const uint32_t total = count;
+		const uint32_t removed = SweepTable(table, SIZE, &count, [&](uint32_t desc) { return bool(stays[desc - round * 1000]); }, hash,
+			[&](Entry &entry) { destroyed += !stays[entry.desc - round * 1000]; });
+		same = count == staying && removed == total - staying && destroyed == removed;
+		uint32_t used = 0;
+		for (const Entry &entry : table)
+			used += entry.pipeline || entry.failed;
+		same = same && used == staying;
+		for (uint32_t i = 0; same && i < total; ++i)
+		{
+			uint32_t at = hash(all[i]) % SIZE;
+			while ((table[at].pipeline || table[at].failed) && table[at].desc != all[i])
+				at = (at + 1) % SIZE;
+			same = (table[at].pipeline || table[at].failed) == stays[i];
+		}
+	}
+	Check(same, "20000 sweeps of a crowded table: what stays is found, what goes is gone");
+}
+
 static void RunShaders(Device *device)
 {
+	RunSweep();
 	RunModelGroups();
 	std::printf("-- the engine's shaders and vertex declarations\n");
 	const std::vector<uint8_t> vsBytes = BuildDxbc(TestVertexProgram(), {{"POSITION", 0, 0, 0xF}, {"TEXCOORD", 0, 1, 0x3}});
@@ -3160,6 +3216,17 @@ static void RunDraws(Device *device, const char *shaderDir)
 			}
 	}
 	Check(instanced, "instance-indexed DXBC renders red and green halves, then the ordinary cb3 renders a yellow centre");
+	// the pipelines of released shaders go with them, when the GPU has finished with them, and no others
+	const uint32_t before = pipelines->count, idle = CollectReleasedPipelines(pipelines, modelStore, device->frameNumber);
+	const uint64_t oldId = modelVS ? modelVS->id : 0;
+	ReleaseEngineShader(modelStore, modelVS);
+	const uint32_t early = CollectReleasedPipelines(pipelines, modelStore, device->frameNumber - 1);
+	const uint32_t swept = CollectReleasedPipelines(pipelines, modelStore, device->frameNumber);
+	Check(idle == 0 && early == 0 && swept == 2 && pipelines->count == before - 2 && before > 2 &&
+		CollectReleasedPipelines(pipelines, modelStore, device->frameNumber) == 0,
+		"a released shader's two pipelines (ordinary and instanced) destroyed once the frame is finished, the others kept");
+	modelVS = CreateEngineShader(modelStore, modelDxbc.data(), modelDxbc.size(), SHADER_STAGE_VERTEX);
+	Check(modelVS && modelVS->id != oldId, "a shader made in its place has an id of its own");
 	ReleaseEngineShader(modelStore, modelVS);
 	ReleaseEngineShader(modelStore, modelPS);
 	DestroyShaderStore(modelStore);

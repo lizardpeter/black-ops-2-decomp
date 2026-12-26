@@ -107,10 +107,13 @@ struct VertexLayout
 	VkVertexInputBindingDescription bindings[PIPELINE_MAX_VERTEX_BINDINGS];
 	uint32_t attributeCount;
 	VkVertexInputAttributeDescription attributes[PIPELINE_MAX_VERTEX_ATTRIBUTES];
+	uint64_t id;  // a pooled one's (vk_shader.h, PoolId)
 };
 
 struct PipelineDesc
 {
+	uint64_t vertexId, pixelId, layoutId;  // what tells the shaders and the layout from later ones with the same handles; 0 for
+	                                       // none, or a caller's own
 	VkShaderModule vertex;
 	VkShaderModule pixel;              // null for a depth-only pass
 	const VertexLayout *vertexLayout;
@@ -162,6 +165,9 @@ void InitPipelineTable(PipelineTable *table, PipelineCache *cache, PipelineLayou
 void DestroyPipelineTable(PipelineTable *table);
 // The pipeline for `desc`, made now if it is new; null when it can't be made or the table is full.
 VkPipeline GetPipeline(PipelineTable *table, const PipelineDesc *desc);
+// CollectReleasedPipelines's (vk_shader.h)
+uint64_t HashDesc(const PipelineDesc *desc);
+void DestroyTablePipeline(PipelineTable *table, PipelineEntry *entry);
 
 }  // namespace gfx
 #endif  // T6_VULKAN

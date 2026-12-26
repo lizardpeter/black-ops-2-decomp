@@ -14,6 +14,7 @@ on:
       - 'tools/shaders/*d3d12*'
       - 'tools/shaders/*.hlsl'
       - 'tests/d3d12/**'
+      - 'tools/fetch_xell.py'
       - 'tools/shaders/extract.py'
       - '.github/workflows/d3d12-renderer.yml'
 permissions:
@@ -27,6 +28,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install capstone==5.0.6 pefile==2024.8.26 numpy==2.2.1
+      - run: git clone --quiet --depth 1 --branch v1.614.0 https://github.com/microsoft/DirectX-Headers ../directx-headers
+      - name: Reflex, Anti-Lag 2 and XeLL get the calls they ask for
+        shell: bash
+        run: DIRECTX_HEADERS="$(cygpath -m "$PWD/../directx-headers")" python tests/d3d12/test_latency.py
+      - name: Intel's library is the one we expect
+        run: python tools/fetch_xell.py xell
       - run: g++ -std=c++20 -O2 -Wall -Werror -static tests/d3d12/shader_probe.cpp -o shader_probe.exe -ld3d12 -ldxgi
       - run: python tools/shaders/extract.py zones dxbc
       - name: Multiplayer's shaders

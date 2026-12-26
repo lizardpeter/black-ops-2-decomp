@@ -378,7 +378,8 @@ def check_lua_latency_rows(ctx):
     for modes, latency, automatic, listed, left in (
             ("0 1 ", "-1", "BUILT-IN", ["OFF=0", "BUILT-IN=1"], "-1"),
             ("0 1 2 3 ", "3", "NVIDIA REFLEX", ["OFF=0", "BUILT-IN=1", "NVIDIA REFLEX=2", "NVIDIA REFLEX + BOOST=3"], "3"),
-            ("0 1 4 ", "2", "AMD ANTI-LAG 2", ["OFF=0", "BUILT-IN=1", "AMD ANTI-LAG 2=4"], "-1")):
+            ("0 1 4 ", "2", "AMD ANTI-LAG 2", ["OFF=0", "BUILT-IN=1", "AMD ANTI-LAG 2=4"], "-1"),
+            ("0 1 5 ", "5", "INTEL XELL", ["OFF=0", "BUILT-IN=1", "INTEL XELL=5"], "5")):
         r = run_lua(script, modes=modes, latency=latency)
         gfx = r["graphics"]
         assert len(gfx) == 6 and gfx[3][0] == "slider" and gfx[4] == latch, gfx
