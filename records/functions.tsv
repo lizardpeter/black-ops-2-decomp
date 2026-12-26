@@ -6227,3 +6227,11 @@ t6zm_msstore	140514BE0	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetD
 t6zm_msstore	140514D60	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorGreen; tests/replay/verify_cscr_vm_dvars.py
 t6zm_msstore	140514EE0	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorBlue; tests/replay/verify_cscr_vm_dvars.py
 t6zm_msstore	140515060	matches	src/clientscript/cscr_vm_dvars_store.cpp	Scr_GetDvarColorAlpha; tests/replay/verify_cscr_vm_dvars.py
+t6mp_msstore	14051BE40	matches	src/clientscript/cscr_vm_execute_store.cpp	VM_Execute; tests/replay/verify_cscr_vm_execute.py
+t6mp_msstore	14051C200	matches	src/clientscript/cscr_vm_execute_store.cpp	Scr_ExecEntThreadNum; tests/replay/verify_cscr_vm_execute.py
+t6mp_msstore	14051C330	matches	src/clientscript/cscr_vm_execute_store.cpp	Scr_AddExecThread; tests/replay/verify_cscr_vm_execute.py
+t6mp_msstore	14051C430	matches	src/clientscript/cscr_vm_execute_store.cpp	Scr_InitSystem; tests/replay/verify_cscr_vm_execute.py
+t6zm_msstore	14051CFD0	matches	src/clientscript/cscr_vm_execute_store.cpp	VM_Execute; tests/replay/verify_cscr_vm_execute.py
+t6zm_msstore	14051D390	matches	src/clientscript/cscr_vm_execute_store.cpp	Scr_ExecEntThreadNum; tests/replay/verify_cscr_vm_execute.py
+t6zm_msstore	14051D4C0	matches	src/clientscript/cscr_vm_execute_store.cpp	Scr_AddExecThread; tests/replay/verify_cscr_vm_execute.py
+t6zm_msstore	14051D5C0	matches	src/clientscript/cscr_vm_execute_store.cpp	Scr_InitSystem; tests/replay/verify_cscr_vm_execute.py

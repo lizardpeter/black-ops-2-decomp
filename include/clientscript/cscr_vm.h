@@ -42,12 +42,26 @@ struct VariableValue
 };
 static_assert(sizeof(VariableValue) == 8, "VariableValue (Store)");
 
+struct function_stack_t
+{
+	unsigned char *pos;
+	VariableValue *top;
+	unsigned int localId;
+	unsigned int localVarCount;
+	VariableValue *startTop;
+};
+static_assert(sizeof(function_stack_t) == 0x20, "function_stack_t (x64)");
+struct function_frame_t
+{
+	function_stack_t fs;
+};
+
 struct scrVmPub_t
 {
 	unsigned int *localVars;
 	VariableValue *maxstack;
 	int function_count;
-	void *function_frame;
+	function_frame_t *function_frame;
 	VariableValue *top;
 	bool debugCode;
 	bool abort_on_error;
