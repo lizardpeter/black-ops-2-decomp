@@ -12,7 +12,7 @@ import struct
 
 import test_flip  # noqa: F401  (loads test_display_modes whole: the two import each other)
 import test_r_init as ri
-from test_display_modes import NO_MONITOR, device_vars
+from test_display_modes import NO_MONITOR, device_fakes, device_vars
 
 BUILDS = ["t6mp_msstore"]  # test_r_init.py's device model is the MP build's (dx at 1427F1D80)
 PATCH = "P0037"
@@ -41,7 +41,7 @@ def call(ctx, fullscreen=False, fail=None):
             key, hr = fail
             ri.DEV["model"].results[key] = lambda call_, hr=hr: hr
     SHOWN.clear()
-    fk, ob = ctx.hooks(ri.DEVICE_FAKES), ctx.hooks(ri.DEVICE_SEEN)
+    fk, ob = device_fakes(ctx), ctx.hooks(ri.DEVICE_SEEN)
     got = ctx.m.call(ctx.enhanced("R_CreateDeviceInternal"), [0x5150, 0, bytes(0x48), ri.window_parms(0x5150, fullscreen)],
                      "int", setup, fk, ob)
     assert isinstance(got[0], int), got[0]

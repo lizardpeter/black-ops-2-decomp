@@ -19,7 +19,7 @@ import struct
 from unicorn import x86_const as x86
 
 import test_r_init as ri
-from test_display_modes import NO_MONITOR
+from test_display_modes import NO_MONITOR, device_fakes
 import test_rb_backend as rb
 from com import ComModel
 from test_mouse import _map, canon, read
@@ -168,7 +168,7 @@ def _device_compare(ctx, inputs, extra_check):
     test_graphics_startup.py): the enhanced build's calls on the device it keeps are the original's, apart from the
     creation, and so is what it writes into the exe's globals apart from the device's own objects."""
     ctx.imports(dict(ri.DEVICE_IMPORTS, **NO_MONITOR))
-    fk, ob = ctx.hooks(ri.DEVICE_FAKES), ctx.hooks(ri.DEVICE_SEEN)
+    fk, ob = device_fakes(ctx), ctx.hooks(ri.DEVICE_SEEN)
     used = 0
     for i, inp in enumerate(inputs):
         p = inp["params"]
@@ -245,7 +245,7 @@ def check_device_falls_back_to_blit_model(ctx):
     flip_va, tearing_va, _ = flags_of(ctx)
     seen = []
     ctx.imports(dict(ri.DEVICE_IMPORTS, **NO_MONITOR))
-    fk, ob = ctx.hooks(ri.DEVICE_FAKES), ctx.hooks(ri.DEVICE_SEEN)
+    fk, ob = device_fakes(ctx), ctx.hooks(ri.DEVICE_SEEN)
     ran = 0
     for i, p in enumerate(ri.device_inputs(60, seed=5)):
         waitable = i % 2  # with the waitable flag the first fallback drops only that (P0007)

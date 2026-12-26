@@ -110,6 +110,12 @@ DISPLAY_IMPORTS = {"user32.dll!SetProcessDpiAwarenessContext": (_dpi_aware, 1),
 NO_MONITOR = {"user32.dll!MonitorFromWindow": (lambda m, mu: rm.ret(mu, 0), 2)}
 
 
+def device_fakes(ctx, **more):
+    """test_r_init.py's fakes for creating the device, on a display that isn't in HDR: whether it is, and the dvars
+    that go with it, are asked while the swap chain is made (P0194), which the original doesn't do."""
+    return ctx.hooks(dict(ri.DEVICE_FAKES, **more)) | {ctx.enhanced("Hdr_Wanted"): lambda mu: 0}
+
+
 def with_outputs_described(setup, outputs):
     """The faithful setup, with each output's description giving its monitor handle and desktop size."""
     def run(w):
@@ -330,7 +336,7 @@ def check_kept_nvapi_device_is_set_up_once(ctx):
     ri.D3D[("IUnknown", 12 * 8)] = "i"
     by_nvapi, set_up = device_vars(ctx)
     ctx.imports(dict(ri.DEVICE_IMPORTS, **NO_MONITOR))
-    fk, ob = ctx.hooks(ri.DEVICE_FAKES), ctx.hooks(ri.DEVICE_SEEN)
+    fk, ob = device_fakes(ctx), ctx.hooks(ri.DEVICE_SEEN)
     nv_init = set(ctx.hooks({"NvAPI_Initialize": 0}))
     tf.nvapi_create(ctx)
     nv_only = set(ctx.hooks({k: 0 for k in ("NvAPI_Stereo_CreateHandleFromIUnknown", "NvAPI_Stereo_IsActivated",
@@ -390,7 +396,7 @@ def check_device_made_on_the_chosen_adapter(ctx):
         ri.out(ri.stack_arg(mu, 9), model.new("ID3D11DeviceContext", mu))
         mu.reg_write(x86.UC_X86_REG_RAX, 0)
     ctx.imports(dict(ri.DEVICE_IMPORTS, **{"d3d11.dll!D3D11CreateDevice": (create, 10)}, **NO_MONITOR))
-    fk, ob = ctx.hooks(ri.DEVICE_FAKES), ctx.hooks(ri.DEVICE_SEEN)
+    fk, ob = device_fakes(ctx), ctx.hooks(ri.DEVICE_SEEN)
     args = [0x5150, 0, bytes(0x48), ri.window_parms(0x5150, False)]
     for adapter_index in (0, 1, 2):
         for level, ok in ((0xB000, True), (0xA000, True), (0x9300, False)):
