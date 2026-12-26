@@ -6016,3 +6016,13 @@ t6zm_msstore	140644730	matches	src/bgame/bg_weapons_store.cpp	BG_PlayerWeaponOve
 t6zm_msstore	140649040	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_ShouldBeFiring; tests/replay/verify_weapon_firing.py
 t6mp_msstore	14061B8C0	matches	src/bgame/bg_mantle_store.cpp	Mantle_IsWeaponEquipped; tests/replay/verify_weapon_firing.py
 t6zm_msstore	14061B110	matches	src/bgame/bg_mantle_store.cpp	Mantle_IsWeaponEquipped; tests/replay/verify_weapon_firing.py
+t6mp_msstore	14050AF10	matches	src/clientscript/cscr_stringlist_users_store.cpp	SL_GetLowercaseStringOfSize; tests/replay/verify_cscr_stringlist_users.py
+t6mp_msstore	14050AFD0	matches	src/clientscript/cscr_stringlist_users_store.cpp	SL_ConvertToLowercase; tests/replay/verify_cscr_stringlist_users.py
+t6mp_msstore	14050B230	matches	src/clientscript/cscr_stringlist_users_store.cpp	Scr_SetStringLiveUpdateSafe; tests/replay/verify_cscr_stringlist_users.py
+t6mp_msstore	14050B7E0	matches	src/clientscript/cscr_stringlist_users_store.cpp	SL_ShutdownSystem; tests/replay/verify_cscr_stringlist_users.py
+t6mp_msstore	14050B910	matches	src/clientscript/cscr_stringlist_users_store.cpp	Scr_CreateCanonicalFilename; tests/replay/verify_cscr_stringlist_users.py
+t6zm_msstore	14050C0A0	matches	src/clientscript/cscr_stringlist_users_store.cpp	SL_GetLowercaseStringOfSize; tests/replay/verify_cscr_stringlist_users.py
+t6zm_msstore	14050C160	matches	src/clientscript/cscr_stringlist_users_store.cpp	SL_ConvertToLowercase; tests/replay/verify_cscr_stringlist_users.py
+t6zm_msstore	14050C3C0	matches	src/clientscript/cscr_stringlist_users_store.cpp	Scr_SetStringLiveUpdateSafe; tests/replay/verify_cscr_stringlist_users.py
+t6zm_msstore	14050C970	matches	src/clientscript/cscr_stringlist_users_store.cpp	SL_ShutdownSystem; tests/replay/verify_cscr_stringlist_users.py
+t6zm_msstore	14050CAA0	matches	src/clientscript/cscr_stringlist_users_store.cpp	Scr_CreateCanonicalFilename; tests/replay/verify_cscr_stringlist_users.py
