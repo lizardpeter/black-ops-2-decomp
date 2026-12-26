@@ -39,6 +39,7 @@ static_assert(sizeof(playlistInfo) == 0x78 && __builtin_offsetof(playlistInfo, w
 
 enum PlaylistLockState : int
 {
+	PLS_UNLOCKED = 0,
 	PLS_FINISHEDSOLO = 7,
 	PLS_VISPROFILEVAR = 11
 };

@@ -1,0 +1,761 @@
+path	size	sha256
+PC Server/ClientRegistry.blob	308	-
+PC Server/CoDMPServer_PC.exe	13711872	-
+PC Server/CoDMPServer_PC.map	9213148	-
+PC Server/CoDMPServer_PC.pdb	49196032	-
+PC Server/CoDMPServer_s_PC.exe	11392000	-
+PC Server/CoDMPServer_s_PC.map	6469629	-
+PC Server/CoDMPServer_s_PC.pdb	35277824	-
+PC Server/Steam.dll	2975568	-
+PC Server/binkw32.dll	215040	-
+PC Server/steam_api.dll	105808	-
+PC Server/steam_appid.txt	6	-
+PC Server/steamclient.dll	6838608	-
+PC Server/tier0_s.dll	237904	-
+PC Server/vstdlib_s.dll	212304	-
+PC Server/zone/dedicated/code_post_gfx_mp.ff	261440	-
+PC Server/zone/dedicated/code_pre_gfx_mp.ff	6272	-
+PC Server/zone/dedicated/common_mp.ff	22237824	-
+PC Server/zone/dedicated/common_patch_mp.ff	549760	-
+PC Server/zone/dedicated/dev_mp.ff	36672	-
+PC Server/zone/dedicated/dlc1_load_mp.ff	320	-
+PC Server/zone/dedicated/dlc2_load_mp.ff	256	-
+PC Server/zone/dedicated/dlc3_load_mp.ff	256	-
+PC Server/zone/dedicated/dlc4_load_mp.ff	256	-
+PC Server/zone/dedicated/faction_cd_mp.ff	32960	-
+PC Server/zone/dedicated/faction_cd_sand_mp.ff	33024	-
+PC Server/zone/dedicated/faction_fbi_mp.ff	27008	-
+PC Server/zone/dedicated/faction_isa_mp.ff	30528	-
+PC Server/zone/dedicated/faction_isa_sand_mp.ff	30592	-
+PC Server/zone/dedicated/faction_multiteam_mp.ff	46144	-
+PC Server/zone/dedicated/faction_multiteam_sand_mp.ff	45056	-
+PC Server/zone/dedicated/faction_multiteam_snow_mp.ff	43008	-
+PC Server/zone/dedicated/faction_multiteam_wet_mp.ff	46528	-
+PC Server/zone/dedicated/faction_pla_mp.ff	27648	-
+PC Server/zone/dedicated/faction_pla_wet_mp.ff	27648	-
+PC Server/zone/dedicated/faction_pmc_mp.ff	27200	-
+PC Server/zone/dedicated/faction_pmc_snow_mp.ff	31744	-
+PC Server/zone/dedicated/faction_seals_mp.ff	28096	-
+PC Server/zone/dedicated/faction_seals_snow_mp.ff	29248	-
+PC Server/zone/dedicated/faction_seals_wet_mp.ff	28160	-
+PC Server/zone/dedicated/ffotd_tu0_mp_147.ff	2624	ced3f31826debcea96aa4bf778fd265e18abe209e975f34987581e2e22d036a4
+PC Server/zone/dedicated/mp_bridge.ff	3649088	-
+PC Server/zone/dedicated/mp_carrier.ff	2773504	-
+PC Server/zone/dedicated/mp_castaway.ff	3298496	-
+PC Server/zone/dedicated/mp_concert.ff	3589952	-
+PC Server/zone/dedicated/mp_dig.ff	3301952	-
+PC Server/zone/dedicated/mp_dockside.ff	2459520	-
+PC Server/zone/dedicated/mp_downhill.ff	4612544	-
+PC Server/zone/dedicated/mp_drone.ff	3567488	-
+PC Server/zone/dedicated/mp_express.ff	4148160	-
+PC Server/zone/dedicated/mp_frostbite.ff	3903488	-
+PC Server/zone/dedicated/mp_hijacked.ff	3661184	-
+PC Server/zone/dedicated/mp_hydro.ff	3193856	-
+PC Server/zone/dedicated/mp_la.ff	4195712	-
+PC Server/zone/dedicated/mp_magma.ff	4353600	-
+PC Server/zone/dedicated/mp_meltdown.ff	3701760	-
+PC Server/zone/dedicated/mp_mirage.ff	5223680	-
+PC Server/zone/dedicated/mp_nightclub.ff	4178368	-
+PC Server/zone/dedicated/mp_nuketown_2020.ff	4995264	-
+PC Server/zone/dedicated/mp_overflow.ff	3364352	-
+PC Server/zone/dedicated/mp_paintball.ff	2592768	-
+PC Server/zone/dedicated/mp_pod.ff	4935040	-
+PC Server/zone/dedicated/mp_raid.ff	4048256	-
+PC Server/zone/dedicated/mp_skate.ff	4086784	-
+PC Server/zone/dedicated/mp_slums.ff	2742656	-
+PC Server/zone/dedicated/mp_socotra.ff	5731456	-
+PC Server/zone/dedicated/mp_studio.ff	3378304	-
+PC Server/zone/dedicated/mp_takeoff.ff	3065280	-
+PC Server/zone/dedicated/mp_turbine.ff	4678400	-
+PC Server/zone/dedicated/mp_uplink.ff	4174400	-
+PC Server/zone/dedicated/mp_vertigo.ff	3357440	-
+PC Server/zone/dedicated/mp_village.ff	3597248	-
+PC Server/zone/dedicated/patch_mp.ff	2701504	-
+PC Server/zone/dedicated/patch_ui_mp.ff	1061824	-
+PC Server/zone/dedicated/ui_mp.ff	9920	-
+PS3 Server/CoDMPServer_PS3.exe	13557760	-
+PS3 Server/CoDMPServer_PS3.pdb	47860736	-
+PS3 Server/CoDMPServer_s_PS3.exe	11246592	-
+PS3 Server/CoDMPServer_s_PS3.pdb	33950720	-
+PS3 Server/binkw32.dll	215040	-
+PS3 Server/steam_api.dll	120616	-
+PS3 Server/wads/online_tu1_mp_english.wad	27436	44281b29937153688f69fb6371c1e6ebb5a657ce11be3a47c17980b8b4140d09
+PS3 Server/wads/online_tu1_mp_french.wad	27506	1cbe7e49ca93a96dc7a26796dcd430323ef1ae4c965b3c37d9ada8e7e0cda7af
+PS3 Server/wads/online_tu1_mp_fulljap.wad	27565	4e7cec6832489067395e76fbc00e840e7aa80070119bec2de7245409dbdda450
+PS3 Server/wads/online_tu1_mp_german.wad	27506	9e9e7925dabc5fea37a188801fbe7122d7449b04f065e5707ec53a32cb01992a
+PS3 Server/wads/online_tu1_mp_italian.wad	27497	5c45629d2d640d21e6cf71afb0a4f5d2ef3b8542a1e0030f5c36c89d28a1785e
+PS3 Server/wads/online_tu1_mp_japanese.wad	27565	446167cb2ac573d1e0b67c3e4440cd990634e7e5860172039dfbc0d0a49aa599
+PS3 Server/wads/online_tu1_mp_mexicanspanish.wad	27509	007348552114bafecb8ab847dbd9711200520c085270d1719f6a80d6b7ed6b23
+PS3 Server/wads/online_tu1_mp_polish.wad	27620	deacf8be33196b4760cae6611816e54a4ea60bff797a3fc0e3ecbff16b99c7f4
+PS3 Server/wads/online_tu1_mp_portuguese.wad	27488	37358b8d8b8c39c62f8baaa69ccb43da9679466c01eda4bf2d25ddb5a5a81e51
+PS3 Server/wads/online_tu1_mp_russian.wad	27611	328be604bd793927c7025978c6d78f811d82e6c9fbb48b75dfe29556e2b2c6dc
+PS3 Server/wads/online_tu1_mp_spanish.wad	27468	83361adfd2a29a1a8dfb78628fdaded61b0db2891a1000be59366e6bc246920a
+PS3 Server/wads/online_tu1_sp_english.wad	2296	9421b1e1f4f9787b894360861ec094b775073eb0417d963b9bb36a5622943a07
+PS3 Server/wads/online_tu1_sp_french.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu1_sp_fulljap.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu1_sp_german.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu1_sp_italian.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu1_sp_japanese.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu1_sp_mexicanspanish.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu1_sp_polish.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu1_sp_portuguese.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu1_sp_russian.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu1_sp_spanish.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu1_zm_english.wad	6399	93254e1b46eccfcd2798b34a82fa068d285395a6c6edc40f6134b9f9ea7a9406
+PS3 Server/wads/online_tu1_zm_french.wad	6399	93254e1b46eccfcd2798b34a82fa068d285395a6c6edc40f6134b9f9ea7a9406
+PS3 Server/wads/online_tu1_zm_fulljap.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu1_zm_german.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu1_zm_italian.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu1_zm_japanese.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu1_zm_mexicanspanish.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu1_zm_polish.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu1_zm_portuguese.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu1_zm_russian.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu1_zm_spanish.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu2_mp_english.wad	27436	44281b29937153688f69fb6371c1e6ebb5a657ce11be3a47c17980b8b4140d09
+PS3 Server/wads/online_tu2_mp_french.wad	27506	1cbe7e49ca93a96dc7a26796dcd430323ef1ae4c965b3c37d9ada8e7e0cda7af
+PS3 Server/wads/online_tu2_mp_fulljap.wad	27565	4e7cec6832489067395e76fbc00e840e7aa80070119bec2de7245409dbdda450
+PS3 Server/wads/online_tu2_mp_german.wad	27506	9e9e7925dabc5fea37a188801fbe7122d7449b04f065e5707ec53a32cb01992a
+PS3 Server/wads/online_tu2_mp_italian.wad	27497	5c45629d2d640d21e6cf71afb0a4f5d2ef3b8542a1e0030f5c36c89d28a1785e
+PS3 Server/wads/online_tu2_mp_japanese.wad	27565	446167cb2ac573d1e0b67c3e4440cd990634e7e5860172039dfbc0d0a49aa599
+PS3 Server/wads/online_tu2_mp_mexicanspanish.wad	27509	007348552114bafecb8ab847dbd9711200520c085270d1719f6a80d6b7ed6b23
+PS3 Server/wads/online_tu2_mp_polish.wad	27620	deacf8be33196b4760cae6611816e54a4ea60bff797a3fc0e3ecbff16b99c7f4
+PS3 Server/wads/online_tu2_mp_portuguese.wad	27488	37358b8d8b8c39c62f8baaa69ccb43da9679466c01eda4bf2d25ddb5a5a81e51
+PS3 Server/wads/online_tu2_mp_russian.wad	27611	328be604bd793927c7025978c6d78f811d82e6c9fbb48b75dfe29556e2b2c6dc
+PS3 Server/wads/online_tu2_mp_spanish.wad	27468	83361adfd2a29a1a8dfb78628fdaded61b0db2891a1000be59366e6bc246920a
+PS3 Server/wads/online_tu2_sp_english.wad	2296	9421b1e1f4f9787b894360861ec094b775073eb0417d963b9bb36a5622943a07
+PS3 Server/wads/online_tu2_sp_french.wad	2296	9421b1e1f4f9787b894360861ec094b775073eb0417d963b9bb36a5622943a07
+PS3 Server/wads/online_tu2_sp_fulljap.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu2_sp_german.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu2_sp_italian.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu2_sp_japanese.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu2_sp_mexicanspanish.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu2_sp_polish.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu2_sp_portuguese.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu2_sp_russian.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu2_sp_spanish.wad	2296	8327eb3b1393f913bf2acc4696498834dfd04fcdb3bde2c6ca5853ff02f9c43d
+PS3 Server/wads/online_tu2_zm_english.wad	6399	93254e1b46eccfcd2798b34a82fa068d285395a6c6edc40f6134b9f9ea7a9406
+PS3 Server/wads/online_tu2_zm_french.wad	6399	93254e1b46eccfcd2798b34a82fa068d285395a6c6edc40f6134b9f9ea7a9406
+PS3 Server/wads/online_tu2_zm_fulljap.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu2_zm_german.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu2_zm_italian.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu2_zm_japanese.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu2_zm_mexicanspanish.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu2_zm_polish.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu2_zm_portuguese.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu2_zm_russian.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu2_zm_spanish.wad	6399	b100d10f05e290ccb221117aaf3e06bf05342c2e25857bd3081cb43e7cf8c1dc
+PS3 Server/wads/online_tu5_mp_english.wad	29923	c6aebd55585038e9b1668c5a4f193a993137d7e08868911af013bc63e1b30203
+PS3 Server/wads/online_tu5_mp_french.wad	29904	9a2366628153df717f791ca359560c12233020457828e373463b75ed8ac952e1
+PS3 Server/wads/online_tu5_mp_fulljap.wad	29859	ece2825f3fcfc5f85485cad46d6cfae109a33c8f36965022bca1144a8ec2cd78
+PS3 Server/wads/online_tu5_mp_german.wad	29881	8d041ef0826419ca8243834f1367cb4dafdeda06526148931ec1028e088ce685
+PS3 Server/wads/online_tu5_mp_italian.wad	29893	a2b41288a0cf3949c55602a5a94bfb9be921982498280dd1a8b1b2349a3f5aae
+PS3 Server/wads/online_tu5_mp_japanese.wad	29786	992784f77d8fe63de27838d87f948f2243052a7f3fefd2a5d2b5dad418d85fbd
+PS3 Server/wads/online_tu5_mp_mexicanspanish.wad	29803	a8d2659fb989a2df6967ff78d9180610806365e037e410d78609c9e7fcb2199e
+PS3 Server/wads/online_tu5_mp_polish.wad	29878	f2a51378bc9b3e3607e231160a5ba13cfac2588a32877267ff55d585640023fd
+PS3 Server/wads/online_tu5_mp_portuguese.wad	29970	3916406b6881f59be2d1c4c4efccbf08e0168c97a1beb535f1eae753307078c1
+PS3 Server/wads/online_tu5_mp_russian.wad	29920	aa481f6b597cdd7799e578f548ab687d4b01f3da19c690ba1f77c805b442d4dd
+PS3 Server/wads/online_tu5_mp_spanish.wad	29894	b1da8e99ad232c756015211584702edc16562ec9ecd9d412a6e16fd6ead2bec4
+PS3 Server/wads/online_tu5_sp_english.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu5_sp_french.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu5_sp_fulljap.wad	2296	e77fdf821e3ee8866d761965ffa412682d31b825288406f531747fc4f4366891
+PS3 Server/wads/online_tu5_sp_german.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu5_sp_italian.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu5_sp_japanese.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu5_sp_mexicanspanish.wad	2296	e77fdf821e3ee8866d761965ffa412682d31b825288406f531747fc4f4366891
+PS3 Server/wads/online_tu5_sp_polish.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu5_sp_portuguese.wad	2296	e77fdf821e3ee8866d761965ffa412682d31b825288406f531747fc4f4366891
+PS3 Server/wads/online_tu5_sp_russian.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu5_sp_spanish.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu5_zm_english.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu5_zm_french.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu5_zm_fulljap.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu5_zm_german.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu5_zm_italian.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu5_zm_japanese.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu5_zm_mexicanspanish.wad	6406	b6aa5123441e88b65d4aeb66009ae5732db027837b1be5e6c395fedd002ef343
+PS3 Server/wads/online_tu5_zm_polish.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu5_zm_portuguese.wad	6406	b6aa5123441e88b65d4aeb66009ae5732db027837b1be5e6c395fedd002ef343
+PS3 Server/wads/online_tu5_zm_russian.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu5_zm_spanish.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu6_mp_english.wad	29923	c6aebd55585038e9b1668c5a4f193a993137d7e08868911af013bc63e1b30203
+PS3 Server/wads/online_tu6_mp_french.wad	29904	9a2366628153df717f791ca359560c12233020457828e373463b75ed8ac952e1
+PS3 Server/wads/online_tu6_mp_fulljap.wad	29859	ece2825f3fcfc5f85485cad46d6cfae109a33c8f36965022bca1144a8ec2cd78
+PS3 Server/wads/online_tu6_mp_german.wad	29881	8d041ef0826419ca8243834f1367cb4dafdeda06526148931ec1028e088ce685
+PS3 Server/wads/online_tu6_mp_italian.wad	29893	a2b41288a0cf3949c55602a5a94bfb9be921982498280dd1a8b1b2349a3f5aae
+PS3 Server/wads/online_tu6_mp_japanese.wad	29786	992784f77d8fe63de27838d87f948f2243052a7f3fefd2a5d2b5dad418d85fbd
+PS3 Server/wads/online_tu6_mp_mexicanspanish.wad	29803	a8d2659fb989a2df6967ff78d9180610806365e037e410d78609c9e7fcb2199e
+PS3 Server/wads/online_tu6_mp_polish.wad	29878	f2a51378bc9b3e3607e231160a5ba13cfac2588a32877267ff55d585640023fd
+PS3 Server/wads/online_tu6_mp_portuguese.wad	29970	3916406b6881f59be2d1c4c4efccbf08e0168c97a1beb535f1eae753307078c1
+PS3 Server/wads/online_tu6_mp_russian.wad	29920	aa481f6b597cdd7799e578f548ab687d4b01f3da19c690ba1f77c805b442d4dd
+PS3 Server/wads/online_tu6_mp_spanish.wad	29894	b1da8e99ad232c756015211584702edc16562ec9ecd9d412a6e16fd6ead2bec4
+PS3 Server/wads/online_tu6_sp_english.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu6_sp_french.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu6_sp_fulljap.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu6_sp_german.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu6_sp_italian.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu6_sp_japanese.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu6_sp_mexicanspanish.wad	2296	e77fdf821e3ee8866d761965ffa412682d31b825288406f531747fc4f4366891
+PS3 Server/wads/online_tu6_sp_polish.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu6_sp_portuguese.wad	2296	e77fdf821e3ee8866d761965ffa412682d31b825288406f531747fc4f4366891
+PS3 Server/wads/online_tu6_sp_russian.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu6_sp_spanish.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu6_zm_english.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu6_zm_french.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu6_zm_fulljap.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu6_zm_german.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu6_zm_italian.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu6_zm_japanese.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu6_zm_mexicanspanish.wad	6406	b6aa5123441e88b65d4aeb66009ae5732db027837b1be5e6c395fedd002ef343
+PS3 Server/wads/online_tu6_zm_polish.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu6_zm_portuguese.wad	6406	b6aa5123441e88b65d4aeb66009ae5732db027837b1be5e6c395fedd002ef343
+PS3 Server/wads/online_tu6_zm_russian.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu6_zm_spanish.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu7_mp_english.wad	29923	c6aebd55585038e9b1668c5a4f193a993137d7e08868911af013bc63e1b30203
+PS3 Server/wads/online_tu7_mp_french.wad	29904	9a2366628153df717f791ca359560c12233020457828e373463b75ed8ac952e1
+PS3 Server/wads/online_tu7_mp_fulljap.wad	29859	ece2825f3fcfc5f85485cad46d6cfae109a33c8f36965022bca1144a8ec2cd78
+PS3 Server/wads/online_tu7_mp_german.wad	29881	8d041ef0826419ca8243834f1367cb4dafdeda06526148931ec1028e088ce685
+PS3 Server/wads/online_tu7_mp_italian.wad	29893	a2b41288a0cf3949c55602a5a94bfb9be921982498280dd1a8b1b2349a3f5aae
+PS3 Server/wads/online_tu7_mp_japanese.wad	29786	992784f77d8fe63de27838d87f948f2243052a7f3fefd2a5d2b5dad418d85fbd
+PS3 Server/wads/online_tu7_mp_mexicanspanish.wad	29803	a8d2659fb989a2df6967ff78d9180610806365e037e410d78609c9e7fcb2199e
+PS3 Server/wads/online_tu7_mp_polish.wad	29878	f2a51378bc9b3e3607e231160a5ba13cfac2588a32877267ff55d585640023fd
+PS3 Server/wads/online_tu7_mp_portuguese.wad	29970	0073ac5cc701fd04532c964aad0fe014cc8fe304e7102c21940ea762bfab80b5
+PS3 Server/wads/online_tu7_mp_russian.wad	29920	aa481f6b597cdd7799e578f548ab687d4b01f3da19c690ba1f77c805b442d4dd
+PS3 Server/wads/online_tu7_mp_spanish.wad	29894	505a8f3a4255559c9cb3263584344f04450066360037cfeddeadf09b4b12a4fb
+PS3 Server/wads/online_tu7_sp_english.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu7_sp_french.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu7_sp_fulljap.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu7_sp_german.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu7_sp_italian.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu7_sp_japanese.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu7_sp_mexicanspanish.wad	2296	e77fdf821e3ee8866d761965ffa412682d31b825288406f531747fc4f4366891
+PS3 Server/wads/online_tu7_sp_polish.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu7_sp_portuguese.wad	2296	e77fdf821e3ee8866d761965ffa412682d31b825288406f531747fc4f4366891
+PS3 Server/wads/online_tu7_sp_russian.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu7_sp_spanish.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu7_zm_english.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu7_zm_french.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu7_zm_fulljap.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu7_zm_german.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu7_zm_italian.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu7_zm_japanese.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu7_zm_mexicanspanish.wad	6406	b6aa5123441e88b65d4aeb66009ae5732db027837b1be5e6c395fedd002ef343
+PS3 Server/wads/online_tu7_zm_polish.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu7_zm_portuguese.wad	6406	b6aa5123441e88b65d4aeb66009ae5732db027837b1be5e6c395fedd002ef343
+PS3 Server/wads/online_tu7_zm_russian.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu7_zm_spanish.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu8_mp_english.wad	29923	c6aebd55585038e9b1668c5a4f193a993137d7e08868911af013bc63e1b30203
+PS3 Server/wads/online_tu8_mp_french.wad	29904	9a2366628153df717f791ca359560c12233020457828e373463b75ed8ac952e1
+PS3 Server/wads/online_tu8_mp_fulljap.wad	29859	ece2825f3fcfc5f85485cad46d6cfae109a33c8f36965022bca1144a8ec2cd78
+PS3 Server/wads/online_tu8_mp_german.wad	29881	8d041ef0826419ca8243834f1367cb4dafdeda06526148931ec1028e088ce685
+PS3 Server/wads/online_tu8_mp_italian.wad	29893	a2b41288a0cf3949c55602a5a94bfb9be921982498280dd1a8b1b2349a3f5aae
+PS3 Server/wads/online_tu8_mp_japanese.wad	29786	992784f77d8fe63de27838d87f948f2243052a7f3fefd2a5d2b5dad418d85fbd
+PS3 Server/wads/online_tu8_mp_mexicanspanish.wad	29803	a8d2659fb989a2df6967ff78d9180610806365e037e410d78609c9e7fcb2199e
+PS3 Server/wads/online_tu8_mp_polish.wad	29878	f2a51378bc9b3e3607e231160a5ba13cfac2588a32877267ff55d585640023fd
+PS3 Server/wads/online_tu8_mp_portuguese.wad	29970	0073ac5cc701fd04532c964aad0fe014cc8fe304e7102c21940ea762bfab80b5
+PS3 Server/wads/online_tu8_mp_russian.wad	29920	aa481f6b597cdd7799e578f548ab687d4b01f3da19c690ba1f77c805b442d4dd
+PS3 Server/wads/online_tu8_mp_spanish.wad	29894	505a8f3a4255559c9cb3263584344f04450066360037cfeddeadf09b4b12a4fb
+PS3 Server/wads/online_tu8_sp_english.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu8_sp_french.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu8_sp_fulljap.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu8_sp_german.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu8_sp_italian.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu8_sp_japanese.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu8_sp_mexicanspanish.wad	2296	e77fdf821e3ee8866d761965ffa412682d31b825288406f531747fc4f4366891
+PS3 Server/wads/online_tu8_sp_polish.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu8_sp_portuguese.wad	2296	e77fdf821e3ee8866d761965ffa412682d31b825288406f531747fc4f4366891
+PS3 Server/wads/online_tu8_sp_russian.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu8_sp_spanish.wad	2296	0c43ff454b54cd58b7e97182f29bdd609b8f78b265fe61ab39776ee0416df88c
+PS3 Server/wads/online_tu8_zm_english.wad	6406	4e72d485de919ec6c5f3cc6538e9fbc977bad42d5c1e5a0e3fb9fa3de1467c7b
+PS3 Server/wads/online_tu8_zm_french.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu8_zm_fulljap.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu8_zm_german.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu8_zm_italian.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu8_zm_japanese.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu8_zm_mexicanspanish.wad	6406	b6aa5123441e88b65d4aeb66009ae5732db027837b1be5e6c395fedd002ef343
+PS3 Server/wads/online_tu8_zm_polish.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu8_zm_portuguese.wad	6406	b6aa5123441e88b65d4aeb66009ae5732db027837b1be5e6c395fedd002ef343
+PS3 Server/wads/online_tu8_zm_russian.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/wads/online_tu8_zm_spanish.wad	6406	d0ddfdce39e969363de80daebbd9e26dfc0300cc6405747faed7c156e984472f
+PS3 Server/zone/dedicated/code_post_gfx_1080_mp.ff	23360	-
+PS3 Server/zone/dedicated/code_post_gfx_720_mp.ff	20736	-
+PS3 Server/zone/dedicated/code_post_gfx_mp.ff	260928	-
+PS3 Server/zone/dedicated/code_pre_gfx_mp.ff	5888	-
+PS3 Server/zone/dedicated/common_mp.ff	22237632	-
+PS3 Server/zone/dedicated/common_patch_mp.ff	441216	-
+PS3 Server/zone/dedicated/dev.ff	38144	-
+PS3 Server/zone/dedicated/dev_mp.ff	36864	-
+PS3 Server/zone/dedicated/dev_zm.ff	35008	-
+PS3 Server/zone/dedicated/dlc0_load.ff	256	-
+PS3 Server/zone/dedicated/dlc0_load_mp.ff	256	-
+PS3 Server/zone/dedicated/dlc1_load_mp.ff	320	-
+PS3 Server/zone/dedicated/dlc2_load_mp.ff	192	-
+PS3 Server/zone/dedicated/dlczm0_load_zm.ff	320	-
+PS3 Server/zone/dedicated/en_patch_loc_mp.ff	41536	-
+PS3 Server/zone/dedicated/en_patch_ui_loc_mp.ff	192	-
+PS3 Server/zone/dedicated/faction_cd_mp.ff	32960	-
+PS3 Server/zone/dedicated/faction_fbi_mp.ff	27008	-
+PS3 Server/zone/dedicated/faction_isa_mp.ff	30528	-
+PS3 Server/zone/dedicated/faction_multiteam_mp.ff	46144	-
+PS3 Server/zone/dedicated/faction_multiteam_snow_mp.ff	43008	-
+PS3 Server/zone/dedicated/faction_multiteam_snow_mp_loc.ff	192	-
+PS3 Server/zone/dedicated/faction_pla_mp.ff	27648	-
+PS3 Server/zone/dedicated/faction_pmc_mp.ff	27200	-
+PS3 Server/zone/dedicated/faction_pmc_snow_mp.ff	31744	-
+PS3 Server/zone/dedicated/faction_pmc_snow_mp_loc.ff	192	-
+PS3 Server/zone/dedicated/faction_seals_mp.ff	28096	-
+PS3 Server/zone/dedicated/faction_seals_snow_mp.ff	29248	-
+PS3 Server/zone/dedicated/faction_seals_snow_mp_loc.ff	192	-
+PS3 Server/zone/dedicated/ffotd_tu0_mp_146.ff	2816	8b506451a986666122c7ba4e7d033075ae766da10337df1fe673835e4846b046
+PS3 Server/zone/dedicated/ffotd_tu1_146.ff	512	b6b9d2d37fbe3e81862ac949967d1f286a558a841f97976c2833d4ef8c7fc2d5
+PS3 Server/zone/dedicated/ffotd_tu1_mp_146.ff	3840	6bd15240ed2ca45db83de7552bddbdfe11b2646dba825c539358da0245ca8ca8
+PS3 Server/zone/dedicated/ffotd_tu1_zm_146.ff	1664	0fe248310f70869d08d16760945171b02e7bbd08f8c3adaf6f880429e03aa3cb
+PS3 Server/zone/dedicated/ffotd_tu2_146.ff	448	bd629c0b1d97e0cea3ddefe9522ea476f0efb54367438e012661302417e5945d
+PS3 Server/zone/dedicated/ffotd_tu2_mp_146.ff	45888	b35e61d4ba3c8b55342808e7ba524181204ca995125f4102e1e2d09f94a5be90
+PS3 Server/zone/dedicated/ffotd_tu2_zm_146.ff	1728	fb708bb94bb6240a2252b1b605e0d3c18231747700f36b10e0a44616c8b84c0b
+PS3 Server/zone/dedicated/ffotd_tu3_mp_146.ff	128448	31c3d91734ae71c9e6bc1e6f406ec8f98ac766db47a93a94bd80ae76119c46e6
+PS3 Server/zone/dedicated/ffotd_tu4_mp_146.ff	3904	b469bfb56e345a354e514fa83d6310fd5f8d8ab1bed561457980e29aecf7ef53
+PS3 Server/zone/dedicated/ffotd_tu5_mp_146.ff	4032	3b32c5032a9e6d2bd3f0018b592d9822c04c2655b4a65296620b64b54ea48e28
+PS3 Server/zone/dedicated/ffotd_tu6_mp_146.ff	4224	d003c18d6a38e5371b0cbcbffa449299ffa0519edef2419e8881d736c5648b88
+PS3 Server/zone/dedicated/ffotd_tu7_146.ff	1536	59fe40b4f089420a9dbda85e2636ceca2e41f9de59d73a4208ef04a338d75e0b
+PS3 Server/zone/dedicated/ffotd_tu7_mp_146.ff	4480	1941e3530c82a90a7c94bb8ff337aba5de6a51b116ec33f9948f2429db7e0bac
+PS3 Server/zone/dedicated/ffotd_tu7_zm_146.ff	3072	11c12af0b5cd3577a77ecdae98475e35504bc4b26fa3b810d40814e7fb9e00bd
+PS3 Server/zone/dedicated/ffotd_tu8_mp_146.ff	4992	5228f0ee2d4f9ea8de222c629648e888dc5e59fac63d0743a5be839558c7445b
+PS3 Server/zone/dedicated/ffotdb_tu0_mp_146.ff	27584	7a678c46093e692bad09aa5a8db9b8b70afefe9957ed65b012108cc63040dcd4
+PS3 Server/zone/dedicated/frontend_patch.ff	5696	-
+PS3 Server/zone/dedicated/mp_carrier.ff	2773568	-
+PS3 Server/zone/dedicated/mp_concert.ff	849088	-
+PS3 Server/zone/dedicated/mp_concert_loc.ff	5696	-
+PS3 Server/zone/dedicated/mp_dockside.ff	2459520	-
+PS3 Server/zone/dedicated/mp_downhill.ff	4612544	-
+PS3 Server/zone/dedicated/mp_downhill_loc.ff	5696	-
+PS3 Server/zone/dedicated/mp_drone.ff	3567488	-
+PS3 Server/zone/dedicated/mp_express.ff	4148160	-
+PS3 Server/zone/dedicated/mp_hijacked.ff	3661184	-
+PS3 Server/zone/dedicated/mp_hydro.ff	3193728	-
+PS3 Server/zone/dedicated/mp_hydro_loc.ff	5696	-
+PS3 Server/zone/dedicated/mp_la.ff	4195712	-
+PS3 Server/zone/dedicated/mp_magma.ff	2871680	-
+PS3 Server/zone/dedicated/mp_magma_loc.ff	5696	-
+PS3 Server/zone/dedicated/mp_meltdown.ff	3701824	-
+PS3 Server/zone/dedicated/mp_mirage.ff	5223680	-
+PS3 Server/zone/dedicated/mp_mirage_loc.ff	5696	-
+PS3 Server/zone/dedicated/mp_nightclub.ff	4178368	-
+PS3 Server/zone/dedicated/mp_nuketown_2020.ff	4997184	-
+PS3 Server/zone/dedicated/mp_nuketown_2020_loc.ff	5696	-
+PS3 Server/zone/dedicated/mp_overflow.ff	3364352	-
+PS3 Server/zone/dedicated/mp_raid.ff	4048256	-
+PS3 Server/zone/dedicated/mp_skate.ff	4086784	-
+PS3 Server/zone/dedicated/mp_skate_loc.ff	5696	-
+PS3 Server/zone/dedicated/mp_slums.ff	2742720	-
+PS3 Server/zone/dedicated/mp_socotra.ff	5731520	-
+PS3 Server/zone/dedicated/mp_studio.ff	3801216	-
+PS3 Server/zone/dedicated/mp_studio_loc.ff	5696	-
+PS3 Server/zone/dedicated/mp_turbine.ff	4678400	-
+PS3 Server/zone/dedicated/mp_vertigo.ff	1006592	-
+PS3 Server/zone/dedicated/mp_vertigo_loc.ff	5696	-
+PS3 Server/zone/dedicated/mp_village.ff	3597248	-
+PS3 Server/zone/dedicated/patch.ff	2601984	-
+PS3 Server/zone/dedicated/patch_loc.ff	181696	-
+PS3 Server/zone/dedicated/patch_loc_mp.ff	41664	-
+PS3 Server/zone/dedicated/patch_loc_zm.ff	30976	-
+PS3 Server/zone/dedicated/patch_mp.ff	2625984	-
+PS3 Server/zone/dedicated/patch_ui_loc_mp.ff	192	-
+PS3 Server/zone/dedicated/patch_ui_mp.ff	1021760	-
+PS3 Server/zone/dedicated/patch_ui_zm.ff	215552	-
+PS3 Server/zone/dedicated/patch_zm.ff	1824320	-
+PS3 Server/zone/dedicated/scriptgdb.clump	20567331	-
+PS3 Server/zone/dedicated/scriptsrc.clump	53653651	-
+PS3 Server/zone/dedicated/sv_ffotd_tu0_mp_146.ff	2816	d78529b4b9eadd4a52b555b5ff9b2cbf0750cbbd33058285bcb5588957aef9d5
+PS3 Server/zone/dedicated/sv_ffotd_tu1_mp_146.ff	3712	bcc854188a677fd41d024d389a8619aca81e04f2c5f9a3f22dc85a33e21dfe41
+PS3 Server/zone/dedicated/sv_ffotd_tu2_mp_146.ff	54144	251114d634e468c5347e190bd951133a285b8280577adc8968de0a7ce74d3fbf
+PS3 Server/zone/dedicated/sv_ffotd_tu3_mp_146.ff	85312	9acbffb60869ea15e1a837f71178c4658b1ab6d24d89ab96117dd175b5d7ffc9
+PS3 Server/zone/dedicated/sv_ffotd_tu4_mp_146.ff	3776	4cb93c474b4c14acc4fea779e169b8b40cb7b89cfff6dad376cba0da078aeeb9
+PS3 Server/zone/dedicated/sv_ffotd_tu5_mp_146.ff	3968	4822650f356c3575f6d11476c771278aecfff8f3380be8f050dd7cffc0da8bac
+PS3 Server/zone/dedicated/sv_ffotd_tu6_mp_146.ff	4160	c210c05291a18250541caf5e66f3accbf3fdb24a868f38f51ac5ac491ba7a414
+PS3 Server/zone/dedicated/sv_ffotd_tu7_mp_146.ff	4352	61d13415f6a33965bb05a9e3f7c636398f3ed6a3b3b8718052664e84f5c2bba9
+PS3 Server/zone/dedicated/sv_ffotd_tu8_mp_146.ff	4352	18f32709c846d7daba05d187299084abed6f854c4c3a6fda7737235139a7fab8
+PS3 Server/zone/dedicated/sv_ffotdb_tu0_mp_146.ff	27584	4eccb059dd2b09a9e6dfe34c067b5bdeeaba5eb5053afcd77006ae2ad1cfc8f2
+PS3 Server/zone/dedicated/ui_mp.ff	9920	-
+PS3 Server/zone/dedicated/zm_prison.ff	15952384	-
+PS3 Server/zone/dedicated/zm_prison_loc.ff	5696	-
+PS3 Server/zone/dedicated/zm_prison_patch.ff	153728	-
+PS3 Server/zone/dedicated/zm_tomb.ff	15010496	-
+PS3 Server/zone/dedicated/zm_tomb_loc.ff	5696	-
+WiiU Server/CoDMPServer_WIIU.exe	13461504	-
+WiiU Server/CoDMPServer_WIIU.pdb	47827968	-
+WiiU Server/CoDMPServer_s_WIIU.exe	11136000	-
+WiiU Server/CoDMPServer_s_WIIU.pdb	33770496	-
+WiiU Server/binkw32.dll	215040	-
+WiiU Server/identities/wiiuinstance5/main/missingasset.csv	460	-
+WiiU Server/identities/wiiuinstance5/players/config_mp.cfg	4637	-
+WiiU Server/steam_api.dll	120616	-
+WiiU Server/wads/online_tu2_mp_english.wad	27429	61f94aa65ea5f1977d2eda489d79a2452bf74a51742a3d9b7a1137a5160eec33
+WiiU Server/wads/online_tu2_mp_french.wad	27499	c8ff1bc389da1314383ac7cfdbe814242a38d606cda2d23f73cdf7295079ad54
+WiiU Server/wads/online_tu2_mp_fulljap.wad	27558	0aba72c9cb23c081a91f7b5ad8874000de0ca658325346af607678d704b34499
+WiiU Server/wads/online_tu2_mp_german.wad	27499	b26ad80d9a76c9166d9465a8f1dbcb0b75fbacc3bd6bb4b487913c2a90ae659f
+WiiU Server/wads/online_tu2_mp_italian.wad	27490	886b1896a92e70fbd4eaaf818e536f0ab27f8f98fa980938b6688cb630edc52f
+WiiU Server/wads/online_tu2_mp_spanish.wad	27461	7f1f499f56a29b89782ff3ff1ec8665a1cda5109453a4abe77b0a05d845c182a
+WiiU Server/wads/online_tu2_sp_english.wad	2296	847ff11d23d3584d1ab0ce71c9f5f7081fc756a0ddb44aeff15a5f860a80a043
+WiiU Server/wads/online_tu2_sp_french.wad	2296	847ff11d23d3584d1ab0ce71c9f5f7081fc756a0ddb44aeff15a5f860a80a043
+WiiU Server/wads/online_tu2_sp_fulljap.wad	2296	b831f2d3b5551f449c3ab74f3f62479329854dc2a0cf01d070aa390bf9777c89
+WiiU Server/wads/online_tu2_sp_german.wad	2296	847ff11d23d3584d1ab0ce71c9f5f7081fc756a0ddb44aeff15a5f860a80a043
+WiiU Server/wads/online_tu2_sp_italian.wad	2296	847ff11d23d3584d1ab0ce71c9f5f7081fc756a0ddb44aeff15a5f860a80a043
+WiiU Server/wads/online_tu2_sp_spanish.wad	2296	847ff11d23d3584d1ab0ce71c9f5f7081fc756a0ddb44aeff15a5f860a80a043
+WiiU Server/wads/online_tu2_zm_english.wad	6406	5ebdd68e28d34341913447a5b684e2da0eccf593307d09a3b9a590b49517a4d0
+WiiU Server/wads/online_tu2_zm_french.wad	6406	5ebdd68e28d34341913447a5b684e2da0eccf593307d09a3b9a590b49517a4d0
+WiiU Server/wads/online_tu2_zm_fulljap.wad	6406	5ebdd68e28d34341913447a5b684e2da0eccf593307d09a3b9a590b49517a4d0
+WiiU Server/wads/online_tu2_zm_german.wad	6406	5ebdd68e28d34341913447a5b684e2da0eccf593307d09a3b9a590b49517a4d0
+WiiU Server/wads/online_tu2_zm_italian.wad	6406	5ebdd68e28d34341913447a5b684e2da0eccf593307d09a3b9a590b49517a4d0
+WiiU Server/wads/online_tu2_zm_spanish.wad	6406	5ebdd68e28d34341913447a5b684e2da0eccf593307d09a3b9a590b49517a4d0
+WiiU Server/wads/online_tu3_mp_english.wad	27429	61f94aa65ea5f1977d2eda489d79a2452bf74a51742a3d9b7a1137a5160eec33
+WiiU Server/wads/online_tu3_mp_french.wad	27499	c8ff1bc389da1314383ac7cfdbe814242a38d606cda2d23f73cdf7295079ad54
+WiiU Server/wads/online_tu3_mp_fulljap.wad	27558	0aba72c9cb23c081a91f7b5ad8874000de0ca658325346af607678d704b34499
+WiiU Server/wads/online_tu3_mp_german.wad	27499	b26ad80d9a76c9166d9465a8f1dbcb0b75fbacc3bd6bb4b487913c2a90ae659f
+WiiU Server/wads/online_tu3_mp_italian.wad	27490	886b1896a92e70fbd4eaaf818e536f0ab27f8f98fa980938b6688cb630edc52f
+WiiU Server/wads/online_tu3_mp_spanish.wad	27461	7f1f499f56a29b89782ff3ff1ec8665a1cda5109453a4abe77b0a05d845c182a
+WiiU Server/wads/online_tu3_sp_english.wad	2296	847ff11d23d3584d1ab0ce71c9f5f7081fc756a0ddb44aeff15a5f860a80a043
+WiiU Server/wads/online_tu3_sp_french.wad	2296	847ff11d23d3584d1ab0ce71c9f5f7081fc756a0ddb44aeff15a5f860a80a043
+WiiU Server/wads/online_tu3_sp_fulljap.wad	2296	847ff11d23d3584d1ab0ce71c9f5f7081fc756a0ddb44aeff15a5f860a80a043
+WiiU Server/wads/online_tu3_sp_german.wad	2296	847ff11d23d3584d1ab0ce71c9f5f7081fc756a0ddb44aeff15a5f860a80a043
+WiiU Server/wads/online_tu3_sp_italian.wad	2296	847ff11d23d3584d1ab0ce71c9f5f7081fc756a0ddb44aeff15a5f860a80a043
+WiiU Server/wads/online_tu3_sp_spanish.wad	2296	847ff11d23d3584d1ab0ce71c9f5f7081fc756a0ddb44aeff15a5f860a80a043
+WiiU Server/wads/online_tu3_zm_english.wad	6406	5ebdd68e28d34341913447a5b684e2da0eccf593307d09a3b9a590b49517a4d0
+WiiU Server/wads/online_tu3_zm_french.wad	6406	5ebdd68e28d34341913447a5b684e2da0eccf593307d09a3b9a590b49517a4d0
+WiiU Server/wads/online_tu3_zm_fulljap.wad	6406	5ebdd68e28d34341913447a5b684e2da0eccf593307d09a3b9a590b49517a4d0
+WiiU Server/wads/online_tu3_zm_german.wad	6406	5ebdd68e28d34341913447a5b684e2da0eccf593307d09a3b9a590b49517a4d0
+WiiU Server/wads/online_tu3_zm_italian.wad	6406	5ebdd68e28d34341913447a5b684e2da0eccf593307d09a3b9a590b49517a4d0
+WiiU Server/wads/online_tu3_zm_spanish.wad	6406	5ebdd68e28d34341913447a5b684e2da0eccf593307d09a3b9a590b49517a4d0
+WiiU Server/zone/dedicated/code_post_gfx.ff	75392	-
+WiiU Server/zone/dedicated/code_post_gfx_1080.ff	25216	-
+WiiU Server/zone/dedicated/code_post_gfx_1080_mp.ff	25216	-
+WiiU Server/zone/dedicated/code_post_gfx_1080_zm.ff	25216	-
+WiiU Server/zone/dedicated/code_post_gfx_720.ff	23104	-
+WiiU Server/zone/dedicated/code_post_gfx_720_mp.ff	23104	-
+WiiU Server/zone/dedicated/code_post_gfx_720_zm.ff	23104	-
+WiiU Server/zone/dedicated/code_post_gfx_mp.ff	258944	-
+WiiU Server/zone/dedicated/code_post_gfx_zm.ff	232448	-
+WiiU Server/zone/dedicated/code_pre_gfx.ff	5632	-
+WiiU Server/zone/dedicated/code_pre_gfx_mp.ff	6784	-
+WiiU Server/zone/dedicated/code_pre_gfx_zm.ff	6848	-
+WiiU Server/zone/dedicated/common.ff	20894656	-
+WiiU Server/zone/dedicated/common_mp.ff	22696064	-
+WiiU Server/zone/dedicated/common_patch_mp.ff	176768	-
+WiiU Server/zone/dedicated/common_zm.ff	9573632	-
+WiiU Server/zone/dedicated/dev.ff	43648	-
+WiiU Server/zone/dedicated/dev_mp.ff	42304	-
+WiiU Server/zone/dedicated/dev_zm.ff	40704	-
+WiiU Server/zone/dedicated/dlc0_load_mp.ff	256	-
+WiiU Server/zone/dedicated/dlc1_load_zm.ff	320	-
+WiiU Server/zone/dedicated/dlczm0_load_zm.ff	320	-
+WiiU Server/zone/dedicated/faction_cd_mp.ff	33856	-
+WiiU Server/zone/dedicated/faction_fbi_mp.ff	27776	-
+WiiU Server/zone/dedicated/faction_isa_mp.ff	31296	-
+WiiU Server/zone/dedicated/faction_multiteam_mp.ff	47680	-
+WiiU Server/zone/dedicated/faction_pla_mp.ff	28352	-
+WiiU Server/zone/dedicated/faction_pmc_mp.ff	27968	-
+WiiU Server/zone/dedicated/faction_seals_mp.ff	28864	-
+WiiU Server/zone/dedicated/ffotd_tu0_148.ff	320	b74b4eb3713599a26109a06d2f2bf53117ab5b6cf6f29260fbcf6989c13b78aa
+WiiU Server/zone/dedicated/ffotd_tu0_mp_148.ff	2816	fba26c191e7ed4e6d489445bc5e9fb129936bd47303416f8f57040e6334f1bf1
+WiiU Server/zone/dedicated/ffotd_tu0_zm_148.ff	1600	d200538dc3e2ef14f5516fc46749877e75f99f4477ba7a1c4029407cfb21bf9a
+WiiU Server/zone/dedicated/ffotd_tu1_148.ff	320	2b7bda37e50e67a45a9329f04fc2c66523934096b3290ea5810df42269b32e3f
+WiiU Server/zone/dedicated/ffotd_tu1_mp_148.ff	2880	f5c03608ba65888514943c6a9bd72f2ae47323f51019e36a26d0d6957b08a24b
+WiiU Server/zone/dedicated/ffotd_tu1_zm_148.ff	1664	4217ba111c6c7eec16a69dbc06e82b732f2a0fbe828408d25017471c0878cdbb
+WiiU Server/zone/dedicated/ffotd_tu2_148.ff	320	a0c61c079097a58cc9de55db142cff3a2bc5b9d703940cd7aaba3cbe292154b0
+WiiU Server/zone/dedicated/ffotd_tu2_mp_148.ff	25216	5e1d0dc411c2200914a43caf96d8ba48c312024f0a315287ddf871644c2a63a2
+WiiU Server/zone/dedicated/ffotd_tu2_zm_148.ff	51584	50aef8565521aa97e0b314f02c8a851a1174ff28d92ba324e2bb78702029f3be
+WiiU Server/zone/dedicated/ffotd_tu3_148.ff	320	a6c8b86aa3657eea01e8da67e1afce7146b66ae3cd538a59bd009dd3a70cb775
+WiiU Server/zone/dedicated/ffotd_tu3_mp_148.ff	2880	3f95485e29279a6915d3fd9d36a79664fc97f58181cf2249177666adade8daf4
+WiiU Server/zone/dedicated/ffotd_tu3_zm_148.ff	1664	35729676376248cee3386d5141f09b1466b5f4d36110a28d6be6dd1c8da7a42f
+WiiU Server/zone/dedicated/frontend.ff	8047232	-
+WiiU Server/zone/dedicated/frontend_gump_sf_a.ff	17809792	-
+WiiU Server/zone/dedicated/frontend_patch.ff	5696	-
+WiiU Server/zone/dedicated/mp_carrier.ff	2953856	-
+WiiU Server/zone/dedicated/mp_courtyard.ff	925568	-
+WiiU Server/zone/dedicated/mp_dockside.ff	2669120	-
+WiiU Server/zone/dedicated/mp_downhill.ff	3016320	-
+WiiU Server/zone/dedicated/mp_drone.ff	3852032	-
+WiiU Server/zone/dedicated/mp_express.ff	4431936	-
+WiiU Server/zone/dedicated/mp_firingrange.ff	1913792	-
+WiiU Server/zone/dedicated/mp_hijacked.ff	3891712	-
+WiiU Server/zone/dedicated/mp_hydro.ff	1419776	-
+WiiU Server/zone/dedicated/mp_la.ff	4455552	-
+WiiU Server/zone/dedicated/mp_lockdown.ff	782016	-
+WiiU Server/zone/dedicated/mp_meltdown.ff	3976512	-
+WiiU Server/zone/dedicated/mp_mirage.ff	3814272	-
+WiiU Server/zone/dedicated/mp_mountain.ff	2698944	-
+WiiU Server/zone/dedicated/mp_nightclub.ff	4449600	-
+WiiU Server/zone/dedicated/mp_nuketown_2020.ff	7595008	-
+WiiU Server/zone/dedicated/mp_nuketown_2020_loc.ff	5696	-
+WiiU Server/zone/dedicated/mp_overflow.ff	3632448	-
+WiiU Server/zone/dedicated/mp_raid.ff	4251712	-
+WiiU Server/zone/dedicated/mp_skate.ff	1373184	-
+WiiU Server/zone/dedicated/mp_slums.ff	2931328	-
+WiiU Server/zone/dedicated/mp_socotra.ff	6053056	-
+WiiU Server/zone/dedicated/mp_turbine.ff	4861888	-
+WiiU Server/zone/dedicated/mp_vertigo.ff	138240	-
+WiiU Server/zone/dedicated/mp_village.ff	3853952	-
+WiiU Server/zone/dedicated/mp_warmuseum.ff	1293312	-
+WiiU Server/zone/dedicated/patch.ff	2842112	-
+WiiU Server/zone/dedicated/patch_loc.ff	204096	-
+WiiU Server/zone/dedicated/patch_loc_mp.ff	41472	-
+WiiU Server/zone/dedicated/patch_loc_zm.ff	36352	-
+WiiU Server/zone/dedicated/patch_mp.ff	2733888	-
+WiiU Server/zone/dedicated/patch_ui_loc_mp.ff	192	-
+WiiU Server/zone/dedicated/patch_ui_mp.ff	1139328	-
+WiiU Server/zone/dedicated/patch_ui_zm.ff	259776	-
+WiiU Server/zone/dedicated/patch_zm.ff	2024320	-
+WiiU Server/zone/dedicated/sv_ffotd_tu0_mp_148.ff	2816	99aa2114cb607924ff0fd4367f071206c83194bd2b106d77396b83c6594a9021
+WiiU Server/zone/dedicated/sv_ffotd_tu1_mp_148.ff	2816	552bebf201dcb35bb43f36514d4b2cb23ca865f7ca38414f61c0d947aa24767f
+WiiU Server/zone/dedicated/sv_ffotd_tu2_mp_148.ff	55424	e44ed2d4e9c444793bda09840192b117265b26f5ae3fe38daf052f716b06905f
+WiiU Server/zone/dedicated/sv_ffotd_tu3_mp_148.ff	2816	7bac8b9d525d3b6d441b3c25629d5b4816ca9ed2a42ffe38d4136586906b49b3
+WiiU Server/zone/dedicated/ui_mp.ff	11456	-
+WiiU Server/zone/dedicated/weapon_attach_shared.ff	5760	-
+WiiU Server/zone/dedicated/weapons.ff	192	-
+Xbox 360 Server/CoDMPServer_XBOX.exe	13561856	-
+Xbox 360 Server/CoDMPServer_XBOX.pdb	48180224	-
+Xbox 360 Server/CoDMPServer_s_XBOX.exe	11248128	-
+Xbox 360 Server/CoDMPServer_s_XBOX.pdb	34032640	-
+Xbox 360 Server/binkw32.dll	215040	-
+Xbox 360 Server/steam_api.dll	120616	-
+Xbox 360 Server/wads/online_tu5_mp_english.wad	29866	4f486ea3412b04a0b527eb5c9fb712284efaa20e896b2e8a8fe40efb2aa5fbfd
+Xbox 360 Server/wads/online_tu5_mp_french.wad	29847	35b3ffd6e14a849fe53fa98458da56ee32214ad93c03635cc43157eed0c9c29d
+Xbox 360 Server/wads/online_tu5_mp_fulljap.wad	29802	f142b199ada3bae142cb5b34923ecc4660ea385daff93c7e35db571b3999f66b
+Xbox 360 Server/wads/online_tu5_mp_german.wad	29824	e1e6082a901f73dd001f977403d8e9f27748f6b7d92ac64c61a7152595f589ef
+Xbox 360 Server/wads/online_tu5_mp_italian.wad	29836	26941a1498271f681c453bac1bc3f5b76a82e19093d35dea06efe0a186b334e8
+Xbox 360 Server/wads/online_tu5_mp_japanese.wad	29729	fd6776bca927d70d8744674e305869316440022fa6997d4b11adfeae779d670f
+Xbox 360 Server/wads/online_tu5_mp_mexicanspanish.wad	29746	f3082b9ffef53005a5320a60878a4dbf84cdcf535cfcf7c5c4c61097fb2a8d11
+Xbox 360 Server/wads/online_tu5_mp_polish.wad	29821	0bcc01255d1ad41b46180e1af260f9620d4445d3aada66dc723184cb0d96fbb0
+Xbox 360 Server/wads/online_tu5_mp_portuguese.wad	29913	a0f4f84358c0bf78230eed7636d9009d1430e3eec319d24edbe5a946ced2e6c7
+Xbox 360 Server/wads/online_tu5_mp_russian.wad	29863	e08fed81baea880112d9ec401f6897e43d323fcbc4606fd70505880a1300ca2f
+Xbox 360 Server/wads/online_tu5_mp_spanish.wad	29837	272f71bcfaf81775432a4ec0a3ec41dec5877298c7e51f56128df18331de334a
+Xbox 360 Server/wads/online_tu5_sp_english.wad	2296	2e6061d254dc50cce5a1e6d3bede3420df31fb12afbe94ee108c3fc81ae46347
+Xbox 360 Server/wads/online_tu5_sp_french.wad	2296	2e6061d254dc50cce5a1e6d3bede3420df31fb12afbe94ee108c3fc81ae46347
+Xbox 360 Server/wads/online_tu5_sp_fulljap.wad	2296	01247e49746ad007cce3d8a88fe2810847c388aef9d4d7e50ecb18456d5993ae
+Xbox 360 Server/wads/online_tu5_sp_german.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu5_sp_italian.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu5_sp_japanese.wad	2296	01247e49746ad007cce3d8a88fe2810847c388aef9d4d7e50ecb18456d5993ae
+Xbox 360 Server/wads/online_tu5_sp_mexicanspanish.wad	2296	01247e49746ad007cce3d8a88fe2810847c388aef9d4d7e50ecb18456d5993ae
+Xbox 360 Server/wads/online_tu5_sp_polish.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu5_sp_portuguese.wad	2296	01247e49746ad007cce3d8a88fe2810847c388aef9d4d7e50ecb18456d5993ae
+Xbox 360 Server/wads/online_tu5_sp_russian.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu5_sp_spanish.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu5_zm_english.wad	6406	d7780bbbf7572a26367abd4dc052d3d4744ae75a5e7d8f75e0c00d9c376d9d0f
+Xbox 360 Server/wads/online_tu5_zm_french.wad	6406	d7780bbbf7572a26367abd4dc052d3d4744ae75a5e7d8f75e0c00d9c376d9d0f
+Xbox 360 Server/wads/online_tu5_zm_fulljap.wad	6406	03b04a8fbfeec531bc03cabf068809f15c20d943af43321855943aa9693b3dc3
+Xbox 360 Server/wads/online_tu5_zm_german.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu5_zm_italian.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu5_zm_japanese.wad	6406	03b04a8fbfeec531bc03cabf068809f15c20d943af43321855943aa9693b3dc3
+Xbox 360 Server/wads/online_tu5_zm_mexicanspanish.wad	6406	03b04a8fbfeec531bc03cabf068809f15c20d943af43321855943aa9693b3dc3
+Xbox 360 Server/wads/online_tu5_zm_polish.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu5_zm_portuguese.wad	6406	03b04a8fbfeec531bc03cabf068809f15c20d943af43321855943aa9693b3dc3
+Xbox 360 Server/wads/online_tu5_zm_russian.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu5_zm_spanish.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu6_mp_english.wad	29866	4f486ea3412b04a0b527eb5c9fb712284efaa20e896b2e8a8fe40efb2aa5fbfd
+Xbox 360 Server/wads/online_tu6_mp_french.wad	29847	35b3ffd6e14a849fe53fa98458da56ee32214ad93c03635cc43157eed0c9c29d
+Xbox 360 Server/wads/online_tu6_mp_fulljap.wad	29802	f142b199ada3bae142cb5b34923ecc4660ea385daff93c7e35db571b3999f66b
+Xbox 360 Server/wads/online_tu6_mp_german.wad	29824	e1e6082a901f73dd001f977403d8e9f27748f6b7d92ac64c61a7152595f589ef
+Xbox 360 Server/wads/online_tu6_mp_italian.wad	29836	26941a1498271f681c453bac1bc3f5b76a82e19093d35dea06efe0a186b334e8
+Xbox 360 Server/wads/online_tu6_mp_japanese.wad	29729	fd6776bca927d70d8744674e305869316440022fa6997d4b11adfeae779d670f
+Xbox 360 Server/wads/online_tu6_mp_mexicanspanish.wad	29746	f3082b9ffef53005a5320a60878a4dbf84cdcf535cfcf7c5c4c61097fb2a8d11
+Xbox 360 Server/wads/online_tu6_mp_polish.wad	29821	0bcc01255d1ad41b46180e1af260f9620d4445d3aada66dc723184cb0d96fbb0
+Xbox 360 Server/wads/online_tu6_mp_portuguese.wad	29913	a0f4f84358c0bf78230eed7636d9009d1430e3eec319d24edbe5a946ced2e6c7
+Xbox 360 Server/wads/online_tu6_mp_russian.wad	29863	e08fed81baea880112d9ec401f6897e43d323fcbc4606fd70505880a1300ca2f
+Xbox 360 Server/wads/online_tu6_mp_spanish.wad	29837	272f71bcfaf81775432a4ec0a3ec41dec5877298c7e51f56128df18331de334a
+Xbox 360 Server/wads/online_tu6_sp_english.wad	2296	2e6061d254dc50cce5a1e6d3bede3420df31fb12afbe94ee108c3fc81ae46347
+Xbox 360 Server/wads/online_tu6_sp_french.wad	2296	2e6061d254dc50cce5a1e6d3bede3420df31fb12afbe94ee108c3fc81ae46347
+Xbox 360 Server/wads/online_tu6_sp_fulljap.wad	2296	01247e49746ad007cce3d8a88fe2810847c388aef9d4d7e50ecb18456d5993ae
+Xbox 360 Server/wads/online_tu6_sp_german.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu6_sp_italian.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu6_sp_japanese.wad	2296	01247e49746ad007cce3d8a88fe2810847c388aef9d4d7e50ecb18456d5993ae
+Xbox 360 Server/wads/online_tu6_sp_mexicanspanish.wad	2296	01247e49746ad007cce3d8a88fe2810847c388aef9d4d7e50ecb18456d5993ae
+Xbox 360 Server/wads/online_tu6_sp_polish.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu6_sp_portuguese.wad	2296	01247e49746ad007cce3d8a88fe2810847c388aef9d4d7e50ecb18456d5993ae
+Xbox 360 Server/wads/online_tu6_sp_russian.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu6_sp_spanish.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu6_zm_english.wad	6406	d7780bbbf7572a26367abd4dc052d3d4744ae75a5e7d8f75e0c00d9c376d9d0f
+Xbox 360 Server/wads/online_tu6_zm_french.wad	6406	d7780bbbf7572a26367abd4dc052d3d4744ae75a5e7d8f75e0c00d9c376d9d0f
+Xbox 360 Server/wads/online_tu6_zm_fulljap.wad	6406	03b04a8fbfeec531bc03cabf068809f15c20d943af43321855943aa9693b3dc3
+Xbox 360 Server/wads/online_tu6_zm_german.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu6_zm_italian.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu6_zm_japanese.wad	6406	03b04a8fbfeec531bc03cabf068809f15c20d943af43321855943aa9693b3dc3
+Xbox 360 Server/wads/online_tu6_zm_mexicanspanish.wad	6406	03b04a8fbfeec531bc03cabf068809f15c20d943af43321855943aa9693b3dc3
+Xbox 360 Server/wads/online_tu6_zm_polish.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu6_zm_portuguese.wad	6406	03b04a8fbfeec531bc03cabf068809f15c20d943af43321855943aa9693b3dc3
+Xbox 360 Server/wads/online_tu6_zm_russian.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu6_zm_spanish.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu7_mp_english.wad	29866	4f486ea3412b04a0b527eb5c9fb712284efaa20e896b2e8a8fe40efb2aa5fbfd
+Xbox 360 Server/wads/online_tu7_mp_french.wad	29847	35b3ffd6e14a849fe53fa98458da56ee32214ad93c03635cc43157eed0c9c29d
+Xbox 360 Server/wads/online_tu7_mp_fulljap.wad	29802	f142b199ada3bae142cb5b34923ecc4660ea385daff93c7e35db571b3999f66b
+Xbox 360 Server/wads/online_tu7_mp_german.wad	29824	e1e6082a901f73dd001f977403d8e9f27748f6b7d92ac64c61a7152595f589ef
+Xbox 360 Server/wads/online_tu7_mp_italian.wad	29836	26941a1498271f681c453bac1bc3f5b76a82e19093d35dea06efe0a186b334e8
+Xbox 360 Server/wads/online_tu7_mp_japanese.wad	29729	fd6776bca927d70d8744674e305869316440022fa6997d4b11adfeae779d670f
+Xbox 360 Server/wads/online_tu7_mp_mexicanspanish.wad	29746	f3082b9ffef53005a5320a60878a4dbf84cdcf535cfcf7c5c4c61097fb2a8d11
+Xbox 360 Server/wads/online_tu7_mp_polish.wad	29821	0bcc01255d1ad41b46180e1af260f9620d4445d3aada66dc723184cb0d96fbb0
+Xbox 360 Server/wads/online_tu7_mp_portuguese.wad	29913	a0f4f84358c0bf78230eed7636d9009d1430e3eec319d24edbe5a946ced2e6c7
+Xbox 360 Server/wads/online_tu7_mp_russian.wad	29863	e08fed81baea880112d9ec401f6897e43d323fcbc4606fd70505880a1300ca2f
+Xbox 360 Server/wads/online_tu7_mp_spanish.wad	29837	272f71bcfaf81775432a4ec0a3ec41dec5877298c7e51f56128df18331de334a
+Xbox 360 Server/wads/online_tu7_sp_english.wad	2296	2e6061d254dc50cce5a1e6d3bede3420df31fb12afbe94ee108c3fc81ae46347
+Xbox 360 Server/wads/online_tu7_sp_french.wad	2296	2e6061d254dc50cce5a1e6d3bede3420df31fb12afbe94ee108c3fc81ae46347
+Xbox 360 Server/wads/online_tu7_sp_fulljap.wad	2296	01247e49746ad007cce3d8a88fe2810847c388aef9d4d7e50ecb18456d5993ae
+Xbox 360 Server/wads/online_tu7_sp_german.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu7_sp_italian.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu7_sp_japanese.wad	2296	01247e49746ad007cce3d8a88fe2810847c388aef9d4d7e50ecb18456d5993ae
+Xbox 360 Server/wads/online_tu7_sp_mexicanspanish.wad	2296	01247e49746ad007cce3d8a88fe2810847c388aef9d4d7e50ecb18456d5993ae
+Xbox 360 Server/wads/online_tu7_sp_polish.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu7_sp_portuguese.wad	2296	01247e49746ad007cce3d8a88fe2810847c388aef9d4d7e50ecb18456d5993ae
+Xbox 360 Server/wads/online_tu7_sp_russian.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu7_sp_spanish.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu7_zm_english.wad	6406	d7780bbbf7572a26367abd4dc052d3d4744ae75a5e7d8f75e0c00d9c376d9d0f
+Xbox 360 Server/wads/online_tu7_zm_french.wad	6406	d7780bbbf7572a26367abd4dc052d3d4744ae75a5e7d8f75e0c00d9c376d9d0f
+Xbox 360 Server/wads/online_tu7_zm_fulljap.wad	6406	03b04a8fbfeec531bc03cabf068809f15c20d943af43321855943aa9693b3dc3
+Xbox 360 Server/wads/online_tu7_zm_german.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu7_zm_italian.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu7_zm_japanese.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu7_zm_mexicanspanish.wad	6406	03b04a8fbfeec531bc03cabf068809f15c20d943af43321855943aa9693b3dc3
+Xbox 360 Server/wads/online_tu7_zm_polish.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu7_zm_portuguese.wad	6406	03b04a8fbfeec531bc03cabf068809f15c20d943af43321855943aa9693b3dc3
+Xbox 360 Server/wads/online_tu7_zm_russian.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu7_zm_spanish.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu8_mp_english.wad	29866	4f486ea3412b04a0b527eb5c9fb712284efaa20e896b2e8a8fe40efb2aa5fbfd
+Xbox 360 Server/wads/online_tu8_mp_french.wad	29847	35b3ffd6e14a849fe53fa98458da56ee32214ad93c03635cc43157eed0c9c29d
+Xbox 360 Server/wads/online_tu8_mp_fulljap.wad	29802	f142b199ada3bae142cb5b34923ecc4660ea385daff93c7e35db571b3999f66b
+Xbox 360 Server/wads/online_tu8_mp_german.wad	29824	e1e6082a901f73dd001f977403d8e9f27748f6b7d92ac64c61a7152595f589ef
+Xbox 360 Server/wads/online_tu8_mp_italian.wad	29836	26941a1498271f681c453bac1bc3f5b76a82e19093d35dea06efe0a186b334e8
+Xbox 360 Server/wads/online_tu8_mp_japanese.wad	29729	fd6776bca927d70d8744674e305869316440022fa6997d4b11adfeae779d670f
+Xbox 360 Server/wads/online_tu8_mp_mexicanspanish.wad	29746	f3082b9ffef53005a5320a60878a4dbf84cdcf535cfcf7c5c4c61097fb2a8d11
+Xbox 360 Server/wads/online_tu8_mp_polish.wad	29821	0bcc01255d1ad41b46180e1af260f9620d4445d3aada66dc723184cb0d96fbb0
+Xbox 360 Server/wads/online_tu8_mp_portuguese.wad	29913	a0f4f84358c0bf78230eed7636d9009d1430e3eec319d24edbe5a946ced2e6c7
+Xbox 360 Server/wads/online_tu8_mp_russian.wad	29863	e08fed81baea880112d9ec401f6897e43d323fcbc4606fd70505880a1300ca2f
+Xbox 360 Server/wads/online_tu8_mp_spanish.wad	29837	272f71bcfaf81775432a4ec0a3ec41dec5877298c7e51f56128df18331de334a
+Xbox 360 Server/wads/online_tu8_sp_english.wad	2296	2e6061d254dc50cce5a1e6d3bede3420df31fb12afbe94ee108c3fc81ae46347
+Xbox 360 Server/wads/online_tu8_sp_french.wad	2296	2e6061d254dc50cce5a1e6d3bede3420df31fb12afbe94ee108c3fc81ae46347
+Xbox 360 Server/wads/online_tu8_sp_fulljap.wad	2296	01247e49746ad007cce3d8a88fe2810847c388aef9d4d7e50ecb18456d5993ae
+Xbox 360 Server/wads/online_tu8_sp_german.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu8_sp_italian.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu8_sp_japanese.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu8_sp_mexicanspanish.wad	2296	01247e49746ad007cce3d8a88fe2810847c388aef9d4d7e50ecb18456d5993ae
+Xbox 360 Server/wads/online_tu8_sp_polish.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu8_sp_portuguese.wad	2296	01247e49746ad007cce3d8a88fe2810847c388aef9d4d7e50ecb18456d5993ae
+Xbox 360 Server/wads/online_tu8_sp_russian.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu8_sp_spanish.wad	2296	b28759dabf0be9696f949feab224c5346af3552349bba984c302d42372da0cc9
+Xbox 360 Server/wads/online_tu8_zm_english.wad	6406	d7780bbbf7572a26367abd4dc052d3d4744ae75a5e7d8f75e0c00d9c376d9d0f
+Xbox 360 Server/wads/online_tu8_zm_french.wad	6406	d7780bbbf7572a26367abd4dc052d3d4744ae75a5e7d8f75e0c00d9c376d9d0f
+Xbox 360 Server/wads/online_tu8_zm_fulljap.wad	6406	03b04a8fbfeec531bc03cabf068809f15c20d943af43321855943aa9693b3dc3
+Xbox 360 Server/wads/online_tu8_zm_german.wad	6406	d7780bbbf7572a26367abd4dc052d3d4744ae75a5e7d8f75e0c00d9c376d9d0f
+Xbox 360 Server/wads/online_tu8_zm_italian.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu8_zm_japanese.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu8_zm_mexicanspanish.wad	6406	03b04a8fbfeec531bc03cabf068809f15c20d943af43321855943aa9693b3dc3
+Xbox 360 Server/wads/online_tu8_zm_polish.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu8_zm_portuguese.wad	6406	03b04a8fbfeec531bc03cabf068809f15c20d943af43321855943aa9693b3dc3
+Xbox 360 Server/wads/online_tu8_zm_russian.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/wads/online_tu8_zm_spanish.wad	6406	ea9e6e45c57d4a315d2a77f69e84a0032eddbf036bdab607b7d1be85e248ba29
+Xbox 360 Server/zone/dedicated/code_post_gfx_1080_mp.ff	23360	-
+Xbox 360 Server/zone/dedicated/code_post_gfx_720_mp.ff	20736	-
+Xbox 360 Server/zone/dedicated/code_post_gfx_mp.ff	260928	-
+Xbox 360 Server/zone/dedicated/code_pre_gfx_mp.ff	5888	-
+Xbox 360 Server/zone/dedicated/common_mp.ff	22237632	-
+Xbox 360 Server/zone/dedicated/common_patch_mp.ff	441216	-
+Xbox 360 Server/zone/dedicated/dev.ff	38144	-
+Xbox 360 Server/zone/dedicated/dev_mp.ff	36864	-
+Xbox 360 Server/zone/dedicated/dev_zm.ff	35008	-
+Xbox 360 Server/zone/dedicated/dlc0_load.ff	256	-
+Xbox 360 Server/zone/dedicated/dlc0_load_mp.ff	256	-
+Xbox 360 Server/zone/dedicated/dlc1_load_mp.ff	320	-
+Xbox 360 Server/zone/dedicated/dlc2_load_mp.ff	192	-
+Xbox 360 Server/zone/dedicated/dlc2_load_zm.ff	320	-
+Xbox 360 Server/zone/dedicated/dlczm0_load_zm.ff	320	-
+Xbox 360 Server/zone/dedicated/en_patch_loc_mp.ff	41536	-
+Xbox 360 Server/zone/dedicated/en_patch_ui_loc_mp.ff	192	-
+Xbox 360 Server/zone/dedicated/faction_cd_mp.ff	32960	-
+Xbox 360 Server/zone/dedicated/faction_fbi_mp.ff	27008	-
+Xbox 360 Server/zone/dedicated/faction_isa_mp.ff	30528	-
+Xbox 360 Server/zone/dedicated/faction_multiteam_mp.ff	46144	-
+Xbox 360 Server/zone/dedicated/faction_multiteam_snow_mp.ff	43008	-
+Xbox 360 Server/zone/dedicated/faction_multiteam_snow_mp_loc.ff	192	-
+Xbox 360 Server/zone/dedicated/faction_pla_mp.ff	27648	-
+Xbox 360 Server/zone/dedicated/faction_pmc_mp.ff	27200	-
+Xbox 360 Server/zone/dedicated/faction_pmc_snow_mp.ff	31744	-
+Xbox 360 Server/zone/dedicated/faction_pmc_snow_mp_loc.ff	192	-
+Xbox 360 Server/zone/dedicated/faction_seals_mp.ff	28096	-
+Xbox 360 Server/zone/dedicated/faction_seals_snow_mp.ff	29248	-
+Xbox 360 Server/zone/dedicated/faction_seals_snow_mp_loc.ff	192	-
+Xbox 360 Server/zone/dedicated/ffotd_tu0_mp_146.ff	2816	8b506451a986666122c7ba4e7d033075ae766da10337df1fe673835e4846b046
+Xbox 360 Server/zone/dedicated/ffotd_tu1_146.ff	512	b6b9d2d37fbe3e81862ac949967d1f286a558a841f97976c2833d4ef8c7fc2d5
+Xbox 360 Server/zone/dedicated/ffotd_tu1_mp_146.ff	3840	6bd15240ed2ca45db83de7552bddbdfe11b2646dba825c539358da0245ca8ca8
+Xbox 360 Server/zone/dedicated/ffotd_tu1_zm_146.ff	1664	0fe248310f70869d08d16760945171b02e7bbd08f8c3adaf6f880429e03aa3cb
+Xbox 360 Server/zone/dedicated/ffotd_tu2_146.ff	448	bd629c0b1d97e0cea3ddefe9522ea476f0efb54367438e012661302417e5945d
+Xbox 360 Server/zone/dedicated/ffotd_tu2_mp_146.ff	45888	b35e61d4ba3c8b55342808e7ba524181204ca995125f4102e1e2d09f94a5be90
+Xbox 360 Server/zone/dedicated/ffotd_tu2_zm_146.ff	1728	fb708bb94bb6240a2252b1b605e0d3c18231747700f36b10e0a44616c8b84c0b
+Xbox 360 Server/zone/dedicated/ffotd_tu3_mp_146.ff	128448	31c3d91734ae71c9e6bc1e6f406ec8f98ac766db47a93a94bd80ae76119c46e6
+Xbox 360 Server/zone/dedicated/ffotd_tu4_mp_146.ff	3904	b469bfb56e345a354e514fa83d6310fd5f8d8ab1bed561457980e29aecf7ef53
+Xbox 360 Server/zone/dedicated/ffotd_tu5_mp_146.ff	4032	3b32c5032a9e6d2bd3f0018b592d9822c04c2655b4a65296620b64b54ea48e28
+Xbox 360 Server/zone/dedicated/ffotd_tu6_mp_146.ff	4224	d003c18d6a38e5371b0cbcbffa449299ffa0519edef2419e8881d736c5648b88
+Xbox 360 Server/zone/dedicated/ffotd_tu7_146.ff	1536	59fe40b4f089420a9dbda85e2636ceca2e41f9de59d73a4208ef04a338d75e0b
+Xbox 360 Server/zone/dedicated/ffotd_tu7_mp_146.ff	4480	1941e3530c82a90a7c94bb8ff337aba5de6a51b116ec33f9948f2429db7e0bac
+Xbox 360 Server/zone/dedicated/ffotd_tu7_zm_146.ff	3072	11c12af0b5cd3577a77ecdae98475e35504bc4b26fa3b810d40814e7fb9e00bd
+Xbox 360 Server/zone/dedicated/ffotd_tu8_146.ff	1792	cab836a9bd834ad3c915a4cfca61c913f8da40f57f14c5e426fe10d3036b4f84
+Xbox 360 Server/zone/dedicated/ffotd_tu8_mp_146.ff	4992	5228f0ee2d4f9ea8de222c629648e888dc5e59fac63d0743a5be839558c7445b
+Xbox 360 Server/zone/dedicated/ffotd_tu8_zm_146.ff	3904	631a91dcbc922a225255ba3596a293f9de2248dd7b53f70d5b3098e31cca5e6b
+Xbox 360 Server/zone/dedicated/ffotdb_tu0_mp_146.ff	27584	7a678c46093e692bad09aa5a8db9b8b70afefe9957ed65b012108cc63040dcd4
+Xbox 360 Server/zone/dedicated/frontend_patch.ff	5696	-
+Xbox 360 Server/zone/dedicated/mp_carrier.ff	2773568	-
+Xbox 360 Server/zone/dedicated/mp_concert.ff	849088	-
+Xbox 360 Server/zone/dedicated/mp_concert_loc.ff	5696	-
+Xbox 360 Server/zone/dedicated/mp_dockside.ff	2459520	-
+Xbox 360 Server/zone/dedicated/mp_downhill.ff	4612544	-
+Xbox 360 Server/zone/dedicated/mp_downhill_loc.ff	5696	-
+Xbox 360 Server/zone/dedicated/mp_drone.ff	3567488	-
+Xbox 360 Server/zone/dedicated/mp_express.ff	4148160	-
+Xbox 360 Server/zone/dedicated/mp_hijacked.ff	3661184	-
+Xbox 360 Server/zone/dedicated/mp_hydro.ff	3193728	-
+Xbox 360 Server/zone/dedicated/mp_hydro_loc.ff	5696	-
+Xbox 360 Server/zone/dedicated/mp_la.ff	4195712	-
+Xbox 360 Server/zone/dedicated/mp_magma.ff	2871680	-
+Xbox 360 Server/zone/dedicated/mp_magma_loc.ff	5696	-
+Xbox 360 Server/zone/dedicated/mp_meltdown.ff	3701824	-
+Xbox 360 Server/zone/dedicated/mp_mirage.ff	5223680	-
+Xbox 360 Server/zone/dedicated/mp_mirage_loc.ff	5696	-
+Xbox 360 Server/zone/dedicated/mp_nightclub.ff	4178368	-
+Xbox 360 Server/zone/dedicated/mp_nuketown_2020.ff	4997184	-
+Xbox 360 Server/zone/dedicated/mp_nuketown_2020_loc.ff	5696	-
+Xbox 360 Server/zone/dedicated/mp_overflow.ff	3364352	-
+Xbox 360 Server/zone/dedicated/mp_raid.ff	4048256	-
+Xbox 360 Server/zone/dedicated/mp_skate.ff	4086784	-
+Xbox 360 Server/zone/dedicated/mp_skate_loc.ff	5696	-
+Xbox 360 Server/zone/dedicated/mp_slums.ff	2742720	-
+Xbox 360 Server/zone/dedicated/mp_socotra.ff	5731520	-
+Xbox 360 Server/zone/dedicated/mp_studio.ff	3801216	-
+Xbox 360 Server/zone/dedicated/mp_studio_loc.ff	5696	-
+Xbox 360 Server/zone/dedicated/mp_turbine.ff	4678400	-
+Xbox 360 Server/zone/dedicated/mp_vertigo.ff	1006592	-
+Xbox 360 Server/zone/dedicated/mp_vertigo_loc.ff	5696	-
+Xbox 360 Server/zone/dedicated/mp_village.ff	3597248	-
+Xbox 360 Server/zone/dedicated/patch.ff	2601984	-
+Xbox 360 Server/zone/dedicated/patch_loc.ff	181696	-
+Xbox 360 Server/zone/dedicated/patch_loc_mp.ff	41664	-
+Xbox 360 Server/zone/dedicated/patch_loc_zm.ff	30976	-
+Xbox 360 Server/zone/dedicated/patch_mp.ff	2625984	-
+Xbox 360 Server/zone/dedicated/patch_ui_loc_mp.ff	192	-
+Xbox 360 Server/zone/dedicated/patch_ui_loc_zm.ff	192	-
+Xbox 360 Server/zone/dedicated/patch_ui_mp.ff	1021760	-
+Xbox 360 Server/zone/dedicated/patch_ui_zm.ff	215552	-
+Xbox 360 Server/zone/dedicated/patch_zm.ff	1824320	-
+Xbox 360 Server/zone/dedicated/scriptgdb.clump	20567331	-
+Xbox 360 Server/zone/dedicated/scriptsrc.clump	53653651	-
+Xbox 360 Server/zone/dedicated/sv_ffotd_tu0_mp_146.ff	2816	d78529b4b9eadd4a52b555b5ff9b2cbf0750cbbd33058285bcb5588957aef9d5
+Xbox 360 Server/zone/dedicated/sv_ffotd_tu1_mp_146.ff	3712	bcc854188a677fd41d024d389a8619aca81e04f2c5f9a3f22dc85a33e21dfe41
+Xbox 360 Server/zone/dedicated/sv_ffotd_tu2_mp_146.ff	54144	251114d634e468c5347e190bd951133a285b8280577adc8968de0a7ce74d3fbf
+Xbox 360 Server/zone/dedicated/sv_ffotd_tu3_mp_146.ff	85312	9acbffb60869ea15e1a837f71178c4658b1ab6d24d89ab96117dd175b5d7ffc9
+Xbox 360 Server/zone/dedicated/sv_ffotd_tu4_mp_146.ff	3776	4cb93c474b4c14acc4fea779e169b8b40cb7b89cfff6dad376cba0da078aeeb9
+Xbox 360 Server/zone/dedicated/sv_ffotd_tu5_mp_146.ff	3968	4822650f356c3575f6d11476c771278aecfff8f3380be8f050dd7cffc0da8bac
+Xbox 360 Server/zone/dedicated/sv_ffotd_tu6_mp_146.ff	4160	c210c05291a18250541caf5e66f3accbf3fdb24a868f38f51ac5ac491ba7a414
+Xbox 360 Server/zone/dedicated/sv_ffotd_tu7_mp_146.ff	4352	61d13415f6a33965bb05a9e3f7c636398f3ed6a3b3b8718052664e84f5c2bba9
+Xbox 360 Server/zone/dedicated/sv_ffotd_tu8_mp_146.ff	4352	18f32709c846d7daba05d187299084abed6f854c4c3a6fda7737235139a7fab8
+Xbox 360 Server/zone/dedicated/sv_ffotdb_tu0_mp_146.ff	27584	4eccb059dd2b09a9e6dfe34c067b5bdeeaba5eb5053afcd77006ae2ad1cfc8f2
+Xbox 360 Server/zone/dedicated/ui_mp.ff	9920	-
+Xbox 360 Server/zone/dedicated/zm_prison.ff	15952384	-
+Xbox 360 Server/zone/dedicated/zm_prison_loc.ff	5696	-
+Xbox 360 Server/zone/dedicated/zm_prison_patch.ff	153728	-
+Xbox 360 Server/zone/dedicated/zm_tomb.ff	15010496	-
+Xbox 360 Server/zone/dedicated/zm_tomb_loc.ff	5696	-

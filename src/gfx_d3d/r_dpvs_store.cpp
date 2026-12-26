@@ -36,7 +36,7 @@ int Store_CullSphereDpvs(const vec3_t &center, float radius, const DpvsPlane *pl
 // 1406F8260  CoDMPServer_PC 00A04170
 int R_CellForPoint(const vec3_t &origin)
 {
-    const GfxWorldDpvsPlanes &dpvs = store_world->dpvsPlanes;
+    const StoreGfxWorldDpvsPlanes &dpvs = store_world->dpvsPlanes;
     const unsigned short *node = dpvs.nodes;
     for (;;) {
         int planeIndex = node[0] - (dpvs.cellCount + 1);
