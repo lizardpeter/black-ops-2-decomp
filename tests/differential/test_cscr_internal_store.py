@@ -158,10 +158,12 @@ def sprintf(mu):
 
 # Seven of the lowest bits: the values a script's type can have
 NEW = some(0x41, 0x42, 0x43)
+# the type and value apart; cscr_variable_remove_store.cpp has the one that takes a VariableValue
+DROP = "?RemoveRefToValue@@YAXW4scriptInstance_t@@HI@Z"
 FAKES = {
     "va": va, "sprintf": sprintf, "Scr_ErrorInternal": error, "Sys_Error": fatal(b"Sys_Error"), "Com_Error": fatal(b"Com_Error"),
     "Scr_SetErrorMessage": lambda mu: record(b"message", argument(mu, 0) & 0xFFFFFFFF, text(mu, argument(mu, 1))),
-    "RemoveRefToValue": called(b"drop", *"iii"), "AddRefToValue": called(b"add", *"iii"),
+    DROP: called(b"drop", *"iii"), "AddRefToValue": called(b"add", *"iii"),
     "AllocVariable": alloc_variable, "AllocChildVariable": alloc_child,
     "GetNewVariableIndexInternal3": called(b"new3", *"iiiqi", result=NEW), "GetNewVariableIndexInternal2": called(b"new2", *"iiiqi", result=NEW),
     "GetNewVariableIndexReverseInternal": called(b"newlast", *"iii", result=NEW),
@@ -261,13 +263,13 @@ CASES = [
     script("GetNewVariableIndexInternal3", [small, name, lambda rnd: ("q", BUCKETS + 0x40), lambda rnd: rnd.getrandbits(32)], "uint"),
     script("GetNewVariableIndexInternal2", [small, name, lambda rnd: ("q", BUCKETS + 0x40), lambda rnd: rnd.getrandbits(32)], "uint"),
     script("FreeChildValue", [lambda rnd: ("q", CHILDPOOL + 0x1C * 45), constant(45)]),
-    script("Scr_NewTempObject", [], "uint", fakes={"RemoveRefToValue": lambda mu: (FAKES["RemoveRefToValue"](mu), again())[0]}),
+    script("Scr_NewTempObject", [], "uint", fakes={DROP: lambda mu: (FAKES[DROP](mu), again())[0]}),
     script("Scr_SetClassMap", [lambda rnd: rnd.randrange(4)]),
     script("Scr_GetEntityId", [lambda rnd: rnd.randrange(0x400), lambda rnd: rnd.randrange(4), lambda rnd: rnd.randrange(4)], "uint"),
     script("Scr_GetVariableFieldIndex", [small, name], "uint", returns=True),
     script("SetVariableEntityFieldValue", [small, name, value]),
     script("CopyArray", [small, small]),
-    script("RemoveRefToValue", [lambda rnd: 0, lambda rnd: 0]),
+    script(DROP, [lambda rnd: 0, lambda rnd: 0]),
     script("Scr_EvalSizeValue", [value], returns=True, kinds=VALUES + (2,) * 12),
     script("Scr_CastString", [value], "bool"),
     script("Scr_CastDebugString", [value]),
@@ -303,7 +305,7 @@ def again():
 
 # every kind of value, by its own number
 for case_ in CASES:
-    if case_["name"] == "RemoveRefToValue":
+    if case_["name"] == DROP:
         for i, inp in enumerate(case_["inputs"]):
             rnd = random.Random(i)
             kind = VALUES[i % len(VALUES)]
