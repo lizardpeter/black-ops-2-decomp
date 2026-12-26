@@ -3,6 +3,9 @@
 
 #include "qcommon/qcommon.h"
 #include "game_mp/g_local_mp.h"  // entityState_s
+#if defined(_WIN64)
+#include "cgame_mp/cg_refdef_store.h"
+#endif
 
 enum demoState
 {
@@ -240,7 +243,12 @@ struct demoPlayback
 	demoCameraMode cameraMode;
 #if defined(_WIN64)
 	demoFreeCameraMode freeCameraMode;
-	unsigned char unknownD4C08[0xEBD34 - 0xD4C08];
+	unsigned char unknownD4C08[8];
+	refdef_t refdef;
+	vec3_t freeCameraOrigin;
+	vec3_t freeCameraAngles;
+	vec3_t freeCameraVelocity;
+	unsigned char unknownEBD14[0xEBD34 - 0xEBD14];
 #else
 	unsigned char unknownD4C04[0xEBCB4 - 0xD4C04];
 #endif
@@ -256,7 +264,12 @@ struct demoPlayback
 	int highlightedDollyCamMarker;
 	bool repositioningDollyCamMarker;
 	bool cancelRepositioning;
-	unsigned char unknownEE79E[0xEE7F0 - 0xEE79E];
+	int gameExtraCamActiveState;
+	vec3_t gameExtraCamOrigin;
+	vec3_t gameExtraCamAngles;
+	vec3_t clipCameraOrigin;
+	vec3_t clipCameraAngles;
+	unsigned char unknownEE7D4[0xEE7F0 - 0xEE7D4];
 	bool clipPausedState;
 	unsigned char unknownEE7F1[0xEE828 - 0xEE7F1];
 	msg_t clipRecordingMsg;  // Demo_ReadPacketEntities 1405EB2A0 writes the clip being recorded here
@@ -497,6 +510,17 @@ static_assert(__builtin_offsetof(demoPlayback, completed) == 0x63578, "demoPlayb
 static_assert(__builtin_offsetof(demoPlayback, clipPausedState) == 0xEE7F0, "demoPlayback (Store)");
 static_assert(__builtin_offsetof(demoMain, shutdownInProgress) == 0x2AEE8, "demoMain (Store)");
 static_assert(__builtin_offsetof(demoPlayback, prevSnapshot) == 0x63580, "demoPlayback.prevSnapshot (Store)");
+// Demo_SwitchCameraMode 1405CEC10 and Demo_SwitchFreeCamMode 1405CEDB0
+static_assert(__builtin_offsetof(demoPlayback, refdef.vieworg) == 0xD4C44, "demoPlayback.refdef.vieworg");
+static_assert(__builtin_offsetof(demoPlayback, refdef.viewaxis) == 0xD4C54, "demoPlayback.refdef.viewaxis");
+static_assert(__builtin_offsetof(demoPlayback, freeCameraOrigin) == 0xEBCF0, "demoPlayback.freeCameraOrigin");
+static_assert(__builtin_offsetof(demoPlayback, freeCameraAngles) == 0xEBCFC, "demoPlayback.freeCameraAngles");
+static_assert(__builtin_offsetof(demoPlayback, freeCameraVelocity) == 0xEBD08, "demoPlayback.freeCameraVelocity");
+static_assert(__builtin_offsetof(demoPlayback, gameExtraCamActiveState) == 0xEE7A0, "demoPlayback.gameExtraCamActiveState");
+static_assert(__builtin_offsetof(demoPlayback, gameExtraCamOrigin) == 0xEE7A4, "demoPlayback.gameExtraCamOrigin");
+static_assert(__builtin_offsetof(demoPlayback, gameExtraCamAngles) == 0xEE7B0, "demoPlayback.gameExtraCamAngles");
+static_assert(__builtin_offsetof(demoPlayback, clipCameraOrigin) == 0xEE7BC, "demoPlayback.clipCameraOrigin");
+static_assert(__builtin_offsetof(demoPlayback, clipCameraAngles) == 0xEE7C8, "demoPlayback.clipCameraAngles");
 // Demo_SwitchFreeCamMode 1405CEDB0 cycles the PDB's freeCameraMode through free roam, edit and dolly.
 static_assert(__builtin_offsetof(demoPlayback, freeCameraMode) == 0xD4C04, "demoPlayback.freeCameraMode (Store)");
 static_assert(__builtin_offsetof(demoPlayback, cameraMode) == 0xD4C00, "demoPlayback.cameraMode (Store)");

@@ -22,6 +22,8 @@ bool Demo_IsPlaybackInited()
 }
 
 #ifdef T6_STORE
+#include "cgame_mp/cg_local_mp.h"
+
 extern const dvar_t *demo_client;           // demo_common.cpp
 extern SnapshotInfo_s demo_defaultSnapInfo;  // demo_common.cpp
 extern entityState_s demo_defaultEntityState;
@@ -559,9 +561,7 @@ static void Demo_SwitchToNextPlayer(LocalClientNum_t localClientNum)
 	}
 	if (current != next)
 	{
-		// Demo_SetWorldFogSnapTransition, inlined: cg_t.refdef.worldFogSnapTransition (refdef_t has no Store
-		// layout here yet)
-		*((unsigned char *)cgArray + 0x6472C) = 1;
+		cgArray->refdef.worldFogSnapTransition = true;  // Demo_SetWorldFogSnapTransition, inlined
 	}
 }
 

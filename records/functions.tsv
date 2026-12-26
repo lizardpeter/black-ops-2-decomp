@@ -5659,3 +5659,11 @@ t6mp_msstore	1405F2050	matches	src/demo/demo_record_commands.cpp	Demo_WriteSnaps
 t6zm_msstore	1405F1F50	matches	src/demo/demo_record_commands.cpp	Demo_WriteSnapshotStartData; tests/replay/verify_demo_record_commands.py
 t6mp_msstore	1405E33B0	matches	src/demo/demo_uncompressed_store.cpp	Demo_GenerateUncompressedSnapshot; tests/replay/verify_demo_uncompressed.py
 t6zm_msstore	1405E32C0	matches	src/demo/demo_uncompressed_store.cpp	Demo_GenerateUncompressedSnapshot; tests/replay/verify_demo_uncompressed.py
+t6mp_msstore	1405CF090	matches	src/demo/demo_camera.cpp	Demo_IsThirdPersonCamera; tests/replay/verify_demo_camera_switch.py
+t6mp_msstore	1405CF0D0	matches	src/demo/demo_camera.cpp	Demo_IsAnyFreeMoveCamera; tests/replay/verify_demo_camera_switch.py
+t6mp_msstore	1405CEC10	matches	src/demo/demo_camera_switch.cpp	Demo_SwitchCameraMode; tests/replay/verify_demo_camera_switch.py
+t6mp_msstore	1405CEDB0	matches	src/demo/demo_camera_switch.cpp	Demo_SwitchFreeCamMode; tests/replay/verify_demo_camera_switch.py
+t6zm_msstore	1405CE660	matches	src/demo/demo_camera.cpp	Demo_IsThirdPersonCamera; tests/replay/verify_demo_camera_switch.py
+t6zm_msstore	1405CE6A0	matches	src/demo/demo_camera.cpp	Demo_IsAnyFreeMoveCamera; tests/replay/verify_demo_camera_switch.py
+t6zm_msstore	1405CE0B0	matches	src/demo/demo_camera_switch.cpp	Demo_SwitchCameraMode; tests/replay/verify_demo_camera_switch.py
+t6zm_msstore	1405CE250	matches	src/demo/demo_camera_switch.cpp	Demo_SwitchFreeCamMode; tests/replay/verify_demo_camera_switch.py

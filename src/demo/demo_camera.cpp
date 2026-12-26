@@ -1,7 +1,6 @@
 // demo/demo_camera.cpp (CoDMPServer_PC: demo_camera.obj)
 //
-// The theater's cameras. So far the mode tests and the pitch limits the client's command code applies (all inlined in
-// the Store build).
+// Theater camera mode tests, dolly marker timing and the pitch limits applied by client command code.
 #define T6_ASSERT_DIR "c:\\t6\\code\\src\\demo\\"
 #define T6_ASSERT_FILE T6_ASSERT_DIR "demo_camera.cpp"
 #define T6_SOURCE "demo/demo_camera.cpp"
@@ -59,13 +58,13 @@ static demoCameraMode Demo_GetCameraMode()
 	return Demo_IsPlaybackInited() ? demo.playback->cameraMode : DEMO_CAMERA_MODE_NONE;
 }
 
-// 009037C0  demo/demo_camera.cpp:448
+// 009037C0  demo/demo_camera.cpp:448 (MP 1405CF090, ZM 1405CE660)
 bool Demo_IsThirdPersonCamera()
 {
 	return Demo_IsPlaying() && Demo_GetCameraMode() == DEMO_CAMERA_MODE_THIRDPERSON;
 }
 
-// 00903800  demo/demo_camera.cpp:463
+// 00903800  demo/demo_camera.cpp:463 (MP 1405CF0D0, ZM 1405CE6A0)
 bool Demo_IsAnyFreeMoveCamera()
 {
 	return Demo_IsPlaying() && Demo_GetCameraMode() == DEMO_CAMERA_MODE_FREECAM;
