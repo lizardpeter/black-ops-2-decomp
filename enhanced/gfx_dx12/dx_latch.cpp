@@ -31,22 +31,6 @@ bool Grow(LatchLog *log)
 	return true;
 }
 
-// A row holds a column of the matrix (the shaders take dot products with rows): row j of one that ends in clip space
-// gives clip j, and turned it is the rows weighed by clip[j]; a row of one that starts there is weighed itself.
-void Turn(const LatchEntry &entry, const CameraLatchMatrices &turn)
-{
-	float out[4][4];
-	for (int j = 0; j < 4; ++j)
-		for (int c = 0; c < 4; ++c)
-		{
-			float sum = 0.0f;
-			for (int k = 0; k < 4; ++k)
-				sum += entry.fromClip ? turn.inverseClip[c][k] * entry.rows[j][k] : turn.clip[j][k] * entry.rows[k][c];
-			out[j][c] = sum;
-		}
-	memcpy(entry.place, out, sizeof(out));
-}
-
 }  // namespace
 
 bool CreateLatch(CameraLatch *latch, Resources *resources)
@@ -117,7 +101,12 @@ void FinishLatch(CameraLatch *latch, uint32_t)
 	{
 		LatchLog *const log = latch->logs[i];
 		for (uint32_t e = 0; e < log->count; ++e)
-			Turn(log->entries[e], turn);
+		{
+			const LatchEntry &entry = log->entries[e];
+			float turned[4][4];
+			CameraLatch_TurnRows(turn, entry.fromClip, entry.rows, turned);
+			memcpy(entry.place, turned, sizeof(turned));
+		}
 		log->count = 0;
 		log->listed = false;
 	}

@@ -232,7 +232,7 @@ uint32_t FullscreenRefreshRate(HMONITOR monitor, uint32_t width, uint32_t height
 // The display put in `width` x `height` at FullscreenRefreshRate's rate
 void SetFullscreenDisplayMode(HMONITOR monitor, uint32_t width, uint32_t height)
 {
-	gfx::Win32_SetDisplayMode(monitor, width, height, FullscreenRefreshRate(monitor, width, height));
+	gfx::Win32_SetExclusiveMode(&gfx::g_renderer->device, monitor, width, height, FullscreenRefreshRate(monitor, width, height));
 }
 
 void UpdateDisplayRefreshRate()
@@ -622,6 +622,10 @@ static void EnterExclusive()
 		|| renderer->device.swapchain.extent.height != renderer->swapchainDesc.height)
 		gfx::RendererRemakeSwapchain(renderer);
 	gfx::AcquireFullScreenExclusive(&renderer->device);
+#ifdef T6_D3D12
+	// DXGI changes the mode of a display it holds, and not before
+	SetFullscreenDisplayMode(monitor, renderer->swapchainDesc.width, renderer->swapchainDesc.height);
+#endif
 	Dvar_SetIntFromSource(r_currentMonitor, monitorIndex, DVAR_SOURCE_INTERNAL);
 	RB_SetGammaRamp();
 	UpdateDisplayRefreshRate();

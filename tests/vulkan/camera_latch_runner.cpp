@@ -130,6 +130,42 @@ void TestMatrices()
 }
 
 // Every direction in a view turned by up to maxTurn each way is inside the widened culling view.
+// Matrices turned as they are (the Direct3D 12 renderer) give what turning the shaders' result gives (the Vulkan one).
+void TestTurnedRows()
+{
+	const CameraLatchParams p = {100, 200, -0.0004f, 0.0004f, {0.1f, 0.95f, 0.29580399f}, 0.2f, -1.0f, 1.0f, 1.1f, 1.9f, 0, 0, {}};
+	CameraLatchMatrices m;
+	CameraLatch_Matrices(p, 100 + 260, 200 - 170, &m);
+	const float rows[4][4] = {{1.1f, 0.2f, -0.3f, 4.0f}, {-0.1f, 1.9f, 0.4f, -7.0f}, {0.01f, 0.02f, 0.03f, 2.0f}, {0.3f, -0.2f, 0.9f, 11.0f}};
+	const float v[4] = {12.0f, -5.0f, 33.0f, 1.0f};
+	float to[4][4], from[4][4];
+	CameraLatch_TurnRows(m, false, rows, to);
+	CameraLatch_TurnRows(m, true, rows, from);
+	float clip[4], fromClip[4];
+	for (int k = 0; k < 4; ++k)
+	{
+		clip[k] = fromClip[k] = 0;
+		for (int c = 0; c < 4; ++c)
+		{
+			clip[k] += rows[k][c] * v[c];                    // the frame's clip position
+			fromClip[k] += v[c] * m.inverseClip[c][k];       // a turned clip position taken back to the frame's
+		}
+	}
+	for (int j = 0; j < 4; ++j)
+	{
+		float want = 0, got = 0, wantFrom = 0, gotFrom = 0;
+		for (int k = 0; k < 4; ++k)
+		{
+			want += clip[k] * m.clip[j][k];
+			got += to[j][k] * v[k];
+			wantFrom += rows[j][k] * fromClip[k];
+			gotFrom += from[j][k] * v[k];
+		}
+		Check(std::fabs(got - want) < 0.001, "turned rows, to clip space", got, want);
+		Check(std::fabs(gotFrom - wantFrom) < 0.001, "turned rows, from clip space", gotFrom, wantFrom);
+	}
+}
+
 void TestWidening()
 {
 	std::mt19937 rng(162);
@@ -258,6 +294,7 @@ void TestPacer()
 int main()
 {
 	TestMatrices();
+	TestTurnedRows();
 	TestWidening();
 	TestPacer();
 	std::printf("%d checks, %d failed\n", s_checks, s_failed);

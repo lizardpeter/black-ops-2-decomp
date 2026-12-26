@@ -42,6 +42,12 @@ void Win32_RestoreGammaRamp(HWND window);
 bool Win32_SetDisplayMode(HMONITOR monitor, uint32_t width, uint32_t height, uint32_t refreshHz);
 void Win32_RestoreDisplayMode();
 
+// The display's mode in exclusive fullscreen, and the game's window over all of it (IDXGISwapChain::ResizeTarget): the
+// engine learns the new size from the window's size message, and drew on at the old one without it (B0411). In Direct3D
+// 12 this is ResizeTarget itself, which does nothing until the display is held: DXGI keeps the mode of a display it holds,
+// and puts back one it didn't set.
+bool Win32_SetExclusiveMode(Device *device, HMONITOR monitor, uint32_t width, uint32_t height, uint32_t refreshHz);
+
 // The refresh rate the monitor is running at now (its current mode's), 0 when Windows doesn't say.
 uint32_t Win32_CurrentRefreshRate(HMONITOR monitor);
 

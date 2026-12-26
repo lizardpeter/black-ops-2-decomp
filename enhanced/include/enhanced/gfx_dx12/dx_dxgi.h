@@ -55,7 +55,7 @@ struct __declspec(uuid("3d585d5a-bd4a-489e-b1f4-3dbcb6452ffb")) __declspec(novta
 	virtual HRESULT STDMETHODCALLTYPE GetFullscreenState(BOOL *fullscreen, IDXGIOutput **target) = 0;
 	DX_UNUSED(12)
 	virtual HRESULT STDMETHODCALLTYPE ResizeBuffers(UINT count, UINT width, UINT height, DXGI_FORMAT format, UINT flags) = 0;
-	DX_UNUSED(14)
+	virtual HRESULT STDMETHODCALLTYPE ResizeTarget(const DXGI_MODE_DESC *mode) = 0;
 	virtual HRESULT STDMETHODCALLTYPE GetContainingOutput(IDXGIOutput **output) = 0;
 	DX_UNUSED(16) DX_UNUSED(17)
 	virtual HRESULT STDMETHODCALLTYPE GetDesc1(DXGI_SWAP_CHAIN_DESC1 *desc) = 0;
