@@ -84,11 +84,14 @@ INTERNAL = ("Con_RegisterDvars_Enhanced", "Con_ToggleConsole", "Con_ToggleConsol
             "CL_ConsoleCharEvent", "Con_CancelAutoComplete")
 
 
+PACKETS = ("Com_ServerPacketEvent", "Com_ClientPacketEvent")
+
+
 def loop(ctx, events, catchers, returns=None, **kw):
     S["returns"] = returns or {}
     dll = _map(ctx)
     spec = {
-        "Sys_GetEvent": get_event, "CL_KeyEvent": key_event, "Com_ClientPacketEvent": lambda mu: None,
+        "Sys_GetEvent": get_event, "CL_KeyEvent": key_event, "Com_ClientPacketEvent": record("Com_ClientPacketEvent"), "Com_ServerPacketEvent": record("Com_ServerPacketEvent"),
         "Con_RegisterDvars_Enhanced": lambda mu: None,
         "Con_ToggleConsole": record("Con_ToggleConsole"), "Con_ToggleConsoleOutput": record("Con_ToggleConsoleOutput"),
         "Con_IsActive": record("Con_IsActive", x86.UC_X86_REG_RCX),
@@ -109,10 +112,19 @@ def loop(ctx, events, catchers, returns=None, **kw):
     visible = r[2].get(OUTPUT_VISIBLE)
     if isinstance(visible, (bytes, bytearray)):
         visible = visible[0]
-    return [c for c in S["calls"] if c[0] != "CL_KeyEvent"], visible
+    S["packets"] = [c[0] for c in S["calls"] if c[0] in PACKETS]
+    return [c for c in S["calls"] if c[0] != "CL_KeyEvent" and c[0] not in PACKETS], visible
 
 
 KEY, CHAR = 1, 2
+
+
+def check_stale_server_packets_dropped(ctx):
+    """P0196 (B0878): with no server running, what is left in the server's queue is dropped once a pass, before the
+    client's packets; with one running, that queue is the server thread's alone."""
+    for running, packets in ((0, ["Com_ServerPacketEvent", "Com_ClientPacketEvent"]), (1, ["Com_ClientPacketEvent"])):
+        loop(ctx, [], 0, running=running)
+        assert S["packets"] == packets, (running, S["packets"])
 
 
 def check_console_key_toggles(ctx):
@@ -175,5 +187,5 @@ def check_characters(ctx):
     assert calls == [], calls
 
 
-CHECKS = [check_console_key_toggles, check_shift_console_key_opens_output, check_keys_reach_console_key,
+CHECKS = [check_stale_server_packets_dropped, check_console_key_toggles, check_shift_console_key_opens_output, check_keys_reach_console_key,
           check_characters]

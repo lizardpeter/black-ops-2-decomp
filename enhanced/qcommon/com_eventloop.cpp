@@ -12,6 +12,8 @@
 // - Typed characters for the console's line: the server's (backspace first cancels a completion shown, otherwise
 //   deletes; a change lets completions cycle again), where the Store's only cancels a completion on backspace and
 //   never deletes.
+// - What a client still sends a server that is shutting down (P0196, B0878): dropped here, while no server runs, by the
+//   Store's own Com_ServerPacketEvent, whose caller (SV_RunEventLoop) only calls it while one does.
 // The console's dvars are registered before the first event (Con_RegisterDvars_Enhanced). Everything else is the
 // Store's. Store build only.
 #ifdef T6_STORE
@@ -38,6 +40,7 @@ static_assert(sizeof(sysEvent_t) == 0x20, "sysEvent_t (x64)");
 
 sysEvent_t Sys_GetEvent();
 void Com_ClientPacketEvent();
+void Com_ServerPacketEvent();
 void CL_KeyEvent(LocalClientNum_t localClientNum, int key, int down, unsigned int time);
 void UI_KeyEvent(LocalClientNum_t localClientNum, int key, int down);
 void store_LUI_CharEvent(LocalClientNum_t localClientNum, int key);   // 1406ADF10
@@ -133,6 +136,9 @@ void Com_EventLoop()
 		switch (ev.evType)
 		{
 		case 0:
+			// P0196: on the thread that starts servers, so none can start meanwhile and take them for its own
+			if (!StoreDvarBool(sv_running))
+				Com_ServerPacketEvent();
 			Com_ClientPacketEvent();
 			return;
 		case 1:
