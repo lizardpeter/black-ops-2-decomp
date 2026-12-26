@@ -1,0 +1,60 @@
+"""Replay theater player deltas from both Store exes, including the followed player and clip recording."""
+import ctypes as C
+import pathlib
+import sys
+
+import replay
+
+# Reader, demo, demo_defaultSnapInfo, demo_client, clients, cl_maxLocalClients, MSG_ReadBit,
+# MSG_ReadDeltaPlayerstate, MSG_WriteDeltaPlayerstate, Dvar_GetInt.
+ADDRESSES = {
+    "t6mp_msstore": (0x5EAF60, 0x25A3280, 0x2656748, 0x25A3240, 0xE61BF8, 0xE5CA9C,
+                     0x3AC400, 0x3B1150, 0x3BDED0, 0x46B950),
+    "t6zm_msstore": (0x5EAE70, 0x25A1300, 0x26547C8, 0x25A12C0, 0xE5FC78, 0xE5AB1C,
+                     0x3AC740, 0x3B1490, 0x3BE210, 0x46C640),
+}
+# __chkstk, memcpy, memset, memcmp, atoi, BigLong, LongNoSwap, ShortNoSwap
+IMPORTS = {
+    "t6mp_msstore": (0x8706C0, 0x8A7A60, 0x8A79E0, 0x8A7A30, 0x8A7DC0, 0x41C4FA0, 0x471A80, 0x471A70),
+    "t6zm_msstore": (0x86E1B0, 0x8A5A60, 0x8A59E0, 0x8A5A30, 0x8A5DC0, 0x41C3020, 0x472770, 0x472760),
+}
+FUNCTIONS = [(build, f"{0x140000000 + rvas[0]:X}", "Demo_ReadPlayerStates") for build, rvas in ADDRESSES.items()]
+
+
+def cases():
+    # Playing, clip file, initialized, recording, full recording buffer, partial byte in clip.
+    for flags in range(1, 64, 2):
+        for count in (1, 3, 18):
+            for mask in (0, 1, 0x15555, 0x3FFFF):
+                yield flags, count, mask, 6, count - 1, 1000, 50
+    # Outside playback the field lists differ. Use just presence bits to isolate the playback test.
+    for flags in (0, 2, 4, 6):
+        yield flags, 8, 0, 6, 2, 1000, 50
+    # Different Dvar_GetInt representations. Include a player present in the middle of the message.
+    for kind, client in ((0, 0), (1, 1), (2, 3), (7, 7), (8, 2)):
+        yield 15, 8, 0x55, kind, client, 1000, 0
+    for client in range(18):
+        for time in (850, 1000, 1200 + client, 1500):
+            yield 47, 18, 1 << client, 6, client, time, 250
+
+
+def main(exe):
+    build = pathlib.Path(exe).stem
+    addresses = (C.c_uint * 10)(*ADDRESSES[build])
+    with replay.tempdir() as tmp, replay.map_image(exe, replay.STORE_SHA256[build]) as mem:
+        lib = replay.build("demo_read_players_probe.cpp", tmp, ["demo/demo_read_players.cpp", "demo/demo_adjust_time.cpp"],
+                           defines=("T6_STORE", "_WIN64", "__int64=long long"))
+        stack, copy, fill, compare, atoi, big_long, long_no_swap, short_no_swap = IMPORTS[build]
+        mem[stack] = 0xC3  # __chkstk reads the Windows TEB
+        for slot, hook in ((copy, lib.PlayerCopy), (fill, lib.PlayerSet), (compare, lib.PlayerCompare), (atoi, lib.PlayerAtoi)):
+            replay.set_pointer(mem, slot, C.cast(hook, C.c_void_p).value)
+        replay.set_pointer(mem, big_long, mem.addr + long_no_swap)
+        replay.set_pointer(mem, big_long + 8, mem.addr + short_no_swap)
+        lib.CheckPlayers.argtypes = [C.c_void_p, C.c_void_p] + [C.c_int] * 7
+        for args in cases():
+            result = lib.CheckPlayers(mem.addr, addresses, *args)
+            assert result == 0, (args, result)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
