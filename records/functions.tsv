@@ -5698,3 +5698,6 @@ t6sp_msstore	1404EB9A0	matches	src/sound/snd_bank_load_store.cpp	SND_FindNextAss
 t6sp_msstore	1404EB9F0	matches	src/sound/snd_bank_load_store.cpp	SND_LoadAssetCallback; tests/replay/verify_snd_bank.py
 t6sp_msstore	1404ED020	matches	src/sound/snd_bank_load_store.cpp	SND_BankReadCallback; tests/replay/verify_snd_bank.py
 t6sp_msstore	1404ED6D0	matches	src/sound/snd_bank_load_store.cpp	SND_TocCheck; tests/replay/verify_snd_bank.py
+t6mp_msstore	14056DCC0	matches	src/sound/snd_update_store.cpp	updatesound_workerCallback; tests/replay/verify_snd_update.py and tests/differential/test_snd_update.py
+t6zm_msstore	14056F020	matches	src/sound/snd_update_store.cpp	updatesound_workerCallback; tests/replay/verify_snd_update.py and tests/differential/test_snd_update.py
+t6sp_msstore	1404F7D50	matches	src/sound/snd_update_store.cpp	updatesound_workerCallback; tests/replay/verify_snd_update.py and tests/differential/test_snd_update.py
