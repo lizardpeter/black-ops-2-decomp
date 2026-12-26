@@ -35,6 +35,8 @@ static_assert(__builtin_offsetof(weaponState_t, recoilSpeed) == 0x54, "weaponSta
 static_assert(__builtin_offsetof(weaponState_t, swayViewAngles) == 0x78, "weaponState_t.swayViewAngles (Store)");  // 14065F713
 static_assert(__builtin_offsetof(weaponState_t, damageKickAngles) == 0x9C, "weaponState_t.damageKickAngles (Store)");
 
+void BG_CalculateWeaponMovement_Base_Internal_WeaponState(const weaponState_t *ws, vec3_t &pos, vec3_t &angles);
+void BG_CalculateWeaponMovement_Base_Internal_Movement(const weaponState_t *ws, float minSpeed, vec3_t &pos, vec3_t &angles);
 void BG_CalculateWeaponMovement_Base(weaponState_t *ws);
 void BG_CalculateWeaponMovement_Sway(weaponState_t *ws);
 void BG_CalculateWeaponMovement_Bob(weaponState_t *ws);

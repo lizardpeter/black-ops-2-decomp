@@ -367,6 +367,240 @@ void BG_CalculateWeaponMovement(weaponState_t *ws, vec3_t *origin, vec3_t *angle
 }
 
 #ifndef T6_STORE_SP
+
+extern const dvar_t *perk_sprintRecoveryMultiplier;
+bool BG_WeaponHasPerk(Weapon weapon, unsigned int perkIndex);
+int BG_WeaponUsedOnVehicle(int eFlags);
+bool Mantle_IsWeaponEquipped(const playerState_s *ps);
+int Mantle_GetDuration(const playerState_s *ps);
+void AnglesSubtract(const vec3_t &v1, const vec3_t &v2, vec3_t &v3);
+
+static void AddOffset(vec3_t &target, const vec3_t &offset, float scale)
+{
+	for (int i = 0; i < 3; ++i)
+		target[i] += offset[i] * scale;
+}
+
+// 0097C840  bg_weapons_view.cpp:477 (14065E7C0)
+void BG_CalculateWeaponMovement_Base_Internal_WeaponState(const weaponState_t *ws, vec3_t &pos, vec3_t &angles)
+{
+	const playerState_s *ps = ws->ps;
+	const WeaponDef *def = BG_GetWeaponDef(BG_GetViewmodelWeaponIndex(ps));
+	const vec3_t *offset, *rotation;
+	float frac = 1.0f;
+	const int state = ps->weaponstate;
+	if (BG_WeaponUsedOnVehicle(ps->eFlags))
+	{
+		offset = &def->vRideOfs;
+		rotation = &def->vRideRot;
+	}
+	else if (state >= 0x24 && state <= 0x26)
+	{
+		if (state == 0x26 && def->sprintOutTime)
+			frac = (float)ps->weaponTime / def->sprintOutTime;
+		else if (state == 0x24 && def->sprintInTime)
+			frac = 1.0f - (float)ps->weaponTime / def->sprintInTime;
+		const float recovery = Dvar_GetFloat(perk_sprintRecoveryMultiplier);
+		if (((ps->perks[1] & 0x2000000) || BG_WeaponHasPerk(BG_GetViewmodelWeaponIndex(ps), 0x39)) &&
+		    state == 0x26 && recovery != 0.0f)
+			frac *= recovery;
+		offset = &def->vSprintOfs;
+		rotation = &def->vSprintRot;
+	}
+	else if (state >= 0x31 && state <= 0x33)
+	{
+		if (state == 0x33 && def->dtpOutTime)
+			frac = (float)ps->weaponTime / def->dtpOutTime;
+		else if (state == 0x31 && def->dtpInTime)
+			frac = 1.0f - (float)ps->weaponTime / def->dtpInTime;
+		offset = &def->vDtpOfs;
+		rotation = &def->vDtpRot;
+	}
+	else if (state == 0x34)
+	{
+		if (def->slideInTime)
+			frac = 1.0f - (float)ps->weaponTime / def->slideInTime;
+		offset = &def->vSlideOfs;
+		rotation = &def->vSlideRot;
+	}
+	else
+	{
+		if (!Mantle_IsWeaponEquipped(ps))
+			return;
+		frac = (float)ps->mantleTimer / Mantle_GetDuration(ps);
+		offset = &def->vMantleOfs;
+		rotation = &def->vMantleRot;
+	}
+	if (frac > 0.0f)
+	{
+		AddOffset(pos, *offset, frac);
+		AddOffset(angles, *rotation, frac);
+	}
+}
+
+// 0097CB20  bg_weapons_view.cpp:599 (14065EAD0)
+void BG_CalculateWeaponMovement_Base_Internal_Movement(const weaponState_t *ws, float minSpeed, vec3_t &pos, vec3_t &angles)
+{
+	const playerState_s *ps = ws->ps;
+	const Weapon weapon = BG_GetViewmodelWeaponIndex(ps);
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	WeaponAttachment *attachments[3];
+	BG_GetWeaponAttachments(weapon, attachments);
+	vec3_t move, rotation;
+	if ((ps->eFlags & 8) && !(ps->pm_flags & 0x200000))
+	{
+		move = def->vProneMove;
+		rotation = def->vProneRot;
+	}
+	else if (ps->eFlags & 4)
+	{
+		move = def->vDuckedMove;
+		rotation = def->vDuckedRot;
+	}
+	else
+	{
+		move = def->vStandMove;
+		rotation = def->vStandRot;
+		for (int i = 0; i < 3 && attachments[i]; ++i)
+		{
+			const auto *att = attachments[i];
+			if (att->standMoveF != bg_weaponAttachmentDefault->standMoveF)
+				move.x = att->standMoveF;
+			if (att->vStandRot.x != bg_weaponAttachmentDefault->vStandRot.x)
+				rotation.x = att->vStandRot.x;
+			if (att->vStandRot.z != bg_weaponAttachmentDefault->vStandRot.z)
+				rotation.z = att->vStandRot.z;
+		}
+	}
+	float frac = (ws->xyspeed - minSpeed) / ((float)ps->speed - minSpeed);
+	if (frac >= 1.0f)
+		frac = 1.0f;
+	const float hip = 1.0f - ps->fWeaponPosFrac;
+	AddOffset(pos, move, frac);
+	AddOffset(angles, rotation, hip * frac);
+
+	vec3_t right;
+	AngleVectors(ps->viewangles, nullptr, &right, nullptr);
+	const float strafe = (right.y * ps->velocity.y + right.x * ps->velocity.x) * frac / ws->xyspeed;
+	AddOffset(pos, def->vStrafeMove, strafe);
+	rotation = def->vStrafeRot;
+	for (int i = 0; i < 3 && attachments[i]; ++i)
+		if (attachments[i]->strafeRotR != bg_weaponAttachmentDefault->strafeRotR)
+			rotation.z = attachments[i]->strafeRotR;
+	AddOffset(angles, rotation, strafe * hip);
+}
+
+// 0097D160  bg_weapons_view.cpp:720 (14065EF00), with the stance and save helpers inlined.
+void BG_CalculateWeaponMovement_Base(weaponState_t *ws)
+{
+	const playerState_s *ps = ws->ps;
+	const WeaponDef *def = BG_GetWeaponDef(BG_GetViewmodelWeaponIndex(ps));
+	const bool prone = ps->eFlags & 8;
+	const bool ducked = ps->eFlags & 4;
+	const float minimum = prone ? def->fProneMoveMinSpeed : ducked ? def->fDuckedMoveMinSpeed : def->fStandMoveMinSpeed;
+	vec3_t pos = {}, angles = {};
+	if (prone || ducked)
+	{
+		if (ps->weaponstate < 0x13 || ps->weaponstate > 0x15)
+			pos = ducked ? def->vDuckedOfs : def->vProneOfs;
+		if (def->aimDownSight)
+			angles.x = def->fAdsAimPitch * ps->fWeaponPosFrac;
+	}
+	if (ws->xyspeed > minimum && (float)ps->speed > minimum && !(ps->pm_flags & 8) &&
+	    ps->weaponstate != 11 && ps->weaponstateLeft != 11)
+		BG_CalculateWeaponMovement_Base_Internal_Movement(ws, minimum, pos, angles);
+	BG_CalculateWeaponMovement_Base_Internal_WeaponState(ws, pos, angles);
+
+	auto track = [ws](vec3_t &current, const vec3_t &target, float rate)
+	{
+		float frac = ws->frametime * rate;
+		if (frac > 1.0f)
+			frac = 1.0f;
+		for (int i = 0; i < 3; ++i)
+			current[i] += (target[i] - current[i]) * frac;
+	};
+	track(ws->baseOrigin, pos, prone ? def->fPosProneMoveRate : def->fPosMoveRate);
+	track(ws->baseAngles, angles, prone ? def->fPosProneRotRate : def->fPosRotRate);
+}
+
+// 0097D2F0  bg_weapons_view.cpp:905 (14065F300)
+void BG_CalculateWeaponMovement_Sway(weaponState_t *ws)
+{
+	if (ws->frametime == 0.0f)
+		return;
+	const playerState_s *ps = ws->ps;
+	const Weapon weapon = BG_GetViewmodelWeaponIndex(ps);
+	const WeaponVariantDef *variant = BG_GetWeaponVariantDef(weapon);
+	const WeaponDef *def = variant->weapDef;
+	WeaponAttachment *attachments[3];
+	BG_GetWeaponAttachments(weapon, attachments);
+	struct Sway
+	{
+		float maxAngle, lerpSpeed, pitch, yaw, horizontal, vertical;
+	};
+	Sway sway = {def->swayMaxAngle, def->swayLerpSpeed, def->swayPitchScale, def->swayYawScale, def->swayHorizScale, def->swayVertScale};
+	for (int i = 0; i < 3 && attachments[i]; ++i)
+	{
+		const auto *att = attachments[i];
+		if (att->swayOverride)
+		{
+			sway = {att->swayMaxAngle, att->swayLerpSpeed, att->swayPitchScale, att->swayYawScale, att->swayHorizScale, att->swayVertScale};
+			break;
+		}
+	}
+	if (def->aimDownSight)
+	{
+		const float frac = ps->fWeaponPosFrac;
+		if (frac > 0.0f && BG_GetOverlayReticle(weapon) != WEAPOVERLAYRETICLE_NONE)
+		{
+			ws->swayViewAngles = ps->viewangles;
+			return;
+		}
+		Sway ads = {def->adsSwayMaxAngle, def->adsSwayLerpSpeed, def->adsSwayPitchScale, def->adsSwayYawScale,
+		            variant->fAdsSwayHorizScale, variant->fAdsSwayVertScale};
+		for (int i = 0; i < 3 && attachments[i]; ++i)
+		{
+			const auto *att = attachments[i];
+			if (att->adsSwayOverride)
+			{
+				ads = {att->adsSwayMaxAngle, att->adsSwayLerpSpeed, att->adsSwayPitchScale, att->adsSwayYawScale,
+				       att->fAdsSwayHorizScale, att->fAdsSwayVertScale};
+				break;
+			}
+		}
+		auto blend = [frac](float a, float b) { return (1.0f - frac) * a + frac * b; };
+		sway = {blend(sway.maxAngle, ads.maxAngle), blend(sway.lerpSpeed, ads.lerpSpeed),
+		        blend(sway.pitch, ads.pitch), blend(sway.yaw, ads.yaw), blend(sway.horizontal, ads.horizontal),
+		        blend(sway.vertical, ads.vertical)};
+	}
+	const int remaining = ws->shellShockDuration - ws->time + ws->shellShockStart;
+	float scale = 1.0f;
+	if (remaining > 0)
+	{
+		const float t = remaining < ws->shellShockFadeTime ? (float)remaining / ws->shellShockFadeTime : 1.0f;
+		scale += (3.0f - (t + t)) * t * t * (def->swayShellShockScale - 1.0f);
+	}
+	vec3_t delta;
+	AnglesSubtract(ps->viewangles, ws->swayViewAngles, delta);
+	auto limit = [&](float angle)
+	{
+		const float d = angle * ((1.0f / 60.0f) / ws->frametime);
+		return d <= -sway.maxAngle ? -sway.maxAngle : d >= sway.maxAngle ? sway.maxAngle : d;
+	};
+	const float pitch = limit(delta.x), yaw = limit(delta.y);
+	auto track = [&](float target, float current)
+	{
+		const float error = target - current;
+		const float step = error * sway.lerpSpeed * ws->frametime;
+		return fabsf(error) > 0.001f && fabsf(step) <= fabsf(error) ? step + current : target;
+	};
+	ws->swayOrigin.y = track(yaw * (sway.horizontal * scale), ws->swayOrigin.y);
+	ws->swayOrigin.z = track(pitch * (sway.vertical * scale), ws->swayOrigin.z);
+	ws->swayAngles.x = DiffTrackAngle(pitch * (sway.pitch * scale), ws->swayAngles.x, sway.lerpSpeed, ws->frametime);
+	ws->swayAngles.y = DiffTrackAngle(yaw * (sway.yaw * scale), ws->swayAngles.y, sway.lerpSpeed, ws->frametime);
+	ws->swayViewAngles = ps->viewangles;
+}
+
 extern const dvar_t *bg_viewBobAmplitudeSwimming;
 extern const dvar_t *bg_viewBobAmplitudeDtp;
 extern const dvar_t *bg_viewBobAmplitudeProne;

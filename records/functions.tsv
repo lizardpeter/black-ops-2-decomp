@@ -6621,3 +6621,11 @@ t6sp_msstore	1406A57A0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBuff
 t6sp_msstore	1406A5840	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteUInt32; the same code as Store MP 14080E7F0 (tools/match/twins.py)
 t6sp_msstore	1406A58F0	matches	src/demonware/bd_byte_buffer_write.cpp	BdByteBufferWriteUInt64; the same code as Store MP 14080E8A0 (tools/match/twins.py)
 t6sp_msstore	1406A68D0	matches	src/demonware/bd_byte_buffer_write.cpp	BdBytePackerAppendBuffer; the same code as Store MP 14080FA70 (tools/match/twins.py)
+t6mp_msstore	14065E7C0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Base_Internal_WeaponState; tests/replay/verify_weapon_motion.py
+t6mp_msstore	14065EAD0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Base_Internal_Movement; tests/replay/verify_weapon_motion.py
+t6mp_msstore	14065EF00	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Base; tests/replay/verify_weapon_motion.py
+t6mp_msstore	14065F300	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Sway; tests/replay/verify_weapon_motion.py
+t6zm_msstore	14065BEB0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Base_Internal_WeaponState; tests/replay/verify_weapon_motion.py
+t6zm_msstore	14065C1C0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Base_Internal_Movement; tests/replay/verify_weapon_motion.py
+t6zm_msstore	14065C5F0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Base; tests/replay/verify_weapon_motion.py
+t6zm_msstore	14065C9F0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateWeaponMovement_Sway; tests/replay/verify_weapon_motion.py
