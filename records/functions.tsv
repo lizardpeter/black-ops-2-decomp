@@ -5911,3 +5911,8 @@ t6mp_msstore	140620160	matches	src/bgame/bg_misc_store.cpp	BG_ValidateOrigin; te
 t6zm_msstore	14061F160	matches	src/bgame/bg_misc_store.cpp	BG_EvaluateTrajectory; tests/replay/verify_trajectory.py
 t6zm_msstore	14061F6E0	matches	src/bgame/bg_misc_store.cpp	BG_EvaluateTrajectoryDelta; tests/replay/verify_trajectory.py
 t6zm_msstore	14061F9C0	matches	src/bgame/bg_misc_store.cpp	BG_ValidateOrigin; tests/replay/verify_trajectory.py
+t6mp_msstore	14057B8F0	matches	src/live/live_eventaccumulator_store.cpp	jsonWriter::beginObject; tests/replay/verify_event_writer.py
+t6mp_msstore	14057B960	matches	src/live/live_eventaccumulator_store.cpp	jsonWriter::terminate; tests/replay/verify_event_writer.py
+t6mp_msstore	14057BA00	matches	src/live/live_eventaccumulator_store.cpp	jsonWriter::checkJSON; tests/replay/verify_event_writer.py
+t6mp_msstore	14057BA80	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::validConfig; tests/replay/verify_event_writer.py
+t6mp_msstore	14057BB00	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::writeCategoryValue; tests/replay/verify_event_writer.py

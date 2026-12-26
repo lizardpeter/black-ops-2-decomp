@@ -15,7 +15,7 @@ USERS, LOG, DEMO, SHUTDOWN = 0x143051570, 0x1425817A0, 0x1425A3308, 0x1425CE168
 DISABLED, OFFSET, BUFFER, DVAR = 0x142581770, 0x144275934, OBJECTS + 0x1000, OBJECTS + 0x3000
 VALID = "?validConfig@eventAccumulator@@QEAA_NXZ"
 BEGIN = "?beginObject@jsonWriter@@QEAAXXZ"
-CATEGORY = "?writeCategoryValue@eventAccumulator@@QEAA_NPEAD0_N@Z"
+CATEGORY = "?writeCategoryValue@eventAccumulator@@QEAAXPEAD_N1@Z"
 END = "?endMatch@eventAccumulator@@QEAAXXZ"
 CAN_FLUSH = "?canFlush@eventAccumulator@@QEAA_NXZ"
 FLUSH = "?flush@eventAccumulator@@QEAA_NXZ"
@@ -73,7 +73,7 @@ def va(mu):
 
 
 CALLS = {"va": "sq", "dwGetTwitchService": "i", "bdLobbyService_getStatus": "q", VALID: "q",
-         BEGIN: "q", CATEGORY: "qsqb",
+         BEGIN: "q", CATEGORY: "qsbb",
          "LiveStats_CompareStatsVsStableBuffer": "ib", "LiveStorage_StatsReadyToWrite": "i",
          "LiveStorage_WritePlayerStats": "i", END: "q", CAN_FLUSH: "q",
          FLUSH: "q", "DDL_Lookup_MoveTo": "qs", "Store_SetProfileInt": "i-iq",

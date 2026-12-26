@@ -6,6 +6,7 @@
 // T6_STATS_UPLOADED(controller): what the enhanced build does with the stats (enhanced/client/cl_upload_stats.cpp).
 #if defined(T6_STORE) && !defined(T6_STORE_ZM) && !defined(T6_STORE_SP)
 #include "live/live.h"
+#include "live/live_eventaccumulator_store.h"
 #include "live/live_stats_store.h"
 #include "ddl/ddl_state.h"
 #include "demo/demo.h"
@@ -16,62 +17,6 @@
 #define T6_STATS_UPLOADED(controller)
 #endif
 
-struct jsonWriter
-{
-	void *unknown0;
-	void *unknown8;
-	char *cursor;
-	char *end;
-	int depth;
-	int logDepth;  // when the log's object was opened
-
-	void beginObject();
-	// write (inlined): printed at the cursor; false, and nothing, when it doesn't fit or is empty
-	bool write(const char *text)
-	{
-		bool written = false;
-		if (cursor < end)
-		{
-			const int length = Com_sprintf(cursor, int(end - cursor), "%s", text);
-			if (length > 0)
-			{
-				cursor += length;
-				written = true;
-			}
-			else
-				*cursor = 0;
-		}
-		return written;
-	}
-};
-
-struct eventAccumulator
-{
-	int controllerIndex;
-	jsonWriter json;
-	int matchDepth;
-	char unknown34;
-	bool ok;
-	char unknown36[0x50 - 0x36];
-	char *matchStart;
-	char unknown58[0x68 - 0x58];
-	int matchCount;
-	unsigned long long matchId;
-	char unknown78[8];
-
-	bool validConfig();
-	bool writeCategoryValue(char *category, char *value, bool raw);
-	void endMatch();
-	bool canFlush();
-	bool flush();
-	void startMatch();
-};
-static_assert(__builtin_offsetof(eventAccumulator, json) == 8 && sizeof(eventAccumulator) == 0x80);
-static_assert(__builtin_offsetof(eventAccumulator, json.depth) == 0x28);
-static_assert(__builtin_offsetof(eventAccumulator, ok) == 0x35);
-static_assert(__builtin_offsetof(eventAccumulator, matchCount) == 0x68);
-
-extern eventAccumulator g_eventAccumulator[];
 extern bool s_demoShutdownInProgress;
 extern const dvar_t *g_disablePostMatchEvents;
 extern const char *const s_lastUploadTimeStat;  // "elitePostMatchRecordLastUploadTime"
@@ -97,20 +42,20 @@ static bool Live_SignedIn(ControllerIndex_t controllerIndex)
 
 void eventAccumulator::startMatch()
 {
-	if (!validConfig() || !ok)
+	if (!validConfig() || !writer.writeStatus)
 		return;
-	if (!matchCount && !json.depth)
+	if (!numMatches && !writer.objectCounter)
 	{
-		json.beginObject();
-		json.logDepth = json.depth;
-		ok = json.write("\"pm\":");
+		writer.beginObject();
+		writer.matchObjectLevel = writer.objectCounter;
+		writer.writeStatus = writer.write("\"pm\":");
 	}
-	matchStart = json.cursor;
-	if (matchCount > 0)
-		ok = json.write(",");
-	json.beginObject();
-	matchDepth = json.depth;
-	writeCategoryValue(va("\"m\":%llu", matchId), nullptr, true);
+	match.startPos = writer.currentPos;
+	if (numMatches > 0)
+		writer.writeStatus = writer.write(",");
+	writer.beginObject();
+	writer.categoryObjectLevel = writer.objectCounter;
+	writeCategoryValue(va("\"m\":%llu", fileID), false, true);
 }
 
 // 1401B35B0
