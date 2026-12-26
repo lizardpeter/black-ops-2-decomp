@@ -8,6 +8,7 @@
 #if defined(T6_STORE) && defined(T6_STORE_ZM)
 #include "database/db_registry.h"
 #include "enhanced/zombies_players.h"
+#include "enhanced/frame_timing.h"
 #include "gfx_d3d/r_dx.h"
 #include "qcommon/threads.h"
 
@@ -119,6 +120,7 @@ XAssetHeader DB_FindXAssetHeader(XAssetType type, const char *name, bool errorIf
 	XAssetEntry *entry;
 	unsigned start = 0;
 	bool started = false;
+	long long retryStart = 0;
 	for (;;)
 	{
 		CheckQuitRequest();
@@ -136,6 +138,7 @@ XAssetHeader DB_FindXAssetHeader(XAssetType type, const char *name, bool errorIf
 		if (!started)
 		{
 			started = true;
+			retryStart = FrameTiming_Now();
 			start = (unsigned)Sys_Milliseconds();
 			if (IsSet(s_databaseCompletedEvent2))
 			{
@@ -160,6 +163,8 @@ XAssetHeader DB_FindXAssetHeader(XAssetType type, const char *name, bool errorIf
 			break;
 		Sleep(0);
 	}
+	if (retryStart)
+		FrameTiming_RecordLoad(LOAD_TIMING_ASSET_RETRY, retryStart);
 	if (!entry)
 	{
 		EnterCriticalSection(&s_dbHashSection);

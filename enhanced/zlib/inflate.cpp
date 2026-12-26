@@ -10,6 +10,7 @@
 //
 // The window is allocated by the stream's own zalloc, as before, and copied to the callers' view after every call.
 #ifdef T6_STORE
+#include "enhanced/frame_timing.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -104,7 +105,11 @@ extern "C" int inflate(z_streamp strm, int flush)
 	if (!state)
 		return Z_STREAM_ERROR;
 	Enter(strm, state);
+	const unsigned before = strm->avail_out;
+	const long long start = FrameTiming_Now();
 	const int result = z_inflate(strm, flush);
+	if (start)
+		FrameTiming_RecordLoad(LOAD_TIMING_INFLATE, start, before - strm->avail_out);
 	Leave(strm, state);
 	return result;
 }

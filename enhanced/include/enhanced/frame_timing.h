@@ -34,3 +34,13 @@ void FrameTiming_EndFrame();
 namespace gfx { struct DrawStats; }
 void FrameTiming_SubmitDrawStats(const gfx::DrawStats &stats);
 #endif
+
+// Workers may overlap. These are sums of elapsed time across calls, including work outside loading screens.
+enum LoadTimingStage
+{
+	LOAD_TIMING_INFLATE,
+	LOAD_TIMING_ASSET_RETRY,
+	LOAD_TIMING_PIPELINE,
+	LOAD_TIMING_COUNT
+};
+void FrameTiming_RecordLoad(LoadTimingStage stage, long long start, unsigned outputBytes = 0);

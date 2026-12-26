@@ -60,7 +60,7 @@ static unsigned long long s_drawCounts[9];
 static const char *const s_drawLabels[] = {"frames", "attempts", "pipelines", "samplers", "dynamic", "vertex", "index", "model batches", "batched models"};
 void FrameTiming_SubmitDrawStats(const gfx::DrawStats &stats)
 {
-	if (!s_timingOn)
+	if (!__atomic_load_n(&s_timingOn, __ATOMIC_RELAXED))
 		return;
 	const unsigned values[] = {1, stats.attempts, stats.pipelineLookups, stats.samplerLookups,
 	                           stats.dynamicWrites, stats.vertexBinds, stats.indexBinds, stats.modelBatches, stats.batchedModels};
@@ -78,7 +78,7 @@ static long long FrameTiming_Counter()
 
 long long FrameTiming_Now()
 {
-	return s_timingOn ? FrameTiming_Counter() : 0;
+	return __atomic_load_n(&s_timingOn, __ATOMIC_RELAXED) ? FrameTiming_Counter() : 0;
 }
 
 void FrameTiming_Add(FrameTimingStage stage, long long start)
@@ -101,7 +101,7 @@ void FrameTiming_Add(FrameTimingStage stage, long long start)
 // ---- the log line ---------------------------------------------------------------------------------------------------
 struct FrameTimingLine
 {
-	char text[1024];
+	char text[2048];
 	int length;
 
 	void Add(const char *s)
@@ -128,6 +128,50 @@ struct FrameTimingLine
 		Add(fraction);
 	}
 };
+
+struct LoadTotals
+{
+	long long ticks, calls, bytes;
+};
+static LoadTotals s_loadTotals[LOAD_TIMING_COUNT];
+
+void FrameTiming_RecordLoad(LoadTimingStage stage, long long start, unsigned outputBytes)
+{
+	if (!start)
+		return;
+	const long long elapsed = FrameTiming_Counter() - start;
+	LoadTotals &t = s_loadTotals[stage];
+	__atomic_fetch_add(&t.ticks, elapsed, __ATOMIC_RELAXED);
+	__atomic_fetch_add(&t.calls, 1, __ATOMIC_RELAXED);
+	if (outputBytes)
+		__atomic_fetch_add(&t.bytes, outputBytes, __ATOMIC_RELAXED);
+}
+
+// Each counter drains independently. An event straddling the report boundary may span two lines.
+static void FrameTiming_DrainLoads(FrameTimingLine *line)
+{
+	static const char *const names[] = {"inflate", "asset retry", "pipeline creation"};
+	for (int i = 0; i < LOAD_TIMING_COUNT; ++i)
+	{
+		LoadTotals &t = s_loadTotals[i];
+		long long ticks = __atomic_exchange_n(&t.ticks, 0, __ATOMIC_RELAXED);
+		long long calls = __atomic_exchange_n(&t.calls, 0, __ATOMIC_RELAXED);
+		long long bytes = __atomic_exchange_n(&t.bytes, 0, __ATOMIC_RELAXED);
+		if (!line || (!ticks && !calls && !bytes))
+			continue;
+		line->Add(" | ");
+		line->Add(names[i]);
+		line->Add(" ms ");
+		line->AddNumber(ticks * 100000 / s_frequency);
+		line->Add(" calls ");
+		line->AddNumber(calls * 100);
+		if (i == LOAD_TIMING_INFLATE)
+		{
+			line->Add(" out KiB ");
+			line->AddNumber(bytes * 100 / 1024);
+		}
+	}
+}
 
 // t6_frame_timing.log next to t6_enhanced.dll, created on the first line (once: a failure isn't retried)
 static bool FrameTiming_OpenLog()
@@ -288,6 +332,7 @@ static void FrameTiming_WriteLine(long long now)
 		line.AddNumber(s_completedLoad * toHundredthsMs / s_frequency);
 		s_completedLoad = 0;
 	}
+	FrameTiming_DrainLoads(&line);
 	line.Add("\r\n");
 	DWORD written;
 	WriteFile(s_log, line.text, (DWORD)line.length, &written, 0);
@@ -301,7 +346,7 @@ void FrameTiming_EndFrame()
 	bool on = Dvar_GetBool(com_frameTiming);
 	if (!on)
 	{
-		s_timingOn = false;
+		__atomic_store_n(&s_timingOn, false, __ATOMIC_RELAXED);
 		s_lastLine = 0;
 		return;
 	}
@@ -312,14 +357,15 @@ void FrameTiming_EndFrame()
 		s_frequency = f.QuadPart;
 	}
 	long long now = FrameTiming_Counter();
-	if (!s_timingOn || !s_lastLine)
+	if (!__atomic_load_n(&s_timingOn, __ATOMIC_RELAXED) || !s_lastLine)
 	{
 		// starting: the totals so far don't count
 #ifdef T6_EXPLICIT
 		for (auto &counter : s_drawCounts)
 			__atomic_store_n(&counter, 0, __ATOMIC_RELAXED);
 #endif
-		s_timingOn = true;
+		FrameTiming_DrainLoads(nullptr);
+		__atomic_store_n(&s_timingOn, true, __ATOMIC_RELAXED);
 		for (int i = 0; i < FRAME_TIMING_COUNT; i++)
 		{
 			s_reported[i][0] = s_totals[i].ticks;

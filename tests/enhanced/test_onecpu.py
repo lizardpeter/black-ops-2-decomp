@@ -242,6 +242,7 @@ def timing_state(ctx, st):
         w.u32(cf.G["store_140E61798"], st.get("state", 0))
         w.write(d["s_loadingStart"], struct.pack("<q", st.get("loadingStart", 0)))
         w.write(d["s_completedLoad"], bytes(8))
+        w.write(d["s_loadTotals"], struct.pack("<9q", *st.get("loads", [0] * 9)))
         fp.reset_dvars(ctx, w)
     return run
 
@@ -331,6 +332,15 @@ def check_timing_lines(ctx):
         assert len(IO["writes"]) == 1 and IO["writes"][0][0] == LOG_HANDLE, IO["writes"]
         want = expected_line(st)
         assert IO["writes"][0][1] == want, f"input {k}:\n {want!r}\n {IO['writes'][0][1]!r}"
+
+
+def check_load_totals(ctx):
+    st = base_state(random.Random(909))
+    st["loads"] = [FREQ // 4, 7, 1536, FREQ // 2, 2, 0, FREQ, 1, 0]
+    writes = end_frame(ctx, st, 1)
+    assert IO["writes"][0][1] == (expected_line(st).rstrip() + " | inflate ms 250.00 calls 7.00 out KiB 1.50"
+                                  " | asset retry ms 500.00 calls 2.00 | pipeline creation ms 1000.00 calls 1.00\r\n")
+    assert fp.read(writes, _map(ctx)["s_loadTotals"], 72, struct.pack("<9q", *st["loads"])) == bytes(72)
 
 
 def check_load_intervals(ctx):
@@ -437,5 +447,5 @@ def check_timing_add(ctx):
 
 
 CHECKS = [check_subframe_order, check_frame_waits_for_the_renderer_before_input, check_renderer_wait_is_on_render_completed,
-          check_handoff_is_the_original_when_untimed, check_timing_add, check_timing_lines, check_load_intervals,
+          check_handoff_is_the_original_when_untimed, check_timing_add, check_timing_lines, check_load_totals, check_load_intervals,
           check_timing_opens_its_log_once, check_timing_turns_on_and_off]

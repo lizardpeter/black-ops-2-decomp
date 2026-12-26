@@ -3,6 +3,9 @@
 #include "enhanced/gfx_dx12/dx_pipeline.h"
 #include "enhanced/gfx_vk/vk_shader.h"
 
+#ifdef T6_STORE
+#include "enhanced/frame_timing.h"
+#endif
 #include "../simd_draw.h"
 #include <string.h>
 
@@ -419,7 +422,15 @@ ID3D12PipelineState *GetPipeline(PipelineTable *table, const PipelineDesc *desc,
 		if (table->count >= PIPELINE_TABLE_SIZE - PIPELINE_TABLE_SIZE / 8)
 			return nullptr;
 		entry.desc = *desc;
-		if (!CreatePipeline(table->layout, desc, vertex, pixel, layout, &entry.pipeline))
+#ifdef T6_STORE
+		const long long createStart = FrameTiming_Now();
+#endif
+		const bool created = CreatePipeline(table->layout, desc, vertex, pixel, layout, &entry.pipeline);
+#ifdef T6_STORE
+		if (createStart)
+			FrameTiming_RecordLoad(LOAD_TIMING_PIPELINE, createStart);
+#endif
+		if (!created)
 		{
 			entry.pipeline = nullptr;
 			entry.failed = true;
