@@ -73,16 +73,16 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 | status | functions | reached |
 |---|---:|---|
 | located | 12,510 | ████████████████████ 100.00% |
-| named | 710 | ███░░░░░░░░░░░░░░░░░ 12.68% |
-| typed | 0 | ██░░░░░░░░░░░░░░░░░░ 7.73% |
-| decompiled | 6 | ██░░░░░░░░░░░░░░░░░░ 7.73% |
-| compiles | 0 | ██░░░░░░░░░░░░░░░░░░ 7.68% |
-| matches | 1,101 | ██░░░░░░░░░░░░░░░░░░ 7.68% |
+| named | 681 | ███░░░░░░░░░░░░░░░░░ 12.68% |
+| typed | 0 | ██░░░░░░░░░░░░░░░░░░ 7.93% |
+| decompiled | 6 | ██░░░░░░░░░░░░░░░░░░ 7.93% |
+| compiles | 0 | ██░░░░░░░░░░░░░░░░░░ 7.89% |
+| matches | 1,130 | ██░░░░░░░░░░░░░░░░░░ 7.89% |
 | integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
 
-14,327 functions known. Reconstructed (decompiled or better): 1,107.
+14,327 functions known. Reconstructed (decompiled or better): 1,136.
 
-**Source known: 2,334 functions, 16.3% (12.6% of the code).** That adds the 1,227 functions shown to be from the open-source libraries in `external/` ([how](docs/external-libraries.md#how-much-of-the-exes-is-theirs)). Nobody has to decompile those, but the exe's copies aren't tested against that source yet, so they aren't in the table.
+**Source known: 2,363 functions, 16.5% (12.7% of the code).** That adds the 1,227 functions shown to be from the open-source libraries in `external/` ([how](docs/external-libraries.md#how-much-of-the-exes-is-theirs)). Nobody has to decompile those, but the exe's copies aren't tested against that source yet, so they aren't in the table.
 
 ## CoDMPServer_PC
 
