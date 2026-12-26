@@ -5778,3 +5778,9 @@ t6zm_msstore	140419390	matches	src/ui/ui_menu_stack_store.cpp	Menu_RunLeaveFocus
 t6zm_msstore	14041B010	matches	src/ui/ui_menu_stack_store.cpp	Menu_CallOnFocusDueToOpen; tests/replay/verify_ui_menu_stack.py
 t6zm_msstore	14041B150	matches	src/ui/ui_menu_stack_store.cpp	Menus_Close; tests/replay/verify_ui_menu_stack.py
 t6zm_msstore	14041B4F0	matches	src/ui/ui_menu_stack_store.cpp	Menus_CloseAll; tests/replay/verify_ui_menu_stack.py
+t6zm_msstore	1404659F0	matches	src/universal/com_rotation_store.cpp	AnglesToAxis; tests/replay/verify_rotation.py
+t6zm_msstore	140463A60	matches	src/universal/com_rotation_store.cpp	AxisToAngles; tests/replay/verify_rotation.py
+t6zm_msstore	140463E80	matches	src/universal/com_rotation_store.cpp	AxisToQuat; tests/replay/verify_rotation.py
+t6zm_msstore	14023FC40	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_QuatToSkinMatrix; tests/replay/verify_rotation.py
+t6zm_msstore	14023FDA0	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_QuatToInverseSkinMatrix; tests/replay/verify_rotation.py
+t6zm_msstore	1407768D0	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_ComposeSkinMatrix; tests/replay/verify_rotation.py

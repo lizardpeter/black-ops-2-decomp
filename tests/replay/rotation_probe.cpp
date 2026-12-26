@@ -11,15 +11,16 @@ void AxisToQuat(const vec3_t *const mat, vec4_t &out);
 
 #define MS __attribute__((ms_abi))
 static unsigned char *image;
+static const unsigned *rvas;
 
 extern "C" __m128 Store_SinCosPair(float yaw, float pitch)
 {
-	return ((__m128 (MS *)(float, float))(image + 0x890DA3))(yaw, pitch);
+	return ((__m128 (MS *)(float, float))(image + rvas[6]))(yaw, pitch);
 }
 
 extern "C" __m128 __libm_sse2_sincosf_(float angle)
 {
-	return ((__m128 (MS *)(float))(image + 0x890D60))(angle);
+	return ((__m128 (MS *)(float))(image + rvas[7]))(angle);
 }
 
 extern "C" MS float HostAtan(float y, float x)
@@ -27,9 +28,10 @@ extern "C" MS float HostAtan(float y, float x)
 	return atan2f(y, x);
 }
 
-extern "C" int RunRotation(unsigned char *base, unsigned seed)
+extern "C" int RunRotation(unsigned char *base, const unsigned *addresses, unsigned seed)
 {
 	image = base;
+	rvas = addresses;
 	unsigned state = seed;
 	auto sample = [&]() {
 		state = state * 1664525u + 1013904223u;
@@ -38,7 +40,7 @@ extern "C" int RunRotation(unsigned char *base, unsigned seed)
 	vec3_t angles, axis[3], ref[3];
 	for (int j = 0; j < 3; ++j)
 		angles[j] = seed < 64 ? 90.0f * ((seed >> (2 * j)) & 3) : 720.0f * sample();
-	((void (MS *)(const vec3_t &, vec3_t *))(image + 0x464D00))(angles, ref);
+	((void (MS *)(const vec3_t &, vec3_t *))(image + rvas[0]))(angles, ref);
 	AnglesToAxis(angles, axis);
 	if (memcmp(axis, ref, sizeof(axis)))
 		return 1;
@@ -57,12 +59,12 @@ extern "C" int RunRotation(unsigned char *base, unsigned seed)
 			for (float &v : row.v)
 				v = sample();
 	vec3_t expected;
-	((void (MS *)(const vec3_t *, vec3_t &))(image + 0x462D70))(axis, expected);
+	((void (MS *)(const vec3_t *, vec3_t &))(image + rvas[1]))(axis, expected);
 	AxisToAngles(axis, angles);
 	if (memcmp(&angles, &expected, sizeof(angles)))
 		return 2;
 	vec4_t quat, original;
-	((void (MS *)(const vec3_t *, vec4_t &))(image + 0x463190))(axis, original);
+	((void (MS *)(const vec3_t *, vec4_t &))(image + rvas[2]))(axis, original);
 	AxisToQuat(axis, quat);
 	if (memcmp(&quat, &original, sizeof(quat)))
 		return 3;
@@ -75,18 +77,18 @@ extern "C" int RunRotation(unsigned char *base, unsigned seed)
 	pose.transWeight = seed % 4 == 0 ? 2.0f : seed % 4 == 1 ? 0.0f : sample() * 8.0f;
 	StoreSkinMatrix forward, inverse, result, want;
 	using Convert = void (MS *)(const StoreAnimTransform *, StoreSkinMatrix *);
-	((Convert)(image + 0x241470))(&pose, &want);
+	((Convert)(image + rvas[3]))(&pose, &want);
 	Store_QuatToSkinMatrix(&pose, &forward);
 	if (memcmp(&forward, &want, sizeof(want)))
 		return 4;
-	((Convert)(image + 0x2415D0))(&pose, &want);
+	((Convert)(image + rvas[4]))(&pose, &want);
 	Store_QuatToInverseSkinMatrix(&pose, &inverse);
 	if (memcmp(&inverse, &want, sizeof(want)))
 		return 5;
 	memset(&want, 0xA5, sizeof(want));
 	result = want;
 	using Compose = void (MS *)(const StoreSkinMatrix *, const StoreSkinMatrix *, StoreSkinMatrix *);
-	((Compose)(image + 0x778D90))(&inverse, &forward, &want);
+	((Compose)(image + rvas[5]))(&inverse, &forward, &want);
 	Store_ComposeSkinMatrix(&inverse, &forward, &result);
 	return memcmp(&result, &want, sizeof(want)) ? 6 : 0;
 }
