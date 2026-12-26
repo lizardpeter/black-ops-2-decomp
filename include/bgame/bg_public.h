@@ -482,7 +482,9 @@ struct WeaponDef
 	unsigned int dualWieldWeaponIndex;
 	unsigned char unknown680[T6_OFF(0x10, 0x10)];
 	int iShotsBeforeRechamber;
-	unsigned char unknown694[T6_OFF(0xA5, 0xED)];
+	unsigned char unknown694[T6_OFF(0x58, 0x60)];
+	int projExplosion;  // weapProjExposion_t
+	unsigned char unknown6F0[T6_OFF(0x49, 0x89)];
 	bool hasDetonator;
 	unsigned char unknown73A[T6_OFF(0x4, 0x4)];
 	bool holdButtonToThrow;
@@ -549,6 +551,7 @@ static_assert(__builtin_offsetof(WeaponDef, bDualWield) == T6_OFF(0x64F, 0x81F),
 static_assert(__builtin_offsetof(WeaponDef, bAltWeaponDisableSwitching) == T6_OFF(0x65D, 0x82D), "WeaponDef.bAltWeaponDisableSwitching");
 static_assert(__builtin_offsetof(WeaponDef, dualWieldWeaponIndex) == T6_OFF(0x67C, 0x858), "WeaponDef.dualWieldWeaponIndex");
 static_assert(__builtin_offsetof(WeaponDef, iShotsBeforeRechamber) == T6_OFF(0x690, 0x86C), "WeaponDef.iShotsBeforeRechamber");
+static_assert(__builtin_offsetof(WeaponDef, projExplosion) == T6_OFF(0x6EC, 0x8D0), "WeaponDef.projExplosion");
 static_assert(__builtin_offsetof(WeaponDef, hasDetonator) == T6_OFF(0x739, 0x95D), "WeaponDef.hasDetonator");
 static_assert(__builtin_offsetof(WeaponDef, holdButtonToThrow) == T6_OFF(0x73E, 0x962), "WeaponDef.holdButtonToThrow");
 static_assert(__builtin_offsetof(WeaponDef, offhandHoldIsCancelable) == T6_OFF(0x73F, 0x963), "WeaponDef.offhandHoldIsCancelable");

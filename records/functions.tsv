@@ -5671,3 +5671,13 @@ t6mp_msstore	140463190	matches	src/universal/com_rotation_store.cpp	AxisToQuat; 
 t6mp_msstore	140241470	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_QuatToSkinMatrix; tests/replay/verify_rotation.py
 t6mp_msstore	1402415D0	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_QuatToInverseSkinMatrix; tests/replay/verify_rotation.py
 t6mp_msstore	140778D90	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_ComposeSkinMatrix; tests/replay/verify_rotation.py
+t6mp_msstore	14031B9C0	matches	src/game/g_vehicle_store.cpp	VEH_GetNextSeat; tests/replay/verify_vehicle_seats.py
+t6mp_msstore	14031D570	matches	src/game/g_vehicle_store.cpp	VEH_GetRadius; tests/replay/verify_vehicle_seats.py
+t6mp_msstore	140327BB0	matches	src/game/g_vehicle_script_cmd_store.cpp	VEH_IsImmune; tests/replay/verify_vehicle_seats.py
+t6mp_msstore	14031CD30	matches	src/game/g_vehicle_store.cpp	VEH_IsSeatOccupied; tests/replay/verify_vehicle_seats.py
+t6mp_msstore	14031CEC0	matches	src/game/g_vehicle_store.cpp	VEH_GetSeatToEnter; tests/replay/verify_vehicle_seats.py
+t6zm_msstore	14031C090	matches	src/game/g_vehicle_store.cpp	VEH_GetNextSeat; tests/replay/verify_vehicle_seats.py
+t6zm_msstore	14031DC40	matches	src/game/g_vehicle_store.cpp	VEH_GetRadius; tests/replay/verify_vehicle_seats.py
+t6zm_msstore	140328280	matches	src/game/g_vehicle_script_cmd_store.cpp	VEH_IsImmune; tests/replay/verify_vehicle_seats.py
+t6zm_msstore	14031D400	matches	src/game/g_vehicle_store.cpp	VEH_IsSeatOccupied; tests/replay/verify_vehicle_seats.py
+t6zm_msstore	14031D590	matches	src/game/g_vehicle_store.cpp	VEH_GetSeatToEnter; tests/replay/verify_vehicle_seats.py
