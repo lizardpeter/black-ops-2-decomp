@@ -5,6 +5,7 @@
 #include "client/client.h"
 #include "demo/demo.h"
 #include "demo/demo_bits.h"
+#include "server/server.h"
 #include "universal/dvar.h"
 
 #define MS __attribute__((ms_abi))
@@ -31,6 +32,21 @@ struct Result
 	unsigned char bytes[4096];
 };
 Result original, reconstructed;
+
+template<class T>
+int FirstDifference(const T &lhs, const T &rhs)
+{
+	if (!memcmp(&lhs, &rhs, sizeof(T)))
+		return 0;
+	const unsigned char *a = (const unsigned char *)&lhs;
+	const unsigned char *b = (const unsigned char *)&rhs;
+	for (unsigned int i = 0; i < sizeof(T); ++i)
+	{
+		if (a[i] != b[i])
+			return i + 1;
+	}
+	return -1;
+}
 }
 
 extern "C" MS void *PlayerCopy(void *dest, const void *src, size_t size) { return memcpy(dest, src, size); }
@@ -181,15 +197,118 @@ extern "C" int CheckPlayers(unsigned char *base, const unsigned int *addresses, 
 	result = Run(false, flags, count, mask, number, time, clipTime, reconstructed);
 	if (result)
 		return result;
-	const unsigned char *a = (const unsigned char *)&original;
-	const unsigned char *b = (const unsigned char *)&reconstructed;
-	if (memcmp(a, b, sizeof(Result)))
+	return FirstDifference(original, reconstructed);
+}
+
+// The recording path uses the same MSG_WriteDeltaPlayerstate and now tests the state selection as well.
+serverStatic_t svs;
+serverStaticHeader_t svsHeader;
+level_locals_t level;
+playerState_s demo_defaultPlayerState;
+
+void Demo_WritePlayerStates(msg_t *msg, bool liveStreamNoDelta);
+
+namespace
+{
+client_t connections[18];
+gclient_t players[18];
+gentity_t entities[18];
+
+struct Recording
+{
+	playerState_s baseline[18];
+	msg_t msg;
+	unsigned char bytes[65536];
+};
+Recording game, rebuilt;
+
+void Record(bool useOriginal, const unsigned int *writer, int flags, int count, int active, int session, int pm,
+            Recording &out)
+{
+	memset(&out, 0, sizeof(out));
+	msg_t &msg = out.msg;
+	msg.data = out.bytes;
+	msg.maxsize = (flags & 8) ? 0 : sizeof(out.bytes);
+	if (flags & 16)
 	{
-		for (unsigned int i = 0; i < sizeof(Result); ++i)
-		{
-			if (a[i] != b[i])
-				return i + 1;
-		}
+		out.bytes[0] = 0x21;
+		msg.cursize = 1;
+		msg.bit = 7;
 	}
-	return 0;
+
+	svsHeader.time = 12000;
+	svs.clients = connections;
+	level.clients = players;
+	demo_defaultPlayerState.vehicleState.entity = 0x3FF;
+	demo_defaultPlayerState.stats[0] = 8;
+	demo_defaultSnapInfo = {};
+	demo_defaultSnapInfo.clientNum = INVALID_CLIENT_INDEX;
+	demo_defaultSnapInfo.snapshotDeltaTime = svsHeader.time;
+	demo_defaultSnapInfo.demoSnapshot = true;
+	demo.header.version = 13;
+	demo.header.maxClients = count;
+	demo.state = DEMO_STATE_RECORDING;
+	demo.intermissionPointOrigin.x = 104.0f;
+	demo.intermissionPointOrigin.y = 234.0f;
+	demo.intermissionPointOrigin.z = 20.0f;
+	demo.intermissionPointAngles.y = 90.0f;
+	for (int i = 0; i < 18; ++i)
+	{
+		connections[i].header.state = ((active >> i) & 1) ? 5 : 3;
+		connections[i].gentity = &entities[i];
+		entities[i].client = &players[i];
+		players[i].archiveTime = (flags & 2) ? 350 : 0;
+		players[i].forceSpectatorClient = (flags & 32) ? (i == count - 1 ? -1 : 0) : ((flags & 1) ? 0 : -1);
+		playerState_s &ps = players[i].ps;
+		ps = demo_defaultPlayerState;
+		ps.commandTime = 11000 + i;
+		ps.stats[0] = 100 + i;
+		ps.clientNum = i;
+		ps.hud.current[0].type = 9;
+		ps.hud.current[0].time = 13000 + i;
+		demo.playerSessionState[i] = (session + i) % 4;
+		playerState_s &prev = demo.snapshot.ps[i];
+		prev = ps;
+		prev.pm_type = pm;
+		prev.commandTime -= 42;
+		prev.stats[0] = 20 + i;
+		prev.hud.current[0].time -= 80;
+		prev.hud.archival[0] = prev.hud.current[0];
+	}
+
+	demoMain *mapped = (demoMain *)(image + rvas[1]);
+	mapped->state = demo.state;
+	mapped->header = demo.header;
+	mapped->intermissionPointOrigin = demo.intermissionPointOrigin;
+	mapped->intermissionPointAngles = demo.intermissionPointAngles;
+	memcpy(mapped->playerSessionState, demo.playerSessionState, sizeof(demo.playerSessionState));
+	memcpy(mapped->snapshot.ps, demo.snapshot.ps, sizeof(demo.snapshot.ps));
+	*(SnapshotInfo_s *)(image + rvas[2]) = demo_defaultSnapInfo;
+	((serverStatic_t *)(image + writer[1]))->clients = connections;
+	((serverStaticHeader_t *)(image + writer[2]))->time = svsHeader.time;
+	((level_locals_t *)(image + writer[3]))->clients = players;
+	*(playerState_s *)(image + writer[4]) = demo_defaultPlayerState;
+	if (useOriginal)
+	{
+		using Write = void (MS *)(msg_t *, bool);
+		((Write)(image + writer[0]))(&msg, flags & 4);
+	}
+	else
+		Demo_WritePlayerStates(&msg, flags & 4);
+	msg.data = nullptr;
+	memcpy(out.baseline, (useOriginal ? mapped : &demo)->snapshot.ps, sizeof(out.baseline));
+}
+}
+
+extern "C" int CheckRecording(unsigned char *base, const unsigned int *addresses, const unsigned int *writer,
+                              int flags, int count, int active, int session, int pm)
+{
+	image = base;
+	rvas = addresses;
+	Record(true, writer, flags, count, active, session, pm, game);
+	Record(false, writer, flags, count, active, session, pm, rebuilt);
+	// B0805: setting the server's liveStreamNoDelta flag still advances the baseline.
+	if ((flags & 4) && count == 1 && active == 1 && session == 0 && pm == 0 && game.baseline[0].stats[0] != 100)
+		return -1;
+	return FirstDifference(game, rebuilt);
 }

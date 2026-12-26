@@ -251,10 +251,12 @@ static_assert(__builtin_offsetof(serverStatic_t, mapCenter) == 0xEFF0, "serverSt
 static_assert(__builtin_offsetof(serverStatic_t, archivedEntityCount) == 0xF01C, "serverStatic_t (Store)");
 
 // server/sv_snapshot.cpp: the copy of svs that SV_SetServerStaticHeader takes and SV_GetServerStaticHeader puts back
-// (0x100 bytes on the server); only the fields Demo_ParseSnapshot reads, at the Store's offsets (svsHeader 142121180).
+// (0x100 bytes on the server); only the fields the demo snapshot code reads, at the Store's offsets (svsHeader 142121180).
 struct serverStaticHeader_t
 {
-	unsigned char unknown0[0x50];  // clients .. snapshotEntities
+	unsigned char unknown0[0x10];  // clients, actors
+	int time;
+	unsigned char unknown14[0x50 - 0x14];  // physicsTime .. snapshotEntities
 	int nextCachedSnapshotEntities;
 	unsigned char unknown54[0x74 - 0x54];
 	int nextCachedSnapshotMatchStates;
@@ -268,6 +270,7 @@ struct serverStaticHeader_t
 	int archivedEntityCount;
 	// num_entities ..: not read yet
 };
+static_assert(__builtin_offsetof(serverStaticHeader_t, time) == 0x10, "serverStaticHeader_t.time");
 static_assert(__builtin_offsetof(serverStaticHeader_t, nextCachedSnapshotMatchStates) == 0x74, "serverStaticHeader_t");
 static_assert(__builtin_offsetof(serverStaticHeader_t, archivedEntityCount) == 0x100, "serverStaticHeader_t");
 

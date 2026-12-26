@@ -5647,3 +5647,5 @@ t6mp_msstore	1405DA4C0	matches	src/demo/demo_end.cpp	Demo_End; tests/replay/veri
 t6zm_msstore	1405D9B30	matches	src/demo/demo_end.cpp	Demo_End; tests/replay/verify_demo_end.py
 t6mp_msstore	1405E4960	matches	src/demo/demo_keyframe_index_store.cpp	Demo_WriteKeyFrameInformation; tests/replay/verify_demo_keyframe_index.py
 t6zm_msstore	1405E4870	matches	src/demo/demo_keyframe_index_store.cpp	Demo_WriteKeyFrameInformation; tests/replay/verify_demo_keyframe_index.py
+t6mp_msstore	1405F2230	matches	src/demo/demo_record_players.cpp	Demo_WritePlayerStates; tests/replay/verify_demo_read_players.py
+t6zm_msstore	1405F2130	matches	src/demo/demo_record_players.cpp	Demo_WritePlayerStates; tests/replay/verify_demo_read_players.py

@@ -584,7 +584,9 @@ struct gclient_t
 	unsigned char unknown2A08[0x5410 - sizeof(playerState_s)];
 	int sessionState;            // sess: 0 playing
 	int forceSpectatorClient;    // sess
-	unsigned char unknown5418[0x5428 - 0x5418];
+	unsigned char unknown5418[0x5420 - 0x5418];
+	int archiveTime;             // sess
+	unsigned char unknown5424[0x5428 - 0x5424];
 	int connected;
 	usercmd_s cmd;               // sess.cmd: the last command
 	unsigned char unknown5468[0x54AC - 0x5468];
@@ -631,6 +633,9 @@ struct gclient_t
 };
 #ifdef T6_STORE
 static_assert(sizeof(gclient_t) == 0x57F8, "gclient_t");
+static_assert(__builtin_offsetof(gentity_t, client) == 0x158, "gentity_t.client");
+static_assert(__builtin_offsetof(gclient_t, forceSpectatorClient) == 0x5414, "gclient_t.sess.forceSpectatorClient");
+static_assert(__builtin_offsetof(gclient_t, archiveTime) == 0x5420, "gclient_t.sess.archiveTime");
 static_assert(__builtin_offsetof(gclient_t, newnetname) == 0x54AC, "gclient_t.sess.newnetname");
 static_assert(__builtin_offsetof(gclient_t, rank) == 0x5558, "gclient_t.sess.cs.rank");
 static_assert(__builtin_offsetof(gclient_t, voiceConnectivityBits) == 0x559C, "gclient_t.sess.cs");  // 1401E8750

@@ -420,7 +420,10 @@ struct demoMain
 	int prevNumParsedEntities;
 	int prevNumParsedClients;
 	int prevNumParsedActors;
-	unsigned char unknown9C60C[0x9C674 - 0x9C60C];  // playerSessionState .. svMaxBytesPerFrame
+	int playerSessionState[18];
+	vec3_t intermissionPointOrigin;
+	vec3_t intermissionPointAngles;
+	unsigned char unknown9C66C[0x9C674 - 0x9C66C];
 	unsigned char spawnDebugBuffer[16384];
 	int spawnDebugBufferPos;
 #if defined(_WIN64)
@@ -492,6 +495,10 @@ static_assert(__builtin_offsetof(demoMain, spawnDebugBuffer) == 0x9C674, "demoMa
 static_assert(__builtin_offsetof(demoPlayback, freeCameraLockedOnEntityActive) == 0xEBCB8, "demoPlayback");
 static_assert(__builtin_offsetof(demoPlayback, hideDemoHud) == 0x6356A, "demoPlayback.hideDemoHud");
 #endif
+
+static_assert(__builtin_offsetof(demoMain, playerSessionState) == 0x9C60C, "demoMain.playerSessionState");
+static_assert(__builtin_offsetof(demoMain, intermissionPointOrigin) == 0x9C654, "demoMain.intermissionPointOrigin");
+static_assert(__builtin_offsetof(demoMain, intermissionPointAngles) == 0x9C660, "demoMain.intermissionPointAngles");
 
 extern demoMain demo;  // demo_common.cpp
 
