@@ -32,6 +32,7 @@ inline void SetObjectType(ObjectVariableValue *entry, unsigned int type)
 	entry->w.typeAndData = (entry->w.typeAndData & ~(unsigned int)VAR_MASK) | type;
 }
 
+unsigned int GetArray(scriptInstance_t inst, unsigned int id);
 void ClearObjectInternal(scriptInstance_t inst, unsigned int parentId);
 void Scr_FreeEntityNum(scriptInstance_t inst, int entnum, unsigned int classnum);
 void Scr_FreeEntityList(scriptInstance_t inst);

@@ -20,5 +20,7 @@ VariableStackBuffer *VM_ArchiveStack(scriptInstance_t inst, VariableValue *top, 
 int Scr_AddLocalVars(scriptInstance_t inst, unsigned int localId);
 void VM_UnarchiveStack(scriptInstance_t inst, unsigned int startLocalId, const VariableStackBuffer *stackValue);
 void Scr_CancelWaittill(scriptInstance_t inst, unsigned int startLocalId);
+void VM_TerminateStack(scriptInstance_t inst, unsigned int endLocalId, unsigned int startLocalId,
+                       VariableStackBuffer *stackValue);
 void VM_TrimStack(scriptInstance_t inst, unsigned int startLocalId, VariableStackBuffer *stackValue, bool fromEndon);
 #endif

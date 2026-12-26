@@ -6424,3 +6424,9 @@ t6zm_msstore	14080B0E0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBuffe
 t6zm_msstore	14080B680	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadString; tests/replay/verify_bd_byte_buffer_read.py
 t6zm_msstore	14080AEF0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadAndAllocateBlob; tests/replay/verify_bd_byte_buffer_read.py
 t6zm_msstore	14080AFA0	matches	src/demonware/bd_byte_buffer_read.cpp	BdByteBufferReadArrayStart; tests/replay/verify_bd_byte_buffer_read.py
+t6mp_msstore	14051A540	matches	src/clientscript/cscr_vm_trim_store.cpp	VM_TerminateStack; tests/replay/verify_cscr_vm_trim.py
+t6mp_msstore	14051A740	matches	src/clientscript/cscr_vm_trim_store.cpp	VM_TrimStack; tests/replay/verify_cscr_vm_trim.py
+t6mp_msstore	14050D750	matches	src/clientscript/cscr_variable_array_store.cpp	GetArray; tests/replay/verify_cscr_vm_trim.py
+t6zm_msstore	14051B6D0	matches	src/clientscript/cscr_vm_trim_store.cpp	VM_TerminateStack; tests/replay/verify_cscr_vm_trim.py
+t6zm_msstore	14051B8D0	matches	src/clientscript/cscr_vm_trim_store.cpp	VM_TrimStack; tests/replay/verify_cscr_vm_trim.py
+t6zm_msstore	14050E8E0	matches	src/clientscript/cscr_variable_array_store.cpp	GetArray; tests/replay/verify_cscr_vm_trim.py
