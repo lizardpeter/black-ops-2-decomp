@@ -5687,3 +5687,10 @@ t6mp_msstore	140471A80	matches	src/universal/q_shared.cpp	LongNoSwap; tests/diff
 t6zm_msstore	140472770	matches	src/universal/q_shared.cpp	LongNoSwap; tests/differential/test_q_shared.py
 t6mp_msstore	1400DEAB0	matches	src/universal/q_shared.cpp	Long64NoSwap; tests/differential/test_q_shared.py
 t6zm_msstore	1400E0AA0	matches	src/universal/q_shared.cpp	Long64NoSwap; tests/differential/test_q_shared.py
+t6mp_msstore	1404199C0	matches	src/ui/ui_menu_stack_store.cpp	Menus_RemoveFromStack; tests/replay/verify_ui_menu_stack.py
+t6mp_msstore	14042E120	matches	src/ui/ui_menu_stack_store.cpp	Menus_AnyFullScreenVisible; tests/replay/verify_ui_menu_stack.py
+t6mp_msstore	140418FA0	matches	src/ui/ui_menu_stack_store.cpp	Item_UpdateAnimation; tests/replay/verify_ui_menu_stack.py
+t6mp_msstore	140418070	matches	src/ui/ui_menu_stack_store.cpp	Menu_RunLeaveFocusScript; tests/replay/verify_ui_menu_stack.py
+t6mp_msstore	140419CF0	matches	src/ui/ui_menu_stack_store.cpp	Menu_CallOnFocusDueToOpen; tests/replay/verify_ui_menu_stack.py
+t6mp_msstore	140419E30	matches	src/ui/ui_menu_stack_store.cpp	Menus_Close; tests/replay/verify_ui_menu_stack.py
+t6mp_msstore	14041A1D0	matches	src/ui/ui_menu_stack_store.cpp	Menus_CloseAll; tests/replay/verify_ui_menu_stack.py

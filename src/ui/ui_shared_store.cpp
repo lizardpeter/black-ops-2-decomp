@@ -1405,18 +1405,6 @@ void Item_RunSingleEventScript(LocalClientNum_t localClientNum, UiContext *dc, i
 	}
 }
 
-static inline bool Item_IsFocusDefType(const itemDef_s *item)  // ui_utils.cpp (inlined)
-{
-	switch (item->dataType)
-	{
-	case 3: case 4: case 5: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 16: case 19:
-	case 20: case 21: case 22: case 30:
-		return true;
-	default:
-		return false;
-	}
-}
-
 // 00728DA0  ui/ui_shared.cpp:7512 (1404263D0): the menu's own script for the key, then those of its items that show and
 // have the focus. The scripts are given an item of which only the parent is set (an original bug, as in the server).
 int Menu_CheckOnKey(LocalClientNum_t localClientNum, UiContext *dc, menuDef_t *menu, int key)
