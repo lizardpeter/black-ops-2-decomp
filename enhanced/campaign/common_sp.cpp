@@ -39,6 +39,11 @@ int Com_TimeScaleMsec(int msec);
 void SCR_UpdateScreen();
 void Com_EventLoop();
 int Com_FrameWaitPrecise(int maxFps);
+bool Com_CanDrawSubframe();
+void Com_WaitForClient();
+extern int campaign_errorEntered;
+extern int campaign_rendererStarted;
+extern int campaign_updateNesting;
 
 extern int store_14226A120;
 extern int store_1427F1B58;
@@ -219,6 +224,14 @@ static void UpdateMenus(LocalClientNum_t primary)
 	}
 }
 
+// Same campaign globals as SCR_UpdateScreen (cl_scrn_sp.cpp). Exclude
+// remote loading updates, menu transitions and a renderer being restarted.
+bool Campaign_CanDrawSubframe()
+{
+	return store_140E61798 == CA_ACTIVE && campaign_rendererStarted &&
+	       !campaign_errorEntered && !campaign_updateNesting && Dvar_GetBool(sv_running);
+}
+
 // 14036B5C0
 void Com_Frame_Try_Block_Function()
 {
@@ -230,11 +243,29 @@ void Com_Frame_Try_Block_Function()
 	int minMsec = maxFps > 0 ? 1000 / maxFps : 1;
 	if (!minMsec)
 		minMsec = 1;
+	int msec = Com_FrameWaitPrecise(maxFps);
+	const long long frameStart = FrameTiming_Now();
+	if (!msec)
+	{
+		// P0006: an extra screen has no time to average or pass to the server.
+		// The campaign owns its cls layout. Let its normal client entry sample
+		// input after the queue waits and publish a zero-length client frame.
+		Com_WaitForClient();
+		campaign_ClientBeginFrame(localClientNum, 0, 0.0f);
+		Com_EventLoop();
+		if (Com_CanDrawSubframe())
+		{
+			SCR_UpdateScreen();
+			campaign_AfterScreen();
+		}
+		FrameTiming_Add(FRAME_TIMING_MAIN_FRAME, frameStart);
+		FrameTiming_EndFrame();
+		Renderer_FrameDone();
+		return;
+	}
 	const int index = (int)((unsigned)com_lastFrameIndex % 3u);
 	// B0904: restart at the same phase before signed overflow (2147483646 % 3 == 0).
 	com_lastFrameIndex = (unsigned)com_lastFrameIndex >= 2147483645u ? (index + 1) % 3 : com_lastFrameIndex + 1;
-	int msec = Com_FrameWaitPrecise(maxFps);
-	const long long frameStart = FrameTiming_Now();
 	float frameSec;
 	msec = AverageFrame(minMsec, index, msec, &frameSec);
 	TaskManager2_ProcessTasks(CONTROLLER_INDEX_0);
@@ -247,19 +278,7 @@ void Com_Frame_Try_Block_Function()
 	msec = SV_Frame((ControllerIndex_t)0, scaledMsec);
 	store_1427F1B58 = com_lastFrameTime[index];
 
-	if (!R_RenderOverlap())  // P0009
-	{
-		const long long start = FrameTiming_Now();
-		Sys_WaitRenderer();
-		FrameTiming_Add(FRAME_TIMING_WAIT_RENDERER, start);
-	}
-	const long long start = FrameTiming_Now();
-	R_WaitForFrameLatency();  // P0007
-#ifdef T6_EXPLICIT
-	R_VkFrameStart();  // P0166
-#endif
-	FrameTiming_Add(FRAME_TIMING_WAIT_DISPLAY, start);
-
+	Com_WaitForClient();
 	campaign_ClientBeginFrame(localClientNum, msec, frameSec);
 	Com_EventLoop();
 	Cbuf_Execute(LOCAL_CLIENT_0, Com_LocalClient_GetControllerIndex(LOCAL_CLIENT_0));

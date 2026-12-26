@@ -62,6 +62,25 @@ def main():
         m.on_import(f"api-ms-win-crt-math-l1-1-0.dll!{name}", crt(function), 0)
     CLIENT, DVAR, VIEW = OBJECTS, OBJECTS + 0x4C000, OBJECTS + 0x4B100
 
+    # Exercise the actual enhanced campaign gate against the Store globals. The
+    # campaign does not use MP's migration fields or cl_fixedMovement.
+    gate = next(va for e, va in recon.exports.items() if symbols.scoped_name(e) == "Com_CanDrawSubframe")
+    for blocked in (None, "disabled", "loading", "renderer", "error", "remote", "server"):
+        def setup_gate(w):
+            for slot, ptr, on in ((data("com_submillisecondFrames"), DVAR, blocked != "disabled"),
+                                  (game("sv_running"), DVAR + 0x80, blocked != "server")):
+                w.write(slot, struct.pack("<Q", ptr))
+                w.write(ptr + 0x18, struct.pack("<i", 1))
+                w.write(ptr + 0x20, struct.pack("<i", int(on)))
+            for name, value in (("store_140E61798", 8 if blocked == "loading" else 10),
+                                ("campaign_rendererStarted", blocked != "renderer"),
+                                ("campaign_errorEntered", blocked == "error"),
+                                ("campaign_updateNesting", blocked == "remote")):
+                w.write(game(name), struct.pack("<i", int(value)))
+
+        result = m.call(gate, [], "uint64", setup_gate, {}, {})[0]
+        assert isinstance(result, int) and (result & 255) == int(blocked is None), (blocked, result)
+
     def marked(looking, angles, delta, mode=1):
         """The mode BeginScene marks a view looking along `looking` with, for a player at angles + delta."""
         pitch, yaw = map(math.radians, looking)
