@@ -5924,3 +5924,13 @@ t6zm_msstore	14075DBB0	matches	src/gfx_d3d/rb_compositefx.cpp	RB_FlameFX; tests/
 t6zm_msstore	14075DEA0	matches	src/gfx_d3d/rb_compositefx.cpp	RB_ElectrifiedFX; tests/replay/verify_compositefx.py
 t6zm_msstore	14075E0E0	matches	src/gfx_d3d/rb_compositefx.cpp	RB_TransportedFX; tests/replay/verify_compositefx.py
 t6zm_msstore	14075D0E0	matches	src/gfx_d3d/rb_compositefx.cpp	RB_PoisonFX; tests/replay/verify_compositefx.py
+t6mp_msstore	140129C40	matches	src/clientscript/cscr_variable_remove_store.cpp	RemoveRefToValue; tests/replay/verify_cscr_variable_remove.py
+t6mp_msstore	14050C920	matches	src/clientscript/cscr_variable_remove_store.cpp	FreeChildValuePart1; tests/replay/verify_cscr_variable_remove.py
+t6mp_msstore	14050CAB0	matches	src/clientscript/cscr_variable_remove_store.cpp	RemoveVariableValue; tests/replay/verify_cscr_variable_remove.py
+t6mp_msstore	14050CBB0	matches	src/clientscript/cscr_variable_remove_store.cpp	ClearObjectInternal; tests/replay/verify_cscr_variable_remove.py
+t6mp_msstore	14050CCA0	matches	src/clientscript/cscr_variable_remove_store.cpp	ClearObject; tests/replay/verify_cscr_variable_remove.py
+t6zm_msstore	14012C570	matches	src/clientscript/cscr_variable_remove_store.cpp	RemoveRefToValue; tests/replay/verify_cscr_variable_remove.py
+t6zm_msstore	14050DAB0	matches	src/clientscript/cscr_variable_remove_store.cpp	FreeChildValuePart1; tests/replay/verify_cscr_variable_remove.py
+t6zm_msstore	14050DC40	matches	src/clientscript/cscr_variable_remove_store.cpp	RemoveVariableValue; tests/replay/verify_cscr_variable_remove.py
+t6zm_msstore	14050DD40	matches	src/clientscript/cscr_variable_remove_store.cpp	ClearObjectInternal; tests/replay/verify_cscr_variable_remove.py
+t6zm_msstore	14050DE30	matches	src/clientscript/cscr_variable_remove_store.cpp	ClearObject; tests/replay/verify_cscr_variable_remove.py
