@@ -652,7 +652,47 @@ before it reads input, so it doesn't wait in the GPU's queue (`r_lowLatency`, do
   `t6_frame_timing.log` next to `t6_enhanced.dll` (the Store build has no console output): frames per second, and the
   average and maximum in milliseconds of the main thread's own work, its waits (for the render thread, the display
   and the worker jobs), and the render thread's frame (upload, back end, present) and idle time. `com_frameTiming 0`
-  stops it; it isn't saved, and off it costs nothing measurable.
+  stops it. The setting is temporary. The log includes CPU frame interval percentiles and the most recent observed
+  transition from loading to active play. That transition includes time spent waiting for the server.
+
+### Reading a map load trace
+
+Enable `com_frameTiming 1` before starting the map. Capture the same map, mode, API and configuration on each build.
+Keep the first load separate from repeat loads. Include the report after play starts since the main thread may have
+been blocked for longer than a second. Compare the loading-to-active durations and CPU interval p50, p95, p99 and
+p99.9. These CPU measurements cannot establish input-to-display latency.
+
+| Logged total | Coverage | Interpretation |
+| --- | --- | --- |
+| inflate | Enhanced zlib calls across streams | Elapsed ms, calls and output KiB include non-zone work. |
+| asset retry | Zombies lookup entering the retry path | Includes event checks, yields and Gump handling through exit from the retry loop, even on an immediate exit. |
+| pipeline creation | Vulkan and DX12 pipeline table misses | Includes failed creation attempts. Cache hits and DX11 are outside this counter. |
+
+Worker times overlap. Sum each counter separately across the capture, allowing for events split across adjacent
+reports. Empty counters are omitted. The Store stream reader in `src/database/db_stream_store.cpp` routes temporary,
+virtual and physical data to native `DB_LoadXFileData`. Runtime blocks are initialized separately and delayed blocks
+are queued. None of these counters measures raw disk read time or asset linking directly. Subtracting the worker
+totals from wall time would misattribute the remainder.
+
+### Weapon switch allocation audit
+
+In the Store hand update (`src/cgame/cg_weapons_store.cpp`), the two allocator arguments to `XModelPrecache` both
+point to `Hunk_AllocXModelPrecache`. The FastFile implementation in `src/xanim/xmodel_query_store.cpp` uses only
+the model name and looks it up in the asset database. The hand update checks 15 held weapon slots plus the offhand.
+It requests a DObj change when the hand pointer or held model index differs from the cached value.
+
+A host test alternated two held weapons one million times with a fixed offhand, changed hands every 1000 iterations
+and repeated each update once. The database returned stable model pointers and the DObj stand-in updated the cached
+pointer and model index. The reconstructed functions made 2,000,000 lookups, 3000 rebuild requests and zero calls
+to the supplied Hunk allocator. This isolates the callback path. The native rebuild, asset database and actual
+inventory transitions were outside the test.
+
+For a native retention test, warm both weapons first. Compare idle, alternating those weapons, and changing hands
+on the same map. Record live client DObjs, animation trees and Hunk positions at each batch boundary and after map
+teardown. Check model replacement and disconnect cleanup separately. The FastFile animation lookup also ignores
+its allocator, but animation creation can copy a debug name into the script debug Hunk. Attribute that growth to
+a call site before changing ownership. The Zombies physical memory pool and process working set alone cannot
+identify a Hunk leak.
 
 **P0008, an idle render thread:**
 - Between frames the render thread waits for its next piece of work instead of spinning on a core with `Sleep(0)`
@@ -682,8 +722,15 @@ before it reads input, so it doesn't wait in the GPU's queue (`r_lowLatency`, do
   a frame starts within microseconds of its time; the original polled with `Sleep(1)` and woke up to a millisecond or
   more late.
 - **No catch-up bursts.** A frame that runs more than a frame late starts the cadence again from now.
-- Still at most 1000 fps: the engine counts game time in whole milliseconds (the 5 ms simulation tick will lift
-  that, docs/roadmap.md).
+- **Experimental extra frames.** Set `com_submillisecondFrames 1` and `com_maxfps 0` or a cap above 1000.
+  Leave `r_renderOverlap 0` for late input. With `com_busyWait 0` the limiter uses the hybrid wait when capped.
+  Uncapped there is no deadline to sleep or spin towards. The renderer and display waits still apply.
+  By default the game waits for a whole millisecond to pass. The opt-in path can draw again within that
+  millisecond without advancing the server or inserting a zero into the frame history. MP and Zombies require
+  active play with fixed movement outside migration and demo playback. Campaign requires an active local game
+  with a ready renderer outside remote updates. It calls the native client with zero elapsed time.
+  A simulated clock verified call ordering and cadence. Native campaign input, gameplay and presentation above
+  1000 FPS still need a Windows run.
 
 Menus keep the normal cursor. Turn limits in vehicles and on turrets, aim assist's melee lunge and everything else
 are the original's.
