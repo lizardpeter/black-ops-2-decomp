@@ -55,9 +55,9 @@ started above 20 runs its whole game at 100 Hz. The [timing notes](docs/tick-rat
 
 ## SIMD and Vulkan
 
-**Enhanced Multiplayer and Zombies · [P0068–P0074](records/patches.tsv)**
+**Enhanced Multiplayer, Zombies and Campaign · [Patch records](records/patches.tsv)**
 
-Both renderers use SIMD for model lighting (P0069), visibility (P0070), skeletal animation (P0072–P0073)
+The enhanced builds use SIMD for model lighting (P0069), visibility (P0070), skeletal animation (P0072–P0073)
 and collision (P0074). Vulkan also reuses draw state (P0068) and batches compatible models (P0071).
 
 ### CPU vectorization
@@ -69,6 +69,8 @@ Packaged enhanced Multiplayer, Zombies and Campaign require AVX2 and OS support 
 | [Model lighting](enhanced/gfx_d3d/r_model_lighting_simd.cpp) | AVX2 packs eight light samples per iteration. The baseline test build packs four. SSE2 also quantizes spherical harmonic coefficients. | [Output bytes, padding and all eight interior texels](tests/enhanced/test_model_lighting_simd.py) |
 | [Visibility](enhanced/gfx_d3d/r_dpvs_static_simd.cpp) | AVX2 tests eight planes at once, with four-plane SSE2 groups and scalar remainders. | [Plane counts from 0 through 16, boundary decisions and unchanged inputs](tests/enhanced/test_dpvs_simd.py) |
 | [WASAPI output](enhanced/sound/sound_queue.cpp) | AVX2 resamples six channels in parallel and mixes up to eight float or 16/24/32-bit PCM outputs. | [216 combinations of rate, channel count and sample format, including dropouts and queue wraparound](tests/enhanced/sound_queue_host.cpp) |
+| [Cone visibility](enhanced/universal/com_cull_simd.cpp) | Each cone test processes X, Y and Z together. | [Box, conic section and sphere decisions](tests/enhanced/test_cone_cull.py) |
+| [Swept collision bounds](enhanced/physics/phys_colgeom_visitor_simd.cpp) | One packed calculation covers all three axes of the sweep. | [Exact bounds, contents mask and geometry cache expansion](tests/enhanced/test_sweep_bounds.py) |
 | [Bone matrices](enhanced/gfx_d3d/r_model_skin_simd.cpp) | AVX2 combines two rows per vector and writes three coordinates per row. | [Rounding and all 16 matrix entries, including the four the caller owns](tests/enhanced/test_skin_matrix.py) |
 | [Pose conversion](enhanced/gfx_d3d/r_model_skin_simd.cpp) | SSE2 converts quaternions to forward and inverse transforms for mesh skinning. | [Signed zero, translation weights and inverse translations](tests/enhanced/test_skin_matrix.py) |
 | [Brush collision](enhanced/qcommon/cm_trace_simd.cpp) | SSE2 sweeps along the three box axes together. AVX2 tests eight angled faces at once and resolves crossings in order. | [104 trace cases per executable, including which face wins a tie](tests/enhanced/test_brush_simd.py) |
