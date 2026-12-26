@@ -2,6 +2,7 @@
 #ifdef T6_VULKAN
 #include "enhanced/gfx_vk/vk_pass.h"
 
+#include "../simd_draw.h"
 #include <string.h>
 
 namespace gfx {
@@ -168,7 +169,7 @@ VkCommandBuffer BindDraw(PassState *state, PipelineTable *pipelines, VkPrimitive
 	writes[2].pBufferInfo = &camera;
 	device->vk.CmdPushDescriptorSetKHR(commands, VK_PIPELINE_BIND_POINT_GRAPHICS, layout->handle, 0, 3, writes);
 	// Every pipeline in this table shares a layout. Pushing set 0 leaves compatible set 1 bound.
-	if (bound.set == VK_NULL_HANDLE || __builtin_memcmp(bound.samplers, state->samplers, sizeof(bound.samplers)) != 0)
+	if (bound.set == VK_NULL_HANDLE || ChangedSamplers(bound.samplers, state->samplers) != 0)
 	{
 		++stats.samplerLookups;
 		const VkDescriptorSet set = SamplerSetByIndex(pipelines->layout, state->samplers);

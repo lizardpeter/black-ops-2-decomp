@@ -5,6 +5,7 @@
 #include "enhanced/gfx_vk/vk_lock.h"
 #include "enhanced/gfx_vk/state_tables.h"
 
+#include "../simd_draw.h"
 #include <string.h>
 
 namespace gfx {
@@ -46,14 +47,6 @@ VkCompareOp Compare(uint32_t d3d)
 VkStencilOp StencilOp(uint32_t d3d)
 {
 	return static_cast<VkStencilOp>(d3d - 1);
-}
-
-uint32_t Hash(const uint8_t key[PIPELINE_SAMPLERS])
-{
-	uint32_t hash = 2166136261u;
-	for (uint32_t i = 0; i < PIPELINE_SAMPLERS; ++i)
-		hash = (hash ^ key[i]) * 16777619u;
-	return hash;
 }
 
 }  // namespace
@@ -183,13 +176,13 @@ VkDescriptorSet SamplerSetByIndex(PipelineLayout *layout, const uint8_t (&key)[P
 	const SamplerTable *table = layout->samplers;
 	const Device *device = layout->device;
 	Lock lock(&layout->lock);
-	uint32_t slot = Hash(key) & (SAMPLER_SET_CACHE - 1);
+	uint32_t slot = SamplerBucketKey(key) & (SAMPLER_SET_CACHE - 1);
 	for (uint32_t probe = 0; probe < SAMPLER_SET_CACHE; ++probe, slot = (slot + 1) & (SAMPLER_SET_CACHE - 1))
 	{
 		SamplerSetEntry &entry = layout->entries[slot];
 		if (entry.set != VK_NULL_HANDLE)
 		{
-			if (memcmp(entry.samplers, key, sizeof(key)) == 0)
+			if (ChangedSamplers(entry.samplers, key) == 0)
 				return entry.set;
 			continue;
 		}
@@ -444,11 +437,7 @@ bool CreatePipeline(PipelineCache *cache, const PipelineLayout *layout, const Pi
 // of PassFormats, which is zeroed by whoever fills it).
 uint64_t HashDesc(const PipelineDesc *desc)
 {
-	const unsigned char *bytes = reinterpret_cast<const unsigned char *>(desc);
-	uint64_t hash = 0xCBF29CE484222325ull;  // FNV-1a
-	for (size_t i = 0; i < sizeof(*desc); ++i)
-		hash = (hash ^ bytes[i]) * 0x100000001B3ull;
-	return hash;
+	return PipelineBucketKey(*desc);
 }
 
 static bool SameDesc(const PipelineDesc *a, const PipelineDesc *b)

@@ -3,6 +3,7 @@
 #include "enhanced/gfx_dx12/dx_pipeline.h"
 #include "enhanced/gfx_vk/vk_shader.h"
 
+#include "../simd_draw.h"
 #include <string.h>
 
 namespace gfx {
@@ -394,11 +395,7 @@ void DestroyPipelineTable(PipelineTable *table)
 // The description's bytes that select the pipeline: all plain values, the padding zeroed by whoever fills it.
 uint64_t HashDesc(const PipelineDesc *desc)
 {
-	const unsigned char *bytes = reinterpret_cast<const unsigned char *>(desc);
-	uint64_t hash = 0xCBF29CE484222325ull;  // FNV-1a
-	for (size_t i = 0; i < sizeof(*desc); ++i)
-		hash = (hash ^ bytes[i]) * 0x100000001B3ull;
-	return hash;
+	return PipelineBucketKey(*desc);
 }
 
 void DestroyTablePipeline(PipelineTable *, PipelineEntry *entry)

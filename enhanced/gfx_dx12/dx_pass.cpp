@@ -4,6 +4,7 @@
 #include "enhanced/gfx_vk/vk_renderer.h"
 #include "enhanced/gfx_dx12/mips_dxbc.h"
 
+#include "../simd_draw.h"
 #include <string.h>
 
 namespace gfx {
@@ -478,10 +479,9 @@ Commands BindDraw(PassState *state, PipelineTable *pipelines, DrawTopology topol
 			commands->SetGraphicsRootDescriptorTable(ROOT_TEXTURES + i, GpuDescriptor(device, view));
 			bound.textures[i] = view;
 		}
-		for (uint32_t i = 0; i < PIPELINE_SAMPLERS; ++i)
+		for (unsigned changed = ChangedSamplers(bound.samplers, state->samplers); changed; changed &= changed - 1)
 		{
-			if (bound.samplers[i] == state->samplers[i])
-				continue;
+			const unsigned i = __builtin_ctz(changed);
 			commands->SetGraphicsRootDescriptorTable(ROOT_SAMPLERS + i, GpuDescriptor(device, layout->samplers->unique[state->samplers[i]]));
 			bound.samplers[i] = state->samplers[i];
 		}
