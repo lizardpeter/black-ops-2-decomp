@@ -30,6 +30,24 @@ enum demoClipState
 	DEMO_CLIP_STREAMING = 5,
 };
 
+// The match state in the snapshot and the client's parse ring (server PDB).
+struct ArchivedMatchState
+{
+	int matchUIVisibilityFlags;
+	int bombTimer[2];
+	int roundsPlayed;
+	int worldFields[8];
+};
+
+struct MatchState
+{
+	int index;
+	ArchivedMatchState archivedState;
+	unsigned char unknown34[0x80 - 0x34];  // unarchivedState and padding
+};
+static_assert(sizeof(MatchState) == 0x80, "MatchState");
+static_assert(__builtin_offsetof(MatchState, archivedState.bombTimer) == 8, "MatchState.archivedState.bombTimer");
+
 // The part of demoMain the snapshot readers keep (0x71680 bytes, no pointers: the same in every build).
 struct demoSnapshotData
 {
@@ -39,7 +57,8 @@ struct demoSnapshotData
 	int serverTime;
 	int physicsTime;
 	int snapFlags;
-	unsigned char unknown18[0x100 - 0x18];  // matchState
+	unsigned char unknown18[0x80 - 0x18];
+	MatchState matchState;
 	playerState_s ps[18];
 	entityState_s ent[1024];
 	int entClientMask[1024][2];
@@ -50,6 +69,8 @@ struct demoSnapshotData
 	int prevNumActors;
 	unsigned char unknown71660[0x71680 - 0x71660];  // to the PDB's size (the struct is 128-aligned there)
 };
+static_assert(__builtin_offsetof(demoSnapshotData, matchState) == 0x80, "demoSnapshotData.matchState");
+static_assert(__builtin_offsetof(demoSnapshotData, ps) == 0x100, "demoSnapshotData.ps");
 static_assert(sizeof(demoSnapshotData) == 0x71680, "demoSnapshotData");
 static_assert(__builtin_offsetof(demoSnapshotData, entClientMask) == 0x6D590, "demoSnapshotData.entClientMask");
 static_assert(__builtin_offsetof(demoSnapshotData, client) == 0x6F598, "demoSnapshotData.client");
@@ -155,7 +176,9 @@ struct demoPlayback
 	int clipRecordBufIndex;
 	unsigned char *mainClipRecordingBuf;  // Demo_Load 1405DF421 reads a previewed clip from it
 	unsigned char *clipMergeBuf;
-	unsigned char unknownEE878[0x1017A4 - 0xEE878];  // subClipRecordingBuf .. forceWriteClipCommands
+	unsigned char unknownEE878[0xFE878 - 0xEE878];  // subClipRecordingBuf
+	playerState_s clipRecordPS;
+	unsigned char unknown101280[0x1017A4 - 0x101280];
 	int clipState;           // demoClipState: 2 is DEMO_CLIP_RECORD_CONTINUOUS
 	int clipTime;
 	int clipServerTime;
@@ -359,6 +382,7 @@ static_assert(__builtin_offsetof(demoMain, playbackInited) == 0xB0688, "demoMain
 static_assert(__builtin_offsetof(demoMain, snapshot) == 0x2AF80, "demoMain.snapshot (Store)");  // ent at 1425FD790
 static_assert(__builtin_offsetof(demoMain, prevNumParsedEntities) == 0x9C600, "demoMain.prevNumParsedEntities (Store)");
 static_assert(__builtin_offsetof(demoMain, spawnDebugBufferPos) == 0xA0674, "demoMain.spawnDebugBufferPos (Store)");
+static_assert(__builtin_offsetof(demoPlayback, clipRecordPS) == 0xFE878, "demoPlayback.clipRecordPS (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipRecordingMsg) == 0xEE828, "demoPlayback.clipRecordingMsg (Store)");
 static_assert(__builtin_offsetof(demoPlayback, segments) == 0x1017C0, "demoPlayback.segments (Store)");
 static_assert(__builtin_offsetof(demoPlayback, clipState) == 0x1017A4, "demoPlayback.clipState (Store)");

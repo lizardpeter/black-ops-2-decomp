@@ -5604,3 +5604,5 @@ t6zm_msstore	1405E0150	matches	src/demo/demo_player_switch.cpp	Demo_SetupForPlay
 t6zm_msstore	1405E0260	matches	src/demo/demo_player_switch.cpp	Demo_SwitchPlayerInternal; tests/replay/verify_demo_player_switch.py
 t6zm_msstore	1405ED0B0	matches	src/demo/demo_player_switch.cpp	Demo_SetupPlaybackForClient; tests/replay/verify_demo_player_switch.py
 t6zm_msstore	1405CE770	matches	src/demo/demo_camera.cpp	Demo_GetInterpolatedTimeScaleForDollyCamMarker; tests/replay/verify_demo_player_switch.py
+t6mp_msstore	1405EAD30	matches	src/demo/demo_read_match.cpp	Demo_ReadMatchState; tests/replay/verify_demo_read_match.py
+t6zm_msstore	1405EAC40	matches	src/demo/demo_read_match.cpp	Demo_ReadMatchState; tests/replay/verify_demo_read_match.py
