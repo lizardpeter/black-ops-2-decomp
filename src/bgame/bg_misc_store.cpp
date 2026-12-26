@@ -451,5 +451,76 @@ int EncodeShieldPosToSegment(float pos, float minPos, float maxPos, int segments
 		clipped = minPos;
 	return _mm_cvttss_si32(_mm_set_ss((clipped - minPos) / width));
 }
+
+extern int num_heli_height_lock_patches;
+bool CM_GetHeliHeight(const vec3_t &pt, float checkdist, float *result, bool checkDisabledPatches);
+void AnglesToAxis(const vec3_t &angles, vec3_t *const axis);
+void AxisToAngles(const vec3_t *const axis, vec3_t &angles);
+extern "C" __m128 Store_SinCosPair(float yaw, float pitch);
+
+// 0093E3D0  bg_misc.cpp:3180 (140622B70). The local turn has zero roll, so its matrix
+// only needs one pair of sine/cosine evaluations.
+void BG_UpdateClientControlledMissile(vec3_t &angles, const usercmd_s *cmd, int msec)
+{
+	const float seconds = (float)msec * 0.001f;
+	const float pitch = (float)cmd->pitchmove * seconds * (cmd->lastInput ? -0.27559054f : -0.11811024f);
+	const float yaw = seconds * (cmd->lastInput ? 0.61086524f : 0.34906584f) * ((float)cmd->yawmove * -0.007874016f);
+	float pair[4];
+	_mm_storeu_ps(pair, Store_SinCosPair(yaw, pitch * 0.017453292f));
+	const float sy = pair[0], cy = pair[1], sp = pair[2], cp = pair[3];
+	vec3_t missile[3], rotated[3];
+	AnglesToAxis(angles, missile);
+	for (int i = 0; i < 3; ++i)
+	{
+		rotated[0][i] = missile[1][i] * -sy + missile[0][i] * (cp * cy) + missile[2][i] * (sp * cy);
+		rotated[1][i] = missile[1][i] * cy + missile[0][i] * (cp * sy) + missile[2][i] * (sp * sy);
+		rotated[2][i] = missile[2][i] * cp - missile[0][i] * sp;
+	}
+	AxisToAngles(rotated, angles);
+	const float turns = angles.x * (1.0f / 360.0f);
+	const float biased = turns + 0.5f;
+	const int whole = _mm_cvttss_si32(_mm_set_ss(biased));
+	const float nearest = whole == (int)0x80000000 ? biased : (float)(whole - ((float)whole > biased));
+	const float normalized = (turns - nearest) * 360.0f;
+	angles.x = normalized >= 87.0f ? 87.0f : normalized > 1.0f ? normalized : 1.0f;
+}
+
+// 0093E9D0  bg_misc.cpp:3364 (140622F30). Try sliding along either axis before resetting
+// the camera and cancelling its velocity.
+void BG_ClipCameraToHeliPatch(vec3_t &origin, vec3_t &oldpos, vec3_t &velocity, vec3_t *breachPos)
+{
+	if (num_heli_height_lock_patches <= 0)
+		return;
+	float height;
+	const bool oldposValid = CM_GetHeliHeight(oldpos, 3000.0f, &height, false);
+	if (CM_GetHeliHeight(origin, 3000.0f, &height, false))
+		return;
+	vec3_t trial = origin;
+	trial.x = oldpos.x;
+	if (CM_GetHeliHeight(trial, 3000.0f, &height, false))
+	{
+		origin.x = oldpos.x;
+		return;
+	}
+	trial = origin;
+	trial.y = oldpos.y;
+	if (CM_GetHeliHeight(trial, 3000.0f, &height, false))
+	{
+		origin.y = oldpos.y;
+		return;
+	}
+	if (oldposValid)
+	{
+		origin = oldpos;
+		velocity = {};
+	}
+	else if (breachPos)
+	{
+		origin = *breachPos;
+		velocity = {};
+		if (CM_GetHeliHeight(origin, 3000.0f, &height, false))
+			origin.z = height - 1.0f;
+	}
+}
 #endif
 #endif
