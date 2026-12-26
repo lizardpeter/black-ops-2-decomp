@@ -3,7 +3,7 @@ import ctypes as ct
 import itertools
 
 import replay
-from verify_cg_sound import HASHES
+from verify_cg_sound import HASHES, sound_defines
 
 # In-use, orientation, entity array, client globals, fake bits, parent lookup, trajectory, axis.
 BUILDS = {
@@ -19,9 +19,8 @@ FUNCTIONS = [(build, f"{0x140000000 + offsets[i]:X}", name)
 def main(exe, build=None):
     build = build or exe.stem
     in_use, orientation, entities, globals_, bits, parent, trajectory, axis = BUILDS[build]
-    defines = ["T6_STORE"] + (["T6_STORE_" + build[2:4].upper()] if build != "t6mp_msstore" else [])
     with replay.tempdir() as tmp, replay.map_image(exe, HASHES[build]) as mem:
-        lib = replay.build("cg_sound_spatial_probe.cpp", tmp, ["cgame/cg_sound_spatial_store.cpp"], defines=defines)
+        lib = replay.build("cg_sound_spatial_probe.cpp", tmp, ["cgame/cg_sound_spatial_store.cpp"], defines=sound_defines(build))
         for rva, name in ((0xA9960, "dedicated"), (parent, "parent"), (trajectory, "trajectory"), (axis, "axis")):
             if parent or name in ("trajectory", "axis"):
                 replay.hook(mem, rva, ct.cast(getattr(lib, name + "_hook"), ct.c_void_p).value)

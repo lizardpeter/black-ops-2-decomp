@@ -23,7 +23,9 @@ struct centity_sp_t
 	int solid;  // nextState.solid
 	unsigned char unknown188[0x1C0 - 0x188];
 	trajectory_t nextPos;  // nextState.lerp.pos
-	unsigned char unknown1E4[0x24C - 0x1E4];
+	unsigned char unknown1E4[0x22C - 0x1E4];
+	short useCount;  // nextState.lerp.useCount
+	unsigned char unknown22E[0x24C - 0x22E];
 	short index;  // nextState.index.brushmodel
 	unsigned char unknown24E[0x278 - 0x24E];
 	trajectory_t prevPos;  // prevState.pos
@@ -34,7 +36,8 @@ struct centity_sp_t
 	unsigned char unknown394[4];
 };
 static_assert(sizeof(centity_sp_t) == 0x398 && __builtin_offsetof(centity_sp_t, poseOrigin) == 0x40 &&
-              __builtin_offsetof(centity_sp_t, solid) == 0x184 && __builtin_offsetof(centity_sp_t, index) == 0x24C,
+              __builtin_offsetof(centity_sp_t, solid) == 0x184 &&
+              __builtin_offsetof(centity_sp_t, useCount) == 0x22C && __builtin_offsetof(centity_sp_t, index) == 0x24C,
               "centity_t (Campaign)");
 extern "C" centity_sp_t *cg_entitiesArray_sp[1];
 #else

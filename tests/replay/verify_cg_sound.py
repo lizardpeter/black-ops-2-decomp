@@ -1,6 +1,7 @@
 """Client origin selection and playback dispatch on Store MP, Zombies and Campaign."""
 import ctypes as ct
 import random
+import shutil
 
 import replay
 
@@ -15,14 +16,21 @@ FUNCTIONS = [(build, f"{0x140000000 + offsets[i]:X}", name)
 HASHES = {**replay.STORE_SHA256, "t6sp_msstore": "0404f79cb36394b14cfc3321b7aa126a08518531564fa042fc14b82debe45c89"}
 
 
+def sound_defines(build):
+    defines = ["T6_STORE"]
+    if not shutil.which("clang++"):
+        # GCC cannot parse the MS declarations or the Clang-only thread attribute in bg_animation_store.h.
+        defines += ["__int64=long long", "__declspec(x)=", "require_constant_initialization=unused"]
+    if build != "t6mp_msstore":
+        defines.append("T6_STORE_" + build[2:4].upper())
+    return defines
+
+
 def main(exe, build=None):
     build = build or exe.stem
     play, playback, entities, world, *callees = BUILDS[build]
-    defines = ["T6_STORE"]
-    if build != "t6mp_msstore":
-        defines.append("T6_STORE_" + build[2:4].upper())
     with replay.tempdir() as tmp, replay.map_image(exe, HASHES[build]) as mem:
-        lib = replay.build("cg_sound_probe.cpp", tmp, ["cgame/cg_sound_store.cpp"], defines=defines)
+        lib = replay.build("cg_sound_probe.cpp", tmp, ["cgame/cg_sound_store.cpp"], defines=sound_defines(build))
         for rva, name in zip(callees, ("handle", "play", "playback", "dedicated", "error")):
             replay.hook(mem, rva, ct.cast(getattr(lib, name + "_hook"), ct.c_void_p).value)
         lib.setup(ct.c_void_p(mem.addr + entities), ct.c_void_p(mem.addr + world))

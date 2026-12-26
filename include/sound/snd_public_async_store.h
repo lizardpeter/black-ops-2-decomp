@@ -1,6 +1,7 @@
 // sound/snd_public_async.cpp, Store build: the commands the game gives the sound thread.
 #pragma once
 #ifdef T6_STORE
+#include "universal/q_shared.h"
 struct SndBank;
 struct SndPatch;
 struct SndDriverGlobals;
@@ -8,6 +9,7 @@ struct SndDriverGlobals;
 enum SndCommandType : int  // the ones used here so far
 {
 	SND_COMMAND_NOP = 0,
+	SND_COMMAND_PLAY = 2,
 	SND_COMMAND_STOP_ALIAS = 3,
 	SND_COMMAND_SET_PLAYBACK_ATTENUATION = 0xE,
 	SND_COMMAND_SET_PLAYBACK_ATTENUATION_RATE = 0xF,
@@ -22,6 +24,32 @@ union SndEntHandle  // snd.h
 {
 	unsigned int handle;
 };
+struct SndPlayback;
+struct SndCommandPlay
+{
+	unsigned int alias;
+	int fadeTimeMs;
+	float attenuation;
+	SndEntHandle entHandle;
+	int notify;
+	vec3_t position;
+	vec3_t direction;
+	SndPlayback *playback;
+	int startPaused;
+	int setEntState;
+	vec3_t origin;
+	vec3_t velocity;
+	vec3_t orientation[3];
+	int setScriptValues;
+	float scriptPitch;
+	float scriptPitchRate;
+	float scriptAttenuation;
+	float scriptAttenuationRate;
+};
+static_assert(sizeof(SndCommandPlay) == 0x90 && __builtin_offsetof(SndCommandPlay, position) == 0x14 &&
+              __builtin_offsetof(SndCommandPlay, playback) == 0x30 && __builtin_offsetof(SndCommandPlay, origin) == 0x40 &&
+              __builtin_offsetof(SndCommandPlay, orientation) == 0x58 &&
+              __builtin_offsetof(SndCommandPlay, setScriptValues) == 0x7C, "SndCommandPlay (Store)");
 struct SndCommand
 {
 	SndCommand *next;
@@ -49,7 +77,7 @@ struct SndCommand
 		} loop_state;
 		SndPatch *patch;
 		SndDriverGlobals *globals;
-		unsigned char unknown[0x90];
+		SndCommandPlay play;
 	} context;
 };
 static_assert(sizeof(SndCommand) == 0xA0 && __builtin_offsetof(SndCommand, context) == 0x10, "SndCommand (x64)");

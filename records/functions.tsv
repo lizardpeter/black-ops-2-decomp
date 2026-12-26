@@ -5663,3 +5663,6 @@ t6zm_msstore	1405631D0	matches	src/sound/snd_bank_store.cpp	SND_AssetBankFindEnt
 t6zm_msstore	140563970	matches	src/sound/snd_bank_store.cpp	SND_GetPlaybackTime; tests/differential/test_snd_bank.py
 t6sp_msstore	1404EB8F0	matches	src/sound/snd_bank_store.cpp	SND_AssetBankGetFrameRate; tests/replay/verify_snd_bank.py
 t6sp_msstore	1404EC150	matches	src/sound/snd_bank_store.cpp	SND_AssetBankFindEntry; the same code as Store MP 140561E70 (tools/match/twins.py)
+t6mp_msstore	14056C8F0	matches	src/sound/snd_play_internal_store.cpp	SND_PlayInternal; tests/replay/verify_snd_play_internal.py
+t6zm_msstore	14056DC50	matches	src/sound/snd_play_internal_store.cpp	SND_PlayInternal; tests/replay/verify_snd_play_internal.py
+t6sp_msstore	1404F6B30	matches	src/sound/snd_play_internal_store.cpp	SND_PlayInternal; tests/replay/verify_snd_play_internal.py via tests/verify_store_snd_playback.py
