@@ -260,7 +260,12 @@ struct playerState_s
 	int waterlevel;
 	int smokeColorIndex;
 	int hudElemLastAssignedSoundID;
-	unsigned char unknown5C4[0x5EC - 0x5C4];
+	int adsZoomSelect;
+	int adsZoomLatchTime;
+	bool adsZoomLatchState;
+	int adsPrevZoomSelect;
+	int adsPrevZoomSelectTime;
+	unsigned char unknown5D8[0x5EC - 0x5D8];
 	objective_t objective[32];
 	int deltaTime;
 	unsigned char unknownBF0[0xBFC - 0xBF0];  // killCamEntity, killCamTargetEntity, introShotsFired
@@ -308,6 +313,9 @@ static_assert(__builtin_offsetof(playerState_s, stats) == 0x238, "playerState_s.
 static_assert(__builtin_offsetof(playerState_s, heldWeapons) == 0x248, "playerState_s.heldWeapons");
 static_assert(__builtin_offsetof(playerState_s, ammoNotInClip) == 0x3EC, "playerState_s.ammoNotInClip");
 static_assert(__builtin_offsetof(playerState_s, ammoInClip) == 0x428, "playerState_s.ammoInClip");
+static_assert(__builtin_offsetof(playerState_s, adsZoomSelect) == 0x5C4, "playerState_s.adsZoomSelect");
+static_assert(__builtin_offsetof(playerState_s, adsZoomLatchState) == 0x5CC, "playerState_s.adsZoomLatchState");
+static_assert(__builtin_offsetof(playerState_s, adsPrevZoomSelectTime) == 0x5D4, "playerState_s.adsPrevZoomSelectTime");
 static_assert(__builtin_offsetof(playerState_s, objective) == 0x5EC, "playerState_s.objective");
 static_assert(__builtin_offsetof(playerState_s, hud) == 0xBFC, "playerState_s.hud");
 static_assert(__builtin_offsetof(playerState_s, hud.archival) == 0x1B00, "playerState_s.hud.archival");
@@ -401,6 +409,7 @@ enum eAttachment
 {
 	ATTACHMENT_SILENCER = 0x17,
 	ATTACHMENT_STACKFIRE = 0x18,
+	ATTACHMENT_VZOOM = 0x1D,
 };
 
 // The weapon structures differ between the x86 builds and the Store's x64 build only by pointer size: the offsets
@@ -437,7 +446,9 @@ struct WeaponDef
 	unsigned char unknown5A[T6_OFF(0x6, 0x6)];
 	int offhandClass;  // OFFHAND_CLASS_NONE (0) for a weapon that isn't an offhand
 	int offhandSlot;   // OffhandSlot: 3 equipment, 4 a specific use
-	unsigned char unknown68[T6_OFF(0x210, 0x36C)];
+	unsigned char unknown68[T6_OFF(0x1D8, 0x334)];
+	vec3_t vDuckedOfs;
+	unsigned char unknown24C[T6_OFF(0x2C, 0x2C)];
 	float fDuckedSprintCycleScale;
 	unsigned char unknown27C[T6_OFF(0x18, 0x18)];
 	vec2_t vSprintBob;
@@ -445,7 +456,9 @@ struct WeaponDef
 	unsigned char unknown2A0[T6_OFF(0x48, 0x48)];
 	vec2_t vDtpBob;
 	float fDtpCycleScale;
-	unsigned char unknown2F4[T6_OFF(0xD8, 0x108)];
+	unsigned char unknown2F4[T6_OFF(0x3C, 0x3C)];
+	vec3_t vProneOfs;
+	unsigned char unknown33C[T6_OFF(0x90, 0xC0)];
 	int iMaxAmmo;
 	int shotCount;
 	const char *szSharedAmmoCapName;
@@ -486,7 +499,9 @@ struct WeaponDef
 	int crawlOutTime;
 	unsigned char unknown524[T6_OFF(0x28, 0x28)];
 	int fuseTime;
-	unsigned char unknown550[T6_OFF(0x10, 0x10)];
+	unsigned char unknown550[T6_OFF(0xD, 0xD)];
+	bool noAdsWhenMagEmpty;
+	unsigned char unknown55E[T6_OFF(0x2, 0x2)];
 	unsigned int stackFire;
 	unsigned char unknown564[T6_OFF(0x4, 0x4)];
 	float stackFireAccuracyDecay;
@@ -525,7 +540,8 @@ struct WeaponDef
 	unsigned char unknown652[T6_OFF(0xA, 0xA)];
 	bool bAltWeaponAdsOnly;
 	bool bAltWeaponDisableSwitching;
-	unsigned char unknown65E[T6_OFF(0xC, 0x10)];
+	unsigned char unknown65E[T6_OFF(0xB, 0xF)];
+	bool bNoPartialReload;
 	bool bSegmentedReload;
 	unsigned char unknown66B[T6_OFF(0x1, 0x1)];
 	int iReloadAmmoAdd;
@@ -568,6 +584,10 @@ struct WeaponDef
 	float adsDofEnd;
 	unsigned char unknown920[T6_OFF(0x70, 0xA0)];
 };
+static_assert(__builtin_offsetof(WeaponDef, bNoPartialReload) == T6_OFF(0x669, 0x83D), "WeaponDef.bNoPartialReload");
+static_assert(__builtin_offsetof(WeaponDef, noAdsWhenMagEmpty) == T6_OFF(0x55D, 0x729), "WeaponDef.noAdsWhenMagEmpty");
+static_assert(__builtin_offsetof(WeaponDef, vProneOfs) == T6_OFF(0x330, 0x4A8), "WeaponDef.vProneOfs");
+static_assert(__builtin_offsetof(WeaponDef, vDuckedOfs) == T6_OFF(0x240, 0x3B8), "WeaponDef.vDuckedOfs");
 static_assert(__builtin_offsetof(WeaponDef, sprintDurationScale) == T6_OFF(0x590, 0x760), "WeaponDef.sprintDurationScale");
 static_assert(__builtin_offsetof(WeaponDef, sprintInTime) == T6_OFF(0x4D8, 0x6A4), "WeaponDef.sprintInTime");
 static_assert(__builtin_offsetof(WeaponDef, sprintOutTime) == T6_OFF(0x4E0, 0x6AC), "WeaponDef.sprintOutTime");

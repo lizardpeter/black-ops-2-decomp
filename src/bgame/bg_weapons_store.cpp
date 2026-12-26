@@ -6,6 +6,8 @@
 #define T6_SOURCE "bgame/bg_weapons.cpp"
 
 #include "bgame/bg_weapons_store.h"
+#include "bgame/bg_vehicle_store.h"
+#include <math.h>
 #include "database/db_registry.h"
 #include "t6_static.h"
 
@@ -415,6 +417,156 @@ static void BG_AddPredictableEventToPlayerstate(int newEvent, unsigned int event
 	ps->predictableEvents[slot] = newEvent;
 	ps->predictableEventParms[slot] = eventParm;
 	ps->predictableEventSequence = (ps->predictableEventSequence + 1) & 0xFF;
+}
+
+extern const dvar_t *cg_useWeaponBasedVariableZoom;
+
+// 009639C0  bg_weapons.cpp:779 (140645230)
+bool PM_IsAdsAllowed(pmove_t *pm, pml_t *pml)
+{
+	playerState_s *ps = pm->ps;
+	switch (ps->pm_type)
+	{
+	case 1:
+		if (ps->linkFlags & 4)
+			return true;
+		if (pml->almostGroundPlane)
+			return false;
+		break;
+	case 5:
+	case 6:
+	case 10:
+	case 11:
+		if (ps->linkFlags & 4)
+			return true;
+		if (!(ps->eFlags & EF_VEHICLE_DRIVER) || !(ps->eFlags2 & 0x10000000))
+			return false;
+		break;
+	}
+	if (!(ps->otherFlags & 4))
+		return false;
+	const Weapon weapon = pmoveHandlers[pm->handler].getPlayerWeapon(ps, (LocalClientNum_t)pm->localClientNum);
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	if (!def->aimDownSight || (ps->waterlevel >= 4 && ps->pm_type != 1))
+		return false;
+	const int state = ps->weaponstate;
+	if ((state >= WEAPONSTATE_OFFHAND_FIRST && state <= 0x22) || state == WEAPONSTATE_RAISING ||
+	    state == WEAPONSTATE_DROPPING || state == WEAPONSTATE_DROPPING_QUICK)
+		return false;
+	if ((state == WEAPONSTATE_RAISING_ALT || state == WEAPONSTATE_DROPPING_ALT) && !BG_IsAltWeaponAdsOnly(weapon))
+		return false;
+	if ((state >= WEAPONSTATE_DTP_FIRST && state <= WEAPONSTATE_DTP_LAST) || ps->pm_flags & 4 || ps->weapFlags & 0x20)
+		return false;
+	return !def->noAdsWhenMagEmpty || BG_GetAmmoInClip(ps, weapon);
+}
+
+// 009680F0  bg_weapons.cpp:872 (1406453C0)
+void PM_UpdateAimDownSightFlag(pmove_t *pm, pml_t *pml)
+{
+	playerState_s *ps = pm->ps;
+	ps->pm_flags &= ~0x10;
+	bool allowed = PM_IsAdsAllowed(pm, pml);
+	const auto &buttons = pm->cmd.button_bits;
+	if (buttons.testBit(1) && !buttons.testBit(24) && (!BG_GetOverlayReticle(ps->weapon) || !buttons.testBit(13)))
+	{
+		BG_AddPredictableEventToPlayerstate(EV_RESET_ADS, 0, ps);
+		ps->pm_flags &= ~0x10;
+		allowed = false;
+	}
+	if (!buttons.testBit(11) || !allowed)
+		return;
+	if ((ps->pm_flags & PMF_PRONE) && !(BG_GetOverlayReticle(ps->weapon) && ps->fWeaponPosFrac >= 1.0f))
+	{
+		if (pm->oldcmd.button_bits.testBit(11) && (pm->cmd.forwardmove || pm->cmd.rightmove))
+			return;
+		ps->pm_flags |= PMF_THROWING;
+	}
+	ps->pm_flags |= 0x10;
+}
+
+// 00968240  bg_weapons.cpp:930 (1406454E0)
+void PM_UpdateScopeZoom(pmove_t *pm, pml_t *pml)
+{
+	playerState_s *ps = pm->ps;
+	const Weapon weapon = ps->weapon;
+	const WeaponVariantDef *variant = BG_GetWeaponVariantDef(weapon);
+	const bool builtIn = !variant->attachments[0] && (variant->iAttachments & (1u << ATTACHMENT_VZOOM));
+	if (!builtIn && weapon.attachment1 != ATTACHMENT_VZOOM && weapon.attachment2 != ATTACHMENT_VZOOM &&
+	    weapon.attachment3 != ATTACHMENT_VZOOM)
+		return;
+	const int time = pm->cmd.serverTime;
+	if (time - ps->adsZoomLatchTime <= 40)
+		return;
+	if (pm->cmd.button_bits.testBit(2))
+	{
+		if (ps->adsZoomLatchState || ps->fWeaponPosFrac < 1.0f)
+			return;
+		PlayerHeldWeapon *held = BG_GetHeldWeapon(ps, weapon);
+		// B0538: previous selection and time change even if the per-weapon update below fails.
+		ps->adsPrevZoomSelect = held ? held->adsZoomSelect : 0;
+		ps->adsPrevZoomSelectTime = time;
+		if (Dvar_GetBool(cg_useWeaponBasedVariableZoom))
+		{
+			if (!held)
+				return;
+			held->adsZoomSelect = (held->adsZoomSelect + 1) % 2;
+		}
+		else
+			++ps->adsZoomSelect;
+		ps->adsZoomLatchState = true;
+		ps->adsZoomLatchTime = time;
+		BG_AddPredictableEventToPlayerstate(EV_SCOPE_ZOOM, 0, ps);
+	}
+	else if (BG_GetOverlayReticle(weapon) && !(ps->fWeaponPosFrac < 1.0f))
+	{
+		ps->adsZoomLatchState = false;
+		ps->adsZoomLatchTime = time;
+	}
+}
+
+// 00964C00  bg_weapons.cpp:2504 (140648400)
+void BG_SwitchWeaponsIfEmpty(playerState_s *ps)
+{
+	const Weapon weapon = ps->weapon;
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	if (def->unlimitedAmmo || ps->weapFlags & 0x200)
+		return;
+	if (BG_GetAmmoInClip(ps, weapon) || BG_GetAmmoNotInClip(ps, weapon))
+		return;
+	if (BG_GetAmmoInClip(ps, weapon) || BG_GetAmmoInClip(ps, BG_GetDualWieldWeapon(weapon)))
+		return;
+	if (!def->hasDetonator && def->guidedMissileType != 5 && def->guidedMissileType != 6)
+		BG_AddPredictableEventToPlayerstate(EV_NOAMMO, 0, ps);
+}
+
+// 009697B0  bg_weapons.cpp:2858 (140648FC0)
+int PM_Weapon_AllowReload(playerState_s *ps)
+{
+	const Weapon weapon = ps->bRunLeftGun ? BG_GetDualWieldWeapon(ps->weapon) : ps->weapon;
+	const WeaponDef *def = BG_GetWeaponDef(weapon);
+	const PlayerHeldWeapon *held = def->fuelTankWeapon ? BG_GetHeldWeaponConst(ps, weapon) : nullptr;
+	const bool fuel = held && held->fuelTankTime > 0;
+	const int clip = BG_GetAmmoInClip(ps, weapon);
+	if (!BG_GetAmmoNotInClip(ps, weapon) || (clip >= BG_GetClipSize(weapon) && !fuel))
+		return 0;
+	if (!def->bNoPartialReload)
+		return 1;
+	const int add = BG_GetReloadAmmoAdd(weapon);
+	if (add && add < BG_GetClipSize(weapon))
+		return BG_GetClipSize(weapon) - clip >= add;
+	return !clip;
+}
+
+// 00967810  bg_weapons.cpp:8213 (1406518A0)
+void BG_CalcVehicleTurretWeaponPosOffset(float positionFrac, const WeaponDef *weapDef, vec3_t &outOffset)
+{
+	const float fraction = (sinf(positionFrac * 3.1415927f - 1.5707964f) + 1.0f) * 0.5f;
+	const vec3_t offset = weapDef->vProneOfs;
+	const vec3_t ads = weapDef->vDuckedOfs;
+	outOffset.x = (ads.x - offset.x) * fraction + offset.x;
+	outOffset.y = (ads.y - offset.y) * fraction + offset.y;
+	const float height = ads.z - offset.z;
+	outOffset.z = powf(fraction, height >= 0.0f ? 0.2f : 5.0f) * height + offset.z;
 }
 
 // Inlined, from qcommon/com_loadutils.cpp: the text of an info file after its identifier. Com_LoadInfoString_FastFile,

@@ -26,6 +26,19 @@ FUNCTIONS += [(build, f"{0x140000000 + rva:X}", name)
               for build, rvas in INVENTORY.items() for rva, name in zip(rvas, NAMES)]
 
 
+SIGHT_NAMES = ["PM_IsAdsAllowed", "PM_UpdateAimDownSightFlag", "PM_UpdateScopeZoom", "BG_SwitchWeaponsIfEmpty",
+               "PM_Weapon_AllowReload", "BG_CalcVehicleTurretWeaponPosOffset"]
+# Functions, weapon table, movement handlers, zoom and clip dvars, default attachment, sinf and powf.
+SIGHT = {
+    "t6mp_msstore": (0x645230, 0x6453C0, 0x6454E0, 0x648400, 0x648FC0, 0x6518A0, 0x265D3B0, 0xA57B60, 0xD78650,
+                     0x265CC28, 0x265DBB0, 0x870BC8, 0x892CF0),
+    "t6zm_msstore": (0x642DD0, 0x642F60, 0x643080, 0x646000, 0x646B60, 0x64F0C0, 0x265B430, 0xA55B60, 0xD766D0,
+                     0x265ACA8, 0x265BC30, 0x86E6B8, 0x8907E0),
+}
+FUNCTIONS += [(build, f"{0x140000000 + rva:X}", name)
+              for build, rvas in SIGHT.items() for rva, name in zip(rvas, SIGHT_NAMES)]
+
+
 def main(exe):
     build = Path(exe).stem
     rvas = RVAS[build]
@@ -34,6 +47,13 @@ def main(exe):
         sources = ["bgame/bg_weapons_def.cpp", "bgame/bg_weapons_util.cpp", "bgame/bg_weapons_util_store.cpp",
                    "bgame/bg_weapons_store.cpp", "bgame/bg_weapons_ammo_store.cpp", "universal/dvar.cpp"]
         lib = replay.build("weapon_reload_probe.cpp", tmp, sources, defines)
+        sight = (C.c_uint * len(SIGHT[build]))(*SIGHT[build])
+        for rva, hook in zip(sight[11:], (lib.HostSin, lib.HostPow)):
+            replay.hook(image, rva, C.cast(hook, C.c_void_p).value)
+        lib.CheckSight.argtypes = [C.c_void_p, C.POINTER(C.c_uint), C.c_uint]
+        for seed in range(32768):
+            failed = lib.CheckSight(image.addr, sight, seed)
+            assert not failed, (SIGHT_NAMES[failed - 1], seed)
         addresses = (C.c_uint * len(rvas))(*rvas)
         lib.CheckReload.argtypes = [C.c_void_p, C.POINTER(C.c_uint), C.c_uint]
         for seed in range(16384):

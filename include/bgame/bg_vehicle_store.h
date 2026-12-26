@@ -168,7 +168,9 @@ struct pmoveHandler_t
 	void (*trace)(trace_t *results, const vec3_t &start, const vec3_t &mins, const vec3_t &maxs, const vec3_t &end,
 	              int passEntityNum, int contentMask, col_context_t &context);
 	void (*playerEvent)(int clientNum, int event);
-	void (*unknown10[7])();  // getEntityOriginAngles .. isEntWalkable
+	void (*unknown10[4])();  // getEntityOriginAngles .. entityLinkFromPMove
+	Weapon (*getPlayerWeapon)(playerState_s *ps, LocalClientNum_t localClientNum);
+	void (*unknown38[2])();  // setVehDriverInputs .. isEntWalkable
 };
 static_assert(sizeof(pmoveHandler_t) == 0x48, "pmoveHandler_t (Store)");  // 140640349
 extern pmoveHandler_t pmoveHandlers[2];

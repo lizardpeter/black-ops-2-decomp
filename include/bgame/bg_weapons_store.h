@@ -88,6 +88,9 @@ enum
 	PLAYER_OFFHAND_SECONDARY_FLASH = 1,
 	PERK_SCAVENGER = 0x35,
 	PERK_SPRINTRECOVERY = 0x39,
+	EV_NOAMMO = 0xD,
+	EV_RESET_ADS = 0x11,
+	EV_SCOPE_ZOOM = 0xDB,
 	EV_RELOAD_ADDAMMO = 0x17,
 	EV_PREP_OFFHAND = 0x2F,
 	EV_PREP_RIOTSHIELD = 0x32,
@@ -213,6 +216,12 @@ bool BurstFirePending(playerState_s *ps);
 bool PM_Weapon_BurstFireWaitingForTriggerRelease(pmove_t *pm, const WeaponDef *weapDef, Weapon weapon, int weaponstate);
 bool PM_Weapon_IsHoldingGrenade(pmove_t *pm);
 bool PM_WeaponAllowPlant(pmove_t *pm, Weapon weapon, bool predict);
+bool PM_IsAdsAllowed(pmove_t *pm, pml_t *pml);
+void PM_UpdateAimDownSightFlag(pmove_t *pm, pml_t *pml);
+void PM_UpdateScopeZoom(pmove_t *pm, pml_t *pml);
+void BG_SwitchWeaponsIfEmpty(playerState_s *ps);
+int PM_Weapon_AllowReload(playerState_s *ps);
+void BG_CalcVehicleTurretWeaponPosOffset(float positionFrac, const WeaponDef *weapDef, vec3_t &outOffset);
 void PM_Weapon_MeleeEnd(playerState_s *ps, int leftGun);
 void PM_Weapon_CheckForDeployRiotshield(pmove_t *pm, pml_t *pml);
 void PM_Weapon_OffHandPrepare(pmove_t *pm, pml_t *pml);

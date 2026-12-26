@@ -1,5 +1,7 @@
 // Drive the complete reload through the weapon and attachment getters on each side.
 #include "bgame/bg_weapons_store.h"
+#include "bgame/bg_vehicle_store.h"
+#include <cmath>
 #include <cstring>
 
 #define MS __attribute__((ms_abi))
@@ -242,4 +244,143 @@ extern "C" int CheckInventory(unsigned char *image, const unsigned *rva, unsigne
 	reinterpret_cast<Increment>(image + rva[9])(&ps, frame, &first);
 	BG_IncrementWeaponMovementIdleTime(&ps, frame, &second);
 	return first == second ? 0 : 10;
+}
+
+pmoveHandler_t pmoveHandlers[2];
+const dvar_t *cg_useWeaponBasedVariableZoom;
+static Weapon Selected(playerState_s *ps, LocalClientNum_t local)
+{
+	return local ? ps->offHandWeapon : ps->weapon;
+}
+
+extern "C" Weapon MS GetWeapon(playerState_s *ps, LocalClientNum_t local) { return Selected(ps, local); }
+extern "C" float MS HostSin(float x) { return sinf(x); }
+extern "C" float MS HostPow(float x, float y) { return powf(x, y); }
+
+extern "C" int CheckSight(unsigned char *image, const unsigned *rva, unsigned seed)
+{
+	unsigned state = seed;
+	auto next = [&]() { state = state * 1664525u + 1013904223u; return state >> 8; };
+	auto sample = [&]() { return float(int(next() % 501) - 250) * 0.125f; };
+	WeaponDef defs[3] = {};
+	WeaponVariantDef variants[3] = {};
+	WeaponAttachment att = {};
+	WeaponAttachment *regular[30] = {};
+	WeaponAttachmentUnique *specific[30] = {};
+	regular[0] = next() & 1 ? &att : nullptr;
+	regular[ATTACHMENT_VZOOM] = &att;
+	att.clipSizeScale = 1.0f;
+	dvar_t enabled = {}, scale = {};
+	enabled.type = DVAR_TYPE_BOOL;
+	enabled.current.enabled = next() & 1;
+	cg_useWeaponBasedVariableZoom = &enabled;
+	*reinterpret_cast<const dvar_t **>(image + rva[8]) = &enabled;
+	scale.type = DVAR_TYPE_FLOAT;
+	scale.current.value = 1.0f;
+	player_clipSizeMultiplier = &scale;
+	*reinterpret_cast<const dvar_t **>(image + rva[9]) = &scale;
+	bg_weaponAttachmentDefault = &att;
+	*reinterpret_cast<WeaponAttachment **>(image + rva[10]) = &att;
+	Weapon weapons[3] = {};
+	for (int i = 0; i < 3; ++i)
+	{
+		weapons[i].weaponIdx = i;
+		if (next() % 2)
+			weapons[i].attachment1 = ATTACHMENT_VZOOM;
+		bg_weaponVariantDefs[i] = &variants[i];
+		reinterpret_cast<WeaponVariantDef **>(image + rva[6])[i] = &variants[i];
+		variants[i].weapDef = &defs[i];
+		variants[i].attachments = regular;
+		variants[i].attachmentUniques = specific;
+		variants[i].iAttachments = next() << 8;
+		variants[i].iClipSize = next() % 10 + 1;
+		auto &def = defs[i];
+		def.aimDownSight = next() % 4;
+		def.noAdsWhenMagEmpty = next() & 1;
+		def.bAltWeaponAdsOnly = next() & 1;
+		def.overlayReticle = next() & 1;
+		def.fuelTankWeapon = next() & 1;
+		def.bNoPartialReload = next() & 1;
+		def.iReloadAmmoAdd = next() % 6;
+		def.hasDetonator = next() % 5 == 0;
+		def.guidedMissileType = next() % 8;
+		def.unlimitedAmmo = next() % 7 == 0;
+		def.bDualWield = next() & 1;
+		def.dualWieldWeaponIndex = i == 1 ? 2 : 1;
+		def.vDuckedOfs = {{sample(), sample(), sample()}};
+		def.vProneOfs = {{sample(), sample(), sample()}};
+	}
+
+	pmove_t pm = {};
+	pml_t pml = {};
+	pm.handler = next() & 1;
+	pm.localClientNum = next() & 1;
+	pmoveHandlers[pm.handler].getPlayerWeapon = Selected;
+	*reinterpret_cast<decltype(&GetWeapon) *>(image + rva[7] + pm.handler * 0x48 + 0x30) = GetWeapon;
+	pm.cmd.serverTime = next() % 300;
+	pm.cmd.button_bits.array[0] = next() << 8 | next();
+	pm.oldcmd.button_bits.array[0] = next() << 8;
+	pm.cmd.forwardmove = next() % 2;
+	pm.cmd.rightmove = next() % 2;
+	pml.almostGroundPlane = next() & 1;
+	playerState_s ps = {};
+	ps.weapon = weapons[next() % 11 ? 1 : 0];
+	ps.offHandWeapon = weapons[2];
+	ps.pm_type = next() % 12;
+	ps.linkFlags = next();
+	ps.otherFlags = next();
+	ps.eFlags = next();
+	ps.eFlags2 = next() << 8;
+	ps.pm_flags = next() % 3 ? next() & 1 : next();
+	ps.weapFlags = next() % 3 ? 0 : next();
+	ps.waterlevel = next() % 6;
+	ps.weaponstate = next() % 65;
+	ps.fWeaponPosFrac = next() % 2 ? 1.0f : 0.75f;
+	ps.adsZoomLatchTime = next() % 200;
+	ps.adsZoomLatchState = next() & 1;
+	ps.adsZoomSelect = next();
+	ps.predictableEventSequence = next();
+	ps.bRunLeftGun = next() & 1;
+	for (int i = 1; i < 3; ++i)
+	{
+		const int slot = i * 5 + next() % 5;
+		if (next() % 8)
+			ps.heldWeapons[slot].weapon = weapons[i];
+		ps.heldWeapons[slot].adsZoomSelect = int(next() % 5) - 2;
+		ps.heldWeapons[slot].fuelTankTime = int(next() % 3) - 1;
+		ps.ammoInClip[slot].count = next() & 1 ? next() % 14 : 0;
+		ps.ammoNotInClip[slot].count = next() & 1 ? next() % 14 : 0;
+	}
+	using Allowed = bool (MS *)(pmove_t *, pml_t *);
+	using Update = void (MS *)(pmove_t *, pml_t *);
+	using Empty = void (MS *)(playerState_s *);
+	using Reload = int (MS *)(playerState_s *);
+	using Offset = void (MS *)(float, const WeaponDef *, vec3_t &);
+	pm.ps = &ps;
+	if (reinterpret_cast<Allowed>(image + rva[0])(&pm, &pml) != PM_IsAdsAllowed(&pm, &pml))
+		return 1;
+	playerState_s a = ps, b = ps;
+	pm.ps = &a;
+	reinterpret_cast<Update>(image + rva[1])(&pm, &pml);
+	pm.ps = &b;
+	PM_UpdateAimDownSightFlag(&pm, &pml);
+	if (memcmp(&a, &b, sizeof(a)))
+		return 2;
+	pm.ps = &a;
+	reinterpret_cast<Update>(image + rva[2])(&pm, &pml);
+	pm.ps = &b;
+	PM_UpdateScopeZoom(&pm, &pml);
+	if (memcmp(&a, &b, sizeof(a)))
+		return 3;
+	reinterpret_cast<Empty>(image + rva[3])(&a);
+	BG_SwitchWeaponsIfEmpty(&b);
+	if (memcmp(&a, &b, sizeof(a)))
+		return 4;
+	if (reinterpret_cast<Reload>(image + rva[4])(&a) != PM_Weapon_AllowReload(&b))
+		return 5;
+	const float frac = float(next() % 125) / 100.0f;
+	vec3_t x, y;
+	reinterpret_cast<Offset>(image + rva[5])(frac, &defs[1], x);
+	BG_CalcVehicleTurretWeaponPosOffset(frac, &defs[1], y);
+	return memcmp(&x, &y, sizeof(x)) ? 6 : 0;
 }

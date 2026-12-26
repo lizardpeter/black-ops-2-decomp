@@ -6498,3 +6498,15 @@ t6zm_msstore	14080AD70	matches	src/demonware/bd_byte_buffer.cpp	BdDestroyByteBuf
 t6zm_msstore	1407EA0F0	matches	src/demonware/bd_byte_buffer.cpp	BdDeleteByteBuffer; tests/replay/verify_bd_buffer_lifetime.py
 t6zm_msstore	14080ADC0	matches	src/demonware/bd_byte_buffer.cpp	BdByteBufferAllocateBuffer; tests/replay/verify_bd_buffer_lifetime.py
 t6zm_msstore	14080AE40	matches	src/demonware/bd_byte_buffer.cpp	BdByteBufferGetDataSize; tests/replay/verify_bd_buffer_lifetime.py
+t6mp_msstore	140645230	matches	src/bgame/bg_weapons_store.cpp	PM_IsAdsAllowed; tests/replay/verify_weapon_reload.py
+t6mp_msstore	1406453C0	matches	src/bgame/bg_weapons_store.cpp	PM_UpdateAimDownSightFlag; tests/replay/verify_weapon_reload.py
+t6mp_msstore	1406454E0	matches	src/bgame/bg_weapons_store.cpp	PM_UpdateScopeZoom; tests/replay/verify_weapon_reload.py
+t6mp_msstore	140648400	matches	src/bgame/bg_weapons_store.cpp	BG_SwitchWeaponsIfEmpty; tests/replay/verify_weapon_reload.py
+t6mp_msstore	140648FC0	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_AllowReload; tests/replay/verify_weapon_reload.py
+t6mp_msstore	1406518A0	matches	src/bgame/bg_weapons_store.cpp	BG_CalcVehicleTurretWeaponPosOffset; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140642DD0	matches	src/bgame/bg_weapons_store.cpp	PM_IsAdsAllowed; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140642F60	matches	src/bgame/bg_weapons_store.cpp	PM_UpdateAimDownSightFlag; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140643080	matches	src/bgame/bg_weapons_store.cpp	PM_UpdateScopeZoom; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140646000	matches	src/bgame/bg_weapons_store.cpp	BG_SwitchWeaponsIfEmpty; tests/replay/verify_weapon_reload.py
+t6zm_msstore	140646B60	matches	src/bgame/bg_weapons_store.cpp	PM_Weapon_AllowReload; tests/replay/verify_weapon_reload.py
+t6zm_msstore	14064F0C0	matches	src/bgame/bg_weapons_store.cpp	BG_CalcVehicleTurretWeaponPosOffset; tests/replay/verify_weapon_reload.py
