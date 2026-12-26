@@ -11,6 +11,10 @@ mixer is late, and that it is given more room then; the channels' shares on othe
 devices that go, come back and change places; the sound options' device list; and that every interface is given back.
 """
 import math
+import os
+from pathlib import Path
+import subprocess
+import tempfile
 import struct
 
 import numpy as np
@@ -459,5 +463,23 @@ def check_no_sound(ctx):
     assert got["result"] == 1 and got["opened"] == 0  # no thread was started
 
 
-CHECKS = [check_every_sample_once, check_late_mixer, check_channels, check_formats_and_rates, check_without_client3,
+def check_native_queue(ctx):
+    if ctx.build != BUILDS[0]:
+        return
+    root = Path(__file__).resolve().parents[2]
+    flags = [os.environ.get("CXX", "clang++"), "-std=c++17", "-O2", "-DT6_STORE", "-ffp-contract=off",
+             "-fno-strict-aliasing", "-fno-builtin", "-I", root, "-I", root / "enhanced/include"]
+    with tempfile.TemporaryDirectory() as tmp:
+        obj, exe = Path(tmp) / "queue.o", Path(tmp) / "queue"
+        subprocess.run([*flags, "-mavx2", "-mno-fma", "-c", root / "enhanced/sound/sound_queue.cpp",
+                        "-o", obj], check=True)
+        subprocess.run([*flags, "-mno-avx", root / "tests/enhanced/sound_queue_host.cpp", obj, "-o", exe], check=True)
+        result = subprocess.run([exe])
+        if result.returncode == 77:
+            print("Skipping native queue comparison on a host without AVX2")
+        else:
+            result.check_returncode()
+
+
+CHECKS = [check_native_queue, check_every_sample_once, check_late_mixer, check_channels, check_formats_and_rates, check_without_client3,
           check_device_goes, check_chosen_device, check_restart, check_no_sound]

@@ -6,6 +6,9 @@
 // this device is open, up to the original's six.
 #ifdef T6_STORE
 #include "sound/sound_output.h"
+#ifdef __AVX2__
+#include <immintrin.h>
+#endif
 
 namespace {
 
@@ -30,6 +33,9 @@ int s_gap;       // frames since the mixer was late; -1: there was no sound befo
 float s_level;   // 0 after a gap, 1 when the sound is all back
 float s_last[SOUND_CHANNELS];
 float s_gains[OUT_CHANNELS][SOUND_CHANNELS];
+#ifdef __AVX2__
+alignas(32) float s_mix[SOUND_CHANNELS][8];  // one vector of output gains per source
+#endif
 bool s_straight;  // the device takes the channels as they are
 
 inline unsigned int Load(const volatile unsigned int &value)
@@ -90,10 +96,28 @@ void Next(float *frame)
 	const unsigned int read = s_read;
 	if (s_step == 1.0)
 	{
-		memcpy(frame, s_frames[read % FRAMES], sizeof(s_frames[0]));
+		__builtin_memcpy(frame, s_frames[read % FRAMES], sizeof(s_frames[0]));
 		Advance(read + 1);
 		return;
 	}
+#ifdef __AVX2__
+	// Keep tap order identical to SincFilter::At. Each lane accumulates one
+	// channel. Masked loads never read the next frame (or past the ring).
+	static_assert(SOUND_CHANNELS == 6, "5.1 mixer");
+	const __m256i channels = _mm256_setr_epi32(-1, -1, -1, -1, -1, -1, 0, 0);
+	const double place = s_fraction * SINC_PHASES;
+	const int phase = static_cast<int>(place);
+	const float between = static_cast<float>(place - phase);
+	const float *a = s_filter.taps[phase], *b = s_filter.taps[phase + 1];
+	__m256 sum = _mm256_setzero_ps();
+	for (int tap = 0; tap < SINC_TAPS; ++tap)
+	{
+		const float *from = s_frames[(read + tap - (SINC_TAPS / 2 - 1)) % FRAMES];
+		const float gain = a[tap] + between * (b[tap] - a[tap]);
+		sum = _mm256_add_ps(sum, _mm256_mul_ps(_mm256_maskload_ps(from, channels), _mm256_set1_ps(gain)));
+	}
+	__builtin_memcpy(frame, &sum, SOUND_CHANNELS * sizeof(float));
+#else
 	float around[SOUND_CHANNELS][SINC_TAPS];
 	for (int tap = 0; tap < SINC_TAPS; ++tap)
 	{
@@ -103,6 +127,7 @@ void Next(float *frame)
 	}
 	for (int channel = 0; channel < SOUND_CHANNELS; ++channel)
 		frame[channel] = s_filter.At(around[channel], s_fraction);
+#endif
 	s_fraction += s_step;
 	const int whole = static_cast<int>(s_fraction);
 	s_fraction -= whole;
@@ -158,6 +183,11 @@ void SoundQueue_Open(const AudioDevice *device)
 	const int channels = device->channels < 8 ? device->channels : 8;
 	memcpy(s_gains, s_shares[channels - 1], channels * sizeof(s_gains[0]));
 	s_straight = device->channels == SOUND_CHANNELS;
+#ifdef __AVX2__
+	for (int from = 0; from < SOUND_CHANNELS; ++from)
+		for (int to = 0; to < 8; ++to)
+			s_mix[from][to] = s_gains[to][from];
+#endif
 }
 
 int SoundQueue_Ready()
@@ -187,7 +217,7 @@ void SoundQueue_Render(void *out, int frames, int missing, const AudioDevice *de
 				for (float &value : frame)
 					value *= s_level;
 			}
-			memcpy(s_last, frame, sizeof(s_last));
+			__builtin_memcpy(s_last, frame, sizeof(s_last));
 		}
 		else  // the last sound dies away rather than breaking off
 		{
@@ -197,6 +227,29 @@ void SoundQueue_Render(void *out, int frames, int missing, const AudioDevice *de
 			if (s_gap >= 0 && s_gap < HITCH)
 				++s_gap;
 		}
+#ifdef __AVX2__
+		// Float devices take the unclipped mix. Keep the six source adds in
+		// order, including zero weights, and write only the active channels.
+		if (device->format == AUDIO_FORMAT_FLOAT && device->channels <= 8)
+		{
+			if (s_straight)
+				__builtin_memcpy(at, frame, sizeof(frame));
+			else
+			{
+				__m256 mixed = _mm256_setzero_ps();
+				for (int from = 0; from < SOUND_CHANNELS; ++from)
+					mixed = _mm256_add_ps(mixed, _mm256_mul_ps(_mm256_set1_ps(frame[from]), _mm256_load_ps(s_mix[from])));
+				if (device->channels == 2)
+					__builtin_memcpy(at, &mixed, 8);
+				else if (device->channels == 8)
+					__builtin_memcpy(at, &mixed, 32);
+				else
+					__builtin_memcpy(at, &mixed, device->channels * sizeof(float));
+			}
+			at += device->channels * sizeof(float);
+			continue;
+		}
+#endif
 		for (int channel = 0; channel < device->channels; ++channel, at += bytes)
 		{
 			float value = 0.0f;
