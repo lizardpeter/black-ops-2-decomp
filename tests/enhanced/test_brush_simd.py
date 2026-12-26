@@ -1,5 +1,9 @@
 """P0074. Compare the entire trace, including untouched fields and face tie-breaking."""
+import os
+from pathlib import Path
 import random
+import subprocess
+import tempfile
 import struct
 
 from harness import SCRATCH
@@ -58,4 +62,21 @@ def check_brush(ctx):
         assert want[1] == got[1], (i, start, end)
 
 
-CHECKS = [check_brush]
+def check_native_groups(ctx):
+    cpu = Path("/proc/cpuinfo")
+    if ctx.build == "t6zm_msstore" or not cpu.is_file() or "avx2" not in cpu.read_text().split():
+        return
+    root = Path(__file__).resolve().parents[2]
+    flags = [os.environ.get("CXX", "clang++"), "-std=c++17", "-O2", "-ffp-contract=off",
+             "-fno-strict-aliasing", "-DT6_STORE", "-I", root]
+    with tempfile.TemporaryDirectory() as tmp:
+        obj = Path(tmp) / "baseline.o"
+        exe = Path(tmp) / "brush"
+        subprocess.run([*flags, "-mno-avx", "-DStore_TraceThroughBrush=BaselineTrace", "-c",
+                        root / "enhanced/qcommon/cm_trace_simd.cpp", "-o", obj], check=True)
+        subprocess.run([*flags, "-mavx2", "-mno-fma", root / "tests/enhanced/renderer_host/brush.cpp",
+                        obj, "-o", exe], check=True)
+        subprocess.run([exe], check=True)
+
+
+CHECKS = [check_brush, check_native_groups]

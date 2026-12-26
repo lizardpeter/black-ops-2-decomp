@@ -10,7 +10,11 @@ namespace {
 inline __m128 Corner(__m128 coefficient, float lo, float hi)
 {
 	const __m128 negative = _mm_cmplt_ps(coefficient, _mm_setzero_ps());
+#ifdef __AVX2__
+	return _mm_blendv_ps(_mm_set1_ps(hi), _mm_set1_ps(lo), negative);
+#else
 	return _mm_or_ps(_mm_and_ps(negative, _mm_set1_ps(lo)), _mm_andnot_ps(negative, _mm_set1_ps(hi)));
+#endif
 }
 
 __attribute__((target("avx2"))) inline __m256 Corner8(__m256 coefficient, float lo, float hi)
@@ -19,7 +23,7 @@ __attribute__((target("avx2"))) inline __m256 Corner8(__m256 coefficient, float 
 	                       _mm256_cmp_ps(coefficient, _mm256_setzero_ps(), _CMP_LT_OQ));
 }
 
-__attribute__((target("avx2"))) int CullWide(const float *mins, const float *maxs, const DpvsPlane *planes, unsigned count)
+__attribute__((target("avx2"), noinline)) int CullWide(const float *mins, const float *maxs, const DpvsPlane *planes, unsigned count)
 {
 	for (unsigned i = 0; i < count; i += 8)
 	{

@@ -167,6 +167,41 @@ __attribute__((target("avx2"))) bool ClipGroups(const SweepWork &w, const SweepS
 	return true;
 }
 
+// Four remaining angled faces fit in one transpose. Keep the axial
+// early-outs and resolve active lanes in the same order as the scalar tail.
+#ifdef __AVX2__
+inline bool ClipFour(const SweepWork &w, const SweepSide *sides, Interval &hit)
+{
+	__m128 x, y, z, d;
+	__builtin_memcpy(&x, sides[0].plane, 16);
+	__builtin_memcpy(&y, sides[1].plane, 16);
+	__builtin_memcpy(&z, sides[2].plane, 16);
+	__builtin_memcpy(&d, sides[3].plane, 16);
+	_MM_TRANSPOSE4_PS(x, y, z, d);
+	const __m128 offset = _mm_andnot_ps(_mm_set1_ps(-0.0f), _mm_mul_ps(z, _mm_set1_ps(w.offset)));
+	const __m128 limit = _mm_add_ps(offset, _mm_add_ps(_mm_set1_ps(w.radius), d));
+	auto distance = [&](const float *v) {
+		const __m128 xy = _mm_add_ps(_mm_mul_ps(x, _mm_set1_ps(v[0])), _mm_mul_ps(y, _mm_set1_ps(v[1])));
+		return _mm_sub_ps(_mm_add_ps(xy, _mm_mul_ps(z, _mm_set1_ps(v[2]))), limit);
+	};
+	const __m128 a = distance(w.start), b = distance(w.end);
+	unsigned mask = _mm_movemask_ps(_mm_or_ps(_mm_cmpgt_ps(a, _mm_setzero_ps()), _mm_cmpgt_ps(b, _mm_setzero_ps())));
+	if (!mask)
+		return true;
+	alignas(16) float start[4], end[4];
+	_mm_store_ps(start, a);
+	_mm_store_ps(end, b);
+	while (mask)
+	{
+		const unsigned j = __builtin_ctz(mask);
+		if (!ClipOne(sides[j], start[j], end[j], hit))
+			return false;
+		mask &= mask - 1;
+	}
+	return true;
+}
+#endif
+
 inline bool ClipSides(const SweepWork &w, const SweepBrush &brush, Interval &hit)
 {
 	unsigned i = 0;
@@ -175,6 +210,16 @@ inline bool ClipSides(const SweepWork &w, const SweepBrush &brush, Interval &hit
 		i = brush.numsides & ~7u;
 		if (!ClipGroups(w, brush.sides, i, hit))
 			return false;
+#ifdef __AVX2__
+		// Short brushes keep their first-face early reject. Only batch tails
+		// after all the full groups have survived.
+		if (brush.numsides - i >= 4)
+		{
+			if (!ClipFour(w, brush.sides + i, hit))
+				return false;
+			i += 4;
+		}
+#endif
 	}
 	for (; i < brush.numsides; ++i)
 	{
