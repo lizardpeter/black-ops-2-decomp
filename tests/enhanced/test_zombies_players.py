@@ -140,11 +140,19 @@ def entities(text):
     return [dict(re.findall(r'"([^"]*)" "([^"]*)"', b)) for b in re.findall(r"\{[^}]*\}", text)]
 
 
-def start(ctx, name, text, players, before=None):
+def start(ctx, name, text, players, before=None, fail=False):
     """The map's text after a map start, and what the next start of the same map finds (`before`)."""
+    heap = []
+
     def malloc(_, mu):
         assert mu.reg_read(RCX) < 0x10000
-        mu.reg_write(x86.UC_X86_REG_RAX, TEXT)
+        heap.append("malloc")
+        mu.reg_write(x86.UC_X86_REG_RAX, 0 if fail else TEXT)
+
+    def release(_, mu):
+        if mu.reg_read(RCX):
+            assert mu.reg_read(RCX) == TEXT
+            heap.append("free")
 
     def memcmp(_, mu):
         a, b = (bytes(mu.mem_read(mu.reg_read(r), mu.reg_read(R8))) for r in (RCX, RDX))
@@ -160,7 +168,7 @@ def start(ctx, name, text, players, before=None):
         out = ctx.m.read_cstr(mu.reg_read(R8)).decode() % (*first, *stack)
         ctx.m._emulated_write(mu.reg_read(RCX), out.encode() + b"\0")
         return len(out)
-    ctx.imports({HEAP + "malloc": (malloc, 1), HEAP + "free": (lambda _, mu: None, 1),
+    ctx.imports({HEAP + "malloc": (malloc, 1), HEAP + "free": (release, 1),
                  "vcruntime140.dll!memcmp": (memcmp, 3), "api-ms-win-crt-convert-l1-1-0.dll!atof": (atof, 1)})
     ents, own = TREE, TREE + 0x100
     mem = ctx.m.mu
@@ -180,6 +188,8 @@ def start(ctx, name, text, players, before=None):
     _, now, chars = struct.unpack("<QQi", mem.mem_read(ents, 20))
     after = bytes(mem.mem_read(now, 0x8000)).split(b"\0")[0].decode()
     assert chars == len(after) + 1 and now == (own if after == text else TEXT), (chars, len(after), now)
+    if changed:
+        assert heap == (["free"] if players <= 4 else ["free", "malloc"]), heap
     return after, (after if now == TEXT else "", {**state, **got[2]})
 
 
@@ -195,6 +205,8 @@ def check_places(ctx):
                 continue
             assert start(ctx, name, text, 8, state)[0] == after     # the map again
             assert start(ctx, name, text, 4, state)[0] == text
+            if _ == 0:
+                assert start(ctx, name, text, 8, state, fail=True)[0] == text
             assert after.startswith(text)
             old, new = entities(text), entities(after[len(text):])
             assert len(new) == 4 * len(MAPS[name])

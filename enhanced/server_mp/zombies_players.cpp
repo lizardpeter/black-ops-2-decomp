@@ -198,7 +198,7 @@ int WritePlace(char *out, int room, const Places &group, int place, const char *
 {
 	int originLength, nameLength;
 	const char *origin = Value(entity, end, "origin", &originLength), *name = Value(entity, end, group.key, &nameLength);
-	if (!origin)
+	if (!origin || originLength <= 0 || !name || nameLength <= 0)
 		return -1;
 	double at[3];
 	const char *next = origin;
@@ -233,16 +233,21 @@ int WritePlace(char *out, int room, const Places &group, int place, const char *
 char *WithPlaces(const MapEnts *ents, int *chars)
 {
 	constexpr int most = 0x2000;  // for the new ones
-	const int length = static_cast<int>(strlen(ents->entityString));
 	char *text = nullptr;
-	int size = length;
+	int size = 0, capacity = 0;
 	for (const Places &group : added)
 	{
 		if (!IsMap(ents->name, group.map))
 			continue;
 		if (!text)
 		{
-			text = static_cast<char *>(malloc(length + most));
+			// Unrelated maps never need a scan of the entity lump.
+			const size_t length = strlen(ents->entityString);
+			if (length > 0x7fffffffu - most)
+				return nullptr;
+			size = static_cast<int>(length);
+			capacity = size + most;
+			text = static_cast<char *>(malloc(capacity));
 			if (!text)
 				return nullptr;
 			memcpy(text, ents->entityString, length);
@@ -258,7 +263,7 @@ char *WithPlaces(const MapEnts *ents, int *chars)
 			if (place >= 0)
 			{
 				text[size++] = '\n';
-				const int written = WritePlace(text + size, length + most - 2 - size, group, place, entity, end);
+				const int written = WritePlace(text + size, capacity - 2 - size, group, place, entity, end);
 				if (written < 0)
 					break;
 				size += written;
@@ -304,6 +309,12 @@ void ZombiesPlayers_MapStart()
 	{
 		ents->entityString = s_original;  // the same map again
 		ents->numEntityChars = s_originalChars;
+		// B0911: detach before releasing the expansion. A four-player restart
+		// or a failed rebuild will never reach the replacement below.
+		free(s_text);
+		s_text = nullptr;
+		s_original = nullptr;
+		s_originalChars = 0;
 	}
 	s_changed = nullptr;
 	if (!ents || !ents->name || !ents->entityString || ZombiesPlayers_Most() <= zombiesPlayersOriginal)
@@ -312,7 +323,8 @@ void ZombiesPlayers_MapStart()
 	char *text = WithPlaces(ents, &chars);
 	if (!text)
 		return;
-	free(s_text);
+	if (s_text)
+		free(s_text);
 	s_text = text;
 	s_changed = ents;
 	s_original = ents->entityString;
