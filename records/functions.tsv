@@ -5667,3 +5667,5 @@ t6zm_msstore	1405CE660	matches	src/demo/demo_camera.cpp	Demo_IsThirdPersonCamera
 t6zm_msstore	1405CE6A0	matches	src/demo/demo_camera.cpp	Demo_IsAnyFreeMoveCamera; tests/replay/verify_demo_camera_switch.py
 t6zm_msstore	1405CE0B0	matches	src/demo/demo_camera_switch.cpp	Demo_SwitchCameraMode; tests/replay/verify_demo_camera_switch.py
 t6zm_msstore	1405CE250	matches	src/demo/demo_camera_switch.cpp	Demo_SwitchFreeCamMode; tests/replay/verify_demo_camera_switch.py
+t6mp_msstore	1405E25C0	matches	src/demo/demo_configstrings_store.cpp	Demo_WriteConfigStrings; tests/replay/verify_demo_configstrings.py
+t6zm_msstore	1405E1D20	matches	src/demo/demo_configstrings_store.cpp	Demo_WriteConfigStrings; tests/replay/verify_demo_configstrings.py
