@@ -5637,3 +5637,9 @@ t6sp_msstore	1404FBBC0	matches	src/sound/snd_mix_store.cpp	Snd_DistanceCurveEval
 t6mp_msstore	140571C10	matches	src/sound/snd_mix_store.cpp	Snd_GetGlobalPriority; tests/differential/test_snd_mix_store.py
 t6zm_msstore	140572F70	matches	src/sound/snd_mix_store.cpp	Snd_GetGlobalPriority; tests/differential/test_snd_mix_store.py
 t6sp_msstore	1404FBB20	matches	src/sound/snd_mix_store.cpp	Snd_GetGlobalPriority; the same code as Store MP 140571C10 (tools/match/twins.py)
+t6mp_msstore	14056CD10	matches	src/sound/snd_playback_store.cpp	SND_Playback; tests/replay/verify_snd_playback.py
+t6mp_msstore	14056CBC0	matches	src/sound/snd_playback_store.cpp	SND_PlaybackBundle; tests/replay/verify_snd_playback.py
+t6zm_msstore	14056E070	matches	src/sound/snd_playback_store.cpp	SND_Playback; tests/replay/verify_snd_playback.py
+t6zm_msstore	14056DF20	matches	src/sound/snd_playback_store.cpp	SND_PlaybackBundle; tests/replay/verify_snd_playback.py
+t6sp_msstore	1404F6F90	matches	src/sound/snd_playback_store.cpp	SND_Playback; tests/replay/verify_snd_playback.py via tests/verify_store_snd_playback.py
+t6sp_msstore	1404F6E40	matches	src/sound/snd_playback_store.cpp	SND_PlaybackBundle; tests/replay/verify_snd_playback.py via tests/verify_store_snd_playback.py

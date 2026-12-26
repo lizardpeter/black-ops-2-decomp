@@ -1,7 +1,7 @@
 // cgame/cg_sound.cpp, Store. Sound positions use the pose unless the entity is a brush model.
 #pragma once
 #ifdef T6_STORE
-#include "sound/snd_public_async_store.h"
+#include "sound/snd_playback_store.h"
 #include "qcommon/qcommon.h"
 #include "universal/q_shared.h"
 #include "gfx_d3d/r_dx.h"
@@ -48,11 +48,4 @@ void CG_PlaySound(LocalClientNum_t localClientNum, int entitynum, const vec3_t *
                   float attenuation, unsigned int id);
 int CG_PlaySoundWithHandle(LocalClientNum_t localClientNum, int entitynum, const vec3_t *origin, int fadeMs, bool doNotify,
                            float volume, unsigned int id);
-
-struct SndPlayback;
-void SND_PlayInternal(unsigned int id, int fadeTimeMs, float attenuation, SndEntHandle entHandle, const vec3_t *position,
-                      const vec3_t *direction, bool notify, SndPlayback *playback, bool startPaused, bool setScriptValues,
-                      float scriptPitch, float scriptPitchRate, float scriptAttenuation, float scriptAttenuationRate);
-int SND_Playback(unsigned int alias, int fadeTimeMs, float attenuation, SndEntHandle entHandle, const vec3_t *position,
-                 const vec3_t *direction, bool notify, bool startPaused);
 #endif
