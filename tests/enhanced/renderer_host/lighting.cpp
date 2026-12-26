@@ -13,8 +13,11 @@
 
 GfxModelLightGlob modelLightGlob;
 
+template<bool lit>
 static void CheckBatches()
 {
+	std::mt19937 rng(0x775820);
+	std::uniform_real_distribution<float> sample(-512, 512);
 	GfxStaticModelDrawInst models[64]{};
 	unsigned short indices[64];
 	float ref[3] = {1.5f, -2.5f, 0.125f};
@@ -22,9 +25,12 @@ static void CheckBatches()
 	{
 		indices[i] = (i * 13) % 64;
 		auto &m = models[i];
-		m.origin[0] = i;
-		m.axis[1][2] = i + 0.5f;
-		m.scale = 0.75f;
+		for (float &value : m.origin)
+			value = sample(rng);
+		for (auto &row : m.axis)
+			for (float &value : row)
+				value = sample(rng);
+		m.scale = i ? sample(rng) : -0.0f;
 		m.lightingHandle = 1031 * i;
 		m.visibility = i * 3;
 		m.lightingSH.V0[2] = i * 367;
@@ -36,19 +42,23 @@ static void CheckBatches()
 		unsigned char dst[64 * gfx::MODEL_RECORD + 7], expected[sizeof(dst)];
 		unsigned char state[192], original[192];
 		memset(dst, 0xad, sizeof(dst));
-		memset(state, 0x5a, sizeof(state));
+		for (auto &byte : state)
+			byte = static_cast<unsigned char>(rng());
 		memcpy(expected, dst, sizeof(dst));
 		memcpy(original, state, sizeof(state));
 		for (unsigned i = 0; i < n; ++i)
 		{
 			const auto &m = models[indices[i]];
 			gfx::ModelPlacement(original, m, ref);
-			float sh[4][4];
-			R_SetStaticModelLightingConsts(m.lightingHandle, m.visibility, &m.lightingSH, sh[0], sh[1], sh[2], sh[3]);
-			memcpy(original + 64, sh, 64);
+			if constexpr (lit)
+			{
+				float sh[4][4];
+				R_SetStaticModelLightingConsts(m.lightingHandle, m.visibility, &m.lightingSH, sh[0], sh[1], sh[2], sh[3]);
+				memcpy(original + 64, sh, 64);
+			}
 			memcpy(expected + 3 + i * gfx::MODEL_RECORD, original, 192);
 		}
-		WriteLitBatch(dst + 3, state, models, indices, n, ref, modelLightGlob.invImageHeight);
+		WriteModelBatch<lit>(dst + 3, state, models, indices, n, ref, modelLightGlob.invImageHeight);
 		assert(!memcmp(dst, expected, sizeof(dst)) && !memcmp(state, original, 192));
 	}
 }
@@ -130,7 +140,10 @@ int main()
 	const bool avx = HasAVX2();
 	CheckDecode(avx);
 	if (avx)
-		CheckBatches();
+	{
+		CheckBatches<true>();
+		CheckBatches<false>();
+	}
 	for (unsigned k = 0; k < 20000; ++k)
 	{
 		const unsigned row = 16 + 4 * (rng() % 32), delta = row + 4 * (rng() % 32);

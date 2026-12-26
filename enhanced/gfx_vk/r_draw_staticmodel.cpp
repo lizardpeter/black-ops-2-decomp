@@ -14,7 +14,11 @@ static_assert(sizeof(float) * gfx::MODEL_ROWS * 4 == gfx::MODEL_BYTES, "Model cb
 
 void SetModel(unsigned char *dst, const GfxStaticModelDrawInst &inst, const float *ref, bool lit)
 {
+#ifdef __AVX2__
+	PlaceModel(dst, inst, ref);
+#else
 	gfx::ModelPlacement(dst, inst, ref);
+#endif
 	if (lit)
 	{
 		float sh[4][4];
@@ -40,16 +44,18 @@ bool TryBatch(GfxCmdBufPrimState &prim, gfx::PassState *pass, const GfxStaticMod
 		prim.constantsDirty[slot] = false;
 	}
 	auto *out = static_cast<unsigned char *>(allocation.data);
-	if (lit && UseAVX2())
-		WriteLitBatch(out, prim.constants[3], models, indices, count, ref, modelLightGlob.invImageHeight);
+#ifdef __AVX2__
+	if (lit)
+		WriteModelBatch<true>(out, prim.constants[3], models, indices, count, ref, modelLightGlob.invImageHeight);
 	else
+		WriteModelBatch<false>(out, prim.constants[3], models, indices, count, ref, 0.0f);
+#else
+	for (unsigned i = 0; i < count; ++i)
 	{
-		for (unsigned i = 0; i < count; ++i)
-		{
-			SetModel(prim.constants[3], models[indices[i]], ref, lit);
-			__builtin_memcpy(out + i * gfx::MODEL_RECORD, prim.constants[3], gfx::MODEL_BYTES);
-		}
+		SetModel(prim.constants[3], models[indices[i]], ref, lit);
+		__builtin_memcpy(out + i * gfx::MODEL_RECORD, prim.constants[3], gfx::MODEL_BYTES);
 	}
+#endif
 	prim.constantsDirty[3] = true;
 	R_VkSetDrawCamera(pass);
 	return gfx::DrawModelBatch(pass, &gfx::g_renderer->pipelines, indexCount, 0, 0, allocation, count, lit);
