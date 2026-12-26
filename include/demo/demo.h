@@ -146,6 +146,22 @@ static_assert(__builtin_offsetof(clipSegment, taggedPlayers) == 0x10184, "clipSe
 
 // Demo playback's state (0x26A980 bytes on the server); only the fields reconstructed code reads. The Store's
 // revision has the free camera's lock 0x80 bytes further on (its CL_CreateCmd 140194E20).
+enum demoInformationScreenTypes
+{
+	DEMO_INFORMATION_SCREEN_NONE,
+	DEMO_INFORMATION_SCREEN_FILM_START_SCREEN_FADE_IN,
+	DEMO_INFORMATION_SCREEN_FILM_START_SCREEN_FADE_OUT,
+	DEMO_INFORMATION_SCREEN_TRANSITION,
+	DEMO_INFORMATION_SCREEN_WAITING_FOR_DOWNLOAD,
+};
+
+struct buttonHoldCmd
+{
+	bool active;
+	int key;
+	int activatedTime;
+};
+
 struct demoPlayback
 {
 	bool overridePause;
@@ -157,7 +173,11 @@ struct demoPlayback
 	bool waitingForDownloadData;
 	bool requestedForScreenshotCapture;
 #if defined(_WIN64)
-	unsigned char unknown15[0x60580 - 0x15];
+	demoInformationScreenTypes informationScreenType;
+	int informationScreenActivateTime;
+	bool informationScreenActive;
+	buttonHoldCmd holdCmd;
+	unsigned char unknown30[0x60580 - 0x30];
 	unsigned char *keyframeBuf;
 	unsigned char unknown60588[0x634B8 - 0x60588];
 	float actorAnimTimeAtJump[32];
@@ -190,7 +210,9 @@ struct demoPlayback
 	unsigned int ghostDollyCameraHeadFxHandle;
 	unsigned int ghostDollyCameraGlowFxHandle;
 	int dollyCamMarkerCount;  // Demo_GetTimeScaleModeNameForDollyCamMarker 1405F6F10
-	unsigned char unknownEE794[0xEE7F0 - 0xEE794];
+	unsigned char unknownEE794[9];
+	bool cancelRepositioning;
+	unsigned char unknownEE79E[0xEE7F0 - 0xEE79E];
 	bool clipPausedState;
 	unsigned char unknownEE7F1[0xEE828 - 0xEE7F1];
 	msg_t clipRecordingMsg;  // Demo_ReadPacketEntities 1405EB2A0 writes the clip being recorded here
@@ -335,8 +357,13 @@ struct demoMain
 #endif
 	demoState state;
 #if defined(_WIN64)
-	int playbackMode;  // demoPlaybackMode bits; 2: a highlight reel is being made (Demo_IsCreatingHighlightReelKillcam)
-	unsigned char unknown90[0x98 - 0x90];
+	unsigned char playbackMode;
+	// Store-specific flags (names made up from Demo_Frame, Demo_End and their callers).
+	bool jumpToStart;
+	bool shortIntro;
+	bool jumpToStartIssued;
+	bool endFlag;
+	unsigned char unknown91[0x98 - 0x91];
 	msg_t msg;                       // Demo_Load 1405DF380 sets it up over msgBuf0
 	unsigned char msgBuf0[65536];
 	unsigned char msgBuf1[65536];    // Demo_ReadFooter 1405EE2A0 decompresses the footer here
@@ -372,6 +399,12 @@ struct demoMain
 };
 #if defined(_WIN64)
 static_assert(__builtin_offsetof(demoPlayback, forceKeyframe) == 0x12, "demoPlayback.forceKeyframe (Store)");
+static_assert(__builtin_offsetof(demoMain, playbackMode) == 0x8C, "demoMain.playbackMode");
+static_assert(__builtin_offsetof(demoMain, endFlag) == 0x90, "demoMain.endFlag");
+static_assert(__builtin_offsetof(demoPlayback, informationScreenType) == 0x18, "demoPlayback.informationScreenType");
+static_assert(__builtin_offsetof(demoPlayback, informationScreenActive) == 0x20, "demoPlayback.informationScreenActive");
+static_assert(__builtin_offsetof(demoPlayback, holdCmd) == 0x24, "demoPlayback.holdCmd");
+static_assert(__builtin_offsetof(demoPlayback, cancelRepositioning) == 0xEE79D, "demoPlayback.cancelRepositioning");
 static_assert(__builtin_offsetof(demoPlayback, keyframeBuf) == 0x60580, "demoPlayback.keyframeBuf (Store)");
 static_assert(__builtin_offsetof(demoMain, lastProcessedTime) == 0x2AEF0, "demoMain.lastProcessedTime (Store)");
 static_assert(__builtin_offsetof(demoMain, state) == 0x88, "demoMain.state (Store)");
@@ -438,6 +471,7 @@ void Demo_SetupForPlayerSwitch(LocalClientNum_t localClientNum);
 extern clientState_s demo_defaultClientState;
 extern actorState_s demo_defaultActorState;
 bool Demo_ReadFooter(char *name, int handle);
+char *Demo_GetSegmentInformation(int index, const char *what);
 
 #if defined(_WIN64)
 // The Store reads a film from a copy of the whole file in memory (name made up, like its fields): Demo_Load and
@@ -449,8 +483,10 @@ struct demoFileBuffer_t
 	int size;
 	int readPos;
 };
+
+
+void Demo_Frame(int msec, int scaledMsec);
 #endif
-char *Demo_GetSegmentInformation(int index, const char *what);
 // glass/glass_client.cpp: the Store's copy takes an unused first argument, as GlassesClient_ParseSnapshot does
 void GlassCl_WriteDemoSnapshot(int unused, msg_t *msg);
 bool Demo_IsPlaybackInited();
