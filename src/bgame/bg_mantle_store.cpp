@@ -6,6 +6,7 @@
 
 #include "bgame/bg_collision_store.h"
 #include "bgame/bg_pmove_store.h"
+#include "bgame/bg_weapons_store.h"
 #include "t6_static.h"
 #include "universal/dvar.h"
 
@@ -139,5 +140,27 @@ void Mantle_Check(pmove_t *pm, pml_t *pml)
 bool Mantle_IsWeaponEquipped(const playerState_s *ps)
 {
 	return (ps->pm_flags & 4) && (!Dvar_GetBool(mantle_enable) || (ps->mantleFlags & 0x40));
+}
+
+// 00936DF0  bg_mantle.cpp:1487 (14061B920)
+bool Mantle_DoAnim(const playerState_s *ps)
+{
+	return s_mantleTrans[ps->mantleTransIndex].height > Dvar_GetFloat(mantle_weapon_anim_height);
+}
+
+// 00936EF0  bg_mantle.cpp:1521 (14061BA40)
+bool Mount_CanPlayerDeployTurret(playerState_s *ps)
+{
+	const int state = ps->weaponstate;
+	if ((state >= 11 && state <= 21) || (state >= 1 && state <= 5) ||
+	    (state >= 36 && state <= 38) || (state >= 44 && state <= 46) ||
+	    (state >= 22 && state <= 29) || (state >= 30 && state <= 34))
+		return false;
+	if ((ps->eFlags & 0x300) || BG_GetAmmoInClip(ps, ps->weapon) <= 0)
+		return false;
+	int flags = ps->pm_flags;
+	if (flags & 1)
+		flags &= ~0x4000;
+	return !(flags & 0x2E00C);
 }
 #endif

@@ -6637,3 +6637,7 @@ t6mp_msstore	1405121E0	matches	src/clientscript/cscr_variable_insert_store.cpp	S
 t6mp_msstore	140512290	matches	src/clientscript/cscr_variable_insert_store.cpp	ArrayInsertVariable; tests/replay/verify_cscr_variable_insert.py
 t6zm_msstore	140513370	matches	src/clientscript/cscr_variable_insert_store.cpp	Scr_AllocGameVariable; tests/replay/verify_cscr_variable_insert.py
 t6zm_msstore	140513420	matches	src/clientscript/cscr_variable_insert_store.cpp	ArrayInsertVariable; tests/replay/verify_cscr_variable_insert.py
+t6mp_msstore	14061B920	matches	src/bgame/bg_mantle_store.cpp	Mantle_DoAnim; tests/replay/verify_mantle_weapon.py
+t6mp_msstore	14061BA40	matches	src/bgame/bg_mantle_store.cpp	Mount_CanPlayerDeployTurret; tests/replay/verify_mantle_weapon.py
+t6zm_msstore	14061B170	matches	src/bgame/bg_mantle_store.cpp	Mantle_DoAnim; tests/replay/verify_mantle_weapon.py
+t6zm_msstore	14061B290	matches	src/bgame/bg_mantle_store.cpp	Mount_CanPlayerDeployTurret; tests/replay/verify_mantle_weapon.py
