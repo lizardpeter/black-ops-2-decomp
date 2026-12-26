@@ -1,5 +1,9 @@
 """P0072. Compare all sixteen words, including the four that the caller fills after composition."""
+import os
+from pathlib import Path
 import random
+import subprocess
+import tempfile
 import struct
 
 BUILDS = ["t6mp_msstore", "t6zm_msstore", "t6sp_msstore"]
@@ -49,4 +53,22 @@ def check_pose_conversions(ctx):
             assert got[1] == want[1], (name, i)
 
 
-CHECKS = [check_skin_matrix, check_pose_conversions]
+def check_native_skin(ctx):
+    if ctx.build != BUILDS[0]:
+        return
+    root = Path(__file__).resolve().parents[2]
+    flags = [os.environ.get("CXX", "clang++"), "-std=c++17", "-DT6_STORE", "-O2", "-ffp-contract=off",
+             "-fno-strict-aliasing", "-I", root, "-I", root / "include"]
+    with tempfile.TemporaryDirectory() as tmp:
+        obj, exe = Path(tmp) / "skin.o", Path(tmp) / "skin"
+        subprocess.run([*flags, "-mavx2", "-mno-fma", "-c", root / "enhanced/gfx_d3d/r_model_skin_simd.cpp",
+                        "-o", obj], check=True)
+        subprocess.run([*flags, root / "tests/enhanced/renderer_host/skin.cpp", obj, "-o", exe], check=True)
+        result = subprocess.run([exe])
+        if result.returncode == 77:
+            print("Skipping native bone checks on a host without AVX2")
+        else:
+            result.check_returncode()
+
+
+CHECKS = [check_skin_matrix, check_pose_conversions, check_native_skin]

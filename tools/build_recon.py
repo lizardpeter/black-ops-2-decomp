@@ -468,11 +468,11 @@ def main():
             flags.append("-fno-rtti")
         # Intrinsics expand into many spills at -O0. Test the same enhanced SIMD units the runtime uses.
         avx2_units = {"gfx_d3d/r_dpvs_static_simd.cpp", "gfx_d3d/r_model_lighting_simd.cpp",
-                      "qcommon/cm_trace_simd.cpp", "xanim/dobj_simd.cpp", "gfx_vk/r_draw_staticmodel.cpp"}
-        simd_units = avx2_units | {"gfx_d3d/r_model_skin_simd.cpp"}
+                      "qcommon/cm_trace_simd.cpp", "xanim/dobj_simd.cpp", "gfx_vk/r_draw_staticmodel.cpp",
+                      "gfx_d3d/r_model_skin_simd.cpp"}
         if runtime_avx2 and tree == "enhanced" and rel.as_posix() in avx2_units:
             flags += ["-mavx2", "-mno-fma"]
-        if optimize or (tree == "enhanced" and rel.as_posix() in simd_units):
+        if optimize or (tree == "enhanced" and rel.as_posix() in avx2_units):
             flags += ["-O2", "-fno-strict-aliasing"]  # after COMMON's -O0, so it wins
         compile_unit(src, obj, arch, flags)
         objs.append(obj)

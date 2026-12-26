@@ -810,8 +810,8 @@ with spirv-val. The original shader comparisons continue to use the ordinary mod
 ## Shared skinning matrix path (P0072)
 
 The active-bone loop in multiplayer calls a 536-byte scalar routine to combine an inverse base transform and
-a pose before vertex skinning. The enhanced build verifies that whole routine on both Store executables and
-uses SSE2 for the three output coordinates together. The translation is evaluated as two pairwise sums.
+a pose before vertex skinning. The enhanced build checks the routine against the same fingerprint in all three Store modes.
+Packaged builds use AVX2 for two rows at once. The baseline emulator build uses SSE2. The translation is evaluated as two pairwise sums.
 The caller owns each fourth word and writes it after the call. Weighted vertex routines already use packed
 math and remain unchanged. The executable comparisons in `tests/enhanced/test_skin_matrix.py` check the
 returned bytes, including these untouched words and the buffer tail.

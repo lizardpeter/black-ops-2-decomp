@@ -2,7 +2,7 @@
 // independent temporaries and a separate output palette. It fills the fourth column after this call.
 #define T6_SOURCE "gfx_d3d/r_model_skin.cpp"
 #ifdef T6_STORE
-#include <emmintrin.h>
+#include <immintrin.h>
 #include "gfx_d3d/r_model_skin_store.h"
 
 namespace {
@@ -25,6 +25,37 @@ inline void WriteXYZ(StoreSkinRow &row, __m128 value)
 
 extern "C" void Store_ComposeSkinMatrix(const StoreSkinMatrix *base, const StoreSkinMatrix *pose, StoreSkinMatrix *out)
 {
+#ifdef __AVX2__
+	// Each 128-bit half carries one row. The fourth input word is never
+	// selected and the partial stores leave the caller's fourth words intact.
+	auto duplicate = [](const StoreSkinRow &row) {
+		const __m128 v = XYZ(row);
+		return _mm256_set_m128(v, v);
+	};
+	const __m256 x = duplicate(pose->axes[0]);
+	const __m256 y = duplicate(pose->axes[1]);
+	const __m256 z = duplicate(pose->axes[2]);
+	auto pair = [&](unsigned offset, bool translate) {
+		__m256 v;
+		__builtin_memcpy(&v, reinterpret_cast<const unsigned char *>(base) + offset, sizeof(v));
+		const __m256 xy = _mm256_add_ps(_mm256_mul_ps(_mm256_permute_ps(v, 0x00), x),
+		                                _mm256_mul_ps(_mm256_permute_ps(v, 0x55), y));
+		__m256 last = _mm256_mul_ps(_mm256_permute_ps(v, 0xaa), z);
+		if (translate)
+		{
+			// Add translation only to the origin. Adding +0 to the third
+			// axis would change a negative zero before the final sum.
+			const __m128 t = _mm_add_ps(_mm256_extractf128_ps(last, 1), XYZ(pose->origin));
+			last = _mm256_insertf128_ps(last, t, 1);
+		}
+		return _mm256_add_ps(xy, last);
+	};
+	const __m256 ab = pair(0, false), ct = pair(sizeof(__m256), true);
+	WriteXYZ(out->axes[0], _mm256_castps256_ps128(ab));
+	WriteXYZ(out->axes[1], _mm256_extractf128_ps(ab, 1));
+	WriteXYZ(out->axes[2], _mm256_castps256_ps128(ct));
+	WriteXYZ(out->origin, _mm256_extractf128_ps(ct, 1));
+#else
 	const __m128 x = XYZ(pose->axes[0]), y = XYZ(pose->axes[1]), z = XYZ(pose->axes[2]);
 	for (unsigned i = 0; i < 3; ++i)
 	{
@@ -37,6 +68,7 @@ extern "C" void Store_ComposeSkinMatrix(const StoreSkinMatrix *base, const Store
 	const __m128 xy = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(v[0]), x), _mm_mul_ps(_mm_set1_ps(v[1]), y));
 	const __m128 translated = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(v[2]), z), XYZ(pose->origin));
 	WriteXYZ(out->origin, _mm_add_ps(xy, translated));
+#endif
 }
 
 namespace {
