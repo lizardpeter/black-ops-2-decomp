@@ -35,3 +35,17 @@ extern "C" bool BdByteBufferWriteBlob(BdReferencable *, const void *, unsigned);
 extern "C" bool BdByteBufferWriteString(BdReferencable *, const char *, unsigned);
 extern "C" bool BdByteBufferWriteArrayStart(BdReferencable *, unsigned char, unsigned, unsigned);
 extern "C" void BdByteBufferArrayEnd(BdReferencable *);
+
+extern "C" unsigned char BdByteBufferRead(ByteBuffer *, void *, unsigned);
+extern "C" bool BdByteBufferReadDataType(ByteBuffer *, bdBitBufferDataType);
+extern "C" bool BdByteBufferReadBool(ByteBuffer *, bool *);
+extern "C" bool BdByteBufferReadUByte8(ByteBuffer *, unsigned char *);
+extern "C" bool BdByteBufferReadUInt16(ByteBuffer *, unsigned short *);
+extern "C" bool BdByteBufferReadUInt64(ByteBuffer *, unsigned long long *);
+extern "C" bool BdByteBufferReadInt32(ByteBuffer *, int *);
+extern "C" bool BdByteBufferReadInt64(ByteBuffer *, long long *);
+extern "C" bool BdByteBufferReadFloat32(ByteBuffer *, float *);
+extern "C" bool BdByteBufferReadBlob(ByteBuffer *, unsigned char *, unsigned *);
+extern "C" bool BdByteBufferReadAndAllocateBlob(ByteBuffer *, unsigned char **, unsigned *);
+extern "C" bool BdByteBufferReadString(ByteBuffer *, char *, unsigned);
+extern "C" bool BdByteBufferReadArrayStart(ByteBuffer *, unsigned char, unsigned *);
