@@ -5700,3 +5700,15 @@ t6mp_msstore	1403EBF10	matches	src/ui/ui_codtv_folder_store.cpp	UI_Codtv_ReadFol
 t6zm_msstore	1403EC630	matches	src/ui/ui_codtv_folder_store.cpp	UI_Codtv_ReadFolder; tests/replay/verify_ui_codtv.py
 t6zm_msstore	1403EC4B0	matches	src/ui/ui_codtv_folder_store.cpp	UI_Codtv_ReadFolderImage; tests/replay/verify_ui_codtv.py
 t6zm_msstore	1403EC0C0	matches	src/ui/ui_codtv_folder_store.cpp	UI_Codtv_ReadFolderContentVideo; tests/replay/verify_ui_codtv.py
+t6mp_msstore	1400B4E70	matches	src/botlib/l_precomp_store.cpp	PC_FindHashedDefine; tests/replay/verify_precomp.py
+t6mp_msstore	1400B4F10	matches	src/botlib/l_precomp_store.cpp	PC_FreeDefine; tests/replay/verify_precomp.py
+t6mp_msstore	1400B7D10	matches	src/botlib/l_precomp_store.cpp	UnreadSignToken; tests/replay/verify_precomp.py
+t6mp_msstore	1400B94C0	matches	src/botlib/l_script_store.cpp	PS_ReadToken; tests/replay/verify_precomp.py
+t6mp_msstore	1400B8170	matches	src/botlib/l_precomp_store.cpp	PC_ReadToken; tests/replay/verify_precomp.py
+t6mp_msstore	1400B86F0	matches	src/botlib/l_precomp_store.cpp	PC_ReadLineHandle; tests/replay/verify_precomp.py
+t6zm_msstore	1400B5630	matches	src/botlib/l_precomp_store.cpp	PC_FindHashedDefine; tests/replay/verify_precomp.py
+t6zm_msstore	1400B56D0	matches	src/botlib/l_precomp_store.cpp	PC_FreeDefine; tests/replay/verify_precomp.py
+t6zm_msstore	1400B84D0	matches	src/botlib/l_precomp_store.cpp	UnreadSignToken; tests/replay/verify_precomp.py
+t6zm_msstore	1400B9C80	matches	src/botlib/l_script_store.cpp	PS_ReadToken; tests/replay/verify_precomp.py
+t6zm_msstore	1400B8930	matches	src/botlib/l_precomp_store.cpp	PC_ReadToken; tests/replay/verify_precomp.py
+t6zm_msstore	1400B8EB0	matches	src/botlib/l_precomp_store.cpp	PC_ReadLineHandle; tests/replay/verify_precomp.py
