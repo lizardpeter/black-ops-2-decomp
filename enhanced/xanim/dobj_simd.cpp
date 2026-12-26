@@ -19,6 +19,18 @@ inline unsigned FindShort(const unsigned short *names, unsigned count, unsigned 
 __attribute__((target("avx2"))) unsigned FindWide(const unsigned short *names, unsigned count, unsigned name)
 {
 	const __m256i key = _mm256_set1_epi16(static_cast<short>(name));
+	if (count < 16)
+	{
+		if (count < 8)
+			return FindShort(names, count, name);
+		const __m128i value = _mm256_castsi256_si128(key);
+		const __m128i first = _mm_loadu_si128(reinterpret_cast<const __m128i *>(names));
+		const __m128i last = _mm_loadu_si128(reinterpret_cast<const __m128i *>(names + count - 8));
+		const unsigned lo = _mm_movemask_epi8(_mm_cmpeq_epi16(first, value));
+		const unsigned hi = _mm_movemask_epi8(_mm_cmpeq_epi16(last, value));
+		const unsigned mask = lo | (hi << (2 * (count - 8)));
+		return mask ? __builtin_ctz(mask) / 2 : count;
+	}
 	unsigned i = 0;
 	for (; i + 16 <= count; i += 16)
 	{
@@ -27,10 +39,18 @@ __attribute__((target("avx2"))) unsigned FindWide(const unsigned short *names, u
 		if (mask)
 			return i + __builtin_ctz(mask) / 2;
 	}
-	return i + FindShort(names + i, count - i, name);
+	// Anchor the last vector at the end. Any overlap has already missed,
+	// so the lowest matching lane still gives the first index.
+	if (i != count)
+	{
+		const __m256i tail = _mm256_loadu_si256(reinterpret_cast<const __m256i *>(names + count - 16));
+		const unsigned mask = _mm256_movemask_epi8(_mm256_cmpeq_epi16(tail, key));
+		return mask ? count - 16 + __builtin_ctz(mask) / 2 : count;
+	}
+	return count;
 }
 
-// Keep feature selection and the full search off the cached-hit path.
+// Keep the full search off the cached-hit path.
 __attribute__((noinline)) int FindUncachedBone(const DObj *obj, unsigned int name, unsigned char *index, int modelNum)
 {
 	// Do not truncate a non-representable script string to a matching low word.
@@ -46,7 +66,7 @@ __attribute__((noinline)) int FindUncachedBone(const DObj *obj, unsigned int nam
 		if (modelNum == -1 || modelNum == i)
 		{
 			const unsigned count = model->numBones;
-			const unsigned bone = count >= 16 && UseAVX2()
+			const unsigned bone = count >= 8 && UseAVX2()
 				? FindWide(model->boneNames, count, name) : FindShort(model->boneNames, count, name);
 			if (bone < count)
 			{

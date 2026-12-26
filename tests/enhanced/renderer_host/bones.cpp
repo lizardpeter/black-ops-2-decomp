@@ -1,5 +1,6 @@
 #include <cassert>
 #include <random>
+#include <memory>
 #define DObjGetBoneIndex OriginalBoneIndex
 #include "src/xanim/dobj_store.cpp"
 #undef DObjGetBoneIndex
@@ -35,12 +36,18 @@ int main()
 	}
 	if (HasAVX2())
 	{
-		unsigned short ids[256]{};
-		for (unsigned j = 0; j < 255; ++j)
+		// Leave no readable padding past the last valid name under ASan.
+		for (unsigned n = 0; n <= 255; ++n)
 		{
-			ids[j + 1] = 1;
-			assert(FindWide(ids + 1, 255, 1) == j);
-			ids[j + 1] = 0;
+			auto storage = std::make_unique<unsigned short[]>(n + 1);
+			auto *ids = storage.get() + 1;
+			assert(FindWide(ids, n, 65535) == n);
+			for (unsigned j = 0; j < n; ++j)
+			{
+				ids[j] = ids[n - 1] = 65535;
+				assert(FindWide(ids, n, 65535) == j);
+				ids[j] = ids[n - 1] = 0;
+			}
 		}
 	}
 }
