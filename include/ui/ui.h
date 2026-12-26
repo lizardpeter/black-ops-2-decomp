@@ -184,7 +184,13 @@ struct sharedUiInfo_t
 #ifndef T6_STORE_SP
 	unsigned char unknown16298[0x100];
 	serverStatus_s serverStatus;
+	unsigned char unknown2A51C[0x2F730 - 0x16398 - sizeof(serverStatus_s)];
+#else
+	unsigned char unknown16298[0x27030 - 0x16298];
 #endif
+	// The demo HUD reads this member through sharedUiInfo. The UI also binds the pair directly below.
+	unsigned long long visibilityBits[1];
+	unsigned long long localVisibilityBits[1];
 #endif
 };
 #ifdef T6_STORE
@@ -196,6 +202,14 @@ static_assert(__builtin_offsetof(sharedUiInfo_t, mapCount) == 0xC290, "sharedUiI
 #ifndef T6_STORE_SP
 static_assert(__builtin_offsetof(sharedUiInfo_t, serverStatus.currentServer) == 0x16800 &&
               __builtin_offsetof(sharedUiInfo_t, serverStatus.numDisplayServers) == 0x2A084, "Store server list");
+#endif
+
+#ifdef T6_STORE_SP
+static_assert(__builtin_offsetof(sharedUiInfo_t, visibilityBits) == 0x27030 &&
+              __builtin_offsetof(sharedUiInfo_t, localVisibilityBits) == 0x27038, "Campaign demo visibility");
+#else
+static_assert(__builtin_offsetof(sharedUiInfo_t, visibilityBits) == 0x2F730 &&
+              __builtin_offsetof(sharedUiInfo_t, localVisibilityBits) == 0x2F738, "MP/ZM demo visibility");
 #endif
 
 // The two masks are adjacent in every Store build. Bind the pair directly:
