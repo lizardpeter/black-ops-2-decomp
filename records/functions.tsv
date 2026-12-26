@@ -5701,3 +5701,12 @@ t6sp_msstore	1404ED6D0	matches	src/sound/snd_bank_load_store.cpp	SND_TocCheck; t
 t6mp_msstore	14056DCC0	matches	src/sound/snd_update_store.cpp	updatesound_workerCallback; tests/replay/verify_snd_update.py and tests/differential/test_snd_update.py
 t6zm_msstore	14056F020	matches	src/sound/snd_update_store.cpp	updatesound_workerCallback; tests/replay/verify_snd_update.py and tests/differential/test_snd_update.py
 t6sp_msstore	1404F7D50	matches	src/sound/snd_update_store.cpp	updatesound_workerCallback; tests/replay/verify_snd_update.py and tests/differential/test_snd_update.py
+t6mp_msstore	14056A170	matches	src/sound/snd_globals_store.cpp	SND_GetMaster; tests/replay/verify_snd_globals.py
+t6mp_msstore	14056A1D0	matches	src/sound/snd_globals_store.cpp	SND_GetVoiceDuck; tests/replay/verify_snd_globals.py
+t6mp_msstore	14056A220	matches	src/sound/snd_globals_store.cpp	SND_GetFutz; tests/replay/verify_snd_globals.py
+t6zm_msstore	14056B4D0	matches	src/sound/snd_globals_store.cpp	SND_GetMaster; tests/replay/verify_snd_globals.py
+t6zm_msstore	14056B530	matches	src/sound/snd_globals_store.cpp	SND_GetVoiceDuck; tests/replay/verify_snd_globals.py
+t6zm_msstore	14056B580	matches	src/sound/snd_globals_store.cpp	SND_GetFutz; tests/replay/verify_snd_globals.py
+t6sp_msstore	1404F4000	matches	src/sound/snd_globals_store.cpp	SND_GetMaster; tests/replay/verify_snd_globals.py
+t6sp_msstore	1404F4060	matches	src/sound/snd_globals_store.cpp	SND_GetVoiceDuck; tests/replay/verify_snd_globals.py
+t6sp_msstore	1404F40B0	matches	src/sound/snd_globals_store.cpp	SND_GetFutz; tests/replay/verify_snd_globals.py
