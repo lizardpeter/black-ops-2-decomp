@@ -6482,3 +6482,7 @@ t6mp_msstore	14051BAC0	matches	src/clientscript/cscr_vm_resume_store.cpp	VM_Resu
 t6zm_msstore	14051CC50	matches	src/clientscript/cscr_vm_resume_store.cpp	VM_Resume; tests/replay/verify_cscr_vm_resume.py
 t6mp_msstore	14051AF60	matches	src/clientscript/cscr_vm_notify_store.cpp	VM_Notify; tests/replay/verify_cscr_vm_notify.py
 t6zm_msstore	14051C0F0	matches	src/clientscript/cscr_vm_notify_store.cpp	VM_Notify; tests/replay/verify_cscr_vm_notify.py
+t6mp_msstore	140757D70	matches	src/gfx_d3d/r_draw_method.cpp	R_SetDefaultLitTechTypes; tests/replay/verify_draw_method.py
+t6mp_msstore	1406F6170	matches	src/gfx_d3d/r_cached_cell.cpp	DpvsCachedCell::Compare; tests/replay/verify_draw_method.py
+t6zm_msstore	1407558B0	matches	src/gfx_d3d/r_draw_method.cpp	R_SetDefaultLitTechTypes; tests/replay/verify_draw_method.py
+t6zm_msstore	1406F3770	matches	src/gfx_d3d/r_cached_cell.cpp	DpvsCachedCell::Compare; tests/replay/verify_draw_method.py

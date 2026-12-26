@@ -647,7 +647,7 @@ struct GfxDrawMethod {
     int drawScene;
     unsigned char baseTechType;
     unsigned char emissiveTechType;
-    unsigned char litTechType[16][32];
+    unsigned char litTechType[16][11];
 } gfxDrawMethod{};
 GfxScene scene{};
 // r_scene_store.cpp's R_SetupVisibilityEarly, linked but not run here (r_dpvs_store.h's own

@@ -714,8 +714,9 @@ struct GfxDrawMethod {
     int drawScene;
     unsigned char baseTechType;
     unsigned char emissiveTechType;
-    unsigned char litTechType[16][32];
+    unsigned char litTechType[16][11];
 };
+static_assert(offsetof(GfxDrawMethod,litTechType)==6&&sizeof(GfxDrawMethod)==0xb8,"Store GfxDrawMethod");
 extern GfxDrawMethod gfxDrawMethod;
 extern GfxScene scene;
 extern const int partialPrepassDrawLists[5];
