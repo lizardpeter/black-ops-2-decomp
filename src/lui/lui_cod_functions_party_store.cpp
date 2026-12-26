@@ -24,10 +24,6 @@ struct LeagueSeasonInfo  // name made up; only what is used here is named
 	const char *name;
 };
 
-enum PlaylistLockState
-{
-	PLS_UNLOCKED = 0,
-};
 bool Playlist_RunRules(ControllerIndex_t controllerIndex, int playlistEntryNum);
 PlaylistLockState Playlist_IsLocked(ControllerIndex_t controllerIndex, int playlistId);
 int Playlist_GetCurrentId();
