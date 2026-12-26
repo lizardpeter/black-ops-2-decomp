@@ -5665,3 +5665,9 @@ t6zm_msstore	1407FE6A0	matches	src/demonware/bd_task_results.cpp	bdBandwidthTest
 t6zm_msstore	1407FE6B0	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestClient_getStatus; tests/replay/verify_bd_task_results.py
 t6zm_msstore	1407D18B0	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestClient_getUploadResults; tests/replay/verify_bd_task_results.py
 t6zm_msstore	140800BB0	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestResults_getBandwidth; tests/replay/verify_bd_task_results.py
+t6mp_msstore	140464D00	matches	src/universal/com_rotation_store.cpp	AnglesToAxis; tests/replay/verify_rotation.py
+t6mp_msstore	140462D70	matches	src/universal/com_rotation_store.cpp	AxisToAngles; tests/replay/verify_rotation.py
+t6mp_msstore	140463190	matches	src/universal/com_rotation_store.cpp	AxisToQuat; tests/replay/verify_rotation.py
+t6mp_msstore	140241470	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_QuatToSkinMatrix; tests/replay/verify_rotation.py
+t6mp_msstore	1402415D0	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_QuatToInverseSkinMatrix; tests/replay/verify_rotation.py
+t6mp_msstore	140778D90	matches	src/gfx_d3d/r_model_skin_store.cpp	Store_ComposeSkinMatrix; tests/replay/verify_rotation.py
