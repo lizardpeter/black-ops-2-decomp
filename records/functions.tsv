@@ -5940,3 +5940,9 @@ t6zm_msstore	14064F630	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_SetupWeapo
 t6zm_msstore	14064FB00	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_SetupWeaponAttachmentsClipIndexes; tests/replay/verify_weapon_ammo.py
 t6mp_msstore	14057BC20	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::endMatch; tests/replay/verify_event_writer.py
 t6mp_msstore	14057BD80	matches	src/live/live_eventaccumulator_store.cpp	eventAccumulator::endCategory; tests/replay/verify_event_writer.py
+t6mp_msstore	140463BB0	matches	src/universal/com_math_color_store.cpp	colorTempToXYZ; tests/replay/verify_color_matrix.py
+t6mp_msstore	140463D50	matches	src/universal/com_math_color_store.cpp	colorTempMatrix; tests/replay/verify_color_matrix.py
+t6mp_msstore	1404645C0	matches	src/universal/com_math_color_store.cpp	colorHueMatrix; tests/replay/verify_color_matrix.py
+t6zm_msstore	1404648A0	matches	src/universal/com_math_color_store.cpp	colorTempToXYZ; tests/replay/verify_color_matrix.py
+t6zm_msstore	140464A40	matches	src/universal/com_math_color_store.cpp	colorTempMatrix; tests/replay/verify_color_matrix.py
+t6zm_msstore	1404652B0	matches	src/universal/com_math_color_store.cpp	colorHueMatrix; tests/replay/verify_color_matrix.py
