@@ -7,8 +7,9 @@ The Direct3D 12 renderer uses it on Intel GPUs when it is next to the game (enha
 licence lets it be passed on unchanged with the licence's text, so the two always go together; neither is in this repo."""
 import hashlib
 import sys
-import urllib.request
 from pathlib import Path
+
+import download
 
 SOURCE = "https://raw.githubusercontent.com/intel/xess/de0fb9c1c510661c571164e1418ceca8101dab69/"
 FILES = (("bin/libxell.dll", "libxell.dll", "d2030dcd694fda8f2ec7e044b13e6db8f0b56d4ba9113a5efad334e3f3ded8c7"),
@@ -24,8 +25,7 @@ def main():
         target = out / name
         if target.is_file() and hashlib.sha256(target.read_bytes()).hexdigest() == digest:
             continue
-        with urllib.request.urlopen(SOURCE + path, timeout=120) as reply:
-            data = reply.read()
+        data = download.get(SOURCE + path)
         if hashlib.sha256(data).hexdigest() != digest:
             sys.exit(f"{path}: not the file expected")
         target.write_bytes(data)

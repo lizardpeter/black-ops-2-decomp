@@ -159,6 +159,12 @@ _LEAVES = {
     # up to its jump table; Zombies only (P0152)
     "DB_GetZonePriority": ({"t6zm_msstore": 0x140214510}, 383,
                            "da972895189e109b0a4257e879d0ed4530487ef48779afd52ba6efa05b6ba0ce"),
+    "sub_140430860": ({"t6mp_msstore": 0x140430860, "t6zm_msstore": 0x140431B80}, 219,
+                      "444daf95a223c5391af3d1528fd94551e8e656ae48c11806e9fa6061da5b7466"),
+}
+# Where a leaf's code refers to the game's data (the displacements): left out of its hash, as each build has its own
+_DATA_REFS = {
+    "sub_140430860": (2, 11, 35, 98, 113, 154, 164),
 }
 
 
@@ -202,6 +208,8 @@ def verified_render_body(build, pe, sizes, va, sym):
         ref = rva + offset + 4 + struct.unpack_from("<i", code, offset)[0]
         if pe.get_data(ref, 4) != struct.pack("<f", value):
             return False
+        code[offset:offset + 4] = bytes(4)
+    for offset in _DATA_REFS.get(name, ()):
         code[offset:offset + 4] = bytes(4)
     return hashlib.sha256(code).hexdigest() == digest
 
