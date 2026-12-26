@@ -827,34 +827,7 @@ struct GfxStaticModelId {
 };
 static_assert(sizeof(GfxStaticModelId)==0x4,"Store GfxStaticModelId");
 
-struct XModelLodInfo {
-    float dist;
-    unsigned short numsurfs;
-    unsigned short surfIndex;
-    int partBits[5];
-};
-static_assert(offsetof(XModelLodInfo,numsurfs)==0x4 && offsetof(XModelLodInfo,surfIndex)==0x6 && sizeof(XModelLodInfo)==0x1c,"Store XModelLodInfo");
-
-struct XModel {
-    const char *name;
-    unsigned char numBones;
-    unsigned char numRootBones;
-    unsigned char numsurfs;
-    unsigned char lodRampType;
-    unsigned char pad0[4];
-    unsigned short *boneNames;
-    unsigned char *parentList;
-    short *quats;
-    float *trans;
-    unsigned char *partClassification;
-    void *baseMat;
-    StoreXSurface *surfs;
-    Material **materialHandles;
-    XModelLodInfo lodInfo[4];
-};
-static_assert(offsetof(XModel,numsurfs)==0xa && offsetof(XModel,surfs)==0x40 && offsetof(XModel,lodInfo)==0x50,"Store XModel");
-
-
+#include "xanim/xmodel_store.h"
 
 // The server PDB's GfxScene up to the draw surface lists (the same offsets on x64: a GfxDrawSurf is 8 bytes), then
 // the three lists that follow drawSurfs, 200 bytes later than on the server for the 50 wider pointers.

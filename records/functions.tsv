@@ -5628,3 +5628,7 @@ t6zm_msstore	1403EC070	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterStaffPic
 t6zm_msstore	1403EC080	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterClan; tests/differential/test_ui_codtv.py
 t6zm_msstore	1403EC090	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterLeagueTeam; tests/differential/test_ui_codtv.py
 t6zm_msstore	1403EC0A0	matches	src/ui/ui_codtv_store.cpp	UI_Codtv_FilterIngameStore; tests/differential/test_ui_codtv.py
+t6mp_msstore	1404A2A50	matches	src/xanim/dobj_store.cpp	DObjGetContents; tests/replay/verify_xanim_queries.py
+t6mp_msstore	1404A7670	matches	src/xanim/xanim_tree_store.cpp	XAnimGetAnimDebugName; tests/replay/verify_xanim_queries.py
+t6mp_msstore	1404AF740	matches	src/xanim/xmodel_query_store.cpp	XModelPrecache; tests/replay/verify_xanim_queries.py
+t6mp_msstore	1404B0D00	matches	src/xanim/xmodel_query_store.cpp	XModelGetLodOutDist; tests/replay/verify_xanim_queries.py
