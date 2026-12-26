@@ -26,7 +26,7 @@ extern "C" void BdPlatformLog(int level, const char *prefix, const char *categor
 	         method, line, message);
 }
 
-extern "C" void BdBitBufferTypeToString(bdBitBufferDataType type, char *name, unsigned size)
+extern "C" void BdBitBufferTypeToString(bdBitBufferDataType type, char *name, size_t size)
 {
 	record->tagTrace = (record->tagTrace << 8) + unsigned(type);
 	snprintf(name, size, "Type %d", int(type));
@@ -49,7 +49,7 @@ extern "C" MS void Warning(int level, const char *prefix, const char *category, 
 	BdPlatformLog(level, prefix, category, file, method, line, message);
 }
 extern "C" MS void *Move(void *dst, const void *src, size_t n) { return memmove(dst, src, n); }
-extern "C" MS void Type(bdBitBufferDataType t, char *s, unsigned n) { BdBitBufferTypeToString(t, s, n); }
+extern "C" MS void Type(bdBitBufferDataType t, char *s, size_t n) { BdBitBufferTypeToString(t, s, n); }
 extern "C" MS void *Allocate(size_t size) { return BdAllocate(size); }
 extern "C" MS void Free(void *value) { BdFree(value); }
 

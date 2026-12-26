@@ -6454,3 +6454,5 @@ t6mp_msstore	14051AAC0	matches	src/clientscript/cscr_vm_terminate_store.cpp	Scr_
 t6mp_msstore	14051AD00	matches	src/clientscript/cscr_vm_terminate_store.cpp	Scr_TerminateThread; tests/replay/verify_cscr_vm_terminate.py
 t6zm_msstore	14051BC50	matches	src/clientscript/cscr_vm_terminate_store.cpp	Scr_TerminateWaittillThread; tests/replay/verify_cscr_vm_terminate.py
 t6zm_msstore	14051BE90	matches	src/clientscript/cscr_vm_terminate_store.cpp	Scr_TerminateThread; tests/replay/verify_cscr_vm_terminate.py
+t6mp_msstore	140811A70	matches	src/demonware/bd_bit_buffer.cpp	BdBitBufferTypeToString; tests/replay/verify_bd_bit_buffer.py
+t6zm_msstore	14080F560	matches	src/demonware/bd_bit_buffer.cpp	BdBitBufferTypeToString; tests/replay/verify_bd_bit_buffer.py

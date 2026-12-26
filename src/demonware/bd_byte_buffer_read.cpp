@@ -5,7 +5,6 @@
 
 extern "C" void *BdAllocate(__SIZE_TYPE__);
 extern "C" void BdFree(void *);
-extern "C" void BdBitBufferTypeToString(bdBitBufferDataType type, char *name, unsigned size);
 
 namespace
 {
