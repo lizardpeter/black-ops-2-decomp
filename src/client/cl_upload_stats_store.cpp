@@ -4,7 +4,7 @@
 // methods the Store inlines some of: startMatch 8287EC18, flushCheck 8287E498.
 //
 // T6_STATS_UPLOADED(controller): what the enhanced build does with the stats (enhanced/client/cl_upload_stats.cpp).
-#if defined(T6_STORE) && !defined(T6_STORE_ZM) && !defined(T6_STORE_SP)
+#if defined(T6_STORE) && !defined(T6_STORE_SP)
 #include "live/live.h"
 #include "live/live_eventaccumulator_store.h"
 #include "live/live_stats_store.h"

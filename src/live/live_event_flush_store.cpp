@@ -1,6 +1,6 @@
 // live/live_elite.cpp in the PC server PDB: submission of accumulated post-match events.
 #define T6_SOURCE "live/live_eventaccumulator.cpp"
-#if defined(T6_STORE) && !defined(T6_STORE_ZM) && !defined(T6_STORE_SP)
+#if defined(T6_STORE) && !defined(T6_STORE_SP)
 #include "live/live_eventaccumulator_store.h"
 #include "live/live_stats_store.h"
 #include "demonware/bd_event_log_store.h"

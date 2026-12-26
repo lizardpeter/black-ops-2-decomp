@@ -1,6 +1,6 @@
 // Post-match events. Store MP, corresponding to live/live_elite.cpp in the PC server PDB.
 #define T6_SOURCE "live/live_eventaccumulator.cpp"
-#if defined(T6_STORE) && !defined(T6_STORE_ZM) && !defined(T6_STORE_SP)
+#if defined(T6_STORE) && !defined(T6_STORE_SP)
 #include "live/live_eventaccumulator_store.h"
 #include "live/live_stats_store.h"
 #include "json/json.h"

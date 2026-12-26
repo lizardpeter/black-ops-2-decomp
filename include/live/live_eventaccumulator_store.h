@@ -1,7 +1,7 @@
 // live/live_elite.cpp in the PC server PDB. The Store event log uses the same writer and two segments,
 // with 64-bit cursors. Only the client that collects post-match events uses it.
 #pragma once
-#if defined(T6_STORE) && !defined(T6_STORE_ZM) && !defined(T6_STORE_SP)
+#if defined(T6_STORE) && !defined(T6_STORE_SP)
 #include "universal/q_shared.h"
 
 struct segment
