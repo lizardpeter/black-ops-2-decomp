@@ -54,15 +54,15 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 
 | status | functions | reached |
 |---|---:|---|
-| located | 14,121 | ████████████████████ 100.00% |
-| named | 1,011 | ████░░░░░░░░░░░░░░░░ 17.56% |
+| located | 14,117 | ████████████████████ 100.00% |
+| named | 1,016 | ████░░░░░░░░░░░░░░░░ 17.59% |
 | typed | 0 | ██░░░░░░░░░░░░░░░░░░ 11.66% |
 | decompiled | 3 | ██░░░░░░░░░░░░░░░░░░ 11.66% |
 | compiles | 0 | ██░░░░░░░░░░░░░░░░░░ 11.64% |
 | matches | 1,994 | ██░░░░░░░░░░░░░░░░░░ 11.64% |
 | integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
 
-17,129 functions known. Reconstructed (decompiled or better): 1,997.
+17,130 functions known. Reconstructed (decompiled or better): 1,997.
 
 **Source known: 3,618 functions, 21.1% (16.5% of the code).** That adds the 1,621 functions shown to be from the open-source libraries in `external/` ([how](docs/external-libraries.md#how-much-of-the-exes-is-theirs)). Nobody has to decompile those, but the exe's copies aren't tested against that source yet, so they aren't in the table.
 
@@ -72,15 +72,15 @@ Preliminary inventory from the exception directory (`.pdata`): every non-leaf fu
 
 | status | functions | reached |
 |---|---:|---|
-| located | 12,624 | ████████████████████ 100.00% |
-| named | 749 | ██░░░░░░░░░░░░░░░░░░ 11.70% |
+| located | 12,620 | ████████████████████ 100.00% |
+| named | 754 | ██░░░░░░░░░░░░░░░░░░ 11.74% |
 | typed | 0 | █░░░░░░░░░░░░░░░░░░░ 6.46% |
 | decompiled | 6 | █░░░░░░░░░░░░░░░░░░░ 6.46% |
 | compiles | 0 | █░░░░░░░░░░░░░░░░░░░ 6.42% |
 | matches | 918 | █░░░░░░░░░░░░░░░░░░░ 6.42% |
 | integrated | 0 | ░░░░░░░░░░░░░░░░░░░░ 0.00% |
 
-14,297 functions known. Reconstructed (decompiled or better): 924.
+14,298 functions known. Reconstructed (decompiled or better): 924.
 
 **Source known: 2,151 functions, 15.0% (11.6% of the code).** That adds the 1,227 functions shown to be from the open-source libraries in `external/` ([how](docs/external-libraries.md#how-much-of-the-exes-is-theirs)). Nobody has to decompile those, but the exe's copies aren't tested against that source yet, so they aren't in the table.
 
