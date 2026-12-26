@@ -38,6 +38,24 @@ struct LerpEntityState
 	{
 		struct
 		{
+			float leanf;
+			int movementDir;
+			int moveType;
+			Weapon primaryWeapon;
+			Weapon stowedWeapon;
+			Weapon offhandWeapon;
+			Weapon meleeWeapon;
+			unsigned char meleeWeaponCamo;
+			unsigned char meleeWeaponModel;
+			unsigned char vehicleType;
+			unsigned char vehicleAnimBoneIndex;
+			unsigned char vehicleSeat;
+			unsigned char stowedWeaponCamo;
+			unsigned char weaponHeat;
+			unsigned char proneLegsAngle;
+		} player;
+		struct
+		{
 			int launchTime;
 			int parentClientNum;
 			int fuseTime;
@@ -207,6 +225,7 @@ struct entityState_s
 	unsigned char unknownF7;
 };
 static_assert(sizeof(entityState_s) == 0xF8, "entityState_s");
+static_assert(__builtin_offsetof(entityState_s, lerp.u.player.movementDir) == 0x58, "entityState_s.movementDir");
 static_assert(__builtin_offsetof(entityState_s, eType) == 0xD8, "entityState_s.eType");
 static_assert(__builtin_offsetof(entityState_s, loopSoundId) == 0x84, "entityState_s.loopSoundId");
 static_assert(__builtin_offsetof(entityState_s, clientMask) == 0xBC, "entityState_s.clientMask");

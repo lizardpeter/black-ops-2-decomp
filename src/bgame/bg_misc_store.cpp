@@ -2,6 +2,9 @@
 #ifdef T6_STORE
 
 #include "bgame/bg_misc_store.h"
+#include "bgame/bg_vehicle_store.h"
+#include "bgame/bg_weapons_view_store.h"
+#include "universal/com_math.h"
 #include "bgame/bg_weapons_store.h"
 #include "game_mp/g_local_mp.h"
 #include "qcommon/qcommon.h"
@@ -521,6 +524,109 @@ void BG_ClipCameraToHeliPatch(vec3_t &origin, vec3_t &oldpos, vec3_t &velocity, 
 		if (CM_GetHeliHeight(origin, 3000.0f, &height, false))
 			origin.z = height - 1.0f;
 	}
+}
+
+extern const dvar_t *player_view_pitch_up;
+extern const int serverOnlyEvents[];
+extern const int singleClientEvents[];
+void AddLeanToPosition(vec3_t &position, float fViewYaw, float fLeanFrac);  // Store fixes roll and distance to 16 and 20.
+
+static bool FilterPlayerEvent(int event, const int *list)
+{
+	for (; *list > 0; ++list)
+		if (event == *list)
+			return true;
+	return false;
+}
+
+// 0093F250  bg_misc.cpp:2151 (1406201F0). The player event handler sees each event before
+// the exclusions which determine what is broadcast in the entity state.
+void BG_PlayerToEntityProcessEvents_Internal(entityState_s *s, unsigned char handler, short *eventSequence,
+                                            short *oldEventSequence, int *events, unsigned int *eventParms)
+{
+	int old = *oldEventSequence;
+	if (old > *eventSequence + 64)
+		old = (short)(old - 256);
+	// B0537: if more than four events accumulated, the loop revisits overwritten ring slots.
+	for (int i = old; i < *eventSequence; ++i)
+	{
+		const int event = events[i & 3];
+		const unsigned int parm = eventParms[i & 3];
+		if (pmoveHandlers[handler].playerEvent)
+			pmoveHandlers[handler].playerEvent(s->number, event);
+		if (FilterPlayerEvent(event, serverOnlyEvents) || FilterPlayerEvent(event, singleClientEvents) || !event)
+			continue;
+		const int slot = s->eventSequence & 3;
+		s->events[slot] = (unsigned char)event;
+		s->eventParms[slot] = parm;
+		s->eventSequence = (s->eventSequence + 1) & 0xFF;
+	}
+	*oldEventSequence = *eventSequence;
+}
+
+// 0093D490  bg_misc.cpp:2348 (140620760)
+void BG_PlayerToEntitySetTrajectory(playerState_s *ps, entityState_s *s, int snap)
+{
+	auto &pos = s->lerp.pos;
+	auto &apos = s->lerp.apos;
+	pos.trType = apos.trType = TR_INTERPOLATE;
+	pos.trTime = pos.trDuration = apos.trTime = apos.trDuration = 0;
+	pos.trDelta = apos.trDelta = {};
+	pos.trBase = ps->origin;
+	if (!(ps->eFlags & 0x300) && ps->vehicleState.entity == ENTITYNUM_NONE)
+		apos.trBase = ps->viewangles;
+	s->lerp.u.player.movementDir = (short)ps->movementDir;
+	if (snap)
+	{
+		auto roundCoord = [](float value)
+		{
+			return (float)_mm_cvttss_si32(_mm_set_ss(value + (value >= 0.0f ? 0.5f : -0.5f)));
+		};
+		for (int i = 0; i < 3; ++i)
+		{
+			pos.trBase[i] = roundCoord(pos.trBase[i]);
+			apos.trBase[i] = roundCoord(apos.trBase[i]);
+		}
+	}
+}
+
+// 00940520  bg_misc.cpp:2755 (140621AA0)
+void BG_GetPlayerViewOrigin(const playerState_s *ps, vec3_t &origin, int time)
+{
+	origin = ps->origin;
+	origin.z += ps->viewHeightCurrent;
+	const float halfCycle = (float)(ps->bobCycle & 255) * (3.1415927f / 255.0f);
+	const float cycle = halfCycle + halfCycle + 6.2831855f;
+	float speed;
+	if (!(ps->pm_flags & 8))
+		speed = __builtin_sqrtf(ps->velocity.x * ps->velocity.x + ps->velocity.y * ps->velocity.y);
+	else
+		speed = time - ps->jumpTime < 500 ? 0.0f : ps->velocity.z;
+
+	origin.z += BG_CalculateViewMovement_VerticalBobFactor(ps, cycle, speed);
+	const float horizontal = BG_CalculateViewMovement_HorizontalBobFactor(ps, cycle, speed);
+	vec3_t right;
+	AngleVectors(ps->viewangles, nullptr, &right, nullptr);
+	for (int i = 0; i < 3; ++i)
+		origin[i] += right[i] * horizontal;
+	if (!(ps->eFlags & EF_VEHICLE_DRIVER))
+		AddLeanToPosition(origin, ps->viewangles.y, ps->leanf);
+	if (origin.z < ps->origin.z + 8.0f)
+		origin.z = ps->origin.z + 8.0f;
+}
+
+// 0093D6F0  bg_misc.cpp:2863 (140621C10)
+void BG_ApplyLinkAngles(const vec3_t &linkAngles, vec3_t &viewangles)
+{
+	vec3_t link[3], view[3], relative[3], temp;
+	AnglesToAxis(linkAngles, link);
+	AnglesToAxis(viewangles, view);
+	for (int row = 0; row < 3; ++row)
+		for (int col = 0; col < 3; ++col)
+			relative[row][col] = view[row].x * link[col].x + view[row].y * link[col].y + view[row].z * link[col].z;
+	AxisToAngles(relative, temp);
+	const float pitchUp = Dvar_GetFloat(player_view_pitch_up);
+	viewangles.z = viewangles.x < -90.0f && pitchUp > 85.0f ? -temp.z - 180.0f : -temp.z;
 }
 #endif
 #endif

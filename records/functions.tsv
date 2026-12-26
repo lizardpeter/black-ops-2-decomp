@@ -6466,3 +6466,15 @@ t6zm_msstore	14071A650	matches	src/gfx_d3d/r_text_commands.cpp	R_AddCmdDrawTextW
 t6zm_msstore	14071A7C0	matches	src/gfx_d3d/r_text_commands.cpp	R_AddCmdDrawTextWithCOD7TypeWriterEffectsInternal; tests/replay/verify_text_commands.py
 t6zm_msstore	14071A920	matches	src/gfx_d3d/r_text_commands.cpp	R_AddCmdDrawTextWithRedactEffectsInternal; tests/replay/verify_text_commands.py
 t6zm_msstore	14071AAA0	matches	src/gfx_d3d/r_text_commands.cpp	R_AddCmdDrawConsoleTextInternal; tests/replay/verify_text_commands.py
+t6mp_msstore	140621AA0	matches	src/bgame/bg_misc_store.cpp	BG_GetPlayerViewOrigin; tests/replay/verify_player_view.py
+t6mp_msstore	140621C10	matches	src/bgame/bg_misc_store.cpp	BG_ApplyLinkAngles; tests/replay/verify_player_view.py
+t6mp_msstore	140620760	matches	src/bgame/bg_misc_store.cpp	BG_PlayerToEntitySetTrajectory; tests/replay/verify_player_view.py
+t6mp_msstore	1406201F0	matches	src/bgame/bg_misc_store.cpp	BG_PlayerToEntityProcessEvents_Internal; tests/replay/verify_player_view.py
+t6zm_msstore	140621300	matches	src/bgame/bg_misc_store.cpp	BG_GetPlayerViewOrigin; tests/replay/verify_player_view.py
+t6zm_msstore	140621470	matches	src/bgame/bg_misc_store.cpp	BG_ApplyLinkAngles; tests/replay/verify_player_view.py
+t6zm_msstore	14061FFC0	matches	src/bgame/bg_misc_store.cpp	BG_PlayerToEntitySetTrajectory; tests/replay/verify_player_view.py
+t6zm_msstore	14061FA50	matches	src/bgame/bg_misc_store.cpp	BG_PlayerToEntityProcessEvents_Internal; tests/replay/verify_player_view.py
+t6mp_msstore	1406602A0	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateViewMovement_VerticalBobFactor; tests/replay/verify_player_view.py
+t6mp_msstore	140660470	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateViewMovement_HorizontalBobFactor; tests/replay/verify_player_view.py
+t6zm_msstore	14065D990	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateViewMovement_VerticalBobFactor; tests/replay/verify_player_view.py
+t6zm_msstore	14065DB60	matches	src/bgame/bg_weapons_view_store.cpp	BG_CalculateViewMovement_HorizontalBobFactor; tests/replay/verify_player_view.py

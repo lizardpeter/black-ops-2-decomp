@@ -365,4 +365,49 @@ void BG_CalculateWeaponMovement(weaponState_t *ws, vec3_t *origin, vec3_t *angle
 	if (origin)
 		BG_SetWeaponMovementOrigin(ws, origin);
 }
+
+#ifndef T6_STORE_SP
+extern const dvar_t *bg_viewBobAmplitudeSwimming;
+extern const dvar_t *bg_viewBobAmplitudeDtp;
+extern const dvar_t *bg_viewBobAmplitudeProne;
+extern const dvar_t *bg_viewBobAmplitudeDucked;
+extern const dvar_t *bg_viewBobAmplitudeDuckedAds;
+extern const dvar_t *bg_viewBobAmplitudeSprinting;
+extern const dvar_t *bg_viewBobAmplitudeStanding;
+extern const dvar_t *bg_viewBobAmplitudeStandingAds;
+extern const dvar_t *bg_bobMax;
+
+static float ViewBobAmplitude(const playerState_s *ps, float speed, int axis)
+{
+	if (ps->waterlevel >= 4)
+		return GetVec2(bg_viewBobAmplitudeSwimming).v[axis];
+	if (ps->pm_flags & 0x200000)
+		return GetVec2(bg_viewBobAmplitudeDtp).v[axis] * speed;
+	if (ps->viewHeightTarget == 11)
+		return GetVec2(bg_viewBobAmplitudeProne).v[axis] * speed;
+	const bool ducked = ps->viewHeightTarget == 40;
+	if (!ducked && (ps->pm_flags & 0x8000))
+		return GetVec2(bg_viewBobAmplitudeSprinting).v[axis] * speed;
+	const float hip = GetVec2(ducked ? bg_viewBobAmplitudeDucked : bg_viewBobAmplitudeStanding).v[axis];
+	const float ads = GetVec2(ducked ? bg_viewBobAmplitudeDuckedAds : bg_viewBobAmplitudeStandingAds).v[axis];
+	return ((1.0f - ps->fWeaponPosFrac) * hip + ads * ps->fWeaponPosFrac) * speed;
+}
+
+// 0097E0D0  bg_weapons_view.cpp:1178 (1406602A0)
+float BG_CalculateViewMovement_VerticalBobFactor(const playerState_s *ps, float cycle, float speed)
+{
+	const float amplitude = ViewBobAmplitude(ps, speed, 1);
+	const float limit = Dvar_GetFloat(bg_bobMax);
+	const float wave = sinf(cycle + cycle) * 0.75f + sinf(cycle * 4.0f + PI * 0.5f) * 0.15f;
+	return wave * (amplitude <= limit ? amplitude : limit);
+}
+
+// 0097E240  bg_weapons_view.cpp:1228 (140660470)
+float BG_CalculateViewMovement_HorizontalBobFactor(const playerState_s *ps, float cycle, float speed)
+{
+	const float amplitude = ViewBobAmplitude(ps, speed, 0);
+	const float limit = Dvar_GetFloat(bg_bobMax);
+	return sinf(cycle) * (amplitude <= limit ? amplitude : limit);
+}
+#endif
 #endif
