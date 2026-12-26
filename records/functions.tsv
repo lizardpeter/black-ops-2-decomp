@@ -6203,3 +6203,13 @@ t6zm_msstore	14061EE40	matches	src/bgame/bg_misc_store.cpp	WeaponEntCanBeGrabbed
 t6zm_msstore	14061F0D0	matches	src/bgame/bg_misc_store.cpp	BG_CanItemBeGrabbed; tests/replay/verify_pickup.py
 t6mp_msstore	1407EFBC0	matches	src/demonware/bd_record_events.cpp	BdRecordEventsMixed; tests/replay/verify_bd_record_events.py
 t6zm_msstore	1407ED700	matches	src/demonware/bd_record_events.cpp	BdRecordEventsMixed; tests/replay/verify_bd_record_events.py
+t6mp_msstore	140461120	matches	src/universal/com_geometry_store.cpp	PerpendicularVector; tests/replay/verify_store_geometry.py
+t6mp_msstore	140461220	matches	src/universal/com_geometry_store.cpp	PointToLineSegmentDistSq2D; tests/replay/verify_store_geometry.py
+t6mp_msstore	140461330	matches	src/universal/com_geometry_store.cpp	PointToLineSegmentDistSq; tests/replay/verify_store_geometry.py
+t6mp_msstore	1404614B0	matches	src/universal/com_geometry_store.cpp	BoxInPlanes; tests/replay/verify_store_geometry.py
+t6mp_msstore	1404616B0	matches	src/universal/com_geometry_store.cpp	SphereInPlanes; tests/replay/verify_store_geometry.py
+t6zm_msstore	140461E10	matches	src/universal/com_geometry_store.cpp	PerpendicularVector; tests/replay/verify_store_geometry.py
+t6zm_msstore	140461F10	matches	src/universal/com_geometry_store.cpp	PointToLineSegmentDistSq2D; tests/replay/verify_store_geometry.py
+t6zm_msstore	140462020	matches	src/universal/com_geometry_store.cpp	PointToLineSegmentDistSq; tests/replay/verify_store_geometry.py
+t6zm_msstore	1404621A0	matches	src/universal/com_geometry_store.cpp	BoxInPlanes; tests/replay/verify_store_geometry.py
+t6zm_msstore	1404623A0	matches	src/universal/com_geometry_store.cpp	SphereInPlanes; tests/replay/verify_store_geometry.py
