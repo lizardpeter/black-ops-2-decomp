@@ -5596,3 +5596,11 @@ t6mp_msstore	1405E4730	matches	src/demo/demo_keyframe_store.cpp	Demo_ShouldGener
 t6zm_msstore	1405E4640	matches	src/demo/demo_keyframe_store.cpp	Demo_ShouldGenerateKeyFrameSnapshot; tests/replay/verify_demo_keyframe.py
 t6mp_msstore	1405F7530	matches	src/demo/demo_ui.cpp	Demo_GetSegmentInformation; tests/replay/verify_demo_ui.py
 t6zm_msstore	1405F7430	matches	src/demo/demo_ui.cpp	Demo_GetSegmentInformation; tests/replay/verify_demo_ui.py
+t6mp_msstore	1405E09F0	matches	src/demo/demo_player_switch.cpp	Demo_SetupForPlayerSwitch; tests/replay/verify_demo_player_switch.py
+t6mp_msstore	1405E0B00	matches	src/demo/demo_player_switch.cpp	Demo_SwitchPlayerInternal; tests/replay/verify_demo_player_switch.py
+t6mp_msstore	1405ED1A0	matches	src/demo/demo_player_switch.cpp	Demo_SetupPlaybackForClient; tests/replay/verify_demo_player_switch.py
+t6mp_msstore	1405CF1A0	matches	src/demo/demo_camera.cpp	Demo_GetInterpolatedTimeScaleForDollyCamMarker; tests/replay/verify_demo_player_switch.py
+t6zm_msstore	1405E0150	matches	src/demo/demo_player_switch.cpp	Demo_SetupForPlayerSwitch; tests/replay/verify_demo_player_switch.py
+t6zm_msstore	1405E0260	matches	src/demo/demo_player_switch.cpp	Demo_SwitchPlayerInternal; tests/replay/verify_demo_player_switch.py
+t6zm_msstore	1405ED0B0	matches	src/demo/demo_player_switch.cpp	Demo_SetupPlaybackForClient; tests/replay/verify_demo_player_switch.py
+t6zm_msstore	1405CE770	matches	src/demo/demo_camera.cpp	Demo_GetInterpolatedTimeScaleForDollyCamMarker; tests/replay/verify_demo_player_switch.py

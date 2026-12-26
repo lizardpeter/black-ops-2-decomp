@@ -109,7 +109,10 @@ static_assert(__builtin_offsetof(clipSegment, taggedPlayers) == 0x10184, "clipSe
 struct demoPlayback
 {
 	bool overridePause;
-	unsigned char unknown1[0x12 - 1];
+	float timeScale;
+	float fov;
+	unsigned char unknownC[0x11 - 0xC];
+	bool switchedPlayers;
 	bool forceKeyframe;
 	bool waitingForDownloadData;
 	bool requestedForScreenshotCapture;
@@ -167,6 +170,10 @@ struct demoPlayback
 	bool creatingHighlightReelKillcam;  // CG_PredictPlayerState_Internal 140123B22
 #endif
 };
+
+static_assert(__builtin_offsetof(demoPlayback, timeScale) == 4, "demoPlayback.timeScale");
+static_assert(__builtin_offsetof(demoPlayback, fov) == 8, "demoPlayback.fov");
+static_assert(__builtin_offsetof(demoPlayback, switchedPlayers) == 0x11, "demoPlayback.switchedPlayers");
 
 // The demo system's state (0xB0700 bytes in the server's PDB); only the fields reconstructed code reads. The Store's
 // revision has four more bytes before state (its demo is at 1425A3280: state at +0x88, playback at +0xB0680).

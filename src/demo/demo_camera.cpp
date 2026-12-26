@@ -10,6 +10,9 @@
 #include "t6_static.h"
 #include "demo/demo.h"
 #include "cgame/cg_local.h"
+#ifdef T6_STORE
+#include "cgame_mp/cg_local_mp.h"
+#endif
 
 struct entityState_s;
 
@@ -76,6 +79,35 @@ bool Demo_IsFreeCameraLockedOnEntity()
 	return Demo_IsPlaybackInited() && demo.playback->freeCameraLockedEntity != -1 &&
 	       demo.playback->freeCameraLockedOnEntityActive;
 }
+
+#ifdef T6_STORE
+// 00903C30  demo/demo_camera.cpp:737 (MP 1405CF1A0, ZM 1405CE770)
+// The last marker ends the track. In linear mode the frame time can be outside the interval, and coincident
+// marker times divide by zero (records/bugs.tsv B0851).
+float Demo_GetInterpolatedTimeScaleForDollyCamMarker(LocalClientNum_t localClientNum, int marker)
+{
+	if (!demo.playbackInited || demo.playback->dollyCamMarkerCount <= 0 ||
+	    marker == demo.playback->dollyCamMarkerCount - 1)
+		return -1.0f;
+	const demoDollyCameraMarker &start = demo.playback->dollyCamMarkers[marker];
+	switch (start.timeScaleMode)
+	{
+	case DEMO_DOLLYCAM_TIMESCALE_MODE_MANUAL:
+		return -1.0f;
+	case DEMO_DOLLYCAM_TIMESCALE_MODE_LINEAR:
+	{
+		const demoDollyCameraMarker &end = demo.playback->dollyCamMarkers[marker + 1];
+		const int time = CG_GetLocalClientGlobals(localClientNum)->time;
+		const float fraction = (float)(time - start.time) / (float)(end.time - start.time);
+		return fraction * (end.timeScaleValue - start.timeScaleValue) + start.timeScaleValue;
+	}
+	case DEMO_DOLLYCAM_TIMESCALE_MODE_FIXED:
+		return start.timeScaleValue;
+	default:
+		return 1.0f;
+	}
+}
+#endif
 
 // 009072F0  demo/demo_camera.cpp:1906
 // The free camera, locked on to an entity, may only pitch within the entity's limits: 0 to 60 degrees, -60 to 60 for

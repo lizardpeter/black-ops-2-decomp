@@ -45,11 +45,19 @@ struct refdef_t
 	vec4_t genericSceneVector[4];  // genericSceneVector0 .. genericSceneVector3
 	unsigned char unknown2C4[0x2F0 - 0x2C4];
 	ScreenFx flameFx;
-	unsigned char unknown31C[0xE90 - 0x31C];
+	ScreenFx waterSheetingFx;
+	unsigned char unknown348[0xE88 - 0x348];
+	struct
+	{
+		float curAmountTarget;
+		float curAmount;
+	} poisonFx;  // GfxPoison
 	ScreenFx electrifiedFx;
 	unsigned char unknownEBC[0x16E22 - 0xEBC];
 	unsigned short worldFogMode;
-	unsigned char unknown16E24[0x170E0 - 0x16E24];
+	unsigned char unknown16E24[0x16E3C - 0x16E24];
+	bool worldFogSnapTransition;
+	unsigned char unknown16E3D[0x170E0 - 0x16E3D];
 };
 static_assert(sizeof(refdef_t) == 0x170E0, "refdef_t (x64)");
 static_assert(__builtin_offsetof(refdef_t, worldFogMode) == 0x16E22, "refdef_t.worldFogMode (x64)");
@@ -202,7 +210,9 @@ struct cg_t
 	int waterDropCount;  // 0x6B664
 	int waterDropStartTime;
 	int waterDropStopTime;
-	unsigned char unknown6B670[0x6B69C - 0x6B670];  // weaponIdleTime ..
+	unsigned char unknown6B670[0x6B67C - 0x6B670];  // weaponIdleTime ..
+	int v_dmg_time;
+	unsigned char unknown6B680[0x6B69C - 0x6B680];
 	vec3_t kickAVel;    // 0x6B69C, CG_KickAngles 14016B0A2: degrees a second
 	vec3_t kickAngles;  // 0x6B6A8, 14016B189: the view's kick, part of the commands' angles
 	unsigned char unknown6B6B4[0x6B714 - 0x6B6B4];  // offsetAngles .. viewModelAxis
@@ -295,6 +305,11 @@ static_assert(__builtin_offsetof(cg_t, moversCount) == 0x883B4, "cg_t.moversCoun
 // the client scripts' commands (cg_scr_main_store.cpp, cg_scr_main_mp_store.cpp)
 static_assert(sizeof(cg_t) == 0x8B480, "cg_t (Store)");  // CScr_GetVehicleHealth 14014AB60: cgArray's stride
 static_assert(__builtin_offsetof(cg_t, predictedPlayerEntity) == 0x4AAB8, "cg_t.predictedPlayerEntity");
+// Demo_SetupForPlayerSwitch 1405E09F0 clears the old player's screen effects. Demo_SwitchPlayerInternal snaps fog.
+static_assert(__builtin_offsetof(cg_t, v_dmg_time) == 0x6B67C, "cg_t.v_dmg_time");
+static_assert(__builtin_offsetof(cg_t, refdef.waterSheetingFx.duration) == 0x4DC30, "cg_t.refdef.waterSheetingFx");
+static_assert(__builtin_offsetof(cg_t, refdef.poisonFx) == 0x4E778, "cg_t.refdef.poisonFx");
+static_assert(__builtin_offsetof(cg_t, refdef.worldFogSnapTransition) == 0x6472C, "cg_t.refdef.worldFogSnapTransition");
 static_assert(__builtin_offsetof(cg_t, refdef.rimIntensity) == 0x4DB70, "cg_t.refdef.rimIntensity");  // 140149540
 static_assert(__builtin_offsetof(cg_t, rumbleScale) == 0x6B714, "cg_t.rumbleScale");
 static_assert(__builtin_offsetof(cg_t, testShock) == 0x6B7A0, "cg_t.testShock");
