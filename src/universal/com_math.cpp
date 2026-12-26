@@ -26,9 +26,8 @@ short ClampShort(int i)
 }
 
 #ifdef T6_STORE
-// com_math.cpp (inlined in the Store build; the server's, 00764390, folded with AngleSubtract, is x87 and stays the
-// exe's): the difference between two angles in degrees, wrapped to [-180, 180). The Store's copy (CL_CreateCmd
-// 140194E20) works in floats, with floorf inlined.
+// 00764390  universal/com_math.cpp:2762 (140462D20). The server x87 routine folds with AngleSubtract.
+// Store wraps the difference to [-180, 180) in floats and inlines floorf, also in CL_CreateCmd 140194E20.
 float AngleDelta(float a1, float a2)
 {
 	float d = (a1 - a2) * (1.0f / 360.0f);

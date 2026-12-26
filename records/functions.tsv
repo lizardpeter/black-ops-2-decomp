@@ -6185,3 +6185,13 @@ t6zm_msstore	1407EB370	matches	src/demonware/bd_lobby_getters_store.cpp	bdLobbyS
 t6zm_msstore	140801A30	matches	src/demonware/bd_lobby_getters_store.cpp	BdLobbyConnectionGetStatus; tests/replay/verify_bd_lobby_getters.py
 t6zm_msstore	1407F2A80	matches	src/demonware/bd_lobby_getters_store.cpp	BdConstructTitleUtilities; tests/replay/verify_bd_lobby_getters.py
 t6zm_msstore	1407E0510	matches	src/demonware/bd_lobby_getters_store.cpp	BdTitleUtilitiesSetEventLog; tests/replay/verify_bd_lobby_getters.py
+t6mp_msstore	140460A10	matches	src/universal/com_math_view_store.cpp	LinearTrackAngle; tests/replay/verify_view_math.py
+t6mp_msstore	140462AC0	matches	src/universal/com_math_view_store.cpp	MatrixForViewer; tests/replay/verify_view_math.py
+t6mp_msstore	140462D20	matches	src/universal/com_math.cpp	AngleDelta; tests/replay/verify_view_math.py
+t6mp_msstore	140462EC0	matches	src/universal/com_math_view_store.cpp	Axis4ToAngles; tests/replay/verify_view_math.py
+t6mp_msstore	140463010	matches	src/universal/com_math_view_store.cpp	IsPosInsideArc; tests/replay/verify_view_math.py
+t6zm_msstore	140461700	matches	src/universal/com_math_view_store.cpp	LinearTrackAngle; tests/replay/verify_view_math.py
+t6zm_msstore	1404637B0	matches	src/universal/com_math_view_store.cpp	MatrixForViewer; tests/replay/verify_view_math.py
+t6zm_msstore	140463A10	matches	src/universal/com_math.cpp	AngleDelta; tests/replay/verify_view_math.py
+t6zm_msstore	140463BB0	matches	src/universal/com_math_view_store.cpp	Axis4ToAngles; tests/replay/verify_view_math.py
+t6zm_msstore	140463D00	matches	src/universal/com_math_view_store.cpp	IsPosInsideArc; tests/replay/verify_view_math.py
