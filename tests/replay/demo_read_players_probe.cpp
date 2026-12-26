@@ -80,6 +80,16 @@ void MSG_WriteDeltaPlayerstate(SnapshotInfo_s *info, msg_t *msg, int time, const
 	((Write)(image + rvas[8]))(info, msg, time, from, to);
 }
 
+static playerState_s ReadPlayers(bool useOriginal, msg_t *msg, int time)
+{
+	if (useOriginal)
+	{
+		using Read = playerState_s (MS *)(LocalClientNum_t, msg_t *, int);
+		return ((Read)(image + rvas[0]))(LOCAL_CLIENT_0, msg, time);
+	}
+	return Demo_ReadPlayerStates(LOCAL_CLIENT_0, msg, time);
+}
+
 static int Run(bool useOriginal, int flags, int count, int mask, int number, int time, int clipTime, Result &out)
 {
 	memset(&out, 0, sizeof(out));
@@ -143,13 +153,7 @@ static int Run(bool useOriginal, int flags, int count, int mask, int number, int
 	}
 	msg.readOnly = 1;
 	msg.bit = 0;
-	if (useOriginal)
-	{
-		using Read = playerState_s (MS *)(LocalClientNum_t, msg_t *, int);
-		out.returned = ((Read)(image + rvas[0]))(LOCAL_CLIENT_0, &msg, time);
-	}
-	else
-		out.returned = Demo_ReadPlayerStates(LOCAL_CLIENT_0, &msg, time);
+	out.returned = ReadPlayers(useOriginal, &msg, time);
 	memcpy(out.ps, (useOriginal ? mapped : &demo)->snapshot.ps, sizeof(out.ps));
 	out.recorded = playback.clipRecordPS;
 	out.clip = playback.clipRecordingMsg;
@@ -221,6 +225,7 @@ struct Recording
 	unsigned char bytes[65536];
 };
 Recording game, rebuilt;
+playerState_s previous[18];
 
 void Record(bool useOriginal, const unsigned int *writer, int flags, int count, int active, int session, int pm,
             Recording &out)
@@ -274,6 +279,7 @@ void Record(bool useOriginal, const unsigned int *writer, int flags, int count, 
 		prev.stats[0] = 20 + i;
 		prev.hud.current[0].time -= 80;
 		prev.hud.archival[0] = prev.hud.current[0];
+		previous[i] = prev;
 	}
 
 	demoMain *mapped = (demoMain *)(image + rvas[1]);
@@ -311,4 +317,96 @@ extern "C" int CheckRecording(unsigned char *base, const unsigned int *addresses
 	if ((flags & 4) && count == 1 && active == 1 && session == 0 && pm == 0 && game.baseline[0].stats[0] != 100)
 		return -1;
 	return FirstDifference(game, rebuilt);
+}
+
+// Cross the implementations: read the game's film with the reconstruction and vice versa, record the
+// followed player and play back that clip with an independent clock and a fresh baseline.
+namespace
+{
+struct RoundTrip
+{
+	Result film;
+	msg_t message;
+	playerState_s clip;
+};
+RoundTrip originalRead, rebuiltRead;
+
+int ReadFilmAndClip(bool useOriginal, Recording &film, int number, RoundTrip &out)
+{
+	memset(&out, 0, sizeof(out));
+	demoMain *mapped = (demoMain *)(image + rvas[1]);
+	demoMain *state = useOriginal ? mapped : &demo;
+	demo_client = &selected;
+	selected.type = DVAR_TYPE_INT;
+	selected.current.integer = number;
+	*(const dvar_t **)(image + rvas[3]) = demo_client;
+	*(clientActive_t **)(image + rvas[4]) = &client;
+	*(int *)(image + rvas[5]) = 1;
+	mapped->state = demo.state = DEMO_STATE_PLAYING;
+	mapped->header.isDemoClip = demo.header.isDemoClip = false;
+	state->playbackInited = true;
+	state->playback = &playback;
+	memcpy(state->snapshot.ps, previous, sizeof(previous));
+	playback.clipState = DEMO_CLIP_RECORD_CONTINUOUS;
+	playback.clipRecordPS = demo_defaultPlayerState;
+	playback.clipRecordingMsg = {};
+	playback.clipRecordingMsg.data = out.film.bytes;
+	playback.clipRecordingMsg.maxsize = sizeof(out.film.bytes);
+
+	msg_t &input = out.film.input;
+	input = film.msg;
+	input.data = film.bytes;
+	input.readOnly = 1;
+	input.bit = 0;
+	out.film.returned = ReadPlayers(useOriginal, &input, svsHeader.time);
+	out.film.recorded = playback.clipRecordPS;
+	out.film.clip = playback.clipRecordingMsg;
+	memcpy(out.film.ps, state->snapshot.ps, sizeof(out.film.ps));
+	if (input.overflowed || input.readcount != input.cursize || out.film.clip.overflowed)
+		return -1;
+	if (out.film.returned.clientNum != number || out.film.returned.commandTime != svsHeader.time)
+		return -2;
+
+	mapped->header.isDemoClip = demo.header.isDemoClip = true;
+	playback.clipState = DEMO_CLIP_IDLE;
+	playback.clipServerTime = 1250;
+	for (auto &ps : state->snapshot.ps)
+		ps = demo_defaultPlayerState;
+	out.message = out.film.clip;
+	out.message.bit = 0;
+	out.message.readOnly = 1;
+	out.clip = ReadPlayers(useOriginal, &out.message, svsHeader.time);
+	if (out.message.overflowed || out.message.readcount != out.message.cursize)
+		return -3;
+	if (out.clip.clientNum != number || out.clip.commandTime != 1250 || out.clip.stats[0] != out.film.returned.stats[0])
+		return -4;
+	const hudelem_s &clock = out.film.returned.hud.current[0];
+	if (clock.type == 9 && (out.clip.hud.current[0].time != clock.time - svsHeader.time + 1250 ||
+	                       state->snapshot.ps[number].hud.current[0].time != clock.time))
+		return -6;
+	for (int i = 0; i < state->header.maxClients; ++i)
+	{
+		if (i != number && memcmp(&state->snapshot.ps[i], &demo_defaultPlayerState, sizeof(playerState_s)))
+			return -5;
+	}
+	input.data = out.film.clip.data = out.message.data = nullptr;
+	return 0;
+}
+}
+
+extern "C" int CheckRoundTrip(unsigned char *base, const unsigned int *addresses, const unsigned int *writer,
+                              int flags, int count, int session, int pm, int number)
+{
+	image = base;
+	rvas = addresses;
+	const int active = (1 << count) - 1;
+	Record(true, writer, flags, count, active, session, pm, game);
+	Record(false, writer, flags, count, active, session, pm, rebuilt);
+	int result = ReadFilmAndClip(true, rebuilt, number, originalRead);
+	if (result)
+		return result;
+	result = ReadFilmAndClip(false, game, number, rebuiltRead);
+	if (result)
+		return result;
+	return FirstDifference(originalRead, rebuiltRead);
 }

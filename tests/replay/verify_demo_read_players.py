@@ -25,8 +25,6 @@ IMPORTS = {
     "t6zm_msstore": (0x86E1B0, 0x8A5A60, 0x8A59E0, 0x8A5A30, 0x8A5DC0, 0x41C3020, 0x472770, 0x472760),
 }
 FUNCTIONS = [(build, f"{0x140000000 + rvas[0]:X}", "Demo_ReadPlayerStates") for build, rvas in ADDRESSES.items()]
-
-
 FUNCTIONS += [(build, f"{0x140000000 + rvas[0]:X}", "Demo_WritePlayerStates") for build, rvas in WRITERS.items()]
 
 
@@ -78,6 +76,12 @@ def main(exe):
         for args in recording_cases():
             result = lib.CheckRecording(mem.addr, addresses, writer, *args)
             assert result == 0, (args, result)
+        lib.CheckRoundTrip.argtypes = [C.c_void_p] * 3 + [C.c_int] * 5
+        for flags, count, session, pm in itertools.product((0, 1, 2, 32), (1, 3, 18), range(4), (0, 10)):
+            for number in sorted({0, count // 2, count - 1}):
+                args = flags, count, session, pm, number
+                result = lib.CheckRoundTrip(mem.addr, addresses, writer, *args)
+                assert result == 0, ("round trip", args, result)
 
 
 if __name__ == "__main__":
