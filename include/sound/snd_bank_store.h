@@ -67,7 +67,11 @@ struct SndAssetBankHeader
 	unsigned int checksumSize;
 	unsigned int dependencySize;
 	unsigned int entryCount;
-	char unknown[0x800 - 0x18];
+	unsigned int dependencyCount;
+	unsigned int pad32;
+	long long fileSize;
+	long long entryOffset;
+	char unknown[0x800 - 0x30];
 };
 #pragma pack(push, 2)
 struct SndRuntimeAssetBank
@@ -132,6 +136,39 @@ struct SndAliasLookupCache
 {
 	SndAliasLookupNode cache[1024];
 };
+enum SndLoadState : int
+{
+	SND_LOAD_UNUSED,
+	SND_LOAD_FINISHED,
+	SND_LOAD_PENDING,
+	SND_LOAD_READY
+};
+struct SndAssetToLoad
+{
+	int bankFileId;
+	int fileOffset;
+	int size;
+	void *destination;
+	unsigned int memoryOffset;
+	SndLoadState state;
+	unsigned int assetId;
+	SndBank *bank;
+	int streamRequestId;
+	unsigned int loadId;
+};
+enum stream_status : int
+{
+	STREAM_STATUS_INVALID,
+	STREAM_STATUS_QUEUED,
+	STREAM_STATUS_INPROGRESS,
+	STREAM_STATUS_CANCELLED,
+	STREAM_STATUS_DEVICE_REMOVED,
+	STREAM_STATUS_READFAILED,
+	STREAM_STATUS_EOF,
+	STREAM_STATUS_FINISHED,
+	STREAM_STATUS_USER1,
+	STREAM_STATUS_COUNT
+};
 struct SndBankGlobals
 {
 	SndAssetBankEntry bankEntries[16487];
@@ -144,7 +181,14 @@ struct SndBankGlobals
 	bool blockingEventInit;
 	bool blockingSuccess;
 	bool loadGate;
-	char unknown2[0x6D500 - 0x50963];
+	unsigned int assetLoadIndex;
+	unsigned int assetLoadId;
+	SndAssetToLoad assetLoadQueue[2048];
+	SndAssetToLoad assetLoadActive[16];
+	SndBank *sequentialReadInProgress;
+	bool bankEntriesInUse;
+	char unknown[0x6CD00 - 0x6CCF9];
+	SndAssetBankHeader bankHeader;
 	SndAliasLookupCache aliasCache;
 	unsigned int missingAliasCache[1024];
 	unsigned int aliasCacheHit;
@@ -180,6 +224,18 @@ static_assert(__builtin_offsetof(SndBank, aliasCount) == 8 && __builtin_offsetof
               __builtin_offsetof(SndBank, radverbs) == 0x28 && __builtin_offsetof(SndBank, duckCount) == 0x30 &&
               __builtin_offsetof(SndBank, ducks) == 0x38 && __builtin_offsetof(SndBank, state) == 0x12D0, "SndBank");
 static_assert(sizeof(SndAliasLookupNode) == 16 && __builtin_offsetof(SndAliasLookupNode, list) == 8, "SndAliasLookupNode");
+static_assert(__builtin_offsetof(SndAssetBankHeader, fileSize) == 0x20, "SndAssetBankHeader file size");
+static_assert(__builtin_offsetof(SndRuntimeAssetBank, filename) == 0x828, "SndRuntimeAssetBank file");
+static_assert(__builtin_offsetof(SndBank, pendingIo) == 0x12D8 && __builtin_offsetof(SndBank, ioError) == 0x12D9,
+              "SndBank I/O");
+static_assert(sizeof(SndAssetToLoad) == 0x38 && __builtin_offsetof(SndAssetToLoad, bankFileId) == 0 &&
+              __builtin_offsetof(SndAssetToLoad, fileOffset) == 4 && __builtin_offsetof(SndAssetToLoad, state) == 0x1C,
+              "SndAssetToLoad");
+static_assert(__builtin_offsetof(SndBankGlobals, assetLoadIndex) == 0x50964 &&
+              __builtin_offsetof(SndBankGlobals, assetLoadQueue) == 0x50970 &&
+              __builtin_offsetof(SndBankGlobals, assetLoadActive) == 0x6C970 &&
+              __builtin_offsetof(SndBankGlobals, sequentialReadInProgress) == 0x6CCF0 &&
+              __builtin_offsetof(SndBankGlobals, bankHeader) == 0x6CD00, "SndBankGlobals loading");
 static_assert(__builtin_offsetof(SndBankGlobals, bankCount) == 0x50810 &&
               __builtin_offsetof(SndBankGlobals, banks) == 0x50818 &&
               __builtin_offsetof(SndBankGlobals, patches) == 0x50918 &&
@@ -190,6 +246,12 @@ static_assert(__builtin_offsetof(SndBankGlobals, bankCount) == 0x50810 &&
               __builtin_offsetof(SndBankGlobals, aliasCacheMiss) == 0x72504 &&
               __builtin_offsetof(SndBankGlobals, aliasCacheCollision) == 0x72508, "SndBankGlobals");
 extern SndBankGlobals g_sb;
+int SND_EntryCompare(const void *a, const void *b);
+int SND_CompareAssetLoads(const void *a, const void *b);
+SndAssetToLoad *SND_FindNextAssetToLoad();
+void SND_LoadAssetCallback(int id, stream_status status, unsigned int bytes, void *user);
+void SND_BankReadCallback(int id, stream_status status, unsigned int bytes, void *user);
+bool SND_TocCheck(SndBank *bank, SndRuntimeAssetBank *assets);
 unsigned int SND_AssetBankGetFrameRate(const SndAssetBankEntry *entry);
 bool SND_AssetBankFindEntry(unsigned int id, SndAssetBankEntry **entry, int *fileHandle, bool streamed);
 int SND_GetPlaybackTime(const char *name);

@@ -5680,3 +5680,21 @@ t6sp_msstore	1404F9980	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPe
 t6sp_msstore	1404F99A0	matches	src/sound/snd_public_async_store.cpp	SND_NotifyPump; the same code as Store MP 14056FA90 (tools/match/twins.py)
 t6mp_msstore	14015EB60	matches	src/cgame/cg_sound_subtitle_store.cpp	CG_SubtitleSndLengthNotify; tests/replay/verify_cg_sound_subtitle.py
 t6zm_msstore	140161CE0	matches	src/cgame/cg_sound_subtitle_store.cpp	CG_SubtitleSndLengthNotify; tests/replay/verify_cg_sound_subtitle.py
+t6mp_msstore	140561600	matches	src/sound/snd_bank_load_store.cpp	SND_EntryCompare; tests/replay/verify_snd_bank.py
+t6mp_msstore	140561690	matches	src/sound/snd_bank_load_store.cpp	SND_CompareAssetLoads; tests/replay/verify_snd_bank.py
+t6mp_msstore	1405616C0	matches	src/sound/snd_bank_load_store.cpp	SND_FindNextAssetToLoad; tests/replay/verify_snd_bank.py
+t6mp_msstore	140561710	matches	src/sound/snd_bank_load_store.cpp	SND_LoadAssetCallback; tests/replay/verify_snd_bank.py
+t6mp_msstore	140562EF0	matches	src/sound/snd_bank_load_store.cpp	SND_BankReadCallback; tests/replay/verify_snd_bank.py
+t6mp_msstore	1405635E0	matches	src/sound/snd_bank_load_store.cpp	SND_TocCheck; tests/replay/verify_snd_bank.py
+t6zm_msstore	140562960	matches	src/sound/snd_bank_load_store.cpp	SND_EntryCompare; tests/replay/verify_snd_bank.py
+t6zm_msstore	1405629F0	matches	src/sound/snd_bank_load_store.cpp	SND_CompareAssetLoads; tests/replay/verify_snd_bank.py
+t6zm_msstore	140562A20	matches	src/sound/snd_bank_load_store.cpp	SND_FindNextAssetToLoad; tests/replay/verify_snd_bank.py
+t6zm_msstore	140562A70	matches	src/sound/snd_bank_load_store.cpp	SND_LoadAssetCallback; tests/replay/verify_snd_bank.py
+t6zm_msstore	140564250	matches	src/sound/snd_bank_load_store.cpp	SND_BankReadCallback; tests/replay/verify_snd_bank.py
+t6zm_msstore	140564940	matches	src/sound/snd_bank_load_store.cpp	SND_TocCheck; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404EB8E0	matches	src/sound/snd_bank_load_store.cpp	SND_EntryCompare; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404EB970	matches	src/sound/snd_bank_load_store.cpp	SND_CompareAssetLoads; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404EB9A0	matches	src/sound/snd_bank_load_store.cpp	SND_FindNextAssetToLoad; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404EB9F0	matches	src/sound/snd_bank_load_store.cpp	SND_LoadAssetCallback; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404ED020	matches	src/sound/snd_bank_load_store.cpp	SND_BankReadCallback; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404ED6D0	matches	src/sound/snd_bank_load_store.cpp	SND_TocCheck; tests/replay/verify_snd_bank.py
