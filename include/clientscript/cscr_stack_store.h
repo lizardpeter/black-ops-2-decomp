@@ -23,5 +23,6 @@ void Scr_CancelWaittill(scriptInstance_t inst, unsigned int startLocalId);
 void VM_TerminateStack(scriptInstance_t inst, unsigned int endLocalId, unsigned int startLocalId,
                        VariableStackBuffer *stackValue);
 void VM_Resume(scriptInstance_t inst, unsigned int timeId);
+void Scr_ShutdownSystem(scriptInstance_t inst, unsigned char sys, bool complete);
 void VM_TrimStack(scriptInstance_t inst, unsigned int startLocalId, VariableStackBuffer *stackValue, bool fromEndon);
 #endif
