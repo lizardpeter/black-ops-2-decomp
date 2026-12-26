@@ -22,7 +22,10 @@ struct cg_sp_t
 	unsigned char unknown0[0x30];
 	snapshot_s *snap;
 	snapshot_s *nextSnap;
+	unsigned char unknown40[0x9FAB4 - 0x40];
+	vec3_t vieworg;  // refdef.vieworg in CG_SoundWhizby 14015AD30
 };
+static_assert(__builtin_offsetof(cg_sp_t, vieworg) == 0x9FAB4, "Campaign sound listener");
 static_assert(__builtin_offsetof(cg_sp_t, snap) == 0x30 && __builtin_offsetof(cg_sp_t, nextSnap) == 0x38,
               "Campaign snapshots");
 static_assert(__builtin_offsetof(centity_sp_t, linkInfo) == 0x328 &&

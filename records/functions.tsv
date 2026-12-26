@@ -5731,3 +5731,12 @@ t6sp_msstore	14015AAB0	matches	src/cgame/cg_sound_loops_store.cpp	CG_PlayAnimScr
 t6mp_msstore	14056F790	matches	src/sound/snd_notify_store.cpp	SND_NotifyProcess; tests/replay/verify_snd_notify.py
 t6zm_msstore	140570AF0	matches	src/sound/snd_notify_store.cpp	SND_NotifyProcess; tests/replay/verify_snd_notify.py
 t6sp_msstore	1404F95F0	matches	src/sound/snd_notify_store.cpp	SND_NotifyProcess; tests/replay/verify_snd_notify.py
+t6mp_msstore	14015F030	matches	src/cgame/cg_sound_whizby_store.cpp	CG_SoundWhizby; tests/replay/verify_cg_sound_whizby.py
+t6mp_msstore	14056D530	matches	src/sound/snd_whizby_store.cpp	SND_Whizby; tests/replay/verify_cg_sound_whizby.py
+t6mp_msstore	14056D1D0	matches	src/sound/snd_whizby_path_store.cpp	SND_WhizbyPath; tests/replay/verify_cg_sound_whizby.py
+t6zm_msstore	1401621B0	matches	src/cgame/cg_sound_whizby_store.cpp	CG_SoundWhizby; tests/replay/verify_cg_sound_whizby.py
+t6zm_msstore	14056E890	matches	src/sound/snd_whizby_store.cpp	SND_Whizby; tests/replay/verify_cg_sound_whizby.py
+t6zm_msstore	14056E530	matches	src/sound/snd_whizby_path_store.cpp	SND_WhizbyPath; tests/replay/verify_cg_sound_whizby.py
+t6sp_msstore	14015AD30	matches	src/cgame/cg_sound_whizby_store.cpp	CG_SoundWhizby; tests/replay/verify_cg_sound_whizby.py via tests/verify_store_cg_sound.py
+t6sp_msstore	1404F77A0	matches	src/sound/snd_whizby_store.cpp	SND_Whizby; tests/replay/verify_cg_sound_whizby.py via tests/verify_store_cg_sound.py
+t6sp_msstore	1404F7440	matches	src/sound/snd_whizby_path_store.cpp	SND_WhizbyPath; tests/replay/verify_cg_sound_whizby.py via tests/verify_store_cg_sound.py

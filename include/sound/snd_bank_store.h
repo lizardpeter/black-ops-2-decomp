@@ -11,7 +11,10 @@ struct SndAlias
 	unsigned int assetId;
 	const char *assetFileName;
 	unsigned int flags0;
-	char unknown[0x6E - 0x34];
+	char unknown[0x5C - 0x34];
+	unsigned short distMin;
+	unsigned short distMax;
+	char unknown2[0x6E - 0x60];
 	unsigned char minPriorityThreshold;
 	unsigned char maxPriorityThreshold;
 	unsigned char probability;
@@ -71,7 +74,10 @@ struct SndAssetBankHeader
 	unsigned int pad32;
 	long long fileSize;
 	long long entryOffset;
-	char unknown[0x800 - 0x30];
+	long long checksumOffset;
+	unsigned char checksumChecksum[16];
+	char dependencies[512];
+	char padding[1464];
 };
 #pragma pack(push, 2)
 struct SndRuntimeAssetBank
@@ -209,6 +215,8 @@ struct SndBankGlobals
 	unsigned int aliasCacheMiss;
 	unsigned int aliasCacheCollision;
 };
+static_assert(__builtin_offsetof(SndAlias, distMin) == 0x5C && __builtin_offsetof(SndAlias, distMax) == 0x5E,
+              "SndAlias distances");
 static_assert(sizeof(SndAlias) == 0x78 && __builtin_offsetof(SndAlias, assetId) == 0x20 &&
               __builtin_offsetof(SndAlias, flags0) == 0x30 && __builtin_offsetof(SndAlias, minPriorityThreshold) == 0x6E &&
               __builtin_offsetof(SndAlias, maxPriorityThreshold) == 0x6F &&
@@ -263,6 +271,20 @@ static_assert(__builtin_offsetof(SndBankGlobals, bankCount) == 0x50810 &&
               __builtin_offsetof(SndBankGlobals, aliasCacheHit) == 0x72500 &&
               __builtin_offsetof(SndBankGlobals, aliasCacheMiss) == 0x72504 &&
               __builtin_offsetof(SndBankGlobals, aliasCacheCollision) == 0x72508, "SndBankGlobals");
+// Stream_Easy_FileSize inlined in SND_HeaderCheck. Only this field of the Store stream handles is read here.
+struct stream_fh
+{
+	char unknown[0x128];
+	long long fileSize;
+};
+static_assert(sizeof(stream_fh) == 0x130 && __builtin_offsetof(stream_fh, fileSize) == 0x128, "stream_fh");
+static_assert(__builtin_offsetof(SndAssetBankHeader, version) == 4 &&
+              __builtin_offsetof(SndAssetBankHeader, checksumOffset) == 0x30 &&
+              __builtin_offsetof(SndAssetBankHeader, checksumChecksum) == 0x38, "SndAssetBankHeader checksum");
+static_assert(__builtin_offsetof(SndRuntimeAssetBank, language) == 8 &&
+              __builtin_offsetof(SndRuntimeAssetBank, linkTimeChecksum) == 0x818, "SndRuntimeAssetBank checksum");
+extern stream_fh s_fileIDs[64];
+extern char store_sndBankDirectory[256];  // name made up: directory tried before the install path
 extern SndBankGlobals g_sb;
 int SND_EntryCompare(const void *a, const void *b);
 int SND_CompareAssetLoads(const void *a, const void *b);
@@ -270,6 +292,8 @@ SndAssetToLoad *SND_FindNextAssetToLoad();
 void SND_LoadAssetCallback(int id, stream_status status, unsigned int bytes, void *user);
 void SND_BankReadCallback(int id, stream_status status, unsigned int bytes, void *user);
 int SND_AllocateEntries(const char *filename, int count);
+bool SND_StartHeaderRead(bool streamed, SndRuntimeAssetBank *assets, SndBank *bank);
+bool SND_HeaderCheck(SndBank *bank, SndRuntimeAssetBank *assets);
 bool SND_StartTocRead(SndBank *bank, SndRuntimeAssetBank *assets);
 void SND_BankLoadError(SndBank *bank);
 bool SND_TocCheck(SndBank *bank, SndRuntimeAssetBank *assets);
