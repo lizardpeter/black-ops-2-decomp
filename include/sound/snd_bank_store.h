@@ -14,7 +14,10 @@ struct SndAlias
 	char unknown[0x5C - 0x34];
 	unsigned short distMin;
 	unsigned short distMax;
-	char unknown2[0x6E - 0x60];
+	char unknown2[0x68 - 0x60];
+	short fadeIn;
+	short fadeOut;
+	short dopplerScale;
 	unsigned char minPriorityThreshold;
 	unsigned char maxPriorityThreshold;
 	unsigned char probability;
@@ -215,6 +218,7 @@ struct SndBankGlobals
 	unsigned int aliasCacheMiss;
 	unsigned int aliasCacheCollision;
 };
+static_assert(__builtin_offsetof(SndAlias, fadeIn) == 0x68 && __builtin_offsetof(SndAlias, fadeOut) == 0x6A, "SndAlias fades");
 static_assert(__builtin_offsetof(SndAlias, distMin) == 0x5C && __builtin_offsetof(SndAlias, distMax) == 0x5E,
               "SndAlias distances");
 static_assert(sizeof(SndAlias) == 0x78 && __builtin_offsetof(SndAlias, assetId) == 0x20 &&
@@ -285,7 +289,17 @@ static_assert(__builtin_offsetof(SndRuntimeAssetBank, language) == 8 &&
               __builtin_offsetof(SndRuntimeAssetBank, linkTimeChecksum) == 0x818, "SndRuntimeAssetBank checksum");
 extern stream_fh s_fileIDs[64];
 extern char store_sndBankDirectory[256];  // name made up: directory tried before the install path
+static_assert(__builtin_offsetof(SndAssetToLoad, size) == 8 && __builtin_offsetof(SndAssetToLoad, destination) == 0x10 &&
+              __builtin_offsetof(SndAssetToLoad, memoryOffset) == 0x18 &&
+              __builtin_offsetof(SndAssetToLoad, assetId) == 0x20 && __builtin_offsetof(SndAssetToLoad, bank) == 0x28 &&
+              __builtin_offsetof(SndAssetToLoad, streamRequestId) == 0x30 &&
+              __builtin_offsetof(SndAssetToLoad, loadId) == 0x34, "SndAssetToLoad fields");
+static_assert(__builtin_offsetof(SndLoadedAssets, loadedCount) == 0x10 && __builtin_offsetof(SndLoadedAssets, dataSize) == 0x20 &&
+              __builtin_offsetof(SndBankGlobals, assetLoadId) == 0x50968, "SndLoadedAssets counters");
 extern SndBankGlobals g_sb;
+extern bool g_snd_bankUpdateStatus;  // name made up: the server's g_snd.bankUpdateStatus
+void SND_EnqueueLoadedAssets(SndBank *bank);
+bool SND_HasLoadingBanks();
 int SND_EntryCompare(const void *a, const void *b);
 int SND_CompareAssetLoads(const void *a, const void *b);
 SndAssetToLoad *SND_FindNextAssetToLoad();

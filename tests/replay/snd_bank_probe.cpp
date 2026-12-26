@@ -1,5 +1,7 @@
 // Native replay of the Store frame-rate switch, queue comparisons, callbacks and TOC checks.
 #include "sound/snd_bank_store.h"
+#include "sound/snd_public_async_store.h"
+#include <windows.h>
 #include <cstdlib>
 #include <cstring>
 
@@ -138,5 +140,106 @@ extern "C" int toc(SndBankGlobals *sb, bool (MS *check)(SndBank *, SndRuntimeAss
 				    std::memcmp(&a, &b, sizeof(a)) || std::memcmp(left, right, sizeof(input)))
 					return 1;
 			}
+	return 0;
+}
+
+int g_snd_init;
+bool g_snd_bankUpdateStatus;
+CRITICAL_SECTION store_sndBankCritSect;
+static unsigned int lockTrace;
+static void *originalLock;
+
+extern "C" void EnterCriticalSection(LPCRITICAL_SECTION lock)
+{
+	lockTrace = 31 * lockTrace + (lock == &store_sndBankCritSect ? 1 : 3);
+}
+
+extern "C" void LeaveCriticalSection(LPCRITICAL_SECTION lock)
+{
+	lockTrace = 31 * lockTrace + (lock == &store_sndBankCritSect ? 2 : 4);
+}
+
+extern "C" MS void enter_hook(void *lock) { lockTrace = 31 * lockTrace + (lock == originalLock ? 1 : 3); }
+extern "C" MS void leave_hook(void *lock) { lockTrace = 31 * lockTrace + (lock == originalLock ? 2 : 4); }
+
+extern "C" int loading(int *init, bool *status, bool (MS *original)())
+{
+	for (int i = -1; i <= 1; ++i)
+		for (int j = 0; j < 2; ++j)
+		{
+			*init = g_snd_init = i;
+			*status = g_snd_bankUpdateStatus = j != 0;
+			if (original() != SND_HasLoadingBanks())
+				return 1;
+		}
+	return 0;
+}
+
+extern "C" int enqueue(SndBankGlobals *sb, void *lock, void (MS *original)(SndBank *))
+{
+	originalLock = lock;
+	SndBank donor = {}, bank = {};
+	char data[512] = {};
+	SndAssetBankEntry entries[8] = {};
+	SndAlias aliases[6] = {};
+	SndAliasList lists[2] = {};
+	lists[0].head = aliases;
+	lists[0].count = 3;
+	lists[1].head = aliases + 3;
+	lists[1].count = 3;
+	bank.alias = lists;
+	const unsigned int ids[] = {90, 1, 90, 0, 100, 4};
+	for (int i = 0; i < 6; ++i)
+		aliases[i].assetId = ids[i];
+	donor.loadAssetBank.header.entryCount = 3;
+	donor.loadAssetBank.entryOffset = 7;
+	donor.loadAssetBank.fileHandle = 30;
+	donor.loadedAssets.data = data;
+	donor.loadedAssets.entryCount = 1;
+	SndAssetBankEntry existing = {};
+	existing.id = 4;
+	donor.loadedAssets.entries = &existing;
+	const SndAssetBankEntry source[] = {
+	    {1, 16, 500, 100, 5, 1, 0, 1}, {4, 6, 300, 180, 2, 2, 0, 8}, {90, 7, 200, 200, 1, 1, 1, 7}
+	};
+	std::memcpy(&sb->bankEntries[7], source, sizeof(source));
+	std::memcpy(&g_sb.bankEntries[7], source, sizeof(source));
+	sb->banks[31] = g_sb.banks[31] = &donor;
+	for (int flags = 0; flags < 256; ++flags)
+	{
+		existing.offset = flags & 1 ? 0xFFFFFFFF : 0;
+		donor.loadAssetBank.indicesLoaded = flags & 2;
+		aliases[0].flags0 = (flags & 12) << 13;
+		bank.aliasCount = flags & 16 ? 1 : 2;
+		const unsigned int start = flags & 32 ? 2040 : 0;
+		// Keep physical storage large enough to observe the original's totals even with a short logical capacity.
+		SndLoadedAssets input = {};
+		input.loadedCount = 3;
+		input.entryCount = flags & 64 ? 1 : 8;
+		input.dataSize = flags & 128 ? 5 : sizeof(data);
+		input.entries = entries;
+		input.data = data;
+		sb->assetLoadIndex = g_sb.assetLoadIndex = start;
+		sb->assetLoadId = g_sb.assetLoadId = 0xFFFFFFFF;
+		std::memset(&sb->assetLoadQueue[start], 0xCC, 8 * sizeof(SndAssetToLoad));
+		std::memset(&g_sb.assetLoadQueue[start], 0xCC, 8 * sizeof(SndAssetToLoad));
+		std::memset(entries, 0, sizeof(entries));
+		bank.loadedAssets = input;
+		lockTrace = 0;
+		original(&bank);
+		const unsigned int locks = lockTrace;
+		const SndLoadedAssets expected = bank.loadedAssets;
+		SndAssetBankEntry wanted[8];
+		std::memcpy(wanted, entries, sizeof(wanted));
+		std::memset(entries, 0, sizeof(entries));
+		bank.loadedAssets = input;
+		lockTrace = 0;
+		SND_EnqueueLoadedAssets(&bank);
+		if (locks != lockTrace || sb->assetLoadIndex != g_sb.assetLoadIndex || sb->assetLoadId != g_sb.assetLoadId ||
+		    std::memcmp(&expected, &bank.loadedAssets, sizeof(expected)) || std::memcmp(wanted, entries, sizeof(entries)) ||
+		    std::memcmp(&sb->assetLoadQueue[start], &g_sb.assetLoadQueue[start], 8 * sizeof(SndAssetToLoad)))
+			return flags + 1;
+	}
+	sb->banks[31] = g_sb.banks[31] = nullptr;
 	return 0;
 }

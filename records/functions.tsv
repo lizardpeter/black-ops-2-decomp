@@ -5757,3 +5757,9 @@ t6zm_msstore	14056EE40	matches	src/sound/snd_entstate_store.cpp	SND_EntStateFram
 t6sp_msstore	1404F7A80	matches	src/sound/snd_entstate_store.cpp	SND_FindEntState; tests/replay/verify_snd_entstate.py
 t6sp_msstore	1404F7B90	matches	src/sound/snd_entstate_store.cpp	SND_GetEntPosition; tests/replay/verify_snd_entstate.py
 t6sp_msstore	1404F7CB0	matches	src/sound/snd_entstate_store.cpp	SNDL_SetEntState; tests/replay/verify_snd_entstate.py
+t6mp_msstore	140561A00	matches	src/sound/snd_bank_store.cpp	SND_EnqueueLoadedAssets; tests/replay/verify_snd_bank.py
+t6mp_msstore	140563A00	matches	src/sound/snd_bank_store.cpp	SND_HasLoadingBanks; tests/replay/verify_snd_bank.py
+t6zm_msstore	140562D60	matches	src/sound/snd_bank_store.cpp	SND_EnqueueLoadedAssets; tests/replay/verify_snd_bank.py
+t6zm_msstore	140564D60	matches	src/sound/snd_bank_store.cpp	SND_HasLoadingBanks; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404EBCE0	matches	src/sound/snd_bank_store.cpp	SND_EnqueueLoadedAssets; tests/replay/verify_snd_bank.py
+t6sp_msstore	1404EDAF0	matches	src/sound/snd_bank_store.cpp	SND_HasLoadingBanks; tests/replay/verify_snd_bank.py

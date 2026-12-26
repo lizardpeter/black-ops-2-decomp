@@ -2,6 +2,7 @@
 #ifdef T6_STORE
 #include "sound/snd_bank_store.h"
 
+#include <stdlib.h>
 #include <string.h>
 
 #include "gfx_d3d/r_dx.h"
@@ -177,6 +178,78 @@ static bool SND_AssetBankFindLoaded(unsigned int id, SndAssetBankEntry **entry, 
 	}
 	LeaveCriticalSection(&store_sndBankCritSect);
 	return false;
+}
+
+// 008B42A0:161, inlined. B0712: the server's 2048-entry queue assertion is absent from Store.
+static void SND_AddAssetToLoad(int bankFileId, unsigned int assetId, unsigned int fileOffset, unsigned int size,
+                               void *destination, unsigned int memoryOffset, SndBank *bank)
+{
+	SndAssetToLoad &load = g_sb.assetLoadQueue[g_sb.assetLoadIndex];
+	load.bankFileId = bankFileId;
+	load.fileOffset = static_cast<int>(fileOffset);
+	load.size = static_cast<int>(size);
+	load.destination = destination;
+	load.assetId = assetId;
+	load.memoryOffset = memoryOffset;
+	load.bank = bank;
+	load.loadId = g_sb.assetLoadId++;
+	load.streamRequestId = -1;
+	load.state = SND_LOAD_READY;
+	++g_sb.assetLoadIndex;
+}
+
+// 008B5E80:519 (140561A00)
+void SND_EnqueueLoadedAssets(SndBank *bank)
+{
+	SndLoadedAssets &loaded = bank->loadedAssets;
+	loaded.loadedCount = 0;
+	unsigned int count = 0;
+	unsigned int dataSize = 0;
+	for (unsigned int i = 0; i < bank->aliasCount; ++i)
+	{
+		const SndAliasList &list = bank->alias[i];
+		for (int j = 0; j < list.count; ++j)
+		{
+			const SndAlias &alias = list.head[j];
+			if (!alias.assetId || (alias.flags0 & 0x10000))
+				continue;
+			SndAssetBankEntry *entry;
+			void *otherData = nullptr;
+			SND_AssetBankFindLoaded(alias.assetId, &entry, &otherData);
+			unsigned int index = 0;
+			while (index < count && loaded.entries[index].id != alias.assetId)
+				++index;
+			if (index < count || otherData)
+				continue;
+			int file;
+			if (!SND_AssetBankFindEntry(alias.assetId, &entry, &file, false))
+			{
+				// B0713: a miss searches the same load banks again, ignoring the result.
+				SND_AssetBankFindEntry(alias.assetId, &entry, nullptr, false);
+				continue;
+			}
+			// B0712: the totals advance even when the destination was too small for this asset.
+			if (count < loaded.entryCount && dataSize + entry->size <= loaded.dataSize)
+			{
+				if (dataSize > loaded.dataSize)
+					break;
+				loaded.entries[count] = *entry;
+				SND_AddAssetToLoad(file, entry->id, entry->offset, entry->size, loaded.data + dataSize, dataSize, bank);
+				loaded.entries[count].offset = dataSize;
+			}
+			++count;
+			dataSize += entry->size;
+		}
+	}
+	loaded.entryCount = count;
+	loaded.dataSize = dataSize;
+	qsort(loaded.entries, loaded.entryCount, sizeof(*loaded.entries), SND_EntryCompare);
+}
+
+// CoDMPServer_s_PC 007B6760:2264 (140563A00), inlined in CoDMPServer_PC SND_LoadSoundsWait.
+bool SND_HasLoadingBanks()
+{
+	return g_snd_init && !g_snd_bankUpdateStatus;
 }
 
 // 008B4FE0:1311 (140562610)
