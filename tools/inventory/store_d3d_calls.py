@@ -33,6 +33,7 @@ compares with the committed tables instead of writing them, ignoring the columns
 sources, statuses): CI's check that the tables are what this tool produces.
 """
 import csv
+import difflib
 import hashlib
 import sys
 import tomllib
@@ -435,9 +436,22 @@ def main():
         def table(path, drop):
             with open(path, newline="") as f:
                 return [{k: v for k, v in r.items() if k not in drop} for r in csv.DictReader(f, delimiter="\t")]
+        stale = []
         for name, drop in (("calls.tsv", {"name"}), ("functions.tsv", {"name", "source", "status"}), ("methods.tsv", set())):
             if table(out / name, drop) != table(committed / name, drop):
-                sys.exit(f"{committed / name} is not what this tool produces: run it without --check and commit")
+                stale.append(name)
+        if stale:
+            # Report all three generated files together so a changed site can be checked against
+            # its function and method totals. Keep the comparison above independent of labels.
+            for name in ("calls.tsv", "functions.tsv", "methods.tsv"):
+                path = committed / name
+                before = path.read_text().splitlines()
+                after = (out / name).read_text().splitlines()
+                rel = path.relative_to(ROOT).as_posix()
+                for line in difflib.unified_diff(before, after, "a/" + rel, "b/" + rel, n=2, lineterm=""):
+                    print(line)
+                print(f"{rel} generated sha256 {hashlib.sha256((out / name).read_bytes()).hexdigest()}")
+            sys.exit(f"{build}: stale {', '.join(stale)}. Run without --check and commit the generated tables.")
         print("the committed tables match")
     done = sum(1 for fn in per if status.get(int(fn, 16), "located") in ("matches", "integrated"))
     print(f"{len(rows)} sites in {len(per)} functions ({done} of them reconstructed and matching); "
