@@ -8,6 +8,7 @@
 #include "t6_static.h"
 
 #include <emmintrin.h>
+#include <string.h>
 
 T6_STATIC WeaponVariantDef *bg_weapAmmoTypes[256] T6_AT("", "bg_weapAmmoTypes");
 T6_STATIC unsigned int bg_numAmmoTypes T6_AT("", "bg_numAmmoTypes");
@@ -60,6 +61,56 @@ const Weapon BG_GetWeaponForAmmoPool(Weapon weapon)
 	if (BG_GetFireType(weapon) == WEAPON_FIRETYPE_CHARGESHOT)
 		ammoWeapon = FirstChargeShotVariant(weapVariantDef, ammoWeapon);
 	return ammoWeapon;
+}
+
+// The attachment-index tables scan 63 entries. The Store unrolls them by 7 for ammo and by 9 for clips.
+static constexpr int ATTACHMENT_SLOTS = 63;
+
+// 00970A30  bg_weapons_ammo.cpp:143 (140651E10)
+void BG_SetupWeaponAttachmentsAmmoIndexes(Weapon weapon, WeaponDef *weapDef, WeaponVariantDef *weapVarDef)
+{
+	if (weapDef->inventoryType == WEAPINVENTORY_ALTMODE)
+		return;
+	for (int i = 0; i < ATTACHMENT_SLOTS; ++i)
+	{
+		WeaponAttachmentUnique *unique = weapVarDef->attachmentUniques[i];
+		if (!unique || !weapVarDef->attachments[i]->sharedAmmo)
+			continue;
+		unsigned int j = 0;
+		while (j < bg_numAmmoTypes && strcmp(bg_weapAmmoTypes[j]->szAmmoName, weapVarDef->szAmmoName))
+			++j;
+		if (j < bg_numAmmoTypes)
+			unique->iAmmoIndex = j;
+		else if ((unsigned int)unique->iAmmoIndex >= bg_numAmmoTypes || bg_weapAmmoTypes[unique->iAmmoIndex] != weapVarDef)
+		{
+			// B0524: the server asserts that this still fits in bg_weapAmmoTypes.
+			unique->iAmmoIndex = bg_numAmmoTypes;
+			bg_weapAmmoTypes[bg_numAmmoTypes++] = weapVarDef;
+		}
+	}
+}
+
+// 00970EF0  bg_weapons_ammo.cpp:279 (1406522E0)
+void BG_SetupWeaponAttachmentsClipIndexes(Weapon weapon, WeaponDef *weapDef, WeaponVariantDef *weapVarDef)
+{
+	if (weapDef->inventoryType == WEAPINVENTORY_ALTMODE)
+		return;
+	WeaponAttachmentUnique *base = weapVarDef->attachmentUniques[0];
+	for (int i = 0; i < ATTACHMENT_SLOTS; ++i)
+	{
+		const WeaponAttachment *attachment = weapVarDef->attachments[i];
+		if (!attachment || (attachment->iClipSize == weapVarDef->attachments[0]->iClipSize && attachment->clipSizeScale == 1.0f))
+			continue;
+		WeaponAttachmentUnique *unique = weapVarDef->attachmentUniques[i];
+		if (!unique || unique == base)
+			continue;
+		if ((unsigned int)unique->iClipIndex >= bg_numWeapClips || bg_weapClips[unique->iClipIndex] != weapVarDef)
+		{
+			// B0524: no capacity check on this table either.
+			unique->iClipIndex = bg_numWeapClips;
+			bg_weapClips[bg_numWeapClips++] = weapVarDef;
+		}
+	}
 }
 
 // 00971020  bg_weapons_ammo.cpp:337 (inlined in BG_ClearWeaponDef 1406546B0)

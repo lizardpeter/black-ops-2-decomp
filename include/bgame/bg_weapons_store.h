@@ -135,6 +135,8 @@ int BG_AnimScriptEvent(pmove_t *pm, scriptAnimEventTypes_t event, int isContinue
 int Dtp_CanMove(pmove_t *pm);
 
 // bg_weapons_ammo.cpp
+void BG_SetupWeaponAttachmentsAmmoIndexes(Weapon weapon, WeaponDef *weapDef, WeaponVariantDef *weapVarDef);
+void BG_SetupWeaponAttachmentsClipIndexes(Weapon weapon, WeaponDef *weapDef, WeaponVariantDef *weapVarDef);
 const Weapon BG_GetWeaponForAmmoClip(Weapon weapon);
 const Weapon BG_GetWeaponForAmmoPool(Weapon weapon);
 int BG_GetAmmoPlayerMax(const playerState_s *ps, Weapon weapon, Weapon weaponToSkip);

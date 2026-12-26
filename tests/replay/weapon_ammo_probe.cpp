@@ -75,3 +75,68 @@ extern "C" int CheckAmmo(unsigned char *image, const unsigned *rva, unsigned see
 		return 5;
 	return 0;
 }
+
+WeaponVariantDef *bg_weapAmmoTypes[256], *bg_weapClips[256];
+unsigned int bg_numAmmoTypes, bg_numWeapClips;
+
+extern "C" int CheckAttachmentIndexes(unsigned char *image, const unsigned *rva, unsigned seed)
+{
+	unsigned state = seed;
+	auto next = [&]() { state = state * 1664525u + 1013904223u; return state >> 8; };
+	const char *names[] = {"rifle", "rifle2", "Rifle", "rifle", "", "shotgun"};
+	Weapon weapon = {};
+	weapon.weaponData = 10;
+	WeaponDef def = {};
+	def.inventoryType = seed % 5 ? WEAPINVENTORY_PRIMARY : WEAPINVENTORY_ALTMODE;
+	WeaponVariantDef &var = variants[10];
+	for (auto &variant : variants)
+		variant.szAmmoName = names[next() % 6];
+
+	WeaponAttachment attachments[64] = {};
+	WeaponAttachmentUnique original[64] = {}, rebuilt[64];
+	WeaponAttachment *attachmentRefs[64];
+	WeaponAttachmentUnique *origRefs[64], *reconRefs[64];
+	for (int i = 0; i < 64; ++i)
+	{
+		attachments[i].sharedAmmo = next() & 1;
+		attachments[i].iClipSize = next() % 3;
+		attachments[i].clipSizeScale = next() % 3 ? 1.0f : 0.75f;
+		original[i].iAmmoIndex = int(next() % 10) - 1;
+		original[i].iClipIndex = int(next() % 10) - 1;
+		attachmentRefs[i] = !i || next() % 4 ? &attachments[i] : nullptr;
+		const int alias = i && !(next() % 3) ? next() % i : i;
+		bool unique = !i || (attachmentRefs[i] && next() % 4);
+		origRefs[i] = unique ? &original[alias] : nullptr;
+		reconRefs[i] = unique ? &rebuilt[alias] : nullptr;
+	}
+	memcpy(rebuilt, original, sizeof(original));
+	var.attachments = attachmentRefs;
+
+	auto ammo = reinterpret_cast<WeaponVariantDef **>(image + rva[2]);
+	auto clipsTable = reinterpret_cast<WeaponVariantDef **>(image + rva[3]);
+	unsigned &numAmmo = *reinterpret_cast<unsigned *>(image + rva[4]);
+	unsigned &numClips = *reinterpret_cast<unsigned *>(image + rva[5]);
+	numAmmo = bg_numAmmoTypes = next() % 9;
+	numClips = bg_numWeapClips = next() % 9;
+	for (unsigned i = 0; i < 256; ++i)
+	{
+		ammo[i] = bg_weapAmmoTypes[i] = i < numAmmo ? &variants[next() % 20] : nullptr;
+		clipsTable[i] = bg_weapClips[i] = i < numClips ? &variants[next() % 20] : nullptr;
+	}
+	using Setup = void (MS *)(Weapon, WeaponDef *, WeaponVariantDef *);
+	for (int pass = 0; pass < 2; ++pass)
+	{
+		for (int i = 0; i < 2; ++i)
+		{
+			var.attachmentUniques = origRefs;
+			reinterpret_cast<Setup>(image + rva[i])(weapon, &def, &var);
+			var.attachmentUniques = reconRefs;
+			(i ? BG_SetupWeaponAttachmentsClipIndexes : BG_SetupWeaponAttachmentsAmmoIndexes)(weapon, &def, &var);
+			if (numAmmo != bg_numAmmoTypes || numClips != bg_numWeapClips ||
+			    memcmp(ammo, bg_weapAmmoTypes, sizeof(bg_weapAmmoTypes)) ||
+			    memcmp(clipsTable, bg_weapClips, sizeof(bg_weapClips)) || memcmp(original, rebuilt, sizeof(original)))
+				return i + 1;
+		}
+	}
+	return 0;
+}

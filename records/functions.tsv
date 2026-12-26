@@ -5934,3 +5934,7 @@ t6zm_msstore	14050DAB0	matches	src/clientscript/cscr_variable_remove_store.cpp	F
 t6zm_msstore	14050DC40	matches	src/clientscript/cscr_variable_remove_store.cpp	RemoveVariableValue; tests/replay/verify_cscr_variable_remove.py
 t6zm_msstore	14050DD40	matches	src/clientscript/cscr_variable_remove_store.cpp	ClearObjectInternal; tests/replay/verify_cscr_variable_remove.py
 t6zm_msstore	14050DE30	matches	src/clientscript/cscr_variable_remove_store.cpp	ClearObject; tests/replay/verify_cscr_variable_remove.py
+t6mp_msstore	140651E10	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_SetupWeaponAttachmentsAmmoIndexes; tests/replay/verify_weapon_ammo.py
+t6mp_msstore	1406522E0	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_SetupWeaponAttachmentsClipIndexes; tests/replay/verify_weapon_ammo.py
+t6zm_msstore	14064F630	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_SetupWeaponAttachmentsAmmoIndexes; tests/replay/verify_weapon_ammo.py
+t6zm_msstore	14064FB00	matches	src/bgame/bg_weapons_ammo_store.cpp	BG_SetupWeaponAttachmentsClipIndexes; tests/replay/verify_weapon_ammo.py

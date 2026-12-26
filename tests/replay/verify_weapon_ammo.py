@@ -14,8 +14,16 @@ RVAS = {
     "t6zm_msstore": (0x64FF20, 0x650080, 0x650330, 0x650590, 0x6509F0, 0x265B430, 0x43BC7C0,
                      0x64F4F0, 0x64F570, 0x658DB0, 0x650BA0),
 }
+INDEX_NAMES = ["BG_SetupWeaponAttachmentsAmmoIndexes", "BG_SetupWeaponAttachmentsClipIndexes"]
+# Attachment setup, bg_weapAmmoTypes, bg_weapClips and their counts.
+INDEX_RVAS = {
+    "t6mp_msstore": (0x651E10, 0x6522E0, 0x43BDF40, 0x43BEF60, 0x43BDD2C, 0x43BEF40),
+    "t6zm_msstore": (0x64F630, 0x64FB00, 0x43BBFC0, 0x43BCFE0, 0x43BBDAC, 0x43BCFC0),
+}
 FUNCTIONS = [(build, f"{0x140000000 + rva:X}", name)
              for build, rvas in RVAS.items() for rva, name in zip(rvas, NAMES)]
+FUNCTIONS += [(build, f"{0x140000000 + rva:X}", name)
+              for build, rvas in INDEX_RVAS.items() for rva, name in zip(rvas, INDEX_NAMES)]
 
 
 def main(exe):
@@ -32,6 +40,11 @@ def main(exe):
         for seed in range(16384):
             failed = lib.CheckAmmo(replay.base_of(image), addresses, seed)
             assert not failed, (NAMES[failed - 1], seed)
+        indexes = (C.c_uint * len(INDEX_RVAS[build]))(*INDEX_RVAS[build])
+        lib.CheckAttachmentIndexes.argtypes = lib.CheckAmmo.argtypes
+        for seed in range(4096):
+            failed = lib.CheckAttachmentIndexes(image.addr, indexes, seed)
+            assert not failed, (INDEX_NAMES[failed - 1], seed)
 
 
 if __name__ == "__main__":

@@ -592,7 +592,8 @@ struct WeaponAttachment
 	unsigned char unknown2F[T6_OFF(0x1, 0x1)];
 	bool bUseAsMelee;
 	bool bDualWield;
-	unsigned char unknown32[T6_OFF(0x2, 0x2)];
+	bool sharedAmmo;
+	unsigned char unknown33[1];
 	float fDamageRangeScale;
 	unsigned char unknown38[T6_OFF(0xC, 0xC)];
 	float fAdsZoomInFrac;
@@ -619,6 +620,7 @@ struct WeaponAttachment
 };
 static_assert(__builtin_offsetof(WeaponDef, overlayReticle) == T6_OFF(0x594, 0x764), "WeaponDef.overlayReticle");
 static_assert(__builtin_offsetof(WeaponDef, laserSight) == T6_OFF(0x64B, 0x81B), "WeaponDef.laserSight");
+static_assert(__builtin_offsetof(WeaponAttachment, sharedAmmo) == T6_OFF(0x32, 0x3A), "WeaponAttachment.sharedAmmo");
 static_assert(__builtin_offsetof(WeaponAttachment, laserSight) == T6_OFF(0x2E, 0x36), "WeaponAttachment.laserSight");
 static_assert(sizeof(WeaponAttachment) == T6_OFF(0x11C, 0x128), "WeaponAttachment");
 static_assert(__builtin_offsetof(WeaponAttachment, attachmentType) == T6_OFF(0x8, 0x10), "WeaponAttachment.attachmentType");
@@ -657,8 +659,13 @@ struct WeaponAttachmentUnique
 	int overlayReticle;  // weapOverlayReticle_t
 	unsigned char unknownD0[T6_OFF(0x4, 0x4)];
 	int iAltRaiseTime;
-	unsigned char unknownD8[T6_OFF(0xD0, 0x134)];
+	unsigned char unknownD8[T6_OFF(0x7C, 0xDC)];
+	int iAmmoIndex;
+	int iClipIndex;
+	unsigned char unknown15C[T6_OFF(0x4C, 0x50)];
 };
+static_assert(__builtin_offsetof(WeaponAttachmentUnique, iAmmoIndex) == T6_OFF(0x154, 0x1F8), "WeaponAttachmentUnique.iAmmoIndex");
+static_assert(__builtin_offsetof(WeaponAttachmentUnique, iClipIndex) == T6_OFF(0x158, 0x1FC), "WeaponAttachmentUnique.iClipIndex");
 static_assert(__builtin_offsetof(WeaponAttachmentUnique, overlayReticle) == T6_OFF(0xCC, 0x110), "WeaponAttachmentUnique.overlayReticle");
 static_assert(sizeof(WeaponAttachmentUnique) == T6_OFF(0x1A8, 0x250), "WeaponAttachmentUnique");
 static_assert(__builtin_offsetof(WeaponAttachmentUnique, altWeaponIndex) == T6_OFF(0x18, 0x20), "WeaponAttachmentUnique.altWeaponIndex");
@@ -685,7 +692,9 @@ struct WeaponVariantDef
 	int iReloadQuickEmptyTime;
 	unsigned char unknown1F0[T6_OFF(0x8, 0x8)];
 	int iAltRaiseTime;
-	unsigned char unknown1FC[T6_OFF(0x20, 0x34)];
+	unsigned char unknown1FC[T6_OFF(0x4, 0xC)];
+	const char *szAmmoName;
+	unsigned char unknown204[T6_OFF(0x18, 0x20)];
 	float fAdsViewKickCenterSpeed;
 	float fHipViewKickCenterSpeed;
 	unsigned char unknown224[T6_OFF(0xC, 0xC)];
@@ -702,6 +711,7 @@ struct WeaponVariantDef
 	unsigned char unknown264[T6_OFF(0x68, 0x6C)];
 };
 static_assert(sizeof(WeaponVariantDef) == T6_OFF(0x2CC, 0x328), "WeaponVariantDef");
+static_assert(__builtin_offsetof(WeaponVariantDef, szAmmoName) == T6_OFF(0x200, 0x240), "WeaponVariantDef.szAmmoName");
 static_assert(__builtin_offsetof(WeaponVariantDef, weapDef) == T6_OFF(0x8, 0x10), "WeaponVariantDef.weapDef");
 static_assert(__builtin_offsetof(WeaponVariantDef, attachments) == T6_OFF(0x18, 0x30), "WeaponVariantDef.attachments");
 static_assert(__builtin_offsetof(WeaponVariantDef, attachmentUniques) == T6_OFF(0x1C, 0x38), "WeaponVariantDef.attachmentUniques");
