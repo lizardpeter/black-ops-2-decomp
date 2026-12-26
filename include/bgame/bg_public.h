@@ -352,6 +352,7 @@ enum weapFireType_t
 enum weapClass_t
 {
 	WEAPCLASS_PISTOL = 4,
+	WEAPCLASS_GRENADE = 5,
 	WEAPCLASS_MELEE = 11,
 	WEAPCLASS_PISTOL_SPREAD = 13,
 };
@@ -510,7 +511,9 @@ struct WeaponDef
 	unsigned char unknown64C[T6_OFF(0x2, 0x2)];
 	bool bHasBayonet;
 	bool bDualWield;
-	unsigned char unknown650[T6_OFF(0xC, 0xC)];
+	unsigned char unknown650[T6_OFF(0x1, 0x1)];
+	bool bThrowBack;
+	unsigned char unknown652[T6_OFF(0xA, 0xA)];
 	bool bAltWeaponAdsOnly;
 	bool bAltWeaponDisableSwitching;
 	unsigned char unknown65E[T6_OFF(0xC, 0x10)];
@@ -556,6 +559,7 @@ struct WeaponDef
 	float adsDofEnd;
 	unsigned char unknown920[T6_OFF(0x70, 0xA0)];
 };
+static_assert(__builtin_offsetof(WeaponDef, bThrowBack) == T6_OFF(0x651, 0x821), "WeaponDef.bThrowBack");
 static_assert(__builtin_offsetof(WeaponDef, adsIdleSpeed) == T6_OFF(0x5EC, 0x7BC), "WeaponDef.adsIdleSpeed");
 static_assert(__builtin_offsetof(WeaponDef, hipIdleSpeed) == T6_OFF(0x5F0, 0x7C0), "WeaponDef.hipIdleSpeed");
 static_assert(__builtin_offsetof(WeaponDef, iDropTime) == T6_OFF(0x4B8, 0x684), "WeaponDef.iDropTime");

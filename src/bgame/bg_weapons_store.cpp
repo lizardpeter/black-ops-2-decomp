@@ -204,19 +204,6 @@ int PM_Weapon_WeaponTimeAdjust(pmove_t *pm, pml_t *pml)
 	return 0;
 }
 
-// Inlined: what the player holds of that weapon, or null.
-static const PlayerHeldWeapon *BG_GetHeldWeaponConst(const playerState_s *ps, Weapon weapon)
-{
-	if (!weapon.weaponData || !weapon.weaponIdx)
-		return nullptr;
-	for (int i = 0; i < NUM_HELD_WEAPONS; ++i)
-	{
-		if (ps->heldWeapons[i].weapon.weaponData == weapon.weaponData)
-			return &ps->heldWeapons[i];
-	}
-	return nullptr;
-}
-
 static PlayerHeldWeapon *BG_GetHeldWeapon(playerState_s *ps, Weapon weapon)
 {
 	return const_cast<PlayerHeldWeapon *>(BG_GetHeldWeaponConst(ps, weapon));

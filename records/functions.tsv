@@ -6195,3 +6195,9 @@ t6zm_msstore	1404637B0	matches	src/universal/com_math_view_store.cpp	MatrixForVi
 t6zm_msstore	140463A10	matches	src/universal/com_math.cpp	AngleDelta; tests/replay/verify_view_math.py
 t6zm_msstore	140463BB0	matches	src/universal/com_math_view_store.cpp	Axis4ToAngles; tests/replay/verify_view_math.py
 t6zm_msstore	140463D00	matches	src/universal/com_math_view_store.cpp	IsPosInsideArc; tests/replay/verify_view_math.py
+t6mp_msstore	14061F520	matches	src/bgame/bg_misc_store.cpp	BG_PlayerTouchesItem; tests/replay/verify_pickup.py
+t6mp_msstore	14061F5E0	matches	src/bgame/bg_misc_store.cpp	WeaponEntCanBeGrabbed; tests/replay/verify_pickup.py
+t6mp_msstore	14061F870	matches	src/bgame/bg_misc_store.cpp	BG_CanItemBeGrabbed; tests/replay/verify_pickup.py
+t6zm_msstore	14061ED80	matches	src/bgame/bg_misc_store.cpp	BG_PlayerTouchesItem; tests/replay/verify_pickup.py
+t6zm_msstore	14061EE40	matches	src/bgame/bg_misc_store.cpp	WeaponEntCanBeGrabbed; tests/replay/verify_pickup.py
+t6zm_msstore	14061F0D0	matches	src/bgame/bg_misc_store.cpp	BG_CanItemBeGrabbed; tests/replay/verify_pickup.py

@@ -63,7 +63,12 @@ enum
 	SMOKE_COLOR_4 = 0x34,
 	SMOKE_COLOR_NONE = 0x37,
 
-	OFFHAND_CLASS_SMOKE_GRENADE = 2,  // WeaponDef.offhandClass (OffhandClass)
+	OFFHAND_CLASS_FRAG_GRENADE = 1,   // WeaponDef.offhandClass (OffhandClass)
+	OFFHAND_CLASS_SMOKE_GRENADE = 2,
+	OFFHAND_CLASS_FLASH_GRENADE = 3,
+	PLAYER_OFFHAND_SECONDARY_SMOKE = 0,
+	PLAYER_OFFHAND_SECONDARY_FLASH = 1,
+	PERK_SCAVENGER = 0x35,
 	EV_RELOAD_ADDAMMO = 0x17,
 	EV_CANNOTPLANT = 0xD5,            // entity_event_t
 	PMF_PRONE = 0x1,                  // playerState_s.pm_flags
@@ -73,6 +78,19 @@ enum
 
 	PM_TYPE_DEAD_FIRST = 10,  // playerState_s.pm_type: from here on the weapon's animations stand still (descriptive)
 };
+
+// Inlined: what the player holds of that weapon, or null.
+inline const PlayerHeldWeapon *BG_GetHeldWeaponConst(const playerState_s *ps, Weapon weapon)
+{
+	if (!weapon.weaponData || !weapon.weaponIdx)
+		return nullptr;
+	for (int i = 0; i < NUM_HELD_WEAPONS; ++i)
+	{
+		if (ps->heldWeapons[i].weapon.weaponData == weapon.weaponData)
+			return &ps->heldWeapons[i];
+	}
+	return nullptr;
+}
 
 enum scriptAnimEventTypes_t
 {
