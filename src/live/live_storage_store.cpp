@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "live/live_storage_store.h"
+#include "live/live_fileshare_store.h"
 #include "live/live_user_store.h"
 #include "ui/ui.h"
 #include "ui/ui_main_store.h"
@@ -498,23 +498,6 @@ void LiveStorage_ResetClassSets(ControllerIndex_t controllerIndex)
 	classSets->classSetsFetched = true;
 	classSets->classSetsWriteNeeded = true;
 }
-
-struct fileshareListingInfo_t
-{
-	unsigned long long xuids[100];
-	int numXuids;
-	int category;
-	unsigned short offset;
-	bdFileMetaData *descriptors;
-	int *numDescriptors;
-	int *totalDescriptors;
-	int maxDescriptors;
-	bool isUserFile;
-	const char *fileName;
-	void (*successCallback)(ControllerIndex_t controllerIndex);
-	void (*failureCallback)(ControllerIndex_t controllerIndex);
-};
-static_assert(sizeof(fileshareListingInfo_t) == 0x368, "fileshareListingInfo_t");
 
 // 008E61F0  live/live_storage.cpp:3883 (1405A99D0)
 TaskRecord *LiveStorage_FileShare_ReadListing(ControllerIndex_t controllerIndex, fileshareListingInfo_t *info)

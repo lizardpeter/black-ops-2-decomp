@@ -5,44 +5,13 @@
 
 #include <stdlib.h>
 
-#include "live/live_storage_store.h"
+#include "live/live_fileshare_store.h"
 #include "ui/ui.h"
 #include "universal/com_stringtable_store.h"
 #include "universal/com_tasks_store.h"
 
 char *va(const char *format, ...);
 unsigned int bdRemoteTask_getNumResults(const RemoteTask *task);
-
-enum fileshareState_e
-{
-	FILESHARE_STATE_VIEWS_FETCHED = 3,
-	FILESHARE_STATE_VOTES_FETCHED = 4,
-};
-enum { FILESHARE_STATS_PER_FETCH = 100, FSH_STATS_VIEWS = 0, FSH_STATS_VOTES = 1 };
-
-struct fileshareStats_t
-{
-	unsigned char unknown0[0x32000];  // ustats, ustatsInfo, ustatsInfoPtr
-	int count;
-	int padding;
-};
-static_assert(sizeof(fileshareStats_t) == 0x32008, "fileshareStats_t");
-
-struct fileshareData_t  // only what is used here is named
-{
-	unsigned char unknown0[0x14];
-	fileshareState_e state;
-	unsigned char unknown18[0x7EF74 - 0x18];
-	int numManagedDescriptors;
-	fileshareStats_t stats[2];
-	int viewOffset;
-	int voteOffset;
-};
-static_assert(__builtin_offsetof(fileshareData_t, viewOffset) == 0xE2F88, "fileshareData_t.viewOffset");
-extern fileshareData_t *s_fileshareData;
-
-extern const TaskDefinition task_liveFileshareGetViewStats;
-extern const TaskDefinition task_liveFileshareGetVoteStats;
 
 struct bdTag
 {
@@ -55,11 +24,6 @@ enum { FILESHARE_TAG_GAMETYPE = 1, FILESHARE_TAG_MAP = 2, FILESHARE_TAG_CATEGORY
 enum { FILESHARE_CATEGORY_EMBLEM = 8 };
 
 bool LiveStorage_FileShare_IsReady(ControllerIndex_t controllerIndex, bool allowRead);
-void LiveFileshare_GetVoteStats(ControllerIndex_t controllerIndex, int offset);
-void LiveFileshare_GetStats(ControllerIndex_t controllerIndex, int type, int offset, const unsigned int *lbIDs,
-                            int numLbIDs, const TaskDefinition *definition, fileshareState_e doneState);
-extern int s_fileShareRowColumnCount;  // LeaderboardFileShareRow::setColumnCount's
-
 // 008CDD40  live/live_fileshare.cpp:172 (14057C6B0)
 bool LiveFileShare_IsReady(ControllerIndex_t controllerIndex, bool allowRead)
 {
@@ -123,7 +87,11 @@ bool LiveFileshare_GetVoteStatsSuccess(TaskRecord *task)
 // 008CE5C0  live/live_fileshare.cpp:968 (inlined)
 static inline void LiveFileshare_GetViewStats(ControllerIndex_t controllerIndex, int offset)
 {
+#ifdef T6_STORE_ZM
+	const unsigned int lbIDs[4] = {0xEE6CAED4, 0xEE6CAED5, 0xEE6CAED6, 0xEE6CAED3};
+#else
 	const unsigned int lbIDs[4] = {0xEE6CAEA2, 0xEE6CAEA3, 0xEE6CAEA5, 0xEE6CAEA1};
+#endif
 	s_fileShareRowColumnCount = 0;
 	s_fileshareData->viewOffset = offset;
 	LiveFileshare_GetStats(controllerIndex, FSH_STATS_VIEWS, offset, lbIDs, 4, &task_liveFileshareGetViewStats,
@@ -140,6 +108,105 @@ bool LiveFileshare_GetViewStatsSuccess(TaskRecord *task)
 	else
 		s_fileshareData->state = FILESHARE_STATE_VIEWS_FETCHED;
 	return true;
+}
+
+// 008CE300 and 008CE330 (14057E4E0 and 14057E5C0). B0460: failures advance exactly as a completed page does.
+bool LiveFileshare_GetVoteStatsFailure(TaskRecord *)
+{
+	s_fileshareData->state = FILESHARE_STATE_VOTES_FETCHED;
+	return true;
+}
+
+bool LiveFileshare_GetViewStatsFailure(TaskRecord *)
+{
+	s_fileshareData->state = FILESHARE_STATE_VIEWS_FETCHED;
+	return true;
+}
+
+// 008CE360 (14057E5E0). The Store build folds numLbIDs to four for both callers.
+void LiveFileshare_GetStats(ControllerIndex_t controllerIndex, int type, int offset, const unsigned int *lbIDs,
+                            int, const TaskDefinition *definition, fileshareState_e doneState)
+{
+	unsigned long long inputEntities[FILESHARE_STATS_PER_FETCH];
+	unsigned int count = 0;
+	for (int i = offset; i < s_fileshareData->numManagedDescriptors && i < offset + FILESHARE_STATS_PER_FETCH; ++i)
+		if (i < 200)
+			inputEntities[count++] = s_fileshareData->byType[i]->m_fileID;
+
+	fileshareStats_t &stats = s_fileshareData->stats[type];
+	if (!offset)
+		stats.count = 0;
+	if (count)
+	{
+		TaskRecord *read = dwReadStatsForUsersFromLbs(controllerIndex, lbIDs, 4, inputEntities, count,
+		                                              &stats.ustatsInfoPtr[offset]);
+		if (read)
+		{
+			TaskManager2_StartTask(TaskManager2_CreateTask(definition, controllerIndex, read, 0));
+			s_fileshareData->state = FILESHARE_STATE_WORKING;  // B0461: even a null parent leaves it working
+			return;
+		}
+	}
+	s_fileshareData->state = doneState;
+}
+
+// 008CE670 (14057E740)
+void LiveFileshare_GetVoteStats(ControllerIndex_t controllerIndex, int offset)
+{
+#ifdef T6_STORE_ZM
+	const unsigned int lbIDs[4] = {0xEE6B2834, 0xEE6B2835, 0xEE6B2836, 0xEE6B2833};
+#else
+	const unsigned int lbIDs[4] = {0xEE6B2802, 0xEE6B2803, 0xEE6B2805, 0xEE6B2801};
+#endif
+	s_fileShareRowColumnCount = 2;
+	s_fileshareData->voteOffset = offset;
+	LiveFileshare_GetStats(controllerIndex, FSH_STATS_VOTES, offset, lbIDs, 4, &task_liveFileshareGetVoteStats,
+	                       FILESHARE_STATE_VOTES_FETCHED);
+}
+
+// 008CE720 (14057E7B0)
+void LiveFileshare_GetSlotDataSuccess(ControllerIndex_t controllerIndex)
+{
+	if (!s_fileshareData || s_fileshareData->isDirty)
+		return;
+	if (!s_fileshareData->fetchOffset && s_fileshareData->totalDescriptors > FILESHARE_STATS_PER_FETCH)
+	{
+		LiveFileshare_GetSlotData(controllerIndex, FILESHARE_STATS_PER_FETCH);
+		return;
+	}
+	s_fileshareData->numDescriptors = s_fileshareData->totalDescriptors;
+	LiveFileshare_Sort(controllerIndex);
+	s_fileshareData->state = FILESHARE_STATE_SLOTS_FETCHED;
+}
+
+// 008CE7B0 (14057E810)
+void LiveFileshare_GetSlotDataFailure(ControllerIndex_t)
+{
+	if (s_fileshareData)
+		s_fileshareData->state = FILESHARE_STATE_FAILURE;
+}
+
+// 008CE7E0 (14057E830)
+void LiveFileshare_GetSlotData(ControllerIndex_t controllerIndex, int offset)
+{
+	if (offset > FILESHARE_STATS_PER_FETCH)
+		offset = FILESHARE_STATS_PER_FETCH;
+	s_fileshareData->fetchOffset = offset;
+	fileshareListingInfo_t info;
+	info.xuids[0] = s_fileshareData->xuid;
+	info.numXuids = 1;
+	info.category = 0;
+	info.offset = (unsigned short)offset;
+	info.descriptors = &s_fileshareData->descriptors[offset];
+	info.numDescriptors = &s_fileshareData->numDescriptors;
+	info.totalDescriptors = &s_fileshareData->totalDescriptors;
+	info.maxDescriptors = FILESHARE_STATS_PER_FETCH;
+	info.isUserFile = true;
+	info.fileName = nullptr;
+	info.successCallback = LiveFileshare_GetSlotDataSuccess;
+	info.failureCallback = LiveFileshare_GetSlotDataFailure;
+	s_fileshareData->state = LiveStorage_FileShare_ReadListing(controllerIndex, &info) ? FILESHARE_STATE_WORKING
+	                                                                                : FILESHARE_STATE_FAILURE;
 }
 
 struct fileshareCopy_t  // the file that is being copied to one of the player's slots
