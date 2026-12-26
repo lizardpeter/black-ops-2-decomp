@@ -5899,3 +5899,9 @@ t6sp_msstore	140691540	matches	src/demonware/bd_task_results.cpp	bdRemoteTask_ge
 t6sp_msstore	140698F20	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestClient_getErrorCode; the same code as Store MP 140800B60 (tools/match/twins.py)
 t6sp_msstore	140698F30	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestClient_getStatus; the same code as Store MP 140800B70 (tools/match/twins.py)
 t6sp_msstore	14069B430	matches	src/demonware/bd_task_results.cpp	bdBandwidthTestResults_getBandwidth; the same code as Store MP 140803070 (tools/match/twins.py)
+t6mp_msstore	140510120	matches	src/clientscript/cscr_variable_class_store.cpp	Scr_RemoveClassMap; tests/replay/verify_cscr_variable_class.py
+t6mp_msstore	1405101C0	matches	src/clientscript/cscr_variable_class_store.cpp	Scr_AddClassField; tests/replay/verify_cscr_variable_class.py
+t6mp_msstore	140510300	matches	src/clientscript/cscr_variable_class_store.cpp	Scr_GetOffset; tests/replay/verify_cscr_variable_class.py
+t6zm_msstore	1405112B0	matches	src/clientscript/cscr_variable_class_store.cpp	Scr_RemoveClassMap; tests/replay/verify_cscr_variable_class.py
+t6zm_msstore	140511350	matches	src/clientscript/cscr_variable_class_store.cpp	Scr_AddClassField; tests/replay/verify_cscr_variable_class.py
+t6zm_msstore	140511490	matches	src/clientscript/cscr_variable_class_store.cpp	Scr_GetOffset; tests/replay/verify_cscr_variable_class.py
