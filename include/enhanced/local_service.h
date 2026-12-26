@@ -115,8 +115,12 @@ bool WriteIdentityFile(const char *name, const u8 *data, unsigned size);
 // The playlists the generated online WADs carry (enhanced/demonware/local_playlists.cpp)
 extern const char playlistsMp[], playlistsZm[];
 // The message of the day the generated online WADs carry (enhanced/demonware/local_motd.cpp), and the one with an
-// online server
+// online server that has none
 extern const char motd[], motdOnline[];
+// The online server's own (server/src/motd.rs), a file as MOTD_Parse reads it, and an image it names, a PNG: its size,
+// or -1 without one
+int OnlineMotd(u8 *out, unsigned capacity);
+int OnlineMotdImage(const char *name, u8 *out, unsigned capacity);
 // The COD TV menu tree the generated online WADs carry (enhanced/demonware/local_codtv.cpp)
 extern const char codtv[];
 
@@ -126,7 +130,12 @@ extern const char codtv[];
 // made (no randomness). It is the auth ticket's user ID and the XUID the client names its own files by.
 u64 AccountUserId();
 
-// The message of the day's image (local_motd_image.cpp): the name the MOTD's "image" gives and its publisher-file
+// The message of the day for this run of the game: the online server's, or one of the two above
+const char *MessageOfTheDay();
+// The name of its image, "" for none. At most 31 characters: small letters, digits, - and _.
+const char *MessageImageName();
+
+// The generated image (local_motd_image.cpp): the name the MOTD's "image" gives and its publisher-file
 // category (the MOTD's imageCategory)
 constexpr char motdImageName[] = "motd_local";
 constexpr unsigned short motdImageCategory = 0;

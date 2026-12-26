@@ -20,7 +20,8 @@
 //   from get/<n> or pool-get/<n> to copy/<slot>, and one for the summary (FileshareCopy).
 // - preDelete (8): slot: a bdURL, delete/<slot>; the DELETE removes the file and its summary.
 // - listAllPublisherFiles (3): start date, max, offset, category. The publisher's files, here the message of the
-//   day's image (local_motd_image.cpp, or motdImageName + ".png" from the publisher folder), each a bdFileMetaData
+//   day's image (local_motd_image.cpp's, the online server's, or motdImageName + ".png" from the publisher folder),
+//   each a bdFileMetaData
 //   with publisher/<n>. preDownloadPublisherFile (0x0A): file ID, the client's buffer size: the same, with its URL.
 //
 // Pooled storage (service 0x3A, bdPooledStorage) keeps the films of matches the same way, by file ID, not slot:
@@ -775,10 +776,12 @@ void SearchByTags(const u8 *p, unsigned n, Reply &r)
 }
 
 // "put/400" and the like: the kind (with its slash) and the slot
-// The publisher's files: one, the message of the day's image, made (or read) once
+// The publisher's files: one, the message of the day's image, made (or read, or asked the online server for) once
 constexpr u64 publisherIdPrefix = 0x5436465000000000ull;  // "T6FP"
 constexpr unsigned motdImageIndex = 1, maxPublisherFile = 128u << 10;  // the thumbnail viewer's download buffer
 u8 *s_motdImage;
+// (with a publisher folder the message is its own, which can name that one)
+const char *MotdImageName() { return HasPublisherFolder() ? motdImageName : MessageImageName(); }
 unsigned s_motdImageSize, s_motdImageTime;
 
 bool MotdImageReady()
@@ -788,17 +791,20 @@ bool MotdImageReady()
 	s_motdImage = static_cast<u8 *>(Allocate(maxPublisherFile));
 	if (!s_motdImage)
 		return false;
+	const char *const wanted = MotdImageName();
 	int size = -1;
 	if (HasPublisherFolder())
 	{
 		char name[64];
-		const unsigned n = unsigned(strlen(motdImageName));
-		memcpy(name, motdImageName, n);
+		const unsigned n = unsigned(strlen(wanted));
+		memcpy(name, wanted, n);
 		memcpy(name + n, ".png", 5);
 		size = ReadPublisherFile(name, s_motdImage, maxPublisherFile);
 	}
-	s_motdImageSize = size > 0 && unsigned(size) <= maxPublisherFile ? unsigned(size)
-	                                                                  : MotdImage(s_motdImage, maxPublisherFile);
+	if ((size <= 0 || unsigned(size) > maxPublisherFile) && *wanted)
+		size = !strcmp(wanted, motdImageName) ? int(MotdImage(s_motdImage, maxPublisherFile))
+		                                      : OnlineMotdImage(wanted, s_motdImage, maxPublisherFile);
+	s_motdImageSize = size > 0 && unsigned(size) <= maxPublisherFile ? unsigned(size) : 0;
 	s_motdImageTime = unsigned(UnixTime());
 	return s_motdImageSize != 0;
 }
@@ -817,7 +823,7 @@ void PutPublisherMetaData(Reply &r)
 	PutUInt64(o, 0);  // the publisher owns it
 	PutString(o, "");
 	PutUInt16(o, 0);
-	PutString(o, motdImageName);
+	PutString(o, MotdImageName());
 	PutString(o, url);
 	PutUInt16(o, motdImageCategory);
 	static const u8 noMetadata = 0;

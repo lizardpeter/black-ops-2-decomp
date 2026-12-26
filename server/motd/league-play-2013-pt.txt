@@ -1,0 +1,17 @@
+title: Venha ver o Jogo de Liga!
+games: mp
+source: Treyarch, 2013-02-27 (motd-mp-portuguese.json, online_tu8_mp_portuguese.wad)
+
+Jogo de Liga é uma forma completamente nova de aproveitar o modo Multijogado no Black Ops II.
+
++ Ligas fazem uso de EMPARELHAMENTO POR HABILIDADE para manter a competitividade.
++ TODO conteúdo de Criar uma Classe e Séries de Pontuação são desbloqueados para serem usados como você quiser.
++ O seu rank é baseado em VITÓRIAS e DERROTAS. Que vença a melhor equipe!
+
+Jogue na SÉRIE MOSHPIT para rank individual ou na SÉRIE CAMPEÕES para rank individual e por equipes de 4 jogadores.
+
+Vença oponentes igualmente ou mais habilidosos e você subirá nos ranks e se estabelecerá dentre os melhores do mundo!
+
+-Equipe Treyarch
+
+For the latest PC info follow @pcdev on Twitter: http://twitter.com/pcdev

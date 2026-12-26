@@ -403,7 +403,7 @@ unsigned Bundle(u8 *buffer, unsigned capacity, const char *playlist)
 	// (local_motd.cpp), and the COD TV menu tree (local_codtv.cpp)
 	const char *const texts[] = {mp ? playlistsMp : playlistsZm,
 	                             "{\"version\":1,\"leagues\":[{\"name\":\"Local\"}],\"divisions\":[{\"name\":\"Local\"}]}",
-	                             OnlineServer() ? motdOnline : motd, codtv};
+	                             MessageOfTheDay(), codtv};
 	constexpr unsigned headerSize = 16, entrySize = 44, entries = 4;
 	if (capacity < headerSize + entries * entrySize)
 		return 0;

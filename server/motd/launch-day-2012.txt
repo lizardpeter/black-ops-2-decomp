@@ -1,0 +1,9 @@
+title: Launch Day!
+games: mp
+source: Treyarch, 2012-11-04 (motd-mp-english.json, online_tu1_mp_english.wad)
+
+Call of Duty: Black Ops 2 has several new features for new Call of Duty players and grizzled veterans alike.
+
+New? We got you covered. Check out Combat Training where you and your team play against AI-controlled opponents. It's a good place to get your proverbial feet wet as you learn the basic game mechanics and systems. You can even rank up your first few levels and start unlocking weapons and equipment.
+
+Long time fans will want to check out League Play, where we rank you on skill and skill alone. So grab some buddies and show the world what you are capable of.

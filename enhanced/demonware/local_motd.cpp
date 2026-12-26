@@ -17,6 +17,8 @@
 #if defined(T6_STORE) || defined(T6_HOST_TEST)
 #include "enhanced/local_service.h"
 
+#include <string.h>
+
 namespace LocalService
 {
 extern const char motd[] =
@@ -31,5 +33,61 @@ extern const char motdOnline[] =
 	R"("You're connected to an online server. Public Match finds the other players on it, and the leaderboards )"
 	R"(are everyone's. Your stats and classes are saved on this PC, and the server keeps a copy.",)"
 	R"("image":"motd_local"}}]})";
+
+namespace
+{
+constexpr unsigned maxMotd = 2048;  // the server's: a title of 63 bytes and a message of 1023 at most
+char s_online[maxMotd];
+const char *s_motd;
+char s_image[32];
+
+// The value of the first "image", as the server writes it: "" when there is none or it isn't such a name
+void FindImage(const char *text)
+{
+	constexpr char key[] = "\"image\":\"";
+	const char *from = strstr(text, key);
+	unsigned n = 0;
+	if (!from)
+		return;
+	for (from += sizeof(key) - 1; from[n] != '"'; ++n)
+	{
+		const char c = from[n];
+		if (n == sizeof(s_image) - 1 || !((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '_'))
+		{
+			s_image[0] = 0;
+			return;
+		}
+		s_image[n] = c;
+	}
+	s_image[n] = 0;
+}
+}  // namespace
+
+// Chosen once for a run of the game. The game asks now and then whether its online file has changed, and when it has
+// it closes the player's lobby and party before it reads it again (LiveStorage_GetOnlineWADTimestampSuccess): a new
+// message has to wait for the next start.
+const char *MessageOfTheDay()
+{
+	Lock();
+	if (!s_motd)
+	{
+		s_motd = motd;
+		if (OnlineServer())
+		{
+			const int size = OnlineMotd(reinterpret_cast<u8 *>(s_online), maxMotd - 1);
+			s_online[size > 0 ? size : 0] = 0;
+			s_motd = size > 0 ? s_online : motdOnline;
+		}
+		FindImage(s_motd);
+	}
+	Unlock();
+	return s_motd;
+}
+
+const char *MessageImageName()
+{
+	MessageOfTheDay();
+	return s_image;
+}
 }  // namespace LocalService
 #endif

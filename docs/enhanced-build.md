@@ -1197,7 +1197,8 @@ launch option and no separate program. The first lookup of a Demonware host star
   `addThumbnail <type> <file ID> 1`, whose download asks preDownloadPublisherFile (0x32/0A: the file ID and its
   128 KB buffer) for the URL and fetches it over HTTP. The thumbnail viewer decodes it with libpng and reads the
   rows as 8-bit RGBA without converting them (an RGB file came out sheared), into a square. The service's image,
-  `motd_local`, is made in code (`enhanced/demonware/local_motd_image.cpp`: a 256 x 256 RGBA PNG, about 37 KB, a
+  `motd_local`, is made in code (with an online server the message and its image are the server's, P0220:
+  [online-server.md](online-server.md)) (`enhanced/demonware/local_motd_image.cpp`: a 256 x 256 RGBA PNG, about 37 KB, a
   wireframe globe in the menus' orange), or read from `motd_local.png` in the publisher folder. In the Wine run the
   popup showed it beside the message. A message with no image, or one the descriptors don't have, used to keep a
   loading spinner for good (B0166); its place now stays empty (P0162). In Zombies loading any such picture ended the game: the first one freed the default image's

@@ -9,19 +9,21 @@ mod groups;
 mod introducer;
 mod matchmaking;
 mod messages;
+mod motd;
 
 use accounts::{Accounts, Refusal, Request};
 use axum::body::Bytes;
-use axum::extract::{ConnectInfo, DefaultBodyLimit, State};
+use axum::extract::{ConnectInfo, DefaultBodyLimit, Path, State};
 use axum::http::{HeaderMap, StatusCode};
 use axum::routing::{get, post};
 use axum::Router;
 use groups::Groups;
 use introducer::{Introducer, Port};
 use matchmaking::{Answer, Client, Error, Matchmaking, Reach};
+use motd::{Game, Library};
 use std::net::{IpAddr, Ipv4Addr, SocketAddr, SocketAddrV4};
 use std::sync::{Arc, Mutex};
-use std::time::Instant;
+use std::time::{Instant, SystemTime, UNIX_EPOCH};
 use tokio::net::UdpSocket;
 
 const MAGIC: &[u8; 4] = b"T6S1";
@@ -41,6 +43,7 @@ struct Server {
     matchmaking: Mutex<Matchmaking>,
     groups: Mutex<Groups>,
     introducer: Mutex<Introducer>,
+    motd: Mutex<Library>,
     /// The first of three UDP ports in a row
     udp_port: u16,
     /// Where games send UDP when that isn't the name they reach the server by: a proxy only passes HTTP on
@@ -227,18 +230,47 @@ async fn alive(State(server): State<Arc<Server>>, body: Bytes) -> Result<(), Sta
     Ok(())
 }
 
+fn unix_time() -> i64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |t| t.as_secs() as i64)
+}
+
+fn refresh(library: &mut Library) {
+    for wrong in library.refresh(Instant::now()) {
+        eprintln!("message of the day: {wrong}");
+    }
+}
+
+/// The message of the day of a game (mp or zm), as the game's own parser reads it. 404: it shows its own.
+async fn motd(State(server): State<Arc<Server>>, Path(game): Path<String>) -> Result<String, StatusCode> {
+    let game = Game::from_name(&game).ok_or(StatusCode::NOT_FOUND)?;
+    let mut library = server.motd.lock().unwrap();
+    refresh(&mut library);
+    library.message(game, unix_time()).ok_or(StatusCode::NOT_FOUND)
+}
+
+/// The PNG of the name a message gives
+async fn motd_image(State(server): State<Arc<Server>>, Path(name): Path<String>) -> Result<Vec<u8>, StatusCode> {
+    server.motd.lock().unwrap().image(&name).map(<[u8]>::to_vec).ok_or(StatusCode::NOT_FOUND)
+}
+
 async fn status(State(server): State<Arc<Server>>) -> String {
     let mut accounts = server.accounts.lock().unwrap();
     let (all, present) = (accounts.count(), accounts.present(Instant::now()));
     drop(accounts);
+    let mut library = server.motd.lock().unwrap();
+    refresh(&mut library);
+    let title = |game| library.title(game, unix_time()).unwrap_or("the game's own").to_string();
+    let motd = format!("message of the day: {} (Multiplayer), {} (Zombies)", title(Game::Multiplayer), title(Game::Zombies));
+    drop(library);
     let matchmaking = server.matchmaking.lock().unwrap();
-    format!("{} games on, {} lobbies with {} players; {all} accounts, {present} signed in\n", matchmaking.clients(),
+    format!("{} games on, {} lobbies with {} players; {all} accounts, {present} signed in\n{motd}\n", matchmaking.clients(),
             matchmaking.sessions(), matchmaking.players())
 }
 
 const USAGE: &str = "t6-server [--listen 0.0.0.0:3080] [--udp-port 3080] [--public-ip <address>] [--udp-host <name>]
-          [--address-header <name>] [--accounts t6-accounts.db] [--verbose]
+          [--address-header <name>] [--accounts t6-accounts.db] [--motd motd] [--verbose]
 t6-server --forget <player's name> [--accounts t6-accounts.db]
+t6-server --list-motd [--motd motd]
 
 --listen          where to serve HTTP
 --udp-port        the first of three UDP ports in a row, which help players through their routers (3080 to 3082)
@@ -249,6 +281,8 @@ t6-server --forget <player's name> [--accounts t6-accounts.db]
                   proxy, and only when nothing else can reach the server: anyone can send a header.
 --accounts        the file the accounts and their stats are kept in. Back it up with the server stopped.
 --forget          delete that player's account and what is kept for it: for one who has lost its key
+--motd            the folder of the messages of the day. It can be changed while the server runs.
+--list-motd       print them, when each is shown, and what is wrong with a file that can't be used
 --verbose         print each task";
 
 #[tokio::main]
@@ -257,6 +291,7 @@ async fn main() {
     let (mut address_header, mut verbose) = (None, false);
     let (mut udp_port, mut public_ip, mut udp_host) = (3080u16, None, String::new());
     let (mut accounts, mut forget) = ("t6-accounts.db".to_string(), None);
+    let (mut motd_folder, mut list_motd) = ("motd".to_string(), false);
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         let ok = match arg.as_str() {
@@ -269,6 +304,11 @@ async fn main() {
             "--address-header" => args.next().map(|a| address_header = Some(a)).is_some(),
             "--accounts" => args.next().map(|a| accounts = a).is_some(),
             "--forget" => args.next().map(|a| forget = Some(a)).is_some(),
+            "--motd" => args.next().map(|a| motd_folder = a).is_some(),
+            "--list-motd" => {
+                list_motd = true;
+                true
+            }
             "--verbose" => {
                 verbose = true;
                 true
@@ -279,6 +319,12 @@ async fn main() {
             eprintln!("{USAGE}");
             std::process::exit(2);
         }
+    }
+    let mut library = Library::new(motd_folder);
+    refresh(&mut library);
+    if list_motd {
+        print!("{}", library.list(unix_time()));
+        return;
     }
     let mut run = [0; 16];
     getrandom::fill(&mut run).expect("the system has no randomness");
@@ -299,6 +345,7 @@ async fn main() {
         matchmaking: Mutex::default(),
         groups: Mutex::default(),
         introducer: Mutex::new(Introducer::new(public_ip)),
+        motd: Mutex::new(library),
         udp_port,
         udp_host,
         public_ip,
@@ -308,6 +355,8 @@ async fn main() {
     let app = Router::new()
         .route("/", get(status))
         .route("/v1/address", get(address))
+        .route("/v1/motd/{game}", get(motd))
+        .route("/v1/motd/image/{name}", get(motd_image))
         .route("/v1/alive", post(alive))
         .route("/v1/task", post(task))
         .layer(DefaultBodyLimit::max(LARGEST_TASK))

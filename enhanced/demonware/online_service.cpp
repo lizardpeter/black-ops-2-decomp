@@ -275,6 +275,24 @@ namespace LocalService
 {
 bool OnlineServer() { return OnlineService_Start(); }
 
+int OnlineMotd(u8 *out, unsigned capacity)
+{
+	return OnlineService_Active() ? Request(onlineTitle == 2410 ? L"/v1/motd/zm" : L"/v1/motd/mp", nullptr, 0, out, capacity)
+	                              : -1;
+}
+
+int OnlineMotdImage(const char *name, u8 *out, unsigned capacity)
+{
+	constexpr wchar_t folder[] = L"/v1/motd/image/";
+	constexpr unsigned length = sizeof(folder) / sizeof(*folder) - 1;
+	wchar_t path[length + 32];
+	memcpy(path, folder, sizeof(folder));
+	for (unsigned i = 0; i < 32; ++i)
+		if (!(path[length + i] = static_cast<unsigned char>(name[i])))
+			return OnlineService_Active() ? Request(path, nullptr, 0, out, capacity) : -1;
+	return -1;
+}
+
 bool OnlineTask(u8 service, u8 task, const u8 *p, unsigned n, core::Reply &r)
 {
 	if (!OnlineService_Active())

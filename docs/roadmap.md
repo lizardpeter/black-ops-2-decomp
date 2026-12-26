@@ -197,7 +197,7 @@ streaming budgets.
   - `xgameruntime.dll` (GDK): offline implementation, as BO3.
   - `binkw64.dll`: **true source-level reconstruction**, including proprietary Bink video/audio decoding and threaded playback, from the pinned Store DLL — no FFmpeg/third-party decoder wrapper. See [DLL reconstruction](dll-reconstruction.md).
   - XAudio2, XInput and D3D11 are Windows components.
-- **Our own message of the day (planned):** the menu's MOTD comes from Treyarch's online file
+- **Our own message of the day (done: P0162, P0220, [online-server.md](online-server.md)):** the menu's MOTD comes from Treyarch's online file
   `motd-mp-<language>.json` (`motd-zm-...` for Zombies), unpacked with the other online files and parsed by MOTD_Parse
   (`src/ui/ui_motd.cpp`, verified against the Store build): a header (format version 3, the message's own version,
   show-once, expiry, image category), a `data` list of messages each shown only when its `vis` Lua function says so,

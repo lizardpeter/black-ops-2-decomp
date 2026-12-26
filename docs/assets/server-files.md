@@ -51,3 +51,5 @@ be compared with.
 A WAD holds one message, the one of the day it was made, so the 2012 holiday one ("Happy Holidays!") is not here. The
 pictures (`motd_dayone.png`, `season_pass_logo.png`, `elite_member.png`, `elite_founder.png`) were separate downloads
 and are not here either.
+
+The messages' texts are in the online server's library, `server/motd/` ([online-server.md](../online-server.md)).

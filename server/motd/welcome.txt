@@ -1,0 +1,5 @@
+title: Welcome to Black Ops II
+from: 2026-12-01
+image: globe
+
+You're connected to an online server. Public Match finds the other players on it, and the leaderboards are everyone's. Your stats and classes are saved on this PC, and the server keeps a copy.
