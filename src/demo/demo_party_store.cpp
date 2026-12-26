@@ -143,7 +143,7 @@ bool Demo_IsTimeStopped()
 bool Demo_IsTimeScaleAdjustmentEnabled(LocalClientNum_t localClientNum)
 {
 	if (!Demo_IsPlaying() || !Demo_IsPlaybackInited() || demo.playback->cameraMode != 2 ||
-		demo.playback->dollyCameraMode != 2)
+		demo.playback->freeCameraMode != DEMO_FREECAM_MODE_DOLLY)
 		return true;
 	const demoPlayback *playback = demo.playback;
 	if (playback->dollyCamMarkerCount <= 0)
@@ -164,7 +164,7 @@ bool Demo_CanStartClipRecord(LocalClientNum_t localClientNum)
 	if (Demo_IsAnyClipPlaying())
 		return false;
 	if (Demo_IsPlaying() && Demo_IsPlaybackInited() && demo.playback->cameraMode == 2 &&
-		demo.playback->dollyCameraMode == 1)  // Demo_IsCameraEditMode, inlined
+		demo.playback->freeCameraMode == DEMO_FREECAM_MODE_EDIT)  // Demo_IsCameraEditMode, inlined
 		return false;
 	if (!demo.playback->mainClipRecordingBuf)
 		return false;
