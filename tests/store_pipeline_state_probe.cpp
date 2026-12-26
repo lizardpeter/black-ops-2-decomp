@@ -659,7 +659,6 @@ int DpvsCachedCell::Compare(const void *,const void *){std::abort();}
 void R_SetupWorldSurfacesDpvs(const GfxViewParms *,unsigned int){std::abort();}
 void R_AddWorldSurfacesPortalWalk(int){std::abort();}
 void R_StartCachedDpvsBatches(unsigned int,unsigned int){std::abort();}
-void R_SetupSunShadowGlobals(){std::abort();}
 void R_SetupSunShadowMaps(const GfxViewParms *,GfxSunShadow *){std::abort();}
 void R_AddSunShadowSurfacesFrustumOnly(unsigned int){std::abort();}
 void R_FinishSunShadowMaps(int){std::abort();}

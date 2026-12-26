@@ -266,3 +266,48 @@ struct GfxGlobals {
     unsigned char frameBuffer;
 };
 extern GfxGlobals r_glob;
+
+// Host replay uses the vector layouts from universal/q_shared.h without its engine dependencies.
+union vec2_t
+{
+	float v[2];
+	struct
+	{
+		float x;
+		float y;
+	};
+};
+
+union vec3_t
+{
+	struct
+	{
+		float x;
+		float y;
+		float z;
+	};
+	float v[3];
+
+	float &operator[](int i) { return v[i]; }
+	const float &operator[](int i) const { return v[i]; }
+};
+
+union vec4_t
+{
+	float v[4];
+	struct
+	{
+		float x;
+		float y;
+		float z;
+		float w;
+	};
+	struct
+	{
+		float r;
+		float g;
+		float b;
+		float a;
+	};
+};
+static_assert(sizeof(vec2_t) == 8 && sizeof(vec3_t) == 12 && sizeof(vec4_t) == 16, "Store vectors");

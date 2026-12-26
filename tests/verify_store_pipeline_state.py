@@ -29,7 +29,13 @@ def main():
     folder=pathlib.Path(sys.argv[1]);p=C.c_void_p;u=C.c_uint
     with tempfile.TemporaryDirectory() as tmp:
         so=pathlib.Path(tmp)/'probe.so'
-        subprocess.run(['g++','-std=c++17','-O2','-ffp-contract=off','-Wall','-Wextra','-Werror','-shared','-fPIC','-DT6_STORE','-Wl,--wrap=_Z15R_GetCodeMatrixP20GfxCmdBufSourceStatejj','-I'+str(ROOT/'tests/store_buffer_shim'),'-I'+str(ROOT/'include'),*STORE_RENDERER_SOURCES,str(ROOT/'tests/store_pipeline_state_probe.cpp'),'-o',str(so)],check=True)
+        # Compile the complete renderer set. Retain the transitive dependencies of the three probe
+        # entry points so unrelated renderer code does not need its own game globals and stubs.
+        exports = pathlib.Path(tmp) / 'probe.map'
+        exports.write_text('{ global: MockPipeline; RunPipeline; PipelineCaptureSize; local: *; };\n')
+        subprocess.run(['g++','-std=c++17','-O2','-ffp-contract=off','-Wall','-Wextra','-Werror','-shared','-fPIC','-ffunction-sections','-fdata-sections',
+                        '-Wl,--gc-sections,-z,defs,--version-script='+str(exports),
+                        '-DT6_STORE','-Wl,--wrap=_Z15R_GetCodeMatrixP20GfxCmdBufSourceStatejj','-I'+str(ROOT/'tests/store_buffer_shim'),'-I'+str(ROOT/'include'),*STORE_RENDERER_SOURCES,str(ROOT/'tests/store_pipeline_state_probe.cpp'),'-o',str(so)],check=True)
         lib=C.CDLL(str(so));lib.MockPipeline.argtypes=[u];lib.MockPipeline.restype=p;lib.PipelineCaptureSize.restype=u;lib.RunPipeline.argtypes=[p,p]+[u]*6+[p];lib.RunPipeline.restype=None
         ref15=None;ref_mp_zm=None
         for mode,spec in SPECS_FN.items():
